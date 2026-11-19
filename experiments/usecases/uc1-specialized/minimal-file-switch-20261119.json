@@ -1,0 +1,28 @@
+{
+  "configuration": "01-minimal",
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+  "image_bytes": 4404224,
+  "image_mtime_ns": 1795067538965799182,
+  "image_elf_bytes": 110579552,
+  "image_elf_mtime_ns": 1795067531538804813,
+  "producer_revision": "a9fb3c7c94 (coordinator record)",
+  "kernel_checkout": "7538567c23",
+  "selected_filesystem": "ramfs",
+  "peer_filesystem": "tmpfs",
+  "root_function": "filemap_splice_read",
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "guest_vcpus": 4,
+  "guest_memory_mib": 2048,
+  "observer_mode": "same handle_binding_fixture ioctl with HANDLE_FILE_ONLY; SDK already prepared; networking omitted",
+  "observer_build": "/workspaces/store/trees/edit-loop-native/runtime-observer",
+  "discovery": "20261119-minimal-ramfs-file-choice-discovery-root",
+  "component": "20261119-minimal-ramfs-file-choice-component",
+  "operations": "20261119-minimal-ramfs-file-choice-operations",
+  "live": "20261119-minimal-ramfs-file-choice-live",
+  "limits": "Diagnostic of finite object creation/lifetime and exact splice bytes. No application benchmark, per-request or arbitrary pathname selector, normal-verifier claim or Native ratio. Network Native is unmatched."
+}

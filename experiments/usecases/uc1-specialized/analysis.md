@@ -1126,3 +1126,97 @@ above now include both 1462 and 1463. Raw remains at TREE/raw/
 usecase-applications/20261117-case4-same-filesystem-aot, alongside the
 unchanged Native evidence. The original-body control passes both images;
 a correct specialized body faster than its matching Native remains open.
+
+
+### Current minimal image: ramfs lifetime diagnostic, November 19
+
+The operator explicitly permits supported cases on the one existing image,
+while retaining the no-rebuild instruction. This follow-up uses the minimal
+compiled image from November 19 05:52, 4,404,224 bytes at mtime_ns
+1795067538965799182, and its 110,579,552-byte ELF at 1795067531538804813.
+It supplies no isolation-configuration or paired Native result: the current
+Native is the network configuration. The setup is recorded in
+`minimal-file-switch-20261119.json`. Existing application commands, settings
+and earlier results above remain unchanged.
+
+The existing discoverer previously always opened the Native ELF even when
+`--image aot` was selected. `8abc919c1d` passes the selected ELF and forwards
+the existing source/root options through the same make target. The focused
+existing host node passes in 2.70 seconds. This is a concrete input repair,
+not a new mechanism or definition. First discovery 1581 used my erroneous
+`function:filemap_splice_read` root argument and selected no closure; its raw
+report remains. Root matching takes the plain `root_function`, so corrected
+1582 uses `filemap_splice_read`. It selects the existing closure with actual
+`def_blk_fops`, `generic_ro_fops` and `ramfs_file_operations` tables. The root
+body's source is mm/filemap.c; the requested ramfs source label alone does not
+make it a ramfs-exclusive body or selector.
+
+Jobs 1583 and 1584 prepare that closure from current retained units against
+the minimal image's own ELF/BTF, then reuse `prepare(..., text_target=False)`
+to keep only its operations bindings. Both finish successfully; these are
+host preparation results, not executions or normal-verifier admissions.
+The make dry-runs and all component compiler/package outputs remain under
+`results/minimal-current-profiles-20261119` and the shared tree's
+`raw/usecase-applications/20261119-minimal-ramfs-file-choice-*` directories.
+
+`9a454c0dc9` extends the same application controller with a file-only diagnostic:
+ramfs target, tmpfs peer, the existing `file-choice-probe`, and existing
+`image-link --objects` without cgroup or network setup. Old handles are opened
+before publication; the probe then checks new, retained and fresh handles
+around withdrawal with its original pointer and exact splice-byte assertions.
+The host controller prepares syntax and records supplied files; its one
+existing focused host node passes in 2.71 seconds. Host syntax/mocks establish
+no kernel result. This diagnostic does not run nginx, Redis or PostgreSQL,
+and does not supply arbitrary pathname or request-boundary selection.
+
+The shared observer previously initialized networking unconditionally.
+`c02de2564c` makes that same fixture's networking conditional, preserving its
+ioctl layout and real file/inode/table/callback observations. Its file-only
+mode explicitly leaves socket observations inapplicable (zero). The default
+network fixture behavior remains available. The existing SDK builder accepts
+fixture flags and can reuse its prepared state rather than call modules_prepare.
+Job 1585 builds only this external observer in the existing observer output;
+its log contains its module compile/link/BTF steps, not a kernel/image build.
+Its undefined imports are copy_from/to_user, fget/fput, misc registration and
+ebpfos_operations_bound, with no networking imports. Existing header warnings
+remain in raw output. AOT image and ELF size/timestamp observations remain
+unchanged after this build.
+
+The SDK is the current network Native build, not the minimal configuration.
+One-time `pahole -F btf` inspections find byte-identical nonempty layouts for
+file, file_operations, dentry, inode, miscdevice, module and ebpfos_operations
+in the two existing ELFs. These finite inspected layouts are compatibility
+evidence for the observer's accesses, not an exhaustive ABI proof. The older
+pahole reports unknown-kind-17 warnings; the six follow-up types retain stderr
+and exit statuses alongside the layout text in the raw folder. No persistent
+layout gate, linter, verifier rule or runtime call-path check was added.
+
+Guest diagnostic 1586 (trial 1795101437830578376) uses the existing minimal
+compiled image, four vCPUs pinned to host CPUs 0–3, 2 GiB guest RAM and a 12 GiB
+job limit. It overlaps compiled-only fork profile 1579; both record that host
+exposure, and neither is a clean-host paired cost. The selected method is the
+original body; even a passing finite lifetime control would supply no
+specialization gain, normal-verifier guarantee or every-file proof. Its actual
+execution outcome is recorded below when retained output becomes available.
+
+
+First guest 1586 completes its capture with a failed diagnostic. The module
+loads and returns actual old-handle observations: ramfs 0x858458f6 and tmpfs
+0x1021994, both unbound. The method's normal load rejects an invalid stack
+read (`R1 off=0 size=8`); the existing trusted retry loads program ID 5.
+The loader then returns -22 before attempting publication: it requires a
+nonzero task-entry count even though this package deliberately contains only
+operations bindings. The probe times out waiting for the unissued publication
+marker and aborts (134); publication shell status is one. This is not a
+published version, retained selected handle or successful splice control.
+All original receipts, verifier output, probe output and serial remain in
+that run. This execution establishes the file observer's real loading/access
+path; it does not prove all module or kernel behavior.
+
+`17e5a20ae1` relaxes the existing empty-version rejection generically: populate
+operations first, then reject only when both entry and operations counts are
+zero. The frozen kernel already independently accepts zero function_count
+with nonzero operations_count. No kernel/compiler change, new safety check,
+per-function exception, new API or measurement-definition change is added.
+The same file diagnostic on the same image/package is the focused KVM proof;
+its result follows once executed.
