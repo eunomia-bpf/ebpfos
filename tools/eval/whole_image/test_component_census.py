@@ -278,6 +278,7 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
         'segments.xml': '<feature><reg name="gs_base" bitsize="64"/></feature>'}
     commands = []
     task_pointer = 0x501
+    kernel_gs = observer.page_offset_base + 0x1000
     def request(command):
         commands.append(command)
         if command == 'qSupported':
@@ -288,14 +289,16 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
             data = documents[name][offset:offset+17]
             return ('l' if offset+len(data) == len(documents[name]) else 'm')+data
         if command == 'p8':
-            return (0x1000).to_bytes(8, 'little').hex()
-        assert command == 'm1020,8'
+            return kernel_gs.to_bytes(8, 'little').hex()
+        if command == 'Qqemu.PhyMemMode:0':
+            return 'OK'
+        assert command == f'm{kernel_gs+0x20:x},8'
         return task_pointer.to_bytes(8, 'little').hex()
     observer.request = request
     observer.task_context = dict(percpu_offset=0x20, expected_task=task_pointer, expected_pid=17)
     row = {}
     observer.observe_task(row)
-    assert row['current_task_slot'] == 0x1020 and row['task_matches_application']
+    assert row['current_task_slot'] == kernel_gs+0x20 and row['task_matches_application']
     task_pointer = 0x502
     observer.observe_task(row)
     assert not row['task_matches_application']

@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 def prepare_private_users(work,plugin,reader):
     source=ROOT/'runtime/tests/type_user_functions.c'
     offset=ROOT/'runtime/tests/type_user_offset.c'
-    flags=['-DRT_USERS_PRIVATE=1', '-fno-optimize-sibling-calls']
+    flags=['-DRT_USERS_PRIVATE=1']
     subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie',*flags,source,
         offset,ROOT/'runtime/tests/type_user_host.c','-o',work/'native'],check=True)
     facts=[]
@@ -22,7 +22,14 @@ def prepare_private_users(work,plugin,reader):
         facts.append(discover(path,flags,['rt_layout'],plugin=plugin,out=work/('users'+str(number)+'.json')))
     subprocess.run(['llvm-link-18',work/'0.bc',work/'1.bc','-o',work/'source.bc'],check=True)
     inventory=json.loads(subprocess.check_output([reader,work/'source.bc',work/'native']))
-    catalog=json.loads(subprocess.check_output([reader,work/'source.bc',work/'native','--components']))
+    # This fixture declares only its reserved entry slots callable. Without
+    # that input the reader can replace layout_sum through all its call sites,
+    # so it is an independent component instead of the intended private copy.
+    callables=work/'declared-native.txt'
+    callables.write_text(''.join(e['symbol']+'\n' for e in inventory['entries']
+                                if e['entry_kind']=='reserved_instruction'))
+    catalog=json.loads(subprocess.check_output([reader,work/'source.bc',work/'native',
+        '--native-symbols',callables,'--components']))
     plan=publication(catalog,facts,inventory,['rt_layout'])
     return facts,inventory,catalog,plan
 
@@ -43,7 +50,7 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
         ROOT/'runtime/tests/type_user_functions.c',ROOT/'runtime/tests/type_user_offset.c',
         ROOT/'runtime/tests/type_user_host.c','-o',placement],check=True)
     placed=json.loads(subprocess.check_output([reader,tmp_path/'source.bc',tmp_path/'native',
-        '--entry-image',placement,'--components']))
+        '--entry-image',placement,'--native-symbols',tmp_path/'declared-native.txt','--components']))
     assert placed['functions']==catalog['functions']
     assert placed['entry_image']==str(placement)
     original={e['symbol']:e for e in catalog['entries']}

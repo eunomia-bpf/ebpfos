@@ -190,7 +190,6 @@ while not compiled.exists() or not compiled.stat().st_size:
     time.sleep(0.01)
 ''')
     extractor.chmod(0o755)
-    from tools import toolchain
     (compiler/'bpf-codegen').symlink_to(toolchain.path('bpf-codegen'))
     # Reusing compiler tools must not adopt an earlier image's type data.
     (compiler/'vmlinux').write_bytes(b'old image is not this source layout')
