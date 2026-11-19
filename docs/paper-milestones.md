@@ -99,20 +99,24 @@ For each milestone, when reached:
     real two-phase guest outside the queue — with these columns read from the
     run's own `scoped.csv` and `judgement.csv`:
     [experiments/usecases/component-composition/runs-2026-11-19.csv](../../experiments/usecases/component-composition/runs-2026-11-19.csv).
-  - Case study 2's five injected variants, also on the frozen image, are job
+  - Case study 2's five injected variants, also on the frozen image
+    (`aot.bzImage` 6,562,816 B / 2026-11-18T17:15:35, each run's own
+    `images.json`), are job
     **1509** (`--verified-only`): the four usable ones are **admitted** and
     `frame-overrun` is **refused** on the 8 KiB stack budget. Both memory-error
-    variants are admitted, which is what `docs/case-studies.md` §2's
-    "注入的内存错误全部在运行前被拒" does not yet show; the derivation is in
-    that experiment's `analysis.md`, `docs/` unchanged there.
+    variants are admitted on that same image, which is what
+    `docs/case-studies.md` §2's "注入的内存错误全部在运行前被拒" does not yet
+    show; the derivation is in that experiment's `analysis.md`, `docs/`
+    unchanged there.
   - The uninitialised-read half, which 1509's `uninit-slot` variant lost to
     folding, is measured separately in a sixth form (rehearsal
     `case2-v-uninit-byte-20261119`, a real two-phase guest): left `loader_rc 1`,
     `linked 0`, `refused 1`, `refusal_error -13`, right `loader_rc 0`,
-    `linked 1` — `judge.py` **7 passed, 1 failed, 2 recorded, 0 unknown** (the
-    failure is the structural `shared_object_crosses`, which every row fails;
-    the records are `witnessed_execution` and `witnessed_c0`),
-    `verified_scope_refusal` **passed**. The
+    `linked 1`, on that same image — `judge.py` **7 passed, 1 failed, 2
+    recorded, 0 unknown** (the failure is the structural
+    `shared_object_crosses`, which every row fails; the records are
+    `witnessed_execution` and `witnessed_c0`), `verified_scope_refusal`
+    **passed**. The
     verifier's sentence is `invalid read from stack R3 off=0 size=1`, the same
     one 44 census definitions get. Its row in the table cited above is
     `rehearsal-20261119` / `case2-v-uninit-byte-20261119` (the `job` column
