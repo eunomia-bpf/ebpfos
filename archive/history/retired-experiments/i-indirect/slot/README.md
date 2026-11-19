@@ -1,6 +1,0 @@
-# Retired native takeover experiment
-
-Native routes, object takeover, arena adapters and their producers are removed.
-Old reports are [history](../../../toolchain-before-end-state/retired-takeover/experiments/i-indirect/slot).
-Current work is complete source closures under
-[the implementation plan](../../../../../docs/implementation.md).

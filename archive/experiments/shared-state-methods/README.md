@@ -1,3 +1,6 @@
+Archived from experiments/shared-state-methods; canonical location: archive/experiments/shared-state-methods.
+The original entry and historical links remain compatibility aliases.
+
 # Two component methods sharing one state map
 
 This independent KVM feasibility probe asks whether two separately loaded
