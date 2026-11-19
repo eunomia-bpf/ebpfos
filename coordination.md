@@ -2947,8 +2947,9 @@ artifact size/mtime comes from each arm, not today's installed images.
 Renderer commits 87e99f4b50,dc13616d81,dc3c76b6f1; result closeout
 7f7503b276 (original 0d120f29aa). Archive closeout 002ce7f331 (original
 c84be4e3f1). First PNG layout and all render logs remain in
-results/realtime-retained-plots-20261119. Four independent cohorts rendered
-in parallel. Shared host plotting runtime uses Python 3.12.3 /Matplotlib 3.11.2
+results/realtime-retained-plots-20261119. Three additional cohorts rendered
+in parallel after the latest-cohort layout review; all four data comparisons
+ran in parallel. Shared host plotting runtime uses Python 3.12.3 /Matplotlib 3.11.2
 in /workspaces/.agent-state/python-tools; no global/system package override,
 compiler build or extra kernel/base/image. Initial base-Python pip request
 was refused as externally managed; its log is retained. No plot unit item
