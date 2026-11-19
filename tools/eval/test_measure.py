@@ -1088,6 +1088,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
 
 
     def test_measurement_reads_built_images_and_calls_only_kvm_tools(self):
+        self._retained_baseline_reports()
         # The L8 commands pass their prepared-input choices in the existing
         # pytest config, including collection of the whole-read controls.
         from types import SimpleNamespace
