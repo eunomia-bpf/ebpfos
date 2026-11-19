@@ -344,5 +344,21 @@
     "parallel_preview_workers": 8,
     "raw": "/workspaces/store/trees/edit-loop-native/raw/final-isolation-entry-preview-20261119/preview.json",
     "scope": "make -n of all prepared rows through image with generated includes frozen only for preview. No producer/guest/compiler/helper execution, image match or dependency binding. Actual submissions still need current dry-runs. Counts/durations/CPUs/settings unchanged."
+  },
+  "preceding_configuration_progress": {
+    "02-network": {
+      "producer_job": 1615,
+      "trial": "1795115354431047735",
+      "execution_lane": "USECASE",
+      "reason": "Executor fallback for already ordered CORE producer during model-gateway connection failure; no duplicate configuration build",
+      "requested_frozen_compiler": "a9fb3c7c94",
+      "actual_entry_commit": "eda576240d",
+      "kernel": "7538567c23",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-network-once-recovery",
+      "state": "running",
+      "built_marker": "/workspaces/store/trees/edit-loop-native/raw/02-network-built.marker",
+      "retained_marker": "/workspaces/store/trees/edit-loop-native/raw/02-network-retained.marker",
+      "followup": "Coordinator retains set after successful built marker; CONFIGS owns census/live after retained marker. This is NOT the final-isolation dependency."
+    }
   }
 }
