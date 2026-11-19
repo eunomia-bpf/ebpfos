@@ -14,9 +14,12 @@ Add the prepared input to the shared guest configuration:
 {"tests/arena-pointer-storage": ["--operation", "/workspaces/prepared/arena-storage/operation.bin"]}
 ```
 
-Inside a queued guest job, run `make test JOBS=3
-PYTEST_ARGS="--guest --kernel-image=<existing-bzImage> --guest-config=<cases.json> tests/arena-pointer-storage"`
-(on one shell line). Use the memory-fitting worker count from docs/testing.md.
+Inside a queued guest job, use the memory-fitting worker count from
+docs/testing.md:
+
+```sh
+make test JOBS=3 PYTEST_ARGS="--guest --kernel-image=<existing-bzImage> --guest-config=<cases.json> tests/arena-pointer-storage"
+```
 
 
 The binary must be named `operation.bin`; the guest loads its exact
