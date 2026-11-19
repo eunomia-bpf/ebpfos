@@ -48,9 +48,12 @@ Read this first; the long file carries the measurements and their derivations.
   reports ten conditions and 1503 reports fourteen: it publishes four
   components, so it scores `witnessed_c1`-`c3` and `driver_path_reached` as
   well as `witnessed_c0`. Row totals are therefore 10 or 14 by construction,
-  and the one remaining `unknown` in every variant is
-  `verified_scope_refusal`, which needs a refused body and only
-  `frame-overrun` supplies one.
+  and the one remaining `unknown` is `verified_scope_refusal`, which needs a
+  refused body. **Two rows now close it** — `frame-overrun` (refused on the
+  8 KiB stack budget) and the uninitialised-read variant (refused with
+  `invalid read from stack R3 off=0 size=1`) both `pass` it, on the same cells
+  table; the four already-admitted variants and `four-scoped-20261118b` keep
+  it `unknown` because they supply no rejected body.
 - **The claim these runs test is not yet met, and it is now precise.**
   `scalar` — a value entry dereferenced as an address — is **admitted** on
   `filemap_get_entry`, one of the two components **verified in the image**
