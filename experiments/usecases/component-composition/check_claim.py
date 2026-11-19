@@ -363,6 +363,25 @@ def main():
                 unmatched.append('%s: row %s vs file %s' % (row['run'], have, want))
         good &= check('runs rows match their judgement.csv', unmatched, [], 'runs-2026-11-19.csv')
 
+    # The case study's uninitialised-read half is one measured verdict, not a
+    # claim: the sixth variant's body must be REJECTED with the census class's
+    # own sentence. A later edit that says the half is unmeasured, or that the
+    # form was admitted, contradicts this record.
+    # `t` is rebound to a console log's text further up, so name the tree here.
+    verdict = (args.tree/'raw'/'probe-uninit-byte-20261119'/'objects'
+               /'verifications.json')
+    if verdict.is_file():
+        bodies = [b for b in json.loads(verdict.read_text())
+                  if b.get('program') == 'filemap_get_entry']
+        got = []
+        for b in bodies:
+            text = b.get('diagnostic') or ''
+            got.append((b.get('status'), b.get('first_error_class'),
+                        'invalid read from stack' in text))
+        good &= check('uninit-byte body refused on a stack read', got,
+                      [('rejected', 'stack', True)],
+                      'probe-uninit-byte-20261119')
+
     print()
     print('ALL PASS' if good else 'FAILURES ABOVE')
     return 0 if good else 1
