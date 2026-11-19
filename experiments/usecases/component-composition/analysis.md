@@ -8107,9 +8107,15 @@ is not the memory-error rule the case study asks for.
   a pointer format's low flag bits still names an address in the same object.
   Here the same rule keeps `r7` an "address" through the very test that is
   meant to distinguish a value entry from a pointer.
-- So instruction 24 is compiled to a fault-handled probe load. A fault yields
-  zero; nothing proves the address is a live object, and nothing objects that
-  it is `0` or an odd value entry.
+- So the branch that would admit instruction 24 is the `address_word` one. A
+  fault yields zero; nothing proves the address is a live object, and nothing
+  objects that it is `0` or an odd value entry.
+- **Measured (2026-11-19): the body does not reach it.** `--dump-jited` on
+  this baseline package (`raw/probe-baseline-filemap-20261119`, 68 insns)
+  leaves instruction 25 as `0x61` = `LDX | MEM | W` and instruction 50 as
+  `0x79` = `LDX | MEM | DW`, with no probe load in the body. So the rule above
+  is what *could* admit the read, and in this definition the ordinary path
+  admits it first.
 
 That is `docs/design/verifier-scope.md`'s **Option A** — "reads through
 kernel-typed pointers ... a faulting read yields zero. A read is no longer
@@ -8358,18 +8364,20 @@ wording. So the verifier's mechanism did not merely tolerate an exotic
 value-entry case; it is the mechanism that keeps an ordinary null read from
 being a memory error at all.
 
-### The ordinary body relies on the same branch, and records it nowhere
+### The ordinary body verifies on the ordinary path, and records nothing either way
 
 Two facts that change how the finding should be read.
 
-1. **The image's own `filemap_get_entry` takes the same branch.** The baseline
-   body (`case2-scalar-filemap/baseline/mm/filemap.c/prepared/76/bound.o`) is
-   66 instructions and, like the variant, tests `r1 &= 0x1` and then reads
-   `r1 = *(u32 *)(r7 + 0x34)` — a field read through the `address_word` scalar.
-   Its verdict on the freeze image is `loaded filemap_get_entry verified 11`
-   (452 insns in the linked form). So the branch is not an exotic path a
-   variant stumbled into: it is what makes the *unmodified* function verifiable,
-   and on the census image 22,061 definitions hold `verified` this way.
+1. **The image's own `filemap_get_entry` does not take that branch.** The
+   baseline body (`case2-scalar-filemap/baseline/mm/filemap.c/prepared/76/bound.o`)
+   is 66 instructions and, like the variant, tests `r1 &= 0x1` and then reads
+   `r1 = *(u32 *)(r7 + 0x34)` — but its own dumped stream keeps that read
+   plain (`0x61` at instruction 25, measured above), so the *unmodified*
+   function's `verified` verdict (`loaded filemap_get_entry verified 11`, 452
+   insns in the linked form) does not rest on the marked-scalar rule. The
+   branch is reachable and does fire, in 3 of the 667 verified bodies sampled
+   across the census's eighteen batches (`uart_send_xchar`, `uart_stop`,
+   `dev_seq_next`); it is small, not exotic and not what carries this body.
 2. **That reliance is recorded nowhere per function.** `docs/design/
    verifier-scope.md` says "Each function records which of them it relies on",
    and the mechanism for that is `ebpfos::scope::record`
@@ -8404,9 +8412,10 @@ already records which direction the operator wanted, in
   reason are deleted."
 
 So tightening `address_word` is not free in the design's own terms: it adds a
-rejection, it moves definitions from `verified` to `trusted` (22,061 census
-definitions rely on the branch), and it must therefore be justified as a rule
-with a design reason rather than as a restoration of a stricter check.
+rejection, it moves definitions from `verified` to `trusted` (the sample puts
+the bodies that measurably take the branch at 3 of 667 verified, not 22,061),
+and it must therefore be justified as a rule with a design reason rather than as
+a restoration of a stricter check.
 
 That does not settle the case-study question — the claim still is not met — but
 it does say what a correct fix looks like: either **keep the rule and record
@@ -8416,11 +8425,11 @@ accept the tier movement, with the number of affected definitions measured
 first. The one thing the recorded constraint rules out is adding a refusal
 without a design reason.
 
-### The size of a narrowing is not measurable from the data we have
+### The size of a narrowing: not in the census record, but measurable from a dump
 
 The obvious next number — "how many of the 22,061 verified definitions would
-lose their tier if `address_word` were narrowed" — cannot be read from the
-frozen record, and it is worth saying so rather than estimating.
+lose their tier if `address_word` were narrowed" — is not in the census record,
+and it is worth saying what it took to get it.
 
 - The census record (`entries.csv`, 31,750 rows; 22,061 `verified`) carries
   `first_error_class`, `first_diagnostic`, `verified_error`, `log_level` and
@@ -8434,12 +8443,14 @@ frozen record, and it is worth saying so rather than estimating.
   exactly the record that is missing (previous section), and it is produced at
   compile time by `scope::record` calls the `address_word` path does not make.
 
-So the count needs either a compile-time tag (add `scope::record(f,"A")` on the
-`address_word` path, recompile, count) or a verifier-side counter (a diagnostic
-or counter on the branch, rebuild the kernel, rerun the census). Both are build
-changes, and the freeze says one image, one build — so this is a number to
-measure in the next window, not one to infer now. Stated as a limit, not
-papered over.
+A third route needs no build change at all, and it is the one measured:
+`tools.aot.export --dump-jited` keeps each body's rewritten stream, where the
+branch's one visible trace is `fixups.c:970` rewriting the load to
+`BPF_LDX | BPF_PROBE_MEM`. Sixty entries by stride from each of the eighteen
+batches (1,080 planned, 667 verified) give **3 bodies carrying 5 probe loads**:
+`uart_send_xchar`, `uart_stop`, `dev_seq_next`. That is the tier-movement
+figure for a narrowing, to the precision of a stride sample; the compile-time
+tag would give it exactly, and the two should agree when one exists.
 
 ### What `memerr` does on a value entry, at the offsets
 
@@ -8662,10 +8673,11 @@ rejected with an `invalid read from stack` sentence (`stack` class, e.g.
 
 ### Counting the `address_word` branch's users, and what the count can and cannot settle
 
-The pending question is how many of the image's 22,061 verified definitions
-rely on Option A's `address_word` branch (`verifier.c:10257`) — the branch an
-injected memory error needs, since it admits a dereference through a value
-entry without a range test. Two facts shape how it can be answered.
+The question is how many of the image's 22,061 verified definitions rely on
+Option A's `address_word` branch (`verifier.c:10257`) — the branch an injected
+memory error needs, since it admits a dereference through a value entry without
+a range test. Measured, on a stride sample of every census batch: 3 of 667
+verified bodies. Two facts shape how that is read.
 
 **The branch leaves exactly one trace, and it is not in the census.** On a
 successful load it prints nothing: it marks the register unknown and sets
