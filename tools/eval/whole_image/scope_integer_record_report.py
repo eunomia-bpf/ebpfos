@@ -6,10 +6,9 @@ import gzip
 import io
 import json
 from pathlib import Path
-import subprocess
 
 from scope_native_report import parts, reason, write
-from tools.common import thread_map
+from tools.common import thread_map, run_logged
 
 
 def main():
@@ -35,11 +34,8 @@ def main():
         inputs.write_text(''.join(str(r['source_id'])+'\t'+r['function']+'\t'+
             str(compilation/f"after-{r['source_id']}-lowered.bc.gz")+'\n' for r in batch))
         argv = [config['scope_reader'], '--records', str(inputs)]
-        p = subprocess.run(argv, capture_output=True)
-        (directory/f'{index}.jsonl').write_bytes(p.stdout)
-        (directory/f'{index}.stderr').write_bytes(p.stderr)
-        (directory/f'{index}.command.json').write_text(json.dumps(dict(argv=argv, rc=p.returncode))+'\n')
-        p.check_returncode()
+        p = run_logged(argv, stdout_log=directory/f'{index}.jsonl', stderr_log=directory/f'{index}.stderr',
+                       record=directory/f'{index}.command.json', indent=None, newline='\n', log_first=True)
         observations = [json.loads(line) for line in p.stdout.splitlines()]
         if {r['function'] for r in observations} != {r['function'] for r in batch}:
             raise ValueError('incomplete emitted scope readback')

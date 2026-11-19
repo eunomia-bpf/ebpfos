@@ -552,6 +552,7 @@ class MeasurementIOAssertions:
             self.assertEqual(table(out/'results.csv')[0]['new_KVM_runs'], '0')
 
     def _shared_packed_output_contracts(self):
+        from tools.common import run_logged
         # A library consumer must not depend on another report setting sys.path.
         for module in ('component_census', 'regression_matrix', 'module_readiness',
                        'scope_native_report', 'scope_callx_report', 'scope_report',
@@ -577,6 +578,18 @@ class MeasurementIOAssertions:
                 self.assertEqual(path.read_bytes(), gzip.compress(
                     json.dumps(value, sort_keys=sorted_keys).encode(), mtime=0))
                 self.assertFalse(path.with_suffix('.tmp').exists())
+            argv = [sys.executable, '-c', "import sys; sys.stdout.buffer.write(bytes([65,0,255])); sys.stderr.write('bad'); sys.exit(7)"]
+            record, envelope = root/'command.json.gz', root/'command.log.gz'
+            with self.assertRaises(subprocess.CalledProcessError) as failed:
+                run_logged(argv, envelope, record=record, record_output=True, rc_key='returncode',
+                           record_compressed=True, indent=None, mtime=0, status_key='rc')
+            self.assertEqual((failed.exception.output, failed.exception.stderr), (b'A\0\xff', b'bad'))
+            self.assertEqual(gzip.decompress(record.read_bytes()), json.dumps(dict(
+                argv=argv, returncode=7, stdout='A\0\ufffd', stderr='bad')).encode())
+            self.assertEqual(gzip.decompress(envelope.read_bytes()),
+                             json.dumps(dict(argv=argv, rc=7)).encode()+b'\nA\0\xffbad')
+            self.assertEqual(record.read_bytes()[4:8], b'\0'*4)
+            self.assertEqual(envelope.read_bytes()[4:8], b'\0'*4)
             data = b'\x00raw\xff\n'
             for index, writer in enumerate((scope_body_records.packed, hub_checks.packed,
                                             component_census.packed)):

@@ -8,7 +8,7 @@ import subprocess
 import shutil
 import time
 import os
-from tools.common import thread_map, write_packed, write_csv_stream
+from tools.common import thread_map, write_packed, write_csv_stream, run_logged
 
 
 def main():
@@ -100,9 +100,8 @@ def main():
             part=work/(arm+'-parts')/attempt/str(number);part.mkdir(parents=True,exist_ok=True)
             argv=[str(a.reader.resolve()),'--input',str(path.resolve()),'--out',str(part),
                   '--select='+','.join(batches[number])]
-            q=subprocess.run(argv,capture_output=True)
-            write_packed(attempt_raw/(arm+'-batch-'+str(number)+'.json.gz'), dict(argv=argv,returncode=q.returncode,
-                stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace')), parents=False, mtime=0);q.check_returncode()
+            run_logged(argv, record=attempt_raw/(arm+'-batch-'+str(number)+'.json.gz'),
+                       rc_key='returncode', record_output=True, record_compressed=True, indent=None, mtime=0)
             manifest=part/'functions-0.tsv'
             with manifest.open()as stream:rows=list(csv.DictReader(stream,delimiter='\t'))
             for row in rows:

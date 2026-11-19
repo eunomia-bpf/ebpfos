@@ -15,7 +15,7 @@ import threading
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import thread_map
+from tools.common import thread_map, run_logged
 
 import run as runner
 from scope_object_report import code_sections
@@ -98,10 +98,8 @@ def main():
         argv = [str(build/'units'), '--input', prepared, '--out', str(inputs),
                 *('--select-function='+name for name in names)]
         if not retained_inputs:
-            p = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True)
-            (raw/(mode+'-extract.log.gz')).write_bytes(gzip.compress(
-                json.dumps(dict(argv=argv, rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr))
-            p.check_returncode()
+            run_logged(argv, raw/(mode+'-extract.log.gz'),
+                       stdin=subprocess.DEVNULL, status_key='rc')
         else:
             save(raw/(mode+'-retained-inputs.json'), dict(directory=str(inputs), prepared=prepared))
         inventory = {r['function']: r['id'] for r in csv.DictReader((inputs/'functions-0.tsv').open(), delimiter='\t')}

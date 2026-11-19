@@ -1,7 +1,7 @@
 """Compile retained units with the register-call ABI and compare saved objects."""
 import argparse,gzip,json,subprocess,threading
 from pathlib import Path
-from tools.common import thread_map, write_packed
+from tools.common import thread_map, write_packed, run_logged
 
 
 def main():
@@ -29,8 +29,7 @@ def main():
             (folder/'source.bc').write_bytes(original)
             for argv in [[config['callx'],str(folder/'source.bc'),str(folder/'after.bc'),str(folder/'scope.json')],
                          [config['codegen'],'-mtriple=bpf','-mcpu='+config.get('cpu','v4'),'-filetype=obj',str(folder/'after.bc'),'-o',str(folder/'after.o')]]:
-                process=subprocess.run(argv,capture_output=True)
-                commands.append(dict(argv=argv,rc=process.returncode,stdout=process.stdout.decode(errors='replace'),stderr=process.stderr.decode(errors='replace')))
+                process=run_logged(argv, commands=commands, record_output=True, check=False)
                 if process.returncode:break
             result['stop']='compiler'
             if len(commands)==2 and commands[-1]['rc']==0:
