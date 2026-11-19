@@ -270,3 +270,60 @@ preserved. A real twenty-row arm table is written, shortened to ten, then
 restored to twenty: both prior tables survive and the final table equals
 the original. `retained-pages-data.json` and its CSV folders retain that
 data-only proof. The raw kernel/guest inputs are untouched.
+
+The compressed-output class (`642208e645`, completed by `0b4a47b3dd`)
+replaces six copied compression/serialization branches with the existing
+implementation moved to `tools.common.write_packed`. Callers explicitly
+retain JSON key ordering, raw bytes, parent-directory creation and gzip
+timestamps; the follower still owns its atomic temporary-file replacement.
+The first adapter subset passed 3/3 in 1.73 seconds, but a separate fresh
+library import exposed a dependency on a report-local module search path.
+Moving the one writer into the common host-I/O module fixes that regression;
+the same subset plus its independent-process import passes 3/3 in 1.87 seconds.
+Both the diagnostic traceback and the passing output remain in raw.
+
+Eight adapters serialize twenty original metric documents in parallel, with
+160 outputs retained. Seven deterministic writers match complete compressed
+bytes; the historical matrix writer preserves its nonzero current-time gzip
+header and matches the complete decompressed payload. The proof is
+`packed-retained-data.json` and its data directory. Production file totals
+for this complete consolidation are 2,838 → 2,842 (+4); test lines are
+1,881 → 1,917 (+36). This shares the implementation while retaining caller
+policies; it does not reduce the total lines of those files.
+
+The CSV serializer is likewise moved intact into `tools.common.write_csv`
+in `6e9250fa09`. Its old `scope_failures.write` import alias stays available.
+This fixes the same newly introduced library-import dependency for module
+readiness and the native/callx report helpers. Complete production file
+totals for this relocation are 2,208 → 2,211; test lines 1,924 → 1,935.
+All nine current report callers emit the actual twenty-arm table byte for
+byte (`csv-final-rows.json`). No empty-table, field, quoting or existing
+size-limit policy changes.
+
+`5831105f49` completes the source-role fix downstream: the generated
+function table labels receipt checkout roles, and its CSV exports retain
+the role field. A reporting checkout's Git ancestry no longer certifies
+retained input compiler rules. Later receipts without input-build evidence
+say `rules unrecorded`; the historical pre-boundary timestamp qualification
+remains. The focused existing node passes in 1.49 seconds. A subsequent
+combined run also exercises the actual CSV export of this role.
+
+Final affected host confirmation at `6e9250fa09`: 30/30 passed in 1.97
+seconds, including independent library imports, role display/export,
+compressed and CSV contracts, and prior-table retention. This is the
+affected subset, with mocked component guests. All raw failures and prior
+outputs remain. The original 89/143 historical mapping is still unavailable;
+the concrete class and per-file ledger records this batch's changes without
+claiming a current total of open duplicates. This batch changes no paper,
+design, benchmark settings, compiler, kernel or image.
+
+A generated table preview is retained in raw only; the committed
+`docs/function-status.md` was not replaced. The preview exposes a historical
+label/path disagreement: `04-isolation/2026-11-12-07/stages/verification/`
+has saved `measurement_rung=01-minimal` and is selected for the minimal
+verification row when newer minimal verification is unknown. That config
+label does not establish an image identity, and current file times cannot
+resolve it. The preview is a reporting diagnostic, not new minimal coverage.
+The retained-label reconciliation is handed to CORE and CONFIGS. Final root
+collection still selects 331/628 items (297 guest deselected), 1.49 seconds;
+the full-root execution result remains historical.

@@ -559,3 +559,12 @@ Raw evidence and revision-specific results are in
 `results/test-framework-cleanup-20261119/` and `tests/framework-results.csv`.
 The full-root result above remains historical; USECASE ran only these
 affected subsets, and the full confirmation stays with the test owner.
+After moving the shared CSV/compressed writers into `tools.common`, final
+confirmation of that affected subset passes 30/30 in 1.97 seconds
+(`6e9250fa09`, `final-host-io.log/xml`). Independent-process imports verify
+that library consumers do not depend on another report setting a search
+path. The same run covers repository roles in the rendered table and CSV,
+gzip policy differences and retained replacement pages. Twenty original
+metric documents also match eight compressed adapters; the nine CSV
+callers match the real twenty-arm reduction. These are host data-I/O
+checks; no additional kernel execution or full-root pass is claimed.
