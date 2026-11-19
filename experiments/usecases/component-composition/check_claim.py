@@ -189,6 +189,7 @@ def main():
     # The band and the spread are two different statements about two different
     # sets of modes; checking them against one number is what hid the fact that
     # 716's kv sits inside cv<=0.069 but outside the band.
+    measured = {}
     for run, want_band, want_tight, want_spread in (
             ('composed-perf-composed-perf-20261113c', 8, 9, 0.069),
             ('composed-perf-composed-perf-20261113i', 9, 9, 0.044)):
@@ -209,10 +210,15 @@ def main():
         good &= check('%s spread within the band' % run[-8:], round(band_cv, 3),
                       want_spread, p.name)
         kv = next((x for x in r if x['mode'] == 'kv'), None)
+        kv_ratio = round(float(kv['ratio']), 4) if kv else None
         if kv:
             good &= check('%s kv ratio (the ninth tight mode)' % run[-8:],
-                          round(float(kv['ratio']), 4),
+                          kv_ratio,
                           1.0419 if run.endswith('c') else 0.9941, p.name)
+        # What the paragraph may paste, built from the numbers just read, not
+        # from a second copy of them: if the retained CSV changes, the phrase
+        # below stops matching the notes and the paper check fails with it.
+        measured[run[-8:]] = dict(inside=len(inside), spread=round(band_cv, 3), kv=kv_ratio)
 
     # --- the switch is bracketed outside the timed window ------------------
     # The analysis states that the publication's own switch is kept out of the
@@ -264,12 +270,14 @@ def main():
     papers = [p for p in sorted(notes.glob('cont*.md')) if p.is_file()]
     texts = {p.name: p.read_text(errors='replace') for p in papers}
     if texts:
+        c, i = measured.get('0261113c', {}), measured.get('0261113i', {})
         for phrase, why in (
-                ('between 0.9949 and 1.0019', '716 band, 8 of 10'),
-                ('spread at most 0.069', '716 in-band spread'),
-                ('between 0.9941 and 1.0033', '758 band, 9 of 10'),
-                ('spread of at most 0.044', '758 in-band spread'),
-                ('request throughput at 1.042', 'kv 1.0419 rounded'),
+                ('between 0.9949 and 1.0019', '716 band, %s of 10' % c.get('inside')),
+                ('spread at most %s' % c.get('spread'), '716 in-band spread'),
+                ('between 0.9941 and 1.0033', '758 band, %s of 10' % i.get('inside')),
+                ('spread of at most %s' % i.get('spread'), '758 in-band spread'),
+                ('request throughput at %s' % round(c.get('kv') or 0, 3),
+                 'kv %s rounded' % c.get('kv')),
                 ('1 verified and 3 trusted of four', 'tier column')):
             holder = next((name for name, text in texts.items() if phrase in text), None)
             good &= check('paper: ' + why, holder is not None, True,
