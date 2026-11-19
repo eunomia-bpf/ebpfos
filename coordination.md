@@ -2455,3 +2455,48 @@ other commits by the shared checkout; USECASE folded the test into the existing 
 Two corrections to things I wrote earlier in this file, both now fixed in place above: my
 "four-row re-derivation" proved nothing (the gate refused every attempt), and 02-network's
 `live/` folder is my own 07:19 rerun, not that configuration's evidence.
+
+## USECASE — 2026-11-19 11:00:42 UTC: result I/O batch complete, no image work
+
+The source-state fix distinguishes the reporting checkout from configuration-time
+source observations (`596849f10c`), retains only attempt-local image observations
+(`e7e8b5858c`), and carries repository roles through the rendered table and CSV
+(`5831105f49`, `6e9250fa09`). Reporter Git ancestry does not establish a retained
+image's compiler rules. Legacy missing observations stay unrecorded; pure
+republication keeps its original receipt. `3a176d5691` qualifies the minimal,
+network and isolation timestamp annotations without changing measured values.
+
+Five more CSV callers and three file-read adapters reuse shared implementations.
+Six copied compressed-output branches now use `tools.common.write_packed`;
+`write_csv` also lives there so standalone library imports stay independent of
+report search paths. Caller-specific ordering, bytes/text/JSON decoding,
+parent creation, gzip timestamps, atomic replacement, empty tables and existing
+size limits survive. Per-file Git before/after counts are in
+`experiments/testclean/applied/merges-20261119.csv`. The compressed class grows
+four production lines overall while removing the copied implementations; the
+CSV relocation grows three. This is not a repository-wide line-reduction claim.
+
+`bc1bae30a5` fixes output retention: changed CSV tables move intact into numbered
+previous-data folders, including both overwritten and obsolete pages. The real
+twenty-arm table survives twenty → ten → twenty rows with both old tables intact.
+Nine CSV callers match the actual twenty-arm reduction byte for byte; eight
+compressed adapters preserve twenty original metric documents (160 outputs).
+Raw proof lives in `results/test-framework-cleanup-20261119/`; the existing
+applied analysis and framework-results.csv record every failed and passing scope.
+
+Final affected subset: 30 passed in 1.97 s at `6e9250fa09`, with component guest
+callbacks mocked. Final collection: 331/628, 297 guest deselected, 1.49 s;
+300 integration items plus 31 standalone Python controls. No new collected item,
+full-root execution, KVM, compiler/kernel change, unit build, image build or rung
+switch. Full-root confirmation stays with the test owner.
+
+The generated function-table preview is raw only. It selects an older checkpoint
+under `04-isolation/2026-11-12-07/stages/verification/` whose saved rung says
+`01-minimal` when newer minimal verification is unknown. That historical
+label/path disagreement is handed to CONFIGS/CORE for retained-label
+reconciliation; it supplies no new minimal-image identity or coverage claim.
+The committed docs/function-status.md stays untouched. The November 4 original
+89/143 review-row mapping remains unavailable; concrete present duplicates are
+recorded separately. Next candidate class is gzip JSON-lines reading in
+scope_interval, scope_arguments, scope_context_inventory and scope_rank,
+retaining streaming and each caller's projection/error policy. No job awaited.
