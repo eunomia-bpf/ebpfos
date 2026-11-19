@@ -4185,3 +4185,25 @@ repeated here.
 Conclusion: one generic convention fixes four host checks, the compiler suite is
 green again, and the remaining three guest failures keep their earlier LIVE
 attribution.
+
+## 2026-11-19: uncited experiment folder review
+
+The coordinator assigned22 candidate experiment paths for cleanup. A tracked
+reference search covered current docs, tools/runtime entry points, analyses
+and runs.csv records, followed by the archived raw-result references.
+experiment-folder-review-20261119.json retains the per-folder decision.
+
+Nineteen paths are already compatibility symlinks into
+archive/history/retired-experiments; their canonical directories contain48
+tracked files. The other three hold39 tracked files. Across all22 candidates,
+87 tracked files and zero test files are present. Thus this cleanup does not
+move22 active test suites. The kfifo-source-closure name has two current
+README matches, both naming .build/u-kfifo-source-closures tools rather than
+the candidate directory; it is not an import dependency.
+
+All22 lack current docs/runs.csv/analysis consumers at their experiment
+paths. Their historical references and raw-result locations are retained.
+The canonical directories will move to archive/experiments in groups;
+compatibility entry links and pointer READMEs preserve access. No experiment,
+test, image or queue job is executed during this cleanup. Kernel/compiler
+sources and measurement behaviour remain unchanged.
