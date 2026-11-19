@@ -1,13 +1,18 @@
 """Summarize actual host entry refusals and separately attributed KVM body loads."""
 from pathlib import Path
 from collections import Counter
+import argparse
 import csv,gzip,json,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from runtime.measure.measurement import table
 
 def main():
- if len(sys.argv)==3:raw,out=map(Path,sys.argv[1:]);state=None
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('paths',nargs='*',type=Path,metavar='PATH',
+                     help='optional RAW OUT pair; otherwise use the historical saved state')
+ args=parser.parse_args()
+ if len(args.paths)==2:raw,out=args.paths;state=None
  else:
   state=json.loads((ROOT/'.build/wk-whole-kernel/context-readmission-current.json').read_text());raw=Path(state['raw']);out=Path(state['out'])
  prepared=list(csv.DictReader((out/'preparation.csv').open()))

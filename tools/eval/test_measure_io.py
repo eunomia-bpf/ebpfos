@@ -132,14 +132,33 @@ class MeasurementIOAssertions:
             return subprocess.run([sys.executable, '-m', 'tools.eval', *arguments],
                 cwd=measure.ROOT, text=True, capture_output=True)
         with thread_map(help_command, [['--help'], ['tiers', '--help'],
-                                      ['cache', '--help']], jobs=3) as results:
-            root, active, retired = list(results)
+                ['cache', '--help'], ['context-report', '--help']], jobs=4) as results:
+            root, active, retired, historical = list(results)
         self.assertEqual(root.returncode, 0, root.stderr)
         self.assertEqual(active.returncode, 0, active.stderr)
         self.assertIn('--source', active.stdout)
         self.assertEqual(retired.returncode, 2, retired.stderr)
         self.assertIn('invalid choice', retired.stderr)
         self.assertNotIn('Traceback', retired.stderr)
+        self.assertEqual(historical.returncode, 0, historical.stderr)
+        self.assertIn('RAW OUT', historical.stdout)
+        from tools.eval.whole_image import context_report
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            raw, out = directory/'raw', directory/'out'
+            (raw/'body-admission-3').mkdir(parents=True); out.mkdir()
+            (out/'preparation.csv').write_text('function,stage,reason\n')
+            (raw/'body-admission-3/verified.json.gz').write_bytes(gzip.compress(b'[]', mtime=0))
+            state = directory/'.build/wk-whole-kernel/context-readmission-current.json'
+            state.parent.mkdir(parents=True)
+            state.write_text(json.dumps(dict(raw=str(raw), out=str(out))))
+            for args, selected_root in [([], directory), ([str(raw), str(out)], directory/'no-state')]:
+                with patch.object(sys, 'argv', ['context-report', *args]), \
+                        patch.object(context_report, 'ROOT', selected_root), \
+                        patch.object(context_report, 'table', side_effect=RuntimeError('stop before output')) as emit:
+                    with self.assertRaisesRegex(RuntimeError, 'stop before output'):
+                        context_report.main()
+                self.assertEqual(emit.call_args.args, (out, 'functions', []))
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream
