@@ -75,7 +75,11 @@ Read this first; the long file carries the measurements and their derivations.
   range test. So instruction 24 is a fault-handled probe load — this is
   **Option A** of `docs/design/verifier-scope.md` (approved 2026-10-25), and
   the tension is that Option A says "kernel-typed pointers" while the rule also
-  accepts a plain scalar carrying the mark.
+  accepts a plain scalar carrying the mark. Option B contributes nothing here:
+  the object that ran has no `source:unchecked:` tag and `codegen.log` no
+  `SOURCE_INVARIANTS` line. And the mark is **not recorded in the design**:
+  `grep -rl address_word docs/` finds no file and `changes.md` no entry, with
+  only an implementation note at `code-map.md:797`.
 - **Why that rule cannot catch an injected bug, which is the real finding.**
   The branch justifies itself in its own comment: a compiled definition
   dereferences the word "exactly as the native function's own load did"
