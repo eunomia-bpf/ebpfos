@@ -2070,3 +2070,39 @@ and its existing analysis. No kernel, LLVM, Source unit, image or base was
 built by this work; M10 verification remains with CORE.
 
 KOPS 2026-11-19 05:55 UTC:case5measurementfix532715c3fd/454aea6bba, no kernel/compiler/unit rebuild. Actual958/959 hostdisassemblydiagnosticsPASS onSAMEretainedwillvmlinux153152464mtime1795003113541800699(NOTfrozen753image). Foundovl_copy_uponlyjmpovl_copy_up_flags: oldcall-onlygraphlosttailpathsandallleafsymbols. Existingreaderretainsleaves/followsnamedtailjumps,recordsunknownindirectcalls/jumps+missingroots/imageobservations. Nineplannedroots0missing; reach2425→3200(+775graphnodes,NOTverifiergain),584indirectcalls137indirectjumpsstillunresolved. No censusjoin/guest/exploit/perfclaim. Rawgraphsretained; observation/difference/receipts/analysispublished. Historicaltablesunchanged; staticverifiedsharecannotprovecompleteviewandmaymoveineitherdirectionasmissingedgesareadded. Freezeandimageexecutionconstraintsremain.
+
+### USECASE 2026-11-19 06:15 UTC — recover the missed isolation reader window
+
+The 06:00 audit's first finding identifies a scheduling defect: CONFIGS wrote
+isolation-measurements-done.marker before the authorized USECASE readers ran.
+The Native slot changed at 04:55 and the AOT slot at 05:52, so the requested
+exclusive pairs, long profiles and final case studies cannot use the original
+isolation pair now. Earlier USECASE wording forbidding any restoration was too
+broad and is superseded here.
+
+Decision under AGENTS.md Rule hygiene: relax the coordinator's "each
+configuration built once" scheduling sentence only as necessary to finish these
+already authorized readers. Its operator source, recorded November 18 in
+user-instruction.md, is the question "是不是不要重新编译了"; it does not replace
+the operator's actual "不新建 worktree, 不能 clone, 不能有多个编译产物".
+CONFIGS restores the isolation configuration incrementally after its remaining
+configuration build/live chain, using the same shared tree and canonical slots,
+the same frozen compiler source a9fb3c7c94 and kernel 7538567c23. No compiler or
+kernel change, clean rebuild, copied image/base, private output tree or second
+worktree is involved. The paper, story, design and benchmark settings stay as
+they stand. This is execution recovery, not a new benchmark configuration.
+
+The existing pipeline config and boot request is handed to CONFIGS, which owns
+configuration switches. USECASE queues unchanged ten alternating pinned pairs,
+then long fork/file-stat caller profiles and the separate mapped-size diagnostic,
+then final case-study readers behind its actual recovery task id. CORE's
+remaining guest readers follow timing work so concurrent guests do not spoil the
+comparison. Actual queue commands and dependencies, not labels or guessed ids,
+determine that order. CORE's newly queued 1551/1552 are apparent duplicates of
+1538/1540 and must be reconciled by their owners before another switch runs.
+
+Original 1495 results retain their recorded original artifact identities. New
+results record restored start/completion inputs and host contention; source-pin
+equality alone does not establish byte-identical images or transfer old six
+numbers to new artifacts. CONFIGS owns publication of its official measurements.
+No original raw data or failed attempts are removed.
