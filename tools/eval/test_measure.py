@@ -1,7 +1,9 @@
 """Counts use original definitions and failed evidence stays unknown."""
 import csv
 import gzip
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -1114,6 +1116,142 @@ class Measurement(unittest.TestCase):
                     '--rung', '01-minimal', '--resume']), 0)
             self.assertEqual(execution.call_args.args[0]['measurement_rung'], '01-minimal')
             self.assertEqual(execution.call_args.args[1].parent.name, '01-minimal')
+
+            # The same paths survive an in-place rung switch. Resuming must
+            # compare the image observations before reading today's ELF or
+            # overwriting the old report, not merely compare the command.
+            attempt = p/'observed'
+            attempt.mkdir()
+            (attempt/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
+            (attempt/'compilation.json').write_text(json.dumps([
+                dict(function='f', stage='compiled')]))
+            for name in ('native.vmlinux', 'aot.vmlinux', 'native.bzImage', 'aot.bzImage'):
+                (attempt/name).write_bytes(b'original')
+            config = dict(definitions=str(attempt/'definitions.tsv'), census=str(attempt),
+                measurement_rung='04-isolation', native_vmlinux=str(attempt/'native.vmlinux'),
+                boot=dict(aot_vmlinux=str(attempt/'aot.vmlinux'),
+                    native_image=str(attempt/'native.bzImage'),
+                    aot_images=dict(aot=str(attempt/'aot.bzImage'))))
+            output, raw = attempt/'2026-11-19.csv', attempt/'raw'
+            with patch.object(measure, 'run_step') as stage, \
+                    patch.object(measure, 'image_definitions',
+                                 return_value=[dict(id='0', function='f')]) as definitions, \
+                    patch.object(measure, 'image_tiers',
+                                 return_value=[dict(function='f', tier='trusted')]), \
+                    patch.object(measure, 'compare_stderr'):
+                self.assertEqual(measure.measure(config, output, raw), 0)
+                inputs = raw/'image-inputs.json'
+                observed = inputs.read_bytes()
+                self.assertEqual(len(json.loads(observed)), 4)
+                self.assertEqual(measure.measure(config, output, raw, resume=True), 0)
+                stage.reset_mock()
+                definitions.reset_mock()
+                report = output.with_suffix('')
+                receipt = (report/'result.json').read_bytes()
+                rows = output.read_bytes()
+                before = (attempt/'native.bzImage').stat()
+                # Same filename and size, different make timestamp.
+                (attempt/'native.bzImage').write_bytes(b'replaced')
+                os.utime(attempt/'native.bzImage',
+                         ns=(before.st_atime_ns, before.st_mtime_ns+1_000_000))
+                self.assertEqual(measure.measure(config, output, raw, resume=True), 1)
+                stage.assert_not_called()
+                definitions.assert_not_called()
+                self.assertEqual(inputs.read_bytes(), observed)
+                self.assertEqual((report/'result.json').read_bytes(), receipt)
+                self.assertEqual(output.read_bytes(), rows)
+
+                inputs.rename(raw/'retained-image-inputs.json')
+                self.assertEqual(measure.measure(config, output, raw, resume=True), 1)
+                stage.assert_not_called()
+                self.assertFalse(inputs.exists(), 'do not backfill old boots from current images')
+                with patch.object(measure, 'image_inputs',
+                                  side_effect=AssertionError('republish must not read images')):
+                    self.assertEqual(measure.measurement_main([
+                        '--republish', str(report), '--out', str(attempt/'published')]), 0)
+                published = attempt/'published/rungs/04-isolation/2026-11-19'
+                self.assertEqual(published.with_suffix('.csv').read_bytes(), rows)
+                self.assertEqual((published/'result.json').read_bytes(), receipt)
+
+            # The direct live entry shares the same cohort rule, before it
+            # prepares any objects or can start a guest.
+            from tools.eval import live_transaction
+            with patch.object(live_transaction, 'batches') as preparation:
+                self.assertEqual(live_transaction.main([
+                    '--tree', str(p/'tree'), '--raw', str(raw/'legacy-live'), '--resume']), 1)
+            preparation.assert_not_called()
+
+        # Keep the concurrent legacy/size/positive controls in this existing
+        # behavior, rather than collecting three duplicate resume items.
+        self._resume_refuses_a_raw_without_image_observations()
+        self._resume_refuses_when_a_read_image_changed()
+        self._resume_accepts_a_raw_whose_images_still_match()
+
+    def _resume_refuses_a_raw_without_image_observations(self):
+        """Command equality does not establish the image a stage used.
+
+        boot.json names the image by path and the tree replaces those paths in
+        place, so a retained raw can only be continued when it recorded the
+        size and mtime of the files it read. A legacy raw carries no such
+        evidence, and --republish is the route for its retained rows.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            raw = p/'raw'
+            out = p/'measure/rungs/01-minimal/2026-11-19.csv'
+            raw.mkdir()
+            (p/'native.vmlinux').write_bytes(b'k')
+            config = dict(staged=True, measurement_rung='01-minimal',
+                          definitions='d.tsv', census=str(p),
+                          native_vmlinux=str(p/'native.vmlinux'))
+            with patch.object(sys, 'stderr', new_callable=io.StringIO) as err:
+                self.assertEqual(measure.measure(config, out, raw, resume=True), 1)
+            self.assertIn('no image input observations', err.getvalue())
+            self.assertEqual(sorted(x.name for x in raw.iterdir()), [],
+                             'a refused resume must not touch the retained folder')
+
+    def _resume_refuses_when_a_read_image_changed(self):
+        """A rebuild in place changes size or mtime, which the record catches."""
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            raw = p/'raw'
+            out = p/'measure/rungs/01-minimal/2026-11-19.csv'
+            raw.mkdir()
+            (p/'native.vmlinux').write_bytes(b'k')
+            config = dict(staged=True, measurement_rung='01-minimal',
+                          definitions='d.tsv', census=str(p),
+                          native_vmlinux=str(p/'native.vmlinux'))
+            recorded = measure.image_inputs(config)
+            (raw/'image-inputs.json').write_text(json.dumps(recorded))
+            (p/'native.vmlinux').write_bytes(b'kk')
+            with patch.object(sys, 'stderr', new_callable=io.StringIO) as err:
+                self.assertEqual(measure.measure(config, out, raw, resume=True), 1)
+            self.assertIn('image inputs changed', err.getvalue())
+            self.assertEqual(sorted(x.name for x in raw.iterdir()),
+                             ['image-inputs.json'],
+                             'a refused resume must not start a stage')
+
+    def _resume_accepts_a_raw_whose_images_still_match(self):
+        """The gate lets a genuine continuation through, unchanged."""
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            raw, out = p/'raw', p/'out'
+            raw.mkdir()
+            (p/'native.vmlinux').write_bytes(b'k')
+            (p/'d.tsv').write_text('function,native_section,offset,size,replacement\n')
+            config = dict(staged=True, measurement_rung='01-minimal',
+                          definitions=str(p/'d.tsv'), census=str(p),
+                          native_vmlinux=str(p/'native.vmlinux'))
+            (raw/'image-inputs.json').write_text(json.dumps(measure.image_inputs(config)))
+            report = p/'measure/rungs/01-minimal/2026-11-19.csv'
+            # The gate is what this asserts: with a matching record the attempt
+            # gets past it and publishes a report. The stages then run against
+            # a one-byte "ELF" and fail, and `image_inputs` is recorded only by
+            # publish_measurement -- a refused resume leaves the old report and
+            # writes no such receipt.
+            measure.measure(config, report, raw, resume=True)
+            published = json.loads((report.with_suffix('')/'result.json').read_text())
+            self.assertEqual(published['image_inputs'], str(raw/'image-inputs.json'))
 
     def test_placement_comes_from_the_elf_and_verdicts_from_their_own_record(self):
         """The image carries placement; the tier is a label, never a byte."""
