@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.eval.measure import table  # noqa: E402
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips  # noqa: E402
 
@@ -82,7 +83,27 @@ exit 0
 """
 
 
-def batches(tree):
+def census_tiers(census):
+    """(object, program) -> the tier a live plan must name for it.
+
+    A plan whose tier column says `auto` makes the loader try the verifier
+    first, and a refused body's verifier state is what fills a live guest: on
+    2026-11-19 a six-object piece died on its first object with
+    slab_unreclaimable 5.68 GiB of a 6,144 MiB guest, and only the automatic
+    tier pays that bill (2026-11-17, cont.md 991-999: a loader went from
+    5.5 MB to 5.3 GB under the verifier, while the trusted tier stayed at
+    5.5 MB). The census already answered every definition in this image
+    (22,061 verified of 31,750), so the plan takes its answer: verified stays
+    verified and everything else -- refused, over budget, or never reached --
+    loads trusted, which needs no verdict of its own.
+    """
+    if not census or not (Path(census)/'entries.csv').is_file():
+        return {}
+    return {(row['object'], row['program']): 'verified' if row['status'] == 'verified' else 'trusted'
+            for row in table(Path(census)/'entries.csv')}
+
+
+def batches(tree, census=None):
     """(label, image.tsv lines, files) of every export batch."""
     known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
     # A function whose export failed keeps its native body: it is not in the image to publish,
@@ -98,14 +119,27 @@ def batches(tree):
         if retired_init_text(entry.get('source_sections', [])):
             retired.add('object-'+Path(entry['object']).parent.name+'.o')
     result = []
+    # A plan line's tier column is what the loader tries first. `auto` asks for
+    # the verifier, and a refused body's verifier state is what fills a live
+    # guest (census_tiers). Every definition this image holds already has the
+    # census's answer, so the plan names it and no live guest repeats the
+    # verification the census did.
+    tiers = census_tiers(census)
     for label in json.loads((tree/'inputs/export/batches.json').read_text()):
         whole = (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
         EXCLUDED['planned'] |= {line.split('\t')[2] for line in whole}
         EXCLUDED['export_failed'] |= {line.split('\t')[2] for line in whole if line.split('\t')[2] in native}
         EXCLUDED['retired_init_text'] |= {line.split('\t')[2] for line in whole
                                           if line.split('\t')[0] in retired and line.split('\t')[2] not in native}
-        lines = [line for line in whole
-                 if line.split('\t')[2] not in native and line.split('\t')[0] not in retired]
+        lines = []
+        for line in whole:
+            fields = line.split('\t')
+            if fields[2] in native or fields[0] in retired:
+                continue
+            if tiers:
+                fields[3] = tiers.get((fields[0], fields[1]), 'trusted')
+                line = '\t'.join(fields)
+            lines.append(line)
         files = {}
         for line in lines:
             fields = line.split('\t')
@@ -289,6 +323,10 @@ def tier_check(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--census', type=Path,
+                        help='census whose verdicts the plan names; verified stays verified and '
+                             'every other status loads trusted, so no live guest repeats a '
+                             'verification the census already answered')
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=0,
                         help='concurrent guests; 0 takes the memory bound (4 GiB guest + 1 GiB overhead, '
@@ -313,7 +351,7 @@ def main():
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
-    cut = batches(tree)
+    cut = batches(tree, args.census)
     if args.from_work:
         cut = replay_batches(cut, args.from_work)
     if args.split > 1:

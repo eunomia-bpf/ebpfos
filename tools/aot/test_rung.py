@@ -559,3 +559,47 @@ def test_live_split_sizes_every_piece_under_the_guest_load_ceiling(tmp_path):
     assert split == -(-max(sizes.values()) // live_transaction.GUEST_LOAD_CEILING)
     for size in sizes.values():
         assert -(-size // split) <= live_transaction.GUEST_LOAD_CEILING
+
+
+def test_a_live_plan_names_the_census_verdict_instead_of_asking_again(tmp_path):
+    """A refused definition must not re-run the verifier inside a live guest.
+
+    Only the automatic tier pays for the verifier: on 2026-11-19 a
+    six-object live piece died on its first object with
+    slab_unreclaimable 5.68 GiB of a 6,144 MiB guest, while the same
+    batch through the census loader answered all 1,948 targets.
+    """
+    import json
+    from experiments.measure import live_transaction
+    tree = tmp_path/'tree'
+    (tree/'inputs/export/batch-000').mkdir(parents=True)
+    (tree/'inputs/prepared/export').mkdir(parents=True)
+    (tree/'inputs/export/batches.json').write_text(json.dumps(['batch-000']))
+    (tree/'inputs/export/receipt.json').write_text(json.dumps(dict(failures=[])))
+    (tree/'inputs/prepared/entries.json').write_text('[]')
+    plan = [('object-0_1.o', 'verified_one', 'verified', 'auto'),
+            ('object-0_2.o', 'refused_one', 'rejected', 'auto'),
+            ('object-0_3.o', 'unreached_one', 'incomplete', 'auto'),
+            ('object-0_4.o', 'absent_one', None, 'auto')]
+    (tree/'inputs/export/batch-000/image.tsv').write_text(
+        ''.join('%s\t%s\t%s\t%s\t-\n' % (o, p, p, tier or 'auto') for o, p, status, tier in plan
+                if o != 'object-0_4.o'))
+    names = {o: str(tree/'inputs/export/batch-000'/o) for o, *_ in plan}
+    (tree/'inputs/prepared/export/files.json').write_text(json.dumps(names))
+    census = tmp_path/'census'
+    census.mkdir()
+    (census/'entries.csv').write_text(
+        'object,program,status\n'
+        'object-0_1.o,verified_one,verified\n'
+        'object-0_2.o,refused_one,rejected\n'
+        'object-0_3.o,unreached_one,incomplete\n')
+    tiers = dict((line.split('\t')[0], line.split('\t')[3])
+                 for _, lines, _ in live_transaction.batches(tree, census) for line in lines)
+    # The census's answer, not `auto`: a verified definition keeps its
+    # verification and everything the census refused or never reached loads
+    # trusted. A definition the census never saw cannot claim `verified`.
+    assert tiers == {'object-0_1.o': 'verified', 'object-0_2.o': 'trusted',
+                     'object-0_3.o': 'trusted'}
+    # Without a census the plan keeps the export's own `auto`, so an
+    # existing invocation's meaning does not change under it.
+    assert {line.split('\t')[3] for _, lines, _ in live_transaction.batches(tree) for line in lines} == {'auto'}
