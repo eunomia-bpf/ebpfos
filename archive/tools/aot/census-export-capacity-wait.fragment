@@ -1,0 +1,3 @@
+    while not capacity:
+        time.sleep(1)
+        capacity = guest_capacity(args.memory_mib)

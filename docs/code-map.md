@@ -649,7 +649,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Build A1 guest artifacts together through CMake against the producer kernel's userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
 | Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
 | Prepare AOT load bodies directly from Source results; import providers from retained lowered IR on demand, without a full preliminary packaging pass; refresh existing nominal object inputs after Native ABI/debug-layout restoration. | [census.py](../tools/aot/census.py) |
-| Admit and export a census in bounded build guests, checkpoint actual rows after each completed batch, retain kernel-image file identity in batch receipts, and join manifests. Report paper-target tiers, first refusals, separate load-budget outcomes and a private-prototype diagnostic arm; verified-origins uses shared verifier_diagnostics for observed pointer origins and code bytes. | [census_export.py](../tools/aot/census_export.py) |
+| Admit and export a census in bounded build guests, checkpoint actual rows after each completed batch, retain kernel-image file identity in batch receipts, and join manifests. The unreachable capacity wait is preserved in [archive/tools/aot](../archive/tools/aot/README.md). Report paper-target tiers, first refusals, separate load-budget outcomes and a private-prototype diagnostic arm; verified-origins uses shared verifier_diagnostics for observed pointer origins and code bytes. | [census_export.py](../tools/aot/census_export.py) |
 | Rank all AOT census failures by the phase that actually refused a body. | [census_report.py](../tools/aot/census_report.py) |
 | Prepare an already lowered census unit for build-time admission and export. | [census_unit.cpp](../tools/aot/census_unit.cpp) |
 | Identify constants whose source explicitly permits private copies. | [constant_names.cpp](../tools/aot/constant_names.cpp) |
@@ -673,7 +673,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Reverse the recorded finite-pointer result codec. Pointer PHIs/selects use the same edges and conditions as the encoded result; no new condition runs. | [native_symbol_abi.h](../tools/aot/native_symbol_abi.h) |
 | Load A1 objects through Linux's real alternatives/static-key/static-call patchers. | [patch_probe.py](../tools/aot/patch_probe.py) |
 | Restore source section placement for AOT definitions and derived helpers. | [place_sections.py](../tools/aot/place_sections.py) |
-| Prepare an AOT export batch from the retained whole-image source inputs. | [prepare.py](../tools/aot/prepare.py) |
+| Prepare an AOT export batch from the retained whole-image source inputs; share ordered object/frame input selection between census batches and live transactions. | [prepare.py](../tools/aot/prepare.py) |
 | Prepare pools and target KOperation bindings in one reusable input directory. | [prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) |
 | Resolve compiled callees absent from the producer's native BTF namespace. | [prepare_imports.py](../tools/aot/prepare_imports.py) |
 | Re-emit prepared boot inputs with a repaired upstream BPF backend. | [reemit.py](../tools/aot/reemit.py) |

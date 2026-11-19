@@ -32,7 +32,8 @@ sys.path.insert(0, str(ROOT))
 from tools.eval.measure import image_inputs, retain_image_inputs, table  # noqa: E402
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips  # noqa: E402
-from tools.common import write_csv_stream
+from tools.common import read_packed_json, write_csv_stream
+from tools.aot.prepare import plan_inputs
 
 WORKLOAD = '''echo EBPFOS | /bin/busybox cat
 /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n
@@ -200,11 +201,8 @@ def batches(tree, census=None):
                 line = '\t'.join(fields)
             lines.append(line)
         files = {}
-        for line in lines:
-            fields = line.split('\t')
-            for name in (fields[0], fields[4]):
-                if name != '-':
-                    files[name] = known[name]
+        for name in plan_inputs(lines):
+            files[name] = known[name]
         result.append((label, lines, files))
     return result
 
@@ -220,7 +218,7 @@ def healthy(folder, lines, require_publication=False):
     # replaced passes require_publication: then each planned target must have
     # published and restored, not merely been answered.
     try:
-        receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
+        receipt = read_packed_json(folder/'run/transaction.json.gz', binary=True)
         names = [function['function'] for function in receipt['functions']]
         if (receipt['publication_error'] or receipt.get('restoration_error')
                 or len(names) != len(set(names))
@@ -251,8 +249,7 @@ def replay_batches(current, folders):
     for folder in map(Path, folders):
         lines = [targets[line.split('\t')[2]]
                  for line in (folder/'image.tsv').read_text().splitlines()]
-        names = {name for line in lines for name in (line.split('\t')[0], line.split('\t')[4])
-                 if name != '-'}
+        names = set(plan_inputs(lines))
         result.append((folder.name.removeprefix('work-'), lines,
                        {name: available[name] for name in names}))
     return result
@@ -283,7 +280,7 @@ def answered(folder, lines):
     receipt leaves the targets it never reached unanswered.
     """
     try:
-        receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
+        receipt = read_packed_json(folder/'run/transaction.json.gz', binary=True)
         names = {row['function'] for row in receipt['functions']}
     except (OSError, ValueError, KeyError):
         return False
@@ -398,7 +395,7 @@ def tier_check(raw):
     """
     rows = []
     for path in sorted(raw.glob('*/batch-*/run/transaction.json.gz')):
-        receipt = json.loads(gzip.decompress(path.read_bytes()))
+        receipt = read_packed_json(path, binary=True)
         arm = path.relative_to(raw).parts[0]
         for function in receipt['functions']:
             loads = [copy['load'] for copy in function.get('copies') or []
@@ -469,7 +466,7 @@ def main(argv=None):
             size = -(-len(lines) // args.split)
             for k in range(0, len(lines), size):
                 part = lines[k:k+size]
-                names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
+                names = set(plan_inputs(part))
                 pieces.append(('%s-c%02d' % (label, k // size), part, {n: p for n, p in files.items() if n in names}))
         cut = pieces
     authority = json.loads((inputs/'prepared/export/files.json').read_text()).get('field-authority.tsv')
@@ -646,7 +643,7 @@ def main(argv=None):
                 # to be a folder no other folder starts with, so `part1` would
                 # hide `part10`.
                 suffix = 'rest' if index == 0 else 'part%02d' % index
-                names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
+                names = set(plan_inputs(part))
                 pending.add((arm, label+'-'+suffix, tuple(part),
                              tuple(sorted((n, p) for n, p in files.items() if n in names))))
 
@@ -728,7 +725,7 @@ def join_arms(raw, cut):
         leaves = [name for name in folders if not any(other.startswith(name+'-') for other in folders)]
         for leaf in leaves:
             try:
-                receipt = json.loads(gzip.decompress((folder/leaf/'run/transaction.json.gz').read_bytes()))
+                receipt = read_packed_json(folder/leaf/'run/transaction.json.gz', binary=True)
             except (OSError, ValueError):
                 continue
             leaf_receipts += 1

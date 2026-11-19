@@ -4,6 +4,15 @@ import json
 from pathlib import Path
 
 
+def plan_inputs(lines):
+    """Object and frame-input names, in plan order; '-' carries no file."""
+    for line in lines:
+        fields = line.split('\t')
+        for name in (fields[0], fields[4]):
+            if name != '-':
+                yield name
+
+
 def pool_labels(pools, indices=None, *, source_files=None):
     """Bind object-key sidecars to a plan, or rebase prepared entry labels."""
     if isinstance(indices, dict):

@@ -1,6 +1,5 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
-import csv
 import io
 from collections import defaultdict
 from types import SimpleNamespace
@@ -18,7 +17,7 @@ import time
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
-from tools.aot.prepare import pool_labels
+from tools.aot.prepare import plan_inputs, pool_labels
 from tools.aot.outputs import set_aside
 from tools.common import write_csv_stream
 
@@ -104,11 +103,8 @@ def _run(args):
         old_lines = (folder/'image.tsv').read_text().splitlines() if (folder/'image.tsv').is_file() else []
         inputs = ({'field-authority.tsv': files['field-authority.tsv']}
                   if 'field-authority.tsv' in files else {})
-        for index, line in enumerate(lines):
-            fields = line.split('\t')
-            for name in (fields[0], fields[4]):
-                if name != '-':
-                    inputs[name] = files[name]
+        for name in plan_inputs(lines):
+            inputs[name] = files[name]
         write_if_changed(folder/'image.tsv', '\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
         batch_pools = pool_labels(pools, indices)
@@ -224,9 +220,6 @@ def _run(args):
         raise RuntimeError('no guest fits this job\'s budget: guest %d MiB needs %d MiB '
                            'plus the host reserve; raise the job memory budget'
                            % (args.memory_mib, args.memory_mib+512))
-    while not capacity:
-        time.sleep(1)
-        capacity = guest_capacity(args.memory_mib)
     workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
     print('export batch workers:', workers, flush=True)
     executor = ThreadPoolExecutor(max_workers=workers)
@@ -284,10 +277,9 @@ def _run(args):
                 # receipt. Per-batch diagnostics already live beside them.
                 checkpoint = io.StringIO()
                 fields = [key for key in census_rows[0] if key != 'diagnostic'] if census_rows else ['object', 'status']
-                writer = csv.DictWriter(checkpoint, fields, lineterminator='\n', extrasaction='ignore')
-                writer.writeheader()
-                writer.writerows(sorted(({key: value for key, value in row.items() if key != 'diagnostic'}
-                                         for row in census_rows), key=lambda row: (row['batch'], row['object'], row['program'])))
+                write_csv_stream(checkpoint, sorted(
+                    ({key: value for key, value in row.items() if key != 'diagnostic'} for row in census_rows),
+                    key=lambda row: (row['batch'], row['object'], row['program'])), fields, extrasaction='ignore')
                 write_if_changed(args.output/'entries.csv', checkpoint.getvalue())
                 write_if_changed(args.output/'progress.json', json.dumps(dict(
                     complete=False, completed_batches=sorted(result[0] for result in results),
