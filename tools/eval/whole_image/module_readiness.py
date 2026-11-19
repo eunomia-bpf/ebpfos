@@ -4,11 +4,10 @@ from collections import Counter, defaultdict
 import csv
 import gzip
 import json
-import io
 from pathlib import Path
 import re
 from tools.common import write_csv as write_table, write_packed
-from tools.common import json_lines, write_csv_stream
+from tools.common import json_lines, csv_batches
 
 REQUESTED = ['drivers/virtio','drivers/block/virtio_blk.c','drivers/char/mem.c',
  'drivers/tty/serial/8250','fs/ramfs','mm/shmem.c','fs/pipe.c','fs/minix',
@@ -60,13 +59,8 @@ def table(filename, rows, fields=None):
 
 def table_parts(directory, prefix, records):
     if not records:return
-    fields=list(records[0]);chunks=[];chunk=[];size=0
-    for record in records:
-        stream=io.StringIO();write_csv_stream(stream, [record], fields, header=False)
-        length=len(stream.getvalue().encode())
-        if size+length>900000 and chunk:chunks.append(chunk);chunk=[];size=0
-        chunk.append(record);size+=length
-    if chunk:chunks.append(chunk)
+    fields=list(records[0])
+    chunks=list(csv_batches(records, fields, limit=900000))
     for index,chunk in enumerate(chunks,1):table(directory/f'{prefix}-{index:02d}.csv',chunk,fields)
 
 

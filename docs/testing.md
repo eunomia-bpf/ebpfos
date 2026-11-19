@@ -692,3 +692,8 @@ and the existing archive-resume item passes in 1.56 seconds. Controls retain
 unchanged compact payload bytes and buffer lifetime. An isolated import
 outside the checkout also passes after the archive reader's path repair.
 These remain host controls with zero new collected items.
+The existing measurement I/O item also exercises the shared CSV batcher:
+module readiness validates all rows before publishing, while dependency
+reports retain pages finished before a later row error. Its controls keep
+both original byte thresholds, equality at the boundary, empty-input
+behavior and oversized-file failure effects. These use temporary data only.

@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 import gzip
+import io
 import json
 import os
 from pathlib import Path
@@ -314,6 +315,22 @@ def write_csv_stream(stream, rows, fields, *, extrasaction='raise', header=True,
     if header:
         writer.writeheader()
     writer.writerows(rows)
+
+
+def csv_batches(rows, fields, *, limit, initial_size=0):
+    """Partition by serialized row bytes, keeping header accounting with callers."""
+    batch, size = [], initial_size
+    for row in rows:
+        stream = io.StringIO(newline='')
+        write_csv_stream(stream, [row], fields, header=False)
+        length = len(stream.getvalue().encode())
+        if batch and size + length > limit:
+            yield batch
+            batch, size = [], initial_size
+        batch.append(row)
+        size += length
+    if batch:
+        yield batch
 
 
 def write_csv(path, rows, fields=None, *, extrasaction='raise'):

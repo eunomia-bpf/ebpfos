@@ -191,6 +191,32 @@ class MeasurementIOAssertions:
             with self.assertRaisesRegex(ValueError, 'split evidence CSV before publication:'):
                 source_dependency_frontier.parts(source, 'oversized', oversized)
             self.assertFalse((source/'oversized-01.csv').exists())
+            # The module report validates every row before writing a page;
+            # the dependency report retains pages finished before a later error.
+            invalid = [dict(value='a'*500_000), dict(value='b'*500_000),
+                       dict(value='bad', extra='unexpected')]
+            for writer, destination in [(module_readiness.table_parts, module),
+                                        (source_dependency_frontier.parts, source)]:
+                with self.assertRaises(ValueError):
+                    writer(destination, 'invalid', invalid)
+            self.assertFalse(list(module.glob('invalid-*.csv')))
+            self.assertEqual((source/'invalid-01.csv').read_bytes(),
+                             b'value\n'+b'a'*500_000+b'\n')
+            self.assertFalse((source/'invalid-02.csv').exists())
+            module_readiness.table_parts(module, 'empty', [])
+            self.assertFalse(list(module.glob('empty-*.csv')))
+            with self.assertRaises(IndexError):
+                source_dependency_frontier.parts(source, 'empty', [])
+            # Equal-to-limit stays on the page. Module sizes exclude the
+            # header; dependency sizes include its existing six-byte estimate.
+            for writer, destination, width in [
+                    (module_readiness.table_parts, module, 449_999),
+                    (source_dependency_frontier.parts, source, 494_996)]:
+                writer(destination, 'boundary', [dict(value='a'*width),
+                                               dict(value='b'*width), dict(value='c')])
+                self.assertEqual((destination/'boundary-01.csv').read_bytes(),
+                                 b'value\n'+b'a'*width+b'\n'+b'b'*width+b'\n')
+                self.assertEqual((destination/'boundary-02.csv').read_bytes(), b'value\nc\n')
 
     def _buffered_csv_contracts(self):
         from tools.common import write_csv

@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from reachability import Reachability
-from tools.common import write_csv_stream, write_packed
+from tools.common import csv_batches, write_csv_stream, write_packed
 
 
 def read(path, delimiter=','):
@@ -88,17 +88,9 @@ def write(path, rows, fields=None):
 def parts(directory, stem, rows):
     # Bound by actual serialized bytes, not an assumed average row length.
     fields = list(rows[0])
-    batch, size, number = [], len(','.join(fields).encode()) + 1, 1
-    for row in rows:
-        stream = io.StringIO(newline='')
-        write_csv_stream(stream, [row], fields, header=False)
-        length = len(stream.getvalue().encode())
-        if batch and size + length > 990_000:
-            write(directory / f'{stem}-{number:02}.csv', batch)
-            batch, size, number = [], len(','.join(fields).encode()) + 1, number + 1
-        batch.append(row)
-        size += length
-    if batch:
+    batches = csv_batches(rows, fields, limit=990_000,
+                          initial_size=len(','.join(fields).encode()) + 1)
+    for number, batch in enumerate(batches, 1):
         write(directory / f'{stem}-{number:02}.csv', batch)
 
 
