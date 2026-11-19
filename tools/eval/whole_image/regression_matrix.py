@@ -34,12 +34,17 @@ from tools.common import write_packed as packed_json, write_csv_stream
 packed = partial(packed_json, mtime=None)
 
 
+def _environment(temporary):
+    return None if temporary is None else dict(os.environ, TMPDIR=str(temporary))
+
+
 def execute(argv,out,label,state):
     # The census module that used to hold this scratch guard was retired in
     # 30d105c9b8 with its STATE/execute helpers; keep the call contract here so
     # the matrix does not import a module that no longer exists.
     from tools.eval.whole_image.scratch_space import ROOT as scratch_root, allocated
-    environment=dict(os.environ,PYTHONPATH=str(ROOT)+(os.pathsep+os.environ['PYTHONPATH']if os.environ.get('PYTHONPATH')else''),TMPDIR=str(scratch_root/'tmp'))
+    environment=_environment(scratch_root/'tmp')
+    environment['PYTHONPATH']=str(ROOT)+(os.pathsep+environment['PYTHONPATH']if environment.get('PYTHONPATH')else'')
     if state.get('libbpf'):environment['EBPFOS_LIBBPF_ARCHIVE']=state['libbpf']
     argv=list(map(str,argv));packed(out/(label+'-command.json.gz'),dict(argv=argv,started_at=time.time()))
     with gzip.open(out/(label+'.log.gz'),'wb')as log:
@@ -70,16 +75,16 @@ def serial(state):
     return {key:str(value)if isinstance(value,Path)else value for key,value in state.items()}
 
 
-def recipe(source,image,native):
+def recipe(source,image,native,*,temporary=None):
     code=('import sys,json;from pathlib import Path;sys.path.insert(0,sys.argv[1]);'
           'import run;run.KERNEL_BUILD=Path(sys.argv[2]);'
           'run.NATIVE_SET=Path(sys.argv[3]) if sys.argv[3] else None;'
           'print(json.dumps(run.stages(None,None,None)))')
     return json.loads(subprocess.check_output([sys.executable,'-c',code,
-        str(source/('tools/eval/whole_image' if (source/'tools/eval/whole_image/run.py').exists() else 'archive/experiments/wk-whole-kernel')),str(image),str(native or '')],cwd=ROOT))
+        str(source/('tools/eval/whole_image' if (source/'tools/eval/whole_image/run.py').exists() else 'archive/experiments/wk-whole-kernel')),str(image),str(native or '')],cwd=ROOT,env=_environment(temporary)))
 
 
-def snapshot(base,destination,source,image,native,unit_prelude=()):
+def snapshot(base,destination,source,image,native,unit_prelude=(),*,temporary=None):
     destination.mkdir(parents=True,exist_ok=True)
     folder=destination/'compiler';folder.mkdir(exist_ok=True)
     for path in (base/'compiler').glob('*.gz'):
@@ -88,7 +93,7 @@ def snapshot(base,destination,source,image,native,unit_prelude=()):
     identity=read(base/'identity.json.gz')
     identity['compiler']={p.name.removesuffix('.gz'):str(p.resolve())
                           for p in folder.glob('*.gz')}
-    identity['lowering_stages']=[*unit_prelude,*recipe(source,image,native)]
+    identity['lowering_stages']=[*unit_prelude,*recipe(source,image,native,temporary=temporary)]
     packed(destination/'identity.json.gz',identity)
     return destination
 
@@ -279,18 +284,18 @@ def report(config,out,destination):
     return dict(measured=measured,attribution=attributed)
 
 
-def start_census(config,out,jobs):
+def start_census(config,out,jobs,*,temporary=None):
     """The existing owner lock prevents a second full-census supervisor."""
     receipt=out/'next-census.json.gz'
     if receipt.exists():return read(receipt)
     argv=[*evaluation_command(Path(__file__).with_name('link_census.py')),'--kernel-build',str(Path(config['images']['new']).resolve()),
           '--jobs',str(jobs),'--guest-jobs','2','--interval-seconds','43200','--detach']
-    result=subprocess.run(argv,cwd=ROOT,capture_output=True,text=True);result.check_returncode()
+    result=subprocess.run(argv,cwd=ROOT,capture_output=True,text=True,env=_environment(temporary));result.check_returncode()
     value=dict(argv=argv,launch=json.loads(result.stdout),at=time.time(),scope='fresh current compiler after the completed controlled matrix; headline changes only after verified full results')
     packed(receipt,value);return value
 
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     for flag in ['config','work','out','report']:p.add_argument('--'+flag,type=Path,required=True)
     p.add_argument('--jobs',type=int,default=8);p.add_argument('--detach',action='store_true')
@@ -299,21 +304,22 @@ def main():
     p.add_argument('--control-source-run',type=Path,help='explicit body inputs for a framework control')
     p.add_argument('--control-image',type=Path,help='explicit image for a framework control')
     p.add_argument('--supervise-worker',action='store_true',help=argparse.SUPPRESS)
-    a=p.parse_args();a.work=a.work.resolve();a.out=a.out.resolve();a.report=a.report.resolve()
+    arguments=list(sys.argv[1:] if argv is None else argv)
+    a=p.parse_args(arguments);a.work=a.work.resolve();a.out=a.out.resolve();a.report=a.report.resolve()
     a.work.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True);(a.work/'tmp').mkdir(exist_ok=True)
-    os.environ['TMPDIR']=str(a.work/'tmp')
+    environment=_environment(a.work/'tmp')
     supervisor_prefix='follow-'if a.follow_current else''
     if a.detach:
         previous=a.out/(supervisor_prefix+'exit.json.gz')
         if previous.exists():previous.rename(a.out/(supervisor_prefix+'exit-prior-'+str(time.time_ns())+'.json.gz'))
-        argv=[*evaluation_command(__file__),*sys.argv[1:]];argv.remove('--detach');argv.append('--supervise-worker')
+        argv=[*evaluation_command(__file__),*arguments];argv.remove('--detach');argv.append('--supervise-worker')
         child=subprocess.Popen(argv,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
-                               stderr=subprocess.DEVNULL,start_new_session=True)
+                               stderr=subprocess.DEVNULL,start_new_session=True,env=environment)
         packed(a.out/(supervisor_prefix+'launch.json.gz'),dict(pid=child.pid,argv=argv));print(json.dumps(dict(pid=child.pid)));return
     if a.supervise_worker:
-        argv=[*evaluation_command(__file__),*sys.argv[1:]];argv.remove('--supervise-worker')
+        argv=[*evaluation_command(__file__),*arguments];argv.remove('--supervise-worker')
         with gzip.open(a.out/(supervisor_prefix+'supervisor.log.gz'),'wb')as log:
-            child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            child=subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=environment)
             shutil.copyfileobj(child.stdout,log);child.wait()
         packed(a.out/(supervisor_prefix+'exit.json.gz'),dict(returncode=child.returncode,at=time.time()))
         return child.returncode
@@ -323,7 +329,7 @@ def main():
             state=read(a.out/'state.json.gz')
             if state.get('phase')=='matrix completed':
                 if report(config,a.out,a.report)['measured']!=800:raise RuntimeError('matrix has unmeasured outcomes; retain them before starting the census')
-                value=start_census(config,a.out,a.jobs);print(json.dumps(value),flush=True);return 0
+                value=start_census(config,a.out,a.jobs,temporary=a.work/'tmp');print(json.dumps(value),flush=True);return 0
             if(a.out/'exit.json.gz').exists()and read(a.out/'exit.json.gz')['returncode']:
                 raise RuntimeError('matrix stopped; retain its failure before a full census')
             time.sleep(20)
@@ -359,7 +365,7 @@ def main():
             from tools.eval.whole_image.rebuild_snapshot import source_tree
             source_tree(toolset['source_revision'],source_root)
         snap=snapshot(Path(toolset['archive']),a.work/'snapshots'/label,source_root,image,native,
-                      config.get('preparation_recipes',{}).get(environment,{}).get('unit_prelude',()))
+                      config.get('preparation_recipes',{}).get(environment,{}).get('unit_prelude',()),temporary=a.work/'tmp')
         prior=cell/'source.json.gz'
         if prior.exists():source=Path(read(prior)['source_run'])
         elif label=='new-new'and config.get('new_source_run'):
@@ -410,4 +416,4 @@ def main():
     state.update(phase='matrix completed',returncode=0);packed(a.out/'state.json.gz',serial(state));report(config,a.out,a.report)
     if config.get('then_census'):
         if report(config,a.out,a.report)['measured']!=800:raise RuntimeError('matrix has unmeasured outcomes; retain them before starting the census')
-        print(json.dumps(start_census(config,a.out,a.jobs)),flush=True)
+        print(json.dumps(start_census(config,a.out,a.jobs,temporary=a.work/'tmp')),flush=True)

@@ -739,3 +739,9 @@ compiler product, image, library or guest is created by that control.
 Queue1012passes the existing item in11.61seconds on `36c9a550fc`, with
 16workers/4GiB. This validates configuration forwarding only; actual
 compiler-output equivalence and guest behavior are unexecuted here.
+The existing measurement I/O item also checks the historical matrix's child
+environment handling: concurrent detached/supervised launches, interrupted
+launches, recipe and census command adapters and the existing worker logger.
+Subprocesses and scratch sampling are intercepted. These controls preserve
+the parent's temporary-directory setting without creating a source snapshot,
+compiler product or guest; they do not execute the historical matrix.

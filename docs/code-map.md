@@ -2046,7 +2046,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
 | Export queued and compiler snapshots through one implementation; collect snapshots and regenerable completed-stage intermediates. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py); historical compiler-command replay is retired under [archive/tools/rebuild_compiler.py](../archive/tools/rebuild_compiler.py). |
 | Qualify rung-unit identity across a tracked verifier edit through shared Native builds and the production extractor/cache recipes. | [incremental_source.py](../archive/experiments/pipeline/incremental_source.py), [incremental-config.json](../archive/experiments/pipeline/incremental-config.json). |
-| Cross retained compiler snapshots with the historical and current recipes. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
+| Cross retained compiler snapshots with the historical and current recipes; keep controller temporary paths in child environments, with explicit propagation to supervisor, recipe and census commands. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
 | Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
 | Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |
 | Resume a frozen census after a reporting failure, retaining compiled bytes. | [resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) |
