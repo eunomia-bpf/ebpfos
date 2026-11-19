@@ -8244,3 +8244,26 @@ relaxation that admits the injected load is the *value*-shaped one ("a word
 read out of kernel memory"), not the *field-path* one ("a field the source
 dereferences unchecked"), and only the former is indifferent to which
 dereference the body actually performs.
+
+### The relaxation is used but not recorded in the design text
+
+One more fact the write-up needs, checked rather than assumed.
+
+- `docs/design/verifier-scope.md`'s Option A says "**Reads through
+  kernel-typed pointers**" and mentions neither a scalar nor an address word;
+  `grep` for `scalar` and for `address` over that file returns nothing.
+- `grep -rl address_word docs/` finds **no** file. The only text in `docs/`
+  that mentions the concept is `docs/code-map.md:797`, in a table row about
+  native-entry addresses ("Reuse scalar address words at a native entry with no
+  compiled callers"), which is an implementation note, not an approval entry.
+- `docs/design/changes.md` has no entry for it either (`grep` for
+  `address_word` and for "address word" returns nothing).
+
+So the mechanism that admits `scalar` is implemented and in use on every
+compiled component, and the design does not yet record it as one of the
+approved uses. The verifier sets `address_word = true` at **nine** sites
+(`:9409`, `:9639`, `:10112`, `:10186`, `:17545`, `:19251`, `:19987`,
+`:22720`, `:22761`), and the one this body takes is `:19251` — the `void *`
+kfunc return; the others widen the same mark to other sources. Stated as measured: the case study's admission traces
+to a relaxation the design text does not name, and that is a documentation gap
+for the coordinator, not a CORE edit (`docs/` is the operator's).
