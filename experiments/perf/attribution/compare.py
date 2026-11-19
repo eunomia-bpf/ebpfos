@@ -65,7 +65,7 @@ def caller_rows(native, aot):
     return sorted(rows, key=lambda row:-abs(row['all_cpu_sample_fraction_difference'] or 0))
 
 
-def profile_report(folder, output, callers=False):
+def profile_report(folder, output, callers=False, host_exposure=False):
     """Report one captured image without inventing a comparison arm."""
     arm = load(folder)
     rows = [dict(symbol=name, samples=n,
@@ -90,6 +90,9 @@ def profile_report(folder, output, callers=False):
         path = folder/(name+'.json')
         summary[name] = json.loads(path.read_text()) if path.exists() else None
     (output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    if host_exposure:
+        from runtime.measure.host_contention import cohort_table
+        cohort_table([folder], output/'host-exposure.csv')
     print(json.dumps(summary))
 
 
@@ -98,11 +101,13 @@ def main():
     parser.add_argument('--native', type=Path)
     parser.add_argument('--aot', type=Path)
     parser.add_argument('--profile', type=Path, help='report one captured image without a paired comparison')
+    parser.add_argument('--host-exposure', action='store_true',
+                        help='single-profile report: export captured host/job/process observations through the shared reducer')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--callers', action='store_true', help='compare observed ORC callers separately')
     args = parser.parse_args()
     if args.profile is not None:
-        return profile_report(args.profile, args.out, args.callers)
+        return profile_report(args.profile, args.out, args.callers, args.host_exposure)
     if args.native is None or args.aot is None:
         parser.error('provide --profile or both --native and --aot')
     args.out.mkdir(parents=True, exist_ok=True)
