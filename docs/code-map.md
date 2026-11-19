@@ -650,7 +650,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Prepare an already lowered census unit for build-time admission and export. | [census_unit.cpp](../tools/aot/census_unit.cpp) |
 | Identify constants whose source explicitly permits private copies. | [constant_names.cpp](../tools/aot/constant_names.cpp) |
 | Bind address-insignificant source constants to final-image ELF data pools. | [constant_pools.py](../tools/aot/constant_pools.py) |
-| Shared pyelftools ELF reads, bpftool BTF inspection and the AOT relocatable editor. | [elf.py](../tools/aot/elf.py) |
+| Shared pyelftools ELF reads, bpftool BTF inspection with an optional per-call search path, and the AOT relocatable editor; retained per-CPU comparisons pass their captured-tool path without changing process PATH. | [elf.py](../tools/aot/elf.py); [percpu_compare.py](../experiments/edit-loop/percpu_compare.py) |
 | Export a focused source-function batch through the image's verifier and JIT. | [export.py](../tools/aot/export.py) |
 | Read LLVM's ELF stack-size metadata without starting readelf per unit. | [frames.py](../tools/aot/frames.py) |
 | Clang -ffunction-sections does not split explicitly placed kernel bodies. | [function_sections.cpp](../tools/aot/function_sections.cpp) |

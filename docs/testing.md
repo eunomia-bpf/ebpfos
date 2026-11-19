@@ -156,6 +156,13 @@ host control intercepts tool installation and Make, checks the real command
 entry and native recipe dry-run, and confirms that retained-input checks
 leave the caller's encoder environment alone. It does not build or boot.
 
+Retained per-CPU BTF comparisons pass a search path to the existing `btf_dump`
+reader. The build-script host control exercises two concurrent readers with
+unset, empty and populated inherited `PATH`, intercepting bpftool and stopping
+before object comparison. It checks that each captured-tool prefix stays local
+to its reader, and retains the normal default, split-BTF and kernel-tool
+fallback command shapes. No compiler, BTF tool, image build or guest executes.
+
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
 and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).

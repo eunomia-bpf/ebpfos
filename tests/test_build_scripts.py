@@ -118,6 +118,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     assert claims_lease(positive)
     _component_tool_arguments(tmp_path, monkeypatch, recorder)
     _encoder_arguments(tmp_path, monkeypatch)
+    _btf_tool_arguments(tmp_path, monkeypatch)
 
 
 def _component_tool_arguments(root, monkeypatch, recorder):
@@ -235,6 +236,55 @@ def _encoder_arguments(root, monkeypatch):
     arguments = shlex.split(command)
     assert arguments[arguments.index('--pahole-binary')+1] == str(root/'tree-path/pahole')
     assert not any(argument.startswith('PAHOLE_BINARY=') for argument in arguments)
+
+
+def _btf_tool_arguments(root, monkeypatch):
+    import importlib
+    import json
+    from concurrent.futures import ThreadPoolExecutor
+    from unittest.mock import patch
+    import pytest
+    from tools.aot import elf
+    diagnostic = importlib.import_module('experiments.edit-loop.percpu_compare')
+    class Parsed(Exception):
+        pass
+    for inherited in (None, '', '/record-only/parent-bin'):
+        with monkeypatch.context() as isolated:
+            if inherited is None:
+                isolated.delenv('PATH', raising=False)
+            else:
+                isolated.setenv('PATH', inherited)
+            def unchanged():
+                if inherited is None:
+                    assert 'PATH' not in os.environ
+                else:
+                    assert os.environ['PATH'] == inherited
+            def dump(command):
+                unchanged()
+                return json.dumps(dict(types=[])).encode()
+            trees = [root/'first-reader', root/'second-reader']
+            def read(tree):
+                with pytest.raises(Parsed):
+                    diagnostic.btf_order_difference(tree, root/'left.o', root/'right.o')
+            with patch.object(elf.shutil, 'which', return_value='selected-bpftool') as lookup, \
+                 patch.object(elf.subprocess, 'check_output', side_effect=dump), \
+                 patch.object(diagnostic, 'ELF', side_effect=Parsed):
+                with ThreadPoolExecutor(max_workers=2) as workers:
+                    list(workers.map(read, trees))
+            expected = {str(tree/'features.capture/bpftool')+os.pathsep+(inherited or '')
+                        for tree in trees}
+            assert len(lookup.call_args_list) == 4
+            assert {call.kwargs['path'] for call in lookup.call_args_list} == expected
+            unchanged()
+    with patch.object(elf.shutil, 'which', return_value=None) as lookup, \
+         patch.object(elf.subprocess, 'check_output', return_value=b'{"types":[]}') as dump:
+        assert elf.btf_dump(root/'object', base=root/'base', search_path='selected-search') == []
+        lookup.assert_called_once_with('bpftool', path='selected-search')
+        assert dump.call_args.args[0][:4] == [str(ROOT/'kernel/tools/bpf/bpftool/bpftool'),
+                                             '-j', '-B', str(root/'base')]
+        lookup.reset_mock()
+        elf.btf_dump(root/'object')
+        lookup.assert_called_once_with('bpftool')
 
 
 if __name__ == '__main__':

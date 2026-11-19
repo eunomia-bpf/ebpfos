@@ -362,9 +362,11 @@ def btf_extensions(data, btf, mapping=None):
     return rows
 
 
-def btf_dump(path, base=None):
+def btf_dump(path, base=None, *, search_path=None):
     """Read ordinary or split BTF with the repository's bpftool/libbpf."""
-    tool = shutil.which('bpftool') or Path(__file__).resolve().parents[2]/'kernel/tools/bpf/bpftool/bpftool'
+    tool = (shutil.which('bpftool') if search_path is None else
+            shutil.which('bpftool', path=search_path))
+    tool = tool or Path(__file__).resolve().parents[2]/'kernel/tools/bpf/bpftool/bpftool'
     command = [str(tool), '-j']
     if base is not None:
         command += ['-B', str(base)]

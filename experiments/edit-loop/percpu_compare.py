@@ -64,53 +64,50 @@ def btf_order_difference(tree, left_path, right_path):
     The complete object outside .BTF must still be byte-identical.
     """
     previous = os.environ.get('PATH', '')
-    os.environ['PATH'] = str(tree/'features.capture/bpftool')+os.pathsep+previous
-    try:
-        a, b = [btf_dump(path) for path in (left_path, right_path)]
-        images = [ELF(path, machine=247) for path in (left_path, right_path)]
-        data, outside = [], []
-        for path, image in zip((left_path, right_path), images):
-            section = next(s for s in image.sections if s.name == '.BTF')
-            raw = path.read_bytes()
-            outside.append(raw[:section.header[4]]+raw[section.header[4]+len(section.data):])
-            data.append(section.data)
-        if (outside[0] != outside[1] or len(a) != len(b) or
-                data[0][:BTF_HEADER.size] != data[1][:BTF_HEADER.size]):
-            return None
-        wire = [btf_records(raw)[1] for raw in data]
-        mapping = {row['id']: row['id'] for row in a}
+    search_path = str(tree/'features.capture/bpftool')+os.pathsep+previous
+    a, b = [btf_dump(path, search_path=search_path) for path in (left_path, right_path)]
+    images = [ELF(path, machine=247) for path in (left_path, right_path)]
+    data, outside = [], []
+    for path, image in zip((left_path, right_path), images):
+        section = next(s for s in image.sections if s.name == '.BTF')
+        raw = path.read_bytes()
+        outside.append(raw[:section.header[4]]+raw[section.header[4]+len(section.data):])
+        data.append(section.data)
+    if (outside[0] != outside[1] or len(a) != len(b) or
+            data[0][:BTF_HEADER.size] != data[1][:BTF_HEADER.size]):
+        return None
+    wire = [btf_records(raw)[1] for raw in data]
+    mapping = {row['id']: row['id'] for row in a}
 
-        def rewrite(value):
-            if isinstance(value, list):
-                return [rewrite(item) for item in value]
-            if isinstance(value, dict):
-                return {key: mapping[item] if (key == 'id' or key.endswith('type_id')) and item
-                        else rewrite(item) for key, item in value.items()}
-            return value
+    def rewrite(value):
+        if isinstance(value, list):
+            return [rewrite(item) for item in value]
+        if isinstance(value, dict):
+            return {key: mapping[item] if (key == 'id' or key.endswith('type_id')) and item
+                    else rewrite(item) for key, item in value.items()}
+        return value
 
-        for kind in ('FWD', 'TYPE_TAG'):
-            used = set()
-            for row in a:
-                if row['kind'] != kind:
-                    continue
-                expected = {k: v for k, v in rewrite(row).items() if k != 'id'}
-                candidates = [item['id'] for item in b if item['id'] not in used and
-                              {k: v for k, v in item.items() if k != 'id'} == expected]
-                if not candidates:
-                    return None
-                mapping[row['id']] = row['id'] if row['id'] in candidates else min(candidates)
-                used.add(mapping[row['id']])
-        if len(set(mapping.values())) != len(a):
-            return None
+    for kind in ('FWD', 'TYPE_TAG'):
+        used = set()
         for row in a:
-            target = mapping[row['id']]
-            if (rewrite(row) != b[target-1] or
-                    wire[0][row['id']-1][1] != wire[1][target-1][1]):
+            if row['kind'] != kind:
+                continue
+            expected = {k: v for k, v in rewrite(row).items() if k != 'id'}
+            candidates = [item['id'] for item in b if item['id'] not in used and
+                          {k: v for k, v in item.items() if k != 'id'} == expected]
+            if not candidates:
                 return None
-        return [dict(before=old, after=new, kind=a[old-1]['kind'], name=a[old-1]['name'])
-                for old, new in mapping.items() if old != new]
-    finally:
-        os.environ['PATH'] = previous
+            mapping[row['id']] = row['id'] if row['id'] in candidates else min(candidates)
+            used.add(mapping[row['id']])
+    if len(set(mapping.values())) != len(a):
+        return None
+    for row in a:
+        target = mapping[row['id']]
+        if (rewrite(row) != b[target-1] or
+                wire[0][row['id']-1][1] != wire[1][target-1][1]):
+            return None
+    return [dict(before=old, after=new, kind=a[old-1]['kind'], name=a[old-1]['name'])
+            for old, new in mapping.items() if old != new]
 
 def symbol_spelling_difference(left_path, right_path):
     """Explain Native's generated string renames without ignoring object facts.
