@@ -1,0 +1,328 @@
+{
+  "created_at": "2026-11-19T16:05:44.453216+00:00",
+  "purpose": "Final complete-isolation work under November19 operator plan; prepared readers only, not completed results",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "rung": "04-isolation",
+  "kernel_revision": "7538567c23",
+  "compiler_revision": "a9fb3c7c94",
+  "measurement_reader_revision": "record actual HEAD at submission/start; this is separate from image producer",
+  "lane": "USECASE",
+  "memory_gib": 12,
+  "final_build_dependency": null,
+  "dependency_status": "CONFIGS final-isolation job not announced; attach real completed producer and six-number work, never a guessed task id",
+  "ordering": "Preparations belong in final configuration preparation; timing and profiles follow the final image six numbers. Guest jobs serial on host CPUs0-3. Every actual queue id is recorded when submitted.",
+  "host_conditions": "Coordinate other lane work through coordination.md for paired host use; retain every host/process/queue snapshot and label any contention. No automatic idle gate or sample exclusion.",
+  "artifact_retention": "Coordinator owns per-configuration image-set archive/restoration. USECASE creates no source/worktree copy and requests no rebuild.",
+  "benchmark_settings": "Existing config/commands/counts/durations unchanged. Helpers and observer are staged products; consumers use prepared paths. Mapped-page consumer consolidation follows active minimal-stat completion.",
+  "closed_history": "experiments/perf/attribution/frozen-readers-20261119.json",
+  "jobs": [
+    {
+      "run": "20261119-final-isolation-workloads",
+      "targets": [
+        "perf-workload-tools"
+      ],
+      "variables": {},
+      "role": "one incremental userspace helper preparation before measurements",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-observer",
+      "targets": [
+        "perf-case-switch-observer"
+      ],
+      "variables": {},
+      "role": "one compatible full observer in the existing prepared final SDK; before guest consumers",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-native-preparation",
+      "targets": [
+        "perf-case-switch-discover",
+        "perf-case-switch-component",
+        "perf-case-switch-operations"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "native",
+        "PERF_SWITCH_FUNCTION": "shmem_file_splice_read",
+        "PERF_SWITCH_SOURCE": "/mm/shmem.c",
+        "PERF_SWITCH_CATALOG": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/discovery/selection/catalog.json.gz",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/component"
+      },
+      "role": "prepare against that boot image own ELF/BTF before consumers; no kernel or image build",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-aot-preparation",
+      "targets": [
+        "perf-case-switch-discover",
+        "perf-case-switch-component",
+        "perf-case-switch-operations"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_FUNCTION": "shmem_file_splice_read",
+        "PERF_SWITCH_SOURCE": "/mm/shmem.c",
+        "PERF_SWITCH_CATALOG": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/discovery/selection/catalog.json.gz",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/component"
+      },
+      "role": "prepare against that boot image own ELF/BTF before consumers; no kernel or image build",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-exclusive",
+      "targets": [
+        "perf-image-symbols",
+        "perf-pairs",
+        "perf-paired-contention"
+      ],
+      "variables": {
+        "PERF_PIN_VCPUS": "1"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-fork",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-fork",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-fork",
+      "targets": [
+        "perf-dynamic-compare"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-file-stat",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "file-stat"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-file-stat",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "file-stat"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-file-stat",
+      "targets": [
+        "perf-dynamic-compare"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-map-0",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "0",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-map-0",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "0",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-map-256",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "256",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-map-256",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "256",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-map-4096",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "4096",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-map-4096",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "4096",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case3",
+      "targets": [
+        "perf-realtime-pairs"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case3-ros2",
+      "targets": [
+        "perf-realtime-ros2-pairs"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case3-attribution",
+      "targets": [
+        "perf-realtime-attribute"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-native-same-filesystem",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "native",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+        "PERF_SWITCH_PEER_SAMEFS": "1",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-aot-same-filesystem",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+        "PERF_SWITCH_PEER_SAMEFS": "1",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-native-mixed-filesystems",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "native",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-aot-mixed-filesystems",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
+      "execution_state": "prepared_not_submitted"
+    }
+  ]
+}

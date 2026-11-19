@@ -4303,3 +4303,63 @@ or paper number. File-stat job 1580 runs next on the same compiled image. Existi
 cyclictest/stress-ng tools-only pilot 1590 is queued after 1580, preserving its
 existing 1,000 us interval and bounded diagnostic work counts while omitting
 unused loopback setup. It supplies no PostgreSQL load or paired real-time claim.
+
+
+The host-exposure follow-up1592 uses the existing cohort_table reducer rather
+than another parser. It exports the full captured queue observations, 2,204
+host rows and 442 process snapshots, preserving missing fields and all records.
+The 14,265-byte row is retained in minimal-fork-host-exposure-20261119.csv;
+its eight distinct queue-observation payloads remain readable in that field.
+No new guest, sample, outlier exclusion or performance ratio belongs to it.
+36bf2c08ba adds process state to future safe ps snapshots, so a visible QEMU
+command record need not be mistaken for an executing guest. This adds no argv
+or environment capture. The current stat process already loaded the prior
+observer; its old process format will remain unmodified. Existing host controls
+for this and staged-controller interfaces pass two nodes in 4.14 seconds.
+
+The operator's new final-build sequence supersedes the earlier no-further-image
+interpretation: the configuration owners clean build scripts, build and fully
+measure each remaining configuration once at the frozen source, and keep the
+complete isolation configuration last. The coordinator owns retaining the
+configuration image sets. USECASE creates no source/tree copy and does not
+start a configuration build. Current minimal stat 1580 finishes before replacing
+its image; report 1593 is queued after it and reads only captured raw. The
+minimal tools-only pilot 1590 was removed while Queued, with its request, dry
+run and withdrawn.json retained. It never boots or yields a latency result.
+The earlier queued-pilot sentence records that previous scheduling decision,
+not an executed case. Final real-time and application cases belong on isolation.
+
+final-isolation-readers-20261119.json prepares 24 rows, without submitting them
+or guessing a build dependency. It preserves the earlier benchmark settings,
+includes the ten paired ratios, baseline/mapped diagnostic profiles, real-time
+pairs and continuing application controls. Source/observer preparation is
+explicit; separate Native/AOT operation packages use their own ELF/BTF. App
+consumers accept a staged compatible observer (27cebc0c8b); 55394553ab also
+exposes the existing full observer through its prepared-SDK producer, avoiding
+modules_prepare in that stage. The helper products must be available before
+consumers. All 24 exact make targets/variables pass parallel make dry-runs;
+these are syntax/dependency previews, not completed measurements. Dependency
+and reader identity will be recorded against actual final-isolation jobs.
+The configuration owners' build-script cleanup may change the entry wrapper,
+so affected final invocations will be previewed again when that source lands.
+
+b8a68fffbb consolidates paired userspace helpers under TREE/inputs/workloads.
+Incremental parallel make stages syscall-bench, kv-server and the original
+zero-exit exec body; body.c now contains the exact former generated one-line
+source. Guest program names, commands/counts, C bodies and clang18/static/O2/
+pthread choices stay the same. Stage1594, reader 193130b1c3, passes in one target
+second. All three produced executables are byte-identical to retained inputs:
+937,968-byte syscall-bench matches the November 19 mapped-fork pilot; 1,037,432-
+byte kv-server and 793,592-byte exec body match the November 17 restored syscall
+cohort. This is bytewise evidence, with no own digest or identity gate. Original
+inputs remain. The post-stage make dry-run reports nothing to rebuild. Existing
+host controls pass 28 nodes in 4.08 seconds. Raw build, byte comparison and
+incremental logs are in results/minimal-current-profiles-20261119/.
+
+The paired syscall consumer can use --prepared-tools without invoking a build.
+Mapped-profile migration is deliberately deferred until stat 1580 finishes so
+this active capture's recorded driver file is not changed halfway through.
+This stage is not a new kernel/image build, benchmark execution or proof of
+performance. The shared helper class is complete only when that second
+consumer and its final job arguments are migrated; older per-run executables
+remain historical inputs, not products deleted to force a rebuild.
