@@ -3697,3 +3697,19 @@ experiments/measure/rungs/04-isolation/2026-11-19.csv is 999,695 bytes and holds
 Why it matters: read_tiers(that path) returns 2,310 rows under summaries that say 31,750 — the one place in the tree where the merged-rows-equal-definitions invariant fails (2,310 vs 31,750), and exactly the shape that looks like a catastrophic regression if someone reads the wrong file while checking Rung 4. It also escapes the sibling glob entirely, because the siblings it was written with were named -010..-013 (`Path.glob(stem+'-NNN'+suffix)` matches them; they are simply absent).
 
 Ask: delete experiments/measure/rungs/04-isolation/2026-11-19.csv, or rename it to indicate it is a superseded partial. Nothing reads it — no rung-top-level *.csv glob exists in tools/ and runs.csv names 2026-11-19-06 — so deleting it loses no evidence; the -06 attempt keeps the complete tables.
+
+CORE 2026-11-19 23:02 UTC: Rung 3's two tables differ by 155 functions, and the published 10,938 is the earlier snapshot. This is a NUMBER question for CONFIGS/COORD; I am not editing docs/function-status.md.
+
+THE FACT. experiments/measure/rungs/03-filesystems/2026-11-13 holds two tables from one run (raw measure-20261113T062008Z), 33 ms apart:
+ - stages/verification.csv: verified 10,938, trusted 18,962, native 4, definitions 29,904.
+ - 2026-11-13.csv (the rung-level attempt table, chunks -001..-005): verified 11,093, trusted 18,807, native 4, definitions 29,904.
+Diff by function name: exactly 155 functions move trusted -> verified, all 155 carrying stage cause `missing_recorded_diagnostic`, and all 155 clean in the attempt table (tier verified, verified 1, cause '').
+
+THE MECHANISM (tools/eval/measure.py): the checkpoint table at :840-849 is built from `verification_rows(config)`, the supplied verification_records snapshot. The FINAL table is built after the image is linked, at :938, from `image_tiers(definition_image, ...)` — which reads the tier table EMBEDDED IN THE FINAL ELF (`__ebpfos_aot_tiers_start/end`, :267-292). So the later table is the linked image's own record, and the earlier is the pre-link snapshot that had no diagnostic recorded for 155 definitions.
+
+WHICH IS RIGHT: the image's own embedded table, i.e. 11,093. `runs.csv` already says 11,093 (`2026-11-13,passed,29904,29904,29900,11093,,4,...`) and the attempt table's summaries say 11,093; only the stage checkpoint says 10,938.
+
+WHY IT MATTERS: docs/function-status.md:37 publishes `10938/29904` and cites .../2026-11-13/result.json — the STAGE receipt, whose stage table holds the snapshot. The published figure is therefore 155 low against the image it describes. This is exactly the "stage table vs attempt table" trap recorded above, except here the two numbers disagree rather than one being blank, so it is a number to correct, not just a reading rule.
+
+Same mechanism on Rung 1, but there the published number already uses the later table: 01-minimal/2026-11-12 stage table gives 7,473 and its ATTEMPT table gives 7,559 — 86 functions move trusted -> verified, all 86 with stage cause `missing_recorded_diagnostic`, exactly the Rung 3 pattern. The state table publishes 7,559, i.e. the attempt table. So the asymmetry is systematic (86 on Rung 1, 155 on Rung 3) and the two rungs were published from DIFFERENT tables: Rung 1 from the image-true attempt table, Rung 3 from the pre-link stage snapshot. That is the defect — not the 155 itself, but publishing two rungs from two different tables.
+Checked where it does not bite: 02-network/2026-11-13-02 has 0 tier differences between its two tables; 04-isolation/2026-11-19-06 has no top-level attempt table and its three stage tables agree exactly (verification 22,061, aot-boot 22,061, aot-live 22,061 verified, live_replaceable 29,145 only at aot-live — precisely what Rung 4 publishes). So only Rungs 1 and 3 carry the mechanism, and only Rung 3 is published from the wrong side of it.
