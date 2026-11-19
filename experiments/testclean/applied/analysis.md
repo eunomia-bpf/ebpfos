@@ -436,3 +436,14 @@ mocked: 1,424 Native and 1,600 compiled RIPs reproduce byte-identical
 histograms and unchanged timing values. The existing profile's interpretation
 is qualified separately in its report; this adds zero samples or measured
 workloads. `fork8-shared-driver/result.json` retains the proof.
+
+CORE's import follow-up exposed an omitted consumer: `scope_interval` still
+failed a bare import with `ModuleNotFoundError: subprograms`. `276e977384`
+adds the report directory using its existing sibling-module convention.
+The existing support assertion now launches each of nine imports in a
+separate process; imports in one combined process could otherwise plant
+search paths for later modules. The affected existing item passes 1/1 in
+2.26 seconds (`interval-independent-import.log/xml`), with no new collected
+item, guest or build. The prior eight-import result did not cover this
+consumer. Production file length grows by one line; the support file shrinks
+by four lines. This focused follow-up does not replace the full-root result.

@@ -599,3 +599,8 @@ deselected), 1.50 seconds. CSV extra-field, buffered-publication, row-size and
 gzip decoding policies are checked with their original failure effects.
 Observer symbolization is additionally checked by replaying both original
 fork captures through the shared driver without a guest or current ELF.
+The import follow-up (`276e977384`) fixes the bare `scope_interval` import
+omitted from the earlier consumer list. The same existing item now launches
+nine separate processes, preventing earlier imports from seeding later
+search paths, and passes in 2.26 seconds (`interval-independent-import.log/xml`).
+This adds no collected item and changes no full-root result.
