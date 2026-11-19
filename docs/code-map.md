@@ -84,7 +84,7 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 | Runtime command | `tools/rt.py` | Expose component loading, linking, native source versions and compatibility operations. |
 | Evaluation command | `tools/eval/__main__.py`, `tools/eval/commands.py` | Dispatch evaluation to the shared compiler, runtime and guest libraries. |
 | Common host operations | `tools/common.py` | Shared logs, worker maps and file locks; record per-unit compiler peaks, use their median for new units, and admit weighted concurrent units within host/job memory budgets. |
-| Build and test entry points | `Makefile`, `conftest.py`, `pytest.ini` | Build targets, test configuration and shared collection behavior. |
+| Build and test entry points | `Makefile`, `conftest.py`, `pytest.ini` | One make test entry and pytest configuration for all live roots; archived code is excluded. |
 | Persistent edit loop | `tools/aot/tree.mk`, `tree.py`, `units.mk`, `lower_unit.py` | Alias the sole kernel submodule; use Kbuild and the same unit pipeline for make and bounded parallel diagnostic cohorts, with parallelism bounded by available memory. |
 | Formal model | `formal/` | Lean definitions and proofs; its design and paper have their own owners. |
 
@@ -151,7 +151,7 @@ from source compilation to native-section replacement.
 | Evaluation baselines | `tools/eval/baselines/` | Native and other baseline workloads used by evaluation. |
 | Guest transport | `tools/kvm_guest/` | Shared guest execution, input streaming from the serial-named read-only virtio disk, console transport and owned process cleanup. |
 | Upstream kernel implementation | `kernel/kernel/ebpfos/`, upstream verifier/JIT/libbpf locations in `kernel/` | Kernel-side entry replacement and the actual verifier, JIT and BPF interfaces. Ordinary CALL and MOV-store exception metadata stays in the core verifier/fixups/x86 JIT; neither uses a multi-instruction or zero-byte KOperation descriptor. REP MOVSB/MOVSQ descriptors emit one instruction with fixed RDI/RSI/RCX inputs; their post-effect exception metadata retains partial progress. The submodule is pinned. |
-| Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls; `btf.py` owns test storage extents; ELF/BTF inspection comes from `tools/aot/elf.py`. |
+| Compiler integration tests | `tests/compiler/` | `conftest.py` collects existing LLVM RUN/FileCheck specifications as pytest items; `lit.cfg.py` is their format configuration, not a separate test entry. Fixtures and the registered CLI adapter keep existing semantics; `btf.py` owns test storage extents. |
 | Function behavior fixtures | Other directories in `tests/` | Existing layout, task, pointer, object, file, socket and operation behavior checks. |
 
 ## Where a change is checked

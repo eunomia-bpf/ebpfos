@@ -11,7 +11,7 @@ import time
 import pytest
 from tools.kvm_guest import guest
 from tests.toolchain import build
-from runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
+from verifier.runtime.tests.test_derived_source_obligations import artifacts, private_writer_contract, source_sleep_contracts, source_declared_contracts, source_shared_contracts, source_multiple_contracts, source_semantic_contracts, source_blocking_contracts, source_alias_contracts, source_entry_contracts, source_interrupt_sharing, source_irq_transitions, source_irq_flag_reads, unproved_binding_contexts, immutable_callback_dispatch, recorded_entry_sleepability
 
 ROOT = Path(__file__).resolve().parents[3]
 

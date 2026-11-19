@@ -17,24 +17,14 @@ RUNG ?= 01-minimal
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 PYTHON ?= python3
-LIT ?= $(PYTHON) -c 'from lit.main import main; main()'
-LIT_JOBS ?= 2
+PYTEST_ARGS ?=
 
-.PHONY: test host-test compiler-test kvm-test
+.PHONY: test
 
 # TESTLOCK: the operator requires one full test run at a time.
 test:
 	@mkdir -p /workspaces/.agent-state/locks
-	+@flock --close /workspaces/.agent-state/locks/make-test.lock $(MAKE) host-test compiler-test
-
-host-test:
-	@$(PYTHON) -m pytest
-
-compiler-test:
-	@$(LIT) -j$(LIT_JOBS) -v tests/compiler
-
-kvm-test:
-	@$(PYTHON) -m pytest --guest --kernel-image="$(KERNEL_IMAGE)" --guest-results="$(RESULTS)/$(RUN_ID)" $(if $(GUEST_CONFIG),--guest-config="$(GUEST_CONFIG)",) runtime/tests tests tools/componentizer/tests tools/aot
+	@flock --close /workspaces/.agent-state/locks/make-test.lock $(PYTHON) -m pytest -n $(JOBS) $(PYTEST_ARGS)
 
 .PHONY: all build check-submodule kernel-image bpftool libbpf busybox-kernel
 

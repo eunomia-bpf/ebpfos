@@ -4,33 +4,38 @@ Install `requirements-test.txt` in the Python environment used by Make. BTF
 inspection uses `bpftool` on PATH or `kernel/tools/bpf/bpftool/bpftool`
 (built with `make -C kernel/tools/bpf/bpftool`). The
 host needs LLVM/Clang 18 and its AST development headers (`libclang-18-dev`), FileCheck 18, a C compiler, libelf and zlib development
-headers, and pahole with BTF global-variable support (the retained environment uses 1.31). Shared pytest setup builds its compiler tools and PIC
-libbpf from this checkout under `/var/tmp/orgt-test-tools/`; compiler dependency
+headers, and pahole with BTF global-variable support (the retained environment uses 1.31).
+Tests reuse the shared CMake toolchain and its PIC libbpf. Compiler dependency
 files let later runs reuse unchanged tools.
 
 ```
 make test
-make kvm-test KERNEL_IMAGE=/path/to/bzImage
+make test JOBS=3 PYTEST_ARGS='--guest --kernel-image=/path/to/bzImage --guest-results=results/guest-run'
 ```
 
 Set `PYTHON=/path/to/venv/bin/python` to use a virtual environment. Python tests
-are discovered by `pytest.ini`. LLVM pass tests use lit and FileCheck under
-`tests/compiler/`. To select a host case, use `python -m pytest PATH -k NAME`.
+are discovered by `pytest.ini`, including runtime, compiler, AOT, evaluation,
+standalone verifier and shared tests. Archived code is excluded. LLVM RUN and
+FileCheck specifications under `tests/compiler/` are pytest items through
+its format adapter; the existing LLVM semantics are retained. To select a
+host case, use `python -m pytest PATH -k NAME`.
 
 
 
-Compiler helper cases are registered in `tests/compiler/cases.json` and run only
-by lit. Each lit case runs the helper's IR, ELF or native assertions and checks
+Compiler helper cases are registered in `tests/compiler/cases.json` and run
+through the same pytest collection. Each specification runs the helper's IR, ELF or native assertions and checks
 its completion with FileCheck. Shared fixtures build current compiler tools
-with LLVM 18, the kernel's libbpf headers and PIC libbpf. `LIT_JOBS` defaults to
-two to bound memory use. Historical comparisons require the original compiler
-and input; lit reports those cases as unsupported until supplied. Set
+with LLVM 18, the kernel's libbpf headers and PIC libbpf. `JOBS` controls pytest
+workers. Historical comparisons require the original compiler
+and input; pytest reports those cases as skipped until supplied. Set
 `COMPILER_TEST_CONFIG=/path/to/compiler-inputs.json` to a JSON mapping from
 helper path to its complete argument list. Temporary `--out`/`--work` options
 are supplied if omitted. The current compiler is never used as a substitute
 for an archived baseline.
 
-`make kvm-test` needs `/dev/kvm`, QEMU, cpio and a static BusyBox. It reads an
+Guest mode needs `/dev/kvm`, QEMU, cpio and a static BusyBox. Every guest run
+belongs in the Workspace queue, with a memory budget and a worker count that
+fits it. The example's three workers are for a 40 GiB test job. It reads an
 existing kernel image and writes serial output and results under
 `results/$(RUN_ID)/`. The default cases cover BusyBox, guest lifecycle, BPF load/run and
 rejection, and the upstream may_goto probes. A completed serial result is
@@ -39,7 +44,7 @@ guests that halt without turning off their virtual machine.
 
 Tests of prepared compiler outputs need their original inputs. Supply one
 JSON mapping from test directory to its argument list using
-`make kvm-test GUEST_CONFIG=/path/to/cases.json`. Here `OPERATION_FILE` is a caller-supplied existing file:
+`--guest-config=/path/to/cases.json` in `PYTEST_ARGS`. Here `OPERATION_FILE` is a caller-supplied existing file:
 
 ```json
 {
@@ -130,7 +135,7 @@ existing runner. The shared function-check input configuration is
 Missing compile-to-load recipes and missing AOT images are failures to complete
 the requested function check; a fixture or a saved receipt cannot replace them.
 
-Run them with `PYTEST_ADDOPTS='-m function_check' make kvm-test`. Images and their inputs come only from the one
+Run them with `-m function_check` in the guest-mode `PYTEST_ARGS`. Images and their inputs come only from the one
 persistent tree (`/workspaces/store/trees/edit-loop-native`) and the repository; the retired
 `/workspaces/*-inputs` folders are gone (AGENTS.md).
 
@@ -201,9 +206,9 @@ receipt, including the tested commit, time, failing case and raw path.
 Receipts are under `results/function-checks/`; `measure` outputs supply the
 verified shares. Missing receipts and unrecorded metadata remain explicit.
 The old agent-state table is a pointer to this page. Focused host checks do not
-replace a function's last KVM result. `make test` acquires the shared Makefile lock. The `make kvm-test` target
-itself does not acquire that lock; TEST's existing owner runner coordinates
-its function-check runs.
+replace a function's last KVM result. The single `make test` entry acquires
+the shared Makefile lock in both host and guest modes. The retired separate
+targets are preserved in [archive/tests/legacy-test-targets.mk](../archive/tests/legacy-test-targets.mk).
 
 Argument/result fixture modes and their backend requirements are documented
 beside the [existing tests](../runtime/tests/test_readonly_result_kvm.py).
