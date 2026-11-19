@@ -1,0 +1,64 @@
+{
+  "observed_utc": "2026-11-19T05:40:27.416687+00:00",
+  "repository_commit": "95df8134ec20134c05667e2e7b9e351a3915b41f",
+  "frozen_commit": "a9fb3c7c94",
+  "frozen_kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+  "observed_artifacts": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 5018624,
+      "mtime_ns": 1795003122761974446,
+      "modified_utc": "2026-11-18T11:58:42.761974+00:00"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 153152464,
+      "mtime_ns": 1795003113541800699,
+      "modified_utc": "2026-11-18T11:58:33.541801+00:00"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 5170176,
+      "mtime_ns": 1794597255051874992,
+      "modified_utc": "2026-11-13T19:14:15.051875+00:00"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 138605872,
+      "mtime_ns": 1794597246468690909,
+      "modified_utc": "2026-11-13T19:14:06.468691+00:00"
+    }
+  ],
+  "execution": "not_started",
+  "new_verified_definitions": null,
+  "boot_result": "not_run_on_frozen_image",
+  "evidence": [
+    {
+      "path": "runtime/link/image_link.c",
+      "line": 842,
+      "finding": "verified_only refuses a failed replacement object and publishes the surviving entries"
+    },
+    {
+      "path": "runtime/link/image_link.c",
+      "line": 1059,
+      "finding": "refused object contributes no entry; siblings may publish"
+    },
+    {
+      "path": "kernel/kernel/ebpfos/kernel_rule.c",
+      "line": 319,
+      "finding": "a table without selected operations resolves to cache->original"
+    },
+    {
+      "path": "kernel/fs/overlayfs/copy_up.c",
+      "line": 1152,
+      "finding": "current source rejects unmapped copy-up uid or gid with EOVERFLOW"
+    }
+  ],
+  "limits": [
+    "Source evidence is not guest execution evidence.",
+    "No frozen will image build receipt was found in the existing handoff; image mtimes predate the freeze.",
+    "The verified-only loader option does not establish complete verified execution for a container.",
+    "The historical CVE-2023-0386 positive control is unestablished on the current source; the uid/gid mapping rejection is present.",
+    "No kernel, compiler, image or unit rebuilt."
+  ]
+}
