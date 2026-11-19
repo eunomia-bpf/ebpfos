@@ -94,7 +94,8 @@ class GuestLifecycle(unittest.TestCase):
         import threading
         base = 0xffffffff81000000
         caller = OrcCaller.__new__(OrcCaller)
-        caller.rows = [(base,(16,0,3,2)), (base+32,(8,0,4,2)), (base+64,(8,0,3,3))]
+        caller.rows = [(base,(16,0,3,2)), (base+32,(8,0,4,2)), (base+64,(8,0,3,3)),
+                       (base+96,(16,0,9,2)), (base+128,(16,0,10,2))]
         caller.starts = [row[0] for row in caller.rows]
         caller.text_ranges = [(base,base+256)]
         regs = dict(RIP=base+8,RSP=0xffff888000001000,RBP=0xffff888000001080)
@@ -103,6 +104,13 @@ class GuestLifecycle(unittest.TestCase):
         self.assertEqual(caller.caller(dict(regs,RIP=base+40),memory.__getitem__)['call_site'],base+119)
         self.assertEqual(caller.caller(dict(regs,RIP=base+72),memory.__getitem__)['status'],'not_call_frame')
         self.assertEqual(caller.caller(dict(regs,RIP=0x401000),memory.__getitem__)['status'],'outside_image_text')
+        memory.update({regs['RSP']:regs['RSP']+256, regs['RSP']+264:base+200,
+                       regs['RBP']+16:regs['RSP']+512, regs['RSP']+504:base+220})
+        self.assertEqual(caller.caller(dict(regs,RIP=base+100),memory.__getitem__)['call_site'],base+199)
+        self.assertEqual(caller.caller(dict(regs,RIP=base+140),memory.__getitem__)['call_site'],base+219)
+        relocated = dict(regs,RIP=base+8+0x200000)
+        shifted_memory = dict(memory);shifted_memory[regs['RSP']+8] = base+100+0x200000
+        self.assertEqual(caller.caller(relocated,shifted_memory.__getitem__,0x200000)['call_site'],base+99+0x200000)
         commands = []
         class Monitor:
             def __init__(self,path): pass
@@ -141,6 +149,13 @@ class GuestLifecycle(unittest.TestCase):
                 self.assertIn(f'pages={pages} bytes={pages*4096} touched=1',result.stderr)
             with ThreadPoolExecutor(max_workers=3) as workers:
                 list(workers.map(mapped,(0,256,4096)))
+            invalid = subprocess.run([binary,'fork-map','8'],pass_fds=(executable,),
+                env=dict(os.environ,PROFILE_FORK_PAGES='invalid'),capture_output=True)
+            self.assertEqual(invalid.returncode,2)
+            ordinary = subprocess.run([binary,'getpid','8'],pass_fds=(executable,),
+                env=dict(os.environ,PROFILE_FORK_PAGES='invalid'),check=True,capture_output=True,text=True)
+            self.assertTrue(ordinary.stdout.startswith('getpid,8,'))
+            self.assertNotIn('PROFILE_FORK_MAPPING',ordinary.stderr)
         finally:
             os.close(executable)
         # Active output outlives the silence allowance, including output
