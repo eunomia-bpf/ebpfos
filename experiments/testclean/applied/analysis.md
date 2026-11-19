@@ -447,3 +447,53 @@ search paths for later modules. The affected existing item passes 1/1 in
 item, guest or build. The prior eight-import result did not cover this
 consumer. Production file length grows by one line; the support file shrinks
 by four lines. This focused follow-up does not replace the full-root result.
+
+### Remaining saved-report streams, November 19
+
+Question: can report and publication readers use the existing gzip JSON-lines
+stream while preserving their selection, error and publication behavior?
+The [host configuration](host-io-config-20261119.json) names the affected
+subset, data sources and limits. The kernel and compiler remain frozen;
+this batch builds no image or kernel unit and starts no guest.
+
+Nineteen report/publication modules now delegate 27 further compressed
+record-reading sites to `tools.common.json_lines`. This is the number of
+changed sites in this batch, not a current repository-wide remainder. Plain
+text, archive members, compiler drivers and embedded historical overlay
+strings are outside this batch. Each caller retains its existing false-row
+filter, duplicate policy, field projection and error handling.
+
+| Change | Related production files, before → after | Support file, before → after | Focused outcome |
+|---|---:|---:|---|
+| Report streams, `ee35a4dd1a` | 513 → 509 | 341 → 443 | Initial fixture failed, 2.27 s |
+| Fixture correction, `4784a20d80` | unchanged | 443 → 447 | 1 passed, 2.16 s |
+| Saved census/arguments, `3894fa4f4c` | 1377 → 1376 | 447 → 481 | 1 passed, 2.29 s |
+| Retained publication, `a60df4999d` | 828 → 826 | 481 → 491 | 40 passed, 8.34 s |
+
+The first failure was an empty synthetic retained summary passed to the
+existing row-inferred CSV writer. The corrected fixture supplies a retained
+cohort; production empty-table behavior is unchanged. Its original failure
+stays in `report-json-lines.log/xml`. The passing controls exercise complete
+scope-candidate, compiler, indirect-call and argument report entry points,
+including false-record filtering, Unicode/quoted names, sorted shard
+overwrites, preserved incomplete-census errors, duplicate-name errors and
+malformed-context recovery. The publication reader also excludes a later
+unpublished batch and retains its old prefix-count mismatch error. These
+inventories are synthetic; they establish host reader behavior, not compiler
+admission or execution results.
+
+The final command selected all 27 measurement items and all 13 existing
+component-census items, giving **40 passed in 8.34 seconds**. Earlier 30-item
+commands selected only three component-census controls. This broader subset
+ran existing host LLVM/C fixture controls and mocked guest launchers; it is
+neither ten new tests nor a full-root run. This batch adds zero collected
+items and leaves the older full-root result historical.
+
+Four original caller-observer streams also decode identically through the
+old text-gzip path and the shared reader: 96, 68, 68 and 84 records. The full
+record comparison, without projection, is retained in
+`results/test-framework-cleanup-20261119/report-streams-retained.json`.
+These are saved observer records, not actual report/census inventories,
+fresh samples or a long performance profile. Conclusion: the host report
+reader class is consolidated with its distinct caller policies preserved;
+no new kernel verdict or performance ratio follows.

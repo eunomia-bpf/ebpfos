@@ -19,3 +19,5 @@ utc,check,result,evidence
 2026-11-03T10:03:54.046156+00:00,added_foreign_draft,test_scalar_fragment_read_contract,tools/componentizer/native_set/test_native_memory_contracts.py
 2026-11-03T10:03:54.046156+00:00,full_host_with_real_inputs,228 passed;0 skipped;4 subtests passed,results/testcut-recount/host.xml
 2026-11-03T10:03:54.046156+00:00,full_lit_recount,57 passed,results/testcut-recount/lit.log
+2026-11-19T12:14:13.423656+00:00,report_streams_final_affected_subset,40 passed; 0 new collected items; 8.34 s,results/test-framework-cleanup-20261119/report-streams-final.xml
+2026-11-19T12:14:13.423656+00:00,retained_observer_decode_comparison,all records equal in 4 original streams; no new samples,results/test-framework-cleanup-20261119/report-streams-retained.json

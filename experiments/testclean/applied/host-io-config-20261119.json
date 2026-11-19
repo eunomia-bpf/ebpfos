@@ -1,0 +1,19 @@
+{
+  "scope": "November 19 host report-stream consolidation; historical applied report sections retain their original setups",
+  "guest": false,
+  "image_builds": false,
+  "kernel_unit_rebuilds": false,
+  "new_samples": 0,
+  "test_entry": "make test",
+  "jobs": 24,
+  "selected": [
+    "tools/eval/test_measure.py",
+    "tools/eval/whole_image/test_component_census.py"
+  ],
+  "pytest_options": "-o 'addopts=--import-mode=importlib --tb=short -ra'",
+  "raw": "results/test-framework-cleanup-20261119",
+  "fixtures": "Synthetic report inventories cover caller policies. Four retained observer streams test decoding equality without inventing compiler verdicts or measurements.",
+  "results": "tests/framework-results.csv",
+  "file_lengths": "experiments/testclean/applied/merges-20261119.csv",
+  "limits": "Existing component controls use installed host compiler helpers and synthetic C/IR fixtures; guest launchers are mocked. No kernel execution or performance gain follows."
+}

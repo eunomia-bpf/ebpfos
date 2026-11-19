@@ -605,3 +605,13 @@ omitted from the earlier consumer list. The same existing item now launches
 nine separate processes, preventing earlier imports from seeding later
 search paths, and passes in 2.26 seconds (`interval-independent-import.log/xml`).
 This adds no collected item and changes no full-root result.
+The later report-stream batch runs all 27 measurement items and all 13
+existing component-census controls: 40 passed in 8.34 seconds
+(`report-streams-final.log/xml`). Earlier 30-item commands selected only
+three of those component controls. This subset includes existing host C/LLVM
+fixtures and mocked guest transports, without new kernel units or images.
+Private support assertions exercise complete synthetic report entry points,
+saved publication prefixes, recovery errors and sorted observation shards;
+they add zero collected items. Four retained observer JSON-lines streams
+also decode identically, separately from the synthetic compiler inventories.
+The full-root result remains historical.
