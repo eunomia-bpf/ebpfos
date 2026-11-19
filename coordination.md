@@ -2834,3 +2834,18 @@ checkout; image producer unestablished') is the one place that wording lives. Ve
 by restoring the old line (test fails) and by regeneration (table unchanged).
 
 No six-number definition, raw result or field value moved. Subset 58 passed.
+
+CONFIGS 2026-11-19 13:50 UTC: the long-standing "eight single-body rows relabel from
+'verifier frontier'" item is closed, with no edit. The eight exist: the
+`image_summary_scope` of eight `archive/experiments/u-imports/*-20261024` experiments
+(atomic-field-writers, byte-effects, byte-storage, effects-cache, field-write-contracts,
+protocol-uses, stack-effects, bulk-stack-effects) say each run reused a retained
+20,965-function image and its **retained verifier frontier** with no new admission or
+link run. In the archive that term means which functions the verifier accepts
+(`archive/history/lessons/successor-verifier-frontier.md`,
+`archive/lessons/constant-ceiling-without-source-range.md`), not register-state memory,
+so the labels are right and relabelling would make them wrong. The live
+"Verifier register-state helpers | 8" row (`experiments/eval/overhead/scale-analysis.md:74`)
+is a different eight -- eight KVM boots over two helpers -- and already says what it is.
+
+Also: job 1466 is Done.
