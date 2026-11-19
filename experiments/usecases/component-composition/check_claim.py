@@ -11,6 +11,7 @@ usage: python3 experiments/usecases/component-composition/check_claim.py \
 import argparse
 import collections
 import csv
+import datetime
 import gzip
 import json
 import re
@@ -370,6 +371,27 @@ def main():
             if have != want:
                 unmatched.append('%s: row %s vs file %s' % (row['run'], have, want))
         good &= check('runs rows match their judgement.csv', unmatched, [], 'runs-2026-11-19.csv')
+
+        # Each row's `image` cell must be rebuildable from that run's OWN
+        # images.json (size and mtime, written from stat by scoped.py). The
+        # tree updates in place, so a label copied from today's path would name
+        # an image that run never booted; this makes the label derived, not
+        # remembered. A run whose raw lacks the record fails rather than
+        # borrowing another run's identity.
+        relabelled = []
+        for row in csv.DictReader(open(table)):
+            path = DEFAULT_TREE/'raw'/'components'/row['run']/'images.json'
+            if not path.is_file():
+                relabelled.append(row['run'] + ': no images.json')
+                continue
+            aot = json.loads(path.read_text())['aot']
+            stamp = datetime.datetime.fromisoformat(aot['mtime'])
+            derived = 'aot.bzImage %d B %s' % (
+                aot['size'], stamp.strftime('%Y-%m-%dT%H:%M:%S'))
+            if row['image'] != derived:
+                relabelled.append('%s: row %r vs raw %r' % (row['run'], row['image'], derived))
+        good &= check("runs image labels come from each run's own images.json",
+                      relabelled, [], 'runs-2026-11-19.csv')
 
         # The phase columns must equal the run's own scoped.csv, counted the
         # same way: a row is a summary of a file, so the file decides.
