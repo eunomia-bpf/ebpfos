@@ -234,7 +234,6 @@ def compose_full(inputs, raw, scratch):
     # Reuse completed Source/catalog inputs when final packaging changes.
     compiled = inputs/'full-compiled'
     catalog = inputs/'full-catalog/catalog.json'
-    os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
     from tests.toolchain import build
     recipe = json.loads((inputs/'finite-compose.json').read_text())
     recipe.update(catalog=str(catalog), units=str(compiled/'compilation.json'),
@@ -257,7 +256,6 @@ def extern_probe(inputs, raw, scratch, members=None):
     # Replay the actual failing boot-only holder without invoking its body.
     # The exporter exercises object intake and JIT through the shared route.
     recipe = json.loads((inputs/'full-compose.json').read_text())
-    os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
     from tests.toolchain import build
     recipe.update(changed_members=members or ['zhaoxin_arch_events_quirk'],
         packager=str(build('component_link/native_component.cpp')))

@@ -1,12 +1,9 @@
 """Compatibility imports for retained tests; CMake builds every tool."""
 from functools import cache
 from pathlib import Path
-import os
-import shutil
 from tools import toolchain
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = Path(os.environ.get('EBPFOS_TEST_TOOLS', '/var/tmp/orgt-test-tools'))
 
 
 def kernel_headers(directory, *headers):
@@ -26,9 +23,7 @@ def kernel_headers(directory, *headers):
 
 @cache
 def libbpf():
-    library = toolchain.path('libbpf')
-    shutil.copytree(library.parent.parent/'uapi', WORK/'uapi', dirs_exist_ok=True)
-    return library
+    return toolchain.path('libbpf')
 
 
 def build(relative, *, plugin=False, companions=(), defines=()):

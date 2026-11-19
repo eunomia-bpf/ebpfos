@@ -91,7 +91,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='live-projected-', dir='/var/tmp') as directory:
         scratch = Path(directory)
-        os.environ.update(TMPDIR=str(scratch), EBPFOS_TEST_TOOLS=str(scratch/'tools'))
+        os.environ.update(TMPDIR=str(scratch))
         fixture = scratch/'module'
         fixture.mkdir()
         shutil.copyfile(ROOT/'runtime/tests/entry_link_fixture.c', fixture/'entry_link_fixture.c')

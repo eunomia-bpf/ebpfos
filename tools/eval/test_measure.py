@@ -1132,6 +1132,14 @@ class Measurement(unittest.TestCase):
                 with self.assertRaises(pytest.skip.Exception):
                     sections.test_source_constant_pools_reach_the_image_link(request, root/'scratch')
             prepare.assert_not_called()
+            # UAPI clients use the headers beside this selected SDK library;
+            # a lookup must not stage another header tree.
+            from tests import toolchain as fixture_tools
+            library = root/'sdk/libbpf/libbpf.a'
+            with patch.object(fixture_tools.toolchain, 'path', return_value=library) as locate, \
+                    patch('shutil.copytree', side_effect=AssertionError('unexpected header staging')):
+                self.assertEqual(fixture_tools.libbpf.__wrapped__(), library)
+            locate.assert_called_once_with('libbpf')
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

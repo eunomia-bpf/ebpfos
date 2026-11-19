@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 import pytest
-from tests.toolchain import ROOT, WORK, libbpf
+from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 from tools.aot.frames import frames
 

@@ -22,8 +22,6 @@ plugin = toolchain.path('test-idioms-constant_loop_counts-plugin')
 assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
 config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/eval/whole_image')
 config.environment['TMPDIR'] = '/var/tmp'
-if 'EBPFOS_TEST_TOOLS' in os.environ:
-    config.environment['EBPFOS_TEST_TOOLS'] = os.environ['EBPFOS_TEST_TOOLS']
 configuration = os.environ.get('COMPILER_TEST_CONFIG')
 overrides = json.loads(Path(configuration).read_text()) if configuration else {}
 if configuration:

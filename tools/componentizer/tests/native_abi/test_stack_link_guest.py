@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from runtime.native.native_build import additional_symbols
 import pytest
-from tests.toolchain import ROOT, WORK, libbpf
+from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import ELF
 from elftools.elf.elffile import ELFFile
@@ -118,7 +118,7 @@ def test_stack_link(guest_arguments, tmp_path):
     if args.direct_entry:
         with entries.open('a') as stream:
             stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_named32\ncompiled_named32_forward\ncompiled_subword\ncompiled_int_result\ncompiled_s8_result\ncompiled_u8_result\ncompiled_s16_result\ncompiled_u16_result\ncompiled_bool_result\ncompiled_record3\ncompiled_record4\ncompiled_record11\ncompiled_record12\ncompiled_record_arg3\ncompiled_record_arg4\ncompiled_record_arg11\ncompiled_record_arg12\ncompiled_gap\ncompiled_tail\ncompiled_gap_stack\ncompiled_tail_stack\ncompiled_union8\ncompiled_union16\ncompiled_union8_stack\ncompiled_union16_stack\ncompiled_fields\ncompiled_wide_fields\ncompiled_fields_stack\ncompiled_wide_fields_stack\ncompiled_empty_union_argument\ncompiled_empty_union_result\ncompiled_empty_union_stack\ncompiled_symbol_call\ncompiled_symbol_choice\ncompiled_packed_input\ncompiled_packed_input_stack\ncompiled_ptr_fields\ncompiled_ptr_fields_stack\ncompiled_va_byval\ncompiled_va_result\ncompiled_field_call\ncompiled_mixed_callx\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
-    run_logged(['clang-18', '-O2', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/include/uapi'), '-c', ROOT / 'runtime/link/kernel_rule.c', '-o', work / 'kernel_rule.o'], out / ('task-linker' + '.log.gz'), env=None)
+    run_logged(['clang-18', '-O2', '-I' + str(libbpf().parent.parent / 'uapi'), '-I' + str(ROOT / 'kernel/include/uapi'), '-c', ROOT / 'runtime/link/kernel_rule.c', '-o', work / 'kernel_rule.o'], out / ('task-linker' + '.log.gz'), env=None)
     run_logged(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-tests-native_abi-stack_link_driver.o'), work / 'kernel_rule.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
     module = work / 'module'
     module.mkdir(exist_ok=True)

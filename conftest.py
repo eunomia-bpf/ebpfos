@@ -31,8 +31,6 @@ def pytest_configure(config):
         return
     if config.args and all(str(path).split('::', 1)[0].startswith('tools/eval') for path in config.args):
         return
-    work = Path(os.environ.get('EBPFOS_TEST_TOOLS', '/var/tmp/orgt-test-tools'))
-    work.mkdir(exist_ok=True)
     pahole = Path('/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole')
     os.environ.setdefault('RT_NATIVE_PAHOLE', str(pahole if pahole.exists() else Path('/usr/bin/pahole')))
 
