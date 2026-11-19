@@ -62,6 +62,10 @@ repository's environment cleanup has finished.
 | Legacy module-storage constant-result launcher handoff | 2 → 0 (overlaps earlier groups) | 1 → 0 | Repair the missed caller with the same guest config; selected values, target and image stay the same |
 | KOperation binding tool/mode settings and the remaining host/guest encoder selection | 6 → 0 (`WK_*`, `KOP_*`, `RT_*`; overlaps with earlier groups) | 8 → 0 | Both make callers write guest config; preparation/count mode remain make arguments; the host encoder default moves from startup environment into its existing test-helper module |
 | Shared guest export transport and the measurement boot bridge | 1 → 0 (`KVM_EXPORT_TRANSPORT`) | 3 → 0 | Existing `export_transport` config field becomes an explicit guest argument and launcher prefix; parent serial and launcher RAM defaults stay distinct |
+| Trusted-load prepared inputs | 1 → 0 (`EBPFOS_TRUSTED_LOAD_INPUTS`) | 1 → 0 | Shared `--inputs` case option; full and recursion-only controls retain their input closure and launch mode |
+| Native word-memory and value-encoder host controls | 2 → 0 (`WK_NATIVE_CODEGEN`, `WK_NATIVE_PAHOLE`) | 2 → 0 | Shared `--codegen` and `--pahole` case options; omitted tools still skip |
+| Compiler regression input mapping | 1 → 0 (`COMPILER_TEST_CONFIG`) | 2 → 0 | The same pytest case-config file reaches lit and its existing helper adapter through explicit arguments; `%compiler_case` replaces 50 inline launches in 49 specifications |
+| Standalone context, state and AOT-export fixture configuration | 6 → 0 (2 `EBPFOS_*`, `EBPFOS_CONTEXT_RESULTS_CSV`, `AOTJIT_INPUTS`, 2 `F8_*`) | 52 → 0 | Shared case options for inputs, result CSV and derived tools; twelve repeated tool-selection pairs use one helper, with existing build defaults retained |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
@@ -135,6 +139,36 @@ mocked, transport forwarding to mocked preparation, unchanged child arguments,
 parent-death cleanup and console inactivity using ordinary Python children.
 No guest or compiler runs. All tracked Python now contains 296 occurrences,
 or 234 outside archive/history/proto: 172 fewer than `36986f4bbd`.
+The next controls also preserve the installed guest-library protocol:
+`component_version._default_library` selects the shared SDK product instead
+of installing a private temporary copy, while explicit packaging and
+`RT_COMPONENT_LIBRARY` retain their existing interfaces. Host 980 passes one
+item in 2.15 seconds; native-control host 981 passes one in 2.18 seconds,
+with compiler calls mocked, and collection 982 finds eight items in 0.54 seconds.
+Compiler-config control 983 passes one item in 1.13 seconds, including lit
+substitution with a configuration path containing spaces; 984 collects all
+61 specifications in 0.13 seconds. Its `--compiler-config` pytest spelling is
+an alias for the shared `--guest-config`, not a second configuration.
+
+At `bbc9a70090`, standalone fixture configuration removes 52 occurrences.
+Setup plan 985 completes with no tests executed; collection 987 finds 19
+standalone and two production trusted-load items in 0.42 seconds, executing
+none. These are configuration/import observations, not new safety proofs.
+Control 986 exposed one erroneous assertion against a private pytest
+attribute (one failure, one pass). The correction uses public `getoption`;
+control 988 on `dc42cb2bcb` passes both affected host items in 2.71 seconds.
+The failed attempt and all raw output remain available.
+
+The source scopes at `dc42cb2bcb` contain 239 occurrences in all tracked
+Python, or 177 outside archive/history/proto. This continuation removes
+60 occurrences: eight outside the standalone verifier and 52 inside its
+fixtures. Cumulative removal from `36986f4bbd` is 229. Excluding the standalone
+verifier as well, this continuation changes 183 → 175. These units remain
+separate from the coordinator's distinct-variable inventory. The unchanged
+extractors again reproduce the five L8 and nine L8b published rows, apart
+from the retained-data directory prefix. No image, library or compiler was
+built and no guest ran. Receipt propagation and historical/frozen compiler
+environment interfaces remain for further migration.
 
 ## Principles
 

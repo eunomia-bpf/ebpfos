@@ -276,11 +276,203 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "trusted-load inputs",
+      "before_revision": "ce35445b0e",
+      "after_revision": "9328cc07f6",
+      "selectors_in_this_group": 1,
+      "selector": "EBPFOS_TRUSTED_LOAD_INPUTS",
+      "os_environ_occurrences_removed": 1,
+      "all_tracked_Python_occurrences": {
+        "before": 296,
+        "after": 295
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 234,
+        "after": 233
+      },
+      "host_control": {
+        "job": 980,
+        "trial": "1795088663118106432",
+        "revision": "ac9feabbb3",
+        "result": "1 passed",
+        "pytest_seconds": 2.15
+      },
+      "validation_scope": "Actual full/recursion-only input handoff and missing-input skip, with guest launch mocked",
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "shared component library default",
+      "after_revision": "ac9feabbb3",
+      "os_environ_occurrences_removed": 0,
+      "host_control": {
+        "job": 980,
+        "trial": "1795088663118106432",
+        "result": "1 passed",
+        "pytest_seconds": 2.15
+      },
+      "validation_scope": "Uncached default lookup selects shared libcomponent.so; any private installation fails the mock control",
+      "installed_guest_override": "RT_COMPONENT_LIBRARY retained",
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "native word and encoder control tools",
+      "before_revision": "ac9feabbb3",
+      "after_revision": "31a2d87b5d",
+      "selectors_in_this_group": 2,
+      "selector_note": "WK_NATIVE_CODEGEN overlaps earlier consumer groups; WK_NATIVE_PAHOLE is a separate encoder role",
+      "os_environ_occurrences_removed": 2,
+      "all_tracked_Python_occurrences": {
+        "before": 295,
+        "after": 293
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 233,
+        "after": 231
+      },
+      "host_control": {
+        "job": 981,
+        "trial": "1795088777219830642",
+        "result": "1 passed",
+        "pytest_seconds": 2.18
+      },
+      "collection": {
+        "job": 982,
+        "trial": "1795088778902570204",
+        "result": "8 collected",
+        "pytest_seconds": 0.54,
+        "items_executed": 0
+      },
+      "validation_scope": "Call actual test entries and intercept selected-tool invocation before any compiler or encoder runs",
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "compiler regression case mapping",
+      "before_revision": "31a2d87b5d",
+      "after_revision": "6a9c29d0f2",
+      "selectors_in_this_group": 1,
+      "selector": "COMPILER_TEST_CONFIG",
+      "os_environ_occurrences_removed": 2,
+      "all_tracked_Python_occurrences": {
+        "before": 293,
+        "after": 291
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 231,
+        "after": 229
+      },
+      "specifications_updated": 49,
+      "inline_launches_replaced": 50,
+      "host_control": {
+        "job": 983,
+        "trial": "1795089367461794645",
+        "result": "1 passed",
+        "pytest_seconds": 1.13
+      },
+      "collection": {
+        "job": 984,
+        "trial": "1795089369122160955",
+        "result": "61 collected",
+        "pytest_seconds": 0.13,
+        "items_executed": 0
+      },
+      "followup": {
+        "alias_revision": "ca45bdc896",
+        "correction_revision": "dc42cb2bcb",
+        "failed_control": {
+          "job": 986,
+          "trial": "1795089713547111522",
+          "result": "1 failed, 1 passed",
+          "pytest_seconds": 2.76,
+          "cause": "test assertion used a private pytest attribute"
+        },
+        "fixed_control": {
+          "job": 988,
+          "trial": "1795089784909848915",
+          "result": "2 passed",
+          "pytest_seconds": 2.71
+        }
+      },
+      "validation_scope": "Public configuration alias, actual mapping reads with helper invocation mocked, lit command substitution including a path containing spaces; helper membership and assertions unchanged",
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "standalone fixture input and tool choices",
+      "before_revision": "6a9c29d0f2",
+      "after_revision": "bbc9a70090",
+      "selectors_in_this_group": 6,
+      "os_environ_occurrences_removed": 52,
+      "all_tracked_Python_occurrences": {
+        "before": 291,
+        "after": 239
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 229,
+        "after": 177
+      },
+      "repeated_tool_pairs_consolidated": 12,
+      "fixture_module_occurrences": {
+        "before": 52,
+        "after": 0
+      },
+      "setup_plan": {
+        "job": 985,
+        "trial": "1795089557997147214",
+        "result": "completed; no tests ran",
+        "pytest_seconds": 1.18,
+        "items_executed": 0
+      },
+      "collection": {
+        "job": 987,
+        "trial": "1795089715193097389",
+        "revision": "ca45bdc896",
+        "standalone_items": 19,
+        "production_trusted_load_items": 2,
+        "pytest_seconds": 0.42,
+        "items_executed": 0
+      },
+      "validation_scope": "Import and collect existing fixtures/tests; no compiled-check correctness claim and no safety check connected to the image pipeline",
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
-    "Compiler environment ABI still read by the frozen LLVM tools; preserve the compiler and image freeze",
-    "Shared guest transport, receipt journaling and runtime library selections",
-    "Guest-controller internal environment switches retained for installed inputs"
-  ]
+    "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve the implementation and image freeze",
+    "Receipt journaling across marked tests, subprocess commands, the tree runner and threaded guest launches; retain child observations while adding explicit boundaries",
+    "Historical libbpf selection and installed guest-controller/library environment protocols",
+    "Standalone effects cache configuration remains outside the migrated fixture group"
+  ],
+  "latest_source_observation": {
+    "revision": "dc42cb2bcb",
+    "baseline": "36986f4bbd",
+    "all_tracked_Python_occurrences": {
+      "before": 468,
+      "after": 239,
+      "removed": 229
+    },
+    "outside_archive_history_proto_occurrences": {
+      "before": 406,
+      "after": 177,
+      "removed": 229
+    },
+    "continuation": {
+      "before_revision": "0597100139",
+      "removed": 60,
+      "standalone_fixture_removals": 52,
+      "other_removals": 8,
+      "outside_archive_history_proto_verifier_occurrences": {
+        "before": 183,
+        "after": 175
+      }
+    },
+    "unit": "literal os.environ occurrences; selector roles and matching lines are separate units",
+    "unchanged_historical_rows_rederived": 14,
+    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-config-continuation-20261119",
+    "row_comparison": "all original fields identical apart from the original raw-directory prefix"
+  }
 }

@@ -2661,3 +2661,37 @@ attempt-owned historical execution checkout or producer. CONFIGS is correcting
 its result/sidecar/analysis now; those uncommitted paths and measure.py were
 left untouched. The separate stale stage-label repair remains with CONFIGS;
 no rendered function table is promoted by this lane from ambiguous receipts.
+
+
+KOPS 2026-11-19 12:09 UTC: the next environment-configuration batch is complete through
+source `dc42cb2bcb`. All tracked Python now has239 literal `os.environ`
+occurrences (468 at36986f4bbd); outside archive/history/proto it has177
+(406 before). This continuation removes60: **eight outside the standalone
+verifier,52 in its fixture configuration**. These are scoped source counts,
+not verified-definition gains or a distinct-variable census.
+
+Existing transport config now reaches both owned launcher links explicitly;
+parent serial and launcher RAM defaults remain distinct. Trusted-load and the
+last native compiler-control tool selectors use the same case mapping.
+Compiler pytest/lit specifications also consume that mapping; --compiler-config
+is an alias of --guest-config, with50 inline helper launches in49 specs
+replaced by the shared adapter command. The component default library selects
+the shared SDK product and preserves the installed guest override. Standalone
+fixtures consolidate12 repeated tool-selection pairs without adding any check
+to the image pipeline or changing compiled check definitions.
+
+Queued host979 passes4items,980/981/983 pass their focused items,982 collects8,
+984 collects61compiler specs,987 collects19standalone plus2production guest
+entries (none executed). Setup plan985 executed no test. The new alias
+assertion initially used a missing private pytest attribute:986 retains1failure
+and1pass. Public-getoption correction dc42cb2bcb makes988 pass both affected
+host items. All receipts/raw remain;14historical L8/L8b rows re-derived
+identically apart from their original raw-directory prefix. Engineering and
+testclean records retain source snapshots and separate the scopes.
+
+Kernel pin7538567c23 and the LLVM implementation stay frozen. These are host
+configuration observations: **zero guest runs,zero image/library/compiler
+builds,zero new definition proofs**, and unchanged six measurement definitions.
+Receipt propagation still crosses subprocess/tree/thread boundaries and keeps
+its current interface pending their explicit migration; historical/frozen
+compiler and installed-controller protocols also remain. No KOPS job is pending.

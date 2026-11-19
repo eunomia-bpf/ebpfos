@@ -4384,3 +4384,51 @@ compiler, guest or image build runs. Relative to `0597100139`, three more
 literal occurrences disappear: all tracked Python299→296, or237→234 outside
 archive/history/proto. This is configuration validation, with zero new
 definition proofs and unchanged measurement definitions.
+
+### Shared case configuration and standalone fixture selections, November 19
+
+The remaining production input/tool selectors now use the existing case
+mapping: trusted-load inputs, native word-memory codegen and native value
+encoding. Both trusted-load modes keep the same files and launch options.
+The component binding's default library now points to the shared SDK product;
+the installed guest-library override and explicit packaging API are retained.
+Host980 passes one existing item in2.15 seconds, and host981 passes one in2.18
+seconds. Tool invocation is mocked and stopped before compilation/execution.
+Collection982 finds eight items in0.54 seconds, executing none.
+
+Compiler helpers now consume this same mapping through pytest's shared
+`--guest-config` (`--compiler-config` is an alias), lit's `compiler-config`
+parameter, and the existing adapter's `--config` argument. Fifty inline
+launches in49 specifications use `%compiler_case`; registered helpers,
+required arguments, temporary-output handling and FileCheck expectations
+remain unchanged. Host983 passes in1.13 seconds, with actual mapping reads,
+mocked helper execution and lit substitution, including spaces in the config
+path. Collection984 retains61 specifications in0.13 seconds.
+
+Standalone context/state/AOT-export fixtures migrate six selector roles.
+One input-selection helper replaces twelve identical derived-tool pairs;
+the original build defaults and all compiled checks remain as before.
+Their52 `os.environ` occurrences disappear. Setup plan985 completes with
+no tests executed; collection987 finds19 standalone and two production
+trusted-load entries in0.42 seconds, executing none. Standalone checks stay
+outside the image pipeline. These observations establish import/collection
+and configuration handling, not compiled-check correctness or guest execution.
+
+The shared-config follow-up exposed an error in the newly added test:
+986 retains one failure against a private pytest attribute and one passing
+item. The public `getoption` correction is `dc42cb2bcb`;988 passes both
+affected host items in2.71 seconds. All failed and passing raw outputs stay.
+
+From `0597100139` to `dc42cb2bcb`, all tracked Python changes299→239
+occurrences, or237→177 outside archive/history/proto. Eight removals are in
+the production/test framework and52 in standalone fixtures; excluding the
+standalone verifier as well gives183→175. The cumulative, consistently scoped
+source reduction from `36986f4bbd` is229 occurrences. All14 historical L8/L8b
+rows re-derived identically apart from the original raw-directory prefix.
+There is no new definition proof, compiler/library/image build or guest run.
+
+Remaining receipt journaling crosses marked tests, subprocess commands,
+the tree runner and threaded guest launches. Removing its environment bridge
+before each boundary has an explicit argument would lose child observations.
+The installed component-library protocol and historical/frozen compiler
+environment interfaces also remain; this batch does not claim their removal.
