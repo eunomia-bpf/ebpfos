@@ -1,0 +1,39 @@
+{
+  "scope": "Compiled-only dynamic profiles on the existing minimal image; no matched Native arm",
+  "producer_revision": "a9fb3c7c94 (coordinator record, not recovered from input receipt)",
+  "kernel_checkout": "7538567c23",
+  "image": "aot",
+  "configuration": "01-minimal",
+  "boot_image_bytes": 4404224,
+  "boot_image_mtime_ns": 1795067538965799182,
+  "elf_bytes": 110579552,
+  "elf_mtime_ns": 1795067531538804813,
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "guest_vcpus": 4,
+  "guest_memory_mib": 2048,
+  "requested_guest_seconds": 2400,
+  "requested_QMP_rounds": 30000,
+  "sampling_interval_seconds": 0.1,
+  "callers": "One mechanical ORC ordinary-call frame; exception/non-call frames unresolved",
+  "workloads": {
+    "fork": {
+      "job": 1579,
+      "trial": "1795100191265243526",
+      "reader_revision": "555aa69141",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261119-minimal-compiled-fork-long/aot",
+      "report_job": 1591,
+      "report_trial": "1795103034643733521"
+    },
+    "file_stat": {
+      "job": 1580,
+      "trial": "1795100303365657122",
+      "status": "running"
+    }
+  },
+  "limits": "QMP-paused instrumentation and shared host; no Native performance ratio, per-call gap decomposition or mapped-page sweep. Source/image identities stay separate."
+}

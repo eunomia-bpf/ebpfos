@@ -4233,3 +4233,73 @@ restriction is introduced. Both exact targets passed separate make dry-runs;
 54–55 GiB was available and each has a 12 GiB hard allocation. The current
 workload does not add a mapped-page sweep or rebuild its executable. Pending
 long captures establish no new ratio, per-fork gap attribution or hot-spot fix.
+
+
+### Existing minimal image: long fork capture, November 19
+
+Job 1579 completes on the original minimal compiled image: reader 555aa69141,
+kernel checkout 7538567c23, 14:56:31–15:36:56 UTC. The recorded image and ELF
+sizes/timestamps match at start/end; the complete input observations compare
+equal. The guest completes 23,100,000 instrumented work units in 2,416.51 seconds.
+Its 104.61 us/unit text is QMP-instrumented diagnostic output, not an ordinary
+fork benchmark or Native ratio. Profile batches check duration only between
+whole batches; the requested window is 2,400 seconds. The setup is in
+minimal-compiled-profiles-20261119.json.
+
+There are 91,268 actual RIP observations (22,817 on each of four vCPUs), above
+the 30,000-observation goal. The sampler completes 22,818 of 30,000 requested
+rounds, recording Broken pipe at guest exit. Its 132.309 seconds of observation
+work are instrumentation, not workload cost to subtract. Guest/controller rc 0
+and this partial sampler condition are separate observations, both retained.
+The existing reducer's unchanged idle definition yields 22,295 non-idle samples;
+2,441 are user/unknown-address samples and remain in that denominator. Ordinary
+ORC call frames resolve 86,239 observations including idle; 2,441 are outside
+image text and 2,588 are non-call frames. No complete stack or statistical
+independence is established.
+
+| Leading non-idle symbol | Samples | Non-idle share | Observed ordinary caller |
+| --- | ---: | ---: | --- |
+| asm_exc_page_fault |2,307|10.3476%|Unavailable: all 2,307 are non-call frames |
+| next_uptodate_folio |1,296|5.8130%|filemap_map_pages: 1,296 |
+| _raw_spin_lock |1,272|5.7053%|pte_offset_map_lock 478; pmd_install 296; __pmd_alloc 153; __pud_alloc 110 |
+| .__bpf_native___default_send_IPI_dest_field_1_1 |886|3.9740%|default_send_IPI_single_phys: 886 |
+| .__bpf_native___zap_vma_range_2_4 |775|3.4761%|unmap_vmas: 775 |
+
+This observes page-fault entry, file-backed fault-around and page-table locking
+on the selected image. next_uptodate_folio is reached by filemap_map_pages in
+mm/filemap.c; that path also calls pte_offset_map_lock. The capture carries no
+VMA/file identity, so it does not identify which mappings faulted. The ordinary
+caller mechanism intentionally leaves exception frames unresolved. These are
+hot spots on the compiled boot image, which contains staged Native boundaries;
+the histogram does not claim every sampled body is a JIT program. All symbol
+and resolved caller rows are retained in minimal-fork-profile-20261119.csv and
+minimal-fork-callers-20261119.csv, including unknown addresses and idle callers.
+
+Host exposure is substantial: 2,204 host observations, maximum load1=13.34,
+128,065.312506 ms summed recorded vCPU runqueue wait over a 2,416.375737579-second
+marker window, guest steal deltas zero. Discovery/component preparation and
+file guests 1586–1588 overlap. Zero reported steal does not establish host
+exclusivity. Scheduler runtime and equal-vCPU QMP sample shares have different
+weights; neither their multiplication nor host-wait subtraction decomposes a
+per-fork gap. No samples or outliers are removed from these distributions.
+
+The existing compare.py now offers --profile for this single captured image,
+keeping all-vCPU and non-idle denominators separate and retaining original
+sampler/caller/contention diagnostics. It constructs no Native arm. Host proof
+initially failed because my first reader used a gzip helper on plain metadata;
+job 1589 likewise failed. c2258098da fixes that format mistake without changing
+raw data. Focused existing host node passes 1 in 3.64 seconds after its dry-run;
+logs/JUnit single-profile-controls-fixed* are retained beside the initial
+failure. Report 1591 replays the capture successfully; no new samples or guest
+belong to that reduction. The focused control also checks the empty/idle case,
+0.1 all-vCPU versus 1.0 busy fraction and unchanged full-workload network setup.
+No public test node or six-number definition is added.
+
+The network Native is unmatched and there is no mapped-page sweep in this
+capture. Thus the historical isolation fork gap, its growth with mapped pages
+and the effect of changing these hot spots remain unestablished here. Kernel
+and compiler stay frozen; this result changes no body, image, benchmark setting
+or paper number. File-stat job 1580 runs next on the same compiled image. Existing
+cyclictest/stress-ng tools-only pilot 1590 is queued after 1580, preserving its
+existing 1,000 us interval and bounded diagnostic work counts while omitting
+unused loopback setup. It supplies no PostgreSQL load or paired real-time claim.
