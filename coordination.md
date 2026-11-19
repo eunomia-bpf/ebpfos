@@ -3089,6 +3089,32 @@ unchanged extractors were not replayed. Remaining work is genuine frozen
 compiler/guest/callback compatibility, plus historical command cleanup with
 the owning lane; the standalone cache mapping no longer needs another turn.
 
+KOPS 2026-11-19 13:53 UTC: applied the13:41assignment, case5write-up first.
+The current entry now points to experiments/case5-verified-view/
+census1502-analysis.md and its existing config. Added kernel/source and image
+context to that report, preserving all8eb891794e definition/path/subsystem
+tables and their denominator: union1,446verified labels/2,226exact matches,
+140matched unknown and198unmatched retained names. The latter remain outside
+the matched denominator and visible beside it; no new load or count is taken.
+
+The frozen a9fb3c7c94 and publisher1e1faaa9eb Git entries both pin7538567c23.
+The1502Native guest observation is5,018,624bytes/2026-11-18T18:18:13Z,
+attributed to CORE's repository report of18batch receipts. Its remote raw
+is absent locally; no cross-Workspace copy or independent read is claimed.
+The publication names native.vmlinux but records images=[] and input_use
+unrecorded, so that ELF's byte/mtime binding stays absent.1495's separate
+AOT context is6,562,816bytes/17:15:35, with its retained component observation
+and CORE's boot rc=0 record explicitly scoped. Current mutable images supply
+no missing historical identity. Static path sets were not rebuilt for1502.
+
+The source pins, JSON references and four existing path rows were checked;
+this is documentation-only work, with no queue job, image/unit/library build,
+guest or new proof. The old execution record is preserved as history and is
+marked superseded for current work; plan.md was left unread. This completes
+the assigned case5write-up without changing paper/story/design/settings or
+the six definitions. Environment cleanup batch102d4673c3 already followed
+its host-control validation; remaining protocol work retains frozen inputs.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:
