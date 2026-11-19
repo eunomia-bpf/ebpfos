@@ -80,7 +80,14 @@ For each milestone, when reached:
     that file. **That path holds a different image from 2026-11-19T05:52:18**,
     when the `01-minimal` rung build relinked it in place (4,404,224 B); the
     frozen image is identified by its own `images.json` records, not by what
-    `inputs/aot.bzImage` is today. That `01-minimal` build is the **only** rung
+    `inputs/aot.bzImage` is today. **Its bytes are not retained anywhere**:
+    `images.json` records size and mtime only, the run's `guest-output.tar.gz`
+    holds logs and its staging holds per-phase `image.tsv` manifests, and no
+    6,562,816-byte bzImage survives under the store or `/var/tmp` (the other
+    retained image, `raw/isolation-image-20261114T1502.bzImage`, is 6,259,712 B
+    -- an earlier build). Every figure below therefore cites a measured run
+    identified by that record, and none of them can be re-booted without an
+    image build, which the 08:25 order forbids. That `01-minimal` build is the **only** rung
     image produced since, and under the operator's 2026-11-19 08:25 order
     ("禁止重新构建镜像???") it is the last one: no `tree.mk` image, `config`,
     `native`, `export` or `boot` build runs again. `02-network` was attempted
