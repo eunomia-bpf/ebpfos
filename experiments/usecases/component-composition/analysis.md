@@ -8620,3 +8620,40 @@ without a range test is a load through an `address_word` scalar — which is
 exactly the shape a compiled definition uses when it trusts a word it read from
 kernel memory, and the shape an injected bug turns into a dereference of a
 value entry.
+
+### The `uninit-slot` injection folded, and why the obvious fix does not work
+
+`uninit-slot`'s candidate body came out **58 instructions against the image's
+66** — shorter while its source adds a read — and no `0x5a5a5a5a` sentinel
+survived, so the injected read was compiled away and the variant carries no
+evidence. The cause is in the tree's own compile line, not in the
+injection: `build/mm/.filemap.o.cmd` carries
+`-ftrivial-auto-var-init=zero`, from `CONFIG_INIT_STACK_ALL_ZERO=y`
+(`kernel.config:1855`). Every function's local slot is written with zero
+before it is read, so in this configuration a plain C local can never be read
+uninitialised: the disassembly of the volatile attempt shows the store
+(`*(u64 *)(r10 - 0x40) = 0x0`, instruction 21) immediately before the load
+(instruction 22). Making the slot `volatile` keeps the load but not the
+absence of a store, so `volatile` alone answers the wrong question.
+
+What does work is an `asm` that claims to write the slot: with
+`asm volatile("" : "+m"(mark));` before the read, the compiler drops its zero
+store (the slot becomes an asm output) and the body reads `*(u64 *)(r10 -
+0x20)` with no write to that slot anywhere in the function — the verifier's
+"invalid read from stack". Built through `versions.py --agent-source` into
+`raw/components/case2-uninit-asm-filemap`: candidate 55 instructions, the
+read at instruction 21 of that body, `source_changed` and `code_changed` both
+set. Whether the verifier *rejects* it is a measurement, and the measurement says
+**no**: run `case2-v-uninit-asm-20261119-dry` loaded the body
+`verified_error 0`, `tier verified`, `refused 0`. The disassembly gives the
+reason — the slot read at instruction 21 (`r10 - 0x20`) is written at
+instruction 12 (`= 0x3`, the `xas_reset` store) on the reaching path, so the
+asm output only moved the compiler's own zero store to another role and the
+read stayed initialised. Recorded in `uninit_form.md`; the class still has no
+admitted-into-evidence formulation.
+
+The class is expressible in the corpus, so a rejection here would be the
+ordinary verdict rather than a corner case: 44 census definitions are
+rejected with an `invalid read from stack` sentence (`stack` class, e.g.
+`proc_task_name` `R1 off=0 size=1`), all 44 `rejected`
+(`raw/verified-census-20261118T211847Z/entries.csv`).
