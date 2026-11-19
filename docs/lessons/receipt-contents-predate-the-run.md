@@ -1,5 +1,16 @@
 # A receipt's contents can belong to an earlier attempt
 
+The November 19 archive reader repair adds a related metadata-order trap:
+`tools/eval/whole_image/report.py:previous_reports` used an identity only when
+its tar member followed the summary. A streaming archive with the same
+identity before the summary therefore lost a matching baseline. The reader
+now holds the compressed identity until needed, preserving a summary's own
+context and its existing filters. The synthetic host control fails before
+the repair and the affected two-item module passes afterward, including
+nested externally bundled history. See the
+[cleanup report](../../experiments/testclean/applied/analysis.md); this fixes
+metadata selection rather than asserting any new kernel result.
+
 A durable path is not evidence that its *content* describes the run you are
 citing it for. On 2026-11-14 the composition analysis reported
 `inputs/export/batch-006/receipt.json` as the invocation of the running export

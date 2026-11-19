@@ -21,3 +21,4 @@ utc,check,result,evidence
 2026-11-03T10:03:54.046156+00:00,full_lit_recount,57 passed,results/testcut-recount/lit.log
 2026-11-19T12:14:13.423656+00:00,report_streams_final_affected_subset,40 passed; 0 new collected items; 8.34 s,results/test-framework-cleanup-20261119/report-streams-final.xml
 2026-11-19T12:14:13.423656+00:00,retained_observer_decode_comparison,all records equal in 4 original streams; no new samples,results/test-framework-cleanup-20261119/report-streams-retained.json
+2026-11-19T12:54:00.035106+00:00,archive_metadata_order,2 host items passed; no new collected item; no guest,results/test-framework-cleanup-20261119/history-order-fixed.xml

@@ -533,3 +533,26 @@ its import dependency and compact decoder, not that archival behavior. No
 project raw directory was bundled, moved or removed by this lane. The final
 module run and archive control add zero collected items, leave the full-root
 confirmation with its owner, and establish no kernel execution result.
+
+### Streaming archive metadata order, November 19
+
+A focused host fixture exposed a behavioral defect beyond formatting:
+`previous_reports` discarded a matching historical baseline when its tar
+identity member preceded its summary. The same metadata was selected with
+the opposite member order. The existing archive-resume item now includes
+the reproduction, with no new collected test. On `5a08772a24` it selects
+only two of three eligible synthetic baselines and fails in 1.55 seconds.
+
+`c4c3ea8539` keeps an earlier identity member's compressed bytes until a
+summary needs them. A summary's own comparison context still takes
+precedence, so an unused malformed identity remains unused. The original
+diagnostic, benchmark, future-run and mismatched-context filters remain.
+Direct saved summaries still supersede their archive, and direct text
+decoding and archived binary JSON decoding retain their distinct contracts.
+Both the ordinary archive directory and externally bundled streaming history
+are covered, including the existing gradient reader's nested-archive path.
+The affected two-item module passes in 1.59 seconds. Logs are
+`history-order-red.log/xml` and `history-order-fixed.log/xml` under the existing
+cleanup raw directory. This is synthetic transport evidence, not a newly
+measured historical result; no raw, measured value or six-number definition
+is changed. The frozen compiler and kernel are untouched.
