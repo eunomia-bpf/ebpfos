@@ -8,7 +8,6 @@ from collections import Counter, defaultdict
 import argparse
 import csv
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -169,9 +168,9 @@ def refresh_attribution(component, failure):
 
 
 def build_loader(config, out):
-    library = config.get('libbpf') or os.environ.get('EBPFOS_LIBBPF_ARCHIVE')
+    library = config.get('libbpf')
     if not library:
-        raise ValueError('component census requires its image libbpf archive (--component-config libbpf or EBPFOS_LIBBPF_ARCHIVE)')
+        raise ValueError('component census requires its image libbpf archive (--component-config libbpf)')
     binary = out/'component-load'
     command = ['clang-18', '-O2', '-static', '-ffunction-sections', '-Wl,--gc-sections',
                '-I'+str(ROOT/'kernel/tools/lib'),

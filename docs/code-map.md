@@ -2003,7 +2003,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide compile queue fixture implementation; entry points `queued0`, `queued1`, `queued2`. | [compile_queue_fixture.c](../tools/eval/whole_image/compile_queue_fixture.c) |
 | Retain emitted call data for historical diagnostics without load screening. | [compiled_calls.py](../tools/eval/whole_image/compiled_calls.py) |
 | Publish joined compiler outcomes before load preparation, without new tools. | [compiler_checkpoint.py](../tools/eval/whole_image/compiler_checkpoint.py) |
-| Compile and measure the compiler's components in KVM. | [component_census.py](../tools/eval/whole_image/component_census.py) |
+| Compile and measure the compiler's components in KVM; the matching recipe's `libbpf` field supplies the loader archive. | [component_census.py](../tools/eval/whole_image/component_census.py) |
 | Provide component load implementation; entry points `main`. | [component_load.c](../tools/eval/whole_image/component_load.c) |
 | Replace rebuilt component records and prepare one whole-image transaction. | [component_replay.py](../tools/eval/whole_image/component_replay.py) |
 | Use the shared source pipeline to distinguish body admission from entry refusal. | [context_admit.py](../tools/eval/whole_image/context_admit.py) |
