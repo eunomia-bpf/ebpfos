@@ -8124,3 +8124,31 @@ case study:
    `address_word` acceptance to a word whose value the source proves non-value
    (or to loads that mask the low bits), rather than an unqualified
    fault-handled load. That is a verifier rule, so it needs the operator.
+
+### One variant's defect is not in the object it measured: `uninit-slot`
+
+Checking each variant's compiled body against its source turned up one whose
+injection the compiler removed, and it matters for how the five are read.
+
+- `uninit-slot`'s source reads `mark` before the only store to it, with a
+  sentinel (`before == 0x5a5a5a5a`) to keep the load from being folded away
+  (`candidate/source/mm/filemap.c:1889-1896`).
+- In the object that ran (`prepared/76/bound.o`), the sentinel constant
+  `0x5a5a5a5a` **does not appear at all**, and the three frame loads are
+  `r10-0x20`, `r10-0x38`, `r10-0x26` — `XA_STATE`'s own fields, not `mark` or
+  `other`. There is no read of either slot anywhere in the 58 instructions.
+- The instruction count says the same thing without disassembly:
+  `versions.csv` records `baseline_instructions 66` and
+  `candidate_instructions 58`. A variant that adds a read of a fresh slot
+  arrives **8 instructions shorter** than the baseline, i.e. the compiler
+  folded the uninitialised read and shortened the path.
+
+So `uninit-slot`'s `verified` verdict is a verdict on a body that no longer
+contains the injected defect. It is not evidence either way about the claim,
+and it should not be counted as "an uninitialised read was admitted". The other
+variants were checked the same way and their injections survive: `scalar`'s
+`*(u64 *)(r7 + 0x0)` is instruction 24 (see above), `memerr`'s dropped
+`xa_is_value` leaves `if r7 == 0x0 goto LBB0_13` as the only null test before
+`r1 = *(u32 *)(r7 + 0x34)`, `logic` swaps `xas_reload` for `xas_load` (a
+different call, not foldable), and `frame-overrun` grows from 66 to 90
+instructions around the 8704-byte frame.
