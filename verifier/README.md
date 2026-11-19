@@ -15,11 +15,18 @@ Operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额�
 Build and run explicitly, only from this directory's entry points:
 
     make -C verifier
-    make -C verifier test
+    make test PYTEST_ARGS=verifier
     python3 verifier/offline.py --corpus /workspaces/store/trees/edit-loop-native/inputs --out results/safety/offline
 
 Heavy builds/tests/corpus runs use the existing queue with lane SAFETY. The
 input tree is read without its lock and is never an output destination.
+
+CLI controls also have specifications in `tests/compiler/cases/` and use the
+same pytest entry. They require their original prepared tools through
+`COMPILER_TEST_CONFIG`; missing inputs are explicit skips, not successful
+checks. The old separate test recipe is retained in
+`archive/tests/legacy-verifier-test.mk`. The standalone build target remains
+local to this directory and connects no check to the image pipeline.
 
 The reader parses compiled source LLVM IR once per module and reports every
 defined function as JSON Lines. An optional --baseline directory supplies

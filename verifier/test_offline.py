@@ -1,4 +1,4 @@
-"""Standalone negative/positive controls; never collected by root tests."""
+"""Standalone negative/positive controls; the shared pytest adapter supplies inputs."""
 import argparse
 import json
 from pathlib import Path

@@ -904,5 +904,125 @@
     },
     "external": [],
     "unknown": []
+  },
+  {
+    "path": "verifier/test_offline.py",
+    "required": [
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [
+      "prepared standalone verifier tool inputs"
+    ],
+    "unknown": []
+  },
+  {
+    "path": "verifier/tools/componentizer/effects/test_complete_source.py",
+    "required": [
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [
+      "prepared standalone verifier tool inputs"
+    ],
+    "unknown": []
+  },
+  {
+    "path": "verifier/tools/componentizer/effects/test_contracts.py",
+    "required": [
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [
+      "prepared standalone verifier tool inputs"
+    ],
+    "unknown": []
+  },
+  {
+    "path": "verifier/tools/componentizer/effects/test_image.py",
+    "required": [
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [
+      "prepared standalone verifier tool inputs"
+    ],
+    "unknown": []
+  },
+  {
+    "path": "verifier/tools/componentizer/effects/test_shared_storage.py",
+    "required": [
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [
+      "prepared standalone verifier tool inputs"
+    ],
+    "unknown": []
+  },
+  {
+    "path": "verifier/tools/componentizer/effects/test_type_authority_source.py",
+    "required": [
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [
+      "prepared standalone verifier tool inputs"
+    ],
+    "unknown": []
   }
 ]
