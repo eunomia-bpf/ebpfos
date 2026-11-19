@@ -1,2 +1,3 @@
 date,phase,execution,boot_result,new_verified_definitions,result,raw
 2026-11-19,case5_resume,source_and_artifact_inspection,not_run,,frozen_image_and_complete_view_unestablished,/workspaces/store/trees/edit-loop-native/raw/case5-resume-20261119
+2026-11-19,retained_path_tables_956,parallel_host_summary,not_run,,four_historical_paths_not_completely_verified,/workspaces/store/trees/edit-loop-native/raw/case5-retained-paths-resume-20261119

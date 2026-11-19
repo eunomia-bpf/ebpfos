@@ -1,0 +1,74 @@
+{
+  "scope": "retained_static_path_tables",
+  "measurement_definitions": "unchanged",
+  "paths": [
+    {
+      "table": "experiments/case5-verified-view/read-write-fsync.csv",
+      "reachable": 2185,
+      "covered": 2027,
+      "verified": 1220,
+      "counts": {
+        "verified": 1220,
+        "not-in-census": 158,
+        "rejected": 687,
+        "incomplete": 99,
+        "budget_exceeded": 21
+      },
+      "share": 0.6018746916625555,
+      "all_static_reachable_verified": false,
+      "container_execution": "unmeasured",
+      "image_identity": "inherited_from_table_producer"
+    },
+    {
+      "table": "experiments/case5-verified-view/copy-up.csv",
+      "reachable": 1697,
+      "covered": 1535,
+      "verified": 921,
+      "counts": {
+        "verified": 921,
+        "not-in-census": 162,
+        "rejected": 536,
+        "incomplete": 66,
+        "budget_exceeded": 12
+      },
+      "share": 0.6,
+      "all_static_reachable_verified": false,
+      "container_execution": "unmeasured",
+      "image_identity": "inherited_from_table_producer"
+    },
+    {
+      "table": "experiments/case5-verified-view/lookup-permission.csv",
+      "reachable": 1355,
+      "covered": 1230,
+      "verified": 732,
+      "counts": {
+        "verified": 732,
+        "not-in-census": 125,
+        "rejected": 438,
+        "incomplete": 48,
+        "budget_exceeded": 12
+      },
+      "share": 0.5951219512195122,
+      "all_static_reachable_verified": false,
+      "container_execution": "unmeasured",
+      "image_identity": "inherited_from_table_producer"
+    },
+    {
+      "table": "experiments/case5-verified-view/all-paths.csv",
+      "reachable": 2424,
+      "covered": 2237,
+      "verified": 1371,
+      "counts": {
+        "verified": 1371,
+        "not-in-census": 187,
+        "rejected": 732,
+        "incomplete": 112,
+        "budget_exceeded": 22
+      },
+      "share": 0.6128743853375056,
+      "all_static_reachable_verified": false,
+      "container_execution": "unmeasured",
+      "image_identity": "inherited_from_table_producer"
+    }
+  ]
+}

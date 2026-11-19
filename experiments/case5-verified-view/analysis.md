@@ -37,3 +37,25 @@ verified subset does not establish that claim. These limitations have been
 sent through coordination.md for the frozen-run owner. Kernel, verifier,
 compiler, benchmark settings and design remain unchanged. No private image
 or source copy was created, and all raw data is retained.
+
+The existing paths.py now also summarizes retained path tables in parallel.
+It preserves the original covered-definition denominator and adds a separate
+all_static_reachable_verified observation. This is a report field, not a
+runtime enforcement rule or a new admission check. Job956 passed the actual
+four-table invocation on committed c549d26dcd using4GiB, sampled PSS22617088
+bytes. Both the target dry-run and full tree dry-run completed successfully.
+
+| Retained historical path | Verified / covered | Missing census rows | Every static reachable row verified |
+| --- | --- | --- | --- |
+| Read/write/fsync/mmap |1220/2027|158|false|
+| Copy-up |921/1535|162|false|
+| Lookup/permission |732/1230|125|false|
+| Union |1371/2237|187|false|
+
+These are the same historical CSV rows underlying plan.md, with no newly
+verified definition. For the union, the remaining covered rows comprise732
+rejections,112 incomplete and22 budget stops. An incomplete or absent row
+is not silently treated as verified. The static graph's unresolved indirect
+edges remain an additional limit. No table summary is a frozen configuration
+measurement, container execution claim, exploit prevention result or
+throughput result. All six common measurement definitions remain unchanged.
