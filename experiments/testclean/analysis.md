@@ -5313,3 +5313,50 @@ six measurement definitions stay; compiler/guest/image/new proof counts zero.
 The earlier unrelated green reporter/census controls are not replayed.
 This completes the unused-entry scope and supplies no global70percent claim.
 Data: [whole-image-entry-cleanup-20261119.json](whole-image-entry-cleanup-20261119.json).
+
+## Retired census-supervisor entry, 2026-11-19
+
+The existing open_image_watch module retains receipt/report helpers used by
+checkpoint_delta, hint_triage, frontier and host I/O controls. Its main
+supervisor entry is absent from CENSUS, has no direct __main__ guard and has
+no tracked Python caller. Source2610a1c241 archives only that88-line entry
+and its argparse import in a92-line historical fragment with README pointers.
+The fragment requires its original globals and is not a relocated runnable
+command. Entry bytes matchc6c6b4fe92. The live module309→219lines(-90including
+import/spacing), with every other AST node unchanged. No test/support source,
+public item, compiler/runtime check or new command is added.
+
+The initial four-file scope overlapped changes arriving during the scope
+notice's pull: USECASE9045be69c1 had already archived scope_class_compile and
+scope_class_load and retained/adapted scope_terminal_authority;5fac13f739 fixes
+its packed fixture. That reader now has a direct host test caller. The attempted
+four-file edit stopped at the first absent builder before changing any file.
+The scope correction is committed: KOPS leaves all three with USECASE's work
+and changes only open_image_watch. Their source reductions are not KOPS gains.
+The source push also retained both sides of a shared README append conflict.
+No source or helper was restored from an older version.
+
+Queue1021/trial1795107720261039520 passes the existing measurement I/O host
+item on2610a1c241 in3.11s with16workers/4GiB after its dry run. It imports the
+retained receipt library and checks its packed writer, together with existing
+metadata controls using synthetic inputs and intercepted processes. The newly
+retained terminal-reader fixture is part of upstream support, not new KOPS
+test code; its collector/guest processes are intercepted too. The archived
+supervisor is not executed. This is not runtime proof of every receipt helper.
+Some helpers intentionally retain their current-source evidence capture, so
+no claim that every possible helper output is byte-identical follows merely
+from retaining their implementations.
+
+Receipt: `/workspaces/store/queue/job-1021/trials/1795107720261039520/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-retired-census-supervisor-host-20261119/kops-host-controls.log`.
+The outer01-minimal image make-n output matches the original before bytes,
+make/cmp rc0, at `raw/build-cleanup-cmake-20261119/after-census-supervisor/image.log`.
+The full census/live dry runs and generated stage include are not rerun here;
+the prior run.py metadata-edge handoff remains with the normal build owner.
+
+Compiler, supervisor/collector, guest/image builds and new definition proofs
+are zero. Current measurement definitions, benchmark/resource settings,
+frozen kernel/C++ implementation and CORE pipeline files stay. Previous
+unrelated green tests are not independently repeated. The unused-entry cleanup
+is complete in this one-module scope; no whole-tree70percent result is claimed.
+Counts: [census-supervisor-entry-cleanup-20261119.json](census-supervisor-entry-cleanup-20261119.json).

@@ -137,6 +137,9 @@ samples produce ten byte-equal CSV/JSON/Markdown outputs. Only report function
 bodies are executed; subprocesses are intercepted, and archived build/guest
 handlers are not imported or run. This is format/calculation compatibility,
 not a replay of historical timing measurements.
+It also imports the retained census receipt library and checks its packed
+writer through the existing I/O controls after archival of the unregistered
+supervisor entry. The supervisor and reporting collectors are not launched.
 
 For the component census, put the matching static archive in the `libbpf`
 field of `--component-config`. The loader uses that field directly; the

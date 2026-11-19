@@ -657,3 +657,14 @@ baseline. The stage graph is not regenerated: units.mk names this module as a
 metadata prerequisite, so the next normal build can revisit that edge. This
 is not a compiler-stage change or a compiled-image result. Detailed scope and
 limits are in `experiments/testclean/whole-image-entry-cleanup-20261119.json`.
+
+The old unregistered census-supervisor entry is also archived in `2610a1c241`.
+`open_image_watch.py` keeps all receipt/report helpers and module values,
+shrinking from 309 to 219 lines; the 88-line entry body stays unchanged in a
+92-line historical fragment. No test/support source or public item is added.
+Queue1021 passes the existing host I/O item in 3.11 seconds, with synthetic
+inputs and intercepted processes. The outer image dry-run matches the original
+baseline; no supervisor, collector, compiler or guest runs. This scope excludes
+USECASE's preceding class-builder archival and retained terminal-authority
+reader work. Counts and limits are in
+`experiments/testclean/census-supervisor-entry-cleanup-20261119.json`.
