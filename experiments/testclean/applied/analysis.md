@@ -327,3 +327,29 @@ resolve it. The preview is a reporting diagnostic, not new minimal coverage.
 The retained-label reconciliation is handed to CORE and CONFIGS. Final root
 collection still selects 331/628 items (297 guest deselected), 1.49 seconds;
 the full-root execution result remains historical.
+
+The next concrete class is completed in `4858f6f230`: seven gzip JSON-lines
+read loops in four scope modules share `tools.common.json_lines`, retaining
+streaming instead of decoding a complete file before its caller can act.
+List returns, field projection, false-record skipping, duplicate-ID errors,
+completed-baseline matching and `Pending` causes remain at the caller.
+Production file totals are 1,029 → 1,027; test lines 1,960 → 2,007. The new
+stream-order control requires a duplicate-ID error to precede a later damaged
+record, so an eager replacement would fail it.
+
+Its first host run stopped before the new helper at a concurrently added
+launcher control importing retired `prepare_tools`; KOPS repaired that
+independent import in `b737c1b859`. The initial traceback is retained as
+`json-lines.log/xml`; after that fix the existing node passes in 1.77 seconds.
+The complete affected 30-item subset then passes in 1.93 seconds
+(`after-json-lines-subset.log/xml`). These are host controls with mocked
+component guests. Seven parser sites become one implementation without a
+new collected test or compiler/verifier condition.
+
+Twenty original metric payloads are encoded as retained JSON-lines data and
+match the common stream reader, the existing list readers and image-field
+projection (`json-lines-retained.json`). The indexed context/ranking policies
+use synthetic fixtures because metric payloads carry no source-function IDs;
+that scope is explicit. Original metrics are untouched, and this data-format
+proof establishes no kernel result. The preceding handoff's JSON-lines NEXT
+item is therefore complete; historical label reconciliation remains open.

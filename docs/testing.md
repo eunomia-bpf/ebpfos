@@ -568,3 +568,9 @@ gzip policy differences and retained replacement pages. Twenty original
 metric documents also match eight compressed adapters; the nine CSV
 callers match the real twenty-arm reduction. These are host data-I/O
 checks; no additional kernel execution or full-root pass is claimed.
+The subsequent streaming JSON-lines class also passes the affected 30-item
+subset in 1.93 seconds (`4858f6f230`, `after-json-lines-subset.log/xml`).
+The same existing I/O item covers projections, false records, duplicate-first
+stream ordering, `Pending` causes and completed-baseline joins. An initial
+concurrent launcher import failure is retained and was fixed by KOPS before
+the passing run. No collected item or guest was added.
