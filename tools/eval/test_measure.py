@@ -1211,6 +1211,26 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 with self.assertRaises(pytest.skip.Exception):
                     trusted.test_trusted_load(request, root/'trusted-work', False)
             launch.assert_not_called()
+            from tools.componentizer.whole_kernel import test_native_word_memory, test_native_value_encoder
+            for module, node, option, run_case in [
+                (test_native_word_memory, 'test_native_frame_unaligned_words[False-byval]', '--codegen',
+                 lambda: test_native_word_memory.test_native_frame_unaligned_words(request, root/'word', 'byval', False)),
+                (test_native_value_encoder, 'test_native_value_prototypes', '--pahole',
+                 lambda: test_native_value_encoder.test_native_value_prototypes(request, root/'encoder'))]:
+                folder = root/('word' if option == '--codegen' else 'encoder')
+                folder.mkdir()
+                filename = Path(module.__file__).relative_to(measure.ROOT).as_posix()
+                config = write_case_arguments(folder/'guest-config.json', filename,
+                                              [option, str(root/'selected-tool')])
+                settings['--guest-config'] = config
+                request.node.nodeid = filename+'::'+node
+                def stop_at_selected_tool(argv, **kwargs):
+                    if str(argv[0]) == str(root/'selected-tool'):
+                        raise InterruptedError
+                    self.assertEqual(argv[0], 'clang-18')
+                with patch.object(module.subprocess, 'run', side_effect=stop_at_selected_tool):
+                    with self.assertRaises(InterruptedError):
+                        run_case()
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

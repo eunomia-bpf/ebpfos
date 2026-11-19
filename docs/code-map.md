@@ -1912,9 +1912,9 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise test native storage inputs controls; entry points `main`. | [test_native_storage_inputs.cpp](../tools/componentizer/whole_kernel/test_native_storage_inputs.cpp) |
 | Exercise test native storage members controls; entry points `main`. | [test_native_storage_members.cpp](../tools/componentizer/whole_kernel/test_native_storage_members.cpp) |
 | Compare lowered native va_list operations with a real variadic C caller. | [test_native_va_list_guest.py](../tools/componentizer/whole_kernel/test_native_va_list_guest.py) |
-| Native x86 value arguments retain logical BTF with the register filter enabled. | [test_native_value_encoder.py](../tools/componentizer/whole_kernel/test_native_value_encoder.py) |
+| Native x86 value arguments retain logical BTF with the register filter enabled; encoder selected through guest config. | [test_native_value_encoder.py](../tools/componentizer/whole_kernel/test_native_value_encoder.py) |
 | Real source va_start, va_arg and va_copy agree across GP/stack boundaries. | [test_native_varargs_guest.py](../tools/componentizer/whole_kernel/test_native_varargs_guest.py) |
-| Native scalar accesses retain their width at an honest alignment of one. | [test_native_word_memory.py](../tools/componentizer/whole_kernel/test_native_word_memory.py) |
+| Native scalar accesses retain their width at an honest alignment of one; target selected through guest config. | [test_native_word_memory.py](../tools/componentizer/whole_kernel/test_native_word_memory.py) |
 | Exercise test null results controls; entry points `code`, `main`. | [test_null_results.cpp](../tools/componentizer/whole_kernel/test_null_results.cpp) |
 | NULL contracts preserve source instructions and do not erase other results. | [test_null_results.py](../tools/componentizer/whole_kernel/test_null_results.py) |
 | Exercise test primitive readers controls; entry points `main`. | [test_primitive_readers.cpp](../tools/componentizer/whole_kernel/test_primitive_readers.cpp) |
