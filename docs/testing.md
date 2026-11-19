@@ -25,8 +25,8 @@ image-link fixtures with `--image-link-inputs`, and existing tier/export
 tools with `--tier-loader` and `--aot-export`. `--source-baseline` selects
 the source-address baseline expectation. These arguments replace the former
 environment selections. Per-case settings use the existing `--guest-config`
-JSON file: a test-file path (preferred) or case-directory path maps to a list
-of command arguments. For example:
+JSON file: a node ID, test-file path or case-directory path maps to a list
+of command arguments, in that precedence order. For example:
 
 ```json
 {
@@ -39,6 +39,12 @@ The source check also accepts `--module`, `--callback` and
 `--expect-trusted-callx 0|1`. The canary check also accepts `--btf`, `--linker`,
 `--file-inputs` and `--global-bundle`. Inputs and image builds remain separate;
 configuration parsing does not prepare or build them.
+The kernel-rule test-file entry accepts `--inputs`, `--held`, `--tracing`,
+`--workers`, `--composites`, `--data-baseline` and `--route stock|current|plt`.
+Generated-operation controls accept `--inputs`, optional `--kernel-build`,
+`--pahole` and `--expect-retired`. A node entry such as
+`runtime/tests/test_generated_operations_kvm.py::test_generated_operations[objects]`
+selects that mode's prepared inputs; a file entry supplies common inputs.
 
 
 

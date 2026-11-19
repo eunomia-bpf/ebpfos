@@ -1051,6 +1051,23 @@ class Measurement(unittest.TestCase):
             self.assertEqual((canary.inputs, canary.btf, canary.linker, canary.request_inputs,
                               canary.file_inputs, canary.request_baseline, canary.global_bundle),
                              (None, None, None, None, None, False, None))
+            from runtime.tests import test_generated_operations_kvm
+            config.write_text(json.dumps({
+                'runtime/tests': ['--inputs', str(root/'directory')],
+                'runtime/tests/test_generated_operations_kvm.py': ['--inputs', str(root/'common')],
+                'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[objects]':
+                    ['--inputs', str(root/'objects'), '--kernel-build', str(root/'build'),
+                     '--pahole', str(root/'pahole')]}))
+            request.config.getoption = lambda name: config
+            request.node = SimpleNamespace(nodeid=
+                'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[objects]')
+            generated = test_generated_operations_kvm.options(request)
+            self.assertEqual((generated.inputs, generated.kernel_build, generated.pahole),
+                             (root/'objects', root/'build', root/'pahole'))
+            request.node.nodeid = 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[table]'
+            self.assertEqual(test_generated_operations_kvm.options(request).inputs, root/'common')
+            self.assertEqual(case_arguments(config, 'runtime/tests/test_image_link_kvm.py::test_image_link'),
+                             ['--inputs', str(root/'directory')])
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

@@ -20,14 +20,17 @@ import sys
 
 
 def case_arguments(config, case):
-    """Read one guest case's explicit arguments, with its directory fallback."""
+    """Read guest arguments by node ID, then test file, then case directory."""
     if config is None:
         return None
-    case = Path(case)
-    if case.is_absolute():
-        case = case.relative_to(Path(__file__).resolve().parents[2])
+    filename, separator, node = str(case).partition('::')
+    path = Path(filename)
+    if path.is_absolute():
+        path = path.relative_to(Path(__file__).resolve().parents[2])
+    filename = path.as_posix()
+    key = filename + separator + node
     cases = json.loads(Path(config).read_text())
-    return cases.get(case.as_posix(), cases.get(case.parent.as_posix()))
+    return cases.get(key, cases.get(filename, cases.get(path.parent.as_posix())))
 
 
 def owned_exec(parent, argv, *, direct=False, idle=None):

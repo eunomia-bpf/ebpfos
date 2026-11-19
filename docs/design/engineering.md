@@ -43,6 +43,8 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Runtime tree selection in image-tier, kernel-rule, native-call, scalar-context and image-canary tests, with `perf.mk` callers | 3 → 0 (2 `EBPFOS_*`, 1 `PERF_*`) | 8 → 0 | Shared `--runtime-tree` and `--source-baseline` pytest arguments; attribution recipes retain their make-variable choices |
 | Linux-source image check and its retained-components caller | 5 → 0 | 6 → 0 | Per-file `--guest-config` arguments for inputs, module, callback, target and expected trusted-call result; shared case reader preserves directory fallback |
 | Image-canary, image-link, image-tier and image-workload controls (remaining settings) | 10 → 0 | 16 → 0 | Canary arguments in `--guest-config`; shared `--image-link-inputs`, `--tier-loader` and `--aot-export` pytest arguments |
+| Kernel-rule controls (remaining settings) | 7 → 0 | 12 → 0 | Per-file `--guest-config` inputs, held/tracing/worker/composite controls, data-baseline expectation and dispatch route |
+| Generated-operation host input/mode selectors | 32 → 0 (`RT_*`) | 6 → 0 | Node/file/directory entries in the same guest config replace the mode-to-variable table; explicit SDK and pahole arguments |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
@@ -51,6 +53,10 @@ retained raw extracts; it starts no guest and builds no image.
 The first step passed queued host control 961 on `6e57bd492e`; extracting the
 retained L8 `kvm-10` and L8b `kvm-on-11` archives reproduced all 14 published
 rows, with only the new raw-directory prefix differing.
+The generated-operation host migration retains the existing guest-side
+retired-return controller switch in the launch script. It does not change
+the installed controller's interface or claim that all guest-internal
+environment uses have been migrated.
 
 ## Principles
 

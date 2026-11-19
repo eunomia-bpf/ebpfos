@@ -1,28 +1,39 @@
 """Generated BPF table objects bind one method and retain existing objects."""
+import argparse
 import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 from runtime.native.native_build import additional_symbols
 import subprocess
 import shlex
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
 from tools import toolchain
 from tools.common import run_logged
 from tools.aot.elf import ELF
 
 
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path)
+    parser.add_argument('--expect-retired', action='store_true')
+    parser.add_argument('--kernel-build', type=Path)
+    parser.add_argument('--pahole', type=Path)
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'),
+                                            request.node.nodeid) or [])
+
+
 @pytest.mark.guest
 def test_native_return_lifetime(request,tmp_path):
-    supplied=os.environ.get('RT_NATIVE_RETURN_INPUTS')
-    if not supplied:pytest.skip('set RT_NATIVE_RETURN_INPUTS to Native return-lifetime controls')
+    args=options(request)
+    supplied=args.inputs
+    if not supplied:pytest.skip('add Native return-lifetime inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results');assert image and output
-    before=os.environ.get('RT_NATIVE_RETURN_EXPECT_RETIRED')=='1'
+    before=args.expect_retired
     launch='''/bin/busybox insmod /fixture.ko
 /bin/busybox insmod /provider.ko
 '''+('export RT_NATIVE_RETURN_EXPECT_RETIRED=1\n' if before else '')+'''/controller --native-returns > /output/controller.stdout 2> /output/controller.stderr
@@ -48,9 +59,9 @@ exit "$rc"
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'ambiguous_holders', 'storage_identity', 'function_views', 'independent_functions', 'private_holders', 'private_callers', pytest.param('constant_results',marks=pytest.mark.function_check), 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'ambiguous_holders':'RT_AMBIGUOUS_HOLDER_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'independent_functions':'RT_INDEPENDENT_FUNCTION_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'constant_results':'RT_CONSTANT_RESULT_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
-    supplied=os.environ.get(variable)
-    if not supplied:pytest.skip('set '+variable)
+    args=options(request)
+    supplied=args.inputs
+    if not supplied:pytest.skip('add generated-operation inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     ambiguous_holders=mode=='ambiguous_holders'
     if ambiguous_holders:
@@ -169,7 +180,7 @@ def test_generated_operations(request,tmp_path,mode):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
-    kernel_build = os.environ.get('RT_KERNEL_BUILD')
+    kernel_build = args.kernel_build
     if kernel_build:
         root = Path(__file__).resolve().parents[2]
         build = Path(kernel_build).resolve()
@@ -186,8 +197,8 @@ def test_generated_operations(request,tmp_path,mode):
                    'LLVM=-18', 'M='+str(module),
                    'KBUILD_EXTRA_SYMBOLS='+str(additional),
                    'KCFLAGS=-I'+str(root/'kernel/kernel/ebpfos'), 'modules']
-        if os.environ.get('RT_NATIVE_PAHOLE'):
-            command.append('PAHOLE='+os.environ['RT_NATIVE_PAHOLE'])
+        if args.pahole:
+            command.append('PAHOLE='+str(args.pahole))
         run_logged(command, raw/'module.log.gz', env=None)
         files['fixture.ko'] = module/'operations_entry_fixture.ko'
 
