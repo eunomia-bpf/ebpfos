@@ -84,6 +84,15 @@ enforcement or newly measured image-wide coverage. The original static tables
 and all historical raw remain unchanged. The case's table work is complete
 with these limits; it establishes no execution claim.
 
+The frozen configuration also selects the automatic kernel-view binding path.
+The [isolation fragment](../../configs/aot-isolation.config) enables
+`CONFIG_EBPFOS_PTVIEW` and `CONFIG_EBPFOS_AUTOBIND`. In kernel `7538567c23`,
+`kernel/ebpfos/rule_tasks.c` calls `ebpfos_rule_bind_view` under
+`CONFIG_EBPFOS_AUTOBIND`; that option depends on `EBPFOS_PTVIEW` in
+`kernel/ebpfos/Kconfig` (paths within the kernel submodule). These source
+conditions describe automatic task-boundary mapping. Actual per-view
+activation remains unmeasured by this static-table report.
+
 The November19 13:41 assignment makes this retained-table write-up the current
 case-study deliverable. No further image, build, boot or guest is required or
 scheduled by this report. Published per-definition labels are preserved;
