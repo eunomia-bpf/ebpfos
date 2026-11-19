@@ -4,20 +4,24 @@
 #include <linux/fs.h>
 #include <linux/file.h>
 #include <linux/mm.h>
-#include <linux/net.h>
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include <linux/ebpfos_operations.h>
+#include "handle_binding_fixture.h"
+#if IS_ENABLED(CONFIG_NET) && !defined(HANDLE_FILE_ONLY)
+#define HANDLE_NETWORK
+#include <linux/net.h>
 #include <net/sock.h>
 #include <net/net_namespace.h>
-#include "handle_binding_fixture.h"
+#endif
 
 /* Scoped alternatives: read-only lower-file fsync and unsupported socket mmap.
  * These source-built Native bodies are staged exceptions, not Linux proofs. */
 int handle_fsync(struct file *file, loff_t start, loff_t end, int datasync);
-int handle_mmap(struct file *file, struct socket *sock, struct vm_area_struct *vma);
 __visible noinline int handle_fsync(struct file *file, loff_t start, loff_t end, int datasync)
 { return 0; }
+#ifdef HANDLE_NETWORK
+int handle_mmap(struct file *file, struct socket *sock, struct vm_area_struct *vma);
 __visible noinline int handle_mmap(struct file *file, struct socket *sock,
                                  struct vm_area_struct *vma)
 { return -ENODEV; }
@@ -57,12 +61,12 @@ static int shared_create(struct net *net, struct socket *socket, int protocol, i
 static const struct net_proto_family shared_family = {
  .family = AF_MAX - 1, .owner = THIS_MODULE, .create = shared_create,
 };
+#endif
 
 static long snapshot(struct file *control, unsigned int cmd, unsigned long arg)
 {
  struct handle_snapshot view;
  struct file *file;
- struct socket *sock;
  if (cmd != HANDLE_SNAPSHOT) return -ENOTTY;
  if (copy_from_user(&view, (void __user *)arg, sizeof(view))) return -EFAULT;
  file = fget(view.fd);
@@ -74,9 +78,13 @@ static long snapshot(struct file *control, unsigned int cmd, unsigned long arg)
  view.operations_table = (unsigned long)file->f_op;
  view.splice_read = (unsigned long)file->f_op->splice_read;
  view.bound_operations = file->ebpfos_operations ? ebpfos_operations_bound(file->ebpfos_operations) : 0;
- sock = sock_from_file(file);
+ view.sock = 0;
+ view.socket_selected = 0;
+#ifdef HANDLE_NETWORK
+ struct socket *sock = sock_from_file(file);
  view.sock = sock ? (unsigned long)sock->sk : 0;
  view.socket_selected = sock && sock->ops->mmap == handle_mmap;
+#endif
  fput(file);
  return copy_to_user((void __user *)arg, &view, sizeof(view)) ? -EFAULT : 0;
 }
@@ -88,6 +96,7 @@ static struct miscdevice device = {
 };
 static int __init start(void)
 {
+#ifdef HANDLE_NETWORK
  int error = proto_register(&shared_protocol, 0);
  if (error) return error;
  shared_sock = sk_alloc(&init_net, AF_MAX - 1, GFP_KERNEL, &shared_protocol, 1);
@@ -104,13 +113,18 @@ put:
 unregister:
  proto_unregister(&shared_protocol);
  return error;
+#else
+ return misc_register(&device);
+#endif
 }
 static void __exit finish(void)
 {
  misc_deregister(&device);
+#ifdef HANDLE_NETWORK
  sock_unregister(AF_MAX - 1);
  sock_put(shared_sock);
  proto_unregister(&shared_protocol);
+#endif
 }
 module_init(start); module_exit(finish);
 MODULE_LICENSE("GPL");

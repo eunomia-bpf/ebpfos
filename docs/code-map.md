@@ -320,7 +320,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 
 | Job | Module |
 |---|---|
-| Compile changed Linux C entries with their saved Kbuild recipe into a module. Also builds the shared off-path source/object observer module against that SDK. | [native_build.py](../runtime/native/native_build.py) |
+| Compile changed Linux C entries with their saved Kbuild recipe into a module. Also builds the shared off-path source/object observer module against that SDK, optionally reusing its prepared state with caller-supplied fixture flags. | [native_build.py](../runtime/native/native_build.py) |
 | Reserve native entry instructions before Linux's ordinary native link. | [native_entries.py](../runtime/native/native_entries.py) |
 | Read native image switching evidence, frozen plans and remaining classes. | [native_image_report.py](../runtime/native/native_image_report.py) |
 | Build resident same-source native versions with the stock Linux image link. | [native_image_versions.py](../runtime/native/native_image_versions.py) |
@@ -390,7 +390,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise global writes entry.bpf controls; entry points `reader`, `writer`, `entry`. | [global_writes_entry.bpf.c](../runtime/tests/global_writes_entry.bpf.c) |
 | Second independent population for the multi-population epoch diagnostic. | [group_epoch_fixture.h](../runtime/tests/group_epoch_fixture.h) |
 | Exercise handle binding check controls; entry points `check`, `transfer`, `put`. | [handle_binding_check.c](../runtime/tests/handle_binding_check.c) |
-| Control-plane observations only: no hooks, counters or wrappers on I/O. | [handle_binding_fixture.c](../runtime/tests/handle_binding_fixture.c) |
+| Control-plane observations only: no hooks, counters or wrappers on I/O. The same fixture can compile its file-only observer without networking while retaining its ioctl layout and real file observations. | [handle_binding_fixture.c](../runtime/tests/handle_binding_fixture.c) |
 | Exercise handle binding fixture controls. | [handle_binding_fixture.h](../runtime/tests/handle_binding_fixture.h) |
 | Exercise image canary probe controls; entry points `need`, `record_io`, `join_group`. | [image_canary_probe.c](../runtime/tests/image_canary_probe.c) |
 | A real nonzero frame is needed to test the compiler frame-size handoff. | [image_link_versions.bpf.c](../runtime/tests/image_link_versions.bpf.c) |
