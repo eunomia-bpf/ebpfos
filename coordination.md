@@ -3163,6 +3163,21 @@ environment query, not eliminated standard protocols. No public test node or
 measurement definition change; no KOPS job remains pending. Earlier case5,
 cache, archive and BTF results stay unchanged and were not replayed.
 
+KOPS 2026-11-19 14:29 UTC: the remaining observed environment protocols are
+handed off in experiments/testclean/analysis.md, with current consumers,
+delivered explicit caller inputs and retained ABI boundaries. This covers
+compiler type/Native/assembly inputs, link/encoder callbacks, installed guest
+library, journal, legacy archive and standard tool environment. It is an
+implementation handoff, not an exhaustive live-variable count or new rule.
+Case5write-up9bd827e236 and22recorded configuration batches remain complete.
+
+The last source snapshot stays231all/169outside archive/history/proto,
+atb08867c56f; no new scan or execution result is introduced. The original
+227/422coordinator baseline retains its unknown source scope. Existing raw,
+controls and historical rows are preserved. No queue job, image/library/unit
+build, guest or new proof this documentation-only step. Further wrapper
+deduplication can use the preserved interfaces; no pending KOPS job.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:

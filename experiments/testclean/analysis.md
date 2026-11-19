@@ -4734,3 +4734,34 @@ measurement definition changes; no guest runs and new definition proofs stay
 zero. Source occurrences232→231or170→169under the established scopes reflect
 one consolidated query, not removal of standard environment protocols. The
 prior historical rows remain reproduced without replaying unchanged extractors.
+
+### Remaining protocol handoff, November 19
+
+The recorded caller migrations are complete through `b08867c56f`. Their
+remaining environment interfaces still have consumers. The table below
+describes the observed boundaries; it is not a count of all live variables.
+It adds no new command, test, admission decision or build requirement.
+
+| Interface still consumed | Current source/consumer | Explicit caller interface already available | Retained boundary |
+| --- | --- | --- | --- |
+| Compiler type, Native and assembly inputs, including `EBPFOS_TYPE_BTF`, `EBPFOS_NATIVE_*`, `EBPFOS_ASM_FILES_*`, `P_X86_TABLE` | [run.environment and assembly orchestration](../../tools/eval/whole_image/run.py), C++ readers such as [debug_linkage.h](../../tools/componentizer/debug_linkage.h) and [compiler_imports.h](../../tools/componentizer/native_set/compiler_imports.h) | Existing image/Native options and prepared recipes supply these child inputs | Frozen compiler readers consume the current ABI. The virtual source/build-root translation also reads environment variables dynamically; a literal-variable scan alone does not establish dead code. |
+| Relocatable kernel-link configuration, `AOTLINK_CONFIG` | [build.py](../../tools/aot/build.py) writes `link.json`; [ld.py](../../tools/aot/ld.py) reads it for the selected link | Existing build inputs/config/manifest arguments | Kbuild uses `LD` as a command and as an executable path in other rules. This handoff preserves the existing callback format and records no new link. |
+| Encoder selection, `PAHOLE_BINARY` | Build child environment and [pahole-globals.sh](../../scripts/pahole-globals.sh) | `tools.aot.build --pahole-binary`, scoped module Kbuild environment | Known callers now pass their selection explicitly; the wrapper and inherited legacy selection remain supported. |
+| Guest component library, `RT_COMPONENT_LIBRARY` | [component_version._library](../../runtime/link/component_version.py) and the existing guest launchers/package | Python `library` arguments; shared host-library default | Installed guest code still uses the environment protocol. The frozen guest package was not regenerated, and new guest-parser options were not introduced. |
+| Function-event journal, `EBPFOS_FUNCTION_EVENTS` | [event_journal](../../tools/eval/function_table.py), saved-command child adapter in [measure.py](../../tools/eval/measure.py) | `--function-events`, copied launch JSON and scoped Python context | Arbitrary saved commands retain their child environment interface. Their requested command remains the resume key and exact executed arguments stay in status records. |
+| Legacy archive input, `EBPFOS_LIBBPF_ARCHIVE` | Legacy getter/override handling and historical-controller child environment | Component recipe `libbpf`; adapter `library`; shared tool command's existing `--library` | Global fallback writers are removed. Getter binding serves legacy builders; the current tool-build caller's CMake archive configuration was not changed or proven by the fake-builder controls. |
+| Standard process/tool settings, including `PATH`, `PYTHONPATH`, `TMPDIR`, `CMAKE_BUILD_PARALLEL_LEVEL` | External programs and child-environment copies | Per-reader search path, explicit tool `--jobs`/`jobs`, existing queue scratch inputs | The existing standard protocols remain. A copied environment is not by itself another project selector; values and benchmark settings stay unchanged. |
+
+The last source observation remains468→231literal Python `os.environ`
+occurrences, or406→169outside archive/history/proto, at the recorded source
+revision. The coordinator's227distinct-variable/422-use baseline retains its
+original attribution and unknown scan scope. Neither metric establishes that
+231project selectors remain, nor that every retained C++/guest protocol has
+been migrated. The per-batch records distinguish removed writers, consolidated
+reads and added test expressions.
+
+This handoff uses existing source and controls only. No tests, historical
+extractors, compiler tools or guests were rerun. Raw evidence, the case5
+write-up and all earlier results remain intact. Further duplicate-wrapper
+consolidation can reuse these current interfaces while preserving their
+clients and the existing kernel/compiler/image freeze.

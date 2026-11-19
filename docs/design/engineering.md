@@ -359,6 +359,14 @@ the existing exclusions: one repeated PYTHONPATH query is consolidated. The
 standard PYTHONPATH and CMake parallel environment protocols remain supported.
 Current baseline differences are237/237; no variable-removal count is inferred.
 
+The remaining observed interface boundaries are recorded in the existing
+[cleanup analysis](../../experiments/testclean/analysis.md#remaining-protocol-handoff-november-19).
+They include frozen compiler readers, installed guest and legacy callback
+clients, plus standard child-environment propagation. The231/169source
+occurrences therefore remain literal source observations, not a live-selector
+inventory. This documentation-only handoff reuses the completed controls and
+changes no count, setting, build input or measurement definition.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

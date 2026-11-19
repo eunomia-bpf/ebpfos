@@ -759,6 +759,15 @@
     "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve implementation and image freeze",
     "Historical libbpf selection and installed guest-controller/library environment protocols"
   ],
+  "compatibility_handoff": {
+    "source_snapshot": "b08867c56f",
+    "report": "experiments/testclean/analysis.md#remaining-protocol-handoff-november-19",
+    "scope": "Observed consumers, delivered caller arguments and retained input protocols; not an exhaustive live-variable inventory",
+    "standard_environment_copies_are_not_distinct_project_selectors": true,
+    "new_validation_runs": 0,
+    "kernel_compiler_image_inputs_changed": false,
+    "new_definition_proofs": 0
+  },
   "latest_source_observation": {
     "revision": "b08867c56f",
     "baseline": "36986f4bbd",
