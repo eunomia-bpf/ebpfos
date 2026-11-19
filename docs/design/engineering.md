@@ -186,6 +186,14 @@ The nested-measurement follow-up `473f9aed68` retains the owner's selected
 journal when creating its own observation state. Control990 passes the
 affected existing host item in1.17 seconds, with the legacy environment
 empty; no guest runs and the source occurrence counts above stay unchanged.
+Tree-context step `7cdb5f61f9` passes control991: three existing host items in
+11.55 seconds. The shared pipeline and step script forward an optional journal
+as a make argument; measurement recipes use the common evaluation command,
+and `live-in-window` carries the same context. Recording make fixtures and
+`make -n` preserve spaces, quotes and dollars without building anything.
+The fixtures execute committed test code through a symlink, not a copied or
+generated script. No environment reference is removed in this handoff step;
+it prepares the remaining receipt-writer migration.
 
 ## Principles
 

@@ -483,6 +483,23 @@
         "occurrence_counts_changed": false,
         "guest_items_executed": 0
       }
+    },
+    {
+      "name": "tree-runner receipt context",
+      "before_revision": "810646666d",
+      "after_revision": "7cdb5f61f9",
+      "os_environ_occurrences_removed": 0,
+      "host_control": {
+        "job": 991,
+        "trial": "1795091375817387451",
+        "result": "3 passed",
+        "pytest_seconds": 11.55
+      },
+      "validation_scope": "Actual shell boundaries with a recording make, real make dry-run preserving spaces/quotes/dollars, mocked live-in-window measurement launch, existing receipt contract",
+      "fixture_source": "symlink to committed tests/test_build_scripts.py; no source copy or generated script",
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [

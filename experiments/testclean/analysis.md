@@ -4464,3 +4464,20 @@ creates its own observation state, independently of the legacy environment.
 Control990 passes the affected existing host item in1.17 seconds. The other
 recording/resume behavior is unchanged; no source-count or proof gain is
 claimed for this follow-up.
+
+### Tree-runner recording context, November 19
+
+The existing pipeline and step scripts accept `--function-events FILE` after
+their tree/output arguments, forwarding it as an explicit make value. Their
+measurement recipes share the common evaluation entry, and `live-in-window`
+uses that same command with an optional recording context. Selected targets,
+workload resume commands, kernel/compiler inputs and measurement definitions
+stay as before. The old writer remains while the saved-command edge migrates.
+
+On source `7cdb5f61f9`, control991 passes three existing host items in11.55
+seconds. A recording make fixture exercises both shell boundaries; a real
+make dry run preserves a journal path with spaces, quotes and dollars.
+The fixture symlinks committed test code, creating no source copy or generated
+script. The live-window call is mocked and the existing receipt host control
+passes. No compiler, library, image or guest is built or run; no source
+occurrence reduction or new definition proof is claimed for this step.
