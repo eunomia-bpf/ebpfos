@@ -4337,3 +4337,32 @@ mocked. Collection975 finds22 affected guest entries in3.12 seconds and runs
 none. Its literal tree argument contains `repository/../store`, resolving to
 the existing shared tree; it creates no alternate tree. This is a host
 configuration result, with zero new compiler/library/image builds or proofs.
+
+### Legacy producer repair and binding/encoder settings, November 19
+
+Following remaining references in the generated-operation class found a
+missed module-storage producer: it still supplied the removed input variable.
+It now writes the same guest config and keeps the same constant-result target,
+image and selected values337/49. The isolated check helper is importable;
+its obsolete preparation dependency is resolved only in the existing build
+branch, before build operations. That branch remains unavailable under the
+retired interface and was not exercised. A concurrent shared-node run also
+exposed the old import blockage; USECASE retained that failure and its passing
+follow-ups after `b737c1b859`.
+
+Host976 passes the actual producer-to-consumer handoff with the child launch
+mocked (one existing item,2.12 seconds). This removes one occurrence beyond
+the SDK batch. Binding and remaining encoder choices then move from startup
+environment to explicit config and existing make parameters, preserving the
+host encoder fallback, guest default and preparation/count selections.
+Host977 passes one existing item in2.21 seconds, stopping before the emitter
+and treating any attempted guest as a host-control failure. Collection978
+finds eight host items and deselects one guest item in0.44 seconds, executing
+none. Both changed make recipes were dry-run only.
+
+The final source snapshot is `0597100139`: all tracked Python has299
+literal occurrences, or237 outside archive/history/proto. From the original
+`36986f4bbd`, this is169 occurrences removed,60 in this continuation. Selector
+counts overlap across caller groups and must not be summed as a unique
+variable census. No compiler/library build, kernel/image build or guest run
+occurred, and verified-definition counts remain unchanged.

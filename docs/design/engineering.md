@@ -59,7 +59,7 @@ repository's environment cleanup has finished.
 | Memory-move and reference-inference tools, required-call controls, profile and state-budget baselines | 14 → 0 (`WK_*`, `MEMORY_*`, `NATIVE_*`, `BPF_*`) | 9 → 0 | Shared tool/input/baseline options; required-declaration and explicit wrappers forward arguments directly to their existing control |
 | Section-metadata fixture tools, shared pool preparation and its two launchers | 8 → 0 (`SECTION_*`, `WK_*`, `RT_*`) | 45 → 0 | The same guest config supplies separate compiler/driver roles and pahole; shared preparation receives explicit arguments and keeps its existing fallback |
 | Obsolete test-tools header staging, startup/forwarding and its launchers | 1 → 0 (`EBPFOS_TEST_TOOLS`) | 8 → 2 | The two header consumers use the UAPI beside the selected shared libbpf; remove 19 unused imports and the dead directory selector/forwarding while preserving unrelated environment values |
-| Legacy module-storage constant-result launcher handoff | 2 → 0 (one input already migrated above; shared pahole selection remains elsewhere) | 1 → 0 | Repair the missed caller with the same guest config; selected values, target and image stay the same |
+| Legacy module-storage constant-result launcher handoff | 2 → 0 (overlaps earlier groups) | 1 → 0 | Repair the missed caller with the same guest config; selected values, target and image stay the same |
 | KOperation binding tool/mode settings and the remaining host/guest encoder selection | 6 → 0 (`WK_*`, `KOP_*`, `RT_*`; overlaps with earlier groups) | 8 → 0 | Both make callers write guest config; preparation/count mode remain make arguments; the host encoder default moves from startup environment into its existing test-helper module |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
@@ -116,6 +116,18 @@ same occurrence counts are 308 for all tracked Python and 246 outside the
 archive/history/proto scope. Obsolete staging copies are no longer created;
 archived source and raw data are preserved. Repository-wide migration and
 legacy producer handoff repair continue.
+That missed handoff now passes host control 976 (one existing item, 2.12
+seconds). The actual migrated consumer reads the launcher's selected inputs
+and encoder from its written config; the child launch is mocked. An existing
+retired `prepare_tools` dependency is isolated to the build-only branch before
+any build-side operation. That branch remains unavailable and unexecuted.
+Binding/encoder control 977 passes one existing item in 2.21 seconds; 978
+collects eight host items and deselects one guest item in 0.44 seconds, running
+none. The host encoder fallback and guest `pahole` default are retained.
+At `0597100139`, all tracked Python contains 299 occurrences, or 237 outside
+archive/history/proto: a reduction of 169 occurrences from `36986f4bbd`.
+These row-scoped selector counts overlap; they are not a census of unique
+live variables. No new definition proof or whole-root test pass is claimed.
 
 ## Principles
 
