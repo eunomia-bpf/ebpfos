@@ -721,3 +721,6 @@ It intercepts compiler, codegen and scope-tool execution, checking both
 default packaging and explicit recipe command/scoped-record forwarding.
 Only synthetic configuration files and command logs are written; no
 compiler product, image, library or guest is created by that control.
+Queue1012passes the existing item in11.61seconds on `36c9a550fc`, with
+16workers/4GiB. This validates configuration forwarding only; actual
+compiler-output equivalence and guest behavior are unexecuted here.

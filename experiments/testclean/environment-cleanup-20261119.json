@@ -752,6 +752,33 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "explicit component contract recipe",
+      "revision": "36c9a550fc",
+      "selector": "EBPFOS_IMAGE_CONTRACTS",
+      "scope": "Python environment-dictionary recipe selection; not an ambient os.environ read or frozen compiler ABI",
+      "production_selector_reads_before": 1,
+      "production_selector_reads_after": 0,
+      "os_environ_occurrences_removed": 0,
+      "replacement": "contracts Python argument, source JSON field and existing image command --contracts option",
+      "old_environment_selector_interpreted": false,
+      "default_recipe_enabled": false,
+      "compiler_passes_added": 0,
+      "host_control": {
+        "job": 1012,
+        "trial": "1795100637561565954",
+        "result": "1 passed",
+        "pytest_seconds": 11.61,
+        "memory_gib": 4,
+        "workers": 16,
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-component-contract-arguments-host-20261119/kops-host-controls.log"
+      },
+      "validation_scope": "Existing host item; real recipe expansion and scope-record forwarding, CLI and source config handoffs, default packaging and retired selector ignored; all compiler/codegen/scope subprocesses intercepted",
+      "public_test_nodes_added": 0,
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
@@ -808,7 +835,7 @@
     "subsequent_byte_equal_historical_rows": 14,
     "subsequent_rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/retained-csv-observation-csv-parallel-20261119"
   },
-  "latest_validated_code_revision": "b08867c56f",
+  "latest_validated_code_revision": "36c9a550fc",
   "latest_validated_code_revision_scope": "configuration migrations above; subsequent report serialization and diagnostic-only controls are recorded separately",
   "prepared_input_diagnostics": {
     "revision": "b9209fed9a",

@@ -375,6 +375,15 @@ caller routing stay unchanged; these helpers are not newly connected to
 This changes neither the recorded231/169literal-query snapshot nor the
 frozen compiler/guest protocols; it is not a live-variable reduction count.
 
+`36c9a550fc` moves one additional Python configuration selector,
+`EBPFOS_IMAGE_CONTRACTS`, from the caller's environment dictionary to the
+explicit `contracts` argument/source JSON field and image command option.
+Production selector lookups change1 →0; this removes0`os.environ` occurrences
+and leaves the earlier231/169snapshot unchanged. The existing recipe is
+optional, its compiler passes are unchanged, and the frozen compiler ABI
+stays intact. Queue1012passes the existing host item in11.61s with compiler,
+codegen and scope-tool calls intercepted; builds/guests/new proofs stay0.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.
