@@ -22,7 +22,7 @@ def build_library(work, *, kernel_source=None):
 
 @cache
 def _default_library():
-    return build_library('/var/tmp/ebpfos-rt-components/library')
+    return toolchain.path('libcomponent.so')
 
 
 def _library(path=None):

@@ -1156,6 +1156,11 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                     patch('shutil.copytree', side_effect=AssertionError('unexpected header staging')):
                 self.assertEqual(fixture_tools.libbpf.__wrapped__(), library)
             locate.assert_called_once_with('libbpf')
+            from runtime.link import component_version
+            with patch.object(component_version.toolchain, 'path', return_value=root/'sdk/libcomponent.so') as locate, \
+                    patch.object(component_version, 'build_library', side_effect=AssertionError('unexpected private library install')):
+                self.assertEqual(component_version._default_library.__wrapped__(), root/'sdk/libcomponent.so')
+            locate.assert_called_once_with('libcomponent.so')
             # A retained launcher must configure the migrated receiver rather
             # than leave its old environment-only input selection behind.
             from importlib import import_module
