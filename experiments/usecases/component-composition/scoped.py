@@ -538,7 +538,11 @@ def analyze(out, rounds, pair, components, combined=False):
         for function in transaction.get('functions', []):
             for copy in function.get('copies', []):
                 load = copy.get('load') or {}
-                publication = copy.get('publication') or {}
+                # The transaction records a copy's publication under its load
+                # receipt; a copy-level key is accepted too, since the writer
+                # has used both shapes.
+                publication = (copy.get('publication')
+                               or load.get('publication') or {})
                 receipts.append(dict(function=function.get('function'),
                                       program=load.get('program'),
                                       program_id=load.get('program_id'),
