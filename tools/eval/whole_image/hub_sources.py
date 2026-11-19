@@ -88,24 +88,31 @@ def normalized_build_recipe(recipe, source_root, repository):
 
 
 @contextmanager
-def build_sources(runner, captured, repository):
+def build_sources(runner, captured, repository, *, library=None):
     """Temporarily delegate existing build_all to this controller's snapshot.
 
     Use an independently imported runner, never a running watcher module.
+    An explicit archive binds the legacy runner's existing getter for this
+    build and restores it on exit; it does not change the shared CMake ABI.
     """
     source = captured.root
     previous = {name: getattr(runner, name) for name in ('ROOT', 'TOOLS', 'HERE')}
+    if library is not None:
+        previous['libbpf_archive'] = runner.libbpf_archive
     try:
         runner.ROOT = source
         runner.TOOLS = source / 'tools/componentizer'
         runner.HERE = source / 'archive/experiments/wk-whole-kernel'
+        if library is not None:
+            selected = Path(library).resolve()
+            runner.libbpf_archive = lambda: selected
         yield source
     finally:
         for name, value in previous.items():
             setattr(runner, name, value)
 
 
-def build_all(runner, captured, repository, build, run, jobs):
+def build_all(runner, captured, repository, build, run, jobs, *, library=None):
     """Reuse WK's tool builder; no independent compiler/build implementation."""
-    with build_sources(runner, captured, repository):
+    with build_sources(runner, captured, repository, library=library):
         return runner.build_all(build, run, jobs)

@@ -27,6 +27,7 @@ class ImageInputs(unittest.TestCase):
             self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'], str(native.parent/'feature-bits.tsv'))
             self.assertFalse('P_X86_TABLE' in env)
             self._component_loader_selection(root)
+            self._scoped_archive_selection(root)
 
     def _component_loader_selection(self, root):
         import json
@@ -55,3 +56,39 @@ class ImageInputs(unittest.TestCase):
         self.assertEqual(env['EBPFOS_TYPE_BTF'], str(run.CANONICAL/'vmlinux.btf'))
         self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'], str(run.CANONICAL/'feature-bits.tsv'))
         self.assertEqual(env['P_X86_TABLE'], str(run.CANONICAL/'p-source-table.tsv'))
+
+    def _scoped_archive_selection(self, root):
+        from types import SimpleNamespace
+        from tools.eval.whole_image import hub_checks, hub_sources
+        original = lambda: root/'missing-legacy-archive'
+        runner = SimpleNamespace(ROOT=root, TOOLS=root/'tools', HERE=root/'history',
+                                 KERNEL_BUILD=root/'record-only-image', NATIVE_SET=None,
+                                 libbpf_archive=original)
+        selected = runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
+        selected.parent.mkdir(parents=True)
+        selected.touch()  # Metadata fixture; never passed to a real compiler.
+        with patch.dict('os.environ', EBPFOS_LIBBPF_ARCHIVE='') as environment:
+            self.assertEqual(hub_checks.configure_scope_inputs(runner, root/'work', root/'raw'), selected)
+            self.assertEqual(environment['EBPFOS_LIBBPF_ARCHIVE'], '')
+        with patch.dict('os.environ', EBPFOS_LIBBPF_ARCHIVE='explicit-missing'):
+            with self.assertRaises(FileNotFoundError):
+                hub_checks.configure_scope_inputs(runner, root/'work', root/'raw')
+        captured = SimpleNamespace(root=root/'pointer-only-source')
+        def builder(build, raw, jobs):
+            self.assertEqual(runner.ROOT, captured.root)
+            return runner.libbpf_archive(), jobs
+        runner.build_all = builder
+        result = hub_sources.build_all(runner, captured, root, root/'work', root/'raw', 16,
+                                       library=selected)
+        self.assertEqual(result, (selected, 16))
+        self.assertIs(runner.libbpf_archive, original)
+        self.assertEqual(runner.ROOT, root)
+        self.assertEqual(hub_sources.build_all(runner, captured, root, root/'work', root/'raw', 16),
+                         (original(), 16))
+        with patch.object(runner, 'build_all', side_effect=InterruptedError):
+            with self.assertRaises(InterruptedError):
+                hub_sources.build_all(runner, captured, root, root/'work', root/'raw', 16,
+                                      library=selected)
+        self.assertIs(runner.libbpf_archive, original)
+        self.assertEqual((runner.ROOT, runner.TOOLS, runner.HERE),
+                         (root, root/'tools', root/'history'))

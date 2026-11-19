@@ -2022,7 +2022,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Classify saved open-census stops; never assert facts or issue verifier loads. | [hint_triage.py](../tools/eval/whole_image/hint_triage.py) |
 | Keep scoped hub measurements beside, and distinct from, full-run totals. | [hub_board.py](../tools/eval/whole_image/hub_board.py) |
 | Scoped, pushed-rule hub feedback; the separate full watcher stays running. | [hub_checks.py](../tools/eval/whole_image/hub_checks.py) |
-| Build scoped compiler tools from committed sources using existing P9 recipes. | [hub_sources.py](../tools/eval/whole_image/hub_sources.py) |
+| Adapt scoped tool builds to existing recipes; bind an explicit legacy archive getter only within the independent runner's build context, restoring it on exit. No source capture is run by the configuration controls. | [hub_sources.py](../tools/eval/whole_image/hub_sources.py) |
 | Prepare a verifier-first image transaction in bounded component batches. | [image_tiers.py](../tools/eval/whole_image/image_tiers.py) |
 | Compare workloads in separate native, AOT or entry-linked KVM boots. | [image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Join audited stock/L1 measurements without reusing image-local bindings. | [kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) |

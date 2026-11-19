@@ -13,7 +13,6 @@ import gzip
 import importlib
 import io
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -266,7 +265,6 @@ def measure(args):
     library=runner.libbpf_archive()
     if not library.is_file():
         library=runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
-        os.environ['EBPFOS_LIBBPF_ARCHIVE']=str(library)
     if not library.is_file():raise FileNotFoundError(library)
     config_delta=configuration_delta(runner.CANONICAL/'kernel.config',runner.KERNEL_BUILD/'.config')
     provided=read(args.definition_json)
@@ -305,7 +303,7 @@ def measure(args):
         return env
     runner.environment=environment
     try:
-        build_all(runner,captured,ROOT,build,raw,args.jobs);runner.TOOLS=captured.root/'tools/componentizer'
+        build_all(runner,captured,ROOT,build,raw,args.jobs,library=library);runner.TOOLS=captured.root/'tools/componentizer'
         runner.ROOT=captured.root
         prepared=prepare(runner,build,raw,module_mode=module_mode or whole_open,
                          preserve_source_bodies=whole_open)

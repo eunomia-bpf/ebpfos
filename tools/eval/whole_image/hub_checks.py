@@ -106,8 +106,7 @@ def configure_scope_inputs(runner, build, raw):
     if not library.is_file() and not os.environ.get('EBPFOS_LIBBPF_ARCHIVE'):
         candidate = runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a' if runner.KERNEL_BUILD else None
         if candidate is not None and candidate.is_file():
-            os.environ['EBPFOS_LIBBPF_ARCHIVE'] = str(candidate.resolve())
-            library = runner.libbpf_archive()
+            library = candidate.resolve()
     if not library.is_file():
         raise FileNotFoundError(library)
     native = getattr(runner, 'NATIVE_SET', None)
@@ -222,7 +221,7 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         context['native_set'] = runner.file_path(build/'inputs/native-set.def')
     rows = {}
     try:
-        build_all(runner,captured,ROOT,build,raw,4)
+        build_all(runner,captured,ROOT,build,raw,4,library=library)
         runner.TOOLS = captured.root/'tools/componentizer'
         prepared = prepare(runner,captured,build,raw,parent)
         rc,text = runner.inventory_table(build,prepared,build/'inventory',raw/'inventory.gz','image/prepared-inventory')

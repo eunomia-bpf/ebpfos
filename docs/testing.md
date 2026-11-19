@@ -163,6 +163,15 @@ before object comparison. It checks that each captured-tool prefix stays local
 to its reader, and retains the normal default, split-BTF and kernel-tool
 fallback command shapes. No compiler, BTF tool, image build or guest executes.
 
+Scoped legacy builders receive their selected archive as the existing adapter's
+`library` argument. Its independent runner getter is restored after success or
+failure; fallback selection no longer writes the process environment. The
+image-input host control uses a fake legacy builder and metadata-only archive
+fixture, retaining explicit-missing-input behavior and checking restoration.
+It invokes no source capture or compiler and makes no claim about a shared
+CMake builder's archive configuration. External legacy environment readers
+remain compatible.
+
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
 and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).
