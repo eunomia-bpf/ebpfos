@@ -32,7 +32,7 @@
   },
   "execution_state": "Original frozen isolation pair departed before USECASE login returned: Native at 04:55 and AOT at 05:52 on 2026-11-19. Recovery decision c69db6667c supersedes the prior no-restoration self-restriction: CONFIGS restores the same frozen sources incrementally after its build/live chain in the same canonical slots, then USECASE readers run serially. Actual restored artifact identities remain distinct from original 1495 evidence.",
   "recovery_readers": {
-    "dependency": "Actual CONFIGS recovery task id, pending; never guess an id from a job label",
+    "dependency": "Actual CONFIGS recovery task 1555 after 1541; USECASE readers 1556 through 1574 are submitted as a serial dependency chain. Their exact request paths are in frozen-readers-20261119.json; these are queued tasks, not completed results.",
     "ordering": "Unchanged perf-pairs plus contention report; fork Native/AOT long profiles and compare; file-stat AOT/Native long profiles and compare; separate 0/256/4096-page fork diagnostic; unchanged cyclictest and ros2_control pairs; fresh operations component preparation and case-study-4 Native/AOT lifetime controls",
     "mapping_profile_seconds": 300,
     "mapping_sample_scope": "Supplementary mapping-size diagnostic, not the 30000-sample baseline profile or the official BusyBox fork ratio; actual samples and page geometry remain reported",

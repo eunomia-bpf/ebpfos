@@ -1,33 +1,309 @@
 {
-  "purpose": "Serial readers after the CONFIGS same-pin isolation recovery; planning data until task ids are recorded",
+  "purpose": "Submitted serial readers after CONFIGS same-pin isolation recovery; queued tasks are not execution results",
   "tree": "/workspaces/store/trees/edit-loop-native",
   "kernel_revision": "7538567c23",
   "compiler_revision": "a9fb3c7c94",
   "lane": "USECASE",
   "rung": "04-isolation",
   "memory_gib": 12,
-  "first_dependency": "CONFIGS recovery task id pending",
+  "first_dependency": "1555",
   "subsequent_dependencies": "Every row follows the preceding actual task id, never a guessed label",
   "jobs": [
-    {"run": "20261119-frozen-exclusive", "targets": ["perf-pairs", "perf-paired-contention"], "variables": {"PERF_PIN_VCPUS": "1"}},
-    {"run": "20261119-frozen-fork", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork"}},
-    {"run": "20261119-frozen-fork", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork"}},
-    {"run": "20261119-frozen-fork", "targets": ["perf-dynamic-compare"], "variables": {}},
-    {"run": "20261119-frozen-file-stat", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "file-stat"}},
-    {"run": "20261119-frozen-file-stat", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "file-stat"}},
-    {"run": "20261119-frozen-file-stat", "targets": ["perf-dynamic-compare"], "variables": {}},
-    {"run": "20261119-frozen-map-0", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "0", "PERF_PROFILE_SECONDS": "300"}},
-    {"run": "20261119-frozen-map-0", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "0", "PERF_PROFILE_SECONDS": "300"}},
-    {"run": "20261119-frozen-map-256", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "256", "PERF_PROFILE_SECONDS": "300"}},
-    {"run": "20261119-frozen-map-256", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "256", "PERF_PROFILE_SECONDS": "300"}},
-    {"run": "20261119-frozen-map-4096", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "native", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "4096", "PERF_PROFILE_SECONDS": "300"}},
-    {"run": "20261119-frozen-map-4096", "targets": ["perf-dynamic-profile"], "variables": {"PERF_PROFILE_IMAGE": "aot", "PERF_PROFILE_WORKLOAD": "fork", "PERF_PROFILE_PAGES": "4096", "PERF_PROFILE_SECONDS": "300"}},
-    {"run": "20261119-frozen-case3", "targets": ["perf-realtime-pairs"], "variables": {}},
-    {"run": "20261119-frozen-case3-ros2", "targets": ["perf-realtime-ros2-pairs"], "variables": {}},
-    {"run": "20261119-frozen-case3-attribution", "targets": ["perf-realtime-attribute"], "variables": {}},
-    {"run": "20261119-frozen-case4-preparation", "targets": ["perf-case-switch-discover", "perf-case-switch-component", "perf-case-switch-operations"], "variables": {"PERF_SWITCH_IMAGE": "aot", "PERF_SWITCH_FUNCTION": "shmem_file_splice_read", "PERF_SWITCH_CATALOG": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/discovery/selection/catalog.json.gz", "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/component"}},
-    {"run": "20261119-frozen-case4-native", "targets": ["perf-case-switch-run"], "variables": {"PERF_SWITCH_IMAGE": "native", "PERF_SWITCH_OBJECTS": "1", "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html", "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt", "PERF_SWITCH_PEER_SAMEFS": "1", "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/operations"}},
-    {"run": "20261119-frozen-case4-aot", "targets": ["perf-case-switch-run"], "variables": {"PERF_SWITCH_IMAGE": "aot", "PERF_SWITCH_OBJECTS": "1", "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html", "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt", "PERF_SWITCH_PEER_SAMEFS": "1", "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/operations"}}
+    {
+      "run": "20261119-frozen-exclusive",
+      "targets": [
+        "perf-pairs",
+        "perf-paired-contention"
+      ],
+      "variables": {
+        "PERF_PIN_VCPUS": "1"
+      },
+      "queue": {
+        "task": "1556",
+        "after": "1555",
+        "request": "/workspaces/store/queue/job-1556/trials/1795069946577815362/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-fork",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork"
+      },
+      "queue": {
+        "task": "1557",
+        "after": "1556",
+        "request": "/workspaces/store/queue/job-1557/trials/1795069948259244500/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-fork",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork"
+      },
+      "queue": {
+        "task": "1558",
+        "after": "1557",
+        "request": "/workspaces/store/queue/job-1558/trials/1795069949942266614/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-fork",
+      "targets": [
+        "perf-dynamic-compare"
+      ],
+      "variables": {},
+      "queue": {
+        "task": "1559",
+        "after": "1558",
+        "request": "/workspaces/store/queue/job-1559/trials/1795069951615753120/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-file-stat",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "file-stat"
+      },
+      "queue": {
+        "task": "1560",
+        "after": "1559",
+        "request": "/workspaces/store/queue/job-1560/trials/1795069953294070400/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-file-stat",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "file-stat"
+      },
+      "queue": {
+        "task": "1561",
+        "after": "1560",
+        "request": "/workspaces/store/queue/job-1561/trials/1795069954957124386/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-file-stat",
+      "targets": [
+        "perf-dynamic-compare"
+      ],
+      "variables": {},
+      "queue": {
+        "task": "1562",
+        "after": "1561",
+        "request": "/workspaces/store/queue/job-1562/trials/1795069956598155656/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-map-0",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "0",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "queue": {
+        "task": "1563",
+        "after": "1562",
+        "request": "/workspaces/store/queue/job-1563/trials/1795069958284376992/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-map-0",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "0",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "queue": {
+        "task": "1564",
+        "after": "1563",
+        "request": "/workspaces/store/queue/job-1564/trials/1795069959950029644/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-map-256",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "256",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "queue": {
+        "task": "1565",
+        "after": "1564",
+        "request": "/workspaces/store/queue/job-1565/trials/1795069961624103179/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-map-256",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "256",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "queue": {
+        "task": "1566",
+        "after": "1565",
+        "request": "/workspaces/store/queue/job-1566/trials/1795069963276306828/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-map-4096",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "native",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "4096",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "queue": {
+        "task": "1567",
+        "after": "1566",
+        "request": "/workspaces/store/queue/job-1567/trials/1795069964942932746/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-map-4096",
+      "targets": [
+        "perf-dynamic-profile"
+      ],
+      "variables": {
+        "PERF_PROFILE_IMAGE": "aot",
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PROFILE_PAGES": "4096",
+        "PERF_PROFILE_SECONDS": "300"
+      },
+      "queue": {
+        "task": "1568",
+        "after": "1567",
+        "request": "/workspaces/store/queue/job-1568/trials/1795069966603792891/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-case3",
+      "targets": [
+        "perf-realtime-pairs"
+      ],
+      "variables": {},
+      "queue": {
+        "task": "1569",
+        "after": "1568",
+        "request": "/workspaces/store/queue/job-1569/trials/1795069968256575572/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-case3-ros2",
+      "targets": [
+        "perf-realtime-ros2-pairs"
+      ],
+      "variables": {},
+      "queue": {
+        "task": "1570",
+        "after": "1569",
+        "request": "/workspaces/store/queue/job-1570/trials/1795069969939384756/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-case3-attribution",
+      "targets": [
+        "perf-realtime-attribute"
+      ],
+      "variables": {},
+      "queue": {
+        "task": "1571",
+        "after": "1570",
+        "request": "/workspaces/store/queue/job-1571/trials/1795069971610313762/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-case4-preparation",
+      "targets": [
+        "perf-case-switch-discover",
+        "perf-case-switch-component",
+        "perf-case-switch-operations"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_FUNCTION": "shmem_file_splice_read",
+        "PERF_SWITCH_CATALOG": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/discovery/selection/catalog.json.gz",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/component"
+      },
+      "queue": {
+        "task": "1572",
+        "after": "1571",
+        "request": "/workspaces/store/queue/job-1572/trials/1795069973308904509/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-case4-native",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "native",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+        "PERF_SWITCH_PEER_SAMEFS": "1",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/operations"
+      },
+      "queue": {
+        "task": "1573",
+        "after": "1572",
+        "request": "/workspaces/store/queue/job-1573/trials/1795069974967304449/request.json"
+      }
+    },
+    {
+      "run": "20261119-frozen-case4-aot",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+        "PERF_SWITCH_PEER_SAMEFS": "1",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-frozen-case4-preparation/operations"
+      },
+      "queue": {
+        "task": "1574",
+        "after": "1573",
+        "request": "/workspaces/store/queue/job-1574/trials/1795069976620291851/request.json"
+      }
+    }
   ],
-  "scope": "Original paired benchmark and case-study settings unchanged. Long baseline profiles target 30000 actual samples per arm; mapped-size windows are supplementary instrumented diagnostics. Case-study-3 attribution is a separate sampled diagnostic, never a causal tail trace. Case-study-4 controls remain two-file lifetime evidence rather than arbitrary request selection or a speedup. All raw outputs retained."
+  "scope": "Original paired benchmark and case-study settings unchanged. Long baseline profiles target 30000 actual samples per arm; mapped-size windows are supplementary instrumented diagnostics. Case-study-3 attribution is a separate sampled diagnostic, never a causal tail trace. Case-study-4 controls remain two-file lifetime evidence rather than arbitrary request selection or a speedup. All raw outputs retained.",
+  "requested_revision": "1e96309c3f"
 }

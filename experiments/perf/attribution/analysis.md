@@ -3940,3 +3940,24 @@ being replaced by the minimal pilots. The separate mapping diagnostic uses
 target at least 30,000 actual samples per arm. Case-study-4 preparation must
 use the restored units and current image, not the pre-freeze compiled closure.
 Source-pin equality alone does not transfer the original image's measurements.
+
+The empty-profile reduction defect is also fixed before long execution:
+zero busy samples remain zero, undefined busy shares/differences are null,
+and empty tables retain their headers rather than raising an index error.
+Caller fractions with an unobserved denominator likewise remain undefined.
+Focused host job 1554 (actual 1e96309c3f / kernel 7538567c23) passes the same
+existing node in 2.12 pytest seconds, 29 target seconds including startup.
+It exercises empty and idle-only captures plus a nonempty opposite arm, and
+starts no guest. Definitions and benchmark settings are unchanged.
+
+Recovery is now an actual queued task, CONFIGS 1555 after file-systems live
+1541, same frozen sources and canonical slots. USECASE's 19 readers are
+submitted as tasks 1556 through 1574, each dependent on the preceding task.
+Exact request paths and arguments are in frozen-readers-20261119.json. First
+1556 is the unchanged ten-pair benchmark; 1557–1568 are diagnostic profiles
+and reductions; 1569–1571 are real-time cases and separate sampled attribution;
+1572–1574 prepare and run the large-application lifetime controls. All exact
+invocations pass the current-revision MAKEFLAGS=n preflight, with 53 GiB
+available before submission and a 12 GiB hard budget per serial reader.
+Queue command paths, dependencies, lane and budgets match all 19 retained
+requests. This is execution scheduling evidence, not completed measurements.
