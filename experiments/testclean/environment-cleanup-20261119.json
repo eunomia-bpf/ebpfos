@@ -1,5 +1,5 @@
 {
-  "status": "first, section-metadata and SDK-staging batches complete; wider migration and legacy caller repair continue",
+  "status": "recorded configuration batches and legacy input handoff repair complete; repository-wide migration continues",
   "before_revision": "36986f4bbd",
   "after_revision": "57928924c0",
   "frozen_kernel": "7538567c23",
@@ -142,10 +142,40 @@
       "request_tree_note": "collection-only request resolves to the same existing /workspaces/store/trees/edit-loop-native; no new tree or build",
       "compiler_library_image_builds": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "legacy constant-result input handoff repair",
+      "before_revision": "70072274a0",
+      "after_revision": "b737c1b859",
+      "selectors_in_this_caller": 2,
+      "selector_note": "overlaps earlier consumer groups; not two new repository-wide variable removals",
+      "os_environ_occurrences_removed": 1,
+      "all_tracked_Python_occurrences": {"before": 308, "after": 307},
+      "outside_archive_history_proto_occurrences": {"before": 246, "after": 245},
+      "host_control": {"job": 976, "trial": "1795086295121958331", "result": "1 passed", "pytest_seconds": 2.12},
+      "validation_scope": "call the retained check helper with subprocess launch mocked; read its written config through the actual migrated consumer and retain selected values [337, 49]",
+      "legacy_preparation_limit": "non-check-only preparation still depends on retired prepare_tools; the dependency is isolated before any build-side operation and that build path was not executed",
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "binding controls and remaining encoder selection",
+      "before_revision": "b737c1b859",
+      "after_revision": "0597100139",
+      "selectors_in_this_group": 6,
+      "selector_note": "scoped role count with overlaps in earlier groups",
+      "os_environ_occurrences_removed": 8,
+      "all_tracked_Python_occurrences": {"before": 307, "after": 299},
+      "outside_archive_history_proto_occurrences": {"before": 245, "after": 237},
+      "host_control": {"job": 977, "trial": "1795087002368385116", "result": "1 passed", "pytest_seconds": 2.21},
+      "collection": {"job": 978, "trial": "1795087004082428265", "host_items_collected": 8, "guest_items_deselected": 1, "pytest_seconds": 0.44, "items_executed": 0},
+      "validation_scope": "binding entry receives target BTF and barrier mode from config; stop at the emitter mock and reject any attempted guest; verify preparation-only flag; both producer recipes dry-run",
+      "default_encoder": "host canonical encoder or /usr/bin/pahole fallback retained; guest default remains pahole",
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
-    "Repair the module-storage constant-result launcher's remaining legacy input handoff",
     "Compiler environment ABI still read by the frozen LLVM tools; preserve the compiler and image freeze",
     "Shared guest transport, receipt journaling and runtime library selections",
     "Guest-controller internal environment switches retained for installed inputs"

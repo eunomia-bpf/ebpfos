@@ -2545,3 +2545,37 @@ from `bpf_copy_verifier_state`), and the same ±86-row noise case5's plan.md cou
 as not verified. So the width question is not open in the sense of "find the
 trigger"; the control measures whether two loads at 6,144 MiB complete a 1,992-entry
 batch with `missing == 0`, against the 158 above.
+
+## KOPS — 2026-11-19 11:30 UTC: configuration continuation validated
+
+The environment task remains active. Source through0597100139 is pushed;
+kernel7538567c23 and LLVM implementation remain frozen. This continuation
+removes60 more literal os.environ occurrences:45 from section-metadata
+settings,6 from obsolete test-tools staging,1 from a missed legacy producer,
+and8 from binding/encoder settings. Same-scope totals from36986f4bbd are now
+468→299 for all tracked Python, or406→237 outside archive/history/proto.
+This is169 occurrences removed, not a unique-variable census. Engineering's
+rows are scoped and overlap.
+
+972 passes the section tool handoff (one existing item,2.35s);973 collects39
+items without execution.974 passes the shared SDK lookup with header staging
+forbidden by its mock;975 collects22 affected entries. Two header consumers
+now use the selected SDK's UAPI directly and19 unused imports are gone.
+The legacy constant-result launcher was still supplying a removed variable;
+976 validates its written config against the actual consumer (2.12s, child
+launch mocked). Its retired prepare_tools import is isolated before build-side
+operations; the build-only path remains unavailable and unexecuted. The
+concurrent import failure USECASE observed is retained in its evidence; the
+fixed helper is covered atb737c1b859.977 passes the binding BTF/count-mode
+handoff stopped before emission (2.21s), and978 collects8 host items while
+deselecting1 guest item, executing none. Existing host/guest encoder defaults
+and make preparation/count choices are preserved. No test item was added.
+
+All controls used4GiB/16workers and dry-runs. No compiler/library/unit/kernel/
+image build or guest occurred. Fourteen historical L8/L8b rows re-derived
+unchanged except raw-directory prefixes. Reports and exact snapshots/raw paths
+are in experiments/testclean/environment-cleanup-20261119.json and its existing
+analysis/results files; six measurement definitions and all verdicts stay as
+published. Remaining host work includes transport and receipt propagation;
+the component-library/internal controller environment protocol is retained for
+installed inputs. KOPS has no pending job and requests no image, Native or guest job.
