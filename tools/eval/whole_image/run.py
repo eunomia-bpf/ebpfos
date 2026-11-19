@@ -322,11 +322,9 @@ def environment():
         # An absent optional sidecar must not abort unrelated source bodies.
         if features.is_file():
             env['EBPFOS_ASM_FILES_FEATURES'] = str(features)
-        for name in ('EBPFOS_STATIC_CALL_BTF', 'P_X86_TABLE'):
-            env.pop(name, None)
+        env.pop('P_X86_TABLE', None)
     else:
-        env.update(EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
-                   EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
+        env.update(EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                    P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
     if NATIVE_SET:
         env['EBPFOS_NATIVE_SET'] = str(NATIVE_SET)
