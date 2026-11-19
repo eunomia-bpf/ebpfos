@@ -33,5 +33,13 @@
     959
   ],
   "graph_diagnostic_status": "success on retained pre-freeze image; no census join or guest",
-  "graph_summary": "graph-959-summary.json"
+  "graph_summary": "graph-959-summary.json",
+  "frozen_native_preparation": {
+    "kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+    "target": "native",
+    "mode": "incremental replacement in the sole shared tree",
+    "unit_recompilation": false,
+    "reason": "The later case5 assignment requires guest execution on will; the former verify-only lane placement is superseded for this case. Kernel/compiler sources remain frozen.",
+    "dry_run": "/workspaces/.agent-state/ebpfos-lanes/KOPS/case5-frozen-native-dry-run-20261119.log"
+  }
 }

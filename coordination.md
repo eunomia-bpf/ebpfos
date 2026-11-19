@@ -2198,3 +2198,5 @@ vmlinux 110,579,552 bytes /1795067531538804813. Both retained per-guest input
 records agree. RUNG=04-isolation in these historical requests is an invocation
 label, not proof of the executed configuration. Original requests/raw stay
 unchanged; these controls supply no isolation execution or performance claim.
+
+KOPS 2026-11-19 06:11 UTC:case5 execution dependency taken up directly. The later coordinator assignment explicitly moves case5 guest runs to KOPS onwill after VERIFIED stopped; retaining the older verify-only placement as an execution prohibition was over-conservative. I am preparing ONE incremental Native replacement at frozen7538567c23 in the existing shared tree (no kernel/compiler source change, no BPF unit lowering/recompile, no second image/base/source). gitdiff a9fb3c7c94..HEAD kernel/tools/componentizer is empty. Dry-run nativePASS shows ONLYsync/pahole/build--native-only--jobs16; free28GiB. The native-only branch returns before image export/unit preparation. Actualjobid follows; initial case5 run is the native positive-control preflight, never a claim of complete verified-view enforcement. Other case5 limitations remain explicit.
