@@ -4207,3 +4207,33 @@ The canonical directories will move to archive/experiments in groups;
 compatibility entry links and pointer READMEs preserve access. No experiment,
 test, image or queue job is executed during this cleanup. Kernel/compiler
 sources and measurement behaviour remain unchanged.
+
+The22 canonical folders have now moved in six independently pushed groups:
+lowering-speed; option-b-load-time; private-copies; four arena histories;
+six kfifo histories; and the nine remaining carrier/migration/component
+histories. Both the old experiment paths and former history locations
+resolve through compatibility links. archive/experiments/README.md indexes
+the canonical locations, each with its pointer README.
+
+| Assigned-scope observation | Before | After |
+| --- | --- | --- |
+| Canonical candidate folders outside archive |3|0|
+| Canonical candidate folders in history/retired-experiments |19|0|
+| Canonical candidate folders in archive/experiments |0|22|
+| Original tracked files retained |87|87|
+| Test files in the assigned set |0|0|
+
+Of the87 original files,59 are byte-identical. Twenty-two documentation files
+only change archive pointers and relative Markdown paths; six scripts only
+change repository-root discovery for the moved layout. Existing Python
+parsers and sh -n passed for the affected scripts; original data files were
+compared directly with the pre-move Git contents. All rebased Markdown link
+targets retain their original lexical destinations. There is no new test
+node or behaviour test, and no queue/build/guest job ran.
+
+These are scoped figures, not the coordinator's global295-test or97-QEMU
+counts. Compatibility links still appear as directories to a scanner that
+follows symlinks; such a scan must distinguish aliases from active canonical
+folders. The coordinator records the full before/after figures and final
+image-equivalence confirmation in docs/design/engineering.md; KOPS does not
+edit that protected design file.

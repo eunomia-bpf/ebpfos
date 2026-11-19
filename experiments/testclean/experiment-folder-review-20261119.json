@@ -42,7 +42,8 @@
       "archive/history/data/arena-atomic-dynamiczero-final-clang19-20261001.tar.gz.md:13:Existing analysis: [arena-atomic-rmw.md](../../../docs/history/toolchain-before-end-state/arena-compat-probes/arena-atomic-rmw.md). CSV extracts: [arena-atomic-dynamiczero-final-clang19-20261001.tar.gz.key-001.csv](arena-atomic-dynamiczero-final-clang19-20261001.tar.gz.key-001.csv)."
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "arena-cross-program",
@@ -89,7 +90,8 @@
       "archive/history/data/INDEX.md:24:| arena-cross-program-mux-20261001.tar.gz | 385,024 | 2026-10-01 | ARENA: arena-cross-program-mux-20261001 | [arena-cross-program-mux-20261001.tar.gz.md](../../../docs/history/data/arena-cross-program-mux-20261001.tar.gz.md) | [arena-cross-program-mux-20261001.tar.gz.key-001.csv](../../../docs/history/data/arena-cross-program-mux-20261001.tar.gz.key-001.csv) | deleted after analysis/extract push e5b39b1f |"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "arena-fault-semantics",
@@ -130,7 +132,8 @@
       "archive/history/data/arena-fault-semantics-final-20261001.tar.gz.md:13:Existing analysis: [arena-fault-semantics.md](../../../docs/history/toolchain-before-end-state/arena-compat-probes/arena-fault-semantics.md), [arena-confinement.md](../../../docs/lessons/arena-confinement.md). CSV extracts: [arena-fault-semantics-final-20261001.tar.gz.key-001.csv](arena-fault-semantics-final-20261001.tar.gz.key-001.csv)."
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "arena-reserved-page",
@@ -163,7 +166,8 @@
       "archive/history/data/INDEX.md:29:| arena-reserved-page-20261001.tar.gz | 376,832 | 2026-10-01 | ARENA: arena-reserved-page-20261001 | [arena-reserved-page-20261001.tar.gz.md](../../../docs/history/data/arena-reserved-page-20261001.tar.gz.md) | [arena-reserved-page-20261001.tar.gz.key-001.csv](../../../docs/history/data/arena-reserved-page-20261001.tar.gz.key-001.csv) | deleted after analysis/extract push e5b39b1f |"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "e1-carrier",
@@ -210,7 +214,8 @@
       "archive/history/2026-10-17-prototype-review.md:267:| [archive/e1-carrier](retired-experiments/e1-carrier/README.md) | e1 carrier feasibility and source/lifetime limits? | Regex/source-shim pipe extraction supplied a feasibility measurement; native takeover/arena adapters and producers were removed. | 2026-10-10 | S \u2014 [retired route](retired-experiments/README.md) |"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "f-per-function",
@@ -249,7 +254,8 @@
       "archive/history/runtime-before-end-state/dual-pointer-current.md:11:The generic selector in `experiments/f-per-function/select-typed-retries.py`"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "g-migrate",
@@ -296,7 +302,8 @@
       "archive/history/toolchain-before-end-state/retired-takeover/experiments/g-migrate/README.md:53:`G_ARENA=1 G_QUIESCE=1 G_BUILD=.build/g-migrate-kernel sh"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "i-indirect",
@@ -343,7 +350,8 @@
       "archive/lessons/debug-type-recovery.md:21:The October 5 [whole typed-entry report in b8d01b32](https://github.com/eunomia-bpf/ebpfos/blob/b8d01b32/experiments/i-indirect/typed-entry/README.md) records another occurrence during the complete de109 rebuild: remapping a local type cloned an unlisted compile unit, leaving 83 objects without BTF. The emitter preserved the module CU roots; corrected pointer entries (135) were rebuilt through the frozen recipe while other outputs were retained byte-for-byte. The final 1,015-root census had 768 emitted objects, seven stock admissions and no full-cohort bindings installed, versus 779 emitted and the same seven admissions before unsupported non-struct pointer results were refused. Raw: `results/i-pointer-entry-20261005/{cohort,cohort-load,cohort-load-retry,cohort-load-final-retry}/`. Neither repairing metadata nor the diagnostic pointer fixture supplied a BusyBox running gain."
     ],
     "tracked_files_before": 4,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "kfifo-bsr-lowering",
@@ -381,7 +389,8 @@
       "archive/history/data/kfifo-bsr-native-diff-20261002.tar.gz.md:11:From [docs/history/toolchain-before-end-state/kfifo-bsr-lowering.md](../../../docs/history/toolchain-before-end-state/kfifo-bsr-lowering.md):"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "kfifo-descriptor-binding",
@@ -419,7 +428,8 @@
       "archive/history/data/kfifo-lifecycle-persistent16migrateauto-validated-20261003.tar.gz.md:21:> `experiments/kfifo-descriptor-binding/README.md`."
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "kfifo-ir-capacity",
@@ -466,7 +476,8 @@
       "archive/history/toolchain-before-end-state/kfifo-lifecycle/IR-CAPACITY.md:24:sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \\"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "kfifo-lifecycle",
@@ -513,7 +524,8 @@
       "archive/history/toolchain-before-end-state/kfifo-lifecycle/README.md:26:sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256mapmove-<run> dispatch256mapmove"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "kfifo-memcpy-lowering",
@@ -551,7 +563,8 @@
       "archive/history/2026-10-10-lessons-review.md:572:| `retired-experiments/kfifo-memcpy-lowering` | 14 |"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "kfifo-source-closure",
@@ -602,7 +615,8 @@
       "archive/history/2026-10-10-u-imports-rounds.md:2747:[earlier FIFO closure](#kfifo-source-closures); the persistent `vmlinux`"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "lk-component-linker",
@@ -649,7 +663,8 @@
       "archive/lessons/substitution-hooks.md:9:The October 4 LK KVM probe gave exact evidence for the design correction in [5ad06bb3](https://github.com/eunomia-bpf/ebpfos/commit/5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04). Extension-on-extension failed before instruction verification with \u201cCannot recursively attach\u201d and errno 22; BPF_LINK_UPDATE on its freplace link also returned 22. Detaching restored the original fixture bodies, but that was not atomic publication or live epoch rollback. The old L1 admission also refused an extended program and required exclusive map leases; sealing first and attaching afterward would bypass that invariant. Raw `results/lk-component-linker-20261004/{pinned-compact,pinned-final-census}/`. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md)."
     ],
     "tracked_files_before": 2,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "lowering-speed",
@@ -665,7 +680,8 @@
     "current_import_dependency": false,
     "raw_references": [],
     "tracked_files_before": 13,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "m3-busybox-set",
@@ -712,7 +728,8 @@
       "archive/history/data/m3-percpu-read64-20261003.tar.gz.md:7:From [docs/history/toolchain-before-end-state/m3-busybox-set/STATUS.md](../../../docs/history/toolchain-before-end-state/m3-busybox-set/STATUS.md):"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "m3-components",
@@ -759,7 +776,8 @@
       "archive/history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md:796:python3 experiments/m3-components/rerun.py \\"
     ],
     "tracked_files_before": 26,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "option-b-load-time",
@@ -777,7 +795,8 @@
       "archive/reports/daily/2026-11-10.md:83:- **Untracked file.** experiments/option-b-load-time/record.py was left uncommitted by the subagent."
     ],
     "tracked_files_before": 6,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "private-copies",
@@ -795,7 +814,8 @@
       "archive/reports/daily/2026-11-10.md:92:- The private compiler-source copy under experiments/private-copies/build is deleted."
     ],
     "tracked_files_before": 20,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "shared-state-methods",
@@ -832,7 +852,8 @@
       "archive/history/data/shared-state-methods-final-20261001.tar.gz.md:37:CSV extracts: [shared-state-methods-final-20261001.tar.gz.key-001.csv](shared-state-methods-final-20261001.tar.gz.key-001.csv)."
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   },
   {
     "name": "y-core-design",
@@ -854,6 +875,7 @@
       "archive/history/2026-10-10-lessons-review.md:298:| [history/retired-experiments/y-core-design/STATUS.md \u2014 Lane Y status (2026-10-01)](retired-experiments/y-core-design/STATUS.md) | [zero-c-donor-handoff](../lessons/zero-c-donor-handoff.md), [compatibility-layering](../lessons/compatibility-layering.md) |"
     ],
     "tracked_files_before": 1,
-    "tests_before": []
+    "tests_before": [],
+    "result": "moved; original entry resolves to the archive; README pointer available"
   }
 ]

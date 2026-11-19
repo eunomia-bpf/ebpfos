@@ -1,0 +1,459 @@
+{
+  "baseline": "4cc6380340",
+  "folders_reviewed": 22,
+  "tracked_original_files_retained": 87,
+  "before": {
+    "canonical_candidate_directories_outside_archive": 3,
+    "canonical_candidate_directories_under_history": 19,
+    "candidate_test_files": 0
+  },
+  "after": {
+    "canonical_candidate_directories_under_archive_experiments": 22,
+    "canonical_candidate_directories_outside_archive": 0,
+    "candidate_test_files": 0
+  },
+  "files": [
+    {
+      "old": "archive/history/retired-experiments/arena-atomic-rmw/README.md",
+      "new": "archive/experiments/arena-atomic-rmw/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/arena-cross-program/README.md",
+      "new": "archive/experiments/arena-cross-program/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/arena-fault-semantics/README.md",
+      "new": "archive/experiments/arena-fault-semantics/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/arena-reserved-page/README.md",
+      "new": "archive/experiments/arena-reserved-page/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/e1-carrier/README.md",
+      "new": "archive/experiments/e1-carrier/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/f-per-function/README.md",
+      "new": "archive/experiments/f-per-function/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/g-migrate/README.md",
+      "new": "archive/experiments/g-migrate/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/i-indirect/GLOBAL-VAR-BTF.md",
+      "new": "archive/experiments/i-indirect/GLOBAL-VAR-BTF.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/i-indirect/README.md",
+      "new": "archive/experiments/i-indirect/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/i-indirect/slot/README.md",
+      "new": "archive/experiments/i-indirect/slot/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/i-indirect/typed-entry/README.md",
+      "new": "archive/experiments/i-indirect/typed-entry/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/kfifo-bsr-lowering/README.md",
+      "new": "archive/experiments/kfifo-bsr-lowering/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/kfifo-descriptor-binding/README.md",
+      "new": "archive/experiments/kfifo-descriptor-binding/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/kfifo-ir-capacity/README.md",
+      "new": "archive/experiments/kfifo-ir-capacity/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/kfifo-lifecycle/README.md",
+      "new": "archive/experiments/kfifo-lifecycle/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/kfifo-memcpy-lowering/README.md",
+      "new": "archive/experiments/kfifo-memcpy-lowering/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/kfifo-source-closure/README.md",
+      "new": "archive/experiments/kfifo-source-closure/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/lk-component-linker/README.md",
+      "new": "archive/experiments/lk-component-linker/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/lk-component-linker/STATUS.md",
+      "new": "archive/experiments/lk-component-linker/STATUS.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "experiments/lowering-speed/.gitignore",
+      "new": "archive/experiments/lowering-speed/.gitignore",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/compare.sh",
+      "new": "archive/experiments/lowering-speed/compare.sh",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/dwarf_units.cpp",
+      "new": "archive/experiments/lowering-speed/dwarf_units.cpp",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/lazy_metadata.cpp",
+      "new": "archive/experiments/lowering-speed/lazy_metadata.cpp",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/profile.py",
+      "new": "archive/experiments/lowering-speed/profile.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/random.tsv",
+      "new": "archive/experiments/lowering-speed/random.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/random1000.tsv",
+      "new": "archive/experiments/lowering-speed/random1000.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/run_sample.py",
+      "new": "archive/experiments/lowering-speed/run_sample.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/sampler.c",
+      "new": "archive/experiments/lowering-speed/sampler.c",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/samples.tsv",
+      "new": "archive/experiments/lowering-speed/samples.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/summarize.py",
+      "new": "archive/experiments/lowering-speed/summarize.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/times-summary.csv",
+      "new": "archive/experiments/lowering-speed/times-summary.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/lowering-speed/times.csv",
+      "new": "archive/experiments/lowering-speed/times.csv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-busybox-set/README.md",
+      "new": "archive/experiments/m3-busybox-set/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/FIELD-OWNERSHIP.md",
+      "new": "archive/experiments/m3-components/FIELD-OWNERSHIP.md",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/README.md",
+      "new": "archive/experiments/m3-components/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/REPORT.md",
+      "new": "archive/experiments/m3-components/REPORT.md",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/STATUS.md",
+      "new": "archive/experiments/m3-components/STATUS.md",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/UNIFIED-BITFIELDS.md",
+      "new": "archive/experiments/m3-components/UNIFIED-BITFIELDS.md",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/UNIFIED-BTF.md",
+      "new": "archive/experiments/m3-components/UNIFIED-BTF.md",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/bulk-accesses.tsv",
+      "new": "archive/experiments/m3-components/bulk-accesses.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/busybox.tsv",
+      "new": "archive/experiments/m3-components/busybox.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/callback-registrations.tsv",
+      "new": "archive/experiments/m3-components/callback-registrations.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/census.json",
+      "new": "archive/experiments/m3-components/census.json",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/components.tsv",
+      "new": "archive/experiments/m3-components/components.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/cross-imports.tsv",
+      "new": "archive/experiments/m3-components/cross-imports.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/external-slots.tsv",
+      "new": "archive/experiments/m3-components/external-slots.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/field-accesses.tsv",
+      "new": "archive/experiments/m3-components/field-accesses.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/field-ownership.tsv",
+      "new": "archive/experiments/m3-components/field-ownership.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/initializer-stores.tsv",
+      "new": "archive/experiments/m3-components/initializer-stores.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/manifest.json.gz",
+      "new": "archive/experiments/m3-components/manifest.json.gz",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/offset-accesses.tsv",
+      "new": "archive/experiments/m3-components/offset-accesses.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/out-of-bounds-offsets.tsv",
+      "new": "archive/experiments/m3-components/out-of-bounds-offsets.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/registration-stores.tsv",
+      "new": "archive/experiments/m3-components/registration-stores.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/resolved-offsets.tsv",
+      "new": "archive/experiments/m3-components/resolved-offsets.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/shared-types.tsv",
+      "new": "archive/experiments/m3-components/shared-types.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/table-evidence.tsv",
+      "new": "archive/experiments/m3-components/table-evidence.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/type-ambiguities.tsv",
+      "new": "archive/experiments/m3-components/type-ambiguities.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/unassigned-ops.tsv",
+      "new": "archive/experiments/m3-components/unassigned-ops.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/m3-components/unresolved-imports.tsv",
+      "new": "archive/experiments/m3-components/unresolved-imports.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/option-b-load-time/.gitignore",
+      "new": "archive/experiments/option-b-load-time/.gitignore",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/option-b-load-time/reproduce.py",
+      "new": "archive/experiments/option-b-load-time/reproduce.py",
+      "result": "repository_root_adjustment"
+    },
+    {
+      "old": "experiments/option-b-load-time/rips-469c731ae.csv",
+      "new": "archive/experiments/option-b-load-time/rips-469c731ae.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/option-b-load-time/rips-8eaf8c47d.csv",
+      "new": "archive/experiments/option-b-load-time/rips-8eaf8c47d.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/option-b-load-time/samples-469c731ae.csv",
+      "new": "archive/experiments/option-b-load-time/samples-469c731ae.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/option-b-load-time/split.py",
+      "new": "archive/experiments/option-b-load-time/split.py",
+      "result": "repository_root_adjustment"
+    },
+    {
+      "old": "experiments/private-copies/.gitignore",
+      "new": "archive/experiments/private-copies/.gitignore",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/after-cause-counts.csv",
+      "new": "archive/experiments/private-copies/after-cause-counts.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/btf_funcs.py",
+      "new": "archive/experiments/private-copies/btf_funcs.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/build.sh",
+      "new": "archive/experiments/private-copies/build.sh",
+      "result": "repository_root_adjustment"
+    },
+    {
+      "old": "experiments/private-copies/cause-counts.csv",
+      "new": "archive/experiments/private-copies/cause-counts.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/causes.py",
+      "new": "archive/experiments/private-copies/causes.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/code_bytes.py",
+      "new": "archive/experiments/private-copies/code_bytes.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/compare-bodies.csv",
+      "new": "archive/experiments/private-copies/compare-bodies.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/export-failures.csv",
+      "new": "archive/experiments/private-copies/export-failures.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/fastcc-functions.csv",
+      "new": "archive/experiments/private-copies/fastcc-functions.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/module_facts.cpp",
+      "new": "archive/experiments/private-copies/module_facts.cpp",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/performance.csv",
+      "new": "archive/experiments/private-copies/performance.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/performance.sh",
+      "new": "archive/experiments/private-copies/performance.sh",
+      "result": "repository_root_adjustment"
+    },
+    {
+      "old": "experiments/private-copies/record.py",
+      "new": "archive/experiments/private-copies/record.py",
+      "result": "repository_root_adjustment"
+    },
+    {
+      "old": "experiments/private-copies/sample-tiers.csv",
+      "new": "archive/experiments/private-copies/sample-tiers.csv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/sample-units.tsv",
+      "new": "archive/experiments/private-copies/sample-units.tsv",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/sample_compare.py",
+      "new": "archive/experiments/private-copies/sample_compare.py",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/sample_export.sh",
+      "new": "archive/experiments/private-copies/sample_export.sh",
+      "result": "repository_root_adjustment"
+    },
+    {
+      "old": "experiments/private-copies/tree-before.json",
+      "new": "archive/experiments/private-copies/tree-before.json",
+      "result": "identical"
+    },
+    {
+      "old": "experiments/private-copies/tree.csv",
+      "new": "archive/experiments/private-copies/tree.csv",
+      "result": "identical"
+    },
+    {
+      "old": "archive/history/retired-experiments/shared-state-methods/README.md",
+      "new": "archive/experiments/shared-state-methods/README.md",
+      "result": "documentation_links_and_archive_pointer"
+    },
+    {
+      "old": "archive/history/retired-experiments/y-core-design/STATUS.md",
+      "new": "archive/experiments/y-core-design/STATUS.md",
+      "result": "identical"
+    }
+  ],
+  "file_results": {
+    "repository_root_adjustment": 6,
+    "documentation_links_and_archive_pointer": 22,
+    "identical": 59
+  },
+  "scope_note": "Aliases remain for existing paths. Directory counts that follow aliases must not be reported as active experiment counts. No queue job or build ran.",
+  "relative_markdown_link_targets_preserved": 59
+}
