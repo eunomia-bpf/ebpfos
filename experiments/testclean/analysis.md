@@ -5360,3 +5360,49 @@ frozen kernel/C++ implementation and CORE pipeline files stay. Previous
 unrelated green tests are not independently repeated. The unused-entry cleanup
 is complete in this one-module scope; no whole-tree70percent result is claimed.
 Counts: [census-supervisor-entry-cleanup-20261119.json](census-supervisor-entry-cleanup-20261119.json).
+
+## Verification-control CSV consolidation, 2026-11-19
+
+Source d0c5b43333 replaces eight production CSV writer sequences in the existing
+verification controls module with tools.common.write_csv_stream. Seven share
+the same existing four-column comparison schema; the JIT-byte table retains
+its dynamic row fields. The independent report_csv_controls byte oracle still
+uses its original csv.DictWriter and is not redirected through the helper.
+No CLI, production helper, test/support source or public test item is added.
+The private comparison field constant records the existing column order.
+Production delta is16added/26removed lines, net -10; this is no global70percent
+claim or change to a measurement definition.
+
+Rows, ordering, LF dialect, quoting, empty tables and default extra-field
+errors stay. The instruction table still writes observed rows then missing
+rows without another header. The literal-binding baseline writes its header
+before evaluating comparison(baseline), preserving the header-only file if
+that eager lookup raises; its per-cohort lookup still occurs before opening
+the destination. No selection, class label, verifier verdict, counter,
+preparation, compiler/guest command or resource setting changes.
+
+Queue1022/trial1795108258691720514 runs the existing batch-recovery host item
+on source d0c5b43333 after its make dry-run:1passed in1.61s,16workers/4GiB.
+It covers synthetic checkpoint/retry and the actual instruction-cohort adapter,
+including comparison/missing tables, collection-only paths, absent historical
+definitions and joined saved cohorts. ELF inspection and export processes are
+intercepted; no compiler, supervisor or guest runs. This does not execute the
+literal/field/refusal/JIT preparation/load branches. The unchanged common
+writer's broader controls are not independently replayed after this integration.
+Receipt: `/workspaces/store/queue/job-1022/trials/1795108258691720514/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-verification-report-csv-host-20261119/kops-host-controls.log`.
+
+A separate short metadata inspection reads the original1,770-row comparison
+CSV from `raw/kops-definition-subset-register-class-1770-complete-a7-20261116/`
+and renders its recorded rows through the existing common writer in memory.
+The resulting bytes equal the saved file. The input is unchanged; no current
+image, compiled object, load, new verdict or verifier count is inferred from
+these historical rows. Evidence with exact input path/fields/row count and
+zero new loads/compiler calls is retained in
+`raw/steps-kops-verification-report-csv-host-20261119/retained-comparison-csv.json`.
+This validates helper rendering of existing data, not all production branches.
+No serializer output is published as a new census or count. Kernel/C++
+implementation, all six definitions, benchmarks/resources and images stay.
+Unrelated image/census/live and earlier green controls are not rerun; the
+previous normal-build stage-graph handoff remains unchanged. The eight-site
+cleanup is complete, within the committed verifier-experiment file split.
