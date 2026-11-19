@@ -176,6 +176,22 @@ class MeasurementIOAssertions:
                     controller.discover_switch_components(args)
                 self.assertEqual(discover.call_args.args[1], root/'inputs'/(image+'.vmlinux'))
                 self.assertEqual(discover.call_args.kwargs['report_source'], args.switch_source)
+            (root/'files.json').write_text(json.dumps({'image.tsv': str(root/'image.tsv')}))
+            args = SimpleNamespace(tree=root, run='file-only', image='aot',
+                switch_package=root, switch_observer=root/'existing-observer.ko')
+            with patch.object(controller, 'current_loader', return_value=root/'image-link'), \
+                    patch('tools.toolchain.path', return_value=root/'file-choice-probe'), \
+                    patch.object(controller, 'record_inputs') as inputs, patch('sys.stdout', io.StringIO()):
+                controller.file_switch_workload(args)
+            out = root/'raw/usecase-applications/file-only'
+            script = (out/'launch.sh').read_text()
+            self.assertIn('--objects /switch/image.tsv', script)
+            self.assertIn('mount -t ramfs', script)
+            self.assertIn('mount -t tmpfs', script)
+            self.assertNotIn('--cgroup', script)
+            self.assertNotIn('ip link', script)
+            self.assertIn('file-choices.withdrawn\nwait "$probe"', script)
+            self.assertIn(args.switch_observer, inputs.call_args.kwargs['extra'])
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

@@ -1084,6 +1084,89 @@ exit "$status"
     print(json.dumps(dict(raw=str(raw), application_metrics=metrics, publication=receipt)))
 
 
+def file_switch_workload(a, execute=False):
+    """File-only lifetime diagnostic using the existing probe and loader."""
+    from tools import toolchain
+    out = a.tree/'raw/usecase-applications'/a.run
+    out.mkdir(parents=True, exist_ok=True)
+    supplied = json.loads((a.switch_package/'files.json').read_text())
+    files = {'switch/'+name: Path(source).resolve() for name, source in supplied.items()}
+    files.update({'usr/local/bin/image-link': current_loader(out),
+                  'file-choice-probe': toolchain.path('file-choice-probe'),
+                  'handle_binding_fixture.ko': a.switch_observer})
+    hold = '''set -eu
+bb=/bin/busybox
+$bb touch /output/file-choices.published
+for attempt in $($bb seq 1 6000); do
+ [ ! -e /output/file-choices.observed ] || exit 0
+ $bb sleep 0.01
+done
+exit 124
+'''
+    path = out/'case4-file-hold.sh'
+    path.write_text(hold)
+    subprocess.run(['sh', '-n', path], check=True)
+    files[path.name] = path
+    script = '''exec 2>/output/controller.stderr
+set -eu
+bb=/bin/busybox
+$bb mkdir -p /case4-ramfs /case4-peer
+$bb mount -t ramfs none /case4-ramfs
+$bb mount -t tmpfs none /case4-peer
+$bb printf '%s\\n' 'case4 ramfs distinct bytes 0123456789' > /case4-ramfs/target
+$bb printf '%s\\n' 'case4 tmpfs independent peer abcdef' > /case4-peer/peer
+$bb insmod /handle_binding_fixture.ko
+echo CASE_REALTIME_START > /dev/console
+/file-choice-probe /case4-ramfs/target /output/file-choices /case4-peer/peer \
+ > /output/file-choices.stdout 2> /output/file-choices.stderr &
+probe=$!
+ready=0
+for attempt in $($bb seq 1 6000); do
+ if [ -e /output/file-choices.ready ]; then ready=1; break; fi
+ $bb sleep 0.01
+done
+[ "$ready" -eq 1 ] || exit 124
+set +e
+/usr/local/bin/image-link --result /output/publication.json --jit-metadata \
+ --objects /switch/image.tsv -- /bin/busybox sh /case4-file-hold.sh \
+ > /output/publication.stdout 2> /output/publication.stderr
+publication_status=$?
+$bb touch /output/file-choices.withdrawn
+wait "$probe"
+probe_status=$?
+set -e
+echo "$publication_status" > /output/publication.rc
+echo "$probe_status" > /output/file-choices.rc
+echo CASE_REALTIME_END > /dev/console
+$bb dmesg > /output/dmesg
+[ "$publication_status" -eq 0 ] && [ "$probe_status" -eq 0 ]
+echo done > /output/done
+'''
+    path = out/'launch.sh'
+    path.write_text(script)
+    subprocess.run(['sh', '-n', path], check=True)
+    manifest = dict(image=a.image, observer=str(a.switch_observer),
+        package=str(a.switch_package), selected_filesystem='ramfs', peer_filesystem='tmpfs',
+        scope='object-creation view; old/new handles across publication and withdrawal',
+        limits='finite splice byte/pointer diagnostic; no pathname or request selector, application benchmark or timing ratio')
+    (out/'file-switch.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    if not execute:
+        record_inputs(a.tree, out, [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
+        print(json.dumps(dict(prepared=str(out), execution='pending', **manifest)))
+        return
+    from experiments.perf.realtime.run import execute as execute_guest
+    execute_guest(a.tree, out, a.image,
+                  dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048),
+                  10, files, script, timeout_seconds=180)
+    raw = out/'run'
+    if any(read(raw, name).strip() != '0' for name in ('publication.rc', 'file-choices.rc')):
+        raise ValueError('file lifetime diagnostic failed; raw retained')
+    receipt = json.loads(read(raw, 'publication.json'))
+    (out/'file-switch-result.json').write_text(json.dumps(dict(
+        publication=receipt, observations=read(raw, 'file-choices.csv'), **manifest), indent=2)+'\n')
+    print(json.dumps(dict(raw=str(raw), publication=receipt, **manifest)))
+
+
 def discover_switch_components(a):
     """Retain current operations bindings through the shared image discovery."""
     from runtime.link.components import Components
@@ -1151,6 +1234,8 @@ def main():
                    help='current discovery catalog for operations component preparation')
     p.add_argument('--switch-package', type=Path,
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
+    p.add_argument('--switch-observer', type=Path,
+                   help='existing observer module compatible with the selected image; file-only diagnostic builds none')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database'), default='nginx')
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
@@ -1168,8 +1253,11 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    if a.action in ('file-switch-prepare', 'file-switch-run'):
+        file_switch_workload(a, execute=a.action == 'file-switch-run')
+        return
     if a.action == 'switch-operations':
         prepare_switch_operations(a)
         return
