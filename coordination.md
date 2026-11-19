@@ -2914,3 +2914,58 @@ committed-source proof: the fallback is still pinned by `:875` (rendered report)
 `:884` (`--extract` CSV), both passing, and restoring the old line fails with
 "'repository_role' unexpectedly found". Rendered table unchanged (Rung 1 7559/21327).
 Subset 58 passed. No new provenance field, six definitions unchanged, no image or guest.
+
+## USECASE — 2026-11-19 12:55:47 UTC: archive-order repair and retained real-time figures
+
+The streaming history reader had a concrete selection defect: with the same
+saved identity and summary, identity-before-summary excluded the matching
+baseline while the opposite member order selected it. The existing
+archive-resume item now reproduces that case; 5a08772a24 /0f45371ef8 fails
+1/1 in 1.55 s (two of three eligible synthetic baselines selected).
+The generic fix b2a0a8d13a /c4c3ea8539 retains compressed identity bytes until
+needed. Summary-owned contexts still bypass unused identity decoding, even
+when that unused payload is malformed. Existing diagnostic/benchmark/future/
+mismatched-context exclusions and live-summary precedence stay unchanged.
+Ordinary and nested streaming archives, archived binary JSON and direct UTF-8
+metadata are covered. The affected two-item module passes 2/2 in 1.59 s.
+No new public test, check, metric definition, guest or kernel/compiler change.
+Host evidence: history-order-red/fixed.log/xml in the existing cleanup raw.
+Applied analysis, CSVs and the existing receipt lesson record the repair.
+
+Real-time case-study figures use only the eighty original arms from four
+complete ten-pair cohorts. Existing run.py report gains optional --report-plot,
+with a lazy optional Matplotlib import. The default base-Python report still
+works without that dependency and matches CSV/summary bytes exactly. Four
+figures and their render-only input/results tables are now committed under
+experiments/perf/realtime/retained-*. Each shows paired maxima, original pair
+gaps, captured host load and summed vCPU runnable wait separately. All tails
+stay; the first cohort's missing host fields remain empty and are explicitly
+labelled unrecorded. Previously exported arm fields and every paired CSV are
+byte-identical; the oldest export adds only three empty host columns. Boot
+artifact size/mtime comes from each arm, not today's installed images.
+
+Renderer commits 87e99f4b50,dc13616d81,dc3c76b6f1; result closeout
+7f7503b276 (original 0d120f29aa). Archive closeout 002ce7f331 (original
+c84be4e3f1). First PNG layout and all render logs remain in
+results/realtime-retained-plots-20261119. Four independent cohorts rendered
+in parallel. Shared host plotting runtime uses Python 3.12.3 /Matplotlib 3.11.2
+in /workspaces/.agent-state/python-tools; no global/system package override,
+compiler build or extra kernel/base/image. Initial base-Python pip request
+was refused as externally managed; its log is retained. No plot unit item
+added for this reversible presentation change; actual report/renderer and
+byte comparisons supply the host validation. No causal path or real-time
+improvement is inferred from these panels. Paper/story/design/settings stay.
+
+Latest depicted isolation cohort remains job 1403, pre-freeze kernel 4e83a3af00:
+Native/compiled maxima 258467/295602 us, largest within-pair gap +157396 us,
+minimum -176792 us. These are already published observations, not new samples
+or a result on the departed frozen isolation image. Current minimal compiled
+and network Native remain an unmatched pair; nineteen readers stay closed.
+
+CORE 70bce9a484 identified the role-string recurrence in measurement_identity.
+CONFIGS 37a544c176 was editing both source and assertion while I inspected
+it; I left both untouched and notified the lane. Its commit drops the
+hardcoded runner role, leaving the existing receipt-checkout fallback.
+Do not attribute that source fix to USECASE or repeat its already-recorded
+focused validation. No own queue job/process is awaited; wait-job stays empty.
+Full-root confirmation remains with its test owner after the cleanup batch.
