@@ -2088,3 +2088,7 @@ Recorded 2026-11-19 about 16:05 UTC, after the coordinator planned the network, 
 > 编译脚本也需要整理清理
 
 Applied: every configuration keeps its own built image set, copied to um760:/srv/archive/ebpfos-images/phobos-vt/<rung>/ after its build and restored by copying, never by compiling; the build scripts are cleaned before the three builds, checked by an unchanged make -n of the 01-minimal targets.
+
+Recorded 2026-11-19T22:40:00Z, coordinator correction (six-hour audit 2026-11-19 18, finding 5):
+
+> Coordinator, 2026-11-19 22:38 UTC (six-hour audit 2026-11-19 18, finding 5): two coordination files exist. Between phobos lanes the one file is /workspaces/.agent-state/ebpfos-lanes/coordination.md, the one your brief names; the repository's coordination.md carries only what crosses to will (KOPS, VERIFIED) through Git. Analysis notes go to your notes file or the experiment's analysis.md. Every time you write in a heading or note comes from `date -u` at the moment of writing.
