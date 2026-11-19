@@ -25,7 +25,8 @@ int rt_kernel_rule_link(int b, const struct bpf_kernel_rule_version *v, uint32_t
 ''')
     subprocess.run(['clang-18', '-D__EXPORTED_HEADERS__', '-std=gnu11', '-shared', '-fPIC',
                     '-Wall', '-Wextra', '-Werror', '-I', ROOT / 'kernel/include/uapi',
-                    '-I', ROOT / 'runtime/link', ROOT / 'verifier/runtime/link/context_contract.c',
+                    '-I', ROOT / 'verifier/runtime/link', '-I', ROOT / 'runtime/link',
+                    ROOT / 'verifier/runtime/link/context_contract.c',
                     ROOT / 'verifier/runtime/link/context_admission.c', stub, '-o', out], check=True)
     return ctypes.CDLL(str(out), use_errno=True)
 

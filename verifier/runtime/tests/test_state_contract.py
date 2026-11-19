@@ -159,7 +159,7 @@ int main(void) {
 }
 ''')
     run(['clang-18', '-D__EXPORTED_HEADERS__', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Werror',
-         '-I', ROOT / 'runtime/link', '-I', ROOT / 'kernel/include/uapi',
+         '-I', ROOT / 'verifier/runtime/link', '-I', ROOT / 'runtime/link', '-I', ROOT / 'kernel/include/uapi',
          control, ROOT / 'verifier/runtime/link/state_contract.c', ROOT / 'verifier/runtime/link/state_admission.c',
          '-o', tmp_path / 'check'])
     run([tmp_path / 'check'])
