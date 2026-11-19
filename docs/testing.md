@@ -486,7 +486,7 @@ their focused reruns. Source control and the old runtime context-publication
 hook were intentionally disconnected in earlier commits; their obsolete
 expectations and former code are retained under `archive/tests/` with pointers.
 
-The enum prototype negative case remains active and failing: the frozen
+In that full run, the enum prototype negative case failed: the frozen
 compiler imports `evaluate` after the caller changes enum signedness.
 `unit_types.h` returns true for equal decoded source-function names before
 comparing source types, introduced by `8f4742bd1d` on November 12. The test's
@@ -543,3 +543,16 @@ lives under `verifier/` count in the 300 integration items. Earlier notes
 subtracting all 38 verifier-payload controls understated that budget count.
 This correction changes no collection, test body, result, exception or
 operator limit; later controls extend existing items rather than add nodes.
+
+The subsequent result-I/O batch passes its affected 30-item host subset in
+1.76 seconds. It covers the 27 measurement items and three component host
+controls, with guest callbacks mocked. Input adapters retain byte/text/JSON
+and gzip behavior; the result display uses saved attempt-local observations,
+and legacy source/image identity stays unrecorded. Five more CSV callers
+match the twenty-arm table independently reduced from original retained raw.
+The later pagination-retention control also passes (one existing item,
+1.55 seconds): shorter and changed extracts retain prior tables intact.
+Raw evidence and revision-specific results are in
+`results/test-framework-cleanup-20261119/` and `tests/framework-results.csv`.
+The full-root result above remains historical; USECASE ran only these
+affected subsets, and the full confirmation stays with the test owner.

@@ -224,3 +224,49 @@ configuration-time source facts, not an image producer certificate. Two
 existing controls pass in 1.38 seconds, with synthetic inputs and mocked
 guest stages. Historical records are not rewritten from today's mutable
 tree, and the six measurement definitions are unchanged.
+
+The display repair in `e7e8b5858c` reads only an attempt's saved
+`raw/image-inputs.json`. File times before an old raw folder, or a separate
+component run's image observation, cannot identify that measurement's input.
+Legacy missing observations stay empty. `3a176d5691` qualifies the minimal,
+network and isolation report annotations accordingly, preserving every
+size, timestamp, raw reference and measurement value. The briefly shared
+mtime-inference helpers and extra collected test came from CONFIGS; the
+corrected control is folded into the existing resume item.
+
+Three further report adapters now reuse `tools.eval.measure.read` for
+plain/gzip inputs (`70a98ad16d`). Bytes, replacement-decoded text and binary
+JSON decoding remain separate caller contracts. The focused control exposed
+a pre-existing missing import of `rebuild_snapshot.packed`; `8c2b5d8afc`
+uses the existing scope writer, preserving its historical current-time gzip
+header while existing scope callers keep zero timestamps. Its removed source
+snapshot and multi-image replay branches were not restored or run. The shared
+CLI help imports successfully. The adapter control passes in 1.57 seconds;
+all three readers also agree on twenty original metrics records, read in
+parallel, in `input-reader-retained.json`.
+
+The three caller files total 1,228 lines before and after the complete reader
+and import repair; the read consolidation alone is 1,228 → 1,225 and the
+import repair adds three lines. The canonical scope writer's line count is
+unchanged. Associated test lines grow 1,810 → 1,832 across those two commits.
+Per-file counts for the read consolidation remain in the CSV; this is reuse
+of three parsing branches, not a final three-line net reduction.
+
+The combined affected host subset passes 30/30 in 1.76 seconds: all 27
+measurement items plus three component interruption/measurement controls.
+Those guest callbacks are mocks; no KVM, image, source export or unit build
+occurs. Collection remains 331/628, with 297 guest items deselected, in
+1.50 seconds: 300 integration items plus 31 standalone Python controls.
+This supplies no new full-root passing result.
+
+`bc1bae30a5` removes a separate raw-retention defect from the existing
+runtime measurement table writer: a shorter extraction previously unlinked
+obsolete output pages, and changed pages overwrote their predecessors. A
+changed table now moves intact to `NAME-previous/NNN/` before the new pages
+are written. Current pagination, field ordering and 1,000,000-byte limit
+stay unchanged. One existing host item passes in 1.55 seconds, covering
+unchanged, shorter, longer and oversized replacements with all old bytes
+preserved. A real twenty-row arm table is written, shortened to ten, then
+restored to twenty: both prior tables survive and the final table equals
+the original. `retained-pages-data.json` and its CSV folders retain that
+data-only proof. The raw kernel/guest inputs are untouched.
