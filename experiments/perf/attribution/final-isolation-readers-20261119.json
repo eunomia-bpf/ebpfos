@@ -13,7 +13,7 @@
   "ordering": "Preparations belong in final configuration preparation; timing and profiles follow the final image six numbers. Guest jobs serial on host CPUs0-3. Every actual queue id is recorded when submitted.",
   "host_conditions": "Coordinate other lane work through coordination.md for paired host use; retain every host/process/queue snapshot and label any contention. No automatic idle gate or sample exclusion.",
   "artifact_retention": "Coordinator owns per-configuration image-set archive/restoration. USECASE creates no source/worktree copy and requests no rebuild.",
-  "benchmark_settings": "Existing config/commands/counts/durations unchanged. Helpers and observer are staged products; consumers use prepared paths. Mapped-page consumer consolidation follows active minimal-stat completion.",
+  "benchmark_settings": "Existing config/commands/counts/durations unchanged. Final pair/profile consumers explicitly set PERF_PREPARED_TOOLS=1; other callers retain incremental on-demand staging. Mapped consumer forwarding follows active minimal-stat completion.",
   "closed_history": "experiments/perf/attribution/frozen-readers-20261119.json",
   "jobs": [
     {
@@ -76,7 +76,8 @@
         "perf-paired-contention"
       ],
       "variables": {
-        "PERF_PIN_VCPUS": "1"
+        "PERF_PIN_VCPUS": "1",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -88,7 +89,8 @@
       ],
       "variables": {
         "PERF_PROFILE_IMAGE": "native",
-        "PERF_PROFILE_WORKLOAD": "fork"
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -100,7 +102,8 @@
       ],
       "variables": {
         "PERF_PROFILE_IMAGE": "aot",
-        "PERF_PROFILE_WORKLOAD": "fork"
+        "PERF_PROFILE_WORKLOAD": "fork",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -121,7 +124,8 @@
       ],
       "variables": {
         "PERF_PROFILE_IMAGE": "aot",
-        "PERF_PROFILE_WORKLOAD": "file-stat"
+        "PERF_PROFILE_WORKLOAD": "file-stat",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -133,7 +137,8 @@
       ],
       "variables": {
         "PERF_PROFILE_IMAGE": "native",
-        "PERF_PROFILE_WORKLOAD": "file-stat"
+        "PERF_PROFILE_WORKLOAD": "file-stat",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -156,7 +161,8 @@
         "PERF_PROFILE_IMAGE": "native",
         "PERF_PROFILE_WORKLOAD": "fork",
         "PERF_PROFILE_PAGES": "0",
-        "PERF_PROFILE_SECONDS": "300"
+        "PERF_PROFILE_SECONDS": "300",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -170,7 +176,8 @@
         "PERF_PROFILE_IMAGE": "aot",
         "PERF_PROFILE_WORKLOAD": "fork",
         "PERF_PROFILE_PAGES": "0",
-        "PERF_PROFILE_SECONDS": "300"
+        "PERF_PROFILE_SECONDS": "300",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -184,7 +191,8 @@
         "PERF_PROFILE_IMAGE": "aot",
         "PERF_PROFILE_WORKLOAD": "fork",
         "PERF_PROFILE_PAGES": "256",
-        "PERF_PROFILE_SECONDS": "300"
+        "PERF_PROFILE_SECONDS": "300",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -198,7 +206,8 @@
         "PERF_PROFILE_IMAGE": "native",
         "PERF_PROFILE_WORKLOAD": "fork",
         "PERF_PROFILE_PAGES": "256",
-        "PERF_PROFILE_SECONDS": "300"
+        "PERF_PROFILE_SECONDS": "300",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -212,7 +221,8 @@
         "PERF_PROFILE_IMAGE": "native",
         "PERF_PROFILE_WORKLOAD": "fork",
         "PERF_PROFILE_PAGES": "4096",
-        "PERF_PROFILE_SECONDS": "300"
+        "PERF_PROFILE_SECONDS": "300",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
@@ -226,7 +236,8 @@
         "PERF_PROFILE_IMAGE": "aot",
         "PERF_PROFILE_WORKLOAD": "fork",
         "PERF_PROFILE_PAGES": "4096",
-        "PERF_PROFILE_SECONDS": "300"
+        "PERF_PROFILE_SECONDS": "300",
+        "PERF_PREPARED_TOOLS": "1"
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
