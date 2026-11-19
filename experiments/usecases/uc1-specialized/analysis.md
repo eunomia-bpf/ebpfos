@@ -1,5 +1,99 @@
 # UC1: automatic Linux-source specialization over shared objects
 
+
+## Case study 4 retained evidence closeout, November 19
+
+The November 19 08:28 coordinator order ends image rebuilding and rung
+switches. Isolation readers 1572–1574 and their preceding recovery chain
+never executed and are closed. The current minimal compiled image and
+network Native cannot supply the missing isolation confirmation. This
+section writes up the completed application controls on their actual older
+images; historical preparation and “pending” statements below retain their
+original dates and are not instructions to rebuild. Benchmark settings,
+paper, story and design are unchanged.
+
+**Outcome.** nginx, Redis and PostgreSQL continue while an unchanged compiled
+Linux method is published and withdrawn. Separate process-family and
+file-object controls complete. Actual byte-checked splice transfers prove
+the selected original-body method's engagement in the file helper. The
+selected method is trusted after normal-verifier rejection. The runs do
+not establish an application request-boundary selector, arbitrary pathname
+selection, every-response correctness, universal concurrent safety, or a
+specialization that beats its matching Native.
+
+### Setup, images and completed controls
+
+The existing application controller runs four vCPUs individually pinned to
+host CPUs 0–3 and 2 GiB guest RAM. The original five-second warmups,
+thirty-second nginx/wrk and PostgreSQL/pgbench windows, Redis four-thread
+SET and GET commands (one million requests each), and mid-run switch points
+are retained. All three clients start behind the existing barrier; four
+snapshots observe continued activity around publish and withdraw. HTTP
+index/nonzero-peer bytes and a retained Redis value are sampled, and
+PostgreSQL runs pg_amcheck. These checks are bounded observations, not
+validation of every benchmark reply.
+
+| Job / control | Actual isolation boot artifact: bytes / mtime_ns | Recorded source / kernel | Observed result |
+| --- | --- | --- | --- |
+| 1303, nginx server process family | Compiled 6,575,104 / 1794892297194251808 | `16411f1fcf` / `c6acd9425e` | One root and one operations table published/restored; clients and sampled integrity pass |
+| 1427, tmpfs target plus ramfs peer | Native 5,018,624 / 1794919156527520609 | `92990b8872` / `4e83a3af00` | Nine exact splice transfers; publication/restoration pass |
+| 1428, tmpfs target plus ramfs peer | Compiled 6,550,528 / 1794929003245344062 | `ae3efee472` / `4e83a3af00` | Nine exact splice transfers; publication/restoration pass |
+| 1462, two tmpfs inodes | Native 5,018,624 / 1794919156527520609 | `30cce9f282` / `4e83a3af00` | Ten exact splice transfers; publication/restoration pass |
+| 1463, two tmpfs inodes | Compiled 6,554,624 / 1794958855916906664 | `2a37146113` / `4e83a3af00` | Ten exact splice transfers; publication/restoration pass |
+
+The five original `configuration.json` and `switch-metrics.json` files were
+read in parallel for this closeout. Every row records one root and one
+operations table published and restored, zero publication/restoration
+errors, and the trusted original-body version. Job 1303 has no file-helper
+engagement observation: that helper is outside the selected server ancestry.
+The process/thread/peer selection control 1264 uses staged Native code and
+stays distinct from compiled-body engagement. Earlier 1271 ran on the
+subsequently diagnosed broken image; it is retained historically rather than
+substituted for the repaired-image control.
+
+### What the file controls establish
+
+In the owner-repaired 1427/1428 controls, a pre-publication target handle
+keeps its original operations, a new target handle selects the version, and
+that selected handle retains its table/callback after withdrawal. A fresh
+handle then receives the original callback. The ramfs peer remains unbound;
+this is a different-filesystem control, not a pathname predicate. Each run
+has five exact 4,096-byte target transfers and four exact 35-byte peer
+transfers, including selected-method transfers after withdrawal.
+
+Jobs 1462/1463 add two distinct tmpfs inodes sharing the original method.
+Old target and peer handles remain original; both handles opened during
+publication select the version. Both selected handles retain their choices
+after withdrawal; fresh handles use originals. Each run has five exact
+transfers per file, including the distinct nonzero peer. This is creation
+view and handle-lifetime selection. It does not establish an unselected
+new peer in the same matching view or arbitrary per-file predicates.
+All three application clients are observed active in every lifecycle
+snapshot, worker statuses and sampled integrity pass, and pg_amcheck exits
+zero. These finite runs do not exhaust concurrent owner-lifetime races.
+
+Full observations remain in
+[switch-controls.csv](switch-controls.csv),
+[switch-owner-fixed-results-20261117.csv](switch-owner-fixed-results-20261117.csv),
+[switch-same-filesystem-results-20261117.csv](switch-same-filesystem-results-20261117.csv)
+and their linked handle CSVs. Each row retains its raw directory; original
+receipts, verifier refusal, callback addresses, exact byte markers, app
+outputs, pinning and host exposure are not replaced by this summary.
+
+### Performance and unfinished parts
+
+These are concurrent correctness windows, not alternating matched timing
+pairs. For example, same-filesystem jobs 1462/1463 observe nginx
+55,835.9/46,773.09 requests/s, Redis SET 27,521.67/26,254.3 and GET
+117,550.25/110,963.16 requests/s, PostgreSQL
+4,062.934135/3,254.658795 TPS. They use different host windows and must not
+be divided into an overhead ratio. The method is the original implementation,
+not a beneficial specialization. The real per-request application boundary
+and a correct specialized body faster than the same configuration's Native
+remain unestablished. The stopped nineteen-reader plan supplies no further
+evidence. These limits are final for this retained-run writeup; a future
+image restoration is not part of the current task.
+
 ## Question and outcome
 
 Can unmodified ordinary Linux implementation bodies be specialized automatically under stable assumptions, admitted statically, bound per process over shared objects without added ordinary-call dispatch, and improve repeated operations?
