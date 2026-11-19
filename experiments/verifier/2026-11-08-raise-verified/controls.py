@@ -14,6 +14,18 @@ from types import SimpleNamespace
 from tools.aot.export import export_units, collect_verification, csv_rows
 
 
+def _verify_prepared(tree, output, files, pools, *options):
+    """Use the common census entry with the caller's existing load settings."""
+    subprocess.run([sys.executable, '-m', 'tools.aot.census_export', '--verify-only',
+        '--files', str(files), '--constant-pools', str(pools),
+        '--driver', str(tree/'inputs/exporter/image_export'),
+        '--kernel-image', str(tree/'inputs/native.bzImage'),
+        '--run', str(output/'verification/guests'), '--output', str(output/'verification'),
+        '--native', str(tree/'inputs/native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
+        '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
+        *options], check=True)
+
+
 def report_csv_controls(saved, output, batch):
     """Reproduce saved verdict rows without loading or inspecting an image."""
     import io
@@ -273,16 +285,10 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         set_aside(verification/'receipt.json')
         summarize_verification(verification,rows)
     else:
-        subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
-        '--files',str(output/'files.json'),'--constant-pools',str(output/'pools.json'),
-        '--driver',str(tree/'inputs/exporter/image_export'),
-        '--kernel-image',str(tree/'inputs/native.bzImage'),
-        '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
-        '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
-        '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
+        _verify_prepared(tree, output, output/'files.json', output/'pools.json',
         '--jobs','0','--memory-mib',str(memory_mib),
         '--load-jobs',str(load_jobs),'--batch-size',str(batch_size),
-        '--load-cpu-seconds',str(load_cpu_seconds),'--timeout-seconds',str(timeout_seconds)],check=True)
+        '--load-cpu-seconds',str(load_cpu_seconds),'--timeout-seconds',str(timeout_seconds))
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
         writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
@@ -316,14 +322,8 @@ def literal_group(tree, output, censuses):
             tree/'compiler/census-unit',tree/'compiler/bpf-codegen',jobs=os.cpu_count() or 1,
             selection=selected,providers=tree/'inputs/prepared/source-providers.json',
             native_symbols=tree/'inputs/native-callable-symbols.txt',report_output=plan)
-    subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
-        '--files',str(plan/'export/files.json'),'--constant-pools',str(plan/'export/pools.json'),
-        '--driver',str(tree/'inputs/exporter/image_export'),
-        '--kernel-image',str(tree/'inputs/native.bzImage'),
-        '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
-        '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
-        '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-        '--jobs',str(os.cpu_count() or 1),'--memory-mib','4096','--batch-size','512'],check=True)
+    _verify_prepared(tree, output, plan/'export/files.json', plan/'export/pools.json',
+        '--jobs',str(os.cpu_count() or 1),'--memory-mib','4096','--batch-size','512')
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     outcomes = {row['function']: dict(status=row['status'], first_diagnostic=row.get('error',''))
                 for row in preparation}
@@ -690,22 +690,13 @@ def field_group(tree, output, report, baseline, rank=0):
             selection=set(group),providers=tree/'inputs/prepared/source-providers.json',
             native_symbols=tree/'inputs/native-callable-symbols.txt',
             report_output=plan)
-    subprocess.run([sys.executable,'-m','tools.aot.census_export','--verify-only',
-                    '--files',str(plan/'export/files.json'),'--constant-pools',str(plan/'export/pools.json'),
-                    '--driver',str(tree/'inputs/exporter/image_export'),
-                    '--kernel-image',str(tree/'inputs/native.bzImage'),
-                    '--run',str(output/'verification/guests'),'--output',str(output/'verification'),
-                    '--native',str(tree/'inputs/native.o'),'--objtool',str(tree/'build/tools/objtool/objtool'),
-                    # A guest holds one preparation window, so the load count
-                    # follows the unit numbers rather than the cohort size: a
-                    # single window over a thousands-wide cohort OOM-killed its
-                    # guest and lost every entry (2026-11-13).
-                    # Two concurrent loads per guest: eight inside one 4 GiB
-                    # guest made the guest OOM-kill load workers, which costs
-                    # the entry's verdict and reads as an unexplained
-                    # incomplete (2026-11-13).
-                    '--config',str(tree/'kernel.config'),'--source-config',str(tree/'kernel.config'),
-                    '--jobs',str(min(jobs,6)),'--load-jobs','2','--memory-mib','4096'],check=True)
+    # A guest holds one preparation window, so the load count follows the
+    # unit numbers rather than the cohort size: a thousands-wide window
+    # OOM-killed its guest and lost every entry (2026-11-13). Eight concurrent
+    # loads inside one 4 GiB guest also OOM-killed workers, costing verdicts
+    # and leaving unexplained incomplete rows. Retain two loads per guest.
+    _verify_prepared(tree, output, plan/'export/files.json', plan/'export/pools.json',
+        '--jobs',str(min(jobs,6)),'--load-jobs','2','--memory-mib','4096')
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
@@ -843,15 +834,9 @@ def reverify(tree, output, lines, baseline, before=None, timeout_seconds=600):
     pools = pool_labels(subset, json.loads((tree/'inputs/prepared/pools.json').read_text()),
                         source_files=files)
     (output/'pools.json').write_text(json.dumps(pools)+'\n')
-    subprocess.run([sys.executable, '-m', 'tools.aot.census_export', '--verify-only',
-        '--files', str(output/'files.json'), '--constant-pools', str(output/'pools.json'),
-        '--driver', str(tree/'inputs/exporter/image_export'),
-        '--kernel-image', str(tree/'inputs/native.bzImage'),
-        '--run', str(output/'verification/guests'), '--output', str(output/'verification'),
-        '--native', str(tree/'inputs/native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
-        '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
+    _verify_prepared(tree, output, output/'files.json', output/'pools.json',
         '--jobs', str(os.cpu_count() or 1), '--memory-mib', '2048', '--batch-size', '512',
-        '--timeout-seconds', str(timeout_seconds)], check=True)
+        '--timeout-seconds', str(timeout_seconds))
     if before is None:
         before = {row['function']: row for row in csv.DictReader((Path(baseline)/'entries.csv').open())}
     prior = {name: (row.get('status', 'absent') if isinstance(row, dict) else row)
