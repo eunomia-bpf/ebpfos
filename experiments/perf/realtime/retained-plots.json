@@ -7,29 +7,29 @@
   "cohorts": [
     {
       "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-isolation-1khz-pairs",
-      "source_arms": "arms-20261116.csv",
-      "source_pairs": "pairs-20261116.csv",
+      "source_arms": "/workspaces/repository/experiments/perf/realtime/arms-20261116.csv",
+      "source_pairs": "/workspaces/repository/experiments/perf/realtime/pairs-20261116.csv",
       "figure": "retained-initial.png",
       "rendered_from": "results/realtime-retained-plots-20261119/initial"
     },
     {
       "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261116-isolation-1khz-contention-pairs",
-      "source_arms": "arms-contention-20261116.csv",
-      "source_pairs": "pairs-contention-20261116.csv",
+      "source_arms": "/workspaces/repository/experiments/perf/realtime/arms-contention-20261116.csv",
+      "source_pairs": "/workspaces/repository/experiments/perf/realtime/pairs-contention-20261116.csv",
       "figure": "retained-contention.png",
       "rendered_from": "results/realtime-retained-plots-20261119/contention"
     },
     {
       "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261117-current-image-1khz",
-      "source_arms": "arms-current-image-20261117.csv",
-      "source_pairs": "pairs-current-image-20261117.csv",
+      "source_arms": "/workspaces/repository/experiments/perf/realtime/arms-current-image-20261117.csv",
+      "source_pairs": "/workspaces/repository/experiments/perf/realtime/pairs-current-image-20261117.csv",
       "figure": "retained-current-image.png",
       "rendered_from": "results/realtime-retained-plots-20261119/current-image"
     },
     {
       "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261117-restored-full-control-loops",
-      "source_arms": "arms-restored-full-20261117.csv",
-      "source_pairs": "pairs-restored-full-20261117.csv",
+      "source_arms": "/workspaces/repository/experiments/perf/realtime/arms-restored-full-20261117.csv",
+      "source_pairs": "/workspaces/repository/experiments/perf/realtime/pairs-restored-full-20261117.csv",
       "figure": "retained-restored-full.png",
       "rendered_from": "results/realtime-retained-plots-20261119/restored-full-v2"
     }
@@ -41,5 +41,6 @@
   "fields": "Original arm maxima, existing pair maximum gap, maximum captured host load, summed captured vCPU runnable wait",
   "missing": "Unknown host fields remain empty in CSV and show unrecorded in figures",
   "limits": "Separate historical image cohorts, not the departed frozen isolation image. Alternating boots and zero steal do not establish identical host exposure. Wait sums are not latency and are not subtracted. No causal kernel path or improvement is inferred.",
-  "comparison": "results/realtime-retained-plots-20261119/cohort-data-comparison.json"
+  "comparison": "results/realtime-retained-plots-20261119/cohort-data-comparison.json",
+  "source_csv_scope": "source_arms and source_pairs are absolute paths to the published repository reference CSVs. The raw directory contains the original per-arm metrics, configuration and pinning used by report; rendered_from contains its derived outputs."
 }

@@ -29,6 +29,9 @@ byte-identical CSV and summary files. Rendering starts no guest and reads
 no current boot image. The plotting setup and source cohorts are recorded in
 [retained-plots.json](retained-plots.json); the render-only results are in
 [retained-plot-results.csv](retained-plot-results.csv).
+The source CSV fields name the published repository reference tables with
+absolute paths. They are distinct from each `raw` directory's original
+per-arm metrics, configuration and pinning, which the report reads to render.
 
 | Original cohort | Retained figure | Host-observation scope |
 | --- | --- | --- |
