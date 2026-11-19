@@ -5585,3 +5585,57 @@ zero and compare byte-for-byte to the original pre-cleanup baseline:
 3/47/72 lines under `raw/build-cleanup-census-live-20261119/after-common-io`.
 This is command equivalence; a compiler or image is not built. USECASE
 continues as sole editor of engineering.md for the integrated scoped counts.
+
+## Collector interruption repair, 2026-11-19
+
+The assigned census runner had a separate cancellation race. Its finally
+block took a snapshot of children, terminated and waited for them, and only
+then cancelled queued futures. A worker released by that termination could
+start another batch after the snapshot. The late child was outside the
+cleanup list, and executor shutdown could then wait for it.
+
+`651e99d25f` extends the existing checkpoint/retry node with a controlled
+process substitute. Batch 000 finishes, batch 001 waits for termination,
+and the collector is interrupted after the durable checkpoint. A controlled
+wait lets the worker expose a late batch 002 before shutdown. Queue 1028 /
+trial 1795111598716692127 fails in 1.68 s with the exact assertion
+`queued batch started after collector interruption`. This is a reproduced
+host scheduling defect; no real guest or orphan was created.
+
+`b1adb52489` first cancels pending executor work, then sets a stopping flag
+under the same lock that creates and registers export processes. Already
+running preparation cannot create a child after that point. Existing children
+are terminated/waited and the executor is joined. Normal loads and collected
+verdicts keep their existing commands, settings and semantics. This stop
+condition belongs to host orchestration during unwind; it adds no compiled
+function eligibility, verifier, generated-code or kernel runtime check.
+
+Queue 1029 / trial 1795111665378711737 passes the existing node in 3.70 s.
+`1663a7b5b9` strengthens that same node with two cases: a pending future and
+a future already preparing files before subprocess creation. The second
+case needs the locked stopping flag; cancelling queued work alone cannot
+stop a running future. Queue 1030 / trial 1795111782587805607 passes in
+5.80 s, including the existing checkpoint retention and retry cases. All
+three queued jobs used 16 host workers / 4 GiB, dry-run first. Process and
+ELF substitutes stay in place. Signal-handler behavior, arbitrary host
+signals and real guest termination are outside this control.
+
+Production grows five lines and the existing test gains 49 support lines,
+with zero new public test items. The five-file production scope is now
+2,500, versus the preceding 2,495 and original 2,497. This is a correctness
+repair, not a size-reduction claim. The previously published common-I/O
+row/byte comparisons are unchanged and were not repeated. All six measurement
+definitions and benchmark/guest settings stay. New boots/proofs are zero.
+
+This turn also integrated USECASE's `763917ea86` shared make-entry change.
+The three final 01-minimal make -n invocations on reference `1663a7b5b9`
+return zero, but byte comparisons with the old pre-cleanup baseline differ:
+image 3 to 70 lines, census 47 to 37, live 72 to 70. Census removes nested
+make calls and directory messages; live removes the separate extract and
+duplicate all invocation; image now expands the shared graph instead of
+printing the old recorder/script entry. These are changed expansions, not
+byte-equivalence passes. Logs and unified diffs remain in
+`raw/build-cleanup-census-live-20261119/after-cancellation-fix`. KOPS did not
+edit make/build/pipeline files. USECASE owns graph equivalence and integrated
+engineering.md counts; its later `480a304f7b` entry change is not rerun here.
+No image or compiler was built by these dry runs.

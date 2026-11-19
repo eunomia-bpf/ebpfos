@@ -168,5 +168,80 @@
         }
       }
     }
+  },
+  "followup_cancellation_repair": {
+    "reproducer_revision": "651e99d25f9cb7395e0a97cbb1627e90488fd8b7",
+    "fix_revision": "b1adb52489bb68d541449cd42c173b12c90473d7",
+    "expanded_control_revision": "1663a7b5b9dbe14d2fdd46a34bfb211060f14d30",
+    "current_source_lines": {
+      "tools/aot/census.py": 441,
+      "tools/aot/export.py": 628,
+      "tools/aot/census_export.py": 552,
+      "tools/eval/live_transaction.py": 761,
+      "tools/aot/prepare.py": 118
+    },
+    "total_source_lines": 2500,
+    "production_line_delta": 5,
+    "test_support_lines_added": 49,
+    "new_public_test_items": 0,
+    "controls": [
+      {
+        "job": 1028,
+        "trial": "1795111598716692127",
+        "result": "expected_regression_failure",
+        "seconds": 1.68,
+        "diagnostic": "queued batch started after collector interruption"
+      },
+      {
+        "job": 1029,
+        "trial": "1795111665378711737",
+        "result": "passed",
+        "seconds": 3.7,
+        "scope": "pending batch cancellation"
+      },
+      {
+        "job": 1030,
+        "trial": "1795111782587805607",
+        "result": "passed",
+        "seconds": 5.8,
+        "scope": "pending and already-preparing batch cancellation; checkpoint/retry controls"
+      }
+    ],
+    "workers": 16,
+    "memory_gib": 4,
+    "real_guest_runs": 0,
+    "new_verified_definitions": 0,
+    "normal_load_commands_changed": false,
+    "measurement_definitions_changed": false,
+    "limitations": "Controlled Popen substitutes; proves Python exception cleanup ordering, not a real orphan or arbitrary signal-handler outcome.",
+    "dry_run": {
+      "source_reference": "1663a7b5b9",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/build-cleanup-census-live-20261119/after-cancellation-fix",
+      "targets": {
+        "image": {
+          "make_returncode": 0,
+          "comparison_returncode": 1,
+          "before_lines": 3,
+          "after_lines": 70,
+          "bytes_equal": false
+        },
+        "verified-census": {
+          "make_returncode": 0,
+          "comparison_returncode": 1,
+          "before_lines": 47,
+          "after_lines": 37,
+          "bytes_equal": false
+        },
+        "live": {
+          "make_returncode": 0,
+          "comparison_returncode": 1,
+          "before_lines": 72,
+          "after_lines": 70,
+          "bytes_equal": false
+        }
+      },
+      "integrated_entry_revision": "763917ea86",
+      "scope": "USECASE changed the shared make graph in the same pull. These are changed dry-run expansions, not byte-equivalence passes; graph equivalence remains with that owner. Later entry commit 480a304f7b was not rerun by KOPS."
+    }
   }
 }

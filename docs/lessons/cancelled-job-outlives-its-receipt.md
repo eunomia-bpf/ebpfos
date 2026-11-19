@@ -126,3 +126,20 @@ Any make there whose job has already ended is an orphan: it holds the tree and
 any lock, and nothing will stop it. Name the PIDs and stop them before starting
 another build, or run the second build on the interleaved tree and accept the
 corruption risk.
+
+A collector-level exception exposed a different late-launch window on
+November 19. `tools/aot/census_export.py` snapshotted current children,
+terminated and waited for them, then cancelled queued futures. A worker
+released during the wait could start another export after the snapshot.
+Controlled host job 1028 reproduced that late start; it did not create a
+real guest or demonstrate another queue-signal failure.
+
+Fix `b1adb52489` cancels pending work before reaping and sets a stopping
+flag under the process-creation lock, covering already-running preparation
+as well. The existing census checkpoint/retry node passes 1029, and its
+expanded two-case control at `1663a7b5b9` passes 1030: neither queued work
+nor work paused before subprocess creation can start a late export. Saved
+checkpoint behavior and normal load commands stay. This closes Python
+exception cleanup ordering; it is separate from the signal-handler and
+SIGKILL cases above. Raw/control details are in the
+[test cleanup analysis](../../experiments/testclean/analysis.md#collector-interruption-repair-2026-11-19).
