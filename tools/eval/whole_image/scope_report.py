@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from tools.common import write_csv as table
-from scope_interval import read as packed
+from tools.common import read_packed_json as packed
 
 
 def main():

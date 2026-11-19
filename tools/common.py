@@ -292,6 +292,14 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
 
 
 
+def read_packed_json(path, *, binary=False):
+    """Decode gzip JSON using the caller's existing text or binary contract."""
+    if binary:
+        return json.loads(gzip.decompress(path.read_bytes()))
+    with gzip.open(path, 'rt') as stream:
+        return json.load(stream)
+
+
 def json_lines(path):
     """Stream gzip JSON-lines records without changing caller selection policy."""
     with gzip.open(path, 'rt') as stream:

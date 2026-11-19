@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 import re
+from tools.common import read_packed_json
 
 METRICS = ('compiled', 'admitted', 'closure_complete')
 VERDICT_FIELDS = (*METRICS, 'own_body_verdict', 'dependency_status',
@@ -25,8 +26,7 @@ def configuration_delta(stock, l1):
 
 
 def read(directory, name):
-    with gzip.open(Path(directory)/name, 'rt') as stream:
-        return json.load(stream)
+    return read_packed_json(Path(directory)/name)
 
 
 def rows(directory):

@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.common import thread_map
 
 
-from scope_interval import read
+from tools.common import read_packed_json as read
 from tools.common import write_packed
 from tools.common import write_csv as write
 from tools.common import json_lines

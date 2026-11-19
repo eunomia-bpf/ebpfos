@@ -12,7 +12,7 @@ from pathlib import Path
 import time
 
 from report import complete_functions
-from scope_interval import read as read_json
+from tools.common import read_packed_json as read_json
 from tools.common import json_lines
 
 

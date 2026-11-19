@@ -24,11 +24,7 @@ from subprograms import collect_evidence, configure_names
 from tools.common import write_csv as write
 from tools.common import write_packed as packed
 from tools.common import json_lines
-
-
-def read(path):
-    with gzip.open(path, 'rt') as stream:
-        return json.load(stream)
+from tools.common import read_packed_json as read
 
 
 def rows(path):

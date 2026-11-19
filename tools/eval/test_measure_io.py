@@ -17,6 +17,7 @@ class MeasurementIOAssertions:
         from tools.eval.whole_image import (scope_body_records, scope_failures,
                                            scope_interval, scope_records, scope_report)
         from tools.eval.whole_image import hint_triage, hub_checks, scope_rank
+        from tools.eval.whole_image import kernel_comparison
         from tools.eval.whole_image import (scope_snapshot, scope_native_report,
             scope_callx_report, module_readiness)
         from tools.eval.whole_image import component_census, running_coverage, regression_matrix
@@ -76,6 +77,7 @@ class MeasurementIOAssertions:
             for reader in (hint_triage.read, hub_checks.read, scope_interval.read,
                            scope_report.packed, scope_rank.read):
                 self.assertEqual(reader(packed), value)
+            self.assertEqual(kernel_comparison.read(root, packed.name), value)
             # Binary JSON decoding accepts UTF-16; the existing text readers
             # keep their UTF-8 contract rather than silently changing it.
             packed.write_bytes(gzip.compress(json.dumps(value).encode('utf-16'), mtime=0))
@@ -84,6 +86,8 @@ class MeasurementIOAssertions:
                 scope_report.packed(packed)
             with self.assertRaises(UnicodeDecodeError):
                 scope_rank.read(packed)
+            with self.assertRaises(UnicodeDecodeError):
+                kernel_comparison.read(root, packed.name)
             packed.write_bytes(gzip.compress(b'{', mtime=0))
             with self.assertRaises(json.JSONDecodeError):
                 scope_report.packed(packed)
@@ -280,7 +284,10 @@ class MeasurementIOAssertions:
             'import tools.eval.whole_image.regression_matrix; '
             'import tools.eval.whole_image.module_readiness; '
             'import tools.eval.whole_image.scope_native_report; '
-            'import tools.eval.whole_image.scope_callx_report'], cwd=measure.ROOT, check=True)
+            'import tools.eval.whole_image.scope_callx_report; '
+            'import tools.eval.whole_image.scope_report; '
+            'import tools.eval.whole_image.scope_body_records; '
+            'import tools.eval.whole_image.kernel_comparison'], cwd=measure.ROOT, check=True)
         from tools.eval.whole_image import (scope_interval, scope_records, scope_body_records,
             hub_checks, component_census, open_image_watch, scope_follow)
         value = dict(z='μ', a=[1, None, False])

@@ -28,6 +28,7 @@ from publication import submit, flush, published
 from hub_board import HUBS, merge
 from hub_sources import snapshot, build_all, assembly_passes
 from tools.common import write_packed
+from tools.common import read_packed_json
 
 
 from tools.eval.cli import command as evaluation_command
@@ -60,7 +61,7 @@ def packed(path, value):
 
 
 def read(path):
-    return json.loads(gzip.decompress(path.read_bytes()))
+    return read_packed_json(path, binary=True)
 
 
 def latest_prepared_parent(fallback):
