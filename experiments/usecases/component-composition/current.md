@@ -85,6 +85,15 @@ Read this first; the long file carries the measurements and their derivations.
   `SOURCE_INVARIANTS` line. And the mark is **not recorded in the design**:
   `grep -rl address_word docs/` finds no file and `changes.md` no entry, with
   only an implementation note at `code-map.md:797`.
+- **The image's own body takes the same branch, so this is not exotic.**
+  The baseline `filemap_get_entry` (66 insns) tests `r1 &= 0x1` and then reads
+  `r1 = *(u32 *)(r7 + 0x34)` through the marked scalar, and it is `verified`
+  on the freeze image (452 insns linked); 22,061 census definitions hold
+  `verified` this way. Narrowing the rule would therefore move definitions
+  **out of** `verified` — that is the cost side of the decision. And the
+  reliance is recorded nowhere per function: this function's IR has no
+  `ebpfos.verifier.scope` metadata (only `!ebpfos.source.scopes`), though
+  `verifier-scope.md` promises each function records the options it relies on.
 - **Why that rule cannot catch an injected bug, which is the real finding.**
   The branch justifies itself in its own comment: a compiled definition
   dereferences the word "exactly as the native function's own load did"
