@@ -9,3 +9,4 @@ date,phase,revision,selected,deselected,passed,failed,errors,skipped,seconds,raw
 2026-11-19,standalone-headers-subset,2d3c303ad8,32,,30,2,0,0,4.78,results/test-framework-cleanup-20261119/verifier-headers-subset.log,Two obsolete integration/build references subsequently addressed
 2026-11-19,after-standalone-subset,a6a7b18f7d,31,,31,0,0,0,11.87,results/test-framework-cleanup-20261119/standalone-subset.log,Removed runtime hook archived with former code; state reader uses standalone build
 2026-11-19,after-unified-collection,a6a7b18f7d,327,297,,,,,3.28,results/test-framework-cleanup-20261119/after-collect-step3.log,290 product host items plus 37 standalone items; 297 guest items not executed
+2026-11-19,after-unified-host-execution,a6a7b18f7d,327,,289,1,0,37,378.37,results/test-framework-cleanup-20261119/after-host.log,One active enum signedness failure; JUnit includes four additional passing subtests (331 records); no KVM

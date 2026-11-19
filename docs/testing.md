@@ -436,5 +436,7 @@ compiler imports `evaluate` after the caller changes enum signedness.
 `unit_types.h` returns true for equal decoded source-function names before
 comparing source types, introduced by `8f4742bd1d` on November 12. The test's
 negative assertions remain intact. This is a visible frozen implementation
-limitation, not a passing type check. Full shared host confirmation is in
-progress; guest execution and restored-image identity are pending.
+limitation, not a passing type check. Full shared host confirmation finished: 289 passed, 1 failed, 37 skipped in
+378.37 seconds. JUnit additionally retains four passing subtests (331 records).
+The one failure is the enum case above; 37 skips retain their actual missing
+input/tool reasons. Guest execution and restored-image identity are pending.

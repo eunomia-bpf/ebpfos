@@ -1,4 +1,4 @@
-# Sourced by tools/compiler.py.
+# Sourced by the standalone verifier/Makefile state-reader target.
 compiler_command() {
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../../.." && pwd)
