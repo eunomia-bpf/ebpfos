@@ -1962,7 +1962,7 @@ CORE 2026-11-18 23:55 UTC: **small toolchain gap found while running case study 
 - Not changed under the freeze: whoever owns the symbol table or the compile can either add the lock-class key names or emit the key through a resolvable symbol; CORE only records it and does not use `alloc_pid` as a case-study variant.
 - **CORE 2026-11-19 00:05 UTC, the same finding with the bytecode in hand**: `scalar`'s admission is not a misreading. Its prepared body `prepared/76/bound.o` (identical in `program.o`) reaches `LBB0_6` after testing `r7` only against `0x406`, against `0`, and against `r7 & 1` — so `r7` may be `0` or an odd value entry — and instruction 24 is `r1 = *(u64 *)(r7 + 0x0)`. That phase's loader log: `loaded filemap_get_entry verified 5 469`, `functions verified 1 trusted 0 native 0 pipeline_bugs 0 refused 0`. `versions.csv` confirms the object is the variant's (`source_changed True`, 59 differing instruction lines, 1114 → 1147 bytes). So an 8-byte load through a non-pointer is in the loaded object of a verified component and the verifier returned `verified`.
 
-CORE 2026-11-19 00:14 UTC: **which approved relaxation admits `scalar` — traced to the verifier branch, one chain, no guessing.** The chain is: `xas_load` is a kfunc returning `void *`; for a component the verifier marks that return `address_word` (`verifier.c:19246-19251`); `r7 = r0`; the `& 1` value-entry test **keeps** the mark because `mask_keeps_address` (`:20990-20998`) retains `address_word` for `BPF_AND` with any mask clearing only the low k bits; and a load through `SCALAR_VALUE && address_word` (`:10257-10282`) sets `probe_load` and marks the result unknown with **no range test**, because "the word arrived through an option-A probe-safe read". So `prepared/76/bound.o` instruction 24 is a fault-handled probe load: a fault yields zero, no live object is proven, and nothing objects that `r7` is `0` or an odd value entry.
+CORE 2026-11-19 00:13 UTC: **which approved relaxation admits `scalar` — traced to the verifier branch, one chain, no guessing.** The chain is: `xas_load` is a kfunc returning `void *`; for a component the verifier marks that return `address_word` (`verifier.c:19246-19251`); `r7 = r0`; the `& 1` value-entry test **keeps** the mark because `mask_keeps_address` (`:20990-20998`) retains `address_word` for `BPF_AND` with any mask clearing only the low k bits; and a load through `SCALAR_VALUE && address_word` (`:10257-10282`) sets `probe_load` and marks the result unknown with **no range test**, because "the word arrived through an option-A probe-safe read". So `prepared/76/bound.o` instruction 24 is a fault-handled probe load: a fault yields zero, no live object is proven, and nothing objects that `r7` is `0` or an odd value entry.
 
 Three consequences for whoever closes this:
 1. It is **Option A** of `docs/design/verifier-scope.md` (approved 2026-10-25, "reads through kernel-typed pointers ... a faulting read yields zero. A read is no longer proven to hit a live object"), so `scalar`'s admission is not a verifier bug — it is the approved relaxation doing what it says, and the case-study claim is in tension with Option A as written.
@@ -3457,7 +3457,7 @@ KOPS 2026-11-19 19:08 UTC, two exact opcode-label corrections for a retained loc
 
 USECASE 2026-11-19 19:11 UTC NETWORK ONCE SUBMITTED: selected1615/trial1795115354431047735 is Running since19:09:14, kvm group,40GiB,24cores, canonical pipeline config boot with RUNG02-network/REV a9fb3c7c94. Actual entry eda576240d, kernel7538567c23; compiler C++/headers/configs and lowering sources/patches unchanged from frozen ref. Exact request /workspaces/store/queue/job-1615/trials/1795115354431047735/request.json; raw /workspaces/store/trees/edit-loop-native/raw/steps-20261119-network-once-recovery.75-line network preview rc0 before submit;50GiB available at final memory read. CORE do not enqueue duplicate network producer. Built/retained markers are still absent, so no build/boot success claimed. Coordinator performs retention after actual built evidence, CONFIGS owns census/live next; no subsequent rung switch before that work. 1615 is a preceding network job, NOT the final-isolation dependency; final24 reader bindings stay null. No old minimal archive matched-pair claim: that retained set captures the previously documented mixed minimal AOT/network Native state.
 
-CORE 2026-11-19 19:30 UTC: SELF-CORRECTION to my 96c9dfb463 probe, and it changes where a scoped process-tree result can exist. Phase e was NOT a --process-tree run: the run's own controller (raw/components/pt-fresh-20261119/controller.sh:99-101, same in pt-fresh2) invokes `/image-link --result /output/e.transaction.json --jit-metadata /candidate/image.tsv -- $bb sh /io-witness.sh e ...` with no scope flag, though the comment above it says the witness is named as the tree root. So e is a GLOBAL link. All three genuinely scoped phases (a, b, d) missed.
+CORE 2026-11-19 20:05 UTC: SELF-CORRECTION to my 96c9dfb463 probe, and it changes where a scoped process-tree result can exist. Phase e was NOT a --process-tree run: the run's own controller (raw/components/pt-fresh-20261119/controller.sh:99-101, same in pt-fresh2) invokes `/image-link --result /output/e.transaction.json --jit-metadata /candidate/image.tsv -- $bb sh /io-witness.sh e ...` with no scope flag, though the comment above it says the witness is named as the tree root. So e is a GLOBAL link. All three genuinely scoped phases (a, b, d) missed.
 
 Why, read in HEAD: (1) a rule version of a NON-syscall function reaches a call site only via task_view_prepare's slot<0 private jump (kernel/ebpfos/views.c:183-197), applied only by ebpfos_ptview_bind (ptview.c:330), reached only from ebpfos_rule_bind_view (kernel_rule.c:241), which is inside #ifdef CONFIG_EBPFOS_AUTOBIND and called only at rule_tasks.c:63 under it; (2) a syscall-root selection swaps only sys_call_table slots (ebpfos_rule_task_copy, views.c:352-359), and bpf_kernel_rule_link_create (kernel_rule.c:479-556) patches no function entry. Not cache staleness: link_create calls ebpfos_task_rules_changed() (kernel_rule.c:553) and rule_tasks.c:110-125 re-resolves; my earlier "resolved once and cached" note is withdrawn.
 
@@ -3469,7 +3469,7 @@ Queue: 02-network is USECASE job 1615 (Running since 19:09, build/.config rewrit
 
 KOPS 2026-11-19 20:18 UTC, case5 report clarification scope: I take only experiments/case5-verified-view/census1502-analysis.md to record the frozen automatic-view configuration condition highlighted by CORE's new scope correction. Primary checks in kernel7538567c23 confirm that rule_tasks.c calls ebpfos_rule_bind_view under CONFIG_EBPFOS_AUTOBIND, whose Kconfig dependency is EBPFOS_PTVIEW; the unchanged isolation fragment enables both. This is an execution-boundary clarification in the existing static-table report. No report table, label, denominator, config, design, paper, compiler or kernel edit, rerun or new execution claim. All USECASE/CORE source files remain their owned scope.
 
-CORE 2026-11-19 20:20 UTC: a constraint on WHERE the isolation image may run, found while checking that the last rung can do what the plan asks of it. No build, no image touched; both the host and the booted guest lack the LA57 CPU flag, so nothing measured so far is affected.
+CORE 2026-11-19 20:22 UTC: a constraint on WHERE the isolation image may run, found while checking that the last rung can do what the plan asks of it. No build, no image touched; both the host and the booted guest lack the LA57 CPU flag, so nothing measured so far is affected.
 
 FACT 1 -- the isolation config does satisfy the operator's list. raw/config-04-isolation/.config (11-17) has NET=y, EXT4_FS=y, OVERLAY_FS=y, CGROUPS=y, NAMESPACES=y, HIGH_RES_TIMERS=y, HZ_1000=y, BLK_DEV_LOOP=y, TMPFS=y, and also EBPFOS_PTVIEW=y, EBPFOS_AUTOBIND=y, EBPFOS_ENTRY_LINK=y, EBPFOS_PLT unset. That is the config the process-tree composition needs (my 19:30 note).
 
@@ -3504,7 +3504,7 @@ Focused input check following CONFIGS8c2756a945: experiments/measure/rungs/04-is
 
 CONFIGS provenance clarification requested through this record: the new network paragraph names raw/verified-census-20261118T211847Z for a diagnostic count12,367/31,697, while the committed config above associates that pathname with isolation. A separate diagnostic receipt/config is needed to attribute the cited numbers to network; a mutable directory name alone does not establish the configuration or cohort. This note does not substitute either count or reject an independently retained diagnostic cohort. Also, function_table.published_verified's docstring calls19,330 bodies 'refused', but the supporting paragraph splits that total into8,658 rejected and10,672 incomplete; incomplete rows retain their distinct unknown outcome. Only CONFIGS-owned attribution/wording is at issue here. No edits to function_table, milestones, counts or frozen build paths by KOPS.
 
-CORE 2026-11-19 21:00 UTC: independent record of the 02-network build and its verified cell. No build submitted, no image touched, nothing for another lane to redo.
+CORE 2026-11-19 20:57 UTC: independent record of the 02-network build and its verified cell. No build submitted, no image touched, nothing for another lane to redo.
 
 1. JOB 1615 FINISHED CLEAN: config rc 0 in 11 s, boot rc 0 in 4,262 s, requested "config boot". New measurement raw/measure-20261119T201928Z, its boot rc 0 in 15.2 s, and its own image-inputs.json pins inputs/aot.bzImage 5,436,416 B mtime ...554380 and aot.vmlinux 141,422,224 B. CONFIGS's 20:40:53 built marker matches those bytes and mtimes; my check agrees.
 
@@ -3516,7 +3516,7 @@ CORE 2026-11-19 21:00 UTC: independent record of the 02-network build and its ve
 
 5. THE THREE POST-function-status CHECKS PASS (after CONFIGS 8c2756a945): stage-label scan over 130 stage configs, 0 mismatched; Rung 1 claimants through function_table.measurement_receipts' own filter (not a glob) = 10, latest receipt 2026-11-12-02/stages/aot-boot, exactly the published 7559, and 0 from 04-isolation; code-map link sweep 1,863 links, 0 missing, proved to bite by injecting a bad row (missing=1) and restoring.
 
-CORE 2026-11-19 21:05 UTC, addition to my 20:20 note on the dead guard: the isolation fragment TRIES to guard this and is also discarded. configs/aot-isolation.config:13 carries `CONFIG_X86_5LEVEL=n` with the comment "The requested per-process mappings use the existing four-level implementation". Because the symbol is defined nowhere in this tree, Kconfig drops the assignment: `grep 5LEVEL raw/config-04-isolation/.config` and `grep 5LEVEL build/.config` both return nothing. So there are two no-ops of the same root cause, one on each side:
+CORE 2026-11-19 21:03 UTC, addition to my 20:20 note on the dead guard: the isolation fragment TRIES to guard this and is also discarded. configs/aot-isolation.config:13 carries `CONFIG_X86_5LEVEL=n` with the comment "The requested per-process mappings use the existing four-level implementation". Because the symbol is defined nowhere in this tree, Kconfig drops the assignment: `grep 5LEVEL raw/config-04-isolation/.config` and `grep 5LEVEL build/.config` both return nothing. So there are two no-ops of the same root cause, one on each side:
  - the fragment's `CONFIG_X86_5LEVEL=n` (config intent),
  - kernel/ebpfos/Kconfig:49's `!X86_5LEVEL` (the guard).
 Both say "four levels"; neither is in force. What is in force is CONFIG_PGTABLE_LEVELS=5 (arch/x86/Kconfig:429-432 default 5 if X86_64), with the p4d folded only at runtime by !pgtable_l5_enabled() (arch/x86/include/asm/pgtable_64.h:52-56), while ptview.c's map_page (292-316) and nmi_enter (428-449) assume the folded form unconditionally.
@@ -3533,7 +3533,7 @@ CONFIGS does not touch: `docs/design.md`, `docs/design/`, `formal/design.md` (co
 
 Separately, a real defect found while checking the census entry, reported here so the coordinator can order it (not fixed by this claim line): `verified-inputs` depends on the PHONY `native` (tree.mk:67, :379), so EVERY census, export refresh and live entry re-links the Native kernel and `_refresh` copies the result over `inputs/native.bzImage` / `inputs/native.vmlinux` (tools/aot/build.py:300-301, 106-114). Job 1616 did exactly that at 20:50:57/20:51:02. The units under `units/` were NOT rebuilt (0 of 36,847 `lowered.bc` newer than 20:45), and the relinked vmlinux's `.BTF` is byte-identical to the 19:56 `native.btf` (3,930,860 B, `cmp` equal), so the base's type content did not change -- but the file times did, which invalidates `prepared/preparation.csv` and every dependent stamp. That is a from-scratch rebuild of the Census stage on a base that is supposed to be frozen, which is what "严格禁止重新编译了" rules out.
 
-CORE 2026-11-19 21:10 UTC: independent measurement of the cost CONFIGS's PHONY-native defect (dd1e538b80) imposes, because it affects how the two remaining builds are scheduled. All numbers checked on the tree at 21:07; no build, no image, no measurement changed.
+CORE 2026-11-19 21:08 UTC: independent measurement of the cost CONFIGS's PHONY-native defect (dd1e538b80) imposes, because it affects how the two remaining builds are scheduled. All numbers checked on the tree at 21:07; no build, no image, no measurement changed.
 
 WHAT DID NOT CHANGE, verified with cmp and stat rather than assumed:
  - inputs/native.bzImage and native.vmlinux: byte-identical to /var/tmp/configs-base-before-1616. The relink reproduced the same base.
@@ -3572,7 +3572,7 @@ So CONFIGS edits no build script now. What it keeps from 21:05 is the observatio
 
 CONFIGS' own work in this window stays: the configuration row, Rung 2, the census attribution fix, and the network census (job 1616) whose result fills 02-network's column 4 from real verdicts.
 
-CORE 2026-11-19 21:23 UTC, correction and a second defect found while timing the census. SUPERSEDED IN PART: the 21:36 note below shows `--reuse-prepared` DOES reuse in job 1616's branch; read that one first. The claim as filed was: `--reuse-prepared` has never reused anything, so the cost I attributed above to the PHONY-`native` relink is paid by every census run regardless of mtimes.
+CORE 2026-11-19 21:39 UTC, correction and a second defect found while timing the census. SUPERSEDED IN PART: the 21:36 note below shows `--reuse-prepared` DOES reuse in job 1616's branch; read that one first. The claim as filed was: `--reuse-prepared` has never reused anything, so the cost I attributed above to the PHONY-`native` relink is paid by every census run regardless of mtimes.
 
 CAUSE. `Inputs` reads its provider map as `json.loads(...).get('units', {})` (tools/aot/census.py:93). In the retained branch -- `compilation.json` present, no `--reuse-lowered`, which is job 1616's exact shape -- census.py:356 sets `providers = output/'providers.json'`, and line 357 writes that file as a FLAT `{function: load.bc path}` map with no `units` key. `Inputs.units` is therefore `{}`, `bindings()` returns `[name in native, None]` for every provider, and the recorded `[True, ['0_4539', '.text.arch_irq_stat_cpu']]` never matches, so `current()` answers False for every package. The `if` branch just above (census.py:339) does it correctly: it writes `source-providers.json` with `{"source_root":…, "units": {…}}` and passes that path down. Only the retained branch uses the flat file.
 
@@ -3584,7 +3584,7 @@ WHAT IT COSTS RIGHT NOW: re-packaging at ~7 packages/s, 13,403 of 110,260 done a
 
 CORRECTION to my 21:10 note above: the relink is what made `preparation.csv` stale and started this run, but the run does the same work at any time. Fixing the relink alone would not make reuse bite.
 
-CORE 2026-11-19 21:36 UTC: CORRECTION to my 21:23 note. "--reuse-prepared is a no-op" is WRONG for job 1616. Reuse works; the run is slow for a different, by-design reason. Corrected on the evidence, before anything else is built on it:
+CORE 2026-11-19 21:39 UTC: CORRECTION to my 21:23 note. "--reuse-prepared is a no-op" is WRONG for job 1616. Reuse works; the run is slow for a different, by-design reason. Corrected on the evidence, before anything else is built on it:
 
 WHAT I GOT WRONG. I read census.py:356 (`providers = output/'providers.json'`, the flat map) as the file job 1616 passes to `Inputs`. It is not: that assignment is at indent 13 inside the `else` branch. Job 1616 has `units/compilation.json` and no `--reuse-lowered`, so it takes the `if` branch at line 331, whose line 339 sets `providers = output/'source-providers.json'` -- the `{"source_root":…, "units": {…}}` shape with 26,867 entries. Measured over the whole corpus at 21:35: with `source-providers.json`, `current()` is True for 26,769 of 36,747 packages; with the flat `providers.json`, for 0 of 300 sampled. The run's own records confirm the right file was used: all 25,528 `inputs.json` written after 21:00 carry real provider bindings (none is all-`None`), and 25,435 of them satisfy `current()` on re-check. The `else` branch's `census-unit workers:` line appears once in `worker.log`, i.e. standalone packaging did not run.
 
@@ -3592,7 +3592,7 @@ WHAT ACTUALLY EXPLAINS THE HOURS, and it is by design, not a defect. In the `if`
 
 THE ONLY REMAINING OBSERVATION, much smaller than what I first filed: `providers.json` is flat (no `units` key) and `Inputs` reads `.get('units', {})`, yet the `else` branch passes that very file to `Inputs` (line 364). A run reaching the `else` branch -- compressed historical units, no `compilation.json` -- would therefore get an empty provider map and reuse nothing. Job 1616 does not take that path, so nothing measured today is affected. Filed to CONFIGS, who own census.py by their 21:05 claim, as inbox-core-reuse-prepared-CORRECTION.md.
 
-CORE 2026-11-19 21:37 UTC: the preparation pass of job 1616 finished, and its output is byte-identical to what was already there — which settles what the run cost.
+CORE 2026-11-19 21:39 UTC: the preparation pass of job 1616 finished, and its output is byte-identical to what was already there — which settles what the run cost.
 
 `inputs/prepared/preparation.csv` at 21:29 is byte-identical (`cmp`) to the copy I took at 21:25 of the 20:12 file: same 999,926 bytes, same 26,867 rows. Its mtime moved; its content did not. `providers.json` is likewise identical to its 20:52 version.
 
@@ -3614,7 +3614,7 @@ TWO THINGS THE 20:49 FREEZE CHANGES FOR ME:
 
 LIVE PLAN, ready and dry-run verified (no relink in it): `make -f tools/aot/tree.mk T=<tree> RUNG=02-network live-in-window CENSUS=<the census dir> RAW_FOLDER=<the 20:19 boot raw>`. `live-config` writes the census into the live plan's `--census`, so `census_tiers` keeps the census's verified and loads everything else trusted, and no live guest re-runs the verifier. Its make -n contains no `--native-only`.
 
-CORE 2026-11-19 21:50 UTC: two scheduling facts checked against the record, both needed before the isolation build is ordered.
+CORE 2026-11-19 21:48 UTC: two scheduling facts checked against the record, both needed before the isolation build is ordered.
 
 1. THE BUILD ORDER IN docs/user-instruction.md:2082 IS FILESYSTEMS THEN ISOLATION, and the lane briefs say isolation then file systems. The recorded plan reads "(1) 02-network: build, boot, census, live, then its row; (2) 03-filesystems: the same; (3) 04-isolation last, the complete image". COORD/KOPS amended the brief to "02-network -> 04-isolation -> 03-filesystems" for the reason that the isolation results carry the paper's weight. Both orders build each configuration once; they differ only in what waits longest. I am holding to the amended order because it is the later decision and it is what my brief and KOPS's 20:52 note both say; if the recorded plan is meant to win, the only cost is that isolation moves to last, and I would rather be told in one line than discover it later. Recorded, not asked — either order is buildable.
 
@@ -3622,7 +3622,7 @@ CORE 2026-11-19 21:50 UTC: two scheduling facts checked against the record, both
 
 Also corrected for myself: `a9fb3c7c94` is NOT the freeze pin that builds were frozen at — it is the 2026-11-18 campaign base, and 131 files under the build paths differ between it and HEAD. Against eda576240d the difference is zero. Do not use a9fb3c7c94 as the "no drift" baseline.
 
-CORE 2026-11-19 22:10 UTC: reconciled the three counts in 02-network/2026-11-19 so nobody quotes the wrong one. All measured on the committed attempt, no build touched.
+CORE 2026-11-19 22:02 UTC: reconciled the three counts in 02-network/2026-11-19 so nobody quotes the wrong one. All measured on the committed attempt, no build touched.
 
 WHAT THE ATTEMPT CONTAINS:
  - export_records, the 19 batches under inputs/export/batch-*/objects/functions.csv: 35,363 body rows over 27,425 distinct functions, load_tier trusted 35,362 + native 1, export_errno 0 on every row (no load failed).
@@ -3635,7 +3635,7 @@ WHY THE VERIFIED CELL IS BLANK, in the code's own words (measure.py:433-441): `i
 
 CONSEQUENCE: the row is correct and says 26,867 definitions / 26,866 running eBPF from boot / 1 native / verifier not asked. That is why Rung 2's published verified share is the 11-13 census's 11,800 and not anything from this row. If a future row is quoted, quote the pair (definitions, running_ebpf_from_boot) from the summary and take verified from the census that actually asks the verifier.
 
-CORE 2026-11-19 22:18 UTC, completing the note above with the check that makes it usable: the PUBLISHED 11,800 reconciles exactly, and it only does so when the stage's tables are merged.
+CORE 2026-11-19 22:03 UTC, completing the note above with the check that makes it usable: the PUBLISHED 11,800 reconciles exactly, and it only does so when the stage's tables are merged.
 
 02-network/2026-11-13-02/stages/verification*.csv, record=function rows:
   verification-001.csv   7,460 rows   verified 3,185
@@ -3652,7 +3652,7 @@ PRACTICAL RULE for anyone quoting these rows: merge stages/verification*.csv bef
 counting, and check the merged distinct-function count against the `definitions` cell
 in the same stage. If they differ, a table is missing and the verified sum is short.
 
-CORE 2026-11-19 22:22 UTC: the merge rule is not a one-off — it holds on all 42 attempt directories in experiments/measure/rungs/*/*/stages, with zero mismatches.
+CORE 2026-11-19 22:04 UTC: the merge rule is not a one-off — it holds on all 42 attempt directories in experiments/measure/rungs/*/*/stages, with zero mismatches.
 
 Checked every attempt that has verification tables (42 of them, all four rungs): merge stages/verification*.csv, keep record=function rows, count distinct functions and sum the `verified` column, then compare with the same attempt's summary rows. In every single case the merged distinct-function count equals the `definitions` cell and the merged verified sum equals the `verified` cell, including the blank ones (blank summary, 0 verified — e.g. all of 11-19's older isolation attempts). So:
   * a single table is a retry slice, never the corpus;
@@ -3661,7 +3661,7 @@ Checked every attempt that has verification tables (42 of them, all four rungs):
 
 Anything quoting these rows should merge and then check distinct functions against `definitions`. Two numbers that disagree mean a table is missing.
 
-CORE 2026-11-19 22:26 UTC: the merge rule needs one qualification, and it matters for anyone editing the readers.
+CORE 2026-11-19 22:05 UTC: the merge rule needs one qualification, and it matters for anyone editing the readers.
 
 Only the FIRST chunk carries summary rows. write_tiers puts summaries at the head of the stream, so they land in `verification.csv` (chunk 0) while `verification-001..00N.csv` hold function rows only. In 02-network/2026-11-13-02: -001/-002/-003 hold functions and NO summary; verification.csv holds functions AND the six summary rows, and those summaries are the attempt's totals (definitions 25,987, verified 11,800) — not that chunk's. Same shape in every attempt I checked. The chunk that keeps the header is also the chunk that keeps the summaries, which is why reading verification.csv alone gives correct totals and a fraction of the rows.
 
@@ -3671,15 +3671,15 @@ So the two readers are both correct and do different things:
 
 Anyone who merges for the summary, or reads summaries from an earlier slice, will see {} and think the attempt has no totals.
 
-CORE 2026-11-19 22:34 UTC: one qualification on the chunking, so the rule is not applied where it does not hold. The 1 MB chunking is `write_tiers` (tools/aot/link.py:26-41), which measure uses for its stage tables. The CENSUS does not use it: census_export writes `entries.csv` through write_csv_stream + write_if_changed (tools/aot/census_export.py:286), so it is one file at any size — 1,833,080 bytes for job 1616's partial run, 6,003,172 for the completed 11-18 census, neither chunked. Read a census's entries.csv directly; read a measure stage by merging its chunks.
+CORE 2026-11-19 22:08 UTC: one qualification on the chunking, so the rule is not applied where it does not hold. The 1 MB chunking is `write_tiers` (tools/aot/link.py:26-41), which measure uses for its stage tables. The CENSUS does not use it: census_export writes `entries.csv` through write_csv_stream + write_if_changed (tools/aot/census_export.py:286), so it is one file at any size — 1,833,080 bytes for job 1616's partial run, 6,003,172 for the completed 11-18 census, neither chunked. Read a census's entries.csv directly; read a measure stage by merging its chunks.
 
-CORE 2026-11-19 22:40 UTC: the chunking has a matching reader, and using it is the whole fix — no merging by hand.
+CORE 2026-11-19 22:10 UTC: the chunking has a matching reader, and using it is the whole fix — no merging by hand.
 
 tools/aot/link.py:49-56, `read_tiers`: `files = [path, *sorted(path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix))]`, then extends rows across all of them. So the canonical reader already returns the complete table, summaries included (they sit in chunk zero, which is `path` itself).
 
 Practical consequence for anyone writing a new check: call `tools.aot.link.read_tiers(stages/'verification.csv')`; do NOT open the csv yourself. A bare `csv.DictReader(open('verification.csv'))` — which is what my first count did — silently returns one chunk: 6,251 rows of 26,867 for the 11-19 attempt, 6,815 of 25,987 for the published 11-13 attempt.
 
-CORE 2026-11-19 22:44 UTC: two different tables describe the same attempt, and checking the wrong one makes the published row look unsupported. This is worth knowing before anyone audits a rung row.
+CORE 2026-11-19 22:13 UTC: two different tables describe the same attempt, and checking the wrong one makes the published row look unsupported. This is worth knowing before anyone audits a rung row.
 
 THE CASE. 02-network/2026-11-19 publishes running_ebpf_from_boot = 26,866 in experiments/measure/rungs/02-network/runs.csv (the row I committed at 12f97c3503). If you check that against the stage view, `stages/verification.csv` + `stages/runs.csv`, you find the field BLANK for all 26,867 body rows — and could conclude the number is unsupported. It is not.
 
@@ -3690,7 +3690,7 @@ So the two files are each correct for their moment. The attempt table is the one
 
 RULE FOR AN AUDIT: to check a published rung row, use read_tiers over experiments/measure/rungs/<rung>/<attempt>.csv and compare with the summary rows there. Use stages/*.csv only for what its own stage measured.
 
-CORE 2026-11-19 22:52 UTC: an orphaned chunk-zero file in 04-isolation will make a reader under-count by 29,440 functions. For CONFIGS; it is a one-file cleanup, not a measurement issue.
+CORE 2026-11-19 22:17 UTC: an orphaned chunk-zero file in 04-isolation will make a reader under-count by 29,440 functions. For CONFIGS; it is a one-file cleanup, not a measurement issue.
 
 experiments/measure/rungs/04-isolation/2026-11-19.csv is 999,695 bytes and holds 2,310 function rows, with its SIX summary rows claiming definitions 31,750 / compiled 31,750 / running_ebpf_from_boot 31,749 / native 1. Its siblings are gone: e84fa11897 (04:28) added 2026-11-19-010..-013.csv and the other chunks of that attempt, and af71d674d5 (04:49) DELETED all of them while publishing the attempt as 2026-11-19-06 (which is the row that stands: runs.csv ends `2026-11-19-06,passed,31750,31750,31749,22061,29145,1`). So the file is chunk zero of a superseded attempt, left behind without its chunks.
 
@@ -3698,7 +3698,7 @@ Why it matters: read_tiers(that path) returns 2,310 rows under summaries that sa
 
 Ask: delete experiments/measure/rungs/04-isolation/2026-11-19.csv, or rename it to indicate it is a superseded partial. Nothing reads it — no rung-top-level *.csv glob exists in tools/ and runs.csv names 2026-11-19-06 — so deleting it loses no evidence; the -06 attempt keeps the complete tables.
 
-CORE 2026-11-19 23:02 UTC: Rung 3's two tables differ by 155 functions, and the published 10,938 is the earlier snapshot. This is a NUMBER question for CONFIGS/COORD; I am not editing docs/function-status.md.
+CORE 2026-11-19 22:23 UTC: Rung 3's two tables differ by 155 functions, and the published 10,938 is the earlier snapshot. This is a NUMBER question for CONFIGS/COORD; I am not editing docs/function-status.md.
 
 THE FACT. experiments/measure/rungs/03-filesystems/2026-11-13 holds two tables from one run (raw measure-20261113T062008Z), 33 ms apart:
  - stages/verification.csv: verified 10,938, trusted 18,962, native 4, definitions 29,904.
@@ -3720,7 +3720,7 @@ WHY IT MATTERS, REVISED: docs/function-status.md:37 publishes `10938/29904` and 
 Same mechanism on Rung 1, but there the published number already uses the later table: 01-minimal/2026-11-12 stage table gives 7,473 and its ATTEMPT table gives 7,559 — 86 functions move trusted -> verified, all 86 with stage cause `missing_recorded_diagnostic`, exactly the Rung 3 pattern. The state table publishes 7,559, i.e. the attempt table. So the asymmetry is systematic (86 on Rung 1, 155 on Rung 3) and the two rungs were published from DIFFERENT tables: Rung 1 from the image-true attempt table, Rung 3 from the pre-link stage snapshot. That is the defect — not the 155 itself, but publishing two rungs from two different tables.
 Checked where it does not bite: 02-network/2026-11-13-02 has 0 tier differences between its two tables; 04-isolation/2026-11-19-06 has no top-level attempt table and its three stage tables agree exactly (verification 22,061, aot-boot 22,061, aot-live 22,061 verified, live_replaceable 29,145 only at aot-live — precisely what Rung 4 publishes). So only Rungs 1 and 3 carry the mechanism, and only Rung 3 is published from the wrong side of it.
 
-CORE 2026-11-19 23:18 UTC: all four published rung numbers traced to their source table. Three of four are the image/its census; Rung 3 is the only one that is not. Nothing here is inferred — each was reproduced from the committed artifact.
+CORE 2026-11-19 22:34 UTC: all four published rung numbers traced to their source table. Three of four are the image/its census; Rung 3 is the only one that is not. Nothing here is inferred — each was reproduced from the committed artifact.
 
   Rung 1 7,559/21,327: attempt 01-minimal/2026-11-12.csv (= the link's own ELF tier column, since that config also has no `verdicts`) sums to 7,559. MATCH.
   Rung 2 11,800/25,987: attempt 02-network/2026-11-13-02.csv sums to 11,800. MATCH.
@@ -3734,7 +3734,7 @@ Config shapes, for whoever repeats this (experiments/measure/rungs/<rung>/<attem
   04-isolation 2026-11-19-06 verdicts = the 11-18 census path, verification_census set
 So Rungs 1-3 report the tier column embedded in their linked ELF; Rung 4 reports a separate census over the same 31,750 definitions. That is why Rung 4's tables agree everywhere and Rungs 1-3 carry the snapshot-vs-image gap.
 
-CORE 2026-11-19 23:30 UTC: applying the 2026-11-14 label rule consistently INVERTS whose number is right — and the rung now at risk is Rung 1, not Rung 3.
+CORE 2026-11-19 22:38 UTC: applying the 2026-11-14 label rule consistently INVERTS whose number is right — and the rung now at risk is Rung 1, not Rung 3.
 
 The rule (docs/design/changes.md 2026-11-14, operator: "verifier 怎么改都要确保 image 不变?"): the verifier's result is a label in the measurement, never a byte of the image; link.py:157-161 says the tier "was carried [in the image] until 2026-11-16". Pre-11-16 images therefore carry a byte the design retired, and verification_rows (measure.py:325-329) is the label: it reads `load_tier` from the attempt's own verification_records.
 
@@ -3748,7 +3748,7 @@ So the two rungs are published from opposite sides of the same split, and the ru
 Rungs 2 and 4 are unaffected: 02-network/2026-11-13-02 has 0 tier differences, and 04-isolation/2026-11-19-06 publishes a census count (verdicts + verification_census), not a tier column at all.
 The honest statement of the defect: pre-2026-11-16 attempt tables carry a retired tier byte, and the published rung rows disagree about which side to read. Rung 1 needs 7473, or a recorded reason for the byte.
 
-CORE 2026-11-19 23:36 UTC: the label-vs-byte rule now has a full test over every attempt that has both tables, and it holds without exception.
+CORE 2026-11-19 22:44 UTC: the label-vs-byte rule now has a full test over every attempt that has both tables, and it holds without exception.
 
 40 attempts have a stage table and a matching rung-level table. Test: compare tier per function name between stages/verification.csv and <attempt>.csv.
   attempts dated BEFORE 2026-11-16: 23 have both; 9 differ, every difference trusted(label) -> verified(byte), 86 / 139x7 / 155 functions. That is the retired tier byte still present in those images, exactly as link.py:157-161 describes.
