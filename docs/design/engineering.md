@@ -645,3 +645,15 @@ After this source change, the three parallel 01-minimal dry runs still return
 zero and match the original before outputs byte-for-byte, without normalization
 (`raw/build-cleanup-cmake-20261119/after-baseline-wrappers/`). No image is built
 by these command-expansion checks.
+
+The unregistered whole-image parser/watch entry is separately archived in
+`28cf8b1725`: `tools/eval/whole_image/run.py` shrinks from 1,761 to 1,644
+lines. Its original 114-line entry body and argparse import stay in an
+118-line historical fragment. Every other module node is unchanged; no test
+support or public test item is added. Queue1020 passes in 1.16 seconds with
+actual builds intercepted, and eight old/current stage-recipe combinations
+match in read-only inspection. The outer `image` dry-run matches the original
+baseline. The stage graph is not regenerated: units.mk names this module as a
+metadata prerequisite, so the next normal build can revisit that edge. This
+is not a compiler-stage change or a compiled-image result. Detailed scope and
+limits are in `experiments/testclean/whole-image-entry-cleanup-20261119.json`.

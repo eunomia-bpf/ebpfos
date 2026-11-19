@@ -5260,3 +5260,56 @@ in parallel after this source change. All make and cmp return codes are zero;
 outputs equal the original before files byte-for-byte, without normalization,
 under `raw/build-cleanup-cmake-20261119/after-baseline-wrappers/`. These are
 outer command expansions, not image builds or full-project configuration.
+
+## Retired whole-image parser/watch entry, 2026-11-19
+
+The existing whole_image.run module supplies compiler-stage and retained-result
+APIs, so the module stays in place. Its old main parser/watch handler is absent
+from CENSUS and has no tracked direct Python caller. The current matrix queries
+run.stages; its compatibility launcher adds a main call only for registered
+handlers. The similarly named runner.main in experiments/eval/test_run_wk.py
+belongs to its separate run-wk.py orchestration module, not this module.
+The report library's historical rerun text stays unchanged; no replacement
+command or different benchmark settings are invented.
+
+Source28cf8b1725 moves the original114-line entry body and its argparse import
+to archive/tools/eval/whole_image/run_entry.py with archive/live README pointers.
+The archive has118lines including context and is explicitly a historical
+fragment requiring its original globals, not a relocated command. The body
+bytes matchec9013eb6d. The live module1761→1644lines (-117including surrounding
+blank lines); every remaining AST node matches the original after excluding
+only main and the unused argparse import. No compiler-stage function, class,
+module value, flag, environment protocol or algorithm changes. No test/support
+source or public item is added. Source and coordination notice share this
+commit after preserving both sides of an append conflict during rebase.
+
+Queue1020/trial1795107045737359872 on28cf8b1725 passes the existing toolchain
+first-failure host item in1.16s with16workers/4GiB, after its make dry-run.
+It imports the retained compiler API and exercises build_all stopping at the
+first mocked tool-build failure, together with existing configure/build/CLI
+argument controls and the recording CMake script expansion. Actual configure,
+build and installation are intercepted; no compiler runs.
+Receipt: `/workspaces/store/queue/job-1020/trials/1795107045737359872/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-retired-whole-image-entry-host-20261119/kops-host-controls.log`.
+
+Read-only recipe comparison additionally executes old/current stages across
+eight combinations of granular mode and absent/present kernel/native selections:
+all lists match. Only recipe data is constructed; no compiler or graph writer
+is invoked. The initial plain package import lacked the existing flat
+verifier_diagnostics search path; using the same whole_image path as conftest
+resolves it without source changes. This is an import-context diagnostic,
+not an observed product regression or a newly supported CLI route.
+
+The outer 01-minimal image make-n output still matches the original before
+bytes with zero make/cmp status, under
+`raw/build-cleanup-cmake-20261119/after-whole-image-entry/image.log`.
+Full census/live dry runs are not repeated here: units.mk explicitly names
+run.py as a stages.mk prerequisite, and this source-only host check does not
+regenerate the stage include. CORE's next normal build can revisit that
+metadata edge. Eight recipe-list comparisons are not proof of a rebuilt
+whole image or byte-equal generated graph. All CORE pipeline files remain
+unchanged. Current kernel/C++ implementation, flags, resource settings and
+six measurement definitions stay; compiler/guest/image/new proof counts zero.
+The earlier unrelated green reporter/census controls are not replayed.
+This completes the unused-entry scope and supplies no global70percent claim.
+Data: [whole-image-entry-cleanup-20261119.json](whole-image-entry-cleanup-20261119.json).

@@ -193,6 +193,9 @@ both C and C++ launchers: empty values must be passed explicitly to clear a
 previously cached launcher. It retains inherited and explicit worker choices.
 Its full Ninja fixture is a separate existing item that compiles tools and is
 not part of these configuration-only controls.
+The same host item exercises the retained `whole_image.run.build_all` API
+after archival of its unregistered parser/watch entry; it stops on a mocked
+first tool-build failure rather than invoking a compiler or stage-graph writer.
 
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
