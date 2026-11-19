@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_path, pytestconfig):
-    assert pytestconfig._opt2dest['--guest-config'] == pytestconfig._opt2dest['--compiler-config']
+    from unittest.mock import patch
+    selected = tmp_path/'case-inputs.json'
+    with patch.object(pytestconfig.option, 'guest_config', selected):
+        assert pytestconfig.getoption('--guest-config') == selected
+        assert pytestconfig.getoption('--compiler-config') == selected
     target = 'print-audit-root:;@echo $(KERNEL_OUT) $(LIBBPF_OUT) $(BPFTOOL_OUT) $(KERNEL_IMAGE)'
     def roots(lane, **values):
         return subprocess.check_output(['make', '-s', '--no-print-directory',
