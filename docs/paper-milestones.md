@@ -822,3 +822,87 @@ Work now:
 - USECASE writes up case studies 3 and 4 and the pairs.
 - KOPS writes up case study 5.
 - The clean-up ended at 14:00 with the five items of 07:00 (counts in docs/design/engineering.md).
+
+### Configuration table (CONFIGS, 2026-11-19 16:05 UTC)
+
+The four configurations, in ladder order, each with the attempt that carries its six
+numbers, the kernel commit that attempt's own record names, the image it read, and the
+six numbers as published. `docs/measurement.md` owns the six definitions; nothing here
+redefines them. Every row below is read from
+`experiments/measure/rungs/<configuration>/runs.csv` and the attempt's `result.json`;
+the kernel column is the gitlink `git ls-tree <attempt commit> kernel`, and the image
+column is the attempt's recorded `definition_image` (or the `image_times` block where
+that block names a file and its size).
+
+| Configuration | Attempt | Kernel (gitlink at the receipt commit) | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|
+| 01-minimal | `2026-11-19` (receipt commit `db8d0ff333`) | `7538567c23` | `inputs/aot.vmlinux`, 110,579,552 B; this attempt's `image_times` records the bytes but no mtime | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
+| 02-network | `2026-11-15-02` (receipt commit `f4babafec5`) | `ec59ec433a` | `inputs/aot.vmlinux`, its 11-15 build; this attempt's `image_times` has no mtime and the path has been rewritten since | 26,864 | 26,864 | 26,863 | unknown | unknown | 1 |
+| 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
+| 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
+
+What each row's four open cells mean, stated rather than left blank:
+
+- **01-minimal 4 (verified) is `unknown`, not 7,559.** The `2026-11-19` attempt ran
+  compilation, build-time verification, boot and the live runtime arm, but its
+  `stages/verification.csv` summary carries no `verified` value (only `definitions`
+  22,148 on that build-time row), and its boot stage record shows `running_ebpf_from_boot`
+  22,216 with `verified` empty. Its published `runs.csv` row therefore leaves column 4
+  blank. The 7,559 that `docs/function-status.md` shows for Rung 1 is a **different**
+  attempt (`01-minimal/2026-11-12-02`, boot stage) and is the Rung 1 row's own number,
+  not this configuration row's. Minimal needs a matching Native to close column 4; that
+  took a guest, and the 08:25 order ended guests.
+- **02-network and 03-filesystems 5 (live-replaceable) are `unknown`** because neither
+  attempt has a live stage at all: `02-network/2026-11-15-02` and
+  `03-filesystems/2026-11-13` each ran only `compilation` and `verification`
+  (`ls stages/` shows those two directories). `result.json` for both has no
+  `live_status` key. Filling column 5 needed a live transaction on each configuration's
+  own image in a guest, which the 08:25 order forbids.
+- **03-filesystems 4 is 11,093, and 10,938 is a different stage.** The build-time
+  `stages/verification.csv` summary says 10,938; the attempt's own `2026-11-13.csv`
+  (`record=aot`, the after-boot stage) says 11,093, and `runs.csv` publishes 11,093.
+  Column 4 is the after-boot running subset, so 11,093 is the published value; 10,938
+  is the build-time number and is not lost.
+- **The 03-filesystems image can no longer be placed.** Its raw
+  `/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z` is now an
+  **empty directory** (0 entries), which the attempt's own `image_times.note` already
+  records. The six numbers survive in the committed CSVs and the per-definition rows;
+  the image's bytes and file time do not, so no size/mtime is claimed for that row.
+- **The 04-isolation image on disk is not the one this attempt read.** The attempt ended
+  at 04:45:39; the `aot.bzImage` now at `inputs/` is 4,404,224 B with mtime 05:52:18,
+  which is the minimal build that replaced job 1495's isolation image in place (the
+  05:52 entry in the section above). The attempt's own `image_times.note` says the same
+  thing: those are "later observations of mutable input paths". So the row names which
+  build the attempt read but claims no size or mtime for it.
+
+**Two configurations ran on the frozen kernel, two did not.** 01-minimal and
+04-isolation both name `7538567c23`, the current `kernel` gitlink. 02-network
+(`ec59ec433a`) and 03-filesystems (`c7ed17bc56`) are earlier pins and are labelled
+`earlier kernel` in the table of claims above.
+
+### Rung 1 row: which attempts claim it, and the eight old stage labels (CONFIGS, 2026-11-19 16:05 UTC)
+
+`docs/function-status.md`'s "Rung 1 verified share" row is produced by
+`tools/eval/function_table.py`'s `measurement_receipts`, which globs
+`experiments/measure/**/result.json` and keys each receipt by the `measurement_rung` of
+its **top-level** `config.json`. Counted in the tree at this commit:
+
+- Rung 1 has **10 claimants**, all under `experiments/measure/rungs/01-minimal/`:
+  `2026-10-30-02`, `2026-11-02`, `2026-11-02-02`, `2026-11-12`, `2026-11-12-02`
+  (each attempt plus its `stages/aot-boot` and `stages/verification` receipt).
+- **0 of the 10 come from `04-isolation`** (before `4e60e1f4a6` it was 14, with 4
+  mislabelled). The row selects newest-by-timestamp, which is
+  `01-minimal/2026-11-12-02/stages/aot-boot/result.json`, `7559/21327`.
+- **The eight old stage labels are gone.** `5809ecf0c5` republished four misfiled
+  attempts (`2026-11-12-04` … `-07`) under `04-isolation`, but `--republish` copied the
+  attempt tree with `copytree` and rewrote only the top-level `config.json`, so each
+  brought two stage configs still saying `01-minimal`. `4e60e1f4a6` corrected those
+  eight. Swept now: of every
+  `experiments/measure/rungs/**/stages/*/config.json`, **0** disagree with the
+  directory's owning configuration (previously 8).
+
+The stage labels never reached a published number — `measurement_receipts` reads the
+top-level config only — but they were a real reader trap: a stage receipt **is** a
+first-class input, so a stale copied config inside one could have won a selection, and
+one did point Rung 1 at an isolation count for part of a day (`21f2a33cf5`'s correction
+of the "never reached a number" claim stands).
