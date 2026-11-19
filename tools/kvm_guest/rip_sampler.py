@@ -9,10 +9,73 @@ image through nm, or a guest's /proc/kallsyms, which also names JIT programs).
 import bisect
 import re
 import subprocess
+import struct
+import time
 from collections import Counter
 
 
-def sample_rips(path, count, delay, found, stop, interval=0.5):
+class OrcCaller:
+    """Read one caller of a stopped x86 kernel CPU using its image's ORC table.
+
+    Only ordinary CALL frames are decoded. Interrupt/register frames, missing
+    metadata and dynamically registered JIT/module frames stay unresolved.
+    This is a profiling observer, never a verifier or an execution path.
+    """
+    def __init__(self, image):
+        from tools.aot.elf import ELF
+        elf = ELF(image, relocatable=False)
+        sections = {s.name: s for s in elf.sections}
+        ips, entries = sections['.orc_unwind_ip'], sections['.orc_unwind']
+        self.rows = sorted(((ips.header[3]+4*i+delta[0],
+                             struct.unpack_from('<hhBB', entries.data, 6*i))
+                            for i, delta in enumerate(struct.iter_unpack('<i', ips.data))),
+                           key=lambda row:row[0])
+        self.starts = [row[0] for row in self.rows]
+        self.text_start = next(s[4] for s in elf.symbols if elf.symbol_name(s) == '_stext')
+        self.text_ranges = [(s.header[3], s.header[3]+s.header[5])
+                            for s in elf.sections if s.header[2] & 4]
+
+    def caller(self, registers, read_word, slide=0):
+        ip = registers['RIP']-slide
+        if not any(begin <= ip < end for begin, end in self.text_ranges):
+            return dict(status='outside_image_text')
+        index = bisect.bisect_right(self.starts, ip)-1
+        if index < 0:
+            return dict(status='no_orc')
+        sp_offset, _, bases, flags = self.rows[index][1]
+        if flags & 7 != 2:
+            return dict(status='not_call_frame', orc_type=flags & 7)
+        base = bases & 15
+        names = {1:'RAX', 2:'RDX', 3:'RSP', 4:'RBP', 5:'RDI', 6:'R10', 7:'R13'}
+        if base in names:
+            sp = registers[names[base]]+sp_offset
+        elif base == 9:
+            sp = read_word(registers['RSP'])+sp_offset
+        elif base == 10:
+            sp = read_word(registers['RBP']+sp_offset)
+        else:
+            return dict(status='unsupported_sp_base', orc_sp_base=base)
+        address = read_word(sp-8)
+        if not any(begin <= address-1-slide < end for begin, end in self.text_ranges):
+            return dict(status='return_outside_image_text', return_address=address)
+        return dict(status='orc_call', return_address=address,
+                    call_site=address-1, stack_address=sp-8)
+
+
+def register_rows(text):
+    """Keep CPU identities from HMP; never infer a caller by scanning stack words."""
+    rows = []
+    for block in re.split(r'(?=CPU#\d+)', text):
+        match = re.search(r'CPU#(\d+)', block)
+        regs = {name:int(value,16) for name,value in
+                re.findall(r'\b(R(?:IP|SP|BP|AX|DX|DI|10|13))=([0-9a-fA-F]{16})', block)}
+        if 'RIP' in regs:
+            rows.append(dict(vcpu=int(match[1]) if match else 0, registers=regs))
+    return rows
+
+
+def sample_rips(path, count, delay, found, stop, interval=0.5, *,
+                caller=None, slide=None, records=None, diagnostics=None):
     from tools.kvm_guest.memory import QMP
     if stop.wait(delay):
         return
@@ -24,10 +87,42 @@ def sample_rips(path, count, delay, found, stop, interval=0.5):
         for _ in range(count):
             if stop.wait(interval):
                 break
-            text = qmp.command('human-monitor-command', {'command-line': 'info registers -a'})
-            found.extend(int(value, 16) for value in re.findall(r'RIP=([0-9a-f]{16})', text))
-    except (OSError, RuntimeError):
-        pass
+            paused = False
+            begin = time.monotonic_ns()
+            try:
+                if caller is not None:
+                    qmp.command('stop'); paused = True
+                text = qmp.command('human-monitor-command', {'command-line': 'info registers -a'})
+                for row in register_rows(text):
+                    found.append(row['registers']['RIP'])
+                    row['monotonic_ns'] = begin
+                    if caller is not None:
+                        if not slide:
+                            row['caller'] = dict(status='runtime_text_base_unobserved')
+                        else:
+                            qmp.command('human-monitor-command', {'command-line':f"cpu {row['vcpu']}"})
+                            def read_word(address):
+                                value = qmp.command('human-monitor-command',
+                                    {'command-line':f'x /1gx 0x{address:x}'})
+                                match = re.search(r':\s*(?:0x)?([0-9a-fA-F]{16})\b', value)
+                                if not match:
+                                    raise ValueError('HMP memory read unavailable')
+                                return int(match[1], 16)
+                            try:
+                                row['caller'] = caller.caller(row['registers'], read_word, slide[0])
+                            except (ValueError, KeyError, RuntimeError) as error:
+                                row['caller'] = dict(status='read_error', error=str(error))
+                    if records is not None:
+                        records.append(row)
+            finally:
+                if paused:
+                    qmp.command('cont')
+                if diagnostics is not None:
+                    diagnostics['observation_ns'] = diagnostics.get('observation_ns',0)+time.monotonic_ns()-begin
+                    diagnostics['rounds'] = diagnostics.get('rounds',0)+1
+    except (OSError, RuntimeError) as error:
+        if diagnostics is not None:
+            diagnostics['error'] = str(error)
     finally:
         try:
             qmp.close()

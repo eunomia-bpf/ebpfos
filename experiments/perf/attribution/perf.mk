@@ -223,6 +223,14 @@ perf-pairs:
 perf-paired-contention:
 	$(PYTHON) -m runtime.measure.host_contention --cohort $(T)/raw/attribution/$(PERF_RUN)-fork --cohort $(T)/raw/attribution/$(PERF_RUN)-syscalls --output $(T)/raw/attribution/$(PERF_RUN)/paired-contention.csv
 
+# Diagnostic profiles only; these targets have no compiler/unit/image prerequisite.
+.PHONY: perf-dynamic-profile perf-profile-controls
+perf-dynamic-profile:
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/$(PERF_PROFILE_IMAGE) --image $(PERF_PROFILE_IMAGE) --workload $(PERF_PROFILE_WORKLOAD) --profile-seconds $(or $(PERF_PROFILE_SECONDS),1200) --samples 30000 --interval 0.1 --delay 0 --timeout 10800 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
+
+perf-profile-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group
+
 .PHONY: perf-syscall-contention-control
 perf-syscall-contention-control:
 	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 1 --cpus 0-3 --pin-vcpus

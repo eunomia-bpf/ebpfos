@@ -86,6 +86,44 @@ class GuestLifecycle(unittest.TestCase):
                     controller.kill(); controller.wait()
 
     def test_cleanup_signals_guest_group(self):
+        # Optional caller observation must resume a stopped guest even when
+        # its stack is unreadable. ORC CALL offsets, rather than scanning
+        # stack words, select the return address; exception frames stay unknown.
+        from tools.kvm_guest.rip_sampler import OrcCaller, sample_rips
+        from unittest.mock import patch
+        import threading
+        base = 0xffffffff81000000
+        caller = OrcCaller.__new__(OrcCaller)
+        caller.rows = [(base,(16,0,3,2)), (base+32,(8,0,4,2)), (base+64,(8,0,3,3))]
+        caller.starts = [row[0] for row in caller.rows]
+        caller.text_ranges = [(base,base+256)]
+        regs = dict(RIP=base+8,RSP=0xffff888000001000,RBP=0xffff888000001080)
+        memory = {regs['RSP']+8:base+100,regs['RBP']:base+120}
+        self.assertEqual(caller.caller(regs,memory.__getitem__)['call_site'],base+99)
+        self.assertEqual(caller.caller(dict(regs,RIP=base+40),memory.__getitem__)['call_site'],base+119)
+        self.assertEqual(caller.caller(dict(regs,RIP=base+72),memory.__getitem__)['status'],'not_call_frame')
+        self.assertEqual(caller.caller(dict(regs,RIP=0x401000),memory.__getitem__)['status'],'outside_image_text')
+        commands = []
+        class Monitor:
+            def __init__(self,path): pass
+            def command(self,name,arguments=None):
+                commands.append(name)
+                if name == 'human-monitor-command':
+                    if arguments['command-line'].startswith('info'):
+                        return ('CPU#0\nRIP=%016x RSP=%016x RBP=%016x\n' %
+                                (regs['RIP'],regs['RSP'],regs['RBP']))
+                    if arguments['command-line'].startswith('x '):
+                        return 'Cannot access memory'
+                    return ''
+            def close(self): commands.append('close')
+        samples, records, diagnostic = [], [], {}
+        with patch('tools.kvm_guest.memory.QMP',Monitor):
+            sample_rips('unused',1,0,samples,threading.Event(),0,
+                        caller=caller,slide=[0],records=records,diagnostics=diagnostic)
+        self.assertEqual(samples,[regs['RIP']])
+        self.assertEqual(records[0]['caller']['status'],'read_error')
+        self.assertEqual(commands[-2:],['cont','close'])
+        self.assertEqual(diagnostic['rounds'],1)
         # Active output outlives the silence allowance, including output
         # without newlines. Once it stops, the independent watcher expires.
         code = ('import os,time; '

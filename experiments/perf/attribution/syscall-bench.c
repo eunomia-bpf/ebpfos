@@ -20,6 +20,7 @@
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <sys/mman.h>
 #include <sys/socket.h>
@@ -57,6 +58,17 @@ static void exec_once(void) {
 	if (waitpid(child, &status, 0) < 0) fail("waitpid");
 }
 
+/* Diagnostic only: hold an explicitly touched anonymous mapping across fork.
+ * Existing benchmark modes and their setup remain unchanged. */
+static void fork_once(void) {
+	pid_t child = fork();
+	if (child < 0) fail("profile fork");
+	if (!child) _exit(0);
+	int status;
+	if (waitpid(child, &status, 0) != child || !WIFEXITED(status) || WEXITSTATUS(status))
+		fail("profile waitpid");
+}
+
 int main(int argc, char **argv) {
 	if (argc != 3) {
 		fprintf(stderr, "usage: syscall-bench MODE ITERATIONS\n");
@@ -65,6 +77,25 @@ int main(int argc, char **argv) {
 	const char *mode = argv[1];
 	long n = strtol(argv[2], NULL, 10);
 	if (n <= 0) return 2;
+	int profile_fork = !strcmp(mode, "fork-map");
+	size_t map_bytes = 0;
+	char *mapped = NULL;
+	if (profile_fork) {
+		const char *pages = getenv("PROFILE_FORK_PAGES");
+		char *end = NULL;
+		unsigned long value = pages ? strtoul(pages, &end, 10) : 0;
+		if ((pages && (!*pages || *end || *pages == '-')) || value > SIZE_MAX / PAGE)
+			return 2;
+		map_bytes = value * PAGE;
+		if (map_bytes) {
+			mapped = mmap(NULL, map_bytes, PROT_READ | PROT_WRITE,
+					MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+			if (mapped == MAP_FAILED) fail("profile mapping");
+			if (madvise(mapped, map_bytes, MADV_NOHUGEPAGE)) fail("profile small pages");
+			for (size_t at = 0; at < map_bytes; at += PAGE) mapped[at] = 1;
+		}
+		fprintf(stderr, "PROFILE_FORK_MAPPING pages=%lu bytes=%zu touched=1 hugepages=disabled\n", value, map_bytes);
+	}
 
 	char *file = getenv("BENCH_FILE");
 	char *buffer = malloc(64 * 1024);
@@ -82,14 +113,16 @@ int main(int argc, char **argv) {
 		if (pipe(pair)) fail("pipe");
 	} else if (!strcmp(mode, "socket")) {
 		if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair)) fail("socketpair");
-	} else if (strcmp(mode, "mmap") && strcmp(mode, "exec") && strcmp(mode, "getpid")) {
+	} else if (strcmp(mode, "mmap") && strcmp(mode, "exec") && strcmp(mode, "getpid") && !profile_fork) {
 		fprintf(stderr, "unknown mode %s\n", mode);
 		return 2;
 	}
 
 	long start = now_ns();
 	for (long i = 0; i < n; ++i) {
-		if (!strcmp(mode, "getpid")) {
+		if (profile_fork) {
+			fork_once();
+		} else if (!strcmp(mode, "getpid")) {
 			if (getpid() <= 0) fail("getpid");
 		} else if (!strcmp(mode, "exec")) {
 			exec_once();
@@ -112,6 +145,7 @@ int main(int argc, char **argv) {
 		}
 	}
 	long elapsed = now_ns() - start;
+	if (mapped && munmap(mapped, map_bytes)) fail("profile unmap");
 	printf("%s,%ld,%ld\n", mode, n, elapsed);
 	return 0;
 }

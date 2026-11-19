@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
-from tools.kvm_guest.rip_sampler import sample_rips, symbols_of  # noqa: E402
+from tools.kvm_guest.rip_sampler import OrcCaller, sample_rips, symbols_of  # noqa: E402
 from runtime.measure.host_contention import observe_host, contention_metrics
 
 LOOPS = {
@@ -43,6 +43,7 @@ set -e
 /bin/busybox mkdir -p /tmp
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox cat /proc/kallsyms > /output/kallsyms
+/bin/busybox awk '$3 == "_stext" {{print "PERF_TEXT_START " $1}}' /proc/kallsyms > /dev/console
 /bin/busybox cat /proc/stat > /output/contention-start.stat
 echo PERF_ATTRIBUTION_START > /dev/console
 read start _ < /proc/uptime
@@ -53,6 +54,26 @@ echo PERF_ATTRIBUTION_END > /dev/console
 echo "{count} $start $end" > /output/elapsed
 /bin/busybox dmesg > /output/dmesg
 '''
+
+
+def profile_launch(workload, count, seconds, mapped_pages=None):
+    """Repeat the existing workload long enough for a diagnostic sample cohort."""
+    if workload == 'file-stat':
+        action, units = '/low-level file-stat > /output/last-file-stat.csv', 1048576
+    elif mapped_pages is not None:
+        action = (f'PROFILE_FORK_PAGES={mapped_pages} /syscall-bench fork-map {count}'
+                  ' > /output/last-fork-map.csv')
+        units = count
+    else:
+        action, units = LOOPS[workload].format(count=count), count
+    loop = (f'units=0\nread profile_begin _ < /proc/uptime\n'
+            f'profile_until=$(( ${{profile_begin%.*}} + {seconds} ))\n'
+            'while :; do\n'+action+'\n'
+            f' units=$((units+{units}))\n'
+            ' read profile_now _ < /proc/uptime\n'
+            ' [ "${profile_now%.*}" -lt "$profile_until" ] || break\n'
+            'done\n')
+    return LAUNCH.format(loop=loop, count='$units')
 
 
 def nginx_launch(seconds):
@@ -158,7 +179,7 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=('native', 'aot'), required=True)
-    parser.add_argument('--workload', choices=sorted([*LOOPS,'nginx']))
+    parser.add_argument('--workload', choices=sorted([*LOOPS,'nginx','file-stat']))
     parser.add_argument('--boot-diagnostic', action='store_true',
                         help='capture an early shutdown through the shared QMP observer')
     parser.add_argument('--kernel-image', type=Path,
@@ -173,6 +194,12 @@ def main():
     parser.add_argument('--interval', type=float, default=0.1)
     parser.add_argument('--delay', type=float, default=3)
     parser.add_argument('--timeout', type=int, default=900)
+    parser.add_argument('--profile-seconds', type=int,
+                        help='diagnostic only: repeat original batches for this many guest seconds')
+    parser.add_argument('--fork-mapped-pages', type=int,
+                        help='diagnostic only: fork a process holding this many touched 4KiB pages')
+    parser.add_argument('--callers', action='store_true',
+                        help='pause each sample round and read one ordinary caller using image ORC')
     args = parser.parse_args()
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -182,14 +209,27 @@ def main():
     if args.workload is None:
         parser.error('--workload is required for workload attribution')
     subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
-    count = args.count or {'fork': 300000, 'pread': 300, 'nginx':120}[args.workload]
+    count = args.count or {'fork': 300000, 'pread': 300, 'nginx':120, 'file-stat':1}[args.workload]
     files={'low-level':tree/'inputs/workloads/low-level'}
+    if args.profile_seconds is not None and (args.profile_seconds <= 0 or args.workload == 'nginx'):
+        parser.error('profile duration must be positive and use fork, pread or file-stat')
+    if args.fork_mapped_pages is not None:
+        if args.workload != 'fork' or not args.profile_seconds or args.fork_mapped_pages < 0:
+            parser.error('mapped pages requires a fork diagnostic and a nonnegative page count')
+        bench = args.out/'syscall-bench'
+        subprocess.run(['clang-18','-O2','-static',str(Path(__file__).with_name('syscall-bench.c')),
+                        '-o',str(bench)],check=True)
+        files['syscall-bench'] = bench
     if args.workload=='nginx':
         if args.applications is None:
             parser.error('nginx attribution needs --applications')
         from experiments.perf.attribution.applications import application_files
         files=application_files(args.applications.resolve(),('nginx',),'sqlite')
         launch=nginx_launch(count)
+    elif args.profile_seconds:
+        launch = profile_launch(args.workload, count, args.profile_seconds, args.fork_mapped_pages)
+    elif args.workload == 'file-stat':
+        launch = LAUNCH.format(loop='/low-level file-stat > /output/file-stat.csv', count=1048576)
     else:
         launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=count), count=count)
     replay=args.resume and (args.out/'rips-raw.txt').is_file()
@@ -202,11 +242,16 @@ def main():
         rips, stop, started = [], threading.Event(), threading.Event()
         serial_seen=bytearray()
         pinned=[]
+        caller = OrcCaller(tree/'inputs'/(args.image+'.vmlinux')) if args.callers else None
+        slide, samples, sampler_diagnostics = [], [], {}
         def serial_callback(process, data):
             if args.pin_vcpus and not pinned:
                 pinned.extend(pin_vcpus(socket, sorted(os.sched_getaffinity(0))))
                 (args.out/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
             serial_seen.extend(data)
+            marker = re.search(rb'PERF_TEXT_START ([0-9a-fA-F]+)\r?\n', serial_seen)
+            if marker and caller is not None and not slide:
+                slide.append(int(marker[1],16)-caller.text_start)
             if b'PERF_ATTRIBUTION_START' in serial_seen:
                 started.set()
             if b'PERF_ATTRIBUTION_END' in serial_seen:
@@ -216,7 +261,8 @@ def main():
             while not stop.is_set() and not started.wait(.5):
                 pass
             if not stop.is_set():
-                sample_rips(socket,args.samples,args.delay,rips,stop,args.interval)
+                sample_rips(socket,args.samples,args.delay,rips,stop,args.interval,
+                            caller=caller,slide=slide,records=samples,diagnostics=sampler_diagnostics)
         with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
             socket = Path(control)/'control'
             sampler = threading.Thread(target=collect, daemon=True,args=(socket,))
@@ -234,6 +280,14 @@ def main():
                 stop.set()
                 sampler.join(timeout=30)
                 observer.join()
+                with gzip.open(args.out/'samples.jsonl.gz','wt') as stream:
+                    for sample in samples:
+                        stream.write(json.dumps(sample)+'\n')
+                (args.out/'sampler.json').write_text(json.dumps(dict(
+                    requested_rounds=args.samples, actual_samples=len(rips), callers=args.callers,
+                    runtime_text_slide=slide, profile_seconds=args.profile_seconds,
+                    mapped_pages=args.fork_mapped_pages, **sampler_diagnostics,
+                    scope='QMP instrumentation; paused ORC sampling is not paired benchmark timing'),indent=2)+'\n')
         (args.out/'contention.json').write_text(json.dumps(contention_metrics(args.out),indent=2)+'\n')
         kallsyms = args.out/'kallsyms'
         kallsyms.write_bytes(gzip.decompress((args.out/'run/kallsyms.gz').read_bytes()))
@@ -250,6 +304,22 @@ def main():
         writer = csv.writer(stream)
         writer.writerow(['symbol', 'samples'])
         writer.writerows(counts.most_common())
+    retained = args.out/'samples.jsonl.gz'
+    if retained.is_file():
+        statuses, callers = Counter(), Counter()
+        def symbol(address):
+            index = bisect.bisect_right(starts,address)-1
+            return names[index] if index >= 0 and address >= 0xffff800000000000 else hex(address)
+        for line in gzip.open(retained,'rt'):
+            sample = json.loads(line)
+            caller = sample.get('caller',dict(status='not_requested'))
+            statuses[caller['status']] += 1
+            if caller['status'] == 'orc_call':
+                callers[symbol(sample['registers']['RIP']),symbol(caller['call_site'])] += 1
+        with (args.out/'callers.csv').open('w',newline='') as stream:
+            writer = csv.writer(stream); writer.writerow(['symbol','caller','samples'])
+            writer.writerows((*key,value) for key,value in callers.most_common())
+        (args.out/'caller-status.json').write_text(json.dumps(dict(statuses),indent=2)+'\n')
     idle = ('native_safe_halt', 'default_idle', 'arch_cpu_idle', 'do_idle', 'default_idle_call', 'acpi_safe_halt')
     busy = Counter({name: n for name, n in counts.items() if name not in idle})
     if args.workload=='nginx':
