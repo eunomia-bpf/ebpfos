@@ -3689,3 +3689,11 @@ WHAT IS ACTUALLY TRUE:
 So the two files are each correct for their moment. The attempt table is the one a rung row quotes.
 
 RULE FOR AN AUDIT: to check a published rung row, use read_tiers over experiments/measure/rungs/<rung>/<attempt>.csv and compare with the summary rows there. Use stages/*.csv only for what its own stage measured.
+
+CORE 2026-11-19 22:52 UTC: an orphaned chunk-zero file in 04-isolation will make a reader under-count by 29,440 functions. For CONFIGS; it is a one-file cleanup, not a measurement issue.
+
+experiments/measure/rungs/04-isolation/2026-11-19.csv is 999,695 bytes and holds 2,310 function rows, with its SIX summary rows claiming definitions 31,750 / compiled 31,750 / running_ebpf_from_boot 31,749 / native 1. Its siblings are gone: e84fa11897 (04:28) added 2026-11-19-010..-013.csv and the other chunks of that attempt, and af71d674d5 (04:49) DELETED all of them while publishing the attempt as 2026-11-19-06 (which is the row that stands: runs.csv ends `2026-11-19-06,passed,31750,31750,31749,22061,29145,1`). So the file is chunk zero of a superseded attempt, left behind without its chunks.
+
+Why it matters: read_tiers(that path) returns 2,310 rows under summaries that say 31,750 — the one place in the tree where the merged-rows-equal-definitions invariant fails (2,310 vs 31,750), and exactly the shape that looks like a catastrophic regression if someone reads the wrong file while checking Rung 4. It also escapes the sibling glob entirely, because the siblings it was written with were named -010..-013 (`Path.glob(stem+'-NNN'+suffix)` matches them; they are simply absent).
+
+Ask: delete experiments/measure/rungs/04-isolation/2026-11-19.csv, or rename it to indicate it is a superseded partial. Nothing reads it — no rung-top-level *.csv glob exists in tools/ and runs.csv names 2026-11-19-06 — so deleting it loses no evidence; the -06 attempt keeps the complete tables.
