@@ -8551,3 +8551,59 @@ rewrite:
 So the field now carries the fact it was always meant to, and the earlier
 descoped claim in this file still holds: no verdict depended on it, because
 `judge.py` reads the CSV and the transaction directly.
+
+### The control the case study needs: the same verifier refuses 2,399 definitions for memory
+
+The case-study section says injected memory errors are refused before they run,
+and the runs above say two injected ones are **admitted**. A reader is owed the
+control: on the same image, does the memory-safety machinery work at all? It
+does, and the census counts it. Read from
+`raw/verified-census-20261118T211847Z/entries.csv` — one row per definition,
+31,750 rows for 31,750 distinct functions, so each row is a definition — the
+verdicts are:
+
+| status | definitions |
+|---|---:|
+| verified | 22,061 |
+| rejected | 7,285 |
+| incomplete | 2,101 |
+| budget_exceeded | 302 |
+| load_infrastructure | 1 |
+
+Among the 7,285 rejections, the classes that are about where a load or a store
+lands are the largest after `pointer_provenance`, and every one of the 7,285
+carries a real verifier sentence (none reads "no terminating verifier
+diagnostic"):
+
+| error class | definitions | most frequent sentence |
+|---|---:|---|
+| `pointer_provenance` | 3,040 | `math between percpu_ptr_ pointer and register with unbounded min` (363); `R1 invalid mem access 'untrusted_ptr_or_null_'` (307) |
+| `memory_bounds` | 1,329 | `invalid access to memory, mem_size=1 off=1 size=1` (221) |
+| `offset_bounds` | 1,070 | `value -17179869184 makes rdonly_mem pointer be out of bounds` (45) |
+| `other` | 954 | |
+| `program_context` | 317 | |
+| `call_structure` | 216 | |
+| `stack` | 95 | |
+| `ownership` | 83 | |
+| `btf_prototype` | 67 | |
+| `pointer_member_access` | 60 | |
+| `memory_alignment` | 25 | |
+| `loop_bound` | 16 | |
+
+So **2,399 definitions are refused for where they access memory**
+(`memory_bounds` 1,329 + `offset_bounds` 1,070), with sentences naming the
+access and its width, and no definition in the corpus carries both a rejected
+and a verified entry (0 of 31,750 functions), so a rejection is that
+definition's verdict and not a duplicate row.
+
+**What this changes and what it does not.** It does not weaken the finding: the
+two injected memory errors are still admitted, and the branch that admits them
+is still `address_word`. What it rules out is the reading that this verifier
+has no memory-safety machinery to catch anything with. It has, and on this
+corpus it rejects 2,399 definitions with it. The finding is therefore narrower
+and sharper than "the verifier does not check memory": the machinery works on
+the accesses the corpus's own code makes, and the one access shape it accepts
+without a range test is a load through an `address_word` scalar — which is
+exactly the shape a compiled definition uses when it trusts a word it read from
+kernel memory, and the shape an injected bug turns into a dereference of a
+value entry.
