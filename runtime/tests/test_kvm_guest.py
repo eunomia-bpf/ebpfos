@@ -249,6 +249,34 @@ class GuestLifecycle(unittest.TestCase):
         self.assertIn('-i1000', tools)
         self.assertIn('ip link set lo up', launch(config, 2))
         subprocess.run(['sh', '-n'], input=tools, text=True, check=True)
+        # Preserve the rate observer's real status independently of the
+        # command-completion summary, even when it produces no rates.
+        from experiments.perf.realtime import run as realtime
+        import gzip
+        with tempfile.TemporaryDirectory() as tmp:
+            for code in (23, 0):
+                output = Path(tmp)/str(code)
+                def observe(_tree, output, _image, _config, _cpus, _files, script, **_options):
+                    command = ' /bin/busybox timeout -s INT 4 ros2 topic hz /joint_states'
+                    fragment = script[script.index(command):script.index(' echo CASE_REALTIME_END')]
+                    fragment = fragment.replace(command, " sh -c 'exit "+str(code)+"'")
+                    subprocess.run(['sh'], input=fragment.replace('/output/', str(output)+'/'), text=True)
+                    captured = output/'run'; captured.mkdir()
+                    for path in output.glob('frequency.*'):
+                        (captured/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+                    (captured/'controller-manager.txt.gz').write_bytes(gzip.compress(b''))
+                    (output/'contention.json').write_text('{}\n')
+                with patch.object(realtime, 'ros2_runtime_files', return_value={}), \
+                        patch.object(realtime, 'runtime_library_path', return_value=''), \
+                        patch.object(realtime, 'execute', side_effect=observe):
+                    metrics = realtime.collect_ros2(Path(tmp), Path(tmp), output,
+                                                   'native', config, keep_failed=True)
+                self.assertEqual(metrics['state_rate_observer_returncode'], code)
+                self.assertEqual(metrics['reported_joint_state_rates_hz'], [])
+                self.assertNotIn('frequency', metrics['statuses'])
+            legacy = Path(tmp)/'legacy'; (legacy/'run').mkdir(parents=True)
+            (legacy/'run/controller-manager.txt.gz').write_bytes(gzip.compress(b''))
+            self.assertIsNone(realtime.ros2_metrics(legacy, 'native')['state_rate_observer_returncode'])
         from runtime.measure.host_contention import host_snapshot
         snapshot = host_snapshot([], include_processes=True)
         self.assertIn('STAT', snapshot['visible_processes']['stdout'].splitlines()[0])
