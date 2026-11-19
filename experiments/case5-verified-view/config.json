@@ -1,0 +1,22 @@
+{
+  "question": "Case study5: verified kernel view for an untrusted container",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "frozen_commit": "a9fb3c7c94",
+  "kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/case5-resume-20261119",
+  "plan": "experiments/case5-verified-view/plan.md",
+  "reuse": "experiments/case1-per-process-config/runner.py and runtime/link/image_link.c",
+  "arms": [
+    "native",
+    "verified-view",
+    "trusted-service"
+  ],
+  "benchmark_settings": "unchanged; inherited plan",
+  "status": "execution prerequisites unresolved",
+  "blocked_claims": [
+    "frozen-image guest execution on will",
+    "all reached kernel functions verified for the selected container",
+    "historical exploit positive control"
+  ],
+  "next_work": "Use the existing frozen-image build owner handoff; keep kernel/compiler frozen. Obtain actual scope/closure execution evidence before claiming a complete verified view. Runtime and measurement work may continue without rebuilding units."
+}

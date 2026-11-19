@@ -20,6 +20,8 @@ import csv
 import json
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 SUFFIX = re.compile(r'\.(isra|constprop|cold|part|clone)\.\d+$|\.llvm\.\d+$')
 CALL = re.compile(r'\bcall\s+[0-9a-f]+ <(.+?)(?:\+0x[0-9a-f]+)?>')
@@ -79,15 +81,50 @@ def measure(reached, status):
                 budget_exceeded=counts['budget_exceeded'], counts=counts)
 
 
+def summarize_table(path):
+    """Describe a retained path table, without treating missing rows as verified.
+
+    This preserves the historical covered-definition share. Complete static
+    coverage additionally needs every reached row, including not-in-census.
+    Neither statement establishes a container's dynamic execution boundary.
+    """
+    with path.open() as handle:
+        rows = list(csv.DictReader(handle))
+    counts = collections.Counter(row['status'] for row in rows)
+    covered = len(rows) - counts['not-in-census']
+    return dict(table=str(path), reachable=len(rows), covered=covered,
+                verified=counts['verified'], counts=dict(counts),
+                share=counts['verified'] / covered if covered else 0.0,
+                all_static_reachable_verified=bool(rows) and counts['verified'] == len(rows),
+                container_execution='unmeasured', image_identity='inherited_from_table_producer')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--vmlinux', required=True)
-    parser.add_argument('--census', required=True)
+    parser.add_argument('--vmlinux')
+    parser.add_argument('--census')
     parser.add_argument('--out')
     parser.add_argument('--root', action='append', default=[],
                         help='entry function; repeatable, all roots share one path')
     parser.add_argument('--graph', help='reuse a retained graph instead of disassembling')
+    parser.add_argument('--table', type=Path, action='append', default=[],
+                        help='summarize retained historical path tables without an image rebuild')
+    parser.add_argument('--summary-out', type=Path)
     args = parser.parse_args(argv)
+
+    if args.table:
+        with ThreadPoolExecutor(max_workers=len(args.table)) as pool:
+            summaries = list(pool.map(summarize_table, args.table))
+        report = dict(scope='retained_static_path_tables',
+                      measurement_definitions='unchanged', paths=summaries)
+        text = json.dumps(report, indent=2) + '\n'
+        if args.summary_out:
+            args.summary_out.parent.mkdir(parents=True, exist_ok=True)
+            args.summary_out.write_text(text)
+        print(text, end='')
+        return 0
+    if not args.vmlinux or not args.census:
+        parser.error('--vmlinux and --census are required when not summarizing tables')
 
     edges = json.load(open(args.graph)) if args.graph else call_graph(args.vmlinux)
     if args.graph is None and args.out:

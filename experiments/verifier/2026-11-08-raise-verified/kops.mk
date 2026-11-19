@@ -1,6 +1,14 @@
 # KOPS uses the shared tree runner and existing inventory/census/control modules.
 # Load this experiment's targets with MAKEFILES; no separate build tree.
 KOPS_CONFIG := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))kops/config.json
+.PHONY: kops-case5-summary
+kops-case5-summary:
+	$(PYTHON) -m experiments.case5-verified-view.paths \
+	  --table experiments/case5-verified-view/read-write-fsync.csv \
+	  --table experiments/case5-verified-view/copy-up.csv \
+	  --table experiments/case5-verified-view/lookup-permission.csv \
+	  --table experiments/case5-verified-view/all-paths.csv \
+	  --summary-out $(RAW)/case5-retained-paths-$(KOPS_RUN)/summary.json
 # The experiment already records its inventory and baseline. Explicit job
 # overrides remain available; a missing override uses those recorded inputs.
 KOPS_INVENTORY ?= $(T)/$(shell $(PYTHON) -c 'import json,sys; print(json.load(open(sys.argv[1]))["inventory"])' $(KOPS_CONFIG))
