@@ -8408,3 +8408,31 @@ or counter on the branch, rebuild the kernel, rerun the census). Both are build
 changes, and the freeze says one image, one build — so this is a number to
 measure in the next window, not one to infer now. Stated as a limit, not
 papered over.
+
+### What `memerr` does on a value entry, at the offsets
+
+`memerr` is worth stating precisely, and a first reading of it exaggerates the
+consequence, so the object settles it: the value entry is **read** at a field
+offset, and nothing is stored through it.
+
+- The dropped test is `xa_is_value`, so a value entry passes the remaining
+  `if (!folio)` and reaches `xas_reload`'s comparison — instructions 29-30 of
+  `prepared/76/bound.o`: `r1 = *(u64 *)(r2 + 0x0)` then `if r7 != r1 goto
+  repeat`. A value entry that has not moved passes it.
+- Then `folio_try_get(folio)` runs (`include/linux/page_ref.h:256-259` →
+  `folio_ref_add_unless_zero` → `page_ref_add_unless_zero` at `:231-237`),
+  whose source is `atomic_add_unless(&folio->page._refcount, nr, 0)`. In this
+  body that atomic is instructions 31-39: the load `r1 = *(u32 *)(r7 + 0x34)`
+  at the `_refcount` offset, then the compare (`if w0 == w1`, with `w2` set to
+  1 or 0). **No store through `r7` appears anywhere in the 55 instructions**
+  (`grep` for a store whose base is a `r7` derivation returns none), so the
+  emitted form reads and compares an absent object's field; it does not write.
+  That is a narrower defect than "read-modify-write" and it is the accurate
+  one.
+- Both are admitted: the run reports `loaded filemap_get_entry verified 5`
+  (407 insns), `refused 0`.
+
+So the two admitted variants cover both shapes the claim names: `scalar` an
+extra 8-byte load in a branch, and `memerr` a read-modify-write on a field
+reached with no value-entry check at all. Neither is refused, and both reach
+the same `address_word` acceptance on the same function.
