@@ -70,6 +70,28 @@ retired-return controller switch in the launch script. It does not change
 the installed controller's interface or claim that all guest-internal
 environment uses have been migrated.
 
+The first batch ends at `57928924c0`. Across its 15 groups, 35 `EBPFOS_*`
+selectors moved to arguments/config and three dead settings were removed;
+other prefixes were migrated by the same mechanism. The scoped table totals
+118 selectors and 109 removed `os.environ` occurrences. Final host control
+970 passes three existing items; 971 collects 122 guest items from 38 affected
+modules and deselects five host items, without executing a guest item. Details
+and retained raw paths are in
+[`environment-cleanup-20261119.json`](../../experiments/testclean/environment-cleanup-20261119.json).
+
+For reproducible before/after observations, compare `36986f4bbd` and
+`57928924c0` with identical Git pathspecs. All tracked `*.py` files contain
+468 → 359 literal `os.environ` occurrences. Excluding `archive/**`,
+`history/**` and `experiments/proto/**` gives 406 → 297 (the standalone
+verifier remains included). These scopes differ from the coordinator's
+09:38 inventory above, so their baselines are kept separately. Distinct
+`EBPFOS_` tokens in tracked py/sh/mk/c/h/cpp/cc/Makefile/CMakeLists.txt sources
+are 229 → 201, or 217 → 178 with those archive exclusions; these token
+counts include macros and historical strings and do not count live settings.
+No permanent scanner or acceptance threshold was added. Remaining work
+includes section-metadata fixture settings, transport and receipt/library
+selection, and the environment ABI still consumed by the frozen compiler.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

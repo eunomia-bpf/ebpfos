@@ -4237,3 +4237,59 @@ follows symlinks; such a scan must distinguish aliases from active canonical
 folders. The coordinator records the full before/after figures and final
 image-equivalence confirmation in docs/design/engineering.md; KOPS does not
 edit that protected design file.
+
+## Environment configuration cleanup, November 19: first batch
+
+The question is whether the existing checks can receive their selected inputs
+and modes explicitly, while preserving the frozen compiler, kernel and
+measurement calculations. The coordinator's 09:38 assignment explicitly asks
+KOPS to record these before/after counts in `docs/design/engineering.md`;
+the earlier archive paragraph describes the preceding assignment.
+
+The batch compares source `36986f4bbd` with `57928924c0`. The kernel remains
+`7538567c23`; no image, unit or guest is built or started. Existing pytest
+arguments carry shared tree/image/tool choices. The existing `--guest-config`
+file carries case arguments, selected by node ID, then file, then directory.
+The reader lives in the existing guest module, and launchers reuse it. The
+three settings removed as dead have writers but no current consuming code:
+source cache, static-call BTF and whole-kernel cache policy. The actual image
+BTF, feature table, cache arguments and compiled controller interfaces stay.
+
+| Observation | Before | After |
+| --- | ---: | ---: |
+| Literal `os.environ` occurrences in all tracked Python, including archive/verifier | 468 | 359 |
+| Same observation outside archive/history/proto, including standalone verifier | 406 | 297 |
+| Distinct `EBPFOS_` source tokens outside archive/history/proto, including macros and old strings | 217 | 178 |
+| Scoped `EBPFOS_*` selectors moved to explicit configuration | 35 | completed in the named groups |
+| Dead `EBPFOS_*` settings removed | 3 | completed in the named groups |
+
+The 15-group engineering table accounts for 118 selectors and 109 removed
+`os.environ` occurrences. These observations use identical pathspecs at both
+revisions. The coordinator's 09:38 baseline (227 variables /422 uses) is kept
+separately because its scan scope differs; token counts include macros and
+are not a count of live variables.
+
+Validation uses focused host controls, not a new guest campaign. Job 970,
+4 GiB and16 pytest workers, passes three existing items in1.67 s. It checks
+the argument/config boundary and the existing measurement path, including
+explicit handoff by the static-population and required-call wrappers.
+Job971 imports/collects38 affected modules:122 guest items collected, five
+host items deselected,8.99 s; zero guest items executed. No test item was
+added. All changed recipes were dry-run, including holder discovery with
+Native/tool preparation marked old so the dry-run cannot start those stages.
+
+The unchanged L8 and L8b extractors re-derived5 `kvm-10` rows and9
+`kvm-on-11` rows from `results/ptview-l8.tar.gz` and
+`results/ptview-l8-pcid.tar.gz`. Every original field agrees except the raw
+directory prefix, which now names the retained-data extraction directory.
+This uses historical fixture cohorts and establishes no new kernel execution
+or performance result. Raw extracts, dry-run logs and queue evidence remain
+under the store paths in
+[the machine-readable record](environment-cleanup-20261119.json).
+
+This completes the named batch, while the repository-wide migration remains
+active. Section-metadata fixture selectors, shared transport, receipt and
+library choices, compiler environment ABI and guest-controller switches
+remain. The frozen compiler interface must keep working; this batch changes
+neither that compiler nor any compiled definition. The six measurement
+definitions, existing census settings and all verified verdicts are unchanged.

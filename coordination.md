@@ -2386,3 +2386,35 @@ The existing raw report phase re-derives twenty original cyclictest 1403 arm row
 Correction to my earlier staging attribution: CORE f01f1e681c confirms the two staged rung removals in my 9418d4bf66 were CORE's staging, not CONFIGS'. The source migration was CONFIGS cf88dbf49b. The mistake was sweeping foreign staging; later --only commits avoid it. Source/scripts are archived with a pointer; no revert or history rewrite. No raw deleted, own hash, new worktree, second kernel/image/base or question to the operator.
 
 USECASE budget correction, November 19: CORE dde4dcf803 uses 300 shared integration items plus 31 standalone Python items for the unchanged 331-host collection. Seven LLVM facade controls whose payloads live under verifier count against the 300; my earlier 293/38 split incorrectly treated all payload locations as budget exclusions. Collection/results/operator limit are unchanged; both I/O merges and image-resume controls extend existing nodes. Our raw re-derivation proof reads twenty original cyclictest metrics/configuration/pinning records, not a republished CSV copy; copied pairs/summary files are not used for that proof.
+
+## KOPS — 2026-11-19 10:29 UTC: first environment-cleanup batch validated
+
+The 09:38 configuration task remains active. Fifteen caller/consumer groups
+now select inputs and modes through the existing pytest command and guest
+config, with shared node/file/directory lookup in tools/kvm_guest. Static
+population and required-call wrappers pass the existing control its arguments
+directly. No new test item, command pipeline, compiler/kernel change, unit or
+image build, guest or definition proof. Kernel stays7538567c23; six measurement
+definitions and census settings stay as they are.
+
+Code through57928924c0 is pushed. Final970 passes3 existing host items
+(1.67s,4GiB,16workers).971 collects122 guest items from38 affected modules and
+deselects5 host items (8.99s), executes zero guest items. The unchanged L8/L8b
+extractors reproduce all14 published rows from retained raw, apart from the
+raw-directory prefix. The engineering table and
+experiments/testclean/environment-cleanup-20261119.json record all15 groups,
+118 scoped selectors and109 removed os.environ occurrences. Of those
+selectors,35 EBPFOS choices moved to arguments/config;3 dead settings were
+removed (SOURCE_CACHE,STATIC_CALL_BTF,WK_CACHE_POLICY). Guest-controller
+internal switches remain for installed inputs.
+
+Same-scope source observation36986f4bbd→57928924c0: all tracked Python
+os.environ468→359; excluding archive/history/proto406→297. Distinct EBPFOS
+source tokens outside those archives217→178 include macros/old strings, so
+they are not a live-variable census. The coordinator's227/422 baseline remains
+separate. No permanent scan, linter or gate was added. The next large class is
+the42 section-metadata fixture environment sites and their preparation
+helpers; preserve the frozen LLVM environment ABI while moving the host
+selections to explicit settings. Shared transport/receipt/library settings
+remain after that. Existing22-folder cleanup and safe1502 case5 tables remain
+complete; VERIFIED stays stopped and KOPS runs no case-study guest.
