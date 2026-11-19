@@ -59,3 +59,32 @@ is not silently treated as verified. The static graph's unresolved indirect
 edges remain an additional limit. No table summary is a frozen configuration
 measurement, container execution claim, exploit prevention result or
 throughput result. All six common measurement definitions remain unchanged.
+
+## Retained cohort comparison with the common publication
+
+The common measurement has published its per-definition verification records
+in experiments/measure/rungs/04-isolation/2026-11-19-06/stages/verification.csv
+and its numbered pages. Job957 reads every page through the existing
+tools.aot.link.read_tiers implementation and compares exact function names
+from each retained historical path table. No suffix alias is guessed for
+missing matches. Multiple definition rows, if present, remain explicit.
+
+| Historical path set | Exact published matches | Absent names | Published verified among matches |
+| --- | --- | --- | --- |
+| Read/write/fsync/mmap |2018|167|1292|
+| Copy-up |1527|170|974|
+| Lookup/permission |1226|129|785|
+| Union |2226|198|1446|
+
+The publication owns those verdicts; this is a cohort comparison, not another
+verifier run. The static graph was not re-extracted for its image, so the
+table does not estimate a current service's complete reachable path or its
+verified share. In particular, the198 absent names do not silently become
+verified, and a change from the earlier1371 is not attributed to a mechanism.
+The per-name CSVs and status transitions retain both sides of the comparison.
+
+Job957 passed in about1.23s including the queue runner. It used the existing
+tree pipeline with a4GiB hard budget and only the case5 summary target.
+Kernel, compiler and units were untouched; no guest was booted. A successful
+static comparison does not close the image and complete-view execution
+prerequisites stated above. The six common definitions remain unchanged.

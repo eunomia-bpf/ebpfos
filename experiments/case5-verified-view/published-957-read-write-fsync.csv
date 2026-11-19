@@ -1,0 +1,2186 @@
+function,historical_status,match,published_verified,published_tier,published_cause
+SEQ_printf,verified,exact,1,verified,
+__SCT__WARN_trap,not-in-census,absent,,,
+__SCT__lsm_static_call_audit_rule_match_0,not-in-census,absent,,,
+__SCT__lsm_static_call_backing_file_alloc_0,not-in-census,absent,,,
+__SCT__lsm_static_call_backing_file_alloc_1,not-in-census,absent,,,
+__SCT__lsm_static_call_backing_file_free_0,not-in-census,absent,,,
+__SCT__lsm_static_call_backing_file_free_1,not-in-census,absent,,,
+__SCT__lsm_static_call_capable_0,not-in-census,absent,,,
+__SCT__lsm_static_call_current_getlsmprop_subj_0,not-in-census,absent,,,
+__SCT__lsm_static_call_file_alloc_security_0,not-in-census,absent,,,
+__SCT__lsm_static_call_file_alloc_security_1,not-in-census,absent,,,
+__SCT__lsm_static_call_file_free_security_0,not-in-census,absent,,,
+__SCT__lsm_static_call_file_free_security_1,not-in-census,absent,,,
+__SCT__lsm_static_call_file_open_0,not-in-census,absent,,,
+__SCT__lsm_static_call_file_set_fowner_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_follow_link_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_getsecurity_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_getxattr_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_killpriv_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_need_killpriv_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_permission_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_post_setattr_0,not-in-census,absent,,,
+__SCT__lsm_static_call_inode_setattr_0,not-in-census,absent,,,
+__SCT__lsm_static_call_kernfs_init_security_0,not-in-census,absent,,,
+__SCT__lsm_static_call_mmap_backing_file_0,not-in-census,absent,,,
+__SCT__lsm_static_call_release_secctx_0,not-in-census,absent,,,
+__SCT__lsm_static_call_release_secctx_1,not-in-census,absent,,,
+__SCT__lsm_static_call_socket_sock_rcv_skb_0,not-in-census,absent,,,
+__SCT__tp_func_alloc_vmap_area,not-in-census,absent,,,
+__SCT__tp_func_bdi_dirty_ratelimit,not-in-census,absent,,,
+__SCT__tp_func_block_bio_complete,not-in-census,absent,,,
+__SCT__tp_func_block_rq_complete,not-in-census,absent,,,
+__SCT__tp_func_block_rq_error,not-in-census,absent,,,
+__SCT__tp_func_block_rq_insert,not-in-census,absent,,,
+__SCT__tp_func_block_rq_requeue,not-in-census,absent,,,
+__SCT__tp_func_block_unplug,not-in-census,absent,,,
+__SCT__tp_func_break_lease_block,not-in-census,absent,,,
+__SCT__tp_func_break_lease_noblock,not-in-census,absent,,,
+__SCT__tp_func_break_lease_unblock,not-in-census,absent,,,
+__SCT__tp_func_cgroup_notify_frozen,not-in-census,absent,,,
+__SCT__tp_func_cgroup_notify_populated,not-in-census,absent,,,
+__SCT__tp_func_console,not-in-census,absent,,,
+__SCT__tp_func_consume_skb,not-in-census,absent,,,
+__SCT__tp_func_contention_begin,not-in-census,absent,,,
+__SCT__tp_func_contention_end,not-in-census,absent,,,
+__SCT__tp_func_count_memcg_events,not-in-census,absent,,,
+__SCT__tp_func_csd_function_entry,not-in-census,absent,,,
+__SCT__tp_func_csd_function_exit,not-in-census,absent,,,
+__SCT__tp_func_csd_queue_cpu,not-in-census,absent,,,
+__SCT__tp_func_ctime_ns_xchg,not-in-census,absent,,,
+__SCT__tp_func_ctime_xchg_skip,not-in-census,absent,,,
+__SCT__tp_func_devres_log,not-in-census,absent,,,
+__SCT__tp_func_fib_table_lookup,not-in-census,absent,,,
+__SCT__tp_func_folio_wait_writeback,not-in-census,absent,,,
+__SCT__tp_func_free_vmap_area_noflush,not-in-census,absent,,,
+__SCT__tp_func_hrtimer_cancel,not-in-census,absent,,,
+__SCT__tp_func_hrtimer_setup,not-in-census,absent,,,
+__SCT__tp_func_hrtimer_start,not-in-census,absent,,,
+__SCT__tp_func_inode_set_ctime_to_ts,not-in-census,absent,,,
+__SCT__tp_func_ipi_send_cpu,not-in-census,absent,,,
+__SCT__tp_func_ipi_send_cpumask,not-in-census,absent,,,
+__SCT__tp_func_kfree,not-in-census,absent,,,
+__SCT__tp_func_kfree_skb,not-in-census,absent,,,
+__SCT__tp_func_kmalloc,not-in-census,absent,,,
+__SCT__tp_func_kmem_cache_alloc,not-in-census,absent,,,
+__SCT__tp_func_kmem_cache_free,not-in-census,absent,,,
+__SCT__tp_func_leases_conflict,not-in-census,absent,,,
+__SCT__tp_func_mark_victim,not-in-census,absent,,,
+__SCT__tp_func_memcg_flush_stats,not-in-census,absent,,,
+__SCT__tp_func_mm_filemap_add_to_page_cache,not-in-census,absent,,,
+__SCT__tp_func_mm_filemap_delete_from_page_cache,not-in-census,absent,,,
+__SCT__tp_func_mm_page_alloc,not-in-census,absent,,,
+__SCT__tp_func_mm_page_alloc_extfrag,not-in-census,absent,,,
+__SCT__tp_func_mm_page_alloc_zone_locked,not-in-census,absent,,,
+__SCT__tp_func_mm_page_free,not-in-census,absent,,,
+__SCT__tp_func_mm_page_free_batched,not-in-census,absent,,,
+__SCT__tp_func_mm_page_pcpu_drain,not-in-census,absent,,,
+__SCT__tp_func_mm_shrink_slab_end,not-in-census,absent,,,
+__SCT__tp_func_mm_shrink_slab_start,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_direct_reclaim_begin,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_direct_reclaim_end,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_lru_isolate,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_lru_shrink_active,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_lru_shrink_inactive,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_memcg_reclaim_begin,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_memcg_reclaim_end,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_throttled,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_wakeup_kswapd,not-in-census,absent,,,
+__SCT__tp_func_mm_vmscan_write_folio,not-in-census,absent,,,
+__SCT__tp_func_mod_memcg_lruvec_state,not-in-census,absent,,,
+__SCT__tp_func_mod_memcg_state,not-in-census,absent,,,
+__SCT__tp_func_neigh_cleanup_and_release,not-in-census,absent,,,
+__SCT__tp_func_neigh_create,not-in-census,absent,,,
+__SCT__tp_func_net_dev_queue,not-in-census,absent,,,
+__SCT__tp_func_net_dev_start_xmit,not-in-census,absent,,,
+__SCT__tp_func_net_dev_xmit,not-in-census,absent,,,
+__SCT__tp_func_notifier_run,not-in-census,absent,,,
+__SCT__tp_func_pelt_dl_tp,not-in-census,absent,,,
+__SCT__tp_func_pelt_rt_tp,not-in-census,absent,,,
+__SCT__tp_func_pelt_se_tp,not-in-census,absent,,,
+__SCT__tp_func_percpu_alloc_percpu,not-in-census,absent,,,
+__SCT__tp_func_percpu_alloc_percpu_fail,not-in-census,absent,,,
+__SCT__tp_func_percpu_create_chunk,not-in-census,absent,,,
+__SCT__tp_func_percpu_free_percpu,not-in-census,absent,,,
+__SCT__tp_func_purge_vmap_area_lazy,not-in-census,absent,,,
+__SCT__tp_func_qdisc_dequeue,not-in-census,absent,,,
+__SCT__tp_func_qdisc_drop,not-in-census,absent,,,
+__SCT__tp_func_qdisc_enqueue,not-in-census,absent,,,
+__SCT__tp_func_rcu_stall_warning,not-in-census,absent,,,
+__SCT__tp_func_rcu_utilization,not-in-census,absent,,,
+__SCT__tp_func_read_msr,not-in-census,absent,,,
+__SCT__tp_func_reclaim_retry_zone,not-in-census,absent,,,
+__SCT__tp_func_sched_cpu_capacity_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_dl_replenish_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_dl_throttle_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_entry_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_exit_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_kthread_stop,not-in-census,absent,,,
+__SCT__tp_func_sched_kthread_stop_ret,not-in-census,absent,,,
+__SCT__tp_func_sched_kthread_work_queue_work,not-in-census,absent,,,
+__SCT__tp_func_sched_migrate_task,not-in-census,absent,,,
+__SCT__tp_func_sched_set_need_resched_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_set_state_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_stat_runtime,not-in-census,absent,,,
+__SCT__tp_func_sched_switch,not-in-census,absent,,,
+__SCT__tp_func_sched_update_nr_running_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_util_est_se_tp,not-in-census,absent,,,
+__SCT__tp_func_sched_wait_task,not-in-census,absent,,,
+__SCT__tp_func_sched_wake_idle_without_ipi,not-in-census,absent,,,
+__SCT__tp_func_sched_wakeup,not-in-census,absent,,,
+__SCT__tp_func_sched_waking,not-in-census,absent,,,
+__SCT__tp_func_softirq_raise,not-in-census,absent,,,
+__SCT__tp_func_time_out_leases,not-in-census,absent,,,
+__SCT__tp_func_timer_cancel,not-in-census,absent,,,
+__SCT__tp_func_timer_init,not-in-census,absent,,,
+__SCT__tp_func_timer_start,not-in-census,absent,,,
+__SCT__tp_func_tlb_flush,not-in-census,absent,,,
+__SCT__tp_func_workqueue_activate_work,not-in-census,absent,,,
+__SCT__tp_func_workqueue_queue_work,not-in-census,absent,,,
+__SCT__tp_func_write_msr,not-in-census,absent,,,
+__SCT__tp_func_writeback_dirty_inode,not-in-census,absent,,,
+__SCT__tp_func_writeback_dirty_inode_start,not-in-census,absent,,,
+__SCT__tp_func_writeback_lazytime,not-in-census,absent,,,
+__SCT__tp_func_writeback_mark_inode_dirty,not-in-census,absent,,,
+__SCT__tp_func_writeback_single_inode,not-in-census,absent,,,
+__SCT__tp_func_writeback_single_inode_start,not-in-census,absent,,,
+__SCT__tp_func_writeback_write_inode,not-in-census,absent,,,
+__SCT__tp_func_writeback_write_inode_start,not-in-census,absent,,,
+___d_drop,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed
+___free_pages,rejected,exact,0,trusted,value -137438953472 makes trusted_ptr_ pointer be out of bounds
+___kmalloc_large_node,verified,exact,1,verified,
+___migrate_enable,verified,exact,1,verified,
+___neigh_create,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null'
+___perf_sw_event,verified,exact,1,verified,
+___pskb_trim,rejected,exact,0,trusted,recursive call from ___pskb_trim() to ___pskb_trim()
+___ratelimit,verified,exact,1,verified,
+___slab_alloc,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+___task_rq_lock,verified,exact,1,verified,
+__account_obj_stock,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds
+__accumulate_pelt_segments,verified,exact,1,verified,
+__acpi_acquire_global_lock,verified,exact,1,verified,
+__acpi_release_global_lock,verified,exact,1,verified,
+__alloc_frozen_pages_noprof,rejected,exact,0,trusted,math between ptr_ pointer and register with unbounded min value is not allowed
+__alloc_pages_cpuset_fallback,verified,exact,1,verified,
+__alloc_pages_slowpath,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+__alloc_skb,rejected,exact,0,trusted,"R6 is ptr___percpu_layout invalid variable offset: off=24, var_off=(0x0; 0xffffffff8)"
+__audit_getname,verified,exact,1,verified,
+__audit_inode,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+__bio_advance,verified,exact,1,verified,
+__bitmap_clear,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range
+__bitmap_set,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range
+__blk_flush_plug,rejected,exact,0,trusted,same insn cannot be used with different pointers (fp vs trusted_ptr_)
+__blk_mq_alloc_driver_tag,rejected,exact,0,trusted,cannot access ptr member queuedata with moff 0 in struct request_queue with off 0 size 4
+__blk_mq_requeue_request,rejected,exact,0,trusted,cannot access ptr member queuedata with moff 0 in struct request_queue with off 0 size 4
+__blk_mq_sched_dispatch_requests,incomplete,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs fp)
+__blk_mq_tag_busy,verified,exact,1,verified,
+__break_lease,rejected,exact,1,verified,
+__cancel_work,verified,exact,1,verified,
+__cancel_work_sync,verified,exact,1,verified,
+__cgroup_get_from_id,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__change_page_attr_set_clr,rejected,exact,0,trusted,recursive call from __change_page_attr_set_clr() to __change_page_attr_set_clr()
+__clear_pages_unrolled,not-in-census,absent,,,
+__compat_vma_mmap,verified,exact,1,verified,
+__console_rewind_all,rejected,exact,0,trusted,R1 must be referenced or trusted
+__console_unlock,verified,exact,1,verified,
+__const_udelay,verified,exact,1,verified,
+__copy_skb_header,verified,exact,1,verified,
+__cpa_addr,verified,exact,1,verified,
+__cpa_process_fault,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__css_rstat_updated,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+__d_alloc,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+__d_lookup,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed
+__d_lookup_rcu,rejected,exact,0,trusted,R1 must be referenced or trusted
+__d_lookup_unhash,rejected,exact,0,trusted,R5 32-bit pointer arithmetic prohibited
+__d_lookup_unhash_wake,verified,exact,1,verified,
+__dentry_kill,verified,exact,1,verified,
+__dequeue_entity,rejected,exact,1,verified,
+__detach_mounts,verified,exact,1,verified,
+__dev_printk,verified,exact,1,verified,
+__dev_queue_xmit,incomplete,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+__device_attach,verified,exact,1,verified,
+__device_driver_lock,verified,exact,1,verified,
+__device_driver_unlock,verified,exact,1,verified,
+__device_link_del,verified,exact,1,verified,
+__device_links_no_driver,rejected,exact,1,verified,
+__device_links_queue_sync_state,verified,exact,1,verified,
+__device_links_supplier_defer_sync,verified,exact,1,verified,
+__dma_sync_single_for_device,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+__do_once_done,verified,exact,1,verified,
+__do_once_start,verified,exact,1,verified,
+__do_softirq,verified,exact,1,verified,
+__do_trace_alloc_vmap_area,verified,exact,1,verified,
+__do_trace_bdi_dirty_ratelimit,verified,exact,1,verified,
+__do_trace_block_bio_complete,verified,exact,1,verified,
+__do_trace_block_rq_complete,verified,exact,1,verified,
+__do_trace_block_rq_error,verified,exact,1,verified,
+__do_trace_block_rq_insert,verified,exact,1,verified,
+__do_trace_block_rq_requeue,verified,exact,1,verified,
+__do_trace_block_unplug,verified,exact,1,verified,
+__do_trace_break_lease_block,verified,exact,1,verified,
+__do_trace_break_lease_noblock,verified,exact,1,verified,
+__do_trace_break_lease_unblock,verified,exact,1,verified,
+__do_trace_cgroup_notify_frozen,verified,exact,1,verified,
+__do_trace_cgroup_notify_populated,verified,exact,1,verified,
+__do_trace_console,verified,exact,0,unknown,load worker ended during this load (signal 9)
+__do_trace_consume_skb,verified,exact,1,verified,
+__do_trace_contention_begin.5604,verified,exact,1,verified,
+__do_trace_contention_begin.5623,verified,exact,1,verified,
+__do_trace_contention_begin.5666,verified,exact,1,verified,
+__do_trace_contention_begin.5692,verified,exact,1,verified,
+__do_trace_contention_end.5605,verified,exact,1,verified,
+__do_trace_contention_end.5624,verified,exact,1,verified,
+__do_trace_contention_end.5667,verified,exact,1,verified,
+__do_trace_count_memcg_events,verified,exact,1,verified,
+__do_trace_csd_function_entry,verified,exact,1,verified,
+__do_trace_csd_function_exit,verified,exact,1,verified,
+__do_trace_csd_queue_cpu,verified,exact,1,verified,
+__do_trace_ctime_ns_xchg,verified,exact,1,verified,
+__do_trace_ctime_xchg_skip,verified,exact,1,verified,
+__do_trace_devres_log,verified,exact,1,verified,
+__do_trace_fib_table_lookup,verified,exact,1,verified,
+__do_trace_folio_wait_writeback,verified,exact,1,verified,
+__do_trace_free_vmap_area_noflush,verified,exact,1,verified,
+__do_trace_hrtimer_cancel,verified,exact,1,verified,
+__do_trace_hrtimer_setup,verified,exact,1,verified,
+__do_trace_hrtimer_start,verified,exact,1,verified,
+__do_trace_inode_set_ctime_to_ts,verified,exact,1,verified,
+__do_trace_ipi_send_cpu,verified,exact,1,verified,
+__do_trace_ipi_send_cpu.7886,verified,absent,,,
+__do_trace_ipi_send_cpumask,verified,exact,1,verified,
+__do_trace_kfree,verified,exact,1,verified,
+__do_trace_kfree_skb,verified,exact,1,verified,
+__do_trace_kmalloc,verified,exact,1,verified,
+__do_trace_kmem_cache_alloc,verified,exact,1,verified,
+__do_trace_kmem_cache_free,verified,exact,1,verified,
+__do_trace_leases_conflict,verified,exact,1,verified,
+__do_trace_mark_victim,verified,exact,1,verified,
+__do_trace_memcg_flush_stats,verified,exact,1,verified,
+__do_trace_mm_filemap_add_to_page_cache,verified,exact,1,verified,
+__do_trace_mm_filemap_delete_from_page_cache,verified,exact,1,verified,
+__do_trace_mm_page_alloc,verified,exact,1,verified,
+__do_trace_mm_page_alloc_extfrag,verified,exact,1,verified,
+__do_trace_mm_page_alloc_zone_locked,verified,exact,1,verified,
+__do_trace_mm_page_free,verified,exact,1,verified,
+__do_trace_mm_page_free_batched,verified,exact,1,verified,
+__do_trace_mm_shrink_slab_end,verified,exact,1,verified,
+__do_trace_mm_shrink_slab_start,verified,exact,1,verified,
+__do_trace_mm_vmscan_direct_reclaim_begin,verified,exact,1,verified,
+__do_trace_mm_vmscan_direct_reclaim_end,verified,exact,1,verified,
+__do_trace_mm_vmscan_lru_isolate,verified,exact,1,verified,
+__do_trace_mm_vmscan_memcg_reclaim_begin,verified,exact,1,verified,
+__do_trace_mm_vmscan_memcg_reclaim_end,verified,exact,1,verified,
+__do_trace_mm_vmscan_throttled,verified,exact,1,verified,
+__do_trace_mm_vmscan_wakeup_kswapd,verified,exact,1,verified,
+__do_trace_mm_vmscan_write_folio,verified,exact,1,verified,
+__do_trace_mod_memcg_lruvec_state,verified,exact,1,verified,
+__do_trace_mod_memcg_state,verified,exact,1,verified,
+__do_trace_neigh_cleanup_and_release,verified,exact,1,verified,
+__do_trace_neigh_create,verified,exact,1,verified,
+__do_trace_net_dev_queue,verified,exact,1,verified,
+__do_trace_net_dev_start_xmit,verified,exact,1,verified,
+__do_trace_net_dev_xmit,verified,exact,1,verified,
+__do_trace_notifier_run,verified,exact,1,verified,
+__do_trace_pelt_dl_tp,verified,exact,1,verified,
+__do_trace_pelt_rt_tp,verified,exact,1,verified,
+__do_trace_pelt_se_tp,verified,exact,1,verified,
+__do_trace_percpu_alloc_percpu,verified,exact,1,verified,
+__do_trace_percpu_alloc_percpu_fail,verified,exact,1,verified,
+__do_trace_percpu_create_chunk,verified,exact,1,verified,
+__do_trace_percpu_free_percpu,verified,exact,1,verified,
+__do_trace_purge_vmap_area_lazy,verified,exact,1,verified,
+__do_trace_qdisc_dequeue,verified,exact,1,verified,
+__do_trace_qdisc_drop,verified,exact,1,verified,
+__do_trace_qdisc_enqueue,verified,exact,1,verified,
+__do_trace_rcu_stall_warning,verified,exact,1,verified,
+__do_trace_rcu_utilization,verified,exact,1,verified,
+__do_trace_read_msr,verified,exact,1,verified,
+__do_trace_reclaim_retry_zone,verified,exact,1,verified,
+__do_trace_sched_cpu_capacity_tp,verified,exact,1,verified,
+__do_trace_sched_dl_replenish_tp,verified,exact,1,verified,
+__do_trace_sched_dl_throttle_tp,verified,exact,1,verified,
+__do_trace_sched_entry_tp,verified,exact,1,verified,
+__do_trace_sched_exit_tp,verified,exact,1,verified,
+__do_trace_sched_kthread_stop,verified,exact,1,verified,
+__do_trace_sched_kthread_stop_ret,verified,exact,1,verified,
+__do_trace_sched_kthread_work_queue_work,verified,exact,1,verified,
+__do_trace_sched_migrate_task,verified,exact,1,verified,
+__do_trace_sched_set_need_resched_tp,verified,exact,1,verified,
+__do_trace_sched_set_state_tp,verified,exact,1,verified,
+__do_trace_sched_stat_runtime,verified,exact,1,verified,
+__do_trace_sched_switch,verified,exact,1,verified,
+__do_trace_sched_update_nr_running_tp,verified,exact,1,verified,
+__do_trace_sched_util_est_se_tp,verified,exact,1,verified,
+__do_trace_sched_wait_task,verified,exact,1,verified,
+__do_trace_sched_wake_idle_without_ipi,verified,exact,1,verified,
+__do_trace_sched_wakeup,verified,exact,1,verified,
+__do_trace_sched_waking,verified,exact,1,verified,
+__do_trace_softirq_raise,verified,exact,1,verified,
+__do_trace_time_out_leases,verified,exact,1,verified,
+__do_trace_timer_cancel,verified,exact,1,verified,
+__do_trace_timer_init,verified,exact,1,verified,
+__do_trace_timer_start,verified,exact,1,verified,
+__do_trace_tlb_flush,verified,exact,1,verified,
+__do_trace_workqueue_activate_work,verified,exact,1,verified,
+__do_trace_workqueue_queue_work,verified,exact,1,verified,
+__do_trace_write_msr,verified,exact,1,verified,
+__do_trace_writeback_dirty_inode,verified,exact,1,verified,
+__do_trace_writeback_dirty_inode_start,verified,exact,1,verified,
+__do_trace_writeback_lazytime,verified,exact,1,verified,
+__do_trace_writeback_mark_inode_dirty,verified,exact,1,verified,
+__do_trace_writeback_single_inode,verified,exact,1,verified,
+__do_trace_writeback_single_inode_start,verified,exact,1,verified,
+__do_trace_writeback_write_inode,verified,exact,1,verified,
+__do_trace_writeback_write_inode_start,verified,exact,1,verified,
+__down,verified,exact,1,verified,
+__down_timeout,verified,exact,1,verified,
+__down_trylock_console_sem,verified,exact,1,verified,
+__drain_all_pages,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+__f_setown,incomplete,exact,1,verified,
+__fget_files,rejected,exact,0,trusted,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+__file_ref_put,verified,exact,1,verified,
+__file_ref_put_badval,verified,exact,1,verified,
+__filemap_add_folio,verified,exact,1,verified,
+__filemap_fdatawait_range,rejected,exact,0,trusted,invalid read from stack R1 off=0 size=8
+__filemap_get_folio_mpol,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+__filemap_remove_folio,verified,exact,1,verified,
+__find_next_entry,verified,exact,1,verified,
+__finish_swait,rejected,exact,1,verified,
+__flush_work,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+__flush_workqueue,verified,exact,1,verified,
+__folio_batch_add_and_move,rejected,exact,1,verified,
+__folio_batch_release,verified,exact,1,verified,
+__folio_put,verified,exact,1,verified,
+__follow_mount_rcu,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_'
+__free_frozen_pages,rejected,exact,0,trusted,R0 32-bit pointer arithmetic prohibited
+__free_one_page,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and register with unbounded min value is not allowed
+__free_slab,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__fsnotify_parent,verified,exact,1,verified,
+__fsnotify_recalc_mask,rejected,exact,1,verified,
+__fw_devlink_link_to_consumers,verified,exact,1,verified,
+__fw_devlink_link_to_suppliers,rejected,exact,0,trusted,recursive call from __fw_devlink_link_to_suppliers() to __fw_devlink_link_to_suppliers()
+__fw_devlink_pickup_dangling_consumers,rejected,exact,0,trusted,recursive call from __fw_devlink_pickup_dangling_consumers() to __fw_devlink_pickup_dangling_consumers()
+__fw_devlink_relax_cycles,rejected,exact,0,trusted,recursive call from __fw_devlink_relax_cycles() to __fw_devlink_relax_cycles()
+__fwnode_link_add,verified,exact,1,verified,
+__get_file_rcu,verified,exact,1,verified,
+__get_obj_cgroup_from_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__get_pfnblock_flags_mask,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__get_random_u32_below,verified,exact,1,verified,
+__get_user_nocheck_8,not-in-census,absent,,,
+__get_vm_area_node,rejected,exact,0,trusted,invalid func unknown#1072
+__get_xps_queue_idx,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=24 size=8"
+__hrtimer_cb_get_time,verified,exact,1,verified,
+__hrtimer_get_next_event,verified,exact,1,verified,
+__hrtimer_setup,verified,exact,1,verified,
+__inode_lru_list_add,verified,exact,1,verified,
+__ioremap_caller,verified,exact,1,verified,
+__ip_dev_find,verified,exact,1,verified,
+__irq_work_queue_local,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+__is_insn_slot_addr,rejected,exact,1,verified,
+__kernfs_create_file,verified,exact,1,verified,
+__kernfs_iattrs,rejected,exact,0,trusted,R1 type=scalar expected=fp
+__kernfs_new_node,verified,exact,1,verified,
+__kernfs_remove,rejected,exact,0,trusted,R1 type=scalar expected=fp
+__kernfs_setattr,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+__kmalloc_cache_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+__kmalloc_cache_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+__kmalloc_large_node_noprof,verified,exact,1,verified,
+__kmalloc_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+__kmalloc_node_track_caller_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+__kmalloc_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+__kmem_cache_free_bulk,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+__kobject_del,verified,exact,1,verified,
+__kthread_bind_mask,verified,exact,1,verified,
+__kthread_create_on_node,verified,exact,1,verified,
+__legitimize_mnt,verified,exact,1,verified,
+__legitimize_path,verified,exact,1,verified,
+__local_bh_enable_ip,verified,exact,1,verified,
+__locks_delete_block,verified,exact,1,verified,
+__locks_insert_block,rejected,exact,1,verified,
+__locks_wake_up_blocks,rejected,exact,0,trusted,R3 is ptr_list_head invalid negative access: off=-24
+__lookup_mnt,rejected,exact,0,trusted,R4 pointer += pointer prohibited
+__lookup_slow,verified,exact,1,verified,
+__mark_inode_dirty,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_'
+__mem_cgroup_charge,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__mem_cgroup_flush_stats,rejected,exact,0,trusted,program must be sleepable to call sleepable kfunc css_rstat_flush
+__mem_cgroup_handle_over_high,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__mem_cgroup_uncharge,verified,exact,1,verified,
+__mem_cgroup_uncharge_folios,rejected,exact,0,trusted,"invalid access to memory, mem_size=256 off=256 size=8"
+__memcg_kmem_charge_page,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__memcg_kmem_uncharge_page,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__memcg_memory_event,rejected,exact,0,trusted,"R1 is ptr_mem_cgroup invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+__memcg_slab_free_hook,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+__memcg_slab_post_alloc_hook,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__memcpy,not-in-census,absent,,,
+__memmove,not-in-census,absent,,,
+__memset,not-in-census,absent,,,
+__mmdrop,verified,exact,1,verified,
+__mod_node_page_state,rejected,exact,0,trusted,"R1 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+__mod_timer,verified,exact,1,verified,
+__mod_zone_page_state,rejected,exact,0,trusted,"R1 is ptr_zone invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+__module_address,verified,exact,1,verified,
+__module_text_address,verified,exact,1,verified,
+__move_freepages_block,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_or_null_ pointer be out of bounds
+__mutex_lock_interruptible_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited
+__mutex_lock_killable_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited
+__mutex_lock_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited
+__mutex_unlock_slowpath,verified,exact,1,verified,
+__nbcon_atomic_flush_pending,rejected,exact,0,trusted,R6 is ptr_hlist_node invalid negative access: off=-40
+__nbcon_atomic_flush_pending_con,verified,exact,1,verified,
+__nbcon_context_update_unsafe,verified,exact,1,verified,
+__neigh_fill_info,rejected,exact,0,trusted,R2 32-bit pointer arithmetic prohibited
+__neigh_notify,verified,exact,1,verified,
+__netif_schedule,verified,exact,1,verified,
+__netlink_deliver_tap,rejected,exact,0,trusted,invalid func unknown#2488
+__note_gp_changes,verified,exact,1,verified,
+__ns_tree_remove,verified,exact,1,verified,
+__oom_kill_process,rejected,exact,1,verified,
+__p4d_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__page_cache_release,rejected,exact,0,trusted,R1 must be referenced or trusted
+__percpu_counter_sum,verified,exact,1,verified,
+__percpu_down_read,verified,exact,1,verified,
+__percpu_down_read_trylock,verified,exact,1,verified,
+__percpu_rwsem_trylock,verified,exact,1,verified,
+__perf_event_account_interrupt,verified,exact,1,verified,
+__perf_event_header__init_id,verified,exact,1,verified,
+__perf_event_overflow,rejected,exact,1,verified,
+__perf_event_task_sched_in,rejected,exact,1,verified,
+__perf_event_task_sched_out,rejected,exact,0,trusted,R3 pointer |= pointer prohibited
+__pmd_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__pmu_ctx_sched_in,rejected,exact,0,trusted,"arg#0 pointer type STRUCT perf_event must point to scalar, or struct with scalar"
+__pmu_ctx_sched_out,rejected,exact,1,verified,
+__pskb_pull_tail,rejected,exact,0,trusted,recursive call from __pskb_pull_tail() to __pskb_pull_tail()
+__pte_alloc_kernel,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__pte_offset_map,verified,exact,1,verified,
+__pud_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+__purge_vmap_area_lazy,rejected,exact,0,trusted,invalid func unknown#1240
+__put_cred,verified,exact,1,verified,
+__pwq_activate_work,rejected,exact,1,verified,
+__qdisc_run,rejected,exact,0,trusted,R4 invalid mem access 'scalar'
+__queue_delayed_work,verified,exact,1,verified,
+__queue_work,rejected,exact,0,trusted,R4 invalid mem access 'trusted_ptr_or_null_'
+__radix_tree_delete,rejected,exact,0,trusted,"R1 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xfffffffffffffff8)"
+__radix_tree_lookup,verified,exact,1,verified,
+__radix_tree_preload,verified,exact,1,verified,
+__radix_tree_replace,rejected,exact,0,trusted,"R6 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xfffffffffffffff8)"
+__rb_erase_color,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_'
+__rb_insert_augmented,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_'
+__refill_obj_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__remove_hrtimer,verified,exact,1,verified,
+__remove_mapping,verified,exact,1,verified,
+__resched_curr,rejected,exact,0,trusted,"R7 is ptr_task_struct invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+__rht_bucket_nested,rejected,exact,0,trusted,"invalid access to memory, mem_size=64 off=64 size=8"
+__rmqueue_pcplist,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+__sched_balance_update_blocked_averages,verified,exact,1,verified,
+__schedule,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+__schedule_bug,verified,exact,1,verified,
+__set_cpus_allowed_ptr,verified,exact,1,verified,
+__set_cpus_allowed_ptr_locked,rejected,exact,0,trusted,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+__set_pfnblock_flags_mask,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__show_mem,rejected,exact,0,trusted,"R3 min value is negative, either use unsigned index or do a if (index >=0) check."
+__show_regs,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+__siphash_unaligned,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+__skb_clone,verified,exact,1,verified,
+__skb_dequeue_bad_txq,verified,exact,1,verified,
+__skb_flow_dissect,rejected,exact,0,trusted,R3 32-bit pointer arithmetic prohibited
+__skb_get_hash_net,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+__skb_gso_segment,verified,exact,1,verified,
+__skb_tstamp_tx,verified,exact,1,verified,
+__skb_zcopy_downgrade_managed,verified,exact,1,verified,
+__smp_call_single_queue,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_'
+__sprint_symbol,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds
+__sw_hweight64,not-in-census,absent,,,
+__swiotlb_sync_single_for_device,verified,exact,1,verified,
+__switch_to_asm,not-in-census,absent,,,
+__task_pid_nr_ns,verified,exact,1,verified,
+__tcf_kfree_skb_list,verified,exact,1,verified,
+__timer_delete,verified,exact,1,verified,
+__timer_delete_sync,verified,exact,1,verified,
+__tlb_gather_mmu,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__traverse_mounts,rejected,exact,0,trusted,R8 invalid mem access 'scalar'
+__try_to_del_timer_sync,verified,exact,1,verified,
+__umount_mnt,verified,exact,1,verified,
+__unlock_mount,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+__unmap_pmd_range,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+__unwind_start,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__up,verified,exact,1,verified,
+__update_load_avg_se,verified,exact,1,verified,
+__vfs_getxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+__virt_addr_valid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+__vlan_get_protocol_offset,verified,exact,1,verified,
+__vmap_pages_range_noflush,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access"
+__vunmap_range_noflush,rejected,exact,0,trusted,"R4 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+__wait_on_freeing_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+__wake_up_bit,verified,exact,1,verified,
+__wake_up_common,rejected,exact,1,verified,
+__wake_up_common_lock,verified,exact,1,verified,
+__wake_up_klogd,verified,exact,1,verified,
+__wakeup_flusher_threads_bdi,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-560
+__wb_update_bandwidth,verified,exact,1,verified,
+__writeback_single_inode,verified,exact,0,unknown,load worker ended during this load (signal 9)
+__xa_alloc,verified,exact,1,verified,
+__xa_erase,verified,exact,1,verified,
+__xas_nomem,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+__zone_watermark_ok,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+_dev_err,verified,exact,1,verified,
+_dev_warn,verified,exact,1,verified,
+_find_first_and_bit,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+_find_last_bit,verified,exact,1,verified,
+_find_next_bit,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+_find_next_zero_bit,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+_get_random_bytes,rejected,exact,0,trusted,R2 invalid mem access 'mem_or_null'
+_prb_commit,verified,exact,1,verified,
+_prb_read_valid,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+_print_tainted,verified,exact,1,verified,
+_printk,verified,exact,1,verified,
+_printk_deferred,verified,exact,1,verified,
+_raw_read_lock,verified,exact,1,verified,
+_raw_read_lock_bh,verified,exact,1,verified,
+_raw_read_lock_irqsave,verified,exact,1,verified,
+_raw_read_unlock,verified,exact,1,verified,
+_raw_read_unlock_bh,verified,exact,1,verified,
+_raw_read_unlock_irqrestore,verified,exact,1,verified,
+_raw_spin_lock,verified,exact,1,verified,
+_raw_spin_lock_bh,verified,exact,1,verified,
+_raw_spin_lock_irq,verified,exact,1,verified,
+_raw_spin_lock_irqsave,verified,exact,1,verified,
+_raw_spin_trylock,verified,exact,1,verified,
+_raw_spin_unlock,verified,exact,1,verified,
+_raw_spin_unlock_bh,verified,exact,1,verified,
+_raw_spin_unlock_irq,verified,exact,1,verified,
+_raw_spin_unlock_irqrestore,verified,exact,1,verified,
+_raw_write_lock,verified,exact,1,verified,
+_raw_write_lock_bh,verified,exact,1,verified,
+_raw_write_lock_irq,verified,exact,1,verified,
+_raw_write_unlock,verified,exact,1,verified,
+_raw_write_unlock_bh,verified,exact,1,verified,
+_raw_write_unlock_irq,verified,exact,1,verified,
+_task_rq_lock,verified,exact,1,verified,
+_vm_unmap_aliases,rejected,exact,0,trusted,invalid func unknown#1240
+acpi_bind_one,rejected,exact,0,trusted,access beyond struct fwnode_handle at off 1096 size 8
+acpi_bios_error,verified,exact,1,verified,
+acpi_decode_pld_buffer,verified,exact,1,verified,
+acpi_device_notify,rejected,exact,0,trusted,R7 invalid mem access 'scalar'
+acpi_device_notify_remove,verified,exact,1,verified,
+acpi_device_power_remove_dependent,verified,exact,1,verified,
+acpi_ds_begin_method_execution,verified,exact,1,verified,
+acpi_ds_call_control_method,rejected,exact,0,trusted,"R2 is ptr_acpi_walk_state invalid variable offset: off=872, var_off=(0x0; 0x7f8)"
+acpi_ds_clear_implicit_return,verified,exact,1,verified,
+acpi_ds_clear_operands,verified,exact,1,verified,
+acpi_ds_create_operand,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range
+acpi_ds_create_walk_state,verified,exact,1,verified,
+acpi_ds_delete_walk_state,verified,exact,1,verified,
+acpi_ds_do_implicit_return,verified,exact,1,verified,
+acpi_ds_execute_arguments,verified,exact,1,verified,
+acpi_ds_get_buffer_arguments,verified,exact,1,verified,
+acpi_ds_get_buffer_field_arguments,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+acpi_ds_get_package_arguments,verified,exact,1,verified,
+acpi_ds_get_predicate_value,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+acpi_ds_get_region_arguments,verified,exact,1,verified,
+acpi_ds_init_aml_walk,verified,exact,1,verified,
+acpi_ds_init_object_from_op,rejected,exact,0,trusted,R0 max value is outside of the allowed memory range
+acpi_ds_is_result_used,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range
+acpi_ds_method_data_delete_all,verified,exact,1,verified,
+acpi_ds_method_data_get_node,rejected,exact,0,trusted,R4 invalid mem access 'mem_or_null'
+acpi_ds_method_data_get_value,verified,exact,1,verified,
+acpi_ds_method_data_init,verified,exact,1,verified,
+acpi_ds_method_data_init_args,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+acpi_ds_method_data_set_value,verified,exact,1,verified,
+acpi_ds_method_error,verified,exact,1,verified,
+acpi_ds_obj_stack_push,rejected,exact,0,trusted,"R0 is ptr_acpi_walk_state invalid variable offset: off=872, var_off=(0x0; 0x7f8)"
+acpi_ds_restart_control_method,verified,exact,1,verified,
+acpi_ds_result_pop,verified,exact,1,verified,
+acpi_ds_result_push,verified,exact,1,verified,
+acpi_ds_scope_stack_clear,verified,exact,1,verified,
+acpi_ds_scope_stack_push,verified,exact,1,verified,
+acpi_ds_terminate_control_method,verified,exact,1,verified,
+acpi_error,verified,exact,1,verified,
+acpi_ev_acquire_global_lock,verified,exact,1,verified,
+acpi_ev_address_space_dispatch,verified,exact,1,verified,
+acpi_ev_delete_gpe_block,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+acpi_ev_delete_gpe_xrupt,verified,exact,1,verified,
+acpi_ev_release_global_lock,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+acpi_evaluate_object,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ex_access_region,verified,exact,1,verified,
+acpi_ex_acquire_global_lock,verified,exact,1,verified,
+acpi_ex_acquire_mutex_object,verified,exact,1,verified,
+acpi_ex_allocate_name_string,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+acpi_ex_convert_to_ascii,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ex_convert_to_buffer,incomplete,exact,0,trusted,R6 invalid mem access 'mem_or_null'
+acpi_ex_convert_to_integer,rejected,exact,0,trusted,R6 invalid mem access 'mem_or_null'
+acpi_ex_convert_to_string,rejected,exact,0,trusted,R9 invalid mem access 'mem_or_null'
+acpi_ex_enter_interpreter,verified,exact,1,verified,
+acpi_ex_exit_interpreter,verified,exact,1,verified,
+acpi_ex_extract_from_field,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null'
+acpi_ex_field_datum_io,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=1"
+acpi_ex_get_name_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=2 off=2 size=1"
+acpi_ex_insert_into_field,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ex_name_segment,verified,exact,1,verified,
+acpi_ex_read_data_from_field,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ex_read_gpio,verified,exact,1,verified,
+acpi_ex_register_overflow,verified,exact,1,verified,
+acpi_ex_release_all_mutexes,rejected,exact,1,verified,
+acpi_ex_release_global_lock,verified,exact,1,verified,
+acpi_ex_release_mutex_object,verified,exact,1,verified,
+acpi_ex_resolve_node_to_value,rejected,exact,0,trusted,R9 invalid mem access 'scalar'
+acpi_ex_resolve_to_value,verified,exact,1,verified,
+acpi_ex_start_trace_method,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ex_system_wait_mutex,verified,exact,1,verified,
+acpi_ex_system_wait_semaphore,verified,exact,1,verified,
+acpi_ex_truncate_for32bit_table,verified,exact,1,verified,
+acpi_ex_unlink_mutex,verified,exact,1,verified,
+acpi_ex_write_with_update_rule,incomplete,exact,1,verified,
+acpi_exception,verified,exact,1,verified,
+acpi_format_exception,verified,exact,1,verified,
+acpi_get_physical_device_location,verified,exact,1,verified,
+acpi_hw_disable_gpe_block,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+acpi_hw_get_access_bit_width,verified,exact,1,verified,
+acpi_hw_read,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_hw_read_multiple,verified,exact,1,verified,
+acpi_hw_read_port,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_hw_register_read,verified,exact,1,verified,
+acpi_hw_register_write,verified,exact,1,verified,
+acpi_hw_validate_io_request,verified,exact,1,verified,
+acpi_hw_validate_register,verified,exact,1,verified,
+acpi_hw_write,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_hw_write_multiple,verified,exact,1,verified,
+acpi_hw_write_port,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_info,verified,exact,1,verified,
+acpi_map_vaddr_lookup,verified,exact,1,verified,
+acpi_ns_build_internal_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_build_normalized_path,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ns_build_prefixed_pathname,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_check_acpi_compliance,verified,exact,1,verified,
+acpi_ns_check_argument_count,verified,exact,1,verified,
+acpi_ns_check_argument_types,verified,exact,1,verified,
+acpi_ns_check_object_type,verified,exact,1,verified,
+acpi_ns_check_package,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_check_package_elements,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_check_return_value,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_'
+acpi_ns_convert_to_buffer,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_convert_to_integer,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_convert_to_string,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+acpi_ns_create_node,verified,exact,1,verified,
+acpi_ns_delete_children,verified,exact,1,verified,
+acpi_ns_delete_namespace_by_owner,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+acpi_ns_delete_namespace_subtree,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_delete_node,verified,exact,1,verified,
+acpi_ns_detach_object,verified,exact,1,verified,
+acpi_ns_evaluate,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_externalize_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_get_attached_object,verified,exact,1,verified,
+acpi_ns_get_internal_name_length,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ns_get_node,verified,exact,1,verified,
+acpi_ns_get_node_unlocked,verified,exact,1,verified,
+acpi_ns_get_normalized_pathname,verified,exact,1,verified,
+acpi_ns_handle_to_pathname,verified,exact,1,verified,
+acpi_ns_install_node,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+acpi_ns_internalize_name,verified,exact,1,verified,
+acpi_ns_local,verified,exact,1,verified,
+acpi_ns_lookup,rejected,exact,0,trusted,"invalid access to memory, mem_size=2 off=2 size=1"
+acpi_ns_normalize_pathname,rejected,exact,0,trusted,"invalid access to memory, mem_size=2 off=2 size=1"
+acpi_ns_print_node_pathname,verified,exact,1,verified,
+acpi_ns_remove_null_elements,verified,exact,1,verified,
+acpi_ns_repair_null_element,rejected,exact,1,verified,
+acpi_ns_search_and_enter,verified,exact,1,verified,
+acpi_ns_simple_repair,verified,exact,1,verified,
+acpi_os_create_semaphore,verified,exact,1,verified,
+acpi_os_delete_semaphore,verified,exact,1,verified,
+acpi_os_printf,verified,exact,1,verified,
+acpi_os_read_iomem,verified,exact,1,verified,
+acpi_os_read_memory,verified,exact,1,verified,
+acpi_os_vprintf,verified,exact,1,verified,
+acpi_os_wait_semaphore,verified,exact,1,verified,
+acpi_os_write_memory,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+acpi_power_resource_remove_dependent,verified,exact,1,verified,
+acpi_ps_alloc_op,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range
+acpi_ps_append_arg,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range
+acpi_ps_build_named_op,verified,exact,1,verified,
+acpi_ps_cleanup_scope,verified,exact,1,verified,
+acpi_ps_complete_op,incomplete,exact,1,verified,
+acpi_ps_complete_this_op,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range
+acpi_ps_create_op,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range
+acpi_ps_delete_parse_tree,rejected,exact,0,trusted,R7 invalid mem access 'scalar'
+acpi_ps_execute_method,verified,exact,1,verified,
+acpi_ps_free_field_list,verified,exact,1,verified,
+acpi_ps_get_arg,rejected,exact,0,trusted,R12 max value is outside of the allowed memory range
+acpi_ps_get_next_arg,rejected,exact,0,trusted,R1 invalid mem access 'trusted_ptr_or_null_'
+acpi_ps_get_next_namepath,verified,exact,1,verified,
+acpi_ps_get_next_namestring,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ps_get_next_package_length,rejected,exact,0,trusted,value 4294967292 makes rdonly_mem pointer be out of bounds
+acpi_ps_get_next_simple_arg,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+acpi_ps_next_parse_state,verified,exact,1,verified,
+acpi_ps_parse_aml,rejected,exact,0,trusted,R6 invalid mem access 'untrusted_ptr_or_null_'
+acpi_ps_parse_loop,incomplete,exact,0,trusted,R2 max value is outside of the allowed memory range
+acpi_ps_pop_scope,verified,exact,1,verified,
+acpi_ps_push_scope,verified,exact,1,verified,
+acpi_ps_update_parameter_list,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_tb_check_dsdt_header,verified,exact,1,verified,
+acpi_tb_print_table_header,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store)
+acpi_ut_acquire_mutex,rejected,exact,0,trusted,invalid size of register spill
+acpi_ut_allocate_object_desc_dbg,verified,exact,1,verified,
+acpi_ut_allocate_owner_id,verified,exact,1,verified,
+acpi_ut_convert_decimal_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ut_convert_hex_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ut_convert_octal_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ut_copy_eobject_to_iobject,rejected,exact,0,trusted,recursive call from acpi_ut_copy_eobject_to_iobject() to acpi_ut_copy_eobject_to_iobject()
+acpi_ut_copy_iobject_to_eobject,verified,exact,1,verified,
+acpi_ut_copy_isimple_to_esimple,rejected,exact,0,trusted,R5 invalid mem access 'mem_or_null'
+acpi_ut_create_buffer_object,verified,exact,1,verified,
+acpi_ut_create_generic_state,verified,exact,1,verified,
+acpi_ut_create_internal_object_dbg,verified,exact,1,verified,
+acpi_ut_create_package_object,verified,exact,1,verified,
+acpi_ut_create_string_object,verified,exact,1,verified,
+acpi_ut_create_thread_state,verified,exact,1,verified,
+acpi_ut_delete_internal_object_list,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+acpi_ut_delete_object_desc,verified,exact,1,verified,
+acpi_ut_explicit_strtoul64,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ut_get_expected_return_types,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=4 size=1"
+acpi_ut_get_node_name,verified,exact,1,verified,
+acpi_ut_get_object_size,verified,exact,1,verified,
+acpi_ut_implicit_strtoul64,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ut_initialize_buffer,verified,exact,1,verified,
+acpi_ut_insert_digit,verified,exact,1,verified,
+acpi_ut_method_error,verified,exact,1,verified,
+acpi_ut_predefined_bios_error,verified,exact,1,verified,
+acpi_ut_predefined_info,verified,exact,1,verified,
+acpi_ut_predefined_warning,verified,exact,1,verified,
+acpi_ut_prefixed_namespace_error,verified,exact,1,verified,
+acpi_ut_release_mutex,verified,exact,1,verified,
+acpi_ut_release_owner_id,verified,exact,1,verified,
+acpi_ut_remove_address_range,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_trusted_ptr_ vs untrusted_ptr_)
+acpi_ut_remove_reference,verified,exact,1,verified,
+acpi_ut_repair_name,verified,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ut_strtoul64,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+acpi_ut_update_object_reference,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_ut_update_ref_count,verified,exact,1,verified,
+acpi_ut_validate_exception,verified,exact,1,verified,
+acpi_ut_walk_package_tree,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+acpi_warning,verified,exact,0,unknown,load worker ended during this load (signal 9)
+acpi_write_bit_register,verified,exact,1,verified,
+activate_task,verified,exact,1,verified,
+add_taint,verified,exact,1,verified,
+add_timer,verified,exact,1,verified,
+add_uevent_var,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds
+add_wait_queue,verified,exact,1,verified,
+addr_to_vb_xa,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+address_val,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+alloc_empty_backing_file,verified,exact,1,verified,
+alloc_empty_file_noaccount,verified,exact,1,verified,
+alloc_from_pcs,rejected,exact,1,verified,
+alloc_frozen_pages_nolock_noprof,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+alloc_pmd_page,verified,exact,1,verified,
+alloc_pte_page,verified,exact,1,verified,
+alloc_slab_obj_exts,verified,exact,1,verified,
+alloc_uevent_skb,rejected,exact,0,trusted,"invalid access to memory, mem_size=2592 off=2592 size=1"
+alloc_unbound_pwq,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+alloc_vfsmnt,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem"
+alloc_vmap_area,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+alloc_worker,verified,exact,1,verified,
+alloc_workqueue_noprof,verified,exact,1,verified,
+alloc_workqueue_va,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_'
+allow_direct_reclaim,verified,exact,1,verified,
+apply_workqueue_attrs_locked,verified,exact,1,verified,
+apply_wqattrs_cleanup,verified,exact,1,verified,
+apply_wqattrs_commit,rejected,exact,0,trusted,R5 invalid mem access 'untrusted_ptr_or_null_'
+apply_wqattrs_prepare,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+arch_asym_cpu_priority,verified,exact,1,verified,
+arch_perf_update_userpage,verified,exact,1,verified,
+arch_tlbbatch_flush,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+async_schedule_node_domain,verified,exact,1,verified,
+async_synchronize_cookie_domain,verified,exact,1,verified,
+atime_needs_update,verified,exact,1,verified,
+atomic_notifier_call_chain,verified,exact,1,verified,
+attach_entity_load_avg,verified,exact,1,verified,
+audit_alloc_name,rejected,exact,0,trusted,value -257698037760 makes trusted_ptr_ pointer be out of bounds
+audit_buffer_aux_new,verified,exact,1,verified,
+audit_buffer_free,verified,exact,0,unknown,load worker ended during this load (signal 9)
+audit_comparator,verified,exact,1,verified,
+audit_exe_compare,verified,exact,1,verified,
+audit_filter,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access"
+audit_get_tty,verified,exact,1,verified,
+audit_gid_comparator,verified,exact,1,verified,
+audit_log_d_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+audit_log_d_path_exe,verified,exact,1,verified,
+audit_log_format,verified,exact,1,verified,
+audit_log_lost,verified,exact,1,verified,
+audit_log_n_untrustedstring,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+audit_log_path_denied,verified,exact,1,verified,
+audit_log_start,rejected,exact,1,verified,
+audit_log_subj_ctx,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+audit_log_task_info,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store)
+audit_log_vformat,verified,exact,1,verified,
+audit_panic,verified,exact,1,verified,
+audit_put_chunk,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+audit_uid_comparator,verified,exact,1,verified,
+auditd_test_task,verified,exact,1,verified,
+auditsc_get_stamp,verified,exact,1,verified,
+avg_vruntime,verified,exact,1,verified,
+backing_aio_put,verified,exact,1,verified,
+backing_file_mmap,rejected,exact,0,trusted,R1 pointer arithmetic on btf_func prohibited
+backing_file_open,rejected,exact,0,trusted,R6 invalid mem access 'untrusted_ptr_or_null_'
+backing_file_read_iter,verified,exact,1,verified,
+backing_file_write_iter,verified,exact,1,verified,
+bad_page,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_'
+bcmp,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds
+bdev_name,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+bio_endio,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_mem vs trusted_ptr_)
+bio_put,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+bitmap_list_string,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+bitmap_string,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range
+blake2s_compress,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+blake2s_compress_avx512,not-in-census,absent,,,
+blake2s_compress_ssse3,not-in-census,absent,,,
+blake2s_update,rejected,exact,0,trusted,R5 invalid mem access 'mem_or_null'
+blk_account_io_completion,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_dump_rq_flags,verified,exact,1,verified,
+blk_mq_commit_rqs,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_delay_run_hw_queue,verified,exact,1,verified,
+blk_mq_delay_run_hw_queues,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access"
+blk_mq_dequeue_from_ctx,rejected,exact,0,trusted,R5 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_dispatch_list,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+blk_mq_dispatch_queue_requests,verified,exact,0,unknown,load worker ended during this load (signal 9)
+blk_mq_dispatch_rq_list,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-40
+blk_mq_end_request,verified,exact,1,verified,
+blk_mq_flush_busy_ctxs,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_flush_plug_list,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+blk_mq_free_plug_rqs,verified,exact,1,verified,
+blk_mq_free_request,verified,exact,1,verified,
+blk_mq_get_budget_and_tag,verified,exact,1,verified,
+blk_mq_hctx_has_pending,verified,exact,1,verified,
+blk_mq_hctx_mark_pending,verified,exact,1,verified,
+blk_mq_insert_request,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_issue_direct,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_put_tag,verified,exact,1,verified,
+blk_mq_request_issue_directly,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_run_hw_queue,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem"
+blk_mq_sched_dispatch_requests,verified,exact,1,verified,
+blk_mq_try_issue_list_directly,incomplete,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_mq_update_wake_batch,verified,exact,1,verified,
+blk_print_req_error,verified,exact,1,verified,
+blk_recalc_rq_segments,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+blk_update_request,verified,exact,1,verified,
+blocking_notifier_call_chain,verified,exact,1,verified,
+bpf_flow_dissect,rejected,exact,1,verified,
+bpf_has_frame_pointer,verified,exact,1,verified,
+bpf_kernel_rule_cgroup_under,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+bpf_ksym_find,rejected,exact,0,trusted,R12 is ptr_rb_node invalid negative access: off=-568
+bpf_map_free_id,verified,exact,1,verified,
+bpf_map_put,verified,exact,1,verified,
+bpf_operations_find,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+bpf_operations_set_put,verified,exact,1,verified,
+bpf_prog_put,verified,exact,1,verified,
+bucket_table_free,verified,exact,1,verified,
+build_detached_freelist,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed
+bulk_make_private,rejected,exact,1,verified,
+bus_add_device,verified,exact,1,verified,
+bus_for_each_drv,verified,exact,1,verified,
+bus_get_dev_root,verified,exact,1,verified,
+bus_notify,verified,exact,1,verified,
+bus_probe_device,verified,exact,1,verified,
+bus_remove_device,verified,exact,1,verified,
+bus_to_subsys,verified,exact,1,verified,
+bvec_split_segs,verified,exact,1,verified,
+calc_timer_values,verified,exact,1,verified,
+calc_wheel_index,verified,exact,1,verified,
+call_function_single_prep_ipi,verified,exact,1,verified,
+call_rcu,verified,exact,1,verified,
+can_migrate_task,verified,exact,1,verified,
+capable_wrt_inode_uidgid,verified,exact,1,verified,
+cgroup1_check_for_release,verified,exact,1,verified,
+cgroup_base_stat_cputime_account_end,verified,exact,1,verified,
+cgroup_file_notify,verified,exact,1,verified,
+cgroup_task_dead,verified,exact,1,verified,
+cgroup_update_frozen,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+cgroup_update_frozen_flag,verified,exact,1,verified,
+cgroup_update_populated,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+chacha_block_generic,verified,exact,1,verified,
+chacha_permute,verified,exact,1,verified,
+change_page_attr_set_clr,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+charge_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+check_flush_dependency,verified,exact,1,verified,
+check_panic_on_warn,verified,exact,1,verified,
+check_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+choose_mountpoint,verified,exact,1,verified,
+choose_mountpoint_rcu,rejected,exact,0,trusted,R6 invalid mem access 'untrusted_ptr_or_null_'
+choose_new_asid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+class_to_subsys,verified,exact,1,verified,
+cleanup_glue_dir,verified,exact,1,verified,
+clear_pending_if_disabled,verified,exact,1,verified,
+clock,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+clone_mnt,verified,exact,1,verified,
+collapse_large_pages,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+compat_vma_mmap,verified,exact,1,verified,
+complete_all,verified,exact,1,verified,
+complete_walk,verified,exact,1,verified,
+complete_with_flags,verified,exact,1,verified,
+console_flush_all,rejected,exact,0,trusted,R9 is ptr_hlist_node invalid negative access: off=-40
+console_flush_on_panic,verified,exact,1,verified,
+console_lock,verified,exact,1,verified,
+console_lock_spinning_disable_and_check,rejected,exact,0,trusted,value -34359738368 makes percpu_ptr_or_null_ pointer be out of bounds
+console_lock_spinning_enable,verified,exact,1,verified,
+console_prepend_message,verified,exact,1,verified,
+console_trylock,verified,exact,1,verified,
+console_unblank,rejected,exact,0,trusted,R2 is ptr_hlist_node invalid negative access: off=-40
+console_unlock,rejected,exact,0,trusted,R1 must be referenced or trusted
+consume_skb,verified,exact,1,verified,
+context_equiv,verified,exact,1,verified,
+copy_from_kernel_nofault,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+copy_from_kernel_nofault_allowed,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+copy_from_user_nmi,rejected,exact,0,trusted,R2 type=scalar expected=fp
+count_memcg_events,rejected,exact,0,trusted,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem"
+cpa_flush_all,verified,exact,1,verified,
+cpu_stop_queue_work,verified,exact,1,verified,
+cpu_util,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+cpudl_clear,rejected,exact,0,trusted,"R3 is ptr_cpudl invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+cpudl_heapify,rejected,exact,0,trusted,R5 invalid mem access 'untrusted_ptr_or_null_'
+cpudl_heapify_up,rejected,exact,0,trusted,R4 invalid mem access 'untrusted_ptr_or_null_'
+cpudl_set,rejected,exact,0,trusted,"R3 is ptr_cpudl invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+cpumask_any_and_distribute,verified,exact,1,verified,
+cpupri_set,rejected,exact,0,trusted,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+crash_smp_send_stop,verified,exact,1,verified,
+create_worker,verified,exact,1,verified,
+crng_fast_key_erasure,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null'
+crng_make_state,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null'
+css_get,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+css_has_online_children,verified,exact,1,verified,
+css_next_descendant_pre,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+css_set_move_task,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+css_task_iter_advance,rejected,exact,0,trusted,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4
+css_task_iter_end,verified,exact,1,verified,
+css_task_iter_next,rejected,exact,0,trusted,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4
+css_task_iter_start,verified,exact,1,verified,
+csum_partial,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+ct_kernel_enter_state,verified,exact,1,verified,
+ct_kernel_exit_state,verified,exact,1,verified,
+ct_nmi_enter,verified,exact,1,verified,
+ct_nmi_exit,verified,exact,1,verified,
+ctx_sched_in,verified,exact,1,verified,
+ctx_sched_out,verified,exact,1,verified,
+current_objcg_update,rejected,exact,0,trusted,invalid func unknown#472
+current_time,verified,exact,1,verified,
+d_alloc_parallel,rejected,exact,0,trusted,R1 pointer arithmetic with >>= operator prohibited
+d_invalidate,verified,exact,1,verified,
+d_lru_add,verified,exact,1,verified,
+d_lru_del,verified,exact,1,verified,
+d_path,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds
+d_same_name,rejected,exact,0,trusted,R1 cannot write into rdonly_untrusted_mem
+d_set_mounted,rejected,exact,1,verified,
+d_shrink_del,verified,exact,1,verified,
+d_walk,rejected,exact,1,verified,
+data_alloc,verified,exact,1,verified,
+data_push_tail,verified,exact,1,verified,
+debug_locks_off,verified,exact,1,verified,
+dec_ucount,rejected,exact,0,trusted,"R5 is ptr_ucounts invalid variable offset: off=56, var_off=(0x0; 0x7fffffff8)"
+decay_va_pool_node,rejected,exact,0,trusted,R12 is ptr_list_head invalid negative access: off=-24
+decode_vn_id,verified,exact,1,verified,
+default_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+deliver_skb,rejected,exact,0,trusted,R8 invalid mem access 'scalar'
+delta_to_ns_safe,verified,exact,1,verified,
+dentry_free,verified,exact,1,verified,
+dentry_name,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+dentry_needs_remove_privs,verified,exact,1,verified,
+dentry_unlink_inode,verified,exact,1,verified,
+dequeue_dl_entity,rejected,exact,1,verified,
+dequeue_entities,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_'
+dequeue_pushable_dl_task,rejected,exact,0,trusted,access beyond struct (anon) at off 0 size 8
+desc_make_final,verified,exact,1,verified,
+desc_read,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+desc_read_finalized_seq,verified,exact,1,verified,
+desc_update_last_finalized,verified,exact,1,verified,
+destroy_workqueue,rejected,exact,1,verified,
+detach_dying_workers,verified,exact,1,verified,
+detach_entity_load_avg,verified,exact,1,verified,
+detach_if_pending,rejected,exact,0,trusted,"R3 is ptr_timer_base invalid variable offset: off=0, var_off=(0x0; 0xf8)"
+detach_task,verified,exact,1,verified,
+dev_add_physical_location,rejected,exact,1,verified,
+dev_hard_start_xmit,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+dev_kfree_skb_any_reason,verified,exact,1,verified,
+dev_qdisc_enqueue,verified,exact,1,verified,
+dev_queue_xmit_nit,verified,exact,1,verified,
+dev_set_name,incomplete,exact,1,verified,
+device_add,verified,exact,1,verified,
+device_add_attrs,verified,exact,1,verified,
+device_add_class_symlinks,verified,exact,1,verified,
+device_bind_driver,verified,exact,1,verified,
+device_create_file,verified,exact,1,verified,
+device_create_sys_dev_entry,verified,exact,1,verified,
+device_del,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_or_null_ vs trusted_ptr_)
+device_for_each_child,verified,exact,1,verified,
+device_get_devnode,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+device_initial_probe,verified,exact,1,verified,
+device_initialize,verified,exact,1,verified,
+device_is_dependent,rejected,exact,0,trusted,recursive call from device_is_dependent() to device_is_dependent()
+device_link_add,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+device_link_drop_managed,verified,exact,1,verified,
+device_link_init_status,verified,exact,1,verified,
+device_links_busy,verified,exact,1,verified,
+device_links_driver_bound,rejected,exact,1,verified,
+device_links_driver_cleanup,verified,exact,1,verified,
+device_links_flush_sync_list,rejected,exact,0,trusted,R6 is ptr_list_head invalid negative access: off=-56
+device_links_force_bind,verified,exact,1,verified,
+device_links_unbind_consumers,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+device_node_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+device_release_driver_internal,verified,exact,1,verified,
+device_remove,verified,exact,1,verified,
+device_remove_attrs,verified,exact,1,verified,
+device_remove_class_symlinks,verified,exact,1,verified,
+device_reorder_to_tail,rejected,exact,0,trusted,recursive call from device_reorder_to_tail() to device_reorder_to_tail()
+device_unbind_cleanup,verified,exact,1,verified,
+devices_kset_move_last,verified,exact,1,verified,
+devres_release_all,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs fp)
+devtmpfs_create_node,verified,exact,1,verified,
+devtmpfs_delete_node,verified,exact,1,verified,
+devtmpfs_submit_req,verified,exact,1,verified,
+dget_parent,verified,exact,1,verified,
+dl_scaled_delta_exec,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+do_add_mount,verified,exact,1,verified,
+do_dentry_open,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+do_getname_kernel,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null'
+do_iter_readv_writev,verified,exact,1,verified,
+do_send_sig_info,verified,exact,1,verified,
+do_set_cpus_allowed,verified,exact,1,verified,
+do_shrink_slab,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_'
+do_softirq,rejected,exact,0,trusted,invalid func unknown#440
+do_try_to_free_pages,rejected,exact,0,trusted,variable percpu_ptr_ access var_off=(0x0; 0x7fffffff8) disallowed
+do_writepages,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+down,verified,exact,1,verified,
+down_read,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited
+down_timeout,verified,exact,1,verified,
+down_trylock,verified,exact,1,verified,
+down_write,verified,exact,1,verified,
+downgrade_write,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited
+dput,verified,exact,1,verified,
+dput_to_list,verified,exact,1,verified,
+drain_all_stock,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+drain_local_memcg_stock,verified,exact,1,verified,
+drain_local_obj_stock,verified,exact,1,verified,
+drain_obj_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+drain_pages_zone,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access"
+drain_stock,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_or_null_ pointer be out of bounds
+drain_workqueue,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+driver_bound,verified,exact,1,verified,
+driver_deferred_probe_add,verified,exact,1,verified,
+driver_deferred_probe_del,verified,exact,1,verified,
+driver_deferred_probe_trigger,verified,exact,1,verified,
+driver_sysfs_add,verified,exact,0,unknown,load worker ended during this load (signal 9)
+driver_sysfs_remove,verified,exact,1,verified,
+drop_links,verified,exact,1,verified,
+dst_alloc,verified,exact,1,verified,
+dst_dev_put,verified,exact,1,verified,
+dst_init,verified,exact,1,verified,
+dst_release,verified,exact,1,verified,
+dump_cpu_task,verified,exact,1,verified,
+dump_header,rejected,exact,1,verified,
+dump_mapping,verified,exact,1,verified,
+dump_page,verified,exact,1,verified,
+dump_stack_lvl,verified,exact,1,verified,
+dump_stack_print_info,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+dump_task,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+ebpfos_file_view_open,verified,exact,1,verified,
+ebpfos_operations_for_object,verified,exact,1,verified,
+ebpfos_ptview_mm_free,verified,exact,1,verified,
+ebpfos_ptview_put,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+ebpfos_rule_context,verified,exact,1,verified,
+ebpfos_rule_decision_put,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+ebpfos_rule_operations,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+ebpfos_rule_resolve,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+ebpfos_rule_task_put,verified,exact,1,verified,
+enable_work,verified,exact,1,verified,
+enqueue_dl_entity,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_or_null_ vs ptr_or_null_)
+enqueue_hrtimer,verified,exact,1,verified,
+enqueue_task_dl,verified,exact,1,verified,
+enqueue_timer,rejected,exact,0,trusted,"R1 is ptr_timer_base invalid variable offset: off=112, var_off=(0x0; 0x7fffffff8)"
+entity_lag,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=48 size=8"
+escaped_string,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds
+event_sched_in,rejected,exact,1,verified,
+event_sched_out,rejected,exact,1,verified,
+extract_entropy,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+fast_dput,verified,exact,1,verified,
+fasync_remove_entry,verified,exact,1,verified,
+fdget_raw,verified,exact,1,verified,
+fib_detect_death,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+fib_lookup_good_nhc,rejected,exact,0,trusted,R12 invalid mem access 'untrusted_ptr_or_null_'
+fib_result_assign,verified,exact,1,verified,
+fib_result_prefsrc,verified,exact,1,verified,
+fib_select_path,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+fib_table_lookup,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+file_dentry_name,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+file_remove_privs_flags,verified,exact,1,verified,
+filemap_add_folio,rejected,exact,1,verified,
+filemap_check_errors,verified,exact,1,verified,
+filemap_get_entry,verified,exact,1,verified,
+filemap_get_folios_tag,rejected,exact,0,trusted,"R4 is ptr_folio_batch invalid variable offset: off=8, var_off=(0x0; 0x7f8)"
+filemap_release_folio,verified,exact,1,verified,
+filemap_unaccount_folio,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+filename_lookup,verified,exact,1,verified,
+fill_route_from_fnhe,verified,exact,1,verified,
+find_exception,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+find_inode_fast,rejected,exact,0,trusted,access beyond struct hlist_node at off 296 size 4
+find_kallsyms_symbol,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+find_lock_task_mm,verified,exact,1,verified,
+find_next_res,verified,exact,1,verified,
+find_unlink_vmap_area,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+find_vmap_area,rejected,exact,0,trusted,R7 invalid mem access 'untrusted_ptr_or_null_'
+finish_automount,verified,exact,1,verified,
+finish_rcuwait,verified,exact,1,verified,
+finish_swait,verified,exact,1,verified,
+finish_task_switch,rejected,exact,1,verified,
+finish_wait,verified,exact,1,verified,
+flags_string,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+flush_tlb_all,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+flush_tlb_func,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+flush_tlb_kernel_range,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+flush_tlb_local,verified,exact,1,verified,
+flush_tlb_mm_range,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+flush_tlb_multi,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+flush_tlb_one_user,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+flush_workqueue_prep_pwqs,rejected,exact,0,trusted,"R2 is ptr_list_head invalid variable offset: off=-108, var_off=(0x0; 0x1fffffffc)"
+fnhe_flush_routes,verified,exact,1,verified,
+fnhe_hashfun,verified,exact,1,verified,
+folio_activate,rejected,exact,1,verified,
+folio_batch_move_lru,rejected,exact,1,verified,
+folio_clear_dirty_for_io,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+folio_lruvec_lock_irq,rejected,exact,1,verified,
+folio_lruvec_lock_irqsave,rejected,exact,1,verified,
+folio_mark_accessed,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1ff8)"
+folio_mark_dirty,verified,exact,1,verified,
+folio_mkclean,verified,exact,0,unknown,load worker ended during this load (signal 9)
+folio_putback_lru,rejected,exact,1,verified,
+folio_referenced,verified,exact,1,verified,
+folio_wait_bit_common,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed
+folio_wait_stable,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+folio_wait_writeback,verified,exact,1,verified,
+folio_wake_bit,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed
+folios_put_refs,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+format_decode,rejected,exact,0,trusted,Global function format_decode() return value not void or scalar. Only those are supported.
+format_flags,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+format_worker_id,verified,exact,1,verified,
+fourcc_string,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store)
+fput,verified,exact,1,verified,
+free_frozen_page_commit,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_ pointer be out of bounds
+free_large_kmalloc,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_'
+free_mnt_ns,verified,exact,1,verified,
+free_one_page,verified,exact,1,verified,
+free_page_is_bad,verified,exact,1,verified,
+free_pages,verified,exact,1,verified,
+free_pcppages_bulk,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_ pointer be out of bounds
+free_percpu,rejected,exact,0,trusted,math between percpu_mem pointer and -2109378560 is not allowed
+free_purged_blocks,verified,exact,1,verified,
+free_tail_page_prepare,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs trusted_ptr_or_null_)
+free_to_partial_list,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+free_to_pcs,rejected,exact,1,verified,
+free_unref_folios,rejected,exact,0,trusted,R7 32-bit pointer arithmetic prohibited
+free_vfsmnt,verified,exact,1,verified,
+free_vm_area,verified,exact,1,verified,
+free_vmap_area_noflush,verified,exact,1,verified,
+free_vmap_area_rb_augment_cb_propagate,rejected,exact,1,verified,
+free_vmap_block,verified,exact,1,verified,
+from_vfsgid,verified,exact,1,verified,
+from_vfsuid,verified,exact,1,verified,
+fsnotify,rejected,exact,0,trusted,R3 invalid mem access 'scalar'
+fsnotify_change,verified,exact,1,verified,
+fsnotify_clear_child_dentry_flag,verified,exact,1,verified,
+fsnotify_data_inode,verified,exact,1,verified,
+fsnotify_destroy_mark,verified,exact,1,verified,
+fsnotify_destroy_marks,rejected,exact,1,verified,
+fsnotify_detach_connector_from_object,rejected,exact,0,trusted,R9 invalid mem access 'scalar'
+fsnotify_detach_mark,verified,exact,1,verified,
+fsnotify_drop_object,verified,exact,1,verified,
+fsnotify_event_needs_parent,verified,exact,1,verified,
+fsnotify_get_mark,verified,exact,1,verified,
+fsnotify_grab_connector,rejected,exact,0,trusted,dereference of modified percpu_ptr_or_null_ ptr R1 off=8 disallowed
+fsnotify_handle_inode_event,verified,exact,1,verified,
+fsnotify_mnt,verified,exact,1,verified,
+fsnotify_put_mark,verified,exact,1,verified,
+fsnotify_untrack_connector,verified,exact,1,verified,
+fsnotify_update_iref,verified,exact,1,verified,
+fsnotify_update_sb_watchers,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+ftrace_dump,verified,exact,1,verified,
+ftrace_dump_one,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+fw_devlink_create_devlink,verified,exact,1,verified,
+fw_devlink_link_device,verified,exact,1,verified,
+fw_devlink_parse_fwtree,rejected,exact,0,trusted,recursive call from fw_devlink_parse_fwtree() to fw_devlink_parse_fwtree()
+fw_devlink_pickup_dangling_consumers,verified,exact,1,verified,
+fw_devlink_unblock_consumers,verified,exact,1,verified,
+fwnode_count_parents,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+fwnode_full_name_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+fwnode_get_next_available_child_node,rejected,exact,0,trusted,R1 must be referenced or trusted
+fwnode_get_next_child_node,verified,exact,1,verified,
+fwnode_get_next_parent,verified,exact,1,verified,
+fwnode_get_next_parent_dev,verified,exact,1,verified,
+fwnode_get_nth_parent,verified,exact,1,verified,
+fwnode_init_without_drv,verified,exact,1,verified,
+fwnode_is_ancestor_of,verified,exact,1,verified,
+fwnode_links_purge_suppliers,rejected,exact,0,trusted,R1 is ptr_list_head invalid negative access: off=-16
+fwnode_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+generation_put,rejected,exact,0,trusted,invalid func unknown#1240
+generic_exec_single,verified,exact,1,verified,
+generic_permission,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+generic_update_time,verified,exact,1,verified,
+get_callchain_entry,verified,exact,1,verified,
+get_data,verified,exact,1,verified,
+get_device_parent,verified,exact,1,verified,
+get_free_pages_noprof,verified,exact,1,verified,
+get_mem_cgroup_from_folio,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+get_mem_cgroup_from_mm,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+get_mm_exe_file,verified,exact,1,verified,
+get_mountpoint,rejected,exact,0,trusted,R8 pointer arithmetic with >>= operator prohibited
+get_page_from_freelist,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+get_perf_callchain,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1fff)"
+get_random_u32,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x24000; 0xfc)"
+get_stack_info,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_or_null_ vs trusted_ptr_)
+get_stack_info_noinstr,rejected,exact,0,trusted,R5 is ptr_cea_exception_stacks invalid negative access: off=-16
+get_symbol_offset,verified,exact,1,verified,
+get_symbol_pos,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+get_task_cred,verified,exact,1,verified,
+get_task_struct.13458,verified,absent,,,
+get_user_pages_fast_only,verified,exact,1,verified,
+get_vm_area_caller,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+get_work_pool,verified,exact,1,verified,
+gfp_pfmemalloc_allowed,verified,exact,1,verified,
+group_sched_out,incomplete,exact,0,trusted,R2 must be referenced or trusted
+grow_tree_refs,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+handle_dots,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_'
+handle_lookup_down,verified,exact,1,verified,
+has_ns_capability_noaudit,verified,exact,1,verified,
+hex_dump_to_buffer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+hex_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+hrtimer_active,verified,exact,1,verified,
+hrtimer_bases_first,verified,exact,1,verified,
+hrtimer_forward,verified,exact,1,verified,
+hrtimer_reprogram,verified,exact,1,verified,
+hrtimer_setup_sleeper_on_stack,verified,exact,1,verified,
+hrtimer_start_range_ns,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_'
+hrtimer_try_to_cancel,verified,exact,1,verified,
+hrtimer_update_next_event,verified,exact,1,verified,
+ida_alloc_range,verified,exact,1,verified,
+ida_free,verified,exact,1,verified,
+idr_alloc_cyclic,verified,exact,1,verified,
+idr_alloc_u32,verified,exact,1,verified,
+idr_destroy,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+idr_for_each,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+idr_get_free,rejected,exact,0,trusted,R12 invalid mem access 'scalar'
+ilookup,verified,exact,1,verified,
+in_group_p,verified,exact,1,verified,
+in_task_stack,verified,exact,1,verified,
+inactive_is_low,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+inet_addr_hash,verified,exact,1,verified,
+inet_select_addr,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+info_print_prefix,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds
+init_file,verified,exact,1,verified,
+init_pwq,rejected,exact,0,trusted,R1 invalid mem access 'trusted_ptr_or_null_'
+init_rescuer,verified,exact,1,verified,
+init_worker_pool,verified,exact,1,verified,
+inode_cgwb_move_to_attached,verified,exact,1,verified,
+inode_io_list_move_locked,incomplete,exact,1,verified,
+inode_maybe_inc_iversion,verified,exact,1,verified,
+inode_newsize_ok,verified,exact,1,verified,
+inode_owner_or_capable,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+inode_permission,incomplete,exact,1,verified,
+inode_set_ctime_current,verified,exact,1,verified,
+inode_set_ctime_deleg,verified,exact,1,verified,
+inode_set_ctime_to_ts,verified,exact,1,verified,
+inode_sync_complete,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+inode_update_time,verified,exact,1,verified,
+inode_wait_for_writeback,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+insert_vmap_area,rejected,exact,0,trusted,R8 invalid mem access 'scalar'
+insert_vmap_area_augment,rejected,exact,0,trusted,R5 is ptr_rb_node invalid negative access: off=-16
+insert_work,rejected,exact,0,trusted,R5 bitwise operator |= on pointer prohibited
+install_unbound_pwq,rejected,exact,0,trusted,"R5 unbounded memory access, make sure to bounds check any such access"
+internal_add_timer,verified,exact,1,verified,
+internal_create_group,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+internal_create_groups,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+invoke_rcu_core,verified,exact,1,verified,
+io_schedule_prepare,verified,exact,1,verified,
+iomem_map_sanity_check,verified,exact,1,verified,
+ioremap_change_attr,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+ioremap_page_range,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+iounmap,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+ip_addr_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+ip_check_mc_rcu,rejected,exact,1,verified,
+ip_neigh_gw4,rejected,exact,0,trusted,R1 pointer arithmetic with >>= operator prohibited
+ip_route_output_key_hash,verified,exact,1,verified,
+ip_route_output_key_hash_rcu,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+iput,verified,exact,1,verified,
+irq_fpu_usable,verified,exact,1,verified,
+irq_work_claim,verified,exact,1,verified,
+irq_work_queue,verified,exact,1,verified,
+irq_work_queue_on,verified,exact,1,verified,
+irq_work_sync,verified,exact,1,verified,
+is_bpf_text_address,verified,exact,1,verified,
+is_free_buddy_page,rejected,exact,0,trusted,R12 invalid mem access 'scalar'
+is_module_text_address,verified,exact,1,verified,
+is_subdir,verified,exact,1,verified,
+is_valid_gup_args,verified,exact,1,verified,
+isolate_lru_folios,rejected,exact,0,trusted,"R4 is ptr_lruvec invalid variable offset: off=0, var_off=(0x0; 0xffffffff0)"
+jhash,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds
+kallsyms_expand_symbol,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+kallsyms_lookup_buildid,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+kernel_file_open,verified,exact,1,verified,
+kernel_fpu_begin_mask,rejected,exact,0,trusted,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct
+kernel_fpu_end,verified,exact,1,verified,
+kernel_init_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+kernel_text_address,verified,exact,1,verified,
+kernfs_activate,verified,exact,1,verified,
+kernfs_activate_one,verified,exact,1,verified,
+kernfs_active,verified,exact,1,verified,
+kernfs_add_one,rejected,exact,0,trusted,R1 must be referenced or trusted
+kernfs_create_dir_ns,verified,exact,1,verified,
+kernfs_create_link,verified,exact,1,verified,
+kernfs_drain,verified,exact,1,verified,
+kernfs_drain_open_files,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed
+kernfs_find_and_get_node_by_id,verified,exact,1,verified,
+kernfs_find_and_get_ns,verified,exact,1,verified,
+kernfs_find_ns,verified,exact,1,verified,
+kernfs_link_sibling,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_or_null_ vs untrusted_ptr_)
+kernfs_name_compare,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+kernfs_name_hash,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+kernfs_new_node,verified,exact,1,verified,
+kernfs_next_descendant_post,rejected,exact,1,verified,
+kernfs_notify,verified,exact,1,verified,
+kernfs_path_from_node,verified,exact,1,verified,
+kernfs_path_from_node_locked,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed
+kernfs_put,rejected,exact,0,trusted,recursive call from kernfs_put() to kernfs_put()
+kernfs_remove,verified,exact,1,verified,
+kernfs_remove_by_name_ns,verified,exact,1,verified,
+kernfs_should_drain_open_files,verified,exact,1,verified,
+kernfs_unlink_sibling,verified,exact,1,verified,
+kfree,rejected,exact,0,trusted,recursive call from __free_slab() to kfree()
+kfree_nolock,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+kfree_skb_list_reason,verified,exact,1,verified,
+kfree_skbmem,rejected,exact,0,trusted,access beyond struct sk_buff at off 208 size 4
+kick_pool,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+kick_process,verified,exact,1,verified,
+klist_add_tail,verified,exact,1,verified,
+klist_dec_and_del,incomplete,exact,1,verified,
+klist_iter_init_node,verified,exact,1,verified,
+klist_next,rejected,exact,0,trusted,access beyond struct list_head at off 16 size 4
+klist_node_init,verified,exact,1,verified,
+klist_put,verified,exact,1,verified,
+klist_remove,rejected,exact,1,verified,
+kmalloc_fix_flags,verified,exact,1,verified,
+kmalloc_nolock_noprof,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+kmalloc_reserve,verified,exact,1,verified,
+kmalloc_size_roundup,verified,exact,1,verified,
+kmem_cache_alloc_bulk_noprof,rejected,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+kmem_cache_alloc_lru_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+kmem_cache_alloc_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+kmem_cache_alloc_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+kmem_cache_free,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+kmem_cache_free_bulk,rejected,exact,0,trusted,value -17179869184 makes mem_or_null pointer be out of bounds
+kmsg_dump_desc,verified,exact,1,verified,
+kobj_kset_leave,verified,exact,1,verified,
+kobject_add,verified,exact,1,verified,
+kobject_add_varg,verified,exact,1,verified,
+kobject_create_and_add,verified,exact,1,verified,
+kobject_del,verified,exact,1,verified,
+kobject_get,verified,exact,1,verified,
+kobject_get_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+kobject_init,verified,exact,1,verified,
+kobject_put,incomplete,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+kobject_set_name_vargs,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+kobject_uevent_env,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+kobject_uevent_net_broadcast,incomplete,exact,0,trusted,cannot access ptr member next with moff 0 in struct (anon) with off 0 size 4
+kref_get.29730,verified,absent,,,
+kstrdup,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access"
+kswapd_try_clear_hopeless,verified,exact,1,verified,
+kthread_bind_mask,verified,exact,1,verified,
+kthread_create_on_node,verified,exact,1,verified,
+kthread_flush_work,verified,exact,1,verified,
+kthread_flush_worker,verified,exact,1,verified,
+kthread_insert_work,verified,exact,1,verified,
+kthread_insert_work_sanity_check,verified,exact,1,verified,
+kthread_probe_data,verified,exact,1,verified,
+kthread_queue_work,verified,exact,1,verified,
+kthread_set_per_cpu,verified,exact,1,verified,
+kthread_stop,verified,exact,1,verified,
+kthread_stop_put,verified,exact,1,verified,
+kthread_unpark,verified,exact,1,verified,
+ktime_get,verified,exact,1,verified,
+ktime_get_coarse_real_ts64,verified,exact,1,verified,
+ktime_get_coarse_real_ts64_mg,verified,exact,1,verified,
+ktime_get_real_ts64,verified,exact,1,verified,
+ktime_get_real_ts64_mg,verified,exact,1,verified,
+ktime_get_with_offset,verified,exact,1,verified,
+kvasprintf,verified,exact,1,verified,
+kvasprintf_const,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+kvfree,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+kvfree_call_rcu,verified,exact,1,verified,
+l1d_flush_evaluate,verified,exact,1,verified,
+lease_alloc,verified,exact,1,verified,
+lease_dispose_list,verified,exact,1,verified,
+lease_modify,verified,exact,1,verified,
+leases_conflict,verified,exact,1,verified,
+legitimize_links,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds
+legitimize_root,verified,exact,1,verified,
+link_path_walk,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+list_lru_add,rejected,exact,0,trusted,R7 invalid mem access 'scalar'
+list_lru_add_obj,verified,exact,1,verified,
+list_lru_del,rejected,exact,1,verified,
+list_lru_del_obj,verified,exact,1,verified,
+list_sort,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+llist_add.17653,verified,absent,,,
+local_clock,verified,exact,1,verified,
+local_clock_noinstr,verified,exact,1,verified,
+lock_for_kill,verified,exact,1,verified,
+lock_hrtimer_base,verified,exact,1,verified,
+lock_mount_exact,verified,exact,0,unknown,load worker ended during this load (signal 9)
+lock_task_sighand,verified,exact,1,verified,
+lock_timer_base,verified,exact,1,verified,
+lockref_get,verified,exact,1,verified,
+lockref_get_not_dead,verified,exact,1,verified,
+lockref_get_not_zero,verified,exact,1,verified,
+lockref_put_return,verified,exact,1,verified,
+locks_alloc_lease,verified,exact,1,verified,
+locks_release_private,verified,exact,1,verified,
+locks_unlink_lock_ctx,verified,exact,1,verified,
+locks_wake_up_blocks,verified,exact,1,verified,
+lookup_address_in_pgd_attr,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+lookup_fast,verified,exact,1,verified,
+lookup_mnt,verified,exact,1,verified,
+lookup_mountpoint,rejected,exact,0,trusted,R5 pointer += pointer prohibited
+lookup_slow,verified,exact,1,verified,
+lowest_in_progress,verified,exact,1,verified,
+lru_add_drain,verified,exact,1,verified,
+lru_add_drain_cpu,verified,exact,1,verified,
+lru_note_cost_refault,verified,exact,1,verified,
+lru_note_cost_unlock_irq,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_'
+lruvec_lru_size,rejected,exact,0,trusted,"R8 is ptr_mem_cgroup_per_node invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+lruvec_page_state,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access"
+lruvec_stat_mod_folio,verified,exact,1,verified,
+lruvec_unlock_irq,verified,exact,1,verified,
+mac_address_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=5 size=1"
+make_vfsgid,verified,exact,1,verified,
+make_vfsuid,verified,exact,1,verified,
+make_visible,rejected,exact,0,trusted,R3 pointer += pointer prohibited
+map_id_range_down,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+map_id_range_up,rejected,exact,1,verified,
+mark_oom_victim,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+may_setattr,verified,exact,1,verified,
+may_write_xattr,verified,exact,1,verified,
+maybe_free_mountpoint,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+mem_cgroup_calculate_protection,verified,exact,1,verified,
+mem_cgroup_flush_stats_ratelimited,verified,exact,1,verified,
+mem_cgroup_from_virt,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+mem_cgroup_get_oom_group,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+mem_cgroup_iter,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+mem_cgroup_iter_break,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+mem_cgroup_out_of_memory,verified,exact,1,verified,
+mem_cgroup_print_oom_context,verified,exact,1,verified,
+mem_cgroup_print_oom_group,verified,exact,1,verified,
+mem_cgroup_print_oom_meminfo,verified,exact,1,verified,
+mem_cgroup_scan_tasks,verified,exact,1,verified,
+mem_cgroup_show_protected_memory,verified,exact,1,verified,
+mem_cgroup_update_lru_size,rejected,exact,0,trusted,value -85899345920 makes trusted_ptr_or_null_ pointer be out of bounds
+memcg_alloc_abort_single,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+memcg_events,verified,exact,1,verified,
+memcg_list_lru_alloc,verified,exact,1,verified,
+memcg_page_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds
+memchr,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+memory_stat_format,verified,exact,1,verified,
+memtype_kernel_map_sync,verified,exact,1,verified,
+memtype_reserve,verified,exact,1,verified,
+mm_free_global_asid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+mmap_action_prepare,verified,exact,1,verified,
+mnt_change_mountpoint,verified,exact,1,verified,
+mnt_get_write_access,verified,exact,1,verified,
+mnt_idmap_get,verified,exact,0,unknown,load worker ended during this load (signal 9)
+mnt_idmap_put,verified,exact,1,verified,
+mnt_put_write_access,verified,exact,1,verified,
+mntput_no_expire,verified,exact,1,verified,
+mod_delayed_work_on,verified,exact,1,verified,
+mod_find,verified,exact,1,verified,
+mod_lruvec_state,rejected,exact,0,trusted,"invalid access to memory, mem_size=144 off=-64 size=8"
+mod_memcg_lruvec_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds
+mod_memcg_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds
+mod_node_page_state,rejected,exact,0,trusted,"R1 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+mod_zone_page_state,rejected,exact,0,trusted,"R1 is ptr_zone invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+module_address_lookup,verified,exact,1,verified,
+module_flags,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+move_folios_to_lru,rejected,exact,0,trusted,access beyond struct list_head at off 44 size 4
+move_freepages_block,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+move_queued_task,verified,exact,1,verified,
+msg_add_dict_text,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed
+msg_add_ext_text,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+mutex_lock,verified,exact,1,verified,
+mutex_trylock,rejected,exact,0,trusted,R4 bitwise operator |= on pointer prohibited
+mutex_unlock,verified,exact,1,verified,
+namespace_unlock,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_'
+napi_pp_put_page,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+native_sched_clock,verified,exact,1,verified,
+native_write_cr4,verified,exact,1,verified,
+nbcon_context_can_proceed,verified,exact,1,verified,
+nbcon_context_release,verified,exact,1,verified,
+nbcon_context_try_acquire,verified,exact,1,verified,
+nbcon_context_try_acquire_requested,verified,exact,1,verified,
+nbcon_cpu_emergency_exit,verified,exact,1,verified,
+nbcon_emit_next_record,verified,exact,1,verified,
+nbcon_emit_one,verified,exact,1,verified,
+nbcon_get_cpu_emergency_nesting,verified,exact,1,verified,
+nbcon_kthreads_wake,rejected,exact,0,trusted,R6 is ptr_hlist_node invalid negative access: off=-40
+nbcon_legacy_emit_next_record,verified,exact,1,verified,
+nd_alloc_stack,incomplete,exact,1,verified,
+nd_jump_root,rejected,exact,0,trusted,R8 invalid mem access 'untrusted_ptr_or_null_'
+need_active_balance,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+neigh_cleanup_and_release,verified,exact,1,verified,
+neigh_del_timer,verified,exact,1,verified,
+neigh_destroy,rejected,exact,0,trusted,R7 invalid mem access 'trusted_ptr_or_null_'
+neigh_hash_alloc,verified,exact,1,verified,
+neigh_lookup,rejected,exact,0,trusted,access beyond struct hlist_node at off 72 size 4
+neigh_mark_dead,verified,exact,1,verified,
+neigh_remove_one,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+nested_bucket_table_free,rejected,exact,0,trusted,"invalid access to memory, mem_size=64 off=64 size=8"
+nested_table_free,rejected,exact,0,trusted,recursive call from nested_table_free() to nested_table_free()
+netdev_bits,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+netdev_core_pick_tx,verified,exact,1,verified,
+netdev_core_stats_alloc,verified,exact,1,verified,
+netdev_core_stats_inc,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem"
+netdev_pick_tx,rejected,exact,0,trusted,"R2 is ptr_net_device invalid variable offset: off=64, var_off=(0x0; 0x3fc)"
+netdev_tx_queue_mapping,verified,exact,1,verified,
+netif_skb_features,verified,exact,1,verified,
+netlink_broadcast_filtered,rejected,exact,0,trusted,access beyond struct hlist_node at off 96 size 4
+netlink_deliver_tap,verified,exact,1,verified,
+netlink_has_listeners,rejected,exact,0,trusted,"invalid access to memory, mem_size=728 off=728 size=8"
+netlink_overrun,rejected,exact,0,trusted,access beyond struct sock at off 768 size 8
+netlink_set_err,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+netlink_skb_set_owner_r,verified,exact,1,verified,
+netlink_trim,rejected,exact,0,trusted,invalid func unknown#1072
+new_slab,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+nexthop_get_nhc_lookup,incomplete,exact,0,unknown,no terminating verifier diagnostic
+nla_put,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds
+nmi_cpu_backtrace,verified,exact,1,verified,
+nmi_trigger_cpumask_backtrace,verified,exact,1,verified,
+node_dirty_ok,verified,exact,1,verified,
+node_tag_clear,rejected,exact,0,trusted,"R1 is ptr_xa_node invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)"
+note_gp_changes,verified,exact,1,verified,
+notifier_call_chain,verified,exact,1,verified,
+notify_change,verified,exact,1,verified,
+ns_capable_common,verified,exact,1,verified,
+number,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+obj_cgroup_charge,verified,exact,1,verified,
+obj_cgroup_charge_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+obj_cgroup_put,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+obj_cgroup_uncharge_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+on_each_cpu_cond_mask,verified,exact,1,verified,
+oom_badness,verified,exact,1,verified,
+oom_evaluate_task,verified,exact,1,verified,
+oom_kill_process,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+osq_lock,verified,exact,1,verified,
+osq_unlock,verified,exact,1,verified,
+out_of_memory,rejected,exact,1,verified,
+ovl_change_flags,verified,exact,1,verified,
+ovl_check_metacopy_xattr,verified,exact,1,verified,
+ovl_copyattr,verified,exact,1,verified,
+ovl_dentry_set_lowerdata,verified,exact,1,verified,
+ovl_dentry_update_reval,verified,exact,1,verified,
+ovl_dir_open_realfile,verified,exact,1,verified,
+ovl_dir_real_file,verified,exact,1,verified,
+ovl_ensure_verity_loaded,verified,exact,1,verified,
+ovl_fsync,verified,exact,1,verified,
+ovl_has_upperdata,verified,exact,1,verified,
+ovl_i_path_real,rejected,exact,0,trusted,R4 invalid mem access 'scalar'
+ovl_is_metacopy_dentry,verified,exact,1,verified,
+ovl_lookup_data_layers,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+ovl_mmap,verified,exact,1,verified,
+ovl_open_realfile,verified,exact,1,verified,
+ovl_path_lowerdata,verified,exact,1,verified,
+ovl_path_open,verified,exact,1,verified,
+ovl_path_real,verified,exact,1,verified,
+ovl_path_realdata,verified,exact,1,verified,
+ovl_path_type,rejected,exact,1,verified,
+ovl_read_iter,verified,exact,1,verified,
+ovl_real_file,verified,exact,1,verified,
+ovl_real_file_path,rejected,exact,1,verified,
+ovl_validate_verity,verified,exact,1,verified,
+ovl_verify_lowerdata,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8
+ovl_write_iter,verified,exact,1,verified,
+p4d_clear_bad,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+page_bad_reason,verified,exact,1,verified,
+page_counter_cancel,verified,exact,1,verified,
+page_counter_charge,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+page_counter_try_charge,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+page_is_ram,verified,exact,1,verified,
+page_pool_producer_lock,verified,exact,0,unknown,load worker ended during this load (signal 9)
+page_pool_put_unrefed_netmem,rejected,exact,0,trusted,R7 invalid mem access 'scalar'
+pagecache_isize_extended,rejected,exact,0,trusted,R1 must be referenced or trusted
+panic,verified,exact,1,verified,
+panic_on_rcu_stall,verified,exact,1,verified,
+panic_smp_self_stop,verified,exact,1,verified,
+parent_len,rejected,exact,0,trusted,"R3 min value is negative, either use unsigned index or do a if (index >=0) check."
+path_get,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem"
+path_init,rejected,exact,0,trusted,R3 invalid mem access 'scalar'
+path_is_under,verified,exact,1,verified,
+path_lookupat,verified,exact,1,verified,
+path_put,verified,exact,1,verified,
+pci_acpi_cleanup,rejected,exact,1,verified,
+pcpu_alloc_area,verified,exact,1,verified,
+pcpu_alloc_noprof,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_'
+pcpu_block_refresh_hint,rejected,exact,0,trusted,value -68719476736 makes mem pointer be out of bounds
+pcpu_block_update,verified,exact,1,verified,
+pcpu_block_update_hint_alloc,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+pcpu_chunk_populated,verified,exact,1,verified,
+pcpu_chunk_refresh_hint,verified,exact,1,verified,
+pcpu_chunk_relocate,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_'
+pcpu_create_chunk,verified,exact,1,verified,
+pcpu_find_block_fit,verified,exact,1,verified,
+pcpu_free_area,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+pcpu_free_chunk,verified,exact,1,verified,
+pcpu_free_pages,rejected,exact,0,trusted,value -17179869184 makes mem pointer be out of bounds
+pcpu_get_pages,verified,exact,1,verified,
+pcpu_get_vm_areas,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+pcpu_init_md_blocks,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_or_null_)
+pcpu_mem_zalloc,verified,exact,1,verified,
+pcpu_next_fit_region,rejected,exact,0,trusted,R12 invalid mem access 'scalar'
+pcpu_next_md_free_region,rejected,exact,0,trusted,R5 invalid mem access 'scalar'
+pcpu_populate_chunk,rejected,exact,0,trusted,value -17179869184 makes mem pointer be out of bounds
+peek_next_entry,verified,exact,1,verified,
+peernet2id,verified,exact,1,verified,
+percpu_counter_add_batch,verified,exact,1,verified,
+percpu_counter_destroy_many,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+percpu_rwsem_wait,rejected,exact,1,verified,
+perf_adjust_period,verified,exact,1,verified,
+perf_arch_instruction_pointer,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=20482, var_off=(0x0; 0x78)"
+perf_callchain,verified,exact,1,verified,
+perf_callchain_kernel,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_callchain_user,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+perf_clear_dirty_counters,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)"
+perf_ctx_disable,rejected,exact,1,verified,
+perf_ctx_enable,rejected,exact,1,verified,
+perf_ctx_lock,verified,exact,1,verified,
+perf_ctx_sched_task_cb,rejected,exact,1,verified,
+perf_ctx_unlock,verified,exact,1,verified,
+perf_event__output_id_sample,verified,exact,1,verified,
+perf_event_aux_pause,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+perf_event_groups_first,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=620 size=4"
+perf_event_groups_next,verified,exact,1,verified,
+perf_event_pid,verified,exact,1,verified,
+perf_event_sched_in,verified,exact,1,verified,
+perf_event_set_state,verified,exact,1,verified,
+perf_event_sync_stat,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_'
+perf_event_throttle,verified,exact,1,verified,
+perf_event_throttle_group,verified,exact,1,verified,
+perf_event_tid,verified,exact,1,verified,
+perf_event_update_time,verified,exact,1,verified,
+perf_event_update_userpage,verified,exact,1,verified,
+perf_exclude_event,verified,exact,1,verified,
+perf_get_page_size,rejected,exact,0,trusted,invalid func unknown#440
+perf_get_regs_user,verified,exact,1,verified,
+perf_iterate_sb,rejected,exact,1,verified,
+perf_log_throttle,verified,exact,1,verified,
+perf_mux_hrtimer_restart,verified,exact,1,verified,
+perf_output_begin,verified,exact,1,verified,
+perf_output_copy,rejected,exact,0,trusted,R0 invalid mem access 'untrusted_ptr_or_null_'
+perf_output_end,verified,exact,1,verified,
+perf_output_put_handle,verified,exact,1,verified,
+perf_output_wakeup,verified,exact,1,verified,
+perf_pmu_sched_task,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+perf_prepare_sample,rejected,exact,0,trusted,invalid func unknown#1072
+perf_swevent_event,verified,exact,1,verified,
+perf_swevent_overflow,verified,exact,1,verified,
+perf_swevent_set_period,verified,exact,1,verified,
+pfn_valid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+pgd_clear_bad,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+pgd_free,rejected,exact,0,trusted,math between mem_or_null pointer and 2147483648 is not allowed
+pgdat_balanced,rejected,exact,0,trusted,R9 pointer += pointer prohibited
+pick_link,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+pick_next_entity,rejected,exact,0,trusted,R7 invalid mem access 'scalar'
+pick_next_task_fair,verified,exact,1,verified,
+pick_task_fair,verified,exact,1,verified,
+pidfs_free_pid,verified,exact,1,verified,
+pmd_clear_bad,verified,exact,1,verified,
+pmd_free_pte_page,verified,exact,1,verified,
+pmd_set_huge,verified,exact,1,verified,
+pointer,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds
+populate_pmd,rejected,exact,0,trusted,R6 invalid mem access 'scalar'
+populate_pte,rejected,exact,0,trusted,R5 invalid mem access 'scalar'
+pr_cont_kernfs_path,verified,exact,1,verified,
+pr_cont_pool_info,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+pr_cont_work,verified,exact,1,verified,
+pr_cont_work_flush,verified,exact,1,verified,
+pr_cont_worker_id,verified,exact,1,verified,
+prandom_u32_state,verified,exact,1,verified,
+prb_commit,verified,exact,1,verified,
+prb_first_seq,verified,exact,1,verified,
+prb_next_reserve_seq,verified,exact,1,verified,
+prb_reserve,rejected,exact,0,trusted,R8 invalid mem access 'untrusted_ptr_or_null_'
+prb_reserve_in_last,rejected,exact,0,trusted,math between rdonly_mem pointer and register with unbounded min value is not allowed
+preempt_model_str,verified,exact,1,verified,
+preempt_schedule,verified,exact,1,verified,
+preempt_schedule_notrace,verified,exact,1,verified,
+preempt_schedule_notrace_thunk,not-in-census,absent,,,
+preempt_schedule_thunk,not-in-census,absent,,,
+preload_this_cpu_lock,verified,exact,1,verified,
+prep_compound_page,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+prep_new_page,verified,exact,1,verified,
+prepare_to_swait_event,rejected,exact,1,verified,
+prepare_to_wait,rejected,exact,1,verified,
+prepare_to_wait_event,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_'
+prepend,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds
+prepend_name,verified,exact,1,verified,
+prepend_path,rejected,exact,1,verified,
+print_cfs_rq,verified,exact,1,verified,
+print_cfs_stats,verified,exact,1,verified,
+print_cpu.7544,incomplete,absent,,,
+print_dl_rq,verified,exact,1,verified,
+print_hex_dump,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+print_modules,rejected,exact,1,verified,
+print_rt_rq,verified,exact,1,verified,
+print_rt_stats,verified,exact,1,verified,
+print_stop_info,verified,exact,1,verified,
+print_tickdevice,verified,exact,1,verified,
+print_trace_line,verified,exact,1,verified,
+print_worker_info,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1
+printk_get_console_flush_type,verified,exact,1,verified,
+printk_get_console_flush_type.5815,verified,exact,1,verified,
+printk_get_next_message,rejected,exact,0,trusted,R1 must be referenced or trusted
+printk_legacy_allow_panic_sync,verified,exact,1,verified,
+printk_sprint,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range
+printk_trigger_flush,verified,exact,1,verified,
+propagate_mount_unlock,rejected,exact,1,verified,
+propagate_protected_usage,verified,exact,1,verified,
+propagate_umount,rejected,exact,0,trusted,invalid read from stack R2 off=120 size=4
+pskb_expand_head,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+pud_free_pmd_page,rejected,exact,0,trusted,R2 invalid mem access 'scalar'
+pud_set_huge,verified,exact,1,verified,
+purge_fragmented_block,verified,exact,1,verified,
+purge_vmap_node,rejected,exact,0,trusted,"R2 is ptr_work_struct invalid variable offset: off=0, var_off=(0xffffffffffffe000; 0x1ff8)"
+put_css_set_locked,rejected,exact,0,trusted,recursive call from put_css_set_locked() to put_css_set_locked()
+put_dec,verified,exact,1,verified,
+put_dec_full8,verified,exact,1,verified,
+put_link,verified,exact,1,verified,
+put_pid,rejected,exact,0,trusted,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+put_prev_set_next_task,verified,exact,1,verified,
+put_pwq_unlocked,verified,exact,1,verified,
+put_task_stack,verified,exact,1,verified,
+put_unbound_pool,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+putname,verified,exact,1,verified,
+pvm_determine_end_from_reverse,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+pwq_activate_first_inactive,verified,exact,1,verified,
+pwq_dec_nr_in_flight,rejected,exact,0,trusted,"R2 is ptr_pool_workqueue invalid variable offset: off=28, var_off=(0x0; 0x3c)"
+pwq_tryinc_nr_active,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+qdisc_pkt_len_segs_init,verified,exact,1,verified,
+qdisc_run_begin,verified,exact,1,verified,
+qdisc_run_end,verified,exact,1,verified,
+queue_delayed_work_on,verified,exact,1,verified,
+queue_oom_reaper,rejected,exact,0,trusted,access beyond struct (anon) at off 0 size 8
+queue_work_on,verified,exact,1,verified,
+queued_read_lock_slowpath,verified,exact,1,verified,
+queued_spin_lock_slowpath,rejected,exact,0,trusted,value -34359738368 makes ptr_ pointer be out of bounds
+radix_tree_delete_item,verified,exact,1,verified,
+radix_tree_extend,rejected,exact,0,trusted,R3 invalid mem access 'scalar'
+radix_tree_next_chunk,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_'
+radix_tree_node_alloc,rejected,exact,1,verified,
+rb_advance_iter,verified,exact,1,verified,
+rb_advance_reader,verified,exact,1,verified,
+rb_buffer_peek,verified,exact,1,verified,
+rb_erase,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_'
+rb_erase_linked,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+rb_get_reader_page,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+rb_inc_iter,rejected,exact,1,verified,
+rb_insert_color,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_'
+rb_iter_head_event,rejected,exact,0,trusted,R7 invalid mem access 'untrusted_ptr_or_null_'
+rb_iter_reset,verified,exact,1,verified,
+rb_set_head_page,verified,exact,1,verified,
+rcu_accelerate_cbs,verified,exact,1,verified,
+rcu_accelerate_cbs_unlocked,verified,exact,1,verified,
+rcu_advance_cbs,verified,exact,1,verified,
+rcu_exp_jiffies_till_stall_check,verified,exact,1,verified,
+rcu_exp_sel_wait_wake,rejected,exact,0,trusted,value -1374389534720 makes ptr_ pointer be out of bounds
+rcu_force_quiescent_state,verified,exact,1,verified,
+rcu_gpnum_ovf,verified,exact,1,verified,
+rcu_is_watching,verified,exact,1,verified,
+rcu_momentary_eqs,verified,exact,1,verified,
+rcu_note_context_switch,verified,exact,1,verified,
+rcu_poll_gp_seq_end,verified,exact,1,verified,
+rcu_poll_gp_seq_end_unlocked,verified,exact,1,verified,
+rcu_poll_gp_seq_start,verified,exact,1,verified,
+rcu_poll_gp_seq_start_unlocked,verified,exact,1,verified,
+rcu_qs,verified,exact,1,verified,
+rcu_segcblist_accelerate,verified,exact,1,verified,
+rcu_segcblist_advance,verified,exact,1,verified,
+rcu_start_this_gp,verified,exact,1,verified,
+rcuref_get_slowpath,verified,exact,1,verified,
+rcuref_put_slowpath,verified,exact,1,verified,
+rcuwait_wake_up,verified,exact,1,verified,
+reap_dying_workers,verified,exact,1,verified,
+reclaim_and_purge_vmap_areas,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+reclaim_high,verified,exact,1,verified,
+reclaim_list_global,rejected,exact,0,trusted,R9 is ptr_rb_node invalid negative access: off=-16
+reclaim_throttle,verified,exact,1,verified,
+record_print_text,rejected,exact,0,trusted,invalid read from stack R3 off=0 size=1
+redirty_tail_locked,verified,exact,1,verified,
+refcount_dec_and_lock,verified,exact,1,verified,
+refcount_dec_and_test,verified,exact,1,verified,
+refcount_dec_not_one,verified,exact,1,verified,
+refcount_inc.29729,verified,absent,,,
+refcount_inc.31481,verified,absent,,,
+refill_obj_stock,verified,exact,1,verified,
+refill_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+release_dentry_name_snapshot,verified,exact,1,verified,
+release_nodes,verified,exact,1,verified,
+release_pages,rejected,exact,0,trusted,"arg#0 has pointer tag, but is not a pointer type"
+remap_pfn_range_prepare,verified,exact,1,verified,
+remove_files,verified,exact,1,verified,
+remove_hrtimer,verified,exact,1,verified,
+remove_nodes,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+remove_vm_area,verified,exact,1,verified,
+replenish_dl_entity,rejected,exact,1,verified,
+replenish_dl_new_period,verified,exact,1,verified,
+reserve_highatomic_pageblock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+resource_or_range,rejected,exact,0,trusted,cannot return stack pointer to the caller
+restore_nameidata,verified,exact,1,verified,
+restricted_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+rethook_find_ret_addr,rejected,exact,1,verified,
+rhashtable_free_and_destroy,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+ring_buffer_consume,rejected,exact,0,trusted,"R1 is ptr_trace_buffer invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+ring_buffer_empty_cpu,rejected,exact,0,trusted,"R4 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+ring_buffer_event_length,rejected,exact,0,trusted,"invalid access to memory, mem_size=4 off=4 size=4"
+ring_buffer_get,verified,exact,1,verified,
+ring_buffer_iter_advance,verified,exact,1,verified,
+ring_buffer_iter_empty,rejected,exact,0,trusted,R8 invalid mem access 'untrusted_ptr_or_null_'
+ring_buffer_iter_peek,verified,exact,1,verified,
+ring_buffer_overruns,verified,exact,1,verified,
+ring_buffer_peek,rejected,exact,0,trusted,"R1 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)"
+ring_buffer_put,verified,exact,1,verified,
+ring_buffer_record_off,verified,exact,1,verified,
+rmap_walk,verified,exact,1,verified,
+rmap_walk_locked,verified,exact,1,verified,
+rt_add_uncached_list,verified,exact,1,verified,
+rt_bind_exception,verified,exact,1,verified,
+rt_cache_route,rejected,exact,1,verified,
+rt_cache_valid,verified,exact,1,verified,
+rt_dst_alloc,verified,exact,1,verified,
+rt_set_nexthop,verified,exact,1,verified,
+rw_verify_area,verified,exact,1,verified,
+rwsem_down_read_slowpath,rejected,exact,0,trusted,R6 bitwise operator |= on pointer prohibited
+rwsem_down_write_slowpath,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+rwsem_mark_wake,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs fp)
+rwsem_spin_on_owner,verified,exact,1,verified,
+rwsem_wake,verified,exact,1,verified,
+save_fpregs_to_fpstate,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+sb_init_dio_done_wq,verified,exact,1,verified,
+sbitmap_any_bit_set,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+sbitmap_find_bit,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_'
+sbitmap_get,verified,exact,1,verified,
+sch_direct_xmit,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+sched_balance_rq,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+sched_change_begin,verified,exact,1,verified,
+sched_change_end,verified,exact,1,verified,
+sched_clock,verified,exact,1,verified,
+sched_clock_cpu,verified,exact,1,verified,
+sched_show_task,verified,exact,1,verified,
+sched_use_asym_prio,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_'
+schedule,verified,exact,1,verified,
+schedule_drain_work,verified,exact,1,verified,
+schedule_hrtimeout_range_clock,verified,exact,1,verified,
+schedule_timeout,rejected,exact,1,verified,
+schedule_timeout_idle,rejected,exact,1,verified,
+schedule_timeout_killable,rejected,exact,1,verified,
+schedule_timeout_uninterruptible,verified,exact,1,verified,
+scnprintf,verified,exact,1,verified,
+security_audit_rule_match,verified,exact,1,verified,
+security_backing_file_alloc,verified,exact,1,verified,
+security_backing_file_free,verified,exact,1,verified,
+security_capable,verified,exact,1,verified,
+security_current_getlsmprop_subj,verified,exact,1,verified,
+security_file_alloc,verified,exact,1,verified,
+security_file_free,verified,exact,1,verified,
+security_file_open,verified,exact,1,verified,
+security_file_set_fowner,verified,exact,1,verified,
+security_inode_follow_link,verified,exact,1,verified,
+security_inode_getsecurity,verified,exact,1,verified,
+security_inode_getxattr,verified,exact,1,verified,
+security_inode_killpriv,verified,exact,1,verified,
+security_inode_need_killpriv,verified,exact,1,verified,
+security_inode_permission,verified,exact,1,verified,
+security_inode_post_setattr,verified,exact,1,verified,
+security_inode_setattr,verified,exact,1,verified,
+security_kernfs_init_security,verified,exact,1,verified,
+security_lsmprop_to_secctx,verified,exact,1,verified,
+security_mmap_backing_file,verified,exact,1,verified,
+security_release_secctx,verified,exact,1,verified,
+security_sock_rcv_skb,verified,exact,1,verified,
+select_task_rq,verified,exact,1,verified,
+send_signal_locked,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+seq_buf_do_printk,rejected,exact,0,trusted,infinite loop detected at insn 49
+seq_buf_printf,verified,exact,1,verified,
+seq_buf_puts,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+seq_buf_vprintf,verified,exact,1,verified,
+seq_printf,verified,exact,1,verified,
+seq_vprintf,verified,exact,1,verified,
+set_cpus_allowed_force,verified,exact,1,verified,
+set_field_width,verified,exact,1,verified,
+set_load_weight,verified,exact,1,verified,
+set_normalized_timespec64,verified,exact,1,verified,
+set_precision,verified,exact,1,verified,
+set_primary_fwnode,verified,exact,1,verified,
+set_ps_flags,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_'
+set_root.16455,rejected,absent,,,
+set_shrinker_bit,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+set_task_cpu,verified,exact,1,verified,
+set_user_nice,verified,exact,1,verified,
+set_worker_dying,verified,exact,1,verified,
+setattr_copy,verified,exact,1,verified,
+setattr_prepare,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+setattr_should_drop_sgid,verified,exact,1,verified,
+setattr_should_drop_suidgid,verified,exact,1,verified,
+setup_mnt,rejected,exact,0,trusted,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4
+setup_new_dl_entity,rejected,exact,1,verified,
+show_iret_regs,verified,exact,1,verified,
+show_opcodes,verified,exact,1,verified,
+show_pwq,rejected,exact,0,trusted,infinite loop detected at insn 360
+show_regs,verified,exact,1,verified,
+show_stack,verified,exact,1,verified,
+show_state_filter,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_'
+show_trace_log_lvl,verified,exact,1,verified,
+shrink_dcache_tree,verified,exact,1,verified,
+shrink_dentry_list,verified,exact,1,verified,
+shrink_folio_list,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-8
+shrink_lruvec,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+shrink_node,rejected,exact,0,trusted,R7 invalid mem access 'scalar'
+shrink_slab,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+siginfo_layout,verified,exact,1,verified,
+simple_setattr,verified,exact,1,verified,
+simple_xattr_cache_cleanup,verified,exact,1,verified,
+simple_xattrs_free,rejected,exact,0,trusted,"R3 is ptr_bucket_table invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+siphash_1u32,verified,exact,1,verified,
+siphash_1u64,verified,exact,1,verified,
+sized_strscpy,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=0 size=8"
+sk_error_report,verified,exact,1,verified,
+sk_filter_trim_cap,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+sk_free,verified,exact,1,verified,
+sk_skb_reason_drop,verified,exact,1,verified,
+sk_tx_queue_get,verified,exact,1,verified,
+skb_clone,rejected,exact,0,trusted,R6 invalid mem access 'scalar'
+skb_clone_fraglist,verified,exact,1,verified,
+skb_condense,verified,exact,1,verified,
+skb_copy_bits,rejected,exact,0,trusted,recursive call from skb_copy_bits() to skb_copy_bits()
+skb_copy_ubufs,rejected,exact,0,trusted,R12 invalid mem access 'scalar'
+skb_cow_head,verified,exact,1,verified,
+skb_csum_hwoffload_help,verified,exact,1,verified,
+skb_dequeue,verified,exact,1,verified,
+skb_do_redirect,rejected,exact,0,trusted,R3 invalid mem access 'scalar'
+skb_dump,rejected,exact,0,trusted,recursive call from skb_dump() to skb_dump()
+skb_expand_head,verified,exact,1,verified,
+skb_flow_get_icmp_tci,verified,exact,1,verified,
+skb_flow_get_ports,verified,exact,1,verified,
+skb_free_head,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+skb_headers_offset_update,verified,exact,1,verified,
+skb_mac_gso_segment,rejected,exact,1,verified,
+skb_may_tx_timestamp,verified,exact,1,verified,
+skb_network_protocol,verified,exact,1,verified,
+skb_panic,verified,exact,1,verified,
+skb_push,verified,exact,1,verified,
+skb_put,verified,exact,1,verified,
+skb_queue_tail,verified,exact,1,verified,
+skb_release_all,verified,exact,1,verified,
+skb_release_data,rejected,exact,0,trusted,R9 invalid mem access 'scalar'
+skb_release_head_state,verified,exact,1,verified,
+skb_scrub_packet,incomplete,exact,1,verified,
+skb_set_owner_w,verified,exact,1,verified,
+skb_trim,verified,exact,1,verified,
+skb_warn_bad_offload,verified,exact,1,verified,
+slab_alloc_node,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction)
+slab_post_alloc_hook,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+smp_call_function_many_cond,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)"
+smp_call_function_single,verified,exact,1,verified,
+smp_call_function_single_async,verified,exact,1,verified,
+snapshot_page,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_'
+snapshot_refaults,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+snprintf,verified,exact,1,verified,
+software_node_notify,rejected,exact,1,verified,
+software_node_notify_remove,rejected,exact,1,verified,
+space_used,verified,exact,1,verified,
+special_hex_number,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+split_large_buddy,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+sprintf,verified,exact,1,verified,
+stack_access_ok,verified,exact,1,verified,
+start_dl_timer,rejected,exact,0,trusted,R6 is ptr_sched_dl_entity invalid negative access: off=-392
+static_protections,verified,exact,1,verified,
+step_into_slowpath,rejected,exact,1,verified,
+strcat,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access"
+strchr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+strcmp,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+strcpy,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+strcspn,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9)
+string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+string_escape_mem,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed
+string_nocheck,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+strlen,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds
+strncmp,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+strncpy_from_kernel_nofault,rejected,exact,0,trusted,R6 invalid mem access 'mem_or_null'
+strsep,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+swake_up_locked,verified,exact,1,verified,
+switch_hrtimer_base,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+switch_mm_irqs_off,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+sx_hashfn,rejected,exact,0,trusted,R0 32-bit pointer arithmetic prohibited
+symbol_string,rejected,exact,0,trusted,value -2147483648 makes fp pointer be out of bounds
+sync_global_pgds,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+sync_lazytime,verified,exact,1,verified,
+sync_rcu_exp_done_unlocked,verified,exact,1,verified,
+sync_rcu_exp_select_node_cpus,verified,exact,1,verified,
+synchronize_rcu,verified,exact,1,verified,
+synchronize_rcu_expedited,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+sys_info,verified,exact,1,verified,
+sysfs_add_bin_file_mode_ns,verified,exact,1,verified,
+sysfs_add_file_mode_ns,verified,exact,1,verified,
+sysfs_delete_link,verified,exact,1,verified,
+sysfs_do_create_link_sd,verified,exact,1,verified,
+sysfs_remove_dir,verified,exact,1,verified,
+sysfs_remove_group,verified,exact,1,verified,
+sysfs_remove_groups,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+sysfs_warn_dup,verified,exact,1,verified,
+sysrq_sched_debug_show,rejected,exact,0,trusted,R3 invalid mem access 'ptr_or_null_'
+sysrq_timer_list_show,incomplete,exact,0,trusted,R1 invalid mem access 'ptr_or_null_'
+take_dentry_name_snapshot,verified,exact,1,verified,
+task_contending,rejected,exact,0,trusted,R6 is ptr_sched_dl_entity invalid negative access: off=-392
+task_ctx_sched_out,verified,exact,1,verified,
+task_rq_unlock,verified,exact,1,verified,
+task_will_free_mem,rejected,exact,1,verified,
+task_work_add,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs trusted_ptr_or_null_)
+tcp_get_info_chrono_stats,verified,exact,1,verified,
+tcp_get_timestamping_opt_stats,verified,exact,1,verified,
+terminate_walk,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+time_and_date,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+time_out_leases,verified,exact,1,verified,
+timer_list_show_tickdevices_header,verified,exact,1,verified,
+timerqueue_linked_add,rejected,exact,1,verified,
+timestamp_truncate,verified,exact,1,verified,
+tlb_finish_mmu,verified,exact,1,verified,
+tlb_flush_mmu,rejected,exact,0,trusted,R3 32-bit pointer arithmetic prohibited
+tlb_table_flush,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+to_shrink_list,verified,exact,1,verified,
+touch_atime,verified,exact,1,verified,
+trace_array_find,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+trace_empty,verified,exact,1,verified,
+trace_find_next_entry_inc,verified,exact,1,verified,
+trace_init_iter,verified,exact,1,verified,
+trace_printk_seq,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+trace_seq_printf,verified,exact,1,verified,
+trace_seq_putmem,verified,exact,1,verified,
+transfer_propagation,rejected,exact,1,verified,
+truncate_setsize,verified,exact,1,verified,
+try_break_deleg.16774,verified,absent,,,
+try_charge_memcg,verified,exact,1,verified,
+try_to_claim_block,rejected,exact,0,trusted,"R3 is ptr_zone invalid variable offset: off=256, var_off=(0x0; 0x3ffffffff8)"
+try_to_free_mem_cgroup_pages,verified,exact,1,verified,
+try_to_free_pages,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+try_to_free_pmd_page,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8"
+try_to_unlazy,verified,exact,1,verified,
+try_to_unlazy_next,verified,exact,1,verified,
+try_to_unmap,verified,exact,1,verified,
+try_to_unmap_flush_dirty,verified,exact,1,verified,
+try_to_wake_up,verified,exact,1,verified,
+try_wait_for_completion,verified,exact,1,verified,
+trylock_stock,verified,exact,1,verified,
+ttwu_do_activate,verified,exact,1,verified,
+ttwu_queue_wakelist,verified,exact,1,verified,
+tty_kref_put,verified,exact,1,verified,
+umount_one,rejected,exact,1,verified,
+umount_tree,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_)
+unbind_worker,verified,exact,1,verified,
+uncharge_batch,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+uncharge_folio,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+unmap_mapping_pages,verified,exact,1,verified,
+unmap_mapping_range_tree,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+unmap_pmd_range,rejected,exact,0,trusted,R8 invalid mem access 'scalar'
+unreserve_highatomic_pageblock,rejected,exact,0,trusted,R1 must be referenced or trusted
+unroll_tree_refs,rejected,exact,0,trusted,R9 is ptr_audit_tree_refs invalid negative access: off=-8
+unwind_deferred_request,verified,exact,1,verified,
+unwind_dump,incomplete,exact,0,trusted,R9 invalid mem access 'scalar'
+unwind_get_return_address,verified,exact,1,verified,
+unwind_next_frame,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+up,verified,exact,1,verified,
+up_read,verified,exact,1,verified,
+up_write,verified,exact,1,verified,
+update_cfs_rq_load_avg,verified,exact,1,verified,
+update_curr,verified,exact,1,verified,
+update_curr_dl_se,verified,exact,1,verified,
+update_deadline,verified,exact,1,verified,
+update_dl_revised_wakeup,verified,exact,1,verified,
+update_dl_rq_load_avg,verified,exact,1,verified,
+update_group_capacity,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+update_load_avg,verified,exact,1,verified,
+update_other_load_avgs,verified,exact,1,verified,
+update_rq_clock,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds
+update_rt_rq_load_avg,verified,exact,1,verified,
+update_se,rejected,exact,1,verified,
+uuid_string,rejected,exact,0,trusted,R12 max value is outside of the allowed memory range
+va_alloc,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+validate_xmit_skb,rejected,exact,0,trusted,R1 invalid mem access 'scalar'
+validate_xmit_skb_list,rejected,exact,0,trusted,R0 invalid mem access 'scalar'
+vfs_fsync_range,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+vfs_getxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+vfs_iocb_iter_read,verified,exact,1,verified,
+vfs_iocb_iter_write,verified,exact,1,verified,
+vfs_iter_read,verified,exact,1,verified,
+vfs_iter_write,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem"
+vfs_open,verified,exact,1,verified,
+vfs_path_lookup,verified,exact,1,verified,
+visit_groups_merge,rejected,exact,0,trusted,"arg#0 pointer type STRUCT perf_event must point to scalar, or struct with scalar"
+vma_interval_tree_iter_first,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+vma_interval_tree_iter_next,verified,exact,1,verified,
+vma_set_file,verified,exact,1,verified,
+vmalloc_to_page,rejected,exact,0,trusted,R3 pointer arithmetic with >>= operator prohibited
+vmap_range_noflush,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+vmpressure,verified,exact,1,verified,
+vpanic,verified,exact,1,verified,
+vprintk_emit,verified,exact,1,verified,
+vprintk_store,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1
+vruntime_eligible,verified,exact,1,verified,
+vsnprintf,rejected,exact,0,trusted,recursive call from __sprint_symbol() to vsnprintf()
+wait_for_common,rejected,exact,1,verified,
+wait_for_device_probe,verified,exact,1,verified,
+wait_on_new_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed
+wait_task_inactive,verified,exact,1,verified,
+wake_q_add,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_'
+wake_q_add_safe,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_'
+wake_up_q,rejected,exact,0,trusted,R6 is ptr_wake_q_node invalid negative access: off=-1784
+wakeup_flusher_threads,verified,exact,1,verified,
+wakeup_kswapd,rejected,exact,0,trusted,"R2 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0x3ffffffffc0)"
+wakeup_preempt,verified,exact,1,verified,
+walk_res_desc,verified,exact,1,verified,
+warn_alloc,verified,exact,1,verified,
+wb_io_lists_depopulated,verified,exact,1,verified,
+wb_wakeup,verified,exact,1,verified,
+wb_wakeup_delayed,verified,exact,1,verified,
+widen_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1"
+work_grab_pending,rejected,exact,1,verified,
+worker_attach_to_pool,verified,exact,1,verified,
+worker_enter_idle,verified,exact,1,verified,
+workingset_age_nonresident,rejected,exact,0,trusted,access beyond the end of member pageset_high_min (mend:108) in struct zone with off 104 size 8
+workingset_eviction,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds
+workingset_refault,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+workingset_test_recent,rejected,exact,0,trusted,R2 pointer arithmetic with >>= operator prohibited
+workqueue_sysfs_register,rejected,exact,0,trusted,"invalid access to memory, mem_size=160 off=160 size=8"
+wq_adjust_max_active,rejected,exact,1,verified,
+wq_update_node_max_active,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0
+wq_worker_sleeping,verified,exact,1,verified,
+wqattrs_equal,verified,exact,1,verified,
+wqattrs_pod_type,verified,exact,1,verified,
+write_inode_now,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+writeback_single_inode,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+xa_find,verified,exact,1,verified,
+xa_find_after,verified,exact,1,verified,
+xa_load,verified,exact,1,verified,
+xas_alloc,rejected,exact,1,verified,
+xas_clear_mark,verified,exact,1,verified,
+xas_create,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_mem vs trusted_ptr_)
+xas_find,rejected,exact,0,unknown,load worker ended during this load (signal 9)
+xas_find_conflict,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+xas_find_marked,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_'
+xas_free_nodes,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+xas_init_marks,verified,exact,1,verified,
+xas_load,verified,exact,1,verified,
+xas_nomem,verified,exact,1,verified,
+xas_set_mark,verified,exact,1,verified,
+xas_start,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_'
+xas_store,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_)
+xattr_permission,verified,exact,1,verified,
+xattr_resolve_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9)
+yield,rejected,exact,1,verified,
+zap_modalias_env,rejected,exact,0,trusted,R4 invalid mem access 'scalar'
+zap_vma_range_batched,verified,exact,1,verified,
+zone_reclaimable_pages,verified,exact,1,verified,

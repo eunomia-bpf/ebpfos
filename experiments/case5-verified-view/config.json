@@ -22,5 +22,10 @@
   "retained_tables_job": 956,
   "retained_tables_status": "success; four historical static tables summarized in parallel; no guest",
   "retained_tables_summary": "retained-paths-956-summary.json",
-  "new_verified_definitions": null
+  "new_verified_definitions": null,
+  "published_comparison_job": 957,
+  "published_comparison_source": "d72e12dfc2",
+  "published_comparison_table": "experiments/measure/rungs/04-isolation/2026-11-19-06/stages/verification.csv",
+  "published_comparison_status": "success; historical names only; graph not remeasured; no guest",
+  "published_comparison_summary": "published-957-summary.json"
 }

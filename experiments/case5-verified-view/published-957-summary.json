@@ -1,0 +1,272 @@
+{
+  "scope": "historical_reachable_cohort_exact_names",
+  "graph_remeasured": false,
+  "guest_executed": false,
+  "published_verification": "experiments/measure/rungs/04-isolation/2026-11-19-06/stages/verification.csv",
+  "measurement_definitions": "unchanged",
+  "paths": [
+    {
+      "table": "experiments/case5-verified-view/read-write-fsync.csv",
+      "historical_reachable": 2185,
+      "historical_verified": 1220,
+      "matches": {
+        "exact": 2018,
+        "absent": 167
+      },
+      "published_verified": 1292,
+      "transitions": [
+        {
+          "historical_status": "budget_exceeded",
+          "published_verified_or_match": "0",
+          "rows": 21
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "0",
+          "rows": 89
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "1",
+          "rows": 9
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "not-in-census",
+          "published_verified_or_match": "absent",
+          "rows": 158
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "0",
+          "rows": 605
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "1",
+          "rows": 81
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "0",
+          "rows": 11
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "1",
+          "rows": 1202
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "absent",
+          "rows": 7
+        }
+      ]
+    },
+    {
+      "table": "experiments/case5-verified-view/copy-up.csv",
+      "historical_reachable": 1697,
+      "historical_verified": 921,
+      "matches": {
+        "exact": 1527,
+        "absent": 170
+      },
+      "published_verified": 974,
+      "transitions": [
+        {
+          "historical_status": "budget_exceeded",
+          "published_verified_or_match": "0",
+          "rows": 12
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "0",
+          "rows": 58
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "1",
+          "rows": 7
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "not-in-census",
+          "published_verified_or_match": "absent",
+          "rows": 162
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "0",
+          "rows": 473
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "1",
+          "rows": 62
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "0",
+          "rows": 10
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "1",
+          "rows": 905
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "absent",
+          "rows": 6
+        }
+      ]
+    },
+    {
+      "table": "experiments/case5-verified-view/lookup-permission.csv",
+      "historical_reachable": 1355,
+      "historical_verified": 732,
+      "matches": {
+        "exact": 1226,
+        "absent": 129
+      },
+      "published_verified": 785,
+      "transitions": [
+        {
+          "historical_status": "budget_exceeded",
+          "published_verified_or_match": "0",
+          "rows": 12
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "0",
+          "rows": 42
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "1",
+          "rows": 5
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "not-in-census",
+          "published_verified_or_match": "absent",
+          "rows": 125
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "0",
+          "rows": 382
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "1",
+          "rows": 56
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "0",
+          "rows": 5
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "1",
+          "rows": 724
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "absent",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "table": "experiments/case5-verified-view/all-paths.csv",
+      "historical_reachable": 2424,
+      "historical_verified": 1371,
+      "matches": {
+        "exact": 2226,
+        "absent": 198
+      },
+      "published_verified": 1446,
+      "transitions": [
+        {
+          "historical_status": "budget_exceeded",
+          "published_verified_or_match": "0",
+          "rows": 22
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "0",
+          "rows": 97
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "1",
+          "rows": 14
+        },
+        {
+          "historical_status": "incomplete",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "not-in-census",
+          "published_verified_or_match": "absent",
+          "rows": 187
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "0",
+          "rows": 648
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "1",
+          "rows": 83
+        },
+        {
+          "historical_status": "rejected",
+          "published_verified_or_match": "absent",
+          "rows": 1
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "0",
+          "rows": 13
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "1",
+          "rows": 1349
+        },
+        {
+          "historical_status": "verified",
+          "published_verified_or_match": "absent",
+          "rows": 9
+        }
+      ]
+    }
+  ]
+}
