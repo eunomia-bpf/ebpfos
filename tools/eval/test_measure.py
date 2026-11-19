@@ -1155,6 +1155,23 @@ class Measurement(unittest.TestCase):
                     patch('shutil.copytree', side_effect=AssertionError('unexpected header staging')):
                 self.assertEqual(fixture_tools.libbpf.__wrapped__(), library)
             locate.assert_called_once_with('libbpf')
+            # A retained launcher must configure the migrated receiver rather
+            # than leave its old environment-only input selection behind.
+            from importlib import import_module
+            storage = import_module('experiments.v-linking.l9.module-storage.prepare')
+            inputs = root/'storage'
+            inputs.mkdir()
+            with patch.object(storage.subprocess, 'call', return_value=7) as launch:
+                self.assertEqual(storage.check(inputs, root/'native'), 7)
+            argv = launch.call_args.args[0]
+            config = Path(next(arg.split('=', 1)[1] for arg in argv if arg.startswith('--guest-config=')))
+            request.config.getoption = lambda name: config
+            request.node.nodeid = argv[-1]
+            selected = test_generated_operations_kvm.options(request)
+            self.assertEqual(selected.inputs, inputs)
+            self.assertEqual(selected.pahole, storage.ROOT/'scripts/pahole-globals.sh')
+            self.assertEqual(json.loads((inputs/'selected-values.json').read_text()), [337, 49])
+            self.assertNotIn('env', launch.call_args.kwargs)
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
