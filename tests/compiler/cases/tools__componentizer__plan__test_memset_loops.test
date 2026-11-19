@@ -1,3 +1,3 @@
 # REQUIRES: case-tools__componentizer__plan__test_memset_loops
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/plan/test_memset_loops.py')" | %FileCheck %s
+# RUN: %compiler_case 'tools/componentizer/plan/test_memset_loops.py' | %FileCheck %s
 # CHECK: PASS: tools/componentizer/plan/test_memset_loops.py

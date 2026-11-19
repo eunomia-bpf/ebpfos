@@ -1,3 +1,3 @@
 # REQUIRES: case-tools__componentizer__migrate__test_contained_graph
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/migrate/test_contained_graph.py')" | %FileCheck %s
+# RUN: %compiler_case 'tools/componentizer/migrate/test_contained_graph.py' | %FileCheck %s
 # CHECK: PASS: tools/componentizer/migrate/test_contained_graph.py

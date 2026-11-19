@@ -1,3 +1,3 @@
 # REQUIRES: case-tools__componentizer__indirect__test-stack-calls
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/indirect/test-stack-calls.py')" | %FileCheck %s
+# RUN: %compiler_case 'tools/componentizer/indirect/test-stack-calls.py' | %FileCheck %s
 # CHECK: PASS: tools/componentizer/indirect/test-stack-calls.py
