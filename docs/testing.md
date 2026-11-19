@@ -131,6 +131,13 @@ Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the lane CSV and a milestone analysis when the
 milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 
+The existing measurement I/O host item also compares the three retained baseline
+reporters with the original archived report functions. Synthetic compressed
+samples produce ten byte-equal CSV/JSON/Markdown outputs. Only report function
+bodies are executed; subprocesses are intercepted, and archived build/guest
+handlers are not imported or run. This is format/calculation compatibility,
+not a replay of historical timing measurements.
+
 For the component census, put the matching static archive in the `libbpf`
 field of `--component-config`. The loader uses that field directly; the
 historical runner's `EBPFOS_LIBBPF_ARCHIVE` interface is separate. The

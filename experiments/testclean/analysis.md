@@ -5195,3 +5195,68 @@ resource settings stay. Compiler calls, real guest runs and new definition
 proofs are zero. Existing green CMake/serializer controls are unrelated and
 not repeated. The source change is complete in its four-caller scope; CORE's
 separate pipeline cleanup and ordered configuration builds remain with CORE.
+
+## Retired baseline builders, 2026-11-19
+
+The cleanup question is whether retired Python build and guest routes can
+leave the active framework while keeping retained report calculations usable.
+The current BASELINES registry already exposes only `summary`; calls, TTY,
+sched_ext, replay and sched_ext_switch are absent. Tracked caller inspection
+finds no current Python invocation of their build/guest handlers. Historical
+replay configs still name three reporters, so those report functions stay
+at their original module paths. Registry/source review corrects the earlier
+impression that all these modules were active command handlers: it is their
+reporter names that still matter, not a registered build command.
+
+Source35058237c2 archives five originals byte-for-byte fromf2c0c00347 with
+README pointers. Three short live modules retain the report functions without
+changing their bodies. Dead image/module/compiler/guest launchers, their local
+journal wrappers and obsolete child PATH/TMPDIR setup leave active code.
+No live launcher is redirected, no runtime gate is added, and the current
+summary command still exists with the same arguments. Historical source/root
+assumptions remain in the archived originals; these are records, not relocated
+runnable build commands. C/C++ controllers and fixtures, CMake target recipes,
+experiment configs and all raw remain at their original paths.
+
+| Scoped measure | Before | After |
+|---|---:|---:|
+| Five original Python wrappers / retained report modules | 5 | 3 |
+| Their live source lines |509|127|
+| Their literal os.environ occurrences |10|0|
+| Registered baseline commands |1(summary)|1(summary)|
+| New public test items |0|0|
+
+All509original lines stay archived. The existing host item adds53support
+lines (52private helper+1call), leaving329fewer live Python lines including
+support. README/data records are excluded from source counts. No EBPFOS
+selector is removed and no whole-tree70percent result is claimed. The earlier
+CMake1399-line scope excludes these baseline modules and remains unchanged.
+
+Queue1019/trial1795106385530675991 on35058237c2 passes the existing measurement
+I/O item in3.20s with16workers/4GiB after its dry run. The added private helper
+uses synthetic compressed call, TTY and sched_ext samples. It extracts only
+the three original report function bodies from archived source into the live
+report namespaces, invokes the original and retained functions in separate
+fixture output directories and compares every file name and byte. Ten outputs
+match: four call-report and three each TTY/sched_ext CSV/JSON/Markdown files.
+Actual run/Popen calls are intercepted during comparison; archived module
+top-level code and build/guest handlers are neither imported nor executed.
+The fixture's image/source paths are record strings, not image files or source
+trees. Sample values and generated prose are private test data, not measured
+baseline results. Default production cycles/repeats/settings are unchanged.
+The current `python3 -m tools.eval baseline summary --help` returns zero.
+
+Receipt: `/workspaces/store/queue/job-1019/trials/1795106385530675991/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-retired-baseline-reporters-host-20261119/kops-host-controls.log`.
+Original baseline measurement logs are absent on will, so this compatibility
+control does not reproduce or recalculate published timing measurements from
+original raw. The cleanup changes no report algorithm or measured row. The
+source is complete in its five-wrapper scope; compiler/guest/image builds and
+new definition proofs are zero. No frozen kernel/C++ implementation, benchmark
+setting, six-number definition or CORE-owned pipeline changes. Counts and
+limits: [baseline-wrapper-cleanup-20261119.json](baseline-wrapper-cleanup-20261119.json).
+The three 01-minimal image/verified-census/live dry runs were repeated once
+in parallel after this source change. All make and cmp return codes are zero;
+outputs equal the original before files byte-for-byte, without normalization,
+under `raw/build-cleanup-cmake-20261119/after-baseline-wrappers/`. These are
+outer command expansions, not image builds or full-project configuration.

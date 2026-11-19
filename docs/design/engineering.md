@@ -626,3 +626,22 @@ adds five support lines (36 total for this cleanup). Queue1017 passes in
 dry-run outputs under `after-launcher/` still match the original baseline
 byte-for-byte. The current shared cache was already empty; no active blocked
 build or compiled-image result is claimed.
+
+The separate retired-baseline cleanup at `35058237c2` moves all five original
+Python wrappers to `archive/tools/eval/baselines/`, retaining 509 original
+lines byte-for-byte. Three live modules keep their unchanged report functions
+(509 to 127 scoped lines); the current registry exposes only `baseline summary`
+both before and after. Test support adds 53 lines, so the live Python reduction
+including support is 329 lines. Scoped literal `os.environ` occurrences fall
+from 10 to zero because their build branches had no current caller; no live
+EBPFOS selector or standard protocol elsewhere is removed. Queue1019 passes
+in 3.20 seconds, comparing ten report outputs from synthetic input byte-for-byte
+against the archived functions. The historical raw is unavailable on will;
+this is not a remeasurement of timing. C/C++ fixtures, configs, resource choices,
+measurement definitions and all raw stay. Counts and limits are in
+`experiments/testclean/baseline-wrapper-cleanup-20261119.json`; no global
+70 percent reduction follows from this scoped archival.
+After this source change, the three parallel 01-minimal dry runs still return
+zero and match the original before outputs byte-for-byte, without normalization
+(`raw/build-cleanup-cmake-20261119/after-baseline-wrappers/`). No image is built
+by these command-expansion checks.
