@@ -314,6 +314,33 @@ def main():
             good &= check('distinct CPUs at the trap', len(cpus), 4, 'console.log.gz')
             good &= check('sample CPUs seen', sum(cpus.values()), 297, 'console.log.gz')
 
+    # The probe-load share: one verdict per planned entry, and the bodies that
+    # carry the branch. A dump exists only for a body that loaded, so the
+    # verified count and the dump count must agree -- checking it catches a
+    # join that reads the wrong side.
+    census = DEFAULT_TREE/'raw'/'verified-census-20261118T211847Z'
+    probe = DEFAULT_TREE/'raw'/'probe-census-20261119'
+    if probe.is_dir():
+        verdicts = collections.Counter()
+        planned = 0
+        for batch in sorted(probe.glob('batch-*')):
+            plan = census/'probe-sample'/batch.name/'image.tsv'
+            if plan.is_file():
+                planned += len(plan.read_text().splitlines())
+            for entry in json.loads((batch/'objects'/'verifications.json').read_text()):
+                verdicts[entry['status']] += 1
+        good &= check('probe sample planned', planned, 1080, 'probe-census')
+        good &= check('probe sample verified', verdicts['verified'], 667, 'probe-census')
+        good &= check('probe sample rejected', verdicts['rejected'], 330, 'probe-census')
+        # One load per batch counts: a batch re-run leaves its earlier
+        # completed-load-* beside the newer one, and only the last is the run.
+        dumps = 0
+        for batch in sorted(probe.glob('batch-*')):
+            loads = sorted(batch.glob('guest/completed-load-*'))
+            if loads:
+                dumps += len(list(loads[-1].glob('run/objects/*.xlated*')))
+        good &= check('probe sample dumps', dumps, verdicts['verified'], 'probe-census')
+
     print()
     print('ALL PASS' if good else 'FAILURES ABOVE')
     return 0 if good else 1
