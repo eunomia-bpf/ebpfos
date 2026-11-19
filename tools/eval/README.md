@@ -88,6 +88,17 @@ failures and unavailable per-definition evidence are distinguished in the
 CSV and analysis. Unattempted boot/live stages are not counted as failures;
 whole-stage command errors remain in `result.json`. This adds no admission
 condition and does not change the six numbers or their counting rules.
+New measurement and live attempts write `image-inputs.json` in their raw
+folder with the kernel/ELF paths, sizes and make timestamps they read.
+`--resume` compares those observations before preparing objects, reading
+an ELF or overwriting the retained report. An in-place replacement at the
+same path cannot silently reuse the old stages. Legacy raw without this
+record remains available for retained-only reporting (`measure --republish`
+for published rows, or `tools.eval.live_summary` for live receipts); current
+files never backfill its missing observations. Size/mtime is an observation,
+not a content digest, byte-equality proof or kernel execution claim.
+The six counting definitions and all benchmark settings are unchanged.
+
 The config's `input_use` records declared cohort freshness (`retained`, `fresh`
 or `unrecorded`). A freshly executed DWARF read does not make a retained
 cohort fresh; command reuse is recorded separately in `stage_use`.
