@@ -8267,3 +8267,25 @@ approved uses. The verifier sets `address_word = true` at **nine** sites
 kfunc return; the others widen the same mark to other sources. Stated as measured: the case study's admission traces
 to a relaxation the design text does not name, and that is a documentation gap
 for the coordinator, not a CORE edit (`docs/` is the operator's).
+
+### `memerr` and `scalar` are admitted by the same branch, at different widths
+
+Both take the `SCALAR_VALUE && address_word` branch, and the difference
+between them is the width of the load, which changes what the branch hands on
+but not whether it accepts.
+
+- `scalar` loads a whole word: `r1 = *(u64 *)(r7 + 0x0)`, so
+  `regs[value_regno].address_word = size == BPF_REG_SIZE` (`:10279`) is true
+  and the result is itself treated as an address.
+- `memerr` loads a 4-byte field: `r1 = *(u32 *)(r7 + 0x34)` (instruction 31 of
+  its `prepared/76/bound.o`, with `if r7 == 0x0 goto` as the only null test
+  before it), so `address_word` becomes false for the result — "a narrower
+  word is a value", as the comment at `:10264` says — and the value is marked
+  unknown.
+
+Either way the *base* is a marked scalar and the branch accepts it with
+`probe_load` and no range test, so the memory error is admitted for the same
+reason in both: the base's provenance (a `void *` kfunc return) is never
+compared with what the code then does to it. Worth stating separately in the
+write-up, since "an 8-byte load through a non-pointer" and "a 4-byte field read
+through a non-pointer" are different bugs that the same rule lets through.
