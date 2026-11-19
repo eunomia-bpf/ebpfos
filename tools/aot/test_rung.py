@@ -307,6 +307,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     preparation = fast/'inputs/prepared/preparation.csv'; preparation.write_text('old preparation\n')
     os.utime(fast/'inputs/native.btf', (1,1));os.utime(preparation, (2,2))
     changed = fast/'units/0/lowered.bc';changed.parent.mkdir(parents=True);changed.write_bytes(b'new lowering')
+    (fast/'units/compilation.json').write_text('[]\n')
     calls = fast/'make-calls.jsonl'
     recorder = fast/'record-make'
     recorder.write_text('#!'+sys.executable+'\nimport json,sys\nwith open('+repr(str(calls))+',"a") as f: f.write(json.dumps(sys.argv[1:])+"\\n")\n')
