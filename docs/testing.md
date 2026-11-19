@@ -136,6 +136,10 @@ field of `--component-config`. The loader uses that field directly; the
 historical runner's `EBPFOS_LIBBPF_ARCHIVE` interface is separate. The
 `ImageInputs` host control checks the recorded loader command with Clang
 intercepted, so it supplies configuration evidence without a build or guest.
+The shared tool command selects a backend source with `--bpf-source PATH`
+(default `auto`); `LLVM_BPF_SOURCE` remains the CMake input name, while the
+command uses its argument. The focused toolchain failure control intercepts
+the locator to check both argument choices without configuring or building.
 
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)

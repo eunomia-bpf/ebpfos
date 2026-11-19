@@ -127,7 +127,7 @@ def main(arguments=None):
     parser.add_argument('--output', type=Path)
     parser.add_argument('--kernel-source', type=Path)
     parser.add_argument('--source-root', type=Path)
-    parser.add_argument('--bpf-source', default=os.environ.get('LLVM_BPF_SOURCE', 'auto'))
+    parser.add_argument('--bpf-source', default='auto')
     parser.add_argument('--library', type=Path)
     parser.add_argument('--library-dir', type=Path)
     parser.add_argument('--cxx')

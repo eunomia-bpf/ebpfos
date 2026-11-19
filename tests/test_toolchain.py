@@ -101,7 +101,17 @@ def test_ninja_rebuilds_only_after_a_change(monkeypatch, tmp_path):
 def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):
     from tools.eval.whole_image import run as compiler
     calls = []
-    monkeypatch.setattr(toolchain, 'path', lambda name, **options: tmp_path / name)
+    selected = []
+    def locate(name, **options):
+        selected.append((name, options))
+        return tmp_path/name
+    monkeypatch.setattr(toolchain, 'path', locate)
+    monkeypatch.setenv('LLVM_BPF_SOURCE', 'foreign-backend')
+    for source in (None, str(tmp_path/'selected backend')):
+        arguments = ['bpf-codegen'] + (['--bpf-source', source] if source else [])
+        assert toolchain.main(arguments) == 0
+        assert selected[-1][0] == 'bpf-codegen'
+        assert selected[-1][1]['bpf_source'] == (source or 'auto')
 
     def failed_build(command, log, environment, *, timeout):
         calls.append(command)
