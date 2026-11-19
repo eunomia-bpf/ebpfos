@@ -1,0 +1,105 @@
+{
+  "baseline_revision": "b3cafd309b",
+  "selector_revision": "8ffcef0ecb216379e21443f35359da342fa2ab7b",
+  "archive_revision": "7f6215a1fe460cf51fb53798a3af494fb4266aa9",
+  "source_lines": {
+    "tools/aot/census.py": {
+      "before": 441,
+      "after": 441
+    },
+    "tools/aot/export.py": {
+      "before": 628,
+      "after": 628
+    },
+    "tools/aot/census_export.py": {
+      "before": 555,
+      "after": 549
+    },
+    "tools/eval/live_transaction.py": {
+      "before": 764,
+      "after": 761
+    },
+    "tools/aot/prepare.py": {
+      "before": 109,
+      "after": 118
+    }
+  },
+  "total_source_lines": {
+    "before": 2497,
+    "after": 2497
+  },
+  "unreachable_source_lines_archived": 3,
+  "archived_fragment_unchanged": true,
+  "new_public_test_items": 0,
+  "new_test_source_lines": 0,
+  "dry_run": {
+    "tree": "/workspaces/store/trees/edit-loop-native",
+    "rung": "01-minimal",
+    "jobs": 16,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/build-cleanup-census-live-20261119",
+    "targets": {
+      "image": {
+        "after_returncode": 0,
+        "bytes_equal": true,
+        "lines": 3
+      },
+      "verified-census": {
+        "after_returncode": 0,
+        "bytes_equal": true,
+        "lines": 47
+      },
+      "live": {
+        "after_returncode": 0,
+        "bytes_equal": true,
+        "lines": 72
+      }
+    }
+  },
+  "controls": [
+    {
+      "job": 1025,
+      "trial": "1795110602512251482",
+      "source_revision": "8ffcef0ecb",
+      "passed": 2,
+      "seconds": 1.89
+    },
+    {
+      "job": 1026,
+      "trial": "1795110718345418972",
+      "source_revision": "7f6215a1fe",
+      "passed": 1,
+      "seconds": 1.76
+    }
+  ],
+  "retained_plan_control": {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-class-1770-complete-a7-20261116",
+    "plan_rows": 1752,
+    "input_references": 3504,
+    "distinct_input_names": 3504,
+    "ordered_names_equal": true,
+    "ordered_file_bindings_equal": true,
+    "metadata_only": true,
+    "compiled_inputs_read": false,
+    "guest_runs": 0,
+    "new_verified_definitions": 0,
+    "scope": "Historical cohort input selection only; no verdict or current-image claim"
+  },
+  "retained_interfaces": {
+    "census_preparation": "active tree target and library API",
+    "batch_export": "active subprocess worker",
+    "live_transaction": "active measurement step",
+    "EBPFOS_TYPE_BTF": "required by frozen btf_type_pass.cpp, scoped to existing opt child",
+    "TMPDIR": "existing standard scratch protocol",
+    "text_write_if_changed": "retains existing text/symlink behavior"
+  },
+  "kernel_compiler_changes": 0,
+  "new_boots": 0,
+  "new_verified_definitions": 0,
+  "measurement_definitions_changed": false,
+  "scope": "KOPS census/export/live script slice; not a global reduction or completion claim for USECASE build entries",
+  "selection_implementations": {
+    "before": 5,
+    "after": 1,
+    "callers": 5
+  }
+}
