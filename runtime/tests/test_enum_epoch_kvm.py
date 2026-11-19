@@ -3,20 +3,19 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import struct
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode',['oracle','native','verified'])
 def test_enum_epoch(request,tmp_path,mode):
-    supplied=os.environ.get('RT_ENUM_EPOCH_INPUTS')
-    if not supplied:pytest.skip('set RT_ENUM_EPOCH_INPUTS')
+    supplied=case_option(request, '--inputs', type=Path)
+    if not supplied:pytest.skip('add enum-epoch inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)
@@ -52,7 +51,7 @@ exit "$module_rc"
     if mode=='verified':assert {'callback_tier','no_native_conversion'}<=names
     old=[-1,7,23];expected=b''.join(struct.pack('<iIQ',old[(i+2)%3],17+i,0)for i in range(6))
     assert read('final.bin')==expected
-    if os.environ.get('RT_ENUM_EPOCH_MEANING'):
+    if case_option(request, '--meaning', flag=True):
         layout=json.loads((inputs/'layout.json').read_text())
         assert layout['old_type']==layout['new_type']=='v_enum_state'
         assert layout['from']==layout['to']and layout['old_size']==layout['new_size']==16
@@ -64,7 +63,7 @@ exit "$module_rc"
             forward=b''.join(struct.pack('<iIQ',[23,-1,7][i%3],10+i,0)for i in range(6))
             assert read('forward.bin')==forward
             assert read('forward.bin')!=read('repaired-old.bin')
-    if os.environ.get('RT_ENUM_EPOCH_UNCHANGED'):
+    if case_option(request, '--unchanged', flag=True):
         receipt=json.loads((inputs/'layout-update.json').read_text())
         holder,=[v for v in receipt['versions']if v['component']=='function:v_enum_hold']
         assert holder['types']==[]

@@ -3,21 +3,20 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import struct
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['oracle', 'native'])
 def test_object_fields(request, tmp_path, mode):
-    supplied = os.environ.get('RT_OBJECT_FIELDS_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set RT_OBJECT_FIELDS_INPUTS')
+        pytest.skip('add object-field inputs to --guest-config for this test')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     raw = request.config.getoption('--guest-results')

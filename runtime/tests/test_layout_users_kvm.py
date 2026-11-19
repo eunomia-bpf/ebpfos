@@ -3,19 +3,18 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode',['native','verified'])
 def test_layout_user_epoch(request,tmp_path,mode):
-    supplied=os.environ.get('RT_LAYOUT_USERS_INPUTS')
-    if not supplied:pytest.skip('set RT_LAYOUT_USERS_INPUTS')
+    supplied=case_option(request, '--inputs', type=Path)
+    if not supplied:pytest.skip('add layout-user inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)

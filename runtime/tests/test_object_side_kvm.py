@@ -3,19 +3,18 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_object_side_lifetime(request, tmp_path):
-    supplied = os.environ.get('RT_OBJECT_SIDE_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set RT_OBJECT_SIDE_INPUTS')
+        pytest.skip('add object-side inputs to --guest-config for this test')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     raw = request.config.getoption('--guest-results')

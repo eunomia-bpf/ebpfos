@@ -51,6 +51,7 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Dead static-call BTF and whole-kernel cache-policy settings | 2 → 0 | 1 → 0 | Remove settings with no current consumer; retain the actual image BTF, feature capture, table and explicit cache arguments |
 | Pointer-global BTF, unused-argument BTF and callback-owner selection | 3 → 0 | 3 → 0 | Shared case-option reader; explicit `--btf`, `--codegen`, `--module` and `--optional-owner` settings; direct supplied arguments retain precedence |
 | Component native/source/version/table/cgroup/epoch inputs, modes and host epoch fixture | 9 → 0 (`RT_*`) | 10 → 0 | Shared `--inputs` and `--modes` guest-config options; existing `oracle,objects` defaults retained |
+| Pointer core, side fields, enum/object epochs, object fields/lifetime, layout users and static populations | 13 → 0 (`RT_*`) | 14 → 0 | Shared guest-config inputs and declared mode flags; static populations pass the same config to the existing layout-user control, replacing the environment bridge |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled

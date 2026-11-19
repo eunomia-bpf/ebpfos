@@ -3,18 +3,17 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_side_fields(request,tmp_path):
-    supplied=os.environ.get('RT_SIDE_FIELDS_INPUTS')
-    if not supplied:pytest.skip('set RT_SIDE_FIELDS_INPUTS')
+    supplied=case_option(request, '--inputs', type=Path)
+    if not supplied:pytest.skip('add side-field inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     raw.mkdir(parents=True,exist_ok=True)
@@ -38,7 +37,7 @@ echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
 '''
-    if os.environ.get('RT_SIDE_FIELDS_RETAINED'):
+    if case_option(request, '--retained', flag=True):
         launch=launch.replace('attempt=0',
             '/bin/busybox cat /sys/module/side_fields_fixture/parameters/retained_checks > /output/retained-checks.txt\nattempt=0')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
@@ -47,8 +46,8 @@ exit "$module_rc"
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed']=='1'for row in checks)
-    if os.environ.get('RT_SIDE_FIELDS_POINTER_READ'):
+    if case_option(request, '--pointer-read', flag=True):
         assert {'verified_type','verified_tier','shared_null_pointer','shared_nonnull_pointer'}<={row['check']for row in checks}
-    if os.environ.get('RT_SIDE_FIELDS_RETAINED'):
+    if case_option(request, '--retained', flag=True):
         probes=[line for line in read('controller.stdout').splitlines() if len(line.split(','))==4]
         assert probes and int(read('retained-checks.txt'))>=len(probes)
