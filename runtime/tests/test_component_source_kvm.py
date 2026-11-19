@@ -3,19 +3,18 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_source_component_versions(request, tmp_path):
-    supplied = os.environ.get('RT_COMPONENT_SOURCE_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set RT_COMPONENT_SOURCE_INPUTS to prepared source component inputs')
+        pytest.skip('add prepared source component inputs to --guest-config for this test')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
@@ -23,7 +22,7 @@ def test_source_component_versions(request, tmp_path):
     output.mkdir(parents=True,exist_ok=True)
     files = {name:inputs/name for name in ['python-runtime.tar.gz','bundles.tar.gz','libcomponent.so',
              'libobserver.so','observer.o','component_socket_fixture.ko','first.o','catalog.json.gz','bpftool']}
-    for mode in os.environ.get('RT_COMPONENT_SOURCE_MODES','oracle,objects').split(','):
+    for mode in case_option(request, '--modes', default='oracle,objects').split(','):
         assert mode in ['oracle','objects']
         raw = output/mode
         raw.mkdir(exist_ok=True)

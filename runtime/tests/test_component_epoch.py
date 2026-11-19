@@ -1,17 +1,17 @@
 """Real ELF/library compatibility; live migration is covered in KVM."""
 import errno
-import os
 import subprocess
 from pathlib import Path
 
 import pytest
 from runtime.link.component_version import ComponentVersion
+from tools.kvm_guest import case_option
 
 
 @pytest.fixture
-def prepared():
-    supplied=os.environ.get('RT_COMPONENT_EPOCH_INPUTS')
-    if not supplied:pytest.skip('set RT_COMPONENT_EPOCH_INPUTS to prepared libraries and objects')
+def prepared(request):
+    supplied=case_option(request, '--inputs', type=Path)
+    if not supplied:pytest.skip('add prepared libraries and objects to --guest-config for this test')
     return Path(supplied)
 
 
