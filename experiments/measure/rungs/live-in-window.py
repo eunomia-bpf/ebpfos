@@ -40,6 +40,8 @@ def main():
                         help="second verdict record, for definitions the first never answered")
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--jobs', default='24')
+    parser.add_argument('--resume-live', action='store_true',
+                        help='continue completed pieces of this same installed-image live run')
     args = parser.parse_args()
 
     tree = args.tree.resolve()
@@ -80,6 +82,13 @@ def main():
               '--census', str(census)]
     if step('live-config', config):
         return 1
+    if args.resume_live:
+        from tools.aot.outputs import write_if_changed
+        live_config = inputs/'measurement-live.json'
+        content = json.loads(live_config.read_text())
+        if '--resume' not in content['live']['command']:
+            content['live']['command'].append('--resume')
+        write_if_changed(live_config, json.dumps(content, indent=2)+'\n')
     if not (raw/'boot.json').is_file():
         print('no boot in %s: the live transaction has no oracle to compare with' % raw, flush=True)
         return 2

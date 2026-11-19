@@ -1286,6 +1286,32 @@ class Measurement(unittest.TestCase):
             (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
                 dict(returncode=-22, publication_attempted=True, functions=[dict(function='a')])).encode()))
             self.assertFalse(answered(folder, lines))  # b unanswered
+        from experiments.measure.live_transaction import resumable_pieces, archive_interrupted
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory)
+            # A completed export and a failed parent with retained children
+            # must never rerun. A stopped child has no final export marker.
+            complete = raw/'aot/batch-000-c00-rest/run'
+            complete.mkdir(parents=True)
+            marker = gzip.compress(b'0\n')
+            (complete/'launch.rc.gz').write_bytes(marker)
+            stopped = raw/'aot/batch-000-c00-part01'
+            stopped.mkdir()
+            (stopped/'serial.gz').write_bytes(b'partial observation')
+            work = raw/'aot/work-batch-000-c00-part01'
+            work.mkdir()
+            (work/'image.tsv').write_text('original plan\n')
+            pieces = resumable_pieces(raw)
+            self.assertIn(('aot','batch-000-c00-rest'),pieces)
+            # The parent itself is retained only if its raw folder exists.
+            (raw/'aot/batch-000-c00').mkdir()
+            self.assertIn(('aot','batch-000-c00'),resumable_pieces(raw))
+            self.assertNotIn(('aot','batch-000-c00-part01'),pieces)
+            saved = archive_interrupted(raw,'aot','batch-000-c00-part01')
+            self.assertFalse(stopped.exists())
+            self.assertEqual((saved/'guest/serial.gz').read_bytes(),b'partial observation')
+            self.assertEqual((saved/'work/image.tsv').read_text(),'original plan\n')
+            self.assertEqual((complete/'launch.rc.gz').read_bytes(),marker)
 
     def test_the_object_the_killed_loader_named_is_retried_alone(self):
         # The loader prints `loading <object>` before each object and writes its

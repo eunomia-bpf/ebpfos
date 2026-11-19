@@ -281,6 +281,46 @@ def carried(folder):
     return sum(1 for line in out.splitlines() if line.startswith('loaded\t'))
 
 
+def resumable_pieces(raw):
+    """Completed exports and failed parents already split on this image.
+
+    The caller explicitly continues the same installed-image run. Reuse a
+    completed failure too: its retained output determines the same children,
+    whose individual receipts remain the publication evidence.
+    """
+    def arm_pieces(arm):
+        folders = {p.name: p for p in (raw/arm).glob('batch-*') if p.is_dir()}
+        parents = set()
+        for label in folders:
+            parent = label
+            while '-' in parent:
+                parent = parent.rsplit('-', 1)[0]
+                parents.add(parent)
+        return {(arm, label) for label, folder in folders.items()
+                if label in parents or (folder/'run/launch.rc.gz').is_file()}
+    with ThreadPoolExecutor(max_workers=len(ARMS)) as pool:
+        return set().union(*pool.map(arm_pieces, ARMS))
+
+
+def archive_interrupted(raw, arm, label):
+    """Retain a stopped leaf's raw and work plan before a new attempt."""
+    folder = raw/arm/label
+    if not folder.exists():
+        return None
+    parent = raw/'interrupted'/arm/label
+    parent.mkdir(parents=True, exist_ok=True)
+    index = 0
+    while (parent/str(index)).exists():
+        index += 1
+    saved = parent/str(index)
+    saved.mkdir()
+    folder.rename(saved/'guest')
+    work = raw/arm/('work-'+label)
+    if work.exists():
+        work.rename(saved/'work')
+    return saved
+
+
 def isolate_parts(lines, capacity):
     """Cut a piece the guest could not carry into parts it can.
 
@@ -373,6 +413,9 @@ def main():
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
     parser.add_argument('--no-isolate', action='store_true', help='retain a failed focused transaction without recursively halving it')
     parser.add_argument('--progress', action='store_true', help='mirror loader progress to the serial log, preserving its exit status')
+    parser.add_argument('--resume', action='store_true',
+                        help='continue this raw on the same installed image; reuse completed '
+                             'exports and preserve stopped leaves before retrying')
     parser.add_argument('--from-work', action='append', default=[], help='PRIOR_RAW/ARM/work-LABEL whose image.tsv is the whole plan (repeat); replaces the export batches')
     parser.add_argument('--exclusions-only', action='store_true', help='write exclusions.json and stop')
     parser.add_argument('--samples', type=int, default=100000, help='most instruction-pointer samples per guest')
@@ -448,12 +491,10 @@ def main():
     if args.exclusions_only:
         return
 
-    def run(job, timeout=0):
+    retained = resumable_pieces(raw) if args.resume else set()
+
+    def execute(job, timeout=0):
         arm, label, lines, files = job
-        if arm == 'runtime':
-            lines = [line for line in lines if line.split('\t')[2] not in hangs]
-        if arm == 'aot':
-            lines = [line for line in lines if resident(line.split('\t')[2])]
         kernel, mode = ARMS[arm]
         work = raw/arm/('work-'+label)
         work.mkdir(parents=True, exist_ok=True)
@@ -521,6 +562,20 @@ def main():
             if not mode:
                 raise
             print('guest failed', arm, label, error, flush=True)
+
+    def run(job, timeout=0):
+        arm, label, lines, files = job
+        if arm == 'runtime':
+            lines = [line for line in lines if line.split('\t')[2] not in hangs]
+        if arm == 'aot':
+            lines = [line for line in lines if resident(line.split('\t')[2])]
+        _, mode = ARMS[arm]
+        if (arm, label) in retained:
+            print('retained', arm, label, flush=True)
+        else:
+            if args.resume:
+                archive_interrupted(raw, arm, label)
+            execute((arm, label, lines, files), timeout)
         # A receipt names every planned target even when the loader was killed
         # mid-piece: image_link writes one row per planned entry and labels an
         # entry it never loaded `pipeline_bug`. So naming every target does not

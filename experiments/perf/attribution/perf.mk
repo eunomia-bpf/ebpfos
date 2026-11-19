@@ -242,6 +242,10 @@ perf-dynamic-profile:
 perf-profile-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group
 
+.PHONY: perf-live-resume-controls
+perf-live-resume-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/eval/test_measure.py::Measurement::test_a_piece_that_lost_a_target_is_the_only_one_halved
+
 perf-dynamic-compare:
 	$(PYTHON) experiments/perf/attribution/compare.py --native $(T)/raw/attribution/$(PERF_RUN)/native --aot $(T)/raw/attribution/$(PERF_RUN)/aot --out $(T)/raw/attribution/$(PERF_RUN)/comparison --callers
 
