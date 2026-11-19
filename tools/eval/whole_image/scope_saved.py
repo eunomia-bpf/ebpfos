@@ -14,12 +14,11 @@ from pathlib import Path
 import run as runner
 from retention import load_records
 from subprograms import configure_names,collect_evidence
+from tools.common import write_csv
 
 
 def write(path,rows,fields):
-    with path.open('w')as stream:
-        writer=csv.DictWriter(stream,fields,extrasaction='ignore',lineterminator='\n')
-        writer.writeheader();writer.writerows(rows)
+    write_csv(path, rows, fields, extrasaction='ignore')
 
 
 def main():

@@ -16,6 +16,7 @@ sys.path.insert(0,str(CODE))
 import run as runner
 from scope_load import verify
 from subprograms import configure_names,collect_evidence
+from tools.common import write_csv
 
 
 def ready_objects(directory,excluded=(),limit=None,requested=None):
@@ -73,8 +74,7 @@ def main():
     measured=verify(build,raw,selection,rows,work,jobs=a.guest_jobs)
     collect_evidence(list(rows.values()))
     fields=['id','function','compiled','verification','admitted','own_body_verdict','verdict_cached']
-    with(a.report/'functions.csv').open('w')as stream:
-        writer=csv.DictWriter(stream,fields,extrasaction='ignore',lineterminator='\n');writer.writeheader();writer.writerows(rows.values())
+    write_csv(a.report/'functions.csv', rows.values(), fields, extrasaction='ignore')
     summary=dict(programs=len(rows),own_body_admitted=sum(r.get('own_body_verdict')=='admitted'for r in rows.values()),
         complete_loads=sum(r.get('rc')==0 for r in rows.values()),verification=measured,
         whole_image_admission_gain_measured=False,recorded_at=time.time())

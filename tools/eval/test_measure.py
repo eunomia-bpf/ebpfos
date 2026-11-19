@@ -1310,6 +1310,45 @@ class Measurement(unittest.TestCase):
         self._retained_csv_pages_survive_republication()
         self._shared_packed_output_contracts()
         self._shared_json_lines_contracts()
+        self._extra_field_csv_contracts()
+
+    def _extra_field_csv_contracts(self):
+        from tools.common import write_csv
+        from tools.eval.whole_image import scope_saved, scope_ready
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root/'saved.csv'
+            rows = [dict(name='a,b', hidden='kept in raw')]
+            scope_saved.write(path, rows, ['name'])
+            self.assertEqual(path.read_text(), 'name\n"a,b"\n')
+            with self.assertRaises(ValueError):
+                write_csv(path, rows, ['name'])
+            self.assertEqual(path.read_text(), 'name\n')
+            raw, source, report = (root/name for name in ('raw', 'source', 'report'))
+            raw.mkdir(); source.mkdir()
+            (raw/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                image={'image.bzImage': 'image'}, compiler=dict(loader='loader'))).encode()))
+            (source/'function-debug-names.tsv.gz').write_bytes(gzip.compress(b'f\tf\n'))
+            (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(
+                b'{"id":1,"function":"f"}\n'))
+            def verified(build, raw, selection, rows, work, **options):
+                rows[1].update(own_body_verdict='admitted', rc=0, hidden='original detail')
+                return dict(reused=0, fresh_verdicts=1)
+            argv = ['scope-ready', '--raw', str(raw), '--source', str(source),
+                    '--report', str(report), '--work', str(root/'scratch-data'),
+                    '--build', str(root/'prepared-inputs'),
+                    '--kernel-build', str(root/'kernel-observation')]
+            with patch.object(sys, 'argv', argv), \
+                    patch.object(scope_ready.runner, 'KERNEL_BUILD', root/'original-kernel'), \
+                    patch.object(scope_ready.runner, 'file_path', side_effect=['image', 'loader']), \
+                    patch.object(scope_ready, 'ready_objects', return_value=[1]), \
+                    patch.object(scope_ready, 'configure_names'), \
+                    patch.object(scope_ready, 'verify', side_effect=verified), \
+                    patch.object(scope_ready, 'collect_evidence'):
+                scope_ready.main()
+            self.assertEqual((report/'functions.csv').read_text(),
+                'id,function,compiled,verification,admitted,own_body_verdict,verdict_cached\n'
+                '1,f,True,ready,False,admitted,\n')
 
     def _shared_json_lines_contracts(self):
         from tools.common import json_lines
