@@ -1309,6 +1309,53 @@ class Measurement(unittest.TestCase):
             self.assertEqual(retained.read_bytes()[4:8], b'\0'*4)
         self._retained_csv_pages_survive_republication()
         self._shared_packed_output_contracts()
+        self._shared_json_lines_contracts()
+
+    def _shared_json_lines_contracts(self):
+        from tools.common import json_lines
+        from tools.eval.whole_image import (scope_interval, scope_arguments,
+                                            scope_context_inventory, scope_rank)
+        records = [dict(id='2', function='f', compiled=True, extra='μ'),
+                   dict(id='3', function='g', compiled=False)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root/'records.jsonl.gz'
+            data = ''.join(json.dumps(row)+'\n' for row in records).encode()
+            path.write_bytes(gzip.compress(data, mtime=0))
+            self.assertEqual(scope_interval.rows(path), records)
+            self.assertEqual(scope_arguments.read_rows(path, []), records)
+            self.assertEqual(scope_arguments.read_rows(path, ['function']),
+                             [dict(function='f'), dict(function='g')])
+            self.assertEqual(scope_context_inventory.load_rows(path),
+                             {int(row['id']): row for row in records})
+            self.assertEqual(scope_rank.rows([path]), {int(row['id']):
+                {key: row[key] for key in ('id', 'function', 'compiled')} for row in records})
+            path.write_bytes(gzip.compress(b'null\n{}\nfalse\n0\n'+data, mtime=0))
+            self.assertEqual(scope_context_inventory.load_rows(path),
+                             {int(row['id']): row for row in records})
+            # A duplicate must be diagnosed before a later malformed record;
+            # eager decoding of the complete file would change this outcome.
+            path.write_bytes(gzip.compress(data+json.dumps(records[0]).encode()+b'\n{', mtime=0))
+            with self.assertRaisesRegex(ValueError, 'duplicate source ID: 2'):
+                scope_rank.rows([path])
+            path.write_bytes(gzip.compress(json.dumps(records[0]).encode()+b'\n{', mtime=0))
+            stream = json_lines(path)
+            self.assertEqual(next(stream), records[0])
+            with self.assertRaises(json.JSONDecodeError):
+                next(stream)
+            with self.assertRaises(scope_rank.Pending) as pending:
+                scope_rank.rows([path])
+            self.assertIsInstance(pending.exception.__cause__, json.JSONDecodeError)
+            with self.assertRaises(scope_rank.Pending) as pending:
+                scope_rank.rows([root/'missing.gz'])
+            self.assertIsInstance(pending.exception.__cause__, FileNotFoundError)
+            scope_interval.packed(root/'summary.json.gz', dict(denominator=2, measured=2))
+            for name, row in zip(('per-function', 'auxiliary-functions'), records):
+                (root/(name+'.jsonl.gz')).write_bytes(gzip.compress(
+                    (json.dumps(row)+'\n').encode(), mtime=0))
+            self.assertEqual(scope_interval.load_completed_baseline(root,
+                {int(row['id']): row for row in records}), {int(row['id']):
+                {key: row[key] for key in ('id', 'function', 'compiled')} for row in records})
 
     def _shared_packed_output_contracts(self):
         # A library consumer must not depend on another report setting sys.path.

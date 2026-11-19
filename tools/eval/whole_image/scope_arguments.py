@@ -10,16 +10,11 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
-from tools.common import thread_map
+from tools.common import thread_map, json_lines
 
 
 def read_rows(path, fields=None):
-    with gzip.open(path, 'rt') as stream:
-        result = []
-        for line in stream:
-            row = json.loads(line)
-            result.append({key: row[key] for key in fields} if fields else row)
-        return result
+    return [{key: row[key] for key in fields} if fields else row for row in json_lines(path)]
 
 
 from scope_failures import write as write_csv

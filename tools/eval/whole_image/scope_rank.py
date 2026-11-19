@@ -13,6 +13,7 @@ import time
 
 from report import complete_functions
 from scope_interval import read as read_json
+from tools.common import json_lines
 
 
 class Pending(RuntimeError):
@@ -30,14 +31,12 @@ def rows(paths):
     result = {}
     for path in paths:
         try:
-            with gzip.open(path, 'rt') as stream:
-                for line in stream:
-                    row = json.loads(line)
-                    index = int(row['id'])
-                    if index in result:
-                        raise ValueError('duplicate source ID: '+str(index))
-                    result[index] = {key: row[key] for key in
-                        ['id', 'function', 'compiled', 'admitted', 'closure_complete'] if key in row}
+            for row in json_lines(path):
+                index = int(row['id'])
+                if index in result:
+                    raise ValueError('duplicate source ID: '+str(index))
+                result[index] = {key: row[key] for key in
+                    ['id', 'function', 'compiled', 'admitted', 'closure_complete'] if key in row}
         except (FileNotFoundError, EOFError, json.JSONDecodeError) as error:
             raise Pending(str(path)) from error
     if len({row['function'] for row in result.values()}) != len(result):

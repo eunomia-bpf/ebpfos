@@ -1,15 +1,15 @@
 """Measure positive CPU/context scope observations over all compiled functions."""
-import argparse,gzip,json,subprocess,sys
+import argparse,json,subprocess,sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import thread_map
+from tools.common import thread_map, json_lines
 from scope_body_records import read,packed,table
 
 
 def load_rows(path):
     if str(path).endswith('.jsonl.gz'):
-        with gzip.open(path,'rt') as stream:return {int(row['id']):row for line in stream if(row:=json.loads(line))}
+        return {int(row['id']): row for row in json_lines(path) if row}
     return {int(index):row for index,row in read(path).items()}
 
 
@@ -36,8 +36,7 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
     frozen=read(config['frozen_file']);summaries=[];frozen_rows=[];rankings=[]
     for label,spec in config['inputs'].items():
         rows=load_rows(spec['rows'])
-        with gzip.open(spec['context_records'],'rt') as stream:
-            contexts={int(row['id']):row for line in stream if(row:=json.loads(line))}
+        contexts={int(row['id']):row for row in json_lines(spec['context_records']) if row}
         context_records(list(contexts.values()),rows)
         ids=sorted(index for index,row in rows.items() if row['compiled'])
         assert set(ids)==set(contexts)
@@ -55,7 +54,7 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
                 packed(path,result.stdout);packed(raw/label/f'{shard}.stderr.gz',result.stderr)
                 packed(raw/label/f'{shard}.command.json.gz',dict(argv=argv,returncode=result.returncode))
                 packed(raw/label/f'{shard}.manifest.tsv.gz',manifest.read_bytes());result.check_returncode()
-            with gzip.open(path,'rt') as stream:facts=[json.loads(line) for line in stream]
+            facts=list(json_lines(path))
             assert [(int(row['id']),row['function']) for row in facts]==[(index,rows[index]['function']) for index in selected]
             print(label,'completed shard',shard,'functions',len(facts),flush=True)
             return facts

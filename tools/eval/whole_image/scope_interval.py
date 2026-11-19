@@ -23,6 +23,7 @@ sys.path.insert(0, str(CODE.parents[2]))
 from subprograms import collect_evidence, configure_names
 from tools.common import write_csv as write
 from tools.common import write_packed as packed
+from tools.common import json_lines
 
 
 def read(path):
@@ -31,8 +32,7 @@ def read(path):
 
 
 def rows(path):
-    with gzip.open(path, 'rt') as stream:
-        return [json.loads(line) for line in stream]
+    return list(json_lines(path))
 
 
 def table(path, records):
@@ -67,12 +67,11 @@ def load_completed_baseline(source, compiled):
     keys = ['id', 'function', 'compiled', 'admitted', 'verification', 'rc',
             'load_verifier_message', 'verifier_message', 'own_body_evidence']
     for leaf in ['per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz']:
-        with gzip.open(source/leaf, 'rt') as stream:
-            for line in stream:
-                row = json.loads(line); index = int(row['id'])
-                if index in result:
-                    raise ValueError('duplicate completed baseline function')
-                result[index] = {key: row[key] for key in keys if key in row}
+        for row in json_lines(source/leaf):
+            index = int(row['id'])
+            if index in result:
+                raise ValueError('duplicate completed baseline function')
+            result[index] = {key: row[key] for key in keys if key in row}
     if result.keys() != compiled.keys() or any(
             row['function'] != compiled[index]['function'] or
             row['compiled'] != compiled[index]['compiled'] for index, row in result.items()):

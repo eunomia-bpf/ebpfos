@@ -292,6 +292,12 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
 
 
 
+def json_lines(path):
+    """Stream gzip JSON-lines records without changing caller selection policy."""
+    with gzip.open(path, 'rt') as stream:
+        yield from map(json.loads, stream)
+
+
 def write_csv(path, rows, fields=None):
     """Serialize a host table; callers retain their size and empty-row policies."""
     with path.open('w') as stream:
