@@ -132,6 +132,20 @@ class GuestLifecycle(unittest.TestCase):
         self.assertEqual(records[0]['caller']['status'],'read_error')
         self.assertEqual(commands[-2:],['cont','close'])
         self.assertEqual(diagnostic['rounds'],1)
+        # Equal-per-CPU QMP samples cannot be scaled by unmatched scheduler
+        # runtime spans into per-fork time. Keep unresolved samples in the
+        # denominator and show only the observed caller-share difference.
+        from experiments.perf.attribution.compare import caller_rows
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'callers.csv').write_text('symbol,caller,samples\nleaf,parent,10\n')
+            native = dict(folder=folder,all_samples=100,iterations=1,host_vcpu_runtime_ns=10**12)
+            aot = dict(native,all_samples=200,host_vcpu_runtime_ns=10**18)
+            row, = caller_rows(native,aot)
+            self.assertEqual(row['native_all_cpu_sample_fraction'],.1)
+            self.assertEqual(row['aot_all_cpu_sample_fraction'],.05)
+            self.assertEqual(row['all_cpu_sample_fraction_difference'],-.05)
+            self.assertFalse(any('estimate' in key for key in row))
         # Execute the userspace mapped-page diagnostic without creating a
         # kernel/build copy or another persistent benchmark binary.
         source = Path(__file__).resolve().parents[2]/'experiments/perf/attribution/syscall-bench.c'

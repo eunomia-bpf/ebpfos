@@ -1,4 +1,4 @@
-"""Attribute the compiled image's extra time to symbols, against Native.
+"""Compare observed symbol and caller sample shares against Native.
 
 Reads two ``run.py`` outputs (``--native`` and ``--aot``) of the same workload
 and writes the paired table: each symbol's share of busy samples in both
@@ -37,10 +37,11 @@ def load(folder):
 
 
 def caller_rows(native, aot):
-    """Keep unresolved coverage separate; estimates cover host vCPU run samples.
+    """Keep unresolved coverage separate and compare only observed shares.
 
-    Core execution can overlap between CPUs and excludes host runqueue wait.
-    These shares never partition or correct the wall-clock AOT/Native gap.
+    QMP samples each CPU equally, including halted CPUs. Scheduler runtime
+    spans need not match the sampling window and weight CPUs differently.
+    Multiplying these shares by their sum cannot estimate per-call core time.
     """
     def load_callers(arm):
         return {(r['symbol'],r['caller']):int(r['samples']) for r in
@@ -54,13 +55,10 @@ def caller_rows(native, aot):
             row[label+'_samples'] = n
             fraction = n/arm['all_samples'] if arm['all_samples'] else 0
             row[label+'_all_cpu_sample_fraction'] = fraction
-            row[label+'_covered_host_core_us_per_unit_estimate'] = (
-                fraction*arm['host_vcpu_runtime_ns']/1000/arm['iterations']
-                if arm['host_vcpu_runtime_ns'] is not None and arm['iterations'] else None)
-        n, a = (row[label+'_covered_host_core_us_per_unit_estimate'] for label in ('native','aot'))
-        row['core_us_difference_estimate'] = a-n if n is not None and a is not None else None
+        row['all_cpu_sample_fraction_difference'] = (
+            row['aot_all_cpu_sample_fraction']-row['native_all_cpu_sample_fraction'])
         rows.append(row)
-    return sorted(rows, key=lambda row:-abs(row['core_us_difference_estimate'] or 0))
+    return sorted(rows, key=lambda row:-abs(row['all_cpu_sample_fraction_difference']))
 
 
 def main():
@@ -105,8 +103,10 @@ def main():
         summary['caller_statuses'] = {label:json.loads((Path(arm['folder'])/'caller-status.json').read_text())
                                      for label,arm in (('native',native),('aot',aot))}
         summary['caller_limits'] = ('Only resolved ordinary ORC CALL frames; raw names retained. '
-            'Covered host-vCPU runtime share estimates are summed core execution, not a wall-gap decomposition; '
-            'host wait, unobserved spans, user/idle and unresolved callers are not redistributed.')
+            'Equal-per-CPU QMP sample shares include halted CPUs and are not scheduler-runtime weights. '
+            'No per-call time estimate or wall-gap decomposition follows; host wait, unobserved spans, '
+            'user/idle and unresolved callers are not redistributed.')
+        summary['caller_all_cpu_samples'] = dict(native=native['all_samples'],aot=aot['all_samples'])
         summary['scheduler_spans'] = dict(native=native['scheduler_spans'],aot=aot['scheduler_spans'])
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps({key: summary[key] for key in
