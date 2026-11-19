@@ -4765,3 +4765,32 @@ extractors, compiler tools or guests were rerun. Raw evidence, the case5
 write-up and all earlier results remain intact. Further duplicate-wrapper
 consolidation can reuse these current interfaces while preserving their
 clients and the existing kernel/compiler/image freeze.
+
+### CSV byte-pagination consolidation, November 19
+
+Question: can the two report pagination loops share one implementation while
+preserving each report's publication behavior? Source `24ccb501ae` moves row
+serialization and byte-based batching into `tools.common.csv_batches`.
+`module_readiness.table_parts` keeps eager validation of all rows and a
+900,000-byte row budget; `source_dependency_frontier.parts` keeps streaming
+publication and its 990,000-byte budget with the existing header estimate.
+Final file limits, page names, empty-input behavior and error handling stay
+with their callers. No measurement definition or benchmark setting changes.
+
+| Control | Setup | Result | Evidence |
+| --- | --- | --- | --- |
+| Existing measurement I/O item, queue 1007 | Source `24ccb501ae`; 16 pytest workers, 4 GiB limit; temporary data and mocked execution calls | 1 passed, 2.94 s | `/workspaces/store/trees/edit-loop-native/raw/steps-kops-csv-batching-host-20261119/kops-host-controls.log` |
+
+The control covers quoted/Unicode row sizes, exact-limit boundaries, both
+empty-input policies, oversized outputs and the distinct effects of a later
+malformed row: the module report writes no page, while the dependency report
+retains its completed first page. `make -n` selected only this host control.
+There was no kernel/compiler/unit/library/image build or guest execution;
+new definition-level proofs are zero. Historical raw and published result
+rows were retained, and unchanged extractors were not rerun.
+
+This removes two separate batching loops in favor of one shared loop. The
+bounded production diff adds 24 lines and removes 21 (net +3); test support
+adds 26 lines. It establishes shared behavior, not a source-size reduction
+or completion of the whole-framework seventy-percent goal. No public test
+node, new fixed check or admission rule was added.

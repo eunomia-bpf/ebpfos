@@ -697,3 +697,6 @@ module readiness validates all rows before publishing, while dependency
 reports retain pages finished before a later row error. Its controls keep
 both original byte thresholds, equality at the boundary, empty-input
 behavior and oversized-file failure effects. These use temporary data only.
+Queue 1007 passes this existing item in 2.94 seconds on `24ccb501ae`, using
+16 workers and a 4 GiB limit; raw is recorded in `experiments/testclean/results.csv`.
+Execution callbacks are mocked; no build, guest or new collected item is involved.
