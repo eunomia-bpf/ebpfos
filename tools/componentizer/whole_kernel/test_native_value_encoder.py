@@ -5,12 +5,13 @@ import os
 import subprocess
 
 import pytest
+from tools.kvm_guest import case_option
 
 
-def test_native_value_prototypes(tmp_path):
-    encoder = os.environ.get('WK_NATIVE_PAHOLE')
+def test_native_value_prototypes(request, tmp_path):
+    encoder = case_option(request, '--pahole')
     if not encoder:
-        pytest.skip('set WK_NATIVE_PAHOLE to the native encoder under test')
+        pytest.skip('add the native encoder under test to --guest-config')
     source = tmp_path/'values.c'
     source.write_text('''
 typedef unsigned long word;

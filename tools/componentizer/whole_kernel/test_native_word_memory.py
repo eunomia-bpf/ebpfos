@@ -1,21 +1,21 @@
 """Native scalar accesses retain their width at an honest alignment of one."""
-import os
 import struct
 import subprocess
 
 import pytest
 from tools.aot.elf import ELF
+from tools.kvm_guest import case_option
 
 
 
 
 @pytest.mark.parametrize('storage', ['byval'])
 @pytest.mark.parametrize('volatile', [False, True])
-def test_native_frame_unaligned_words(tmp_path, storage, volatile):
+def test_native_frame_unaligned_words(request, tmp_path, storage, volatile):
     """Only ordinary by-value frame transfers split at their real alignment."""
-    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    codegen = case_option(request, '--codegen')
     if not codegen:
-        pytest.skip('set WK_NATIVE_CODEGEN to the upstream BPF target under test')
+        pytest.skip('add the upstream BPF target under test to --guest-config')
     source, obj = tmp_path/'frame.ll', tmp_path/'frame.o'
     qualifier = 'volatile ' if volatile else ''
     instruction = (f'store {qualifier}i64 %value, ptr %field, align 1\n  ret void'
