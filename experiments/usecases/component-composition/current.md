@@ -1,4 +1,4 @@
-# Component composition (M10) — current state, 2026-11-19 00:15 UTC
+# Component composition (M10) — current state, 2026-11-19 05:06 UTC
 
 Short status beside `analysis.md` (451 KB, appended to and never rewritten).
 Read this first; the long file carries the measurements and their derivations.
@@ -135,6 +135,23 @@ Read this first; the long file carries the measurements and their derivations.
   rather than weakens the finding — the verifier admitted a null read on the
   common path, and "a faulting read yields zero" is Option A's own wording for
   why that is not a memory error.
+
+## The `address_word` decision, with the number it needs
+
+Measured on the freeze image's own census population (2026-11-19): of **667
+verified bodies** sampled by stride across all eighteen census batches, **3
+carry the branch** (`uart_send_xchar`, `uart_stop`, `dev_seq_next`; five probe
+loads, all narrow-word `LDX | PROBE_MEMSX | H`). The unmodified
+`filemap_get_entry` does **not** take it — its dumped stream keeps instruction
+25 plain — so the case study's memory-error admission is on the ordinary path,
+not this rule.
+
+That makes the decision concrete rather than theoretical: narrowing the rule
+moves about half a percent of verified bodies to trusted (to the precision of a
+stride sample), against a rule that admits three ordinary driver functions and
+that no function records. Keeping it costs a dated `changes.md` entry plus a
+per-function record the verifier would have to write, because the only existing
+writer (`arguments.cpp:288`) fires solely on an argument-scope rewrite.
 
 ## The `address_word` branch: what would have to change for a per-function record
 
