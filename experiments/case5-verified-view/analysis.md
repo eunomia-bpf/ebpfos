@@ -88,3 +88,42 @@ tree pipeline with a4GiB hard budget and only the case5 summary target.
 Kernel, compiler and units were untouched; no guest was booted. A successful
 static comparison does not close the image and complete-view execution
 prerequisites stated above. The six common definitions remain unchanged.
+
+## Static graph blind spots corrected
+
+The existing graph reader omitted symbols with no call instruction. More
+significantly, direct tail jumps were absent: in the retained binary,
+ovl_copy_up consists of xor esi,esi followed by jmp ovl_copy_up_flags.
+Treating that entry as having no successor loses a real transfer.
+
+The measurement reader now retains every disassembled symbol and follows
+named calls and named inter-function jumps. Indirect calls and jumps remain
+unresolved and are recorded with their disassembly. Missing roots, leaf
+roots and the observed binary's size and modification time are also retained.
+A reused graph has unknown image metadata, rather than borrowing the image
+currently named on the command line. These changes affect the graph report,
+not the kernel, compiler, admission rules or the six measurement definitions.
+
+| Diagnostic on the same retained image |958, calls only|959, named calls and tail jumps|
+| --- | --- | --- |
+| Requested roots missing |0|0|
+| Reachable symbols |2425|3200|
+| Observed indirect call sites in the reached set |372|584|
+| Observed indirect jump sites |not recorded|137|
+
+The second scan adds775 reachable nodes and removes none. This explains a
+measurement omission; it is not775 new verified definitions. In particular,
+ovl_copy_up now has the observed successor ovl_copy_up_flags.
+
+Both committed diagnostic jobs passed with4GiB limits. Job958 took about19s
+including its runner, and959 about25s; their sampled PSS peaks were917025792
+and917754880bytes. The input was the retained native.vmlinux,
+153152464bytes/mtime_ns1795003113541800699, not the frozen will image.
+Raw graphs remain in the store, with observation and receipt copies here.
+No census was joined to this binary and no guest was booted.
+
+This also sharpens the historical table's limitation: omitted tail edges
+and unresolved indirect targets change the reachable set, while static
+branches may include paths a workload never takes. A verified-share change
+has no guaranteed direction. Existing historical CSVs are retained unchanged
+and are not relabelled as a complete frozen or dynamic path measurement.

@@ -27,5 +27,11 @@
   "published_comparison_source": "d72e12dfc2",
   "published_comparison_table": "experiments/measure/rungs/04-isolation/2026-11-19-06/stages/verification.csv",
   "published_comparison_status": "success; historical names only; graph not remeasured; no guest",
-  "published_comparison_summary": "published-957-summary.json"
+  "published_comparison_summary": "published-957-summary.json",
+  "graph_observation_jobs": [
+    958,
+    959
+  ],
+  "graph_diagnostic_status": "success on retained pre-freeze image; no census join or guest",
+  "graph_summary": "graph-959-summary.json"
 }
