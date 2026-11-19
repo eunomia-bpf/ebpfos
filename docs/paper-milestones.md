@@ -595,6 +595,112 @@ For each milestone, when reached:
   measured here — these runs establish the admission behaviour, not the
   agent's speed-up or the co-tenant's latency.
 
+## Case study 3 card: real-time and general-purpose processes on one kernel (USECASE, 2026-11-19)
+
+- **Status:** Retained earlier-isolation-image comparisons are complete.
+  Sustained deadlines, a scoped real-time improvement and causal attribution
+  of the paired worst-case gap remain unestablished. These are not runs on
+  frozen kernel `7538567c23` or image 1495.
+- **Evidence:** Cyclictest job 1403, reader `4dfb4a0b7b`, kernel
+  `4e83a3af00`, has ten alternating 60-second pairs: four priority-80 threads,
+  1,000 us period, PostgreSQL/stress-ng interference, 4 GiB and four vCPUs
+  individually pinned to host CPUs 0–3. Its Native image is 5,018,624 bytes /
+  mtime_ns 1794919156527520609; compiled image 6,550,528 /
+  1794929003245344062. All twenty arm receipts retain that pair.
+  [Arm records](../experiments/perf/realtime/arms-restored-full-20261117.csv)
+  and [paired records](../experiments/perf/realtime/pairs-restored-full-20261117.csv)
+  give Native/compiled maxima 258,467/295,602 us. Their difference, +37,135 us,
+  uses maxima from different pairs. The largest actual within-pair gap is
+  +157,396 us (163,065 versus 5,669); the median paired maximum ratio is
+  0.967612, with full range 0.022460–28.764332. No tail is excluded.
+- **ROS 2 evidence:** Job 1406 uses the same earlier kernel/image pair and
+  retains ten alternating loaded pairs of the standard controller manager
+  and simulated hardware. Twenty command statuses are zero, but first returned
+  positions reach 1.0 in only seventeen arms, and all arms report one lost
+  state message. Its logged-loop ratio 0.943435 describes that separate metric,
+  not cyclictest wakeup latency or proof of completed command application.
+  [ROS 2 pairs](../experiments/perf/realtime/ros2-pairs-restored-full-20261117.csv).
+- **Limits and paths:** Every plain arm retains host exposure; alternating
+  order, affinity and zero steal do not establish equal or exclusive host
+  scheduling. A separate early-stopped trace, job 1155 on kernel `8630c440b1`,
+  observes the timer-to-wakeup stack, but its compiled 70,293 us final maximum
+  is an unmarked cycle. That stack is not assigned to this or the later plain
+  paired maximum. No host-wait sum is subtracted from latency. The complete
+  [analysis](../experiments/perf/realtime/analysis.md) identifies each older
+  cohort, diagnostic artifact and raw directory, and cites PREEMPT_RT only as
+  published context. Frozen-isolation confirmation did not run; it is not
+  replaced by the current minimal/network mismatch or another build.
+
+## Case study 4 card: large applications and file/process selection (USECASE, 2026-11-19)
+
+- **Status:** Earlier-image original-body publication, withdrawal and finite
+  file-handle/application controls complete. Arbitrary per-file predicates,
+  an application request-boundary selector and a beneficial specialization
+  against matching Native remain unestablished.
+- **Evidence:** All listed runs use the isolation configuration. The version
+  is original `shmem_file_splice_read`, bound through the discovered
+  `shmem_file_operations.splice_read` member. It runs trusted after normal
+  verifier rejection; no verified-specialization claim follows.
+
+  | Job / boot arm | Kernel | Actual bzImage bytes / mtime_ns | Observation |
+  | --- | --- | --- | --- |
+  | 1303 / compiled | `c6acd9425e` | 6,575,104 / 1794892297194251808 | Process-family publication/restoration; continuing clients and sampled integrity |
+  | 1427 / Native | `4e83a3af00` | 5,018,624 / 1794919156527520609 | Nine exact mixed-filesystem splice transfers |
+  | 1428 / compiled | `4e83a3af00` | 6,550,528 / 1794929003245344062 | Nine exact mixed-filesystem splice transfers |
+  | 1462 / Native | `4e83a3af00` | 5,018,624 / 1794919156527520609 | Ten exact transfers across two tmpfs inodes |
+  | 1463 / compiled | `4e83a3af00` | 6,554,624 / 1794958855916906664 | Ten exact transfers across two tmpfs inodes |
+
+  Each run publishes and restores one root and one operations table with zero
+  reported publication/restoration errors. nginx, Redis and PostgreSQL clients
+  remain active in all four lifecycle snapshots; sampled integrity, workers
+  and pg_amcheck pass. The file helper observes original old handles, selected
+  new handles, retained choices after withdrawal and original fresh handles.
+  [Mixed-file results](../experiments/usecases/uc1-specialized/switch-owner-fixed-results-20261117.csv),
+  [same-filesystem results](../experiments/usecases/uc1-specialized/switch-same-filesystem-results-20261117.csv).
+- **Limits:** A separate helper inside the server cgroup supplies the selected
+  file-method engagement; it does not observe nginx's method entry for every
+  request. The process-family control has no helper in the selected ancestry.
+  New handles on both same-filesystem files select the version, so that run
+  supplies no arbitrary pathname predicate. Finite integrity controls do not
+  validate every response or exhaust concurrent lifetime races. These are
+  unpaired correctness windows; their rates are not divided into a performance
+  ratio. The [analysis](../experiments/usecases/uc1-specialized/analysis.md)
+  retains actual reader identities, raw paths and detailed limits. All runs
+  predate the frozen kernel/image; the stopped restoration supplies no result.
+
+## M5 card: retained performance pairs (USECASE/PERF, 2026-11-19)
+
+- **Status:** Earlier isolation configuration workloads have complete paired
+  measurements. A broad close-to-Native result and frozen-commit confirmation
+  remain unestablished. The existing M5 goal and benchmark definitions stay.
+- **Evidence:** Each row below has ten alternating fork pairs and ten
+  syscall/application cycles with four individually pinned vCPUs. Costs are
+  medians of within-pair compiled/Native elapsed-time ratios.
+
+  | Job / publication | Kernel | Native / compiled bzImage bytes | Fork / exec / key-value paired median cost |
+  | --- | --- | --- | --- |
+  | 1301 / `16411f1fcf` | `c6acd9425e` | 5,022,720 / 6,575,104 | 1.135946 / 1.150825 / 1.046170 |
+  | 1402 / repaired full image | `4e83a3af00` | 5,018,624 / 6,550,528 | 1.129813 / 1.178533 / 1.052593 |
+  | 1460 / refreshed full image | `4e83a3af00` | 5,018,624 / 6,554,624 | 1.168875 / 1.063190 / 1.052533 |
+
+  The [pairing analysis](../experiments/perf/attribution/analysis.md) records
+  each image mtime, actual reader/producer, raw root, full ratio range,
+  instrumentation and host limits. Its linked CSVs keep every arm/outlier
+  and the distinct ratio-of-arm-medians statistic. Earlier standalone nginx,
+  Redis and SQLite pairs are job 1130 / kernel `8630c440b1`, with Native
+  5,014,528 bytes / 1794811815907201255 and compiled 6,566,912 /
+  1794817713816019509; they retain their own settings and absent host records.
+- **Limits:** These are separate earlier kernels/images and shared-host
+  windows. Job 1460 records contention including configuration job 1466; its
+  ratios are observations under that contention, not uncontended estimates.
+  No cohort is pooled, no outlier dropped, and no compiler change is credited
+  from between-cohort differences. Long causal fork/file-stat profiles and
+  the exclusive-host frozen-isolation rerun did not execute. The separate
+  [specialization headroom closeout](../experiments/usecases/uc1-specialized/headroom-analysis.md)
+  also records that a correct live version beating its matching Native has
+  not been shown. No new image, run, paper value or view-switch result is
+  supplied by this card.
+
 ## Freeze moved to 2026-11-18 15:05 UTC
 
 Operator, 2026-11-18: "现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了". The freeze of the schedule above starts now instead of 2026-11-20 12:00 UTC:
