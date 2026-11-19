@@ -4,6 +4,7 @@ import gzip
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -749,6 +750,25 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             functions.refresh(root, output)
             self.assertIn('Rung 1 verified share | 0/2; rules unrecorded', output.read_text())
             self.assertNotIn('verified share | passed', output.read_text())
+            # An attempt whose own runs.csv row publishes no verified count
+            # contributes none: its export labels are not verdicts. A second
+            # attempt that does publish one supplies the share.
+            labelled = root/'experiments/measure/rungs/01-minimal/labelled'
+            labelled.mkdir(parents=True)
+            (labelled/'result.json').write_text(json.dumps(dict(status='passed',
+                stage='verification', definition_image='native', raw=str(raw),
+                timestamp='2026-11-05T00:00:00+00:00')))
+            (labelled/'config.json').write_text(json.dumps(dict(measurement_rung='01-minimal')))
+            (labelled/'stages').mkdir()
+            (labelled/'stages/verification.csv').write_text(
+                'record,metric,value,cause\nsummary,definitions,5,\nsummary,verified,5,\n')
+            (measured.parent/'runs.csv').write_text(
+                'run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native\n'
+                'today,passed,2,2,2,0,,0\nlabelled,passed,5,5,5,5,,0\n')
+            functions.refresh(root, output)
+            self.assertIn('Rung 1 verified share | 5/5; rules unrecorded', output.read_text())
+            shutil.rmtree(labelled)
+            functions.refresh(root, output)
             journal = root/'child-events.jsonl'
             token = functions.ACTIVE.set(None)
             try:
