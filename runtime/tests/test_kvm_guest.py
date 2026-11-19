@@ -236,6 +236,9 @@ class GuestLifecycle(unittest.TestCase):
         self.assertIn('-i1000', tools)
         self.assertIn('ip link set lo up', launch(config, 2))
         subprocess.run(['sh', '-n'], input=tools, text=True, check=True)
+        from runtime.measure.host_contention import host_snapshot
+        snapshot = host_snapshot([], include_processes=True)
+        self.assertIn('STAT', snapshot['visible_processes']['stdout'].splitlines()[0])
         # Execute the userspace mapped-page diagnostic without creating a
         # kernel/build copy or another persistent benchmark binary.
         source = Path(__file__).resolve().parents[2]/'experiments/perf/attribution/syscall-bench.c'

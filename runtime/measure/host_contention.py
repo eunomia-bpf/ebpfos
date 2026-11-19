@@ -72,7 +72,7 @@ def host_snapshot(pinned, include_processes=False):
         # Only process IDs, command names and CPU use. The process namespace
         # may hide host Kata/CI guests; absence here cannot prove exclusivity.
         for key, command in (
-            ('visible_processes', ['ps', '-e', '-o', 'pid,ppid,comm,psr,pcpu']),
+            ('visible_processes', ['ps', '-e', '-o', 'pid,ppid,stat,comm,psr,pcpu']),
             ('running_queue_jobs', ['pueue', '-c', '/workspaces/store/queue/pueue.yml',
                                     'status', 'columns=id,status,label,start', 'status=running'])):
             try:
