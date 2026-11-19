@@ -73,6 +73,24 @@ For each milestone, when reached:
   bodies costs 1.0000–1.0015 of the same image with nothing published on seven
   of ten syscall modes.
 - **Evidence:**
+  - **The frozen image: job 1503** (`raw/components/four-scoped-20261118b`,
+    `scoped.py --rounds 2 --witness`), on `inputs/aot.bzImage` 6,562,816 B /
+    2026-11-18T17:15:35, built by job 1495 (`boot rc=0`, pipeline
+    `7a0b9ce85b`, kernel `7538567c23`); each run's own `images.json` names
+    that file. 16 phases: every one `loader_rc 0`, `linked_entries 1`,
+    `restored_entries 1`, `publication_error` and `restoration_error` 0,
+    `refused 0`, `same_processes True`, and **`bodies_recorded 1` with
+    `in_flight_body_matches_phase True` in 16 of 16** — the operation in
+    flight across a switch ran the body that phase published. One row per
+    measured job, these columns read from the run's own `scoped.csv` and
+    `judgement.csv`:
+    [experiments/usecases/component-composition/runs-2026-11-19.csv](../../experiments/usecases/component-composition/runs-2026-11-19.csv).
+  - Case study 2's five injected variants, also on the frozen image, are job
+    **1509** (`--verified-only`): the four usable ones are **admitted** and
+    `frame-overrun` is **refused** on the 8 KiB stack budget. Both memory-error
+    variants are admitted, which is what `docs/case-studies.md` §2's
+    "注入的内存错误全部在运行前被拒" does not yet show; the derivation is in
+    that experiment's `analysis.md`, `docs/` unchanged there.
   - Kernel `4e83a3af00`, configuration `04-isolation`, tree
     `/workspaces/store/trees/edit-loop-native`.
   - Tier and correctness: job **1434**, `raw/components/four-scoped-20261117`,
