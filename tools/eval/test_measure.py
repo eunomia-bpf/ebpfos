@@ -1044,6 +1044,39 @@ class Measurement(unittest.TestCase):
             self.assertEqual(published['definitions'], '1')
             self.assertEqual(published['running_ebpf_from_boot'], '1')
             tiers.assert_called_once_with('aot', None, None)
+        self._shared_scope_csv_contracts()
+
+    def _shared_scope_csv_contracts(self):
+        from tools.eval.whole_image import (scope_body_records, scope_failures,
+                                           scope_interval, scope_records, scope_report)
+        writers = [scope_report.table, scope_records.table,
+                   scope_body_records.table, scope_interval.table]
+        rows = [dict(name='a,\n"b"', value=2)]
+        expected = 'name,value\n"a,\n""b""",2\n'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, writer in enumerate(writers):
+                path = root/(str(index)+'.csv')
+                writer(path, rows)
+                self.assertEqual(path.read_text(), expected)
+                with self.assertRaises(ValueError):
+                    writer(path, [*rows, dict(name='extra', value=3, unexpected=4)])
+                self.assertEqual(path.read_text(), expected)
+                if writer is scope_interval.table:
+                    writer(path, [])
+                    self.assertEqual(path.read_text(), 'observations\n')
+                else:
+                    with self.assertRaises(IndexError):
+                        writer(path, [])
+                    self.assertEqual(path.read_bytes(), b'')
+            header = root/'header.csv'
+            scope_failures.write(header, [], ['value', 'name'])
+            self.assertEqual(header.read_text(), 'value,name\n')
+            for writer, error in [(scope_records.table, ValueError),
+                                  (scope_body_records.table, AssertionError)]:
+                with self.assertRaises(error):
+                    writer(header, [dict(value='x'*1_000_001)])
+                self.assertGreater(header.stat().st_size, 1_000_000)
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:

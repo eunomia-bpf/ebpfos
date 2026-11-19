@@ -21,6 +21,7 @@ from zipfile import ZipFile
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE.parents[2]))
 from subprograms import collect_evidence, configure_names
+from scope_failures import write
 
 
 def packed(path, value):
@@ -42,9 +43,7 @@ def table(path, records):
     if not records:
         path.write_text('observations\n')
         return
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, list(records[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(records)
+    write(path, records)
 
 
 def load_baseline(paths):

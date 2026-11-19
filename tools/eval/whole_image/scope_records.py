@@ -1,13 +1,13 @@
 """Read compiler scope metadata without assigning admission or final tiers."""
 import argparse
 from collections import Counter
-import csv
 import gzip
 import json
 from pathlib import Path
 import subprocess
 
 from tiers import tier
+from scope_failures import write
 
 
 def packed(path, value):
@@ -15,9 +15,7 @@ def packed(path, value):
 
 
 def table(path, records):
-    with path.open('w') as stream:
-        writer = csv.DictWriter(stream, list(records[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(records)
+    write(path, records)
     if path.stat().st_size > 1_000_000:
         raise ValueError('CSV exceeds repository limit: '+str(path))
 

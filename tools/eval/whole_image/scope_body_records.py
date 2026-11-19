@@ -1,5 +1,5 @@
 """Read emitted-body scope facts over complete, saved compiled populations."""
-import argparse,csv,gzip,json,subprocess
+import argparse,gzip,json,subprocess
 from collections import Counter
 from pathlib import Path
 import sys
@@ -8,6 +8,7 @@ from tools.common import thread_map
 
 
 from scope_interval import read
+from scope_failures import write
 
 
 def packed(path,data):
@@ -16,9 +17,7 @@ def packed(path,data):
 
 
 def table(path,rows):
-    with path.open('w') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
-        writer.writeheader();writer.writerows(rows)
+    write(path, rows)
     assert path.stat().st_size<=1000000,path
 
 

@@ -1,18 +1,13 @@
 """Join scope candidates and frozen names without inventing final tiers."""
 import argparse
-import csv
 import gzip
 import json
 from pathlib import Path
+from scope_failures import write as table
 
 
 def packed(path):
     return json.load(gzip.open(path,'rt'))
-
-
-def table(path,rows):
-    with path.open('w')as stream:
-        writer=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
 
 
 def main():

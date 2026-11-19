@@ -161,8 +161,9 @@ def rank(rows, coverage=None, loops=None):
     return ranked, candidates, dict(totals)
 
 
-def write(path, rows, fields):
+def write(path, rows, fields=None):
     with path.open('w') as stream:
+        fields = list(rows[0]) if fields is None else fields
         writer = csv.DictWriter(stream, fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)

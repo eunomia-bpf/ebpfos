@@ -2130,3 +2130,8 @@ full source-type comparator, disconnected from product compilation. Actual
 production import outcomes are recorded separately; equal-name imports do
 not establish full type rejection. The prior expectation and fixture remain
 in [the archive](../archive/tests/enum-import/README.md).
+
+Scope result CSV writers in `scope_report`, `scope_records`, `scope_body_records`
+and `scope_interval` delegate to the existing `scope_failures.write`. Their
+existing empty-table and post-write size/error behavior remains in the caller;
+field order, quoting and newline encoding have one implementation.
