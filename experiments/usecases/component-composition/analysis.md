@@ -7898,6 +7898,10 @@ sentence. `docs/case-studies.md` §2 says "注入的内存错误全部在运行�
 write, an unbounded loop or an unauthorized field write "都应在它运行之前被
 拒绝". Both are the operator's text and neither is changed here.
 
+Read the table below as the **five original variants**; the sixth (uninitialised
+frame byte, refused) is measured later in this file and satisfies neither claim
+on its own, since the claims speak of every injected memory error.
+
 Measured on the frozen image, with the floor on:
 
 | variant | component's tier in the image | what the run shows |
