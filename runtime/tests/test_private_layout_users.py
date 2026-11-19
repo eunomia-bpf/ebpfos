@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 def prepare_private_users(work,plugin,reader):
     source=ROOT/'runtime/tests/type_user_functions.c'
     offset=ROOT/'runtime/tests/type_user_offset.c'
-    flags=['-DRT_USERS_PRIVATE=1']
+    flags=['-DRT_USERS_PRIVATE=1', '-fno-optimize-sibling-calls']
     subprocess.run(['clang-18','-g','-O2','-fno-pie','-no-pie',*flags,source,
         offset,ROOT/'runtime/tests/type_user_host.c','-o',work/'native'],check=True)
     facts=[]

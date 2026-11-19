@@ -280,7 +280,7 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
     task_pointer = 0x501
     def request(command):
         commands.append(command)
-        if command.startswith('qSupported:'):
+        if command == 'qSupported':
             return 'qXfer:features:read+'
         if command.startswith('qXfer:features:read:'):
             name, interval = command.split(':')[3:]
@@ -299,7 +299,7 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
     task_pointer = 0x502
     observer.observe_task(row)
     assert not row['task_matches_application']
-    assert commands.count('qSupported:xmlRegisters=i386') == 1
+    assert commands.count('qSupported') == 1
 
 
 def test_llvm_names_the_private_member_whose_codegen_failed():

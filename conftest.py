@@ -3,6 +3,7 @@ import tempfile
 import os
 import json
 import resource
+import shutil
 import sys
 from pathlib import Path
 
@@ -11,6 +12,13 @@ import pytest
 collect_ignore = [str(Path(__file__).parent / row['path']) for row in
                   json.loads((Path(__file__).parent / 'tests/compiler/cases.json').read_text())]
 sys.path.insert(0, str(Path(__file__).parent / 'tools/eval/whole_image'))
+# Child Python helpers run from fixture directories as well as the checkout.
+# Give them the same imports as the pytest controller.
+os.environ['PYTHONPATH'] = str(Path(__file__).resolve().parent) + (
+    os.pathsep + os.environ['PYTHONPATH'] if os.environ.get('PYTHONPATH') else '')
+bpftool = Path('/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool')
+if shutil.which('bpftool') is None and bpftool.is_file():
+    os.environ['PATH'] = str(bpftool.parent) + os.pathsep + os.environ.get('PATH', '')
 
 # Test scratch belongs on the node disk, including legacy TemporaryDirectory calls.
 tempfile.tempdir = '/var/tmp'

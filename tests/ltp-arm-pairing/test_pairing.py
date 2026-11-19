@@ -414,7 +414,9 @@ HEAD = ('phase,same_processes,loader_rc,linked_entries,restored_entries,'
 
 
 def test_judge_exits_zero_when_every_condition_is_decided_and_passes(tmp_path):
-    result = _judge(tmp_path, HEAD + 'p1,True,0,4,4,True,True,True,True,True,0\n',
+    result = _judge(tmp_path, HEAD.rstrip('\n') +
+                    ',in_flight_at_publication,in_flight_body_matches_phase,bodies_recorded,in_flight_operation\n' +
+                    'p1,True,0,4,4,True,True,True,True,True,0,True,True,1,fixture-read\n',
                     'arm,stage,handle,cycle,short_reads\nselected,s1,h1,1,0\n')
     assert result.returncode == 0, result.stdout
 

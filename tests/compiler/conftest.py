@@ -15,7 +15,7 @@ def compiler_suite():
     from lit.LitConfig import LitConfig
     from lit.Test import TestSuite
     from lit.TestingConfig import TestingConfig
-    runner = LitConfig('pytest compiler regressions', [], 0, False, False, [],
+    runner = LitConfig('pytest compiler regressions', [], 'note', False, False, [],
                        False, False, False, 'smart', {})
     config = TestingConfig.fromdefaults(runner)
     config.load_from_path(str(HERE/'lit.cfg.py'), runner)

@@ -870,34 +870,6 @@
     "unknown": []
   },
   {
-    "path": "tools/componentizer/whole_kernel/test_source_control.py",
-    "required": [
-      {
-        "options": [
-          "--plugin"
-        ],
-        "dest": "plugin"
-      },
-      {
-        "options": [
-          "--out"
-        ],
-        "dest": "out"
-      }
-    ],
-    "args": {
-      "plugin": {
-        "source": "whole_kernel/source_control.cpp",
-        "plugin": true
-      },
-      "out": {
-        "temporary": "out"
-      }
-    },
-    "external": [],
-    "unknown": []
-  },
-  {
     "path": "tools/componentizer/whole_kernel/test_source_ownership.py",
     "required": [
       {

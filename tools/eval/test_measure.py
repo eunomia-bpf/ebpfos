@@ -998,7 +998,7 @@ class Measurement(unittest.TestCase):
             self.assertEqual(published['verified'], '')
             self.assertEqual(published['definitions'], '1')
             self.assertEqual(published['running_ebpf_from_boot'], '1')
-            tiers.assert_called_once_with('aot', None)
+            tiers.assert_called_once_with('aot', None, None)
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -112,7 +112,9 @@ def main():
                       '--members', opaque/'members', '--entry', 'root',
                       '--out', opaque/'linked.bc', '--graph', opaque/'calls.tsv']
         assert 'compiled_argument_extensions helper attributes=1' in run([*invocation], record=args.out / 'commands.log').stdout
-        (opaque/'driver.c').write_text(DRIVER.replace('6*x+15','13*x+7'))
+        (opaque/'driver.c').write_text(DRIVER.replace('6*x+15','13*x+7') +
+            '\nunsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 0;}\n'
+            '_Bool is_vmalloc_addr(const void *p){return 0;}\n')
         run(['clang', '-Wno-override-module', opaque / 'driver.c', opaque / 'linked.bc', '-o', opaque / 'execute'], record=args.out / 'commands.log').stdout
         run([opaque / 'execute'], record=args.out / 'commands.log').stdout
         run(['opt', '-passes=globaldce', opaque / 'linked.bc', '-o', opaque / 'dce.bc'], record=args.out / 'commands.log').stdout

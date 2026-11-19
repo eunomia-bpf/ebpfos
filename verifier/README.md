@@ -6,9 +6,9 @@ Operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额�
 
 - Every check lives here: verifier, runtime and compiler checks, including the ones the design describes (docs/design.md, "Current state").
 - Proofs of concept and tests are allowed here.
-- Nothing outside this folder may import, call, build or run it: not kernel/, tools/, runtime/, tests/, scripts/, Makefile or the rung and measurement pipeline.
+- It is disconnected from kernel/, tools/, runtime/, scripts/ and the rung and measurement pipeline. The shared pytest discovery may collect its standalone tests under the coordinator's 2026-11-19 cleanup instruction; that exception connects no check to a product pipeline.
 - Nothing here changes what the kernel accepts or how an image is built.
-- Its tests run by their own command, are not collected by the root pytest and do not count toward the host test limit.
+- Its standalone tests are collected by the shared pytest configuration and reported separately; their existing exclusion from the product host-test limit is unchanged.
 
 ## Offline safety reports
 
