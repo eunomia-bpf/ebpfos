@@ -5549,3 +5549,39 @@ The scoped counts are handed to USECASE for engineering.md, keeping that
 shared publication with one editor during the joint build-entry cleanup.
 Kernel/compiler implementations, benchmark/default/resource settings and
 original raw stay; new boots and new verified definitions are zero.
+
+The follow-up at `7224081b87` replaces the remaining private checkpoint CSV
+constructor with existing `write_csv_stream`, keeping fields, LF, ignored
+extras, diagnostic exclusion and row sorting. Its StringIO remains private
+until the existing atomic publication. Four live transaction receipt readers
+reuse existing `read_packed_json(..., binary=True)`; both old expressions
+and this helper pass decompressed bytes directly to json.loads. Text/UTF-8
+coercion and exception wrapping are not introduced. No helper, CLI, test
+source or public test item is added; production source decreases two lines,
+taking the five-file scope to 2,495 (the four assigned scripts to 2,377).
+The preceding 2,497-line counts remain the earlier archived-wait step.
+
+Queue 1027 / trial 1795111162960065197 passes three existing host nodes in
+1.84 s on the source reference, with 16 workers / 4 GiB after dry-run: census
+checkpoint/retry, killed-piece healthy/answered handling and joined leaf
+receipts. All fixture data are metadata, and census export processes/ELF
+inspection are intercepted. The separate tier_check reader uses the same
+direct binary substitution but is not called by these selected nodes. No
+compiler, guest or real load executes. This is focused host evidence only.
+
+For real retained-data confirmation, the 1,770 historical diagnostic rows
+in `kops-definition-subset-register-class-1770-complete-a7-20261116/verification`
+are rendered in memory using the literal old checkpoint code and the new
+common call. Both are byte-identical, and the resulting 351,392 bytes also
+match that retained entries.csv. This derives the CSV from diagnostic JSON,
+not from a copy of the published CSV. Original raw, fields, verdicts and
+image attribution remain unchanged. These 1,770 diagnostic rows differ from
+the preceding step's 1,752 load-plan rows; neither is a new verified count.
+Evidence: `raw/census-live-common-io-20261119/retained-checkpoint-csv.json`.
+New boots/verified definitions remain zero, and all six definitions stay.
+
+The same three 01-minimal make -n commands on this follow-up also return
+zero and compare byte-for-byte to the original pre-cleanup baseline:
+3/47/72 lines under `raw/build-cleanup-census-live-20261119/after-common-io`.
+This is command equivalence; a compiler or image is not built. USECASE
+continues as sole editor of engineering.md for the integrated scoped counts.

@@ -101,5 +101,72 @@
     "before": 5,
     "after": 1,
     "callers": 5
+  },
+  "followup_common_io_cleanup": {
+    "source_revision": "7224081b8775d16760e286689b07900f6ed564b6",
+    "current_source_lines": {
+      "tools/aot/census.py": 441,
+      "tools/aot/export.py": 628,
+      "tools/aot/census_export.py": 547,
+      "tools/eval/live_transaction.py": 761,
+      "tools/aot/prepare.py": 118
+    },
+    "total_source_lines": 2495,
+    "production_line_delta": -2,
+    "new_helper_functions": 0,
+    "new_test_source_lines": 0,
+    "new_public_test_items": 0,
+    "control": {
+      "job": 1027,
+      "trial": "1795111162960065197",
+      "passed": 3,
+      "seconds": 1.84,
+      "workers": 16,
+      "memory_gib": 4,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-census-live-common-io-host-20261119/kops-host-controls.log"
+    },
+    "retained_checkpoint": {
+      "input": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-class-1770-complete-a7-20261116/verification/diagnostics.json",
+      "published": "/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-class-1770-complete-a7-20261116/verification/entries.csv",
+      "historical_rows": 1770,
+      "before_after_bytes_equal": true,
+      "published_bytes_equal": true,
+      "rendered_bytes": 351392,
+      "guest_runs": 0,
+      "new_verified_definitions": 0,
+      "scope": "Retained metadata serialization only; statuses and historical image attribution unchanged"
+    },
+    "limitations": "Host metadata only. Receipt tests cover healthy, answered and join_arms; tier_check reader is the same direct binary helper substitution but is not exercised by these selected nodes. No compiler or guest run.",
+    "private_checkpoint_csv_constructors": {
+      "before": 1,
+      "after": 0,
+      "shared_helper_calls": 1
+    },
+    "inline_receipt_json_read_sequences": {
+      "before": 4,
+      "after": 0,
+      "shared_binary_helper_calls": 4
+    },
+    "dry_run": {
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/build-cleanup-census-live-20261119/after-common-io",
+      "rung": "01-minimal",
+      "targets": {
+        "image": {
+          "returncode": 0,
+          "before_bytes_equal": true,
+          "lines": 3
+        },
+        "verified-census": {
+          "returncode": 0,
+          "before_bytes_equal": true,
+          "lines": 47
+        },
+        "live": {
+          "returncode": 0,
+          "before_bytes_equal": true,
+          "lines": 72
+        }
+      }
+    }
   }
 }
