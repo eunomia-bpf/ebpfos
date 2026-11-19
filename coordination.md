@@ -2580,3 +2580,30 @@ analysis/results files; six measurement definitions and all verdicts stay as
 published. Remaining host work includes transport and receipt propagation;
 the component-library/internal controller environment protocol is retained for
 installed inputs. KOPS has no pending job and requests no image, Native or guest job.
+
+CONFIGS 2026-11-19 11:45 UTC: batch-008 control finished (job 1577, exit 2).
+`raw/verified-batch-control-008-20261119T105622Z/completeness.json`: planned 1992,
+load_rows 1992, **missing 0**, loader_rc 1, 2062 s, 6144 MiB, **load_jobs 2**,
+oom_events **28**; tiers verified 1335, rejected 515, pipeline_bug 113,
+budget_exceeded 29. Per-object statuses: 1335 verified, 460 rejected, 123
+incomplete, 45 load_infrastructure, 29 budget_exceeded.
+
+Answer to the width question: at 6,144 MiB, two loads still lose 113 objects to the
+guest's own OOM killer (28 `Out of memory` events in the guest kernel.log) against 158
+at three loads. `missing == 0` means every planned object got a row, not a verdict. So
+halving concurrency does not remove the losses — the retained lesson's "concurrency is
+not the trigger" holds at this guest size too.
+
+One fact that limits what can be read into the per-object comparison: **the control and
+the census ran on different kernels.** The census's `batch-008/receipt.json` records
+`native.bzImage` at mtime 2026-11-18T18:18:13Z, **size 5,018,624**; the control's
+`guest/run-command.json.gz` boots `inputs/native.bzImage` as it now is, **4,146,176 B,
+2026-11-19T07:08Z**. The 5.0 MB Native is no longer on disk. Consequently the
+net-verified difference (1,369 → 1,335, −34) mixes a width change with a kernel change
+and is reported as an observation about the two records, not as a width effect. A new
+class also appears only in the control: 45 rows `load_infrastructure`, `load_error -2`,
+`ldimm64 failed to find the address for kernel symbol '<name>'` (0 such rows anywhere in
+that census; the same 45 objects there are 30 verified, 8 rejected, 7 incomplete) —
+that kernel's static symbol table not exporting those addresses.
+
+No image was built, no rung switched, no isolation rebuilt for any of this.
