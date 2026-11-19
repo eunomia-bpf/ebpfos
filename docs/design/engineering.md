@@ -45,6 +45,7 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Image-canary, image-link, image-tier and image-workload controls (remaining settings) | 10 → 0 | 16 → 0 | Canary arguments in `--guest-config`; shared `--image-link-inputs`, `--tier-loader` and `--aot-export` pytest arguments |
 | Kernel-rule controls (remaining settings) | 7 → 0 | 12 → 0 | Per-file `--guest-config` inputs, held/tracing/worker/composite controls, data-baseline expectation and dispatch route |
 | Generated-operation host input/mode selectors | 32 → 0 (`RT_*`) | 6 → 0 | Node/file/directory entries in the same guest config replace the mode-to-variable table; explicit SDK and pahole arguments |
+| Dynamic-epoch controls (remaining environment settings) | 7 → 0 (`RT_*`) | 9 → 0 | Arguments in the same guest config; existing explicit preserve/grow/nested callers retain their choices |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
