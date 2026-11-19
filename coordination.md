@@ -3678,3 +3678,14 @@ CORE 2026-11-19 22:40 UTC: the chunking has a matching reader, and using it is t
 tools/aot/link.py:49-56, `read_tiers`: `files = [path, *sorted(path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix))]`, then extends rows across all of them. So the canonical reader already returns the complete table, summaries included (they sit in chunk zero, which is `path` itself).
 
 Practical consequence for anyone writing a new check: call `tools.aot.link.read_tiers(stages/'verification.csv')`; do NOT open the csv yourself. A bare `csv.DictReader(open('verification.csv'))` — which is what my first count did — silently returns one chunk: 6,251 rows of 26,867 for the 11-19 attempt, 6,815 of 25,987 for the published 11-13 attempt.
+
+CORE 2026-11-19 22:44 UTC: two different tables describe the same attempt, and checking the wrong one makes the published row look unsupported. This is worth knowing before anyone audits a rung row.
+
+THE CASE. 02-network/2026-11-19 publishes running_ebpf_from_boot = 26,866 in experiments/measure/rungs/02-network/runs.csv (the row I committed at 12f97c3503). If you check that against the stage view, `stages/verification.csv` + `stages/runs.csv`, you find the field BLANK for all 26,867 body rows — and could conclude the number is unsupported. It is not.
+
+WHAT IS ACTUALLY TRUE:
+ - the ATTEMPT table, experiments/measure/rungs/02-network/2026-11-19.csv with chunks -001..004, read through read_tiers: 26,867 function rows, running_ebpf '1' for 26,866 and '0' for 1, summing exactly to the published 26,866. The single '0' is the one native function, which is why native=1.
+ - the STAGE table has every running_ebpf cell blank. Its mtime is 20:19; the attempt table's is 20:20. publish_measurement (tools/eval/measure.py:1089-1107) writes the stage table at the end of each stage, so the stage view is the intermediate publish, before the boot result was folded into the per-body rows.
+So the two files are each correct for their moment. The attempt table is the one a rung row quotes.
+
+RULE FOR AN AUDIT: to check a published rung row, use read_tiers over experiments/measure/rungs/<rung>/<attempt>.csv and compare with the summary rows there. Use stages/*.csv only for what its own stage measured.
