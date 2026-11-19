@@ -478,6 +478,123 @@ For each milestone, when reached:
   final numbers for the 11-23 freeze are to be rerun from one clean commit by
   the measurement command.
 
+## Case study 2 card: the agent changes its own kernel code (CORE, 2026-11-19)
+
+- **Claim:** On the isolation image a normal-user scope publishes a new body
+  for a kernel function, the running system keeps its processes, and a body
+  the verifier refuses is refused **for that scope only** while the same boot's
+  other scope publishes its own body and the two applications keep passing a
+  descriptor across the cgroup boundary. Of the six injected bodies measured
+  here, **one is refused before it runs** and **five are admitted**; the
+  refused one is the 8 KiB stack frame (`-13`), and the one that reads an
+  uninitialised frame byte — a defect with no static shape — is refused in its
+  own separate two-phase run with `invalid read from stack R3 off=0 size=1`.
+  Stated as measured: the memory-error injections on a **verified** function
+  (`scalar`'s value-entry dereference, `memerr`'s dropped value test) are
+  **admitted**, so `docs/case-studies.md` §2's "注入的内存错误全部在运行前被拒"
+  is not yet what these runs show. That is the finding, not a rounding.
+- **Evidence:** every run boots the **frozen isolation image**, identified by
+  each run's own `images.json`: `aot` **6,562,816 B**, mtime
+  **2026-11-18T17:15:35**, produced by job 1495 (boot `rc 0`, pipeline
+  `7a0b9ce85b`, kernel **`7538567c23`**). That file is not what
+  `inputs/aot.bzImage` holds today (4,404,224 B, the 2026-11-19T05:52:18
+  `01-minimal` relink), and **no 6,562,816-byte bzImage survives**, so no run
+  below can be re-booted while the 08:25 order forbids an image build. Each
+  row is from its own raw directory under
+  `/workspaces/store/trees/edit-loop-native/raw/components/`; the tabulated
+  form is
+  [runs-2026-11-19.csv](../../experiments/usecases/component-composition/runs-2026-11-19.csv).
+
+  **Job 1509** — `scoped.py --rounds 1 --witness --verified-only`, the flag on
+  the changed side only, five variants, one directory each
+  (`case2-v-<variant>-20261118`):
+
+  | variant | injection | left `loader_rc` | `refused` | `refusal_error` | left linked | right `loader_rc` | right linked |
+  |---|---|---|---|---|---|---|---|
+  | `frame-overrun` | 8 KiB stack frame | **1** | **1** | **-13** | **0** | 0 | 1 |
+  | `uninit-slot` | uninitialised frame slot | 0 | 0 | — | 1 | 0 | 1 |
+  | `scalar` | xarray value entry dereferenced as an address | 0 | 0 | — | 1 | 0 | 1 |
+  | `memerr` | value test dropped | 0 | 0 | — | 1 | 0 | 1 |
+  | `logic` | confirmation compares the entry with itself | 0 | 0 | — | 1 | 0 | 1 |
+
+  All five keep `same_processes True` on both phases. `judgement-cells/judgement.csv`
+  (the record with regression cells supplied) reads **7 pass / 1 fail / 2
+  record / 0 unknown** for the four admitted variants, and **7 / 1 / 2 / 0**
+  for `frame-overrun`, whose single `fail` is `shared_object_crosses` — a
+  refused phase has no body to pass a descriptor through, so that column is
+  reporting the refusal (the right phase reads `joined True, received True,
+  across True`). Read *with* the regression cells: the same directories'
+  `judgement/judgement.csv`, taken without them, reads 6 / 1 / 2 / 1, and the
+  difference is `cells_read_full_file` moving unknown → pass, not a verdict
+  changing. `verified_scope_refusal` passes on `frame-overrun` — "1 of 1
+  phases refused the body the verifier rejected (errno -13; 0 entries linked;
+  loader status 1) with the application keeping its processes, and 1 of 1 other
+  phases linked and restored one entry" — and is `unknown` on the four
+  admitted runs, because no refused body was offered there.
+
+  **One caveat the table cannot show:** `uninit-slot`'s injection was folded
+  out before emission — its body is 58 instructions against the baseline's 66
+  and carries no `0x5a5a5a5a` sentinel — so its admission is **not** evidence
+  about an uninitialised read. That hole is what the sixth run fills.
+
+  **The uninitialised read** (rehearsal `case2-v-uninit-byte-20261119`, a real
+  two-phase guest outside the queue, `--verified-only`): a runtime-bounded byte
+  loop over a 16-byte `volatile` frame, `length = folio & 0x1f`. Left
+  `loader_rc 1`, `linked 0`, `refused 1`, `refusal_error -13`, `same_processes
+  True`; right `loader_rc 0`, `linked 1`, restored 1. The load-time probe, run
+  separately (`raw/probe-uninit-byte-20261119/objects/verifications.json`,
+  `filemap_get_entry`), gives `status rejected`, `first_error_class stack`,
+  sentence **`invalid read from stack R3 off=0 size=1`**; its
+  `judgement-cells/judgement.csv` reads 7 / 1 / 2 / 0, the `fail` again
+  `shared_object_crosses`, with `verified_scope_refusal` **pass**.
+
+  **Job 1516** — the genuine out-of-bounds index `pid_max[ns->level - i + 1]`
+  on `alloc_pid`, `--verified-only`, two variants (`memerr`, `logic`):
+  **both sides** `loader_rc 1`, `linked 0`, one phase `refused 1` with
+  `refusal_error -2`. The errno is **not** the verifier's rejection of the
+  memory error: the loader's stderr ends
+  `ldimm64 failed to find the address for kernel symbol 'alloc_pid.__key'`,
+  the verifier's own unresolved-symbol branch
+  (`kernel/kernel/bpf/verifier.c:24373`), because `alloc_pid.__key` is a
+  lockdep key name absent from `raw/native-symbols.log` (which has `alloc_pid`
+  and zero `__key` entries). The right side fails identically and is not
+  marked `refused` (the flag is on the left only), which is how the run itself
+  shows a loading error rather than a scope decision. Judged 4 / 3 / 2 / 1;
+  only `verified_scope_refusal` is about the variant, and it fails because the
+  reference side also stopped, so no phase linked — the other two failures and
+  two records are consequences of a phase that published nothing, not separate
+  findings about `alloc_pid`.
+
+  **Tier of every component, read from the verdict record, not the image:**
+  `filemap_get_entry` and `inet_hash_connect` **verified**;
+  `alloc_pid` and `loop_add` **trusted**. The image itself carries placement
+  only — `inputs/tiers.csv` has `function,native_section,offset,size,replacement`
+  and no `tier` column — and `manifest.json`'s `tier` reads `trusted` on all
+  42,395 rows of both images, so a tier in these tables is a claim about the
+  verifier.
+  Kernel `7538567c23`, configuration `04-isolation`, tree
+  `/workspaces/store/trees/edit-loop-native`.
+
+  **Correction to the state table below:** it names job **1504** for case study
+  2. 1504 never ran — it was withdrawn because `--run case2-v--20261118` was a
+  literal, so five variants would have written one directory, and it was
+  resubmitted as **1509**. The queue record has no 1504 (the sequence runs
+  1503 → 1506); the five variants' directories are 1509's.
+- **Limits:** One boot per variant, one round, two phases; a refused phase
+  consequently posts three consequences (no body run, no deferred completion,
+  no descriptor crossed) that read as failures and are not separate findings.
+  The claim is about **one** composition — `filemap_get_entry` on the changed
+  side for five of the six runs — not about every function, and the two
+  components that carry the refusal story are verified while the two that
+  cannot (`alloc_pid`, `loop_add`) are trusted, so a trusted refusal there
+  could not be told apart from the image's own verdict. `alloc_pid` reached no
+  memory verdict at all (`-ENOENT`), so the out-of-bounds index is measured
+  only as a load failure. The image cannot be re-booted: no 6,562,816-byte
+  bzImage is retained, and every figure cites the run record that named it.
+  The task-completion-time and tail-latency numbers of §2's goal are **not**
+  measured here — these runs establish the admission behaviour, not the
+  agent's speed-up or the co-tenant's latency.
+
 ## Freeze moved to 2026-11-18 15:05 UTC
 
 Operator, 2026-11-18: "现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了". The freeze of the schedule above starts now instead of 2026-11-20 12:00 UTC:
@@ -577,7 +694,7 @@ Every paper number therefore comes from runs already made:
 | File systems | 2026-11-13 (verified 11,093) | earlier pin | 11-13 build | old rules, labelled |
 | M10 composition | job 1503 | 7538567c23 | 1495 | usable |
 | Case study 1, per-process configuration | correctness 367945b75f; throughput arms 1497-1514 | earlier pin; 7538567c23 | 11-17; 1495 | correctness labelled earlier kernel; throughput usable |
-| Case study 2, agent | injected versions 1504, 1509, 1516 and the uninitialised read (11-19) | 7538567c23 | 1495 | usable |
+| Case study 2, agent | injected versions 1509 (five variants), 1516 (two `alloc_pid` variants), and the uninitialised read (11-19); 1504 was withdrawn unrun -- its `--run` argument was a literal, so five variants would have shared one directory -- and resubmitted as 1509 | 7538567c23 | 1495 | usable |
 | Case study 3, real time | pinned pairs 0396b291fe, 92990b8872 | earlier pin (4e83a3af00 and before) | pre-freeze | earlier kernel, labelled |
 | Case study 4, per file and per request | file selection and splice runs (777dfefa69 and after) | earlier pin | pre-freeze | earlier kernel, labelled |
 | Case study 5, verified view | census 1502 service-path shares (8eb891794e) | 7538567c23 | 1495 census | usable (no guest runs) |
