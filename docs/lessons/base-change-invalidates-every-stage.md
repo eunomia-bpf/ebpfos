@@ -62,3 +62,30 @@ the content differs, which is the only time a restart is wanted.
 - `inputs/native.vmlinux` is newer than the units' `lowered.bc`.
 - A pipeline step repeats "make... Entering/Leaving" with no unit stamps
   advancing.
+## The same failure with no base change at all
+
+Found 2026-11-19, job 1616.
+
+`verified-inputs` names the PHONY target `native` (`tools/aot/tree.mk:67`, `:379`),
+so every census, export refresh and live entry re-runs the native link, and
+`tools/aot/build.py:300-301` copies the result over `inputs/native.bzImage` and
+`inputs/native.vmlinux` through `_refresh` (`:106-114`), which compares only mtime and
+size — not content. A relink of an unchanged source therefore rewrites both files with
+new times and the same bytes.
+
+Everything above then fires for no reason. `inputs/native.o` moves to the new time,
+`inputs/prepared/preparation.csv` names it (`tree.mk:216`), and the whole census
+preparation re-runs: 110,260 entries under `inputs/prepared`, about two hours of work
+before the first guest starts. Measured on that job: 0 of 36,847 `lowered.bc` were
+recompiled (the units were genuinely current), and the relinked vmlinux's `.BTF` was
+byte-identical to the extraction taken 55 minutes earlier (`cmp`, 3,930,860 B). The
+cost is entirely wall time.
+
+**Recognise it by**: `inputs/native.*` newer than the units and newer than
+`preparation.csv`, while `git status` on `kernel/` is clean and no unit's
+`lowered.bc` moved. A relink log (`LD vmlinux.o`, `BUILD arch/x86/boot/bzImage`)
+appearing inside a job that was asked only for a census or a live run is the tell.
+
+The fix belongs in the `tree.mk` recipes (make `native` a file target, or copy through
+a content check); it is not a verifier or pipeline rule, and the base's bytes did not
+change either way.
