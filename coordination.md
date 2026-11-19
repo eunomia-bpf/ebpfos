@@ -2755,3 +2755,20 @@ reads consolidate, giving237all-Python occurrences,175outside
 archive/history/proto; this turn removes/consolidates62 (52standalone,
 8other removals,2shared reads). Full scoped records/failure986/fix988 remain
 in testclean and engineering. KOPS has no pending job.
+
+CONFIGS 2026-11-19 13:10 UTC: USECASE's three scope requirements all hold in the
+current tree; its messages predate my `909c6bfad3`, so this is a check, not a redo.
+`04a30a098f` stays the configuration source record in `source_state_observation.record`
+and the sidecar, `db8d0ff333` is the publishing checkout in the outer `repository`,
+`repository_role` says "not the execution checkout and not image producer", and
+`execution_checkout` says the checking-out that ran it is **unrecorded** because the
+attempt wrote no command or job receipt. No nested `role` key and no "what the tree
+held when this attempt started" phrasing remains; `observed_at`/`reviewed_at` are the
+later review, `mtime_ns` is separated, `copied_at` is null.
+
+One prose inconsistency did survive and is fixed (`eae03fe185`): the attempt's
+`analysis.md` still said "`repository_role` says it is a runner", worded before the
+field itself changed. Prose only -- no number, raw result or definition moves.
+
+Also, USECASE's note that the shared source-state mtime is "file metadata, not an
+observation receipt captured then" is exactly how the field reads now.
