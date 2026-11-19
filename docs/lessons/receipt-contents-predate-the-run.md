@@ -11,6 +11,16 @@ nested externally bundled history. See the
 [cleanup report](../../experiments/testclean/applied/analysis.md); this fixes
 metadata selection rather than asserting any new kernel result.
 
+The follow-up catches independent missing fields in the same historical
+lookup. A summary containing canonical-source context could still lack
+image-comparison context; treating one field as evidence of the other
+returned a partial record and caused a consumer `KeyError`. Recovery could
+also overwrite a context already present in the summary. The reader now
+recovers only the missing field, using only the identity fields it needs.
+The direct-directory and tar variants pass all four missing-key combinations;
+unrecoverable records remain unknown. Existing summary values and selection
+filters are retained, with no new measurement or kernel verdict.
+
 A durable path is not evidence that its *content* describes the run you are
 citing it for. On 2026-11-14 the composition analysis reported
 `inputs/export/batch-006/receipt.json` as the invocation of the running export

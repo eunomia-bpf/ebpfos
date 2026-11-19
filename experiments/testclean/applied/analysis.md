@@ -556,3 +556,21 @@ The affected two-item module passes in 1.59 seconds. Logs are
 cleanup raw directory. This is synthetic transport evidence, not a newly
 measured historical result; no raw, measured value or six-number definition
 is changed. The frozen compiler and kernel are untouched.
+
+The follow-up exposes a separate partial-record defect in
+`previous_source_report`: an existing canonical-source field prevented
+recovery of a missing image-comparison field. The returned record then
+raised `KeyError: comparison_inputs` at the consumer. Conversely, recovering
+canonical-source context replaced an image comparison already held by the
+summary. The existing private history control now covers all four missing-key
+combinations in both direct directories and tar archives, including an
+identity containing only the source fields needed for recovery.
+
+On `b524d12a2d` the reproduction fails in 1.58 seconds. `2daec5c516` recovers
+each missing field independently and leaves present fields unchanged. Fully
+described summaries continue to ignore an unused malformed identity; a
+partial record with no recoverable identity remains unknown. The affected
+two-item module passes in 1.58 seconds (`history-context-red.log/xml` and
+`history-context-fixed.log/xml` in the same raw directory). These are
+synthetic metadata fixtures, with zero new collected tests, kernel runs or
+measurement definitions. No historical summary or measured value is rewritten.

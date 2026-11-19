@@ -20,5 +20,9 @@
     "tools/eval/test_measure.py",
     "tools/eval/whole_image/test_batch.py::Results::test_resumed_logs_merge_new_members_and_preserve_changed_attempts"
   ],
-  "followup_scope": "Tier pagination and in-memory archive transport, followed by measurement module and existing archive-resume control; no full-root run."
+  "followup_scope": "Tier pagination and in-memory archive transport, followed by measurement module and existing archive-resume control; no full-root run.",
+  "compatibility_selected": [
+    "tools/eval/whole_image/test_batch.py"
+  ],
+  "compatibility_scope": "Historical archive member order and independently missing context fields; source and image context remain separate; synthetic inputs only."
 }
