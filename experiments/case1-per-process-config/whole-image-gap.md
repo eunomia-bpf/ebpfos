@@ -9,6 +9,10 @@ random batches of the eighteen (`batch-000`, `003`, `004`, `007`, seed
       --raw .../raw/case1/20261117/sample-live --workers 2 \
       --only native:batch-000 --only aot:batch-000 ... (four batches, both arms)
 
+That path is where the command lived on 2026-11-17; it is `python3 -m tools.eval live`
+now, with the same arguments. The block above is that run's record and keeps the path it
+was run with.
+
 ## The two causes
 
 **1. The guest's own OOM killer ends the transaction part-way.** Every `aot`
