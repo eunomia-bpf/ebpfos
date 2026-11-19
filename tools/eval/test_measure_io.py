@@ -13,6 +13,58 @@ from tools.eval import measure
 
 
 class MeasurementIOAssertions:
+    def _retained_baseline_reports(self):
+        """The retained reporters render the original archived calculations."""
+        import ast
+        import importlib
+        from types import SimpleNamespace
+        archive = Path(__file__).resolve().parents[2]/'archive/tools/eval/baselines'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def packed(path, text):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(gzip.compress(text.encode(), mtime=0))
+            for arm in ('native', 'livepatch', 'trampoline'):
+                prefix = root/'calls/raw/calls'/('c00-'+arm)
+                packed(prefix.with_name(prefix.name+'-elapsed.gz'), ','.join(['131072']*16))
+                packed(prefix.with_name(prefix.name+'-checksums.gz'), ','.join(['42']*16))
+                prefix = root/'tty/raw/tty'/('c00-'+arm+'-measure-fixed')
+                packed(prefix.with_name(prefix.name+'-job.csv.gz'),
+                       'child_pid,wait_status,cpu_ns,wall_ns\n1,0,100,110\n')
+                packed(prefix.with_name(prefix.name+'.csv.gz'),
+                       'mismatches,syscall_errors\n0,0\n')
+                if arm != 'native':
+                    packed(prefix.with_name('c00-'+arm+'-install.csv.gz'),
+                           'operation,errno,syscall_ns,completion_ns\ninstall,0,10,20\n')
+            for cycle in range(6):
+                for arm in ('native', 'sched_ext'):
+                    prefix = root/'sched_ext/raw/sched-ext'/(f'c{cycle:02d}-'+arm)
+                    packed(prefix.with_name(prefix.name+'-job.csv.gz'),
+                           'wait_status,wall_ns,cpu_ns\n0,110,100\n')
+                    packed(prefix.with_name(prefix.name+'-state.gz'),
+                           'enabled' if arm == 'sched_ext' else 'disabled')
+                    packed(prefix.with_name(prefix.name+'-digests.gz'), 'fixture\n'*32)
+            for name in ('calls', 'tty', 'sched_ext'):
+                module = importlib.import_module('tools.eval.baselines.'+name)
+                original = next(node for node in ast.parse((archive/(name+'.py')).read_text()).body
+                                if isinstance(node, ast.FunctionDef) and node.name == 'report')
+                namespace = dict(vars(module), ROOT=root)
+                exec(compile(ast.Module(body=[original], type_ignores=[]),
+                             str(archive/(name+'.py')), 'exec'), namespace)
+                args = SimpleNamespace(out=root/name/'raw', report=root/name/'before',
+                                       cycles=1, repeats=128, image_build=root/'record-image',
+                                       source=root/'record-source')
+                # Only report functions run: the archived build/guest handlers
+                # are not imported or executed, and these paths hold no image.
+                with patch.object(module, 'ROOT', root), \
+                     patch.object(subprocess, 'run', side_effect=AssertionError('unexpected report subprocess')), \
+                     patch.object(subprocess, 'Popen', side_effect=AssertionError('unexpected report process')):
+                    namespace['report'](args)
+                    expected = {path.name: path.read_bytes() for path in args.report.iterdir()}
+                    args.report = root/name/'after'
+                    module.report(args)
+                self.assertEqual({path.name: path.read_bytes() for path in args.report.iterdir()}, expected)
+
     def _shared_scope_io_contracts(self):
         from tools.eval.whole_image import (scope_body_records, scope_failures,
                                            scope_interval, scope_records, scope_report)

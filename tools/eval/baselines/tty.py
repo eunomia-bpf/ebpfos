@@ -1,102 +1,15 @@
-"""Matched native, upstream livepatch and ftrace trampoline TTY workloads."""
-import argparse
+"""Report retained native/livepatch/ftrace TTY samples."""
 import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import statistics
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from functools import partial
-from tools.common import run_logged, write_csv_stream
-from tools.kvm_guest import guest
-
-
-def packed(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(value if isinstance(value, bytes) else json.dumps(value).encode()))
-
-
-def run(args):
-    work, raw = args.work.resolve(), args.out.resolve()
-    work.mkdir(parents=True, exist_ok=True)
-    raw.mkdir(parents=True, exist_ok=True)
-    image = args.image_build.resolve()
-    source = image.parent / 'source'
-    legacy = ROOT / 'experiments/eval/livepatch-tty-20261024'
-    command = partial(run_logged, rc_key='returncode', label_key=None, record_compressed=True, indent=None)
-    modules = work / 'modules'
-    command([sys.executable, legacy / 'modules.py', '--work', modules, '--image', image, '--out', raw / 'modules'], raw / ('livepatch-build' + '.log.gz'), record=raw / ('livepatch-build' + '-command.json.gz'), label='livepatch-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
-    for name in ['tty_trampoline.c']:
-        data = Path(__file__).with_name(name).read_bytes()
-        (modules / name).write_bytes(data)
-        packed(raw / (name + '.gz'), data)
-    with (modules / 'Makefile').open('a') as stream:
-        stream.write('obj-m += tty_trampoline.o\n')
-    command(['make', '-C', image, 'LLVM=-18', 'LLVM_IAS=1', 'M=' + str(modules), '-j2', 'modules'], raw / ('trampoline-build' + '.log.gz'), record=raw / ('trampoline-build' + '-command.json.gz'), label='trampoline-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
-    control = (legacy / 'control.cpp').read_text()
-    # Reuse its job clock and module syscalls, without livepatch transition
-    # polling for a trampoline whose registration completes in finit_module.
-    marker = '    bool install=!std::strcmp(argv[1],"install");'
-    addition = '''    if(!std::strcmp(argv[1],"load-trampoline")) {
-        int fd=open(argv[2],O_RDONLY|O_CLOEXEC);if(fd<0)return 2;
-        auto begin=now();int ret=syscall(SYS_finit_module,fd,"",0);
-        int error=ret<0?errno:0;auto end=now();close(fd);
-        std::printf("operation,patch,syscall_ns,errno\\nload-trampoline,%s,%llu,%d\\n",
-            argv[3],(unsigned long long)(end-begin),error);
-        return error?1:0;
-    }
-'''
-    assert control.count(marker) == 1
-    control = control.replace(marker, addition + marker)
-    (work / 'control.cpp').write_text(control)
-    packed(raw / 'control.cpp.gz', control.encode())
-    for name, path in [('control', work / 'control.cpp'), ('probe', legacy / 'probe.cpp')]:
-        command(['clang++-18', '-O2', '-Wall', '-Wextra', '-Werror', '-static', path, '-o', work / name], raw / (name + '-build' + '.log.gz'), record=raw / (name + '-build' + '-command.json.gz'), label=name + '-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
-    packed(raw / 'probe.cpp.gz', (legacy / 'probe.cpp').read_bytes())
-    packed(raw / 'probe-included.cpp.gz', (legacy.parent / 'stable-tty-process-20261024/probe.cpp').read_bytes())
-    files = {'control': work / 'control', 'probe': work / 'probe',
-             'fixed.ko': modules / 'wk_tty_fixed.ko', 'trampoline.ko': modules / 'tty_trampoline.ko'}
-    steps = []
-    for cycle in range(args.cycles):
-        order = ['native', 'livepatch', 'trampoline']
-        order = order[cycle % 3:] + order[:cycle % 3]
-        for arm in order:
-            label = f'c{cycle:02d}-{arm}'
-            if arm == 'livepatch':
-                steps.append(f'/control install /fixed.ko wk_tty_fixed > /output/{label}-install.csv || exit 1')
-            elif arm == 'trampoline':
-                steps.append(f'/control load-trampoline /trampoline.ko tty_trampoline > /output/{label}-install.csv || exit 1')
-            for phase, count in [('warm', 4), ('measure', args.repeats)]:
-                for group in ['old', 'fixed']:
-                    target = f'{label}-{phase}-{group}'
-                    steps += ['/bin/busybox touch /output/start',
-                              f'/control job /output/{target}-job.csv /probe {group} {count} > /output/{target}.csv || exit 1']
-            if arm == 'livepatch':
-                steps += [f'/control disable unused wk_tty_fixed > /output/{label}-disable.csv || exit 1',
-                          f'/control unload unused wk_tty_fixed > /output/{label}-unload.csv || exit 1']
-            elif arm == 'trampoline':
-                steps.append(f'/control unload unused tty_trampoline > /output/{label}-unload.csv || exit 1')
-    steps.append('echo 0 > /output/launch.rc')
-    launch = '\n'.join(steps) + '\n'
-    packed(raw / 'launch.sh.gz', launch.encode())
-    packed(raw / 'protocol.json.gz', dict(cycles=args.cycles, repeats=args.repeats,
-        order='rotate native/livepatch/trampoline by cycle; sequential independent process groups',
-        workload='original nine TTY cases, two ioctls per repetition; warmup excluded',
-        timing='whole worker wait4 CPU and wall include process startup and validation',
-        switch='module syscall duration; livepatch also records observed transition completion',
-        scope='global comparison; no per-process binding or individual-call price'))
-    guest(work, raw, image / 'arch/x86/boot/bzImage', files, launch, 'tty',
-          memory_mib=4096, timeout_seconds=300, retire_staging=True)
-    code = int(gzip.decompress((raw / 'tty/launch.rc.gz').read_bytes()))
-    packed(raw / 'exit.json.gz', dict(returncode=code))
-    if code:
-        raise RuntimeError('TTY baseline guest workload failed; retained raw')
-    report(args)
+from tools.common import write_csv_stream
 
 
 def report(args):
@@ -145,15 +58,3 @@ def report(args):
     (out / 'config.json').write_text(json.dumps(dict(image_build=str(args.image_build),
         cycles=args.cycles, repeats=args.repeats, raw=str(raw.relative_to(ROOT))), indent=2) + '\n')
     (out / 'analysis.md').write_text(f'One real KVM guest compares native Linux, upstream livepatch and an ftrace IP-redirection trampoline using the same unchanged TTY source and the same nine ioctl cases. Across {args.cycles} rotating cycles, median paired whole-worker CPU ratios are {ratios["livepatch"]:.4f} for livepatch and {ratios["trampoline"]:.4f} for the trampoline; these include startup and validation, and do not measure individual-call overhead. All recorded TTY cases and module operations pass, with restoration between arms. Livepatch transition completion and both module syscall durations remain separate in the table. This is a global baseline; no per-process result, matched eBPF comparison or confidence interval is claimed. Raw `{raw.relative_to(ROOT)}/`; [CSV](results.csv).\n')
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ['work', 'out', 'report']:
-        parser.add_argument('--' + flag, type=Path, required=True)
-    parser.add_argument('--image-build', type=Path, default=ROOT / '.build/wk-link-image/image')
-    parser.add_argument('--cycles', type=int, default=9)
-    parser.add_argument('--repeats', type=int, default=128)
-    parser.add_argument('--pahole', type=Path, default=Path('/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole'))
-    args = parser.parse_args()
-    run(args)

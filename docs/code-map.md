@@ -1978,13 +1978,12 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Job | Module |
 |---|---|
 | A measurement caller, identical in every baseline arm. | [call_probe.c](../tools/eval/baselines/call_probe.c) |
-| Measure a real exported kernel function through native/livepatch/ftrace. | [calls.py](../tools/eval/baselines/calls.py) |
-| Replay an exact saved baseline once in a fresh KVM guest. | [replay.py](../tools/eval/baselines/replay.py) |
-| Build and run the upstream scx_simple scheduler against native CFS/EEVDF. | [sched_ext.py](../tools/eval/baselines/sched_ext.py) |
+| Report retained native/livepatch/ftrace call samples. | [calls.py](../tools/eval/baselines/calls.py) |
+| Retain retired baseline build, replay and guest handlers with a live pointer. | [archive](../archive/tools/eval/baselines/README.md) |
+| Report retained upstream sched_ext workload samples. | [sched_ext.py](../tools/eval/baselines/sched_ext.py) |
 | Observe upstream sched_ext attachment and retirement from user space. | [sched_ext_switch.cpp](../tools/eval/baselines/sched_ext_switch.cpp) |
-| Measure upstream sched_ext attach/detach intervals with saved inputs. | [sched_ext_switch.py](../tools/eval/baselines/sched_ext_switch.py) |
 | Summarize retained baseline windows without mixing their timing scopes. | [summary.py](../tools/eval/baselines/summary.py) |
-| Matched native, upstream livepatch and ftrace trampoline TTY workloads. | [tty.py](../tools/eval/baselines/tty.py) |
+| Report retained native/livepatch/ftrace TTY samples. | [tty.py](../tools/eval/baselines/tty.py) |
 | Comparison fixture: ftrace IP redirection to the unchanged configured C. | [tty_trampoline.c](../tools/eval/baselines/tty_trampoline.c) |
 
 ### tools/eval/whole_image
