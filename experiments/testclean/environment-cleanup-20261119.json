@@ -470,7 +470,19 @@
       "legacy_tree_saved_command_bridge_retained": true,
       "guest_items_executed": 0,
       "compiler_library_image_builds": 0,
-      "new_definition_proofs": 0
+      "new_definition_proofs": 0,
+      "owner_context_followup": {
+        "revision": "473f9aed68",
+        "host_control": {
+          "job": 990,
+          "trial": "1795090735885364423",
+          "result": "1 passed",
+          "pytest_seconds": 1.17
+        },
+        "scope": "Retain a receipt-only owner journal when nested measurement establishes its own observation state, with the legacy environment empty",
+        "occurrence_counts_changed": false,
+        "guest_items_executed": 0
+      }
     }
   ],
   "remaining": [
@@ -509,5 +521,6 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-config-continuation-20261119",
     "row_comparison": "all original fields identical apart from the original raw-directory prefix"
-  }
+  },
+  "latest_validated_code_revision": "473f9aed68"
 }

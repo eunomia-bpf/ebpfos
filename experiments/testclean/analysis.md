@@ -4459,3 +4459,8 @@ have been removed or consolidated; this turn contributes62, including52 in
 standalone fixtures. Tree-runner and saved-command boundaries remain the next
 recording migration, with historical/frozen compiler and installed guest
 protocols still retained.
+Follow-up `473f9aed68` also preserves a receipt-only journal when measurement
+creates its own observation state, independently of the legacy environment.
+Control990 passes the affected existing host item in1.17 seconds. The other
+recording/resume behavior is unchanged; no source-count or proof gain is
+claimed for this follow-up.

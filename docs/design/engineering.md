@@ -182,6 +182,10 @@ at this source snapshot. Cumulative source reduction is231, with62 in this
 continuation (52 standalone fixture removals, eight other removals and two
 consolidated reads). The remaining bridge needs explicit tree/saved-command
 propagation while retaining child observations and resume behavior.
+The nested-measurement follow-up `473f9aed68` retains the owner's selected
+journal when creating its own observation state. Control990 passes the
+affected existing host item in1.17 seconds, with the legacy environment
+empty; no guest runs and the source occurrence counts above stay unchanged.
 
 ## Principles
 
