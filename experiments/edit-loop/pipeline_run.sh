@@ -10,8 +10,10 @@ set -eu
 tree=$1
 out=$2
 shift 2
+rung=${RUNG-}
+jobs=${JOBS-16}
 while [ "${1:-}" = --rung ] || [ "${1:-}" = --jobs ]; do
-  case $1 in --rung) RUNG=$2; export RUNG;; --jobs) JOBS=$2; export JOBS;; esac
+  case $1 in --rung) rung=$2;; --jobs) jobs=$2;; esac
   shift 2
 done
 function_events=
@@ -51,4 +53,4 @@ cd "$shared"
 # second copy of the step loop and no second copy of where step records land.
 exec "${PYTHON:-python3}" -m tools.aot.step_profile record --steps "$*" "$out" -- \
   make -f "$shared/tools/aot/tree.mk" -C "$shared" T="$tree" OUT="$out" \
-  ${function_events:+"FUNCTION_EVENTS=$function_events_make"} IMAGE_TARGETS="$*" image
+  RUNG="$rung" JOBS="$jobs" ${function_events:+"FUNCTION_EVENTS=$function_events_make"} IMAGE_TARGETS="$*" image

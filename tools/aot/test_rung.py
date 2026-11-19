@@ -267,13 +267,14 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     step_make.write_text('#!/bin/sh\nprintf "call\\n" >> '+shlex.quote(str(calls))+
                          '\nexec '+shlex.quote(original_make)+' "$@"\n')
     fixture = tmp_path/'entry.mk'
-    fixture.write_text('.PHONY: first second failed\nfirst:\n\t@echo first\n'
+    fixture.write_text('.PHONY: first second failed\nfirst:\n\t@echo first\n\t@echo "$(RUNG):$(JOBS)"\n'
                        'second:\n\t@echo second\nfailed:\n\t@echo retained-failure >&2; exit 7\n')
     environment = dict(os.environ, PATH=str(step_bin)+os.pathsep+os.defpath,
                        MAKEFILES=str(fixture), PYTHON=sys.executable)
     for goals, code in [(('first','second'),0), (('failed','second'),2)]:
         records = tmp_path/('entry-'+goals[0])
-        result = subprocess.run(['sh', str(timer), str(tree), str(records), *goals],
+        result = subprocess.run(['sh', str(timer), str(tree), str(records),
+                                 '--rung','01-minimal','--jobs','8',*goals],
                                 env=environment, capture_output=True)
         assert result.returncode == code, result.stderr.decode()
         times = __import__('tools.aot.tree', fromlist=['step_times']).step_times(records/'times.txt')
@@ -283,6 +284,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
             assert b'retained-failure' in (records/'failed.log').read_bytes()
         else:
             assert b'first\n' in (records/'first.log').read_bytes()
+            assert b'01-minimal:8\n' in (records/'first.log').read_bytes()
             assert b'second\n' in (records/'second.log').read_bytes()
     assert calls.read_text().splitlines() == ['call','call']
     from tools.aot.step_profile import record_memory
