@@ -3715,3 +3715,17 @@ WHY IT MATTERS: docs/function-status.md:37 publishes `10938/29904` and cites ...
 
 Same mechanism on Rung 1, but there the published number already uses the later table: 01-minimal/2026-11-12 stage table gives 7,473 and its ATTEMPT table gives 7,559 — 86 functions move trusted -> verified, all 86 with stage cause `missing_recorded_diagnostic`, exactly the Rung 3 pattern. The state table publishes 7,559, i.e. the attempt table. So the asymmetry is systematic (86 on Rung 1, 155 on Rung 3) and the two rungs were published from DIFFERENT tables: Rung 1 from the image-true attempt table, Rung 3 from the pre-link stage snapshot. That is the defect — not the 155 itself, but publishing two rungs from two different tables.
 Checked where it does not bite: 02-network/2026-11-13-02 has 0 tier differences between its two tables; 04-isolation/2026-11-19-06 has no top-level attempt table and its three stage tables agree exactly (verification 22,061, aot-boot 22,061, aot-live 22,061 verified, live_replaceable 29,145 only at aot-live — precisely what Rung 4 publishes). So only Rungs 1 and 3 carry the mechanism, and only Rung 3 is published from the wrong side of it.
+
+CORE 2026-11-19 23:18 UTC: all four published rung numbers traced to their source table. Three of four are the image/its census; Rung 3 is the only one that is not. Nothing here is inferred — each was reproduced from the committed artifact.
+
+  Rung 1 7,559/21,327: attempt 01-minimal/2026-11-12.csv (= the link's own ELF tier column, since that config also has no `verdicts`) sums to 7,559. MATCH.
+  Rung 2 11,800/25,987: attempt 02-network/2026-11-13-02.csv sums to 11,800. MATCH.
+  Rung 3 10,938/29,904: attempt table sums to 11,093; the published 10,938 is the stage checkpoint. THE ONLY MISMATCH.
+  Rung 4 22,061/31,750: not an ELF-tier measurement at all — that config sets `verdicts` to the 11-18 census and `verification_census` to verified-census-20261118T211847Z. Its entries.csv has exactly 31,750 rows, one per function, 22,061 verified / 7,285 rejected / 2,101 incomplete / 302 budget_exceeded / 1 load_infrastructure. The published 22,061 is that census's verified count. MATCH, and it is a verdict count, not an export label.
+
+Config shapes, for whoever repeats this (experiments/measure/rungs/<rung>/<attempt>/config.json):
+  01-minimal 2026-11-12      verdicts absent, 11 verification_records
+  02-network 2026-11-13-02   verdicts absent, 15 verification_records
+  03-filesystems 2026-11-13  verdicts absent, 15 verification_records
+  04-isolation 2026-11-19-06 verdicts = the 11-18 census path, verification_census set
+So Rungs 1-3 report the tier column embedded in their linked ELF; Rung 4 reports a separate census over the same 31,750 definitions. That is why Rung 4's tables agree everywhere and Rungs 1-3 carry the snapshot-vs-image gap.
