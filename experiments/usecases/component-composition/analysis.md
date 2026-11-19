@@ -8464,3 +8464,31 @@ Scope of the effect, stated so no earlier reading is miscredited:
   file do not use them; the "the body was published" statements rest on the
   transaction's `published: true, restored: true` and on `judge.py`'s
   `witnessed_*` conditions, which read the witness and the phase records.
+
+### The five runs' observations, re-read after the fix
+
+The fix was applied to the data as well, not only to the reader: each of the
+five runs' `observations.json` was recomputed from its own
+`guest-output.tar.gz` with the corrected lookup (nine receipts across five
+runs). The result now agrees with the CSV column that reports the same fact:
+
+| run | phase | `linked_entries` | `observations.published` |
+|---|---|---|---|
+| `memerr` | left / right | 1 / 1 | True / True |
+| `scalar` | left / right | 1 / 1 | True / True |
+| `frame-overrun` | left | **0** | **False** |
+| `frame-overrun` | right | 1 | True |
+| `uninit-slot` | left / right | 1 / 1 | True / True |
+| `logic` | left / right | 1 / 1 | True / True |
+
+Ten phases, ten agreements, and the single `False` is exactly the refused
+left phase of `frame-overrun` — the one with nothing linked. Before the fix
+all ten read `False`, which is how the defect was found: a phase whose
+transaction says `published: true, restored: true` cannot also have published
+nothing.
+
+This narrows one earlier caveat rather than confirming a new result: the
+"published body ran" statements already rested on the transaction and on
+`judge.py`'s `witnessed_*` conditions, and this table shows those were the
+right sources. The data files live under the tree's `raw/components/`, so they
+are not repository content; the reader fix is committed in `scoped.py`.
