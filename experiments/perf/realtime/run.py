@@ -390,7 +390,60 @@ echo $? > /output/stress.rc
     return metrics
 
 
-def report(raw, output):
+def plot_report(raw, rows, path):
+    """Render retained arm observations; no workload, filtering or attribution."""
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib import pyplot
+
+    cycles = sorted({row['cycle'] for row in rows})
+    arms = {image: {row['cycle']: row for row in rows if row['image'] == image}
+            for image in ('native', 'aot')}
+    def values(image, field):
+        return [float(value) if (value := arms[image].get(cycle, {}).get(field)) is not None
+                else float('nan') for cycle in cycles]
+    figure, axes = pyplot.subplots(2, 2, figsize=(12, 7))
+    fields = [('observed_max_latency_us', 'Maximum wake-up latency (us)'),
+              ('host_load1_max', 'Maximum observed host load (1 minute)'),
+              ('host_vcpu_runqueue_wait_ms', 'Summed vCPU runnable wait (ms)')]
+    for axis, (field, label) in zip((axes[0, 0], axes[1, 0], axes[1, 1]), fields):
+        for image, color, marker, name in [('native', '#2166ac', 'o', 'Native'),
+                                            ('aot', '#d6604d', 's', 'Compiled')]:
+            axis.plot(cycles, values(image, field), color=color, marker=marker, label=name)
+            count = sum(arms[image].get(cycle, {}).get(field) is not None for cycle in cycles)
+            axis.text(.02, .96 if image == 'native' else .87,
+                      f'{name}: {count}/{len(cycles)} observations', color=color,
+                      transform=axis.transAxes, va='top', fontsize=8)
+        axis.set_ylabel(label)
+        axis.grid(alpha=.25)
+    axes[0, 0].set_yscale('log')
+    axes[0, 0].legend(loc='upper right')
+    gaps = [(cycle, arms['aot'][cycle]['observed_max_latency_us'] -
+             arms['native'][cycle]['observed_max_latency_us']) for cycle in cycles
+            if all(arms[image].get(cycle, {}).get('observed_max_latency_us') is not None
+                   for image in arms)]
+    axes[0, 1].axhline(0, color='0.5', linewidth=.8)
+    axes[0, 1].plot([cycle for cycle, _ in gaps], [gap for _, gap in gaps],
+                    marker='o', color='#5e3c99')
+    axes[0, 1].set_ylabel('Within-pair maximum gap (compiled - Native, us)')
+    axes[0, 1].grid(alpha=.25)
+    for axis in axes.flat:
+        axis.set_xlabel('Retained pair index')
+        axis.set_xticks(cycles)
+    artifacts = []
+    for image, name in [('native', 'Native'), ('aot', 'Compiled')]:
+        observed = sorted({(row['image_bytes'], row['image_mtime_ns']) for row in rows if row['image'] == image})
+        artifacts.append(name+': '+', '.join(f'{size} B; mtime_ns {stamp}' for size, stamp in observed))
+    figure.suptitle('Cyclictest: retained paired maxima and host observations\n'+raw.name)
+    figure.text(.02, .025, '\n'.join([*artifacts,
+        'Separate guest boots; wait sums are not wake-up latency. No host-wait subtraction or causal path attribution.']), fontsize=8)
+    figure.subplots_adjust(bottom=.18, top=.87, hspace=.42, wspace=.29)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=160)
+    pyplot.close(figure)
+
+
+def report(raw, output, *, plot=None):
     """Export an existing cohort's observations without booting another guest."""
     output.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -424,6 +477,8 @@ def report(raw, output):
         writer.writerows(rows)
     for name in ('pairs.csv', 'summary.json'):
         (output/name).write_text((raw/name).read_text())
+    if plot is not None:
+        plot_report(raw, rows, plot)
     print(json.dumps(dict(report=str(output), arms=len(rows), guest_execution='retained cohort only')))
 
 
@@ -490,6 +545,8 @@ def main():
     parser.add_argument('--host-scheduler-trace', action='store_true',
                         help='optional host tracefs scheduling diagnostic; timings include its overhead')
     parser.add_argument('--report-output', type=Path)
+    parser.add_argument('--report-plot', type=Path,
+                        help='optional static figure for the retained cyclictest report; requires matplotlib')
     parser.add_argument('--report-input', type=Path,
                         help='retained arm directory for event or host-scheduler reduction')
     parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
@@ -498,7 +555,7 @@ def main():
     config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'ros2-pairs-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
     if args.phase == 'report':
-        report(raw, args.report_output or raw/'report')
+        report(raw, args.report_output or raw/'report', plot=args.report_plot)
         return
     if args.phase == 'ros2-pairs-report':
         ros2_pairs(args.tree, args.applications, raw, config, retained=True,
