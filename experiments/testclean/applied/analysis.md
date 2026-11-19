@@ -853,3 +853,41 @@ require; the focused one-item control does not. This is host reader evidence.
 Completed host controls need no repetition for this report-only publication.
 Central build-entry integration and final isolation readers remain separate
 work with their recorded owners and actual future input requirements.
+
+Retired recovery/watch entries (`697b9ba6bd`, `368ac5bd8b`). The WK history
+README already records removal of the resume-open-image and hub-checks
+commands, and current caller/registry review finds no invocation of their
+entry bodies. The 26-line recovery module moves byte-for-byte to the archive.
+The hub watch and main functions retain their exact 47/12 source lines in a
+71-line archived entry fragment with context/imports; the fragment depends
+on its original globals and is not a runnable alias. Every other hub function
+(23) retains its AST and module assignments remain equal. Current configured
+archive selection, global-body readers, scoped library and saved-report APIs
+stay at their existing paths. Performance make references reviewed during
+this batch still resolve to existing checks and are preserved.
+
+The bounded active Python scope changes from 587 to 495 lines, net -92,
+with no support or public-test addition. Original source/function bodies
+remain in the archive; this is not a global framework deletion or completion
+percentage. A trailing blank-line warning after entry removal is corrected
+in `368ac5bd8b` before the proof, with no function change. Code-map and WK/tool
+README links state both current and historical roles.
+
+Queue 1601 / trial 1795108935386146281 passes two existing selected items in
+2.95 seconds, 24 workers and a 4 GiB limit, after its independent make dry-run.
+These cover metadata/reader contracts and actual configured archive selection
+with all build processes mocked; source controls independently compare the
+23 retained functions, module assignments, entry function text and archived
+recovery bytes. No new test node or support assertion is added. Source ref
+`368ac5bd8b` identifies the change, not a recovered full runner checkout HEAD.
+The exact selection, source lengths and raw paths are in
+`retired-hub-entries-20261119.json`.
+
+Neither archived entry is imported or run; no old recovery, watcher, source
+restoration, compiler/kernel/unit/image product build, guest or current image
+read occurs. The two-item selection omits the temporary ELF compiler tests
+present in the full 27-item module. This is host interface evidence and
+source compatibility, not new kernel execution, performance or definition
+proof. Frozen inputs, measurement definitions/settings, paper/story/design
+and all raw stay. The wider cleanup and final image-dependent work remain
+open with their existing owners; green controls need no report-only replay.

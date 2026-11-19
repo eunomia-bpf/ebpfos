@@ -1,0 +1,23 @@
+{
+  "question": "Retire the already-removed frozen-census recovery and hub-watch command bodies while retaining existing library APIs",
+  "source_commits": ["697b9ba6bd", "368ac5bd8b"],
+  "integration_reference": "badc3708ab",
+  "historical_source_reference": "cf570b4439",
+  "resume_recovery": {"original_lines": 26, "active_after": 0, "archive_bytes_equal": true},
+  "hub_library": {"original_lines": 561, "active_after": 495, "retained_functions": 23, "retained_function_AST_equal": true, "module_assignments_equal": true},
+  "hub_entry_fragment": {"archive_lines": 71, "watch_original_lines": 47, "main_original_lines": 12, "entry_function_source_equal": true, "entry_only_imports": "argparse, fcntl, file_lock, evaluation_command"},
+  "active_python_before": 587,
+  "active_python_after": 495,
+  "active_production_line_delta": -92,
+  "test_support_line_delta": 0,
+  "registry": "Both public commands were retired previously; registry and every remaining scoped/report library API stay unchanged",
+  "scope_limit": "Bounded active Python reduction only; original recovery source and entry function bodies remain archived. No whole-framework seventy-percent completion claim",
+  "unmodified_performance_targets": "Reviewed references resolve to existing tests; no performance make target was removed or changed",
+  "host_job": {"id": 1601, "trial": "1795108935386146281", "source_reference": "368ac5bd8b", "selected": 2, "passed": 2, "seconds": 2.95, "workers": 24, "memory_gib": 4},
+  "selected": ["tools/eval/test_measure.py::Measurement::test_measurement_reads_built_images_and_calls_only_kvm_tools", "tools/eval/whole_image/test_cache.py::ImageInputs::test_fresh_image_environment_uses_its_resolved_feature_capture"],
+  "proof": "Existing make test entry after independent make -n; metadata/reader and scoped archive/input handoff controls, all build processes mocked. No added test/support source or public item",
+  "raw": "results/test-framework-cleanup-20261119/retired-hub-entry-control.json; retired-hub-entries-dry.log; retired-hub-entries.xml; queue trial worker log/receipt",
+  "identity_limit": "Source reference identifies the change; full direct host-runner checkout HEAD was not recorded",
+  "execution_limits": "Neither archived module/fragment nor legacy watch/recovery function was imported or executed. Focused selection omits the two temporary ELF compilation tests in the full 27-item module. No source restoration, compiler/kernel/unit/image product build, guest, current image read, new timing sample or definition proof",
+  "unchanged": "Frozen kernel/compiler, six measurement definitions, benchmark settings, current performance tasks, paper/story/design and all original raw data"
+}
