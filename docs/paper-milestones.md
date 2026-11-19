@@ -18,6 +18,8 @@ A result goes into the paper only when it meets every criterion below (operator,
 
 ### Freeze schedule (coordinator, 2026-11-17; six-hour audit 2026-11-16 23:52, finding 5)
 
+Superseded: the freeze moved to 2026-11-18 15:05 UTC, and from 2026-11-19 08:25 no image is built again (operator). The current plan is "State on 2026-11-19 14:00 UTC" at the end of this file; the lines below are the plan of 11-17.
+
 - Until 2026-11-20 12:00 UTC: development, and the case-study runs (the M10 composed run, case studies 2, 3 and 4) on the current isolation image; the live pipeline is tuned on one or two batches until both arms write their receipts.
 - 2026-11-20 12:00 UTC: the kernel pin and the compiler paths (kernel/, tools/aot, tools/componentizer, runtime/) freeze; after that only fixes for defects the final runs expose, each named in coordination.md.
 - 2026-11-20 12:00 to 2026-11-22 24:00 UTC, phobos-vt heavy group, one job per configuration with boot, live and census together, in this order: isolation (then the final case-study runs on that image), minimal, network, file systems. will confirms the isolation census at the frozen pin in parallel.
@@ -480,7 +482,7 @@ For each milestone, when reached:
 
 Operator, 2026-11-18: "现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了". The freeze of the schedule above starts now instead of 2026-11-20 12:00 UTC:
 - The kernel pin and the compiler are frozen at a9fb3c7c94 (kernel 7538567c23). No kernel or compiler commit lands until the numbers are published.
-- Each configuration's image is built at that commit; every number of that configuration comes from that image. When the tree replaced a configuration's image before its work finished (isolation at 05:52 on 11-19, by the minimal build), the image is rebuilt at the same commit, and the rebuild must match the earlier build's identity (image size and vmlinux symbol table, recorded in coordination.md) for both builds to count as one image.
+- Each configuration's numbers come from the image built for it at that commit. From 2026-11-19 08:25 no image is built again (operator: "禁止重新构建镜像???"), so an image replaced before its work finished is not rebuilt; its remaining work is written up from runs already made (State section below).
 - Runtime and measurement tools (the loader, the measurement scripts) may still change, since they rebuild neither the kernel nor any unit.
 - Order: the isolation image first (CORE builds it, then the M10 headline run and case study 2; CONFIGS the partial live result of 1466, then the isolation census and live, then case study 1), then minimal, network and file systems, one build each.
 
@@ -557,4 +559,43 @@ a symlink and an archive look like live folders to a plain count:
 - `experiments/proto`'s **87 qemu starters are all under
   `experiments/proto/archive/`**. Its live part is two data folders
   (`bitmap-loop-step`, 7 files in the other), with no `.py` and no guest.
-- 2026-11-19 08:25 (operator: "禁止重新构建镜像???"): no image is built again. Results come from the images already built at a9fb3c7c94 (isolation 1495, 01-minimal) and from retained raw; network and file systems keep their last rows.
+- 2026-11-19 08:25 (operator: "禁止重新构建镜像???"): no image is built again. Results come from runs already made: no image remains that can be measured in a guest (State section below).
+
+## State on 2026-11-19 14:00 UTC: what each claim rests on
+
+The operator said "禁止重新构建镜像??? 我们还能做啥? 还要做啥" (2026-11-19 08:25), and no image is built again. No image remains that can be measured in a guest:
+- The isolation image of job 1495 was replaced in place at 05:52; its identity record stays, but its bytes are gone.
+- The tree holds the 01-minimal AOT image (05:52) beside a network Native (07:08, left by the killed job 1576), which is no same-rung pair.
+
+Every paper number therefore comes from runs already made:
+
+| Claim | Runs | Kernel | Image | Status |
+|---|---|---|---|---|
+| Isolation six numbers | boot 2026-11-18-05, census 1502 (2026-11-18-06), live (2026-11-19-06) | 7538567c23 | 1495 | usable |
+| Minimal: definitions, compiled, running from boot, live | 2026-11-19 row; live 20,117 from 211 runtime transactions | 7538567c23 | 01-minimal frozen build | usable; verified open (no matching Native) |
+| Network | 2026-11-15-02 | earlier pin | 11-15 build | earlier kernel, labelled |
+| File systems | 2026-11-13 (verified 11,093) | earlier pin | 11-13 build | old rules, labelled |
+| M10 composition | job 1503 | 7538567c23 | 1495 | usable |
+| Case study 1, per-process configuration | correctness 367945b75f; throughput arms 1497-1514 | earlier pin; 7538567c23 | 11-17; 1495 | correctness labelled earlier kernel; throughput usable |
+| Case study 2, agent | injected versions 1504, 1509, 1516 and the uninitialised read (11-19) | 7538567c23 | 1495 | usable |
+| Case study 3, real time | pinned pairs 0396b291fe, 92990b8872 | earlier pin (4e83a3af00 and before) | pre-freeze | earlier kernel, labelled |
+| Case study 4, per file and per request | file selection and splice runs (777dfefa69 and after) | earlier pin | pre-freeze | earlier kernel, labelled |
+| Case study 5, verified view | census 1502 service-path shares (8eb891794e) | 7538567c23 | 1495 census | usable (no guest runs) |
+| Performance pairs | 16411f1fcf (complete image); 1460 (contended) | earlier pin | pre-freeze | earlier kernel, labelled |
+
+Out of reach without an image build:
+- any new guest measurement;
+- the case study 3 and 4 runs and the pairs on the frozen kernel;
+- the remaining case study 2 forms;
+- the case study 5 guest runs;
+- the minimal verified count;
+- network and file systems on the frozen kernel.
+
+The schedule lines above that plan builds or rebuilds after 2026-11-19 08:25 no longer apply.
+
+Work now:
+- CORE writes up M10 and case study 2.
+- CONFIGS writes the configuration table and the Rung 1 row (its isolation claimants and eight old stage labels), then regenerates function-status.
+- USECASE writes up case studies 3 and 4 and the pairs.
+- KOPS writes up case study 5.
+- The clean-up ended at 14:00 with the five items of 07:00 (counts in docs/design/engineering.md).

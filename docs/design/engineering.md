@@ -448,3 +448,19 @@ The risk is weeks of infrastructure before the 2026-11-22 freeze, so value comes
 7. **Remove.** Old commands, routes and `EBPFOS_` variables go once their consumers have moved and been run on the new path. `/workspaces/*-inputs` are removed.
 
 Steps 1 and 2 are the priority. Steps 6 and 7 may follow the freeze if steps 1 to 5 use the time.
+
+## Clean-up of 2026-11-19 (operator: "测试框架整理好了吗? 有没有代码混乱", "有混乱先清理")
+
+Ended at 14:00 UTC by the coordinator, with the five items named at 07:00. Counts measured by the coordinator; the 11-05 baseline is in "Problem" above.
+
+| Measure | Before (11-18 or 11-19 07:00) | After (11-19 13:40) |
+|---|---:|---:|
+| Image build routes | 3 | 1: tree.mk `image`; pipeline_run.sh calls it, and rung.py is a library |
+| Guest argv builders | 8 | 3; 13 of 14 live launchers go through tools/kvm_guest |
+| Experiment entries that are real folders | 56 | 28; the 22 uncited folders and experiments/proto went to archive with pointers |
+| Test files (live, not archive) | 295 with archive | 261 live; one make test, 331 collected, 289 of 290 host tests passing on 11-19 07:51 |
+| Distinct EBPFOS_* variables outside archive | 227 | 201 |
+| write_if_changed temp files left in the tree | 9,861,751 (0.7 GB) | 0, with a regression test |
+| Lines in tools, runtime and experiments (py, c, cpp, h, sh, mk) | 356,797 (11-18) | 364,747 |
+
+The line count rose: the clean-up added controls, tests and records while it moved code. The operator's 11-05 target (70 percent less duplicated framework code) is still open, and it is taken up after the write-ups.
