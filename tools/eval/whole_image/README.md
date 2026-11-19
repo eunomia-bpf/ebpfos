@@ -22,6 +22,11 @@ and normalization/codegen comparison are archived there as well. The fixture
 outcome reader and saved-batch publication helpers keep their original paths;
 their retained-data functions do not launch a worker, compiler or guest.
 
+The retired frozen-census recovery handler and hub watch/CLI entry are also
+preserved in the archive. `hub_checks.py` retains its scoped library APIs,
+configuration adapters and saved-report readers; its retired watch loop is
+not an alternative command or pipeline.
+
 `open_image_watch.py` keeps its receipt/reporting library APIs, including
 `published_run`; its unregistered supervisor entry is retained in the same
 archive. Historical class builders archived by the preceding cleanup remain

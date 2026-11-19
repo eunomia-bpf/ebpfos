@@ -2022,7 +2022,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Shared BPF instruction traversal and read-only closure audit of actual globally admitted roots and real helpers. | [helper_closure.py](../tools/eval/whole_image/helper_closure.py) |
 | Classify saved open-census stops; never assert facts or issue verifier loads. | [hint_triage.py](../tools/eval/whole_image/hint_triage.py) |
 | Keep scoped hub measurements beside, and distinct from, full-run totals. | [hub_board.py](../tools/eval/whole_image/hub_board.py) |
-| Scoped, pushed-rule hub feedback; the separate full watcher stays running. | [hub_checks.py](../tools/eval/whole_image/hub_checks.py) |
+| Scoped hub libraries, configuration adapters and retained reports; legacy watch/CLI entry archived. | [hub_checks.py](../tools/eval/whole_image/hub_checks.py), [retired entry](../archive/tools/eval/whole_image/hub_checks_entry.py) |
 | Adapt scoped tool builds to existing recipes; bind an explicit legacy archive getter only within the independent runner's build context, restoring it on exit. No source capture is run by the configuration controls. | [hub_sources.py](../tools/eval/whole_image/hub_sources.py) |
 | Prepare a verifier-first image transaction in bounded component batches. | [image_tiers.py](../tools/eval/whole_image/image_tiers.py) |
 | Compare workloads in separate native, AOT or entry-linked KVM boots. | [image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
@@ -2048,7 +2048,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Cross retained compiler snapshots with the historical and current recipes; keep controller temporary paths in child environments, with explicit propagation to supervisor, recipe and census commands. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
 | Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
 | Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |
-| Resume a frozen census after a reporting failure, retaining compiled bytes. | [resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) |
+| Historical frozen-census recovery handler; retired source preserved. | [resume_open_image.py](../archive/tools/eval/whole_image/resume_open_image.py) |
 | Keep generated compressed phase inputs ahead of legacy source pruning. | [retain_link_inputs.py](../tools/eval/whole_image/retain_link_inputs.py) |
 | Retain consumed comparison/cache inputs after published raw retirement. | [retention.py](../tools/eval/whole_image/retention.py) |
 | Shared whole-image compiler-stage and retained-result library APIs; the unregistered parser/watch entry is preserved in [archive](../archive/tools/eval/whole_image/README.md). | [run.py](../tools/eval/whole_image/run.py) |

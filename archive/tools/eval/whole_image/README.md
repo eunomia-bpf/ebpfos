@@ -33,6 +33,14 @@ normalization/codegen comparison byte-for-byte from `d36fc70a99`. Current
 keep their module paths and function bodies for saved outcomes. The synthetic
 C fixtures remain at their original paths. The old builders are not current
 commands or alternative pipelines.
+
+`resume_open_image.py` preserves the retired recovery handler byte-for-byte
+from `cf570b4439`. `hub_checks_entry.py` preserves that revision's `watch`
+and `main` function bodies, with their entry-only imports. It is a historical
+fragment whose other globals belong to the original module. Neither command
+is in the current registry. Every remaining hub library function and module
+value stays at its original path; saved readers and scoped library callers
+do not import this fragment.
 `run_entry.py` preserves the original `main` parser/watch function from
 `tools/eval/whole_image/run.py` at `ec9013eb6d`, plus its argparse import.
 The function body is unchanged. This is a historical fragment whose globals
