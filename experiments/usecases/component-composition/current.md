@@ -5,9 +5,23 @@ Read this first; the long file carries the measurements and their derivations.
 
 ## Where the experiment stands
 
-- The freeze image is built and booted: `inputs/aot.bzImage` 6,562,816 B,
+- The freeze image was built and booted: `inputs/aot.bzImage` 6,562,816 B,
   mtime 2026-11-18T17:15:35 (job 1495, `boot rc=0`, pipeline `7a0b9ce85b`,
   kernel `7538567c23`). Everything below is re-read on that file.
+  **That image is no longer on disk (checked 2026-11-19 19:30 UTC):**
+  `inputs/aot.bzImage` is now 4,404,224 B, mtime 2026-11-19T05:52:18, the
+  01-minimal AOT relink, and a size-bounded search of `/workspaces/store` and
+  `/var/tmp` finds no 6,562,816-byte bzImage. `inputs/native.bzImage`
+  (4,146,176 B, 07:08) is the network Native. The runs below keep their own
+  `images.json` identity but cannot be re-booted without a build, which the
+  operator forbade on 2026-11-19 08:25 ("镜像编译一次以后就不要编译了").
+  The plan now builds each remaining configuration once, measures it, and
+  keeps the complete isolation image in the tree; see `coordination.md`.
+  **M10 needs that complete image**: `configs/aot-isolation.config:14-15`
+  sets `CONFIG_EBPFOS_PTVIEW=y` and `CONFIG_EBPFOS_AUTOBIND=y`, and both are
+  unset in every other rung, so a `--process-tree` version of a non-syscall
+  function is unreachable on minimal, network and filesystems (measured;
+  `scope-on-minimal-image.md` in the CORE lane state).
 - M10's two halves both have receipts, on the 23:40:55 image they were taken
   on (6,554,624 B, job 1459), with the pair unchanged and no package
   rebuilt:
