@@ -8325,3 +8325,33 @@ exactly what makes it harmless — "a faulting read yields zero", Option A's own
 wording. So the verifier's mechanism did not merely tolerate an exotic
 value-entry case; it is the mechanism that keeps an ordinary null read from
 being a memory error at all.
+
+### The ordinary body relies on the same branch, and records it nowhere
+
+Two facts that change how the finding should be read.
+
+1. **The image's own `filemap_get_entry` takes the same branch.** The baseline
+   body (`case2-scalar-filemap/baseline/mm/filemap.c/prepared/76/bound.o`) is
+   66 instructions and, like the variant, tests `r1 &= 0x1` and then reads
+   `r1 = *(u32 *)(r7 + 0x34)` — a field read through the `address_word` scalar.
+   Its verdict on the freeze image is `loaded filemap_get_entry verified 11`
+   (452 insns in the linked form). So the branch is not an exotic path a
+   variant stumbled into: it is what makes the *unmodified* function verifiable,
+   and on the census image 22,061 definitions hold `verified` this way.
+2. **That reliance is recorded nowhere per function.** `docs/design/
+   verifier-scope.md` says "Each function records which of them it relies on",
+   and the mechanism for that is `ebpfos::scope::record`
+   (`tools/componentizer/scope/tiers.h:9`), which appends to the function
+   metadata `ebpfos.verifier.scope`. Checked on this function's IR: both the
+   baseline's and the candidate's `source.bc` name `filemap_get_entry` with
+   `!ebpfos.source.scopes` and **no** `ebpfos.verifier.scope` at all (count 0
+   in the whole module). `scope::record(function,"A")` is called from
+   `readonly_argument_contracts.h:243` and `:387`, not from the `address_word`
+   path, so a body that relies on the mark carries no "A" in its record.
+
+Consequence for the write-up, stated plainly: the mechanism that admits
+`scalar` is the same mechanism the image's own verified bodies depend on, and
+neither the design text nor the per-function record names it. A rule that
+narrowed it would move definitions out of `verified`; a rule that kept it
+should say so in `changes.md` and be recorded per function, as the design
+already promises for the other options.
