@@ -176,12 +176,17 @@ def _parallel_arguments(monkeypatch, root, selected, original_path):
             toolchain._build_many(['record-only', 'peer'], root, jobs=jobs)
             assert run.call_args.kwargs['env']['CMAKE_BUILD_PARALLEL_LEVEL'] == expected
             assert run.call_args.args[0] == ['cmake', '--build', str(root), '--target', 'record-only', 'peer']
-        with patch.object(toolchain, 'HOME', root/'metadata-only-toolchain'), \
-             patch.object(Path, 'mkdir'), patch.object(toolchain, 'file_lock', return_value=nullcontext()), \
-             patch.object(toolchain.subprocess, 'run') as configure:
-            with toolchain.configured(source_root=root/'source-path', jobs=jobs):
-                pass
-        assert configure.call_args.kwargs['env']['CMAKE_BUILD_PARALLEL_LEVEL'] == expected
+        for launcher in (None, '/record-only-ccache', None):
+            with patch.object(toolchain, 'CCACHE', launcher), \
+                 patch.object(toolchain, 'HOME', root/'metadata-only-toolchain'), \
+                 patch.object(Path, 'mkdir'), patch.object(toolchain, 'file_lock', return_value=nullcontext()), \
+                 patch.object(toolchain.subprocess, 'run') as configure:
+                with toolchain.configured(source_root=root/'source-path', jobs=jobs):
+                    pass
+            assert configure.call_args.kwargs['env']['CMAKE_BUILD_PARALLEL_LEVEL'] == expected
+            arguments = configure.call_args.args[0]
+            for language in ('C', 'CXX'):
+                assert '-DCMAKE_'+language+'_COMPILER_LAUNCHER='+(launcher or '') in arguments
         with patch.object(toolchain, 'configured', return_value=nullcontext(root)) as configure, \
              patch.object(Path, 'read_text', return_value='{}'), \
              patch.object(toolchain, '_build', return_value=root/'record-only') as build:
