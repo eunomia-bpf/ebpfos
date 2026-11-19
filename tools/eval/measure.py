@@ -1205,8 +1205,15 @@ def measurement_main(argv=None):
     # without RUNG cannot write the isolation tree's numbers into another
     # configuration's record (coordinator, 2026-11-12).
     recorded = configured_measurement_rung(config)
-    rung = recorded or args.rung
-    if recorded and args.rung and args.rung != recorded:
+    # A resume names the attempt it continues, and the tree may have switched
+    # configuration since that attempt was published: on 2026-11-19 the tree
+    # held 02-network while 01-minimal's boot was still being published, and
+    # the tree's record sent the resume into 02-network's folder. An explicit
+    # --rung therefore wins on a resume; a fresh run still takes the tree's
+    # record, so an unlabelled command cannot write one tree's numbers into
+    # another configuration (coordinator, 2026-11-12).
+    rung = (args.rung if args.resume and args.rung else None) or recorded or args.rung
+    if recorded and args.rung and args.rung != recorded and not (args.resume and args.rung):
         print('measure: tree records '+recorded+'; ignoring --rung '+args.rung, file=sys.stderr)
     if rung:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', rung):
@@ -1235,7 +1242,12 @@ def measurement_main(argv=None):
             for key in ('live', 'verdicts', 'verdict_fallback', 'verification_census'):
                 if key in config and key not in saved_config:
                     saved_config[key] = config[key]
-            return measure(dict(saved_config, measurement_rung=rung), receipt.parent.with_suffix('.csv'), Path(last['raw']),
+            # The attempt's own record names what it measured: the tree may
+            # have switched rung since (2026-11-19: the tree held 02-network
+            # while 01-minimal's boot was still being published, and the tree's
+            # record would have written its numbers into another rung's file).
+            resume_rung = saved_config.get('measurement_rung') or rung
+            return measure(dict(saved_config, measurement_rung=resume_rung), receipt.parent.with_suffix('.csv'), Path(last['raw']),
                            completed=last['completed_items'], resume=True, live_raw=args.live_raw)
         if not config.get('staged') and not set(completed)-set(last['completed_items']):
             print('Already measured today; no newly completed milestone.')

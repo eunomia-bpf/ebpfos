@@ -1084,6 +1084,37 @@ class Measurement(unittest.TestCase):
             self.assertEqual(execution.call_args.kwargs['live_raw'], raw,
                              'the live folder reaches measure() on a resume too')
 
+    def test_a_resume_publishes_under_the_attempt_it_continues(self):
+        """The tree may have switched rung since an attempt was published.
+
+        On 2026-11-19 the tree held 02-network while 01-minimal's boot was
+        still being published: the tree's record sent the resume into
+        02-network's folder, rewrote its 2026-11-15 report from a 2026-11-15
+        raw and left 01-minimal's live number unpublished. An explicit --rung
+        names the attempt a resume continues; a fresh run keeps taking the
+        tree's record, so an unlabelled command cannot mislabel numbers.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            out = p/'measure/rungs/01-minimal'
+            report = out/'2026-11-19'
+            raw = p/'raw'
+            report.mkdir(parents=True); raw.mkdir()
+            (p/'tree/inputs').mkdir(parents=True)
+            (p/'tree/inputs/measurement.json').write_text(json.dumps(dict(measurement_rung='02-network')))
+            (report/'config.json').write_text(json.dumps(dict(
+                staged=True, measurement_rung='01-minimal', tree=str(p/'tree'),
+                definitions='d.tsv', census=str(p), native_vmlinux='native')))
+            (report/'result.json').write_text(json.dumps(dict(
+                status='passed', stage='inputs', error='', raw=str(raw),
+                completed_items=[], timestamp='2026-11-19T07:27:54+00:00')))
+            with patch.object(measure, 'measure', return_value=0) as execution:
+                self.assertEqual(measure.measurement_main([
+                    '--config', str(report/'config.json'), '--out', str(p/'measure'),
+                    '--rung', '01-minimal', '--resume']), 0)
+            self.assertEqual(execution.call_args.args[0]['measurement_rung'], '01-minimal')
+            self.assertEqual(execution.call_args.args[1].parent.name, '01-minimal')
+
     def test_placement_comes_from_the_elf_and_verdicts_from_their_own_record(self):
         """The image carries placement; the tier is a label, never a byte."""
         with tempfile.TemporaryDirectory() as directory:
