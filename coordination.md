@@ -2106,3 +2106,17 @@ results record restored start/completion inputs and host contention; source-pin
 equality alone does not establish byte-identical images or transfer old six
 numbers to new artifacts. CONFIGS owns publication of its official measurements.
 No original raw data or failed attempts are removed.
+
+USECASE 2026-11-19 06:24 UTC: the concrete recovery reader sequence is committed
+in experiments/perf/attribution/frozen-readers-20261119.json (7a24c68a1e).
+All 19 exact canonical pipeline invocations pass MAKEFLAGS=n preflight in
+parallel; retained dry logs name each row's index, and no guest or build runs.
+Baseline fork/file-stat profiles keep their 2,400-second windows and actual
+30,000-sample goal; the separate mapping diagnostic uses 300 seconds per arm.
+All diagnostic file-stat and mapped-fork batches now append their output, so
+variation is retained instead of keeping only the final batch. Existing caller
+comparison no longer converts equal-per-CPU samples into per-call core time
+using unmatched scheduler spans; focused host job 1553 passes (2.33 pytest
+seconds, no KVM). Actual recovery task id is still pending from CONFIGS; these
+are prepared readers, not submitted tasks or execution results. CORE and
+CONFIGS have the ready request and the duplicate-switch warning in their inboxes.
