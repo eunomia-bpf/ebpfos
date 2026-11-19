@@ -80,7 +80,13 @@ For each milestone, when reached:
     that file. **That path holds a different image from 2026-11-19T05:52:18**,
     when the `01-minimal` rung build relinked it in place (4,404,224 B); the
     frozen image is identified by its own `images.json` records, not by what
-    `inputs/aot.bzImage` is today. 16 phases: every one `loader_rc 0`, `linked_entries 1`,
+    `inputs/aot.bzImage` is today. That `01-minimal` build is the **only** rung
+    image produced since, as of 2026-11-19 07:20: `02-network`'s build has been
+    attempted twice and both were terminated externally mid-`boot` (job 1537
+    SIGTERM after 60 min 29 s, job 1576 SIGKILL after 3 min 19 s, neither a
+    memory breach), and `03-filesystems` has not started, so every figure below
+    comes from the frozen image or from the `01-minimal` relink, not from a
+    network or filesystems image. 16 phases: every one `loader_rc 0`, `linked_entries 1`,
     `restored_entries 1`, `publication_error` and `restoration_error` 0,
     `refused 0`, `same_processes True`, and **`bodies_recorded 1` with
     `in_flight_body_matches_phase True` in 16 of 16** — the operation in
