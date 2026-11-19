@@ -3,7 +3,7 @@ import argparse
 import io
 from collections import defaultdict
 from types import SimpleNamespace
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import CancelledError, ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 import subprocess
@@ -96,6 +96,7 @@ def _run(args):
         bodies.setdefault(name, set()).add((section, offset))
     manifests, failures = {}, []
     children, lock = set(), Lock()
+    stopping = False
     def batch(label, indices):
         folder = args.output/label
         folder.mkdir(exist_ok=True)
@@ -199,6 +200,8 @@ def _run(args):
         log_name = label+('-collect.log' if collect else '.log')
         with (args.run/log_name).open('w') as stream:
             with lock:
+                if stopping:
+                    raise CancelledError()
                 process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
                 children.add(process)
             try:
@@ -332,7 +335,9 @@ def _run(args):
                         manifests[key] = entry
             print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
     finally:
+        executor.shutdown(wait=False, cancel_futures=True)
         with lock:
+            stopping = True
             active = list(children)
             for process in active:
                 process.terminate()
@@ -341,7 +346,7 @@ def _run(args):
                 process.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 process.kill(); process.wait()
-        executor.shutdown(wait=True, cancel_futures=True)
+        executor.shutdown(wait=True)
     if verify_only:
         if getattr(args, 'private_prototypes', False):
             summarize_private_prototypes(args.output, census_rows, getattr(args, 'previous_census', None))
