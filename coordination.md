@@ -3747,3 +3747,12 @@ So the label says `trusted` in both cases. Consequences:
 So the two rungs are published from opposite sides of the same split, and the rule says the label side is right: 7,473 for Rung 1, 10,938 for Rung 3.
 Rungs 2 and 4 are unaffected: 02-network/2026-11-13-02 has 0 tier differences, and 04-isolation/2026-11-19-06 publishes a census count (verdicts + verification_census), not a tier column at all.
 The honest statement of the defect: pre-2026-11-16 attempt tables carry a retired tier byte, and the published rung rows disagree about which side to read. Rung 1 needs 7473, or a recorded reason for the byte.
+
+CORE 2026-11-19 23:36 UTC: the label-vs-byte rule now has a full test over every attempt that has both tables, and it holds without exception.
+
+40 attempts have a stage table and a matching rung-level table. Test: compare tier per function name between stages/verification.csv and <attempt>.csv.
+  attempts dated BEFORE 2026-11-16: 23 have both; 9 differ, every difference trusted(label) -> verified(byte), 86 / 139x7 / 155 functions. That is the retired tier byte still present in those images, exactly as link.py:157-161 describes.
+  attempts dated 2026-11-16 or later: 17 have both; ZERO differ on any shared function. The one apparent exception, 01-minimal/2026-11-19, is a ROW-SET difference, not a tier difference: the stage table has 22,148 rows and the attempt table 22,217 (72 present only in the stage table, 141 only in the attempt table), and on the 22,076 shared functions every tier is identical. Different definition inventories, same labels.
+So: from 2026-11-16 on, the two tables agree and either can be quoted. Before that date they disagree by exactly the functions whose verdict lived in the image bytes, and the design rule (2026-11-14) says the label side — the stage table — is the one that counts.
+
+That is the whole basis for the Rung 1 / Rung 3 point recorded above: Rung 3 publishes the label (10,938, correct), Rung 1 publishes the byte (7,559) where the label is 7,473.
