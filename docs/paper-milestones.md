@@ -456,6 +456,6 @@ For each milestone, when reached:
 
 Operator, 2026-11-18: "现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了". The freeze of the schedule above starts now instead of 2026-11-20 12:00 UTC:
 - The kernel pin and the compiler are frozen at a9fb3c7c94 (kernel 7538567c23). No kernel or compiler commit lands until the numbers are published.
-- Each configuration's image is built once at that commit; every number of that configuration comes from that image.
+- Each configuration's image is built at that commit; every number of that configuration comes from that image. When the tree replaced a configuration's image before its work finished (isolation at 05:52 on 11-19, by the minimal build), the image is rebuilt at the same commit, and the rebuild must match the earlier build's identity (image size and vmlinux symbol table, recorded in coordination.md) for both builds to count as one image.
 - Runtime and measurement tools (the loader, the measurement scripts) may still change, since they rebuild neither the kernel nor any unit.
 - Order: the isolation image first (CORE builds it, then the M10 headline run and case study 2; CONFIGS the partial live result of 1466, then the isolation census and live, then case study 1), then minimal, network and file systems, one build each.
