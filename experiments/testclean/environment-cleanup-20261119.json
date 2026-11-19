@@ -1,0 +1,99 @@
+{
+  "status": "first configuration-cleanup batch complete; repository-wide migration continues",
+  "before_revision": "36986f4bbd",
+  "after_revision": "57928924c0",
+  "frozen_kernel": "7538567c23",
+  "kernel_or_compiler_changed": false,
+  "image_built": false,
+  "guest_started": false,
+  "new_definition_proofs": 0,
+  "measurement_definitions_changed": false,
+  "coordinator_baseline_20261119T0938Z": {
+    "reported_distinct_EBPFOS_variables": 227,
+    "reported_os_environ_uses": 422,
+    "scope": "reported baseline retained verbatim; not substituted for the reproducible scopes below"
+  },
+  "source_observations": [
+    {
+      "scope": "all tracked Python files, including archived and standalone verifier code",
+      "metric": "literal os.environ occurrences",
+      "before": 468,
+      "after": 359,
+      "removed": 109,
+      "command": "git grep -hoI 'os\\.environ' REV -- '*.py' | wc -l"
+    },
+    {
+      "scope": "tracked Python outside archive/, history/ and experiments/proto/; standalone verifier retained",
+      "metric": "literal os.environ occurrences",
+      "before": 406,
+      "after": 297,
+      "removed": 109,
+      "command": "git grep -hoI 'os\\.environ' REV -- '*.py' ':!archive/**' ':!history/**' ':!experiments/proto/**' | wc -l"
+    },
+    {
+      "scope": "all tracked py/sh/mk/c/h/cpp/cc/Makefile/CMakeLists.txt sources",
+      "metric": "distinct EBPFOS_ source tokens, including macros and historical strings; not a count of live environment readers",
+      "before": 229,
+      "after": 201
+    },
+    {
+      "scope": "same source suffixes outside archive/, history/ and experiments/proto/",
+      "metric": "distinct EBPFOS_ source tokens, including macros and historical strings; not a count of live environment readers",
+      "before": 217,
+      "after": 178
+    }
+  ],
+  "scoped_migrations": {
+    "caller_consumer_groups": 15,
+    "selectors_moved_or_removed_in_those_groups": 118,
+    "EBPFOS_selectors_moved_to_explicit_arguments_or_config": 35,
+    "dead_EBPFOS_settings_removed": [
+      "EBPFOS_SOURCE_CACHE",
+      "EBPFOS_STATIC_CALL_BTF",
+      "EBPFOS_WK_CACHE_POLICY"
+    ],
+    "scope_note": "Names may still occur in archived evidence or at another live boundary. The engineering table records each group separately."
+  },
+  "validation": {
+    "host": {
+      "job": 970,
+      "trial": "1795083918082175412",
+      "revision": "57928924c0",
+      "result": "3 passed",
+      "pytest_seconds": 1.67,
+      "memory_budget_gib": 4,
+      "workers": 16,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-environment-final-host-20261119/kops-host-controls.log"
+    },
+    "collection": {
+      "job": 971,
+      "trial": "1795083919813341701",
+      "revision": "57928924c0",
+      "modules": 38,
+      "guest_items_collected": 122,
+      "host_items_deselected": 5,
+      "pytest_seconds": 8.99,
+      "executed_guest_items": 0,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-environment-complete-collection-20261119/kops-host-controls.log"
+    },
+    "published_rows_rederived_from_raw": {
+      "L8_kvm_10": 5,
+      "L8b_kvm_on_11": 9,
+      "result": "all original fields identical except the retained-data directory prefix in raw",
+      "input_archives": ["results/ptview-l8.tar.gz", "results/ptview-l8-pcid.tar.gz"],
+      "output": "/workspaces/store/trees/edit-loop-native/raw/environment-cleanup-20261119",
+      "extractor_calculation_changed": false
+    },
+    "dry_runs": [
+      "kops-host-controls before every submitted control",
+      "five attribution recipes with explicit tree/baseline arguments",
+      "components-discovery-control with native/tools prerequisites marked old; recursive make remained a dry run"
+    ]
+  },
+  "remaining": [
+    "Section-metadata fixture tool/input selectors and their shared preparation helpers",
+    "Compiler environment ABI still read by the frozen LLVM tools; preserve the compiler and image freeze",
+    "Shared guest transport, receipt journaling and runtime library selections",
+    "Guest-controller internal environment switches retained for installed inputs"
+  ]
+}

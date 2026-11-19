@@ -391,3 +391,7 @@ test-main-20261105T0829Z,full compiler lit suite after 166012004a,pass,372.29,re
 test-main-20261105T0829Z,tools/aot/test_compile_class.py on committed main,pass,78.16,results/test-main-20261105T0829Z/followup-20261105T1235Z/compile-class-main.log,TEST166012004a
 test-main-20261105T0829Z,tools/componentizer/scope and tools/eval/whole_image host tests,pass,83.92,results/test-main-20261105T0829Z/followup-20261105T1235Z/scope-and-cache.log,TEST166012004a
 test-main-20261105T0829Z,full toolchain build after the shared header change,pass,228.29,results/test-main-20261105T0829Z/followup-20261105T1235Z/toolchain-build.log,TEST166012004a
+environment-cleanup-20261119,explicit guest configuration host controls - 970 - three existing cases,pass,1.67,/workspaces/store/trees/edit-loop-native/raw/steps-kops-environment-final-host-20261119/kops-host-controls.log,KOPS57928924c0
+environment-cleanup-20261119,affected module collection - 971 - no guest execution,122_collected_5_deselected,8.99,/workspaces/store/trees/edit-loop-native/raw/steps-kops-environment-complete-collection-20261119/kops-host-controls.log,KOPS57928924c0
+environment-cleanup-20261119,published L8 and L8b rows rederived from retained raw - 14 rows,identical_except_raw_prefix,,/workspaces/store/trees/edit-loop-native/raw/environment-cleanup-20261119,KOPS57928924c0
+environment-cleanup-20261119,source configuration inventory - same Git scopes before and after,109_os_environ_occurrences_removed,,experiments/testclean/environment-cleanup-20261119.json,KOPS57928924c0
