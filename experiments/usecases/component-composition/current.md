@@ -76,6 +76,11 @@ Read this first; the long file carries the measurements and their derivations.
   `alloc_pid` is trusted in the image anyway. Which way to close this is the
   operator's call (a rule for typed dereferences on the value-entry path, or a
   variant the verifier tracks more loosely); nothing in `docs/` was edited.
+  **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
+  the string `__key` appears in none of the census's 31,750 rows, so it is a
+  property of the standalone 1516 run, not of the 3,040 `pointer_provenance`
+  refusals (whose largest classes are percpu-pointer arithmetic, 363, and
+  `invalid mem access 'untrusted_ptr_or_null_'`, 307).
 - **The admitting mechanism is traced, not guessed.** `xas_load` returns
   `void *` and for a component the verifier marks that return `address_word`
   (`verifier.c:19246-19251`); `r7 = r0`; the `& 1` value-entry test keeps the
