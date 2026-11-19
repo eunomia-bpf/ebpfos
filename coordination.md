@@ -3629,8 +3629,25 @@ WHAT THE ATTEMPT CONTAINS:
  - the verification stage: 6,251 record=function rows, every one tier=trusted, verified=0, compiled=1, cause=missing_recorded_diagnostic, path=build.
  - the summary: definitions 26,867, compiled 26,867, running_ebpf_from_boot 26,866, verified BLANK, native 1.
 
-WHY 6,251 IS NOT "the functions". A per-body row is emitted only for a definition that has installed copies (tools/eval/measure.py:370: `copies = installed.get(native_entry or name, [])`). 6,251 definitions have a copy the code could read; the rest have none and appear only in the denominator. So 27,425 and 26,867 differ because most functions' bodies are installed under a batch name that does not join to the function inventory, and 6,251 is the subset with a readable copy.
+WHY 6,251 IS NOT "the functions" — and this CORRECTS what I first wrote here. The verification stage retries, so it writes several tables side by side: verification.csv is the LAST one, and the attempt's real row set is the merge of verification*.csv. Merged, the 11-19 attempt has 6,251 + 6,661 + 6,841 + 6,745 + 369 rows covering 26,867 DISTINCT functions, which is the denominator exactly. For contrast, the published 11-13 attempt has four tables (7,460 / 7,447 / 4,265 / 6,815) covering 25,987 distinct functions, also the denominator, and its verified column sums to 3,185+3,502+1,917+3,196 = 11,800 — exactly the published figure. So: quote one table only and you get a fraction of the corpus and a wrong total; merge them and the numbers reconcile.
 
 WHY THE VERIFIED CELL IS BLANK, in the code's own words (measure.py:433-441): `if key == 'verified' and not any(r.get('verifier_evidence') for r in rows): return ''`, commented "The verifier answered for no body in this run, so a sum of the per-body zeros would read as 'the verifier refused all of them'. An image-path run is exactly that case: every body is loaded with BPF_F_TRUSTED_KERNEL for its JIT image (adb50cbd57, 3c41e3499a)." That is the measurement-side statement of the kernel fact recorded earlier in this file: verifier.c:27066-27069 does prepare_trusted then goto skip_full_check, so do_check never runs.
 
 CONSEQUENCE: the row is correct and says 26,867 definitions / 26,866 running eBPF from boot / 1 native / verifier not asked. That is why Rung 2's published verified share is the 11-13 census's 11,800 and not anything from this row. If a future row is quoted, quote the pair (definitions, running_ebpf_from_boot) from the summary and take verified from the census that actually asks the verifier.
+
+CORE 2026-11-19 22:18 UTC, completing the note above with the check that makes it usable: the PUBLISHED 11,800 reconciles exactly, and it only does so when the stage's tables are merged.
+
+02-network/2026-11-13-02/stages/verification*.csv, record=function rows:
+  verification-001.csv   7,460 rows   verified 3,185
+  verification-002.csv   7,447 rows   verified 3,502
+  verification-003.csv   4,265 rows   verified 1,917
+  verification.csv       6,815 rows   verified 3,196
+  merged                 25,987 DISTINCT functions   verified 11,800
+25,987 is the attempt's `definitions` cell and 11,800 is its `verified` cell, so the
+published Rung 2 verified share is the sum of the attempt's retried tables and nothing
+else. The 11-19 attempt, same rule: five tables, 26,867 distinct functions, verified
+sum 0 — which is the row I committed, and now confirmed by a second, independent
+route rather than by reading one file.
+PRACTICAL RULE for anyone quoting these rows: merge stages/verification*.csv before
+counting, and check the merged distinct-function count against the `definitions` cell
+in the same stage. If they differ, a table is missing and the verified sum is short.
