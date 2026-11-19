@@ -3,15 +3,14 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
 import sys
-import subprocess
 
 import pytest
 
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,11 +31,8 @@ def test_type_authority_default(request, tmp_path):
     commands = []
 
     def build(arguments):
-        result = subprocess.run(list(map(str, arguments)), capture_output=True, text=True)
-        commands.append(dict(argv=list(map(str, arguments)), rc=result.returncode,
-                             stdout=result.stdout, stderr=result.stderr))
-        (output / 'build.json').write_text(json.dumps(commands, indent=2))
-        result.check_returncode()
+        run_logged(arguments, commands=commands, record=output/'build.json',
+                   record_output=True, text=True)
 
     binder = tmp_path / 'field-authority.o'
     build([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder])
