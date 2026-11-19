@@ -2761,7 +2761,7 @@ current tree; its messages predate my `909c6bfad3`, so this is a check, not a re
 `04a30a098f` stays the configuration source record in `source_state_observation.record`
 and the sidecar, `db8d0ff333` is the publishing checkout in the outer `repository`,
 `repository_role` says "not the execution checkout and not image producer", and
-`execution_checkout` says the checking-out that ran it is **unrecorded** because the
+`execution_checkout` says the checkout that ran it is **unrecorded** because the
 attempt wrote no command or job receipt. No nested `role` key and no "what the tree
 held when this attempt started" phrasing remains; `observed_at`/`reviewed_at` are the
 later review, `mtime_ns` is separated, `copied_at` is null.
