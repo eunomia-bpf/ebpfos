@@ -3672,3 +3672,9 @@ So the two readers are both correct and do different things:
 Anyone who merges for the summary, or reads summaries from an earlier slice, will see {} and think the attempt has no totals.
 
 CORE 2026-11-19 22:34 UTC: one qualification on the chunking, so the rule is not applied where it does not hold. The 1 MB chunking is `write_tiers` (tools/aot/link.py:26-41), which measure uses for its stage tables. The CENSUS does not use it: census_export writes `entries.csv` through write_csv_stream + write_if_changed (tools/aot/census_export.py:286), so it is one file at any size — 1,833,080 bytes for job 1616's partial run, 6,003,172 for the completed 11-18 census, neither chunked. Read a census's entries.csv directly; read a measure stage by merging its chunks.
+
+CORE 2026-11-19 22:40 UTC: the chunking has a matching reader, and using it is the whole fix — no merging by hand.
+
+tools/aot/link.py:49-56, `read_tiers`: `files = [path, *sorted(path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix))]`, then extends rows across all of them. So the canonical reader already returns the complete table, summaries included (they sit in chunk zero, which is `path` itself).
+
+Practical consequence for anyone writing a new check: call `tools.aot.link.read_tiers(stages/'verification.csv')`; do NOT open the csv yourself. A bare `csv.DictReader(open('verification.csv'))` — which is what my first count did — silently returns one chunk: 6,251 rows of 26,867 for the 11-19 attempt, 6,815 of 25,987 for the published 11-13 attempt.
