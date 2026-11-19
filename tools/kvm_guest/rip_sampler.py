@@ -100,10 +100,10 @@ def sample_rips(path, count, delay, found, stop, interval=0.5, *,
                         if not slide:
                             row['caller'] = dict(status='runtime_text_base_unobserved')
                         else:
-                            qmp.command('human-monitor-command', {'command-line':f"cpu {row['vcpu']}"})
                             def read_word(address):
                                 value = qmp.command('human-monitor-command',
-                                    {'command-line':f'x /1gx 0x{address:x}'})
+                                    {'command-line':f'x /1gx 0x{address:x}',
+                                     'cpu-index':row['vcpu']})
                                 match = re.search(r':\s*(?:0x)?([0-9a-fA-F]{16})\b', value)
                                 if not match:
                                     raise ValueError('HMP memory read unavailable')
