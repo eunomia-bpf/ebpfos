@@ -1,0 +1,1444 @@
+{
+  "census_job": 1502,
+  "published_verification": "experiments/measure/rungs/04-isolation/2026-11-18-06.csv",
+  "source_definitions": "experiments/measure/rungs/04-isolation/2026-11-18-06/stages/compilation.csv",
+  "scope": "retained_service_path_sets_exact_definition_names",
+  "graph_remeasured": false,
+  "guest_executed": false,
+  "measurement_definitions": "unchanged",
+  "subsystem_grouping": "first two original C source directory components below /ebpfos/source",
+  "paths": [
+    {
+      "path": "read-write-fsync",
+      "retained_rows": 2185,
+      "exact_matches": 2018,
+      "absent": 167,
+      "multiple": 0,
+      "verified": 1292,
+      "trusted": 597,
+      "unknown": 129,
+      "verified_share_matched": 0.6402378592666006,
+      "subsystems": {
+        "arch/x86": {
+          "retained_rows": 74,
+          "exact_matches": 74,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 33,
+          "trusted": 38,
+          "unknown": 3,
+          "verified_share_matched": 0.44594594594594594
+        },
+        "block": {
+          "retained_rows": 37,
+          "exact_matches": 37,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 16,
+          "trusted": 19,
+          "unknown": 2,
+          "verified_share_matched": 0.43243243243243246
+        },
+        "drivers/acpi": {
+          "retained_rows": 201,
+          "exact_matches": 201,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 122,
+          "trusted": 52,
+          "unknown": 27,
+          "verified_share_matched": 0.6069651741293532
+        },
+        "drivers/base": {
+          "retained_rows": 86,
+          "exact_matches": 86,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 69,
+          "trusted": 13,
+          "unknown": 4,
+          "verified_share_matched": 0.8023255813953488
+        },
+        "drivers/char": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 4,
+          "unknown": 1,
+          "verified_share_matched": 0.16666666666666666
+        },
+        "drivers/pci": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "drivers/tty": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "fs": {
+          "retained_rows": 196,
+          "exact_matches": 196,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 137,
+          "trusted": 52,
+          "unknown": 7,
+          "verified_share_matched": 0.6989795918367347
+        },
+        "fs/kernfs": {
+          "retained_rows": 30,
+          "exact_matches": 30,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 8,
+          "unknown": 2,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "fs/notify": {
+          "retained_rows": 18,
+          "exact_matches": 18,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 14,
+          "trusted": 4,
+          "unknown": 0,
+          "verified_share_matched": 0.7777777777777778
+        },
+        "fs/overlayfs": {
+          "retained_rows": 26,
+          "exact_matches": 26,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 23,
+          "trusted": 2,
+          "unknown": 1,
+          "verified_share_matched": 0.8846153846153846
+        },
+        "fs/sysfs": {
+          "retained_rows": 11,
+          "exact_matches": 11,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 2,
+          "unknown": 1,
+          "verified_share_matched": 0.7272727272727273
+        },
+        "include/linux": {
+          "retained_rows": 9,
+          "exact_matches": 9,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 5,
+          "trusted": 3,
+          "unknown": 1,
+          "verified_share_matched": 0.5555555555555556
+        },
+        "include/net": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "include/trace": {
+          "retained_rows": 119,
+          "exact_matches": 119,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 118,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.9915966386554622
+        },
+        "kernel": {
+          "retained_rows": 164,
+          "exact_matches": 164,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 119,
+          "trusted": 34,
+          "unknown": 11,
+          "verified_share_matched": 0.725609756097561
+        },
+        "kernel/bpf": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 5,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.8333333333333334
+        },
+        "kernel/cgroup": {
+          "retained_rows": 17,
+          "exact_matches": 17,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 7,
+          "unknown": 2,
+          "verified_share_matched": 0.47058823529411764
+        },
+        "kernel/dma": {
+          "retained_rows": 2,
+          "exact_matches": 2,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "kernel/ebpfos": {
+          "retained_rows": 13,
+          "exact_matches": 13,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 6,
+          "trusted": 2,
+          "unknown": 5,
+          "verified_share_matched": 0.46153846153846156
+        },
+        "kernel/events": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 44,
+          "trusted": 12,
+          "unknown": 0,
+          "verified_share_matched": 0.7857142857142857
+        },
+        "kernel/locking": {
+          "retained_rows": 53,
+          "exact_matches": 53,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 43,
+          "trusted": 9,
+          "unknown": 1,
+          "verified_share_matched": 0.8113207547169812
+        },
+        "kernel/module": {
+          "retained_rows": 8,
+          "exact_matches": 8,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 6,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.75
+        },
+        "kernel/printk": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 38,
+          "trusted": 18,
+          "unknown": 0,
+          "verified_share_matched": 0.6785714285714286
+        },
+        "kernel/rcu": {
+          "retained_rows": 28,
+          "exact_matches": 28,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 26,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.9285714285714286
+        },
+        "kernel/sched": {
+          "retained_rows": 111,
+          "exact_matches": 111,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 83,
+          "trusted": 27,
+          "unknown": 1,
+          "verified_share_matched": 0.7477477477477478
+        },
+        "kernel/time": {
+          "retained_rows": 43,
+          "exact_matches": 43,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 38,
+          "trusted": 5,
+          "unknown": 0,
+          "verified_share_matched": 0.8837209302325582
+        },
+        "kernel/trace": {
+          "retained_rows": 30,
+          "exact_matches": 30,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 7,
+          "unknown": 3,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "kernel/unwind": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "lib": {
+          "retained_rows": 165,
+          "exact_matches": 165,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 69,
+          "trusted": 73,
+          "unknown": 23,
+          "verified_share_matched": 0.41818181818181815
+        },
+        "lib/crypto": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "mm": {
+          "retained_rows": 299,
+          "exact_matches": 299,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 116,
+          "trusted": 160,
+          "unknown": 23,
+          "verified_share_matched": 0.3879598662207358
+        },
+        "net/core": {
+          "retained_rows": 85,
+          "exact_matches": 85,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 54,
+          "trusted": 28,
+          "unknown": 3,
+          "verified_share_matched": 0.6352941176470588
+        },
+        "net/ipv4": {
+          "retained_rows": 24,
+          "exact_matches": 24,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 17,
+          "trusted": 5,
+          "unknown": 2,
+          "verified_share_matched": 0.7083333333333334
+        },
+        "net/netlink": {
+          "retained_rows": 8,
+          "exact_matches": 8,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 5,
+          "unknown": 1,
+          "verified_share_matched": 0.25
+        },
+        "net/sched": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.5
+        },
+        "security": {
+          "retained_rows": 22,
+          "exact_matches": 22,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 22,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "unknown-source": {
+          "retained_rows": 167,
+          "exact_matches": 0,
+          "absent": 167,
+          "multiple": 0,
+          "verified": 0,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": null
+        }
+      }
+    },
+    {
+      "path": "copy-up",
+      "retained_rows": 1697,
+      "exact_matches": 1527,
+      "absent": 170,
+      "multiple": 0,
+      "verified": 974,
+      "trusted": 463,
+      "unknown": 90,
+      "verified_share_matched": 0.6378519973804846,
+      "subsystems": {
+        "arch/x86": {
+          "retained_rows": 49,
+          "exact_matches": 49,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 23,
+          "trusted": 24,
+          "unknown": 2,
+          "verified_share_matched": 0.46938775510204084
+        },
+        "block": {
+          "retained_rows": 39,
+          "exact_matches": 39,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 18,
+          "trusted": 19,
+          "unknown": 2,
+          "verified_share_matched": 0.46153846153846156
+        },
+        "drivers/base": {
+          "retained_rows": 3,
+          "exact_matches": 3,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "drivers/char": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 4,
+          "unknown": 1,
+          "verified_share_matched": 0.16666666666666666
+        },
+        "drivers/tty": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "fs": {
+          "retained_rows": 238,
+          "exact_matches": 238,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 169,
+          "trusted": 59,
+          "unknown": 10,
+          "verified_share_matched": 0.7100840336134454
+        },
+        "fs/exportfs": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "fs/kernfs": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 4,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "fs/notify": {
+          "retained_rows": 18,
+          "exact_matches": 18,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 14,
+          "trusted": 4,
+          "unknown": 0,
+          "verified_share_matched": 0.7777777777777778
+        },
+        "fs/overlayfs": {
+          "retained_rows": 51,
+          "exact_matches": 51,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 36,
+          "trusted": 14,
+          "unknown": 1,
+          "verified_share_matched": 0.7058823529411765
+        },
+        "include/linux": {
+          "retained_rows": 14,
+          "exact_matches": 14,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 11,
+          "trusted": 3,
+          "unknown": 0,
+          "verified_share_matched": 0.7857142857142857
+        },
+        "include/trace": {
+          "retained_rows": 106,
+          "exact_matches": 106,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 105,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.9905660377358491
+        },
+        "kernel": {
+          "retained_rows": 115,
+          "exact_matches": 115,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 81,
+          "trusted": 24,
+          "unknown": 10,
+          "verified_share_matched": 0.7043478260869566
+        },
+        "kernel/bpf": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 5,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.8333333333333334
+        },
+        "kernel/cgroup": {
+          "retained_rows": 17,
+          "exact_matches": 17,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 7,
+          "unknown": 2,
+          "verified_share_matched": 0.47058823529411764
+        },
+        "kernel/dma": {
+          "retained_rows": 2,
+          "exact_matches": 2,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "kernel/ebpfos": {
+          "retained_rows": 13,
+          "exact_matches": 13,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 6,
+          "trusted": 2,
+          "unknown": 5,
+          "verified_share_matched": 0.46153846153846156
+        },
+        "kernel/events": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 44,
+          "trusted": 12,
+          "unknown": 0,
+          "verified_share_matched": 0.7857142857142857
+        },
+        "kernel/locking": {
+          "retained_rows": 43,
+          "exact_matches": 43,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 33,
+          "trusted": 9,
+          "unknown": 1,
+          "verified_share_matched": 0.7674418604651163
+        },
+        "kernel/module": {
+          "retained_rows": 8,
+          "exact_matches": 8,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 6,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.75
+        },
+        "kernel/printk": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 38,
+          "trusted": 18,
+          "unknown": 0,
+          "verified_share_matched": 0.6785714285714286
+        },
+        "kernel/rcu": {
+          "retained_rows": 28,
+          "exact_matches": 28,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 26,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.9285714285714286
+        },
+        "kernel/sched": {
+          "retained_rows": 106,
+          "exact_matches": 106,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 78,
+          "trusted": 27,
+          "unknown": 1,
+          "verified_share_matched": 0.7358490566037735
+        },
+        "kernel/time": {
+          "retained_rows": 39,
+          "exact_matches": 39,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 34,
+          "trusted": 5,
+          "unknown": 0,
+          "verified_share_matched": 0.8717948717948718
+        },
+        "kernel/trace": {
+          "retained_rows": 30,
+          "exact_matches": 30,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 7,
+          "unknown": 3,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "kernel/unwind": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "lib": {
+          "retained_rows": 125,
+          "exact_matches": 125,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 46,
+          "trusted": 59,
+          "unknown": 20,
+          "verified_share_matched": 0.368
+        },
+        "lib/crypto": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "mm": {
+          "retained_rows": 282,
+          "exact_matches": 282,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 106,
+          "trusted": 151,
+          "unknown": 25,
+          "verified_share_matched": 0.375886524822695
+        },
+        "net/core": {
+          "retained_rows": 22,
+          "exact_matches": 22,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 13,
+          "trusted": 7,
+          "unknown": 2,
+          "verified_share_matched": 0.5909090909090909
+        },
+        "security": {
+          "retained_rows": 42,
+          "exact_matches": 42,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 41,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.9761904761904762
+        },
+        "unknown-source": {
+          "retained_rows": 170,
+          "exact_matches": 0,
+          "absent": 170,
+          "multiple": 0,
+          "verified": 0,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": null
+        }
+      }
+    },
+    {
+      "path": "lookup-permission",
+      "retained_rows": 1355,
+      "exact_matches": 1226,
+      "absent": 129,
+      "multiple": 0,
+      "verified": 785,
+      "trusted": 377,
+      "unknown": 64,
+      "verified_share_matched": 0.6402936378466558,
+      "subsystems": {
+        "arch/x86": {
+          "retained_rows": 43,
+          "exact_matches": 43,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 21,
+          "unknown": 2,
+          "verified_share_matched": 0.46511627906976744
+        },
+        "block": {
+          "retained_rows": 39,
+          "exact_matches": 39,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 18,
+          "trusted": 19,
+          "unknown": 2,
+          "verified_share_matched": 0.46153846153846156
+        },
+        "drivers/base": {
+          "retained_rows": 3,
+          "exact_matches": 3,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "drivers/char": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 4,
+          "unknown": 1,
+          "verified_share_matched": 0.16666666666666666
+        },
+        "fs": {
+          "retained_rows": 143,
+          "exact_matches": 143,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 106,
+          "trusted": 34,
+          "unknown": 3,
+          "verified_share_matched": 0.7412587412587412
+        },
+        "fs/exportfs": {
+          "retained_rows": 5,
+          "exact_matches": 5,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 3,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.6
+        },
+        "fs/kernfs": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 4,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "fs/notify": {
+          "retained_rows": 18,
+          "exact_matches": 18,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 14,
+          "trusted": 4,
+          "unknown": 0,
+          "verified_share_matched": 0.7777777777777778
+        },
+        "fs/overlayfs": {
+          "retained_rows": 39,
+          "exact_matches": 39,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 25,
+          "trusted": 12,
+          "unknown": 2,
+          "verified_share_matched": 0.6410256410256411
+        },
+        "include/linux": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.5
+        },
+        "include/trace": {
+          "retained_rows": 95,
+          "exact_matches": 95,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 94,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.9894736842105263
+        },
+        "kernel": {
+          "retained_rows": 78,
+          "exact_matches": 78,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 60,
+          "trusted": 17,
+          "unknown": 1,
+          "verified_share_matched": 0.7692307692307693
+        },
+        "kernel/bpf": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 5,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.8333333333333334
+        },
+        "kernel/cgroup": {
+          "retained_rows": 17,
+          "exact_matches": 17,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 7,
+          "unknown": 2,
+          "verified_share_matched": 0.47058823529411764
+        },
+        "kernel/ebpfos": {
+          "retained_rows": 15,
+          "exact_matches": 15,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 2,
+          "unknown": 5,
+          "verified_share_matched": 0.5333333333333333
+        },
+        "kernel/events": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 44,
+          "trusted": 12,
+          "unknown": 0,
+          "verified_share_matched": 0.7857142857142857
+        },
+        "kernel/locking": {
+          "retained_rows": 40,
+          "exact_matches": 40,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 30,
+          "trusted": 9,
+          "unknown": 1,
+          "verified_share_matched": 0.75
+        },
+        "kernel/module": {
+          "retained_rows": 8,
+          "exact_matches": 8,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 6,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.75
+        },
+        "kernel/printk": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 38,
+          "trusted": 18,
+          "unknown": 0,
+          "verified_share_matched": 0.6785714285714286
+        },
+        "kernel/rcu": {
+          "retained_rows": 28,
+          "exact_matches": 28,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 26,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.9285714285714286
+        },
+        "kernel/sched": {
+          "retained_rows": 105,
+          "exact_matches": 105,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 77,
+          "trusted": 27,
+          "unknown": 1,
+          "verified_share_matched": 0.7333333333333333
+        },
+        "kernel/time": {
+          "retained_rows": 38,
+          "exact_matches": 38,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 33,
+          "trusted": 5,
+          "unknown": 0,
+          "verified_share_matched": 0.868421052631579
+        },
+        "kernel/trace": {
+          "retained_rows": 30,
+          "exact_matches": 30,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 7,
+          "unknown": 3,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "kernel/unwind": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "lib": {
+          "retained_rows": 122,
+          "exact_matches": 122,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 45,
+          "trusted": 58,
+          "unknown": 19,
+          "verified_share_matched": 0.36885245901639346
+        },
+        "lib/crypto": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "mm": {
+          "retained_rows": 208,
+          "exact_matches": 208,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 81,
+          "trusted": 109,
+          "unknown": 18,
+          "verified_share_matched": 0.3894230769230769
+        },
+        "security": {
+          "retained_rows": 13,
+          "exact_matches": 13,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 12,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.9230769230769231
+        },
+        "unknown-source": {
+          "retained_rows": 129,
+          "exact_matches": 0,
+          "absent": 129,
+          "multiple": 0,
+          "verified": 0,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": null
+        }
+      }
+    },
+    {
+      "path": "all-paths",
+      "retained_rows": 2424,
+      "exact_matches": 2226,
+      "absent": 198,
+      "multiple": 0,
+      "verified": 1446,
+      "trusted": 640,
+      "unknown": 140,
+      "verified_share_matched": 0.6495956873315364,
+      "subsystems": {
+        "arch/x86": {
+          "retained_rows": 74,
+          "exact_matches": 74,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 33,
+          "trusted": 38,
+          "unknown": 3,
+          "verified_share_matched": 0.44594594594594594
+        },
+        "block": {
+          "retained_rows": 39,
+          "exact_matches": 39,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 18,
+          "trusted": 19,
+          "unknown": 2,
+          "verified_share_matched": 0.46153846153846156
+        },
+        "drivers/acpi": {
+          "retained_rows": 201,
+          "exact_matches": 201,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 122,
+          "trusted": 52,
+          "unknown": 27,
+          "verified_share_matched": 0.6069651741293532
+        },
+        "drivers/base": {
+          "retained_rows": 86,
+          "exact_matches": 86,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 69,
+          "trusted": 13,
+          "unknown": 4,
+          "verified_share_matched": 0.8023255813953488
+        },
+        "drivers/char": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 4,
+          "unknown": 1,
+          "verified_share_matched": 0.16666666666666666
+        },
+        "drivers/pci": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "drivers/tty": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "fs": {
+          "retained_rows": 273,
+          "exact_matches": 273,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 197,
+          "trusted": 66,
+          "unknown": 10,
+          "verified_share_matched": 0.7216117216117216
+        },
+        "fs/exportfs": {
+          "retained_rows": 5,
+          "exact_matches": 5,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 3,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.6
+        },
+        "fs/kernfs": {
+          "retained_rows": 30,
+          "exact_matches": 30,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 8,
+          "unknown": 2,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "fs/notify": {
+          "retained_rows": 18,
+          "exact_matches": 18,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 14,
+          "trusted": 4,
+          "unknown": 0,
+          "verified_share_matched": 0.7777777777777778
+        },
+        "fs/overlayfs": {
+          "retained_rows": 93,
+          "exact_matches": 93,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 67,
+          "trusted": 23,
+          "unknown": 3,
+          "verified_share_matched": 0.7204301075268817
+        },
+        "fs/sysfs": {
+          "retained_rows": 11,
+          "exact_matches": 11,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 2,
+          "unknown": 1,
+          "verified_share_matched": 0.7272727272727273
+        },
+        "include/linux": {
+          "retained_rows": 16,
+          "exact_matches": 16,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 12,
+          "trusted": 3,
+          "unknown": 1,
+          "verified_share_matched": 0.75
+        },
+        "include/net": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "include/trace": {
+          "retained_rows": 119,
+          "exact_matches": 119,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 118,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.9915966386554622
+        },
+        "kernel": {
+          "retained_rows": 167,
+          "exact_matches": 167,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 120,
+          "trusted": 34,
+          "unknown": 13,
+          "verified_share_matched": 0.718562874251497
+        },
+        "kernel/bpf": {
+          "retained_rows": 6,
+          "exact_matches": 6,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 5,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.8333333333333334
+        },
+        "kernel/cgroup": {
+          "retained_rows": 17,
+          "exact_matches": 17,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 7,
+          "unknown": 2,
+          "verified_share_matched": 0.47058823529411764
+        },
+        "kernel/dma": {
+          "retained_rows": 2,
+          "exact_matches": 2,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "kernel/ebpfos": {
+          "retained_rows": 15,
+          "exact_matches": 15,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 8,
+          "trusted": 2,
+          "unknown": 5,
+          "verified_share_matched": 0.5333333333333333
+        },
+        "kernel/events": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 44,
+          "trusted": 12,
+          "unknown": 0,
+          "verified_share_matched": 0.7857142857142857
+        },
+        "kernel/locking": {
+          "retained_rows": 54,
+          "exact_matches": 54,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 43,
+          "trusted": 10,
+          "unknown": 1,
+          "verified_share_matched": 0.7962962962962963
+        },
+        "kernel/module": {
+          "retained_rows": 8,
+          "exact_matches": 8,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 6,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.75
+        },
+        "kernel/printk": {
+          "retained_rows": 56,
+          "exact_matches": 56,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 38,
+          "trusted": 18,
+          "unknown": 0,
+          "verified_share_matched": 0.6785714285714286
+        },
+        "kernel/rcu": {
+          "retained_rows": 28,
+          "exact_matches": 28,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 26,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.9285714285714286
+        },
+        "kernel/sched": {
+          "retained_rows": 111,
+          "exact_matches": 111,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 83,
+          "trusted": 27,
+          "unknown": 1,
+          "verified_share_matched": 0.7477477477477478
+        },
+        "kernel/time": {
+          "retained_rows": 43,
+          "exact_matches": 43,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 38,
+          "trusted": 5,
+          "unknown": 0,
+          "verified_share_matched": 0.8837209302325582
+        },
+        "kernel/trace": {
+          "retained_rows": 30,
+          "exact_matches": 30,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 20,
+          "trusted": 7,
+          "unknown": 3,
+          "verified_share_matched": 0.6666666666666666
+        },
+        "kernel/unwind": {
+          "retained_rows": 1,
+          "exact_matches": 1,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 1,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": 1.0
+        },
+        "lib": {
+          "retained_rows": 176,
+          "exact_matches": 176,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 77,
+          "trusted": 74,
+          "unknown": 25,
+          "verified_share_matched": 0.4375
+        },
+        "lib/crypto": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 1,
+          "unknown": 1,
+          "verified_share_matched": 0.5
+        },
+        "mm": {
+          "retained_rows": 305,
+          "exact_matches": 305,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 117,
+          "trusted": 163,
+          "unknown": 25,
+          "verified_share_matched": 0.3836065573770492
+        },
+        "net/core": {
+          "retained_rows": 85,
+          "exact_matches": 85,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 54,
+          "trusted": 28,
+          "unknown": 3,
+          "verified_share_matched": 0.6352941176470588
+        },
+        "net/ipv4": {
+          "retained_rows": 24,
+          "exact_matches": 24,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 17,
+          "trusted": 5,
+          "unknown": 2,
+          "verified_share_matched": 0.7083333333333334
+        },
+        "net/netlink": {
+          "retained_rows": 8,
+          "exact_matches": 8,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 5,
+          "unknown": 1,
+          "verified_share_matched": 0.25
+        },
+        "net/sched": {
+          "retained_rows": 4,
+          "exact_matches": 4,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 2,
+          "trusted": 2,
+          "unknown": 0,
+          "verified_share_matched": 0.5
+        },
+        "security": {
+          "retained_rows": 49,
+          "exact_matches": 49,
+          "absent": 0,
+          "multiple": 0,
+          "verified": 48,
+          "trusted": 1,
+          "unknown": 0,
+          "verified_share_matched": 0.9795918367346939
+        },
+        "unknown-source": {
+          "retained_rows": 198,
+          "exact_matches": 0,
+          "absent": 198,
+          "multiple": 0,
+          "verified": 0,
+          "trusted": 0,
+          "unknown": 0,
+          "verified_share_matched": null
+        }
+      }
+    }
+  ]
+}

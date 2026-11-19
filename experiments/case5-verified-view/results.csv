@@ -4,3 +4,4 @@ date,phase,execution,boot_result,new_verified_definitions,result,raw
 2026-11-19,published_cohort_comparison_957,parallel_host_comparison,not_run,,historical_union2226exact198absent1446published_verified,/workspaces/store/trees/edit-loop-native/raw/case5-retained-paths-published-20261119
 2026-11-19,graph_observations_958,host_disassembly,not_run,,leaf_entry_and_indirect_call_observations,/workspaces/store/trees/edit-loop-native/raw/case5-graph-observations-20261119
 2026-11-19,tail_graph_959,host_disassembly,not_run,,named_tail_edges_add775nodes_same_retained_image,/workspaces/store/trees/edit-loop-native/raw/case5-graph-tail-20261119
+2026-11-19,census1502_paths_subsystems_960,parallel_published_table_analysis,not_run,,union1446verified_2226matched_198absent,/workspaces/store/trees/edit-loop-native/raw/case5-retained-paths-census1502-20261119
