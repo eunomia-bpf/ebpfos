@@ -4676,3 +4676,30 @@ since the previous229/167snapshot. These ordinary child-environment inputs
 are included in the current236/236baseline difference, with no attribution
 to this BTF cleanup. The standard inherited PATH reader remains; a global
 variable-removal or verified-definition gain is not claimed.
+
+### Archive fallback local to a legacy build context, November 19
+
+Hub and scoped-controller fallbacks used to select their image archive by
+writing `EBPFOS_LIBBPF_ARCHIVE` into the process environment. Source
+`080a1e1def` passes that same selected path to the existing build adapter.
+Within the independently imported runner's existing context, its legacy
+archive getter returns the selected path. Exit restores the getter together
+with the context's original path attributes, including on an exception.
+The default adapter behavior and existing explicit-missing-input rule remain.
+
+This does not add a library argument to the shared CMake invocation. The
+current builder's behavior is unchanged; the binding is for legacy builders
+that already read their getter. External environment readers and the frozen
+compiler/guest interfaces remain supported. No actual historical build or
+source-capture helper is run to validate this argument handoff.
+
+Control1003 passes two existing image-input host items in1.22seconds with
+a four GiB limit and16workers. Its fake legacy builder reads the actual
+context getter; a metadata-only file supplies the fallback's existing-file
+condition. Assertions cover fallback selection without process mutation,
+preserved explicit-missing failure, omitted/explicit arguments and exact
+getter/path restoration after success and failure. No compiler, source copy,
+library/unit/image build or guest occurs; new definition proofs stay zero.
+No public test node is added. The two removed production references and two
+added test setups leave source totals232/170unchanged, under the existing
+scopes. This is removal of global writers, not of the legacy variable ABI.

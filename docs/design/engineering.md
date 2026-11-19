@@ -319,6 +319,26 @@ added three environment-copy/PYTHONPATH references since the prior229/167
 snapshot. Those are included in the current baseline differences236/236;
 they are not attributed to this BTF cleanup or counted as removed selectors.
 
+The legacy archive fallback continuation (`080a1e1def`) passes selected paths
+to the existing build adapter's `library` argument. Its independent runner's
+archive getter is bound only for the build context, then restored on success
+or failure. Hub and scoped-controller fallbacks no longer write the process
+environment. External legacy readers and the explicit-missing-input behavior
+remain; the current shared CMake builder receives the same arguments as before.
+
+Control1003 passes two existing image-input host items in1.22seconds, using
+a fake legacy builder and metadata-only archive fixture. It exercises actual
+fallback selection, default/explicit adapter context and restoration after
+an exception. No source capture, real compiler, library/unit/image build or
+guest runs. Public test membership, compiler implementation and measurement
+definitions stay unchanged.
+
+Two production environment-write occurrences disappear and two test setup
+occurrences are added. The source totals remain232all tracked Python and170
+outside archive/history/proto, with a zero net delta for this batch. The
+archive environment ABI is retained; only its process-wide fallback writers
+are replaced by explicit adapter arguments.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

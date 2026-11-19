@@ -3132,6 +3132,21 @@ repair184421964d. This source total is not a count of live selectors or an
 admission result. Case5write-up9bd827e236 and standalone cache controls remain
 complete; unchanged historical extraction rows were not replayed.
 
+KOPS 2026-11-19 14:10 UTC: `080a1e1def` scopes the remaining legacy archive
+fallback writers. Both controllers pass their selected archive to the existing
+build adapter; the independent runner getter is bound only inside that
+context and restored on success/failure. Process-wide fallback writes are
+gone. Existing external readers and explicit-missing-input behavior remain;
+the shared CMake builder's arguments and compiled implementation are unchanged.
+
+1003passes two existing image-input host items in1.22seconds. The actual
+fallback/context code runs with a fake legacy builder and metadata fixture;
+no source capture, compiler/library/unit/image build or guest runs. No new
+test node or definition proof. Two production environment references removed
+and two test setups added leave source totals232all/170outside archive/
+history/proto unchanged. All raw remains; no KOPS job is pending. Case5's
+retained write-up and earlier controls remain complete without replay.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:

@@ -700,6 +700,29 @@
       "object_comparison_runs": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "legacy archive fallback bound to the existing build context",
+      "before_revision": "830544dcc9",
+      "after_revision": "080a1e1def",
+      "interface": "existing build_all/build_sources library argument binds independent legacy runner getter and restores it on exit",
+      "production_process_environment_writes_removed": 2,
+      "test_setup_os_environ_occurrences_added": 2,
+      "net_occurrences_removed": 0,
+      "legacy_environment_reader_ABI_retained": true,
+      "shared_CMake_arguments_changed": false,
+      "host_control": {
+        "job": 1003,
+        "trial": "1795097369297346302",
+        "result": "2 passed",
+        "pytest_seconds": 1.22
+      },
+      "validation_scope": "Actual fallback/context code with fake legacy builder and metadata archive; no process mutation, explicit-missing behavior, default/explicit inputs and getter/path restoration after success/failure",
+      "public_test_nodes_added": 0,
+      "source_capture_runs": 0,
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
@@ -708,7 +731,7 @@
     "Historical libbpf selection and installed guest-controller/library environment protocols"
   ],
   "latest_source_observation": {
-    "revision": "1017b41e95",
+    "revision": "080a1e1def",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
@@ -721,13 +744,15 @@
       "removed_or_consolidated": 236
     },
     "continuation": {
-      "before_revision": "053ea39591",
+      "before_revision": "830544dcc9",
       "production_process_environment_writes_removed": 2,
-      "host_assertion_occurrences_added": 2,
+      "test_setup_occurrences_added": 2,
       "net_occurrences_removed": 0,
-      "inherited_path_and_btf_comparison_algorithm_preserved": true
+      "legacy_archive_reader_ABI_preserved": true,
+      "shared_CMake_arguments_changed": false
     },
-    "concurrent_source_change_since_previous_snapshot": {
+    "concurrent_source_change_since_cache_snapshot": {
+      "prior_snapshot": "6f412fce2e",
       "revision": "184421964d",
       "scope": "regression_matrix child environment and PYTHONPATH construction",
       "os_environ_occurrences_added": 3,
@@ -741,5 +766,5 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "1017b41e95"
+  "latest_validated_code_revision": "080a1e1def"
 }
