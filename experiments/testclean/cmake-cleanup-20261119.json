@@ -2,6 +2,7 @@
   "baseline_revision": "193130b1c3",
   "archive_revision": "60419e2f76",
   "recipe_revision": "fec08447353c2f65ba39b1e7ed4ba54e3f06ee47",
+  "launcher_revision": "211002dd42f4c99bb81e6f52cef256ada4d7df52",
   "scope": "tools/toolchain Python/CMake sources and tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt; README pointers excluded",
   "before": {"live_source_files": 7, "live_source_lines": 1737, "python_module_cli_entries": 2},
   "after": {"live_source_files": 6, "live_source_lines": 1399, "python_module_cli_entries": 1},
@@ -11,7 +12,7 @@
   "build_command_constructors": {"before": 1, "after": 1},
   "object_publication_recipe_templates": {"before": 2, "after": 1},
   "published_object_targets": {"before": 2, "after": 2},
-  "test_support_lines_added": 31,
+  "test_support_lines_added": 36,
   "dry_run": {
     "tree": "/workspaces/store/trees/edit-loop-native",
     "rung": "01-minimal",
@@ -36,6 +37,26 @@
     "limitations": "Checks exact expanded output paths, copy command, dependencies and target order; does not configure or compile the full project. Configure/build/install/lock processes in the existing Python argument control are intercepted."
   },
   "compiler_calls": 0,
+  "launcher_dry_run": {
+    "revision": "211002dd42f4c99bb81e6f52cef256ada4d7df52",
+    "raw_subdirectory": "after-launcher",
+    "targets": ["image", "verified-census", "live"],
+    "all_make_and_cmp_returncodes": 0,
+    "comparison": "byte-for-byte against the original before outputs, no normalization"
+  },
+  "launcher_control": {
+    "job": 1017,
+    "trial": "1795105424968835395",
+    "receipt": "/workspaces/store/queue/job-1017/trials/1795105424968835395/receipt.json",
+    "result": "1 passed",
+    "seconds": 1.20,
+    "workers": 16,
+    "memory_gib": 4,
+    "selection_cases": ["absent", "present", "absent"],
+    "languages": ["C", "CXX"],
+    "workers_cases": ["inherited", "explicit"],
+    "limitations": "Configure/build/install/lock operations intercepted; immutable-source branches that skip configuration unchanged. No current blocked build claimed: shared launcher entries were already empty."
+  },
   "guest_runs": 0,
   "new_definition_proofs": 0,
   "measurement_definitions_changed": false,

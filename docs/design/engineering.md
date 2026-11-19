@@ -618,3 +618,11 @@ Python configure/build argument controls still intercept their processes.
 raw paths. Standard CMake parallel and ccache child protocols remain: the
 explicit `--jobs` argument already selects the former, including nested
 pahole builds. Neither compiler implementation nor measurement settings change.
+The follow-up `211002dd42` explicitly supplies empty C/C++ launcher values
+when ccache is absent, preventing the stale cached launcher failure reported
+on 11-16. Owned live source remains 1,399 lines; the existing host control
+adds five support lines (36 total for this cleanup). Queue1017 passes in
+1.20 seconds with actual configure/build processes intercepted. The three
+dry-run outputs under `after-launcher/` still match the original baseline
+byte-for-byte. The current shared cache was already empty; no active blocked
+build or compiled-image result is claimed.
