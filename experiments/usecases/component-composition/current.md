@@ -33,20 +33,11 @@ Read this first; the long file carries the measurements and their derivations.
   without `--cells`.
 - **Both readings landed on the freeze image** (jobs 1503 and 1509, and each
   run's own `images.json` names `inputs/aot.bzImage` 6,562,816 B,
-  2026-11-18T17:15:35, so they belong to the isolated image):
-  - **1503** (`four-scoped-20261118b`, 16 phases): `loader_rc 0`,
-    `linked/restored 1/1`, `refused 0`, same processes, and
-    **`in_flight_at_publication True` with `bodies_recorded 1` and
-    `in_flight_body_matches_phase True` in 16 of 16**. Tiers as 1473's:
-    `filemap_get_entry`, `inet_hash_connect` verified; `alloc_pid`,
-    `loop_add` trusted. `judge.py --cells`: **0 failed / 1 unknown / 8
-    passed**, the unknown being `verified_scope_refusal` (this pair has no
-    refused body).
-  - **1509** (five variants, flag on): `frame-overrun` **refused**
-    (`loader_rc 1`, `refused 1`, `refusal_error -13`, `linked 0`, same
-    processes) while the image's own body published with status 0 and one
-    entry linked in the same boot; `memerr`, `scalar`, `uninit-slot`, `logic`
-    were **admitted**, so the flag changed one outcome in five.
+  2026-11-18T17:15:35, so they belong to the isolated image). One row per
+  measured job is in [runs-2026-11-19.csv](runs-2026-11-19.csv): 1503 is 16
+  phases all `loader_rc 0` with 16 of 16 bodies recorded and matching; 1509's
+  five variants admitted four and refused `frame-overrun` (`-13`, the 8 KiB
+  stack budget), so the flag changed one outcome in five.
 - **The claim these runs test is not yet met, and it is now precise.**
   `scalar` — a value entry dereferenced as an address — is **admitted** on
   `filemap_get_entry`, one of the two components **verified in the image**
