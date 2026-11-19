@@ -211,6 +211,17 @@ variable is present, using its exit status and printing no value. Net source
 reduction is three occurrences, not removal of the legacy interface itself.
 The frozen kernel/compiler, images, measurement definitions and census
 settings are unchanged.
+The final grouped receipt controls at `e47851efed` pass nine existing host
+items in control993 (11.98 seconds). Saved-command cases are isolated in a
+named test helper and tree assertions remain explicit; no test item was added.
+The retired `PIPELINE_LOCKED_TREE` hint is also removed: the canonical runner
+always cleared it, so its downstream conditional could never pass ownership
+of a held lease. Its standalone tool's explicit option remains available.
+Control994 on `57243342db` passes the affected host item in11.39 seconds,
+including a dry run showing that the obsolete hint cannot enable that flag.
+No Python occurrence count changes in this final step: all234, or172 with
+the existing archive/history/proto exclusions. The unchanged extractors
+again reproduce all14historical L8/L8b rows apart from their raw prefix.
 
 ## Principles
 

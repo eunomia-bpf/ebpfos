@@ -4512,3 +4512,30 @@ The net scopes therefore change237→234 across all tracked Python, or175→172
 outside archive/history/proto. The compatibility interface remains at the
 legacy child boundary; these are source-reference counts, not distinct
 variables or verification gains.
+
+### Final receipt controls and retired lease hint, November 19
+
+The saved-command controls now live in a named test helper, and the tree
+fixture uses explicit assertions. The grouped host check993 passes nine
+existing items in11.98 seconds on `e47851efed`; test membership stays the same.
+It covers the receipt hook, saved children and resume, tree/live-window
+handoffs, workload comparison and ordinary Python-child ownership.
+
+The canonical pipeline has held no tree lease since its removal and always
+cleared `PIPELINE_LOCKED_TREE`. The downstream make conditional therefore
+could not enable the tool's held-lock option through that runner. Source
+`57243342db` removes the clearing/export and that dead conditional, preserving
+the tool's explicitly supplied CLI option. Control994 passes the affected
+host item in11.39 seconds, including its recording make and dry runs; no
+guest is started. This removes one retired shell/make selector and changes
+no Python occurrence count.
+
+The final source scopes remain234literal `os.environ` occurrences across all
+tracked Python, or172outside archive/history/proto. Relative to this turn's
+237/175, the net reduction is3: four hook operations removed and one
+presence-only host probe added. Historical/frozen compiler and installed
+guest interfaces retain their compatibility protocols. Both unchanged
+extractors re-derived the five L8 and nine L8b published rows from retained
+raw into `raw/environment-receipts-20261119`; all original fields agree apart
+from the retained-directory prefix. No compiler/library/image build, guest
+execution or new definition proof is claimed.

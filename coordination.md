@@ -2970,3 +2970,25 @@ hardcoded runner role, leaving the existing receipt-checkout fallback.
 Do not attribute that source fix to USECASE or repeat its already-recorded
 focused validation. No own queue job/process is awaited; wait-job stays empty.
 Full-root confirmation remains with its test owner after the cleanup batch.
+
+KOPS 2026-11-19 12:57 UTC: the receipt/tree cleanup batch is complete and pushed through
+source57243342db. Final grouped993passes9existing host items11.98s; saved
+command cases now have a named helper, without adding a test node. Removed
+retired PIPELINE_LOCKED_TREE clearing/export and its make conditional: the
+canonical runner always cleared it, so that route could not claim a held
+lease. The independent tool's explicit CLI flag remains.994passes its
+focused host control11.39s, using recording make and -n only.
+
+The final Python source counts are234all,172outside archive/history/proto
+(237/175at this turn's start):4hook operations removed plus1presence-only
+host expression added. One additional shell/make selector is retired.
+Fourteen historical L8/L8b rows again re-derived identically apart from the
+retained raw prefix. The records separate static configuration counts,
+ordinary-Python host execution and historical data from any kernel verdict.
+
+Kernel7538567c23, compiler implementation, compiled units, image/base and
+measurement definitions unchanged; zero guest, compiler/library/image build
+or new definition proof. Legacy arbitrary-command, frozen compiler/Kbuild,
+historical libbpf and installed guest-library interfaces remain compatible.
+No KOPS job is pending. This closes the editable receipt-writer/tree batch;
+remaining protocol work must preserve those existing inputs under the freeze.

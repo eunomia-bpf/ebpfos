@@ -530,6 +530,40 @@
       "process_environment_values_printed": false,
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
+      "new_definition_proofs": 0,
+      "final_grouped_validation": {
+        "revision": "e47851efed",
+        "host_control": {
+          "job": 993,
+          "trial": "1795092595607212046",
+          "result": "9 passed",
+          "pytest_seconds": 11.98
+        },
+        "scope": "Saved-command controls extracted into a named helper; receipt/tree/workload/ordinary-child controls; no test node added"
+      }
+    },
+    {
+      "name": "retired tree lease hint",
+      "before_revision": "e47851efed",
+      "after_revision": "57243342db",
+      "selector": "PIPELINE_LOCKED_TREE",
+      "active_selectors": {
+        "before": 1,
+        "after": 0
+      },
+      "shell_clear_export_operations_removed": 2,
+      "make_conditional_removed": true,
+      "explicit_tool_cli_option_preserved": true,
+      "os_environ_occurrences_removed": 0,
+      "host_control": {
+        "job": 994,
+        "trial": "1795092783220358445",
+        "result": "1 passed",
+        "pytest_seconds": 11.39
+      },
+      "validation_scope": "Existing recording-make and dry-run host control; obsolete make hint does not claim a held lock; no actual rodata probe or guest",
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
       "new_definition_proofs": 0
     }
   ],
@@ -537,10 +571,10 @@
     "Legacy saved arbitrary commands receive EBPFOS_FUNCTION_EVENTS only through their explicit child environment adapter; external legacy readers remain compatible",
     "Frozen compiler environment ABI and Kbuild/link-wrapper protocols; preserve implementation and image freeze",
     "Historical libbpf selection and installed guest-controller/library environment protocols",
-    "Standalone effects cache configuration remains outside the migrated fixture group"
+    "Standalone effects-cache configuration remains outside the migrated fixture group; no standalone compiler was built"
   ],
   "latest_source_observation": {
-    "revision": "a27148bc6e",
+    "revision": "57243342db",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
@@ -556,13 +590,14 @@
       "before_revision": "810646666d",
       "process_wide_writer_operations_removed": 4,
       "new_test_presence_probe_occurrences": 1,
-      "net_occurrences_removed": 3
+      "net_occurrences_removed": 3,
+      "retired_shell_make_selectors_removed": 1
     },
     "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
-    "rederived_revision": "dc42cb2bcb",
+    "rederived_revision": "57243342db",
     "extractor_unchanged_after_that_revision": true,
-    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-config-continuation-20261119"
+    "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "a27148bc6e"
+  "latest_validated_code_revision": "57243342db"
 }
