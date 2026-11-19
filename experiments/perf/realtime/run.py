@@ -28,6 +28,7 @@ from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize
+from tools.common import write_csv_stream
 from runtime.measure.host_contention import (host_snapshot, cpu_counters, contention_metrics,
     observe_host, HostSchedulingTrace, host_scheduler_metrics)
 from runtime.measure.native_trace import capture_start, capture_end, captured_path, wakeup_context
@@ -478,9 +479,7 @@ def report(raw, output, *, plot=None):
                          host_vcpu_runqueue_wait_ms=contention.get('host_vcpu_runqueue_wait_ms'),
                          raw=str(arm)))
     with (output/'arms.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     for name in ('pairs.csv', 'summary.json'):
         (output/name).write_text((raw/name).read_text())
     if plot is not None:
@@ -521,9 +520,7 @@ def ros2_pairs(tree, applications, raw, config, *, retained=False, report_output
         destination = report_output or raw
         destination.mkdir(parents=True, exist_ok=True)
         with (destination/'ros2-pairs.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(row), lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(stream, rows, list(row))
     summary = dict(pairs=len(rows), completed_status_pairs=sum(
                        row['native_commands_completed'] and row['aot_commands_completed'] for row in rows),
                    position_observations={image: dict(Counter(
@@ -641,8 +638,7 @@ echo CASE_REALTIME_END > /dev/console
                          **{image+'_guest_steal_fraction': (pair[image]['contention'].get('guest_cpu_counters') or {}).get('cpu', {}).get('steal_fraction')
                             for image in arms}))
         with (raw/'pairs.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-            writer.writeheader(); writer.writerows(rows)
+            write_csv_stream(stream, rows, list(rows[0]))
     summary = dict(pairs=len(rows), instrumented=args.phase in ('attribute', 'trace') or args.host_scheduler_trace,
                    host_scheduler_instrumented=args.host_scheduler_trace,
                    median_paired_max_ratio=statistics.median(row['ratio'] for row in rows),
