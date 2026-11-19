@@ -2318,3 +2318,33 @@ rows come out.
   stand in: the live arm's image check compares `native.bzImage`, which survives a rung
   switch, while the aot arm publishes into `aot.bzImage`, which the switch replaces
   (lesson `docs/lessons/a-resumed-rung-live-can-run-on-the-wrong-image.md`).
+
+### Clean-up check by re-derivation (CONFIGS, 2026-11-19 10:0x UTC)
+
+Re-ran `tools.eval.measure --resume` over each rung's own committed attempt into a scratch
+`/tmp` out root, and compared the six-number table of every rung with what is committed. All
+four rows come back **identical**:
+
+| rung | definitions | compiled | running_ebpf_from_boot | verified | live_replaceable | native |
+|---|---:|---:|---:|---:|---:|---:|
+| 01-minimal | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
+| 02-network | 26,864 | 26,864 | 26,863 | 26,863 | unknown | 1 |
+| 03-filesystems | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
+| 04-isolation | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
+
+Two of the four carry a number 5 because their own image and raw are still on disk; the
+other two show `unknown` for a reason that is on disk, not a bug: they have no live stage
+(02-network published only compilation and verification; 03-filesystems the same), and no
+live stage runs without its own image, which 08:25 forbids building.
+
+**01-minimal's `verified` stays `unknown` deliberately.** The retained census
+`raw/verified-census-20261118T211847Z` was taken on 11-18 21:18 against the then-current
+export and Native; the coordinator's 08:28 note says its matching Native is gone, so 22,061
+is 04-isolation's verified count and not 01-minimal's. Writing it into the minimal row
+would be a number from another configuration's base.
+
+`--out` layout matters for this: `--resume` looks for `<out>/rungs/<rung>/????-??-??*/result.json`,
+so a scratch tree must be `<tmp>/rungs/<rung>/`, not `<tmp>/<rung>/`; with the wrong layout
+`--resume` says "no existing measurement attempt to resume" and the command becomes a fresh
+run, which boots the tree's image. Nothing was built or booted to completion here (one
+stray fresh run reached `image-workloads`, failed at launch, and left `results/` alone).
