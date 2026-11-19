@@ -453,6 +453,7 @@ def export_units(files, args):
         supplied = dict(files, image_export=args.driver)
         load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
         mode = (' --private-prototypes' if getattr(args, 'private_prototypes', False) else
+                ' --dump-jited' if getattr(args, 'dump_jited', False) else
                 ' --verify-only' if getattr(args, 'verify_only', False) else '')
         if mode:
             mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 60))
@@ -560,6 +561,9 @@ def main():
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--reload-plan', type=Path, help='persistent object verdict dependencies')
     parser.add_argument('--memory-mib', type=int, default=2048)
+    parser.add_argument('--dump-jited', action='store_true',
+                        help='keep each verified body\'s rewritten instruction stream and JIT image; '
+                             'implies verify-only, sets no other load option')
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=1,
                         help='concurrent object loads inside each guest; 0 uses its online CPUs')
@@ -572,7 +576,7 @@ def main():
     parser.add_argument('--sites', type=Path,
                         help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
-    if args.private_prototypes:
+    if args.private_prototypes or args.dump_jited:
         args.verify_only = True
     source_layout(args.source_config, args.config)
     args.run.mkdir(parents=True, exist_ok=True)
