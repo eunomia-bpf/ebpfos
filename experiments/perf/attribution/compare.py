@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import write_csv_stream, read_packed_json
+from tools.common import write_csv_stream
 
 
 def load(folder):
@@ -88,7 +88,7 @@ def profile_report(folder, output, callers=False):
         scope='Single captured image; sample shares are not per-call costs or a Native ratio', top=rows[:15])
     for name in ('sampler', 'caller-status', 'contention'):
         path = folder/(name+'.json')
-        summary[name] = read_packed_json(path) if path.exists() else None
+        summary[name] = json.loads(path.read_text()) if path.exists() else None
     (output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
 
