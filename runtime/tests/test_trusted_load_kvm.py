@@ -4,21 +4,19 @@ from collections import Counter
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 
 import pytest
 
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('recursion_only', [False, True], ids=['full', 'recursion'])
 def test_trusted_load(request, tmp_path, recursion_only):
-    inputs = os.environ.get('EBPFOS_TRUSTED_LOAD_INPUTS')
+    inputs = case_option(request, '--inputs', type=Path)
     if not inputs:
-        pytest.skip('set EBPFOS_TRUSTED_LOAD_INPUTS to the compiled controller and static bpftool')
-    inputs = Path(inputs)
+        pytest.skip('add the compiled controller and static bpftool inputs to --guest-config')
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image and output

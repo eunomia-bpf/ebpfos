@@ -599,7 +599,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Compiler-derived original static populations use the existing live epoch. | [test_static_roots_kvm.py](../runtime/tests/test_static_roots_kvm.py) |
 | Original kernel storage through runtime binding and AOT object linking. | [test_storage_symbols_kvm.py](../runtime/tests/test_storage_symbols_kvm.py) |
 | Trusted source pointer refinements keep the native value calling convention. | [test_tier_abi_kvm.py](../runtime/tests/test_tier_abi_kvm.py) |
-| W1: privileged preparation and execution without a verifier safety claim. | [test_trusted_load_kvm.py](../runtime/tests/test_trusted_load_kvm.py) |
+| W1: privileged preparation and execution from explicit guest-config inputs without a verifier safety claim. | [test_trusted_load_kvm.py](../runtime/tests/test_trusted_load_kvm.py) |
 | Verify F's default type permission without executing any task-field writer. | [test_type_authority_kvm.py](../runtime/tests/test_type_authority_kvm.py) |
 | Core read-only result records keep typed pointer fields and native lifetime. | [test_typed_result_kvm.py](../runtime/tests/test_typed_result_kvm.py) |
 | Actual verifier helper keeps ABI mappings and cached proof facts distinct. | [test_unused_arguments.py](../runtime/tests/test_unused_arguments.py) |

@@ -1190,6 +1190,22 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             self.assertEqual(emit.call_args.args,
                              (root/'calls', 'guest-root-barrier', root/'target.btf'))
             self.assertTrue(case_option(request, '--prepare-only', flag=True))
+            from runtime.tests import test_trusted_load_kvm as trusted
+            config = write_case_arguments(root/'trusted/guest-config.json',
+                'runtime/tests/test_trusted_load_kvm.py', ['--inputs', str(root/'trusted-inputs')])
+            settings['--guest-config'] = config
+            request.node.nodeid = 'runtime/tests/test_trusted_load_kvm.py::test_trusted_load[recursion]'
+            for recursion_only in (False, True):
+                with patch.object(trusted, 'guest', side_effect=InterruptedError) as launch:
+                    with self.assertRaises(InterruptedError):
+                        trusted.test_trusted_load(request, root/'trusted-work', recursion_only)
+                self.assertEqual(launch.call_args.args[3]['trusted-load'], root/'trusted-inputs/trusted-load')
+                self.assertEqual('--recursion-only' in launch.call_args.args[4], recursion_only)
+            settings['--guest-config'] = None
+            with patch.object(trusted, 'guest') as launch:
+                with self.assertRaises(pytest.skip.Exception):
+                    trusted.test_trusted_load(request, root/'trusted-work', False)
+            launch.assert_not_called()
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
