@@ -95,8 +95,10 @@ For each milestone, when reached:
     folding, is measured separately in a sixth form (rehearsal
     `case2-v-uninit-byte-20261119`, a real two-phase guest): left `loader_rc 1`,
     `linked 0`, `refused 1`, `refusal_error -13`, right `loader_rc 0`,
-    `linked 1` — `judge.py` **7 passed, 1 failed** (the structural
-    `shared_object_crosses`), `verified_scope_refusal` **passed**. The
+    `linked 1` — `judge.py` **7 passed, 1 failed, 2 recorded, 0 unknown** (the
+    failure is the structural `shared_object_crosses`, which every row fails;
+    the records are `witnessed_execution` and `witnessed_c0`),
+    `verified_scope_refusal` **passed**. The
     verifier's sentence is `invalid read from stack R3 off=0 size=1`, the same
     one 44 census definitions get.
   - Kernel `4e83a3af00`, configuration `04-isolation`, tree
