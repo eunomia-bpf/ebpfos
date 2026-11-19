@@ -224,12 +224,15 @@ perf-paired-contention:
 	$(PYTHON) -m runtime.measure.host_contention --cohort $(T)/raw/attribution/$(PERF_RUN)-fork --cohort $(T)/raw/attribution/$(PERF_RUN)-syscalls --output $(T)/raw/attribution/$(PERF_RUN)/paired-contention.csv
 
 # Diagnostic profiles only; these targets have no compiler/unit/image prerequisite.
-.PHONY: perf-dynamic-profile perf-profile-controls perf-profile-pilot
+.PHONY: perf-dynamic-profile perf-profile-controls perf-profile-pilot perf-dynamic-compare
 perf-dynamic-profile:
 	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/$(PERF_PROFILE_IMAGE) --image $(PERF_PROFILE_IMAGE) --workload $(PERF_PROFILE_WORKLOAD) --profile-seconds $(or $(PERF_PROFILE_SECONDS),2400) --samples 30000 --interval 0.1 --delay 0 --timeout 10800 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
 
 perf-profile-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group
+
+perf-dynamic-compare:
+	$(PYTHON) experiments/perf/attribution/compare.py --native $(T)/raw/attribution/$(PERF_RUN)/native --aot $(T)/raw/attribution/$(PERF_RUN)/aot --out $(T)/raw/attribution/$(PERF_RUN)/comparison --callers
 
 perf-profile-pilot:
 	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload $(or $(PERF_PROFILE_WORKLOAD),file-stat) --profile-seconds 2 --count 32 --samples 80 --interval 0.05 --delay 0 --timeout 120 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),) $(if $(PERF_RESUME),--resume,)

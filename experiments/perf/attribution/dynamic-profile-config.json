@@ -30,5 +30,14 @@
     "requested_qmp_rounds": 80,
     "scope": "Observer qualification on the current minimal image; neither a long profile nor an isolation performance claim"
   },
-  "execution_state": "Frozen isolation pair departed before USECASE login returned; Native changed to minimal at 04:55 and AOT at 05:52 on 2026-11-19. Official isolation pairs/profiles remain outstanding. No second image, restore or rebuild requested."
+  "execution_state": "Original frozen isolation pair departed before USECASE login returned: Native at 04:55 and AOT at 05:52 on 2026-11-19. Recovery decision c69db6667c supersedes the prior no-restoration self-restriction: CONFIGS restores the same frozen sources incrementally after its build/live chain in the same canonical slots, then USECASE readers run serially. Actual restored artifact identities remain distinct from original 1495 evidence.",
+  "recovery_readers": {
+    "dependency": "Actual CONFIGS recovery task id, pending; never guess an id from a job label",
+    "ordering": "Unchanged perf-pairs plus contention report; fork Native/AOT long profiles and compare; file-stat AOT/Native long profiles and compare; separate 0/256/4096-page fork diagnostic; unchanged cyclictest and ros2_control pairs; fresh operations component preparation and case-study-4 Native/AOT lifetime controls",
+    "mapping_profile_seconds": 300,
+    "mapping_sample_scope": "Supplementary mapping-size diagnostic, not the 30000-sample baseline profile or the official BusyBox fork ratio; actual samples and page geometry remain reported",
+    "case4_preparation": "Discover and package against restored units and image, reusing existing runtime component tools; never replay the pre-freeze closure on changed kernel layouts",
+    "host_scope": "Serial Workspace dependencies prevent known guest overlap; recorded host snapshots, other guests/jobs, scheduler spans and steal decide whether the resulting cohort is quiet. Namespace visibility limits stay explicit.",
+    "source_freeze": "No compiler or kernel source changes; runtime component preparation reads existing Source units and rebuilds neither a kernel nor a Source unit"
+  }
 }

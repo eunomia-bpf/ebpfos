@@ -3894,11 +3894,12 @@ The long-profile recipe is recorded in dynamic-profile-config.json: a
 and an actual instruction-sample goal of at least 30,000. Requested rounds
 are not achieved samples; sampler.json reports the real count. Caller pauses
 can dominate short probes, so the long profile is explicitly instrumented.
-Resolved caller tables retain unresolved coverage separately. Optional paired
-caller reduction reports covered host-vCPU execution-share estimates, which
-can overlap between CPUs and exclude scheduler wait; it never subtracts
-those estimates from elapsed time or claims they partition the wall-clock
-gap. A symbol absent from a finite histogram does not establish that its code
+Resolved caller tables retain unresolved coverage separately. Paired caller
+reduction reports observed sample shares and their difference only. QMP samples
+each CPU equally, including halted CPUs, while retained scheduler runtime spans
+can differ in duration and CPU weighting. Scaling one by the other cannot
+estimate per-fork execution time. Commit f416823413 removes that unsupported
+conversion before any long-profile comparison uses it. A symbol absent from a finite histogram does not establish that its code
 is absent from the other kernel. New long-profile hotspot rankings and their
 top three fixes require actual data and cannot be inferred from these pilots.
 
@@ -3922,3 +3923,20 @@ execution or an additional sample cohort. Old image-proof job 1472 is
 terminal DependencyFailed since November 18 at 14:53, with no worker log;
 its historical queued subset proof was never executed and is not a current
 wait dependency.
+
+Host-only job 1553 passes the existing node in 2.33 pytest seconds (29 target
+seconds including make startup), actual f416823413 / kernel 7538567c23. Its
+focused control gives two arms deliberately different sample denominators and
+arbitrarily different scheduler runtimes: caller shares stay 0.10 and 0.05,
+difference -0.05, with no per-call time estimate. It starts no guest and changes
+no benchmark definition. The retained raw is steps-20261119-caller-share-controls.
+
+Recovery decision c69db6667c supersedes the earlier no-restoration wording:
+the configuration owner restores the same frozen source incrementally into the
+one shared image/base pair after its chain. The unchanged ten paired runs,
+long symbol/caller profiles and final case readers remain pending, rather than
+being replaced by the minimal pilots. The separate mapping diagnostic uses
+300-second instrumented windows; only the baseline fork/file-stat profiles
+target at least 30,000 actual samples per arm. Case-study-4 preparation must
+use the restored units and current image, not the pre-freeze compiled closure.
+Source-pin equality alone does not transfer the original image's measurements.
