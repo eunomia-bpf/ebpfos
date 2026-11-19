@@ -114,11 +114,13 @@ def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):
         assert selected[-1][0] == 'bpf-codegen'
         assert selected[-1][1]['bpf_source'] == (source or 'auto')
     _parallel_arguments(monkeypatch, tmp_path, selected, original_path)
+    monkeypatch.setenv('PYTHONPATH', 'record-only-inherited-path')
 
     def failed_build(command, log, environment, *, timeout):
         calls.append(command)
         assert timeout is None
         assert command[command.index('--jobs')+1] == '2'
+        assert environment['PYTHONPATH'] == str(compiler.ROOT) + compiler.os.pathsep + 'record-only-inherited-path'
         return 1, 'actual first build failure'
 
     monkeypatch.setattr(compiler, 'invoke', failed_build)
