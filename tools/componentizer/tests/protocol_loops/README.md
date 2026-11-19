@@ -18,12 +18,17 @@ authority. Only expected safe admissions execute. `observe.h` supplies the
 same source loop to BPF and a separate native diagnostic. The updater belongs
 to the test driver and runs on a different CPU before BPF starts.
 
-Build paired images from the same source/configuration and budgets, with
-only the generic rule added to the candidate, and retain them as `baseline.bzImage` and
-`candidate.bzImage`. Then run:
+This historical comparison requires its original baseline and candidate
+captures. The current one-image, no-rebuild Workspace cannot produce that
+pair. Missing original prepared inputs remain an explicit skip, not a pass
+or a comparison using unrelated configurations. The former dual-image build
+instructions are preserved in [the historical README](../../../../archive/tests/protocol-loops/README-before-single-entry.md).
+
+For an already available compatible prepared control, use the shared entry
+inside a queued guest job with a fitting memory budget:
 
 ```sh
-make kvm-test KERNEL_IMAGE=/workspaces/prepared/bzImage GUEST_CONFIG=/workspaces/prepared/protocol_loops.json
+make test JOBS=3 PYTEST_ARGS="--guest --kernel-image=<existing-bzImage> --guest-config=<existing-cases.json> tools/componentizer/tests/protocol_loops"
 ```
 
 The shared guest configuration supplies this case's prepared inputs:

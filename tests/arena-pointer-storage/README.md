@@ -14,10 +14,25 @@ Add the prepared input to the shared guest configuration:
 {"tests/arena-pointer-storage": ["--operation", "/workspaces/prepared/arena-storage/operation.bin"]}
 ```
 
-Run `make kvm-test KERNEL_IMAGE=<bzImage> GUEST_CONFIG=<cases.json>`.
+Inside a queued guest job, run `make test JOBS=3
+PYTEST_ARGS="--guest --kernel-image=<existing-bzImage> --guest-config=<cases.json> tests/arena-pointer-storage"`
+(on one shell line). Use the memory-fitting worker count from docs/testing.md.
 
 
-The binary must be named `operation.bin`; the guest loads its exact instructions. The operation has no relocations or calls. Clang 18 cannot lower the explicit LLVM arena address-space cast. The recorded run uses isolated clang 19 packages from the signed apt.llvm.org noble-19 repository, extracted under `.build/llvm19`, with its library directory in `LD_LIBRARY_PATH`; system clang and existing artifacts are preserved. The kernel must enable `CONFIG_NET=y`, which upstream requires for `BPF_PROG_TEST_RUN`, as well as the existing compiler configuration. Preserve the original compiler image: copy its build directory to a separate output, run `kernel/scripts/config --file <output>/.config -e NET`, then `make -C kernel O=<absolute-output> olddefconfig` and `make -C kernel O=<absolute-output> -j8 bzImage`. This uses the pinned upstream verifier/JIT, real KVM and four vCPUs; it is not the canonical workload gate.
+The binary must be named `operation.bin`; the guest loads its exact
+instructions. The operation has no relocations or calls. The historical
+record used a Clang 19 typed-source fixture because Clang 18 could not lower
+its explicit arena address-space cast. Current execution consumes an already
+prepared operation and the one existing kernel image; it creates no compiler
+copy, kernel tree or extra build. The image must already provide CONFIG_NET,
+CONFIG_BPF_SYSCALL and the arena support the probe exercises. If those inputs
+are absent, the historical execution is unavailable under the no-rebuild
+order; this README does not direct a configuration change.
+
+The former instructions to copy a build and compile another kernel are kept
+verbatim in [the historical README](../../archive/tests/arena-pointer-storage/README-before-single-entry.md).
+They are not current reproduction steps. This is a mechanism diagnostic,
+not the canonical application benchmark.
 
 The explicit BPF instructions exercise the pinned upstream arena address-space contract, following `kernel/tools/testing/selftests/bpf/bpf_arena_common.h` and the verifier's `BPF_ADDR_SPACE_CAST` handling. The experiment compares ordinary array-map pointer loads, arena pointer loads without a cast, and arena pointer loads with the upstream address-space cast. The first two must reject the scalar dereference. The third explicit-instruction case and fourth clang-generated typed-source case must execute via `BPF_PROG_TEST_RUN`, produce nonzero upstream JIT bytes, return 42, and update the pointed-to arena word from 41 to 42.
 

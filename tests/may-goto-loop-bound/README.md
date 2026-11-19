@@ -12,9 +12,11 @@ of BusyBox continuity.
 ## Run
 
 ```sh
-make kvm-test KERNEL_IMAGE=<kernel-out>/arch/x86/boot/bzImage
+make test JOBS=3 PYTEST_ARGS="--guest --kernel-image=<existing-bzImage> tests/may-goto-loop-bound"
 ```
 
+Run the guest command only inside a queued job with a fitting memory budget;
+the example uses three workers as in docs/testing.md. It builds no image.
 Both probes are discovered by pytest. The kernel needs `CONFIG_BPF_SYSCALL`,
 `CONFIG_BPF_JIT` and the upstream arena support used by the second probe.
 The eBPFOS KOperations are not

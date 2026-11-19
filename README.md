@@ -30,7 +30,7 @@ and static BusyBox. The shared Workspace's prepared Python environment is
 The one build, boot and measurement path is the persistent tree: `tools/aot/tree.mk` targets run as queued jobs
 through `experiments/edit-loop/pipeline_run.sh` (see [tools/README.md](tools/README.md) and
 [experiments/edit-loop/](experiments/edit-loop/)). Each configuration publishes its six numbers into
-`experiments/measure/rungs/<configuration>/`. Host and guest tests run through `make test` and `make kvm-test`;
+`experiments/measure/rungs/<configuration>/`. Host and guest tests use the shared `make test` entry; guest mode uses `PYTEST_ARGS='--guest ...'`;
 see [testing.md](docs/testing.md).
 Raw guest outputs and status receipts go under untracked `results/`.
 

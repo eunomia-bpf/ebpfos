@@ -16,5 +16,5 @@ tests/may-goto-loop-bound/run.sh <kernel-out> <new-result-dir> \
 
 The fixture tests the frame ABI. Handle routing, publication and rollback are
 covered by `tests/component-call-execution` and
-`tests/component-runtime-replace`, which `make kvm-test` runs. No publisher
+`tests/component-runtime-replace`, which the shared `make test` entry collects in queued `--guest` mode. No publisher
 BPF program, frozen manifest or stage script is required.

@@ -32,7 +32,8 @@ per entry point. This preparation does not establish whole-image admission
 or complete owned-type discovery.
 
 Guest transport is shared in [tools/kvm_guest](../tools/kvm_guest/).
-Run `make test` for host and compiler controls. `make kvm-test` requires
-prepared guest inputs and records real kernel execution separately.
+Run `make test` for host and compiler controls. Guest mode uses the same
+entry with `PYTEST_ARGS='--guest ...'`, prepared inputs and an existing
+kernel image, inside a queued job. It records real kernel execution separately.
 Historical runtime results remain in the experiment CSVs and analyses; their
 retired runners and interfaces are removed.
