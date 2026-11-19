@@ -528,10 +528,16 @@ for the counts before and after; this is the current state and the top-level
 | `tools/aot` | 12 |
 | `experiments` | 34 |
 | `tests` | 11 |
-| `archive` (excluded from the live total) | 36 |
-| **live total (excludes `archive/` and `kernel/`)** | **261** |
+| `archive` | 36 |
+| **total excluding `kernel/` only -- the coordinator's 295** | **297** |
+| live total, also excluding `archive/` | 261 |
 
-The host unit-test budget is 300 (`AGENTS.md`), so the live total is 39 under.
+The two totals differ by whether `archive/` counts, which is where the
+coordinator's 295 and this record's 261 came from: the measured per-location
+figures agree exactly (`runtime/tests` 102, `tools/componentizer` 84,
+`archive` 34+2 in `archive/tests`). Against the host unit-test budget of 300
+(`AGENTS.md`) the live 261 is 39 under, and even the archive-inclusive 297 is
+under it.
 The componentizer and `tools/aot` files sit beside the modules they cover, which
 is placement rather than sprawl; the consolidation the coordinator asked for is
 the experiment folders' copies, not those two.
