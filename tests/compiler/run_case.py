@@ -1,5 +1,6 @@
 """Call compiler regression helpers from lit, with explicit test inputs."""
 import contextlib
+import argparse
 import json
 import os
 from pathlib import Path
@@ -39,10 +40,9 @@ def case_directory():
         shutil.rmtree(work)
 
 
-def configured(path):
+def configured(path, *, configuration=None):
     cases = json.loads((ROOT / 'tests/compiler/cases.json').read_text())
     case = next(row for row in cases if row['path'] == path)
-    configuration = os.environ.get('COMPILER_TEST_CONFIG')
     overrides = json.loads(Path(configuration).read_text()) if configuration else {}
     with case_directory() as work:
         if path in overrides:
@@ -102,3 +102,15 @@ def run(path, arguments=()):
     finally:
         sys.argv = previous
     print('PASS: ' + path)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, help='JSON mapping helper paths to complete argument lists')
+    parser.add_argument('case', help='registered compiler helper path')
+    args = parser.parse_args(argv)
+    configured(args.case, configuration=args.config)
+
+
+if __name__ == '__main__':
+    main()

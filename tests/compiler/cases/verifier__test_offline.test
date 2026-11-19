@@ -1,3 +1,3 @@
 # REQUIRES: case-verifier__test_offline
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('verifier/test_offline.py')" | %FileCheck %s
+# RUN: %compiler_case 'verifier/test_offline.py' | %FileCheck %s
 # CHECK: PASS: verifier/test_offline.py

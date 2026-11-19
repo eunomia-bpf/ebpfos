@@ -9,14 +9,15 @@ HERE = Path(__file__).resolve().parent
 
 
 @cache
-def compiler_suite():
+def compiler_suite(configuration=None):
     # Configuration and RUN/FileCheck semantics remain the existing LLVM
     # format. Configure lazily: collection itself builds no compiler tools.
     from lit.LitConfig import LitConfig
     from lit.Test import TestSuite
     from lit.TestingConfig import TestingConfig
     runner = LitConfig('pytest compiler regressions', [], 'note', False, False, [],
-                       False, False, False, 'smart', {})
+                       False, False, False, 'smart',
+                       {'compiler-config': str(configuration)} if configuration else {})
     config = TestingConfig.fromdefaults(runner)
     config.load_from_path(str(HERE/'lit.cfg.py'), runner)
     suite = TestSuite(config.name, config.test_source_root, config.test_exec_root, config, runner)
@@ -26,7 +27,7 @@ def compiler_suite():
 class CompilerCase(pytest.Item):
     def runtest(self):
         from lit.Test import Test, UNSUPPORTED
-        runner, suite = compiler_suite()
+        runner, suite = compiler_suite(self.config.getoption('--compiler-config'))
         case = Test(suite, self.path.relative_to(HERE).parts, suite.config)
         result = suite.config.test_format.execute(case, runner)
         if result.code == UNSUPPORTED:

@@ -91,10 +91,13 @@ its completion with FileCheck. Shared fixtures build current compiler tools
 with LLVM 18, the kernel's libbpf headers and PIC libbpf. `JOBS` controls pytest
 workers. Historical comparisons require the original compiler
 and input; pytest reports those cases as skipped until supplied. Set
-`COMPILER_TEST_CONFIG=/path/to/compiler-inputs.json` to a JSON mapping from
+`--compiler-config=/path/to/compiler-inputs.json` to a JSON mapping from
 helper path to its complete argument list. Temporary `--out`/`--work` options
 are supplied if omitted. The current compiler is never used as a substitute
 for an archived baseline.
+Direct helper runs use `python3 -m tests.compiler.run_case --config FILE HELPER`;
+direct lit runs use `--param compiler-config=FILE`. Both use the same mapping
+and preserve the existing per-helper temporary-output arguments.
 
 Guest mode needs `/dev/kvm`, QEMU, cpio and a static BusyBox. Every guest run
 belongs in the Workspace queue, with a memory budget and a worker count that

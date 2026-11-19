@@ -1,4 +1,4 @@
 # RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_scalar_write_region.cpp')),r'%t.region.btf'],check=True)"
 # RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_scalar_store_authority_widths.cpp')),r'%t.widths.btf'],check=True)"
 # RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_image_integer_bounds.cpp'))],check=True)"
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_image_integer_contracts.py')"
+# RUN: %compiler_case 'tools/componentizer/idioms/test_image_integer_contracts.py'

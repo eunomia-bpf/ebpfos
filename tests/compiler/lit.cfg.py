@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import shlex
 
 import lit.formats
 
@@ -22,10 +23,8 @@ plugin = toolchain.path('test-idioms-constant_loop_counts-plugin')
 assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
 config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/eval/whole_image')
 config.environment['TMPDIR'] = '/var/tmp'
-configuration = os.environ.get('COMPILER_TEST_CONFIG')
+configuration = lit_config.params.get('compiler-config')
 overrides = json.loads(Path(configuration).read_text()) if configuration else {}
-if configuration:
-    config.environment['COMPILER_TEST_CONFIG'] = configuration
 for case in json.loads((root / 'tests/compiler/cases.json').read_text()):
     available = not case['external'] and not case['unknown']
     for specification in case['args'].values():
@@ -36,6 +35,8 @@ for case in json.loads((root / 'tests/compiler/cases.json').read_text()):
         name = case['path'].removesuffix('.py').replace('/', '__')
         config.available_features.add('case-' + name)
 config.substitutions.extend([
+    ('%compiler_case', shlex.join([sys.executable, '-m', 'tests.compiler.run_case',
+                                 *(['--config', str(configuration)] if configuration else [])])),
     ('%python', sys.executable),
     ('%constant_loops', str(plugin)),
     ('%x86_lower', str(assembly)),
