@@ -111,8 +111,11 @@ python3 experiments/usecases/component-composition/versions.py \
   --agent-source experiments/usecases/agent-self-change/variants/filemap_get_entry-uninit-byte.c
 ```
 
-Run on the committed file it produces the same 81-instruction candidate, so the
-refusal below is reproducible from git and not only from a `raw/` directory.
+Run on the committed file it produces the same 81-instruction candidate whose
+disassembly is identical to the measured body except for the external call's
+symbol index (`call 0x8ff0` against `0xd118`, an address, not a code
+difference), so the refusal below is reproducible from git and not only from a
+`raw/` directory.
 
 The injected lines:
 
