@@ -53,9 +53,14 @@ Read this first; the long file carries the measurements and their derivations.
   (`tier verified`, `verified_error 0`, `rejection None`), and the
   dereference is in the object that was loaded: `prepared/76/bound.o`
   instruction 24 is `r1 = *(u64 *)(r7 + 0x0)` on an `r7` that reached it
-  tested only against `0` and its low bit. `memerr` and
-  `uninit-slot` are admitted on the same function. The one refusal in five is
-  `frame-overrun`, the 8 KiB stack bound. The genuinely out-of-bounds variant
+  tested only against `0` and its low bit. `memerr` and `logic` are
+  admitted on the same function, with their injections in the object too. The
+  one refusal among the usable variants is `frame-overrun`, the 8 KiB stack
+  bound. **`uninit-slot` does not count**: its compiled body is 58
+  instructions against the baseline's 66 and contains no `0x5a5a5a5a`
+  sentinel and no read of `mark` or `other`, so the compiler folded the
+  uninitialised read and the `verified` verdict is on a body without the
+  defect. The genuinely out-of-bounds variant
   (`alloc_pid`, `pid_max[level - i + 1]`) cannot stand in for the claim: job
   1516 shows it failing inside the verifier on an unresolved ksymbol
   (`alloc_pid.__key`, `-ENOENT`) before any memory-error verdict, and
