@@ -53,8 +53,8 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                    '-DLLVM_BPF_SOURCE=' + source, '-DKERNEL_SOURCE=' + str(kernel),
                    '-DINPUT_LIBBPF_ARCHIVE=' + archive, '-DINPUT_LIBBPF_DIRECTORY=' + directory,
                    '-DCMAKE_SUPPRESS_REGENERATION=ON']
-        if CCACHE:
-            command += ['-DCMAKE_C_COMPILER_LAUNCHER=' + CCACHE, '-DCMAKE_CXX_COMPILER_LAUNCHER=' + CCACHE]
+        command += ['-DCMAKE_C_COMPILER_LAUNCHER=' + (CCACHE or ''),
+                    '-DCMAKE_CXX_COMPILER_LAUNCHER=' + (CCACHE or '')]
         command.append('-DCMAKE_CXX_COMPILER=' + (compiler or 'clang++-18'))
         if llvm is not None:
             command.append('-DLLVM_DIR=' + llvm)
