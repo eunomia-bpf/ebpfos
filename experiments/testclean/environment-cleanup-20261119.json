@@ -624,6 +624,35 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "explicit encoder selection and scoped Kbuild child environment",
+      "after_revision": "ee5f3fe7fd",
+      "fixed_revision": "f3818192a7",
+      "interface": "tools.aot.build --pahole-binary PATH; existing child PAHOLE_BINARY wrapper protocol and inherited legacy selection retained",
+      "producer_os_environ_occurrences_removed": 2,
+      "repeated_query_occurrences_consolidated": 1,
+      "new_host_assertion_occurrences": 1,
+      "net_occurrences_removed": 2,
+      "host_failure": {
+        "job": 999,
+        "trial": "1795095210414303534",
+        "result": "1 failed, 2 passed",
+        "pytest_seconds": 11.83,
+        "cause": "Fixture intercepted preliminary olddefconfig instead of native command and inspected the wrong invocation"
+      },
+      "host_control": {
+        "job": 1000,
+        "trial": "1795095279272588749",
+        "result": "3 passed",
+        "pytest_seconds": 11.72
+      },
+      "validation_scope": "Actual CLI handoff; explicit/inherited native child encoder and dependency inputs with installation/Make intercepted; retained-link and module retained-input entries intercepted; native recipe make dry-run",
+      "process_wide_module_encoder_write_removed": true,
+      "test_nodes_added": 0,
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
@@ -633,25 +662,25 @@
     "Standalone effects-cache configuration remains outside the migrated fixture group; no standalone compiler was built"
   ],
   "latest_source_observation": {
-    "revision": "e5ffec57a2",
+    "revision": "f3818192a7",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 232,
-      "removed_or_consolidated": 236
+      "after": 230,
+      "removed_or_consolidated": 238
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 170,
-      "removed_or_consolidated": 236
+      "after": 168,
+      "removed_or_consolidated": 238
     },
     "continuation": {
-      "before_revision": "ff382bad70",
-      "production_occurrences_removed": 3,
-      "new_test_setup_occurrences": 1,
+      "before_revision": "5b18fc7376",
+      "producer_occurrences_removed": 2,
+      "repeated_query_occurrences_consolidated": 1,
+      "new_test_assertion_occurrences": 1,
       "net_occurrences_removed": 2,
-      "native_packager_shell_environment_selection_removed": true,
-      "historical_build_entry_shell_interface_retained": true
+      "existing_encoder_wrapper_environment_protocol_retained": true
     },
     "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
@@ -659,5 +688,5 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "e5ffec57a2"
+  "latest_validated_code_revision": "f3818192a7"
 }

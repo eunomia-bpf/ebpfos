@@ -4582,3 +4582,35 @@ outside archive/history/proto, compared with234/172 at this turn's start.
 Three production references were removed and one explicit test setup added.
 The unchanged extractors retain the prior14-row reproduction; it is historical
 evidence and this configuration-only continuation does not rerun it.
+
+### Encoder selection at the Kbuild child boundary, November 19
+
+The question is whether callers can select the same encoder explicitly while
+leaving Kbuild's wrapper protocol and all compiled products untouched.
+`ee5f3fe7fd` adds `--pahole-binary` to the existing build command and migrates
+the tree's Native/AOT recipes and retained-prefix link caller. The child
+environment receives the explicit path; dependency tracking reads that same
+environment rather than making a second process-environment query. Legacy
+inherited selection and `scripts/pahole-globals.sh` remain supported. The
+module-storage preparation now passes the encoder environment only to its
+two Kbuild children, removing its process-wide mutation.
+
+Control999 records one failure and two passes in11.83seconds. Its new fixture
+stopped at the preliminary `olddefconfig` request, whose arguments intentionally
+have no child environment, and consequently inspected the wrong command.
+`f3818192a7` records that request without launching Make and stops at the
+native command. Control1000 passes three existing host items in11.72seconds,
+with a four GiB limit and16workers. The tests exercise actual CLI parsing,
+explicit/inherited child inputs and dependency tracking, the retained-link
+entry with subprocess execution intercepted, the module's retained-input
+entry with controller/check intercepted, and `make -n` of the native recipe.
+Temporary directories hold configuration/receipt fixtures only, with no
+compiled product or copied source. No test node is added.
+
+No kernel/compiler implementation, compiled unit/library/image, base,
+benchmark setting or measurement definition changes. No build or guest runs;
+new definition proofs remain zero. Source counts232→230all tracked Python
+or170→168outside archive/history/proto comprise two removed producer
+references, one consolidated query and one added host assertion. The wrapper
+environment variable remains functional and is not claimed globally removed.
+The prior14historical rows and unchanged extractors are retained without replay.

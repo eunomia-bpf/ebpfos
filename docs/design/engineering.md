@@ -252,6 +252,29 @@ test environment setup is added. The cumulative reductions from468/406 are
 or new verified definitions. Historical extractors are unchanged after the
 previous14-row reproduction; this continuation does not rerun their work.
 
+The encoder continuation at `f3818192a7` moves the tree's Native/AOT calls
+and retained-prefix link caller to `--pahole-binary PATH`. The shared build
+command supplies that selection only to its child environment, and uses the
+same selection when tracking encoder dependencies. The existing shell wrapper
+and inherited legacy selection remain supported. Module-storage preparation
+now scopes its encoder to its two Kbuild children instead of changing the
+process environment; retained-input checks leave that environment unchanged.
+
+Control999 retains one fixture failure and two passes in11.83seconds: its
+interceptor stopped at `olddefconfig`, before the native command whose
+environment it intended to inspect. `f3818192a7` records that preliminary
+call without execution and stops at the native call. Control1000 passes
+three existing host items in11.72seconds. It checks actual CLI handoff,
+explicit and inherited encoder/dependency inputs, intercepted retained-link
+and module-check entries, and a native recipe dry-run. No Make build, encoder,
+compiler or guest executes; the same compiled products and settings remain.
+
+Python source occurrences change232→230all tracked,170→168outside archive/
+history/proto. Two producer references disappear, one repeated query is
+consolidated onto the already-created child environment, and one host assertion
+is added. `PAHOLE_BINARY` is still the wrapper protocol, not an eliminated
+variable. Cumulative source reduction from468/406 is238 in both scopes.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.

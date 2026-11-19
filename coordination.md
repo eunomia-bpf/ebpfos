@@ -3036,6 +3036,34 @@ rerun. No new definition proof, measurement-definition or benchmark change.
 All raw failures/results stay. KOPS has no pending job; next work is remaining
 historical library/guest/link-wrapper protocol boundaries under the freeze.
 
+KOPS 2026-11-19 13:38 UTC: encoder configuration now reaches the shared
+build command explicitly via `--pahole-binary` (code `ee5f3fe7fd`, fixture
+repair `f3818192a7`). Both tree recipes and the retained-prefix link caller
+use it. The build command supplies the existing pahole wrapper protocol only
+in its child environment and uses that same selection for dependency tracking;
+inherited legacy selection remains supported. Module-storage preparation no
+longer writes the process environment, scoping the encoder to its two Kbuild
+children instead. No kernel/compiler implementation or stored product changes.
+
+999retains one fixture failure/two passes: interception stopped at preliminary
+olddefconfig, not the native invocation.1000passes three existing host items
+in11.72seconds after fixing that fixture. Actual command/parser/native recipe
+paths are exercised with installation/Make/controller/check intercepted or
+`make -n`; no compiler/library/unit/image build, encoder or guest ran. New
+definition proofs remain zero. Source counts232→230all tracked Python,
+170→168outside archive/history/proto: two producer references removed, one
+query consolidated, one host assertion added. The wrapper variable remains
+functional; it is not counted as removed. Prior14historical extraction rows
+stay reproduced, with no unchanged extractor rerun. No KOPS job is pending.
+
+The linker config interface remains: Kbuild uses LD both as a command and
+inside --ld-path, so blindly appending a configuration argument changes how
+some callers interpret it. Independently, the standalone effects-cache
+selector reaches contract comparison, scalar certification, history/replay
+and standalone runtime batch adapters; a contract-main-only option would
+leave those other consumers unchanged. These boundaries remain mapped work,
+not permission requests or claims of completed environment removal.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:
