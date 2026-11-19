@@ -24,5 +24,9 @@
   "compatibility_selected": [
     "tools/eval/whole_image/test_batch.py"
   ],
-  "compatibility_scope": "Historical archive member order and independently missing context fields; source and image context remain separate; synthetic inputs only."
+  "compatibility_scope": "Historical archive member order and independently missing context fields; source and image context remain separate; synthetic inputs only.",
+  "cli_selected": [
+    "tools/eval/test_measure.py"
+  ],
+  "cli_scope": "Existing measurement module; parallel actual CLI help and synthetic historical report handoffs; retired cache handler stays retired; no new collected item or guest."
 }

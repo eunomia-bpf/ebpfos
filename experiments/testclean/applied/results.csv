@@ -24,3 +24,6 @@ utc,check,result,evidence
 2026-11-19T12:54:00.035106+00:00,archive_metadata_order,2 host items passed; no new collected item; no guest,results/test-framework-cleanup-20261119/history-order-fixed.xml
 2026-11-19T13:13:31.106681+00:00,independent_history_context_fields,2 host items passed; eight transport/schema combinations; no new item or guest,results/test-framework-cleanup-20261119/history-context-fixed.xml
 2026-11-19T13:21:52.464451+00:00,history_source_match_before_image_recovery,2 host items passed; original regression retained; no kernel execution,results/test-framework-cleanup-20261119/history-candidate-fixed.xml
+2026-11-19T13:45:03.757299+00:00,retired_evaluation_cache_entry,1 existing host item passed; 2.47 s; no guest,results/test-framework-cleanup-20261119/retired-cache-entry.xml
+2026-11-19T13:45:03.757299+00:00,evaluation_help_and_historical_report_inputs,27 host items passed; 2.38 s; zero new public nodes; no guest,results/test-framework-cleanup-20261119/evaluation-help-final.xml
+2026-11-19T13:45:03.757299+00:00,retired_module_map,Four retired rows absent; four moved targets resolve; one-time review,results/test-framework-cleanup-20261119/retired-module-map.json

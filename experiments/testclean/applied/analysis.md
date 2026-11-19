@@ -592,3 +592,43 @@ affected two-item module passes in 1.46 seconds
 first partial-record repair and its regression remain in the record;
 neither earlier focused pass is presented as covering these later cases.
 There is no new public test, compiler/verifier check or kernel execution.
+
+### Retired evaluation commands and historical help, November 19
+
+The evaluation registry still advertised `cache`, although `cf5fc66478`
+removed its implementation. A direct `cache --help` diagnostic therefore
+raised `FileNotFoundError`; this initial diagnostic exists in the turn's
+tool output, not a separately retained pre-fix log. `83287cc4d4` removes
+the dead registration and the code map's nonexistent `cache_budget.py`
+entry. The surviving `test_cache.py` keeps its selected-image input controls;
+its map description now names that behavior. No cache is restored.
+
+Separately, `context-report --help` attempted to read the historical saved
+state before parsing help. On a populated tree it could instead write the
+historical report. `48c01cd468` parses standard help before any state access.
+The original two-path and saved-state modes, their report body and their
+historical counts remain unchanged. Synthetic controls stop at the first
+table emission to check both input handoffs without generating those counts.
+
+The existing private measurement I/O helper launches four real help commands
+in parallel: evaluation root, tiers and context report exit zero; the retired
+cache command exits two through argparse, without a traceback. No public test
+is added. On committed source, the first focused item passes in 2.47 seconds;
+after both fixes the complete affected measurement module passes **27/27 in
+2.38 seconds**. Raw dry runs, logs and JUnit are under the existing cleanup
+directory as `retired-cache-entry*` and `evaluation-help-final*`. This is host
+CLI evidence, with no guest, compiler or kernel build, runtime publication,
+fresh measurement or change to the six definitions. Full-root confirmation
+remains with its owner.
+
+CORE then identified eight additional stale code-map links. Two obsolete
+cache qualifications were removed in `cbde1b427a`; the source-snapshot helper
+and its control were removed in `32d85fdc13`. Their four live rows are removed.
+The field-ownership checker moved in `e22d46f644` and the enum control in
+`87ada08d21`; their links now name standalone `verifier/` files. The source
+control and fixture removed in `c18eba53b7` now link to their existing archive,
+explicitly excluded from product builds and test discovery. A one-time review
+of these eight references is saved as `retired-module-map.json`; it confirms
+four retired rows absent and all four moved targets present. No fixed link
+checker, restored check or compiler change is introduced. The map correction
+is `69a527f4f1`, rebased as `d773679ef5`.

@@ -37,6 +37,14 @@ absolute-path scope. A one-time review resolves all 22 referenced filesystem
 paths and confirms all four PNGs remain byte-identical to their preceding
 commit; the correction changes metadata only.
 
+The renderer template now includes the required `--tree` and `--run`, the
+shared plotting runtime and an explicit derived-output directory. Its
+placeholders map to each cohort's retained raw name, derived output and
+figure. Expanding all four templates with `--help` exits zero in parallel;
+`renderer-template-help.json` retains the commands and help output. This
+checks argument discovery only: no figure was re-rendered, no report or
+observation was rewritten, and no guest was launched by this correction.
+
 | Original cohort | Retained figure | Host-observation scope |
 | --- | --- | --- |
 | 1102, November 16 first cohort | [Paired maxima and gaps](retained-initial.png) | Host fields unrecorded; empty panels are labelled explicitly |
