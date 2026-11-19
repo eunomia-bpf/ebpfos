@@ -90,9 +90,11 @@ Read this first; the long file carries the measurements and their derivations.
   (`alloc_pid`, `pid_max[level - i + 1]`) cannot stand in for the claim: job
   1516 shows it failing inside the verifier on an unresolved ksymbol
   (`alloc_pid.__key`, `-ENOENT`) before any memory-error verdict, and
-  `alloc_pid` is trusted in the image anyway. Which way to close this is the
-  operator's call (a rule for typed dereferences on the value-entry path, or a
-  variant the verifier tracks more loosely); nothing in `docs/` was edited.
+  `alloc_pid` is trusted in the image anyway. **Decided (coordinator,
+  2026-11-19 20:50, applying "所有都不能问我" of 2026-11-15):** case study 2 uses
+  a variant whose defect the existing verifier tracks; a new rule for typed
+  dereferences would need the operator's explicit approval (2026-11-04:
+  "需要增加的话需要我明确批准"), so none is added. Nothing in `docs/` was edited.
   **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
   the string `__key` appears in none of the census's 31,750 rows, so it is a
   property of the standalone 1516 run, not of the 3,040 `pointer_provenance`
@@ -192,9 +194,11 @@ writer (`arguments.cpp:288`) fires solely on an argument-scope rewrite.
 
 ## The `address_word` branch: what would have to change for a per-function record
 
-The operator's decision (keep the branch and record it, or narrow it) needs one
-fact that did not exist before. `docs/design/verifier-scope.md:3` promises
-"Each function records which of them it relies on", but the only writer of
+**Decided (coordinator, 2026-11-19 20:50, applying "所有都不能问我" of 2026-11-15):
+the branch stays as it is.** The missing per-function record against
+`docs/design/verifier-scope.md:3` is written in this section as a known gap, and
+nothing is compiled for it. That design line promises "Each function records
+which of them it relies on", but the only writer of
 `ebpfos.verifier.scope` is `tools/componentizer/scope/arguments.cpp:288`, and it
 runs **only when an argument scope was rewritten** (`if(changed)`). A function
 that the `address_word` path admits and that changes no argument therefore
