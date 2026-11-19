@@ -32,7 +32,7 @@ def definition(name):
     return SUFFIX.sub('', name)
 
 
-def call_graph(vmlinux):
+def call_graph(vmlinux, indirect=None):
     """Every static call edge in the image: caller -> set of callees."""
     text = subprocess.run(['objdump', '-d', vmlinux], capture_output=True,
                           text=True, check=True).stdout
@@ -41,10 +41,13 @@ def call_graph(vmlinux):
         header = re.match(r'^[0-9a-f]+ <(.+)>:$', line)
         if header:
             current = header.group(1)
+            edges[current]  # A leaf is still a real entry and reachable node.
             continue
         target = CALL.search(line)
         if target and current:
             edges[current].add(target.group(1))
+        elif current and indirect is not None and re.search(r'\bcallq?\s+\*', line):
+            indirect[current].append(line.strip())
     return edges
 
 
@@ -129,6 +132,8 @@ def main(argv=None):
     parser.add_argument('--summary-out', type=Path)
     parser.add_argument('--published-verification', type=Path,
                         help='compare retained names with the common measurement verification table')
+    parser.add_argument('--scan-only', action='store_true',
+                        help='retain a graph and its unresolved-call observations without census verdicts')
     args = parser.parse_args(argv)
 
     if args.table:
@@ -154,15 +159,36 @@ def main(argv=None):
             args.summary_out.write_text(text)
         print(text, end='')
         return 0
-    if not args.vmlinux or not args.census:
+    if not args.vmlinux or (not args.census and not args.scan_only):
         parser.error('--vmlinux and --census are required when not summarizing tables')
 
-    edges = json.load(open(args.graph)) if args.graph else call_graph(args.vmlinux)
+    indirect = collections.defaultdict(list)
+    edges = json.load(open(args.graph)) if args.graph else call_graph(args.vmlinux, indirect)
     if args.graph is None and args.out:
         with open(args.out + '.graph.json', 'w') as handle:
             json.dump({name: sorted(callees) for name, callees in edges.items()}, handle)
-    status = verdicts(args.census)
     reached = closure(edges, args.root)
+    observations = dict(
+        image=None if args.graph else dict(
+            path=args.vmlinux, bytes=Path(args.vmlinux).stat().st_size,
+            mtime_ns=Path(args.vmlinux).stat().st_mtime_ns),
+        graph_reused=bool(args.graph),
+        symbols=len(edges), leaf_symbols=sum(not targets for targets in edges.values()),
+        missing_roots=[root for root in args.root if root not in edges],
+        leaf_roots=[root for root in args.root if root in edges and not edges[root]],
+        reachable=len(reached),
+        indirect_calls=None if args.graph else {
+            name: indirect[name] for name in sorted(reached) if name in indirect},
+        static_graph_only=True, container_execution='unmeasured',
+        limits=['Indirect targets are not resolved.',
+                'Tail jumps are not edges in this call-only graph.'])
+    if args.out:
+        with open(args.out + '.graph-info.json', 'w') as handle:
+            json.dump(observations, handle, indent=2)
+    if args.scan_only:
+        print(json.dumps(observations, indent=2))
+        return 0
+    status = verdicts(args.census)
     result = measure(reached, status)
     print(f'{len(args.root)} root(s), {result["reachable"]} reachable, '
           f'{result["covered"]} covered by the census, '
