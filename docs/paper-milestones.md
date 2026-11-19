@@ -103,7 +103,9 @@ For each milestone, when reached:
     the records are `witnessed_execution` and `witnessed_c0`),
     `verified_scope_refusal` **passed**. The
     verifier's sentence is `invalid read from stack R3 off=0 size=1`, the same
-    one 44 census definitions get.
+    one 44 census definitions get. Its row in the table cited above is
+    `rehearsal-20261119` / `case2-v-uninit-byte-20261119` (the `job` column
+    says rehearsal because it ran as a real two-phase guest outside the queue).
   - Kernel `4e83a3af00`, configuration `04-isolation`, tree
     `/workspaces/store/trees/edit-loop-native`.
   - Tier and correctness: job **1434**, `raw/components/four-scoped-20261117`,
