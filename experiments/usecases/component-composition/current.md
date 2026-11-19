@@ -53,8 +53,13 @@ Read this first; the long file carries the measurements and their derivations.
   (`tier verified`, `verified_error 0`, `rejection None`), and the
   dereference is in the object that was loaded: `prepared/76/bound.o`
   instruction 24 is `r1 = *(u64 *)(r7 + 0x0)` on an `r7` that reached it
-  tested only against `0` and its low bit. `memerr` and `logic` are
-  admitted on the same function, with their injections in the object too. The
+  tested only against `0` and its low bit. `memerr` is admitted too, on the
+  same branch at 4-byte width (`r1 = *(u32 *)(r7 + 0x34)`, with `if r7 ==
+  0x0` as the only null test before it); `logic`'s injection also survives,
+  but it is the case study's **logic** error — the confirmation calls
+  `xas_load` where Native calls `xas_reload` (`xas_load` resets the state and
+  may return a retry entry, `include/linux/xarray.h:1601-1614`), not one of the
+  memory errors, so it is counted separately. The
   one refusal among the usable variants is `frame-overrun`, the 8 KiB stack
   bound. **`uninit-slot` does not count**: its compiled body is 58
   instructions against the baseline's 66 and contains no `0x5a5a5a5a`
