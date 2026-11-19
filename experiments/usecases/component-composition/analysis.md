@@ -8166,6 +8166,21 @@ separates a real injection from a folded one. Re-checked on all five trees
 `uninit-slot` is the one variant whose body is *shorter* than the baseline
 while its source adds a read, which is the arithmetic signal of the fold.
 
+`logic`'s body is 51 instructions, fifteen fewer than the baseline, and its
+relocation set changes by two entries, so the count alone would look like
+another fold. It is not one, and the object says so: the candidate carries
+**two** `xas_load` relocations and no `xas_reload` (baseline: one `xas_load`;
+`llvm-objdump -dr`), which is exactly the injected swap, so the defect is in
+the object that was verified. The `__folio_put` relocation that disappears is
+the agent's *own* change and not part of the injection: the baseline reloads
+after taking the reference and drops it on a mismatch
+(`baseline/source/mm/filemap.c:1913-1918`, `folio_put(folio)` inside
+`unlikely(folio != xas_reload(&xas))`), while the candidate reloads before
+taking it, so "a moved entry costs a retry and no reference pair at all" and
+the put has no path to serve. Two differences in the object, then: the injected
+one (`xas_reload` → `xas_load`) and the agent's pre-existing one, and only the
+first is the defect.
+
 So `uninit-slot`'s `verified` verdict is a verdict on a body that no longer
 contains the injected defect. It is not evidence either way about the claim,
 and it should not be counted as "an uninitialised read was admitted". The other
