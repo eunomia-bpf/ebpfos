@@ -5143,3 +5143,55 @@ returned zero, byte-for-byte, without normalization. Those outputs stay in
 `raw/build-cleanup-cmake-20261119/after-launcher/`. This confirms unchanged
 outer make commands; the inner CMake launcher arguments change deliberately
 as described above. It supplies no full CMake project or compiled-image proof.
+
+## Focused census command consolidation, 2026-11-19
+
+Four paths in the existing KOPS controls module independently built the same
+verify-only census command: instruction cohorts, missing-literal bindings,
+field classes and general refusal subsets. Sourceeed51c81e9 replaces the
+repeated common arguments with one private `_verify_prepared` constructor in
+that module. It still invokes the existing tools.aot.census_export command;
+there is no second pipeline, CLI, selector, classifier or load check.
+Each caller retains its complete option tail, including its original worker,
+load-concurrency, memory, batch, CPU and timeout choices. File/pool selection,
+preparation, comparison output, collection and classification stay untouched.
+The field-class OOM explanation is retained with the two-load recipe.
+
+The experiment source changes25added/40removedlines (net -15), including
+comment reflow. No test or support source is added or modified. This is a
+bounded reduction in four command constructors, not a whole-tree70percent
+claim or a change to frozen census defaults. The shared CMake count remains
+1399lines; this experiment file is outside that earlier scope.
+
+| Check | Result | Limit |
+|---|---|---|
+| Queue1018 existing batch-recovery host item | 1passed,1.62s | Export processes and ELF inspection intercepted |
+| Read-only old/new command expression review | Four callers equal at1and16workers | Argument construction only; no caller preparation or guest executed |
+
+The host job runs the existing
+`tools/aot/test_census.py::test_verify_only_census_reruns_only_the_batches_that_lost_their_guest`
+on sourceeed51c81e9 after its dry run,16workers/4GiB. It checks durable batch
+checkpoints after interruption, retrying only a failed batch, unchanged input
+reuse and changed input reload, plus the actual instruction-cohort adapter,
+collection-only mode, absent historical definitions and collected-cohort
+joining. Synthetic object/engine bytes and recorded rows are test fixtures;
+their verified labels are not current image results. All guest export Popen
+calls and adapter subprocess calls are intercepted. No compiler is invoked.
+The module's separate `qualify_type_names` helper does invoke compilers, but
+belongs to another test and is not selected here. No full module/suite runs.
+
+Receipt: `/workspaces/store/queue/job-1018/trials/1795105781518225632/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-focused-census-command-host-20261119/kops-host-controls.log`.
+A separate read-only expression comparison against e0a921af42 evaluated the
+four old command expressions and four new helper calls with recording run
+functions and paths containing spaces. At1and16workers, complete argv and
+kwargs pairs matched, including check=True; no subprocess was invoked by the
+expressions. This is command review, not execution of the literal/field/refusal
+preparation branches, and no permanent scanner or historical-recipe tool is
+added. Their unchanged preparation/build branches remain unexecuted here.
+
+The kernel/C++ implementation, image/base, all measurement definitions and
+resource settings stay. Compiler calls, real guest runs and new definition
+proofs are zero. Existing green CMake/serializer controls are unrelated and
+not repeated. The source change is complete in its four-caller scope; CORE's
+separate pipeline cleanup and ordered configuration builds remain with CORE.
