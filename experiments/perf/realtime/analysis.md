@@ -581,6 +581,24 @@ with stress-ng and iperf3. Those hardware, period and load differences make
 it published context, not an additional arm or a numerical ratio to these
 KVM pilots. The source's table/prose discrepancy is retained.
 
+The paper's [Section III, printed page 8](https://archives.ecrts.org/fileadmin/WebsitesArchiv/ecrts2025/wp-content/uploads/2024/07/ospert24-proceedings.pdf#page=9)
+also specifies Linux 6.6.21 for both kernels, Debian 12 and priority 99.
+The authors deliberately omit `--smp` to retain task migration. These are
+further differences from the retained priority-80, pinned-vCPU comparisons:
+
+| Setting | Published Raspberry Pi 5 study | Retained cyclictest pairs here |
+| --- | --- | --- |
+| Platform | Quad-core Arm Cortex-A76, 2.4 GHz | Four-vCPU KVM guest, 4 GiB; host CPUs 0–3 individually pinned |
+| Kernel identity | Linux 6.6.21, with and without its compatible RT patch | Each earlier isolation kernel/image cohort is identified above |
+| Requested period / priority | 100 us / 99 | 1,000 us / 80 |
+| Duration per measured run | One hour | Sixty seconds per arm, ten alternating pairs |
+| Interfering work | All stress-ng stressors concurrently, plus remote iperf3 | Four CPU and two VM stress-ng workers, plus PostgreSQL |
+
+The published maxima remain finite observations under that study's settings.
+They supply neither a hard deadline bound nor an RT estimate for this KVM
+host. No RT/eBPFOS cost ratio is formed, and the literature comparison
+changes none of the recorded workload commands or measured values here.
+
 `ros2-control.yaml` prepares the approved 1000 Hz controller-manager rate
 with the upstream priority-50 default. The [official controller-manager
 documentation](https://control.ros.org/kilted/doc/ros2_control/controller_manager/doc/userdoc.html#determinism)
