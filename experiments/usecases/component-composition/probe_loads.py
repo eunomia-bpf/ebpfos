@@ -21,6 +21,12 @@ those too. The census loads are component loads (`image_link.c:658` sets
 `BPF_F_EBPFOS_COMPONENT` on every load), so in these dumps the only writer of
 `probe_load` is the `address_word` branch.
 
+One difference from a census run to keep in mind when comparing: the driver's
+`--dump-jited` sets `verification_only` but not `rejection_log_level = 5`, as
+`--verify-only` does (`runtime/aot/image_export.c:533-540`). A log level does
+not decide a verdict, so a `status` compares between the two; the *text* of a
+rejection need not, because it is collected at a different level.
+
 usage: python3 experiments/usecases/component-composition/probe_loads.py \
     --objects DIR [DIR...] [--csv PATH]
 """
