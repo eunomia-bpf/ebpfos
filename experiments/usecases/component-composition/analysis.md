@@ -8037,3 +8037,35 @@ about `alloc_pid` and should not be counted as such. Compare the 1509 runs,
 where the refused `frame-overrun` phase produced exactly one such
 consequence (`shared_object_crosses`) and still passed
 `verified_scope_refusal`, because there the image side did link.
+
+### The admitted dereference in the loaded object
+
+`scalar`'s admission is not a reading error: the injected load is in the
+object that was loaded, and the verifier still said `verified`.
+
+In the scalar candidate's prepared body (`prepared/76/bound.o`, same shape in
+`program.o`), the value-entry path is this, verbatim:
+
+```
+      18:	if r7 == 0x406 goto -0x7 <LBB0_1>
+      19:	if r7 == 0x0 goto +0x3 <LBB0_6>
+      20:	r1 = r7
+      21:	r1 &= 0x1
+      22:	if r1 == 0x0 goto +0x7 <LBB0_8>
+
+00000000000000b8 <LBB0_6>:
+      23:	*(u64 *)(r10 - 0x40) = 0x0
+      24:	r1 = *(u64 *)(r7 + 0x0)
+```
+
+`r7` reaches `LBB0_6` having been tested only against `0` and against its low
+bit, so it may be `0` or an odd integer — a value entry — and instruction 24
+dereferences it unconditionally. The run's loader log for that same phase says
+`loaded filemap_get_entry verified 5 469` and `functions verified 1 trusted 0
+native 0 pipeline_bugs 0 refused 0`. So the object carries an unbounded
+dereference of a non-pointer and the kernel verifier admitted it as verified.
+
+The last line is also the sharpest evidence for what the case study currently
+lacks: an 8-byte load at offset 0 through a scalar that the verifier does not
+track to a pointer, on a component the image proves, accepted with no budget
+exception and no refusal.
