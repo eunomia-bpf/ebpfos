@@ -8,6 +8,7 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
+from tools.common import write_csv_stream
 
 
 def main():
@@ -43,7 +44,7 @@ def main():
     for start in range(0,len(rows),4000):
         name='functions.csv'if len(rows)<=4000 else f'functions-{start//4000:02d}.csv'
         with(a.report/name).open('w')as stream:
-            w=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows[start:start+4000])
+            write_csv_stream(stream, rows[start:start+4000], list(rows[0]))
     identity=dict(
         functions=len(rows),changed=sum(r['normalization_changed']for r in rows),
         compiler_losses=sum(not r['compiled']for r in rows),admission_gain_measured=False)

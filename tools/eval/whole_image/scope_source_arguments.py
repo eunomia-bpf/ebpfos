@@ -5,7 +5,7 @@ linker and verifier must still check generated variants under one recipe.
 """
 import argparse
 from collections import Counter
-import csv
+from tools.common import write_csv_stream
 import gzip
 import json
 from pathlib import Path
@@ -44,7 +44,7 @@ def main():
     compact.sort(key=lambda r:int(r['id']));columns=list(compact[0])
     for offset in range(0,len(compact),4000):
         with(a.report/f'{mode}-source-arguments-{offset//4000:02d}.csv').open('w')as stream:
-            writer=csv.DictWriter(stream,columns,lineterminator='\n');writer.writeheader();writer.writerows(compact[offset:offset+4000])
+            write_csv_stream(stream, compact[offset:offset+4000], columns)
     summary=dict(option=mode,originals=len(rows),compiled_originals=sum(r['compiled']for r in compact),
         candidate_functions=sum(bool(r['candidate_arguments'])for r in compact),
         candidate_compiled_functions=sum(bool(r['candidate_arguments'])and r['compiled']for r in compact),

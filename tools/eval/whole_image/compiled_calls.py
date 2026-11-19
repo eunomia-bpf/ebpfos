@@ -2,6 +2,7 @@
 import csv
 import gzip
 import io
+from tools.common import write_csv_stream
 from pathlib import Path
 import tempfile
 
@@ -69,10 +70,7 @@ def retain(runner, build, run, inventory, rows):
         joined = join(original, calls, native_calls, allow_native=bool(
             getattr(runner, 'NATIVE_SET', None)))
         output = io.StringIO()
-        writer = csv.DictWriter(output, fieldnames=list(original[0]), delimiter='\t',
-                                lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(joined)
+        write_csv_stream(output, joined, list(original[0]), delimiter='\t')
         runner.packed(run/'compiled-calls.tsv.gz', table.read_bytes())
         runner.packed(run/'functions.tsv.gz', output.getvalue().encode())
         by_id = {int(row['id']): row for row in joined}

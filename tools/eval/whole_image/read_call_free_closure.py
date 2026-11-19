@@ -1,6 +1,7 @@
 """Replay closure claims from captured LLVM views, without cache or ELF parser."""
 from pathlib import Path
 import argparse,csv,gzip,json,re
+from tools.common import write_csv_stream
 
 def readback(raw,out):
     proofs=json.loads(gzip.decompress((raw/'proofs.json.gz').read_bytes()))
@@ -31,7 +32,7 @@ def readback(raw,out):
         receipts.append(dict(function=name,id=proof['id'],root_bytes=len(code),result='independent LLVM view and exact global receipt agree',new_KVM_calls=0,new_compiler_calls=0))
     assert set(accepted)==claimed,(len(accepted),len(claimed))
     with(out/'independent-readback.csv').open('w',newline='')as f:
-        w=csv.DictWriter(f,list(receipts[0]),lineterminator='\n');w.writeheader();w.writerows(receipts)
+        write_csv_stream(f, receipts, list(receipts[0]))
     assert(out/'independent-readback.csv').stat().st_size<=1000000
     return dict(closures=len(accepted),independent_rows=len(receipts),new_KVM_calls=0,new_compiler_calls=0)
 

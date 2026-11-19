@@ -1,6 +1,7 @@
 """Replay real-helper closure evidence from LLVM output; no cache/ELF parser."""
 from pathlib import Path
 import argparse,csv,gzip,json,re
+from tools.common import write_csv_stream
 
 
 def replay(proof):
@@ -71,7 +72,7 @@ def readback(raw,out):
     proofs=json.loads(gzip.decompress((raw/'proofs.json.gz').read_bytes()));rows=[replay(p)for p in proofs]
     claimed={r['function']for r in csv.DictReader((out/'functions.csv').open())if r['closure_complete']=='1'}
     assert {r['function']for r in rows}==claimed
-    with(out/'independent-readback.csv').open('w',newline='')as f:w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+    with(out/'independent-readback.csv').open('w',newline='')as f:write_csv_stream(f, rows, list(rows[0]))
     return rows
 
 def main():
