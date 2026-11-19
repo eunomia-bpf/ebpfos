@@ -5406,3 +5406,49 @@ implementation, all six definitions, benchmarks/resources and images stay.
 Unrelated image/census/live and earlier green controls are not rerun; the
 previous normal-build stage-graph handoff remains unchanged. The eight-site
 cleanup is complete, within the committed verifier-experiment file split.
+
+## Empty diagnostics in retained census comparisons, 2026-11-19
+
+The existing census_compare tool accepts rows with an empty diagnostic during
+normalization, but its changed-row display indexed splitlines()[-1] without
+handling an empty list. A rejected→verified transition with diagnostic='' thus
+printed aggregate counts and then aborted with IndexError partway through the
+detail report. A short read-only host inspection reproduced this on the old
+main with synthetic in-memory rows and a recording stdout; no census directory,
+compiler or guest was used for that negative diagnostic.
+
+Source1167d38617 displays a blank old/new tail when its raw diagnostic has no
+line. Nonempty tails keep the same stripped last line and160-character limit;
+required input keys, raw value string conversion, row order, diagnostic
+normalization, buckets and all counters stay. No empty diagnostic acquires a
+new status or verifier label. The commit explicitly records that measurement
+definitions are unchanged. This is host report presentation, not a verifier,
+compiler or runtime admission check and not a new proof. Production source is
+net+1line; the existing batch-recovery test gains26lines, no public test node.
+Combined Python net+27is a bug fix cost, not a cleanup size-reduction claim.
+
+The regression case writes three paired synthetic raw-row records to the
+existing test's temporary census directories and runs the real comparison
+main. It covers empty new text, whitespace-only old text, both directions of
+status changes, a same-status diagnostic change and long nonempty last lines.
+It asserts completion, unchanged fixture totals/buckets and exact old/new
+blank/nonempty detail text, including the160-character cap. Those fixture
+verified labels are not measured kernel definitions. The module's separate
+compiler helpers and real-guest paths are not selected.
+
+Queue1023/trial1795108907182380860 on1167d38617 passes the existing
+`tools/aot/test_census.py::test_verify_only_census_reruns_only_the_batches_that_lost_their_guest`
+in1.62s with16workers/4GiB after the dry run. Its existing transport/adapter
+processes and ELF inspection are intercepted, and the added comparison reads
+JSON/prints text only. No compiler, image, supervisor or guest executes.
+Receipt: `/workspaces/store/queue/job-1023/trials/1795108907182380860/receipt.json`.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-census-empty-diagnostic-host-20261119/kops-host-controls.log`.
+This is a host regression proof; it is not replay of a current/complete census.
+
+Original inputs, frozen kernel/C++ implementation, benchmark/resource settings
+and all six measurement definitions stay. No status classifier or normalization
+pattern changed. New definition proofs are zero. No new CLI/helper/queue route
+or permanent scanner is added. The earlier CSV serialization byte comparisons
+and unrelated green checks are unchanged and not rerun. CORE retains normal
+metadata/build integration and ordered configuration jobs; this completes the
+one report-defect repair within the verifier-experiment scope.
