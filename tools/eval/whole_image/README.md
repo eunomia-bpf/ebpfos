@@ -11,3 +11,8 @@ register-call replay and scope-codegen builders. The active saved-ELF section
 reader remains in `scope_codegen.py`; terminal-authority metadata reporting
 retains its JSON writer without importing a retired guest loader. Saved
 report calculations, raw inputs and current registered commands are retained.
+
+`open_image_watch.py` keeps its receipt/reporting library APIs, including
+`published_run`; its unregistered supervisor entry is retained in the same
+archive. Historical class builders archived by the preceding cleanup remain
+separate from these live helper libraries.

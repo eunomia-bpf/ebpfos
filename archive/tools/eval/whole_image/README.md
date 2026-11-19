@@ -27,3 +27,10 @@ invokes this entry. The live module retains every compiler-stage API and
 module value. Historical report text and configs remain unchanged. No source
 snapshot, build or guest was run during the move. The live pointer is
 [tools/eval/whole_image/README.md](../../../../tools/eval/whole_image/README.md).
+
+`open_image_watch_entry.py` preserves the original 88-line `main` supervisor
+entry from `open_image_watch.py` at `c6c6b4fe92`, plus its argparse import.
+It was absent from the command registry and had no direct entry guard or
+tracked Python caller. The live module keeps all receipt/reporting helpers,
+including `published_run`, with unchanged bodies and module values. This
+fragment requires its original module globals and is not a runnable command.

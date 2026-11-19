@@ -2034,7 +2034,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Account for actual compiler-marked native kfunc edges, per caller. | [native_dependencies.py](../tools/eval/whole_image/native_dependencies.py) |
 | Audit emitted call closures using exact P9 objects and actual kernel receipts. | [object_closure.py](../tools/eval/whole_image/object_closure.py) |
 | Reparse only published open-image batches; do not run a compiler or guest. | [open_image_frontier.py](../tools/eval/whole_image/open_image_frontier.py) |
-| Own the sole image-wide open-boundary census and refresh committed rules. | [open_image_watch.py](../tools/eval/whole_image/open_image_watch.py) |
+| Share retained census receipt and completion-report helpers; the old unregistered supervisor entry is in [archive](../archive/tools/eval/whole_image/README.md). | [open_image_watch.py](../tools/eval/whole_image/open_image_watch.py) |
 | Commit explicit evidence paths and owned table rows without foreign hunks. | [owned_rows.py](../tools/eval/whole_image/owned_rows.py) |
 | Refresh named deltas and emitted closure using existing P9 artifacts only. | [prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) |
 | Derive cause-first clusters and matched closure movement from frozen snapshots. | [prefix_report.py](../tools/eval/whole_image/prefix_report.py) |
