@@ -23,6 +23,40 @@ Native-beating live specialization, an exclusive-host rerun and a
 30,000-sample-per-arm causal profile remain unestablished. No paper number
 or benchmark definition is changed.
 
+### Which retained image each paired claim describes
+
+The restored complete-image publication `16411f1fcf` and the later contended
+job 1460 describe separate pre-freeze isolation configuration cohorts. The
+intervening full-image comparison 1402 also remains usable only with its
+own image and host conditions.
+
+| Run / publication | Recorded kernel / reader source | Native bytes / mtime_ns | Compiled bytes / mtime_ns | Median paired fork / exec / key-value cost |
+| --- | --- | --- | --- | --- |
+| 1301 / `16411f1fcf` | `c6acd9425e` / `e0eec38e24` | 5,022,720 / 1794885071234767836 | 6,575,104 / 1794892297194251808 | 1.135946 / 1.150825 / 1.046170 |
+| 1402 / restored full image | `4e83a3af00` / `67f9c82e37` | 5,018,624 / 1794919156527520609 | 6,550,528 / 1794929003245344062 | 1.129813 / 1.178533 / 1.052593 |
+| 1460 / refreshed full image | `4e83a3af00` / `0a4651c72c` | 5,018,624 / 1794919156527520609 | 6,554,624 / 1794958855916906664 | 1.168875 / 1.063190 / 1.052533 |
+
+Each row has ten alternating fork pairs and ten syscall/application cycles
+with four individually pinned vCPUs. None uses frozen kernel `7538567c23`
+or image 1495. Job 1301's producer starts at `b25c104fa1`; two export failures
+remain Native and are not successful compiled exports. Its two initial
+manifests identify the images; its per-arm receipts identify affinity.
+Job 1301's fork is instrumented by the existing RIP sampler; its syscall arms are
+uninstrumented. The host remains shared, with two brief read-only diagnostics.
+Job 1402 retains per-arm fork contention observations and a syscall-batch
+initial image receipt, rather than per-arm syscall image receipts. Job 1460
+retains all forty arm image and contention records, including CONFIGS job
+1466. These differences preclude pooling the cohorts or crediting one compiler
+change from their numerical differences.
+
+The earlier complete extracts remain
+[1301 fork](fork-pairs-20261117-rebuilt.csv),
+[1301 syscall summary](syscall-summary-20261117-rebuilt.csv),
+[1402 fork](fork-pairs-20261117-restored.csv) and
+[1402 syscall summary](syscall-summary-20261117-restored.csv).
+Their detailed sections below retain raw roots, ranges, all outliers and
+host limits. This index adds no measurement and replaces no recorded value.
+
 Retained fork sampling was rechecked on November 19 using each original
 guest's saved `kallsyms`, with no current ELF or guest involved. All 1,424
 Native and 1,600 compiled RIPs reproduce the original histogram rows and
