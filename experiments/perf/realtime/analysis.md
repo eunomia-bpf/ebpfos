@@ -131,6 +131,42 @@ below; missing rate/gap observations stay missing.
 
 ### Kernel paths and final limits
 
+The concrete path evidence comes from separate diagnostics. For example,
+job 1155 is an early-stopped, traced two-arm run on isolation kernel
+`8630c440b1`, reader `eb5b63a099`. It uses Native 5,014,528 bytes /
+mtime_ns 1794824501581954769 and compiled 6,566,912 /
+1794817713816019509. Those artifacts differ from the later plain ten-pair
+cohorts. Its existing extracts distinguish the marked cycle from the final
+maximum:
+
+| Job 1155 observation | Native | Compiled image |
+| --- | ---: | ---: |
+| Marked cycle latency, us | 16,305 | 31,577 |
+| Timer deadline to expiry callback at that marker, us | 16,293.044 | 31,534.171 |
+| Wakeup to scheduling at that marker, us | 6 | 18 |
+| Final maximum, us | 16,305, same marked cycle | 70,293, a different unmarked cycle |
+
+The marked wakeup stacks traverse `hrtimer_interrupt` →
+`__hrtimer_run_queues` → `hrtimer_wakeup` → `try_to_wake_up` →
+`ttwu_do_activate`. The compiled arm retains literal frames such as
+`.__bpf_native_hrtimer_interrupt_0_1` and
+`.__bpf_native_try_to_wake_up_0_1`. Native interrupts PostgreSQL's page-fault
+context; the compiled arm interrupts stress-ng-vm's allocation/fault context,
+including `prep_new_page`, `get_page_from_freelist` and
+`.__bpf_native_handle_mm_fault_17_1`. The enclosing interrupted stack does
+not explain the delay before expiry callback entry. The unmarked compiled
+maximum has no stack association from this capture.
+
+[Marker, loss and host records](streamed-trace-20261116.csv) and
+[arm/image records](arms-streamed-trace-20261116.csv) retain the distinct
+observations and raw directories. The exact stack anchors are trace lines
+3333 and 6357 in the diagnostic's Native and compiled captures, described
+in the continuous-capture section below. Both arms report zero captured
+ring loss and substantial, unequal host runnable waits. Loss accounting
+does not extend the recording past its stop or align this diagnostic with
+job 1403's plain maximum. These are observed wakeup paths, with no causal
+assignment of the later paired worst-case gap.
+
 Earlier separate instruction samples and event captures identify observed
 syscall, scheduler, timer, interrupt and compiled-body activity. They are
 not aligned causal traces of the maxima in these plain paired windows.

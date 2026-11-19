@@ -53,6 +53,25 @@ substituted for the repaired-image control.
 
 ### What the file controls establish
 
+The version is the original `shmem_file_splice_read` body, bound through
+the discovered `shmem_file_operations.splice_read` member. In the file
+controls, a separate helper inside the nginx server cgroup performs byte-checked
+splice transfers through the retained file descriptors while all three
+application clients continue. That helper supplies the selected-method
+engagement evidence; the application clients' successful statuses and
+sampled values supply their separate continuity/integrity evidence.
+
+| Evidence | What it establishes | Remaining limit |
+| --- | --- | --- |
+| Process-family job 1303: publication receipt and four activity snapshots | Publication and withdrawal complete while the three clients remain active | The helper is outside the selected nginx ancestry in this control; the receipt does not observe each request's compiled entry |
+| File jobs 1427/1428 and 1462/1463: descriptor/table observations and exact splice bytes | The selected compiled method executes through the helper's selected handles, including retained handles after withdrawal | This does not observe nginx itself selecting that method for every HTTP request |
+| HTTP/Redis samples, worker statuses and PostgreSQL pg_amcheck | The recorded finite integrity controls pass during these runs | These are neither validation of every response nor an application request-boundary selector |
+
+The distinctions above describe the completed runs; they add no selector,
+specialization, benchmark setting or new execution result. The later
+sections retain their original phase markers, callback observations and
+raw paths.
+
 In the owner-repaired 1427/1428 controls, a pre-publication target handle
 keeps its original operations, a new target handle selects the version, and
 that selected handle retains its table/callback after withdrawal. A fresh
