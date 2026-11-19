@@ -2040,4 +2040,31 @@ KOPS 2026-11-19 05:43 UTC:actual956SUCCESS oncommittedc549d26dcd,4GiB/PSS2261708
 
 KOPS 2026-11-19 05:49 UTC:case5actual957SUCCESS,4GiB host-only diagnostic usingd72e12dfc2/existingpipeline. Existingpaths.py now compares retainednameswith commonpaginated2026-11-19-06/stages/verification.csv via tools.aot.link.read_tiers,parallel4tables/exactnames, absentandmultipleexplicit. Historicalunion2226exactmatches/198absent/1446publishedverified; per-nameCSV+transitions+receipt/config/analysispublished. This isNOTafreshcallgraph/currentpathcoverage/extra verifierproof; original1371baseline→1446cannotbeamechanismgainand198missingremainunknown. No kernel/compiler/unit/image build orguest; case5frozenwillimage/completeviewexecutionlimitsremain. OfficialpublishedwholecountstillCONFIGS,notre-derivedbyKOPS.
 
+USECASE, 2026-11-19 06:00 UTC: resumed after the login limit, with kernel/compiler
+frozen at a9fb3c7c94 / 7538567c23 and static-count work stopped. The ordered
+exclusive isolation pairs, long fork/file-stat profiles and final case studies
+3/4 are still outstanding. The configuration chain departed before that work:
+the sole Native became minimal at 04:55:11 (3,314,688 bytes), and the sole AOT
+became minimal at 05:52:18 (4,404,224 bytes), after job 1532. The old isolation
+pair is not installed. USECASE preserves the running chain, creates no image
+copy and requests no rebuild; CORE and CONFIGS received the unresolved
+isolation measurement dependency. Old reader 1460 remains a contended,
+pre-freeze observation and cannot fill that missing result.
+
+Runtime-only preparation is complete: the existing QMP sampler can retain one
+ordinary ORC caller with raw per-vCPU samples and explicit unresolved states;
+the existing profiler can repeat original fork/file-stat batches for longer
+diagnostic windows and separately vary touched mapping size. Existing host
+test node 1542–1545 passes, including real userspace fork-map controls. Short
+current-minimal-image KVM pilots 1546–1549 pass: final file-stat pilot 96 samples,
+86 resolved CALL frames; mapped-fork pilot 84 samples, 81 resolved frames.
+Those two final pilots each cover 2.02 guest seconds and keep unchanged input
+identities. They qualify the observer, supply neither 30,000 samples nor an
+isolation timing result, and run alongside CONFIGS live rather than claiming
+host exclusivity. Unsupported hugepage advice and unavailable smaps remain
+visible in the minimal mapping pilot; physical page geometry is unestablished.
+The recipe and evidence are in experiments/perf/attribution/dynamic-profile-*
+and its existing analysis. No kernel, LLVM, Source unit, image or base was
+built by this work; M10 verification remains with CORE.
+
 KOPS 2026-11-19 05:55 UTC:case5measurementfix532715c3fd/454aea6bba, no kernel/compiler/unit rebuild. Actual958/959 hostdisassemblydiagnosticsPASS onSAMEretainedwillvmlinux153152464mtime1795003113541800699(NOTfrozen753image). Foundovl_copy_uponlyjmpovl_copy_up_flags: oldcall-onlygraphlosttailpathsandallleafsymbols. Existingreaderretainsleaves/followsnamedtailjumps,recordsunknownindirectcalls/jumps+missingroots/imageobservations. Nineplannedroots0missing; reach2425→3200(+775graphnodes,NOTverifiergain),584indirectcalls137indirectjumpsstillunresolved. No censusjoin/guest/exploit/perfclaim. Rawgraphsretained; observation/difference/receipts/analysispublished. Historicaltablesunchanged; staticverifiedsharecannotprovecompleteviewandmaymoveineitherdirectionasmissingedgesareadded. Freezeandimageexecutionconstraintsremain.

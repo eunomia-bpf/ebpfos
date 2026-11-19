@@ -1,0 +1,34 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "frozen_compiler_revision": "a9fb3c7c94",
+  "frozen_kernel_revision": "7538567c23",
+  "official_pair_settings": "Existing perf-pairs target, unchanged: ten alternating fork pairs and ten syscall/application cycles, individual host vCPUs 0-3",
+  "diagnostic_profile": {
+    "target": "perf-dynamic-profile",
+    "workloads": ["fork", "file-stat"],
+    "images": ["native", "aot"],
+    "guest_seconds": 2400,
+    "requested_qmp_rounds": 30000,
+    "interval_seconds": 0.1,
+    "requested_actual_instruction_sample_goal": 30000,
+    "actual_samples": "Read sampler.json; round budget is not a completed sample count",
+    "callers": "One saved return address from ordinary x86 ORC CALL frames of the same image",
+    "limits": "Pause-instrumented diagnostic; interrupted, dynamic, out-of-image and unreadable frames remain unresolved; no full kernel unwind or return-hook recovery"
+  },
+  "mapped_page_diagnostic": {
+    "target": "perf-dynamic-profile",
+    "workload": "fork",
+    "pages": [0, 256, 4096],
+    "bytes_touched_per_requested_page": 4096,
+    "program_mode": "syscall-bench fork-map",
+    "page_geometry": "Retain MADV_NOHUGEPAGE errno plus available smaps page-size observations",
+    "scope": "Separate C fork/exit/wait shape; not the official BusyBox fork denominator"
+  },
+  "pilot": {
+    "target": "perf-profile-pilot",
+    "guest_seconds": 2,
+    "requested_qmp_rounds": 80,
+    "scope": "Observer qualification on the current minimal image; neither a long profile nor an isolation performance claim"
+  },
+  "execution_state": "Frozen isolation pair departed before USECASE login returned; Native changed to minimal at 04:55 and AOT at 05:52 on 2026-11-19. Official isolation pairs/profiles remain outstanding. No second image, restore or rebuild requested."
+}

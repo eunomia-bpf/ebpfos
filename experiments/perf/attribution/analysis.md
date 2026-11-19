@@ -3814,3 +3814,100 @@ or Native-beating specialization. No new full export or repeated full
 timing is queued for this step. Raw remains in attribution/20261118-bit-test-
 {baseline,noncontiguous,anchored}, with failed steps-bit-test-selected
 retained separately. Benchmark, paper and design definitions stay unchanged.
+
+### Frozen-image dynamic profiling preparation, November 19
+
+Question: can the existing sampling path resolve symbols and ordinary callers
+over longer fork/file-stat diagnostics, and vary mapped memory without another
+kernel build? The coordinator stopped static-count work on November 18 and
+ordered exclusive ten-pair measurements followed by at least 30,000 samples
+on the frozen isolation image. Kernel/compiler remain frozen at a9fb3c7c94 /
+kernel 7538567c23; this work changes runtime and measurement tools only.
+
+There is an actual input constraint on execution of that order. USECASE
+returns at 05:38 on November 19, after the sole Native has changed to minimal
+(3,314,688 bytes / mtime_ns 1795064111906389663). The AOT still holds the
+isolation image then, so the pair is not a same-configuration comparison.
+Job 1532 subsequently installs the minimal AOT at 05:52:18 (4,404,224 bytes /
+1795067538965799182), with vmlinux 110,579,552 /
+1795067531538804813. The exclusive isolation pairs, long profile and final
+case-study runs remain outstanding. CORE and CONFIGS receive this missed
+window. No image copy, kernel rebuild, compiler change or restoration is
+performed, and old contended 1460 ratios are not relabelled as freeze results.
+
+The common QMP sampler retains each vCPU identity and register state. Optional
+caller sampling stops a round, reads one saved return address using the same
+image's ordinary x86 ORC CALL metadata, and resumes in a finally block. Runtime
+`_stext` is observed before sampling and supplies the image slide. Immediate
+SP/BP bases, indirect SP/BP bases and original live registers are supported;
+interrupt/register frames, missing information, dynamically registered text
+and addresses outside that image stay unresolved. This is a partial observer,
+not a full Linux unwind or return-hook recovery. Each memory read names its
+sampled CPU through QMP's cpu-index. There is no stack-word scan or inferred
+caller substituted when an ORC read fails. Raw records, all resolution
+statuses and total observation duration stay alongside the RIP histogram.
+
+The existing profiler repeats the original BusyBox fork batch or unchanged
+file-stat workload in a separate longer diagnostic. The standard paired
+benchmark modes/counts and affinity remain unchanged. A separate fork-map
+mode holds a requested anonymous mapping, touches it at 4 KiB strides and
+forks/exits/waits without exec. It preserves the hugepage-advice errno and
+available smaps page geometry, rather than assuming the advice succeeded on
+small kernels. This C process is a different shape from the official BusyBox
+fork and supplies a mapping-size diagnostic, not its replacement denominator.
+All scripts and probes use the shared runtime path; no kernel or Source unit
+is rebuilt by the profiling targets.
+
+| Focused execution | Result | Scope |
+| --- | --- | --- |
+| Host 1542 | Pass, 1.93 pytest seconds | Existing node: ORC direct bases, unknown frames and resume after read failure |
+| Host 1543 | Pass, 2.14 pytest seconds | Same node plus actual parallel 0/256/4096-page userspace fork controls |
+| Host 1544 | Pass, 2.10 pytest seconds | Preserve advice outcome and observed page geometry |
+| Host 1545 | Pass, 2.10 pytest seconds | Indirect bases, relocated text, malformed diagnostic input, ordinary getpid mode unchanged |
+| KVM 1546, initial file-stat calibration | 68 samples / 61 resolved CALL frames | One minimal AOT guest; 3 non-CALL, 4 outside-image |
+| KVM 1547, direct cpu-index reads | 68 / 62 | One minimal AOT guest; 1 non-CALL, 5 outside-image |
+| KVM 1548, fractional-duration repair | 96 / 86 | One minimal AOT guest, 2.02 s; 4 non-CALL, 6 outside-image |
+| KVM 1549, mapped-fork calibration | 84 / 81 | One minimal AOT guest, 2.02 s; 1 non-CALL, 2 outside-image |
+
+Each host target takes four pipeline seconds and adds no host test node.
+The first two KVM calibrations take seven target seconds each; 1548/1549
+take seven/eight seconds. All four guest input/completion records agree, and
+all four vCPUs are individually pinned to host CPUs 0–3. They run alongside
+the minimal live measurement, so none claims host exclusivity or a paired
+ratio. The first calibration records 1.604520192 seconds in QMP observation
+over 17 rounds. Direct CPU-index reads remove one monitor command per
+decoded frame; the second records 0.628736956 seconds over 17 rounds, but
+the different sample contents/windows are not an isolated timing comparison.
+That second pilot also exposes integer-rounded uptime shortening a nominal
+two-second window to 1.57 seconds. The controller now retains centiseconds,
+including leading-zero fractions; both final real guests run for 2.02 seconds.
+All intermediate raw is kept.
+
+The mapped guest completes 832 diagnostic forks with a 16 MiB touched mapping.
+It reports nohuge advice errno 38 and unavailable smaps errno 2 on this minimal
+kernel. These observations do not establish physical 4 KiB page geometry or
+its absence of hugepages, and do not demonstrate a mapped-page cost slope.
+The full 0/256/4096-page comparison is still to execute on a matching pair.
+
+The long-profile recipe is recorded in dynamic-profile-config.json: a
+2,400-second diagnostic window, up to 30,000 QMP rounds, 0.1-second interval
+and an actual instruction-sample goal of at least 30,000. Requested rounds
+are not achieved samples; sampler.json reports the real count. Caller pauses
+can dominate short probes, so the long profile is explicitly instrumented.
+Resolved caller tables retain unresolved coverage separately. Optional paired
+caller reduction reports covered host-vCPU execution-share estimates, which
+can overlap between CPUs and exclude scheduler wait; it never subtracts
+those estimates from elapsed time or claims they partition the wall-clock
+gap. A symbol absent from a finite histogram does not establish that its code
+is absent from the other kernel. New long-profile hotspot rankings and their
+top three fixes require actual data and cannot be inferred from these pilots.
+
+Conclusion: runtime preparation and bounded observer qualification are
+complete. The frozen isolation exclusive pair, long symbol/caller profiles,
+mapped-size comparison and case studies 3/4 remain unexecuted on that frozen
+pair because its input window has departed. This report supplies no new
+close-to-Native, real-time, specialization or verification claim. The focused
+result CSV retains actual requested/start revisions and configuration scope;
+raw stays under steps-20261119-profile-* and attribution/20261119-caller-pilot-*.
+Frozen benchmarks, paper numbers, story, design and six definitions remain
+unchanged.
