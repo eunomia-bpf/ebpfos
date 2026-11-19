@@ -8222,3 +8222,25 @@ memory-safety verdict on a compiled body rests, at this point, on the body's
 correspondence with its source, and the case study's injected bug is precisely
 a body whose correspondence with the source is what the author chose. The
 verifier does not detect it; Option A's argument says it does not need to.
+
+### Option A carries this body alone; Option B's tags are absent
+
+Worth separating, because both relaxations concern "a dereference the source
+makes", and only one of them is in play here.
+
+Option B reaches the compiler as a `btf_decl_tag` with the text
+`source:unchecked:<file>|<line,col>`, emitted by
+`describeSourceInvariantDereferences` (`tools/componentizer/whole_kernel/
+bpf_codegen.cpp:235-295`) and applied only when the *original* function's facts
+list that field path (`keep = allowed->count(*path)`). Checked on the object
+that ran: `prepared/76/bound.o` contains **no** `source:unchecked:` string, and
+`codegen.log` has **no** `SOURCE_INVARIANTS` line, so `filemap_get_entry`'s
+compiled body relies on Option B for nothing.
+
+The admission of instruction 24 therefore comes from Option A alone — the
+`address_word` mark on a `void *` kfunc return, which carries no field path and
+no per-function fact. That is a useful distinction for the write-up: the
+relaxation that admits the injected load is the *value*-shaped one ("a word
+read out of kernel memory"), not the *field-path* one ("a field the source
+dereferences unchecked"), and only the former is indifferent to which
+dereference the body actually performs.
