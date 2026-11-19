@@ -76,6 +76,19 @@ Read this first; the long file carries the measurements and their derivations.
   **Option A** of `docs/design/verifier-scope.md` (approved 2026-10-25), and
   the tension is that Option A says "kernel-typed pointers" while the rule also
   accepts a plain scalar carrying the mark.
+- **Why that rule cannot catch an injected bug, which is the real finding.**
+  The branch justifies itself in its own comment: a compiled definition
+  dereferences the word "exactly as the native function's own load did"
+  (`verifier.c:10259-10261`) — a claim about **the source the body was
+  compiled from**. Native's `filemap_get_entry` tests `xa_is_value` and
+  returns the entry without ever loading through it
+  (`kernel/mm/filemap.c:1899-1907`), so on that path a faithful compile never
+  reaches the branch. An injected defect breaks exactly that premise: the
+  published body is its author's, not the developer's, and the verifier never
+  compares it with Native. So the verifier's memory-safety verdict on a
+  compiled body rests, at this point, on the body's correspondence with its
+  source — which is precisely what the case study's author chooses. The
+  verifier does not detect it; Option A's argument says it need not.
 
 ## What is open
 
