@@ -9,7 +9,6 @@ CENSUS = {
     'live': (None, True),
     'image-workloads': ('image_workloads', False),
     'image-tiers': ('image_tiers', False),
-    'cache': ('cache', False),
     'checkpoint-delta': ('checkpoint_delta', False),
     'context-report': ('context_report', False),
     'regression-matrix': ('regression_matrix', True),

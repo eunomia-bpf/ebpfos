@@ -124,6 +124,22 @@ class MeasurementIOAssertions:
         self._extra_field_csv_contracts()
         self._buffered_csv_contracts()
         self._partitioned_csv_contracts()
+        self._evaluation_help_contracts()
+
+    def _evaluation_help_contracts(self):
+        from tools.common import thread_map
+        def help_command(arguments):
+            return subprocess.run([sys.executable, '-m', 'tools.eval', *arguments],
+                cwd=measure.ROOT, text=True, capture_output=True)
+        with thread_map(help_command, [['--help'], ['tiers', '--help'],
+                                      ['cache', '--help']], jobs=3) as results:
+            root, active, retired = list(results)
+        self.assertEqual(root.returncode, 0, root.stderr)
+        self.assertEqual(active.returncode, 0, active.stderr)
+        self.assertIn('--source', active.stdout)
+        self.assertEqual(retired.returncode, 2, retired.stderr)
+        self.assertIn('invalid choice', retired.stderr)
+        self.assertNotIn('Traceback', retired.stderr)
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

@@ -1994,7 +1994,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Named loss triage from completed, comparable original-function tables. | [admission_losses.py](../tools/eval/whole_image/admission_losses.py) |
 | Keep admitted typed IR as compressed runtime inputs, separate from build units. | [admitted_sources.py](../tools/eval/whole_image/admitted_sources.py) |
 | Join canonical BusyBox trace names to measured whole-image closure flags. | [busybox_coverage.py](../tools/eval/whole_image/busybox_coverage.py) |
-| Bound offline cache writes after the observed node-scratch eviction. | [cache_budget.py](../tools/eval/whole_image/cache_budget.py) |
 | Audit call-free source leaves against their actual admitted ELF and receipt. | [call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) |
 | Compare immutable named prefixes, preserving own and complete-load stops. | [checkpoint_delta.py](../tools/eval/whole_image/checkpoint_delta.py) |
 | Short canonical census headline; counts and cause examples live in CSV. | [closed_status.py](../tools/eval/whole_image/closed_status.py) |
@@ -2104,7 +2103,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Attribute stock global-function checks separately from the whole load. | [subprograms.py](../tools/eval/whole_image/subprograms.py) |
 | Supplement source write declarations with checked terminal-source footprints. | [terminal_authority.py](../tools/eval/whole_image/terminal_authority.py) |
 | Observed batch hazards: closure propagation, diagnostic attribution, extraction. | [test_batch.py](../tools/eval/whole_image/test_batch.py) |
-| Cache invalidation and reuse must preserve real compiler/stock evidence. | [test_cache.py](../tools/eval/whole_image/test_cache.py) |
+| Preserve selected current-image and historical canonical compiler inputs, including the explicit component-loader library recipe. | [test_cache.py](../tools/eval/whole_image/test_cache.py) |
 | Execute real compiler outputs made through the cancellable compilation queue. | [test_compile_queue_guest.py](../tools/eval/whole_image/test_compile_queue_guest.py) |
 | Component failures, private copies and tier attribution use real products. | [test_component_census.py](../tools/eval/whole_image/test_component_census.py) |
 | Committed source capture and real offline cache recipe reuse (host controls). | [test_hub_sources.py](../tools/eval/whole_image/test_hub_sources.py) |
