@@ -8,7 +8,12 @@
     "status": ""
   },
   "copied_from": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
-  "note": "The tree keeps this record at one shared path, so a later configuration preparation overwrites it. This copy is the content the shared path held at 12:05Z, 0.24 s older than the attempt's first raw file; result.json source_state_observation names it. It is not the attempt's own capture and is not repository.commit.",
-  "copied_at": "2026-11-19T12:05Z",
-  "scope": "configuration-time source record; the tree writes this one shared path on each configuration preparation, so it is not an attempt-local capture and file time alone does not bind it to the attempt"
+  "note": "The tree keeps this record at one shared path, so a later configuration preparation overwrites it. At reviewed_at its contents matched this copy. The exact earlier copy time was not recorded. The shared file mtime precedes the attempt's first raw file by about 0.24 s; that orders files without binding this record to the attempt. This is not the attempt's own capture and is not repository.commit.",
+  "copied_at": null,
+  "scope": "configuration-time source record; the tree writes this one shared path on each configuration preparation, so it is not an attempt-local capture and file time alone does not bind it to the attempt",
+  "reviewed_at": "2026-11-19T12:01:52.480944+00:00",
+  "source_file": {
+    "bytes": 195,
+    "mtime_ns": 1795067548265474294
+  }
 }
