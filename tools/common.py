@@ -306,9 +306,11 @@ def json_lines(path):
         yield from map(json.loads, stream)
 
 
-def write_csv_stream(stream, rows, fields, *, extrasaction='raise', header=True):
-    """Serialize a table into the caller's open text stream."""
-    writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction=extrasaction)
+def write_csv_stream(stream, rows, fields, *, extrasaction='raise', header=True,
+                     delimiter=',', lineterminator='\n'):
+    """Serialize a table into the caller's stream with its delimiter and line ending."""
+    writer = csv.DictWriter(stream, fields, delimiter=delimiter,
+                            lineterminator=lineterminator, extrasaction=extrasaction)
     if header:
         writer.writeheader()
     writer.writerows(rows)

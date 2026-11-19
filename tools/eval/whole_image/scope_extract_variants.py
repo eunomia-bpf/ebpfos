@@ -116,7 +116,7 @@ def main():
             for rows in mapped_results:records.update({row['id']:row for row in rows})
         with(folder/'functions-0.tsv').open('w')as stream:
             rows=[records[str(by[name]['id'])]for name in sorted(selected)]
-            writer=csv.DictWriter(stream,list(rows[0]),delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
+            write_csv_stream(stream, rows, list(rows[0]), delimiter='\t')
     write_packed(raw/'baseline-inputs.json.gz', cached, parents=False, mtime=0)
     table=[]
     for name in sorted(selected,key=lambda n:int(by[n]['id'])):

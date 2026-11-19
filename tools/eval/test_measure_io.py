@@ -166,6 +166,10 @@ class MeasurementIOAssertions:
         stream = io.StringIO()
         write_csv_stream(stream, [dict(value='a,\n"b"')], ['value'], header=False)
         self.assertEqual(stream.getvalue(), '"a,\n""b"""\n')
+        stream = io.StringIO(newline='')
+        write_csv_stream(stream, [dict(name='a\t"b"', value='μ\nend')],
+                         ['name', 'value'], delimiter='\t', lineterminator='\r\n')
+        self.assertEqual(stream.getvalue(), 'name\tvalue\r\n"a\t""b"""\t"μ\nend"\r\n')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             module, source = root/'modules', root/'source'

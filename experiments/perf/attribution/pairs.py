@@ -9,7 +9,6 @@ usage (heavy group, one job):
   python3 experiments/perf/attribution/pairs.py --tree T --run NAME [--pairs 10]
 """
 import argparse
-import csv
 import gzip
 import json
 import statistics
@@ -20,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.run import record_inputs  # noqa: E402
+from tools.common import write_csv_stream
 RUN = ROOT/'experiments/perf/attribution/run.py'
 
 
@@ -58,9 +58,7 @@ def main():
                          native_us=measured['native'], aot_us=measured['aot'],
                          ratio=measured['aot']/measured['native']))
         with (raw/'pairs.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(stream, rows, list(rows[0]), lineterminator='\r\n')
         print(json.dumps(rows[-1]), flush=True)
     ratios = [row['ratio'] for row in rows]
     summary = dict(pairs=len(rows), iterations=args.count, cpus=args.cpus,

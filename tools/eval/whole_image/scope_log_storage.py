@@ -13,6 +13,7 @@ sys.path.insert(0,str(CODE));sys.path.insert(0,str(CODE.parents[2]))
 from retention import load_records
 from scope_fields import ONE
 from tools.kvm_guest import guest
+from tools.common import write_csv_stream
 
 
 def packed_record(index,rows):
@@ -61,7 +62,7 @@ def main():
         frozen.append(dict(list=label,names=len(names),transport_rows_equal=len(actual),losses=0,
             fixture='synthetic metadata named by the real frozen list; no verifier results',new_verifier_runs=0,new_binding_replay=False))
     with(report/'frozen.csv').open('w')as stream:
-        writer=csv.DictWriter(stream,list(frozen[0]),lineterminator='\n');writer.writeheader();writer.writerows(frozen)
+        write_csv_stream(stream, frozen, list(frozen[0]))
     count=48;size=64*1024*1024
     loader=work/'loader';loader.write_text('#!/bin/busybox sh\n'
         '/bin/busybox dd if=/dev/zero of="$2.log-8388608.verifier" bs=1048576 count=64 2>/dev/null || exit 1\n'

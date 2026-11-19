@@ -15,7 +15,6 @@ usage (heavy group, one job):
   python3 experiments/perf/attribution/syscalls.py --tree T --run NAME
 """
 import argparse
-import csv
 import json
 import os
 import statistics
@@ -31,6 +30,7 @@ from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
 from experiments.perf.attribution.run import record_inputs  # noqa: E402
 from runtime.measure.host_contention import observe_host, contention_metrics  # noqa: E402
+from tools.common import write_csv_stream
 
 HERE = Path(__file__).resolve().parent
 # Iterations per mode: enough that one call is a small part of the whole, few
@@ -122,9 +122,7 @@ def write_paired(raw, rows):
     paired, summary = paired_tables(rows)
     for name, records in (('paired.csv', paired), ('paired-summary.csv', summary)):
         with (raw/name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(records)
+            write_csv_stream(stream, records, list(records[0]))
     return summary
 
 
@@ -283,9 +281,7 @@ def main():
     # Historical arm-median summaries stay intact when retained raw data is read.
     if not args.summarize_only:
       with (raw/'syscalls.csv').open('w', newline='') as stream:
-          writer = csv.DictWriter(stream, fieldnames=['mode', 'native_ns', 'aot_ns', 'ratio', 'cycles'])
-          writer.writeheader()
-          writer.writerows(table)
+          write_csv_stream(stream, table, ['mode', 'native_ns', 'aot_ns', 'ratio', 'cycles'], lineterminator='\r\n')
     print(json.dumps(summary))
 
 

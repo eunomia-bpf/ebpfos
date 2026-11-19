@@ -39,6 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.run import record_inputs  # noqa: E402
+from tools.common import write_csv_stream
 RUN = ROOT/'experiments/perf/attribution/composed.py'
 
 
@@ -111,9 +112,7 @@ def main():
                          **{'aot_published_' + mode: round(statistics.median(arms['published']), 1)
                             for mode, arms in measured['aot'].items()}))
         with (raw/'pairs.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(stream, rows, list(rows[0]), lineterminator='\r\n')
 
     summary = []
     for mode, samples in per_mode.items():
@@ -128,9 +127,7 @@ def main():
         row['pairs'] = len(samples)
         summary.append(row)
     with (raw/'composed-pairs.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(summary[0]))
-        writer.writeheader()
-        writer.writerows(summary)
+        write_csv_stream(stream, summary, list(summary[0]), lineterminator='\r\n')
     print(json.dumps(summary, indent=1))
     for row in summary:
         for key in ('composed_over_native', 'composition_cost_aot', 'image_cost'):

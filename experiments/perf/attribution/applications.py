@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
+from tools.common import write_csv_stream
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
@@ -389,8 +390,7 @@ def checkpoint(raw, rows):
     for row in rows:
         groups.setdefault(row['mode'], []).append(row)
     with (raw/'pairs.csv').open('w',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
-        writer.writeheader();writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     summary=[]
     for mode,samples in sorted(groups.items()):
         ratios=[r['cost_ratio'] for r in samples]

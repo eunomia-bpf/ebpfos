@@ -15,6 +15,7 @@ import shlex
 import tempfile
 
 from tools.kvm_guest import guest
+from tools.common import write_csv_stream
 
 
 def workload_script(cases):
@@ -185,8 +186,7 @@ def run(config, raw, work):
                 comparisons.append(comparison)
     for name, rows in [('timings.csv', results), ('comparison.csv', comparisons)]:
         with (raw/name).open('w') as stream:
-            writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
-            writer.writeheader();writer.writerows(rows)
+            write_csv_stream(stream, rows, list(rows[0]))
     if not all(r['matched'] for r in comparisons):
         raise RuntimeError('AOT/native output mismatch; raw results retained' if aot else
                            'native and linked workload outputs differ; see comparison.csv')

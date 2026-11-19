@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.toolchain import path as tool_path  # noqa: E402
+from tools.common import write_csv_stream
 
 HERE = Path(__file__).resolve().parent
 
@@ -273,9 +274,7 @@ def main():
             writer.writerow([index, arm, mode, '%.0f' % value])
     if switches:
         with (out/'switches.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(switches[0]))
-            writer.writeheader()
-            writer.writerows(switches)
+            write_csv_stream(stream, switches, list(switches[0]), lineterminator='\r\n')
         for label in ('publish', 'rollback'):
             times = [row['seconds'] for row in switches if row['switch'] == label]
             if times:
@@ -301,9 +300,7 @@ def main():
                          if len(ratios) > 1 and statistics.mean(ratios) else None,
                          pairs=args.pairs))
     with (out/'composed.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]), lineterminator='\r\n')
     print(json.dumps(rows, indent=1))
     # The run's own noise floor, so a reader can tell a resolvable difference
     # from this run's spread.
