@@ -98,6 +98,19 @@ Read this first; the long file carries the measurements and their derivations.
   compiled body rests, at this point, on the body's correspondence with its
   source — which is precisely what the case study's author chooses. The
   verifier does not detect it; Option A's argument says it need not.
+- **The admitted body ran, and the admitted load is the ordinary null path.**
+  `judge.py` records `witnessed_c0` as "2 of 2 phases ran its published body",
+  and `witness.json` names program id 5 at `0xffffffffa0000014`, 469 bytes.
+  The source test is `if (!folio || xa_is_value(folio))`, so the block holding
+  instruction 24 is entered on **every null result** too, and this workload
+  (ext4 create/read/rename/symlink/stat plus a loopback stream) is not shmem
+  or swap — so on a null result instruction 24 is `*(u64 *)(0 + 0x0)`, a null
+  dereference that probe mode turns into zero. What is **not** established is
+  that the load faulted in this run: `kernel.log` has no fault line and the
+  harness records a program id, not a per-instruction count. That sharpens
+  rather than weakens the finding — the verifier admitted a null read on the
+  common path, and "a faulting read yields zero" is Option A's own wording for
+  why that is not a memory error.
 
 ## What is open
 
