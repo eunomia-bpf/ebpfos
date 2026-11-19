@@ -1426,15 +1426,10 @@ class Measurement(unittest.TestCase):
         self._resume_refuses_a_raw_without_image_observations()
         self._resume_refuses_when_a_read_image_changed()
         self._resume_accepts_a_raw_whose_images_still_match()
+        self._retained_record_uses_its_saved_image_observation()
 
-    def test_a_retained_record_names_the_image_it_read_and_the_one_that_replaced_it(self):
-        """A rung's record is the only evidence once the tree replaces its image.
-
-        The persistent tree rewrites `inputs/aot.bzImage` in place, so a path in
-        a retained config names a file, not a build. The record therefore states
-        each image's size and mtime, and says whether that file predates the
-        attempt (so the attempt read it) or arrived afterwards (so it did not).
-        """
+    def _retained_record_uses_its_saved_image_observation(self):
+        """Current file mtimes do not establish a retained attempt's inputs."""
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             raw = p/'raw'
@@ -1445,18 +1440,24 @@ class Measurement(unittest.TestCase):
             start = 1_000_000_000
             for name in (read_image, later_image):
                 os.utime(name, ns=(start*10**9, start*10**9))
-            (raw/'first.json').write_text('{}\n')          # the attempt's own earliest file
-            os.utime(raw/'first.json', ns=((start+10)*10**9,)*2)
-            os.utime(later_image, ns=((start+60)*10**9,)*2)
             config = dict(native_vmlinux=str(read_image),
                           boot=dict(native_image=str(later_image),
                                     aot_image=str(read_image)))
-            identity = measure.image_identity(config, measure.attempt_start_ns(raw))
+            saved = raw/'image-inputs.json'
+            saved.write_text(json.dumps(measure.image_inputs(config)))
+            later_image.write_bytes(b'replacement with more bytes')
+            os.utime(later_image, ns=((start+60)*10**9,)*2)
+            read_image.rename(p/'moved.bzImage')
+            with patch.object(measure, 'image_inputs', side_effect=AssertionError('current image read')):
+                identity = measure.image_identity(raw)
             state = {Path(fact['path']).name: fact['state'] for fact in identity}
-            self.assertEqual(state['read.bzImage'], 'read by this attempt')
-            self.assertEqual(state['later.bzImage'], 'replaced after this attempt')
+            self.assertEqual(set(state.values()),
+                             {'recorded at attempt start; execution unestablished'})
             self.assertEqual({Path(fact['path']).name: fact['bytes'] for fact in identity},
                              {'read.bzImage': 3, 'later.bzImage': 3})
+            self.assertEqual({fact['mtime_ns'] for fact in identity}, {start*10**9})
+            saved.rename(raw/'old-image-inputs.json')
+            self.assertEqual(measure.image_identity(raw), [])
 
     def _resume_refuses_a_raw_without_image_observations(self):
         """Command equality does not establish the image a stage used.

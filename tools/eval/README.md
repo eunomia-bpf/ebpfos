@@ -24,6 +24,11 @@ configuration-time source observation, not an image build receipt. Resume
 keeps that attempt's saved observation; legacy attempts remain unrecorded.
 Retained republication copies the original receipt without consulting today's
 checkout or tree source record.
+Reports also display the attempt's saved `raw/image-inputs.json` observations,
+including exact nanosecond timestamps. A current file that predates a raw
+folder is not evidence that a historical attempt read it. Missing legacy
+observations stay empty; report publication never fills them from current
+image paths, and file observations alone establish no guest execution.
 Accepted cohort references and scoped historical sources are declared in
 `experiments/measure/function-table/config.json`, without verdict values.
 An explicitly cancelled replay has its own lifecycle row; an exit code never

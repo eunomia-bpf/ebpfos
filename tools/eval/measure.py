@@ -727,41 +727,26 @@ def image_inputs(config):
     return observations
 
 
-def image_identity(config, since_ns):
-    """Name the images a retained attempt read, without a digest.
+def image_identity(raw):
+    """Display the attempt's saved file observations, never today's files.
 
-    A rung's record is the only evidence left for a configuration whose image
-    the persistent tree later replaced in place, and a path alone does not tie
-    the numbers to one build (CORE, 2026-11-19). Size and mtime are the same
-    observations `image_inputs` records for the resume gate; here they are
-    written where a reader can see them. A file whose mtime is later than the
-    attempt's own earliest record cannot be what that attempt read, so it is
-    marked as today's file rather than passed off as the measured one.
+    Size and mtime are observations at attempt start, not a content identity
+    or proof that a guest executed an image. Legacy missing records stay empty.
     """
-    observed = image_inputs(config)
+    from tools.eval.function_table import load
+    observed = load(Path(raw)/'image-inputs.json') or {}
     named = []
     for path, facts in observed.items():
         if facts is None:
-            named.append(dict(path=path, bytes=None, mtime=None, state='absent now'))
+            named.append(dict(path=path, bytes=None, mtime=None, mtime_ns=None,
+                              state='recorded absent at attempt start'))
             continue
-        after = facts['mtime_ns'] > since_ns
         named.append(dict(path=path, bytes=facts['bytes'],
+                          mtime_ns=facts['mtime_ns'],
                           mtime=datetime.fromtimestamp(facts['mtime_ns']//10**9, timezone.utc)
                               .isoformat(timespec='seconds'),
-                          state='replaced after this attempt' if after else 'read by this attempt'))
+                          state='recorded at attempt start; execution unestablished'))
     return named
-
-
-def attempt_start_ns(raw):
-    """The attempt's earliest own file, which bounds what it could have read."""
-    raw = Path(raw)
-    stamps = []
-    for path in list(raw.rglob('*')):
-        try:
-            stamps.append(path.stat().st_mtime_ns)
-        except OSError:
-            continue
-    return min(stamps) if stamps else None
 
 
 def retain_image_inputs(raw, observed, *, resume=False):
@@ -1117,6 +1102,8 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
         receipt['image_inputs'] = str(raw/'image-inputs.json')
     from tools.eval.function_table import measurement_identity
     receipt.update(measurement_identity())
+    identity = image_identity(raw)
+    receipt['image_identity'] = identity
     receipt['source_state_observation'] = config.get('source_state_observation')
     # Running a fresh metadata command does not rebuild its supplied image,
     # compiler census or compiled bodies. Cohort freshness is explicit input
@@ -1139,8 +1126,14 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     lines = ['# Kernel measurement', '', 'Path: '+path+'. Stage: '+stage+'.', '', 'Scope: '+config.get('input_scope', 'Configured C definitions; missing stage evidence remains unknown.') , '',
              'Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?', '',
              'Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `'+str(raw)+'`.', '',
-             'Definition image: `'+str(definition_image)+'`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.', '',
-             '| Measure | Definitions |', '|---|---:|']
+             'Definition image: `'+str(definition_image)+'`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.', '']
+    if identity:
+        lines += ['Image file observations recorded at attempt start (execution is separate evidence):', '']
+        for fact in identity:
+            lines.append('- `'+fact['path']+'` — '+(str(fact['bytes'])+' B, '+fact['mtime']
+                          if fact['bytes'] is not None else 'recorded absent')+'; '+fact['state']+'')
+        lines.append('')
+    lines += ['| Measure | Definitions |', '|---|---:|']
     for row in summary:
         lines.append('| '+row['metric']+(' / '+row['cause'] if row['cause'] else '')+' | '+str(row['value'] if row['value'] != '' else 'unknown')+' |')
 
