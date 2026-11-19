@@ -3206,3 +3206,5 @@ launching a dead command. `pytest tools/eval tools/aot/test_rung.py`: 58 passed,
 deselected, 4 subtests. Consequence worth stating: a matrix cell or census cannot run
 until those two modules return or the cells are re-pointed; I made the failure explicit
 and invented no replacement pipeline.
+
+USECASE 2026-11-19 14:00 UTC: 053ea39591 completes the missing case-study-3, case-study-4 and M5 retained-evidence cards in docs/paper-milestones.md, before the Freeze section. Existing acceptance criteria, milestone goals, approved case-study list and other cards are unchanged. The cards name each earlier kernel/image and link canonical experiment analyses/CSVs; case 3 retains actual within-pair +157396 us maximum gap and separates ROS 2/trace evidence, case 4 separates helper engagement from application request entry, and M5 keeps 1301/1402/1460 cohorts distinct with their host limits. Status explicitly records the unestablished frozen confirmation and full goals. The USECASE write-up assignment is complete in both experiment analyses and milestone cards. Prose only, diff --check passed; no new run, code, test, benchmark setting, paper or design change.
