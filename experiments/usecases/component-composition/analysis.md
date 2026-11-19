@@ -8383,3 +8383,28 @@ record the design already promises), or **narrow it for a stated reason** and
 accept the tier movement, with the number of affected definitions measured
 first. The one thing the recorded constraint rules out is adding a refusal
 without a design reason.
+
+### The size of a narrowing is not measurable from the data we have
+
+The obvious next number — "how many of the 22,061 verified definitions would
+lose their tier if `address_word` were narrowed" — cannot be read from the
+frozen record, and it is worth saying so rather than estimating.
+
+- The census record (`entries.csv`, 31,750 rows; 22,061 `verified`) carries
+  `first_error_class`, `first_diagnostic`, `verified_error`, `log_level` and
+  instruction counts. Every one of the 22,061 verified rows has
+  `first_error_class = verified`, i.e. no error at all, so nothing in the row
+  says which relaxation the body used.
+- `grep address_word diagnostics.json` returns **0**: the verifier emits no
+  diagnostic when it takes the branch, by design — the branch succeeds
+  silently, so a log-level record would only appear if the rule were to fail.
+- The per-function `ebpfos.verifier.scope` metadata that would answer it is
+  exactly the record that is missing (previous section), and it is produced at
+  compile time by `scope::record` calls the `address_word` path does not make.
+
+So the count needs either a compile-time tag (add `scope::record(f,"A")` on the
+`address_word` path, recompile, count) or a verifier-side counter (a diagnostic
+or counter on the branch, rebuild the kernel, rerun the census). Both are build
+changes, and the freeze says one image, one build — so this is a number to
+measure in the next window, not one to infer now. Stated as a limit, not
+papered over.
