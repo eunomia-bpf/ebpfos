@@ -25,7 +25,7 @@ import threading
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize  # noqa: E402
