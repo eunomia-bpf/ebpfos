@@ -12,6 +12,7 @@ import time
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from tools.common import write_packed as write_packed_json
+from tools.common import read_packed_json
 
 def write_packed(path,value):
     write_packed_json(path, value, parents=False, sort_keys=True)
@@ -98,7 +99,7 @@ def bundle_completed_logs(raw):
     raw=Path(raw)
     result=raw/'result.json.gz'
     if not result.is_file() or not (raw/'compile').is_dir():return False
-    if json.loads(gzip.decompress(result.read_bytes())).get('pending')!=0:return False
+    if read_packed_json(result, binary=True).get('pending')!=0:return False
     from retention import bundle_raw
     bundle_raw(raw/'compile')
     return True
@@ -109,22 +110,22 @@ def finish_closures(raw,jobs=4,update_status=True):
     raw=Path(raw).resolve()
     terminal=raw/'result.json.gz';publication=raw/'stream-publication.json.gz'
     if not terminal.is_file()or not publication.is_file():return None
-    counts=json.loads(gzip.decompress(terminal.read_bytes()))
+    counts=read_packed_json(terminal, binary=True)
     if counts.get('pending')!=0:return None
-    snapshot=json.loads(gzip.decompress(publication.read_bytes()))
+    snapshot=read_packed_json(publication, binary=True)
     if counts.get('completed')!=counts.get('total')or snapshot['counts']!=counts:
         raise ValueError('terminal result and published whole-image cohort differ')
     out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/raw.name/'closure-completed'
     capsule=raw/'object-closure/closure-completed/completion.json.gz'
     if capsule.is_file():
-        result=json.loads(gzip.decompress(capsule.read_bytes()))
+        result=read_packed_json(capsule, binary=True)
     else:
         from object_closure import measure
         previous=[]
         for source in sorted((ROOT/'results').glob('wk-open-image-*'),reverse=True):
             if source==raw or source.name>=raw.name:continue
             marker=source/'result.json.gz'
-            if marker.is_file()and json.loads(gzip.decompress(marker.read_bytes())).get('pending')==0:
+            if marker.is_file()and read_packed_json(marker, binary=True).get('pending')==0:
                 previous.append(source)
             if len(previous)==2:break
         result=measure(raw,out,jobs,raw_subdir=Path('closure-completed'),reuse_from=previous)

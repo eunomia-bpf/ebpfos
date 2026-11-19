@@ -4,6 +4,7 @@ from collections import Counter
 import gzip,json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
+from tools.common import read_packed_json
 from runtime.measure.measurement import table
 from object_closure import published_rows
 from checkpoint_delta import compare,first_stop
@@ -15,11 +16,11 @@ def main():
  else:
   state=json.loads((ROOT/'.build/wk-whole-kernel/prefix-refresh-current.json').read_text());raw=Path(state['raw']);out=Path(state['out'])
  snapshot=raw/'full-comparison-inputs.json.gz'
- if snapshot.exists():data=json.loads(gzip.decompress(snapshot.read_bytes()))
+ if snapshot.exists():data=read_packed_json(snapshot, binary=True)
  else:
   current=ROOT/'results/wk-open-image-20261018T152115Z';after,published=published_rows(current)
   assert published['counts']['pending']==0 and len(after)==20965
-  data=json.loads(gzip.decompress((raw/'comparison-inputs.json.gz').read_bytes()));data['after']=after
+  data=read_packed_json(raw/'comparison-inputs.json.gz', binary=True);data['after']=after
   snapshot.write_bytes(gzip.compress(json.dumps(data).encode(),mtime=0))
  joined,counts,advances=compare(data['before'],data['after'],set(data['busybox']),set(data['scheduler']))
  for name,rows in [('full-comparison-functions',joined),('full-comparison-counts',counts),('full-admitted-past-class',advances)]:table(out,name,rows)

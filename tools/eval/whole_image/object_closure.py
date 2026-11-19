@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import argparse,csv,gzip,json,sys
-from tools.common import json_lines, thread_map, write_packed
+from tools.common import json_lines, thread_map, write_packed, read_packed_json
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from retention import retained_loads, load_records
 from call_free_closure import complete_loaded
@@ -23,7 +23,7 @@ def published_rows(source):
     publication=source/'stream-publication.json.gz'
     if not publication.is_file():
         return list(json_lines(source/'per-function.jsonl.gz')),None
-    snapshot=json.loads(gzip.decompress(publication.read_bytes()))
+    snapshot=read_packed_json(publication, binary=True)
     rows=[]
     for index in range(snapshot['batch']+1):
         rows.extend(json_lines(source/'batches'/f'{index:04d}'/'per-function.jsonl.gz'))

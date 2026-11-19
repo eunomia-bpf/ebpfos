@@ -73,6 +73,7 @@ import argparse,csv,gzip,json,os,sys,time
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
+from tools.common import read_packed_json
 from object_closure import published_rows
 from report import owner
 from scheduler_kinds import KINDS,kind
@@ -153,7 +154,7 @@ def main():
         before,after=comparison_sources(a.before.resolve(),a.after.resolve(),a.follow_current)
         publication=after/'stream-publication.json.gz'
         if publication.exists():
-            state=json.loads(gzip.decompress(publication.read_bytes()))
+            state=read_packed_json(publication, binary=True)
             cursor=(str(before),str(after),state['batch'])
             if cursor!=seen:
                 result=render(before,after);seen=(str(before),str(after),result['batch']);print(json.dumps(result['counts']),flush=True)
@@ -172,6 +173,6 @@ def comparison_sources(before,after,follow_current=False):
     for raw in current.parent.glob('wk-open-image-*'):
         terminal=raw/'result.json.gz'
         if raw.name<current.name and terminal.is_file():
-            if json.loads(gzip.decompress(terminal.read_bytes())).get('pending')==0:
+            if read_packed_json(terminal, binary=True).get('pending')==0:
                 candidates.append(raw)
     return (max(candidates,key=lambda raw:raw.name)if candidates else before),current

@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from runtime.measure.measurement import table
 from object_closure import measure,published_rows
 from checkpoint_delta import compare
-from tools.common import json_lines, write_packed
+from tools.common import json_lines, write_packed, read_packed_json
 
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text());source=Path(state['raw'])
@@ -16,7 +16,7 @@ def main():
  prior=ROOT/'results/wk-open-image-20261018T032107Z'
  before,_=published_rows(prior)
  result=measure(source,out,4,raw_subdir=Path(name),reuse_from=[prior])
- raw=Path(result['raw']);snapshot=json.loads(gzip.decompress((raw/'input-snapshot.json.gz').read_bytes()))['publication']
+ raw=Path(result['raw']);snapshot=read_packed_json(raw/'input-snapshot.json.gz', binary=True)['publication']
  after=[]
  for index in range(snapshot['batch']+1):
   after.extend(json_lines(source/'batches'/f'{index:04d}'/'per-function.jsonl.gz'))

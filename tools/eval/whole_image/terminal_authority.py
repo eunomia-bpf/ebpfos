@@ -2,9 +2,8 @@
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
-from tools.common import thread_map, write_packed
+from tools.common import thread_map, write_packed, read_packed_json
 
 
 HEADER = ['function', 'btf_id', 'offset', 'size']
@@ -19,7 +18,7 @@ def publish_counts(raw, output, filename='terminal-authority-counts.csv'):
     path = Path(raw)/'terminal-field-authority.json.gz'
     if not path.is_file():
         return None
-    summary = json.loads(gzip.decompress(path.read_bytes()))['summary']
+    summary = read_packed_json(path, binary=True)['summary']
     destination = Path(output)/filename
     with destination.open('w') as stream:
         writer = csv.writer(stream, lineterminator='\n')

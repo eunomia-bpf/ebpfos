@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
-from tools.common import json_lines, write_packed, write_csv_stream
+from tools.common import json_lines, write_packed, write_csv_stream, read_packed_json
 
 
 def capture(raw, previous, rows, prior_roots, regressed=()):
@@ -70,7 +70,7 @@ def publish(raw, previous, output):
     """Add retention evidence before a scoped successor can retire its inputs."""
     raw, previous, output = Path(raw), Path(previous), Path(output)
     rows = list(json_lines(raw/'per-function.jsonl.gz'))
-    prior = json.loads(gzip.decompress((previous/'result.json.gz').read_bytes()))['root_rows']
+    prior = read_packed_json(previous/'result.json.gz', binary=True)['root_rows']
     stops = output/'first-stop-functions.csv'
     with stops.open() as stream:
         regressed = {r['function'] for r in csv.DictReader(stream) if r['movement']=='regressed'}

@@ -4,6 +4,7 @@ from collections import Counter
 import gzip,json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
+from tools.common import read_packed_json
 from runtime.measure.measurement import table,table_rows
 from checkpoint_delta import compare,first_stop
 from object_closure import prior_proofs
@@ -11,16 +12,16 @@ from report import owner
 
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/prefix-refresh-current.json').read_text());raw=Path(state['raw']);out=Path(state['out'])
- data=json.loads(gzip.decompress((raw/'comparison-inputs.json.gz').read_bytes()))
+ data=read_packed_json(raw/'comparison-inputs.json.gz', binary=True)
  joined,counts,advances=compare(data['before'],data['after'],set(data['busybox']),set(data['scheduler']))
  for name,rows in [('comparison-functions',joined),('comparison-counts',counts),('admitted-past-class',advances)]:table(out,name,rows)
  snapshot=raw/'older-closure-snapshot.json.gz'
- if snapshot.exists():old=set(json.loads(gzip.decompress(snapshot.read_bytes())))
+ if snapshot.exists():old=set(read_packed_json(snapshot, binary=True))
  else:
   proofs=prior_proofs([ROOT/'results/wk-open-image-20261018T032107Z'])
   old={r['function']for r in data['before']if(r['function'],r.get('verdict_cache_key'))in proofs}
   snapshot.write_bytes(gzip.compress(json.dumps(sorted(old)).encode(),mtime=0))
- prefix={r['function']for r in data['after']};current={r['function']for r in json.loads(gzip.decompress((raw/'records.json.gz').read_bytes()))if r['emitted_closure_complete']}
+ prefix={r['function']for r in data['after']};current={r['function']for r in read_packed_json(raw/'records.json.gz', binary=True)if r['emitted_closure_complete']}
  table(out,'closure-comparison',[dict(function=name,before_emitted_closure=int(name in old),after_emitted_closure=int(name in current),change='gained'if name not in old else'retained'if name in current else'not established',scope='matched original in current prefix; actual object/recipe capsules,not source equivalence')for name in sorted((old&prefix)|current)])
  table(out,'closure-delta',[dict(matched_prefix_functions=len(prefix),before_emitted_closures=len(old&prefix),after_emitted_closures=len(current),gained=len(current-old),lost=len((old&prefix)-current),older_positive_suffix_pending=len(old-prefix),new_compiler_calls=0,new_KVM_calls=0,new_links=0)])
  causes=Counter();assembly=Counter()

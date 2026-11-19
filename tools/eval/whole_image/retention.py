@@ -15,7 +15,7 @@ from collections import defaultdict
 from zipfile import ZIP_STORED, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import json_lines
+from tools.common import json_lines, read_packed_json
 
 
 METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz',
@@ -51,7 +51,7 @@ def preserve_completed_clock(directory):
     """Retain the final measured clock without the cache's large GC manifests."""
     path = directory/'cache-metrics.json.gz'
     if not path.exists(): return
-    data = json.loads(gzip.decompress(path.read_bytes()))
+    data = read_packed_json(path, binary=True)
     if not data.get('complete'): return
     clock = dict(elapsed_seconds=data['elapsed_seconds'], complete=True,
         scope='through first report/audit/publication and payload retention; before cache pruning')

@@ -6,12 +6,13 @@ import csv, gzip, io, json, subprocess, sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(Path(__file__).parent))
+from tools.common import read_packed_json
 from runtime.measure.measurement import table
 from headline_changes import published_snapshot, recent_changes, differences, signature
 
 
 def report(raw,out):
-    data=json.loads(gzip.decompress((raw/'inputs.json.gz').read_bytes()))
+    data=read_packed_json(raw/'inputs.json.gz', binary=True)
     snapshots=data['snapshots']
     latest=snapshots[0]
     result=recent_changes(latest['ledger'],latest['sources'],data['withdrawals'],snapshots,limit=3)
