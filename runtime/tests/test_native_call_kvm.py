@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 from types import SimpleNamespace
@@ -27,9 +26,9 @@ def test_variadic_static_trampoline_load(request, tmp_path):
     from runtime.link.image import prepare
     from runtime.link.pipeline import emit
     from tools.aot.export import export_units, csv_rows
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    supplied = request.config.getoption('--runtime-tree')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+        pytest.skip('provide --runtime-tree for the shared persistent tree')
     tree = Path(supplied)
     output = request.config.getoption('--guest-results')/'variadic-trampoline'
     output.mkdir(parents=True, exist_ok=True)
@@ -79,7 +78,7 @@ def test_native_source_stack(request, tmp_path):
 def _source_address_controls(request, tmp_path, kind):
     from concurrent.futures import ThreadPoolExecutor
     from tools import toolchain
-    tree = Path(os.environ['EBPFOS_IMAGE_LINK_TREE'])
+    tree = Path(request.config.getoption('--runtime-tree'))
     work = tree/('inputs/source-address-'+kind)
     work.mkdir(parents=True, exist_ok=True)
     driver = toolchain.path('native-call-check')
@@ -97,7 +96,7 @@ def _source_address_controls(request, tmp_path, kind):
     with ThreadPoolExecutor(max_workers=2) as pool:
         objects = list(pool.map(build, (33, 34) if kind == 'atomics' else (35, 36)))
     files = {'driver': driver, **{obj.name: obj for obj in objects}}
-    baseline = os.environ.get('PERF_SOURCE_BASELINE') == '1'
+    baseline = request.config.getoption('--source-baseline')
     execute = '' if baseline else '--execute '
     command = '/driver '+execute+' '.join('/'+obj.name for obj in objects)
     launch = command+' > /output/loads.csv 2> /output/load.log\necho $? > /output/driver.rc\n'

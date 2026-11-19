@@ -51,11 +51,10 @@ def test_scalar_context(request,tmp_path, *, supplied=None, scalar_context_basel
 @pytest.mark.guest
 def test_trampoline_publication(request, tmp_path):
     """Observe replacement, result tuples and sleeping retirement through C callers."""
-    import os
     import subprocess
     from runtime.native.native_build import additional_symbols
 
-    tree = Path(os.environ['EBPFOS_RUNTIME_TREE'])
+    tree = Path(request.config.getoption('--runtime-tree'))
     module = tree/'runtime-observer'
     module.mkdir(exist_ok=True)
     source = ROOT/'runtime/tests/scalar_context_fixture.c'

@@ -20,9 +20,9 @@ def test_koperation_names_relocate_against_each_running_image(request, tmp_path)
     from concurrent.futures import ThreadPoolExecutor
     from tools import toolchain
     from tests.toolchain import ROOT
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    supplied = request.config.getoption('--runtime-tree')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+        pytest.skip('provide --runtime-tree for the shared persistent tree')
     tree = Path(supplied)
     work = tree/'inputs/koperation-rebinding'
     work.mkdir(parents=True, exist_ok=True)
@@ -135,9 +135,9 @@ def test_failed_object_does_not_abort_later_loads(request, tmp_path):
     from concurrent.futures import ThreadPoolExecutor
     from runtime.native.native_build import observer_module
     from tools import toolchain
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    supplied = request.config.getoption('--runtime-tree')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+        pytest.skip('provide --runtime-tree for the shared persistent tree')
     tree = Path(supplied)
     work = tree/'inputs/image-load-continuation'
     work.mkdir(parents=True, exist_ok=True)

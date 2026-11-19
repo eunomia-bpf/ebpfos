@@ -997,6 +997,21 @@ class Measurement(unittest.TestCase):
                     ('mode', ['native', 'views'] + (['whole-native', 'whole-views'] if whole else [])))
             self.assertIsNone(ptview.guest_options(None).inputs)
             self.assertEqual(ptview.guest_options(None).cpu, 'host,pcid=off,la57=off')
+            # The shared runtime tree reaches the guest through an explicit
+            # pytest option, without inheriting the shell's tree selection.
+            from runtime.tests import test_kernel_rule_kvm
+            settings = {'--runtime-tree': root/'tree', '--guest-results': root/'process'}
+            request = SimpleNamespace(config=SimpleNamespace(getoption=settings.get))
+            def process_guest(*args, **kwargs):
+                raw = settings['--guest-results']/'process-rule'
+                raw.mkdir(parents=True)
+                (raw/'check.rc.gz').write_bytes(gzip.compress(b'0\n'))
+                (raw/'check.stdout.gz').write_bytes(gzip.compress(
+                    b'peer isolation, thread inheritance and withdrawal passed'))
+            with patch('tools.toolchain.path', return_value=root/'check'), \
+                    patch.object(test_kernel_rule_kvm, 'guest', side_effect=process_guest) as run:
+                test_kernel_rule_kvm.test_process_scope_program(request, root/'scratch')
+            self.assertEqual(run.call_args.args[2], root/'tree/inputs/native.bzImage')
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

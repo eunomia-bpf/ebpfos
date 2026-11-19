@@ -24,7 +24,7 @@ from tests.toolchain import libbpf
 @pytest.mark.guest
 def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iterations='128'):
     """Two live containers share lower pages through every scoped switch."""
-    configured = os.environ.get('EBPFOS_RUNTIME_TREE')
+    configured = request.config.getoption('--runtime-tree')
     tree = Path(configured).resolve() if configured else None
     supplied = os.environ.get('EBPFOS_AOTDEMO_INPUTS')
     if not (tree or supplied):

@@ -79,10 +79,10 @@ perf-m10-image-field-writers:
 .PHONY: perf-m10-object-input-test
 .PHONY: perf-m10-source-address-atomics
 perf-m10-source-address-atomics:
-	EBPFOS_IMAGE_LINK_TREE=$(T) PERF_SOURCE_BASELINE=$(or $(PERF_SOURCE_BASELINE),$(PERF_ATOMIC_BASELINE),0) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/source-address-atomics runtime/tests/test_native_call_kvm.py::test_source_address_atomics
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) $(if $(filter 1,$(or $(PERF_SOURCE_BASELINE),$(PERF_ATOMIC_BASELINE),0)),--source-baseline) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/source-address-atomics runtime/tests/test_native_call_kvm.py::test_source_address_atomics
 .PHONY: perf-m10-native-source-stack
 perf-m10-native-source-stack:
-	EBPFOS_IMAGE_LINK_TREE=$(T) PERF_SOURCE_BASELINE=$(or $(PERF_SOURCE_BASELINE),0) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/native-source-stack runtime/tests/test_native_call_kvm.py::test_native_source_stack
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) $(if $(filter 1,$(or $(PERF_SOURCE_BASELINE),0)),--source-baseline) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/native-source-stack runtime/tests/test_native_call_kvm.py::test_native_source_stack
 perf-m10-object-input-test:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers
@@ -102,7 +102,7 @@ perf-m10-native-inputs:
 	llvm-dis-18 $(T)/raw/attribution/$(PERF_RUN)/native-inputs/load.bc -o $(T)/raw/attribution/$(PERF_RUN)/native-inputs/load.ll
 .PHONY: perf-m10-static-trampoline
 perf-m10-static-trampoline: $(T)/inputs/exporter/image_export
-	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN) runtime/tests/test_native_call_kvm.py::test_variadic_static_trampoline_load
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN) runtime/tests/test_native_call_kvm.py::test_variadic_static_trampoline_load
 .PHONY: perf-m10-component-versions
 perf-m10-component-versions:
 	$(PYTHON) experiments/usecases/component-composition/versions.py --tree $(T) --holder $(PERF_HOLDER) --release $(PERF_RELEASE) --scope components-view --kernel $(T)/kernel $(if $(PERF_AGENT_SOURCE),--agent-source $(PERF_AGENT_SOURCE),) --out $(T)/raw/components/$(PERF_RUN)
@@ -185,10 +185,10 @@ perf-realtime-trace-report:
 	 for reader in $$readers; do wait $$reader || status=$$?; done; exit $$status
 .PHONY: perf-koperation-rebinding
 perf-koperation-rebinding:
-	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-rebinding/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_koperation_names_relocate_against_each_running_image
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/koperation-rebinding/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_koperation_names_relocate_against_each_running_image
 .PHONY: perf-image-load-continuation
 perf-image-load-continuation:
-	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/image-load-continuation/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_failed_object_does_not_abort_later_loads
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/image-load-continuation/$(PERF_RUN) runtime/tests/test_image_tiers_kvm.py::test_failed_object_does_not_abort_later_loads
 .PHONY: perf-constant-pool-control
 perf-constant-pool-control:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) tools/aot/test_export.py::test_census_root_absent_from_native_still_enters_the_image
@@ -354,7 +354,7 @@ perf-ros2-stage:
 perf-operation-storage-control:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_component_version.py::test_cgroup_targets_keep_each_programs_actual_provider
 perf-process-rule-control:
-	EBPFOS_IMAGE_LINK_TREE=$(T) PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/process-rule runtime/tests/test_kernel_rule_kvm.py::test_process_scope_program
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN)/process-rule runtime/tests/test_kernel_rule_kvm.py::test_process_scope_program
 
 .PHONY: perf-cpu-coordinate-controls
 perf-cpu-coordinate-controls:

@@ -15,9 +15,9 @@ from tools.kvm_guest import guest
 def test_process_scope_program(request, tmp_path):
     """One process's main/thread syscalls change, its peer and withdrawal agree."""
     from tools import toolchain
-    tree = os.environ.get('EBPFOS_IMAGE_LINK_TREE')
+    tree = request.config.getoption('--runtime-tree')
     if not tree:
-        pytest.skip('set EBPFOS_IMAGE_LINK_TREE to the shared persistent tree')
+        pytest.skip('provide --runtime-tree for the shared persistent tree')
     output = request.config.getoption('--guest-results')
     checker = toolchain.path('process-rule-check')
     guest(tmp_path, output, Path(tree)/'inputs/native.bzImage', {'check': checker},

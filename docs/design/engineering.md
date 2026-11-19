@@ -40,11 +40,15 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Caller/consumer group | Distinct environment variables before → after | `os.environ` occurrences before → after | Replacement |
 | --- | ---: | ---: | --- |
 | `tools/eval/ptview.py`, `ptview_pcid.py`, `runtime/tests/test_ptview_kvm.py` | 5 → 0 | 8 → 0 | Explicit inputs, whole-read mode, PTI, CPU and image arguments; shared pytest `--guest-config` file |
+| Runtime tree selection in image-tier, kernel-rule, native-call, scalar-context and image-canary tests, with `perf.mk` callers | 3 → 0 (2 `EBPFOS_*`, 1 `PERF_*`) | 8 → 0 | Shared `--runtime-tree` and `--source-baseline` pytest arguments; attribution recipes retain their make-variable choices |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
 products. Validation uses the existing host command control, `make -n` and
 retained raw extracts; it starts no guest and builds no image.
+The first step passed queued host control 961 on `6e57bd492e`; extracting the
+retained L8 `kvm-10` and L8b `kvm-on-11` archives reproduced all 14 published
+rows, with only the new raw-directory prefix differing.
 
 ## Principles
 
