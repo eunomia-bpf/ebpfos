@@ -1,0 +1,31 @@
+cohort,arm,host_samples,host_window_seconds,host_load1_max,host_vcpu_runqueue_wait_ms,guest_steal_ticks,guest_steal_fraction,guest_cpu_counters,pinning,host_vcpu_scheduler_deltas,running_queue_observations,visible_process_samples,input_artifacts,raw
+/workspaces/store/trees/edit-loop-native/raw/attribution/20261119-minimal-compiled-stat-long/aot,.,2213,2399.732161732,15.25,53602.178862,0,0.0,"{""cpu"": {""delta_ticks"": [24831, 0, 214418, 714885, 0, 0, 5867, 0], ""steal_fraction"": 0.0, ""steal_ticks"": 0}, ""cpu0"": {""delta_ticks"": [12468, 0, 107831, 118193, 0, 0, 1507, 0], ""steal_fraction"": 0.0, ""steal_ticks"": 0}, ""cpu1"": {""delta_ticks"": [8478, 0, 73464, 156829, 0, 0, 1228, 0], ""steal_fraction"": 0.0, ""steal_ticks"": 0}, ""cpu2"": {""delta_ticks"": [14, 0, 83, 238216, 0, 0, 1688, 0], ""steal_fraction"": 0.0, ""steal_ticks"": 0}, ""cpu3"": {""delta_ticks"": [3870, 0, 33040, 201647, 0, 0, 1442, 0], ""steal_fraction"": 0.0, ""steal_ticks"": 0}}","[
+  {
+    ""vcpu"": 0,
+    ""tid"": 120707,
+    ""host_cpus"": [
+      0
+    ]
+  },
+  {
+    ""vcpu"": 1,
+    ""tid"": 120708,
+    ""host_cpus"": [
+      1
+    ]
+  },
+  {
+    ""vcpu"": 2,
+    ""tid"": 120709,
+    ""host_cpus"": [
+      2
+    ]
+  },
+  {
+    ""vcpu"": 3,
+    ""tid"": 120710,
+    ""host_cpus"": [
+      3
+    ]
+  }
+]","[{""vcpu"": 0, ""tid"": 120707, ""runtime_ns"": 1152447401768, ""runqueue_wait_ns"": 13207367182, ""timeslices"": 548857, ""sampled_span_seconds"": 2399.732161732, ""first_sample_offset_seconds"": 0.0, ""last_sample_offset_seconds"": 2399.732161732, ""final_window_sample_readable"": true}, {""vcpu"": 1, ""tid"": 120708, ""runtime_ns"": 785114542302, ""runqueue_wait_ns"": 14052212559, ""timeslices"": 641501, ""sampled_span_seconds"": 2399.732161732, ""first_sample_offset_seconds"": 0.0, ""last_sample_offset_seconds"": 2399.732161732, ""final_window_sample_readable"": true}, {""vcpu"": 2, ""tid"": 120709, ""runtime_ns"": 13736841736, ""runqueue_wait_ns"": 15059451293, ""timeslices"": 851233, ""sampled_span_seconds"": 2399.732161732, ""first_sample_offset_seconds"": 0.0, ""last_sample_offset_seconds"": 2399.732161732, ""final_window_sample_readable"": true}, {""vcpu"": 3, ""tid"": 120710, ""runtime_ns"": 360261465719, ""runqueue_wait_ns"": 11283147828, ""timeslices"": 732011, ""sampled_span_seconds"": 2399.732161732, ""first_sample_offset_seconds"": 0.0, ""last_sample_offset_seconds"": 2399.732161732, ""final_window_sample_readable"": true}]","[""{\""returncode\"": 0, \""stderr\"": \""\"", \""stdout\"": \""Group \\\""kvm\\\"" (2 parallel): running\\n\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\n Id     Status    Label      Start    \\n\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\u2550\\n 1580   Running   job-1580   15:36:56 \\n\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\n\""}""]",444,"[{""path"": ""/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"", ""bytes"": 4146176, ""mtime_ns"": 1795072083052130591}, {""path"": ""/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage"", ""bytes"": 4404224, ""mtime_ns"": 1795067538965799182}, {""path"": ""/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux"", ""bytes"": 124870864, ""mtime_ns"": 1795072077653149620}, {""path"": ""/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux"", ""bytes"": 110579552, ""mtime_ns"": 1795067531538804813}, {""path"": ""/workspaces/store/trees/edit-loop-native/inputs/feature-bits.tsv"", ""bytes"": 9174, ""mtime_ns"": 1794091118158920407}, {""path"": ""/workspaces/store/trees/edit-loop-native/inputs/export/bound-manifest.json"", ""bytes"": 15319995, ""mtime_ns"": 1795067479456844298}, {""path"": ""/workspaces/store/trees/edit-loop-native/build/.config"", ""bytes"": 54587, ""mtime_ns"": 1795073742032978389}, {""path"": ""/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen"", ""bytes"": 35877648, ""mtime_ns"": 1794961914190408168}, {""path"": ""/workspaces/repository/experiments/perf/attribution/run.py"", ""bytes"": 18413, ""mtime_ns"": 1795088874361455831}, {""path"": ""/workspaces/repository/experiments/perf/attribution/run.py"", ""bytes"": 18413, ""mtime_ns"": 1795088874361455831}, {""path"": ""/workspaces/store/trees/edit-loop-native/inputs/workloads/low-level"", ""bytes"": 844344, ""mtime_ns"": 1794710991486036315}]",/workspaces/store/trees/edit-loop-native/raw/attribution/20261119-minimal-compiled-stat-long/aot

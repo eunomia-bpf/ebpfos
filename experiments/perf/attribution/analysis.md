@@ -4363,3 +4363,57 @@ This stage is not a new kernel/image build, benchmark execution or proof of
 performance. The shared helper class is complete only when that second
 consumer and its final job arguments are migrated; older per-run executables
 remain historical inputs, not products deleted to force a rebuild.
+
+
+### Existing minimal image: long file-stat capture, November 19
+
+Job 1580 completes at 16:17:40 UTC, reader fc8c4f41fb and kernel checkout
+7538567c23, followed by retained-only report 1593 (reader 09a7b6a492). There
+are 90,836 actual RIP observations and 22,771 non-idle observations under the
+same existing reducer. The latter include 1,699 user/unknown observations.
+The sampler records 22,709 rounds, stops with the guest window and records no
+error; it does not claim all 30,000 requested rounds. ORC statuses are 86,414
+ordinary calls, 1,699 outside-image and 2,723 non-call frames. This is one
+ordinary caller observation per eligible sample, not a verified complete stack.
+
+| Leading non-idle symbol | Samples | Non-idle share | Observed caller |
+| --- | ---: | ---: | --- |
+| entry_SYSCALL_64 | 2,105 | 9.2442% | No ordinary caller row |
+| __d_lookup_rcu | 2,011 | 8.8314% | lookup_fast: 2,011 |
+| _raw_spin_lock_irqsave | 1,283 | 5.6344% | ___slab_alloc__batch_000_entry_1551: 681; free_to_partial_list__batch_006_entry_864: 601 |
+| link_path_walk | 1,065 | 4.6770% | path_lookupat: 1,065 |
+
+The observed paths are syscall entry, cached pathname lookup and allocator
+locking. These are hot paths on this minimal boot image, with staged Native
+boundaries, not identified excess costs relative to Native. The guest reports
+7,119,831,040 diagnostic work units in 2,400.01 seconds; its 0.34 us/unit text
+is instrumented output and supplies no ordinary benchmark cost ratio.
+All start/end input observations compare equal, including the selected minimal
+image/ELF stamps. The driver was kept unchanged until both capture and report
+finished. Original sample/status/timing/input records remain in
+TREE/raw/attribution/20261119-minimal-compiled-stat-long/aot; the three full
+profile/caller/host CSVs are committed as minimal-stat-*-20261119.csv.
+
+Host observations total 2,213, maximum load1 15.25, summed vCPU runqueue wait
+53,602.178862 ms over a 2,399.732161732-second host marker window. Guest steal
+deltas are zero. Other lane host work and shared helper preparation are part
+of this exposure; queue/process snapshots are retained in the host CSV/raw,
+with no exclusions or missing-value-to-zero substitution. It is not a clean-host
+claim, an isolation-configuration result or a Native gap decomposition.
+The current minimal image is now released for the owners' next configuration
+work; USECASE has no remaining guest task on it. Report 1593 reads captured
+raw only and requires neither that image nor a rebuild.
+
+After completion, 7fd6e003c8 migrates the mapped-page profile consumer to the
+same staged userspace producer as syscall pairs. Final reader requests opt
+into PERF_PREPARED_TOOLS=1; existing callers still prepare incrementally on
+demand. The existing host control executes both CLI dispatchers up to a mocked
+guest boundary with compiler/make calls rejected, and confirms the shared
+syscall helper is the supplied input. It passes one existing node in 4.87 s,
+without a new public test or guest. The eleven affected final pair/profile
+previews pass again after the forwarding change. This is preparation and
+framework behavior, not another kernel measurement. Staging and guest work
+stay explicit; old per-run executables remain retained historical inputs.
+The helper target's small recursive parallel make can flatten into ordinary
+prerequisites when the cleaned central job entry propagates -j JOBS. No CORE
+pipeline/toolchain source was changed here.

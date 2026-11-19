@@ -32,7 +32,12 @@
     "file_stat": {
       "job": 1580,
       "trial": "1795100303365657122",
-      "status": "running"
+      "status": "completed",
+      "reader_revision": "fc8c4f41fb",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261119-minimal-compiled-stat-long/aot",
+      "report_job": 1593,
+      "report_trial": "1795103377707967874",
+      "report_reader_revision": "09a7b6a492"
     }
   },
   "limits": "QMP-paused instrumentation and shared host; no Native performance ratio, per-call gap decomposition or mapped-page sweep. Source/image identities stay separate."

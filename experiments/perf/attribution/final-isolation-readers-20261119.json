@@ -13,7 +13,7 @@
   "ordering": "Preparations belong in final configuration preparation; timing and profiles follow the final image six numbers. Guest jobs serial on host CPUs0-3. Every actual queue id is recorded when submitted.",
   "host_conditions": "Coordinate other lane work through coordination.md for paired host use; retain every host/process/queue snapshot and label any contention. No automatic idle gate or sample exclusion.",
   "artifact_retention": "Coordinator owns per-configuration image-set archive/restoration. USECASE creates no source/worktree copy and requests no rebuild.",
-  "benchmark_settings": "Existing config/commands/counts/durations unchanged. Final pair/profile consumers explicitly set PERF_PREPARED_TOOLS=1; other callers retain incremental on-demand staging. Mapped consumer forwarding follows active minimal-stat completion.",
+  "benchmark_settings": "Existing config/commands/counts/durations unchanged. Final pair/profile consumers explicitly set PERF_PREPARED_TOOLS=1 and use staged paths; other callers retain incremental on-demand staging. Both consumers now share the one userspace producer.",
   "closed_history": "experiments/perf/attribution/frozen-readers-20261119.json",
   "jobs": [
     {
