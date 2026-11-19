@@ -8077,3 +8077,44 @@ The last line is also the sharpest evidence for what the case study currently
 lacks: an 8-byte load at offset 0 through a scalar that the verifier does not
 track to a pointer, on a component the image proves, accepted with no budget
 exception and no refusal.
+
+### Which approved relaxation admits it
+
+Tracing the verifier path that admits instruction 24 gives one answer, and it
+is not the memory-error rule the case study asks for.
+
+- `r7` is `r0` of `call -0x1` (`xas_load`) at instruction 15-16. `xas_load`
+  is a kfunc whose return type is `void *`, and for a component the verifier
+  marks such a return `address_word`
+  (`kernel/kernel/bpf/verifier.c:19246-19251`: "kfunc returning 'void *' is
+  equivalent to returning scalar ... a component's compiled caller stores or
+  loads through it as the source does").
+- A load through `SCALAR_VALUE && address_word` in a component program is
+  accepted by its own branch (`:10257-10282`): it sets
+  `insn_aux_data.probe_load = true` and `mark_reg_unknown`, with **no range
+  test**, because "the word arrived through an option-A probe-safe read, so the
+  kernel supplies the address and the same fault-handled read mode covers this
+  access".
+- So instruction 24 is compiled to a fault-handled probe load. A fault yields
+  zero; nothing proves the address is a live object, and nothing objects that
+  it is `0` or an odd value entry.
+
+That is `docs/design/verifier-scope.md`'s **Option A** — "reads through
+kernel-typed pointers ... a faulting read yields zero. A read is no longer
+proven to hit a live object" (approved 2026-10-25). Two things follow for the
+case study:
+
+1. `scalar`'s admission is a consequence of an **approved** relaxation, not a
+   verifier bug. The claim "a memory error is refused before the run" is
+   therefore in tension with Option A as written, and the tension is on a
+   *scalar* path: Option A's text says "kernel-typed pointers", while the rule
+   that fires here also accepts a plain scalar that merely carries the
+   `address_word` mark. `docs/design/changes.md` has no separate entry for
+   address words, and `grep` over `docs/design/*.md` and `docs/measurement.md`
+   finds no `address word` text at all; only `docs/code-map.md:797` and
+   `docs/coordinator-todo.md:11` mention them. Recorded here, `docs/` not
+   touched.
+2. Closing it is a design decision with a known shape: narrow the
+   `address_word` acceptance to a word whose value the source proves non-value
+   (or to loads that mask the low bits), rather than an unqualified
+   fault-handled load. That is a verifier rule, so it needs the operator.
