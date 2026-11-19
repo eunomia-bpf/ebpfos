@@ -341,6 +341,28 @@ def main():
                 dumps += len(list(loads[-1].glob('run/objects/*.xlated*')))
         good &= check('probe sample dumps', dumps, verdicts['verified'], 'probe-census')
 
+    # Every run's row must equal its own judgement.csv, verdict for verdict.
+    # The judge's summary line omits `record`, so a row copied from it drops
+    # those counts -- checked here instead of trusted.
+    table = HERE/'runs-2026-11-19.csv'
+    if table.is_file():
+        unmatched = []
+        for row in csv.DictReader(open(table)):
+            path = DEFAULT_TREE/'raw'/'components'/row['run']/'judgement-cells'/'judgement.csv'
+            if not path.is_file():
+                path = DEFAULT_TREE/'raw'/'components'/row['run']/'judgement'/'judgement.csv'
+            if not path.is_file():
+                unmatched.append(row['run'] + ': no judgement.csv')
+                continue
+            counted = collections.Counter(entry['verdict']
+                                          for entry in csv.DictReader(open(path)))
+            have = (int(row['judge_pass']), int(row['judge_fail']),
+                    int(row['judge_record']), int(row['judge_unknown']))
+            want = (counted['pass'], counted['fail'], counted['record'], counted['unknown'])
+            if have != want:
+                unmatched.append('%s: row %s vs file %s' % (row['run'], have, want))
+        good &= check('runs rows match their judgement.csv', unmatched, [], 'runs-2026-11-19.csv')
+
     print()
     print('ALL PASS' if good else 'FAILURES ABOVE')
     return 0 if good else 1
