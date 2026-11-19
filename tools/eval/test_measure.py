@@ -1125,6 +1125,42 @@ class Measurement(unittest.TestCase):
             self.assertEqual([r['tier'] for r in measure.image_tiers(p/'image')],
                              ['native']*4)
 
+    def test_a_census_is_a_verdict_record_and_the_manifest_answers_its_gaps(self):
+        """A census answers `verified`; what its loader lost keeps the export's label.
+
+        The export manifest labels every admitted body `trusted`, so a run built
+        from it alone reports no verified number at all (2026-11-19: 22,061
+        verified definitions of the isolation image). A census's `incomplete`
+        status is not a refusal either: its loader lost that definition, and
+        calling it native would delete a body the image runs.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            text = ('function,native_section,offset,size,replacement\n'
+                    'a,.text.a,0,8,jit\nb,.text.b,8,8,jit\nc,.text.c,16,8,jit\nd,.text.d,24,8,jit\n')
+            (p/'image.c').write_text(
+                'const char __ebpfos_aot_tiers_start[] = '+json.dumps(text)+';\n'
+                '__asm__(".globl __ebpfos_aot_tiers_end\\n.set __ebpfos_aot_tiers_end, '
+                '__ebpfos_aot_tiers_start + '+str(len(text))+'");\n'
+                'void a(void) {}\n')
+            subprocess.run(['clang-18', '-nostdlib', '-no-pie', '-Wl,-e,a',
+                            str(p/'image.c'), '-o', str(p/'image')], check=True)
+            census = p/'census'
+            census.mkdir()
+            (census/'entries.csv').write_text(
+                'object,program,function,status\n'
+                'object-0_0.o,a,a,verified\n'
+                'object-0_1.o,b,b,rejected\n'
+                'object-0_2.o,c,c,incomplete\n')
+            (p/'manifest.json').write_text(json.dumps([
+                dict(function=name, section='.text.'+name, tier='trusted')
+                for name in 'abcd']))
+            tiers = {row['function']: row['tier']
+                     for row in measure.image_tiers(p/'image', census, p/'manifest.json')}
+            # `d` is in no census row: the export admitted it, so it is trusted.
+            # `c` was tried and lost, not refused: also the export's label.
+            self.assertEqual(tiers, {'a': 'verified', 'b': 'trusted', 'c': 'trusted', 'd': 'trusted'})
+
     def test_stderr_difference_fails_the_output_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)

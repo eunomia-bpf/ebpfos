@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T031500Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "step_seconds": 20.480716997059062,
+  "completed_items": [],
+  "timestamp": "2026-11-19T04:45:39.561742+00:00",
+  "repository": {
+    "commit": "3506f5ecd821138c15556c6f1b420fa6786ef21d",
+    "drafts": "experiments/measure/rungs/04-isolation/runs.csv\nexperiments/usecases/component-composition/probe_census.py\ntools/eval/measure.py"
+  },
+  "images": [],
+  "stage_use": "fresh",
+  "input_use": "unrecorded",
+  "runtime_status": "passed",
+  "live_status": "failed"
+}

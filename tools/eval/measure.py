@@ -205,17 +205,45 @@ def image_definitions(image_path, inventory, dwarf_path, *, source_root=None, in
     return [definitions[name] for name in sorted(definitions)]
 
 
-def verdict_labels(verdicts):
+def verdict_labels(verdicts, fallback=None):
     """The verifier's verdict per definition, joined later by name or section.
 
     Read from the exporter's own manifest: one entry per admitted definition,
     carrying `function`, `section` and `tier`. Nothing here is a byte of the
     image, so a verifier change recomputes these labels and relinks nothing
     (docs/design/changes.md, 2026-11-14).
+
+    A census directory is the other record of the same fact: its `entries.csv`
+    holds one row per definition with the verifier's own `status`, and it is
+    the record that answered a definition rather than the export's label. The
+    export manifest labels a body admitted without a verifier verdict
+    `trusted`, so a row built from it alone shows no `verified` number even
+    when the census verified 22,061 definitions of this image (2026-11-19).
+
+    `fallback` is a second verdict record consulted only for the definitions
+    the first never answered -- the export manifest beside a census, so a
+    definition the census's loader lost keeps the label the export gave it
+    instead of falling to `native`.
     """
     source = Path(verdicts)
-    entries = json.loads(source.read_text()) if source.suffix == '.json' else \
-        list(csv.DictReader(source.open()))
+    if source.is_dir() and (source/'entries.csv').is_file():
+        # tools/aot/census_export.py writes one row per definition with the
+        # status the verifier returned. Three of those statuses are verdicts:
+        # `verified`, and `rejected` or `budget_exceeded`, where the verifier
+        # was asked and the body runs trusted instead. `incomplete` and
+        # `load_infrastructure` reached no verdict at all -- the census's
+        # loader lost them (2026-11-19: 2,101 `incomplete`, 1,876 of them a
+        # guest OOM). A definition the census never answered keeps the label
+        # the image's own placement gives it, which is what a run from the
+        # export manifest alone reports.
+        verdicts_by_function = {'verified': 'verified', 'rejected': 'trusted',
+                                'budget_exceeded': 'trusted'}
+        entries = [dict(function=row['function'], tier=verdicts_by_function[row['status']])
+                   for row in table(source/'entries.csv')
+                   if row['status'] in verdicts_by_function]
+    else:
+        entries = json.loads(source.read_text()) if source.suffix == '.json' else \
+            list(csv.DictReader(source.open()))
     by_function, by_section = {}, {}
     for entry in entries:
         if not entry.get('tier'):
@@ -223,10 +251,13 @@ def verdict_labels(verdicts):
         by_function[entry['function']] = entry['tier']
         if entry.get('section'):
             by_section.setdefault(entry['section'], set()).add(entry['tier'])
+    if fallback:
+        for function, tier in verdict_labels(fallback)[0].items():
+            by_function.setdefault(function, tier)
     return by_function, by_section
 
 
-def image_tiers(image_path, verdicts=None):
+def image_tiers(image_path, verdicts=None, fallback=None):
     """Read placement from the final ELF and the verdicts from their own record.
 
     Placement (offset, size, replacement) is a property of the linked image.
@@ -257,7 +288,7 @@ def image_tiers(image_path, verdicts=None):
         for row in rows:
             row['tier'] = row.get('tier') or 'native'
         return rows
-    by_function, by_section = verdict_labels(verdicts)
+    by_function, by_section = verdict_labels(verdicts, fallback)
     for row in rows:
         tier = by_function.get(row['function'])
         if tier is None and row['replacement'] == 'jit':
@@ -807,7 +838,8 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         stage = 'comparison'
         compare_stderr(boot, raw/'boot')
         stage = 'image-tiers'
-        tiers = image_tiers(definition_image, config.get('verdicts'))
+        tiers = image_tiers(definition_image, config.get('verdicts'),
+                            config.get('verdict_fallback'))
         status = 'passed'
     except (OSError, ValueError, RuntimeError) as failure:
         error = str(failure)
@@ -1119,6 +1151,10 @@ def measurement_main(argv=None):
     parser.add_argument('--verdicts', type=Path,
                         help='the exporter manifest whose per-definition verdicts label the '
                              'linked placement; the image itself carries none')
+    parser.add_argument('--verdict-fallback', type=Path,
+                        help='a second verdict record, consulted only for the definitions '
+                             'the --verdicts record never answered (the export manifest '
+                             'beside a census)')
     parser.add_argument('--live-raw', type=Path,
                         help='join the live transaction already retained in this raw folder instead of running it again')
     parser.add_argument('--ladder', type=Path,
@@ -1140,6 +1176,8 @@ def measurement_main(argv=None):
                                   'Failed/incomplete loads retain unknown execution/native status; no boot or live claim.')
     if args.verdicts:
         config = dict(config, verdicts=str(args.verdicts.resolve()))
+    if args.verdict_fallback:
+        config = dict(config, verdict_fallback=str(args.verdict_fallback.resolve()))
     if 'rungs' in config:
         return measure_ladder(args.config, args.out, raw=args.raw, resume=args.resume)
     # The tree records the configuration it holds (`tools/aot/tree.py recipe`),
@@ -1175,7 +1213,7 @@ def measurement_main(argv=None):
             # could never be published from the same raw (2026-11-18). The
             # supplied recipe wins for a stage the saved config lacks, and
             # --live-raw reaches it like it does on a fresh attempt.
-            for key in ('live', 'verdicts', 'verification_census'):
+            for key in ('live', 'verdicts', 'verdict_fallback', 'verification_census'):
                 if key in config and key not in saved_config:
                     saved_config[key] = config[key]
             return measure(dict(saved_config, measurement_rung=rung), receipt.parent.with_suffix('.csv'), Path(last['raw']),
