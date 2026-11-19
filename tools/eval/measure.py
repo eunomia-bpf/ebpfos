@@ -61,7 +61,8 @@ def memory_record(raw, stage):
     (raw/(stage+'-memory.txt')).write_text(memory)
 
 
-def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_memory=None):
+def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_memory=None,
+             invocation=None):
     status_path = raw/(stage+'-status.json')
     command_path = raw/(stage+'-command.json')
     same_command = resume and command_path.exists() and json.loads(command_path.read_text()) == argv
@@ -87,11 +88,16 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_me
     if heavy:
         memory_record(raw, stage)
     command_path.write_text(json.dumps(argv, indent=2)+'\n')
+    # Passive recording context can differ between receipts. Keep the
+    # requested task for resume and retain its exact execution separately.
+    executed = argv if invocation is None else invocation
     before = time.monotonic()
-    print(stage+': '+ ' '.join(map(str, argv)), flush=True)
+    print(stage+': '+ ' '.join(map(str, executed)), flush=True)
     with (raw/(stage+'.log')).open('w') as log:
-        result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env)
+        result = subprocess.run(executed, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env)
     status = dict(returncode=result.returncode, seconds=time.monotonic()-before)
+    if executed != argv:
+        status['invocation'] = executed
     (raw/(stage+'-status.json')).write_text(json.dumps(status)+'\n')
     from tools.eval.function_table import observe
     observe('stage', stage=stage, raw=str(raw), input_use='fresh', **status)
@@ -952,8 +958,22 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                 if not (live_root/'native').is_dir():
                     raise ValueError('retained live transaction is absent: '+str(live_root))
             else:
-                run_step(raw, 'live', [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']],
-                         resume=resume, env=dict(os.environ, **spec.get('env', {})))
+                requested = [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']]
+                environment = spec.get('env', {})
+                child_env = dict(os.environ, **environment)
+                journal = environment.get('EBPFOS_FUNCTION_EVENTS', event_journal())
+                invocation = requested
+                if journal:
+                    position = spec.get('function_events_position')
+                    if position is None:
+                        # Saved arbitrary commands keep their existing ABI;
+                        # only this child receives its legacy journal value.
+                        child_env['EBPFOS_FUNCTION_EVENTS'] = str(journal)
+                    else:
+                        invocation = [*requested[:position], '--function-events', str(journal),
+                                      *requested[position:]]
+                run_step(raw, 'live', requested, resume=resume, env=child_env,
+                         invocation=invocation)
         except (OSError, ValueError, RuntimeError) as failure:
             # A failed arm must not discard another arm's complete receipt,
             # or hide the actual atomic publication error behind exit 1.

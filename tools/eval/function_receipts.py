@@ -10,7 +10,7 @@ import tempfile
 
 import pytest
 
-from tools.eval.function_table import ACTIVE, ROOT, git_state, refresh_after_receipt
+from tools.eval.function_table import ACTIVE, ROOT, git_state, journal_events, refresh_after_receipt
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -24,10 +24,8 @@ def pytest_runtest_protocol(item, nextitem):
     key = quote(item.nodeid, safe='[]_-')
     receipt = ROOT/'results/function-checks'/started.replace(':', '')/(key+'.json')
     journal = receipt.with_suffix('.jsonl')
-    previous_journal = os.environ.get('EBPFOS_FUNCTION_EVENTS')
     try:
         journal.parent.mkdir(parents=True, exist_ok=True)
-        os.environ['EBPFOS_FUNCTION_EVENTS'] = str(journal)
         state['event_journal'] = str(journal)
     except OSError:
         pass
@@ -39,13 +37,10 @@ def pytest_runtest_protocol(item, nextitem):
     token = ACTIVE.set(state)
     before = time.monotonic()
     try:
-        yield
+        with journal_events(state.get('event_journal')):
+            yield
     finally:
         ACTIVE.reset(token)
-        if previous_journal is None:
-            os.environ.pop('EBPFOS_FUNCTION_EVENTS', None)
-        else:
-            os.environ['EBPFOS_FUNCTION_EVENTS'] = previous_journal
         try:
             finish(item, state, before)
         except Exception as error:

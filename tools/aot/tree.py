@@ -210,6 +210,7 @@ def live_config(tree, census=None):
                   for label in json.loads((tree/'inputs/export/batches.json').read_text()))
     split = -(-largest // live_transaction.GUEST_LOAD_CEILING)
     result['live'] = dict(
+        function_events_position=3,
         command=[sys.executable, '-m', 'tools.eval', 'live',
                  '--tree', str(tree), '--raw', '{raw}', '--split', str(split),
                  '--progress', '--timeout', '1800',

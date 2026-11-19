@@ -163,9 +163,14 @@ argument. Parallel guest callbacks preserve that recording context, and live
 transaction workers pass it to their nested guest thread. Measurement puts
 the journal into workload launch config, preserving command equality for
 resume, and keeps the owner's journal while establishing its own observation
-state. The legacy environment bridge remains for tree/saved-command
-boundaries that have not yet migrated; this is a compatibility step, with
-no change to test admission or measured definitions.
+state. The pytest hook scopes this context without changing process-wide
+environment values. Generated saved-command descriptors declare
+`function_events_position` for their supported CLI prefix; older arbitrary
+commands receive compatibility environment only in that child. An explicit
+saved environment selection remains authoritative. The requested command
+stays in `*-command.json` for resume; when passive arguments differ, the
+exact execution is retained as `invocation` in `*-status.json` and in the log.
+This changes no test admission or measured definition.
 Tree callers pass `TREE OUT --function-events FILE TARGET...`; the existing
 runner forwards this as a make argument, and the shared measurement command
 receives the explicit recording context. `live-in-window` accepts the same
