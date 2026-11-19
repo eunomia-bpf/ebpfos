@@ -521,3 +521,16 @@ The componentizer and `tools/aot` files sit beside the modules they cover, which
 is placement rather than sprawl; the consolidation the coordinator asked for is
 the experiment folders' copies, not those two.
 
+### Corrected experiment counts (2026-11-19 08:22)
+
+Two of the clean-up numbers describe material that was already retired, because
+a symlink and an archive look like live folders to a plain count:
+
+- `experiments/` holds **56 entries, 28 of them symlinks** into
+  `archive/history/retired-experiments/` (0 dangling) and **28 real
+  directories**. The "22 folders cited by nothing current" were among the
+  symlinks; the uncited count among live directories is **0**.
+- `experiments/proto`'s **87 qemu starters are all under
+  `experiments/proto/archive/`**. Its live part is two data folders
+  (`bitmap-loop-step`, 7 files in the other), with no `.py` and no guest.
+
