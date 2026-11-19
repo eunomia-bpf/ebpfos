@@ -524,6 +524,43 @@ class MeasurementIOAssertions:
                 {key: row[key] for key in ('id', 'function', 'compiled')} for row in records})
         self._report_json_lines_contracts()
         self._tier_projection_stream_contracts()
+        self._terminal_authority_metadata_contract()
+
+    def _terminal_authority_metadata_contract(self):
+        from tools.eval.whole_image import scope_terminal_authority as terminal
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root/'source'; source.mkdir()
+            header = b'function\tbtf_id\toffset\tsize\n'
+            (source/'terminal-field-authority.json.gz').write_bytes(
+                gzip.compress(b'{"units": []}', mtime=0))
+            (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(
+                b'{"id": 7, "function": "unfinished", "compiled": false}\n', mtime=0))
+            actual = root/'actual.tsv'; actual.write_bytes(header)
+            frozen = root/'frozen.json'; frozen.write_text('{"saved": ["unfinished"]}')
+            config = root/'config.json'
+            config.write_text(json.dumps(dict(source=str(source), functions=['unfinished'],
+                prepared_before=str(actual), prepared_after=str(actual),
+                actual_before=str(actual), frozen_names=str(frozen))))
+            raw, report = root/'raw', root/'report'
+            with patch.object(sys, 'argv', ['terminal-authority', '--config', str(config),
+                    '--work', str(root/'work'), '--raw', str(raw), '--report', str(report)]), \
+                 patch.object(subprocess, 'run', side_effect=AssertionError('unexpected collector')), \
+                 patch.object(subprocess, 'Popen', side_effect=AssertionError('unexpected guest')):
+                terminal.main()
+            summary = json.loads((raw/'summary.json').read_text())
+            self.assertEqual(summary, dict(class_functions=1, terminal_units=0,
+                before_common_rows=0, after_common_rows=0, added_rows=0, removed_rows=0,
+                new_KVM_runs=0, whole_terminal_replay=False, available_load_objects=0,
+                changed_bound_tables=0, changed_bound_row_sets=0))
+            self.assertEqual((raw/'summary.json').read_text(), json.dumps(summary, indent=2)+'\n')
+            self.assertEqual(gzip.decompress((raw/'after.tsv.gz').read_bytes()), header)
+            with (report/'F-terminal-units.csv').open() as stream:
+                self.assertEqual(next(csv.DictReader(stream))['terminal_available'], 'False')
+            with (report/'F-bound-fields.csv').open() as stream:
+                self.assertEqual(next(csv.DictReader(stream))['load_object_available'], 'False')
+            with (report/'F-frozen-fields.csv').open() as stream:
+                self.assertEqual(next(csv.DictReader(stream))['verifier_binding_replay'], 'False')
 
     def _tier_projection_stream_contracts(self):
         from tools.eval.whole_image import tiers

@@ -18,11 +18,12 @@ from scope_fields import FieldTables
 from verdict_protocol import VerdictProtocols
 
 
-from scope_class_load import save
-
-
 from scope_report import table as write
 from tools.common import read_packed_json
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2)+'\n')
 
 
 def fields(path, names):

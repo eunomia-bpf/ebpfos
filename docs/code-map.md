@@ -2064,8 +2064,8 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Read actual BTF function interfaces for compiler/import diagnostics. | [scope_btf_interfaces.py](../tools/eval/whole_image/scope_btf_interfaces.py) |
 | Compile retained units with the register-call ABI and compare saved objects. | [scope_callx_replay.py](../tools/eval/whole_image/scope_callx_replay.py) |
 | Report the complete indirect-call class and retained compiler controls. | [scope_callx_report.py](../tools/eval/whole_image/scope_callx_report.py) |
-| Compare an entire selected compiler class with retained source preparation. | [scope_class_compile.py](../tools/eval/whole_image/scope_class_compile.py) |
-| Load both compiler variants of a measured class using the saved WK recipe. | [scope_class_load.py](../tools/eval/whole_image/scope_class_load.py) |
+| Historical selected-class compiler comparison; retired builder preserved, outside the current command registry. | [scope_class_compile.py](../archive/tools/eval/whole_image/scope_class_compile.py) |
+| Historical two-compiler class loader; retired builder preserved, outside the current command registry. | [scope_class_load.py](../archive/tools/eval/whole_image/scope_class_load.py) |
 | Compare scope-only variants with every original compiled ELF. | [scope_codegen.py](../tools/eval/whole_image/scope_codegen.py) |
 | Rank a completed compiler checkpoint separately from pending admission. | [scope_compile_failures.py](../tools/eval/whole_image/scope_compile_failures.py) |
 | Count scope compiler deltas over the complete baseline, not selected pairs. | [scope_compiler_report.py](../tools/eval/whole_image/scope_compiler_report.py) |

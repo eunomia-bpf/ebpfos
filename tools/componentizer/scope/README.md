@@ -245,14 +245,18 @@ types retain their exclusions; the loop tag remains in emitted BTF. This
 repairs E preparation without enabling E in the default pipeline.
 
 `scope_header_rebuild.py` rebuilds the consumers of a changed header from
-retained commands and two explicit source trees. `scope_class_compile.py`
+retained commands and two explicit source trees. The retired
+[`scope_class_compile.py`](../../../archive/tools/eval/whole_image/scope_class_compile.py)
 compares a complete selected source class, preserving every compiler stop.
-`scope_class_load.py` uses the saved source/compiled closures, original
+[`scope_class_load.py`](../../../archive/tools/eval/whole_image/scope_class_load.py) uses the saved source/compiled closures, original
 permissions and retained image for a separate KVM comparison; its config can
 select observed failures and prior admissions while retaining all class
 provider variants. Use an explicit kernel-build directory when the BTF file
 is a symlink to a separately named retained image. Compiler and source
-comparisons do not establish a whole-image gain.
+comparisons do not establish a whole-image gain. These two archived builders
+are historical source records; current commands do not invoke them. The
+metadata-only terminal-authority reader keeps its JSON writer locally and
+does not import the retired loader.
 
 `build_compare_records.sh OUTPUT` builds the read-only `compare_records.cpp` diagnostic. `--inventory INPUT` reports every defined function’s actual scope record; `--compare MANIFEST` reads tab-separated ID, function, before path and after path columns. It reports the two records and a hash of the remaining printed LLVM IR, preserving use-list order, attributes and other metadata. Only function scope records and the textual ModuleID comment are removed for that diagnostic comparison; source_filename stays intact. Inputs can be plain or compressed. It emits no bitcode, assigns no final tier and establishes no compiler or execution-equivalence proof.
 
