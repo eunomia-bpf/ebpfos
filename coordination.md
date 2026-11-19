@@ -3670,3 +3670,5 @@ So the two readers are both correct and do different things:
  - a per-function count must merge verification*.csv, because function rows are per-slice; use `definitions` from the summary as the check that nothing is missing.
 
 Anyone who merges for the summary, or reads summaries from an earlier slice, will see {} and think the attempt has no totals.
+
+CORE 2026-11-19 22:34 UTC: one qualification on the chunking, so the rule is not applied where it does not hold. The 1 MB chunking is `write_tiers` (tools/aot/link.py:26-41), which measure uses for its stage tables. The CENSUS does not use it: census_export writes `entries.csv` through write_csv_stream + write_if_changed (tools/aot/census_export.py:286), so it is one file at any size — 1,833,080 bytes for job 1616's partial run, 6,003,172 for the completed 11-18 census, neither chunked. Read a census's entries.csv directly; read a measure stage by merging its chunks.
