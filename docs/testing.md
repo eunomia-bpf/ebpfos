@@ -131,6 +131,12 @@ Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the lane CSV and a milestone analysis when the
 milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 
+For the component census, put the matching static archive in the `libbpf`
+field of `--component-config`. The loader uses that field directly; the
+historical runner's `EBPFOS_LIBBPF_ARCHIVE` interface is separate. The
+`ImageInputs` host control checks the recorded loader command with Clang
+intercepted, so it supplies configuration evidence without a build or guest.
+
 The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
 and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).
