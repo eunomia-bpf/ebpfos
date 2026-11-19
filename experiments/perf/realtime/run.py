@@ -407,17 +407,18 @@ def plot_report(raw, rows, path):
               ('host_load1_max', 'Maximum observed host load (1 minute)'),
               ('host_vcpu_runqueue_wait_ms', 'Summed vCPU runnable wait (ms)')]
     for axis, (field, label) in zip((axes[0, 0], axes[1, 0], axes[1, 1]), fields):
+        counts = []
         for image, color, marker, name in [('native', '#2166ac', 'o', 'Native'),
                                             ('aot', '#d6604d', 's', 'Compiled')]:
             axis.plot(cycles, values(image, field), color=color, marker=marker, label=name)
             count = sum(arms[image].get(cycle, {}).get(field) is not None for cycle in cycles)
-            axis.text(.02, .96 if image == 'native' else .87,
-                      f'{name}: {count}/{len(cycles)} observations', color=color,
-                      transform=axis.transAxes, va='top', fontsize=8)
+            counts.append(f'{name}: {count}/{len(cycles)} observations')
+        axis.set_title('; '.join(counts), loc='left', fontsize=8)
         axis.set_ylabel(label)
         axis.grid(alpha=.25)
     axes[0, 0].set_yscale('log')
-    axes[0, 0].legend(loc='upper right')
+    figure.legend(*axes[0, 0].get_legend_handles_labels(), loc='upper center',
+                  bbox_to_anchor=(.5, .91), ncol=2, frameon=False)
     gaps = [(cycle, arms['aot'][cycle]['observed_max_latency_us'] -
              arms['native'][cycle]['observed_max_latency_us']) for cycle in cycles
             if all(arms[image].get(cycle, {}).get('observed_max_latency_us') is not None
@@ -425,7 +426,7 @@ def plot_report(raw, rows, path):
     axes[0, 1].axhline(0, color='0.5', linewidth=.8)
     axes[0, 1].plot([cycle for cycle, _ in gaps], [gap for _, gap in gaps],
                     marker='o', color='#5e3c99')
-    axes[0, 1].set_ylabel('Within-pair maximum gap (compiled - Native, us)')
+    axes[0, 1].set_ylabel('Within-pair maximum gap (us)\nCompiled - Native')
     axes[0, 1].grid(alpha=.25)
     for axis in axes.flat:
         axis.set_xlabel('Retained pair index')
@@ -437,7 +438,7 @@ def plot_report(raw, rows, path):
     figure.suptitle('Cyclictest: retained paired maxima and host observations\n'+raw.name)
     figure.text(.02, .025, '\n'.join([*artifacts,
         'Separate guest boots; wait sums are not wake-up latency. No host-wait subtraction or causal path attribution.']), fontsize=8)
-    figure.subplots_adjust(bottom=.18, top=.87, hspace=.42, wspace=.29)
+    figure.subplots_adjust(bottom=.18, top=.81, hspace=.48, wspace=.29)
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=160)
     pyplot.close(figure)
