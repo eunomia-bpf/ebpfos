@@ -91,6 +91,14 @@ For each milestone, when reached:
     variants are admitted, which is what `docs/case-studies.md` §2's
     "注入的内存错误全部在运行前被拒" does not yet show; the derivation is in
     that experiment's `analysis.md`, `docs/` unchanged there.
+  - The uninitialised-read half, which 1509's `uninit-slot` variant lost to
+    folding, is measured separately in a sixth form (rehearsal
+    `case2-v-uninit-byte-20261119`, a real two-phase guest): left `loader_rc 1`,
+    `linked 0`, `refused 1`, `refusal_error -13`, right `loader_rc 0`,
+    `linked 1` — `judge.py` **7 passed, 1 failed** (the structural
+    `shared_object_crosses`), `verified_scope_refusal` **passed**. The
+    verifier's sentence is `invalid read from stack R3 off=0 size=1`, the same
+    one 44 census definitions get.
   - Kernel `4e83a3af00`, configuration `04-isolation`, tree
     `/workspaces/store/trees/edit-loop-native`.
   - Tier and correctness: job **1434**, `raw/components/four-scoped-20261117`,
