@@ -1,10 +1,10 @@
 utc,class,commit,path,before_lines,after_lines,shared_implementation,proof
-2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_failures.py,291,292,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;csv-merge-rows.json
-2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_report.py,70,65,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;csv-merge-rows.json
-2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_records.py,94,92,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;csv-merge-rows.json
-2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_body_records.py,207,206,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;csv-merge-rows.json
-2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_interval.py,302,301,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;csv-merge-rows.json
-2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/test_measure.py,1563,1596,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;csv-merge-rows.json
+2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_failures.py,291,292,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;results/test-framework-cleanup-20261119/csv-merge-rows.json
+2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_report.py,70,65,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;results/test-framework-cleanup-20261119/csv-merge-rows.json
+2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_records.py,94,92,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;results/test-framework-cleanup-20261119/csv-merge-rows.json
+2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_body_records.py,207,206,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;results/test-framework-cleanup-20261119/csv-merge-rows.json
+2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/whole_image/scope_interval.py,302,301,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;results/test-framework-cleanup-20261119/csv-merge-rows.json
+2026-11-19T10:09:09.201770+00:00,csv,680dfa89f7,tools/eval/test_measure.py,1563,1596,scope_failures.write,results/test-framework-cleanup-20261119/scope-csv-merge.log;results/test-framework-cleanup-20261119/csv-merge-rows.json
 2026-11-19T10:09:09.201770+00:00,json,42786c3a2a,tools/eval/whole_image/hint_triage.py,368,368,scope_interval.read (text);hub_checks.read (binary),results/test-framework-cleanup-20261119/scope-json-merge.log
 2026-11-19T10:09:09.201770+00:00,json,42786c3a2a,tools/eval/whole_image/scope_report.py,65,62,scope_interval.read (text);hub_checks.read (binary),results/test-framework-cleanup-20261119/scope-json-merge.log
 2026-11-19T10:09:09.201770+00:00,json,42786c3a2a,tools/eval/whole_image/scope_rank.py,165,165,scope_interval.read (text);hub_checks.read (binary),results/test-framework-cleanup-20261119/scope-json-merge.log
