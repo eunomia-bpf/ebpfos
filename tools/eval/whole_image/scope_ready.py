@@ -16,7 +16,7 @@ sys.path.insert(0,str(CODE))
 import run as runner
 from scope_load import verify
 from subprograms import configure_names,collect_evidence
-from tools.common import write_csv
+from tools.common import write_csv, json_lines
 
 
 def ready_objects(directory,excluded=(),limit=None,requested=None):
@@ -53,14 +53,13 @@ def main():
     if runner.file_path(build/'loader')!=identity['compiler']['loader']:raise ValueError('loader changed')
     with gzip.open(source/'function-debug-names.tsv.gz','rt')as stream:
         configure_names(list(csv.reader(stream,delimiter='\t')))
-    with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:
-        baseline={int(r['id']):r for line in stream if(r:=json.loads(line))}
+    baseline={int(r['id']):r for r in json_lines(source/'compilation-only.jsonl.gz') if r}
     excluded=set()
     for path in a.exclude:
-        with gzip.open(path,'rt')as stream:excluded.update(int(json.loads(line)['id'])for line in stream)
+        excluded.update(int(row['id'])for row in json_lines(path))
     requested=None
     if a.selection:
-        with gzip.open(a.selection,'rt')as stream:requested=[int(json.loads(line)['id'])for line in stream]
+        requested=[int(row['id'])for row in json_lines(a.selection)]
     selection=ready_objects(raw/'load-objects',excluded,a.limit,requested)
     if requested is not None and selection!=[i for i in requested if i not in excluded]:
         raise RuntimeError('saved selection has missing or incomplete load objects')

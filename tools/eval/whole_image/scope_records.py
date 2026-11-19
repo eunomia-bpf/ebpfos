@@ -9,6 +9,7 @@ import subprocess
 from tiers import tier
 from tools.common import write_csv as write
 from tools.common import write_packed
+from tools.common import json_lines
 
 
 def packed(path, value):
@@ -31,8 +32,8 @@ def main():
         parser.error('scratch belongs on node disk')
     for folder in [args.raw, args.work, args.out]:
         folder.mkdir(parents=True, exist_ok=True)
-    with gzip.open(args.source/'compilation-only.jsonl.gz', 'rt') as stream:
-        inventory = {int(row['id']): row['function'] for line in stream if (row := json.loads(line))}
+    inventory = {int(row['id']): row['function'] for row in
+                 json_lines(args.source/'compilation-only.jsonl.gz') if row}
     with gzip.open(args.source/'source-names.gz', 'rt') as stream:
         originals = {line.split('\t', 1)[0] for line in stream if '\t' in line}
     frozen = json.loads(gzip.decompress(args.frozen.read_bytes()))

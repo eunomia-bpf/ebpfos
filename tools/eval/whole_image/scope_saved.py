@@ -14,7 +14,7 @@ from pathlib import Path
 import run as runner
 from retention import load_records
 from subprograms import configure_names,collect_evidence
-from tools.common import write_csv
+from tools.common import write_csv, json_lines
 
 
 def write(path,rows,fields):
@@ -29,8 +29,7 @@ def main():
     p.add_argument('--selection',type=Path,help='Original selection when the interrupted loader saved it')
     a=p.parse_args();raw=a.raw.resolve();report=a.report.resolve();report.mkdir(parents=True,exist_ok=True)
     with gzip.open(a.source/'function-debug-names.tsv.gz','rt')as stream:configure_names(list(csv.reader(stream,delimiter='\t')))
-    with gzip.open(a.source/'compilation-only.jsonl.gz','rt')as stream:
-        inventory={int(r['id']):r for line in stream if(r:=json.loads(line))}
+    inventory={int(r['id']):r for r in json_lines(a.source/'compilation-only.jsonl.gz') if r}
     paths=[raw/'kvm'/('cached-'+a.session+'.tar.gz')]
     paths+=sorted((raw/'kvm').glob('batch-'+a.session+'-*-output.tar.gz'))
     rows={};loads=[];cached=set();fresh=set();archives=[]

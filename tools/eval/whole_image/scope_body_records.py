@@ -1,5 +1,5 @@
 """Read emitted-body scope facts over complete, saved compiled populations."""
-import argparse,gzip,json,subprocess
+import argparse,json,subprocess
 from collections import Counter
 from pathlib import Path
 import sys
@@ -10,6 +10,7 @@ from tools.common import thread_map
 from scope_interval import read
 from tools.common import write_packed
 from tools.common import write_csv as write
+from tools.common import json_lines
 
 
 def packed(path,data):
@@ -31,12 +32,11 @@ def write_tiers(config, raw, out, tier_raw):
     for label,spec in config['inputs'].items():
         rows={int(index):row for index,row in read(spec['rows']).items()}
         before={index:dict(row) for index,row in rows.items()}
-        with gzip.open(spec['context_records'],'rt') as stream:
-            contexts={int(row['id']):row for line in stream if (row:=json.loads(line))}
+        contexts={int(row['id']):row for row in json_lines(spec['context_records']) if row}
         observations={int(row['id']):row for path in sorted((raw/label).glob('*.jsonl.gz'))
-                      for line in gzip.open(path,'rt') if (row:=json.loads(line))}
-        with gzip.open(raw/'strict-positive-recheck'/f'{label}.jsonl.gz','rt') as stream:
-            strict={int(row['id']):row for line in stream if (row:=json.loads(line))}
+                      for row in json_lines(path) if row}
+        strict={int(row['id']):row for row in
+                json_lines(raw/'strict-positive-recheck'/f'{label}.jsonl.gz') if row}
         assert set(strict)=={index for index,row in observations.items() if row['scope_closed_scalar_candidate']}
         for index,row in strict.items():
             assert row['function']==observations[index]['function']
@@ -123,8 +123,7 @@ def main():
                 for index in sorted(contexts[label])]
     for label,spec in config['inputs'].items():
         functions[label]={int(i):r for i,r in read(spec['rows']).items()}
-        with gzip.open(spec['context_records'],'rt') as stream:
-            contexts[label]={int(r['id']):r for line in stream if (r:=json.loads(line))}
+        contexts[label]={int(r['id']):r for r in json_lines(spec['context_records']) if r}
         units[label]=Path(spec['units']);ids=sorted(contexts[label]);observations[label]=[]
         assert set(ids)=={i for i,r in functions[label].items() if r['compiled']}
         aggregates[label]=digest(label)
@@ -143,8 +142,7 @@ def main():
         return label,rows
     if args.report_only:
         for label,shard,ids in jobs:
-            with gzip.open(args.raw/label/f'{shard}.jsonl.gz','rt') as stream:
-                rows=[json.loads(line) for line in stream]
+            rows=list(json_lines(args.raw/label/f'{shard}.jsonl.gz'))
             assert [(int(r['id']),r['function']) for r in rows]==[(i,functions[label][i]['function']) for i in ids]
             observations[label]+=rows
     else:

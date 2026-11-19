@@ -173,22 +173,27 @@ class MeasurementIOAssertions:
                 image={'image.bzImage': 'image'}, compiler=dict(loader='loader'))).encode()))
             (source/'function-debug-names.tsv.gz').write_bytes(gzip.compress(b'f\tf\n'))
             (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(
-                b'{"id":1,"function":"f"}\n'))
+                b'null\n{}\n{"id":1,"function":"f"}\n{"id":2,"function":"g"}\n'))
+            excluded, selected = root/'excluded.jsonl.gz', root/'selected.jsonl.gz'
+            excluded.write_bytes(gzip.compress(b'{"id":2}\n'))
+            selected.write_bytes(gzip.compress(b'{"id":1}\n{"id":2}\n'))
             def verified(build, raw, selection, rows, work, **options):
                 rows[1].update(own_body_verdict='admitted', rc=0, hidden='original detail')
                 return dict(reused=0, fresh_verdicts=1)
             argv = ['scope-ready', '--raw', str(raw), '--source', str(source),
                     '--report', str(report), '--work', str(root/'scratch-data'),
                     '--build', str(root/'prepared-inputs'),
-                    '--kernel-build', str(root/'kernel-observation')]
+                    '--kernel-build', str(root/'kernel-observation'),
+                    '--exclude', str(excluded), '--selection', str(selected)]
             with patch.object(sys, 'argv', argv), \
                     patch.object(scope_ready.runner, 'KERNEL_BUILD', root/'original-kernel'), \
                     patch.object(scope_ready.runner, 'file_path', side_effect=['image', 'loader']), \
-                    patch.object(scope_ready, 'ready_objects', return_value=[1]), \
+                    patch.object(scope_ready, 'ready_objects', return_value=[1]) as ready, \
                     patch.object(scope_ready, 'configure_names'), \
                     patch.object(scope_ready, 'verify', side_effect=verified), \
                     patch.object(scope_ready, 'collect_evidence'):
                 scope_ready.main()
+            ready.assert_called_once_with(raw/'load-objects', {2}, 128, [1, 2])
             self.assertEqual((report/'functions.csv').read_text(),
                 'id,function,compiled,verification,admitted,own_body_verdict,verdict_cached\n'
                 '1,f,True,ready,False,admitted,\n')
