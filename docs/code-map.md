@@ -2120,7 +2120,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 
 | Job | Module |
 |---|---|
-| Bound a Linux test guest independently of its Python controller; share guest-config writing, node/file/directory lookup and typed case options. | [__init__.py](../tools/kvm_guest/__init__.py) |
+| Bound a Linux test guest independently of its Python controller; pass export transport explicitly across launcher links and share guest-config writing, node/file/directory lookup and typed case options. | [__init__.py](../tools/kvm_guest/__init__.py) |
 | Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
 | Share untimed JIT instruction-pointer observations over QEMU RSP; discover register numbers from target XML and observe current_task through GS for application attribution. | [observation.py](../tools/kvm_guest/observation.py) |
 | Sample guest vCPU instruction pointers through QMP; optionally pause each round to resolve one ordinary kernel caller from the same image's ORC table. Preserve unsupported/interrupted frames and observation time explicitly. | [rip_sampler.py](../tools/kvm_guest/rip_sampler.py) |

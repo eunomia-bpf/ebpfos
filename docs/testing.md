@@ -163,8 +163,15 @@ The retained KVM check
 exports and links the selected source body, retires its compiler scratch, and
 compares its constant-table results with native execution. This check guards
 the data needed by A and B; it does not establish a completed rung.
-Set `SECTION_CENSUS_COMPILER` to the deployed `census-unit` when qualifying
+Set `--census-compiler` in the guest configuration to the deployed `census-unit` when qualifying
 a retained recipe; the existing fixture otherwise builds the current source.
+
+The shared workload configuration's `export_transport` field reaches both
+guest export generation and the owned launcher directly. The private launcher
+prefix `--export-transport VALUE` precedes its timeout/owner arguments; child
+arguments remain intact. Without an override, export generation retains its
+serial default and the launcher retains its RAM preparation default. Host
+lifecycle controls use ordinary Python children and mocked export preparation.
 
 `runtime/tests/test_section_metadata_kvm.py::test_native_provider_assembly_does_not_enter_bpf`
 imports a Clang-native function provider without carrying its machine assembly

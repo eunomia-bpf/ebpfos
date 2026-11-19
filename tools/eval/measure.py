@@ -916,10 +916,8 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         # belongs here and reads the linked image's embedded placement table.
         boot_path = raw/'boot.json'
         boot_path.write_text(json.dumps(boot, indent=2)+'\n')
-        boot_env = (dict(os.environ, KVM_EXPORT_TRANSPORT=boot['export_transport'])
-                    if boot.get('export_transport') else None)
         run_step(raw, stage, command('tools.eval', dict(config=boot_path, out=raw/'boot'), 'image-workloads'),
-                 resume=resume, env=boot_env)
+                 resume=resume)
         stage = 'comparison'
         compare_stderr(boot, raw/'boot')
         stage = 'image-tiers'

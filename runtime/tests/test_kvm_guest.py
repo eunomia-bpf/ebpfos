@@ -65,13 +65,50 @@ class GuestLifecycle(unittest.TestCase):
                        receipt=Path(receipts)/'arms.json.gz')
 
     def test_shell_controller_sigkill(self):
+        # Transport is a launcher prefix. The child's own option with the
+        # same spelling must survive both controller links unchanged.
+        from unittest.mock import patch
+        from tools.kvm_guest import cli, guest_export, owned_exec
+        for transport in ('serial', 'ram', 'compare', '', 'future-channel'):
+            script = guest_export(transport=transport)
+            self.assertEqual('/wk-export ' in script, transport != 'serial')
+            if transport != 'serial':
+                self.assertEqual(script.index('echo RT_COMPONENT_RESULTS_BEGIN') < script.index('/wk-export '),
+                                 transport == 'compare')
+            child = ['qemu-system-x86_64', '--export-transport', 'child-value']
+            for mode, suffix in [('--timeout', ['60', *child]),
+                                 ('--idle-timeout', ['60', '1234', *child]),
+                                 ('--owned-exec', ['1234', *child]),
+                                 ('--owned-exec-direct', ['1234', *child])]:
+                with patch('sys.argv', ['kvm_guest', '--export-transport', transport, mode, *suffix]), \
+                        patch('tools.kvm_guest.owned_exec') as execute:
+                    cli()
+                self.assertEqual(execute.call_args.args[1], child)
+                self.assertEqual(execute.call_args.kwargs['export_transport'], transport)
+            # Stop before any real QEMU/export preparation, while exercising
+            # the final owner's handoff to the shared transport implementation.
+            with patch('tools.kvm_guest.os.getppid', return_value=1234), \
+                    patch('tools.kvm_guest.ctypes.CDLL') as library, \
+                    patch('tools.kvm_guest.memory.prepare', return_value=('prepared',)) as prepare, \
+                    patch('tools.kvm_guest.memory.supervise', return_value=0):
+                library.return_value.prctl.return_value = 0
+                with self.assertRaises(SystemExit):
+                    owned_exec(1234, child, export_transport=transport)
+                prepare.assert_called_once_with(child, transport=transport)
+        with patch('sys.argv', ['kvm_guest', '--owned-exec', '1234', 'child']), \
+                patch('tools.kvm_guest.owned_exec') as execute:
+            cli()
+        self.assertEqual(execute.call_args.kwargs['export_transport'], 'ram')
+        self.assertEqual(guest_export(), guest_export(transport='serial'))
         with tempfile.TemporaryDirectory() as tmp:
             pidfile = Path(tmp) / 'pid'
-            code = ('import os,time; from pathlib import Path; '
+            code = ('import os,sys,time; from pathlib import Path; '
+                    'assert sys.argv[1:]==["--export-transport","child-value"]; '
                     f'Path({str(pidfile)!r}).write_text(str(os.getpid()) + chr(10)); '
                     'time.sleep(60)')
             argv = [sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
-                    '--timeout', '60', sys.executable, '-c', code]
+                    '--export-transport', 'compare', '--timeout', '60',
+                    sys.executable, '-c', code, '--export-transport', 'child-value']
             # The trailing command keeps the shell as the real controller.
             controller = subprocess.Popen(['sh', '-c', shlex.join(argv) + '; :'])
             try:
@@ -84,6 +121,11 @@ class GuestLifecycle(unittest.TestCase):
             finally:
                 if controller.poll() is None:
                     controller.kill(); controller.wait()
+
+        with GuestProcess([sys.executable, '-c', 'import time; time.sleep(60)'],
+                          timeout=.2, export_transport='serial', stdout=subprocess.PIPE) as silent:
+            silent.communicate(timeout=5)
+        self.assertEqual(silent.returncode, 124)
 
     def test_cleanup_signals_guest_group(self):
         # Optional caller observation must resume a stopped guest even when

@@ -1209,7 +1209,15 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             boot_argv = next(c.args[2] for c in run.call_args_list if c.args[1] == 'boot')
             self.assertEqual(boot_argv[:4], [sys.executable, '-m', 'tools.eval', 'image-workloads'])
             boot_call = next(c for c in run.call_args_list if c.args[1] == 'boot')
-            self.assertEqual(boot_call.kwargs['env']['KVM_EXPORT_TRANSPORT'], 'serial')
+            self.assertNotIn('env', boot_call.kwargs)
+            self.assertEqual(json.loads((p/'raw/boot.json').read_text())['export_transport'], 'serial')
+            from tools.eval.whole_image import image_workloads
+            boot = dict(native_image='native', aot_image='aot', mode='fixture',
+                        export_transport='serial', workloads=[dict(name='fixture', argv=['true'])])
+            with patch.object(image_workloads, 'guest', side_effect=InterruptedError) as launch:
+                with self.assertRaises(InterruptedError):
+                    image_workloads.run(boot, p/'transport-raw', p/'transport-work')
+            self.assertEqual(launch.call_args.kwargs['export_transport'], 'serial')
             row = next(r for r in csv.DictReader((p/'daily.csv').open()) if r['record']=='function')
             self.assertEqual(row['tier'], 'trusted')
             # The body met the trusted load, not the verifier: the cell is 0 and

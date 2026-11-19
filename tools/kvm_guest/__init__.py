@@ -57,7 +57,7 @@ def case_option(request, option, *, default=None, type=None, flag=False):
     return vars(options)[option.removeprefix('--').replace('-', '_')]
 
 
-def owned_exec(parent, argv, *, direct=False, idle=None):
+def owned_exec(parent, argv, *, direct=False, idle=None, export_transport='ram'):
     original = os.getppid()
     if original == 1 or (parent and original != parent):
         raise RuntimeError('guest controller exited before launcher startup')
@@ -67,20 +67,20 @@ def owned_exec(parent, argv, *, direct=False, idle=None):
     if os.getppid() != original:
         raise RuntimeError('guest controller exited while establishing ownership')
     if idle is not None:
-        raise SystemExit(console_watch(argv, idle, owner=parent))
+        raise SystemExit(console_watch(argv, idle, owner=parent, export_transport=export_transport))
     if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
         sys.path.insert(0,str(Path(__file__).resolve().parent))
         if __package__:
             from .memory import prepare, supervise
         else:
             from memory import prepare, supervise
-        prepared=prepare(argv, transport=os.environ.get('KVM_EXPORT_TRANSPORT', 'ram'))
+        prepared=prepare(argv, transport=export_transport)
         if prepared is not None:
             raise SystemExit(supervise(prepared))
     os.execvp(argv[0], argv)
 
 
-def console_watch(argv, seconds, owner=None):
+def console_watch(argv, seconds, owner=None, *, export_transport='ram'):
     """Forward every console byte; only silence consumes the time allowance.
 
     The owner is checked on every poll, not only through the parent-death
@@ -89,8 +89,8 @@ def console_watch(argv, seconds, owner=None):
     whenever a link forks (1075, 1141 and 1208 left 6 GiB guests for up to
     forty minutes after their owner ended).
     """
-    launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec',
-                str(os.getpid())]
+    launcher = [sys.executable, str(Path(__file__).resolve()),
+                '--export-transport', export_transport, '--owned-exec', str(os.getpid())]
     child = subprocess.Popen([*launcher, *argv], stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT)
     last_output = time.monotonic()
@@ -142,10 +142,11 @@ def available_memory_gib():
 class GuestProcess(subprocess.Popen):
     """Popen-compatible guest with an independent console inactivity timeout."""
 
-    def __init__(self, argv, *, timeout, **kwargs):
+    def __init__(self, argv, *, timeout, export_transport='ram', **kwargs):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError('guest timeout must be positive and finite')
-        command = [sys.executable, str(Path(__file__).resolve()), '--idle-timeout',
+        command = [sys.executable, str(Path(__file__).resolve()),
+                   '--export-transport', export_transport, '--idle-timeout',
                    str(timeout), str(os.getpid()), *map(str, argv)]
         self.host_reclaimed = False
         self._peak_rss_kib = None
@@ -241,7 +242,7 @@ fi
 '''
 
 
-def guest_export(directory='/output',archive='/tmp/rt-component-output.tar.gz'):
+def guest_export(directory='/output',archive='/tmp/rt-component-output.tar.gz',*,transport='serial'):
     """Keep archiver diagnostics outside the evidence frame.
 
     The fresh QEMU launcher replaces this legacy framing with RAM export,
@@ -264,13 +265,12 @@ fi
     else:
         from memory import ram_export, serial_export
     serial=serial_export(archive)
-    transport=os.environ.get('KVM_EXPORT_TRANSPORT','serial')
     if transport=='serial':return prefix+serial
     return prefix+(serial if transport=='compare' else '')+ram_export(
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
     observe('guest', image=str(image), raw=str(out), label=label,
@@ -326,7 +326,7 @@ fi
 /bin/busybox dmesg > /output/kernel.log
 /bin/busybox cat /proc/cpuinfo > /output/cpuinfo
 /bin/busybox cat /proc/version > /output/version
-'''+guest_export()+'''
+'''+guest_export(transport='serial' if export_transport is None else export_transport)+'''
 echo RT_COMPONENT_COMPLETE
 /bin/busybox sleep 1
 /bin/busybox poweroff -f
@@ -364,7 +364,7 @@ echo RT_COMPONENT_COMPLETE
                      guest_mib=guest_mib, waited_seconds=attempt * 10)
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
-        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);serial_offset=0
+        process=GuestProcess(args,timeout=timeout_seconds,export_transport='ram' if export_transport is None else export_transport,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);serial_offset=0
         try:
             while process.poll() is None:
                 with serial.open('rb') as source:
@@ -478,7 +478,8 @@ def main():
     launch = '\n'.join(config['launch']) + '\n'
     guest(work, out, args.image.resolve(), {name: Path(path).resolve()
         for name, path in config.get('files', {}).items()}, launch, 'guest',
-        memory_mib=args.memory_mib, timeout_seconds=180, retire_staging=True)
+        memory_mib=args.memory_mib, timeout_seconds=180, retire_staging=True,
+        export_transport=config.get('export_transport') or None)
     code = int(gzip.decompress((out / 'guest/launch.rc.gz').read_bytes()))
     print(json.dumps(dict(kvm_runs=1, command_exit=code)))
     if code:
@@ -487,15 +488,22 @@ def main():
 
 
 def cli():
-    if len(sys.argv) >= 4 and sys.argv[1] in ('--timeout', '--idle-timeout'):
-        seconds = float(sys.argv[2])
+    arguments = sys.argv[1:]
+    transport = 'ram'
+    if arguments[:1] == ['--export-transport']:
+        transport = arguments[1]
+        arguments = arguments[2:]
+    if len(arguments) >= 3 and arguments[0] in ('--timeout', '--idle-timeout'):
+        seconds = float(arguments[1])
         if not math.isfinite(seconds) or seconds <= 0:
             raise SystemExit('guest timeout must be positive and finite')
-        explicit = sys.argv[1] == '--idle-timeout'
-        owned_exec(int(sys.argv[3]) if explicit else os.getppid(),
-                   sys.argv[4:] if explicit else sys.argv[3:], idle=seconds)
-    elif len(sys.argv) >= 4 and sys.argv[1] in ('--owned-exec','--owned-exec-direct'):
-        owned_exec(int(sys.argv[2]), sys.argv[3:],direct=sys.argv[1]=='--owned-exec-direct')
+        explicit = arguments[0] == '--idle-timeout'
+        owned_exec(int(arguments[2]) if explicit else os.getppid(),
+                   arguments[3:] if explicit else arguments[2:], idle=seconds,
+                   export_transport=transport)
+    elif len(arguments) >= 3 and arguments[0] in ('--owned-exec','--owned-exec-direct'):
+        owned_exec(int(arguments[1]), arguments[2:],direct=arguments[0]=='--owned-exec-direct',
+                   export_transport=transport)
     elif '--config' in sys.argv or sys.argv[1:] in (['--help'], ['-h']):
         main()
     else:
