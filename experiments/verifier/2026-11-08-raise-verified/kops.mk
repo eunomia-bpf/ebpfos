@@ -570,10 +570,13 @@ kops-fault-observations:
 
 .PHONY: kops-pool-preparation-controls
 kops-pool-preparation-controls: native tools $(T)/inputs/exporter/image_export
-	PYTHONPATH=$(CURDIR) SECTION_CENSUS_COMPILER=$(C)/census-unit \
-	  WK_NATIVE_SEQUENCE_CODEGEN=$(C)/bpf-codegen SECTION_SYMBOL_EXPORT_DRIVER=$(IN)/exporter/image_export \
-	  $(PYTHON) -m pytest -q --guest --kernel-image $(IN)/native.bzImage \
+	$(PYTHON) -c 'import sys; from tools.kvm_guest import write_case_arguments; write_case_arguments(sys.argv[1], "runtime/tests/test_section_metadata_kvm.py", sys.argv[2:])' \
+	  $(RAW)/kops-pool-preparation-$(KOPS_RUN)/guest-config.json \
+	  --census-compiler $(C)/census-unit --pool-codegen $(C)/bpf-codegen \
+	  --symbol-export-driver $(IN)/exporter/image_export
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --kernel-image $(IN)/native.bzImage \
 	  --guest-results $(RAW)/kops-pool-preparation-$(KOPS_RUN) \
+	  --guest-config $(RAW)/kops-pool-preparation-$(KOPS_RUN)/guest-config.json \
 	  runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link
 
 .PHONY: kops-binding-tools kops-binding-controls kops-binding-preparation-controls kops-parameter-controls

@@ -183,9 +183,9 @@ def main():
               ('image_link.c', 'entry_bpf.c', 'kernel_rule.c', 'cgroup_rule.c')],
             str(native/'exporter-current/libbpf/libbpf.a'), '-lelf', '-lz', '-lzstd',
             '-lpthread', '-o', str(loader)], heavy=False)
-        guest_config = raw/'guest-config.json'
-        guest_config.write_text(json.dumps({'runtime/tests/test_aot_live_kvm.py':
-            ['--inputs', str(inputs)]}, indent=2)+'\n')
+        from tools.kvm_guest import write_case_arguments
+        guest_config = write_case_arguments(raw/'guest-config.json',
+            'runtime/tests/test_aot_live_kvm.py', ['--inputs', str(inputs)])
         run_step(raw, 'kvm', [sys.executable, '-m', 'pytest', '-q', '--guest',
             '--basetemp='+str(scratch/'test'), '--guest-results='+str(raw/'kvm'),
             '--guest-config='+str(guest_config),

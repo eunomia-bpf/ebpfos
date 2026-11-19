@@ -19,6 +19,14 @@ import subprocess
 import sys
 
 
+def write_case_arguments(config, case, arguments):
+    """Write one launcher's argument entry using the shared guest-config format."""
+    config = Path(config)
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(json.dumps({str(case): list(arguments)}, indent=2) + '\n')
+    return config
+
+
 def case_arguments(config, case):
     """Read guest arguments by node ID, then test file, then case directory."""
     if config is None:

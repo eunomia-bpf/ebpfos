@@ -587,7 +587,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Forward checked source BTF preconditions without optimizer assumptions. | [test_required_explicit_kvm.py](../runtime/tests/test_required_explicit_kvm.py) |
 | Native scalar context assumptions keep one checked object and its bounds. | [test_scalar_context_kvm.py](../runtime/tests/test_scalar_context_kvm.py) |
 | Complete scalar result objects retain native bounds, lifetime and layout. | [test_scalar_result_kvm.py](../runtime/tests/test_scalar_result_kvm.py) |
-| Export sectioned source bodies with the real kernel JIT, link and execute. | [test_section_metadata_kvm.py](../runtime/tests/test_section_metadata_kvm.py) |
+| Export sectioned source bodies with the real kernel JIT, link and execute; explicit guest-config tool selections feed shared preparation. | [test_section_metadata_kvm.py](../runtime/tests/test_section_metadata_kvm.py) |
 | Static side fields preserve native aliases and state across a real update. | [test_side_fields_kvm.py](../runtime/tests/test_side_fields_kvm.py) |
 | Keep safety checking when the pending verifier-state budget grows. | [test_state_budget_kvm.py](../runtime/tests/test_state_budget_kvm.py) |
 | Compiler-derived original static populations use the existing live epoch. | [test_static_roots_kvm.py](../runtime/tests/test_static_roots_kvm.py) |
@@ -2113,7 +2113,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 
 | Job | Module |
 |---|---|
-| Bound a Linux test guest independently of its Python controller; share node/file/directory guest-config argument lookup and typed case options. | [__init__.py](../tools/kvm_guest/__init__.py) |
+| Bound a Linux test guest independently of its Python controller; share guest-config writing, node/file/directory lookup and typed case options. | [__init__.py](../tools/kvm_guest/__init__.py) |
 | Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
 | Share untimed JIT instruction-pointer observations over QEMU RSP; discover register numbers from target XML and observe current_task through GS for application attribution. | [observation.py](../tools/kvm_guest/observation.py) |
 | Sample guest vCPU instruction pointers through QMP; optionally pause each round to resolve one ordinary kernel caller from the same image's ORC table. Preserve unsupported/interrupted frames and observation time explicitly. | [rip_sampler.py](../tools/kvm_guest/rip_sampler.py) |

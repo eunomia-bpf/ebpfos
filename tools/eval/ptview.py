@@ -3,12 +3,11 @@ import argparse
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
 import statistics
 import subprocess
 import sys
-from tools.kvm_guest import case_arguments
+from tools.kvm_guest import case_arguments, write_case_arguments
 
 
 FIELDS = ('run', 'mode', 'arm', 'verdict', 'checks', 'iterations', 'ns_per_pair',
@@ -40,8 +39,7 @@ def run_checks(inputs, raw, *, kernel_image=None, whole=False, pti=None,
         arguments.append('--whole')
     if pti:
         arguments += ['--pti', pti]
-    config = raw / 'guest-config.json'
-    config.write_text(json.dumps({GUEST_CASE: arguments}, indent=2) + '\n')
+    config = write_case_arguments(raw / 'guest-config.json', GUEST_CASE, arguments)
     with (raw / 'pytest.log').open('w') as log:
         return subprocess.run([sys.executable, '-m', 'pytest', '-q', '--guest',
                                '--kernel-image=' + str(kernel_image or inputs / 'bzImage'),

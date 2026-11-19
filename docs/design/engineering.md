@@ -57,6 +57,7 @@ repository's environment cleanup has finished.
 | Pointer core, side fields, enum/object epochs, object fields/lifetime, layout users and static populations | 13 → 0 (`RT_*`) | 14 → 0 | Shared guest-config inputs and declared mode flags; static populations pass the same config to the existing layout-user control, replacing the environment bridge |
 | Minimal-holder discovery control and its tree recipe | 1 → 0 (`RT_*`) | 1 → 0 | Explicit `--minimal-holders-inputs`; preparation prerequisites, workload and image selection are unchanged |
 | Memory-move and reference-inference tools, required-call controls, profile and state-budget baselines | 14 → 0 (`WK_*`, `MEMORY_*`, `NATIVE_*`, `BPF_*`) | 9 → 0 | Shared tool/input/baseline options; required-declaration and explicit wrappers forward arguments directly to their existing control |
+| Section-metadata fixture tools, shared pool preparation and its two launchers | 8 → 0 (`SECTION_*`, `WK_*`, `RT_*`) | 45 → 0 | The same guest config supplies separate compiler/driver roles and pahole; shared preparation receives explicit arguments and keeps its existing fallback |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
@@ -72,7 +73,7 @@ environment uses have been migrated.
 
 The first batch ends at `57928924c0`. Across its 15 groups, 35 `EBPFOS_*`
 selectors moved to arguments/config and three dead settings were removed;
-other prefixes were migrated by the same mechanism. The scoped table totals
+other prefixes were migrated by the same mechanism. Those first 15 groups total
 118 selectors and 109 removed `os.environ` occurrences. Final host control
 970 passes three existing items; 971 collects 122 guest items from 38 affected
 modules and deselects five host items, without executing a guest item. Details
@@ -93,8 +94,11 @@ counts include macros and historical strings and do not count live settings.
 No permanent scanner or acceptance threshold was added. Remaining work
 includes section-metadata fixture settings, transport and receipt/library
 selection, and the environment ABI still consumed by the frozen compiler.
-The section-metadata fixture has 45 literal occurrences on 42 matching lines,
-including two shared preparation-helper sites.
+The next group removes the section-metadata fixture's 45 literal occurrences
+on 42 matching lines, including two shared preparation-helper sites. Its
+launchers use the shared guest-config writer, also reused by the existing L8,
+Linux-source and live-replacement launchers. Compiler protocol variables
+consumed by frozen tools remain at that boundary; no compiled input changes.
 
 ## Principles
 
