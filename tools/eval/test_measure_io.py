@@ -296,9 +296,13 @@ class MeasurementIOAssertions:
             frozen = root/'frozen.json'
             frozen.write_text(json.dumps(dict(cohort=['μ,f', 'g', 'absent'])))
             result = tiers.project(source, entries, root/'out', frozen)
-            self.assertEqual(result['groups'], dict(unrecorded=dict(functions=2,
-                compiled=1, own_body_admitted=1, closure_complete=1, verified_linked=1)))
+            self.assertEqual(result['groups'], dict(
+                A=dict(functions=1, compiled=1, own_body_admitted=1,
+                       closure_complete=1, verified_linked=1),
+                unrecorded=dict(functions=1, compiled=0, own_body_admitted=0,
+                                closure_complete=0, verified_linked=0)))
             self.assertEqual(table(root/'out/functions-01.csv')[0]['recorded_scope_options'], 'A')
+            self.assertEqual(table(root/'out/functions-01.csv')[0]['scope_record_complete'], '0')
             self.assertEqual(table(root/'out/frozen-cohort.csv')[-1], dict(
                 function='absent', present_in_census='0', verified_linked='0'))
             # A bad entry join leaves the same function page, before results publication.
@@ -308,7 +312,7 @@ class MeasurementIOAssertions:
             self.assertEqual(len(table(root/'outside/functions-01.csv')), 2)
             self.assertFalse((root/'outside/results.csv').exists())
             # Duplicate detection still precedes decoding a later malformed line.
-            source.write_bytes(gzip.compress((json.dumps(row)+'\n') .encode()*2+b'{\n', mtime=0))
+            source.write_bytes(gzip.compress((json.dumps(row)+'\n').encode()*2+b'{\n', mtime=0))
             with self.assertRaisesRegex(ValueError, 'duplicate census name'):
                 tiers.project(source, None, root/'duplicate')
             self.assertEqual(len(table(root/'duplicate/functions-01.csv')), 1)
