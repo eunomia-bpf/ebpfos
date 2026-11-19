@@ -8095,6 +8095,12 @@ is not the memory-error rule the case study asks for.
   test**, because "the word arrived through an option-A probe-safe read, so the
   kernel supplies the address and the same fault-handled read mode covers this
   access".
+- The `& 1` test does not clear the mark either: `mask_keeps_address`
+  (`:20990-20998`) keeps `address_word` for `BPF_AND` with any mask that only
+  clears the low k bits, and `1` is one of those — the rule exists so masking
+  a pointer format's low flag bits still names an address in the same object.
+  Here the same rule keeps `r7` an "address" through the very test that is
+  meant to distinguish a value entry from a pointer.
 - So instruction 24 is compiled to a fault-handled probe load. A fault yields
   zero; nothing proves the address is a live object, and nothing objects that
   it is `0` or an odd value entry.
