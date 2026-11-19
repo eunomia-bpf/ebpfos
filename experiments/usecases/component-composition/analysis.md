@@ -8289,3 +8289,33 @@ reason in both: the base's provenance (a `void *` kfunc return) is never
 compared with what the code then does to it. Worth stating separately in the
 write-up, since "an 8-byte load through a non-pointer" and "a 4-byte field read
 through a non-pointer" are different bugs that the same rule lets through.
+
+### The admitted body ran, and the injected load sits on the NULL path too
+
+`judge.py` on the `scalar` run records `witnessed_c0` as "function:filemap_get_
+entry: **2 of 2 phases ran its published body**", with `witness.json` giving
+program id 5 at `0xffffffffa0000014`, 469 bytes, `btf_function`, stopped on a
+busybox thread. So the admitted body is not merely linked; it executed inside
+the application's own composition.
+
+What that does and does not establish, stated separately:
+
+- **Established**: the published body ran, and its compiled shape is the one
+  quoted above (instruction 24 loads through `r7`).
+- **Follows from the control flow, not from a counter**: the source test is
+  `if (!folio || xa_is_value(folio))`, so `LBB0_6` is entered on **every null
+  result** as well as on a value entry — and the workload (ext4 create/read/
+  rename/symlink/stat plus a loopback TCP stream) is not shmem or swap, so its
+  `filemap_get_entry` calls overwhelmingly return a folio or NULL rather than a
+  shadow or swap entry. On a null result instruction 24 is `*(u64 *)(0 + 0x0)`:
+  a null dereference, which in probe mode faults and yields zero.
+- **Not established**: that the run took the load and faulted. `kernel.log`
+  carries no fault line, and the harness records a program id and entry
+  address, not a per-instruction count.
+
+That last point sharpens the finding rather than weakening it: the defect that
+was admitted is a **null dereference on the common path**, and probe mode is
+exactly what makes it harmless — "a faulting read yields zero", Option A's own
+wording. So the verifier's mechanism did not merely tolerate an exotic
+value-entry case; it is the mechanism that keeps an ordinary null read from
+being a memory error at all.
