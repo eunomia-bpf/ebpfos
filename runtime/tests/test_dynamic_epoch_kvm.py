@@ -1,36 +1,53 @@
 """Dynamic live populations migrate through verified and native callbacks."""
+import argparse
 import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import struct
 import subprocess
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
+
+
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path)
+    parser.add_argument('--plan', action='store_true')
+    parser.add_argument('--group', action='store_true')
+    parser.add_argument('--lifetime', action='store_true')
+    parser.add_argument('--shared-owner', action='store_true')
+    parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--spans', action='store_true')
+    parser.add_argument('--preserve', action='store_true')
+    parser.add_argument('--grow', action='store_true')
+    parser.add_argument('--nested', action='store_true')
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'),
+                                            request.node.nodeid) or [])
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode',['native','verified'])
 def test_dynamic_epoch(request,tmp_path,mode, *, dynamic_epoch_preserve=None, dynamic_epoch_grow=None, dynamic_epoch_nested=None):
-    supplied=os.environ.get('RT_DYNAMIC_EPOCH_INPUTS')
-    if not supplied:pytest.skip('set RT_DYNAMIC_EPOCH_INPUTS')
+    args=options(request)
+    supplied=args.inputs
+    if not supplied:pytest.skip('add dynamic epoch inputs to --guest-config for this test')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
-    if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
+    if args.plan:
         files['targets.txt']=inputs/'targets.txt'
-    preserved=bool(dynamic_epoch_preserve)
-    growing=bool(dynamic_epoch_grow)
+    preserved=bool(args.preserve if dynamic_epoch_preserve is None else dynamic_epoch_preserve)
+    growing=bool(args.grow if dynamic_epoch_grow is None else dynamic_epoch_grow)
     layout=json.loads((inputs/'layout.json').read_text())if preserved or growing else{}
     record_bytes=max(layout['old_size'],layout['new_size'])if layout else 16
-    grouped=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROUP'))
-    nested=bool(dynamic_epoch_nested)
+    grouped=args.group
+    nested=bool(args.nested if dynamic_epoch_nested is None else dynamic_epoch_nested)
     command='/controller'+(' --native'if mode=='native'else'')+(' --group'if grouped else'')
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -60,23 +77,23 @@ exit "$module_rc"
     assert {'count_bound','partial_failure','address_reused','old_frame_refused','reverse_range_refused',
             'reverse_current','detach_inverse','empty_forward'}<=names
     assert ('no_native_conversion'if mode=='verified'else'native_conversion_executed')in names
-    if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
+    if args.plan:
         assert 'planned_targets'in names and 'heap_address'in names
-    if os.environ.get('RT_DYNAMIC_EPOCH_LIFETIME'):
+    if args.lifetime:
         assert {'lifetime_frame_refused','no_lifetime_frame_migration','lifetime_return'}<=names
-    if os.environ.get('RT_DYNAMIC_EPOCH_SHARED_OWNER'):
+    if args.shared_owner:
         assert {'peer_allocation','primary_allocation'}<=names
     states=list(csv.DictReader(io.StringIO(read('states.csv').decode())))
     phases=['initial','before','after-count-refusal','after-partial','forward',
         'new-objects','before-range-refusal','after-range-refusal','reverse-current','old-objects',
          'before-detach','after-detach','empty-old','empty-new','after-empty-create','after-last-close']
-    if os.environ.get('RT_DYNAMIC_EPOCH_CAPTURE'):
+    if args.capture:
         phases[phases.index('after-count-refusal'):phases.index('after-count-refusal')]=['after-workspace-'+str(i)for i in range(1,7)]
         assert {'workspace_alias_refused','no_workspace_alias_commit'}<=names
         for i in range(1,7):
             assert read('after-workspace-'+str(i)+'.bin')==read('before.bin')
             assert read('after-workspace-'+str(i)+'.secondary.bin')==read('before.secondary.bin')
-    spans=bool(os.environ.get('RT_DYNAMIC_EPOCH_SPANS'))
+    spans=args.spans
     if spans:
         phases[phases.index('forward'):phases.index('forward')]=['after-duplicate','after-overlap']
         phases.insert(phases.index('before-range-refusal'),'after-reverse-overlap')
@@ -134,7 +151,7 @@ exit "$module_rc"
                 ('before-detach','after-detach'),('after-empty-create','after-last-close')]:
             assert retained(before)==retained(after)
         assert any(any(values)for values in retained('before').values())
-    if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
+    if args.plan:
         heap_by_id={}
         for row in states:
             phase=row['phase'];data=read(phase+'.bin');heap=read(phase+'.heap.bin')

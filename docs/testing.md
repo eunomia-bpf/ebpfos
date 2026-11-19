@@ -45,6 +45,8 @@ Generated-operation controls accept `--inputs`, optional `--kernel-build`,
 `--pahole` and `--expect-retired`. A node entry such as
 `runtime/tests/test_generated_operations_kvm.py::test_generated_operations[objects]`
 selects that mode's prepared inputs; a file entry supplies common inputs.
+Dynamic-epoch entries accept `--inputs`, `--plan`, `--group`, `--lifetime`,
+`--shared-owner`, `--capture`, `--spans`, `--preserve`, `--grow` and `--nested`.
 
 
 
