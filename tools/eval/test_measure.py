@@ -805,6 +805,14 @@ class Measurement(unittest.TestCase):
                     timestamp='2026-11-19T00:00:00+00:00')), 'rules unrecorded')
             self.assertIn('receipt checkout; image producer unestablished', output.read_text())
             self.assertIn('Repository commit / role', output.read_text())
+            with patch.object(functions, 'ROOT', root):
+                self.assertEqual(functions.main(['--output', str(output),
+                    '--extract', str(root/'roles.csv')]), 0)
+            with (root/'roles.csv').open() as stream:
+                extracted = next(row for row in csv.DictReader(stream)
+                                 if row['nodeid'] == 'measure:verified:1')
+            self.assertEqual(extracted['repository_role'],
+                             'receipt checkout; image producer unestablished')
             # Companion metadata contributes only explicit values. A repair
             # commit in prose is never substituted for the tested identity.
             context.write_text(json.dumps(dict(repository=dict(commit='actual-tested', drafts='pending.py'),
@@ -1281,7 +1289,10 @@ class Measurement(unittest.TestCase):
         # A library consumer must not depend on another report setting sys.path.
         subprocess.run([sys.executable, '-c',
             'import tools.eval.whole_image.component_census; '
-            'import tools.eval.whole_image.regression_matrix'], cwd=measure.ROOT, check=True)
+            'import tools.eval.whole_image.regression_matrix; '
+            'import tools.eval.whole_image.module_readiness; '
+            'import tools.eval.whole_image.scope_native_report; '
+            'import tools.eval.whole_image.scope_callx_report'], cwd=measure.ROOT, check=True)
         from tools.eval.whole_image import (scope_interval, scope_records, scope_body_records,
             hub_checks, component_census, open_image_watch, scope_follow)
         value = dict(z='μ', a=[1, None, False])

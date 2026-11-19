@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 
 from tiers import tier
-from scope_failures import write
+from tools.common import write_csv as write
 from tools.common import write_packed
 
 

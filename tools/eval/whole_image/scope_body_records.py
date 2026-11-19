@@ -9,7 +9,7 @@ from tools.common import thread_map
 
 from scope_interval import read
 from tools.common import write_packed
-from scope_failures import write
+from tools.common import write_csv as write
 
 
 def packed(path,data):

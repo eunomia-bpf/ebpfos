@@ -11,7 +11,8 @@ import gzip
 import json
 from pathlib import Path
 
-from scope_failures import rank, writer_coverage, write as write_table
+from scope_failures import rank, writer_coverage
+from tools.common import write_csv as write_table
 from verifier_diagnostics import classify
 
 

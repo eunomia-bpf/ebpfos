@@ -3,7 +3,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
-from scope_failures import write as table
+from tools.common import write_csv as table
 from scope_interval import read as packed
 
 

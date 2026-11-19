@@ -7,7 +7,7 @@ import json
 import io
 from pathlib import Path
 import re
-from scope_failures import write as write_table
+from tools.common import write_csv as write_table
 
 REQUESTED = ['drivers/virtio','drivers/block/virtio_blk.c','drivers/char/mem.c',
  'drivers/tty/serial/8250','fs/ramfs','mm/shmem.c','fs/pipe.c','fs/minix',

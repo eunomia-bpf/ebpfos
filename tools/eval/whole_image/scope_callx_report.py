@@ -4,7 +4,7 @@ import gzip
 import json
 from collections import Counter
 from pathlib import Path
-from scope_failures import write as write_table
+from tools.common import write_csv as write_table
 
 
 def write_csv(path, rows):

@@ -292,6 +292,15 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
 
 
 
+def write_csv(path, rows, fields=None):
+    """Serialize a host table; callers retain their size and empty-row policies."""
+    with path.open('w') as stream:
+        fields = list(rows[0]) if fields is None else fields
+        writer = csv.DictWriter(stream, fields, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def write_packed(path, value, *, mtime=0, parents=True, sort_keys=False, binary=False):
     """Write compressed host data while retaining each caller's format policy."""
     if parents:

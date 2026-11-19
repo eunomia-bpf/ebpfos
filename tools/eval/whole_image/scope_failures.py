@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 CHECK_PASSES = {'ebpfos-checked-null-uses', 'ebpfos-checked-loop-backedges',
                 'ebpfos-checked-global-words', 'ebpfos-checked-percpu-arrays'}
 from retention import RawDirectory
+from tools.common import write_csv as write
 
 
 def recipe_policy(identity):
@@ -159,14 +160,6 @@ def rank(rows, coverage=None, loops=None):
                 protocol_candidate_functions=protocol[key] if loops is not None else '',
                 examples=';'.join(examples[key])))
     return ranked, candidates, dict(totals)
-
-
-def write(path, rows, fields=None):
-    with path.open('w') as stream:
-        fields = list(rows[0]) if fields is None else fields
-        writer = csv.DictWriter(stream, fields, lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def census_rows(run, include_helpers=False):

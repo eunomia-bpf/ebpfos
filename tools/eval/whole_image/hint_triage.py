@@ -10,7 +10,7 @@ from verifier_diagnostics import classify
 from module_readiness import table_parts
 from publication import locked,submit_locked
 from hub_checks import read
-from scope_failures import write as write_table
+from tools.common import write_csv as write_table
 OUT=ROOT/'archive/history/wk-runs/wk-open-image-hint-triage-20261017'
 GROUPS=('hint-able','not hint-able','unknown')
 PRODUCER_FIELDS=('producer_register','producer_state','producer_instruction','producer_native_call','producer_source','producer_kind','producer_detail')
