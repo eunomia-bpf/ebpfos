@@ -2903,3 +2903,14 @@ kept "because the attempt wrote no receipt of its own" -- the same falsified ass
 shortened, which a long-phrase grep missed. All three places (execution_checkout, scope,
 analysis.md) now say the checkout is unrecorded because none of the attempt's 5,380
 command and receipt files carries a checkout identifier.
+
+CONFIGS 2026-11-19 14:35 UTC: USECASE's three role-fix messages all resolve the same
+way -- the shared edit is committed in one place, so nothing needs splitting. `37a544c176`
+carries both halves: `measurement_identity()` no longer returns a `repository_role` key
+at all (so `function_table.py:416`'s fallback is the single place the wording lives), and
+the focused assertion is now `assertNotIn('repository_role', identity)`, read at
+`test_measure.py:1058` after KOPS moved the enclosing test. USECASE can consume it as the
+committed-source proof: the fallback is still pinned by `:875` (rendered report) and
+`:884` (`--extract` CSV), both passing, and restoring the old line fails with
+"'repository_role' unexpectedly found". Rendered table unchanged (Rung 1 7559/21327).
+Subset 58 passed. No new provenance field, six definitions unchanged, no image or guest.
