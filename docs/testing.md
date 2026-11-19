@@ -47,6 +47,9 @@ Generated-operation controls accept `--inputs`, optional `--kernel-build`,
 selects that mode's prepared inputs; a file entry supplies common inputs.
 Dynamic-epoch entries accept `--inputs`, `--plan`, `--group`, `--lifetime`,
 `--shared-owner`, `--capture`, `--spans`, `--preserve`, `--grow` and `--nested`.
+Live-replacement entries accept `--inputs` and `--config` for the existing run
+document. Autobind entries accept `--inputs`, `--qmp` and `--boot-args`; use
+node entries when modes have different prepared input directories.
 
 
 

@@ -1,10 +1,10 @@
 """Replace original Linux-source bodies through L1 and unpadded view mappings."""
 from collections import defaultdict
+import argparse
 import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 from runtime.native.native_build import observer_module
 import shlex
@@ -14,16 +14,25 @@ import subprocess
 import pytest
 
 from runtime.link.image import prepare, pack_object, retired_init_text, retired_image_functions
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
 from tools import toolchain
 from tools.eval.function_table import observe
+
+
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path)
+    parser.add_argument('--inputs', type=Path)
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'),
+                                            request.node.nodeid) or [])
 
 
 @pytest.mark.function_check
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['native', 'runtime-view', 'aot-entry', 'aot-view'])
 def test_source_live_replace(request, tmp_path, mode):
-    configured = os.environ.get('EBPFOS_LIVEAOT_CONFIG')
+    args = options(request)
+    configured = args.config
     config = Path(configured) if configured else (Path(__file__).resolve().parents[2]/
                                                 'experiments/aot/a3d/rung1/config.json')
     document = json.loads(config.read_text())
@@ -34,9 +43,9 @@ def test_source_live_replace(request, tmp_path, mode):
                     'kernel_work': str(tree/'build'),
                     'link': {'kernel_source': str(tree/'kernel')},
                     'pahole': str(Path(__file__).resolve().parents[2]/'scripts/pahole-globals.sh')}
-    supplied = os.environ.get('EBPFOS_LIVEAOT_INPUTS') or (str(tree/'inputs/prepared') if tree else None)
+    supplied = args.inputs or (str(tree/'inputs/prepared') if tree else None)
     if not supplied:
-        pytest.skip('set EBPFOS_LIVEAOT_INPUTS or select a persistent tree config')
+        pytest.skip('add prepared inputs or a persistent tree config to --guest-config for this test')
     inputs = Path(supplied)
     rung = document.get('boot', document.get('B_workloads', document))
     if isinstance(rung, str):

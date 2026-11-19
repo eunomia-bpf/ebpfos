@@ -46,6 +46,7 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Kernel-rule controls (remaining settings) | 7 → 0 | 12 → 0 | Per-file `--guest-config` inputs, held/tracing/worker/composite controls, data-baseline expectation and dispatch route |
 | Generated-operation host input/mode selectors | 32 → 0 (`RT_*`) | 6 → 0 | Node/file/directory entries in the same guest config replace the mode-to-variable table; explicit SDK and pahole arguments |
 | Dynamic-epoch controls (remaining environment settings) | 7 → 0 (`RT_*`) | 9 → 0 | Arguments in the same guest config; existing explicit preserve/grow/nested callers retain their choices |
+| Live replacement, its projected-formals caller, and autobind input selection | 6 → 0 (3 `EBPFOS_*`, 3 `RT_*`) | 5 → 0 | Per-node guest-config inputs and live-run document; autobind QMP and boot arguments stay explicit |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
