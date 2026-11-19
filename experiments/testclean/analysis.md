@@ -4647,3 +4647,32 @@ benchmark settings and measurement definitions remain frozen; new definition
 proofs remain zero. Source occurrences change230→229or168→167under the same
 scopes, including standalone source. The prior14historical extraction rows
 remain reproduced; unchanged extractors are not replayed here.
+
+### Per-reader BTF tool selection, November 19
+
+The retained per-CPU comparison used to prepend its captured-tool directory
+to process `PATH` and restore it afterward. Concurrent readers could observe
+that selection. Source `1017b41e95` passes the same composed search path to
+the existing `btf_dump` reader instead. Omitted search-path arguments keep
+ordinary lookup; explicit searches keep the captured prefix, empty/unset
+inherited behavior and repository-kernel fallback. Split-BTF flags and the
+ordering/comparison algorithm stay unchanged.
+
+Control1002 passes one existing host item in11.66seconds with a four GiB
+limit and16pytest workers. Its new helper exercises two concurrent readers
+for unset, empty and populated inherited paths. bpftool execution is
+intercepted; parsing stops before object comparison. Assertions check each
+reader's explicit search, the parent's environment during and after the
+intercepted call, default lookup, split-BTF arguments and fallback command.
+No compiler, BTF tool, image/unit build, guest or new proof occurs. No public
+test node is added. The full old/new compilation diagnostic is not invoked.
+
+Two production environment references disappear and two host assertions
+are added, so this batch's literal count delta is zero. Both its source parent
+`053ea39591` and validated revision contain232all tracked Python occurrences
+or170outside archive/history/proto. Concurrent `184421964d` adds three
+environment-copy/PYTHONPATH references in the repaired regression controller
+since the previous229/167snapshot. These ordinary child-environment inputs
+are included in the current236/236baseline difference, with no attribution
+to this BTF cleanup. The standard inherited PATH reader remains; a global
+variable-removal or verified-definition gain is not claimed.

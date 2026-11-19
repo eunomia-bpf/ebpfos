@@ -677,6 +677,29 @@
       "compiler_library_image_builds": 0,
       "guest_items_executed": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "BTF tool search path local to concurrent readers",
+      "before_revision": "053ea39591",
+      "after_revision": "1017b41e95",
+      "interface": "optional btf_dump search_path; retained comparison passes captured prefix and inherited path without process mutation",
+      "production_os_environ_occurrences_removed": 2,
+      "host_assertion_occurrences_added": 2,
+      "net_occurrences_removed": 0,
+      "standard_inherited_path_reader_retained": true,
+      "host_control": {
+        "job": 1002,
+        "trial": "1795096820098945545",
+        "result": "1 passed",
+        "pytest_seconds": 11.66
+      },
+      "validation_scope": "Two concurrent actual reader entries with unset/empty/populated parent PATH; tool execution intercepted, object parsing stopped; parent environment observed during/after calls; default/split-BTF/kernel fallback commands",
+      "public_test_nodes_added": 0,
+      "compiler_library_image_builds": 0,
+      "btf_tool_runs": 0,
+      "object_comparison_runs": 0,
+      "guest_items_executed": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
@@ -685,23 +708,32 @@
     "Historical libbpf selection and installed guest-controller/library environment protocols"
   ],
   "latest_source_observation": {
-    "revision": "6f412fce2e",
+    "revision": "1017b41e95",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 229,
-      "removed_or_consolidated": 239
+      "after": 232,
+      "removed_or_consolidated": 236
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 167,
-      "removed_or_consolidated": 239
+      "after": 170,
+      "removed_or_consolidated": 236
     },
     "continuation": {
-      "before_revision": "f7f6b1c674",
-      "standalone_cache_environment_readers_removed": 1,
-      "net_occurrences_removed": 1,
-      "standalone_cpp_comparison_implementation_unchanged": true
+      "before_revision": "053ea39591",
+      "production_process_environment_writes_removed": 2,
+      "host_assertion_occurrences_added": 2,
+      "net_occurrences_removed": 0,
+      "inherited_path_and_btf_comparison_algorithm_preserved": true
+    },
+    "concurrent_source_change_since_previous_snapshot": {
+      "revision": "184421964d",
+      "scope": "regression_matrix child environment and PYTHONPATH construction",
+      "os_environ_occurrences_added": 3,
+      "before_all_outside": [229, 167],
+      "after_all_outside": [232, 170],
+      "attributed_to_this_BTF_batch": false
     },
     "unit": "literal os.environ occurrences; retained legacy child ABI and presence-only test probe are separate from a live-variable census",
     "unchanged_historical_rows_rederived": 14,
@@ -709,5 +741,5 @@
     "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-receipts-20261119"
   },
-  "latest_validated_code_revision": "6f412fce2e"
+  "latest_validated_code_revision": "1017b41e95"
 }

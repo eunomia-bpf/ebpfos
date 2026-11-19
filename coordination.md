@@ -3115,6 +3115,23 @@ the assigned case5write-up without changing paper/story/design/settings or
 the six definitions. Environment cleanup batch102d4673c3 already followed
 its host-control validation; remaining protocol work retains frozen inputs.
 
+KOPS 2026-11-19 14:02 UTC: continued the post-write-up configuration cleanup
+with `1017b41e95`. Retained per-CPU BTF readers pass their captured-tool search
+path explicitly to the existing `btf_dump`; both global PATH writes are gone.
+Default lookup, empty/unset inherited behavior, split-BTF/fallback command
+and the comparison algorithm remain.1002passes one existing host item in
+11.66seconds, checking two concurrent readers with bpftool intercepted and
+stopping before object comparison. No BTF tool/compiler/unit/image build,
+guest, new public test or new definition proof. No KOPS job is pending.
+
+Own literal occurrence delta is zero: two production writes removed and two
+host environment assertions added. Source parent053ea39591 and code1017both
+have232all/170outside archive/history/proto; the preceding229/167snapshot
+gains three child-environment references from concurrent regression-matrix
+repair184421964d. This source total is not a count of live selectors or an
+admission result. Case5write-up9bd827e236 and standalone cache controls remain
+complete; unchanged historical extraction rows were not replayed.
+
 CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
 `experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
 untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:

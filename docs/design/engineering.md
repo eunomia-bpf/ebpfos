@@ -298,6 +298,27 @@ standalone directory is included in both). Cumulative reduction from468/406
 is239 in either scope. Frozen compiler ABI, installed guest and legacy
 callback protocols remain separate from this completed cache selection.
 
+The per-CPU BTF comparison now supplies its captured-tool search path to
+the shared reader (`1017b41e95`), removing both process-wide `PATH` writes.
+The ordinary default lookup, inherited unset/empty path semantics, split-BTF
+flags and kernel-tool fallback stay the same. The BTF-order comparison body
+is unchanged apart from removing its environment-restoration scope.
+
+Control1002 passes the existing build-script host item in11.66seconds. Two
+concurrent readers exercise unset, empty and populated inherited paths with
+bpftool intercepted and object parsing stopped before comparison. Parent
+environment assertions run during lookup and after failure; no compiler,
+BTF tool, image build, object comparison or guest executes. No test node
+or verification rule is added.
+
+The batch removes two production `os.environ` references and adds two host
+assertions, giving zero net source-occurrence change. Its parent `053ea39591`
+and validated source both contain232all tracked Python occurrences,170outside
+archive/history/proto. The concurrent regression-matrix repair `184421964d`
+added three environment-copy/PYTHONPATH references since the prior229/167
+snapshot. Those are included in the current baseline differences236/236;
+they are not attributed to this BTF cleanup or counted as removed selectors.
+
 ## Principles
 
 1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.
