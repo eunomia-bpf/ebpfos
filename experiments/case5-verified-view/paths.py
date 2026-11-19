@@ -89,7 +89,7 @@ def measure(reached, status):
                 budget_exceeded=counts['budget_exceeded'], counts=counts)
 
 
-def summarize_table(path, published=None):
+def summarize_table(path, published=None, sources=None, source_root='/ebpfos/source'):
     """Describe a retained path table, without treating missing rows as verified.
 
     This preserves the historical covered-definition share. Complete static
@@ -110,16 +110,35 @@ def summarize_table(path, published=None):
         for row in rows:
             candidates = published.get(row['function'], [])
             current = candidates[0] if len(candidates) == 1 else {}
+            origins = sources.get(row['function'], []) if sources is not None else []
+            source = origins[0]['source'] if len(origins) == 1 else ''
+            relative = source.removeprefix(source_root.rstrip('/') + '/')
+            parts = Path(relative).parts[:-1] if relative != source else ()
+            subsystem = '/'.join(parts[:2]) if parts else 'unknown-source'
             matched.append(dict(function=row['function'], historical_status=row['status'],
                                 match='exact' if current else 'multiple' if candidates else 'absent',
                                 published_verified=current.get('verified', ''),
                                 published_tier=current.get('tier', ''),
-                                published_cause=current.get('cause', '')))
+                                published_cause=current.get('cause', ''),
+                                source=source, subsystem=subsystem))
+        groups = collections.defaultdict(list)
+        for row in matched:
+            groups[row['subsystem']].append(row)
+        def totals(rows):
+            counts = collections.Counter(row['published_tier'] for row in rows if row['match'] == 'exact')
+            exact = sum(row['match'] == 'exact' for row in rows)
+            return dict(retained_rows=len(rows), exact_matches=exact,
+                        absent=sum(row['match'] == 'absent' for row in rows),
+                        multiple=sum(row['match'] == 'multiple' for row in rows),
+                        verified=counts['verified'], trusted=counts['trusted'], unknown=counts['unknown'],
+                        verified_share_matched=counts['verified'] / exact if exact else None)
         result['published_comparison'] = dict(
             scope='historical_reachable_cohort_exact_names',
             graph_remeasured=False,
             matches=dict(collections.Counter(row['match'] for row in matched)),
             verified=sum(row['published_verified'] == '1' for row in matched),
+            totals=totals(matched),
+            subsystems={name: totals(rows) for name, rows in sorted(groups.items())},
             rows=matched)
     return result
 
@@ -137,12 +156,15 @@ def main(argv=None):
     parser.add_argument('--summary-out', type=Path)
     parser.add_argument('--published-verification', type=Path,
                         help='compare retained names with the common measurement verification table')
+    parser.add_argument('--source-definitions', type=Path,
+                        help='common compilation-stage table supplying original C source paths')
+    parser.add_argument('--source-root', default='/ebpfos/source')
     parser.add_argument('--scan-only', action='store_true',
                         help='retain a graph and its unresolved-call observations without census verdicts')
     args = parser.parse_args(argv)
 
     if args.table:
-        published = None
+        published, sources = None, None
         if args.published_verification:
             # Reuse the common reader so every paginated definition row is
             # included. Exact names preserve the publisher's definition unit;
@@ -152,12 +174,20 @@ def main(argv=None):
             for row in read_tiers(args.published_verification):
                 if row['record'] == 'function':
                     published[row['function']].append(row)
+            if args.source_definitions:
+                sources = collections.defaultdict(list)
+                for row in read_tiers(args.source_definitions):
+                    if row['record'] == 'function':
+                        sources[row['function']].append(row)
         with ThreadPoolExecutor(max_workers=len(args.table)) as pool:
-            summaries = list(pool.map(lambda path: summarize_table(path, published), args.table))
+            summaries = list(pool.map(lambda path: summarize_table(path, published, sources, args.source_root), args.table))
         report = dict(scope='retained_static_path_tables',
                       measurement_definitions='unchanged', paths=summaries)
         if args.published_verification:
             report['published_verification'] = str(args.published_verification)
+        if args.source_definitions:
+            report['source_definitions'] = str(args.source_definitions)
+            report['subsystem_grouping'] = 'first two original C source directory components below ' + args.source_root
         text = json.dumps(report, indent=2) + '\n'
         if args.summary_out:
             args.summary_out.parent.mkdir(parents=True, exist_ok=True)
