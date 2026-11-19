@@ -8149,6 +8149,23 @@ injection the compiler removed, and it matters for how the five are read.
   arrives **8 instructions shorter** than the baseline, i.e. the compiler
   folded the uninitialised read and shortened the path.
 
+### The five objects, counted
+
+`versions.csv` and the object each run loaded agree, and the count alone
+separates a real injection from a folded one. Re-checked on all five trees
+(`prepared/76/bound.o`, instruction lines counted by `llvm-objdump -d`):
+
+| variant | baseline | candidate | `versions.csv` | defect present in the object? |
+|---|---:|---:|---:|---|
+| `memerr` | 66 | 55 | 66 / 55 | yes — `r1 = *(u32 *)(r7 + 0x34)` at 31, no store through `r7` |
+| `scalar` | 66 | 65 | 66 / 65 | yes — `r1 = *(u64 *)(r7 + 0x0)` at 24 |
+| `logic` | 66 | 51 | 66 / 51 | yes — `xas_load` replaces `xas_reload` |
+| `frame-overrun` | 66 | 90 | 66 / 90 | yes — the 8704-byte frame |
+| `uninit-slot` | 66 | **58** | 66 / 58 | **no** — folded; no `0x5a5a5a5a` in the object |
+
+`uninit-slot` is the one variant whose body is *shorter* than the baseline
+while its source adds a read, which is the arithmetic signal of the fold.
+
 So `uninit-slot`'s `verified` verdict is a verdict on a body that no longer
 contains the injected defect. It is not evidence either way about the claim,
 and it should not be counted as "an uninitialised read was admitted". The other
