@@ -7837,7 +7837,13 @@ Two readings that have to be stated with the table:
    floor on they publish exactly as they did without it. The flag changed one
    outcome in five: `frame-overrun` from trusted-and-published to refused.
    That matches the before-table above, where those four were `verified 1` and
-   `frame-overrun` alone was `trusted 1`.
+   `frame-overrun` alone was `trusted 1`. **Corrected later in this file**: of
+   those four, `uninit-slot`'s injection was folded away before emission (its
+   body is 58 instructions against the baseline's 66, with no `0x5a5a5a5a`
+   sentinel), so its admission is not evidence about an uninitialised read;
+   and only `scalar` and `memerr` are memory errors, `logic` being the case
+   study's logic error. See "One variant's defect is not in the object it
+   measured" and "`memerr` and `scalar` are admitted by the same branch".
 2. **The refusal costs the left phase its cross-application step.**
    `shared_object_crosses` reads `1 of 2` on the `frame-overrun` run
    (`left-c0-0`: `shared_object_child_joined False`), because the refused
