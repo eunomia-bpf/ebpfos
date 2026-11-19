@@ -415,6 +415,12 @@ subtests were additional). The separate LLVM entry ran 56 specifications
 (45 passed, 8 failed, 3 unsupported). Standalone verifier discovery additionally
 had an import error. These are separate populations, not one passing total.
 
+The tracked Python test-file inventory (`test_*.py` or `test.py`) changes from
+296 at `c1828424b0` to 298, with archive files changing from 34 to 36; this
+includes retained historical code and is distinct from collected item counts.
+Live LLVM specifications change from 56 to 61: one retired specification is
+archived and six standalone CLI controls join the common adapter.
+
 The shared entry now selects 327 host items and deselects 297 guest items.
 Its 37 standalone verifier items retain their existing exclusion from the
 product host-test budget; the product population is 290. Six standalone CLI
