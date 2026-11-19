@@ -277,6 +277,45 @@ class MeasurementIOAssertions:
                 {int(row['id']): row for row in records}), {int(row['id']):
                 {key: row[key] for key in ('id', 'function', 'compiled')} for row in records})
         self._report_json_lines_contracts()
+        self._tier_projection_stream_contracts()
+
+    def _tier_projection_stream_contracts(self):
+        from tools.eval.whole_image import tiers
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, entries = root/'source.jsonl.gz', root/'entries.jsonl.gz'
+            row = dict(function='μ,f', compiled=True, admitted=True,
+                closure_complete=True, verifier_scope_options=['A'], verifier_tier_complete=False)
+            def lines(path, records):
+                path.write_bytes(gzip.compress(''.join(json.dumps(r)+'\n' for r in records).encode(), mtime=0))
+            def table(path):
+                with path.open() as stream:
+                    return list(csv.DictReader(stream))
+            lines(source, [row, dict(function='g', compiled=False)])
+            lines(entries, [dict(function='μ,f', linked=False), dict(function='μ,f', linked=True)])
+            frozen = root/'frozen.json'
+            frozen.write_text(json.dumps(dict(cohort=['μ,f', 'g', 'absent'])))
+            result = tiers.project(source, entries, root/'out', frozen)
+            self.assertEqual(result['groups'], dict(unrecorded=dict(functions=2,
+                compiled=1, own_body_admitted=1, closure_complete=1, verified_linked=1)))
+            self.assertEqual(table(root/'out/functions-01.csv')[0]['recorded_scope_options'], 'A')
+            self.assertEqual(table(root/'out/frozen-cohort.csv')[-1], dict(
+                function='absent', present_in_census='0', verified_linked='0'))
+            # A bad entry join leaves the same function page, before results publication.
+            lines(entries, [dict(function='outside', linked=True)])
+            with self.assertRaisesRegex(ValueError, 'entry table contains names outside'):
+                tiers.project(source, entries, root/'outside')
+            self.assertEqual(len(table(root/'outside/functions-01.csv')), 2)
+            self.assertFalse((root/'outside/results.csv').exists())
+            # Duplicate detection still precedes decoding a later malformed line.
+            source.write_bytes(gzip.compress((json.dumps(row)+'\n') .encode()*2+b'{\n', mtime=0))
+            with self.assertRaisesRegex(ValueError, 'duplicate census name'):
+                tiers.project(source, None, root/'duplicate')
+            self.assertEqual(len(table(root/'duplicate/functions-01.csv')), 1)
+            lines(source, [dict(function='f'+str(i)) for i in range(4001)])
+            result = tiers.project(source, None, root/'pages')
+            self.assertEqual(result['functions'], 4001)
+            self.assertEqual([len(table(path)) for path in sorted((root/'pages').glob('functions-*.csv'))], [4000, 1])
 
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,

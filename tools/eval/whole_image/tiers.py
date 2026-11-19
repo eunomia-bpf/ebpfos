@@ -5,6 +5,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
+from tools.common import json_lines
 
 OPTIONS = frozenset('ABCDEF')
 FIELDS = ['tier', 'functions', 'compiled', 'own_body_admitted', 'closure_complete', 'verified_linked']
@@ -96,41 +97,38 @@ def project(source, entries, out, frozen=None):
     source_rows = {}
     links = {}
     if entries is not None:
-        with gzip.open(entries, 'rt') as stream:
-            for line in stream:
-                row = json.loads(line)
-                links[row['function']] = bool(row.get('linked'))
+        for row in json_lines(entries):
+            links[row['function']] = bool(row.get('linked'))
     groups = {}
     parts, writer, stream = [], None, None
     seen = set()
     try:
-        with gzip.open(source, 'rt') as records:
-            for index, line in enumerate(records):
-                row = json.loads(line);name = row['function']
-                if name in seen:raise ValueError('duplicate census name: ' + name)
-                seen.add(name)
-                value = tier(row)
-                if name in wanted:
-                    source_rows[name] = {key: row[key] for key in (
-                        'compiled', 'admitted', 'closure_complete', 'rc',
-                        'own_body_verdict', 'failure_cause', 'verifier_scope_options',
-                        'verifier_tier_complete', 'scope_preparation_options',
-                        'scope_context_options', 'scope_argument_options', 'scope_runtime_options') if key in row}
-                group = groups.setdefault(value, Counter())
-                record = dict(function=name, tier=value, **scope_observations(row),
-                    compiled=int(bool(row.get('compiled'))),
-                    own_body_admitted=int(bool(row.get('admitted'))),
-                    closure_complete=int(bool(row.get('closure_complete'))),
-                    verified_linked=int(links.get(name, False)) if entries is not None else '')
-                group['functions'] += 1
-                group.update({key: record[key] for key in FIELDS[2:] if record[key] != ''})
-                if index % 4000 == 0:
-                    if stream is not None:stream.close()
-                    path = out / f'functions-{index // 4000 + 1:02d}.csv';parts.append(path)
-                    stream = path.open('w')
-                    writer = csv.DictWriter(stream, fieldnames=list(record), lineterminator='\n')
-                    writer.writeheader()
-                writer.writerow(record)
+        for index, row in enumerate(json_lines(source)):
+            name = row['function']
+            if name in seen:raise ValueError('duplicate census name: ' + name)
+            seen.add(name)
+            value = tier(row)
+            if name in wanted:
+                source_rows[name] = {key: row[key] for key in (
+                    'compiled', 'admitted', 'closure_complete', 'rc',
+                    'own_body_verdict', 'failure_cause', 'verifier_scope_options',
+                    'verifier_tier_complete', 'scope_preparation_options',
+                    'scope_context_options', 'scope_argument_options', 'scope_runtime_options') if key in row}
+            group = groups.setdefault(value, Counter())
+            record = dict(function=name, tier=value, **scope_observations(row),
+                compiled=int(bool(row.get('compiled'))),
+                own_body_admitted=int(bool(row.get('admitted'))),
+                closure_complete=int(bool(row.get('closure_complete'))),
+                verified_linked=int(links.get(name, False)) if entries is not None else '')
+            group['functions'] += 1
+            group.update({key: record[key] for key in FIELDS[2:] if record[key] != ''})
+            if index % 4000 == 0:
+                if stream is not None:stream.close()
+                path = out / f'functions-{index // 4000 + 1:02d}.csv';parts.append(path)
+                stream = path.open('w')
+                writer = csv.DictWriter(stream, fieldnames=list(record), lineterminator='\n')
+                writer.writeheader()
+            writer.writerow(record)
     finally:
         if stream is not None:stream.close()
     if set(links) - seen:raise ValueError('entry table contains names outside the source census')
