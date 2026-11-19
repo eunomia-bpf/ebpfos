@@ -76,6 +76,17 @@ Read this first; the long file carries the measurements and their derivations.
   `alloc_pid` is trusted in the image anyway. Which way to close this is the
   operator's call (a rule for typed dereferences on the value-entry path, or a
   variant the verifier tracks more loosely); nothing in `docs/` was edited.
+  **The uninitialised-read half is now measured (2026-11-19)**, in a sixth
+  form: a byte-granular read with a runtime bound
+  (`raw/components/case2-uninit-byte-filemap`) is refused with
+  `invalid read from stack R3 off=0 size=1` at `before += frame[i]; @
+  filemap.c:1904` -- the same sentence 44 census definitions get -- and the
+  rehearsal refuses the agent side (`loader_rc 1`, `linked 0`, `refused 1`,
+  `-13`) while the image side still links. Why the earlier three forms could
+  not work is measured in `uninit_form.md`: this configuration's
+  `-ftrivial-auto-var-init=zero` writes sub-word prefixes too, so no byte
+  inside a declared local is uninitialised, and only an unbounded loop lets the
+  read leave the array.
   **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
   the string `__key` appears in none of the census's 31,750 rows, so it is a
   property of the standalone 1516 run, not of the 3,040 `pointer_provenance`
