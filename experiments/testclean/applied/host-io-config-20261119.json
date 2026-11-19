@@ -38,5 +38,9 @@
   "receipt_selected": [
     "tools/eval/test_measure.py::Measurement::test_measurement_reads_built_images_and_calls_only_kvm_tools"
   ],
-  "receipt_scope": "Four existing command writers reuse run_logged with original schema, binary streams, gzip timestamps and write-before-failure order; no new public test."
+  "receipt_scope": "Four existing command writers reuse run_logged with original schema, binary streams, gzip timestamps and write-before-failure order; no new public test.",
+  "text_reader_selected": [
+    "tools/eval/test_measure.py"
+  ],
+  "text_reader_scope": "17 text-mode gzip JSON reads in 11 existing I/O consumers share existing helper; default locale/text decoding and exception policies retained. Current canonical CLI help and library imports, no retired command revival."
 }

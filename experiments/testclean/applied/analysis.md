@@ -734,3 +734,35 @@ JUnit use `compact-csv-writers*` and `*-compact-help.log` under the existing
 raw folder. No new fixture/public test, guest, image/unit build, performance
 sample or definition belongs to this host cleanup proof. The wider duplicated
 framework target remains open; active guest profiles are separate work.
+
+
+Text-mode gzip JSON reads (`3a0131871c`). Seventeen reads in eleven existing
+scope/report modules now call the existing `read_packed_json` default branch.
+That branch still opens gzip in text mode and invokes `json.load`, retaining
+its locale/universal-newline and JSON/error policies. Path objects and the
+snapshot's existing string paths remain accepted. Binary reads, CSV/JSONL
+streams, explicit parser options, record selection, compilation, verdicts and
+write paths are unchanged. Two newly unused imports leave with the migration.
+Production source shrinks five lines; test/support source is unchanged and
+no helper or public test is added. The standalone compiler-artifact restorer
+is outside this report-consumer batch. These are bounded sites/lines, not the
+repository-wide duplicated-framework percentage; that goal remains open.
+
+Queue 1595, selected trial 1795106372491694921, runs the existing measurement
+module under 24 workers and a 4 GiB limit after the make dry-run. All 27 items
+pass in 2.85 seconds. JUnit contains the existing additional subcase records;
+it does not imply new public items. The source above identifies this code
+change; the host command did not record its complete runner checkout HEAD.
+Raw worker log/receipt and `gzip-text-readers*` logs/JUnit are retained. This
+host proof adds no kernel guest, image, compiler or performance measurement.
+
+Initial direct namespace-module help attempts returned zero for five modules
+and failed at old flat imports for six. These are retained discovery results,
+not six newly restored public commands. The unchanged registry's canonical
+`scope-ready` and `scope-saved` help calls both pass; all eleven libraries also
+import successfully with their existing flat-library directory on the path.
+No main handler, artifact restoration or compiler/guest preparation runs in
+those imports. `*-text-json-help.log`, `*-text-json-canonical-help.log` and
+`text-json-library-imports.json` retain the exact scopes, including failures.
+There is no registry/bootstrap change or new alias in this batch. Passing
+host controls and imports do not execute every historical preparation branch.
