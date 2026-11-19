@@ -1142,11 +1142,17 @@ $bb dmesg > /output/dmesg
 [ "$publication_status" -eq 0 ] && [ "$probe_status" -eq 0 ]
 echo done > /output/done
 '''
+    if a.switch_probe_peer_same_filesystem:
+        script = script.replace('$bb mount -t tmpfs none /case4-peer\n', '')
+        script = script.replace('/case4-peer/peer', '/case4-ramfs/peer')
+        script = script.replace('/output/file-choices /case4-ramfs/peer ',
+                                '/output/file-choices /case4-ramfs/peer same-filesystem ')
     path = out/'launch.sh'
     path.write_text(script)
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(image=a.image, observer=str(a.switch_observer),
-        package=str(a.switch_package), selected_filesystem='ramfs', peer_filesystem='tmpfs',
+        package=str(a.switch_package), selected_filesystem='ramfs',
+        peer_filesystem='ramfs' if a.switch_probe_peer_same_filesystem else 'tmpfs',
         scope='object-creation view; old/new handles across publication and withdrawal',
         limits='finite splice byte/pointer diagnostic; no pathname or request selector, application benchmark or timing ratio')
     (out/'file-switch.json').write_text(json.dumps(manifest, indent=2)+'\n')

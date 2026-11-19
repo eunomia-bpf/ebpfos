@@ -16,7 +16,7 @@ perf-case-file-switch-observer:
 perf-case-file-switch-prepare perf-case-file-switch-run:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) --switch-package $(PERF_SWITCH_PACKAGE) \
-	 --switch-observer $(PERF_SWITCH_OBSERVER) $(patsubst perf-case-%,%,$@)
+	 --switch-observer $(PERF_SWITCH_OBSERVER) $(if $(PERF_SWITCH_PEER_SAMEFS),--switch-probe-peer-same-filesystem,) $(patsubst perf-case-%,%,$@)
 .PHONY: perf-case-switch-operations
 perf-case-switch-operations:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
