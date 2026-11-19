@@ -995,8 +995,10 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             identity = function_table.measurement_identity()
             self.assertEqual(identity['stage_use'], 'fresh')
             self.assertNotIn('input_use', identity)
-            self.assertEqual(identity['repository_role'],
-                             'measurement runner checkout; not image producer')
+            # A receipt names the checkout it was written in; only its own command
+            # or job record could show the run happened there. The table default
+            # says exactly that, so the identity must not assert "runner" itself.
+            self.assertNotIn('repository_role', identity)
         finally:
             function_table.ACTIVE.reset(token)
         with tempfile.TemporaryDirectory() as directory:

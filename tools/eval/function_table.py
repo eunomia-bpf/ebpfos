@@ -602,8 +602,11 @@ def measurement_identity():
     state = ACTIVE.get()
     if state is None:
         return {}
+    # No repository_role here: a receipt names the checkout it was written in, and
+    # only its own command or job record could show the run happened there. The
+    # table's default says that; asserting "runner" here made every new receipt
+    # claim more than it proves.
     return dict(repository=state.get('repository', {}),
-                repository_role='measurement runner checkout; not image producer',
                 images=[event for event in state['observations'] if event['kind'] == 'guest'],
                 stage_use='+'.join(sorted({event['input_use'] for event in state['observations']
                                           if 'input_use' in event})) or 'unrecorded')
