@@ -4825,3 +4825,37 @@ including imports); this is a bounded call-site consolidation, not a global
 code-size reduction. Historical tables/raw remain intact; unchanged
 extractors were not replayed. Kernel pin `7538567c23`, compiler and images
 stay frozen; builds, new guest runs and new definition proofs are zero.
+
+### Remaining observation CSV writers, November 19
+
+`ed2d5818e3` replaces eight writer/header/row sequences in the L8/L8b,
+TTY/sched-ext baseline, live tier, host contention, scheduler-kind and
+record-storage reports with the existing `write_csv_stream`. Append-header
+selection, field order, empty-row policy, stream ownership and error behavior
+stay with callers. The live tier table explicitly keeps its original CRLF
+ending; other tables keep LF. Production changes are +15/-27 lines (net -12),
+with no new helper API or public test node. The experiment recipe adds 17
+lines including its parallel/run-directory follow-ups, so combined source
+is net +5, not a whole-repository reduction claim.
+
+| Control | Source | Result | Raw under `/workspaces/store/trees/edit-loop-native/raw/` |
+| --- | --- | --- | --- |
+| Existing host I/O item, queue 1009 | `ed2d5818e3` | 1 passed, 2.95 s, 16 workers/4 GiB | `steps-kops-observation-csv-host-20261119/kops-host-controls.log` |
+| Original L8/L8b data extraction, queue 1009 | `ed2d5818e3` | Both CSVs byte-equal to retained extracts; sequential execution | `retained-csv/`, `steps-kops-observation-csv-host-20261119/kops-retained-csv-controls.log` |
+| Parallel/run-directory control, queue 1010 | `a08bfa6b8b` | Both CSVs byte-equal; two extractor commands overlap | `retained-csv-observation-csv-parallel-20261119/`, `steps-kops-observation-csv-parallel-20261119/kops-retained-csv-controls.log` |
+
+The changed extractors rederive the same 5 L8 and 9 L8b historical rows from
+the already-retained `environment-cleanup-20261119/ptview-l8/kvm-10` and
+`ptview-l8-pcid/kvm-on-11` data. `cmp` checks entire files, including headers
+and raw paths, against `environment-receipts-20261119`. No image or source
+archive was extracted. The initial control used the default public raw
+directory; its files remain. `72238510ee` adds the run suffix and parallel
+make; a manual dry-run exposed missing recursive recipe loading, repaired
+by `a08bfa6b8b` before queue 1010. Final dry-run selects extraction only.
+The successful host item was not repeated after recipe-only changes.
+
+These are historical-data and host controls, not new kernel execution or
+performance measurements. Other report branches were not all exercised.
+Measurement definitions, benchmark settings and frozen kernel/compiler/
+image inputs stay unchanged. Guest runs, builds and new definition proofs
+are zero; all original and intermediate raw remain.

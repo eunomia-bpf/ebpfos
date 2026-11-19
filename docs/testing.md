@@ -704,3 +704,9 @@ The same existing item passes in 2.89 seconds on `719bb42543` (queue 1008)
 after eighteen retained-report binary JSON reads reuse the common decoder.
 Its decoding/error and published-prefix controls remain host evidence;
 they do not execute every report branch or add a collected item.
+For the remaining observation CSV writers (`ed2d5818e3`), queue 1009 passes
+the existing I/O item in 2.95 seconds and rederives both retained L8/L8b CSVs
+byte-for-byte (14 historical rows). Queue 1010 on `a08bfa6b8b` confirms the
+parallel, run-scoped extraction recipe; the host item needs no repeat after
+that recipe-only repair. Raw paths and the initial sequential control are
+retained in `experiments/testclean/results.csv`. No guest or build runs.
