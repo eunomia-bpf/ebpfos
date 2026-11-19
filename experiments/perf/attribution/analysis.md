@@ -23,6 +23,18 @@ Native-beating live specialization, an exclusive-host rerun and a
 30,000-sample-per-arm causal profile remain unestablished. No paper number
 or benchmark definition is changed.
 
+Retained fork sampling was rechecked on November 19 using each original
+guest's saved `kallsyms`, with no current ELF or guest involved. All 1,424
+Native and 1,600 compiled RIPs reproduce the original histogram rows and
+340 / 406 busy-sample totals. The original timing table and aggregate shares
+also remain unchanged. That pair has no saved host-contention, caller or
+image-input observations. Its short report now distinguishes an unobserved
+histogram symbol from absence in a kernel and PC shares from per-call cost;
+the 24.7 µs gap remains unattributed. In particular, `folio_add_file_rmap_ptes`
+is sampled in both arms, so its share difference cannot place it in the
+one-arm-only set. See [the clarified historical report](fork-20261112.md)
+and raw `results/test-framework-cleanup-20261119/fork8-rederived/`.
+
 ### Job 1460: fixed-work pairs on the November 18 image
 
 Actual pipeline source is `0a4651c72c`, kernel checkout `4e83a3af00`,
