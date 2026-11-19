@@ -25,6 +25,7 @@ from tools.kvm_guest import guest
 from tools.eval.whole_image.subprograms import verdicts
 from tools.eval.whole_image.verifier_diagnostics import classify, message, verifier_failure
 from contextlib import ExitStack
+from tools.eval.measure import read as read_input
 
 ROOT = Path(__file__).resolve().parents[3]
 TIER_ORDER = {'verified': 0, 'trusted': 1, 'native': 2}
@@ -37,9 +38,7 @@ def packed(path, value):
 
 
 def read(path):
-    path = Path(path)
-    data = path.read_bytes()
-    return gzip.decompress(data) if path.suffix == '.gz' else data
+    return read_input(path, binary=True)
 
 
 def failed_member(text, members):

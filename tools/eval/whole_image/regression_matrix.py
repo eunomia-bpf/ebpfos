@@ -22,10 +22,10 @@ ROOT=Path(__file__).resolve().parents[3]
 
 
 from tools.eval.cli import command as evaluation_command
+from tools.eval.measure import read as read_input
 
 def read(path):
-    path=Path(path);data=path.read_bytes()
-    return json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
+    return json.loads(read_input(path, binary=True))
 
 
 from tools.eval.whole_image.rebuild_snapshot import packed

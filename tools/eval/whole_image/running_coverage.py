@@ -6,20 +6,18 @@ definitions, including aliases and boot code. These populations stay separate.
 import argparse
 from collections import Counter, defaultdict
 import csv
-import gzip
 import json
 import os
 from pathlib import Path
 import re
 
 from tools.aot.link import read_tiers, write_tiers
+from tools.eval.measure import read as read_input
 from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
 
 
 def read(path):
-    path = Path(path)
-    data = path.read_bytes()
-    return gzip.decompress(data).decode(errors='replace') if path.suffix == '.gz' else data.decode(errors='replace')
+    return read_input(path, binary=True).decode(errors='replace')
 
 
 def proof(text):

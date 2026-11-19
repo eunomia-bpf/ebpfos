@@ -1149,6 +1149,7 @@ class Measurement(unittest.TestCase):
         from tools.eval.whole_image import hint_triage, hub_checks, scope_rank
         from tools.eval.whole_image import (scope_snapshot, scope_native_report,
             scope_callx_report, module_readiness)
+        from tools.eval.whole_image import component_census, running_coverage, regression_matrix
         writers = [scope_report.table, scope_records.table,
                    scope_body_records.table, scope_interval.table,
                    scope_snapshot.write, scope_native_report.write,
@@ -1222,6 +1223,21 @@ class Measurement(unittest.TestCase):
             with self.assertRaises(scope_rank.Pending) as pending:
                 scope_rank.read(root/'absent.json.gz')
             self.assertIsInstance(pending.exception.__cause__, FileNotFoundError)
+            for suffix in ('.json', '.gz'):
+                source = root/('binary'+suffix)
+                data = json.dumps(value).encode('utf-16')
+                source.write_bytes(gzip.compress(data, mtime=0) if suffix == '.gz' else data)
+                self.assertEqual(component_census.read(str(source)), data)
+                self.assertEqual(regression_matrix.read(str(source)), value)
+                self.assertEqual(running_coverage.read(source), data.decode(errors='replace'))
+                with self.assertRaises(UnicodeDecodeError):
+                    measure.read(source)
+            source.write_bytes(b'not gzip')
+            for reader in (component_census.read, regression_matrix.read, running_coverage.read):
+                with self.assertRaises(gzip.BadGzipFile):
+                    reader(source)
+                with self.assertRaises(FileNotFoundError):
+                    reader(root/'missing.gz')
 
     def test_supplied_rung_image_is_measured_without_rebuilding_its_mechanism(self):
         with tempfile.TemporaryDirectory() as directory:
