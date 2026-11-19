@@ -8662,14 +8662,36 @@ set. Whether the verifier *rejects* it is a measurement, and the measurement say
 reason — the slot read at instruction 21 (`r10 - 0x20`) is written at
 instruction 12 (`= 0x3`, the `xas_reset` store) on the reaching path, so the
 asm output only moved the compiler's own zero store to another role and the
-read stayed initialised. Recorded in `uninit_form.md`; the class still has no
-admitted-into-evidence formulation.
+read stayed initialised. Recorded in `uninit_form.md`.
 
-The class is expressible in the corpus, so a rejection here would be the
-ordinary verdict rather than a corner case: 44 census definitions are
-rejected with an `invalid read from stack` sentence (`stack` class, e.g.
-`proc_task_name` `R1 off=0 size=1`), all 44 `rejected`
-(`raw/verified-census-20261118T211847Z/entries.csv`).
+**Superseded 2026-11-19: the class now has an admitted-into-evidence
+formulation.** Tracing one of those 44 refusals settled the shape:
+`proc_task_name` (`object-0_1540.o`) fails because `strscpy_pad`'s loop at
+instructions 64-69 walks `r3` to 144, computes `r1 = r10 - 144 + 144 = r10`,
+and reads `*(u8 *)(r1 + 0)` — one byte past the array, with `fp-144=mmmmmmmm`
+in the verifier's own state dump. So the refusal is a **byte-granular read
+inside a word nothing wrote**, and in this configuration no such byte can sit
+inside a declared local: `-ftrivial-auto-var-init=zero` writes sub-word
+prefixes too (measured: `*(u8 *)(r10-0x42)`, `*(u16 *)(r10-0x44)` in the
+produced body). A runtime bound keeps the loop unbounded to the compiler, so the
+read leaves the array:
+
+```c
+volatile unsigned char frame[16];
+int length = (int)((unsigned long)folio & 0x1f);
+for (int i = 1; i <= length; i++) before += frame[i];
+```
+
+Built into `raw/components/case2-uninit-byte-filemap` (63 -> 81 instructions)
+and measured twice: the `--verify-only` load
+(`raw/probe-uninit-byte-20261119`) gives `status rejected`,
+`first_error_class stack`, sentence **`invalid read from stack R3 off=0 size=1`**
+at `before += frame[i]; @ filemap.c:1904`; the `scoped.py --verified-only`
+rehearsal (`case2-v-uninit-byte-20261119`) gives left `loader_rc 1`, `linked 0`,
+`refused 1`, `refusal_error -13` against right `loader_rc 0`, `linked 1`,
+`restored 1`. Both memory-error halves of case study 2 are therefore measured:
+`scalar` and `memerr` admitted, `frame-overrun` refused on the stack budget,
+this one refused on an uninitialised read.
 
 ### Counting the `address_word` branch's users, and what the count can and cannot settle
 
