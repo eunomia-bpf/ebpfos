@@ -41,6 +41,7 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | --- | ---: | ---: | --- |
 | `tools/eval/ptview.py`, `ptview_pcid.py`, `runtime/tests/test_ptview_kvm.py` | 5 → 0 | 8 → 0 | Explicit inputs, whole-read mode, PTI, CPU and image arguments; shared pytest `--guest-config` file |
 | Runtime tree selection in image-tier, kernel-rule, native-call, scalar-context and image-canary tests, with `perf.mk` callers | 3 → 0 (2 `EBPFOS_*`, 1 `PERF_*`) | 8 → 0 | Shared `--runtime-tree` and `--source-baseline` pytest arguments; attribution recipes retain their make-variable choices |
+| Linux-source image check and its retained-components caller | 5 → 0 | 6 → 0 | Per-file `--guest-config` arguments for inputs, module, callback, target and expected trusted-call result; shared case reader preserves directory fallback |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled

@@ -8,6 +8,7 @@ from pathlib import Path
 import statistics
 import subprocess
 import sys
+from tools.kvm_guest import case_arguments
 
 
 FIELDS = ('run', 'mode', 'arm', 'verdict', 'checks', 'iterations', 'ns_per_pair',
@@ -28,8 +29,7 @@ def guest_parser(*, inputs_required=False):
 
 
 def guest_options(config):
-    cases = json.loads(config.read_text()) if config else {}
-    return guest_parser().parse_args(cases.get(GUEST_CASE, []))
+    return guest_parser().parse_args(case_arguments(config, GUEST_CASE) or [])
 
 
 def run_checks(inputs, raw, *, kernel_image=None, whole=False, pti=None,

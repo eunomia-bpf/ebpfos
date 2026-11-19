@@ -1012,6 +1012,28 @@ class Measurement(unittest.TestCase):
                     patch.object(test_kernel_rule_kvm, 'guest', side_effect=process_guest) as run:
                 test_kernel_rule_kvm.test_process_scope_program(request, root/'scratch')
             self.assertEqual(run.call_args.args[2], root/'tree/inputs/native.bzImage')
+            from tools.kvm_guest import case_arguments
+            from runtime.tests import test_image_source_kvm
+            config = root/'explicit.json'
+            config.write_text(json.dumps({
+                'runtime/tests': ['--inputs', str(root/'fallback')],
+                'runtime/tests/test_image_source_kvm.py': ['--inputs', str(root/'source'),
+                    '--module', str(root/'fixture.ko'), '--callback', '--target', 'source_target',
+                    '--expect-trusted-callx', '0']}))
+            request = SimpleNamespace(config=SimpleNamespace(getoption=lambda name: config))
+            source = test_image_source_kvm.options(request)
+            self.assertEqual((source.inputs, source.module, source.callback, source.target,
+                              source.expect_trusted_callx),
+                             (root/'source', root/'fixture.ko', True, 'source_target', '0'))
+            self.assertEqual(case_arguments(config, test_image_source_kvm.__file__),
+                             case_arguments(config, 'runtime/tests/test_image_source_kvm.py'))
+            self.assertEqual(case_arguments(config, 'runtime/tests/test_image_link_kvm.py'),
+                             ['--inputs', str(root/'fallback')])
+            self.assertIsNone(case_arguments(config, 'tools/aot/test_rung.py'))
+            request.config.getoption = lambda name: None
+            source = test_image_source_kvm.options(request)
+            self.assertEqual((source.inputs, source.module, source.callback, source.target,
+                              source.expect_trusted_callx), (None, None, False, None, '1'))
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

@@ -48,12 +48,13 @@ def pytest_addoption(parser):
 
 @pytest.fixture
 def guest_arguments(request):
+    from tools.kvm_guest import case_arguments
     config = request.config.getoption('--guest-config')
     case = request.node.path.parent.relative_to(Path(__file__).resolve().parent).as_posix()
-    cases = json.loads(config.read_text()) if config else {}
-    if case not in cases:
+    arguments = case_arguments(config, request.node.path)
+    if arguments is None:
         pytest.skip('prepared inputs required: add ' + case + ' to --guest-config')
-    arguments = list(cases[case])
+    arguments = list(arguments)
     if '--out' not in arguments:
         output = request.config.getoption('--guest-results')
         if output is None:

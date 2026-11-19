@@ -529,7 +529,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | L7: real overlay files and accepted sockets in separate containers. | [test_handle_binding_kvm.py](../runtime/tests/test_handle_binding_kvm.py) |
 | Cgroup selection and concurrent container versions through image links. | [test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) |
 | One real image-link owner across multiple objects, with guaranteed restore. | [test_image_link_kvm.py](../runtime/tests/test_image_link_kvm.py) |
-| Trusted native entry calls execute an unmodified Linux function's BPF body. | [test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) |
+| Trusted native entry calls execute an unmodified Linux function's BPF body; prepared inputs and expected outcomes come from guest config. | [test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) |
 | Normal verifier acceptance and privileged retry, failed-object continuation with sibling publication/restoration, and retained-name KOperation relocation/execution on the installed Native and AOT images. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
 | Keep workload comparisons separate from their timing columns. | [test_image_workloads.py](../runtime/tests/test_image_workloads.py) |
 | The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. | [test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) |
@@ -572,7 +572,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Original scalar readers gain only upstream fault-safe read permission. | [test_primitive_readers_kvm.py](../runtime/tests/test_primitive_readers_kvm.py) |
 | Layout changes publish all private holders without patching the member. | [test_private_layout_users.py](../runtime/tests/test_private_layout_users.py) |
 | Matched individual and bundled loads use the same real kernel contexts. | [test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) |
-| L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback. | [test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) |
+| L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback; explicit per-file guest config. | [test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) |
 | Fixed read-only global contracts retain bounds and caller provenance. | [test_readonly_argument_kvm.py](../runtime/tests/test_readonly_argument_kvm.py) |
 | Preserve checked result lifetimes without promoting borrowed arguments. | [test_readonly_chain_kvm.py](../runtime/tests/test_readonly_chain_kvm.py) |
 | Permanent read-only results cross real native entries without map lifetimes. | [test_readonly_entry_kvm.py](../runtime/tests/test_readonly_entry_kvm.py) |
@@ -2111,7 +2111,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 
 | Job | Module |
 |---|---|
-| Bound a Linux test guest independently of its Python controller. | [__init__.py](../tools/kvm_guest/__init__.py) |
+| Bound a Linux test guest independently of its Python controller; share per-file/directory guest-config argument lookup. | [__init__.py](../tools/kvm_guest/__init__.py) |
 | Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
 | Share untimed JIT instruction-pointer observations over QEMU RSP; discover register numbers from target XML and observe current_task through GS for application attribution. | [observation.py](../tools/kvm_guest/observation.py) |
 | Sample guest vCPU instruction pointers through QMP; optionally pause each round to resolve one ordinary kernel caller from the same image's ORC table. Preserve unsupported/interrupted frames and observation time explicitly. | [rip_sampler.py](../tools/kvm_guest/rip_sampler.py) |
