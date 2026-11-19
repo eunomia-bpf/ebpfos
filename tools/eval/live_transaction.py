@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from tools.eval.measure import table  # noqa: E402
+from tools.eval.measure import image_inputs, retain_image_inputs, table  # noqa: E402
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips  # noqa: E402
 
@@ -452,6 +452,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
+    images = dict(native_vmlinux=inputs/'native.vmlinux', boot=dict(
+        native_image=inputs/'native.bzImage', aot_image=inputs/'aot.bzImage',
+        aot_vmlinux=inputs/'aot.vmlinux'))
+    if not retain_image_inputs(raw, image_inputs(images), resume=args.resume):
+        return 1
     cut = batches(tree, args.census)
     if args.from_work:
         cut = replay_batches(cut, args.from_work)

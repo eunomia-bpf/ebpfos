@@ -703,13 +703,66 @@ def measure_ladder(path, output, *, raw=None, resume=False):
     return int(any(result['status'] not in {'passed', 'build_stages_published'} for result in results))
 
 
+def image_inputs(config):
+    """Observe the files this attempt reads as kernels or linked images.
+
+    The persistent tree replaces these paths in place. Command equality
+    therefore does not establish that a retained stage used today's image.
+    Size and make's timestamps detect that observed replacement; these are
+    file observations, not a content digest or an execution certificate.
+    """
+    paths = [config.get('native_vmlinux')]
+    for spec in (config.get('boot') or {}, config.get('runtime') or {}):
+        paths.extend(spec.get(key) for key in
+                     ('native_image', 'aot_image', 'kernel_image', 'aot_vmlinux'))
+        paths.extend((spec.get('aot_images') or {}).values())
+    observations = {}
+    for path in sorted({str(Path(path).resolve()) for path in paths if path}):
+        try:
+            info = Path(path).stat()
+        except FileNotFoundError:
+            observations[path] = None
+        else:
+            observations[path] = dict(bytes=info.st_size, mtime_ns=info.st_mtime_ns)
+    return observations
+
+
+def retain_image_inputs(raw, observed, *, resume=False):
+    """Keep a stage cohort tied to its recorded file observations."""
+    raw = Path(raw)
+    raw.mkdir(parents=True, exist_ok=True)
+    inputs_path = raw/'image-inputs.json'
+    if resume:
+        if not inputs_path.is_file():
+            print('retained attempt has no image input observations; '
+                  'report its retained results without resuming execution', file=sys.stderr)
+            return False
+        if json.loads(inputs_path.read_text()) != observed:
+            print('image inputs changed since the retained attempt; '
+                  'report its retained results without resuming execution', file=sys.stderr)
+            return False
+    else:
+        if inputs_path.exists() and json.loads(inputs_path.read_text()) != observed:
+            index = 0
+            while (raw/f'image-inputs-previous-{index:03d}.json').exists():
+                index += 1
+            inputs_path.rename(raw/f'image-inputs-previous-{index:03d}.json')
+        if not inputs_path.exists():
+            inputs_path.write_text(json.dumps(observed, indent=2)+'\n')
+    return True
+
+
 def measure(config, output, raw, *, completed=None, resume=False, live_raw=None):
     if live_raw:
         # The transaction is joined from a raw folder that already holds it: the
         # live stage reruns nothing, and the boot stage still measures this image.
         config = dict(config, live=dict(config['live'], retained_raw=str(Path(live_raw).resolve())))
     output, raw = Path(output), Path(raw)
-    raw.mkdir(parents=True, exist_ok=True)
+    # Before overwriting reports or reading an ELF, distinguish the old boots
+    # from today's files at the same paths. --republish reads retained rows
+    # without reaching this execution path, including legacy raw folders.
+    if not retain_image_inputs(raw, image_inputs(config), resume=resume):
+        return 1
     output.parent.mkdir(parents=True, exist_ok=True)
     report = output.with_suffix('')
     report.mkdir(parents=True, exist_ok=True)
@@ -1013,6 +1066,8 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                    definition_image=definition_image,
                    step_seconds=seconds,
                    completed_items=completed or [], timestamp=datetime.now(timezone.utc).isoformat())
+    if (raw/'image-inputs.json').is_file():
+        receipt['image_inputs'] = str(raw/'image-inputs.json')
     from tools.eval.function_table import measurement_identity
     receipt.update(measurement_identity())
     # Running a fresh metadata command does not rebuild its supplied image,
@@ -1177,7 +1232,7 @@ def measurement_main(argv=None):
     parser.add_argument('--config', type=Path)
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
-    parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
+    parser.add_argument('--resume', action='store_true', help='finish the latest attempt when its recorded image size/mtime matches; use --republish for legacy retained rows')
     parser.add_argument('--republish', type=Path, action='extend', nargs='+', default=[],
                         help='publish a retained report under its tree configuration; rerun no stages')
     parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
