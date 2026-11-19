@@ -45,5 +45,7 @@
   },
   "execution_owner": "CORE on phobos-vt",
   "kops_task": "Completed census1502 per-retained-path and subsystem table analysis, no guest",
-  "current_priority": "no rebuild; archive cleanup complete; census1502 table report published"
+  "current_priority": "census1502 write-up with separate source and image evidence complete; then environment cleanup; no build or new guest",
+  "current_writeup": "experiments/case5-verified-view/census1502-analysis.md",
+  "current_writeup_inputs": "experiments/case5-verified-view/census1502-config.json"
 }

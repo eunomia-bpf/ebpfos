@@ -18,5 +18,37 @@
   "original_path_sets": "historical static service-path tables; graph not re-extracted for1502",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/case5-retained-paths-census1502-20261119",
   "execution_job": 960,
-  "execution": "host table reader only; no build, rung switch or guest"
+  "execution": "host table reader only; no build, rung switch or guest",
+  "writeup_assignment": "coordinator 2026-11-19 13:41 UTC; write up existing census1502 with its kernel and image, no new image",
+  "source_reference": {
+    "frozen_repository": "a9fb3c7c94",
+    "kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+    "publication_checkout": "1e1faaa9eb694ff8d3fa440ad17fbed257b81cd8",
+    "evidence": "git ls-tree publication_checkout kernel pins the same kernel; this identifies source, not a missing binary binding"
+  },
+  "verification_guest_observation": {
+    "kind": "Native kernel image in census1502 batch kernel_image receipts",
+    "bytes": 5018624,
+    "mtime": "2026-11-18T18:18:13Z",
+    "evidence": "coordination.md CORE 2026-11-19 13:45 UTC with 14:55 correction; reports 18/18 retained batch receipts",
+    "observation_scope": "attributed repository record; remote census raw was not copied to will"
+  },
+  "definition_elf": {
+    "path_at_publication": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "evidence": "publication_receipt definition_image; timestamp 2026-11-18T23:15:20.750940+00:00",
+    "bytes": null,
+    "mtime": null,
+    "input_use": "unrecorded",
+    "limit": "publication images list is empty; current mutable input files do not fill this gap"
+  },
+  "compiled_image_context": {
+    "job": 1495,
+    "pipeline": "7a0b9ce85b",
+    "kernel": "7538567c23",
+    "kind": "AOT isolation image, separate from census verification guest",
+    "bytes": 6562816,
+    "mtime": "2026-11-18T17:15:35Z",
+    "evidence": "coordination.md CORE 2026-11-18 18:28 UTC; later 2026-11-19-06/result.json image_times.aot_image_retained_record",
+    "binding_to_this_census": "unestablished; retained component observation is separate evidence"
+  }
 }

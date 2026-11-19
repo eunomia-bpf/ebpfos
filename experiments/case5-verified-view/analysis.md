@@ -1,5 +1,14 @@
 # Case study 5 execution record
 
+Current deliverable, November19 13:41 assignment: the
+[census1502 service-path/subsystem write-up](census1502-analysis.md), with
+[its inputs and image evidence](census1502-config.json). It uses the existing
+tables from `8eb891794e` and identifies the source pin, verification guest,
+definition ELF and separate compiled image observation without substituting
+current mutable files. Image construction and new guest work are closed.
+The execution prerequisites and older table comparisons below are retained
+historical records; they are not the current task or a request for another run.
+
 KOPS resumed this case on 2026-11-19 after the login limit. The kernel and
 compiler remain frozen at repository a9fb3c7c94, kernel7538567c23. The older
 register-class repair is suspended. The question and three guest arms remain
