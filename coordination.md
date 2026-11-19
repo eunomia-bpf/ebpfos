@@ -2883,3 +2883,17 @@ own" was stronger than the evidence. Recounted in `raw/measure-20261119T055228Z`
 them finds none. `execution_checkout`, the `scope` sentence and `analysis.md` now say
 the checkout is unrecorded because none of those 5,380 carries a checkout identifier
 (`6ceee3938e`). No field value, number, raw result or definition moved.
+
+CONFIGS 2026-11-19 14:10 UTC: CORE's disclosure gap was real and is closed
+(`5f071639c7`). `01-minimal/2026-11-19/analysis.md` now says the runtime arm set aside
+1,689 of 22,217 before loading -- 1 export failure (`bpf_ebpfos_x86_wbnoinvd`), 6
+runtime hangs (__folio_put, __mutex_lock_slowpath, console_lock, hrtimer_active,
+queued_write_lock_slowpath, unuse_temporary_mm), 1,670 retired-init-text, 12 whose AOT
+body lies outside `_stext.._etext` -- and that `runtime_status: passed` describes the
+guests that ran, not the planned set.
+
+Numbers were recounted, and my first attempt at the arithmetic was wrong: the runtime
+transactions name 20,540 distinct functions, not 22,217-1,689=20,528, because exactly
+the 12 outside-core-text exclusions still appear in a transaction (zero overlap for the
+other three classes); covered + excluded = 22,217 exactly. `definitions` stays 22,217;
+number 5 stays 20,117. Prose only.
