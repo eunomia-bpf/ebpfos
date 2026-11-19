@@ -1,6 +1,6 @@
-# Component composition (M10) — current state, 2026-11-18 23:56 UTC
+# Component composition (M10) — current state, 2026-11-19 00:04 UTC
 
-Short status beside `analysis.md` (445 KB, appended to and never rewritten).
+Short status beside `analysis.md` (449 KB, appended to and never rewritten).
 Read this first; the long file carries the measurements and their derivations.
 
 ## Where the experiment stands
@@ -50,7 +50,10 @@ Read this first; the long file carries the measurements and their derivations.
 - **The claim these runs test is not yet met, and it is now precise.**
   `scalar` — a value entry dereferenced as an address — is **admitted** on
   `filemap_get_entry`, one of the two components **verified in the image**
-  (`tier verified`, `verified_error 0`, `rejection None`). `memerr` and
+  (`tier verified`, `verified_error 0`, `rejection None`), and the
+  dereference is in the object that was loaded: `prepared/76/bound.o`
+  instruction 24 is `r1 = *(u64 *)(r7 + 0x0)` on an `r7` that reached it
+  tested only against `0` and its low bit. `memerr` and
   `uninit-slot` are admitted on the same function. The one refusal in five is
   `frame-overrun`, the 8 KiB stack bound. The genuinely out-of-bounds variant
   (`alloc_pid`, `pid_max[level - i + 1]`) cannot stand in for the claim: job
