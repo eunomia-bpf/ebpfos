@@ -17,3 +17,10 @@ state-reader: $(BUILD)/state-contract
 $(BUILD)/state-contract: tools/componentizer/effects/state_contract.cpp tools/componentizer/effects/build-state-contract.sh $(wildcard tools/componentizer/effects/*.h)
 	mkdir -p $(BUILD)
 	LIBBPF_A="$(LIBBPF_A)" sh -c '. "$$0"; compiler_command "$$@"' "$(CURDIR)/tools/componentizer/effects/build-state-contract.sh" "$@"
+
+.PHONY: enum-types
+enum-types: $(BUILD)/enum-types
+$(BUILD)/enum-types: enum_types.cpp ../tools/componentizer/component_link/unit_types.h
+	mkdir -p $(BUILD)
+	$(CXX) -O2 $(CPPFLAGS) -std=c++17 -Wno-unused-function -MMD -MP -MF $(BUILD)/enum-types.d $< $(LDLIBS) -o $@
+-include $(BUILD)/enum-types.d

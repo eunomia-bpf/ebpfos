@@ -1,6 +1,6 @@
 [
   {
-    "path": "tools/componentizer/btf/test_btf_c_enums.py",
+    "path": "verifier/test_btf_c_enums.py",
     "required": [
       {
         "options": [
@@ -13,6 +13,12 @@
           "--imports"
         ],
         "dest": "imports"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
       }
     ],
     "args": {
@@ -23,6 +29,9 @@
       "imports": {
         "source": "component_link/compiled_imports.cpp",
         "plugin": false
+      },
+      "out": {
+        "temporary": "out"
       }
     },
     "external": [],

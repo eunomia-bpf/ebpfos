@@ -2123,3 +2123,10 @@ Each row names an existing source module. Search the job, data type, pass name o
 | QEMU physical-memory result export; no guest disk or network driver. | [memory.py](../tools/kvm_guest/memory.py) |
 
 - `tools/toolchain/`: the shared CMake/Ninja host-tool targets and `path(name)` locator; repeated `--target NAME` builds a selected group under one configuration lock and publishes each shared artifact. `download.cmake` retains failed transport output and installs successful downloads atomically; tool installation likewise retains failed copies. The modified BPF target remains in `tools/componentizer/whole_kernel/llvm_bpf/`. `compare.py` replays committed historical recipes for the migration byte comparison.
+
+The enum header/source-graph control lives in [verifier/test_btf_c_enums.py](../verifier/test_btf_c_enums.py).
+Its standalone [enum_types.cpp](../verifier/enum_types.cpp) calls the existing
+full source-type comparator, disconnected from product compilation. Actual
+production import outcomes are recorded separately; equal-name imports do
+not establish full type rejection. The prior expectation and fixture remain
+in [the archive](../archive/tests/enum-import/README.md).
