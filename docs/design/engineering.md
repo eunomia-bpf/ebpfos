@@ -49,6 +49,7 @@ per migrated caller/consumer group; archived historical sources remain intact.
 | Live replacement, its projected-formals caller, and autobind input selection | 6 → 0 (3 `EBPFOS_*`, 3 `RT_*`) | 5 → 0 | Per-node guest-config inputs and live-run document; autobind QMP and boot arguments stay explicit |
 | Dead `EBPFOS_SOURCE_CACHE` writes in projected-formals, readonly qualification and export-speed comparison | 1 → 0 | 3 → 2 | Remove three writes; tracked code has no reader, and the comparison calls the current census exporter |
 | Dead static-call BTF and whole-kernel cache-policy settings | 2 → 0 | 1 → 0 | Remove settings with no current consumer; retain the actual image BTF, feature capture, table and explicit cache arguments |
+| Pointer-global BTF, unused-argument BTF and callback-owner selection | 3 → 0 | 3 → 0 | Shared case-option reader; explicit `--btf`, `--codegen`, `--module` and `--optional-owner` settings; direct supplied arguments retain precedence |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled

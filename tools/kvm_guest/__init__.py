@@ -33,6 +33,22 @@ def case_arguments(config, case):
     return cases.get(key, cases.get(filename, cases.get(path.parent.as_posix())))
 
 
+def case_option(request, option, *, default=None, type=None, flag=False):
+    """Read one declared option from the shared case config.
+
+    Other options may belong to another fixture or control in the same file.
+    This selects input data; it never starts or prepares a guest.
+    """
+    parser = argparse.ArgumentParser(add_help=False)
+    if flag:
+        parser.add_argument(option, action='store_true', default=default or False)
+    else:
+        parser.add_argument(option, type=type, default=default)
+    options, _ = parser.parse_known_args(case_arguments(
+        request.config.getoption('--guest-config'), request.node.nodeid) or [])
+    return vars(options)[option.removeprefix('--').replace('-', '_')]
+
+
 def owned_exec(parent, argv, *, direct=False, idle=None):
     original = os.getppid()
     if original == 1 or (parent and original != parent):

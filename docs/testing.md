@@ -50,6 +50,10 @@ Dynamic-epoch entries accept `--inputs`, `--plan`, `--group`, `--lifetime`,
 Live-replacement entries accept `--inputs` and `--config` for the existing run
 document. Autobind entries accept `--inputs`, `--qmp` and `--boot-args`; use
 node entries when modes have different prepared input directories.
+Pointer-global entries use `--module` and `--btf`. Unused-argument fixtures
+share `--btf` and `--codegen` with their checks; callback-owner controls add
+`--optional-owner`. A shared option reader lets fixtures and checks consume
+their own options from the same entry.
 
 
 
