@@ -1,0 +1,30 @@
+{
+  "question": "Remove disconnected compiler/guest builders from active scope code while preserving current report APIs and historical source",
+  "source_commits": ["9045be69c1", "5fac13f739", "1c540f11b2"],
+  "integration_commits": ["8fef9e16b0", "b9ea5cee06"],
+  "registry": "All five builder handlers were already absent; current registered commands stay unchanged",
+  "archived": {
+    "directory": "archive/tools/eval/whole_image",
+    "files": ["scope_class_compile.py", "scope_class_load.py", "scope_header_rebuild.py", "scope_callx_replay.py", "scope_codegen.py"],
+    "lines": 515,
+    "original_bytes_retained": true,
+    "active_python_lines_before": 515,
+    "active_python_lines_after": 11
+  },
+  "retained_api": "scope_codegen.sections keeps its original module path and AST; three retained report consumers import successfully",
+  "terminal_metadata": "Same JSON writer moves from retired loader to its sole current consumer; incomplete units remain visible",
+  "active_production_line_delta": -503,
+  "test_support_line_delta": 37,
+  "active_combined_line_delta": -466,
+  "limits_on_counts": "Bounded active Python only; 515 archived lines remain. Not a repository-wide reduction or global seventy-percent claim",
+  "jobs": [
+    {"id": 1596, "trial": "1795107423897635055", "source_reference": "9045be69c1", "result": "1 failed in 2.62 s", "reason": "New fixture supplied plain authority TSV where later existing projection opens gzip"},
+    {"id": 1597, "trial": "1795107472900878017", "source_reference": "5fac13f739", "result": "1 passed in 2.74 s", "scope": "Same existing host item with packed authority fixture"},
+    {"id": 1598, "trial": "1795107576361149384", "source_reference": "1c540f11b2", "result": "27 passed in 2.75 s", "scope": "Existing measurement module after all five archival changes"}
+  ],
+  "proof_setup": "make dry-run before each submitted host command; 24 workers, 4 GiB, existing make test entry; no new public item",
+  "runner_identity_limit": "Source references identify changes, not recovered full host-runner checkout HEADs; direct host jobs do not record that HEAD",
+  "raw": "results/test-framework-cleanup-20261119/retired-scope-archive-control.json; retired-scope-imports.json; retired-class-builders*; retired-scope-builders*; queue trial worker logs and receipts",
+  "execution_limits": "Synthetic metadata only. Archived modules never imported or executed; no compiler, source restoration, image build, guest, new sample or definition proof",
+  "unchanged": "Kernel pin, compiler, benchmark settings, measurement definitions, paper, story, design and all original raw evidence"
+}

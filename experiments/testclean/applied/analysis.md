@@ -766,3 +766,43 @@ those imports. `*-text-json-help.log`, `*-text-json-canonical-help.log` and
 `text-json-library-imports.json` retain the exact scopes, including failures.
 There is no registry/bootstrap change or new alias in this batch. Passing
 host controls and imports do not execute every historical preparation branch.
+
+Retired scope builders (`9045be69c1`, `5fac13f739`, `1c540f11b2`). Tracked
+caller review, the current command registry and the handlers' actual code show
+five disconnected historical builders: class compilation/loading, header
+consumer rebuilding, register-call replay and compiler-variant comparison.
+Their original 515 lines are preserved byte-for-byte in the archive; no
+archived module is imported or executed. Current configs, inventory/history
+references and all raw data remain. The ELF section reader keeps its original
+module path and exact function AST for the three report consumers. The only
+other live dependency was terminal-authority reporting's borrowed JSON writer;
+that same writer now lives with its consumer. Registered commands, report
+calculations, frozen compiler/kernel and measurement definitions stay.
+
+In this bounded scope, five active builder modules held 515 lines and now one
+11-line reader remains. The terminal writer relocation adds one production
+line: net active production -503. Existing host support adds 37 lines, for
+net active Python -466 including support. All 515 archived lines still exist;
+these figures neither claim a whole-repository reduction nor close the global
+seventy-percent framework target. The code map and tool READMEs point to both
+the retained APIs and historical source.
+
+Queue 1596 initially fails its one existing host item in 2.62 seconds because
+the new synthetic input was plain TSV, whereas the report's later projection
+opens a gzip authority table. `5fac13f739` corrects the fixture, with no reader
+behavior change. Queue 1597 passes the same item in 2.74 seconds. The complete
+changed measurement module then passes all 27 existing items in 2.75 seconds
+in queue 1598. Each command had its make dry-run first, 24 workers and a 4 GiB
+limit. The metadata scenario keeps incomplete units, bound-object absence and
+frozen-list rows explicit; every collector/process launch is intercepted.
+No new public test item is added. Source references identify the changes;
+these direct host jobs did not record a complete runner checkout HEAD.
+
+The independent archive byte comparison, section-function AST comparison and
+four isolated current-library imports also pass. Terminal metadata imports no
+retired loader. Raw controls, failed/passing JUnit and queue worker/receipt
+records remain under the existing raw folder and queue trials; the companion
+`retired-scope-builders-20261119.json` records their exact scope. This proof
+does not run a compiler, restore a Source, boot a guest, create a sample or
+prove a new definition. Full-root confirmation and the separate build-entry
+cleanup remain with their owners; final isolation readers stay prepared.
