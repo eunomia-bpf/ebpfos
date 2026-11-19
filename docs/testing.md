@@ -61,6 +61,8 @@ Pointer-core, side-field, enum/object-epoch, object-field/lifetime, layout-user
 and static-population entries also use `--inputs`. Pointer controls accept
 `--pointer-read`; side-field controls add `--retained`, and enum-epoch controls
 accept `--meaning` and `--unchanged`.
+The tree's holder-discovery control passes its prepared directory with
+`--minimal-holders-inputs`.
 
 
 

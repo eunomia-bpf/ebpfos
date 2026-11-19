@@ -46,6 +46,7 @@ def pytest_addoption(parser):
     parser.addoption('--image-link-inputs', type=Path, help='prepared image-link fixture directory')
     parser.addoption('--tier-loader', type=Path, help='existing image-link loader for tier controls')
     parser.addoption('--aot-export', type=Path, help='existing exporter for empty-plan controls')
+    parser.addoption('--minimal-holders-inputs', type=Path, help='prepared reader and source/native holder inputs')
     parser.addoption('--guest-config', type=Path, help='JSON mapping guest node IDs, test files or case directories to argument lists')
 
 

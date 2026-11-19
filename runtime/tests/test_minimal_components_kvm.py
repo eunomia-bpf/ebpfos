@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -65,9 +64,9 @@ def check_syscall_components(default, viewed):
 
 @pytest.mark.guest
 def test_private_callback_holders(request, tmp_path, *, supplied=None):
-    supplied = supplied or os.environ.get('RT_MINIMAL_HOLDERS_INPUTS')
+    supplied = supplied or request.config.getoption('--minimal-holders-inputs')
     if not supplied:
-        pytest.skip('set RT_MINIMAL_HOLDERS_INPUTS to the reader and source/native inputs')
+        pytest.skip('provide --minimal-holders-inputs for the reader and source/native inputs')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     raw = request.config.getoption('--guest-results')
