@@ -22,7 +22,12 @@ for target in "$@"; do
   # EXTRA_CONFIG carries a Kconfig fragment merged after the rung's own, so a
   # variant build (the per-object publication: CONFIG_EBPFOS_AUTOBIND=n) keeps
   # the rung's identity instead of needing a seventh level.
-  make -f tools/aot/tree.mk T="$tree" ${EXPORT_JOBS:+EXPORT_JOBS=$EXPORT_JOBS} \
+  # RUNG and JOBS are forwarded because this is a shell script, not a recursive
+  # make: an outer `make ... RUNG=02-network image` leaves RUNG as a make
+  # variable that never reaches the inner make's environment, so a rung switch
+  # through the image target would otherwise build the tree's current rung.
+  make -f tools/aot/tree.mk T="$tree" ${RUNG:+RUNG=$RUNG} ${JOBS:+JOBS=$JOBS} \
+    ${EXPORT_JOBS:+EXPORT_JOBS=$EXPORT_JOBS} \
     ${EXTRA_CONFIG:+EXTRA_CONFIG=$EXTRA_CONFIG} "$target" >> "$out/$target.log" 2>&1
   rc=$?
   echo "$target rc=$rc seconds=$(( $(date +%s) - start )) start=$start" | tee -a "$out/times.txt"
