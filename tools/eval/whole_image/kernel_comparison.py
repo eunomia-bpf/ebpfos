@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 import re
-from tools.common import read_packed_json
+from tools.common import json_lines, read_packed_json
 
 METRICS = ('compiled', 'admitted', 'closure_complete')
 VERDICT_FIELDS = (*METRICS, 'own_body_verdict', 'dependency_status',
@@ -31,15 +31,14 @@ def read(directory, name):
 
 def rows(directory):
     result = {}
-    with gzip.open(Path(directory)/'per-function.jsonl.gz', 'rt') as stream:
-        for line in stream:
-            row = json.loads(line);name = row['function']
-            if name in result:
-                raise ValueError('duplicate original function in comparison table')
-            # Full compiler diagnostics and all subprogram evidence stay in
-            # each arm's compressed table. The root join need not duplicate
-            # those large records in memory or on disk.
-            result[name] = {key:row.get(key) for key in VERDICT_FIELDS}
+    for row in json_lines(Path(directory)/'per-function.jsonl.gz'):
+        name = row['function']
+        if name in result:
+            raise ValueError('duplicate original function in comparison table')
+        # Full compiler diagnostics and all subprogram evidence stay in
+        # each arm's compressed table. The root join need not duplicate
+        # those large records in memory or on disk.
+        result[name] = {key:row.get(key) for key in VERDICT_FIELDS}
     return result
 
 

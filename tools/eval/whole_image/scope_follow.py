@@ -15,7 +15,7 @@ import sys
 import time
 
 from scope_ready import ready_objects
-from tools.common import write_packed
+from tools.common import json_lines, write_packed
 
 
 from tools.eval.cli import command as evaluation_command
@@ -28,12 +28,12 @@ def packed(path,value):
 
 
 def identifiers(path):
-    with gzip.open(path,'rt')as stream:return {int(json.loads(line)['id'])for line in stream}
+    return {int(row['id']) for row in json_lines(path)}
 
 
 def publish(option,raw,batch,saved):
     outcomes=saved/'functions.jsonl.gz'
-    with gzip.open(outcomes,'rt')as stream:rows=[json.loads(line)for line in stream]
+    rows=list(json_lines(outcomes))
     summary=json.load(gzip.open(saved/'summary.json.gz','rt'))
     classes=Counter((r.get('load_verifier_class')or r.get('load_verification')or r['verification'],
         r.get('own_body_verdict','not_checked'))for r in rows if r.get('rc')!=0)

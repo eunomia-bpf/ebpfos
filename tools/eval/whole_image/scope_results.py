@@ -3,6 +3,7 @@ import gzip
 import json
 from pathlib import Path
 import time
+from tools.common import json_lines
 
 from tools.componentizer.scope.prepare import context_records
 
@@ -10,8 +11,7 @@ from tools.componentizer.scope.prepare import context_records
 def recover_context(run, rows):
     report = Path(run)/'scope/context-records.jsonl.gz'
     try:
-        with gzip.open(report, 'rt') as stream:
-            records = [json.loads(line) for line in stream]
+        records = list(json_lines(report))
         context_records(records, rows)
     except (OSError, EOFError, ValueError, KeyError):
         return False

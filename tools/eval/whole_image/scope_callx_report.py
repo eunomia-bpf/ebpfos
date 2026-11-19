@@ -1,10 +1,10 @@
 """Report the complete indirect-call class and retained compiler controls."""
 import argparse
-import gzip
 import json
 from collections import Counter
 from pathlib import Path
 from tools.common import write_csv as write_table
+from tools.common import json_lines
 
 
 def write_csv(path, rows):
@@ -31,10 +31,8 @@ def main():
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     source = Path(config['source'])
-    with gzip.open(source/'compilation-only.jsonl.gz', 'rt') as stream:
-        current = {row['function']: row for line in stream if (row := json.loads(line))}
-    with gzip.open(source/'scope/context-records.jsonl.gz', 'rt') as stream:
-        retained_scope = {row['function']: row for line in stream if (row := json.loads(line))}
+    current = {row['function']: row for row in json_lines(source/'compilation-only.jsonl.gz') if row}
+    retained_scope = {row['function']: row for row in json_lines(source/'scope/context-records.jsonl.gz') if row}
     records = json.loads((Path(config['class_raw'])/'compilation.json').read_text())
     before = {r['function']: r for r in records if r['mode'] == 'before'}
     after = {r['function']: r for r in records if r['mode'] == 'after'}

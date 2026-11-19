@@ -276,6 +276,108 @@ class MeasurementIOAssertions:
             self.assertEqual(scope_interval.load_completed_baseline(root,
                 {int(row['id']): row for row in records}), {int(row['id']):
                 {key: row[key] for key in ('id', 'function', 'compiled')} for row in records})
+        self._report_json_lines_contracts()
+
+    def _report_json_lines_contracts(self):
+        from tools.eval.whole_image import (kernel_comparison, scope_follow,
+            scope_results, scope_report, scope_compiler_report, scope_callx_report)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def lines(path, values):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(gzip.compress(''.join(json.dumps(row)+'\n'
+                    for row in values).encode(), mtime=0))
+            def packed(path, value):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=0))
+            def table(path):
+                with path.open() as stream:
+                    return list(csv.DictReader(stream))
+            source, raw, out = root/'source', root/'raw', root/'out'
+            raw.mkdir(); out.mkdir()
+            rows = [dict(id='2', function='μ,f', compiled=True, compiler_stage='compiled'),
+                    dict(id='1', function='g', compiled=False, compiler_stage='backend',
+                         compiler_cause='unsupported construct')]
+            lines(source/'per-function.jsonl.gz', rows)
+            expected = {r['function']: {key:r.get(key) for key in
+                kernel_comparison.VERDICT_FIELDS} for r in rows}
+            self.assertEqual(kernel_comparison.rows(source), expected)
+            self.assertEqual(scope_follow.identifiers(source/'per-function.jsonl.gz'), {1, 2})
+            with patch.object(scope_results, 'context_records') as attach:
+                self.assertFalse(scope_results.recover_context(source, {}))
+                lines(source/'scope/context-records.jsonl.gz', rows)
+                self.assertTrue(scope_results.recover_context(source, {}))
+                attach.assert_called_once_with(rows, {})
+            lines(source/'per-function.jsonl.gz', [rows[0], rows[0]])
+            with self.assertRaisesRegex(ValueError, 'duplicate original function'):
+                kernel_comparison.rows(source)
+            lines(source/'per-function.jsonl.gz', [None])
+            with self.assertRaises(TypeError):
+                kernel_comparison.rows(source)
+            lines(source/'per-function.jsonl.gz', rows)
+            saved = root/'saved'; batch = root/'batch'; batch.mkdir()
+            outcomes = [dict(id=2, rc=0, verification='admitted'),
+                        dict(id=1, rc=1, verification='rejected', own_body_verdict='rejected')]
+            lines(saved/'functions.jsonl.gz', outcomes)
+            summary = dict(programs=2, own_body_admitted=1, complete_loads=1,
+                           verification=dict(reused=1, fresh_verdicts=1))
+            packed(saved/'summary.json.gz', summary)
+            self.assertEqual(scope_follow.publish('A', raw, batch, saved), (outcomes, summary))
+            self.assertEqual(table(batch/'failures.csv'), [dict(rank='1',
+                load_failure_class='rejected', own_body_verdict='rejected', programs='1', whole_image='False')])
+            for mode in ('A', 'B'):
+                lines(raw/(mode+'-source.jsonl.gz'), [dict(function=r['function'],
+                    **{mode+'_candidates': r['compiled']}) for r in rows])
+                packed(raw/(mode+'-source-structural-hash.json.gz'), dict(stdout='same', stderr=''))
+            packed(raw/'original-source-structural-hash.json.gz', dict(stdout='same', stderr=''))
+            packed(raw/'C-before-preparation/calls.json.gz', dict(
+                defined_functions=[r['function'] for r in rows], calls=[
+                    dict(function='μ,f', status='candidate_emitted')]))
+            lines(raw/'D-0.jsonl.gz', [dict(function='μ,f', D_candidate=True)])
+            packed(raw/'D-codegen-summary.json.gz', dict(compiled=1))
+            packed(root/'frozen.json.gz', dict(cohort=['μ,f', 'g', 'absent']))
+            config = root/'config.json'
+            config.write_text(json.dumps(dict(source_run=str(source), raw=str(raw),
+                frozen_names=str(root/'frozen.json.gz'), jobs=1)))
+            with patch.object(sys, 'argv', ['scope-report', '--config', str(config), '--report', str(out)]), \
+                    patch('sys.stdout', io.StringIO()):
+                scope_report.main()
+            status = table(out/'scope-status-00.csv')
+            self.assertEqual([(r['id'], r['function'], r['D_compiled']) for r in status],
+                             [('1', 'g', ''), ('2', 'μ,f', 'True')])
+            candidates = table(out/'step2-candidates.csv')
+            self.assertEqual([r['candidate_functions'] for r in candidates], ['1']*4)
+            self.assertEqual([r['scanned_originals'] for r in candidates], ['2', '2', '2', '1'])
+            lines(source/'compilation-only.jsonl.gz', [None, {}, *rows])
+            (source/'source-names.gz').write_bytes(gzip.compress('μ,f\t2\ng\t1\n'.encode(), mtime=0))
+            with patch.object(sys, 'argv', ['compiler-report', '--config', str(config),
+                    '--unchanged', 'D', '--report', str(out)]), patch('sys.stdout', io.StringIO()):
+                scope_compiler_report.main()
+            whole = table(out/'compiler-whole-image.csv')
+            self.assertEqual([(r['scope'], r['functions'], r['compiled']) for r in whole],
+                             [('originals', '2', '1'), ('helpers', '0', '0')])
+            # The indirect-call report skips false records in both inventories.
+            lines(source/'scope/context-records.jsonl.gz', [None, {},
+                dict(function='μ,f', D_candidate=True)])
+            class_raw, retained = root/'class', root/'retained'
+            class_raw.mkdir(); retained.mkdir()
+            facts = [dict(function=r['function'], source_id=r['id'], mode=mode,
+                compiled=r['compiled'], stage=r['compiler_stage']) for mode in ('before', 'after') for r in rows]
+            (class_raw/'compilation.json').write_text(json.dumps(facts))
+            (root/'selection.json').write_text(json.dumps(rows))
+            (root/'scope.jsonl').write_text(json.dumps(dict(function='μ,f', D_candidate=True))+'\n')
+            (root/'frozen.json').write_text(json.dumps(dict(cohort=['μ,f', 'g'])))
+            (retained/'functions.jsonl').write_text('')
+            (retained/'summary.json').write_text('[]')
+            config.write_text(json.dumps(dict(source=str(source), class_raw=str(class_raw),
+                selection=str(root/'selection.json'), class_scope=str(root/'scope.jsonl'),
+                frozen=str(root/'frozen.json'), retained_raw=str(retained),
+                retained_new_backend_raw=str(retained))))
+            with patch.object(sys, 'argv', ['callx-report', '--config', str(config), '--out', str(out)]), \
+                    patch('sys.stdout', io.StringIO()):
+                scope_callx_report.main()
+            self.assertEqual([(r['function'], r['observed_tier']) for r in table(out/'functions.csv')],
+                             [('g', 'uncompiled'), ('μ,f', 'D')])
 
     def _shared_packed_output_contracts(self):
         # A library consumer must not depend on another report setting sys.path.

@@ -1,10 +1,10 @@
 """Join scope candidates and frozen names without inventing final tiers."""
 import argparse
-import gzip
 import json
 from pathlib import Path
 from tools.common import write_csv as table
 from tools.common import read_packed_json as packed
+from tools.common import json_lines
 
 
 def main():
@@ -12,15 +12,14 @@ def main():
     p.add_argument('--config',type=Path,required=True);p.add_argument('--report',type=Path,required=True)
     a=p.parse_args();config=json.loads(a.config.read_text());raw=Path(config['raw']);out=a.report
     baseline={}
-    with gzip.open(Path(config['source_run'])/'per-function.jsonl.gz','rt')as stream:
-        for line in stream:
-            row=json.loads(line);baseline[row['function']]={key:row[key]for key in ['id','compiled','compiler_stage']}
-    arguments={mode:{row['function']:row for row in map(json.loads,gzip.open(raw/(mode+'-source.jsonl.gz'),'rt'))}for mode in ['A','B']}
+    for row in json_lines(Path(config['source_run'])/'per-function.jsonl.gz'):
+        baseline[row['function']]={key:row[key]for key in ['id','compiled','compiler_stage']}
+    arguments={mode:{row['function']:row for row in json_lines(raw/(mode+'-source.jsonl.gz'))}for mode in ['A','B']}
     calls=packed(raw/'C-before-preparation/calls.json.gz');C={name:0 for name in calls['defined_functions']}
     for row in calls['calls']:
         if row['status']=='candidate_emitted':C[row['function']]+=1
     D={row['function']:row for number in range(config.get('jobs',8))
-       for row in map(json.loads,gzip.open(raw/f'D-{number}.jsonl.gz','rt'))}
+       for row in json_lines(raw/f'D-{number}.jsonl.gz')}
     if any(set(data)!=set(baseline)for data in [*arguments.values(),C]):
         raise ValueError('source scope reports must cover all originals')
     if set(D)!={name for name,row in baseline.items()if row['compiled']}:

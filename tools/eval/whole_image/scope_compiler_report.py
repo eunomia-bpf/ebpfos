@@ -5,6 +5,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
+from tools.common import json_lines
 
 from report import normalize_cause_label
 
@@ -19,8 +20,7 @@ def main():
     p.add_argument('--unchanged',action='append',default=[],help='Explicit unchanged-input option, such as D')
     p.add_argument('--report',type=Path,required=True)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run'])
-    with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:
-        baseline={r['function']:r for line in stream if(r:=json.loads(line))}
+    baseline={r['function']:r for r in json_lines(source/'compilation-only.jsonl.gz') if r}
     with gzip.open(source/'source-names.gz','rt')as stream:
         originals={line.split('\t',1)[0]for line in stream if'\t'in line}
     cohorts={'originals':originals,'helpers':set(baseline)-originals}
