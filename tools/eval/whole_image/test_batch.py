@@ -120,8 +120,9 @@ class Results(unittest.TestCase):
                         data['canonical_source_inputs'] = canonical
                     if has_image:
                         data['comparison_inputs'] = explicit
+                    required_identity = dict(input=canonical) if has_image else typed
                     identity_bytes = (b'unused invalid identity' if has_source and has_image
-                                      else packed(typed, 'utf-8'))
+                                      else packed(required_identity, 'utf-8'))
                     if storage == 'archive':
                         (case/'wk-history').mkdir()
                         archive(case/'wk-history'/(names[0]+'.tar.gz'), [

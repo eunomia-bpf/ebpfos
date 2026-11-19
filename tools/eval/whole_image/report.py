@@ -581,7 +581,7 @@ def previous_reports(results, before, inputs=None):
 def previous_source_report(results, before, canonical):
     """Find the latest production context without scanning every archived table."""
     for data in reversed(previous_reports(results, before)):
-        if 'canonical_source_inputs' not in data:
+        if 'canonical_source_inputs' not in data or 'comparison_inputs' not in data:
             path = Path(results)/Path(data['raw']).name/'identity.json.gz'
             identity = None
             if path.exists():
@@ -596,8 +596,10 @@ def previous_source_report(results, before, canonical):
                             break
                     break
             if identity is None: continue
-            data['canonical_source_inputs'] = canonical_source_inputs(identity)
-            data['comparison_inputs'] = comparison_inputs(identity)
+            if 'canonical_source_inputs' not in data:
+                data['canonical_source_inputs'] = canonical_source_inputs(identity)
+            if 'comparison_inputs' not in data:
+                data['comparison_inputs'] = comparison_inputs(identity)
         if data['canonical_source_inputs'] == canonical:
             return data
     return None
