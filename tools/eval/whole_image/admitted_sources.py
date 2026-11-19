@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
+from tools.common import json_lines
 
 
 def capture(raw, rows):
@@ -77,6 +78,5 @@ def main():
     if args.extract:
         print('extracted', len(extract(args.raw, args.extract)), 'admitted source units')
     else:
-        with gzip.open(args.raw/'per-function.jsonl.gz', 'rt') as stream:
-            rows = [json.loads(line) for line in stream]
+        rows = list(json_lines(args.raw/'per-function.jsonl.gz'))
         print(capture(args.raw, rows)[1])

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from scope_codegen import sections
-from tools.common import thread_map
+from tools.common import json_lines, thread_map
 
 
 def code_sections(data):
@@ -22,8 +22,7 @@ def main():
     p.add_argument('--objects',action='append',default=[],metavar='OPTION=DIRECTORY')
     p.add_argument('--jobs',type=int,default=2)
     a=p.parse_args();config=json.loads(a.config.read_text());source=Path(config['source_run'])
-    with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:
-        baseline={r['function']:r for line in stream if(r:=json.loads(line))}
+    baseline={r['function']:r for r in json_lines(source/'compilation-only.jsonl.gz') if r}
     with gzip.open(source/'source-names.gz','rt')as stream:
         originals={line.split('\t',1)[0]for line in stream if'\t'in line}
     folders={o:Path(path)for item in a.objects for o,path in [item.split('=',1)]}

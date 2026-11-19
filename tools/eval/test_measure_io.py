@@ -281,7 +281,7 @@ class MeasurementIOAssertions:
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,
             scope_results, scope_report, scope_compiler_report, scope_callx_report,
-            scope_failures, scope_argument_records)
+            scope_failures, scope_argument_records, object_closure)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             def lines(path, values):
@@ -304,6 +304,16 @@ class MeasurementIOAssertions:
                 kernel_comparison.VERDICT_FIELDS} for r in rows}
             self.assertEqual(kernel_comparison.rows(source), expected)
             self.assertEqual(scope_follow.identifiers(source/'per-function.jsonl.gz'), {1, 2})
+            self.assertEqual(object_closure.published_rows(source), (rows, None))
+            snapshot = dict(batch=1, counts=dict(completed=2))
+            packed(source/'stream-publication.json.gz', snapshot)
+            lines(source/'batches/0000/per-function.jsonl.gz', rows[:1])
+            lines(source/'batches/0001/per-function.jsonl.gz', rows[1:])
+            lines(source/'batches/0002/per-function.jsonl.gz', [dict(function='unpublished')])
+            self.assertEqual(object_closure.published_rows(source), (rows, snapshot))
+            packed(source/'stream-publication.json.gz', dict(batch=1, counts=dict(completed=3)))
+            with self.assertRaisesRegex(ValueError, 'published prefix row count differs'):
+                object_closure.published_rows(source)
             packed(source/'summary.json.gz', dict(denominator=2, measured=2))
             projected, originals = scope_failures.census_rows(source)
             self.assertEqual(originals, {'μ,f', 'g'})

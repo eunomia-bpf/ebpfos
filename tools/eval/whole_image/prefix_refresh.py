@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from runtime.measure.measurement import table
 from object_closure import measure,published_rows
 from checkpoint_delta import compare
+from tools.common import json_lines
 
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text());source=Path(state['raw'])
@@ -18,7 +19,7 @@ def main():
  raw=Path(result['raw']);snapshot=json.loads(gzip.decompress((raw/'input-snapshot.json.gz').read_bytes()))['publication']
  after=[]
  for index in range(snapshot['batch']+1):
-  with gzip.open(source/'batches'/f'{index:04d}'/'per-function.jsonl.gz','rt')as f:after.extend(map(json.loads,f))
+  after.extend(json_lines(source/'batches'/f'{index:04d}'/'per-function.jsonl.gz'))
  with(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open()as f:busybox={r['function']for r in csv.DictReader(f,delimiter='\t')}
  with(ROOT/'experiments/wk-module-cut/large-members.csv').open()as f:scheduler={r['function']for r in csv.DictReader(f)if r['module']=='kernel/sched'}
  joined,counts,advances=compare(before,after,busybox,scheduler)

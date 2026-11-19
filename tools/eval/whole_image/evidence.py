@@ -10,6 +10,7 @@ import subprocess
 import tarfile
 import time
 from urllib.parse import urlsplit, urlunsplit
+from tools.common import json_lines
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -58,12 +59,10 @@ def metadata(results, source):
                 and (source/'per-function.jsonl.gz').is_file()
                 and (source/'units').is_dir()):
             from admitted_sources import capture
-            with gzip.open(source/'per-function.jsonl.gz','rt') as stream:
-                rows = [json.loads(line) for line in stream]
+            rows = list(json_lines(source/'per-function.jsonl.gz'))
             auxiliary = source/'auxiliary-functions.jsonl.gz'
             if auxiliary.is_file():
-                with gzip.open(auxiliary, 'rt') as stream:
-                    rows.extend(json.loads(line) for line in stream)
+                rows.extend(json_lines(auxiliary))
             capture(source, rows)
         return {name:decode_metadata(name, (source/name).read_bytes())
                 for name in names if (source/name).exists()}

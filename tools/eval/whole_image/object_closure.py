@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import argparse,csv,gzip,json,sys
-from tools.common import thread_map
+from tools.common import json_lines, thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from retention import retained_loads, load_records
 from call_free_closure import complete_loaded
@@ -22,12 +22,11 @@ def closure_scopes(root,inventory,previous,accepted):
 def published_rows(source):
     publication=source/'stream-publication.json.gz'
     if not publication.is_file():
-        with gzip.open(source/'per-function.jsonl.gz','rt')as stream:return list(map(json.loads,stream)),None
+        return list(json_lines(source/'per-function.jsonl.gz')),None
     snapshot=json.loads(gzip.decompress(publication.read_bytes()))
     rows=[]
     for index in range(snapshot['batch']+1):
-        with gzip.open(source/'batches'/f'{index:04d}'/'per-function.jsonl.gz','rt')as stream:
-            rows.extend(map(json.loads,stream))
+        rows.extend(json_lines(source/'batches'/f'{index:04d}'/'per-function.jsonl.gz'))
     if len(rows)!=snapshot['counts']['completed']:raise ValueError('published prefix row count differs')
     return rows,snapshot
 

@@ -3,7 +3,7 @@ from tools.aot.elf import ELF, EHDR
 from pathlib import Path
 from collections import defaultdict
 import argparse,csv,gzip,json,struct,sys
-from tools.common import thread_map
+from tools.common import json_lines, thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from retention import retained_loads, load_records
 
@@ -49,7 +49,7 @@ def measure(source,audit,out):
     names=defaultdict(set)
     for row in facts:
         for name in row['targets']:names[name].add(row['function'])
-    with gzip.open(source/'per-function.jsonl.gz','rt')as f:source_rows={r['function']:r for r in map(json.loads,f)}
+    source_rows={r['function']:r for r in json_lines(source/'per-function.jsonl.gz')}
     with(root/'experiments/m2-busybox-set/canonical-executed.tsv').open()as f:bb={r['function']for r in csv.DictReader(f,delimiter='\t')}
     table(out,'declared-event-targets',[dict(event_entry=name,objects_declaring_entry=len(roots),BusyBox_objects_declaring_entry=len(roots&bb),source_original_present=int(name in source_rows),source_original_compiled=int(source_rows.get(name,{}).get('compiled',False)),source_original_own_admitted=int(source_rows.get(name,{}).get('own_body_verdict')=='admitted'),scope='whole-object declarations,not proved root-reachable edges or independent event-entry admission')for name,roots in sorted(names.items(),key=lambda kv:(-len(kv[1]),kv[0]))])
     table(out,'declared-event-functions',[dict(function=r['function'],id=r['id'],BusyBox=int(r['function']in bb),declared_entries=';'.join(r['targets']),scope='whole-object metadata; no root reachability claim')for r in facts])
