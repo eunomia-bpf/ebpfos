@@ -38,7 +38,7 @@
       }
     ]
   },
-  "repository_role": "measurement runner checkout at publication (09:20 re-publication of a 05:52 run); not image producer",
+  "repository_role": "publishing checkout (09:20 re-publication of a 05:52 attempt); not the execution checkout and not image producer",
   "source_state_observation": {
     "path": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
     "record": {
@@ -58,5 +58,6 @@
       "bytes": 195,
       "mtime_ns": 1795067548265474294
     }
-  }
+  },
+  "execution_checkout": "unrecorded: this attempt wrote no command or job receipt of its own, so nothing local names the checkout that ran it; source_state_observation holds the configuration-time record only"
 }
