@@ -37,7 +37,8 @@ kops-host-controls:
 .PHONY: kops-retained-csv-controls kops-retained-l8-csv kops-retained-l8b-csv
 # Reuse retained guest observations; these extractors never launch a guest.
 kops-retained-csv-controls:
-	$(MAKE) -f tools/aot/tree.mk -j$(JOBS) kops-retained-l8-csv kops-retained-l8b-csv
+	$(MAKE) -f tools/aot/tree.mk MAKEFILES=$(abspath experiments/verifier/2026-11-08-raise-verified/kops.mk) \
+	  -j$(JOBS) kops-retained-l8-csv kops-retained-l8b-csv
 kops-retained-l8-csv:
 	mkdir -p $(RAW)/retained-csv-$(KOPS_RUN)
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m tools.eval.ptview --inputs $(T)/inputs \
