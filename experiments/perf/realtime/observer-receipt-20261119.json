@@ -1,0 +1,65 @@
+{
+  "question": "Retain the existing ROS state-rate observer exit code without changing the observation or completion rule",
+  "test_source": "a35fabb0ae",
+  "fix_source": "7c73bbd77f",
+  "field": "state_rate_observer_returncode",
+  "historical_cohort": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261117-restored-full-control-loops-ros2",
+  "historical_kernel": "4e83a3af00",
+  "historical_image_scope": "November17 isolation pair identified in analysis.md; not a current image claim",
+  "observations": {
+    "arms": 20,
+    "previous_metrics_equal": true,
+    "unknown_historical_exit_codes": 20,
+    "rate_less_arms": [
+      "04-aot",
+      "05-native",
+      "08-aot",
+      "08-native"
+    ],
+    "warning_arms": [
+      "04-aot",
+      "05-native",
+      "06-aot",
+      "07-native",
+      "08-aot",
+      "08-native"
+    ],
+    "warning_limit": "Two warning-bearing arms later report rates; warning does not establish why an observation stayed empty"
+  },
+  "generated_command_controls": {
+    "False": {
+      "only_added_receipt": true,
+      "receipt_lines": 1
+    },
+    "True": {
+      "only_added_receipt": true,
+      "receipt_lines": 1
+    }
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime-observer-receipt-20261119",
+  "jobs": [
+    {
+      "job": 1610,
+      "trial": "1795112978125504783",
+      "source": "a35fabb0ae",
+      "result": "Expected missing-field KeyError, 1 failed in 0.85 s; before existing userspace helper build"
+    },
+    {
+      "job": 1611,
+      "trial": "1795113019064990865",
+      "source": "7c73bbd77f",
+      "result": "1 existing item passed in 3.82 s; includes existing installed-clang memfd userspace helper and mapped-page forks"
+    }
+  ],
+  "host_setup": "8 workers/4 GiB, make dry-run before each; generated observer fragment uses real shell and substituted ROS child statuses23/0; runtime and guest boundaries intercepted",
+  "runner_identity_limit": "Source refs recorded; complete direct host runner HEAD unrecorded",
+  "source_delta": {
+    "production": 3,
+    "existing_test_support": 28,
+    "new_public_items": 0
+  },
+  "unchanged": "Existing four-second SIGINT command/window, workload/timing/settings, six/eight command-status map and completion predicate, old metric fields, six definitions, kernel/compiler implementation, paper/story/design",
+  "new_guest_runs": 0,
+  "new_latency_or_frequency_observations": 0,
+  "limits": "Old statuses remain null; no frequency invented, acceptance gate/retry/timeout added, missed-cycle cause or final-image execution established"
+}

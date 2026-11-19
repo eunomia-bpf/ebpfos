@@ -1621,3 +1621,46 @@ root has cpu.stat but no cpu.max. This is a current diagnostic observation,
 not a retained per-arm cgroup record or proof of historical limits; it is
 not used to subtract or discard any tail. No quota, affinity, trace setting,
 benchmark command, duration, kernel, base or image is changed.
+
+## Rate-observer exit receipt, November 19
+
+Question: can a rate-less ROS2 observation be distinguished from the observer's
+exit status? A parallel read of all twenty retained job1406 captures confirms
+that none recorded `frequency.rc`. Four arms (`04-aot`, `05-native`, `08-aot`,
+`08-native`) contain only the topic-not-yet-published warning and no frequency
+statistics. Two additional arms print that warning and later report rates,
+so the warning alone cannot establish the cause of an empty observation.
+All twenty historical exit codes remain unknown. This is the November 17
+isolation cohort/kernel `4e83a3af00` identified above, not the current image.
+
+`7c73bbd77f` records the existing four-second rate command's exit status and
+reads it into separate `state_rate_observer_returncode` metadata. The field
+stays outside the six/eight command-status map and its existing completion
+predicate. No new gate, retry, timeout, waiting period, acceptance rule or
+frequency estimate is introduced. The ordinary and loaded generated guest
+commands differ from their predecessors only by the added receipt write.
+Existing workload commands, settings and measurement definitions stay.
+
+| Focused host control | Result | Scope |
+| --- | --- | --- |
+| 1610, test source `a35fabb0ae` | Expected failure in 0.85 s: missing observer field | Before later userspace executable controls |
+| 1611, fix `7c73bbd77f` | One existing item passes in 3.82 s | Generated observation fragment, child statuses 23/0, legacy unknown status |
+| Retained reader inspection | All twenty previous metric dictionaries agree after excluding the new null field | Old exit codes stay unknown; four rate-less arms stay rate-less |
+| Generated commands, plain and loaded | Only one added receipt line in each | All actual guest/application operations intercepted |
+
+Both jobs use eight workers, a 4 GiB bound and their own make dry-run first.
+The existing host node substitutes the ROS command, executes the real shell
+fragment and reads its captured receipt; it also preserves the existing
+installed-clang memfd userspace helper and parallel mapped-page fork controls
+after the new assertions pass. No project compiler/kernel product or KVM
+guest runs. The failed and passing JUnit/worker outputs are retained. Source
+references identify changes; the direct jobs did not record full runner HEADs.
+
+Production adds three lines and existing test support adds 28, with zero new
+public items. This is an observed capture omission repaired, not a reduction
+claim or a new ROS2 result. Raw outputs, historical reports, all old metrics,
+paper/story/design and the frozen kernel/compiler remain. The control and
+limitations are in `observer-receipt-20261119.json` and shared-tree
+`raw/realtime-observer-receipt-20261119/control.json`. The next real ROS2 run
+can retain the exit code; its rate and timing observations still stand on
+their own. These host controls supply no execution result on the final image.
