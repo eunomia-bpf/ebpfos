@@ -497,10 +497,13 @@ the numbers are recorded here to be copied there.
 `tree_steps.sh`, which runs those targets), and separately
 `experiments/measure/rungs/wait-and-build.py` (which ran `make -f
 tools/aot/tree.mk` itself). `tree.mk` gained one `image` target that runs
-`config` then `boot` through `tree_steps.sh` under `step_profile record`;
-`wait-and-build.py` now calls that target and reads the step results back from
-`times.txt` instead of running make. Before: **3** routes to a build. After:
-**1** (`make -f tools/aot/tree.mk image T=<tree> OUT=<records>`).
+`config` then `boot` through `tree_steps.sh` under `step_profile record`.
+`wait-and-build.py` was made to call that target and read the step results back
+from `times.txt`; it has since gone, its body folded into `tree.mk`'s
+`rung-build` target over `tools/aot/tree.wait_and_build`, which calls `image`
+the same way -- so the standalone copy no longer exists and the step lives once.
+Before: **3** routes to a build. After: **1**
+(`make -f tools/aot/tree.mk image T=<tree> OUT=<records>`).
 
 **Guest starters.** Ours (`experiments/proto` holds 87 more, all under its own
 `archive/`). Files that hand-write a `qemu-system-x86_64` argv outside every
