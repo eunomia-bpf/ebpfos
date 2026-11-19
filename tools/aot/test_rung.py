@@ -603,3 +603,24 @@ def test_a_live_plan_names_the_census_verdict_instead_of_asking_again(tmp_path):
     # Without a census the plan keeps the export's own `auto`, so an
     # existing invocation's meaning does not change under it.
     assert {line.split('\t')[3] for _, lines, _ in live_transaction.batches(tree) for line in lines} == {'auto'}
+
+
+def test_a_rung_live_target_passes_the_census_it_was_given(tmp_path):
+    """The `live` make target must not quietly build an `auto` plan.
+
+    `make ... CENSUS=<census> live` is how a rung's live transaction is run;
+    without the flag reaching live_config every guest re-runs the verifier
+    (2026-11-19, above). Unset, the command keeps its old shape exactly.
+    """
+    import json
+    from tools.aot import tree as aot_tree
+    tree = tmp_path/'tree'
+    (tree/'inputs/export/batch-000').mkdir(parents=True)
+    (tree/'inputs/export/batches.json').write_text(json.dumps(['batch-000']))
+    (tree/'inputs/export/batch-000/image.tsv').write_text('object-0_0.o\tn\tf\tauto\t-\n')
+    (tree/'inputs/measurement.json').write_text(json.dumps(dict(definitions='d')))
+    aot_tree.live_config(tree, tmp_path/'census')
+    command = json.loads((tree/'inputs/measurement-live.json').read_text())['live']['command']
+    assert command[command.index('--census')+1] == str(tmp_path/'census')
+    aot_tree.live_config(tree)
+    assert '--census' not in json.loads((tree/'inputs/measurement-live.json').read_text())['live']['command']

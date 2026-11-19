@@ -190,8 +190,13 @@ def live_workers(memory_mib=6144, reserve_mib=12*1024):
     return max(1, (available-reserve_mib)//memory_mib)
 
 
-def live_config(tree):
-    """measurement.json plus the live transaction (experiments/measure/live_transaction.py)."""
+def live_config(tree, census=None):
+    """measurement.json plus the live transaction (experiments/measure/live_transaction.py).
+
+    `census` is the census whose verdicts the plan names. Without it the plan
+    says `auto` for every definition, which makes each live guest re-run the
+    verifier (see experiments/measure/live_transaction.py:census_tiers).
+    """
     from experiments.measure import live_transaction
     result = json.loads((tree/'inputs/measurement.json').read_text())
     outputs = [dict(file='during.txt')]
@@ -207,7 +212,8 @@ def live_config(tree):
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
                  '--tree', str(tree), '--raw', '{raw}', '--split', str(split),
                  '--progress', '--timeout', '1800',
-                 '--workers', str(live_workers(memory_mib=live_transaction.GUEST_MIB))],
+                 '--workers', str(live_workers(memory_mib=live_transaction.GUEST_MIB))]
+                + (['--census', str(census)] if census else []),
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
         outputs=outputs, runtime_outputs=outputs)
     write_if_changed(tree/'inputs/measurement-live.json', json.dumps(result, indent=2)+'\n')
@@ -237,6 +243,8 @@ def main():
     parser.add_argument('--rung')
     parser.add_argument('--workload', type=Path, help="the rung's workload; default experiments/aot/a3d/rungN/config.json")
     parser.add_argument('--jobs', type=int, default=16)
+    parser.add_argument('--census', type=Path,
+                        help='the census whose verdicts a live plan names (live-config)')
     parser.add_argument('--extra-fragment', action='append', default=[],
                         help='a Kconfig fragment merged after the rung\'s own; '
                              'one extra file varies a symbol without '
@@ -253,7 +261,7 @@ def main():
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
     elif args.step == 'live-config':
-        live_config(tree)
+        live_config(tree, args.census)
     elif args.step == 'rung':
         print(configuration_rung(tree) or '')
     else:

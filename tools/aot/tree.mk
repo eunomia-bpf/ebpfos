@@ -599,12 +599,17 @@ boot: aot $(IN)/measurement.json
 	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
+# CENSUS=<dir>: the census whose verdicts the live plan names, so no live
+# guest re-runs a verification the census already answered.  Unset, the plan
+# says `auto` and every guest pays for the verifier (cont.md, 2026-11-19).
+CENSUS ?=
+
 # The live transaction (docs/measurement.md, number 5): every entry of the image published
 # through the component entry points while a workload runs, then restored, on the Native
 # kernel (entry link) and the compiled kernel (per-view rule). Needs a measured boot.
 .PHONY: live
 live: boot
-	$(PYTHON) -m tools.aot.tree live-config --tree $(T)
+	$(PYTHON) -m tools.aot.tree live-config --tree $(T) $(if $(CENSUS),--census $(CENSUS),)
 	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json \
 	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
 	  --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
