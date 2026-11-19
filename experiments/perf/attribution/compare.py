@@ -123,10 +123,8 @@ def main():
                          native_samples=native['busy'].get(name, 0), aot_samples=aot['busy'].get(name, 0)))
     rows.sort(key=lambda row: -abs(row['difference'] or 0))
     with (args.out/'paired.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=['symbol','native_percent','aot_percent',
-                                                   'difference','native_samples','aot_samples'])
-        writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, ['symbol','native_percent','aot_percent',
+                         'difference','native_samples','aot_samples'], lineterminator='\r\n')
     # Absence from this finite histogram does not establish absence from the
     # kernel or isolate the replacement's extra cost. Retain the historical
     # field names for existing readers, with their observation scope stated.
@@ -142,8 +140,8 @@ def main():
     if args.callers:
         callers = caller_rows(native,aot)
         with (args.out/'callers.csv').open('w',newline='') as stream:
-            writer = csv.DictWriter(stream,fieldnames=list(callers[0]) if callers else ['symbol','caller'])
-            writer.writeheader();writer.writerows(callers)
+            write_csv_stream(stream, callers, list(callers[0]) if callers else ['symbol','caller'],
+                             lineterminator='\r\n')
         summary['caller_statuses'] = {label:json.loads((Path(arm['folder'])/'caller-status.json').read_text())
                                      for label,arm in (('native',native),('aot',aot))}
         summary['caller_limits'] = ('Only resolved ordinary ORC CALL frames; raw names retained. '
