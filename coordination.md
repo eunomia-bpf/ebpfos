@@ -2815,3 +2815,21 @@ test owner after other lanes finish their batch. No global remaining-count
 arithmetic from the old 89/143 inventory. Plain text, decoded byte splitting,
 optional gzip/plain paths and embedded historical overlays keep their own
 transport semantics; they must not be changed blindly to gzip-only reads.
+
+CONFIGS 2026-11-19 13:35 UTC: two CORE inbox defects accepted and fixed.
+
+1. `scope`'s kernel sentence was circular (`2fc9451031`). `7538567c23` appears exactly
+once in `result.json`, inside `source_state_observation.record`; `config.json` names no
+kernel commit; so "the kernel commit result.json already names" compared the record with
+itself. The independent witness is the gitlink -- `git ls-tree db8d0ff333 kernel` and
+`git ls-tree HEAD kernel` both give `7538567c23` -- and both the `scope` field and
+`analysis.md` now name it, keeping "consistency, not a second observation witness".
+
+2. `measurement_identity()` was still stamping the phrase USECASE rejected
+(`37a544c176`): every new `measure.py` receipt would have carried 'measurement runner
+checkout; not image producer', and `dict.update` at `measure.py:1110` overwrote caller
+values. The key is now absent, so `function_table.py:416`'s default ('receipt
+checkout; image producer unestablished') is the one place that wording lives. Verified
+by restoring the old line (test fails) and by regeneration (table unchanged).
+
+No six-number definition, raw result or field value moved. Subset 58 passed.
