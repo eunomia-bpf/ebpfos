@@ -12,13 +12,13 @@
     "trusted-service"
   ],
   "benchmark_settings": "unchanged; inherited plan",
-  "status": "execution prerequisites unresolved",
+  "status": "table analysis complete; dynamic execution and new verification unmeasured",
   "blocked_claims": [
     "frozen-image guest execution on will",
     "all reached kernel functions verified for the selected container",
     "historical exploit positive control"
   ],
-  "next_work": "Use the existing frozen-image build owner handoff; keep kernel/compiler frozen. Obtain actual scope/closure execution evidence before claiming a complete verified view. Runtime and measurement work may continue without rebuilding units.",
+  "next_work": "Consume corrections to the existing publication without image rebuild; retain scope and unknown labels",
   "retained_tables_job": 956,
   "retained_tables_status": "success; four historical static tables summarized in parallel; no guest",
   "retained_tables_summary": "retained-paths-956-summary.json",
@@ -44,6 +44,6 @@
     "status": "cancelled before submission by coordinator 2026-11-19 06:39 reassignment; no job was created"
   },
   "execution_owner": "CORE on phobos-vt",
-  "kops_task": "After cleanup release: verified share per retained service path and subsystem from frozen census1502 publication in the repository; no guest or attack material",
-  "current_priority": "experiment folder cleanup complete; global cleanup and final confirmation precede further measurements"
+  "kops_task": "Completed census1502 per-retained-path and subsystem table analysis, no guest",
+  "current_priority": "no rebuild; archive cleanup complete; census1502 table report published"
 }

@@ -1,0 +1,1698 @@
+function,historical_status,match,published_verified,published_tier,published_cause,source,subsystem
+HAS_UNMAPPED_ID,verified,exact,1,verified,,/ebpfos/source/include/linux/fs.h,include/linux
+SEQ_printf,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer_list.c,kernel/time
+__SCT__WARN_trap,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_audit_rule_match_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_capable_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_current_getlsmprop_subj_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_alloc_security_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_alloc_security_1,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_free_security_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_free_security_1,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_ioctl_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_open_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_permission_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_file_set_fowner_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_copy_up_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_copy_up_xattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_create_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_file_getattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_follow_link_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_getattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_getlsmprop_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_getsecurity_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_getxattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_killpriv_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_link_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_listsecurity_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_listxattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_mkdir_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_mknod_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_need_killpriv_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_permission_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_post_create_tmpfile_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_post_removexattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_post_setattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_readlink_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_removexattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_rename_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_rename_1,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_rmdir_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_setattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_setxattr_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_symlink_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_unlink_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_xattr_skipcap_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_inode_xattr_skipcap_1,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_release_secctx_0,not-in-census,absent,,,,,unknown-source
+__SCT__lsm_static_call_release_secctx_1,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_alloc_vmap_area,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_bdi_dirty_ratelimit,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_block_bio_complete,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_block_rq_complete,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_block_rq_error,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_block_rq_insert,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_block_rq_requeue,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_block_unplug,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_break_lease_block,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_break_lease_noblock,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_break_lease_unblock,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_cgroup_notify_frozen,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_cgroup_notify_populated,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_console,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_consume_skb,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_contention_begin,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_contention_end,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_count_memcg_events,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_csd_function_entry,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_csd_function_exit,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_csd_queue_cpu,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_ctime_ns_xchg,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_ctime_xchg_skip,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_folio_wait_writeback,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_free_vmap_area_noflush,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_hrtimer_cancel,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_hrtimer_start,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_inode_set_ctime_to_ts,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_ipi_send_cpu,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_ipi_send_cpumask,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_kfree,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_kfree_skb,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_kmalloc,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_kmem_cache_alloc,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_kmem_cache_free,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_leases_conflict,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mark_victim,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_memcg_flush_stats,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_filemap_add_to_page_cache,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_filemap_delete_from_page_cache,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_page_alloc,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_page_alloc_extfrag,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_page_alloc_zone_locked,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_page_free,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_page_free_batched,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_page_pcpu_drain,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_shrink_slab_end,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_shrink_slab_start,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_direct_reclaim_begin,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_direct_reclaim_end,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_lru_isolate,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_lru_shrink_active,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_lru_shrink_inactive,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_memcg_reclaim_begin,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_memcg_reclaim_end,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_throttled,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_wakeup_kswapd,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mm_vmscan_write_folio,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mod_memcg_lruvec_state,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_mod_memcg_state,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_notifier_run,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_pelt_dl_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_pelt_rt_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_pelt_se_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_percpu_alloc_percpu,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_percpu_alloc_percpu_fail,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_percpu_create_chunk,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_percpu_free_percpu,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_purge_vmap_area_lazy,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_rcu_stall_warning,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_rcu_utilization,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_read_msr,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_reclaim_retry_zone,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_cpu_capacity_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_dl_replenish_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_dl_throttle_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_entry_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_exit_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_kthread_work_queue_work,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_migrate_task,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_set_need_resched_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_set_state_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_stat_runtime,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_switch,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_update_nr_running_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_util_est_se_tp,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_wake_idle_without_ipi,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_wakeup,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_sched_waking,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_softirq_raise,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_time_out_leases,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_timer_cancel,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_timer_init,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_timer_start,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_tlb_flush,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_workqueue_activate_work,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_workqueue_queue_work,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_write_msr,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_dirty_inode,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_dirty_inode_start,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_lazytime,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_mark_inode_dirty,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_single_inode,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_single_inode_start,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_write_inode,not-in-census,absent,,,,,unknown-source
+__SCT__tp_func_writeback_write_inode_start,not-in-census,absent,,,,,unknown-source
+___d_drop,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/dcache.c,fs
+___free_pages,rejected,exact,0,trusted,value -137438953472 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm
+___kmalloc_large_node,verified,exact,1,verified,,/ebpfos/source/mm/slub.c,mm
+___migrate_enable,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+___perf_sw_event,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+___ratelimit,verified,exact,1,verified,,/ebpfos/source/lib/ratelimit.c,lib
+___slab_alloc,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm
+___task_rq_lock,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+__account_obj_stock,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+__accumulate_pelt_segments,verified,exact,1,verified,,/ebpfos/source/kernel/sched/pelt.c,kernel/sched
+__alloc_frozen_pages_noprof,rejected,exact,0,trusted,math between ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/page_alloc.c,mm
+__alloc_pages_cpuset_fallback,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+__alloc_pages_slowpath,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/mm/page_alloc.c,mm
+__alloc_skb,rejected,exact,0,trusted,"R6 is ptr___percpu_layout invalid variable offset: off=24, var_off=(0x0; 0xffffffff8)",/ebpfos/source/net/core/skbuff.c,net/core
+__audit_getname,verified,exact,1,verified,,/ebpfos/source/kernel/auditsc.c,kernel
+__audit_inode,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/auditsc.c,kernel
+__audit_inode_child,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/auditsc.c,kernel
+__bio_advance,verified,exact,1,verified,,/ebpfos/source/block/bio.c,block
+__bitmap_clear,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range,/ebpfos/source/lib/bitmap.c,lib
+__bitmap_set,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range,/ebpfos/source/lib/bitmap.c,lib
+__blk_flush_plug,rejected,exact,0,trusted,same insn cannot be used with different pointers (fp vs trusted_ptr_),/ebpfos/source/block/blk-core.c,block
+__blk_mq_alloc_driver_tag,rejected,exact,0,trusted,cannot access ptr member queuedata with moff 0 in struct request_queue with off 0 size 4,/ebpfos/source/block/blk-mq.c,block
+__blk_mq_requeue_request,rejected,exact,0,trusted,cannot access ptr member queuedata with moff 0 in struct request_queue with off 0 size 4,/ebpfos/source/block/blk-mq.c,block
+__blk_mq_sched_dispatch_requests,incomplete,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs fp),/ebpfos/source/block/blk-mq-sched.c,block
+__blk_mq_tag_busy,verified,exact,1,verified,,/ebpfos/source/block/blk-mq-tag.c,block
+__break_lease,rejected,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+__cancel_work,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+__cancel_work_sync,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+__cgroup_get_from_id,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+__check_sticky,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+__clear_pages_unrolled,not-in-census,absent,,,,,unknown-source
+__console_rewind_all,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+__console_unlock,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+__const_udelay,verified,exact,1,verified,,/ebpfos/source/arch/x86/lib/delay.c,arch/x86
+__css_rstat_updated,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/cgroup/rstat.c,kernel/cgroup
+__d_alloc,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/fs/dcache.c,fs
+__d_lookup,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/dcache.c,fs
+__d_lookup_rcu,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/fs/dcache.c,fs
+__d_lookup_unhash,rejected,exact,0,trusted,R5 32-bit pointer arithmetic prohibited,/ebpfos/source/fs/dcache.c,fs
+__d_lookup_unhash_wake,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+__d_move,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/fs/dcache.c,fs
+__d_rehash,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/dcache.c,fs
+__dentry_kill,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+__dequeue_entity,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+__detach_mounts,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+__dma_sync_single_for_device,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/dma/mapping.c,kernel/dma
+__do_softirq,verified,exact,1,verified,,/ebpfos/source/kernel/softirq.c,kernel
+__do_trace_alloc_vmap_area,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmalloc.h,include/trace
+__do_trace_bdi_dirty_ratelimit,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_block_bio_complete,verified,exact,1,verified,,/ebpfos/source/include/trace/events/block.h,include/trace
+__do_trace_block_rq_complete,verified,exact,1,verified,,/ebpfos/source/include/trace/events/block.h,include/trace
+__do_trace_block_rq_error,verified,exact,1,verified,,/ebpfos/source/include/trace/events/block.h,include/trace
+__do_trace_block_rq_insert,verified,exact,1,verified,,/ebpfos/source/include/trace/events/block.h,include/trace
+__do_trace_block_rq_requeue,verified,exact,1,verified,,/ebpfos/source/include/trace/events/block.h,include/trace
+__do_trace_block_unplug,verified,exact,1,verified,,/ebpfos/source/include/trace/events/block.h,include/trace
+__do_trace_break_lease_block,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filelock.h,include/trace
+__do_trace_break_lease_noblock,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filelock.h,include/trace
+__do_trace_break_lease_unblock,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filelock.h,include/trace
+__do_trace_cgroup_notify_frozen,verified,exact,1,verified,,/ebpfos/source/include/trace/events/cgroup.h,include/trace
+__do_trace_cgroup_notify_populated,verified,exact,1,verified,,/ebpfos/source/include/trace/events/cgroup.h,include/trace
+__do_trace_console,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/include/trace/events/printk.h,include/trace
+__do_trace_consume_skb,verified,exact,1,verified,,/ebpfos/source/include/trace/events/skb.h,include/trace
+__do_trace_contention_begin.5604,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_contention_begin.5623,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_contention_begin.5666,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_contention_begin.5692,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_contention_end.5605,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_contention_end.5624,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_contention_end.5667,verified,exact,1,verified,,/ebpfos/source/include/trace/events/lock.h,include/trace
+__do_trace_count_memcg_events,verified,exact,1,verified,,/ebpfos/source/include/trace/events/memcg.h,include/trace
+__do_trace_csd_function_entry,verified,exact,1,verified,,/ebpfos/source/include/trace/events/csd.h,include/trace
+__do_trace_csd_function_exit,verified,exact,1,verified,,/ebpfos/source/include/trace/events/csd.h,include/trace
+__do_trace_csd_queue_cpu,verified,exact,1,verified,,/ebpfos/source/include/trace/events/csd.h,include/trace
+__do_trace_ctime_ns_xchg,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timestamp.h,include/trace
+__do_trace_ctime_xchg_skip,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timestamp.h,include/trace
+__do_trace_folio_wait_writeback,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_free_vmap_area_noflush,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmalloc.h,include/trace
+__do_trace_hrtimer_cancel,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timer.h,include/trace
+__do_trace_hrtimer_start,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timer.h,include/trace
+__do_trace_inode_set_ctime_to_ts,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timestamp.h,include/trace
+__do_trace_ipi_send_cpu,verified,exact,1,verified,,/ebpfos/source/include/trace/events/ipi.h,include/trace
+__do_trace_ipi_send_cpu.7886,verified,absent,,,,,unknown-source
+__do_trace_ipi_send_cpumask,verified,exact,1,verified,,/ebpfos/source/include/trace/events/ipi.h,include/trace
+__do_trace_kfree,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_kfree_skb,verified,exact,1,verified,,/ebpfos/source/include/trace/events/skb.h,include/trace
+__do_trace_kmalloc,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_kmem_cache_alloc,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_kmem_cache_free,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_leases_conflict,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filelock.h,include/trace
+__do_trace_mark_victim,verified,exact,1,verified,,/ebpfos/source/include/trace/events/oom.h,include/trace
+__do_trace_memcg_flush_stats,verified,exact,1,verified,,/ebpfos/source/include/trace/events/memcg.h,include/trace
+__do_trace_mm_filemap_add_to_page_cache,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filemap.h,include/trace
+__do_trace_mm_filemap_delete_from_page_cache,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filemap.h,include/trace
+__do_trace_mm_page_alloc,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_mm_page_alloc_extfrag,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_mm_page_alloc_zone_locked,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_mm_page_free,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_mm_page_free_batched,verified,exact,1,verified,,/ebpfos/source/include/trace/events/kmem.h,include/trace
+__do_trace_mm_shrink_slab_end,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_shrink_slab_start,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_direct_reclaim_begin,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_direct_reclaim_end,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_lru_isolate,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_memcg_reclaim_begin,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_memcg_reclaim_end,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_throttled,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_wakeup_kswapd,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mm_vmscan_write_folio,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmscan.h,include/trace
+__do_trace_mod_memcg_lruvec_state,verified,exact,1,verified,,/ebpfos/source/include/trace/events/memcg.h,include/trace
+__do_trace_mod_memcg_state,verified,exact,1,verified,,/ebpfos/source/include/trace/events/memcg.h,include/trace
+__do_trace_notifier_run,verified,exact,1,verified,,/ebpfos/source/include/trace/events/notifier.h,include/trace
+__do_trace_pelt_dl_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_pelt_rt_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_pelt_se_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_percpu_alloc_percpu,verified,exact,1,verified,,/ebpfos/source/include/trace/events/percpu.h,include/trace
+__do_trace_percpu_alloc_percpu_fail,verified,exact,1,verified,,/ebpfos/source/include/trace/events/percpu.h,include/trace
+__do_trace_percpu_create_chunk,verified,exact,1,verified,,/ebpfos/source/include/trace/events/percpu.h,include/trace
+__do_trace_percpu_free_percpu,verified,exact,1,verified,,/ebpfos/source/include/trace/events/percpu.h,include/trace
+__do_trace_purge_vmap_area_lazy,verified,exact,1,verified,,/ebpfos/source/include/trace/events/vmalloc.h,include/trace
+__do_trace_rcu_stall_warning,verified,exact,1,verified,,/ebpfos/source/include/trace/events/rcu.h,include/trace
+__do_trace_rcu_utilization,verified,exact,1,verified,,/ebpfos/source/include/trace/events/rcu.h,include/trace
+__do_trace_read_msr,verified,exact,1,verified,,/ebpfos/source/arch/x86/include/asm/msr-trace.h,arch/x86
+__do_trace_reclaim_retry_zone,verified,exact,1,verified,,/ebpfos/source/include/trace/events/oom.h,include/trace
+__do_trace_sched_cpu_capacity_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_dl_replenish_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_dl_throttle_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_entry_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_exit_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_kthread_work_queue_work,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_migrate_task,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_set_need_resched_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_set_state_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_stat_runtime,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_switch,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_update_nr_running_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_util_est_se_tp,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_wake_idle_without_ipi,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_wakeup,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_sched_waking,verified,exact,1,verified,,/ebpfos/source/include/trace/events/sched.h,include/trace
+__do_trace_softirq_raise,verified,exact,1,verified,,/ebpfos/source/include/trace/events/irq.h,include/trace
+__do_trace_time_out_leases,verified,exact,1,verified,,/ebpfos/source/include/trace/events/filelock.h,include/trace
+__do_trace_timer_cancel,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timer.h,include/trace
+__do_trace_timer_init,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timer.h,include/trace
+__do_trace_timer_start,verified,exact,1,verified,,/ebpfos/source/include/trace/events/timer.h,include/trace
+__do_trace_tlb_flush,verified,exact,1,verified,,/ebpfos/source/include/trace/events/tlb.h,include/trace
+__do_trace_workqueue_activate_work,verified,exact,1,verified,,/ebpfos/source/include/trace/events/workqueue.h,include/trace
+__do_trace_workqueue_queue_work,verified,exact,1,verified,,/ebpfos/source/include/trace/events/workqueue.h,include/trace
+__do_trace_write_msr,verified,exact,1,verified,,/ebpfos/source/arch/x86/include/asm/msr-trace.h,arch/x86
+__do_trace_writeback_dirty_inode,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_dirty_inode_start,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_lazytime,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_mark_inode_dirty,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_single_inode,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_single_inode_start,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_write_inode,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__do_trace_writeback_write_inode_start,verified,exact,1,verified,,/ebpfos/source/include/trace/events/writeback.h,include/trace
+__down,verified,exact,1,verified,,/ebpfos/source/kernel/locking/semaphore.c,kernel/locking
+__down_trylock_console_sem,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+__drain_all_pages,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm
+__f_setown,incomplete,exact,1,verified,,/ebpfos/source/fs/fcntl.c,fs
+__fget_files,rejected,exact,0,trusted,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,/ebpfos/source/fs/file.c,fs
+__file_ref_put,verified,exact,1,verified,,/ebpfos/source/fs/file.c,fs
+__file_ref_put_badval,verified,exact,1,verified,,/ebpfos/source/fs/file.c,fs
+__filemap_add_folio,verified,exact,1,verified,,/ebpfos/source/mm/filemap.c,mm
+__filemap_fdatawait_range,rejected,exact,0,trusted,invalid read from stack R1 off=0 size=8,/ebpfos/source/mm/filemap.c,mm
+__filemap_get_folio_mpol,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/filemap.c,mm
+__filemap_remove_folio,verified,exact,1,verified,,/ebpfos/source/mm/filemap.c,mm
+__find_next_entry,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+__finish_swait,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/swait.c,kernel/sched
+__flush_work,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/kernel/workqueue.c,kernel
+__folio_batch_add_and_move,rejected,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+__folio_batch_release,verified,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+__folio_put,verified,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+__follow_mount_rcu,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+__free_frozen_pages,rejected,exact,0,trusted,R0 32-bit pointer arithmetic prohibited,/ebpfos/source/mm/page_alloc.c,mm
+__free_one_page,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/page_alloc.c,mm
+__free_slab,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm
+__fsnotify_parent,verified,exact,1,verified,,/ebpfos/source/fs/notify/fsnotify.c,fs/notify
+__fsnotify_recalc_mask,rejected,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+__get_file_rcu,verified,exact,1,verified,,/ebpfos/source/fs/file.c,fs
+__get_obj_cgroup_from_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__get_pfnblock_flags_mask,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm
+__get_random_u32_below,verified,exact,1,verified,,/ebpfos/source/drivers/char/random.c,drivers/char
+__get_user_nocheck_8,not-in-census,absent,,,,,unknown-source
+__get_vm_area_node,rejected,exact,0,trusted,invalid func unknown#1072,/ebpfos/source/mm/vmalloc.c,mm
+__hrtimer_cb_get_time,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+__hrtimer_get_next_event,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+__inode_lru_list_add,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+__irq_work_queue_local,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/irq_work.c,kernel
+__is_insn_slot_addr,rejected,exact,1,verified,,/ebpfos/source/kernel/kprobes.c,kernel
+__is_local_mountpoint,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+__kmalloc_cache_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+__kmalloc_cache_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+__kmalloc_large_node_noprof,verified,exact,1,verified,,/ebpfos/source/mm/slub.c,mm
+__kmalloc_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+__kmalloc_node_track_caller_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+__kmalloc_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+__kmem_cache_free_bulk,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm
+__kvmalloc_node_noprof,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/slub.c,mm
+__legitimize_mnt,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+__legitimize_path,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+__local_bh_enable_ip,verified,exact,1,verified,,/ebpfos/source/kernel/softirq.c,kernel
+__locks_delete_block,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+__locks_insert_block,rejected,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+__locks_wake_up_blocks,rejected,exact,0,trusted,R3 is ptr_list_head invalid negative access: off=-24,/ebpfos/source/fs/locks.c,fs
+__lookup_mnt,rejected,exact,0,trusted,R4 pointer += pointer prohibited,/ebpfos/source/fs/namespace.c,fs
+__lookup_slow,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+__mark_inode_dirty,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/fs-writeback.c,fs
+__mem_cgroup_charge,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__mem_cgroup_flush_stats,rejected,exact,0,trusted,program must be sleepable to call sleepable kfunc css_rstat_flush,/ebpfos/source/mm/memcontrol.c,mm
+__mem_cgroup_handle_over_high,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__mem_cgroup_uncharge,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+__mem_cgroup_uncharge_folios,rejected,exact,0,trusted,"invalid access to memory, mem_size=256 off=256 size=8",/ebpfos/source/mm/memcontrol.c,mm
+__memcg_kmem_charge_page,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__memcg_kmem_uncharge_page,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__memcg_memory_event,rejected,exact,0,trusted,"R1 is ptr_mem_cgroup invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/memcontrol.c,mm
+__memcg_slab_free_hook,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/memcontrol.c,mm
+__memcg_slab_post_alloc_hook,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__memcpy,not-in-census,absent,,,,,unknown-source
+__memmove,not-in-census,absent,,,,,unknown-source
+__memset,not-in-census,absent,,,,,unknown-source
+__mmdrop,verified,exact,1,verified,,/ebpfos/source/kernel/fork.c,kernel
+__mod_node_page_state,rejected,exact,0,trusted,"R1 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/vmstat.c,mm
+__mod_timer,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+__mod_zone_page_state,rejected,exact,0,trusted,"R1 is ptr_zone invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/vmstat.c,mm
+__module_address,verified,exact,1,verified,,/ebpfos/source/kernel/module/main.c,kernel/module
+__module_text_address,verified,exact,1,verified,,/ebpfos/source/kernel/module/main.c,kernel/module
+__move_freepages_block,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm
+__mutex_lock_interruptible_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+__mutex_lock_killable_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+__mutex_lock_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+__mutex_unlock_slowpath,verified,exact,1,verified,,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+__nbcon_atomic_flush_pending,rejected,exact,0,trusted,R6 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+__nbcon_atomic_flush_pending_con,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+__nbcon_context_update_unsafe,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+__note_gp_changes,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+__ns_tree_remove,verified,exact,1,verified,,/ebpfos/source/kernel/nstree.c,kernel
+__oom_kill_process,rejected,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+__p4d_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm
+__page_cache_release,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/mm/swap.c,mm
+__percpu_counter_sum,verified,exact,1,verified,,/ebpfos/source/lib/percpu_counter.c,lib
+__percpu_down_read,verified,exact,1,verified,,/ebpfos/source/kernel/locking/percpu-rwsem.c,kernel/locking
+__percpu_down_read_trylock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/percpu-rwsem.c,kernel/locking
+__percpu_rwsem_trylock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/percpu-rwsem.c,kernel/locking
+__perf_event_account_interrupt,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+__perf_event_header__init_id,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+__perf_event_overflow,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+__perf_event_task_sched_in,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+__perf_event_task_sched_out,rejected,exact,0,trusted,R3 pointer |= pointer prohibited,/ebpfos/source/kernel/events/core.c,kernel/events
+__pmd_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm
+__pmu_ctx_sched_in,rejected,exact,0,trusted,"arg#0 pointer type STRUCT perf_event must point to scalar, or struct with scalar",/ebpfos/source/kernel/events/core.c,kernel/events
+__pmu_ctx_sched_out,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+__pte_alloc_kernel,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm
+__pte_offset_map,verified,exact,1,verified,,/ebpfos/source/mm/pgtable-generic.c,mm
+__pud_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm
+__purge_vmap_area_lazy,rejected,exact,0,trusted,invalid func unknown#1240,/ebpfos/source/mm/vmalloc.c,mm
+__put_cred,verified,exact,1,verified,,/ebpfos/source/kernel/cred.c,kernel
+__pwq_activate_work,rejected,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+__queue_delayed_work,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+__queue_work,rejected,exact,0,trusted,R4 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel
+__radix_tree_delete,rejected,exact,0,trusted,"R1 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/lib/radix-tree.c,lib
+__radix_tree_lookup,verified,exact,1,verified,,/ebpfos/source/lib/radix-tree.c,lib
+__rb_erase_color,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib
+__rb_insert_augmented,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib
+__refill_obj_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+__remove_hrtimer,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+__remove_mapping,verified,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm
+__resched_curr,rejected,exact,0,trusted,"R7 is ptr_task_struct invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/sched/core.c,kernel/sched
+__rht_bucket_nested,rejected,exact,0,trusted,"invalid access to memory, mem_size=64 off=64 size=8",/ebpfos/source/lib/rhashtable.c,lib
+__rmqueue_pcplist,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm
+__sched_balance_update_blocked_averages,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+__schedule,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/kernel/sched/core.c,kernel/sched
+__schedule_bug,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+__set_cpus_allowed_ptr,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+__set_cpus_allowed_ptr_locked,rejected,exact,0,trusted,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/sched/core.c,kernel/sched
+__set_pfnblock_flags_mask,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm
+__show_mem,rejected,exact,0,trusted,"R3 min value is negative, either use unsigned index or do a if (index >=0) check.",/ebpfos/source/mm/show_mem.c,mm
+__show_regs,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/arch/x86/kernel/process_64.c,arch/x86
+__skb_zcopy_downgrade_managed,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+__smp_call_single_queue,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/smp.c,kernel
+__sprint_symbol,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/kernel/kallsyms.c,kernel
+__sw_hweight64,not-in-census,absent,,,,,unknown-source
+__swiotlb_sync_single_for_device,verified,exact,1,verified,,/ebpfos/source/kernel/dma/swiotlb.c,kernel/dma
+__switch_to_asm,not-in-census,absent,,,,,unknown-source
+__task_pid_nr_ns,verified,exact,1,verified,,/ebpfos/source/kernel/pid.c,kernel
+__timer_delete,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+__timer_delete_sync,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+__traverse_mounts,rejected,exact,0,trusted,R8 invalid mem access 'scalar',/ebpfos/source/fs/namei.c,fs
+__try_to_del_timer_sync,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+__umount_mnt,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+__unlock_mount,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/namespace.c,fs
+__unwind_start,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86
+__up,verified,exact,1,verified,,/ebpfos/source/kernel/locking/semaphore.c,kernel/locking
+__update_load_avg_se,verified,exact,1,verified,,/ebpfos/source/kernel/sched/pelt.c,kernel/sched
+__vfs_getxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs
+__vfs_removexattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs
+__vfs_removexattr_locked,incomplete,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+__vfs_setxattr_locked,verified,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+__virt_addr_valid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/physaddr.c,arch/x86
+__vmalloc_node_noprof,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm
+__vmalloc_node_range_noprof,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmalloc.c,mm
+__vmap_pages_range_noflush,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/vmalloc.c,mm
+__vunmap_range_noflush,rejected,exact,0,trusted,"R4 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/mm/vmalloc.c,mm
+__wait_on_freeing_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/inode.c,fs
+__wake_up_bit,verified,exact,1,verified,,/ebpfos/source/kernel/sched/wait_bit.c,kernel/sched
+__wake_up_common,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/wait.c,kernel/sched
+__wake_up_common_lock,verified,exact,1,verified,,/ebpfos/source/kernel/sched/wait.c,kernel/sched
+__wake_up_klogd,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+__wakeup_flusher_threads_bdi,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-560,/ebpfos/source/fs/fs-writeback.c,fs
+__wb_update_bandwidth,verified,exact,1,verified,,/ebpfos/source/mm/page-writeback.c,mm
+__writeback_single_inode,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/fs-writeback.c,fs
+__xa_alloc,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+__xa_erase,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+__xas_nomem,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/lib/xarray.c,lib
+__zone_watermark_ok,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm
+_find_first_and_bit,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/find_bit.c,lib
+_find_last_bit,verified,exact,1,verified,,/ebpfos/source/lib/find_bit.c,lib
+_find_next_bit,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/find_bit.c,lib
+_find_next_zero_bit,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/find_bit.c,lib
+_get_random_bytes,rejected,exact,0,trusted,R2 invalid mem access 'mem_or_null',/ebpfos/source/drivers/char/random.c,drivers/char
+_prb_commit,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+_prb_read_valid,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+_print_tainted,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+_printk,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+_printk_deferred,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+_raw_read_lock_irqsave,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_read_unlock_irqrestore,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_lock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_lock_bh,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_lock_irq,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_lock_irqsave,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_trylock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_unlock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_unlock_bh,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_unlock_irq,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_spin_unlock_irqrestore,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_write_lock_irq,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_raw_write_unlock_irq,verified,exact,1,verified,,/ebpfos/source/kernel/locking/spinlock.c,kernel/locking
+_task_rq_lock,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+activate_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+add_taint,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+add_timer,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+add_wait_queue,verified,exact,1,verified,,/ebpfos/source/kernel/sched/wait.c,kernel/sched
+addr_to_vb_xa,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/vmalloc.c,mm
+address_val,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+alloc_empty_file,verified,exact,1,verified,,/ebpfos/source/fs/file_table.c,fs
+alloc_empty_file_noaccount,verified,exact,1,verified,,/ebpfos/source/fs/file_table.c,fs
+alloc_from_pcs,rejected,exact,1,verified,,/ebpfos/source/mm/slub.c,mm
+alloc_frozen_pages_nolock_noprof,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm
+alloc_pages_bulk_noprof,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/mm/page_alloc.c,mm
+alloc_pipe_info,rejected,exact,0,trusted,access beyond struct refcount_struct at off 0 size 8,/ebpfos/source/fs/pipe.c,fs
+alloc_slab_obj_exts,verified,exact,1,verified,,/ebpfos/source/mm/slub.c,mm
+alloc_vfsmnt,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/namespace.c,fs
+alloc_vmap_area,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm
+allow_direct_reclaim,verified,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm
+arch_asym_cpu_priority,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+arch_perf_update_userpage,verified,exact,1,verified,,/ebpfos/source/arch/x86/events/core.c,arch/x86
+arch_tlbbatch_flush,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+atime_needs_update,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+atomic_notifier_call_chain,verified,exact,1,verified,,/ebpfos/source/kernel/notifier.c,kernel
+attach_entity_load_avg,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+audit_alloc_name,rejected,exact,0,trusted,value -257698037760 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/kernel/auditsc.c,kernel
+audit_buffer_aux_new,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_buffer_free,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel
+audit_comparator,verified,exact,1,verified,,/ebpfos/source/kernel/auditfilter.c,kernel
+audit_compare_dname_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/auditfilter.c,kernel
+audit_exe_compare,verified,exact,1,verified,,/ebpfos/source/kernel/audit_watch.c,kernel
+audit_filter,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/kernel/auditfilter.c,kernel
+audit_get_tty,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_gid_comparator,verified,exact,1,verified,,/ebpfos/source/kernel/auditfilter.c,kernel
+audit_log_d_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel
+audit_log_d_path_exe,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_log_format,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_log_lost,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_log_n_untrustedstring,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel
+audit_log_path_denied,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_log_start,rejected,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_log_subj_ctx,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel
+audit_log_task_info,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store),/ebpfos/source/kernel/audit.c,kernel
+audit_log_vformat,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_panic,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+audit_put_chunk,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit_tree.c,kernel
+audit_uid_comparator,verified,exact,1,verified,,/ebpfos/source/kernel/auditfilter.c,kernel
+auditd_test_task,verified,exact,1,verified,,/ebpfos/source/kernel/audit.c,kernel
+auditsc_get_stamp,verified,exact,1,verified,,/ebpfos/source/kernel/auditsc.c,kernel
+avg_vruntime,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+bad_page,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/page_alloc.c,mm
+bdev_name,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib
+bdev_statx,verified,exact,1,verified,,/ebpfos/source/block/bdev.c,block
+bio_endio,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_mem vs trusted_ptr_),/ebpfos/source/block/bio.c,block
+bio_put,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/block/bio.c,block
+bitmap_list_string,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib
+bitmap_string,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range,/ebpfos/source/lib/vsprintf.c,lib
+blake2s_compress,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/crypto/x86/blake2s.h,lib/crypto
+blake2s_compress_avx512,not-in-census,absent,,,,,unknown-source
+blake2s_compress_ssse3,not-in-census,absent,,,,,unknown-source
+blake2s_update,rejected,exact,0,trusted,R5 invalid mem access 'mem_or_null',/ebpfos/source/lib/crypto/blake2s.c,lib/crypto
+blk_account_io_completion,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_dump_rq_flags,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_commit_rqs,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_delay_run_hw_queue,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_delay_run_hw_queues,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/block/blk-mq.c,block
+blk_mq_dequeue_from_ctx,rejected,exact,0,trusted,R5 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_dispatch_list,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/block/blk-mq.c,block
+blk_mq_dispatch_queue_requests,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-mq.c,block
+blk_mq_dispatch_rq_list,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-40,/ebpfos/source/block/blk-mq.c,block
+blk_mq_end_request,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_flush_busy_ctxs,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_flush_plug_list,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_),/ebpfos/source/block/blk-mq.c,block
+blk_mq_free_plug_rqs,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_free_request,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_get_budget_and_tag,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_hctx_has_pending,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_hctx_mark_pending,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_mq_insert_request,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_issue_direct,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_put_tag,verified,exact,1,verified,,/ebpfos/source/block/blk-mq-tag.c,block
+blk_mq_request_issue_directly,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_run_hw_queue,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/block/blk-mq.c,block
+blk_mq_sched_dispatch_requests,verified,exact,1,verified,,/ebpfos/source/block/blk-mq-sched.c,block
+blk_mq_try_issue_list_directly,incomplete,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block
+blk_mq_update_wake_batch,verified,exact,1,verified,,/ebpfos/source/block/blk-mq-tag.c,block
+blk_print_req_error,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blk_recalc_rq_segments,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-merge.c,block
+blk_update_request,verified,exact,1,verified,,/ebpfos/source/block/blk-mq.c,block
+blkdev_get_no_open,verified,exact,1,verified,,/ebpfos/source/block/bdev.c,block
+blocking_notifier_call_chain,verified,exact,1,verified,,/ebpfos/source/kernel/notifier.c,kernel
+bpf_has_frame_pointer,verified,exact,1,verified,,/ebpfos/source/kernel/bpf/core.c,kernel/bpf
+bpf_kernel_rule_cgroup_under,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/kernel/ebpfos/rule_context.c,kernel/ebpfos
+bpf_ksym_find,rejected,exact,0,trusted,R12 is ptr_rb_node invalid negative access: off=-568,/ebpfos/source/kernel/bpf/core.c,kernel/bpf
+bpf_map_free_id,verified,exact,1,verified,,/ebpfos/source/kernel/bpf/syscall.c,kernel/bpf
+bpf_map_put,verified,exact,1,verified,,/ebpfos/source/kernel/bpf/syscall.c,kernel/bpf
+bpf_operations_find,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/operations.c,kernel/ebpfos
+bpf_operations_set_put,verified,exact,1,verified,,/ebpfos/source/kernel/ebpfos/operations.c,kernel/ebpfos
+bpf_prog_put,verified,exact,1,verified,,/ebpfos/source/kernel/bpf/syscall.c,kernel/bpf
+bucket_table_free,verified,exact,1,verified,,/ebpfos/source/lib/rhashtable.c,lib
+build_detached_freelist,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm
+bulk_make_private,rejected,exact,1,verified,,/ebpfos/source/fs/pnode.c,fs
+bvec_split_segs,verified,exact,1,verified,,/ebpfos/source/block/blk-merge.c,block
+calc_timer_values,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+calc_wheel_index,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+call_function_single_prep_ipi,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+call_rcu,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+can_migrate_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+cap_convert_nscap,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/security/commoncap.c,security
+cap_inode_removexattr,verified,exact,1,verified,,/ebpfos/source/security/commoncap.c,security
+cap_inode_setxattr,verified,exact,1,verified,,/ebpfos/source/security/commoncap.c,security
+capable_wrt_inode_uidgid,verified,exact,1,verified,,/ebpfos/source/kernel/capability.c,kernel
+cgroup1_check_for_release,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/cgroup-v1.c,kernel/cgroup
+cgroup_base_stat_cputime_account_end,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/rstat.c,kernel/cgroup
+cgroup_file_notify,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+cgroup_task_dead,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+cgroup_update_frozen,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/cgroup/freezer.c,kernel/cgroup
+cgroup_update_frozen_flag,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/freezer.c,kernel/cgroup
+cgroup_update_populated,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+chacha_block_generic,verified,exact,1,verified,,/ebpfos/source/lib/crypto/chacha-block-generic.c,lib/crypto
+chacha_permute,verified,exact,1,verified,,/ebpfos/source/lib/crypto/chacha-block-generic.c,lib/crypto
+charge_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+check_flush_dependency,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+check_panic_on_warn,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+check_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+choose_mountpoint,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+choose_mountpoint_rcu,rejected,exact,0,trusted,R6 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+choose_new_asid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+clear_pending_if_disabled,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+clock,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+clone_mnt,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+complete_all,verified,exact,1,verified,,/ebpfos/source/kernel/sched/completion.c,kernel/sched
+complete_walk,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+complete_with_flags,verified,exact,1,verified,,/ebpfos/source/kernel/sched/completion.c,kernel/sched
+console_flush_all,rejected,exact,0,trusted,R9 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_flush_on_panic,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_lock,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_lock_spinning_disable_and_check,rejected,exact,0,trusted,value -34359738368 makes percpu_ptr_or_null_ pointer be out of bounds,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_lock_spinning_enable,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_prepend_message,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_trylock,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_unblank,rejected,exact,0,trusted,R2 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+console_unlock,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+context_equiv,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+copy_from_kernel_nofault,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/maccess.c,mm
+copy_from_kernel_nofault_allowed,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/maccess.c,arch/x86
+copy_from_user_nmi,rejected,exact,0,trusted,R2 type=scalar expected=fp,/ebpfos/source/arch/x86/lib/usercopy.c,arch/x86
+count_memcg_events,rejected,exact,0,trusted,"R1 type=percpu_untrusted_ptr_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/mm/memcontrol.c,mm
+cpu_stop_queue_work,verified,exact,1,verified,,/ebpfos/source/kernel/stop_machine.c,kernel
+cpu_util,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+cpudl_clear,rejected,exact,0,trusted,"R3 is ptr_cpudl invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched
+cpudl_heapify,rejected,exact,0,trusted,R5 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched
+cpudl_heapify_up,rejected,exact,0,trusted,R4 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched
+cpudl_set,rejected,exact,0,trusted,"R3 is ptr_cpudl invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched
+cpumask_any_and_distribute,verified,exact,1,verified,,/ebpfos/source/lib/cpumask.c,lib
+cpupri_set,rejected,exact,0,trusted,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/sched/cpupri.c,kernel/sched
+crash_smp_send_stop,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+crng_fast_key_erasure,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/drivers/char/random.c,drivers/char
+crng_make_state,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/drivers/char/random.c,drivers/char
+css_get,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/include/linux/cgroup_refcnt.h,include/linux
+css_has_online_children,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+css_next_descendant_pre,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+css_set_move_task,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+css_task_iter_advance,rejected,exact,0,trusted,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+css_task_iter_end,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+css_task_iter_next,rejected,exact,0,trusted,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+css_task_iter_start,verified,exact,1,verified,,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+ct_kernel_enter_state,verified,exact,1,verified,,/ebpfos/source/kernel/context_tracking.c,kernel
+ct_kernel_exit_state,verified,exact,1,verified,,/ebpfos/source/kernel/context_tracking.c,kernel
+ct_nmi_enter,verified,exact,1,verified,,/ebpfos/source/kernel/context_tracking.c,kernel
+ct_nmi_exit,verified,exact,1,verified,,/ebpfos/source/kernel/context_tracking.c,kernel
+ctx_sched_in,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+ctx_sched_out,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+current_objcg_update,rejected,exact,0,trusted,invalid func unknown#472,/ebpfos/source/mm/memcontrol.c,mm
+current_time,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+d_alloc,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_alloc_parallel,rejected,exact,0,trusted,R1 pointer arithmetic with >>= operator prohibited,/ebpfos/source/fs/dcache.c,fs
+d_delete,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_delete_notify,verified,exact,1,verified,,/ebpfos/source/include/linux/fsnotify.h,include/linux
+d_exchange,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_invalidate,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_lookup,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_lru_add,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_lru_del,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_move,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_path,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/fs/d_path.c,fs
+d_same_name,rejected,exact,0,trusted,R1 cannot write into rdonly_untrusted_mem,/ebpfos/source/fs/dcache.c,fs
+d_set_mounted,rejected,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_shrink_del,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+d_walk,rejected,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+data_alloc,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+data_push_tail,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+debug_locks_off,verified,exact,1,verified,,/ebpfos/source/lib/debug_locks.c,lib
+dec_ucount,rejected,exact,0,trusted,"R5 is ptr_ucounts invalid variable offset: off=56, var_off=(0x0; 0x7fffffff8)",/ebpfos/source/kernel/ucount.c,kernel
+decay_va_pool_node,rejected,exact,0,trusted,R12 is ptr_list_head invalid negative access: off=-24,/ebpfos/source/mm/vmalloc.c,mm
+decode_vn_id,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+default_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+delta_to_ns_safe,verified,exact,1,verified,,/ebpfos/source/kernel/time/timekeeping.c,kernel/time
+dentry_free,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+dentry_name,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+dentry_open,verified,exact,1,verified,,/ebpfos/source/fs/open.c,fs
+dentry_unlink_inode,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+dequeue_dl_entity,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+dequeue_entities,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/fair.c,kernel/sched
+dequeue_pushable_dl_task,rejected,exact,0,trusted,access beyond struct (anon) at off 0 size 8,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+desc_make_final,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+desc_read,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+desc_read_finalized_seq,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+desc_update_last_finalized,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+detach_entity_load_avg,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+detach_if_pending,rejected,exact,0,trusted,"R3 is ptr_timer_base invalid variable offset: off=0, var_off=(0x0; 0xf8)",/ebpfos/source/kernel/time/timer.c,kernel/time
+detach_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+device_node_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+dget_parent,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+dl_scaled_delta_exec,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+do_add_mount,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+do_dentry_open,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/open.c,fs
+do_getname_kernel,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/fs/namei.c,fs
+do_send_sig_info,verified,exact,1,verified,,/ebpfos/source/kernel/signal.c,kernel
+do_set_cpus_allowed,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+do_shrink_slab,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/shrinker.c,mm
+do_softirq,rejected,exact,0,trusted,invalid func unknown#440,/ebpfos/source/kernel/softirq.c,kernel
+do_splice_direct_actor,verified,exact,1,verified,,/ebpfos/source/fs/splice.c,fs
+do_splice_read,verified,exact,1,verified,,/ebpfos/source/fs/splice.c,fs
+do_try_to_free_pages,rejected,exact,0,trusted,variable percpu_ptr_ access var_off=(0x0; 0x7fffffff8) disallowed,/ebpfos/source/mm/vmscan.c,mm
+do_writepages,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/page-writeback.c,mm
+dont_mount,verified,exact,1,verified,,/ebpfos/source/include/linux/dcache.h,include/linux
+down,verified,exact,1,verified,,/ebpfos/source/kernel/locking/semaphore.c,kernel/locking
+down_read,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+down_trylock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/semaphore.c,kernel/locking
+down_write,verified,exact,1,verified,,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+downgrade_write,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+dput,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+dput_to_list,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+drain_all_stock,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+drain_local_memcg_stock,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+drain_local_obj_stock,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+drain_obj_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+drain_pages_zone,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/page_alloc.c,mm
+drain_stock,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+drop_links,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+dst_release,verified,exact,1,verified,,/ebpfos/source/net/core/dst.c,net/core
+dump_cpu_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+dump_header,rejected,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+dump_mapping,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+dump_page,verified,exact,1,verified,,/ebpfos/source/mm/debug.c,mm
+dump_stack_lvl,verified,exact,1,verified,,/ebpfos/source/lib/dump_stack.c,lib
+dump_stack_print_info,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/dump_stack.c,lib
+dump_task,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm
+ebpfos_file_view_open,verified,exact,1,verified,,/ebpfos/source/kernel/ebpfos/operations.c,kernel/ebpfos
+ebpfos_operations_for_object,verified,exact,1,verified,,/ebpfos/source/kernel/ebpfos/operations.c,kernel/ebpfos
+ebpfos_ptview_mm_free,verified,exact,1,verified,,/ebpfos/source/kernel/ebpfos/ptview.c,kernel/ebpfos
+ebpfos_ptview_put,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/ptview.c,kernel/ebpfos
+ebpfos_rule_context,verified,exact,1,verified,,/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos
+ebpfos_rule_decision_put,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos
+ebpfos_rule_operations,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos
+ebpfos_rule_resolve,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos
+ebpfos_rule_task_put,verified,exact,1,verified,,/ebpfos/source/kernel/ebpfos/views.c,kernel/ebpfos
+enable_work,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+end_dirop,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+end_renaming,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+enqueue_dl_entity,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_or_null_ vs ptr_or_null_),/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+enqueue_hrtimer,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+enqueue_task_dl,verified,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+enqueue_timer,rejected,exact,0,trusted,"R1 is ptr_timer_base invalid variable offset: off=112, var_off=(0x0; 0x7fffffff8)",/ebpfos/source/kernel/time/timer.c,kernel/time
+entity_lag,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=48 size=8",/ebpfos/source/kernel/sched/fair.c,kernel/sched
+escaped_string,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds,/ebpfos/source/lib/vsprintf.c,lib
+event_sched_in,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+event_sched_out,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+exportfs_encode_inode_fh,verified,exact,1,verified,,/ebpfos/source/fs/exportfs/expfs.c,fs/exportfs
+extract_entropy,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/char/random.c,drivers/char
+fast_dput,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+fasync_remove_entry,verified,exact,1,verified,,/ebpfos/source/fs/fcntl.c,fs
+fdget_raw,verified,exact,1,verified,,/ebpfos/source/fs/file.c,fs
+file_dentry_name,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+filemap_add_folio,rejected,exact,1,verified,,/ebpfos/source/mm/filemap.c,mm
+filemap_check_errors,verified,exact,1,verified,,/ebpfos/source/mm/filemap.c,mm
+filemap_get_entry,verified,exact,1,verified,,/ebpfos/source/mm/filemap.c,mm
+filemap_get_folios_tag,rejected,exact,0,trusted,"R4 is ptr_folio_batch invalid variable offset: off=8, var_off=(0x0; 0x7f8)",/ebpfos/source/mm/filemap.c,mm
+filemap_release_folio,verified,exact,1,verified,,/ebpfos/source/mm/filemap.c,mm
+filemap_unaccount_folio,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/filemap.c,mm
+filename_lookup,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+fill_mg_cmtime,verified,exact,1,verified,,/ebpfos/source/fs/stat.c,fs
+find_inode_fast,rejected,exact,0,trusted,access beyond struct hlist_node at off 296 size 4,/ebpfos/source/fs/inode.c,fs
+find_kallsyms_symbol,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/module/kallsyms.c,kernel/module
+find_lock_task_mm,verified,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+finish_automount,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+finish_rcuwait,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/update.c,kernel/rcu
+finish_swait,verified,exact,1,verified,,/ebpfos/source/kernel/sched/swait.c,kernel/sched
+finish_task_switch,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+finish_wait,verified,exact,1,verified,,/ebpfos/source/kernel/sched/wait.c,kernel/sched
+flags_string,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib
+flush_tlb_func,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+flush_tlb_kernel_range,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+flush_tlb_local,verified,exact,1,verified,,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+flush_tlb_multi,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+flush_tlb_one_user,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+folio_activate,rejected,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+folio_batch_move_lru,rejected,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+folio_clear_dirty_for_io,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/page-writeback.c,mm
+folio_lruvec_lock_irq,rejected,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+folio_lruvec_lock_irqsave,rejected,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+folio_mark_accessed,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1ff8)",/ebpfos/source/mm/swap.c,mm
+folio_mark_dirty,verified,exact,1,verified,,/ebpfos/source/mm/page-writeback.c,mm
+folio_mkclean,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/rmap.c,mm
+folio_putback_lru,rejected,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm
+folio_referenced,verified,exact,1,verified,,/ebpfos/source/mm/rmap.c,mm
+folio_wait_bit_common,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/mm/filemap.c,mm
+folio_wait_stable,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/mm/page-writeback.c,mm
+folio_wait_writeback,verified,exact,1,verified,,/ebpfos/source/mm/page-writeback.c,mm
+folio_wake_bit,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/mm/filemap.c,mm
+format_decode,rejected,exact,0,trusted,Global function format_decode() return value not void or scalar. Only those are supported.,/ebpfos/source/lib/vsprintf.c,lib
+format_flags,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib
+fourcc_string,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store),/ebpfos/source/lib/vsprintf.c,lib
+fput,verified,exact,1,verified,,/ebpfos/source/fs/file_table.c,fs
+free_frozen_page_commit,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm
+free_large_kmalloc,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/slub.c,mm
+free_mnt_ns,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+free_one_page,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+free_page_is_bad,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+free_pages,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+free_pcppages_bulk,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm
+free_percpu,rejected,exact,0,trusted,math between percpu_mem pointer and -2109378560 is not allowed,/ebpfos/source/mm/percpu.c,mm
+free_purged_blocks,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+free_tail_page_prepare,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs trusted_ptr_or_null_),/ebpfos/source/mm/page_alloc.c,mm
+free_to_partial_list,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/slub.c,mm
+free_to_pcs,rejected,exact,1,verified,,/ebpfos/source/mm/slub.c,mm
+free_uid,verified,exact,1,verified,,/ebpfos/source/kernel/user.c,kernel
+free_unref_folios,rejected,exact,0,trusted,R7 32-bit pointer arithmetic prohibited,/ebpfos/source/mm/page_alloc.c,mm
+free_vfsmnt,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+free_vmap_area_noflush,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+free_vmap_area_rb_augment_cb_propagate,rejected,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+free_vmap_block,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+from_vfsgid,verified,exact,1,verified,,/ebpfos/source/fs/mnt_idmapping.c,fs
+from_vfsuid,verified,exact,1,verified,,/ebpfos/source/fs/mnt_idmapping.c,fs
+fsnotify,rejected,exact,0,trusted,R3 invalid mem access 'scalar',/ebpfos/source/fs/notify/fsnotify.c,fs/notify
+fsnotify_access.17641,verified,absent,,,,,unknown-source
+fsnotify_change,verified,exact,1,verified,,/ebpfos/source/include/linux/fsnotify.h,include/linux
+fsnotify_clear_child_dentry_flag,verified,exact,1,verified,,/ebpfos/source/fs/notify/fsnotify.c,fs/notify
+fsnotify_data_inode,verified,exact,1,verified,,/ebpfos/source/include/linux/fsnotify_backend.h,include/linux
+fsnotify_destroy_mark,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_destroy_marks,rejected,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_detach_connector_from_object,rejected,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_detach_mark,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_drop_object,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_event_needs_parent,verified,exact,1,verified,,/ebpfos/source/fs/notify/fsnotify.c,fs/notify
+fsnotify_get_mark,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_grab_connector,rejected,exact,0,trusted,dereference of modified percpu_ptr_or_null_ ptr R1 off=8 disallowed,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_handle_inode_event,verified,exact,1,verified,,/ebpfos/source/fs/notify/fsnotify.c,fs/notify
+fsnotify_link,verified,exact,1,verified,,/ebpfos/source/include/linux/fsnotify.h,include/linux
+fsnotify_link_count,verified,exact,1,verified,,/ebpfos/source/include/linux/fsnotify.h,include/linux
+fsnotify_mnt,verified,exact,1,verified,,/ebpfos/source/fs/notify/fsnotify.c,fs/notify
+fsnotify_modify.17642,verified,absent,,,,,unknown-source
+fsnotify_move,verified,exact,1,verified,,/ebpfos/source/include/linux/fsnotify.h,include/linux
+fsnotify_put_mark,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_untrack_connector,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_update_iref,verified,exact,1,verified,,/ebpfos/source/fs/notify/mark.c,fs/notify
+fsnotify_update_sb_watchers,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/fs/notify/mark.c,fs/notify
+ftrace_dump,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+ftrace_dump_one,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/trace/trace.c,kernel/trace
+full_name_hash,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=0 size=8",/ebpfos/source/fs/namei.c,fs
+fwnode_count_parents,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/property.c,drivers/base
+fwnode_full_name_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+fwnode_get_next_parent,verified,exact,1,verified,,/ebpfos/source/drivers/base/property.c,drivers/base
+fwnode_get_nth_parent,verified,exact,1,verified,,/ebpfos/source/drivers/base/property.c,drivers/base
+fwnode_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+generation_put,rejected,exact,0,trusted,invalid func unknown#1240,/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos
+generic_exec_single,verified,exact,1,verified,,/ebpfos/source/kernel/smp.c,kernel
+generic_file_rw_checks,verified,exact,1,verified,,/ebpfos/source/fs/read_write.c,fs
+generic_fillattr,verified,exact,1,verified,,/ebpfos/source/fs/stat.c,fs
+generic_permission,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+generic_update_time,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+get_callchain_entry,verified,exact,1,verified,,/ebpfos/source/kernel/events/callchain.c,kernel/events
+get_data,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+get_free_pages_noprof,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+get_mem_cgroup_from_folio,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+get_mem_cgroup_from_mm,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+get_mm_exe_file,verified,exact,1,verified,,/ebpfos/source/kernel/fork.c,kernel
+get_mountpoint,rejected,exact,0,trusted,R8 pointer arithmetic with >>= operator prohibited,/ebpfos/source/fs/namespace.c,fs
+get_page_from_freelist,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm
+get_perf_callchain,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1fff)",/ebpfos/source/kernel/events/callchain.c,kernel/events
+get_random_u32,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x24000; 0xfc)",/ebpfos/source/drivers/char/random.c,drivers/char
+get_stack_info,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_or_null_ vs trusted_ptr_),/ebpfos/source/arch/x86/kernel/dumpstack_64.c,arch/x86
+get_stack_info_noinstr,rejected,exact,0,trusted,R5 is ptr_cea_exception_stacks invalid negative access: off=-16,/ebpfos/source/arch/x86/kernel/dumpstack_64.c,arch/x86
+get_symbol_offset,verified,exact,1,verified,,/ebpfos/source/kernel/kallsyms.c,kernel
+get_symbol_pos,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/kallsyms.c,kernel
+get_task_cred,verified,exact,1,verified,,/ebpfos/source/kernel/cred.c,kernel
+get_task_struct.13458,verified,absent,,,,,unknown-source
+get_user_pages_fast_only,verified,exact,1,verified,,/ebpfos/source/mm/gup.c,mm
+get_work_pool,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+gfp_pfmemalloc_allowed,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+group_sched_out,incomplete,exact,0,trusted,R2 must be referenced or trusted,/ebpfos/source/kernel/events/core.c,kernel/events
+grow_tree_refs,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/kernel/auditsc.c,kernel
+handle_dots,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+handle_lookup_down,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+has_ns_capability_noaudit,verified,exact,1,verified,,/ebpfos/source/kernel/capability.c,kernel
+hex_dump_to_buffer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/hexdump.c,lib
+hex_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+hrtimer_active,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+hrtimer_bases_first,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+hrtimer_forward,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+hrtimer_reprogram,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+hrtimer_start_range_ns,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+hrtimer_try_to_cancel,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+hrtimer_update_next_event,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+ida_alloc_range,verified,exact,1,verified,,/ebpfos/source/lib/idr.c,lib
+ida_free,verified,exact,1,verified,,/ebpfos/source/lib/idr.c,lib
+idr_destroy,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/radix-tree.c,lib
+ilookup,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+in_group_p,verified,exact,1,verified,,/ebpfos/source/kernel/groups.c,kernel
+in_task_stack,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/dumpstack.c,arch/x86
+inactive_is_low,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmscan.c,mm
+info_print_prefix,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+init_file,verified,exact,1,verified,,/ebpfos/source/fs/file_table.c,fs
+inode_cgwb_move_to_attached,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+inode_io_list_move_locked,incomplete,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+inode_maybe_inc_iversion,verified,exact,1,verified,,/ebpfos/source/fs/libfs.c,fs
+inode_newsize_ok,verified,exact,1,verified,,/ebpfos/source/fs/attr.c,fs
+inode_owner_or_capable,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/inode.c,fs
+inode_permission,incomplete,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+inode_query_iversion,verified,exact,1,verified,,/ebpfos/source/fs/libfs.c,fs
+inode_set_ctime_current,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+inode_set_ctime_deleg,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+inode_set_ctime_to_ts,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+inode_set_flags,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+inode_sync_complete,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/fs-writeback.c,fs
+inode_update_time,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+inode_wait_for_writeback,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/fs-writeback.c,fs
+insert_vmap_area,rejected,exact,0,trusted,R8 invalid mem access 'scalar',/ebpfos/source/mm/vmalloc.c,mm
+insert_vmap_area_augment,rejected,exact,0,trusted,R5 is ptr_rb_node invalid negative access: off=-16,/ebpfos/source/mm/vmalloc.c,mm
+insert_work,rejected,exact,0,trusted,R5 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/workqueue.c,kernel
+internal_add_timer,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+invoke_rcu_core,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+io_schedule_prepare,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+ip_addr_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+iput,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+irq_fpu_usable,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/fpu/core.c,arch/x86
+irq_work_claim,verified,exact,1,verified,,/ebpfos/source/kernel/irq_work.c,kernel
+irq_work_queue,verified,exact,1,verified,,/ebpfos/source/kernel/irq_work.c,kernel
+irq_work_queue_on,verified,exact,1,verified,,/ebpfos/source/kernel/irq_work.c,kernel
+irq_work_sync,verified,exact,1,verified,,/ebpfos/source/kernel/irq_work.c,kernel
+is_bpf_text_address,verified,exact,1,verified,,/ebpfos/source/kernel/bpf/core.c,kernel/bpf
+is_free_buddy_page,rejected,exact,0,trusted,R12 invalid mem access 'scalar',/ebpfos/source/mm/page_alloc.c,mm
+is_module_text_address,verified,exact,1,verified,,/ebpfos/source/kernel/module/main.c,kernel/module
+is_subdir,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+is_valid_gup_args,verified,exact,1,verified,,/ebpfos/source/mm/gup.c,mm
+isolate_lru_folios,rejected,exact,0,trusted,"R4 is ptr_lruvec invalid variable offset: off=0, var_off=(0x0; 0xffffffff0)",/ebpfos/source/mm/vmscan.c,mm
+kallsyms_expand_symbol,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/kernel/kallsyms.c,kernel
+kallsyms_lookup_buildid,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/kernel/kallsyms.c,kernel
+kernel_file_open,verified,exact,1,verified,,/ebpfos/source/fs/open.c,fs
+kernel_fpu_begin_mask,rejected,exact,0,trusted,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct,/ebpfos/source/arch/x86/kernel/fpu/core.c,arch/x86
+kernel_fpu_end,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/fpu/core.c,arch/x86
+kernel_init_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm
+kernel_text_address,verified,exact,1,verified,,/ebpfos/source/kernel/extable.c,kernel
+kernel_tmpfile_open,incomplete,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+kernfs_find_and_get_node_by_id,verified,exact,1,verified,,/ebpfos/source/fs/kernfs/dir.c,fs/kernfs
+kernfs_notify,verified,exact,1,verified,,/ebpfos/source/fs/kernfs/file.c,fs/kernfs
+kernfs_path_from_node,verified,exact,1,verified,,/ebpfos/source/fs/kernfs/dir.c,fs/kernfs
+kernfs_path_from_node_locked,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/kernfs/dir.c,fs/kernfs
+kernfs_put,rejected,exact,0,trusted,recursive call from kernfs_put() to kernfs_put(),/ebpfos/source/fs/kernfs/dir.c,fs/kernfs
+kfree,rejected,exact,0,trusted,recursive call from __free_slab() to kfree(),/ebpfos/source/mm/slub.c,mm
+kfree_nolock,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm
+kfree_skb_list_reason,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+kfree_skbmem,rejected,exact,0,trusted,access beyond struct sk_buff at off 208 size 4,/ebpfos/source/net/core/skbuff.c,net/core
+kick_pool,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel
+kick_process,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+kmalloc_fix_flags,verified,exact,1,verified,,/ebpfos/source/mm/slab_common.c,mm
+kmalloc_nolock_noprof,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm
+kmalloc_reserve,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+kmalloc_size_roundup,verified,exact,1,verified,,/ebpfos/source/mm/slab_common.c,mm
+kmem_cache_alloc_bulk_noprof,rejected,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+kmem_cache_alloc_lru_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+kmem_cache_alloc_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+kmem_cache_alloc_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+kmem_cache_free,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm
+kmem_cache_free_bulk,rejected,exact,0,trusted,value -17179869184 makes mem_or_null pointer be out of bounds,/ebpfos/source/mm/slub.c,mm
+kmsg_dump_desc,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+kobject_get_unless_zero,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/kobject.c,lib
+kstrdup,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/util.c,mm
+kswapd_try_clear_hopeless,verified,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm
+kthread_flush_work,verified,exact,1,verified,,/ebpfos/source/kernel/kthread.c,kernel
+kthread_insert_work,verified,exact,1,verified,,/ebpfos/source/kernel/kthread.c,kernel
+kthread_insert_work_sanity_check,verified,exact,1,verified,,/ebpfos/source/kernel/kthread.c,kernel
+kthread_probe_data,verified,exact,1,verified,,/ebpfos/source/kernel/kthread.c,kernel
+kthread_queue_work,verified,exact,1,verified,,/ebpfos/source/kernel/kthread.c,kernel
+ktime_get,verified,exact,1,verified,,/ebpfos/source/kernel/time/timekeeping.c,kernel/time
+ktime_get_coarse_real_ts64,verified,exact,1,verified,,/ebpfos/source/kernel/time/timekeeping.c,kernel/time
+ktime_get_coarse_real_ts64_mg,verified,exact,1,verified,,/ebpfos/source/kernel/time/timekeeping.c,kernel/time
+ktime_get_real_ts64,verified,exact,1,verified,,/ebpfos/source/kernel/time/timekeeping.c,kernel/time
+ktime_get_real_ts64_mg,verified,exact,1,verified,,/ebpfos/source/kernel/time/timekeeping.c,kernel/time
+kvfree,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/slub.c,mm
+kvfree_call_rcu,verified,exact,1,verified,,/ebpfos/source/mm/slab_common.c,mm
+l1d_flush_evaluate,verified,exact,1,verified,,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+lease_alloc,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+lease_dispose_list,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+lease_modify,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+leases_conflict,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+legitimize_links,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/fs/namei.c,fs
+legitimize_root,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+link_path_walk,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/namei.c,fs
+list_lru_add,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/mm/list_lru.c,mm
+list_lru_add_obj,verified,exact,1,verified,,/ebpfos/source/mm/list_lru.c,mm
+list_lru_del,rejected,exact,1,verified,,/ebpfos/source/mm/list_lru.c,mm
+list_lru_del_obj,verified,exact,1,verified,,/ebpfos/source/mm/list_lru.c,mm
+list_sort,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/lib/list_sort.c,lib
+llist_add.17653,verified,absent,,,,,unknown-source
+local_clock,verified,exact,1,verified,,/ebpfos/source/kernel/sched/clock.c,kernel/sched
+local_clock_noinstr,verified,exact,1,verified,,/ebpfos/source/kernel/sched/clock.c,kernel/sched
+lock_for_kill,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+lock_hrtimer_base,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+lock_mount_exact,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/namespace.c,fs
+lock_rename_child,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+lock_task_sighand,verified,exact,1,verified,,/ebpfos/source/kernel/signal.c,kernel
+lock_timer_base,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer.c,kernel/time
+lock_two_nondirectories,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+lockref_get,verified,exact,1,verified,,/ebpfos/source/lib/lockref.c,lib
+lockref_get_not_dead,verified,exact,1,verified,,/ebpfos/source/lib/lockref.c,lib
+lockref_get_not_zero,verified,exact,1,verified,,/ebpfos/source/lib/lockref.c,lib
+lockref_put_return,verified,exact,1,verified,,/ebpfos/source/lib/lockref.c,lib
+locks_alloc_lease,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+locks_release_private,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+locks_unlink_lock_ctx,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+locks_wake_up_blocks,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+lookup_dcache,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+lookup_fast,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+lookup_mnt,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+lookup_mountpoint,rejected,exact,0,trusted,R5 pointer += pointer prohibited,/ebpfos/source/fs/namespace.c,fs
+lookup_noperm_common,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/namei.c,fs
+lookup_one_common,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+lookup_one_qstr_excl,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+lookup_slow,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+lru_add_drain,verified,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+lru_add_drain_cpu,verified,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+lru_note_cost_refault,verified,exact,1,verified,,/ebpfos/source/mm/swap.c,mm
+lru_note_cost_unlock_irq,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/swap.c,mm
+lruvec_lru_size,rejected,exact,0,trusted,"R8 is ptr_mem_cgroup_per_node invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/vmscan.c,mm
+lruvec_page_state,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/memcontrol.c,mm
+lruvec_stat_mod_folio,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+lruvec_unlock_irq,verified,exact,1,verified,,/ebpfos/source/include/linux/memcontrol.h,include/linux
+mac_address_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=5 size=1",/ebpfos/source/lib/vsprintf.c,lib
+make_vfsgid,verified,exact,1,verified,,/ebpfos/source/fs/mnt_idmapping.c,fs
+make_vfsuid,verified,exact,1,verified,,/ebpfos/source/fs/mnt_idmapping.c,fs
+make_visible,rejected,exact,0,trusted,R3 pointer += pointer prohibited,/ebpfos/source/fs/namespace.c,fs
+map_id_range_down,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/kernel/user_namespace.c,kernel
+map_id_range_up,rejected,exact,1,verified,,/ebpfos/source/kernel/user_namespace.c,kernel
+mark_oom_victim,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm
+may_create_dentry,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+may_delete_dentry,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+may_open,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+may_setattr,verified,exact,1,verified,,/ebpfos/source/fs/attr.c,fs
+may_write_xattr,verified,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+maybe_free_mountpoint,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/namespace.c,fs
+mem_cgroup_calculate_protection,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_flush_stats_ratelimited,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_from_virt,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_get_oom_group,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_iter,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_iter_break,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_out_of_memory,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_print_oom_context,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_print_oom_group,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_print_oom_meminfo,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_scan_tasks,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_show_protected_memory,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mem_cgroup_update_lru_size,rejected,exact,0,trusted,value -85899345920 makes trusted_ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+memalloc_apply_gfp_scope,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+memcg_alloc_abort_single,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm
+memcg_events,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+memcg_list_lru_alloc,verified,exact,1,verified,,/ebpfos/source/mm/list_lru.c,mm
+memcg_page_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+memchr,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib
+memory_stat_format,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+mm_free_global_asid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+mnt_change_mountpoint,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+mnt_get_write_access,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+mnt_idmap_get,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/mnt_idmapping.c,fs
+mnt_idmap_put,verified,exact,1,verified,,/ebpfos/source/fs/mnt_idmapping.c,fs
+mnt_put_write_access,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+mntput_no_expire,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+mod_delayed_work_on,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+mod_find,verified,exact,1,verified,,/ebpfos/source/kernel/module/tree_lookup.c,kernel/module
+mod_lruvec_state,rejected,exact,0,trusted,"invalid access to memory, mem_size=144 off=-64 size=8",/ebpfos/source/mm/memcontrol.c,mm
+mod_memcg_lruvec_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+mod_memcg_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm
+mod_node_page_state,rejected,exact,0,trusted,"R1 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/vmstat.c,mm
+mod_zone_page_state,rejected,exact,0,trusted,"R1 is ptr_zone invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/vmstat.c,mm
+mode_strip_sgid,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/inode.c,fs
+module_address_lookup,verified,exact,1,verified,,/ebpfos/source/kernel/module/kallsyms.c,kernel/module
+module_flags,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/kernel/module/main.c,kernel/module
+move_folios_to_lru,rejected,exact,0,trusted,access beyond struct list_head at off 44 size 4,/ebpfos/source/mm/vmscan.c,mm
+move_freepages_block,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm
+move_queued_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+msg_add_dict_text,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+msg_add_ext_text,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+mutex_lock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+mutex_trylock,rejected,exact,0,trusted,R4 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+mutex_unlock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/mutex.c,kernel/locking
+namespace_unlock,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/namespace.c,fs
+napi_pp_put_page,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core
+native_sched_clock,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/tsc.c,arch/x86
+native_write_cr4,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/cpu/common.c,arch/x86
+nbcon_context_can_proceed,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_context_release,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_context_try_acquire,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_context_try_acquire_requested,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_cpu_emergency_exit,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_emit_next_record,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_emit_one,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_get_cpu_emergency_nesting,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_kthreads_wake,rejected,exact,0,trusted,R6 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nbcon_legacy_emit_next_record,verified,exact,1,verified,,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk
+nd_alloc_stack,incomplete,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+nd_jump_root,rejected,exact,0,trusted,R8 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+need_active_balance,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+nested_bucket_table_free,rejected,exact,0,trusted,"invalid access to memory, mem_size=64 off=64 size=8",/ebpfos/source/lib/rhashtable.c,lib
+nested_table_free,rejected,exact,0,trusted,recursive call from nested_table_free() to nested_table_free(),/ebpfos/source/lib/rhashtable.c,lib
+netdev_bits,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+new_slab,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm
+nmi_cpu_backtrace,verified,exact,1,verified,,/ebpfos/source/lib/nmi_backtrace.c,lib
+nmi_trigger_cpumask_backtrace,verified,exact,1,verified,,/ebpfos/source/lib/nmi_backtrace.c,lib
+node_dirty_ok,verified,exact,1,verified,,/ebpfos/source/mm/page-writeback.c,mm
+node_tag_clear,rejected,exact,0,trusted,"R1 is ptr_xa_node invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/lib/radix-tree.c,lib
+note_gp_changes,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+notifier_call_chain,verified,exact,1,verified,,/ebpfos/source/kernel/notifier.c,kernel
+notify_change,verified,exact,1,verified,,/ebpfos/source/fs/attr.c,fs
+ns_capable_common,verified,exact,1,verified,,/ebpfos/source/kernel/capability.c,kernel
+number,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+obj_cgroup_charge,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+obj_cgroup_charge_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+obj_cgroup_put,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/include/linux/memcontrol.h,include/linux
+obj_cgroup_uncharge_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+on_each_cpu_cond_mask,verified,exact,1,verified,,/ebpfos/source/kernel/smp.c,kernel
+oom_badness,verified,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+oom_evaluate_task,verified,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+oom_kill_process,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm
+osq_lock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/osq_lock.c,kernel/locking
+osq_unlock,verified,exact,1,verified,,/ebpfos/source/kernel/locking/osq_lock.c,kernel/locking
+out_of_memory,rejected,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+ovl_already_copied_up,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_can_decode_fh,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_check_metacopy_xattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_check_setxattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_cleanup,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs
+ovl_copy_up_data,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_copy_up_end,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_copy_up_file,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_copy_up_flags,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_copy_up_metadata,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_copy_up_start,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_copy_xattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_create_real,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs
+ovl_create_temp,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1,/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs
+ovl_dentry_set_lowerdata,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_dentry_update_reval,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_encode_real_fh,rejected,exact,0,trusted,R7 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_end_write,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_ensure_verity_loaded,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_get_index_name,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs
+ovl_get_index_name_fh,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=24 size=1",/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs
+ovl_get_origin_fh,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_get_verity_digest,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_has_upperdata,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_inode_update,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_is_escaped_xattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/xattrs.c,fs/overlayfs
+ovl_is_metacopy_dentry,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_is_private_xattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/xattrs.c,fs/overlayfs
+ovl_lookup_data_layers,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs
+ovl_must_copy_xattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_need_index,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_path_lowerdata,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_path_open,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_path_real,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_path_type,rejected,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_prepare_copy_up_creds,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_real_fileattr_get,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs
+ovl_real_fileattr_set,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs
+ovl_revert_copy_up_creds,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_security_fileattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs
+ovl_set_attr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_set_impure,rejected,exact,0,trusted,R1 is ptr_inode invalid negative access: off=-8,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_set_metacopy_xattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_set_nlink_common,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs
+ovl_set_nlink_lower,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs
+ovl_set_protattr,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_start_creating_temp,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs
+ovl_start_write,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_sync_file,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs
+ovl_validate_verity,verified,exact,1,verified,,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs
+ovl_verify_lowerdata,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8,/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs
+p4d_clear_bad,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/pgtable-generic.c,mm
+page_bad_reason,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+page_counter_cancel,verified,exact,1,verified,,/ebpfos/source/mm/page_counter.c,mm
+page_counter_charge,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_),/ebpfos/source/mm/page_counter.c,mm
+page_counter_try_charge,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/mm/page_counter.c,mm
+page_pool_producer_lock,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/net/core/page_pool.c,net/core
+page_pool_put_unrefed_netmem,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/net/core/page_pool.c,net/core
+pagecache_isize_extended,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/mm/truncate.c,mm
+panic,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+panic_on_rcu_stall,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree_stall.h,kernel/rcu
+panic_smp_self_stop,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+parent_len,rejected,exact,0,trusted,"R3 min value is negative, either use unsigned index or do a if (index >=0) check.",/ebpfos/source/kernel/auditfilter.c,kernel
+path_get,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/namei.c,fs
+path_init,rejected,exact,0,trusted,R3 invalid mem access 'scalar',/ebpfos/source/fs/namei.c,fs
+path_is_under,verified,exact,1,verified,,/ebpfos/source/fs/namespace.c,fs
+path_lookupat,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+path_put,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+pcpu_alloc_area,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_alloc_noprof,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/percpu.c,mm
+pcpu_block_refresh_hint,rejected,exact,0,trusted,value -68719476736 makes mem pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm
+pcpu_block_update,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_block_update_hint_alloc,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/percpu.c,mm
+pcpu_chunk_populated,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_chunk_refresh_hint,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_chunk_relocate,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/percpu.c,mm
+pcpu_create_chunk,verified,exact,1,verified,,/ebpfos/source/mm/percpu-vm.c,mm
+pcpu_find_block_fit,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_free_area,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/mm/percpu.c,mm
+pcpu_free_chunk,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_free_pages,rejected,exact,0,trusted,value -17179869184 makes mem pointer be out of bounds,/ebpfos/source/mm/percpu-vm.c,mm
+pcpu_get_pages,verified,exact,1,verified,,/ebpfos/source/mm/percpu-vm.c,mm
+pcpu_get_vm_areas,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm
+pcpu_init_md_blocks,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_or_null_),/ebpfos/source/mm/percpu.c,mm
+pcpu_mem_zalloc,verified,exact,1,verified,,/ebpfos/source/mm/percpu.c,mm
+pcpu_next_fit_region,rejected,exact,0,trusted,R12 invalid mem access 'scalar',/ebpfos/source/mm/percpu.c,mm
+pcpu_next_md_free_region,rejected,exact,0,trusted,R5 invalid mem access 'scalar',/ebpfos/source/mm/percpu.c,mm
+pcpu_populate_chunk,rejected,exact,0,trusted,value -17179869184 makes mem pointer be out of bounds,/ebpfos/source/mm/percpu-vm.c,mm
+peek_next_entry,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+percpu_counter_add_batch,verified,exact,1,verified,,/ebpfos/source/lib/percpu_counter.c,lib
+percpu_counter_destroy_many,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/percpu_counter.c,lib
+percpu_rwsem_wait,rejected,exact,1,verified,,/ebpfos/source/kernel/locking/percpu-rwsem.c,kernel/locking
+perf_adjust_period,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_arch_instruction_pointer,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=20482, var_off=(0x0; 0x78)",/ebpfos/source/arch/x86/events/core.c,arch/x86
+perf_callchain,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_callchain_kernel,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/arch/x86/events/core.c,arch/x86
+perf_callchain_user,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/arch/x86/events/core.c,arch/x86
+perf_clear_dirty_counters,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/arch/x86/events/core.c,arch/x86
+perf_ctx_disable,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_ctx_enable,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_ctx_lock,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_ctx_sched_task_cb,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_ctx_unlock,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event__output_id_sample,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_aux_pause,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_groups_first,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=620 size=4",/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_groups_next,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_pid,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_sched_in,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_set_state,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_sync_stat,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_throttle,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_throttle_group,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_tid,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_update_time,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_event_update_userpage,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_exclude_event,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_get_page_size,rejected,exact,0,trusted,invalid func unknown#440,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_get_regs_user,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/perf_regs.c,arch/x86
+perf_iterate_sb,rejected,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_log_throttle,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_mux_hrtimer_restart,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_output_begin,verified,exact,1,verified,,/ebpfos/source/kernel/events/ring_buffer.c,kernel/events
+perf_output_copy,rejected,exact,0,trusted,R0 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/events/ring_buffer.c,kernel/events
+perf_output_end,verified,exact,1,verified,,/ebpfos/source/kernel/events/ring_buffer.c,kernel/events
+perf_output_put_handle,verified,exact,1,verified,,/ebpfos/source/kernel/events/ring_buffer.c,kernel/events
+perf_output_wakeup,verified,exact,1,verified,,/ebpfos/source/kernel/events/ring_buffer.c,kernel/events
+perf_pmu_sched_task,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_prepare_sample,rejected,exact,0,trusted,invalid func unknown#1072,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_swevent_event,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_swevent_overflow,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+perf_swevent_set_period,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+pfn_valid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/include/linux/mmzone.h,include/linux
+pgd_clear_bad,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/pgtable-generic.c,mm
+pgd_free,rejected,exact,0,trusted,math between mem_or_null pointer and 2147483648 is not allowed,/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86
+pgdat_balanced,rejected,exact,0,trusted,R9 pointer += pointer prohibited,/ebpfos/source/mm/vmscan.c,mm
+pick_link,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+pick_next_entity,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/kernel/sched/fair.c,kernel/sched
+pick_next_task_fair,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+pick_task_fair,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+pidfs_free_pid,verified,exact,1,verified,,/ebpfos/source/fs/pidfs.c,fs
+pipe_is_unprivileged_user,verified,exact,1,verified,,/ebpfos/source/fs/pipe.c,fs
+pmd_clear_bad,verified,exact,1,verified,,/ebpfos/source/mm/pgtable-generic.c,mm
+pmd_free_pte_page,verified,exact,1,verified,,/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86
+pmd_set_huge,verified,exact,1,verified,,/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86
+pointer,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds,/ebpfos/source/lib/vsprintf.c,lib
+pr_cont_kernfs_path,verified,exact,1,verified,,/ebpfos/source/fs/kernfs/dir.c,fs/kernfs
+prandom_u32_state,verified,exact,1,verified,,/ebpfos/source/lib/random32.c,lib
+prb_commit,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+prb_first_seq,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+prb_next_reserve_seq,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+prb_reserve,rejected,exact,0,trusted,R8 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+prb_reserve_in_last,rejected,exact,0,trusted,math between rdonly_mem pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+preempt_model_str,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+preempt_schedule,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+preempt_schedule_notrace,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+preempt_schedule_notrace_thunk,not-in-census,absent,,,,,unknown-source
+preempt_schedule_thunk,not-in-census,absent,,,,,unknown-source
+preload_this_cpu_lock,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+prep_compound_page,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm
+prep_new_page,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+prepare_to_swait_event,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/swait.c,kernel/sched
+prepare_to_wait,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/wait.c,kernel/sched
+prepare_to_wait_event,rejected,exact,0,trusted,R3 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/wait.c,kernel/sched
+prepend,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds,/ebpfos/source/fs/d_path.c,fs
+prepend_name,verified,exact,1,verified,,/ebpfos/source/fs/d_path.c,fs
+prepend_path,rejected,exact,1,verified,,/ebpfos/source/fs/d_path.c,fs
+print_cfs_rq,verified,exact,1,verified,,/ebpfos/source/kernel/sched/debug.c,kernel/sched
+print_cfs_stats,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+print_cpu.7544,incomplete,absent,,,,,unknown-source
+print_dl_rq,verified,exact,1,verified,,/ebpfos/source/kernel/sched/debug.c,kernel/sched
+print_hex_dump,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/hexdump.c,lib
+print_modules,rejected,exact,1,verified,,/ebpfos/source/kernel/module/main.c,kernel/module
+print_rt_rq,verified,exact,1,verified,,/ebpfos/source/kernel/sched/debug.c,kernel/sched
+print_rt_stats,verified,exact,1,verified,,/ebpfos/source/kernel/sched/rt.c,kernel/sched
+print_stop_info,verified,exact,1,verified,,/ebpfos/source/kernel/stop_machine.c,kernel
+print_tickdevice,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer_list.c,kernel/time
+print_trace_line,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+print_worker_info,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1,/ebpfos/source/kernel/workqueue.c,kernel
+printk_get_console_flush_type,verified,exact,1,verified,,/ebpfos/source/kernel/printk/internal.h,kernel/printk
+printk_get_console_flush_type.5815,verified,exact,1,verified,,/ebpfos/source/kernel/printk/internal.h,kernel/printk
+printk_get_next_message,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+printk_legacy_allow_panic_sync,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+printk_sprint,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+printk_trigger_flush,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+propagate_mount_unlock,rejected,exact,1,verified,,/ebpfos/source/fs/pnode.c,fs
+propagate_protected_usage,verified,exact,1,verified,,/ebpfos/source/mm/page_counter.c,mm
+propagate_umount,rejected,exact,0,trusted,invalid read from stack R2 off=120 size=4,/ebpfos/source/fs/pnode.c,fs
+pskb_expand_head,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/net/core/skbuff.c,net/core
+pud_free_pmd_page,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86
+pud_set_huge,verified,exact,1,verified,,/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86
+purge_fragmented_block,verified,exact,1,verified,,/ebpfos/source/mm/vmalloc.c,mm
+purge_vmap_node,rejected,exact,0,trusted,"R2 is ptr_work_struct invalid variable offset: off=0, var_off=(0xffffffffffffe000; 0x1ff8)",/ebpfos/source/mm/vmalloc.c,mm
+put_css_set_locked,rejected,exact,0,trusted,recursive call from put_css_set_locked() to put_css_set_locked(),/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup
+put_dec,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+put_dec_full8,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+put_link,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+put_pid,rejected,exact,0,trusted,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",/ebpfos/source/kernel/pid.c,kernel
+put_prev_set_next_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/sched.h,kernel/sched
+put_task_stack,verified,exact,1,verified,,/ebpfos/source/kernel/fork.c,kernel
+putname,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+pvm_determine_end_from_reverse,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm
+pwq_activate_first_inactive,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+pwq_dec_nr_in_flight,rejected,exact,0,trusted,"R2 is ptr_pool_workqueue invalid variable offset: off=28, var_off=(0x0; 0x3c)",/ebpfos/source/kernel/workqueue.c,kernel
+pwq_tryinc_nr_active,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/kernel/workqueue.c,kernel
+queue_delayed_work_on,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+queue_oom_reaper,rejected,exact,0,trusted,access beyond struct (anon) at off 0 size 8,/ebpfos/source/mm/oom_kill.c,mm
+queue_work_on,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+queued_read_lock_slowpath,verified,exact,1,verified,,/ebpfos/source/kernel/locking/qrwlock.c,kernel/locking
+queued_spin_lock_slowpath,rejected,exact,0,trusted,value -34359738368 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/locking/qspinlock.c,kernel/locking
+radix_tree_delete_item,verified,exact,1,verified,,/ebpfos/source/lib/radix-tree.c,lib
+rb_advance_iter,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_advance_reader,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_buffer_peek,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_erase,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib
+rb_erase_linked,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/lib/rbtree.c,lib
+rb_get_reader_page,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_inc_iter,rejected,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_insert_color,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib
+rb_iter_head_event,rejected,exact,0,trusted,R7 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_iter_reset,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rb_next_postorder,verified,exact,1,verified,,/ebpfos/source/lib/rbtree.c,lib
+rb_set_head_page,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rcu_accelerate_cbs,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_accelerate_cbs_unlocked,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_advance_cbs,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_exp_jiffies_till_stall_check,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree_stall.h,kernel/rcu
+rcu_exp_sel_wait_wake,rejected,exact,0,trusted,value -1374389534720 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/rcu/tree_exp.h,kernel/rcu
+rcu_force_quiescent_state,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_gpnum_ovf,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_is_watching,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_momentary_eqs,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_note_context_switch,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree_plugin.h,kernel/rcu
+rcu_poll_gp_seq_end,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_poll_gp_seq_end_unlocked,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_poll_gp_seq_start,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_poll_gp_seq_start_unlocked,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcu_qs,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree_plugin.h,kernel/rcu
+rcu_segcblist_accelerate,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/rcu_segcblist.c,kernel/rcu
+rcu_segcblist_advance,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/rcu_segcblist.c,kernel/rcu
+rcu_start_this_gp,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+rcuref_put_slowpath,verified,exact,1,verified,,/ebpfos/source/lib/rcuref.c,lib
+rcuwait_wake_up,verified,exact,1,verified,,/ebpfos/source/kernel/exit.c,kernel
+reclaim_and_purge_vmap_areas,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmalloc.c,mm
+reclaim_high,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+reclaim_list_global,rejected,exact,0,trusted,R9 is ptr_rb_node invalid negative access: off=-16,/ebpfos/source/mm/vmalloc.c,mm
+reclaim_throttle,verified,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm
+record_print_text,rejected,exact,0,trusted,invalid read from stack R3 off=0 size=1,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+redirty_tail_locked,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+refcount_dec_and_lock,verified,exact,1,verified,,/ebpfos/source/lib/refcount.c,lib
+refcount_dec_and_lock_irqsave,verified,exact,1,verified,,/ebpfos/source/lib/refcount.c,lib
+refcount_dec_and_test,verified,exact,1,verified,,/ebpfos/source/include/linux/refcount.h,include/linux
+refcount_dec_not_one,verified,exact,1,verified,,/ebpfos/source/lib/refcount.c,lib
+refill_obj_stock,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+refill_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+release_dentry_name_snapshot,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+remove_hrtimer,verified,exact,1,verified,,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+replenish_dl_entity,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+replenish_dl_new_period,verified,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+reserve_highatomic_pageblock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm
+resource_or_range,rejected,exact,0,trusted,cannot return stack pointer to the caller,/ebpfos/source/lib/vsprintf.c,lib
+restore_nameidata,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+restricted_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+rethook_find_ret_addr,rejected,exact,1,verified,,/ebpfos/source/kernel/trace/rethook.c,kernel/trace
+rhashtable_free_and_destroy,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/rhashtable.c,lib
+ring_buffer_consume,rejected,exact,0,trusted,"R1 is ptr_trace_buffer invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_empty_cpu,rejected,exact,0,trusted,"R4 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_event_length,rejected,exact,0,trusted,"invalid access to memory, mem_size=4 off=4 size=4",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_get,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+ring_buffer_iter_advance,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_iter_empty,rejected,exact,0,trusted,R8 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_iter_peek,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_overruns,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_peek,rejected,exact,0,trusted,"R1 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+ring_buffer_put,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+ring_buffer_record_off,verified,exact,1,verified,,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace
+rmap_walk,verified,exact,1,verified,,/ebpfos/source/mm/rmap.c,mm
+rmap_walk_locked,verified,exact,1,verified,,/ebpfos/source/mm/rmap.c,mm
+rw_verify_area,verified,exact,1,verified,,/ebpfos/source/fs/read_write.c,fs
+rwsem_down_read_slowpath,rejected,exact,0,trusted,R6 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+rwsem_down_write_slowpath,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+rwsem_mark_wake,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs fp),/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+rwsem_spin_on_owner,verified,exact,1,verified,,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+rwsem_wake,verified,exact,1,verified,,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+save_fpregs_to_fpstate,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/kernel/fpu/core.c,arch/x86
+sbitmap_any_bit_set,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/sbitmap.c,lib
+sbitmap_find_bit,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/lib/sbitmap.c,lib
+sbitmap_get,verified,exact,1,verified,,/ebpfos/source/lib/sbitmap.c,lib
+sched_balance_rq,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/sched/fair.c,kernel/sched
+sched_change_begin,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+sched_change_end,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+sched_clock,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/tsc.c,arch/x86
+sched_clock_cpu,verified,exact,1,verified,,/ebpfos/source/kernel/sched/clock.c,kernel/sched
+sched_show_task,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+sched_use_asym_prio,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/fair.c,kernel/sched
+schedule,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+schedule_drain_work,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+schedule_timeout,rejected,exact,1,verified,,/ebpfos/source/kernel/time/sleep_timeout.c,kernel/time
+schedule_timeout_idle,rejected,exact,1,verified,,/ebpfos/source/kernel/time/sleep_timeout.c,kernel/time
+schedule_timeout_killable,rejected,exact,1,verified,,/ebpfos/source/kernel/time/sleep_timeout.c,kernel/time
+schedule_timeout_uninterruptible,verified,exact,1,verified,,/ebpfos/source/kernel/time/sleep_timeout.c,kernel/time
+scnprintf,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+security_audit_rule_match,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_capable,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_current_getlsmprop_subj,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_file_alloc,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_file_free,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_file_ioctl,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_file_open,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_file_permission,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_file_set_fowner,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_copy_up,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_copy_up_xattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_create,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_file_getattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_follow_link,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_getattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_getlsmprop,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_getsecurity,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_getxattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_killpriv,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_link,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_listsecurity,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_listxattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_mkdir,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_mknod,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_need_killpriv,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_permission,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_post_create_tmpfile,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_post_removexattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_post_setattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_readlink,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_removexattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_rename,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_rmdir,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_setattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_setxattr,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_symlink,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_inode_unlink,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_lsmprop_to_secctx,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+security_release_secctx,verified,exact,1,verified,,/ebpfos/source/security/security.c,security
+select_task_rq,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+send_signal_locked,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/kernel/signal.c,kernel
+seq_buf_do_printk,rejected,exact,0,trusted,infinite loop detected at insn 49,/ebpfos/source/lib/seq_buf.c,lib
+seq_buf_printf,verified,exact,1,verified,,/ebpfos/source/lib/seq_buf.c,lib
+seq_buf_puts,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/seq_buf.c,lib
+seq_buf_vprintf,verified,exact,1,verified,,/ebpfos/source/lib/seq_buf.c,lib
+seq_printf,verified,exact,1,verified,,/ebpfos/source/fs/seq_file.c,fs
+seq_vprintf,verified,exact,1,verified,,/ebpfos/source/fs/seq_file.c,fs
+set_field_width,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+set_normalized_timespec64,verified,exact,1,verified,,/ebpfos/source/kernel/time/time.c,kernel/time
+set_precision,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+set_ps_flags,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/util.c,mm
+set_root.16455,rejected,absent,,,,,unknown-source
+set_shrinker_bit,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/shrinker.c,mm
+set_task_cpu,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+setattr_copy,verified,exact,1,verified,,/ebpfos/source/fs/attr.c,fs
+setattr_prepare,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/attr.c,fs
+setup_mnt,rejected,exact,0,trusted,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4,/ebpfos/source/fs/namespace.c,fs
+setup_new_dl_entity,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+show_iret_regs,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/dumpstack.c,arch/x86
+show_opcodes,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/dumpstack.c,arch/x86
+show_regs,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/dumpstack.c,arch/x86
+show_stack,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/dumpstack.c,arch/x86
+show_state_filter,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched
+show_trace_log_lvl,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/dumpstack.c,arch/x86
+shrink_dcache_tree,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+shrink_dentry_list,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+shrink_folio_list,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-8,/ebpfos/source/mm/vmscan.c,mm
+shrink_lruvec,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/vmscan.c,mm
+shrink_node,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/mm/vmscan.c,mm
+shrink_slab,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/shrinker.c,mm
+siginfo_layout,verified,exact,1,verified,,/ebpfos/source/kernel/signal.c,kernel
+simple_setattr,verified,exact,1,verified,,/ebpfos/source/fs/libfs.c,fs
+simple_xattr_cache_cleanup,verified,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+simple_xattrs_free,rejected,exact,0,trusted,"R3 is ptr_bucket_table invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/fs/xattr.c,fs
+siphash_1u64,verified,exact,1,verified,,/ebpfos/source/lib/siphash.c,lib
+sized_strscpy,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=0 size=8",/ebpfos/source/lib/string.c,lib
+sk_skb_reason_drop,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_clone_fraglist,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_copy_ubufs,rejected,exact,0,trusted,R12 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core
+skb_dequeue,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_free_head,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/net/core/skbuff.c,net/core
+skb_headers_offset_update,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_panic,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_put,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_queue_tail,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_release_all,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+skb_release_data,rejected,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core
+skb_release_head_state,verified,exact,1,verified,,/ebpfos/source/net/core/skbuff.c,net/core
+slab_alloc_node,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm
+slab_post_alloc_hook,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/mm/slub.c,mm
+smp_call_function_many_cond,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/smp.c,kernel
+smp_call_function_single,verified,exact,1,verified,,/ebpfos/source/kernel/smp.c,kernel
+smp_call_function_single_async,verified,exact,1,verified,,/ebpfos/source/kernel/smp.c,kernel
+snapshot_page,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/util.c,mm
+snapshot_refaults,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/vmscan.c,mm
+snprintf,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+space_used,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk
+special_hex_number,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+splice_direct_to_actor,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/splice.c,fs
+split_large_buddy,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm
+split_page_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+sprintf,verified,exact,1,verified,,/ebpfos/source/lib/vsprintf.c,lib
+stack_access_ok,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86
+start_creating,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+start_dl_timer,rejected,exact,0,trusted,R6 is ptr_sched_dl_entity invalid negative access: off=-392,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+start_removing_dentry,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+start_renaming_dentry,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+step_into_slowpath,rejected,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+strchr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/string.c,lib
+strcmp,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib
+strcpy,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/string.c,lib
+strcspn,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib
+string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+string_escape_mem,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/lib/string_helpers.c,lib
+string_nocheck,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+strlen,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/lib/string.c,lib
+strncmp,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib
+strncpy_from_kernel_nofault,rejected,exact,0,trusted,R6 invalid mem access 'mem_or_null',/ebpfos/source/mm/maccess.c,mm
+strnlen,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib
+strsep,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib
+swake_up_locked,verified,exact,1,verified,,/ebpfos/source/kernel/sched/swait.c,kernel/sched
+switch_hrtimer_base,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/time/hrtimer.c,kernel/time
+switch_mm_irqs_off,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86
+sx_hashfn,rejected,exact,0,trusted,R0 32-bit pointer arithmetic prohibited,/ebpfos/source/fs/xattr.c,fs
+symbol_string,rejected,exact,0,trusted,value -2147483648 makes fp pointer be out of bounds,/ebpfos/source/lib/vsprintf.c,lib
+sync_global_pgds,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/init_64.c,arch/x86
+sync_lazytime,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+sync_rcu_exp_done_unlocked,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree_exp.h,kernel/rcu
+sync_rcu_exp_select_node_cpus,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree_exp.h,kernel/rcu
+synchronize_rcu,verified,exact,1,verified,,/ebpfos/source/kernel/rcu/tree.c,kernel/rcu
+synchronize_rcu_expedited,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_),/ebpfos/source/kernel/rcu/tree_exp.h,kernel/rcu
+sys_info,verified,exact,1,verified,,/ebpfos/source/lib/sys_info.c,lib
+sysrq_sched_debug_show,rejected,exact,0,trusted,R3 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/debug.c,kernel/sched
+sysrq_timer_list_show,incomplete,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/time/timer_list.c,kernel/time
+take_dentry_name_snapshot,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+task_contending,rejected,exact,0,trusted,R6 is ptr_sched_dl_entity invalid negative access: off=-392,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+task_ctx_sched_out,verified,exact,1,verified,,/ebpfos/source/kernel/events/core.c,kernel/events
+task_rq_unlock,verified,exact,1,verified,,/ebpfos/source/kernel/sched/sched.h,kernel/sched
+task_will_free_mem,rejected,exact,1,verified,,/ebpfos/source/mm/oom_kill.c,mm
+task_work_add,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs trusted_ptr_or_null_),/ebpfos/source/kernel/task_work.c,kernel
+terminate_walk,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/namei.c,fs
+time_and_date,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+time_out_leases,verified,exact,1,verified,,/ebpfos/source/fs/locks.c,fs
+timer_list_show_tickdevices_header,verified,exact,1,verified,,/ebpfos/source/kernel/time/timer_list.c,kernel/time
+timerqueue_linked_add,rejected,exact,1,verified,,/ebpfos/source/lib/timerqueue.c,lib
+timestamp_truncate,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+to_shrink_list,verified,exact,1,verified,,/ebpfos/source/fs/dcache.c,fs
+touch_atime,verified,exact,1,verified,,/ebpfos/source/fs/inode.c,fs
+trace_array_find,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/trace/trace.c,kernel/trace
+trace_empty,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+trace_find_next_entry_inc,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+trace_init_iter,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+trace_printk_seq,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/trace/trace.c,kernel/trace
+trace_seq_printf,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace_seq.c,kernel/trace
+trace_seq_putmem,verified,exact,1,verified,,/ebpfos/source/kernel/trace/trace_seq.c,kernel/trace
+transfer_propagation,rejected,exact,1,verified,,/ebpfos/source/fs/pnode.c,fs
+truncate_setsize,verified,exact,1,verified,,/ebpfos/source/mm/truncate.c,mm
+try_break_deleg,verified,exact,1,verified,,/ebpfos/source/include/linux/filelock.h,include/linux
+try_break_deleg.16774,verified,absent,,,,,unknown-source
+try_charge_memcg,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+try_to_claim_block,rejected,exact,0,trusted,"R3 is ptr_zone invalid variable offset: off=256, var_off=(0x0; 0x3ffffffff8)",/ebpfos/source/mm/page_alloc.c,mm
+try_to_free_mem_cgroup_pages,verified,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm
+try_to_free_pages,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmscan.c,mm
+try_to_unlazy,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+try_to_unlazy_next,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+try_to_unmap,verified,exact,1,verified,,/ebpfos/source/mm/rmap.c,mm
+try_to_unmap_flush_dirty,verified,exact,1,verified,,/ebpfos/source/mm/rmap.c,mm
+try_to_wake_up,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+try_wait_for_completion,verified,exact,1,verified,,/ebpfos/source/kernel/sched/completion.c,kernel/sched
+trylock_stock,verified,exact,1,verified,,/ebpfos/source/mm/memcontrol.c,mm
+ttwu_do_activate,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+ttwu_queue_wakelist,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+tty_kref_put,verified,exact,1,verified,,/ebpfos/source/drivers/tty/tty_io.c,drivers/tty
+umount_one,rejected,exact,1,verified,,/ebpfos/source/fs/pnode.c,fs
+umount_tree,rejected,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs trusted_ptr_),/ebpfos/source/fs/namespace.c,fs
+uncharge_batch,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+uncharge_folio,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm
+unlock_rename,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+unreserve_highatomic_pageblock,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/mm/page_alloc.c,mm
+unroll_tree_refs,rejected,exact,0,trusted,R9 is ptr_audit_tree_refs invalid negative access: off=-8,/ebpfos/source/kernel/auditsc.c,kernel
+unwind_deferred_request,verified,exact,1,verified,,/ebpfos/source/kernel/unwind/deferred.c,kernel/unwind
+unwind_dump,incomplete,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86
+unwind_get_return_address,verified,exact,1,verified,,/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86
+unwind_next_frame,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86
+up,verified,exact,1,verified,,/ebpfos/source/kernel/locking/semaphore.c,kernel/locking
+up_read,verified,exact,1,verified,,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+up_write,verified,exact,1,verified,,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking
+update_cfs_rq_load_avg,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+update_curr,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+update_curr_dl_se,verified,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+update_deadline,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+update_dl_revised_wakeup,verified,exact,1,verified,,/ebpfos/source/kernel/sched/deadline.c,kernel/sched
+update_dl_rq_load_avg,verified,exact,1,verified,,/ebpfos/source/kernel/sched/pelt.c,kernel/sched
+update_group_capacity,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+update_load_avg,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+update_other_load_avgs,verified,exact,1,verified,,/ebpfos/source/kernel/sched/pelt.c,kernel/sched
+update_rq_clock,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/core.c,kernel/sched
+update_rt_rq_load_avg,verified,exact,1,verified,,/ebpfos/source/kernel/sched/pelt.c,kernel/sched
+update_se,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+uuid_string,rejected,exact,0,trusted,R12 max value is outside of the allowed memory range,/ebpfos/source/lib/vsprintf.c,lib
+va_alloc,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmalloc.c,mm
+vfs_clone_file_range,verified,exact,1,verified,,/ebpfos/source/fs/remap_range.c,fs
+vfs_create,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_fileattr_get,verified,exact,1,verified,,/ebpfos/source/fs/file_attr.c,fs
+vfs_fsync_range,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/sync.c,fs
+vfs_get_link,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_getattr_nosec,verified,exact,1,verified,,/ebpfos/source/fs/stat.c,fs
+vfs_getxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs
+vfs_link,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+vfs_listxattr,verified,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+vfs_mkdir,incomplete,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_mknod,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_open,verified,exact,1,verified,,/ebpfos/source/fs/open.c,fs
+vfs_path_lookup,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_removexattr,verified,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+vfs_rename,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs
+vfs_rmdir,rejected,exact,0,trusted,R6 invalid mem access 'scalar',/ebpfos/source/fs/namei.c,fs
+vfs_setxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs
+vfs_symlink,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_tmpfile,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+vfs_unlink,verified,exact,1,verified,,/ebpfos/source/fs/namei.c,fs
+visit_groups_merge,rejected,exact,0,trusted,"arg#0 pointer type STRUCT perf_event must point to scalar, or struct with scalar",/ebpfos/source/kernel/events/core.c,kernel/events
+vmalloc_to_page,rejected,exact,0,trusted,R3 pointer arithmetic with >>= operator prohibited,/ebpfos/source/mm/vmalloc.c,mm
+vmap_range_noflush,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/mm/vmalloc.c,mm
+vmpressure,verified,exact,1,verified,,/ebpfos/source/mm/vmpressure.c,mm
+vpanic,verified,exact,1,verified,,/ebpfos/source/kernel/panic.c,kernel
+vprintk_emit,verified,exact,1,verified,,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+vprintk_store,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1,/ebpfos/source/kernel/printk/printk.c,kernel/printk
+vruntime_eligible,verified,exact,1,verified,,/ebpfos/source/kernel/sched/fair.c,kernel/sched
+vsnprintf,rejected,exact,0,trusted,recursive call from __sprint_symbol() to vsnprintf(),/ebpfos/source/lib/vsprintf.c,lib
+wait_for_common,rejected,exact,1,verified,,/ebpfos/source/kernel/sched/completion.c,kernel/sched
+wait_on_new_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/inode.c,fs
+wake_q_add,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched
+wake_q_add_safe,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched
+wake_up_q,rejected,exact,0,trusted,R6 is ptr_wake_q_node invalid negative access: off=-1784,/ebpfos/source/kernel/sched/core.c,kernel/sched
+wakeup_flusher_threads,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+wakeup_kswapd,rejected,exact,0,trusted,"R2 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0x3ffffffffc0)",/ebpfos/source/mm/vmscan.c,mm
+wakeup_preempt,verified,exact,1,verified,,/ebpfos/source/kernel/sched/core.c,kernel/sched
+warn_alloc,verified,exact,1,verified,,/ebpfos/source/mm/page_alloc.c,mm
+wb_io_lists_depopulated,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+wb_wakeup,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+wb_wakeup_delayed,verified,exact,1,verified,,/ebpfos/source/fs/fs-writeback.c,fs
+widen_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib
+work_grab_pending,rejected,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+workingset_age_nonresident,rejected,exact,0,trusted,access beyond the end of member pageset_high_min (mend:108) in struct zone with off 104 size 8,/ebpfos/source/mm/workingset.c,mm
+workingset_eviction,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/workingset.c,mm
+workingset_refault,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/workingset.c,mm
+workingset_test_recent,rejected,exact,0,trusted,R2 pointer arithmetic with >>= operator prohibited,/ebpfos/source/mm/workingset.c,mm
+wq_worker_sleeping,verified,exact,1,verified,,/ebpfos/source/kernel/workqueue.c,kernel
+write_inode_now,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/fs-writeback.c,fs
+writeback_single_inode,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/fs-writeback.c,fs
+xa_load,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_alloc,rejected,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_clear_mark,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_create,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_mem vs trusted_ptr_),/ebpfos/source/lib/xarray.c,lib
+xas_find,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/xarray.c,lib
+xas_find_conflict,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/xarray.c,lib
+xas_find_marked,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/lib/xarray.c,lib
+xas_free_nodes,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/xarray.c,lib
+xas_init_marks,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_load,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_nomem,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_set_mark,verified,exact,1,verified,,/ebpfos/source/lib/xarray.c,lib
+xas_start,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/lib/xarray.c,lib
+xas_store,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/lib/xarray.c,lib
+xattr_permission,verified,exact,1,verified,,/ebpfos/source/fs/xattr.c,fs
+xattr_resolve_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/xattr.c,fs
+zone_reclaimable_pages,verified,exact,1,verified,,/ebpfos/source/mm/vmscan.c,mm

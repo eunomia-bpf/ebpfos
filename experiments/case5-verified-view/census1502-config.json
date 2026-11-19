@@ -1,0 +1,22 @@
+{
+  "task": "Case5 verified share per retained service path and source subsystem, no guest",
+  "census": 1502,
+  "census_raw": "verified-census-20261118T211847Z",
+  "verdict_publication": "experiments/measure/rungs/04-isolation/2026-11-18-06.csv",
+  "source_publication": "experiments/measure/rungs/04-isolation/2026-11-18-06/stages/compilation.csv",
+  "publication_config": "experiments/measure/rungs/04-isolation/2026-11-18-06/config.json",
+  "publication_receipt": "experiments/measure/rungs/04-isolation/2026-11-18-06/result.json",
+  "paths": [
+    "experiments/case5-verified-view/read-write-fsync.csv",
+    "experiments/case5-verified-view/copy-up.csv",
+    "experiments/case5-verified-view/lookup-permission.csv",
+    "experiments/case5-verified-view/all-paths.csv"
+  ],
+  "join": "unique exact function name; absent or multiple retained separately",
+  "share": "published verified divided by exact-matched definitions, including trusted and unknown in denominator",
+  "subsystems": "first two original C source directory components below /ebpfos/source",
+  "original_path_sets": "historical static service-path tables; graph not re-extracted for1502",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/case5-retained-paths-census1502-20261119",
+  "execution_job": 960,
+  "execution": "host table reader only; no build, rung switch or guest"
+}

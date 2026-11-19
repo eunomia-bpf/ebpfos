@@ -1,0 +1,5 @@
+path,retained_rows,exact_matches,absent,multiple,verified,trusted,unknown,verified_share_matched
+read-write-fsync,2185,2018,167,0,1292,597,129,0.6402378592666006
+copy-up,1697,1527,170,0,974,463,90,0.6378519973804846
+lookup-permission,1355,1226,129,0,785,377,64,0.6402936378466558
+all-paths,2424,2226,198,0,1446,640,140,0.6495956873315364
