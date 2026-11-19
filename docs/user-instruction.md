@@ -2066,3 +2066,11 @@ Recorded 2026-11-19 about 08:25 UTC, after the coordinator wrote that the freeze
 > 禁止重新构建镜像??? 我们还能做啥? 还要做啥
 
 Applied: no image is built again (no isolation rebuild, no network or file systems build); the remaining work uses existing images and retained raw only.
+
+Recorded 2026-11-19 about 15:00 UTC, after the coordinator listed case studies 3 and 4, the pairs and the fork profile as out of reach without a rebuild:
+
+> case study 3（实时）、case study 4（运行中切换）、十组配对和 fork 长剖析，都没有冻结镜像上的结果 ... 这个不用重建也可以做啊
+
+> 镜像编译一次以后就不要编译了. 记住. case study 和 verify 和动态替换之类的都可以基于当前来做对吧???
+
+Applied: an image built once is never built again (every lane prompt). The image that exists is the 01-minimal AOT build at a9fb3c7c94; the isolation build of job 1495 was replaced in place on 11-19 05:52 by the minimal build. Verification and live replacement run on the minimal image; the case-study parts minimal supports run there, and the parts that need isolation features are stated as such.
