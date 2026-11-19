@@ -8596,6 +8596,19 @@ access and its width, and no definition in the corpus carries both a rejected
 and a verified entry (0 of 31,750 functions), so a rejection is that
 definition's verdict and not a duplicate row.
 
+**Why the count belongs to the case study's question.** Both facts had to hold
+for it to: the proof must have run, and the branch that admits an
+`address_word` dereference must have been in place while it ran. Both are
+checked. The census loads with `--verify-only` (`batch-000/command.json`), and
+in that arm `image_link.c` sets `trusted_flag = 0`, so the safe tiers go
+through `do_check_main` — a rejected row is the proof's own verdict, not the
+trusted tier's `prepare_trusted_kernel` skip. The same line
+(`runtime/link/image_link.c:658`) sets `BPF_F_EBPFOS_COMPONENT` on every load
+unconditionally, which is the flag the `address_word` branch tests
+(`verifier.c:10257`), so it was live for all 31,750 definitions. The 2,399
+refusals are therefore the verifier refusing memory accesses **with** that
+branch present — not a corpus loaded under different rules.
+
 **What this changes and what it does not.** It does not weaken the finding: the
 two injected memory errors are still admitted, and the branch that admits them
 is still `address_word`. What it rules out is the reading that this verifier
