@@ -111,8 +111,9 @@ def main(argv):
     print('changed rows, each by name:')
     for name, a, b in detail:
         print('--- %s  %s -> %s' % (name, a['status'], b['status']))
-        print('    old: %s' % str(a['diagnostic']).strip().splitlines()[-1][:160])
-        print('    new: %s' % str(b['diagnostic']).strip().splitlines()[-1][:160])
+        for label, row in (('old', a), ('new', b)):
+            lines = str(row['diagnostic']).strip().splitlines()
+            print('    %s: %s' % (label, lines[-1][:160] if lines else ''))
     return 0
 
 
