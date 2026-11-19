@@ -24,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SUFFIX = re.compile(r'\.(isra|constprop|cold|part|clone)\.\d+$|\.llvm\.\d+$')
-CALL = re.compile(r'\bcall\s+[0-9a-f]+ <(.+?)(?:\+0x[0-9a-f]+)?>')
+TRANSFER = re.compile(r'\b(callq?|jmpq?)\s+[0-9a-f]+ <(.+?)(?:\+0x[0-9a-f]+)?>')
 
 
 def definition(name):
@@ -32,8 +32,8 @@ def definition(name):
     return SUFFIX.sub('', name)
 
 
-def call_graph(vmlinux, indirect=None):
-    """Every static call edge in the image: caller -> set of callees."""
+def call_graph(vmlinux, indirect=None, indirect_jumps=None):
+    """Named calls and tail jumps in the image: caller -> set of callees."""
     text = subprocess.run(['objdump', '-d', vmlinux], capture_output=True,
                           text=True, check=True).stdout
     edges, current = collections.defaultdict(set), None
@@ -43,11 +43,16 @@ def call_graph(vmlinux, indirect=None):
             current = header.group(1)
             edges[current]  # A leaf is still a real entry and reachable node.
             continue
-        target = CALL.search(line)
+        target = TRANSFER.search(line)
         if target and current:
-            edges[current].add(target.group(1))
+            # An intra-function jump is control flow within this node. A
+            # jump to another symbol is also a real way to enter that body.
+            if target.group(1).startswith('call') or target.group(2) != current:
+                edges[current].add(target.group(2))
         elif current and indirect is not None and re.search(r'\bcallq?\s+\*', line):
             indirect[current].append(line.strip())
+        elif current and indirect_jumps is not None and re.search(r'\bjmpq?\s+\*', line):
+            indirect_jumps[current].append(line.strip())
     return edges
 
 
@@ -163,7 +168,8 @@ def main(argv=None):
         parser.error('--vmlinux and --census are required when not summarizing tables')
 
     indirect = collections.defaultdict(list)
-    edges = json.load(open(args.graph)) if args.graph else call_graph(args.vmlinux, indirect)
+    indirect_jumps = collections.defaultdict(list)
+    edges = json.load(open(args.graph)) if args.graph else call_graph(args.vmlinux, indirect, indirect_jumps)
     if args.graph is None and args.out:
         with open(args.out + '.graph.json', 'w') as handle:
             json.dump({name: sorted(callees) for name, callees in edges.items()}, handle)
@@ -179,9 +185,11 @@ def main(argv=None):
         reachable=len(reached),
         indirect_calls=None if args.graph else {
             name: indirect[name] for name in sorted(reached) if name in indirect},
+        indirect_jumps=None if args.graph else {
+            name: indirect_jumps[name] for name in sorted(reached) if name in indirect_jumps},
         static_graph_only=True, container_execution='unmeasured',
-        limits=['Indirect targets are not resolved.',
-                'Tail jumps are not edges in this call-only graph.'])
+        limits=['Indirect call and jump targets are not resolved.',
+                'Static reachability does not establish a dynamic execution boundary.'])
     if args.out:
         with open(args.out + '.graph-info.json', 'w') as handle:
             json.dump(observations, handle, indent=2)
