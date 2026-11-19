@@ -8738,3 +8738,47 @@ the body. It does **not** give the image's share — 44 bodies of 22,061 in one
 of eighteen batches, and the batch's first sixty entries by name are not a
 random sample. The remaining batches are the longer run; the criterion for
 reading them stays as fixed above.
+
+### The eighteen-batch sample, and the share it gives
+
+Sixty entries by stride from each of the census's eighteen batches — 1,080
+definitions in all — loaded with `--dump-jited` against `inputs/native.bzImage`
+(`raw/probe-census-20261119`, one guest per batch). Every planned entry gets a
+verdict, so the denominators are the plan's own:
+
+| verdict | entries |
+|---|---|
+| verified | 667 |
+| rejected | 330 |
+| incomplete | 40 |
+| budget_exceeded | 6 |
+| load_infrastructure | 37 |
+| **planned** | **1,080** |
+
+A dump is written only for a body that loaded, so there are exactly 667 dumps
+and the verified count equals the dump count by construction — not by
+construction of the *table*, which is the trap that once made this read as an
+artefact. Of those 667 verified bodies, **three carry a probe load**:
+
+| batch | entry | definition | instructions | probe loads |
+|---|---|---|---|---|
+| 001 | entry-44 | `uart_send_xchar` (`object-0_3526.o`) | 88 | 2 |
+| 008 | entry-19 | `uart_stop` (`object-0_17026.o`) | 76 | 2 |
+| 013 | entry-29 | `dev_seq_next` (`object-0_27587.o`) | 21 | 1 |
+
+That is **3 of 667 verified bodies (0.45%)**, or 3 of 1,080 planned entries
+(0.28%), and five probe loads in total. All three are narrow-word reads
+(`0x49` = `LDX | PROBE_MEMSX | H` in `uart_send_xchar`), the half of the branch
+`fixups.c:976` rewrites.
+
+**What this says about the branch, and what it does not.** It bounds the
+branch's use in the census's own population: about half a percent of bodies
+that verify. It is a stride sample of each batch, not the whole image, so the
+image's count is not this number times 22,061/667 — the batches differ in how
+much they verify (batch 013 verifies 15 of 60, batch 004 48 of 60). And it
+counts *probe loads*, so a body reaching the branch at an instruction the JIT
+drops, or one whose read the branch leaves plain because the address is a
+constant of the linked image, shows as zero. The decision it informs — keep the
+branch and record it per function, or narrow it — should read 3-in-667 as "small
+but not empty, and reachable in ordinary driver code (`uart_send_xchar`,
+`uart_stop`)", not as "unused".
