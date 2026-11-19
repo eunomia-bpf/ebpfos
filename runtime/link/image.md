@@ -265,8 +265,9 @@ kernel's task syscall cache and supports its syscall targets;
 it is not global whole-image replacement. Detach restores the previous
 selection even after a failed canary command.
 
-The canary KVM test accepts `EBPFOS_IMAGE_GLOBAL_BUNDLE` for a prepared full
-entry set. It keeps that global transaction installed while the two syscall
+The canary KVM test accepts `--global-bundle` in the
+`runtime/tests/test_image_canary_kvm.py` entry of `--guest-config` for a prepared
+full entry set. It keeps that global transaction installed while the two syscall
 canary versions are selected, a peer stays on its original selection, and a
 failed canary command rolls back. It then restores the global entries too.
 The canary plan can also include a complete source component selected from
@@ -326,10 +327,11 @@ failure and refusal before publication. It is a module fixture, not a
 whole-kernel execution result.
 
 
-The existing `test_source_live_replace` function check accepts
-`EBPFOS_LIVEAOT_CONFIG` with a `boot` recipe or a path to the owning workload
+The existing `test_source_live_replace` function check accepts `--config`
+in the `runtime/tests/test_aot_live_kvm.py` entry of `--guest-config`, naming
+a configuration with a `boot` recipe or a path to the owning workload
 recipe. A separate existing `runtime` section supplies memory and timeout for
 a complete producer load; native oracle mode keeps the boot settings.
-`EBPFOS_LIVEAOT_INPUTS` names its matching `entries.json`, observer and loader.
+`--inputs` in the same entry names its matching `entries.json`, observer and loader.
 A supplied `image.tsv` reuses that producer's prepared transaction. Image,
 workload and source authorities stay separate from the full-load allocation.

@@ -4922,3 +4922,30 @@ the new test intentionally contains the retired dictionary key and is not
 counted as a live selector. Historical extracts and measurement definitions
 are unchanged; unchanged extractors are not replayed. This batch does not
 establish repository-wide migration or the global duplication-reduction goal.
+
+### Current input documentation, November 19
+
+The current testing and runtime-image guides still instructed users to set
+retired selectors for task-entry modes, AOT container/canary inputs, generated
+operations and source live replacement. The implementations already consume
+argument lists from `--guest-config`. The guides now name those actual
+options and use a single example JSON file for the two existing commands.
+The former retired Workspace input paths in those examples become prepared
+input placeholders. No test mode, work count, timing setting or source
+implementation changes. Live compiler ABI documentation and the separate
+legacy archive protocol remain; historical experiment records are untouched.
+
+| Observation | Before | After |
+| --- | --- | --- |
+| Obsolete selector instructions in the two changed guides | 18 | 0 |
+| Distinct retired names represented by those instructions | 13 | 0 |
+| Runtime environment readers changed | 0 | 0 |
+| New jobs, tests, builds, guest runs or definition proofs | 0 | 0 |
+
+The option names and file-level keys were reviewed against `options` in
+`test_kernel_rule_kvm`, `test_image_canary_kvm`, `test_generated_operations_kvm`
+and `test_aot_live_kvm` at source `c97efb3231`. The shared reader accepts these
+file keys; the live/generated-operation parsers also support node keys.
+`git diff --check` passes. This is documentation review, not execution of
+the example commands or a new test result; the results CSV gains no row.
+Existing raw/measurements and the earlier source-query snapshot stay intact.

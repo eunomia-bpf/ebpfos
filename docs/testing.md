@@ -317,8 +317,9 @@ initramfs. Retained images need no virtio block driver to receive a test's
 inputs. Cpio output is streamed through gzip on the host instead of buffering
 the complete uncompressed archive.
 
-A producer configuration selected through `EBPFOS_LIVEAOT_CONFIG` reuses its
-`B_workloads` boot recipe and `kernel_work` SDK. The live checks compile the
+A producer configuration selected by `--config` in the
+`runtime/tests/test_aot_live_kvm.py` entry of `--guest-config` reuses its
+`boot` recipe (or retained `B_workloads` recipe) and `kernel_work` SDK. The live checks compile the
 current observer module against that SDK before booting the selected image.
 Kbuild receives the pinned kernel source and the SDK output directory explicitly,
 so a retained output Makefile need not keep a retired source directory alive.
@@ -329,8 +330,9 @@ checks use the shared CMake `image-link` target from the current checkout and
 kernel UAPI, as do the per-scope and BTF publication checks by default. A loader
 binary retained beside an image is not the client under test.
 
-Generated-operations checks can also receive `RT_KERNEL_BUILD` for the
-selected image SDK and `RT_NATIVE_PAHOLE` for its BTF encoder. They rebuild
+Generated-operations checks can also receive `--kernel-build` for the
+selected image SDK and `--pahole` for its BTF encoder, in the
+`runtime/tests/test_generated_operations_kvm.py` entry of `--guest-config`. They rebuild
 the fixture from current source using the retained Makefile's case flags,
 rather than transporting a module built for another kernel configuration.
 Split BTF rebasing does not repair a different `struct module` C layout. Rebuilt providers also refresh the retained operations sidecars from their actual ELF allocation coordinates; old local offsets do not identify the new layout.
@@ -358,11 +360,11 @@ Argument/result fixture modes and their backend requirements are documented
 beside the [existing tests](../runtime/tests/test_readonly_result_kvm.py).
 
 The opt-in task-entry mode has a focused check at
-`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions`. Optional `EBPFOS_PLT_TRACING=1` records native/stubbed ftrace and kprobe hits, registration errors and cleanup outside the held-body expiry window, using 100 calls per tracing phase. Native kprobe hits are the positive control; a stubbed-entry rejection is reported rather than asserted as desired behavior. Prepare the
+`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions`. Optional `--tracing` in this file's `--guest-config` entry records native/stubbed ftrace and kprobe hits, registration errors and cleanup outside the held-body expiry window, using 100 calls per tracing phase. Native kprobe hits are the positive control; a stubbed-entry rejection is reported rather than asserted as desired behavior. Prepare the
 existing `kernel_rule_fixture.c` module against the supplied PLT image, and
 compile `kernel_rule_check.c` with pthreads and the normal link libraries.
 Compile `kernel_rule_plt_versions.bpf.c` twice with `L6_PLT_BIAS=94` and `194`
-as `body-101.o` and `body-201.o`. Point `EBPFOS_KERNEL_RULE_INPUTS` at these
+as `body-101.o` and `body-201.o`. Set `--inputs` in that entry to the directory containing these
 objects, `controller` and `fixture.ko`. The check requires four different thread
 IDs, a million checked calls per thread, repeated rule updates at user-return
 boundaries, and a million default calls each from softirq and a kernel thread.
@@ -383,7 +385,7 @@ includes child exit and parent wait; it is not an isolated clone latency.
 Page-table observations walk the actual CR3 and count leaf mappings without
 installing or splitting any mapping. They do not count allocated page-table
 pages. The fixture reports task/mm layout and existing private binding
-allocation separately. Inputs are supplied through `EBPFOS_KERNEL_RULE_INPUTS`.
+allocation separately. Inputs are supplied through the same `--inputs` argument.
 The no-rule branch runs before BTF parsing so the compared parents do not
 retain route-dependent BTF heaps. The cost-only branch re-execs with
 `ADDR_NO_RANDOMIZE`, preserving other personality flags. `process.csv` and
@@ -395,7 +397,7 @@ config and raw results, rather than to a second test runner.
 
 
 `runtime/tests/test_kernel_rule_kvm.py::test_task_entry_dispatch_cost` uses
-`EBPFOS_PLT_ROUTE=stock|current|plt` and the same prepared input directory
+`--route stock|current|plt` in the file's configuration entry and the same prepared input directory
 interface. Build `kernel_rule_plt_probe.c` against each image, reuse one
 controller, and compile `kernel_rule_plt_versions.bpf.c` with biases 11 through
 25 as `body-18.o` through `body-32.o`. Version counts include the original body.
@@ -412,23 +414,38 @@ general Linux workload speed or deliberately held in-flight retirement.
 
 
 The same entry-version function check accepts the held-caller inputs via
-`EBPFOS_PLT_HELD=1`. Prepare `body-hold.o` from
+`--held` in the file's configuration entry. Prepare `body-hold.o` from
 `kernel_rule_plt_versions.bpf.c` with `L6_PLT_HOLD`, plus `body-18.o` and
 the common probe/controller. It uses five guest CPUs: four held verified
 callers and one controller. The component-owned state map is read through
 the normal BPF lookup syscall; Linux's per-thread comm interface releases
 the bounded polls. Its 64 rounds separate in-link switch/rollback from
 held graph retirement, retain ID timelines, and capture unpatched/stubbed
-ftrace controls and interrupted BPF caller stacks. For example:
+ftrace controls and interrupted BPF caller stacks. The examples below use
+already-prepared inputs and an existing compatible image. Put these entries
+in `prepared-cases.json`, using the test-file keys consumed by the parsers:
+
+```json
+{
+  "runtime/tests/test_kernel_rule_kvm.py": [
+    "--inputs", "/path/to/prepared/retire", "--held"
+  ],
+  "runtime/tests/test_image_canary_kvm.py": [
+    "--file-inputs", "/path/to/prepared/file",
+    "--inputs", "/path/to/prepared/function-inputs",
+    "--btf", "/path/to/prepared/aot.vmlinux"
+  ]
+}
+```
 
 ```sh
-EBPFOS_KERNEL_RULE_INPUTS=/workspaces/plt-inputs/retire EBPFOS_PLT_HELD=1 \
-  python -m pytest --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
+python -m pytest --guest-config prepared-cases.json \
+  --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
   -q runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions
 ```
 
 The existing AOT container function check also accepts
-`EBPFOS_PLT_FILE_INPUTS` pointing to the common controller/probe inputs.
+`--file-inputs` in its file's configuration entry, pointing to the common controller/probe inputs.
 This branch reuses the original normally verified `ovl_fsync` errno body
 and tests the existing operations-only rule: parent task ID plus actual
 file-object hash, with the task token remaining zero. Seven cases each
@@ -439,10 +456,8 @@ selection, not a pathname or per-call process predicate. The PoC analysis
 records the five-boot results and memory cost.
 
 ```sh
-EBPFOS_PLT_FILE_INPUTS=/workspaces/plt-inputs/file \
-EBPFOS_AOTDEMO_INPUTS=/workspaces/plt-inputs/function-inputs \
-EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/timing/plt/aot.vmlinux \
-  python -m pytest --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
+python -m pytest --guest-config prepared-cases.json \
+  --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
   -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image
 ```
 
@@ -456,7 +471,7 @@ and records task-context path counts in the existing `stubs.csv`. Its
 512-byte probe covers the measured 511-byte sixteen-version tree.
 
 The same task-entry function check has a composite mode through
-`EBPFOS_PLT_COMPOSITES=1`, prepared by the dated runner's
+`--composites` in its file's configuration entry, prepared by the dated runner's
 `prepare_composites` step. It keeps two disjoint body choices active on four
 threads, forms their combined scope, records both entry/stub snapshots, then
 alternates selection and rollback under load. Each thread checks one million
