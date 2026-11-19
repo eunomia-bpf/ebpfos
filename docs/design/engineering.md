@@ -594,13 +594,14 @@ supplemental historical graph expansion; no raw byte-equality claim is made.
 Four image/ELF sizes/timestamps and generated index/stages/config stay equal.
 No image is built by these controls. Exact scope, differences and failed
 fixtures are in experiments/testclean/build-entry-cleanup-20261119.json.
-KOPS's separate five-file census/live scope is 2,497 -> 2,495 lines: five
+KOPS's separate five-file census/live scope at `7224081b87` is 2,497 -> 2,495 lines: five
 input selectors become one shared implementation; checkpoint CSV and four
 binary JSON reads reuse existing helpers. No new tests/support are added.
 Queue1027 passes three host items in 1.84 seconds; retained 1,770-row CSV
 serialization matches all 351,392 published bytes. Its own pre/post previews
 remain byte-identical (3/47/72 lines), before USECASE's entry changes.
-experiments/testclean/census-live-cleanup-20261119.json records that scope.
+experiments/testclean/census-live-cleanup-20261119.json records that scope;
+the subsequent census-cancellation correction is a separate change.
 The earlier CMake slice remains 1,737 -> 1,399 live lines. Frozen compiler,
 kernel, measurement definitions and benchmark settings stay unchanged.
 

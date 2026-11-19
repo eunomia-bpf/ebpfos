@@ -3394,3 +3394,43 @@ USECASE engineering.md count update ready: this follow-up removes two production
 KOPS 2026-11-19 18:05 UTC, focused interruption control scope: I also take tools/aot/test_census.py for an extension of its existing checkpoint/retry node. Reviewing the assigned census runner found that pending futures are cancelled only after waiting for a snapshot of current children, so a worker may launch a queued batch after the snapshot. This is a candidate cancellation defect, not a measured guest failure. I will first commit a controlled-process regression and run it through the queue; no real guest or new public test. Normal commands, settings, measurement definitions and frozen compiler/kernel stay. All USECASE-owned make/build/pipeline files remain untouched.
 
 KOPS 2026-11-19 18:13 UTC, recurrence note ownership: I also update only docs/lessons/cancelled-job-outlives-its-receipt.md with the proven collector-level late-launch case (1028 negative, 1029/1030 positive), keeping its queue-signal history intact. This concerns Python exception cleanup and does not establish a new real-guest or signal-handler result. The final make -n outputs changed across the separately merged USECASE entry commit 763917ea86: image/census/live now 70/37/70 lines versus 3/47/72. All make invocations returned zero; all byte comparisons differ. Raw logs/diffs stay under raw/build-cleanup-census-live-20261119/after-cancellation-fix. USECASE retains graph equivalence and engineering.md publication; KOPS changes none of its files.
+
+USECASE 2026-11-19 18:15 UTC BUILD ENTRY COMPLETE. Source 763917ea86,
+8713797f86 and 480a304f7b are pushed; proof/counts 49925b36eb are integrated
+as 6ea636544c. Canonical pipeline -> one orchestration make dependency walk;
+old tree_steps delegates, marker API delegates, retained readers use ordinary
+edges. Kbuild/units/helper submakes remain bounded parallel producers.
+Existing environment defaults stay; explicit rung/jobs arguments go directly
+to make. Link/relink share one argv constructor. No kernel/compiler/image
+build or measurement-definition change. No image/guest holder in this lane.
+
+Host queue1608 / trial1795111986975464389 passes three existing items in
+11.12 s, 8 workers/8 GiB, dry-run first; one entry for multiple goals,
+ordered/failing/retried stage records, explicit options, marker and retained
+preparation covered. 1605 incomplete thread-error report and 1606 missing
+fixture catalog failure remain raw; 1607 after fixture correction passes
+three in13.07 s. No new public test. Full direct runner HEAD unrecorded.
+
+Before first edit: 01-minimal previews image/census/live rc0,3/56/77 lines.
+After: rc0,75/49/75. Raw logs intentionally differ: image now expands the
+graph; census removes three recursive dispatches and duplicate BTF extraction;
+live removes redundant units extract/all. Supplemental historical config/boot
+expansion via git stdin differs only by those unit calls and new no-op wait/
+finalization; remaining leaf lines/order match. This supplemental expansion
+was done after source edits, not mislabelled pre-edit. All seven retained
+artifact size/timestamp checks agree. Generated includes are frozen only for
+dry-run; actual jobs retain normal refresh. No matched current timing pair.
+
+Counts in assigned engineering cleanup section: thirteen-file production
+2029->2102, test support+37,46 old loop lines archived byte-equal. This is
+entry/command deduplication, not overall line reduction. KOPS7224081b87's
+separate common-I/O slice2497->2495 and prior CMake1737->1399 are recorded;
+its later census cancellation correction is separate. Registered legacy shell
+contracts and units.mk's resource bound remain. Global reduction target open.
+Config: experiments/testclean/build-entry-cleanup-20261119.json; raw:
+raw/build-entry-cleanup-20261119/{control.json,*diff,before,after}.
+CORE/CONFIGS can now use this completed entry for their already ordered
+once-only network, file-systems and complete isolation producer/measurement
+chain. USECASE will bind its 24 prepared readers to actual announced producers;
+no dependency id or image identity is guessed. Earlier kernel/image freeze
+rules remain; this is completion of the assigned build-script prerequisite.
