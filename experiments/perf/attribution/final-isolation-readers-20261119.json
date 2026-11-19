@@ -9,7 +9,7 @@
   "lane": "USECASE",
   "memory_gib": 12,
   "final_build_dependency": null,
-  "dependency_status": "CORE isolation producer not announced as of 2026-11-19T20:57Z; network producer1615 completed, CONFIGS census1616 running. Attach actual isolation producer and six-number jobs, never the network predecessor or a guessed task id.",
+  "dependency_status": "CORE isolation producer not announced; network producer1615 and CONFIGS census1616 completed successfully. Network live and coordinator retention come next. Attach actual isolation producer and six-number jobs, never the network predecessor or a guessed task id.",
   "ordering": "Coordinator correction2026-11-19T20:52Z: network, isolation, file systems. Each configuration: build+boot, census, live, all assigned consumers, coordinator retention, next build. Isolation preparations and all24 readers finish while isolation occupies the shared tree, before its retention and the file systems build. Timing and profiles follow isolation six numbers; guest jobs serial on host CPUs0-3. Every actual queue id is recorded when submitted.",
   "host_conditions": "Coordinate phobos lane work through /workspaces/.agent-state/ebpfos-lanes/coordination.md for paired host use; retain every host/process/queue snapshot and label any contention. No automatic idle gate or sample exclusion.",
   "artifact_retention": "Coordinator owns per-configuration image-set archive/restoration. USECASE creates no source/worktree copy and requests no rebuild.",
@@ -362,10 +362,12 @@
       "boot_comparison_scope": "BusyBox, virtio, network and rungconsole match Native; stderr comparison also matches for the three workloads. Boot status returncode0. This is execution correctness, not a performance ratio or verifier census.",
       "census_job": 1616,
       "census_trial": "1795121243260305699",
-      "census_state": "running_at_handoff",
+      "census_state": "completed_successfully",
+      "census_completed_utc": "2026-11-19T22:54:19.693593790Z",
+      "census_raw": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261119T213344Z",
       "built_marker": "/workspaces/store/trees/edit-loop-native/raw/02-network-built.marker",
       "retained_marker": "/workspaces/store/trees/edit-loop-native/raw/02-network-retained.marker",
-      "followup": "CONFIGS completes census then live and publishes its row; coordinator retains the resulting inputs/build/src/units set only afterward. The20:43 copy was stopped20:52 because census mutates these products. CORE then builds isolation once. USECASE has no remaining network guest consumer. This network job is NOT the isolation dependency."
+      "followup": "CONFIGS consumes the completed census, runs live and publishes its row; coordinator retains the resulting inputs/build/src/units set only afterward. The20:43 copy was stopped20:52 because census mutates these products. CORE then builds isolation once. USECASE has no remaining network guest consumer. This network job is NOT the isolation dependency."
     }
   }
 }
