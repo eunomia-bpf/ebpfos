@@ -1,5 +1,100 @@
 # Real-time workload preparation and feasibility
 
+
+## Retained evidence closeout, November 19
+
+The November 19 08:28 coordinator instruction ends image rebuilding and
+configuration switches. The sole installed compiled image is now the minimal
+configuration (4,404,224 bytes, November 19 05:52); the sole Native is the
+network configuration (4,146,176 bytes, 07:08). They do not form an isolation
+pair. The nineteen planned isolation readers 1556–1574 failed by dependency
+and are closed without execution. This closeout uses completed raw runs only;
+older sections' “queued”, “restore” and “pending” descriptions record their
+historical state, not current work to schedule. No benchmark setting, paper,
+story, design or raw observation is changed.
+
+**Outcome.** The approved workload runs on earlier isolation images, with
+complete alternating comparisons and host exposure. It does not establish
+sustained 1 kHz deadlines, a hard bound, a causal maximum-latency kernel path,
+or a scoped real-time improvement. The latest complete cyclictest and ROS 2
+cohorts are jobs 1403 and 1406 on the same November 17 image/base. They are
+pre-freeze results, not results on the departed November 18 frozen image.
+
+### Images and complete paired cohorts
+
+Sizes below identify the actual boot artifacts recorded per arm; same-size
+artifacts from different producers are separate cohorts. Each cyclictest row
+has ten alternating 60-second pairs, four individually pinned vCPUs on host
+CPUs 0–3, four priority-80 threads at a 1,000 us requested period, stress-ng,
+PostgreSQL and 4 GiB guest memory. These four cohorts record high-resolution
+timers and HZ=1000. The source/kernel observations are documented in their
+detailed sections; they do not replace the per-arm artifact receipts.
+
+| Job | Booted configuration / recorded kernel | Native bytes / mtime_ns | Compiled bytes / mtime_ns | Native / compiled cohort maxima, us | Median paired maximum ratio |
+| --- | --- | --- | --- | ---: | ---: |
+| 1102 | Isolation / `8630c440b1` | 5,014,528 / 1794790014243022135 | 6,566,912 / 1794796534837515477 | 1,928,896 / 3,068,138 | 2.259116 |
+| 1129 | Isolation / `8630c440b1` | 5,014,528 / 1794811815907201255 | 6,566,912 / 1794817713816019509 | 6,525 / 6,131 | 1.117464 |
+| 1323 | Isolation / `c6acd9425e` | 5,022,720 / 1794885071234767836 | 6,575,104 / 1794892297194251808 | 650,619 / 309,199 | 1.085777 |
+| 1403 | Isolation / `4e83a3af00` | 5,018,624 / 1794919156527520609 | 6,550,528 / 1794929003245344062 | 258,467 / 295,602 | 0.967612 |
+
+The four raw `summary.json` files and all eighty arm `metrics.json` files
+were read in parallel for this closeout. Their maxima and summaries agree
+with the retained extracts: [1102](pairs-20261116.csv),
+[1129](pairs-contention-20261116.csv),
+[1323](pairs-current-image-20261117.csv) and
+[1403](pairs-restored-full-20261117.csv). No new guest ran. Earlier job 1060
+is a separate 250 Hz kernel-timer cohort with the same 1 ms userspace request;
+it remains in the historical section and is not pooled with these rows.
+Mixed-configuration startup pilots and traced/early-stopped diagnostics
+remain in [results.csv](results.csv), with their failure and instrumented
+scope intact.
+
+For job 1403 the difference of population maxima is +37,135 us, with the
+maxima in different pairs. The largest actual within-pair difference is
++157,396 us (163,065 versus 5,669 us); the median gap is −1,829 us and the
+full range is −176,792 to +157,396 us. All arms and tails remain. Per-arm
+host load maxima span 5.72–8.42 and summed four-vCPU runnable waits span
+4,028.427377–4,211.433039 ms over their captured windows. Queue observations
+include configuration probes as well as this reader. Zero guest steal,
+alternating order and fixed affinity do not establish identical host
+scheduling. Wait sums are not elapsed latency and are not subtracted.
+
+### ROS 2 results are dataflow and logged-loop observations
+
+| Job | Booted isolation artifacts, Native / compiled bytes | Ten-pair result | Median paired logged maximum-loop ratio / gap |
+| --- | --- | --- | ---: |
+| 1341, kernel `c6acd9425e` | 5,022,720 / 6,566,912 | Twenty zero-status arms; all first positions 1.0; delivery intervals available for nine pairs | 1.218807 / +0.503734 ms |
+| 1406, kernel `4e83a3af00` | 5,018,624 / 6,550,528, same mtimes as 1403 | Twenty zero-status arms; seventeen first positions 1.0, three 0.0; delivery intervals available for seven pairs | 0.943435 / −0.174992 ms |
+
+The first row's compiled mtime is 1794900692552075985; its Native mtime is
+1794885071234767836. This is distinct from cyclictest job 1323's compiled
+artifact. Both ROS 2 cohorts use the original simulated hardware, requested
+1,000 Hz and priority 50, PostgreSQL/stress interference, ten-second load
+window and four-second state-rate observer. Thresholded logged loops,
+state-delivery gaps and cyclictest wake-up latency are different quantities.
+The latest corrected retained report records eight Native and nine compiled
+first positions at 1.0; all twenty arms report one lost state message. A
+successful command status does not establish completed command application
+or loss-free delivery. The interrupted eight-arm job 1337 retains its
+three complete pairs separately. See [1341](ros2-pairs-20261117.csv) and
+[1406](ros2-pairs-restored-full-20261117.csv) with their arm CSVs and raw paths
+below; missing rate/gap observations stay missing.
+
+### Kernel paths and final limits
+
+Earlier separate instruction samples and event captures identify observed
+syscall, scheduler, timer, interrupt and compiled-body activity. They are
+not aligned causal traces of the maxima in these plain paired windows.
+The second-scale 1102 tails, the much smaller 1129 observations and the
+large 1323/1403 spread remain under their own image and host conditions;
+none is reassigned to a kernel function or credited to a compiler fix.
+The stopped host-trace route stays stopped. PREEMPT_RT remains the published
+context cited below; no PREEMPT_RT build was made. Existing evidence supports
+the feasibility and host-exposure observations above, while the approved
+real-time improvement and path attribution remain unestablished. The missing
+frozen-isolation confirmation is recorded as unexecuted and is not replaced
+by a comparison of the current minimal and network images.
+
 ## Question
 
 Can the one installed eBPFOS image sustain a requested 1 kHz control loop
