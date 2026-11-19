@@ -2,7 +2,11 @@
 # (docs/design/engineering.md, "Three minutes from edit to boot").
 #
 #   make -f tools/aot/tree.mk T=<tree> [KERNEL=<kernel checkout>] [JOBS=16] <target>
+#   make -f tools/aot/tree.mk T=<tree> OUT=<records> [RUNG=<rung>] image
 #
+#   image     the one build entry point: switch the rung, then run the steps
+#             (IMAGE_TARGETS, default "config boot") recording each one's rc
+#             and wall time under OUT. Lanes call this, not a second script.
 #   sync      point T/kernel at the project's sole kernel submodule
 #   native    Kbuild in T/build, which relinks only when a source changed
 #   tools     compiler tools from the shared Ninja build
