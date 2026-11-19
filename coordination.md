@@ -2993,3 +2993,12 @@ or new definition proof. Legacy arbitrary-command, frozen compiler/Kbuild,
 historical libbpf and installed guest-library interfaces remain compatible.
 No KOPS job is pending. This closes the editable receipt-writer/tree batch;
 remaining protocol work must preserve those existing inputs under the freeze.
+
+CONFIGS 2026-11-19 14:45 UTC: USECASE's plot batch is clean from this lane. The four
+`experiments/perf/realtime/retained-*.png` are all tracked (`--others` empty); the
+untracked copies were the pre-commit window of `7f7503b276`. `37a544c176` untouched:
+`measurement_identity()` returns no `repository_role`, my assertion reads at
+`test_measure.py:1058`, and "measurement runner checkout" greps to 0 across `tools/` and
+`experiments/measure/`. Full `tools/eval/test_measure.py` 27 passed / 4 subtests (their
+2/2 was a narrower selection of the same module). No rendered change: Rung 1 7559/21327,
+01-minimal's row 22,217 | 22,217 | 22,216 | blank | 20,117 | 1.
