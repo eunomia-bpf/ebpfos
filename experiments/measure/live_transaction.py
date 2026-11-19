@@ -99,19 +99,40 @@ def census_tiers(census):
     """
     if not census:
         return {}
-    if (Path(census)/'entries.csv').is_file():
-        return {(row['object'], row['program']): 'verified' if row['status'] == 'verified' else 'trusted'
-                for row in table(Path(census)/'entries.csv')}
-    if Path(census).is_file():
-        # The exporter's manifest: one entry per admitted body with the tier it
-        # was admitted at. A rung linked from trusted bodies has no census of
-        # its own, and its own record is enough -- naming `trusted` there asks
-        # the loader for the trusted path, which runs no verifier at all.
-        # Keyed by program name: the manifest's `object` is a path in the
-        # export, not the plan's object name.
-        return {(None, row['function']): row['tier']
-                for row in json.loads(Path(census).read_text()) if row.get('tier')}
-    return {}
+    sources = [Path(path) for path in census] if isinstance(census, (list, tuple)) else [Path(census)]
+    expanded = []
+    for source in sources:
+        # An export directory holds each batch's own record of the tier it
+        # admitted a body at. Its manifest.json does not: the image-link path
+        # writes it, and it labels every admitted body `trusted`, so using it
+        # would send verified bodies down the trusted path.
+        if (source/'batches.json').is_file():
+            expanded += [source/label/'objects/functions.csv'
+                         for label in json.loads((source/'batches.json').read_text())]
+        else:
+            expanded.append(source)
+    sources = [source for source in expanded if source.exists()]
+    tiers = {}
+    for source in sources:
+        if (source/'entries.csv').is_file():
+            # A verification census: it answered every definition in the image,
+            # so the plan takes its answer -- verified stays verified and
+            # everything else (refused, over budget, never reached) loads
+            # trusted, which needs no verdict of its own.
+            tiers.update({(row['object'], row['program']):
+                          'verified' if row['status'] == 'verified' else 'trusted'
+                          for row in table(source/'entries.csv')})
+        elif source.suffix == '.csv':
+            # A batch export's own record of what it admitted at which tier.
+            tiers.update({(None, row['function']): row['load_tier']
+                          for row in table(source) if row.get('load_tier')})
+        elif source.is_file():
+            # The image-link manifest: one entry per admitted body with the
+            # tier it was linked at. Keyed by program name, since its `object`
+            # is a path in the export rather than the plan's object name.
+            tiers.update({(None, row['function']): row['tier']
+                          for row in json.loads(source.read_text()) if row.get('tier')})
+    return tiers
 
 
 def batches(tree, census=None):

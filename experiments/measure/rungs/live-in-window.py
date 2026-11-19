@@ -70,7 +70,12 @@ def main():
     # so it is never left to the export's `auto`: the record named here answers
     # it. Default: this tree's own export manifest, the record of which bodies
     # this rung admitted and at which tier.
-    census = args.census or inputs/'export/manifest.json'
+    # A rung has no verification census of its own; its export directory is
+    # the record of the tier each body was admitted at. The manifest beside
+    # the batches is not: the image-link path writes it and labels every
+    # admitted body `trusted` (cont.md, 2026-11-19 -- it cost the isolation
+    # row its verified column). Offline, a census or manifest may be named.
+    census = args.census or inputs/'export'
     config = [sys.executable, '-m', 'tools.aot.tree', 'live-config', '--tree', str(tree),
               '--census', str(census)]
     if step('live-config', config):

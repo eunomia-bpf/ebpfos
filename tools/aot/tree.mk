@@ -601,9 +601,9 @@ boot: aot $(IN)/measurement.json
 
 # CENSUS=<dir or manifest>: the verdict record the live plan names, so no live
 # guest re-runs a verification that record already answered. It defaults to the
-# tree's own export manifest, whose per-body tier is the rung's own record; an
+# tree's own export, whose per-batch tier records are the rung's own; an
 # `auto` plan would make every guest pay for the verifier (cont.md, 2026-11-19).
-CENSUS ?= $(IN)/export/manifest.json
+CENSUS ?= $(IN)/export
 
 # The live transaction (docs/measurement.md, number 5): every entry of the image published
 # through the component entry points while a workload runs, then restored, on the Native
