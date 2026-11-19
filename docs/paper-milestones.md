@@ -501,3 +501,23 @@ archive: **8 before, 3 after**.
   module that embeds it (`tools/kvm_guest/__init__.py`), and
   `experiments/usecases/uc1-specialized/codegen/e2-whole-chain/measure.py`,
   where `qemu-system-x86_64` appears only in a `shutil.which` tool check.
+
+**Tests, counted 2026-11-19 08:12** for the coordinator's request (which asked
+for the counts before and after; this is the current state and the top-level
+`make test` target is unchanged):
+
+| location | test_*.py |
+|---|---|
+| `runtime/tests` | 102 |
+| `tools/componentizer` | 84 |
+| `tools/aot` | 12 |
+| `experiments` | 34 |
+| `tests` | 11 |
+| `archive` (excluded from the live total) | 36 |
+| **live total (excludes `archive/` and `kernel/`)** | **261** |
+
+The host unit-test budget is 300 (`AGENTS.md`), so the live total is 39 under.
+The componentizer and `tools/aot` files sit beside the modules they cover, which
+is placement rather than sprawl; the consolidation the coordinator asked for is
+the experiment folders' copies, not those two.
+
