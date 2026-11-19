@@ -34,5 +34,9 @@
   ],
   "serialization_scope": "Existing shared serializers; timestamp/order/parent policies and CSV delimiters/endings retained; literal TSV/CRLF control; no new public test.",
   "retained_replay_scope": "Actual report and ros2-pairs-report commands on six older cohorts; before/after outputs in stream-replay; sixteen byte-equal files, no guest, image, tracing, sampling or plotting.",
-  "serialization_source_delta": "results/test-framework-cleanup-20261119/serialization-source-summary.json"
+  "serialization_source_delta": "results/test-framework-cleanup-20261119/serialization-source-summary.json",
+  "receipt_selected": [
+    "tools/eval/test_measure.py::Measurement::test_measurement_reads_built_images_and_calls_only_kvm_tools"
+  ],
+  "receipt_scope": "Four existing command writers reuse run_logged with original schema, binary streams, gzip timestamps and write-before-failure order; no new public test."
 }

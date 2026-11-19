@@ -699,3 +699,22 @@ each compared file. Original captures and reference CSVs are untouched.
 No plot, guest, trace, sample, unit or image was produced. This validates
 retained host reduction and serialization, not a new kernel performance,
 admission, publication or correctness result.
+
+
+Command receipts, November 19 follow-up (`555aa69141`). Four existing scope
+reporters now call `tools.common.run_logged` rather than reconstructing their
+own command receipts. The callx reporter keeps `rc`; extraction keeps
+`returncode`, compressed JSON/stdout/stderr and zero gzip timestamps; class
+compilation keeps binary output and its current-time gzip envelope; integer
+records keep plain JSON, raw streams and log-before-failure order. The shared
+helper API and every invoked tool/argument are unchanged. Production shrinks
+eight lines; the existing private I/O fixture grows thirteen, so net source
+grows five lines. This is a local sharing change, not a global reduction claim.
+
+One existing measurement node passes in 2.54 seconds after its independent
+make dry-run, using 24 workers. Its short child writes NUL/non-UTF-8 bytes and
+stderr then exits seven; the control retains raw bytes and the decoded receipt
+before raising, and preserves zero gzip headers. Logs/JUnit are
+`command-receipts*` in `results/test-framework-cleanup-20261119/`. No new public
+node, guest, image/unit rebuild or performance observation belongs to this
+cleanup proof. The broader duplication target remains open.

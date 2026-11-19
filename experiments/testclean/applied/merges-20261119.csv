@@ -154,3 +154,8 @@ utc,class,commit,path,before_lines,after_lines,shared_implementation,proof
 2026-11-19T14:29:30.957601+00:00,csv-dialect-output,856c8f623d,tools/eval/whole_image/image_workloads.py,206,206,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/serialization-source-delta.json
 2026-11-19T14:29:30.957601+00:00,csv-dialect-output,856c8f623d,tools/eval/whole_image/scope_extract_variants.py,128,128,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/serialization-source-delta.json
 2026-11-19T14:29:30.957601+00:00,csv-dialect-output,856c8f623d,tools/eval/whole_image/scope_log_storage.py,101,102,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/serialization-source-delta.json
+2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/whole_image/scope_callx_replay.py,54,53,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
+2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/whole_image/scope_extract_variants.py,128,127,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
+2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/whole_image/scope_class_compile.py,142,140,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
+2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/whole_image/scope_integer_record_report.py,150,146,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
+2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/test_measure_io.py,615,628,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
