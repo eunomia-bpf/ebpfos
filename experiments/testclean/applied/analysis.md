@@ -151,3 +151,53 @@ This full host run passes all 228 items with zero skips and four passing
 subtests; all 57 lit cases also pass. The run uses the documented real inputs
 without modifying tests or source. The final end-of-turn count is checked again
 after publication rather than inferred from these execution results.
+
+
+## Shared result I/O cleanup, November 19
+
+Question: can repeated evaluation CSV writers and saved-JSON readers delegate
+to their existing shared implementations without changing result bytes,
+error behavior or the frozen compiler/kernel? This step touches host result
+I/O only. No image, configuration switch or guest is executed.
+
+The source of the historical 89/143 count is the November 4 engineering
+summary. It is not a current count of open duplicates. The retained ONECODE
+inventory has two remaining historical references, including a retired hash
+helper; it is not a live list of eighty-nine pairs. This step therefore
+records the concrete surviving implementations and never claims seven of
+those original rows closed without a mapping.
+
+| Class | Consolidation | Production file lines, before → after | Test-file lines, before → after | Focused result |
+| --- | --- | ---: | ---: | --- |
+| CSV | Four scope callers delegate to existing `scope_failures.write`; five serializer bodies become one | 964 → 956 | 1563 → 1596 | One existing node passes, 0.37 s |
+| JSON | Three callers reuse `scope_interval.read` for text or `hub_checks.read` for binary; five parsing bodies become two distinct contracts | 1462 → 1459 | 1650 → 1674 | Same existing node passes, 0.42 s |
+
+Per-file counts and exact parent/after commits are in
+[merges-20261119.csv](merges-20261119.csv). These are complete file line
+counts, not a claim that all code removed was duplicated. The production
+change is −8 and −3 lines; tests grow by 33 and 24 lines to preserve edge
+contracts. Other shared edits between commits are not attributed to these
+merges. The original live snapshots and the later per-commit counts remain
+in raw; immutable Git parent/commit counts are the table's reference.
+
+CSV controls cover field order, quoting, multiline values, extra-field
+errors, empty-table outputs and both existing post-write 1 MB error policies.
+No new cap is added. JSON controls keep binary UTF-16 acceptance distinct
+from text decoding and preserve `Pending` with the original exception cause.
+One existing measurement-output node contains the focused controls; no host
+item was added. `make -n test` retains the shared pytest entry.
+
+The committed real-time `report` phase re-derived twenty original job 1403
+arm records from their retained metrics/configuration/pinning files, without
+booting anything. The generated CSV matches the published arm extract byte
+for byte. Serializing those same records through each of the four merged
+writers also matches byte for byte. `csv-merge-rows.json`, the regenerated
+arm table, all four outputs and command logs remain under
+`results/test-framework-cleanup-20261119/`. This is result-format and retained
+raw evidence, not a new real-time measurement or kernel execution claim.
+
+The enum host control now follows the standalone verifier boundary; its
+original failed expectation is archived with source. Five negative graphs
+are refused by the existing offline comparator, while all five same-name
+production imports still succeed and are explicitly recorded. Neither this
+cleanup nor a passing host test upgrades that production limitation.

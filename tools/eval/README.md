@@ -98,6 +98,9 @@ for published rows, or `tools.eval.live_summary` for live receipts); current
 files never backfill its missing observations. Size/mtime is an observation,
 not a content digest, byte-equality proof or kernel execution claim.
 The six counting definitions and all benchmark settings are unchanged.
+Retained republication keeps the attempt's saved `measurement_rung`, never
+today's tree label. Use existing `--rung` explicitly only to correct known
+historical misfiling; missing old labels are not inferred from the current tree.
 
 The config's `input_use` records declared cohort freshness (`retained`, `fresh`
 or `unrecorded`). A freshly executed DWARF read does not make a retained
