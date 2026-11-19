@@ -12,6 +12,9 @@ import sys
 from types import SimpleNamespace
 
 from tools.aot.export import export_units, collect_verification, csv_rows
+from tools.common import write_csv_stream
+
+_COMPARISON_FIELDS = ['function', 'before', 'after', 'first_diagnostic']
 
 
 def _verify_prepared(tree, output, files, pools, *options):
@@ -227,8 +230,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
                   after='unmapped',first_diagnostic='definition absent from current prepared manifest')
              for name in unmapped]
     with (output/'unmapped-definitions.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n')
-        writer.writeheader();writer.writerows(missing)
+        write_csv_stream(stream, missing, _COMPARISON_FIELDS)
     (output/'image.tsv').write_text(''.join(line+'\n' for line in lines))
     required_files={field for line in lines for field in (line.split('\t')[0],line.split('\t')[4])}
     required_files.add('field-authority.tsv')
@@ -262,8 +264,7 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
                       after='unmapped',first_diagnostic='definition absent from collected census rows')
                  for name in sorted(selected-collected.keys())]
         with (output/'unmapped-definitions.csv').open('w') as stream:
-            writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n')
-            writer.writeheader();writer.writerows(missing)
+            write_csv_stream(stream, missing, _COMPARISON_FIELDS)
         cohort=json.loads((output/'cohort.json').read_text())
         cohort.update(current_manifest_unmapped_definitions=len(unmapped),
                       unmapped_definitions=len(missing),observed_definitions=len(collected),
@@ -291,10 +292,9 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         '--load-cpu-seconds',str(load_cpu_seconds),'--timeout-seconds',str(timeout_seconds))
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
-        writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
-                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
-        writer.writerows(missing)
+        write_csv_stream(stream, (dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
+                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after), _COMPARISON_FIELDS)
+        write_csv_stream(stream, missing, _COMPARISON_FIELDS, header=False)
     print('Focused '+(native_family or opcode)+' admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
@@ -328,23 +328,19 @@ def literal_group(tree, output, censuses):
     outcomes = {row['function']: dict(status=row['status'], first_diagnostic=row.get('error',''))
                 for row in preparation}
     outcomes.update({row['function']: row for row in after})
-    fields = ['function','before','after','first_diagnostic']
     def comparison(before):
         return [dict(function=name,before=row['status'],after=outcomes[name]['status'],
                      first_diagnostic=outcomes[name]['first_diagnostic'])
                 for name,row in sorted(before.items())]
     with (output/'comparison.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,fields,lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(comparison(baseline))
+        write_csv_stream(stream, (), _COMPARISON_FIELDS)
+        write_csv_stream(stream, comparison(baseline), _COMPARISON_FIELDS, header=False)
     reports = []
     for index,(census,before) in enumerate(cohorts):
         rows = comparison(before)
         destination = output/('comparison-cohort-'+str(index)+'.csv')
         with destination.open('w') as stream:
-            writer=csv.DictWriter(stream,fields,lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(stream, rows, _COMPARISON_FIELDS)
         statuses = Counter(row['after'] for row in rows)
         reports.append(dict(census=str(census),comparison=str(destination),
                             selected_definitions=len(rows),statuses=dict(statuses)))
@@ -700,9 +696,8 @@ def field_group(tree, output, report, baseline, rank=0):
     before={row['function']:row for row in csv.DictReader((baseline/'entries.csv').open())}
     after=list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,['function','before','after','first_diagnostic'],lineterminator='\n');writer.writeheader()
-        writer.writerows(dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
-                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after)
+        write_csv_stream(stream, (dict(function=row['function'],before=before.get(row['function'],{}).get('status','absent'),
+                              after=row['status'],first_diagnostic=row['first_diagnostic']) for row in after), _COMPARISON_FIELDS)
     print('Focused field admissions:',sum(row['status']=='verified' for row in after),'/',len(after),flush=True)
 
 
@@ -843,13 +838,10 @@ def reverify(tree, output, lines, baseline, before=None, timeout_seconds=600):
              for name, row in before.items()}
     after = list(csv.DictReader((output/'verification/entries.csv').open()))
     with (output/'comparison.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, ['function', 'before', 'after', 'first_diagnostic'],
-                                lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(dict(function=row['function'],
+        write_csv_stream(stream, (dict(function=row['function'],
                               before=prior.get(row['function'], 'absent'),
                               after=row['status'], first_diagnostic=row['first_diagnostic'])
-                         for row in after)
+                         for row in after), _COMPARISON_FIELDS)
     gained = sum(1 for row in after
                  if row['status'] == 'verified' and prior.get(row['function']) != 'verified')
     lost = sum(1 for row in after
@@ -934,9 +926,7 @@ def jit_tier_bytes(tree, output, limit=20):
             jited_identical=compare('', '-trusted', '.jited'),
             repeat_jited_identical=compare('', '-repeat', '.jited')))
     with (output/'jit-bytes.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     done = [row for row in rows if row['xlated_identical'] is not None]
     print('Tier bytes over %d definitions (manifest %s): xlated identical %d, '
           'jited identical %d, repeated verified load identical %d (jited), %d (xlated)'
