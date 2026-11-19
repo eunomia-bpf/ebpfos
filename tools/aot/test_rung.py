@@ -259,6 +259,32 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
             env=dict(os.environ,PATH=str(step_bin)+os.pathsep+os.defpath),capture_output=True)
         assert result.returncode==expected,result.stderr.decode()
         assert 'rc='+str(expected) in (step_raw/'times.txt').read_text()
+    # One orchestration make visits the requested dependency graph once.
+    # Only fixture goals run: no kernel or compiler product is built.
+    import shlex
+    original_make = shutil.which('make')
+    calls = tmp_path/'entry-calls'
+    step_make.write_text('#!/bin/sh\nprintf "call\\n" >> '+shlex.quote(str(calls))+
+                         '\nexec '+shlex.quote(original_make)+' "$@"\n')
+    fixture = tmp_path/'entry.mk'
+    fixture.write_text('.PHONY: first second failed\nfirst:\n\t@echo first\n'
+                       'second:\n\t@echo second\nfailed:\n\t@echo retained-failure >&2; exit 7\n')
+    environment = dict(os.environ, PATH=str(step_bin)+os.pathsep+os.defpath,
+                       MAKEFILES=str(fixture), PYTHON=sys.executable)
+    for goals, code in [(('first','second'),0), (('failed','second'),2)]:
+        records = tmp_path/('entry-'+goals[0])
+        result = subprocess.run(['sh', str(timer), str(tree), str(records), *goals],
+                                env=environment, capture_output=True)
+        assert result.returncode == code, result.stderr.decode()
+        times = __import__('tools.aot.tree', fromlist=['step_times']).step_times(records/'times.txt')
+        assert [row['target'] for row in times] == list(goals if not code else goals[:1])
+        assert times[-1]['rc'] == code
+        if code:
+            assert b'retained-failure' in (records/'failed.log').read_bytes()
+        else:
+            assert b'first\n' in (records/'first.log').read_bytes()
+            assert b'second\n' in (records/'second.log').read_bytes()
+    assert calls.read_text().splitlines() == ['call','call']
     from tools.aot.step_profile import record_memory
     memory = tmp_path/'memory-profile'
     child = 'import time; data=bytearray(64*1024*1024); time.sleep(0.15); raise SystemExit(7)'
@@ -273,8 +299,8 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert record_memory(memory, [sys.executable, '-c', 'pass'], interval=0.01) == 0
     assert (memory/'memory.csv').read_bytes().startswith(retained)
     assert len((memory/'memory.jsonl').read_text().splitlines()) == 2
-    # Retained source can change while Native BTF stays byte-identical. Reach
-    # the existing incremental preparer in that case, without lowering units.
+    # Retained source can change while Native BTF stays byte-identical. The
+    # verify-only make graph reaches preparation without the Source producer.
     fast = tmp_path/'retained-validation'
     (fast/'inputs/prepared').mkdir(parents=True)
     (fast/'inputs/native.btf').write_bytes(b'unchanged BTF')
@@ -285,17 +311,21 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     recorder = fast/'record-make'
     recorder.write_text('#!'+sys.executable+'\nimport json,sys\nwith open('+repr(str(calls))+',"a") as f: f.write(json.dumps(sys.argv[1:])+"\\n")\n')
     recorder.chmod(0o755)
-    subprocess.run(['make','--no-print-directory','-f',rung.ROOT/'tools/aot/tree.mk',
-                    '-o','native','T='+str(fast),'MAKE='+str(recorder),'verified-inputs'], check=True,
-                   stdout=subprocess.DEVNULL)
+    retained = ['inputs/native.btf','inputs/native.o','inputs/percpu-layout.tsv',
+                'inputs/native-callable-symbols.txt','raw/bindings.log',
+                *('compiler/'+name for name in ('census-unit','bpf-codegen','types.so',
+                                                'constant-names','koperation-ids'))]
+    command = ['make','--no-print-directory','-f',rung.ROOT/'tools/aot/tree.mk',
+               '-o','native', *[value for name in retained for value in ('-o',str(fast/name))],
+               'RUNG=01-minimal','T='+str(fast),'PYTHON='+str(recorder),'MAKE='+str(recorder)]
+    subprocess.run([*command,'verified-inputs'],check=True,stdout=subprocess.DEVNULL)
     steps = [json.loads(line) for line in calls.read_text().splitlines()]
-    assert len(steps)==2 and steps[1][-1]=='verified-package'
-    subprocess.run(['make','--no-print-directory','-f',rung.ROOT/'tools/aot/tree.mk',
-                    'T='+str(fast),'MAKE='+str(recorder),'verified-package'], check=True,
-                   stdout=subprocess.DEVNULL)
-    steps = [json.loads(line) for line in calls.read_text().splitlines()]
-    assert len(steps)==3 and str(fast/'inputs/prepared/pools.json') in steps[2]
-    assert '-o' in steps[2] and str(fast/'units/compilation.json') in steps[2]
+    assert [row[:2] for row in steps] == [['-m','tools.aot.build_export'],
+        ['-m','tools.aot.census'], ['-m','tools.aot.prepare_image_inputs']]
+    assert (fast/'inputs/prepared/pools.json').exists()
+    assert preparation.stat().st_mtime > 2
+    subprocess.run([*command,'verified-package'],check=True,stdout=subprocess.DEVNULL)
+    assert [json.loads(line) for line in calls.read_text().splitlines()] == steps
     # A real allocation fails inside the declared job while a neighboring
     # process survives. Two individually admissible children share one budget.
     from tools.jobs import limited_call, memory_budget
@@ -682,13 +712,17 @@ def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
     # A present marker builds the rung through the one image entry point, and
     # each step's rc comes from the record tree_steps.sh writes.
     marker.write_text('')
+    with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
+        assert aot_tree.wait_and_build(tmp_path/'tree', '03-filesystems', marker,
+                                      tmp_path/'wait-only', timeout=1, wait_only=True) == 0
+        assert not call.called
     (record/'times.txt').write_text('target=config rc=0 seconds=12.0 start=1\n'
                                      'target=boot rc=0 seconds=3700.0 start=13\n')
     with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
         assert aot_tree.wait_and_build(tmp_path/'tree', '03-filesystems', marker, record, timeout=1) == 0
     command = call.call_args.args[0]
-    assert command[:5] == ['make', '-f', 'tools/aot/tree.mk', 'T='+str(tmp_path/'tree'), 'JOBS=16']
-    assert 'RUNG=03-filesystems' in command and 'image' in command and 'OUT='+str(record) in command
+    assert command[:4] == ['sh', str(aot_tree.ROOT/'experiments/edit-loop/pipeline_run.sh'), str(tmp_path/'tree'), str(record)]
+    assert command[4:] == ['--rung','03-filesystems','--jobs','16','config','boot']
     state = json.loads((record/'wait.json').read_text())
     assert [step['target'] for step in state['steps']] == ['config', 'boot']
     assert state['steps'][1]['seconds'] == 3700.0

@@ -245,6 +245,8 @@ def step_times(path):
         return steps
     for line in path.read_text().splitlines():
         fields = dict(field.split('=', 1) for field in line.split() if '=' in field)
+        if 'target' not in fields and line.split() and '=' not in line.split()[0]:
+            fields['target'] = line.split()[0]
         if 'target' not in fields or 'rc' not in fields:
             continue
         steps.append(dict(target=fields['target'], rc=int(fields['rc']), seconds=float(fields['seconds'])))
@@ -264,7 +266,7 @@ def wait_for_marker(marker, timeout, interval=30):
     return True, polls, round(time.monotonic()-started, 1)
 
 
-def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config', 'boot')):
+def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config', 'boot'), wait_only=False):
     """Build one rung once the measurements reading the current image are done.
 
     The tree holds one image and one base at a time (operator, 2026-11-11), so
@@ -294,12 +296,14 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
         print('marker did not appear: a rung switch now would take the image the measuring '
               'lane is still reading', flush=True)
         return 3
+    if wait_only:
+        return 0
     # The rung switch and the build through the tree's one image entry point,
     # so no lane carries a second copy of the target loop. The steps' rc and
     # wall time are read back from the record tree_steps.sh writes.
     started = time.time()
-    code = subprocess.call(['make', '-f', 'tools/aot/tree.mk', 'T='+str(tree), 'JOBS='+str(jobs),
-                            'RUNG='+rung, 'image', 'OUT='+str(out)], cwd=str(ROOT))
+    code = subprocess.call(['sh', str(ROOT/'experiments/edit-loop/pipeline_run.sh'),
+                            str(tree), str(out), '--rung', rung, '--jobs', str(jobs), *targets], cwd=str(ROOT))
     state['steps'] = step_times(out/'times.txt') or [
         dict(target=target, rc=code, seconds=None) for target in targets]
     write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
@@ -394,6 +398,7 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='marker a rung switch waits for (wait-and-build)')
     parser.add_argument('--timeout', type=int, default=0,
                         help='seconds to wait for the marker; 0 waits without limit')
+    parser.add_argument('--wait-only', action='store_true', help='wait without creating a second make entry')
     parser.add_argument('--out', type=Path, help='record folder (wait-and-build) or measure root (live-in-window)')
     parser.add_argument('--measure-targets', default='config,boot',
                         help='wait-and-build steps, comma separated')
@@ -428,7 +433,8 @@ def main():
         if not (args.rung and args.wait_for and args.out):
             parser.error('wait-and-build needs --rung, --wait-for and --out')
         return wait_and_build(tree, args.rung, args.wait_for, args.out, timeout=args.timeout,
-                              jobs=args.jobs, targets=tuple(filter(None, args.measure_targets.split(','))))
+                              jobs=args.jobs, targets=tuple(args.measure_targets.replace(',', ' ').split()),
+                              wait_only=args.wait_only)
     elif args.step == 'live-in-window':
         if not args.rung:
             parser.error('live-in-window needs --rung')

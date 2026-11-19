@@ -14,6 +14,8 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import shlex
+from concurrent.futures import ThreadPoolExecutor
 
 PRODUCTS = ['build/vmlinux', 'inputs/native.vmlinux', 'inputs/linked-ir.bc', 'inputs/native-readers.bc',
             'inputs/link.json', 'features.stamp', 'units/compilation.json', 'inputs/percpu-layout.tsv',
@@ -67,7 +69,68 @@ def process_tree_rss(pid):
     return sample['rss_kib'], sample['processes']
 
 
-def record_memory(output, command, *, interval=1):
+def step_transition(output, target=None, code=0):
+    """Retain stage boundaries from one serial orchestration make graph."""
+    output = Path(output); output.mkdir(parents=True, exist_ok=True)
+    path = output/'step-state.json'
+    state = json.loads(path.read_text()) if path.is_file() else dict(completed=[])
+    active = state.get('active')
+    if target is not None and active and active['target'] == target:
+        return
+    now = int(time.time())
+    if active:
+        row = dict(active, rc=code, seconds=now-active['start'])
+        with (output/'times.txt').open('a') as stream:
+            stream.write('{target} rc={rc} seconds={seconds} start={start}\n'.format(**row))
+        state['completed'].append(row)
+    state['active'] = dict(target=target, start=now) if target is not None else None
+    if target is not None:
+        with (output/(target.replace('/', '_')+'.log')).open('ab') as stream:
+            stream.write(f'target={target} start={now}\n'.encode())
+    path.write_text(json.dumps(state)+'\n')
+
+
+def finish_steps(output, code=0):
+    """Close the final stage; repeated finalization does not duplicate it."""
+    output = Path(output)
+    step_transition(output, code=code)
+    state = json.loads((output/'step-state.json').read_text())
+    if not code:
+        seen = {row['target'] for row in state['completed']}
+        for target in state.get('requested', []):
+            if target not in seen:
+                step_transition(output, target)
+                step_transition(output)
+    waiting = output/'wait.json'
+    if waiting.is_file():
+        state = json.loads((output/'step-state.json').read_text())
+        record = json.loads(waiting.read_text())
+        record['steps'] = state['completed']
+        waiting.write_text(json.dumps(record, indent=2)+'\n')
+
+
+def stage_shell(output, target, shell, flags, command):
+    """Tee a recipe's streams without changing shell expansion or exit status."""
+    output = Path(output)
+    step_transition(output, target)
+    with (output/(target.replace('/', '_')+'.log')).open('ab', buffering=0) as log:
+        child = subprocess.Popen([shell, *shlex.split(flags), command],
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        def forward(source, destination):
+            while data := source.read1(65536):
+                log.write(data); destination.write(data); destination.flush()
+        with ThreadPoolExecutor(max_workers=2) as streams:
+            futures = [streams.submit(forward, child.stdout, sys.stdout.buffer),
+                       streams.submit(forward, child.stderr, sys.stderr.buffer)]
+            for future in futures:
+                future.result()
+        code = child.wait()
+    if code:
+        finish_steps(output, 2)  # GNU make's recipe-failure status.
+    return code
+
+
+def record_memory(output, command, *, interval=1, steps=None):
     """Retain whole-job sampled RSS peaks and the host memory low-water mark."""
     from tools.kvm_guest import available_memory_mib
     output = Path(output);output.mkdir(parents=True, exist_ok=True)
@@ -76,13 +139,24 @@ def record_memory(output, command, *, interval=1):
     started = time.time_ns(); clock = time.monotonic()
     peak = processes = samples_count = 0
     lowest = None
-    child = subprocess.Popen(command)
+    log = None
+    if steps is not None:
+        (output/'step-state.json').write_text(json.dumps(dict(completed=[], requested=steps))+'\n')
+        if steps:
+            step_transition(output, steps[0])
+        log = (output/'make.log').open('ab')
+    child = subprocess.Popen(command, **(dict(stdout=log, stderr=subprocess.STDOUT) if log else {}))
+    cpu_sample = 0
     try:
         with path.open('a', newline='') as stream:
             writer = csv.writer(stream, lineterminator='\n')
             if header:
                 writer.writerow(['attempt_started_ns','elapsed_seconds','tree_rss_kib','processes','available_mib'])
             while True:
+                if steps is not None and time.monotonic()-cpu_sample >= 5:
+                    with (output/'cpu.log').open('a') as cpu:
+                        cpu.write(str(int(time.time()))+' '+Path('/proc/stat').read_text().splitlines()[0]+'\n')
+                    cpu_sample = time.monotonic()
                 rss, count = process_tree_rss(child.pid)
                 available = available_memory_mib()
                 peak, processes = max(peak, rss), max(processes, count)
@@ -94,6 +168,10 @@ def record_memory(output, command, *, interval=1):
                     break
                 time.sleep(interval)
     finally:
+        if log:
+            log.close()
+        if steps is not None and child.poll() is not None:
+            finish_steps(output, child.returncode)
         result = dict(attempt_started_ns=started, peak_tree_rss_kib=peak,
             min_available_mib=lowest, peak_processes=processes, samples=samples_count,
             interval_seconds=interval, returncode=child.poll(),
@@ -123,12 +201,19 @@ def window(rows, begin, end):
 
 
 def main():
+    if sys.argv[1:2] == ['shell']:
+        return stage_shell(*sys.argv[2:])
+    if sys.argv[1:2] == ['finish']:
+        finish_steps(sys.argv[2])
+        return 0
     if sys.argv[1:2] == ['record']:
         parser = argparse.ArgumentParser(description=record_memory.__doc__)
         parser.add_argument('output', type=Path)
+        parser.add_argument('--steps', help='requested make goals, in their existing order')
         parser.add_argument('command', nargs=argparse.REMAINDER)
         args = parser.parse_args(sys.argv[2:])
-        return record_memory(args.output, args.command[1:] if args.command[:1] == ['--'] else args.command)
+        return record_memory(args.output, args.command[1:] if args.command[:1] == ['--'] else args.command,
+                             steps=args.steps.split() if args.steps is not None else None)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tree', type=Path)
     parser.add_argument('cpu_log', type=Path)

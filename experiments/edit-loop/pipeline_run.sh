@@ -10,6 +10,10 @@ set -eu
 tree=$1
 out=$2
 shift 2
+while [ "${1:-}" = --rung ] || [ "${1:-}" = --jobs ]; do
+  case $1 in --rung) RUNG=$2; export RUNG;; --jobs) JOBS=$2; export JOBS;; esac
+  shift 2
+done
 function_events=
 if [ "${1:-}" = --function-events ]; then
   function_events=$2
@@ -42,7 +46,9 @@ case ${REV:-} in
 esac
 echo "pipeline at $(git -C "$shared" log --oneline -1), kernel at $(git -C "$shared/kernel" log --oneline -1)"
 [ $# -gt 0 ] || set -- boot
+cd "$shared"
 # The build itself is tree.mk's `image` target, so this script carries no
 # second copy of the step loop and no second copy of where step records land.
-exec make -f "$shared/tools/aot/tree.mk" -C "$shared" T="$tree" OUT="$out" \
-  ${RUNG:+RUNG=$RUNG} ${function_events:+"FUNCTION_EVENTS=$function_events_make"} IMAGE_TARGETS="$*" image
+exec "${PYTHON:-python3}" -m tools.aot.step_profile record --steps "$*" "$out" -- \
+  make -f "$shared/tools/aot/tree.mk" -C "$shared" T="$tree" OUT="$out" \
+  ${function_events:+"FUNCTION_EVENTS=$function_events_make"} IMAGE_TARGETS="$*" image

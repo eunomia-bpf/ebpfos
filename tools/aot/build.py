@@ -386,8 +386,8 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
     # wrapper to consume this invocation's inputs even when LD is unchanged.
     _relink(work)
     _link_mode(work, 'aot')
-    subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
-                    'bzImage', 'vmlinux'], env=env, check=True)
+    link_command = [*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'), 'bzImage', 'vmlinux']
+    subprocess.run(link_command, env=env, check=True)
     counts = json.loads((inputs/'counts.json').read_text())
     if names and resolve(tool, work/'vmlinux', names) != counts['btf_ids']:
         # Linking JIT code may change BTF ordering. Resolve against that final
@@ -396,8 +396,7 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         settings['btf_image'] = str(inputs/'btf-source.vmlinux')
         path.write_text(json.dumps(settings, indent=2)+'\n')
         _relink(work)
-        subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
-                        'bzImage', 'vmlinux'], env=env, check=True)
+        subprocess.run(link_command, env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())
     replace_if_changed(work/'vmlinux', inputs/'aot.vmlinux')
     replace_if_changed(work/'arch/x86/boot/bzImage', inputs/'aot.bzImage')

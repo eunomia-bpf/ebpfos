@@ -54,6 +54,10 @@ IN := $(T)/inputs
 RAW := $(T)/raw
 C := $(T)/compiler
 UNITS := $(MAKE) -f tools/aot/units.mk T=$(T)
+# Retained readers skip the Source producer; mixed image jobs use its normal graph.
+RETAINED_TARGETS := verified-inputs verified-package verified-reload verified-census
+ENTRY_TARGETS = $(if $(filter image,$(MAKECMDGOALS)),$(IMAGE_TARGETS),$(MAKECMDGOALS))
+RETAINED_ONLY = $(and $(strip $(ENTRY_TARGETS)),$(if $(filter-out $(RETAINED_TARGETS),$(ENTRY_TARGETS)),,1))
 
 ifeq ($(T),)
 $(error set T to the build tree)
@@ -72,10 +76,30 @@ IMAGE_TARGETS ?= config boot
 FUNCTION_EVENTS ?=
 FUNCTION_EVENT_ARGS = $(if $(FUNCTION_EVENTS),--function-events '$(subst ','"'"',$(FUNCTION_EVENTS))')
 MEASUREMENT_COMMAND = $(PYTHON) -m tools.eval $(FUNCTION_EVENT_ARGS) measure
-image:
-	@test -n "$(OUT)" || { echo "set OUT=<records dir> for target image" >&2; exit 2; }
-	$(PYTHON) -m tools.aot.step_profile record $(OUT) -- \
-	  sh experiments/edit-loop/tree_steps.sh $(T) $(OUT) $(FUNCTION_EVENT_ARGS) $(IMAGE_TARGETS)
+BUILD_TARGETS = $(if $(filter-out rung-build,$(IMAGE_TARGETS)),$(IMAGE_TARGETS),config boot)
+ifneq ($(filter image rung-build,$(MAKECMDGOALS)),)
+ifeq ($(strip $(OUT)),)
+$(error set OUT=<records dir> for target image)
+endif
+ifneq ($(filter rung-build,$(MAKECMDGOALS) $(IMAGE_TARGETS)),)
+ifeq ($(and $(strip $(RUNG)),$(strip $(WAIT_FOR))),)
+$(error set RUNG=<rung> OUT=<records> WAIT_FOR=<marker> for target rung-build)
+endif
+endif
+# Stage order is serial; each heavy producer retains its own bounded parallelism.
+.NOTPARALLEL:
+_IMAGE_SHELL := $(SHELL)
+_IMAGE_SHELLFLAGS := $(.SHELLFLAGS)
+$(foreach target,$(BUILD_TARGETS),$(eval $(target): _IMAGE_STEP := $(target)))
+$(BUILD_TARGETS): override SHELL := $(PYTHON)
+$(BUILD_TARGETS): override .SHELLFLAGS = -m tools.aot.step_profile shell '$(subst ','"'"',$(OUT))' '$(_IMAGE_STEP)' '$(_IMAGE_SHELL)' '$(_IMAGE_SHELLFLAGS)'
+endif
+image: image-wait $(BUILD_TARGETS)
+	$(PYTHON) -m tools.aot.step_profile finish '$(subst ','"'"',$(OUT))'
+
+.PHONY: image-wait
+image-wait:
+	$(if $(WAIT_FOR),$(PYTHON) -m tools.aot.tree wait-and-build --tree '$(T)' --rung $(RUNG) --wait-for '$(WAIT_FOR)' --out '$(OUT)' --timeout $(TIMEOUT) --jobs $(JOBS) --measure-targets '$(BUILD_TARGETS)' --wait-only,:)
 
 # The tree's rung: run once to switch it; a later native then rebuilds what
 # the configuration changed.
@@ -120,7 +144,6 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 # unit's result does. Each stage recipe depends on the tree's kernel.config,
 # so a configuration switch reruns exactly the stages the rung changes.
 units: native tools $(T)/units/compilation.json
-	$(UNITS) -j$(JOBS) all
 # Its time changes only when a per-CPU variable moves.
 $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
 	$(PYTHON) -m tools.aot.tree percpu-layout --tree $(T)
@@ -130,9 +153,12 @@ $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
 # bitcode or its own plugin changed. It must not be a FORCE target: that
 # re-extracted all 31,289 unit rules on every edit, which is what made one
 # changed definition cost the whole corpus (run 2026-11-12, times.txt).
-$(T)/units/compilation.json: $(T)/features.stamp $(IN)/native-readers.bc
-	$(UNITS) extract
+ifeq ($(RETAINED_ONLY),)
+$(T)/units/compilation.json: native tools $(T)/features.stamp $(IN)/native-readers.bc
 	$(UNITS) -j$(JOBS) all
+else
+$(T)/units/compilation.json: ;
+endif
 FORCE:
 
 # Facts read from the Native image. Each one is replaced only when its bytes
@@ -349,18 +375,14 @@ verified-global-tool:
 verified-lower: native
 	$(UNITS) -j$(JOBS) all
 
-verified-inputs: native
-	$(MAKE) -f tools/aot/tree.mk T=$(T) $(IN)/native.btf $(IN)/exporter/image_export
-	$(MAKE) -f tools/aot/tree.mk T=$(T) verified-package
+verified-inputs: native $(IN)/native.btf $(IN)/exporter/image_export verified-package
 
 # Package the retained compiled corpus without building an image or driver.
-verified-package:
-	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json
+verified-package: $(IN)/prepared/pools.json
 
 # Reuse the same retained object preparation for a normal-verifier census
 # and a production export refresh; neither traverses the Source units target.
-verified-reload: verified-inputs
-	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(IN)/prepared/pools.json $(IN)/export/manifest.json
+verified-reload: verified-inputs $(IN)/export/manifest.json
 # A census that stopped can be finished in its own directory: CENSUS_DIR=<dir>
 # with CENSUS_RESUME=1 reruns only the batches whose guest did not return. A
 # fresh stamp otherwise, so two censuses never share one evidence tree.
@@ -656,11 +678,7 @@ live-in-window:
 WAIT_FOR ?=
 TIMEOUT ?= 0
 .PHONY: rung-build
-rung-build:
-	@test -n "$(RUNG)" -a -n "$(OUT)" -a -n "$(WAIT_FOR)" || \
-	  { echo "set RUNG=<rung> OUT=<records> WAIT_FOR=<marker> for target rung-build" >&2; exit 2; }
-	$(PYTHON) -m tools.aot.tree wait-and-build --tree $(T) --rung $(RUNG) --wait-for $(WAIT_FOR) \
-	  --out $(OUT) --timeout $(TIMEOUT) --jobs $(JOBS) --measure-targets $(IMAGE_TARGETS)
+rung-build: image
 
 # The smallest prefix of A's programs whose image fails B: one link and one
 # boot per step on the current exports, then the whole image again
