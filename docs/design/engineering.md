@@ -92,13 +92,20 @@ inventory, whose scan method and source snapshot were not supplied. Distinct
 are 229 → 201, or 217 → 178 with those archive exclusions; these token
 counts include macros and historical strings and do not count live settings.
 No permanent scanner or acceptance threshold was added. Remaining work
-includes section-metadata fixture settings, transport and receipt/library
-selection, and the environment ABI still consumed by the frozen compiler.
+includes test-tools header staging, transport and receipt/library selection,
+and the environment ABI still consumed by the frozen compiler.
 The next group removes the section-metadata fixture's 45 literal occurrences
 on 42 matching lines, including two shared preparation-helper sites. Its
 launchers use the shared guest-config writer, also reused by the existing L8,
 Linux-source and live-replacement launchers. Compiler protocol variables
 consumed by frozen tools remain at that boundary; no compiled input changes.
+This group passed host control 972 (one existing item, 2.35 seconds) and
+collection 973 (39 items, 1.28 seconds, none executed). The unchanged raw
+extractors again reproduced all 14 historical L8/L8b rows apart from their
+raw-directory prefix. At `fb3fb173ea`, all tracked Python contains 314
+occurrences, or 252 outside archive/history/proto. The two completed batches
+therefore remove 154 occurrences across 16 named groups; these remain scoped
+source observations, not new verified-definition results.
 
 ## Principles
 

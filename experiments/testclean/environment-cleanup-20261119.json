@@ -1,5 +1,5 @@
 {
-  "status": "first configuration-cleanup batch complete; repository-wide migration continues",
+  "status": "first and section-metadata batches complete; repository-wide migration continues",
   "before_revision": "36986f4bbd",
   "after_revision": "57928924c0",
   "frozen_kernel": "7538567c23",
@@ -104,8 +104,29 @@
       "components-discovery-control with native/tools prerequisites marked old; recursive make remained a dry run"
     ]
   },
+  "subsequent_batches": [
+    {
+      "name": "section-metadata tool selections",
+      "before_revision": "e963dc884e",
+      "after_revision": "fb3fb173ea",
+      "selectors": 8,
+      "section_module_os_environ_occurrences": {"before": 45, "after": 0},
+      "section_module_matching_lines": {"before": 42, "after": 0},
+      "all_tracked_Python_occurrences": {"before": 359, "after": 314},
+      "outside_archive_history_proto_occurrences": {"before": 297, "after": 252},
+      "host_control": {"job": 972, "trial": "1795085094165842719", "result": "1 passed", "pytest_seconds": 2.35},
+      "collection": {"job": 973, "trial": "1795085095955052317", "result": "39 collected", "pytest_seconds": 1.28, "guest_items_executed": 0},
+      "validation_scope": "actual pool-test input selection and explicit preparation handoff; missing driver skips before preparation; launcher imports and affected collection; no compiler or guest execution",
+      "rederived_historical_rows": 14,
+      "row_comparison": "all fields identical except raw-directory prefix",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/environment-section-20261119",
+      "changed_recipe_dry_run": "pool-preparation control with native/tools/exporter prerequisites marked old; commands printed only",
+      "kernel_image_unit_builds": 0,
+      "new_definition_proofs": 0
+    }
+  ],
   "remaining": [
-    "Section-metadata fixture tool/input selectors: 45 literal occurrences on 42 lines, including two shared preparation-helper sites",
+    "Legacy test-tools header staging and scratch selection",
     "Compiler environment ABI still read by the frozen LLVM tools; preserve the compiler and image freeze",
     "Shared guest transport, receipt journaling and runtime library selections",
     "Guest-controller internal environment switches retained for installed inputs"
