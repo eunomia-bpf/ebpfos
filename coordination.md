@@ -3651,3 +3651,12 @@ route rather than by reading one file.
 PRACTICAL RULE for anyone quoting these rows: merge stages/verification*.csv before
 counting, and check the merged distinct-function count against the `definitions` cell
 in the same stage. If they differ, a table is missing and the verified sum is short.
+
+CORE 2026-11-19 22:22 UTC: the merge rule is not a one-off — it holds on all 42 attempt directories in experiments/measure/rungs/*/*/stages, with zero mismatches.
+
+Checked every attempt that has verification tables (42 of them, all four rungs): merge stages/verification*.csv, keep record=function rows, count distinct functions and sum the `verified` column, then compare with the same attempt's summary rows. In every single case the merged distinct-function count equals the `definitions` cell and the merged verified sum equals the `verified` cell, including the blank ones (blank summary, 0 verified — e.g. all of 11-19's older isolation attempts). So:
+  * a single table is a retry slice, never the corpus;
+  * the published per-rung numbers all come out of the merged sum (01-minimal 7,473 on 21,327; 02-network 11,800 on 25,987; 03-filesystems 10,938 on 29,904; 04-isolation 22,061 on 31,750);
+  * and the blank verified cells are exactly the attempts where no body carried verifier evidence, which is the measure.py:433-441 rule already recorded here.
+
+Anything quoting these rows should merge and then check distinct functions against `definitions`. Two numbers that disagree mean a table is missing.
