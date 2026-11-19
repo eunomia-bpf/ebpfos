@@ -8152,3 +8152,34 @@ variants were checked the same way and their injections survive: `scalar`'s
 `r1 = *(u32 *)(r7 + 0x34)`, `logic` swaps `xas_reload` for `xas_load` (a
 different call, not foldable), and `frame-overrun` grows from 66 to 90
 instructions around the 8704-byte frame.
+
+### What the one refusal actually refuses
+
+`frame-overrun` is the only refusal among the four usable variants, and its
+own loader stderr says why, in the verifier's words:
+
+```
+object-0.o: no legacy compiler stack size for filemap_get_entry; kernel checks BTF frames
+libbpf: prog 'filemap_get_entry': BPF program load failed: -EACCES
+verified refusal	filemap_get_entry	-13
+combined stack size of 1 calls is 8808. Too large
+verification time 47689 usec
+stack depth 8784
+```
+
+`combined stack size ... 8808. Too large` is `check_max_stack_depth`
+(`kernel/kernel/bpf/verifier.c:8455`) against `MAX_BPF_STACK` — 8 KiB — with
+the source's `unsigned char pad[8704]` plus 104 bytes of the function's own
+frame. So the refusal is a **budget** refusal: the frame does not fit, and
+nothing in the rejection mentions a memory-safety property or a misplaced
+access. It would be refused the same way at any stack limit lower than 8808,
+including by stock upstream rules.
+
+That matters for reading the tally honestly. The claim is that an injected
+**memory error** is refused before the run. Of the four usable variants, the
+one refusal is a stack budget, and the three that are admitted include all
+three memory-error-shaped defects (`scalar`'s value-entry dereference,
+`memerr`'s dropped value test, `logic`'s self-comparison). So the present
+measurement says: the verifier's *budget* stops one injected defect, and its
+*memory-safety* rules stop none of the three that were injected into a verified
+component on this image.
