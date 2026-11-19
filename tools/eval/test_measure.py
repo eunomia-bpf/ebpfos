@@ -1078,6 +1078,21 @@ class Measurement(unittest.TestCase):
             self.assertEqual(case_option(request, '--modes', default='oracle,objects'), 'oracle,objects')
             request.config.getoption = lambda name: None
             self.assertFalse(case_option(request, '--optional-owner', flag=True))
+            from runtime.tests import test_static_roots_kvm
+            inputs = root/'static-populations'
+            inputs.mkdir()
+            (inputs/'roots.json').write_text(json.dumps(
+                dict(populations=[dict(symbol='v_users_values')], obligations=[])))
+            config.write_text(json.dumps({'runtime/tests/test_static_roots_kvm.py':
+                                          ['--inputs', str(inputs)]}))
+            request.config.getoption = lambda name: config
+            request.node.nodeid = 'runtime/tests/test_static_roots_kvm.py::test_static_population_epoch[native]'
+            def forwarded_inputs(request, work, mode):
+                self.assertEqual(case_option(request, '--inputs', type=Path), inputs)
+                self.assertEqual(mode, 'native')
+            with patch.object(test_static_roots_kvm, 'run_epoch', side_effect=forwarded_inputs) as run:
+                test_static_roots_kvm.test_static_population_epoch(request, root/'scratch', 'native')
+            run.assert_called_once()
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')

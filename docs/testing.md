@@ -57,6 +57,12 @@ their own options from the same entry.
 Component native/source/version/table/cgroup/epoch controls and the host epoch
 fixture read `--inputs` from that entry. Native/source/version controls also
 read comma-separated `--modes`, defaulting to `oracle,objects` as before.
+Pointer-core, side-field, enum/object-epoch, object-field/lifetime, layout-user
+and static-population entries also use `--inputs`. Pointer controls accept
+`--pointer-read`; side-field controls add `--retained`, and enum-epoch controls
+accept `--meaning` and `--unchanged`.
+The tree's holder-discovery control passes its prepared directory with
+`--minimal-holders-inputs`.
 
 
 

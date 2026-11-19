@@ -3,18 +3,17 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode',['native','verified'])
 def test_pointer_core(request,tmp_path,mode):
-    supplied=os.environ.get('RT_POINTER_CORE_INPUTS')
-    if not supplied:pytest.skip('set RT_POINTER_CORE_INPUTS')
+    supplied=case_option(request, '--inputs', type=Path)
+    if not supplied:pytest.skip('add pointer-core inputs to --guest-config for this test')
     inputs=Path(supplied);raw=request.config.getoption('--guest-results');image=request.config.getoption('--kernel-image')
     assert raw and image
     raw=raw/mode
@@ -50,5 +49,5 @@ exit "$module_rc"
     assert rows and all(row['passed']=='1'for row in rows)
     expected={'native_oracle'}if mode=='native'else{'native','relocated','pinned','restored'}
     assert expected<={row['check']for row in rows}
-    if mode=='verified'and os.environ.get('RT_POINTER_CORE_POINTER_READ'):
+    if mode=='verified'and case_option(request, '--pointer-read', flag=True):
         assert {'verified_type','verified_tier'}<={row['check']for row in rows}
