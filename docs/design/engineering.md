@@ -590,3 +590,31 @@ Ended at 14:00 UTC by the coordinator, with the five items named at 07:00. Count
 | Lines in tools, runtime and experiments (py, c, cpp, h, sh, mk) | 356,797 (11-18) | 364,747 |
 
 The line count rose: the clean-up added controls, tests and records while it moved code. The operator's 11-05 target (70 percent less duplicated framework code) is still open, and it is taken up after the write-ups.
+
+Build-script cleanup resumed on 11-19 at the operator's instruction
+"编译脚本也需要整理清理". KOPS's scoped baseline at `193130b1c3` is
+1,737 lines across seven Python/CMake source files: the toolchain package's
+six source files and the modified BPF project's CMakeLists.txt. Moving the
+unused 335-line migration diagnostic to `archive/tools/toolchain/compare.py`
+leaves six live source files and 1,402 lines; all 335 archived lines stay.
+The standalone diagnostic entry retires (two Python module CLIs become one
+toolchain package CLI, also dispatched by `python3 -m tools toolchain`).
+Current configure/build command constructors remain one each. The count
+excludes README pointers and does not claim a global 70 percent reduction.
+Before any build-script change, the 01-minimal `image`, `verified-census`
+and `live` dry runs all returned zero; the 3/47/72-line outputs are retained
+under the shared tree's `raw/build-cleanup-cmake-20261119/before/`.
+After the CMake recipe cleanup at `fec0844735`, those same three dry runs
+return zero and match the saved outputs byte-for-byte. Two field-authority
+object-copy recipe templates become one loop, retaining two targets and their
+original copy commands, output paths, dependencies and order. Removing the
+unconditional `if(TRUE)` wrapper takes the six live source files to 1,399
+lines (338 fewer live lines than the scoped baseline; 335 retained in archive).
+The existing host test gains 31 support lines and no new test item. Queue1016
+passes in 1.17 seconds, including real `cmake -P` expansion with recording
+commands; no full project configuration, compilation or guest occurs. The
+Python configure/build argument controls still intercept their processes.
+`experiments/testclean/cmake-cleanup-20261119.json` records exact counts and
+raw paths. Standard CMake parallel and ccache child protocols remain: the
+explicit `--jobs` argument already selects the former, including nested
+pahole builds. Neither compiler implementation nor measurement settings change.

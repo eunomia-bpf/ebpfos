@@ -127,6 +127,37 @@ def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):
     with pytest.raises(RuntimeError, match='actual first build failure'):
         compiler.build_all(tmp_path / 'outputs', tmp_path / 'logs', 2)
     assert len(calls) == 1
+    _object_publication_commands(tmp_path)
+
+
+def _object_publication_commands(root):
+    """Expand the production recipe with recording CMake commands, without a build."""
+    recipe = Path(toolchain.__file__).with_name('targets.cmake').read_text()
+    recipe = recipe.split('# Publish each object with the same incremental copy recipe.\n', 1)[1]
+    recipe = recipe.split('\nfind_program(AWK', 1)[0]
+    script = root/'object-publication.cmake'
+    script.write_text('''set(CMAKE_BINARY_DIR /record-only-build)
+set(CMAKE_COMMAND record-only-cmake)
+function(add_custom_command)
+  file(APPEND "${CMAKE_CURRENT_LIST_DIR}/publication.txt" "command;${ARGV}\\n")
+endfunction()
+function(add_custom_target)
+  file(APPEND "${CMAKE_CURRENT_LIST_DIR}/publication.txt" "target;${ARGV}\\n")
+endfunction()
+''' + recipe)
+    subprocess.run(['cmake', '-P', str(script)], check=True, capture_output=True, text=True)
+    expected = []
+    for source, name in (('field_authority', 'field-authority'),
+                         ('field_authority_load', 'field-authority-load')):
+        output = f'/record-only-build/bin/{name}.o'
+        object_path = '/record-only-build/CMakeFiles/field-authority-objects.dir/source/tools/componentizer/idioms/' + source + '.c.o'
+        expected.extend([
+            ';'.join(['command', 'OUTPUT', output, 'COMMAND', 'record-only-cmake', '-E',
+                      'copy_if_different', object_path, output, 'DEPENDS',
+                      'field-authority-objects', object_path, 'VERBATIM']),
+            ';'.join(['target', name+'.o', 'DEPENDS', output]),
+        ])
+    assert (root/'publication.txt').read_text().splitlines() == expected
 
 
 def _parallel_arguments(monkeypatch, root, selected, original_path):
