@@ -24,5 +24,11 @@
   "component": "20261119-minimal-ramfs-file-choice-component",
   "operations": "20261119-minimal-ramfs-file-choice-operations",
   "live": "20261119-minimal-ramfs-file-choice-live",
-  "limits": "Diagnostic of finite object creation/lifetime and exact splice bytes. No application benchmark, per-request or arbitrary pathname selector, normal-verifier claim or Native ratio. Network Native is unmatched."
+  "limits": "Diagnostic of finite object creation/lifetime and exact splice bytes. No application benchmark, per-request or arbitrary pathname selector, normal-verifier claim or Native ratio. Network Native is unmatched.",
+  "same_filesystem_followup": {
+    "job": 1588,
+    "run": "20261119-minimal-ramfs-file-choice-same-filesystem",
+    "peer_filesystem": "ramfs",
+    "existing_option": "--switch-probe-peer-same-filesystem"
+  }
 }

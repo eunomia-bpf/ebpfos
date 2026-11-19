@@ -1263,3 +1263,29 @@ pathname selector, all-file proof or application throughput result. The other
 two discovered operations tables are prepared/published but not exercised by
 this ramfs/tmpfs probe. The minimal image and ELF retain their original size
 and timestamps; no kernel, unit, configuration, Native or boot image was rebuilt.
+
+
+The existing same-filesystem peer control also passes on this image: 1588,
+trial 1795101870010159021, reader 4c3994cee9 containing 1beaf6efdc, 15:24:30–36
+UTC. Both files have different ramfs inodes. Old handles remain unbound;
+new handles for both files select the published table and JIT callback. Both
+retained selected handles keep it after withdrawal, while fresh handles revert
+to the original callback and unbound state. Eleven actual handle rows and ten
+exact transfers (five 38-byte target, five 36-byte peer) pass. The selected
+callback matches JIT root address ffffffffa020715c. Three operations tables
+publish/restore, with zero errors. This directly shows matching new objects
+are both selected, rather than claiming a unique pathname or inode filter.
+No extra image, source version, package or observer is built for this follow-up.
+Its existing host node passes in 2.72 seconds, with real shell syntax checks
+for mixed/same filesystem scripts and mocked guest/package inputs; no public
+node is added. The same raw and CSV retain actual guest evidence separately.
+
+The second run is too short for the host recorder to capture a sample:
+maximum host load, host duration and scheduler wait stay undefined, not zero.
+It overlaps fork diagnostic 1579, so no host-exclusivity or performance claim
+follows. New case-control CSV `target_seconds` fields now read each retained
+`times.txt` (1581–1588: 101,99,2,0,3,78,6,4). Earlier appended fields used queue
+wall durations; this correction changes the observer record to its column's
+existing meaning. Queue receipts and original logs stay intact. These setup
+seconds are not workload timings or paper numbers. The separate fork pilot's
+target field is likewise corrected from queue wall eight to target seven.
