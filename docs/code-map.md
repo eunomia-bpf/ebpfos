@@ -1970,6 +1970,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
 | Inventory final refusal diagnostics and native-sequence source forms; rank retained compiled Source without load verdicts; signatures partition definitions, and family/template/opcode rankings distinguish overlapping incidence from sole-family candidates and final marker diagnostics. | [refusals.py](../tools/eval/refusals.py) |
 | Counts use original definitions and failed evidence stays unknown. | [test_measure.py](../tools/eval/test_measure.py) |
+| Share private result-I/O assertions within the existing measurement node, with no separately collected test item. | [test_measure_io.py](../tools/eval/test_measure_io.py) |
 
 ### tools/eval/baselines
 
