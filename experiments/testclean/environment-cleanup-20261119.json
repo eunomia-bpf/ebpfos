@@ -1,5 +1,5 @@
 {
-  "status": "first and section-metadata batches complete; repository-wide migration continues",
+  "status": "first, section-metadata and SDK-staging batches complete; wider migration and legacy caller repair continue",
   "before_revision": "36986f4bbd",
   "after_revision": "57928924c0",
   "frozen_kernel": "7538567c23",
@@ -123,10 +123,29 @@
       "changed_recipe_dry_run": "pool-preparation control with native/tools/exporter prerequisites marked old; commands printed only",
       "kernel_image_unit_builds": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "obsolete test-tools header staging",
+      "before_revision": "baf362981f",
+      "after_revision": "06d794eebf",
+      "selectors_removed": 1,
+      "selector": "EBPFOS_TEST_TOOLS",
+      "os_environ_occurrences_removed": 6,
+      "all_tracked_Python_occurrences": {"before": 314, "after": 308},
+      "outside_archive_history_proto_occurrences": {"before": 252, "after": 246},
+      "SDK_header_consumers_updated": 2,
+      "unused_imports_removed": 19,
+      "host_control": {"job": 974, "trial": "1795085699768208598", "result": "1 passed", "pytest_seconds": 2.09},
+      "collection": {"job": 975, "trial": "1795085701424248834", "result": "22 collected", "pytest_seconds": 3.12, "guest_items_executed": 0},
+      "validation_scope": "shared SDK library lookup with tool location mocked and any header staging treated as a host-control failure; affected guest entries imported/collected",
+      "request_tree_alias": "/workspaces/repository/../store/trees/edit-loop-native",
+      "request_tree_note": "collection-only request resolves to the same existing /workspaces/store/trees/edit-loop-native; no new tree or build",
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
-    "Legacy test-tools header staging and scratch selection",
+    "Repair the module-storage constant-result launcher's remaining legacy input handoff",
     "Compiler environment ABI still read by the frozen LLVM tools; preserve the compiler and image freeze",
     "Shared guest transport, receipt journaling and runtime library selections",
     "Guest-controller internal environment switches retained for installed inputs"

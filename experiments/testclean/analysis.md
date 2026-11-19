@@ -4319,3 +4319,21 @@ The completed group preserves behavior at its configuration boundary. It
 adds no test item, compiled output, guest execution or definition proof. The
 machine-readable record retains the two source snapshots and raw paths;
 the wider environment migration continues.
+
+### Shared SDK headers, November 19
+
+The obsolete test-tools directory selected a header staging copy. Its only
+two live value consumers now take the UAPI beside the same selected shared
+libbpf archive. Nineteen other imports were unused. Removing those imports,
+the copy and directory startup/forwarding leaves no current consumer of
+`EBPFOS_TEST_TOOLS`; historical comparison namespaces and archived code remain
+as recorded. No new header, library or build tree is created.
+
+From `baf362981f` to `06d794eebf`, six more `os.environ` occurrences disappear:
+314 to308 in all tracked Python, or252 to246 outside archive/history/proto.
+Host974 passes one existing item in2.09 seconds and verifies a selected SDK
+lookup while rejecting attempted header staging, with the tool locator
+mocked. Collection975 finds22 affected guest entries in3.12 seconds and runs
+none. Its literal tree argument contains `repository/../store`, resolving to
+the existing shared tree; it creates no alternate tree. This is a host
+configuration result, with zero new compiler/library/image builds or proofs.

@@ -107,6 +107,13 @@ raw-directory prefix. At `fb3fb173ea`, all tracked Python contains 314
 occurrences, or 252 outside archive/history/proto. The two completed batches
 therefore remove 154 occurrences across 16 named groups; these remain scoped
 source observations, not new verified-definition results.
+The SDK-staging group passed host control 974 (one existing item, 2.09 seconds)
+and collection 975 (22 items, 3.12 seconds, none executed). The library lookup
+is mocked, so validation builds no library or compiler. At `06d794eebf`, the
+same occurrence counts are 308 for all tracked Python and 246 outside the
+archive/history/proto scope. Obsolete staging copies are no longer created;
+archived source and raw data are preserved. Repository-wide migration and
+legacy producer handoff repair continue.
 
 ## Principles
 
