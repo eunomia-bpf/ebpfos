@@ -3,14 +3,16 @@ import csv, gzip, io, json, os, subprocess
 from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 from tools.common import run_logged
 from tools.aot.elf import sections as elf_sections
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.fixture(scope='module')
 def unused_objects(request,tmp_path_factory, *, supplied=None, generator=None):
-    if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the retained image vmlinux')
+    supplied = supplied or case_option(request, '--btf', type=Path)
+    generator = generator or case_option(request, '--codegen', type=Path)
+    if not supplied:pytest.skip('provide the retained image --btf in --guest-config')
     work=tmp_path_factory.mktemp('unused-arguments');output=request.config.getoption('--guest-results')/'unused-arguments'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(work)]
@@ -18,7 +20,7 @@ def unused_objects(request,tmp_path_factory, *, supplied=None, generator=None):
     (work/'native_types.h').write_text(run_logged([header, supplied, 'anon_inode_getfile', 'try_module_get'], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True).stdout)
     loader=work/'check';run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
     files={'check':loader};
-    if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
+    if not generator:pytest.skip('provide the production native-ABI --codegen in --guest-config')
     for case in range(14):
         before=work/f'before-{case}.bc';bc=work/f'case-{case}.bc';obj=work/f'case-{case}.o'
         run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/unused_arguments.bpf.c', '-o', before], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
@@ -96,9 +98,11 @@ def test_unused_argument_attachments(request,unused_objects):
 @pytest.mark.parametrize('kind',['opaque','callable','dynptr'])
 def test_native_opaque_arguments(request,tmp_path,kind, *, codegen=None, supplied=None, baseline=None, callback_baseline=None, unused_argument_packager=None, callback_address_baseline=None, unused_argument_types=None, callback_baseline_btf=None):
     """Native argument roles preserve their declared address, callable and memory contracts."""
+    supplied = supplied or case_option(request, '--btf', type=Path)
+    codegen = codegen or case_option(request, '--codegen', type=Path)
     from tests.toolchain import build
     from tools.aot.frames import frames
-    if not codegen:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
+    if not codegen:pytest.skip('provide the production native-ABI --codegen in --guest-config')
     image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')
     library=libbpf();packager=unused_argument_packager or build('../aot/census_unit.cpp')
@@ -110,7 +114,7 @@ def test_native_opaque_arguments(request,tmp_path,kind, *, codegen=None, supplie
                     library,'-lelf','-lz','-lzstd','-o',exporter],check=True)
     callback_targets=kind=='callable' and bool(supplied)
     if kind=='dynptr' or callback_targets:
-        if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image vmlinux')
+        if not supplied:pytest.skip('provide the matching image --btf in --guest-config')
         header=tmp_path/'header'
         subprocess.run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',
                         library,'-lelf','-lz','-lzstd','-o',header],check=True)
@@ -348,7 +352,7 @@ def test_required_callback_arguments(request, tmp_path, *, candidate=None, basel
     if data_protocol:
         header=tmp_path/'header'
         run_logged(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
-        supplied=os.environ['EBPFOS_UNUSED_ARGUMENT_BTF']
+        supplied=case_option(request, '--btf', type=Path)
         (tmp_path/'task-native.h').write_bytes(subprocess.check_output([header,supplied,'wake_up_process']))
     source = tmp_path/'callback.c'
     source.write_text(r"""
@@ -708,7 +712,7 @@ def test_callback_owner_arguments(request, tmp_path, *, candidate=None, baseline
     from tests.toolchain import build
     from tools.aot.frames import frames
     import json
-    optional_owner=bool(os.environ.get('EBPFOS_CALLBACK_OPTIONAL_OWNER'))
+    optional_owner=case_option(request, '--optional-owner', flag=True)
     callback_input=bool(callback_input)
     callback_joins=bool(callback_join)
     callback_forward=bool(callback_forward)

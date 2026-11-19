@@ -2,18 +2,18 @@
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 from tools.common import run_logged
 ROOT=Path(__file__).resolve().parents[2]
 @pytest.mark.guest
 def test_pointer_globals(request,tmp_path, *, supplied=None):
-    if not supplied:pytest.skip('set EBPFOS_POINTER_GLOBALS_MODULE to the matched fixture module')
+    supplied = supplied or case_option(request, '--module', type=Path)
+    if not supplied:pytest.skip('add the matched fixture --module to --guest-config for this test')
     module=Path(supplied)
-    btf=Path(os.environ['EBPFOS_POINTER_GLOBALS_BTF'])
+    btf=Path(case_option(request, '--btf', type=Path))
     output=request.config.getoption('--guest-results')/'pointer-globals'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]

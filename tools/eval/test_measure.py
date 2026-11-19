@@ -1068,6 +1068,16 @@ class Measurement(unittest.TestCase):
             self.assertEqual(test_generated_operations_kvm.options(request).inputs, root/'common')
             self.assertEqual(case_arguments(config, 'runtime/tests/test_image_link_kvm.py::test_image_link'),
                              ['--inputs', str(root/'directory')])
+            from tools.kvm_guest import case_option
+            config.write_text(json.dumps({request.node.nodeid:
+                ['--btf', str(root/'image.btf'), '--codegen', str(root/'codegen'), '--optional-owner']}))
+            self.assertEqual(case_option(request, '--btf', type=Path), root/'image.btf')
+            self.assertEqual(case_option(request, '--codegen', type=Path), root/'codegen')
+            self.assertTrue(case_option(request, '--optional-owner', flag=True))
+            self.assertIsNone(case_option(request, '--inputs', type=Path))
+            self.assertEqual(case_option(request, '--modes', default='oracle,objects'), 'oracle,objects')
+            request.config.getoption = lambda name: None
+            self.assertFalse(case_option(request, '--optional-owner', flag=True))
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
