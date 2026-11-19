@@ -925,7 +925,7 @@ exit "$status"
     if probe:
         from runtime.native.native_build import observer_module
         from tools import toolchain
-        files['handle_binding_fixture.ko'] = observer_module(
+        files['handle_binding_fixture.ko'] = a.switch_observer or observer_module(
             a.tree/'build', a.tree/'kernel', a.tree/'runtime-observer',
             pahole=ROOT/'scripts/pahole-globals.sh', fixture=ROOT/'runtime/tests/handle_binding_fixture.c')
         files['file-choice-probe'] = toolchain.path('file-choice-probe')

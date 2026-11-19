@@ -31,6 +31,7 @@ perf-case-switch-component:
 perf-case-switch-prepare perf-case-switch-run:
 	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) $(if $(PERF_SWITCH_PACKAGE),--switch-package $(PERF_SWITCH_PACKAGE),) \
+	 $(if $(PERF_SWITCH_OBSERVER),--switch-observer $(PERF_SWITCH_OBSERVER),) \
 	 $(if $(PERF_SWITCH_OBJECTS),--switch-objects,) $(if $(PERF_SWITCH_PROBE_FILE),--switch-probe-file $(PERF_SWITCH_PROBE_FILE),) $(if $(PERF_SWITCH_PEER_FILE),--switch-probe-peer-file $(PERF_SWITCH_PEER_FILE),) $(if $(PERF_SWITCH_PEER_SAMEFS),--switch-probe-peer-same-filesystem,) $(if $(PERF_SWITCH_PROCESS_TREE),--switch-process-tree,) --switch-application $(or $(PERF_SWITCH_APPLICATION),nginx) $(patsubst perf-case-%,%,$@)
 .PHONY: perf-case-switch-original-control perf-case-switch-original-prepare
 # Reuse the original-body witness producer. Prepare against the newly built
