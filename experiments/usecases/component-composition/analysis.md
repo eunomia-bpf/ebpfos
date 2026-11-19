@@ -8699,3 +8699,30 @@ The counting tool and its own trap are in `probe_loads.py` and
 `test_probe_loads.py`: `BPF_MEM` is 0x60 and `BPF_PROBE_MEM` 0x20
 (`include/linux/filter.h:84`), so a plain load (`0x71`) sits one bit from a
 probe load (`0x31`), and the first version of the tool counted the plain set.
+
+### First measured share: a 60-object sample of batch 000, and the reason it reads zero
+
+`tools.aot.export --dump-jited` over the first 60 entries of census batch 000
+(`raw/probe-loads-mini-20261119`, one guest, `rc 0`, `--load-cpu-seconds 60`):
+**44 verified, 15 rejected, 1 budget_exceeded**, and the 44 verified bodies
+carry **0 probe loads between them** — 1,846 instructions, 0 uses of the
+`address_word` branch (`probe-reads.csv`, one row per body).
+
+The zero is explained, not an artefact, and the disassembly says why. These
+bodies read through **constant addresses**: `r2 = 0x0 ll` then
+`r2 = *(u32 *)(r2 + 0x5c)` (entry 7's `x86_pmu_aux_output_match`,
+`inputs/prepared/0_7/bound.o` instructions 1–3). The branch itself excludes
+that case — it marks `probe_load` only when
+`!tnum_is_const(reg->var_off) || reg->var_off.value < 0xffffffff80000000`
+(`verifier.c:10275-10277`), i.e. a constant that is not a linked-image address
+needs no fault-handled read. So a body built from `ll`-loaded absolute
+addresses does not use the branch at all, and after verification its loads stay
+`LDX | MEM` (entry 7: 27 plain, 0 probe; entry 8: 9 plain, 0 probe).
+
+**What this establishes, and what it does not.** It establishes that the count
+works and that the zero case is reachable and common: in this sample the branch
+has **no users**, because these definitions dereference addresses baked into
+the body. It does **not** give the image's share — 44 bodies of 22,061 in one
+of eighteen batches, and the batch's first sixty entries by name are not a
+random sample. The remaining batches are the longer run; the criterion for
+reading them stays as fixed above.
