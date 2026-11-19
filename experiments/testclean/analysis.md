@@ -4990,3 +4990,47 @@ this is not a claim of removing a project variable or meeting the global
 duplication goal. Earlier whole-source counts keep their source attribution.
 Measurement definitions and the compiler/image freeze are unchanged, with
 zero new definition proofs.
+
+### Remaining AOT report CSV writers, November 19
+
+`1eb4af1b80` consolidates ten complete-table CSV writer sequences across
+`boot_scope`, `compare_bodies`, `native_scope`, `export` and `census_export`
+using the existing `write_csv_stream`. Field order, LF, extra-field policy,
+empty-input behavior and direct-file failure effects stay with the callers.
+The export collector still opens both gzip streams and writes both headers
+before any rows, then writes each table's rows without another header.
+Compression, publication and row/status selection are unchanged. The native
+scope entry retains direct script use through the ordinary repository-root
+bootstrap; its help also succeeds from `/var/tmp` with empty PYTHONPATH.
+
+| Control | Source/setup | Result | Evidence under `/workspaces/store/trees/edit-loop-native/raw/` |
+| --- | --- | --- | --- |
+| Existing measurement I/O item, queue1014 | `1eb4af1b80`,16workers/4GiB | 1 passed,3.04s | `steps-kops-aot-report-csv-host-20261119/kops-host-controls.log` |
+| Retained-row CSV replay, same job | Original job867 batch000, kernel `035a7de11875633b2ab5a865237db641808d599f` | 2016rows byte-equal to an independent original-dialect rendering | `report-csv-aot-report-csv-host-20261119/csv-control.json`; step log `steps-kops-aot-report-csv-host-20261119/kops-report-csv-controls.log` |
+
+The replay reads only saved
+`verified-batch-control-batch-000-20261116T221447Z/objects/verifications.json`.
+The experiment's existing controls module exposes this metadata-only mode;
+it reuses the production summarizer and compares every `entries.csv` byte
+with the original DictWriter rendering of the same sorted records. The
+explicit batch tag fills missing batch metadata; verdict fields are kept.
+The output control receipt records zero new loads and compiler calls.
+It neither inspects the current image nor creates a source/image snapshot.
+The summarizer's ordinary scope text describes the historical input loads,
+not a new load by this control. Original resource/uncertainty limitations
+remain; the old batch is not promoted to a new complete census or proof.
+
+Both targets were dry-run before submission. The host item covers existing
+serializer contracts; the raw replay specifically checks census entries.
+Other report/export branches were reviewed but not all executed. No new
+pytest item or production admission check is added. Tests containing actual
+C/BPF fixture compilation were not needed for this metadata check. Compiler,
+unit, library, kernel and image builds, guest runs and new proofs are zero.
+Measurement definitions/settings and all original raw remain unchanged.
+
+The five production files change+21/-30lines (net -9). The independent
+experiment control and make target add33lines, so combined source is net
++24. This is bounded production deduplication with explicit validation cost,
+not achievement of the whole-framework seventy-percent reduction goal.
+No environment interface is migrated by this batch; live frozen/standard
+consumers found during the caller review remain supported.
