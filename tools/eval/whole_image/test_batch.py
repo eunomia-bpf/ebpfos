@@ -139,6 +139,31 @@ class Results(unittest.TestCase):
             (unknown/names[0]/'summary.json.gz').write_bytes(packed(dict(
                 raw=str(unknown/names[0]), diagnostic=False, canonical_source_inputs=canonical), 'utf-8'))
             self.assertIsNone(report.previous_source_report(unknown, before, canonical))
+            # A nonmatching newer source needs no image metadata. Its unused
+            # identity must not prevent selecting an older matching report.
+            for storage in ('archive', 'live'):
+                for source_kind in ('different', 'absent', 'unknown'):
+                    case = root/(storage+'-skip-'+source_kind); case.mkdir()
+                    older = dict(raw=str(case/names[0]), diagnostic=False,
+                                 canonical_source_inputs=canonical, comparison_inputs=context)
+                    newer = dict(raw=str(case/names[1]), diagnostic=False)
+                    other = dict(canonical, source_btf='other-source-types')
+                    if source_kind != 'absent':
+                        newer['canonical_source_inputs'] = other if source_kind == 'different' else None
+                    identity_bytes = (packed(dict(input=other), 'utf-8') if source_kind == 'absent'
+                                      else b'unused invalid identity')
+                    for name, data, identity_bytes in [(names[0], older, b'unused invalid identity'),
+                                                       (names[1], newer, identity_bytes)]:
+                        if storage == 'archive':
+                            (case/'wk-history').mkdir(exist_ok=True)
+                            archive(case/'wk-history'/(name+'.tar.gz'), [
+                                ('summary.json.gz', packed(data, 'utf-8')),
+                                ('identity.json.gz', identity_bytes)])
+                        else:
+                            (case/name).mkdir()
+                            (case/name/'summary.json.gz').write_bytes(packed(data, 'utf-8'))
+                            (case/name/'identity.json.gz').write_bytes(identity_bytes)
+                    self.assertEqual(report.previous_source_report(case, before, canonical), older)
 
     def test_host_resource_stop_is_retained_and_retried_instead_of_reused(self):
         with tempfile.TemporaryDirectory() as tmp:
