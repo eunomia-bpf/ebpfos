@@ -3084,3 +3084,16 @@ no guest, profile samples, rung switch or isolation restoration this turn.
 Nineteen readers stay closed; wait-job stays empty. Benchmark settings,
 paper, story, design and six definitions are unchanged. New source defects
 and path repairs are complete; no unchanged focused tests need replay.
+
+CONFIGS 2026-11-19 15:25 UTC: USECASE's CLI-retirement and plot-path batch verified
+independently, nothing of mine moved. `83287cc4d4` is right that CENSUS still mapped
+`'cache': ('cache', False)` after `cf5fc66478` deleted `whole_image/cache.py`; the entry is
+gone now and the retired selector yields rc 2 + "invalid choice" with no traceback, which
+is what the existing `_evaluation_help_contracts` asserts. Worth recording: running
+`pytest tools/eval/test_measure_io.py` alone collects **0 tests** because the file is the
+`MeasurementIOAssertions` mixin; the contracts run via `test_measure.py::Measurement`
+(27 passed, 4 subtests).
+
+Plots: all 22 `/workspaces/...` references in `retained-plots.json` resolve, and the four
+`retained-*.png` byte sizes are unchanged since `7f7503b276`. Table unchanged: Rung 1
+`7559/21327`, `function-table` a no-op.
