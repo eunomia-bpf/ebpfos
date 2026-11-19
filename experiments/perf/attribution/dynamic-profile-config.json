@@ -5,8 +5,14 @@
   "official_pair_settings": "Existing perf-pairs target, unchanged: ten alternating fork pairs and ten syscall/application cycles, individual host vCPUs 0-3",
   "diagnostic_profile": {
     "target": "perf-dynamic-profile",
-    "workloads": ["fork", "file-stat"],
-    "images": ["native", "aot"],
+    "workloads": [
+      "fork",
+      "file-stat"
+    ],
+    "images": [
+      "native",
+      "aot"
+    ],
     "guest_seconds": 2400,
     "requested_qmp_rounds": 30000,
     "interval_seconds": 0.1,
@@ -18,7 +24,11 @@
   "mapped_page_diagnostic": {
     "target": "perf-dynamic-profile",
     "workload": "fork",
-    "pages": [0, 256, 4096],
+    "pages": [
+      0,
+      256,
+      4096
+    ],
     "bytes_touched_per_requested_page": 4096,
     "program_mode": "syscall-bench fork-map",
     "page_geometry": "Retain MADV_NOHUGEPAGE errno plus available smaps page-size observations",
@@ -30,15 +40,16 @@
     "requested_qmp_rounds": 80,
     "scope": "Observer qualification on the current minimal image; neither a long profile nor an isolation performance claim"
   },
-  "execution_state": "Original frozen isolation pair departed before USECASE login returned: Native at 04:55 and AOT at 05:52 on 2026-11-19. Recovery decision c69db6667c supersedes the prior no-restoration self-restriction: CONFIGS restores the same frozen sources incrementally after its build/live chain in the same canonical slots, then USECASE readers run serially. Actual restored artifact identities remain distinct from original 1495 evidence.",
+  "execution_state": "Coordinator 2026-11-19 08:28 UTC: no image/config/export/native/boot build or rung switch; the isolation image is gone and is not rebuilt. Use retained raw with actual image labels.",
   "recovery_readers": {
-    "dependency": "Actual CONFIGS recovery task 1555 after 1541; USECASE readers 1556 through 1574 are submitted as a serial dependency chain. Their exact request paths are in frozen-readers-20261119.json; these are queued tasks, not completed results.",
+    "dependency": "Historical 1555 -> 1556-1574 chain failed by dependency; closed without execution, not a future queue plan",
     "ordering": "Unchanged perf-pairs plus contention report; fork Native/AOT long profiles and compare; file-stat AOT/Native long profiles and compare; separate 0/256/4096-page fork diagnostic; unchanged cyclictest and ros2_control pairs; fresh operations component preparation and case-study-4 Native/AOT lifetime controls",
     "mapping_profile_seconds": 300,
     "mapping_sample_scope": "Supplementary mapping-size diagnostic, not the 30000-sample baseline profile or the official BusyBox fork ratio; actual samples and page geometry remain reported",
     "case4_preparation": "Discover and package against restored units and image, reusing existing runtime component tools; never replay the pre-freeze closure on changed kernel layouts",
     "host_scope": "Serial Workspace dependencies prevent known guest overlap; recorded host snapshots, other guests/jobs, scheduler spans and steal decide whether the resulting cohort is quiet. Namespace visibility limits stay explicit.",
-    "source_freeze": "No compiler or kernel source changes; runtime component preparation reads existing Source units and rebuilds neither a kernel nor a Source unit"
+    "source_freeze": "No compiler or kernel source changes; runtime component preparation reads existing Source units and rebuilds neither a kernel nor a Source unit",
+    "disposition": "No recovery or resubmission. Settings below document the unexecuted plan only."
   },
   "recovery_identity": {
     "original_job": "1495",
@@ -52,8 +63,22 @@
     "original_runtime_symbol_scope": "Runtime kallsyms, not a full ELF .symtab reference; preserve module/JIT and KASLR scope when comparing",
     "original_complete_elf_symbol_reference": null,
     "restored_symbol_capture": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261119-frozen-exclusive/image-symbols",
-    "capture_task": "1556 prepends perf-image-symbols before perf-pairs, revision 0e2ca61009",
+    "capture_task": "Historical 1556 request, unexecuted after dependency failure",
     "capture_format": "Unfiltered llvm-readelf-18 --symbols --wide for Native and AOT, plus existing input size/mtime records; no image copy, hash or admission gate",
-    "comparison_state": "Pending task 1555 output and a complete retained original ELF symbol-table reference; do not pre-assert equality or transfer original measured numbers"
+    "comparison_state": "Closed without a rebuilt image or equality verdict. No same-identity restoration is authorized; original 1495 metadata remains historical evidence."
+  },
+  "current_images": {
+    "observed_utc": "2026-11-19T09:00:00Z",
+    "aot": {
+      "configuration": "01-minimal",
+      "bytes": 4404224,
+      "mtime_ns": 1795067538965799182
+    },
+    "native": {
+      "configuration": "02-network",
+      "bytes": 4146176,
+      "mtime_ns": 1795072083052130591
+    },
+    "scope": "Mixed configurations; not a paired baseline. Rung metadata was set to minimal at 08:24 and does not identify the network Native image."
   }
 }
