@@ -27,7 +27,6 @@ resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
 def pytest_addoption(parser):
-    parser.addoption('--compiler-config', type=Path, help='JSON mapping compiler helper paths to complete argument lists')
     parser.addoption('--guest', action='store_true', help='run real KVM tests')
     parser.addoption('--kernel-image', type=Path, help='existing kernel bzImage')
     parser.addoption('--guest-results', type=Path, help='raw guest output directory')
@@ -37,7 +36,8 @@ def pytest_addoption(parser):
     parser.addoption('--tier-loader', type=Path, help='existing image-link loader for tier controls')
     parser.addoption('--aot-export', type=Path, help='existing exporter for empty-plan controls')
     parser.addoption('--minimal-holders-inputs', type=Path, help='prepared reader and source/native holder inputs')
-    parser.addoption('--guest-config', type=Path, help='JSON mapping guest node IDs, test files or case directories to argument lists')
+    parser.addoption('--guest-config', '--compiler-config', type=Path,
+                     help='shared JSON mapping case/helper paths, node IDs or guest directories to argument lists')
 
 
 @pytest.fixture

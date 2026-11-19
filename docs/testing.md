@@ -91,7 +91,8 @@ its completion with FileCheck. Shared fixtures build current compiler tools
 with LLVM 18, the kernel's libbpf headers and PIC libbpf. `JOBS` controls pytest
 workers. Historical comparisons require the original compiler
 and input; pytest reports those cases as skipped until supplied. Set
-`--compiler-config=/path/to/compiler-inputs.json` to a JSON mapping from
+the shared `--guest-config=/path/to/case-inputs.json` (also accepted as
+`--compiler-config`) to a JSON mapping from
 helper path to its complete argument list. Temporary `--out`/`--work` options
 are supplied if omitted. The current compiler is never used as a substitute
 for an archived baseline.

@@ -27,7 +27,7 @@ def compiler_suite(configuration=None):
 class CompilerCase(pytest.Item):
     def runtest(self):
         from lit.Test import Test, UNSUPPORTED
-        runner, suite = compiler_suite(self.config.getoption('--compiler-config'))
+        runner, suite = compiler_suite(self.config.getoption('--guest-config'))
         case = Test(suite, self.path.relative_to(HERE).parts, suite.config)
         result = suite.config.test_format.execute(case, runner)
         if result.code == UNSUPPORTED:

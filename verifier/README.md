@@ -23,7 +23,7 @@ input tree is read without its lock and is never an output destination.
 
 CLI controls also have specifications in `tests/compiler/cases/` and use the
 same pytest entry. They require their original prepared tools through
-`--compiler-config`; missing inputs are explicit skips, not successful
+the shared `--guest-config` (`--compiler-config` is an alias); missing inputs are explicit skips, not successful
 checks. The old separate test recipe is retained in
 `archive/tests/legacy-verifier-test.mk`. The standalone build target remains
 local to this directory and connects no check to the image pipeline.
