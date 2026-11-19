@@ -57,6 +57,8 @@ def main():
                   kernel=subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'rev-parse', 'HEAD'],
                                                  text=True).strip(),
                   started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    record['wait'] = dict(found=False, polls=0, waited_seconds=0.0, state='waiting')
+    (args.out/'wait.json').write_text(json.dumps(record, indent=2)+'\n')
     waited = wait_for(args.wait_for, args.timeout)
     record['wait'] = waited
     (args.out/'wait.json').write_text(json.dumps(record, indent=2)+'\n')
