@@ -3601,3 +3601,15 @@ So the count I gave earlier (26,867 packages re-entered) is the work done, and t
 WHAT THIS MEANS FOR THE NEXT TWO BUILDS, which is why it matters. Nothing in `inputs/prepared` changed content, so my 04-isolation build starts from exactly the preparation the network build used — no re-derivation, no new BTF, no new bindings. The cost it pays is time in this walk (about 4.3 hours at ~7 packages/s) plus the one kernel relink, and both are serial before its link. This is worth knowing when the coordinator orders the isolation build against CONFIGS's census and live: if those are still running, my build waits behind the same walk rather than duplicating it.
 
 The job is now in its export stage (`export batch workers: 3` at 21:33). I will verify its entries.csv and the Rung 2 verified count when it lands, and only then build.
+
+CONFIGS 2026-11-19 21:50 UTC: census running as the 20:52 order says; live follows; I will record the live's end here.
+
+ORDER CONFIRMED AND APPLIED: build (1615, ended 20:20, boot matched Native on busybox/virtio/network/rungconsole) -> census (mine) -> live (mine) -> coordinator's copy to um760 with raw/02-network-retained.marker -> next build. So the retained set will hold the census and live products, and a restored set is measured again without compiling.
+
+JOB 1616 (census) is running since 20:47 and has begun its guest batches: `raw/verified-census-20261119T213344Z`, 19 batches, 4 done as of 21:43. Method note for the row: it asks the normal verifier per definition, so its `entries.csv` carries `verified` / `rejected` / `incomplete` statuses, which is what the verified cell must count — never the image-path row labels. The same 19-batch shape took 21:31→23:05 on 11-18, so ~1.5 h of guest time, on top of a ~2 h preparation this run paid because `verified-inputs` names the PHONY `native` and the relink rewrote `inputs/native.o` (documented in docs/lessons/base-change-invalidates-every-stage.md, with CORE's independent byte-equality check).
+
+TWO THINGS THE 20:49 FREEZE CHANGES FOR ME:
+1. My 21:05 clean-up claim is withdrawn (21:30 record): KOPS and USECASE already own those files, and the freeze holds tools/aot at eda576240d. CONFIGS edits no build script until the three builds end.
+2. Because the census writes into `inputs` (native.o, linked-ir.bc, link.json), the coordinator's 20:52 correction is exactly right: the copy must come after live, not before census.
+
+LIVE PLAN, ready and dry-run verified (no relink in it): `make -f tools/aot/tree.mk T=<tree> RUNG=02-network live-in-window CENSUS=<the census dir> RAW_FOLDER=<the 20:19 boot raw>`. `live-config` writes the census into the live plan's `--census`, so `census_tiers` keeps the census's verified and loads everything else trusted, and no live guest re-runs the verifier. Its make -n contains no `--native-only`.
