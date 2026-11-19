@@ -22,7 +22,7 @@ Later observations of mutable input paths, compared with the earliest retained r
 | definitions | 26864 |
 | compiled | 26864 |
 | running_ebpf_from_boot | 26863 |
-| verified | 26863 |
+| verified | 26863 (image-path label, not a verdict: see below) |
 | live_replaceable | unknown |
 | native | 1 |
 
@@ -35,6 +35,8 @@ Refused definitions by verifier class, over the whole image (every refused defin
 | — | None recorded | — | — | — |
 
 Recorded entries by tier: pipeline_bug 1 verified 26863.
+
+`verified` here is the export's per-body tier, not a count of the normal verifier's verdicts: the image path loads every body through `BPF_F_TRUSTED_KERNEL` and asks the verifier nothing. The value equals `running_ebpf_from_boot` exactly and 0 definitions are refused above, which is the shape of a label rather than a verdict. The configuration's own measured verified count is its 11-13 verification stage: 11,800 of 25,987 (14,187 trusted), kernel `9cd6d3bb60`.
 
 Observed failures:
 
