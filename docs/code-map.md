@@ -673,7 +673,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Reverse the recorded finite-pointer result codec. Pointer PHIs/selects use the same edges and conditions as the encoded result; no new condition runs. | [native_symbol_abi.h](../tools/aot/native_symbol_abi.h) |
 | Load A1 objects through Linux's real alternatives/static-key/static-call patchers. | [patch_probe.py](../tools/aot/patch_probe.py) |
 | Restore source section placement for AOT definitions and derived helpers. | [place_sections.py](../tools/aot/place_sections.py) |
-| Prepare an AOT export batch from the retained whole-image source inputs. | [prepare.py](../tools/aot/prepare.py) |
+| Prepare an AOT export batch from the retained whole-image source inputs; share ordered object/frame input selection between census batches and live transactions. | [prepare.py](../tools/aot/prepare.py) |
 | Prepare pools and target KOperation bindings in one reusable input directory. | [prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) |
 | Resolve compiled callees absent from the producer's native BTF namespace. | [prepare_imports.py](../tools/aot/prepare_imports.py) |
 | Re-emit prepared boot inputs with a repaired upstream BPF backend. | [reemit.py](../tools/aot/reemit.py) |

@@ -18,7 +18,7 @@ import time
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
-from tools.aot.prepare import pool_labels
+from tools.aot.prepare import plan_inputs, pool_labels
 from tools.aot.outputs import set_aside
 from tools.common import write_csv_stream
 
@@ -104,11 +104,8 @@ def _run(args):
         old_lines = (folder/'image.tsv').read_text().splitlines() if (folder/'image.tsv').is_file() else []
         inputs = ({'field-authority.tsv': files['field-authority.tsv']}
                   if 'field-authority.tsv' in files else {})
-        for index, line in enumerate(lines):
-            fields = line.split('\t')
-            for name in (fields[0], fields[4]):
-                if name != '-':
-                    inputs[name] = files[name]
+        for name in plan_inputs(lines):
+            inputs[name] = files[name]
         write_if_changed(folder/'image.tsv', '\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
         batch_pools = pool_labels(pools, indices)
