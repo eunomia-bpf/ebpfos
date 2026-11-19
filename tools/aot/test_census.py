@@ -1725,6 +1725,45 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         progress = json.loads((interrupted['output']/'progress.json').read_text())
         assert not progress['complete'] and progress['rows'] == 1
         assert progress['planned_batches'] == 4
+
+        # An interrupted collector must stop queued batches before waiting
+        # for its current guest: that wait lets a worker pick the next batch.
+        from threading import Event
+        second_started, release_second, late_started = Event(), Event(), Event()
+        cancelled = dict(options, output=tmp_path/'cancelled', run=tmp_path/'cancelled-logs')
+        class CancellingProcess(ExportProcess):
+            def __init__(self, command, **kwargs):
+                super().__init__(command, **kwargs)
+                self.label = Path(command[command.index('--output')+1]).parent.name
+                if self.label == 'batch-001':
+                    second_started.set()
+                elif self.label == 'batch-002':
+                    late_started.set()
+            def wait(self, timeout=None):
+                if self.label == 'batch-001':
+                    if timeout is None:
+                        assert release_second.wait(5), 'collector did not stop its guest'
+                    else:
+                        # The collector is waiting outside its child lock.
+                        # Let the worker finish and expose a late launch.
+                        late_started.wait(2)
+                return self.returncode
+            def terminate(self):
+                release_second.set()
+        def cancel_after_checkpoint(path, text):
+            write(path, text)
+            if path == cancelled['output']/'progress.json':
+                assert second_started.wait(5), 'second batch never started'
+                raise KeyboardInterrupt
+        with monkeypatch.context() as stopping:
+            stopping.setattr(census_export, 'guest_capacity', lambda _: 1)
+            stopping.setattr(census_export.subprocess, 'Popen', CancellingProcess)
+            stopping.setattr(census_export, 'write_if_changed', cancel_after_checkpoint)
+            with pytest.raises(KeyboardInterrupt):
+                census_export.run(SimpleNamespace(**cancelled))
+        assert release_second.is_set()
+        assert not late_started.is_set(), 'queued batch started after collector interruption'
+
         lost = json.loads((options['output']/'transport-failures.json').read_text())
         assert [row['batch'] for row in lost] == ['batch-001']
         submitted.clear()
