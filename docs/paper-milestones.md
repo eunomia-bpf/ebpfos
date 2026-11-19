@@ -81,10 +81,14 @@ For each milestone, when reached:
     when the `01-minimal` rung build relinked it in place (4,404,224 B); the
     frozen image is identified by its own `images.json` records, not by what
     `inputs/aot.bzImage` is today. That `01-minimal` build is the **only** rung
-    image produced since, as of 2026-11-19 07:20: `02-network`'s build has been
-    attempted twice and both were terminated externally mid-`boot` (job 1537
-    SIGTERM after 60 min 29 s, job 1576 SIGKILL after 3 min 19 s, neither a
-    memory breach), and `03-filesystems` has not started, so every figure below
+    image produced since, and under the operator's 2026-11-19 08:25 order
+    ("禁止重新构建镜像???") it is the last one: no `tree.mk` image, `config`,
+    `native`, `export` or `boot` build runs again. `02-network` was attempted
+    twice and neither attempt produced an image -- job 1537 got SIGTERM after
+    60 min 29 s, and job 1576's wrapper got SIGKILL while its `make` went on
+    building for 44 minutes (a SIGKILL runs no handler, so `tools/jobs`' session
+    reap never ran), completing `config` and the Native link at 07:08 and dying
+    before the AOT link; `03-filesystems` never started. So every figure below
     comes from the frozen image or from the `01-minimal` relink, not from a
     network or filesystems image. 16 phases: every one `loader_rc 0`, `linked_entries 1`,
     `restored_entries 1`, `publication_error` and `restoration_error` 0,

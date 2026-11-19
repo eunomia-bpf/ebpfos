@@ -363,6 +363,47 @@ def main():
                 unmatched.append('%s: row %s vs file %s' % (row['run'], have, want))
         good &= check('runs rows match their judgement.csv', unmatched, [], 'runs-2026-11-19.csv')
 
+        # The phase columns must equal the run's own scoped.csv, counted the
+        # same way: a row is a summary of a file, so the file decides.
+        # Measured 2026-11-19 08:45 from four-scoped-20261118b/scoped.csv:
+        # 16 phases, 16 loader_rc 0, 16 linked+restored, 0 refused,
+        # 16 bodies_recorded, 16 in_flight_body_matches_phase.
+        drifted = []
+        for row in csv.DictReader(open(table)):
+            path = DEFAULT_TREE/'raw'/'components'/row['run']/'scoped.csv'
+            if not path.is_file():
+                drifted.append(row['run'] + ': no scoped.csv')
+                continue
+            phases = list(csv.DictReader(open(path)))
+            truth = (
+                str(len(phases)),
+                '%d of %d' % (sum(1 for p in phases if p['loader_rc'].strip() == '0'),
+                               len(phases)),
+                '%d of %d' % (sum(1 for p in phases
+                                  if p['linked_entries'].strip() == '1'
+                                  and p['restored_entries'].strip() == '1'), len(phases)),
+                str(sum(1 for p in phases
+                        if p['refused'].strip() not in ('0', 'false', 'False', ''))),
+                '%d of %d' % (sum(1 for p in phases
+                                  if p.get('bodies_recorded', '').strip() not in ('', '0')),
+                               len(phases)),
+                '%d of %d' % (sum(1 for p in phases
+                                  if p.get('in_flight_body_matches_phase', '').strip().lower()
+                                  in ('true', '1')), len(phases)),
+            )
+            # A row may carry a parenthetical after a count ("1 of 2 (left
+            # refused)"); the count is what must match, so only the leading
+            # token is compared and the note is left free.
+            def leading(value):
+                return value.split('(')[0].strip()
+            have = (leading(row['phases']), leading(row['loader_rc_all_0']),
+                    leading(row['linked_and_restored']), leading(row['refused_phases']),
+                    leading(row['bodies_recorded']), leading(row['body_matches_phase']))
+            if have != truth:
+                drifted.append('%s: row %s vs file %s' % (row['run'], have, truth))
+        good &= check('runs phase columns match their scoped.csv', drifted, [],
+                      'runs-2026-11-19.csv')
+
     # The 01-minimal rung's boot differential (job 1532, rc 0 on config and
     # boot): every workload it ran matched against Native. The rung exists as
     # one build, so a later claim that 02/03 were built can be read against
