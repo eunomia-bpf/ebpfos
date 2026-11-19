@@ -2158,3 +2158,43 @@ Runtime report correction 1e96309c3f also preserves actual zero busy samples,
 null shares with no denominator and empty-table headers. Focused host job
 1554 passes in 2.12 pytest seconds (29 target seconds), with no guest. It fixes
 a report defect; these queued profiles still supply no new performance result.
+
+### USECASE 2026-11-19 06:50 UTC — original identity reference and pilot scope
+
+Coordinator's 06:39 instruction is recorded: the restored isolation image
+must match 1495 in image size and vmlinux symbol table before the two builds
+are treated as one frozen image. Task 1555 is still Queued after 1541, so
+there is no rebuilt image to compare yet. Equality is pending, not established.
+
+Original 1495 evidence: pipeline 7a0b9ce85b, kernel 7538567c23, boot rc 0;
+raw/steps-20261118-freeze-image and its actual queue trial
+1795015746540054256 retain the execution record. Original AOT bzImage size is
+6,562,816 bytes, mtime 2026-11-18T17:15:35+00:00, independently recorded in
+raw/components/case2-v-uninit-byte-20261119/images.json. Its measurement raw
+raw/measure-20261118T171550Z/live/aot/batch-015-c09-rest/run/kallsyms.gz
+retains 142,837 runtime symbol rows, including _stext ffffffff81000000 and
+_end ffffffff83600000. This is runtime kallsyms evidence, not the complete
+original ELF .symtab with sizes, binding, visibility and sections. A complete
+original ELF table reference has not yet been located; CORE has the concrete
+reference-recovery task. Do not silently equate a name-only list or this
+runtime table with full ELF-symbol-table equality.
+
+While 1556 is still queued after 1555, its own request now prepends untimed
+perf-image-symbols at runtime revision 0e2ca61009, followed by the original
+perf-pairs and perf-paired-contention targets. It preserves input sizes and
+make timestamps and full unfiltered llvm-readelf-18 --symbols --wide tables
+for Native/AOT in raw/attribution/20261119-frozen-exclusive/image-symbols.
+No kernel, unit or image rebuild, extra image copy, own hash or admission gate
+is added. The exact revised command passes MAKEFLAGS=n preflight. Host-only
+1575 qualifies the capture on the current minimal pair in one target second;
+this is metadata, not a 1495 match or a new guest result. After 1555, compare
+actual size and symbol evidence and record the observed result here; retain
+any mismatch and do not transfer the original frozen numbers prematurely.
+
+The existing attribution analysis now explicitly corrects requests 1543–1549:
+1543–1545 are host-only controls, with no kernel boot; 1546–1549 actually boot
+the minimal AOT image (4,404,224 bytes, mtime_ns 1795067538965799182), with
+vmlinux 110,579,552 bytes /1795067531538804813. Both retained per-guest input
+records agree. RUNG=04-isolation in these historical requests is an invocation
+label, not proof of the executed configuration. Original requests/raw stay
+unchanged; these controls supply no isolation execution or performance claim.
