@@ -837,11 +837,12 @@ that block names a file and its size).
 | Configuration | Attempt | Kernel (gitlink at the receipt commit) | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|
 | 01-minimal | `2026-11-19` (receipt commit `db8d0ff333`) | `7538567c23` | `inputs/aot.vmlinux`, 110,579,552 B; this attempt's `image_times` records the bytes but no mtime | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
-| 02-network | `2026-11-15-02` (receipt commit `f4babafec5`) | `ec59ec433a` | `inputs/aot.vmlinux`, its 11-15 build; this attempt's `image_times` has no mtime and the path has been rewritten since | 26,864 | 26,864 | 26,863 | unknown | unknown | 1 |
+| 02-network | `2026-11-15-02` (receipt commit `f4babafec5`) | `ec59ec433a` | `inputs/aot.vmlinux`, its 11-15 build; this attempt's `image_times` has no mtime and the path has been rewritten since | 26,864 | 26,864 | 26,863 | 26,863 | unknown | 1 |
 | 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
 | 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
 
-What each row's four open cells mean, stated rather than left blank:
+What each row's open cells mean, stated rather than left blank (three remain: minimal's
+column 4, and the two figures' column 5):
 
 - **01-minimal 4 (verified) is `unknown`, not 7,559.** The `2026-11-19` attempt ran
   compilation, build-time verification, boot and the live runtime arm, but its
@@ -858,6 +859,10 @@ What each row's four open cells mean, stated rather than left blank:
   (`ls stages/` shows those two directories). `result.json` for both has no
   `live_status` key. Filling column 5 needed a live transaction on each configuration's
   own image in a guest, which the 08:25 order forbids.
+- **02-network's 4 (26,863) comes from its launch-level CSV, not `runs.csv`.** The
+  attempt's `2026-11-15-02.csv` (`record=aot`) carries verified 26,863, and its
+  `stages/verification.csv` agrees; the `runs.csv` row for that run leaves the column
+  empty. Same value `docs/function-status.md` publishes for Rung 2.
 - **03-filesystems 4 is 11,093, and 10,938 is a different stage.** The build-time
   `stages/verification.csv` summary says 10,938; the attempt's own `2026-11-13.csv`
   (`record=aot`, the after-boot stage) says 11,093, and `runs.csv` publishes 11,093.
