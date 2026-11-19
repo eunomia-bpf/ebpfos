@@ -94,7 +94,10 @@
       "L8_kvm_10": 5,
       "L8b_kvm_on_11": 9,
       "result": "all original fields identical except the retained-data directory prefix in raw",
-      "input_archives": ["results/ptview-l8.tar.gz", "results/ptview-l8-pcid.tar.gz"],
+      "input_archives": [
+        "results/ptview-l8.tar.gz",
+        "results/ptview-l8-pcid.tar.gz"
+      ],
       "output": "/workspaces/store/trees/edit-loop-native/raw/environment-cleanup-20261119",
       "extractor_calculation_changed": false
     },
@@ -110,12 +113,35 @@
       "before_revision": "e963dc884e",
       "after_revision": "fb3fb173ea",
       "selectors": 8,
-      "section_module_os_environ_occurrences": {"before": 45, "after": 0},
-      "section_module_matching_lines": {"before": 42, "after": 0},
-      "all_tracked_Python_occurrences": {"before": 359, "after": 314},
-      "outside_archive_history_proto_occurrences": {"before": 297, "after": 252},
-      "host_control": {"job": 972, "trial": "1795085094165842719", "result": "1 passed", "pytest_seconds": 2.35},
-      "collection": {"job": 973, "trial": "1795085095955052317", "result": "39 collected", "pytest_seconds": 1.28, "guest_items_executed": 0},
+      "section_module_os_environ_occurrences": {
+        "before": 45,
+        "after": 0
+      },
+      "section_module_matching_lines": {
+        "before": 42,
+        "after": 0
+      },
+      "all_tracked_Python_occurrences": {
+        "before": 359,
+        "after": 314
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 297,
+        "after": 252
+      },
+      "host_control": {
+        "job": 972,
+        "trial": "1795085094165842719",
+        "result": "1 passed",
+        "pytest_seconds": 2.35
+      },
+      "collection": {
+        "job": 973,
+        "trial": "1795085095955052317",
+        "result": "39 collected",
+        "pytest_seconds": 1.28,
+        "guest_items_executed": 0
+      },
       "validation_scope": "actual pool-test input selection and explicit preparation handoff; missing driver skips before preparation; launcher imports and affected collection; no compiler or guest execution",
       "rederived_historical_rows": 14,
       "row_comparison": "all fields identical except raw-directory prefix",
@@ -131,12 +157,29 @@
       "selectors_removed": 1,
       "selector": "EBPFOS_TEST_TOOLS",
       "os_environ_occurrences_removed": 6,
-      "all_tracked_Python_occurrences": {"before": 314, "after": 308},
-      "outside_archive_history_proto_occurrences": {"before": 252, "after": 246},
+      "all_tracked_Python_occurrences": {
+        "before": 314,
+        "after": 308
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 252,
+        "after": 246
+      },
       "SDK_header_consumers_updated": 2,
       "unused_imports_removed": 19,
-      "host_control": {"job": 974, "trial": "1795085699768208598", "result": "1 passed", "pytest_seconds": 2.09},
-      "collection": {"job": 975, "trial": "1795085701424248834", "result": "22 collected", "pytest_seconds": 3.12, "guest_items_executed": 0},
+      "host_control": {
+        "job": 974,
+        "trial": "1795085699768208598",
+        "result": "1 passed",
+        "pytest_seconds": 2.09
+      },
+      "collection": {
+        "job": 975,
+        "trial": "1795085701424248834",
+        "result": "22 collected",
+        "pytest_seconds": 3.12,
+        "guest_items_executed": 0
+      },
       "validation_scope": "shared SDK library lookup with tool location mocked and any header staging treated as a host-control failure; affected guest entries imported/collected",
       "request_tree_alias": "/workspaces/repository/../store/trees/edit-loop-native",
       "request_tree_note": "collection-only request resolves to the same existing /workspaces/store/trees/edit-loop-native; no new tree or build",
@@ -150,9 +193,20 @@
       "selectors_in_this_caller": 2,
       "selector_note": "overlaps earlier consumer groups; not two new repository-wide variable removals",
       "os_environ_occurrences_removed": 1,
-      "all_tracked_Python_occurrences": {"before": 308, "after": 307},
-      "outside_archive_history_proto_occurrences": {"before": 246, "after": 245},
-      "host_control": {"job": 976, "trial": "1795086295121958331", "result": "1 passed", "pytest_seconds": 2.12},
+      "all_tracked_Python_occurrences": {
+        "before": 308,
+        "after": 307
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 246,
+        "after": 245
+      },
+      "host_control": {
+        "job": 976,
+        "trial": "1795086295121958331",
+        "result": "1 passed",
+        "pytest_seconds": 2.12
+      },
       "validation_scope": "call the retained check helper with subprocess launch mocked; read its written config through the actual migrated consumer and retain selected values [337, 49]",
       "legacy_preparation_limit": "non-check-only preparation still depends on retired prepare_tools; the dependency is isolated before any build-side operation and that build path was not executed",
       "guest_items_executed": 0,
@@ -165,13 +219,62 @@
       "selectors_in_this_group": 6,
       "selector_note": "scoped role count with overlaps in earlier groups",
       "os_environ_occurrences_removed": 8,
-      "all_tracked_Python_occurrences": {"before": 307, "after": 299},
-      "outside_archive_history_proto_occurrences": {"before": 245, "after": 237},
-      "host_control": {"job": 977, "trial": "1795087002368385116", "result": "1 passed", "pytest_seconds": 2.21},
-      "collection": {"job": 978, "trial": "1795087004082428265", "host_items_collected": 8, "guest_items_deselected": 1, "pytest_seconds": 0.44, "items_executed": 0},
+      "all_tracked_Python_occurrences": {
+        "before": 307,
+        "after": 299
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 245,
+        "after": 237
+      },
+      "host_control": {
+        "job": 977,
+        "trial": "1795087002368385116",
+        "result": "1 passed",
+        "pytest_seconds": 2.21
+      },
+      "collection": {
+        "job": 978,
+        "trial": "1795087004082428265",
+        "host_items_collected": 8,
+        "guest_items_deselected": 1,
+        "pytest_seconds": 0.44,
+        "items_executed": 0
+      },
       "validation_scope": "binding entry receives target BTF and barrier mode from config; stop at the emitter mock and reject any attempted guest; verify preparation-only flag; both producer recipes dry-run",
       "default_encoder": "host canonical encoder or /usr/bin/pahole fallback retained; guest default remains pahole",
       "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
+    },
+    {
+      "name": "explicit export transport",
+      "before_revision": "e9229d77b6",
+      "after_revision": "4e7b3f58bc",
+      "selectors_in_this_group": 1,
+      "selector": "KVM_EXPORT_TRANSPORT",
+      "os_environ_occurrences_removed": 3,
+      "all_tracked_Python_occurrences": {
+        "before": 299,
+        "after": 296
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 237,
+        "after": 234
+      },
+      "host_control": {
+        "job": 979,
+        "trial": "1795088363753601836",
+        "result": "4 passed",
+        "pytest_seconds": 2.37
+      },
+      "validation_scope": "Actual workload config handoff with guest mocked, transport forwarding with prepare/supervise mocked, launcher argument preservation, ordinary-Python-child ownership and inactivity controls",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-kops-environment-transport-host-20261119/kops-host-controls.log",
+      "defaults": {
+        "export_generation": "serial",
+        "owned_launcher": "ram"
+      },
+      "compiler_library_image_builds": 0,
+      "guest_items_executed": 0,
       "new_definition_proofs": 0
     }
   ],

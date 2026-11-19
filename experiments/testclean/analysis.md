@@ -4366,3 +4366,21 @@ literal occurrences, or237 outside archive/history/proto. From the original
 counts overlap across caller groups and must not be summed as a unique
 variable census. No compiler/library build, kernel/image build or guest run
 occurred, and verified-definition counts remain unchanged.
+
+### Explicit export transport, November 19
+
+The existing boot document already names `export_transport`. The workload
+runner now passes it directly to guest export generation and through both
+owned launcher links, replacing the environment bridge. The no-override
+defaults remain serial export generation and RAM preparation. Explicit serial,
+RAM, comparison, empty and other strings retain their prior interpretation;
+the private prefix does not consume a child's same-named argument. Historical
+configurations describing old environment invocations remain as evidence.
+
+Source `4e7b3f58bc` passes queued host control 979: four existing items in
+2.37 seconds. Preparation and workload launch are mocked; lifecycle controls
+use ordinary Python children, including owner death and inactivity. No
+compiler, guest or image build runs. Relative to `0597100139`, three more
+literal occurrences disappear: all tracked Python299→296, or237→234 outside
+archive/history/proto. This is configuration validation, with zero new
+definition proofs and unchanged measurement definitions.

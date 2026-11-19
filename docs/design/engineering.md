@@ -61,6 +61,7 @@ repository's environment cleanup has finished.
 | Obsolete test-tools header staging, startup/forwarding and its launchers | 1 → 0 (`EBPFOS_TEST_TOOLS`) | 8 → 2 | The two header consumers use the UAPI beside the selected shared libbpf; remove 19 unused imports and the dead directory selector/forwarding while preserving unrelated environment values |
 | Legacy module-storage constant-result launcher handoff | 2 → 0 (overlaps earlier groups) | 1 → 0 | Repair the missed caller with the same guest config; selected values, target and image stay the same |
 | KOperation binding tool/mode settings and the remaining host/guest encoder selection | 6 → 0 (`WK_*`, `KOP_*`, `RT_*`; overlaps with earlier groups) | 8 → 0 | Both make callers write guest config; preparation/count mode remain make arguments; the host encoder default moves from startup environment into its existing test-helper module |
+| Shared guest export transport and the measurement boot bridge | 1 → 0 (`KVM_EXPORT_TRANSPORT`) | 3 → 0 | Existing `export_transport` config field becomes an explicit guest argument and launcher prefix; parent serial and launcher RAM defaults stay distinct |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
@@ -128,6 +129,12 @@ At `0597100139`, all tracked Python contains 299 occurrences, or 237 outside
 archive/history/proto: a reduction of 169 occurrences from `36986f4bbd`.
 These row-scoped selector counts overlap; they are not a census of unique
 live variables. No new definition proof or whole-root test pass is claimed.
+Transport control 979 on `4e7b3f58bc` passes four existing host items in
+2.37 seconds. It covers the actual workload-config handoff with guest launch
+mocked, transport forwarding to mocked preparation, unchanged child arguments,
+parent-death cleanup and console inactivity using ordinary Python children.
+No guest or compiler runs. All tracked Python now contains 296 occurrences,
+or 234 outside archive/history/proto: 172 fewer than `36986f4bbd`.
 
 ## Principles
 
