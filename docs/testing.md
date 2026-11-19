@@ -459,3 +459,22 @@ and network Native are different configurations and cannot replace that
 pair. Compatible existing-image controls and retained raw can be used with
 their actual image labels. No restored-image identity or missing isolation
 measurement is represented as a pending rebuild.
+
+### Enum control boundary, November 19 follow-up
+
+The old failing production-import negative is preserved verbatim with its
+fixture and specification in `archive/tests/enum-import/`. Its live control
+is now `verifier/test_btf_c_enums.py`, through the same pytest format adapter.
+It tests eight emitted enum formats and the matching production import, then
+uses the existing full source-type comparator in a disconnected standalone
+reader for all five negative graphs. Production import outcomes are recorded
+separately: all five incompatible same-name imports still succeed on the
+frozen compiler. That limitation remains; no kernel/compiler source or
+admission behavior changed, and passing the standalone control does not
+establish production rejection or kernel execution.
+
+Focused control passes in 6.17 seconds; a 1.90-second retained-output replay
+keeps `enum-retained/results.json` and fixtures under the raw test folder.
+The previous full run's one failure remains historical evidence. This moves
+one existing item from product to standalone scope, not a new host item;
+full confirmation follows the cleanup batch.
