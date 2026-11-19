@@ -8,10 +8,8 @@
   "completed_items": [],
   "timestamp": "2026-11-19T09:20:41.899245+00:00",
   "repository": {
-    "commit": "04a30a098f0f448582c660a9f8676fec2dbe17d2",
-    "drafts": "",
-    "role": "the run's own source-state record, written at 05:52:28 (raw/source-state.json); not the publishing checkout's HEAD",
-    "publish_checkout": "db8d0ff333cd5506862b140b43ff15e85d0a8696"
+    "commit": "db8d0ff333cd5506862b140b43ff15e85d0a8696",
+    "drafts": ""
   },
   "images": [],
   "stage_use": "retained",
@@ -40,5 +38,21 @@
       }
     ]
   },
-  "repository_role": "measurement runner checkout; not image producer"
+  "repository_role": "measurement runner checkout at publication (09:20 re-publication of a 05:52 run); not image producer",
+  "source_state_observation": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+    "record": {
+      "repository": {
+        "commit": "04a30a098f0f448582c660a9f8676fec2dbe17d2",
+        "status": ""
+      },
+      "kernel": {
+        "commit": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+        "status": ""
+      }
+    },
+    "observed_at": "2026-11-19T05:52:28.265474+00:00",
+    "copied_at": "2026-11-19T12:05Z, from the shared path after the run",
+    "scope": "configuration-time source record; image producer unestablished. The tree writes this one shared file each time it prepares a configuration, so file time alone does not bind it to this attempt; it is 0.24 s older than the attempt's first raw file, which is ordering, not identity. Its `kernel` value equals the kernel commit result.json already names, which is consistency, not a second witness. Only the attempt's own retained command or job receipt could establish a different execution checkout, and this attempt wrote none."
+  }
 }
