@@ -1,27 +1,37 @@
 """Trusted native entry calls execute an unmodified Linux function's BPF body."""
+import argparse
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 
 import pytest
 
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
+
+
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path)
+    parser.add_argument('--module', type=Path)
+    parser.add_argument('--callback', action='store_true')
+    parser.add_argument('--target')
+    parser.add_argument('--expect-trusted-callx', choices=('0', '1'), default='1')
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'), __file__) or [])
 
 
 @pytest.mark.guest
 def test_image_source(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_IMAGE_SOURCE_INPUTS')
-    if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_SOURCE_INPUTS to prepared Linux-source image inputs')
-    inputs = Path(supplied)
+    args = options(request)
+    inputs = args.inputs
+    if inputs is None:
+        pytest.skip('add prepared Linux-source image inputs to --guest-config for this test file')
     output = request.config.getoption('--guest-results')
     output.mkdir(parents=True, exist_ok=True)
-    module = Path(os.environ.get('EBPFOS_IMAGE_SOURCE_MODULE', inputs/'module/image_source_fixture.ko'))
+    module = args.module or inputs/'module/image_source_fixture.ko'
     files = {'image-link': inputs/'image-link', 'probe.ko': module}
-    callback = os.environ.get('EBPFOS_SOURCE_CALLBACK') == '1'
-    target = os.environ.get('EBPFOS_SOURCE_TARGET', 'image_source_bsearch' if callback else 'seq_putc')
+    callback = args.callback
+    target = args.target or ('image_source_bsearch' if callback else 'seq_putc')
     decimal = target == 'seq_put_decimal_ull_width'
     for path in (inputs/('image' if decimal else 'callback' if callback else 'core')).iterdir():
         if path.is_file():
@@ -56,7 +66,7 @@ done
     assert native[:3] == restored[:3]
     assert native[1] == restored[1] == '0'
     assert native[4] == restored[4]
-    if os.environ.get('EBPFOS_EXPECT_TRUSTED_CALLX', '1') == '0':
+    if args.expect_trusted_callx == '0':
         assert read('owner.rc').strip() != '0'
         assert 'linked\t' not in read('owner.stdout')
         return

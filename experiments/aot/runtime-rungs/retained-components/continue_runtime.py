@@ -184,14 +184,15 @@ def finite(inputs, raw, scratch):
     (live/'module').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(inputs/'sequence-observer/image_source_fixture.ko', live/'module/image_source_fixture.ko')
     shutil.copyfile(inputs/'image-link', live/'image-link')
-    environment = dict(os.environ, EBPFOS_IMAGE_SOURCE_INPUTS=str(live), EBPFOS_SOURCE_TARGET='seq_putc')
-    for name in ('EBPFOS_IMAGE_SOURCE_MODULE', 'EBPFOS_SOURCE_CALLBACK', 'EBPFOS_EXPECT_TRUSTED_CALLX'):
-        environment.pop(name, None)
+    guest_config = raw/'sequence-guest-config.json'
+    guest_config.write_text(json.dumps({'runtime/tests/test_image_source_kvm.py':
+        ['--inputs', str(live), '--target', 'seq_putc']}, indent=2)+'\n')
     run_step(raw, 'sequence-kvm', [sys.executable, '-m', 'pytest', '--guest',
         '--kernel-image', str(inputs/'native.bzImage'), '--guest-results', str(raw/'sequence-kvm'),
+        '--guest-config', str(guest_config),
         '--basetemp', str(scratch/'sequence-kvm'), '--junitxml', str(raw/'sequence-kvm.xml'),
         '-q', 'runtime/tests/test_image_source_kvm.py::test_image_source', '--tb=short'],
-        env=environment, minimum_memory=12)
+        minimum_memory=12)
     state = inputs/'decoder-state-live'
     prepare([e for e in entries if e['target']=='__x64_sys_umask'], state, pack_objects=True)
     config = json.loads((inputs/'state-run.json').read_text())

@@ -19,6 +19,17 @@ import subprocess
 import sys
 
 
+def case_arguments(config, case):
+    """Read one guest case's explicit arguments, with its directory fallback."""
+    if config is None:
+        return None
+    case = Path(case)
+    if case.is_absolute():
+        case = case.relative_to(Path(__file__).resolve().parents[2])
+    cases = json.loads(Path(config).read_text())
+    return cases.get(case.as_posix(), cases.get(case.parent.as_posix()))
+
+
 def owned_exec(parent, argv, *, direct=False, idle=None):
     original = os.getppid()
     if original == 1 or (parent and original != parent):
