@@ -288,6 +288,9 @@ def main():
                     runtime_text_slide=slide, profile_seconds=args.profile_seconds,
                     mapped_pages=args.fork_mapped_pages, **sampler_diagnostics,
                     scope='QMP instrumentation; paused ORC sampling is not paired benchmark timing'),indent=2)+'\n')
+                if args.profile_seconds:
+                    record_inputs(tree,args.out/'completed-inputs',args.cpus,
+                                  extra=(Path(__file__),*files.values()))
         (args.out/'contention.json').write_text(json.dumps(contention_metrics(args.out),indent=2)+'\n')
         kallsyms = args.out/'kallsyms'
         kallsyms.write_bytes(gzip.decompress((args.out/'run/kallsyms.gz').read_bytes()))
