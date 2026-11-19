@@ -8,9 +8,13 @@ that image, arbitrary pathname/request selection or a Native-beating gain.
 See the current-minimal section and
 [its handle rows](minimal-file-switch-results-20261119.csv).
 
-The operator's later configuration plan puts the complete isolation image
-last after once-only builds and measurements. Full application controls are
-prepared for that image with separate Native/AOT packages and a staged observer.
+The current coordinator order is network, complete isolation, then file systems,
+with each configuration measured and retained before the next build. Full
+application controls are prepared for isolation with separate Native/AOT
+packages and a staged observer; these consumers finish before isolation is
+retained and replaced by the file systems configuration. The prepared jobs and
+actual dependency bindings live in the
+[reader specification](../../perf/attribution/final-isolation-readers-20261119.json).
 The older application evidence below keeps its actual images and conditions.
 The 08:28 closeout remains history, rather than an instruction against the new
 plan; closed requests are not silently revived. Paper, story, design and

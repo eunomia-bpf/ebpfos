@@ -1,10 +1,12 @@
 # Real-time workload preparation and feasibility
 
-Status, November 19 16:26 UTC: the operator's later plan supplies the complete
-isolation configuration last, after build-script cleanup and once-only builds
-and measurements of the remaining configurations. The unchanged cyclictest
-and ROS 2 controls are prepared for that image and its own Native. They are
-not new completed results. Minimal-image tools pilot 1590 was withdrawn while
+The current coordinator order is network, complete isolation, then file systems,
+with each configuration measured and retained before the next build. The
+unchanged cyclictest and ROS 2 controls are prepared for isolation and its own
+Native, before isolation retention and the file systems switch. The
+[reader specification](../attribution/final-isolation-readers-20261119.json)
+holds the prepared jobs and actual dependency bindings. These are not new
+completed results. Minimal-image tools pilot 1590 was withdrawn while
 queued and yields no latency observation. The 08:28 closeout below records the
 earlier order; those closed readers remain closed. Existing measured values,
 benchmark settings, figures, paper, story and design stay unchanged.
