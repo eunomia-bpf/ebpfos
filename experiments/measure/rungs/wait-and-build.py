@@ -13,7 +13,14 @@ usage: wait-and-build.py --tree TREE --rung RUNG --wait-for MARKER \
          [--timeout SECONDS] --out RAW_STEPS_DIR [TARGET...]
 
 Writes the marker check and every step's outcome to RAW_STEPS_DIR/wait.json, so
-a run that waited records how long it waited and what it found.
+a run that waited records how long it waited and what it found. The record is
+written before the first poll, so a waiting job is distinguishable from a stuck
+one.
+
+The marker records an instant, not a state: once written it stays, so a later
+queueing against the same path starts at once. That is intended for one
+measurement round; a second round needs its own marker path (name it for the
+round), or it will not wait at all.
 """
 import argparse
 import json
