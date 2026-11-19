@@ -346,6 +346,14 @@ def main():
     # those counts -- checked here instead of trusted.
     table = HERE/'runs-2026-11-19.csv'
     if table.is_file():
+        # An unquoted comma in the note column shifts every later column, and a
+        # strict reader then compares the wrong cells. Measured 2026-11-19:
+        # two rows carried 15 and 16 fields against a 14-field header.
+        ragged = [f'row {index}: {len(fields)} fields'
+                  for index, fields in enumerate(csv.reader(open(table)))
+                  if len(fields) != len(next(csv.reader(open(table))))]
+        good &= check('runs table rows all have the header width', ragged, [],
+                      'runs-2026-11-19.csv')
         unmatched = []
         for row in csv.DictReader(open(table)):
             path = DEFAULT_TREE/'raw'/'components'/row['run']/'judgement-cells'/'judgement.csv'
