@@ -18,5 +18,9 @@
     "all reached kernel functions verified for the selected container",
     "historical exploit positive control"
   ],
-  "next_work": "Use the existing frozen-image build owner handoff; keep kernel/compiler frozen. Obtain actual scope/closure execution evidence before claiming a complete verified view. Runtime and measurement work may continue without rebuilding units."
+  "next_work": "Use the existing frozen-image build owner handoff; keep kernel/compiler frozen. Obtain actual scope/closure execution evidence before claiming a complete verified view. Runtime and measurement work may continue without rebuilding units.",
+  "retained_tables_job": 956,
+  "retained_tables_status": "success; four historical static tables summarized in parallel; no guest",
+  "retained_tables_summary": "retained-paths-956-summary.json",
+  "new_verified_definitions": null
 }
