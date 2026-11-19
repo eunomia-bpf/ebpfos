@@ -2601,15 +2601,19 @@ halving concurrency does not remove the losses — the retained lesson's "concur
 not the trigger" holds at this guest size too.
 
 One fact that limits what can be read into the per-object comparison: **the control and
-the census ran on different kernels.** The census's `batch-008/receipt.json` records
-`native.bzImage` at mtime 2026-11-18T18:18:13Z, **size 5,018,624**; the control's
+the census ran on different kernels.** The compared counts (1,369 verified / 164
+incomplete) are `raw/verified-census-20261118T211847Z/batch-008/objects/verifications.json`
+-- not the 11-16 census, which has 1,083 verified / 39 incomplete in its own batch-008 --
+and that attempt's `batch-008/receipt.json` records `native.bzImage` at
+2026-11-18T18:18:13Z, **size 5,018,624**; the control's
 `guest/run-command.json.gz` boots `inputs/native.bzImage` as it now is, **4,146,176 B,
 2026-11-19T07:08Z**. The 5.0 MB Native is no longer on disk. Consequently the
 net-verified difference (1,369 → 1,335, −34) mixes a width change with a kernel change
 and is reported as an observation about the two records, not as a width effect. A new
 class also appears only in the control: 45 rows `load_infrastructure`, `load_error -2`,
-`ldimm64 failed to find the address for kernel symbol '<name>'` (0 such rows anywhere in
-that census; the same 45 objects there are 30 verified, 8 rejected, 7 incomplete) —
+`ldimm64 failed to find the address for kernel symbol '<name>'` (0 such rows in either
+census raw's batch-008; the same 45 objects in the 11-18 census are 30 verified, 8
+rejected, 7 incomplete) —
 that kernel's static symbol table not exporting those addresses.
 
 No image was built, no rung switched, no isolation rebuilt for any of this.
