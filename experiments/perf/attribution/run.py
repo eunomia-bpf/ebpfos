@@ -210,6 +210,7 @@ def main():
         parser.error('--workload is required for workload attribution')
     subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
     count = args.count or {'fork': 300000, 'pread': 300, 'nginx':120, 'file-stat':1}[args.workload]
+    replay=args.resume and (args.out/'rips-raw.txt').is_file()
     files={'low-level':tree/'inputs/workloads/low-level'}
     if args.profile_seconds is not None and (args.profile_seconds <= 0 or args.workload == 'nginx'):
         parser.error('profile duration must be positive and use fork, pread or file-stat')
@@ -217,8 +218,9 @@ def main():
         if args.workload != 'fork' or not args.profile_seconds or args.fork_mapped_pages < 0:
             parser.error('mapped pages requires a fork diagnostic and a nonnegative page count')
         bench = args.out/'syscall-bench'
-        subprocess.run(['clang-18','-O2','-static',str(Path(__file__).with_name('syscall-bench.c')),
-                        '-o',str(bench)],check=True)
+        if not replay:
+            subprocess.run(['clang-18','-O2','-static',str(Path(__file__).with_name('syscall-bench.c')),
+                            '-o',str(bench)],check=True)
         files['syscall-bench'] = bench
     if args.workload=='nginx':
         if args.applications is None:
@@ -232,7 +234,6 @@ def main():
         launch = LAUNCH.format(loop='/low-level file-stat > /output/file-stat.csv', count=1048576)
     else:
         launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=count), count=count)
-    replay=args.resume and (args.out/'rips-raw.txt').is_file()
     if replay:
         rips=[int(line,16) for line in (args.out/'rips-raw.txt').read_text().splitlines()]
         kallsyms=args.out/'kallsyms'

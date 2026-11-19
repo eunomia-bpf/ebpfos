@@ -232,7 +232,7 @@ perf-profile-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group
 
 perf-profile-pilot:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload $(or $(PERF_PROFILE_WORKLOAD),file-stat) --profile-seconds 2 --count 32 --samples 80 --interval 0.05 --delay 0 --timeout 120 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
+	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload $(or $(PERF_PROFILE_WORKLOAD),file-stat) --profile-seconds 2 --count 32 --samples 80 --interval 0.05 --delay 0 --timeout 120 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),) $(if $(PERF_RESUME),--resume,)
 
 .PHONY: perf-syscall-contention-control
 perf-syscall-contention-control:
