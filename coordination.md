@@ -2413,7 +2413,7 @@ os.environ468→359; excluding archive/history/proto406→297. Distinct EBPFOS
 source tokens outside those archives217→178 include macros/old strings, so
 they are not a live-variable census. The coordinator's227/422 baseline remains
 separate. No permanent scan, linter or gate was added. The next large class is
-the42 section-metadata fixture environment sites and their preparation
+the section-metadata fixture's45 literal occurrences on42 matching lines and its preparation
 helpers; preserve the frozen LLVM environment ABI while moving the host
 selections to explicit settings. Shared transport/receipt/library settings
 remain after that. Existing22-folder cleanup and safe1502 case5 tables remain

@@ -3,7 +3,7 @@
   "before_revision": "36986f4bbd",
   "after_revision": "57928924c0",
   "frozen_kernel": "7538567c23",
-  "kernel_or_compiler_changed": false,
+  "frozen_kernel_or_LLVM_implementation_changed": false,
   "image_built": false,
   "guest_started": false,
   "new_definition_proofs": 0,
@@ -29,6 +29,20 @@
       "after": 297,
       "removed": 109,
       "command": "git grep -hoI 'os\\.environ' REV -- '*.py' ':!archive/**' ':!history/**' ':!experiments/proto/**' | wc -l"
+    },
+    {
+      "scope": "all tracked Python files, including archived and standalone verifier code",
+      "metric": "lines containing literal os.environ; distinct from occurrence count",
+      "before": 431,
+      "after": 324,
+      "removed": 107
+    },
+    {
+      "scope": "tracked Python outside archive/, history/ and experiments/proto/; standalone verifier retained",
+      "metric": "lines containing literal os.environ; distinct from occurrence count",
+      "before": 369,
+      "after": 262,
+      "removed": 107
     },
     {
       "scope": "all tracked py/sh/mk/c/h/cpp/cc/Makefile/CMakeLists.txt sources",
@@ -91,7 +105,7 @@
     ]
   },
   "remaining": [
-    "Section-metadata fixture tool/input selectors and their shared preparation helpers",
+    "Section-metadata fixture tool/input selectors: 45 literal occurrences on 42 lines, including two shared preparation-helper sites",
     "Compiler environment ABI still read by the frozen LLVM tools; preserve the compiler and image freeze",
     "Shared guest transport, receipt journaling and runtime library selections",
     "Guest-controller internal environment switches retained for installed inputs"
