@@ -78,9 +78,13 @@ def main():
     if not (raw/'boot.json').is_file():
         print('no boot in %s: the live transaction has no oracle to compare with' % raw, flush=True)
         return 2
+    # --resume finishes the boot's own attempt: every stage whose command is
+    # unchanged is reused from that raw, and the live stage -- which that
+    # attempt did not have -- runs and is published into the same report. A
+    # fresh run would re-boot the same image and file the boot a second time.
     measure = [sys.executable, '-m', 'tools.eval.measure',
                '--config', str(inputs/'measurement-live.json'),
-               '--out', str(args.out), '--rung', args.rung, '--raw', str(raw)]
+               '--out', str(args.out), '--rung', args.rung, '--resume']
     if args.verdicts:
         measure += ['--verdicts', str(args.verdicts)]
     if args.verdict_fallback:
