@@ -66,6 +66,7 @@ repository's environment cleanup has finished.
 | Native word-memory and value-encoder host controls | 2 → 0 (`WK_NATIVE_CODEGEN`, `WK_NATIVE_PAHOLE`) | 2 → 0 | Shared `--codegen` and `--pahole` case options; omitted tools still skip |
 | Compiler regression input mapping | 1 → 0 (`COMPILER_TEST_CONFIG`) | 2 → 0 | The same pytest case-config file reaches lit and its existing helper adapter through explicit arguments; `%compiler_case` replaces 50 inline launches in 49 specifications |
 | Standalone context, state and AOT-export fixture configuration | 6 → 0 (2 `EBPFOS_*`, `EBPFOS_CONTEXT_RESULTS_CSV`, `AOTJIT_INPUTS`, 2 `F8_*`) | 52 → 0 | Shared case options for inputs, result CSV and derived tools; twelve repeated tool-selection pairs use one helper, with existing build defaults retained |
+| Receipt journal lookup in the function table and measurement refresh | 1 → 1 (`EBPFOS_FUNCTION_EVENTS` retained for compatibility) | 3 → 1 | One resolver prefers explicit command/receipt context; workload launch config and threaded guest calls carry that path directly |
 
 The L8 and L8b extractors and the six measurement definitions are unchanged.
 This migration changes neither the frozen kernel/compiler nor their compiled
@@ -169,6 +170,18 @@ extractors again reproduce the five L8 and nine L8b published rows, apart
 from the retained-data directory prefix. No image, library or compiler was
 built and no guest ran. Receipt propagation and historical/frozen compiler
 environment interfaces remain for further migration.
+Receipt-context step `ad63d290ea` passes eight existing host items in control
+989 (2.91 seconds). They exercise explicit-versus-legacy journal selection,
+context restoration, two parallel recording callbacks, workload handoff,
+unchanged command equality for a new receipt, and existing resume/lifecycle
+behavior. Guest calls are mocked or ordinary Python children; no guest runs.
+The legacy writer/command bridge remains, so this is a compatibility step,
+not the removal of that environment variable. Two repeated reads are merged:
+all tracked Python has237 occurrences, or175 outside archive/history/proto,
+at this source snapshot. Cumulative source reduction is231, with62 in this
+continuation (52 standalone fixture removals, eight other removals and two
+consolidated reads). The remaining bridge needs explicit tree/saved-command
+propagation while retaining child observations and resume behavior.
 
 ## Principles
 

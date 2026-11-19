@@ -4432,3 +4432,30 @@ the tree runner and threaded guest launches. Removing its environment bridge
 before each boundary has an explicit argument would lose child observations.
 The installed component-library protocol and historical/frozen compiler
 environment interfaces also remain; this batch does not claim their removal.
+
+### Explicit recording context with legacy compatibility, November 19
+
+The existing evaluation command now accepts a `--function-events FILE`
+prefix. Command builders supply it only when explicitly requested; existing
+commands keep their argument lists. One resolver selects explicit recording
+context, then the active receipt, then the legacy environment bridge.
+Workload launch config carries `function_events`, and parallel guest callbacks
+and the live transaction's nested guest thread preserve that path. The
+environment writer and historical command bridge remain functional.
+
+The changing journal path belongs in workload launch config, keeping the
+recorded command equal for resume. A new receiver alone must not replay a
+completed workload. On `ad63d290ea`, queued host989 passes eight existing
+items in2.91 seconds: legacy and explicit journals, context restoration,
+parallel recording callbacks, actual workload-config handoff with guest
+mocked, stable command equality, existing resume cases and ordinary-child
+ownership. No actual guest, compiler or image runs. This is configuration
+and receipt behavior, with zero new definition proofs.
+
+Two duplicated reads merge into the shared resolver; the environment variable
+itself is retained. Source occurrences become237 across all tracked Python,
+or175 outside archive/history/proto. Relative to `36986f4bbd`,231 occurrences
+have been removed or consolidated; this turn contributes62, including52 in
+standalone fixtures. Tree-runner and saved-command boundaries remain the next
+recording migration, with historical/frozen compiler and installed guest
+protocols still retained.

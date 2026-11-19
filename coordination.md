@@ -2735,3 +2735,21 @@ owning attempt, and Rung 1's claimant set is now 10 receipts with **0** from
 Both of CORE's "should not replace the committed table until then" conditions are met,
 so the regenerated table is in place. Six numbers, image labels, compiler and kernel
 untouched; no build, guest or rung switch.
+
+KOPS 2026-11-19 12:17 UTC: explicit receipt-context step ad63d290ea is pushed. The
+existing tools.eval command accepts a --function-events FILE prefix;
+workload config and threaded guest calls carry that path. Its shared resolver
+retains the legacy environment fallback and TEST's existing writer. Default
+command construction is unchanged; passive journal data goes into launch
+config, preserving command equality for resume. This does **not** claim that
+EBPFOS_FUNCTION_EVENTS has been removed or that arbitrary saved commands have
+all migrated. Next boundary: tree runner and saved-command propagation.
+
+989 passes8existing host items in2.91s: explicit/legacy selection and context
+restoration, parallel recording callbacks, mocked workload handoff, unchanged
+resume command and existing resume/ordinary-child lifecycle. No guest,
+compiler/library/image build or new definition proof. Two repeated environment
+reads consolidate, giving237all-Python occurrences,175outside
+archive/history/proto; this turn removes/consolidates62 (52standalone,
+8other removals,2shared reads). Full scoped records/failure986/fix988 remain
+in testclean and engineering. KOPS has no pending job.

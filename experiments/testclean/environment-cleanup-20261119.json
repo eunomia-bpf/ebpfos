@@ -439,6 +439,38 @@
       "validation_scope": "Import and collect existing fixtures/tests; no compiled-check correctness claim and no safety check connected to the image pipeline",
       "compiler_library_image_builds": 0,
       "new_definition_proofs": 0
+    },
+    {
+      "name": "explicit event-journal context with legacy compatibility",
+      "before_revision": "dc42cb2bcb",
+      "after_revision": "ad63d290ea",
+      "environment_variable": "EBPFOS_FUNCTION_EVENTS",
+      "environment_variable_retained": true,
+      "scoped_occurrences": {
+        "before": 3,
+        "after": 1
+      },
+      "os_environ_occurrences_consolidated": 2,
+      "all_tracked_Python_occurrences": {
+        "before": 239,
+        "after": 237
+      },
+      "outside_archive_history_proto_occurrences": {
+        "before": 177,
+        "after": 175
+      },
+      "host_control": {
+        "job": 989,
+        "trial": "1795090535681001018",
+        "result": "8 passed",
+        "pytest_seconds": 2.91
+      },
+      "validation_scope": "Explicit/legacy journal resolution and restoration; parallel recording callbacks; actual workload config handoff with guest mocked; identical recorded command for a changed receipt path; existing resume and ordinary-Python-child lifecycle",
+      "resume_command_identity_changed": false,
+      "legacy_tree_saved_command_bridge_retained": true,
+      "guest_items_executed": 0,
+      "compiler_library_image_builds": 0,
+      "new_definition_proofs": 0
     }
   ],
   "remaining": [
@@ -448,30 +480,33 @@
     "Standalone effects cache configuration remains outside the migrated fixture group"
   ],
   "latest_source_observation": {
-    "revision": "dc42cb2bcb",
+    "revision": "ad63d290ea",
     "baseline": "36986f4bbd",
     "all_tracked_Python_occurrences": {
       "before": 468,
-      "after": 239,
-      "removed": 229
+      "after": 237,
+      "removed_or_consolidated": 231
     },
     "outside_archive_history_proto_occurrences": {
       "before": 406,
-      "after": 177,
-      "removed": 229
+      "after": 175,
+      "removed_or_consolidated": 231
     },
     "continuation": {
       "before_revision": "0597100139",
-      "removed": 60,
+      "removed_or_consolidated": 62,
       "standalone_fixture_removals": 52,
       "other_removals": 8,
+      "consolidated_journal_reads": 2,
       "outside_archive_history_proto_verifier_occurrences": {
         "before": 183,
-        "after": 175
+        "after": 173
       }
     },
-    "unit": "literal os.environ occurrences; selector roles and matching lines are separate units",
+    "unit": "literal os.environ occurrences; retained-variable consolidation is separate from variable removal",
     "unchanged_historical_rows_rederived": 14,
+    "rederived_revision": "dc42cb2bcb",
+    "extractor_unchanged_after_that_revision": true,
     "rederived_raw": "/workspaces/store/trees/edit-loop-native/raw/environment-config-continuation-20261119",
     "row_comparison": "all original fields identical apart from the original raw-directory prefix"
   }
