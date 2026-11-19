@@ -107,6 +107,37 @@ class Results(unittest.TestCase):
             self.assertEqual(previous_reports(outer, before, context)[0]['comparison_inputs'], context)
             self.assertEqual(previous_gradients(outer/names[1], {'f'}),
                              dict(compiled={'f'}, admitted={'f'}, closure_complete=set()))
+            # The two derived contexts can be independently absent. Recover
+            # the missing field without replacing the summary's own field.
+            typed = dict(input=dict(context, source_btf='source-types'))
+            canonical = report.canonical_source_inputs(typed)
+            for storage in ('archive', 'live'):
+                for has_source, has_image in ((True, False), (False, True), (False, False), (True, True)):
+                    case = root/(storage+str(has_source)+str(has_image)); case.mkdir()
+                    data = dict(raw=str(case/names[0]), diagnostic=False)
+                    explicit = dict(context, **{'image.bzImage':'summary-image'})
+                    if has_source:
+                        data['canonical_source_inputs'] = canonical
+                    if has_image:
+                        data['comparison_inputs'] = explicit
+                    identity_bytes = (b'unused invalid identity' if has_source and has_image
+                                      else packed(typed, 'utf-8'))
+                    if storage == 'archive':
+                        (case/'wk-history').mkdir()
+                        archive(case/'wk-history'/(names[0]+'.tar.gz'), [
+                            ('summary.json.gz', packed(data, 'utf-8')),
+                            ('identity.json.gz', identity_bytes)])
+                    else:
+                        (case/names[0]).mkdir()
+                        (case/names[0]/'summary.json.gz').write_bytes(packed(data, 'utf-8'))
+                        (case/names[0]/'identity.json.gz').write_bytes(identity_bytes)
+                    selected = report.previous_source_report(case, before, canonical)
+                    self.assertEqual(selected['canonical_source_inputs'], canonical)
+                    self.assertEqual(selected['comparison_inputs'], explicit if has_image else context)
+            unknown = root/'unknown'; (unknown/names[0]).mkdir(parents=True)
+            (unknown/names[0]/'summary.json.gz').write_bytes(packed(dict(
+                raw=str(unknown/names[0]), diagnostic=False, canonical_source_inputs=canonical), 'utf-8'))
+            self.assertIsNone(report.previous_source_report(unknown, before, canonical))
 
     def test_host_resource_stop_is_retained_and_retried_instead_of_reused(self):
         with tempfile.TemporaryDirectory() as tmp:
