@@ -46,7 +46,7 @@ def pytest_addoption(parser):
     parser.addoption('--image-link-inputs', type=Path, help='prepared image-link fixture directory')
     parser.addoption('--tier-loader', type=Path, help='existing image-link loader for tier controls')
     parser.addoption('--aot-export', type=Path, help='existing exporter for empty-plan controls')
-    parser.addoption('--guest-config', type=Path, help='JSON mapping guest case directories or test files to argument lists')
+    parser.addoption('--guest-config', type=Path, help='JSON mapping guest node IDs, test files or case directories to argument lists')
 
 
 @pytest.fixture
@@ -54,7 +54,7 @@ def guest_arguments(request):
     from tools.kvm_guest import case_arguments
     config = request.config.getoption('--guest-config')
     case = request.node.path.parent.relative_to(Path(__file__).resolve().parent).as_posix()
-    arguments = case_arguments(config, request.node.path)
+    arguments = case_arguments(config, request.node.nodeid)
     if arguments is None:
         pytest.skip('prepared inputs required: add ' + case + ' to --guest-config')
     arguments = list(arguments)
