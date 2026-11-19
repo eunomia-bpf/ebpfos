@@ -279,15 +279,11 @@ class MeasurementIOAssertions:
 
     def _shared_packed_output_contracts(self):
         # A library consumer must not depend on another report setting sys.path.
-        subprocess.run([sys.executable, '-c',
-            'import tools.eval.whole_image.component_census; '
-            'import tools.eval.whole_image.regression_matrix; '
-            'import tools.eval.whole_image.module_readiness; '
-            'import tools.eval.whole_image.scope_native_report; '
-            'import tools.eval.whole_image.scope_callx_report; '
-            'import tools.eval.whole_image.scope_report; '
-            'import tools.eval.whole_image.scope_body_records; '
-            'import tools.eval.whole_image.kernel_comparison'], cwd=measure.ROOT, check=True)
+        for module in ('component_census', 'regression_matrix', 'module_readiness',
+                       'scope_native_report', 'scope_callx_report', 'scope_report',
+                       'scope_body_records', 'kernel_comparison', 'scope_interval'):
+            subprocess.run([sys.executable, '-c',
+                'import tools.eval.whole_image.' + module], cwd=measure.ROOT, check=True)
         from tools.eval.whole_image import (scope_interval, scope_records, scope_body_records,
             hub_checks, component_census, open_image_watch, scope_follow)
         value = dict(z='μ', a=[1, None, False])

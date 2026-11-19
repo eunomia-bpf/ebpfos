@@ -19,6 +19,7 @@ import sys
 from zipfile import ZipFile
 
 CODE = Path(__file__).resolve().parent
+sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE.parents[2]))
 from subprograms import collect_evidence, configure_names
 from tools.common import write_csv as write
