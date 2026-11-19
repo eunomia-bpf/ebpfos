@@ -76,8 +76,8 @@ Early x86 source inputs require explicit `--retarget`; the report records
 that diagnostic retargeting. This isolated pass replay does not substitute
 for the complete compiler, verifier or binding comparison.
 
-`tools/eval/whole_image/scope_arguments.py` runs all compiled original functions
-and writes small CSV parts. Its config names the exact source census, BTF,
+The archived [scope_arguments.py](../../../archive/tools/eval/whole_image/scope_arguments.py) ran all compiled original functions
+and wrote small CSV parts. Its config names the exact source census, BTF,
 executable and worker count. Candidate counts cannot rank admission gains.
 `scope_baseline.py` can replay the exact retained source inputs through the
 snapshot compiler with the existing direct-mode recipe, then use the shared
@@ -85,6 +85,10 @@ whole-image linker and KVM loader. The experiment's current state and the
 single-census handoff are in
 [the analysis](../../../archive/experiments/compiler/p-verifier-scope-20261026/analysis.md).
 Repository execution and coordination rules are in [AGENTS.md](../../../AGENTS.md).
+The live module keeps the saved-data `read_rows` and `summarize` functions;
+the archived scan/variant builder is outside the current command registry.
+The companion old extraction builder is retained at
+[scope_extract_variants.py](../../../archive/tools/eval/whole_image/scope_extract_variants.py).
 
 `loops.cpp` prepares experimental E contracts from complete source loop
 forests. It recognizes fresh volatile/atomic exit observations and pointer
@@ -125,7 +129,8 @@ fixture distinguishes preserving output from the old writer even when the
 structural hashes agree. [Serialized-input checks and CSVs](../../../archive/experiments/u-imports/loop-order-20261026/analysis.md).
 
 `E_present` reports the actual function tag separately from new declarations
-and candidate selection. `tools/eval/whole_image/scope_composition.py` checks
+and candidate selection. The archived
+[scope_composition.py](../../../archive/tools/eval/whole_image/scope_composition.py) checked
 C/E source preparation and F's original-type/field tables, including both
 frozen name lists; its config supplies the source, BTF files and executables.
 The [composition results](../../../archive/experiments/u-imports/scope-composition-20261026/analysis.md)

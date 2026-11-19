@@ -17,6 +17,14 @@ Their handlers likewise have no current registry, build, job or library
 caller. The live `scope_codegen.sections` reader remains at its original
 module path with an unchanged function body, used by retained object, BTF
 and trusted-tier reports. No archived compiler or builder is executed.
+
+`scope_composition.py`, `scope_extract_variants.py` and `scope_arguments.py`
+preserve the disconnected C/E preparation, variant extraction and argument
+scan builders byte-for-byte from `aef11fbc88`. Their handlers have no current
+registry/build/job caller. The live `scope_arguments.read_rows` and
+`summarize` keep their original module path and function bodies for saved
+observations. The separate context-inventory reader, including its report-only
+path, remains in place.
 `run_entry.py` preserves the original `main` parser/watch function from
 `tools/eval/whole_image/run.py` at `ec9013eb6d`, plus its argparse import.
 The function body is unchanged. This is a historical fragment whose globals

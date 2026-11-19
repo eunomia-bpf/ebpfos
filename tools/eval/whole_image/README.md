@@ -12,6 +12,11 @@ reader remains in `scope_codegen.py`; terminal-authority metadata reporting
 retains its JSON writer without importing a retired guest loader. Saved
 report calculations, raw inputs and current registered commands are retained.
 
+`scope_arguments.py` likewise retains saved-observation readers and summaries;
+its historical compiler scan, the C/E preparation comparison and the old
+prepared-variant extractor are preserved in that archive. The separate
+context-inventory report-only path stays active.
+
 `open_image_watch.py` keeps its receipt/reporting library APIs, including
 `published_run`; its unregistered supervisor entry is retained in the same
 archive. Historical class builders archived by the preceding cleanup remain

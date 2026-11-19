@@ -2058,7 +2058,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Reporting categories for original scheduler functions, not verifier causes. | [scheduler_kinds.py](../tools/eval/whole_image/scheduler_kinds.py) |
 | Find changed load inputs from real ELF imports, retaining source closure. | [scope_affected.py](../tools/eval/whole_image/scope_affected.py) |
 | Report compiler-owned argument profiles over saved complete populations. | [scope_argument_records.py](../tools/eval/whole_image/scope_argument_records.py) |
-| Scan every compiled original for experimental A/B argument contracts. | [scope_arguments.py](../tools/eval/whole_image/scope_arguments.py) |
+| Read and summarize saved argument-contract observations; historical compiler scan archived. | [scope_arguments.py](../tools/eval/whole_image/scope_arguments.py), [retired builder](../archive/tools/eval/whole_image/scope_arguments.py) |
 | Read emitted-body scope facts over complete, saved compiled populations. | [scope_body_records.py](../tools/eval/whole_image/scope_body_records.py) |
 | Compare emitted BTF graphs, retaining every type, name and annotation. | [scope_btf_compare.py](../tools/eval/whole_image/scope_btf_compare.py) |
 | Read actual BTF function interfaces for compiler/import diagnostics. | [scope_btf_interfaces.py](../tools/eval/whole_image/scope_btf_interfaces.py) |
@@ -2069,9 +2069,9 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Read saved ELF sections for retained object/BTF/trusted-tier comparisons; historical compiler-variant builder archived. | [scope_codegen.py](../tools/eval/whole_image/scope_codegen.py), [retired builder](../archive/tools/eval/whole_image/scope_codegen.py) |
 | Rank a completed compiler checkpoint separately from pending admission. | [scope_compile_failures.py](../tools/eval/whole_image/scope_compile_failures.py) |
 | Count scope compiler deltas over the complete baseline, not selected pairs. | [scope_compiler_report.py](../tools/eval/whole_image/scope_compiler_report.py) |
-| Measure source-contract retention across optional C and E preparation. | [scope_composition.py](../tools/eval/whole_image/scope_composition.py) |
+| Historical C/E preparation and source-contract comparison; retired builder preserved. | [scope_composition.py](../archive/tools/eval/whole_image/scope_composition.py) |
 | Measure positive CPU/context scope observations over all compiled functions. | [scope_context_inventory.py](../tools/eval/whole_image/scope_context_inventory.py) |
-| Extract changed prepared functions with the baseline's real unit reader. | [scope_extract_variants.py](../tools/eval/whole_image/scope_extract_variants.py) |
+| Historical prepared-function extraction; retired builder preserved. | [scope_extract_variants.py](../archive/tools/eval/whole_image/scope_extract_variants.py) |
 | Rank saved whole-image first failures; never infer an option's gain. | [scope_failures.py](../tools/eval/whole_image/scope_failures.py) |
 | Provide scope field bindings implementation; entry points `main`. | [scope_field_bindings.c](../tools/eval/whole_image/scope_field_bindings.c) |
 | Stage shared or smaller field tables with identical bound permissions. | [scope_fields.py](../tools/eval/whole_image/scope_fields.py) |
