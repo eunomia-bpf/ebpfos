@@ -98,7 +98,23 @@ is the shape the case study's uninitialised-read half needs.
 ## Measured: the byte-granular form IS refused, in the census's own sentence
 
 Built from the trace above and run (`raw/components/case2-uninit-byte-filemap`,
-pair file `raw/components/pair-case2-uninit-byte-filemap.json`):
+pair file `raw/components/pair-case2-uninit-byte-filemap.json`). The source is
+committed as
+`experiments/usecases/agent-self-change/variants/filemap_get_entry-uninit-byte.c`
+(the directory the other six variants live in), so the body is rebuildable:
+
+```
+python3 experiments/usecases/component-composition/versions.py \
+  --tree /workspaces/store/trees/edit-loop-native \
+  --holder function:filemap_get_entry --release baseline \
+  --out <dir> \
+  --agent-source experiments/usecases/agent-self-change/variants/filemap_get_entry-uninit-byte.c
+```
+
+Run on the committed file it produces the same 81-instruction candidate, so the
+refusal below is reproducible from git and not only from a `raw/` directory.
+
+The injected lines:
 
 ```c
 volatile unsigned char frame[16];
