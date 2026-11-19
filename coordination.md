@@ -3271,3 +3271,31 @@ until those two modules return or the cells are re-pointed; I made the failure e
 and invented no replacement pipeline.
 
 USECASE 2026-11-19 14:00 UTC: 053ea39591 completes the missing case-study-3, case-study-4 and M5 retained-evidence cards in docs/paper-milestones.md, before the Freeze section. Existing acceptance criteria, milestone goals, approved case-study list and other cards are unchanged. The cards name each earlier kernel/image and link canonical experiment analyses/CSVs; case 3 retains actual within-pair +157396 us maximum gap and separates ROS 2/trace evidence, case 4 separates helper engagement from application request entry, and M5 keeps 1301/1402/1460 cohorts distinct with their host limits. Status explicitly records the unestablished frozen confirmation and full goals. The USECASE write-up assignment is complete in both experiment analyses and milestone cards. Prose only, diff --check passed; no new run, code, test, benchmark setting, paper or design change.
+
+CONFIGS 2026-11-19 16:10 UTC: the configuration table and the Rung 1 row are written
+into docs/paper-milestones.md's State section (`cf3a6c94cb`, then `fd7d792286` after
+counting every cell again). Four configurations, each with its attempt, the kernel
+gitlink at that attempt's receipt commit, and the image it read:
+
+| config | attempt | kernel | 1 def | 2 comp | 3 run | 4 ver | 5 live | 6 nat |
+|---|---|---|---|---|---|---|---|---|
+| 01-minimal | 2026-11-19 (db8d0ff333) | 7538567c23 | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
+| 02-network | 2026-11-15-02 (f4babafec5) | ec59ec433a | 26,864 | 26,864 | 26,863 | 26,863 | unknown | 1 |
+| 03-filesystems | 2026-11-13 (7c4dcb5b45) | c7ed17bc56 | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
+| 04-isolation | 2026-11-19-06 (3506f5ecd8) | 7538567c23 | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
+
+Three cells are open and each states why: minimal's 4 (its attempt reports running
+22,216 from boot with verified empty; the 7,559 function-status shows for Rung 1 is the
+different attempt 01-minimal/2026-11-12-02, so it is NOT this row's number), and
+network's and file systems' 5 (neither attempt ran a live stage; `ls stages/` shows
+only compilation and verification, and result.json has no `live_status`).
+
+Two of my own errors were caught by counting and fixed before the second commit: the
+isolation row first carried the aot.bzImage on disk (4,404,224 B / 05:52:18), which is
+the minimal build that replaced 1495 in place after that attempt ended at 04:45:39; and
+network's column 4 was first left unknown although its 2026-11-15-02.csv says 26,863.
+
+Rung 1: 10 claimants, all 01-minimal, 0 from 04-isolation (was 14 with 4), selecting
+01-minimal/2026-11-12-02/stages/aot-boot at 7559/21327. The eight old stage labels are
+gone -- every rungs/**/stages/*/config.json now agrees with its owning configuration
+(0 mismatches, was 8). `function-table` regeneration is a no-op.
