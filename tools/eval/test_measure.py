@@ -1268,6 +1268,38 @@ class Measurement(unittest.TestCase):
             scope_interval.packed(retained, value)
             self.assertEqual(retained.read_bytes()[4:8], b'\0'*4)
         self._retained_csv_pages_survive_republication()
+        self._shared_packed_output_contracts()
+
+    def _shared_packed_output_contracts(self):
+        from tools.eval.whole_image import (scope_interval, scope_records, scope_body_records,
+            hub_checks, component_census, open_image_watch, scope_follow)
+        value = dict(z='μ', a=[1, None, False])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, (writer, sorted_keys, parents) in enumerate([
+                    (scope_interval.packed, False, True), (scope_records.packed, False, False),
+                    (scope_body_records.packed, False, True), (hub_checks.packed, True, True),
+                    (open_image_watch.write_packed, True, False), (scope_follow.packed, False, True)]):
+                path = root/str(index)/'value.gz'
+                if not parents:
+                    with self.assertRaises(FileNotFoundError):
+                        writer(path, value)
+                    self.assertFalse(path.parent.exists())
+                    path.parent.mkdir()
+                writer(path, value)
+                self.assertEqual(path.read_bytes(), gzip.compress(
+                    json.dumps(value, sort_keys=sorted_keys).encode(), mtime=0))
+                self.assertFalse(path.with_suffix('.tmp').exists())
+            data = b'\x00raw\xff\n'
+            for index, writer in enumerate((scope_body_records.packed, hub_checks.packed,
+                                            component_census.packed)):
+                path = root/('binary'+str(index))/'data.gz'
+                writer(path, data)
+                self.assertEqual(path.read_bytes(), gzip.compress(data, mtime=0))
+            with self.assertRaises(TypeError):
+                scope_interval.packed(root/'json-only.gz', data)
+            component_census.packed(str(root/'string-path.gz'), data)
+            self.assertEqual(gzip.decompress((root/'string-path.gz').read_bytes()), data)
 
     def _retained_csv_pages_survive_republication(self):
         from runtime.measure.measurement import table, table_rows

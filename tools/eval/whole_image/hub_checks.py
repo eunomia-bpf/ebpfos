@@ -27,6 +27,7 @@ HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 from publication import submit, flush, published
 from hub_board import HUBS, merge
 from hub_sources import snapshot, build_all, assembly_passes
+from scope_interval import packed as write_packed
 
 
 from tools.eval.cli import command as evaluation_command
@@ -55,9 +56,7 @@ def pushed_events(cursor):
 
 
 def packed(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    data = value if isinstance(value, bytes) else json.dumps(value, sort_keys=True).encode()
-    path.write_bytes(gzip.compress(data, mtime=0))
+    write_packed(path, value, sort_keys=True, binary=isinstance(value, bytes))
 
 
 def read(path):

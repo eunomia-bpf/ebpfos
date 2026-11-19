@@ -8,10 +8,11 @@ import subprocess
 
 from tiers import tier
 from scope_failures import write
+from scope_interval import packed as write_packed
 
 
 def packed(path, value):
-    path.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=0))
+    write_packed(path, value, parents=False)
 
 
 def table(path, records):

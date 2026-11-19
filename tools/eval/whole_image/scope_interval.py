@@ -24,9 +24,11 @@ from subprograms import collect_evidence, configure_names
 from scope_failures import write
 
 
-def packed(path, value, *, mtime=0):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(json.dumps(value).encode(), mtime=mtime))
+def packed(path, value, *, mtime=0, parents=True, sort_keys=False, binary=False):
+    if parents:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    data = value if binary else json.dumps(value, sort_keys=sort_keys).encode()
+    path.write_bytes(gzip.compress(data, mtime=mtime))
 
 
 def read(path):

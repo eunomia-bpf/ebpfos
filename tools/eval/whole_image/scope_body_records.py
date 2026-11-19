@@ -7,13 +7,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.common import thread_map
 
 
-from scope_interval import read
+from scope_interval import read, packed as write_packed
 from scope_failures import write
 
 
 def packed(path,data):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_bytes(gzip.compress(data if isinstance(data,bytes) else json.dumps(data).encode(),mtime=0))
+    write_packed(path, data, binary=isinstance(data, bytes))
 
 
 def table(path,rows):

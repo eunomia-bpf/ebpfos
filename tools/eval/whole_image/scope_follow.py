@@ -15,6 +15,7 @@ import sys
 import time
 
 from scope_ready import ready_objects
+from scope_interval import packed as write_packed
 
 
 from tools.eval.cli import command as evaluation_command
@@ -22,7 +23,7 @@ from tools.eval.cli import command as evaluation_command
 def packed(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
     temporary=path.with_suffix('.tmp')
-    temporary.write_bytes(gzip.compress(json.dumps(value).encode(),mtime=0))
+    write_packed(temporary, value, parents=False)
     temporary.replace(path)
 
 

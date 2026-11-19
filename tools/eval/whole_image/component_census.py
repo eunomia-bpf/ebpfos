@@ -7,7 +7,6 @@ predicts loadability from another function's compilation result.
 from collections import Counter, defaultdict
 import argparse
 import csv
-import gzip
 import json
 import os
 from pathlib import Path
@@ -26,15 +25,14 @@ from tools.eval.whole_image.subprograms import verdicts
 from tools.eval.whole_image.verifier_diagnostics import classify, message, verifier_failure
 from contextlib import ExitStack
 from tools.eval.measure import read as read_input
+from tools.eval.whole_image.scope_interval import packed as write_packed
 
 ROOT = Path(__file__).resolve().parents[3]
 TIER_ORDER = {'verified': 0, 'trusted': 1, 'native': 2}
 
 
 def packed(path, value):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(value, mtime=0))
+    write_packed(Path(path), value, binary=True)
 
 
 def read(path):

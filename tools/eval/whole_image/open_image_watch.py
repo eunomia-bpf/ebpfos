@@ -11,9 +11,10 @@ import time
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from scope_interval import packed as write_packed_json
 
 def write_packed(path,value):
-    path.write_bytes(gzip.compress(json.dumps(value,sort_keys=True).encode(),mtime=0))
+    write_packed_json(path, value, parents=False, sort_keys=True)
 
 # These receipt/scheduling modules do not lower source,prepare load objects or
 # execute verification. Their edits must not create another compiler epoch.
