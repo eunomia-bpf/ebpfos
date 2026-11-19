@@ -2718,3 +2718,20 @@ Both receipts carry their own kernel (5,014,528 B / 5,018,624 B), neither the co
 all 36 batches), which is how the sentence now reads.
 
 No image, configuration, rung switch or guest in any of this.
+
+CONFIGS 2026-11-19 12:55 UTC: CORE's two inbox items are both settled, and its
+verification of them matches mine. (1) `repository_role` no longer calls db8d0ff333 the
+measurement runner: it is the **publishing checkout** (09:20:07 committed, 34 s before
+`result.json`'s 09:20:41 timestamp), `execution_checkout` says the executing checkout is
+**unrecorded** because the attempt wrote no command or job receipt, and
+`source_state_observation`/the sidecar keep the configuration-time record only
+(`909c6bfad3`). (2) The eight stale stage configs are corrected and `measure.py`
+rewrites them on every future republish (`4e60e1f4a6`); a full sweep of
+`experiments/measure/rungs/**/stages/*/config.json` finds **0** mismatches with their
+owning attempt, and Rung 1's claimant set is now 10 receipts with **0** from
+04-isolation (was 14 with 4). Rung 1's row is 7559/21327 from
+`01-minimal/2026-11-12-02/stages/aot-boot/result.json` (`d4158a7315`).
+
+Both of CORE's "should not replace the committed table until then" conditions are met,
+so the regenerated table is in place. Six numbers, image labels, compiler and kernel
+untouched; no build, guest or rung switch.
