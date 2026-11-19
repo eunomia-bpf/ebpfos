@@ -146,11 +146,16 @@ def symbols_of(vmlinux=None, kallsyms=None):
     return [row[0] for row in rows], [row[1] for row in rows]
 
 
-def symbolize(vmlinux, rips, kallsyms=None):
-    """Count instruction pointers by the symbol that holds them."""
-    starts, names = symbols_of(vmlinux, kallsyms)
+def symbol_counts(starts, names, rips):
+    """Count captured instruction pointers using an already loaded symbol map."""
     counts = Counter()
     for rip in rips:
         index = bisect.bisect_right(starts, rip) - 1
         counts[names[index] if index >= 0 else hex(rip)] += 1
     return counts
+
+
+def symbolize(vmlinux, rips, kallsyms=None):
+    """Count instruction pointers by the symbol that holds them."""
+    starts, names = symbols_of(vmlinux, kallsyms)
+    return symbol_counts(starts, names, rips)

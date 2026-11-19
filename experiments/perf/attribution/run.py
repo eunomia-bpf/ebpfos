@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.memory import pin_vcpus  # noqa: E402
-from tools.kvm_guest.rip_sampler import OrcCaller, sample_rips, symbols_of  # noqa: E402
+from tools.kvm_guest.rip_sampler import OrcCaller, sample_rips, symbols_of, symbol_counts  # noqa: E402
 from runtime.measure.host_contention import observe_host, contention_metrics
 
 LOOPS = {
@@ -298,10 +298,7 @@ def main():
     starts, names = symbols_of(kallsyms=kallsyms)
     import bisect
     from collections import Counter
-    counts = Counter()
-    for rip in rips:
-        index = bisect.bisect_right(starts, rip) - 1
-        counts[names[index] if index >= 0 else hex(rip)] += 1
+    counts = symbol_counts(starts, names, rips)
     if not replay:
         (args.out/'rips-raw.txt').write_text(''.join('%x\n' % rip for rip in rips))
     with (args.out/'rips.csv').open('w', newline='') as stream:
