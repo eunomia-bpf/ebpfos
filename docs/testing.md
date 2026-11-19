@@ -405,3 +405,30 @@ memory-authority certificate.
 `kops-oracle-observations KOPS_ORACLE_SOURCES="..."` compiles existing upstream
 C oracle sources in parallel and executes them concurrently in the same
 observation guest, retaining each build command, output and exit status.
+
+## Test framework cleanup, 2026-11-19
+
+[The execution record](../tests/framework-results.csv) keeps before/after
+collection and actual host results, including failed attempts. Before cleanup,
+root pytest selected 234 host items (200 passed, 6 failed, 28 skipped; 4 passing
+subtests were additional). The separate LLVM entry ran 56 specifications
+(45 passed, 8 failed, 3 unsupported). Standalone verifier discovery additionally
+had an import error. These are separate populations, not one passing total.
+
+The shared entry now selects 327 host items and deselects 297 guest items.
+Its 37 standalone verifier items retain their existing exclusion from the
+product host-test budget; the product population is 290. Six standalone CLI
+controls require prepared inputs and are explicit skips when those inputs
+are absent. A targeted standalone run passed 31 of 31 Python controls.
+The original six host failures and six retained compiler failures passed
+their focused reruns. Source control and the old runtime context-publication
+hook were intentionally disconnected in earlier commits; their obsolete
+expectations and former code are retained under `archive/tests/` with pointers.
+
+The enum prototype negative case remains active and failing: the frozen
+compiler imports `evaluate` after the caller changes enum signedness.
+`unit_types.h` returns true for equal decoded source-function names before
+comparing source types, introduced by `8f4742bd1d` on November 12. The test's
+negative assertions remain intact. This is a visible frozen implementation
+limitation, not a passing type check. Full shared host confirmation is in
+progress; guest execution and restored-image identity are pending.

@@ -1,0 +1,11 @@
+date,phase,revision,selected,deselected,passed,failed,errors,skipped,seconds,raw,scope
+2026-11-19,before-host-collection,c1828424b0,234,278,,,,,1.70,results/test-framework-cleanup-20261119/before-collect.log,Old root pytest entry; compiler format and standalone verifier not fully collected
+2026-11-19,before-host-execution,c1828424b0,234,,200,6,0,28,361.31,results/test-framework-cleanup-20261119/before-host.log,Four passing subtests reported separately; no KVM
+2026-11-19,before-compiler-execution,c1828424b0,56,,45,8,0,3,425.01,results/test-framework-cleanup-20261119/before-compiler-retry.log,Old separate LLVM entry; unsupported inputs counted as skips
+2026-11-19,before-standalone-collection,c1828424b0,32,2,,,1,,0.29,results/test-framework-cleanup-20261119/before-verifier-collect.log,Separate verifier selection; import error retained
+2026-11-19,adapter-first-subset,78c5bcd11b,2,,0,2,0,0,0.68,results/test-framework-cleanup-20261119/collector-subset.log,Lit diagnostic-level adapter bug; fixed in 1788ea83e1
+2026-11-19,adapter-and-original-host-failures,1788ea83e1,8,,5,3,0,0,110.58,results/test-framework-cleanup-20261119/fixed-subset.log,Three fixture failures corrected in 4b49908f64
+2026-11-19,expanded-subset,4b49908f64,48,,9,2,31,6,115.44,results/test-framework-cleanup-20261119/expanded-subset.log,All original six host failures and six retained compiler failures now pass across subsets; standalone header setup errors retained
+2026-11-19,standalone-headers-subset,2d3c303ad8,32,,30,2,0,0,4.78,results/test-framework-cleanup-20261119/verifier-headers-subset.log,Two obsolete integration/build references subsequently addressed
+2026-11-19,after-standalone-subset,a6a7b18f7d,31,,31,0,0,0,11.87,results/test-framework-cleanup-20261119/standalone-subset.log,Removed runtime hook archived with former code; state reader uses standalone build
+2026-11-19,after-unified-collection,a6a7b18f7d,327,297,,,,,3.28,results/test-framework-cleanup-20261119/after-collect-step3.log,290 product host items plus 37 standalone items; 297 guest items not executed
