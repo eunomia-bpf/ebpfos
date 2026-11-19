@@ -19,8 +19,9 @@ place these steps live; this directory holds results, not runners:
 | a boot already made, its live transaction | `live-in-window` (`RUNG`) | `tools/aot/tree.live_in_window` |
 
 `experiments/measure/rungs/{wait-and-build,live-in-window}.py` used to sit here
-as the same two runners as standalone scripts; both are gone, and the targets
-above are their one home.
+as the same two runners as standalone scripts; both are gone, the targets above
+are their one home, and the retired files are kept as a pointer under
+`archive/experiments/measure/rungs/standalone-runners/`.
 
 AOTINIT supplies the minimal one; AOTALL
 supplies networking, filesystem and isolation. Their input handoffs are
