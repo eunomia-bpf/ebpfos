@@ -159,3 +159,8 @@ utc,class,commit,path,before_lines,after_lines,shared_implementation,proof
 2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/whole_image/scope_class_compile.py,142,140,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
 2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/whole_image/scope_integer_record_report.py,150,146,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
 2026-11-19T15:09:12.367210+00:00,command-receipts,555aa69141,tools/eval/test_measure_io.py,615,628,tools.common.run_logged,results/test-framework-cleanup-20261119/command-receipts.xml
+2026-11-19T15:31:47.773247+00:00,compact-csv-writers,159595f206,tools/eval/whole_image/scope_source_arguments.py,55,55,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/compact-csv-writers.xml
+2026-11-19T15:31:47.773247+00:00,compact-csv-writers,159595f206,tools/eval/whole_image/scope_result_width.py,53,54,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/compact-csv-writers.xml
+2026-11-19T15:31:47.773247+00:00,compact-csv-writers,159595f206,tools/eval/whole_image/read_helper_closure.py,78,79,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/compact-csv-writers.xml
+2026-11-19T15:31:47.773247+00:00,compact-csv-writers,159595f206,tools/eval/whole_image/read_call_free_closure.py,40,41,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/compact-csv-writers.xml
+2026-11-19T15:31:47.773247+00:00,compact-csv-writers,159595f206,tools/eval/whole_image/compiled_calls.py,79,77,tools.common.write_csv_stream,results/test-framework-cleanup-20261119/compact-csv-writers.xml

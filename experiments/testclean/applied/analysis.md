@@ -718,3 +718,19 @@ before raising, and preserves zero gzip headers. Logs/JUnit are
 `command-receipts*` in `results/test-framework-cleanup-20261119/`. No new public
 node, guest, image/unit rebuild or performance observation belongs to this
 cleanup proof. The broader duplication target remains open.
+
+
+`159595f206` shares five more existing compact CSV writer sites in source
+arguments, result-width, helper/call-free retained reports and compiled-call
+joins. The existing stream writer receives the same fields and row slices;
+LF and the compiled-call TSV delimiter remain explicit/default-equivalent.
+Reader logic, counts, compiler calls, failure behavior and caller-owned streams
+stay unchanged. This batch is five writer sites with net production source
++1 line including imports, not a source-size reduction or global duplicate
+percentage. Existing format/error controls pass as part of the selected
+measurement module: 27 items in 2.76 seconds, after an independent make dry-run,
+24 workers. Four actual module `--help` commands also return zero. Raw logs and
+JUnit use `compact-csv-writers*` and `*-compact-help.log` under the existing
+raw folder. No new fixture/public test, guest, image/unit build, performance
+sample or definition belongs to this host cleanup proof. The wider duplicated
+framework target remains open; active guest profiles are separate work.

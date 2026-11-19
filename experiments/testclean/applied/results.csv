@@ -32,3 +32,4 @@ utc,check,result,evidence
 2026-11-19T14:29:30.957601+00:00,retained_realtime_stream_replay,Six cohorts; sixteen byte-equal files; zero new guests/samples/plots,results/test-framework-cleanup-20261119/stream-replay-comparison.json
 2026-11-19T14:29:30.957601+00:00,bounded_serialization_source_delta,30 JSON plus 26 CSV production sites; production -27 lines; tests +4; net source -23; global seventy-percent target open,results/test-framework-cleanup-20261119/serialization-source-summary.json
 2026-11-19T15:09:12.367210+00:00,shared_command_receipts,4 existing callers; production -8 lines; test support +13; source +5; 1 passed in 2.54 s; zero public nodes,results/test-framework-cleanup-20261119/command-receipts.xml
+2026-11-19T15:31:47.773247+00:00,compact_csv_writers,5 existing sites share writer; production +1 line including imports; 27 passed in 2.76 s; four CLI help commands pass,results/test-framework-cleanup-20261119/compact-csv-writers.xml
