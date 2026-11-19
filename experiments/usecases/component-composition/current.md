@@ -125,6 +125,32 @@ Read this first; the long file carries the measurements and their derivations.
   common path, and "a faulting read yields zero" is Option A's own wording for
   why that is not a memory error.
 
+## The `address_word` branch: what would have to change for a per-function record
+
+The operator's decision (keep the branch and record it, or narrow it) needs one
+fact that did not exist before. `docs/design/verifier-scope.md:3` promises
+"Each function records which of them it relies on", but the only writer of
+`ebpfos.verifier.scope` is `tools/componentizer/scope/arguments.cpp:288`, and it
+runs **only when an argument scope was rewritten** (`if(changed)`). A function
+that the `address_word` path admits and that changes no argument therefore
+carries no record: `filemap_get_entry`'s IR has `ebpfos.source.scopes` and no
+`ebpfos.verifier.scope` at all. So today a compiler-side record would have to be
+produced where the branch is decided -- the verifier -- which is the opposite end
+from every existing record; that is the substance of the decision, not a
+bookkeeping gap.
+
+How many definitions the branch could touch, measured on the tree rather than
+asserted: it is decided at one site (`verifier.c:10257-10282`, sets
+`insn_aux_data.probe_load`) and fed by **nine** producers that set
+`address_word`, every one gated on `env->prog->aux->ebpfos_component`:
+`note_probe_read_scope` (2), `use_source_invariant` (3: probe-read, own-object
+full-word, native-frame stack read), the kfunc `void *` return, `check_callx`'s
+untyped-pointee return, the constant-address `ld_imm`, and the tag-OR
+(`19987`). Counted by probe loads it is small so far: of 60 entries sampled by
+stride from batch 000 none uses it, and of 60 from batch 001 exactly one does
+(`uart_send_xchar`, 2 narrow-word reads). The eighteen-batch run is what turns
+that into a share.
+
 ## What is open
 
 1. **Only-verified publication for the agent's scope** (case study 2, the
