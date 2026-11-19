@@ -3,22 +3,21 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import time
 
 import pytest
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.mark.guest
 def test_shared_state_contracts(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_STATE_CONTRACT_INPUTS')
+    supplied = case_option(request, '--inputs', type=Path)
     if not supplied:
-        pytest.skip('set EBPFOS_STATE_CONTRACT_INPUTS to prepared F7 inputs')
+        pytest.skip('add the prepared F7 inputs to --guest-config')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')

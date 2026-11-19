@@ -1,13 +1,21 @@
 """Configured source facts are image inputs, never pre-compiler refusal gates."""
 import json
-import os
 import subprocess
 from pathlib import Path
 
 import pytest
 from tests.toolchain import build, libbpf
+from tools.kvm_guest import case_option
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def derived_tools(request):
+    """Select fixture tools explicitly, retaining the existing build defaults."""
+    plugin = case_option(request, '--derived-plugin', type=Path)
+    tool = case_option(request, '--derived-tool', type=Path)
+    return (plugin if plugin is not None else build('native_set/source_context_effects.cpp', plugin=True),
+            tool if tool is not None else build('effects/derived_obligations.cpp'))
 
 
 def derive_fixture(arguments, **kwargs):
@@ -77,10 +85,9 @@ const struct file_operations *expose(void) { return &table; }
 
 
 @pytest.fixture(scope='module')
-def artifacts(tmp_path_factory):
+def artifacts(tmp_path_factory, request):
     work = tmp_path_factory.mktemp('derived-obligations')
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     paths = []
     for name, source in [('first', SOURCE), ('second', 'struct state { unsigned value; unsigned references; }; long second_unit(struct state *s) { if (s->value) return second_unit(s); return s->value; }')]:
         src = work / (name + '.c')
@@ -119,10 +126,9 @@ def artifacts(tmp_path_factory):
 
 
 @pytest.fixture(scope="module")
-def private_writer_contract(artifacts):
+def private_writer_contract(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     state_tool = build('effects/state_contract.cpp')
     facts, modules = [], []
     for label, mask in [('low', 7), ('high', 255)]:
@@ -157,10 +163,9 @@ def private_writer_contract(artifacts):
 
 
 @pytest.fixture(scope='module')
-def source_sleep_contracts(artifacts):
+def source_sleep_contracts(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts = work/'sleep.c', work/'sleep.source-facts.json'
     source.write_text(r'''
 #define might_sleep() do {} while (0)
@@ -239,29 +244,28 @@ const struct file_operations operations = { irq_off, irq_on, irq_off_forward, ir
 
 
 @pytest.fixture(scope='module')
-def source_declared_contracts(artifacts):
-    return _source_declared_contracts(artifacts, shared=False)
+def source_declared_contracts(artifacts, request):
+    return _source_declared_contracts(artifacts, request, shared=False)
 
 
 @pytest.fixture(scope='module')
-def source_shared_contracts(artifacts):
-    return _source_declared_contracts(artifacts, shared=True)
+def source_shared_contracts(artifacts, request):
+    return _source_declared_contracts(artifacts, request, shared=True)
 
 
 @pytest.fixture(scope='module')
-def source_semantic_contracts(artifacts):
-    return _source_declared_contracts(artifacts, shared=True, semantic=True)
+def source_semantic_contracts(artifacts, request):
+    return _source_declared_contracts(artifacts, request, shared=True, semantic=True)
 
 
 @pytest.fixture(scope='module')
-def source_multiple_contracts(artifacts):
-    return _source_declared_contracts(artifacts, shared=True, multiple=True)
+def source_multiple_contracts(artifacts, request):
+    return _source_declared_contracts(artifacts, request, shared=True, multiple=True)
 
 
-def _source_declared_contracts(artifacts, *, shared, multiple=False, semantic=False):
+def _source_declared_contracts(artifacts, request, *, shared, multiple=False, semantic=False):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     label = ('semantic-' if semantic else '') + ('multi-' if multiple else '') + ('shared' if shared else 'declared')
     source, facts = work/(label+'.c'), work/(label+'.source-facts.json')
     text = r'''
@@ -380,10 +384,9 @@ const struct file_operations operations = { guarded, missing, guarded_assumption
 
 
 @pytest.fixture(scope='module')
-def source_blocking_contracts(artifacts):
+def source_blocking_contracts(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts = work/'blocking.c', work/'blocking.source-facts.json'
     source.write_text(r'''
 #define might_sleep() do {} while (0)
@@ -459,10 +462,9 @@ const struct file_operations operations = { good, bad, bad_local, good_branch, b
 
 
 @pytest.fixture(scope='module')
-def source_alias_contracts(artifacts):
+def source_alias_contracts(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts = work/'aliases.c', work/'aliases.source-facts.json'
     source.write_text(r'''
 #include "compiler-context-analysis.h"
@@ -755,10 +757,9 @@ def source_entry_contracts(source_shared_contracts):
 
 
 @pytest.fixture(scope='module')
-def source_interrupt_sharing(artifacts):
+def source_interrupt_sharing(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     (work/'sharing.h').write_text(r'''
 struct raw_spinlock { int value; };
 struct lock_pair { struct raw_spinlock first, second; };
@@ -860,10 +861,9 @@ void register_third(void) { request_irq(8,incomplete_irq,0,"incomplete",0); }
 
 
 @pytest.fixture(scope='module')
-def source_irq_transitions(artifacts):
+def source_irq_transitions(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts, output = (work/name for name in ['irq-transitions.c', 'irq-transitions.json', 'irq-transitions.derived.json'])
     source.write_text(r'''
 struct raw_spinlock { int value; };
@@ -921,10 +921,9 @@ const struct file_operations operations = { good, nested, bad_pulse, bad_sleep, 
 
 
 @pytest.fixture(scope='module')
-def source_irq_flag_reads(artifacts):
+def source_irq_flag_reads(artifacts, request):
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts, output = (work/name for name in ['irq-flag-reads.c', 'irq-flag-reads.json', 'irq-flag-reads.derived.json'])
     source.write_text(r'''
 struct __attribute__((capability("mutex"))) raw_spinlock { int value; };
@@ -1481,12 +1480,11 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
 
 
 @pytest.fixture(scope="module")
-def unproved_binding_contexts(artifacts, tmp_path_factory):
+def unproved_binding_contexts(artifacts, tmp_path_factory, request):
     """BTF shapes and familiar names provide no physical entry permission."""
     tmp_path = tmp_path_factory.mktemp("unproved-bindings")
     work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts, obj, output = [tmp_path / name for name in ('unlisted.c', 'unlisted.json', 'unlisted.o', 'unlisted.derived.json')]
     source.write_text(r'''
 #define might_sleep() do {} while(0)
@@ -1565,11 +1563,10 @@ void connect(void) { timer_setup(0,callback,0); unlisted_registration(neutral); 
 
 
 @pytest.fixture(scope='module')
-def immutable_callback_dispatch(tmp_path_factory):
+def immutable_callback_dispatch(tmp_path_factory, request):
     """Actual shared table facts resolve a call, without granting entry kinds."""
     work = tmp_path_factory.mktemp('immutable-callback-dispatch')
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     reader = build('binding_domains.cpp')
     source, facts, obj, ir, graph, output = [work / name for name in
         ('dispatch.c', 'dispatch.json', 'dispatch.o', 'dispatch.bc', 'dispatch.domains.json', 'dispatch.derived.json')]
@@ -1672,11 +1669,10 @@ void cast_dispatch(void) { ((void (*)(void))fixed.action)(); }
 
 
 @pytest.fixture(scope='module')
-def recorded_entry_sleepability(artifacts, tmp_path_factory):
+def recorded_entry_sleepability(artifacts, tmp_path_factory, request):
     work, _ = artifacts
     root = tmp_path_factory.mktemp('recorded-sleepability')
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    plugin, tool = derived_tools(request)
     source, facts = root/'dispatch.c', root/'dispatch.json'
     source.write_text('#define might_sleep() do {} while(0)\nvoid leaf(void) { might_sleep(); }\nvoid dispatch(void) { leaf(); }\nvoid cycle(int again) { if(again) cycle(0); leaf(); }\nvoid cycle_root(void) { cycle(1); }\n')
     subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
