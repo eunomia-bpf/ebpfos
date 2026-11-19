@@ -8183,3 +8183,42 @@ three memory-error-shaped defects (`scalar`'s value-entry dereference,
 measurement says: the verifier's *budget* stops one injected defect, and its
 *memory-safety* rules stop none of the three that were injected into a verified
 component on this image.
+
+### Why the rule's own justification cannot catch an injected bug
+
+The `address_word` branch justifies itself in one sentence: "A compiled
+definition dereferences an address it read out of kernel memory, **exactly as
+the native function's own load did**"
+(`kernel/kernel/bpf/verifier.c:10259-10261`). That justification is a
+statement about the *source the body was compiled from*: the load the compiler
+emitted is the load the developer wrote, and the developer wrote it on a path
+where the word is an object.
+
+Compare Native's own body (`kernel/mm/filemap.c:1899-1907`):
+
+```c
+	folio = xas_load(&xas);
+	if (xas_retry(&xas, folio))
+		goto repeat;
+	if (!folio || xa_is_value(folio))
+		goto out;              /* a value entry is returned, never dereferenced */
+```
+
+Native tests `xa_is_value` and returns the entry; it never loads through it. So
+in a faithful compile of this function the `address_word` branch is never the
+one that matters on the value-entry path. The branch exists because *some*
+source loads through a word it read out of a structure, and for those the
+source is the evidence.
+
+An injected defect breaks exactly that premise. The published body is not the
+language of the developer's source but of whoever wrote it, so "exactly as the
+native load did" becomes an assumption about a body the verifier never compares
+with Native. `scalar` is the clean instance: an 8-byte load through a value
+entry that Native's body does not perform, admitted because the word carries
+the mark that says "the source loaded through this".
+
+This is the honest form of the finding for the case study: the verifier's
+memory-safety verdict on a compiled body rests, at this point, on the body's
+correspondence with its source, and the case study's injected bug is precisely
+a body whose correspondence with the source is what the author chose. The
+verifier does not detect it; Option A's argument says it does not need to.
