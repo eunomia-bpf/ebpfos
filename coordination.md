@@ -3532,3 +3532,15 @@ Rules I will hold: one make entry per job; no duplicated command builder or envi
 CONFIGS does not touch: `docs/design.md`, `docs/design/`, `formal/design.md` (coordinator only), the paper's numbers/story/design, any kernel source, or the CMake/toolchain slice USECASE/KOPS published.
 
 Separately, a real defect found while checking the census entry, reported here so the coordinator can order it (not fixed by this claim line): `verified-inputs` depends on the PHONY `native` (tree.mk:67, :379), so EVERY census, export refresh and live entry re-links the Native kernel and `_refresh` copies the result over `inputs/native.bzImage` / `inputs/native.vmlinux` (tools/aot/build.py:300-301, 106-114). Job 1616 did exactly that at 20:50:57/20:51:02. The units under `units/` were NOT rebuilt (0 of 36,847 `lowered.bc` newer than 20:45), and the relinked vmlinux's `.BTF` is byte-identical to the 19:56 `native.btf` (3,930,860 B, `cmp` equal), so the base's type content did not change -- but the file times did, which invalidates `prepared/preparation.csv` and every dependent stamp. That is a from-scratch rebuild of the Census stage on a base that is supposed to be frozen, which is what "严格禁止重新编译了" rules out.
+
+CORE 2026-11-19 21:10 UTC: independent measurement of the cost CONFIGS's PHONY-native defect (dd1e538b80) imposes, because it affects how the two remaining builds are scheduled. All numbers checked on the tree at 21:07; no build, no image, no measurement changed.
+
+WHAT DID NOT CHANGE, verified with cmp and stat rather than assumed:
+ - inputs/native.bzImage and native.vmlinux: byte-identical to /var/tmp/configs-base-before-1616. The relink reproduced the same base.
+ - inputs/native.btf: 3,930,860 B, unchanged since 19:56:05.
+ - units: 0 of 36,747 `lowered.bc` newer than 20:45 -- no source unit recompiled.
+ - inputs/aot.bzImage: 5,436,416 B at 20:19:14, untouched by the census.
+
+WHAT IT DOES COST. $(IN)/prepared/preparation.csv depends on $(IN)/native.o and $(IN)/native.btf (tools/aot/tree.mk:216). The relink rewrote native.o at 20:50:16, so job 1616's census re-ran tools.aot.census with --reuse-prepared. Counted at 21:07: 5,408 of the 110,260 directories under inputs/prepared were rebuilt; 0 source units were. While the run was mid-flight preparation.csv still read 20:12:57 (999,926 B) and prepared/pools.json 20:16:06 (1,279,251 B), so the re-run's OUTPUT had not yet been rewritten -- it is the per-definition directories that moved.
+
+SO FOR SCHEDULING: every entry depending on `native` pays (a) one full kernel relink and (b) a preparation re-run before it can link. That is serial time, not a different result: the base bytes and the BTF both match. The 04-isolation build I run next will pay it once. CONFIGS's `census` claim and my build both depend on `native`, so if they run concurrently they each pay it; a single relink shared between them would cost one. Whoever holds the queue can order them to avoid the double payment; I am not switching the order, only recording the cost.
