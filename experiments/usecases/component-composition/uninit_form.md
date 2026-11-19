@@ -68,3 +68,29 @@ class, e.g. `proc_task_name` `R1 off=0 size=1`), all 44 `rejected`
 `raw/components/pair-case2-uninit-asm-filemap.json`; the run is
 `scoped.py --run case2-v-uninit-asm-20261119 --rounds 1 --witness
 --verified-only`, which also gives the case study the half it lacks.
+## The shape the census actually rejects: a byte-granular read past the
+## initialised words of a slot
+
+The 44 `invalid read from stack` rows split into two shapes, and the split
+matters because only one of them can be written in C on purpose:
+
+- **4 partial-initialisation rows** (`__arg_track_join`, `fill_from_stack`,
+  `arg_merge_offsets`, and one more), all `off -30+0 size 2`;
+- **34 whole-slot rows**, all `R<n> off=0`, and the ones I traced are **stack
+  arguments**: a callee reads its own first argument slot before the caller
+  wrote it.
+
+`proc_task_name` (`object-0_1540.o`, batch 000) is the one to copy, and the
+verifier's own trace says exactly why it fails. `strscpy_pad`'s loop at
+instructions 64-69 walks `r3` up from 0; at `r3 = 144` it computes
+`r1 = r10 - 144 + 144 = r10` and reads `*(u8 *)(r1 + 0)` — one byte past the
+end of a 144-byte array, i.e. `fp-144` itself. The initialisation at
+instructions 3-10 writes whole 8-byte slots (`r10-88` down to `-120`), so a
+read at a **byte** offset inside a slot nothing wrote is what the verifier
+refuses: `fp-144=mmmmmmmm` in its state dump is the tell.
+
+So the form to aim for is not "a local no one writes" (impossible here:
+`-ftrivial-auto-var-init=zero` writes every local slot) but "a byte-granular
+read of a slot whose words were never initialised" — a variable-length copy
+that can run one past the array it fills. That is expressible in source, and it
+is the shape the case study's uninitialised-read half needs.
