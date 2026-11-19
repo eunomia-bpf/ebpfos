@@ -1,0 +1,210 @@
+{
+  "source_revision": "7ad06df8f3f714ff94b5ea91a7760e0f2b073434",
+  "baseline_revision": "e005cf3c4c995839bbf41335b81b48968b2d7088",
+  "files": [
+    {
+      "path": "tools/aot/tree.mk",
+      "before": 718,
+      "after": 736,
+      "changed": true
+    },
+    {
+      "path": "tools/aot/units.mk",
+      "before": 92,
+      "after": 92,
+      "changed": false
+    },
+    {
+      "path": "tools/aot/tree.py",
+      "before": 445,
+      "after": 451,
+      "changed": true
+    },
+    {
+      "path": "tools/aot/build.py",
+      "before": 438,
+      "after": 437,
+      "changed": true
+    },
+    {
+      "path": "experiments/edit-loop/pipeline_run.sh",
+      "before": 48,
+      "after": 56,
+      "changed": true
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-native-backend.sh",
+      "before": 10,
+      "after": 10,
+      "changed": false
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-native-linkage.sh",
+      "before": 9,
+      "after": 9,
+      "changed": false
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-native-targets.sh",
+      "before": 14,
+      "after": 14,
+      "changed": false
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-source-image.sh",
+      "before": 39,
+      "after": 39,
+      "changed": false
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build-trusted-component.sh",
+      "before": 9,
+      "after": 9,
+      "changed": false
+    },
+    {
+      "path": "tools/componentizer/whole_kernel/build.sh",
+      "before": 8,
+      "after": 8,
+      "changed": false
+    },
+    {
+      "path": "experiments/edit-loop/tree_steps.sh",
+      "before": 46,
+      "after": 3,
+      "changed": true
+    },
+    {
+      "path": "tools/aot/step_profile.py",
+      "before": 153,
+      "after": 238,
+      "changed": true
+    }
+  ],
+  "production_lines_before": 2029,
+  "production_lines_after": 2102,
+  "artifacts": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 4404224,
+      "mtime_ns": 1795067538965799182,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 4146176,
+      "mtime_ns": 1795072083052130591,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 110579552,
+      "mtime_ns": 1795067531538804813,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 124870864,
+      "mtime_ns": 1795072077653149620,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/kernel.config",
+      "bytes": 50210,
+      "mtime_ns": 1795076679344238180,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/src/index.json",
+      "bytes": 25432167,
+      "mtime_ns": 1795072537396700357,
+      "unchanged": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/units/stages.mk",
+      "bytes": 6554,
+      "mtime_ns": 1794656000000000000,
+      "unchanged": true
+    }
+  ],
+  "before_expanded_config_boot_returncode": 0,
+  "dry_runs": {
+    "image": {
+      "before_lines": 3,
+      "after_lines": 75,
+      "byte_equal": false
+    },
+    "verified-census": {
+      "before_lines": 56,
+      "after_lines": 49,
+      "byte_equal": false
+    },
+    "live": {
+      "before_lines": 77,
+      "after_lines": 75,
+      "byte_equal": false
+    }
+  },
+  "test_support_lines": {
+    "before": 738,
+    "after": 775,
+    "delta": 37,
+    "new_public_items": 0
+  },
+  "archived_loop_lines": 46,
+  "archived_loop_byte_equal": true,
+  "one_make_entry_controls": [
+    {
+      "job": 1605,
+      "trial": "1795111379754289774",
+      "result": "Incomplete failure report: ..F followed by cannot start new thread during teardown; no root-cause OOM claim"
+    },
+    {
+      "job": 1606,
+      "trial": "1795111472596867347",
+      "result": "1 failed 2 passed in 7.63 s; retained synthetic fixture lacked compilation.json"
+    },
+    {
+      "job": 1607,
+      "trial": "1795111542653597293",
+      "result": "3 passed in 13.07 s; fixed retained catalog fixture"
+    },
+    {
+      "job": 1608,
+      "trial": "1795111986975464389",
+      "result": "3 passed in 11.12 s; explicit rung/jobs option coverage",
+      "workers": 8,
+      "memory_gib": 8,
+      "source_revision": "480a304f7b"
+    }
+  ],
+  "scope": "Host dependency/recording controls and dry command expansion; no kernel/compiler/unit/image build or KVM; existing mixed disk artifacts are not a matched timing pair. Full runner checkout HEAD was not recorded by the host test job.",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/build-entry-cleanup-20261119",
+  "dry_run_returncodes": {
+    "before": {
+      "image": 0,
+      "verified-census": 0,
+      "live": 0
+    },
+    "after": {
+      "image": 0,
+      "verified-census": 0,
+      "live": 0
+    }
+  },
+  "intentional_expansion_changes": {
+    "image": "Old opaque 3-line shell dispatch is now full graph; historical config boot expansion differs only by removed redundant units extract/all and new no-op wait/finalization commands. See expanded-image.diff. Historical source was read via git show and passed on stdin after the edit; this supplemental expansion is not a saved pre-edit run.",
+    "verified-census": "Remove three nested tree.mk dispatch lines and second identical BTF extraction/stamp block; all remaining leaf command lines/order preserved.",
+    "live": "Remove redundant explicit units extract and one duplicate all call; units.mk generated include already owns extraction; remaining commands/order preserved."
+  },
+  "interfaces_retained": [
+    "Existing RUNG/JOBS environment defaults accepted, explicit options become make assignments; no new environment selector",
+    "Six registered whole_kernel shell interfaces remain: their existing product/CLI contracts are retained, not deemed dead from missing literal callers",
+    "units.mk parallel/memory-bound dispatch unchanged",
+    "Kbuild, units and measurement-helper submakes retain parallel producers; only orchestration stages are ordered"
+  ],
+  "measurement_definitions_changed": false,
+  "kernel_compiler_implementation_changed": false,
+  "new_public_test_items": 0,
+  "global_seventy_percent_target": "open"
+}

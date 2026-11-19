@@ -577,6 +577,33 @@ Steps 1 and 2 are the priority. Steps 6 and 7 may follow the freeze if steps 1 t
 
 ## Clean-up of 2026-11-19 (operator: "测试框架整理好了吗? 有没有代码混乱", "有混乱先清理")
 
+At 17:38 the coordinator assigned the remaining shared build-entry scripts
+to USECASE and census/export/live scripts to KOPS. The completed entry slice
+uses one orchestration make per pipeline invocation, including retained
+readers; Kbuild/unit/helper submakes retain parallel production. The old
+46-line step loop remains byte-identical in archive, with its live path a
+three-line delegate. The thirteen-file production scope is 2,029 -> 2,102
+lines (including the extended stage/memory profiler); existing test support
+adds 37 lines, zero public test items. This is entry deduplication, not an
+overall line reduction. Queue1608 passes three focused host items in 11.12
+seconds after its dry run. The pre-edit 01-minimal image/census/live previews
+return zero (3/56/77 lines); after previews return zero (75/49/75). They differ
+by the expanded image graph, removed nested dispatch and duplicate BTF/unit
+calls, and profiler finalization. Remaining leaf arguments/order match the
+supplemental historical graph expansion; no raw byte-equality claim is made.
+Four image/ELF sizes/timestamps and generated index/stages/config stay equal.
+No image is built by these controls. Exact scope, differences and failed
+fixtures are in experiments/testclean/build-entry-cleanup-20261119.json.
+KOPS's separate five-file census/live scope is 2,497 -> 2,495 lines: five
+input selectors become one shared implementation; checkpoint CSV and four
+binary JSON reads reuse existing helpers. No new tests/support are added.
+Queue1027 passes three host items in 1.84 seconds; retained 1,770-row CSV
+serialization matches all 351,392 published bytes. Its own pre/post previews
+remain byte-identical (3/47/72 lines), before USECASE's entry changes.
+experiments/testclean/census-live-cleanup-20261119.json records that scope.
+The earlier CMake slice remains 1,737 -> 1,399 live lines. Frozen compiler,
+kernel, measurement definitions and benchmark settings stay unchanged.
+
 Ended at 14:00 UTC by the coordinator, with the five items named at 07:00. Counts measured by the coordinator; the 11-05 baseline is in "Problem" above.
 
 | Measure | Before (11-18 or 11-19 07:00) | After (11-19 13:40) |

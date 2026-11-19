@@ -891,3 +891,51 @@ source compatibility, not new kernel execution, performance or definition
 proof. Frozen inputs, measurement definitions/settings, paper/story/design
 and all raw stay. The wider cleanup and final image-dependent work remain
 open with their existing owners; green controls need no report-only replay.
+
+Shared build-entry cleanup (2026-11-19, coordinator reassignment at 17:38).
+The active pipeline previously started a make for each requested stage, and
+retained readers recursively started the same make graph. The canonical
+pipeline now invokes one orchestration make for the requested goals, using
+ordinary prerequisite edges. Kbuild, unit lowering and measurement-helper
+submakes remain parallel producers. The old 46-line stage loop is archived
+byte-for-byte; its executable path delegates to the canonical entry. Marker
+waiting is a prerequisite, and the existing profiler owns append-only stage,
+failure, CPU and memory records. Explicit rung/jobs options become make
+arguments; existing environment defaults remain accepted. The AOT link/relink
+argument vector is constructed once. No compiler lowering or kernel changes.
+
+Before the first source change, 01-minimal image/census/live make previews
+were saved (3/56/77 lines, all return codes zero). Afterward they return zero
+with 75/49/75 lines. These raw logs are not byte-identical: census removes
+three recursive tree dispatches and duplicate BTF extraction; live removes
+redundant unit extract/all calls. The units graph already owns extraction.
+The original image preview only printed a shell wrapper. A supplemental
+expansion of historical config/boot source, read through git on stdin after
+the edit, differs from the new image graph only by those unit calls and the
+new wait/finalization commands. Remaining leaf command lines and order match.
+Generated index/stage includes are marked old in every recursive dry make;
+actual builds still refresh them normally. The four existing image/ELF files,
+configuration and generated index/stages retain their sizes and timestamps.
+This disk state is mixed, and supplies no matched performance pair.
+
+Queue 1605's first attempt ends with an incomplete report after a thread-start
+error during teardown; it establishes no OOM attribution. Queue 1606 exposes
+the retained test fixture's missing compilation catalog (one failed, two
+passed in 7.63 seconds). With that catalog supplied, 1607 passes three items
+in 13.07 seconds. After direct option forwarding, 1608 passes those three
+existing host items in 11.12 seconds, eight workers and an 8 GiB bound, dry-run
+first. Real toy make graphs check one entry for multiple goals, ordered stages,
+failure/retry log retention, marker waiting and retained-corpus preparation;
+producer processes are intercepted. No new public test item, KVM execution,
+project compiler/kernel unit/image build or measurement occurs. Source refs
+identify changes; the host jobs did not record their entire runner HEAD.
+
+The thirteen-file production scope grows from 2,029 to 2,102 lines, including
+the existing profiler, compatibility path and six unchanged registered shell
+interfaces. Test support grows by 37 lines. This removes duplicate orchestration
+and link command construction, not overall source volume; the global reduction
+target remains open. units.mk's bounded parallel dispatch and registered shell
+contracts stay. Exact per-file counts, commands, retained failures, intentional
+diffs and limits are in build-entry-cleanup-20261119.json and the shared tree's
+raw/build-entry-cleanup-20261119. Current graph/control work is complete;
+configuration producers and final measurements remain with their named lanes.
