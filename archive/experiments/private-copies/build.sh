@@ -4,7 +4,7 @@
 # usage: [JOBS=n] build.sh NAME TARGET...
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/../.." && pwd)
+root=$(git -C "$here" rev-parse --show-toplevel)
 name=$1
 shift
 work=$here/build/cmake-$name

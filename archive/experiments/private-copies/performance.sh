@@ -7,7 +7,7 @@
 set -eu
 mkdir -p "$1"
 raw=$(realpath "$1")
-cd "$(dirname "$0")/../.."
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 config=$PWD/experiments/aot/liveaot/current-rungs/phobos.json
 printf '{"tools/aot": ["--config", "%s"]}\n' "$config" > "$raw/guest-config.json"
 python3 -m pytest -q --guest --guest-config "$raw/guest-config.json" --guest-results "$raw" \

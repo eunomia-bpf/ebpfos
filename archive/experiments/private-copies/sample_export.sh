@@ -9,7 +9,7 @@ prepared=$(realpath "$2")
 out=$3
 mkdir -p "$out"
 out=$(realpath "$out")
-cd "$(dirname "$0")/../.."
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 in=$tree/inputs
 python3 -m tools.aot.prepare_image_inputs --inputs "$prepared" --names-tool "$tree/compiler/constant-names" \
   --bindings "$tree/raw/bindings.log" --codegen "$tree/compiler/bpf-codegen" --jobs 16

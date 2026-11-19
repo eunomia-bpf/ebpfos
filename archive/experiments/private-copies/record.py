@@ -50,7 +50,7 @@ def main():
         copies[row['unit']] = copies.get(row['unit'], 0)+1
     units = {row['function']: row['name'] for row in json.loads((args.tree/'src/index.json').read_text())}
     before = {}
-    for path in glob.glob(str(HERE.parent/'measure/rungs/04-isolation/2026-11-10-00*.csv')):
+    for path in glob.glob(str(HERE.parents[2]/'experiments/measure/rungs/04-isolation/2026-11-10-00*.csv')):
         for row in csv.DictReader(open(path)):
             if row['record'] == 'function':
                 before[row['function']] = row['tier']
