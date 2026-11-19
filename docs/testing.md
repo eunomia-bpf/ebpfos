@@ -745,3 +745,6 @@ launches, recipe and census command adapters and the existing worker logger.
 Subprocesses and scratch sampling are intercepted. These controls preserve
 the parent's temporary-directory setting without creating a source snapshot,
 compiler product or guest; they do not execute the historical matrix.
+Queue1013passes that existing item in3.11seconds on `5121d25a16` with
+16workers/4GiB. The check adds no public item or source snapshot and
+establishes no compiler-matrix or guest result.
