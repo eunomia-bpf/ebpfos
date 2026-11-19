@@ -946,6 +946,19 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 with functions.journal_events(root/'explicit-main.jsonl'):
                     self.assertEqual(measure.main([]), 0)
                 refreshed.assert_called_once_with(measure.ROOT)
+                # Establishing measurement's own observation state must keep
+                # the owner's explicit journal even without the legacy ABI.
+                inherited = root/'owner-events.jsonl'
+                owner = functions.ACTIVE.set(dict(event_journal=str(inherited), observations=[]))
+                try:
+                    def nested(args):
+                        self.assertEqual(str(functions.event_journal()), str(inherited))
+                        return 0
+                    with patch.object(measure, 'measurement_main', side_effect=nested):
+                        self.assertEqual(measure.main([]), 0)
+                finally:
+                    functions.ACTIVE.reset(owner)
+                refreshed.assert_called_once_with(measure.ROOT)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

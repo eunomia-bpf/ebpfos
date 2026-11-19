@@ -162,7 +162,8 @@ config's `function_events` field, or the shared guest API's same-named
 argument. Parallel guest callbacks preserve that recording context, and live
 transaction workers pass it to their nested guest thread. Measurement puts
 the journal into workload launch config, preserving command equality for
-resume. The legacy environment bridge remains for tree/saved-command
+resume, and keeps the owner's journal while establishing its own observation
+state. The legacy environment bridge remains for tree/saved-command
 boundaries that have not yet migrated; this is a compatibility step, with
 no change to test admission or measured definitions.
 

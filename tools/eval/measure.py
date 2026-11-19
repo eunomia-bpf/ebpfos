@@ -1203,12 +1203,15 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
 
 
 def main(argv=None):
-    from tools.eval.function_table import ACTIVE, event_journal, git_state, refresh_after_receipt
+    from tools.eval.function_table import ACTIVE, git_state, refresh_after_receipt
+    journal = event_journal()
     try:
         repository = git_state(ROOT)
     except Exception:
         repository = {}
     state = dict(repository=repository, observations=[])
+    if journal:
+        state['event_journal'] = str(journal)
     token = ACTIVE.set(state)
     try:
         return measurement_main(argv)
