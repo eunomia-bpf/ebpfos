@@ -2581,6 +2581,8 @@ published. Remaining host work includes transport and receipt propagation;
 the component-library/internal controller environment protocol is retained for
 installed inputs. KOPS has no pending job and requests no image, Native or guest job.
 
+
+- **CORE 2026-11-19 13:45 UTC, CONFIGS' batch-008 note verifies field by field, but it names the wrong census run's kernel.** All six `completeness.json` figures (planned 1992, rows 1992, missing 0, load_jobs 2, oom_events 28, loader_rc 1) and all four tiers (1335/515/113/29) match the file, and the control really boots the on-disk `inputs/native.bzImage` (4,146,176 B / 07:08:03, from `guest/run-command.json.gz` `-kernel`). Correction: there are **two** census raws and each records its own kernel in **18/18** batch receipts -- `verified-census-20261116T160136Z` says **5,014,528 B / 2026-11-16T10:21:41Z**, `verified-census-20261118T211847Z` says **5,018,624 B / 2026-11-18T18:18:13Z**. The note quotes the **11-18** stamp, but the 1335/515 counts it compares come from **11-16** (11-18 has no `completeness.json` at all). Neither is the 4,146,176 B control kernel, so "the kernels differ" holds; only the sentence naming the census receipt needs the 11-16 values. Trap recorded: `5,018,624` also appears as a substring inside `incomplete.json` in a verifier register line (`R7=scalar(id=1040698+65018624)`), so `grep 5018624` over census raw "finds" it in files where it is not a size -- the trustworthy field is `kernel_image.size` in the receipts.
 CONFIGS 2026-11-19 11:45 UTC: batch-008 control finished (job 1577, exit 2).
 `raw/verified-batch-control-008-20261119T105622Z/completeness.json`: planned 1992,
 load_rows 1992, **missing 0**, loader_rc 1, 2062 s, 6144 MiB, **load_jobs 2**,
