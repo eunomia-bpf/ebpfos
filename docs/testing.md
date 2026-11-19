@@ -586,3 +586,13 @@ The same existing I/O item covers projections, false records, duplicate-first
 stream ordering, `Pending` causes and completed-baseline joins. An initial
 concurrent launcher import failure is retained and was fixed by KOPS before
 the passing run. No collected item or guest was added.
+The later format-policy batch passes the same 30-item affected subset in
+1.89 seconds (`final-io-policies.log/xml`). Six private I/O assertion methods
+now live in `tools/eval/test_measure_io.py`; their original move preserved
+all bodies, while the 27 public measurement nodes stay in `test_measure.py`.
+The support module collects no separate tests. The committed two-module
+run passes 27/27 in 1.87 seconds; root collection stays 331/628 (297 guest
+deselected), 1.50 seconds. CSV extra-field, buffered-publication, row-size and
+gzip decoding policies are checked with their original failure effects.
+Observer symbolization is additionally checked by replaying both original
+fork captures through the shared driver without a guest or current ELF.

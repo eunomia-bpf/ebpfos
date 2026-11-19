@@ -353,3 +353,86 @@ use synthetic fixtures because metric payloads carry no source-function IDs;
 that scope is explicit. Original metrics are untouched, and this data-format
 proof establishes no kernel result. The preceding handoff's JSON-lines NEXT
 item is therefore complete; historical label reconciliation remains open.
+
+### Remaining format policies and support-module split
+
+The later November 19 batch retains the same shared setup and frozen inputs.
+It moves two extra-field-ignoring CSV sites onto `write_csv` with explicit
+`extrasaction='ignore'` (`3ec9510e99`); the default still raises. An actual
+ready-report flow runs against synthetic inventory/selection data with its
+verification callback mocked, checking the emitted header and omitted extra
+fields. Its existing node passes in 1.80 seconds.
+
+`0f223ce0c2` shares table formatting through `write_csv_stream` for direct,
+buffered and byte-returning outputs. Existing publication policies remain:
+the buffered report checks its original byte limit before opening the target,
+so oversized or malformed input preserves prior output; a direct writer
+still leaves its valid prefix on a later row error. Required versus inferred
+headers, empty field lists and UTF-8 byte counts remain unchanged. The
+existing node passes in 1.80 seconds. Fresh reduction of the twenty original
+metrics/configuration/pinning triplets matches the published table; direct,
+buffered and returned bytes match it, while saved/ready emitters match the
+projection of its real cycle/image fields (`csv-policy-retained.json`).
+
+`dc63418a14` moves six private assertion methods verbatim into
+`test_measure_io.py`, inherited by the existing `Measurement` class. All
+27 public method bodies and node names stay unchanged; the support module
+collects zero separate items. `io-support-move.json` retains exact source-text
+comparisons. The first commit attempt failed because the new file had not
+yet been added to Git; the host run started then is retained as a working-tree
+diagnostic (27 passed, 1.89 seconds), not committed-revision proof. After
+registering and committing the new file, the same module passes 27/27 in
+1.87 seconds. CORE independently verified the move and assertion sensitivity
+in `efbbf94fe4`. Root collection remains 331/628, with 297 guest items
+deselected, in 1.50 seconds. No selection flag or extra test item was added.
+
+Ten further gzip JSON-lines reads in saved/ready/body inventories and record
+summaries use the shared streaming reader (`8e9a8e074a`). False records,
+exclusions, requested order and existing matching checks stay at the caller.
+The ready-report mock flow now covers false inventory entries, exclusions
+and explicit selection; its node passes in 1.82 seconds.
+
+`1ead033f94` shares row-only encoding for two paginators. Their old 900,000
+and 990,000-byte chunk rules remain distinct, as do their post-write and
+pre-write failure effects. Unicode fixtures verify actual byte counts and
+the different page counts, with exact emitted bytes. The existing node passes
+in 1.88 seconds; both paginators and row-only mode also match the twenty
+real arm records (`row-pagination-retained.json`).
+
+`01e5affb61` moves gzip JSON decoding into common host I/O, retaining strict
+text decoding and binary JSON's UTF-16 acceptance. Scope/ranker aliases and
+`Pending` causes stay intact; independent library imports no longer depend
+on another report setting a search path. The node passes in 1.78 seconds,
+and nine API surfaces return the original twenty metric payloads
+(`packed-read-retained.json`). These are nine interfaces to the shared
+decoder, not nine independent implementations or guest executions.
+
+| Group | Complete production-file lines, before → after | Test-file lines, before → after |
+| --- | ---: | ---: |
+| Extra-field CSV policy | 512 → 511 | 2007 → 2046 |
+| Buffered formatting | 666 → 671 | 2046 → 2082 |
+| Assertion-module move | No production change | 2099 → 1811 + 304 |
+| Inventory streaming | 466 → 463 | 304 → 309 |
+| Row-only encoding | 654 → 656 | 309 → 338 |
+| Packed-reader relocation | 1766 → 1771 | 338 → 345 |
+
+These per-group Git snapshots overlap shared files; do not sum them as a
+repository-wide reduction. Imports and explicit policy handling can increase
+complete file lines while removing copied serialization bodies. Concurrent
+receiver controls between commits are not attributed to this batch.
+
+Final affected subset: 30/30 passed in 1.89 seconds (`final-io-policies.log/xml`),
+with committed source and mocked component guests. A transient shared Git
+index lock delayed the data-ledger commit; it cleared without deletion and
+the ledger was committed immediately after retry. The report records that
+overlap rather than assigning the test to the later ledger commit. No new
+full-root execution, image, unit, compiler or kernel build is claimed.
+
+The performance observer also had a copied RIP-to-symbol counting loop.
+`e9c818379e` moves that existing loop into `symbol_counts`, shared by the
+standalone symbolizer and driver. Both original fork captures replay through
+the actual driver with guest/current-input access blocked and affinity
+mocked: 1,424 Native and 1,600 compiled RIPs reproduce byte-identical
+histograms and unchanged timing values. The existing profile's interpretation
+is qualified separately in its report; this adds zero samples or measured
+workloads. `fork8-shared-driver/result.json` retains the proof.
