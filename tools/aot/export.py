@@ -20,6 +20,7 @@ from tools.aot.outputs import publish, set_aside
 from tools.aot.jit import config_values, finish
 from tools.aot.sections import load_sections
 from tools.kvm_guest import guest
+from tools.common import write_csv_stream
 
 # Verifier logs are CSV fields now; Python's small default is not their limit.
 csv.field_size_limit(sys.maxsize)
@@ -287,8 +288,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     with (output/'functions.csv').open('w') as stream:
         fields = list(records[0]) if records else ['function', 'program', 'index', 'load_tier',
                                                    'export_errno', 'object', 'reason']
-        writer = csv.DictWriter(stream, fields, lineterminator='\n')
-        writer.writeheader(); writer.writerows(records)
+        write_csv_stream(stream, records, fields)
     return manifest
 
 
@@ -520,15 +520,14 @@ def export_units(files, args):
     fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
                   loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies','log_truncated','diagnostic_scope','prototype_functions','prototype_entry_changed'])
     with ExitStack() as streams:
-        writers = {}
+        tables = {}
         for name in fields:
             stream = streams.enter_context(gzip.open(folder/(name+'.csv.gz.new'), 'wt', encoding='utf-8', newline=''))
-            writer = csv.DictWriter(stream, fields[name], lineterminator=chr(10), extrasaction='ignore')
-            writer.writeheader()
-            writers[name] = writer
+            write_csv_stream(stream, [], fields[name], extrasaction='ignore')
+            tables[name] = stream
         for name in fields:
             rows = old_rows.get(name, []) + (fresh_rows[name] if pending else [])
-            writers[name].writerows(rows)
+            write_csv_stream(tables[name], rows, fields[name], extrasaction='ignore', header=False)
     # An object the batch never reached is not a refusal either: it has no
     # row of its own, and the guest's rc already says the batch is unfinished.
     for row in old_rows.get('loads', []) + (fresh_rows['loads'] if pending else []):

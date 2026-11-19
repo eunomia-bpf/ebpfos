@@ -1,8 +1,10 @@
 """Keep emitted bodies eligible; their source origin does not change the JIT verdict."""
 import argparse
-import csv
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import write_csv_stream
 
 
 def retain(manifest, native, assembly_report, output, record):
@@ -13,9 +15,7 @@ def retain(manifest, native, assembly_report, output, record):
     retained = []
     Path(output).write_text(json.dumps(selected, indent=2)+'\n')
     with Path(record).open('w') as stream:
-        writer = csv.DictWriter(stream, ['function', 'emitted_tier', 'image_tier', 'reason'],
-                                lineterminator='\n')
-        writer.writeheader(); writer.writerows(retained)
+        write_csv_stream(stream, retained, ['function', 'emitted_tier', 'image_tier', 'reason'])
     return len(retained)
 
 

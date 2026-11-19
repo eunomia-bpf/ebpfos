@@ -39,6 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.aot.elf import ELF
+from tools.common import write_csv_stream
 
 ALT = struct.Struct('<iiIBB')
 # Patch tables whose records begin with an s32 offset to the patched instruction.
@@ -215,8 +216,7 @@ def annotate_samples(paths, features, folder, out):
         rows = [row for group in pool.map(one, paths) for row in group]
     out.mkdir(parents=True, exist_ok=True)
     with (out/'sampled-instructions.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     summary = dict(samples=str(folder), observations=sum(row['samples'] for row in rows),
         exact_static_instruction_matches=sum(row['samples'] for row in rows if row['static_image_instruction']),
         near_patch_record=sum(row['samples'] for row in rows if row['nearby_patch_records']),
@@ -298,16 +298,10 @@ def main():
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out/'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
         with (args.out/'entries.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=['function', 'entry', 'missing', 'extra',
-                                                        'native_alternatives', 'aot_alternatives'],
-                                    lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
+            write_csv_stream(stream, rows, ['function', 'entry', 'missing', 'extra',
+                                           'native_alternatives', 'aot_alternatives'])
         with (args.out/'uneven-records.csv').open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=['function', 'table', 'native', 'counts'],
-                                    lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(uneven)
+            write_csv_stream(stream, uneven, ['function', 'table', 'native', 'counts'])
         with (args.out/'bpf-exception-records.csv').open('w', newline='') as stream:
             writer = csv.writer(stream, lineterminator='\n')
             writer.writerow(['function', 'entry', 'native_bpf_exception_records',

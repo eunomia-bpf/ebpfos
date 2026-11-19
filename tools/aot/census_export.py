@@ -20,6 +20,7 @@ from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
 from tools.aot.prepare import pool_labels
 from tools.aot.outputs import set_aside
+from tools.common import write_csv_stream
 
 
 def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None):
@@ -404,8 +405,7 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
                      key=lambda item: -item[1]['entry_programs'])]
     def write_csv(name, values, fields):
         with (output/name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction='ignore')
-            writer.writeheader();writer.writerows(values)
+            write_csv_stream(stream, values, fields, extrasaction='ignore')
     write_csv('classes.csv', table,
               ['status', 'first_error_class', 'native_sequence', 'entry_programs', 'bodies'])
     write_csv('entries.csv', rows, [key for key in rows[0] if key != 'diagnostic'] if rows else
@@ -488,8 +488,7 @@ def summarize_private_prototypes(output, rows, control=None):
     for name, values in [('entries.csv', rows), ('target-functions.csv', [row for row in rows if row['function'] in targets])]:
         fields = sorted({key for row in values for key in row if key != 'diagnostic'})
         with (output/name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction='ignore')
-            writer.writeheader();writer.writerows(values)
+            write_csv_stream(stream, values, fields, extrasaction='ignore')
     (output/'diagnostics.json').write_text(json.dumps(rows, indent=2)+'\n')
     # This arm has no normal-verifier accepted set, even when BPF_PROG_LOAD succeeds.
     (output/'accepted.json').write_text('[]\n')

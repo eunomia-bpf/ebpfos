@@ -34,6 +34,11 @@ KOPS_HOST_TESTS ?= tools/eval/test_measure.py::Measurement::test_original_defini
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  $(KOPS_HOST_TESTS)
+.PHONY: kops-report-csv-controls
+kops-report-csv-controls:
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --report-csv-rows $(KOPS_REPORT_CSV_ROWS) --report-csv-batch $(KOPS_REPORT_CSV_BATCH) \
+	  --output $(RAW)/report-csv-$(KOPS_RUN)
 .PHONY: kops-retained-csv-controls kops-retained-l8-csv kops-retained-l8b-csv
 # Reuse retained guest observations; these extractors never launch a guest.
 kops-retained-csv-controls:

@@ -14,6 +14,29 @@ from types import SimpleNamespace
 from tools.aot.export import export_units, collect_verification, csv_rows
 
 
+def report_csv_controls(saved, output, batch):
+    """Reproduce saved verdict rows without loading or inspecting an image."""
+    import io
+    from tools.aot.census_export import summarize_verification
+
+    rows = [dict(row, batch=row.get('batch', batch)) for row in json.loads(saved.read_text())]
+    rows.sort(key=lambda row: (row['batch'], row['object'], row['program']))
+    fields = [key for key in rows[0] if key != 'diagnostic'] if rows else [
+        'object', 'program', 'function', 'status', 'bodies']
+    # Keep an independent reference for the original CSV byte contract.
+    expected = io.StringIO(newline='')
+    writer = csv.DictWriter(expected, fields, lineterminator='\n', extrasaction='ignore')
+    writer.writeheader();writer.writerows(rows)
+    output.mkdir(parents=True, exist_ok=True)
+    summarize_verification(output, rows)
+    if (output/'entries.csv').read_bytes() != expected.getvalue().encode():
+        raise AssertionError('retained verdict CSV differs from its original row serialization')
+    result = dict(input=str(saved), batch=batch, rows=len(rows), csv_bytes_equal=True,
+                  new_loads=0, new_compiler_calls=0)
+    (output/'csv-control.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(json.dumps(result), flush=True)
+
+
 def instruction_preservation(tree, output):
     """Compare native-frame and ordinary instruction readback in the real verifier."""
     import gzip
@@ -1148,6 +1171,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--report-csv-rows', type=Path, help='reproduce retained verdict CSV bytes without a load')
+    parser.add_argument('--report-csv-batch', default='unrecorded', help='batch label for saved rows without one')
     parser.add_argument('--private-prototypes', action='store_true')
     parser.add_argument('--source-invariants', action='store_true')
     parser.add_argument('--package-crash', action='store_true')
@@ -1191,6 +1216,9 @@ def main():
     parser.add_argument('--kops-controls', action='store_true')
     parser.add_argument('--kops-family', choices=('ud2','percpu','preserving','lea','rmw','percpu_indirect','percpu_rmw','alternatives','literals','architectural','msr_fault','flags','arithmetic','ports','exchange','conditions','literal_binding','bits','thunks','cpu','port_partial','descriptor','absolute_gs','stack_barrier','store','load','typed_exchange','half_rmw','readonly','fault_read','fault_write','strings'), default='ud2')
     args = parser.parse_args()
+    if args.report_csv_rows:
+        report_csv_controls(args.report_csv_rows.resolve(), args.output.resolve(), args.report_csv_batch)
+        return
     if args.instruction_preservation:
         instruction_preservation(args.tree.resolve(), args.output.resolve())
         return

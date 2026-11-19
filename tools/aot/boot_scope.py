@@ -13,6 +13,7 @@ from tools.aot.elf import ELF, RELA
 from tools.aot.link import read_tiers
 from tools.eval.measure import verdict_labels
 from tools.aot.place_sections import closure
+from tools.common import write_csv_stream
 
 
 def scopes(native, source_sections):
@@ -86,8 +87,7 @@ def prepare(native, manifest, source_sections, output):
                          tier=entry['tier'] if entry else 'native',
                          reason='' if entry else 'no supplied JIT body; see compiler/export failure'))
     with (output/'scope.csv').open('w') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     for stage, names in stages.items():
         (output/(stage+'.txt')).write_text(''.join(name+'\n' for name in sorted(names & exported.keys())))
     return rows
@@ -146,8 +146,7 @@ def inventory(scope, tiers, compiler_results, failures, output, verdicts=None):
         else:
             row['reason'] = failures.get(name, 'open source/export binding defect; no supplied JIT body')
     with Path(output).open('w') as stream:
-        writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
+        write_csv_stream(stream, rows, list(rows[0]))
     return rows
 
 

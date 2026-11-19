@@ -748,3 +748,10 @@ compiler product or guest; they do not execute the historical matrix.
 Queue1013passes that existing item in3.11seconds on `5121d25a16` with
 16workers/4GiB. The check adds no public item or source snapshot and
 establishes no compiler-matrix or guest result.
+Remaining AOT report/export CSV writers reuse the existing stream serializer,
+retaining extra-field handling, empty-row behavior, gzip stream ownership
+and header-before-row ordering. The experiment's `--report-csv-rows` control
+replays saved verdict JSON through the existing census summarizer and compares
+`entries.csv` byte-for-byte with an independent original-dialect rendering.
+It reads no image and starts no compiler or guest. Other collector branches
+retain their existing controls; this does not execute every report path.
