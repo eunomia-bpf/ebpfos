@@ -2,14 +2,13 @@
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
-import subprocess
 
 import pytest
 
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -28,11 +27,8 @@ def test_field_range_rule(request, tmp_path):
     commands = []
 
     def build(arguments):
-        result = subprocess.run(list(map(str, arguments)), capture_output=True, text=True)
-        commands.append(dict(argv=list(map(str, arguments)), rc=result.returncode,
-                             stdout=result.stdout, stderr=result.stderr))
-        (output / 'build.json').write_text(json.dumps(commands, indent=2))
-        result.check_returncode()
+        run_logged(arguments, commands=commands, record=output/'build.json',
+                   record_output=True, text=True)
 
     loader = tmp_path / 'loader'
     build(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c',
