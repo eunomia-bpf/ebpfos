@@ -25,6 +25,14 @@ registry/build/job caller. The live `scope_arguments.read_rows` and
 `summarize` keep their original module path and function bodies for saved
 observations. The separate context-inventory reader, including its report-only
 path, remains in place.
+
+`scope_fixture.py`, `scope_follow.py` and `scope_result_width.py` retain the
+disconnected synthetic-fixture launcher, finite-worker supervisor and
+normalization/codegen comparison byte-for-byte from `d36fc70a99`. Current
+`scope_fixture.result` and `scope_follow.packed`, `identifiers`, `publish`
+keep their module paths and function bodies for saved outcomes. The synthetic
+C fixtures remain at their original paths. The old builders are not current
+commands or alternative pipelines.
 `run_entry.py` preserves the original `main` parser/watch function from
 `tools/eval/whole_image/run.py` at `ec9013eb6d`, plus its argparse import.
 The function body is unchanged. This is a historical fragment whose globals

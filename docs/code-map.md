@@ -2075,8 +2075,8 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Rank saved whole-image first failures; never infer an option's gain. | [scope_failures.py](../tools/eval/whole_image/scope_failures.py) |
 | Provide scope field bindings implementation; entry points `main`. | [scope_field_bindings.c](../tools/eval/whole_image/scope_field_bindings.c) |
 | Stage shared or smaller field tables with identical bound permissions. | [scope_fields.py](../tools/eval/whole_image/scope_fields.py) |
-| Measure the experimental C field interface in one synthetic KVM fixture. | [scope_fixture.py](../tools/eval/whole_image/scope_fixture.py) |
-| Drain completed scope objects while the whole-image preparation continues. | [scope_follow.py](../tools/eval/whole_image/scope_follow.py) |
+| Read saved C-interface fixture outcomes; historical builder/guest launcher archived. | [scope_fixture.py](../tools/eval/whole_image/scope_fixture.py), [retired builder](../archive/tools/eval/whole_image/scope_fixture.py) |
+| Publish retained finite scope-load batches; historical worker supervisor archived. | [scope_follow.py](../tools/eval/whole_image/scope_follow.py), [retired supervisor](../archive/tools/eval/whole_image/scope_follow.py) |
 | Historical header-consumer rebuild from retained commands; retired builder preserved. | [scope_header_rebuild.py](../archive/tools/eval/whole_image/scope_header_rebuild.py) |
 | Build and compare single-register C record calls in real KVM guests. | [scope_integer_record.py](../tools/eval/whole_image/scope_integer_record.py) |
 | Extract compiler, tier and KVM results for the C record result class. | [scope_integer_record_report.py](../tools/eval/whole_image/scope_integer_record_report.py) |
@@ -2089,7 +2089,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Verify finished scope load objects while their preparation continues. | [scope_ready.py](../tools/eval/whole_image/scope_ready.py) |
 | Read compiler scope metadata without assigning admission or final tiers. | [scope_records.py](../tools/eval/whole_image/scope_records.py) |
 | Join scope candidates and frozen names without inventing final tiers. | [scope_report.py](../tools/eval/whole_image/scope_report.py) |
-| Compare native-result normalization and regenerate changed compiled units. | [scope_result_width.py](../tools/eval/whole_image/scope_result_width.py) |
+| Historical native-result normalization/codegen comparison; retired builder preserved. | [scope_result_width.py](../archive/tools/eval/whole_image/scope_result_width.py) |
 | Reuse compiler observations only across load retries of unchanged units. | [scope_results.py](../tools/eval/whole_image/scope_results.py) |
 | Recover complete records from an interrupted finite scope loader session. | [scope_saved.py](../tools/eval/whole_image/scope_saved.py) |
 | Snapshot finished, separate scope cohorts without assigning whole-image gains. | [scope_snapshot.py](../tools/eval/whole_image/scope_snapshot.py) |

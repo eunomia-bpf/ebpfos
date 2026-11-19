@@ -17,6 +17,11 @@ its historical compiler scan, the C/E preparation comparison and the old
 prepared-variant extractor are preserved in that archive. The separate
 context-inventory report-only path stays active.
 
+The historical C-interface fixture launcher, finite scope-worker supervisor
+and normalization/codegen comparison are archived there as well. The fixture
+outcome reader and saved-batch publication helpers keep their original paths;
+their retained-data functions do not launch a worker, compiler or guest.
+
 `open_image_watch.py` keeps its receipt/reporting library APIs, including
 `published_run`; its unregistered supervisor entry is retained in the same
 archive. Historical class builders archived by the preceding cleanup remain

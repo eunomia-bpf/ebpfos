@@ -157,7 +157,8 @@ registration from the emitted macro data; ordinary compiler, linker and
 verifier acceptance still have to complete. `scope_field_calls.py`
 keeps source and prepared-unit scans separate.
 
-`scope_fixture.py` builds a synthetic module and runs the generated call site
+The archived [scope_fixture.py](../../../archive/tools/eval/whole_image/scope_fixture.py)
+built a synthetic module and ran the generated call site
 in KVM using the shared guest. The fixture observes original callback results
 and state; its checks are outside the generated native entry. Its failed
 controls and successful test do not establish a Linux admission gain.
@@ -173,7 +174,7 @@ one archived direct recipe and retains real code-generation failures. These
 compiler-output deltas are separate from whole-image admission deltas.
 The [registration and compiler steps](../../../archive/experiments/compiler/p-verifier-scope-20261026/registration/analysis.md) retain the module/context/owner controls and both frozen-name joins.
 
-`tools/eval/whole_image/scope_follow.py` continues finite ready-object loads while the full affected preparation runs. It saves each selected batch before loading, excludes completed cohorts, resumes saved IDs after restart, and stops when the full affected measurement completes. Existing finite workers can finish first through `--after`; every completed batch gets a paragraph and CSV. It uses the existing offline verdict cache, loader and verifier settings. Its finite results do not establish whole-image gains or final function tiers.
+The archived [scope_follow.py](../../../archive/tools/eval/whole_image/scope_follow.py) continued finite ready-object loads while the full affected preparation ran. It saved each selected batch before loading, excluded completed cohorts, resumed saved IDs after restart, and stopped when the full affected measurement completed. Existing finite workers could finish first through `--after`; every completed batch got a paragraph and CSV. It used the existing offline verdict cache, loader and verifier settings. Its finite results do not establish whole-image gains or final function tiers. The current module retains the saved-batch publication functions; the current fixture module retains its saved-outcome reader. Neither launches historical workers or guests.
 
 `scope_interval.py` accepts `completed_baseline: true` in its config after the
 source census finishes. It then uses that census's independent body proofs
