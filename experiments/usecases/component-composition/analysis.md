@@ -8436,3 +8436,31 @@ So the two admitted variants cover both shapes the claim names: `scalar` an
 extra 8-byte load in a branch, and `memerr` a read-modify-write on a field
 reached with no value-entry check at all. Neither is refused, and both reach
 the same `address_word` acceptance on the same function.
+
+### A read-side defect in the harness, and what it did and did not touch
+
+While checking whether the admitted body was published, `observations.json`
+reported `published: false` with `publication: {}` for **every** phase, in runs
+whose transaction record says `{"mechanism": "kernel_rule", "published": true,
+"restored": true}`. The cause is one line: `scoped.py:541` read
+`copy.get('publication')`, but the transaction writes it at
+`copy['load']['publication']` — checked across five phases of three runs
+(`case2-v-memerr`, `case2-v-frame-overrun`, `four-scoped-20261118b`), and the
+copy-level key is never present.
+
+Fixed in `scoped.py` to try the copy-level key first and fall back to the load
+receipt, so both shapes read correctly.
+
+Scope of the effect, stated so no earlier reading is miscredited:
+
+- **Not affected**: `judge.py` does not read this field — it takes the CSV
+  columns and the transaction records directly — so no verdict in this
+  experiment changes. `linked_entries`, `restored_entries`, the tier, the
+  verifier log and the refusal fields all come from the transaction, not from
+  `observations['published']`.
+- **Affected**: any reading of `observations.json`'s `published` /
+  `publication` fields, which were false and empty for every phase of every run
+  made with this writer. The 1503 and 1509 readings quoted elsewhere in this
+  file do not use them; the "the body was published" statements rest on the
+  transaction's `published: true, restored: true` and on `judge.py`'s
+  `witnessed_*` conditions, which read the witness and the phase records.
