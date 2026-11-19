@@ -40,6 +40,10 @@
     "mode": "incremental replacement in the sole shared tree",
     "unit_recompilation": false,
     "reason": "The later case5 assignment requires guest execution on will; the former verify-only lane placement is superseded for this case. Kernel/compiler sources remain frozen.",
-    "dry_run": "/workspaces/.agent-state/ebpfos-lanes/KOPS/case5-frozen-native-dry-run-20261119.log"
-  }
+    "dry_run": "/workspaces/.agent-state/ebpfos-lanes/KOPS/case5-frozen-native-dry-run-20261119.log",
+    "status": "cancelled before submission by coordinator 2026-11-19 06:39 reassignment; no job was created"
+  },
+  "execution_owner": "CORE on phobos-vt",
+  "kops_task": "After cleanup release: verified share per retained service path and subsystem from frozen census1502 publication in the repository; no guest or attack material",
+  "current_priority": "experiment folder cleanup complete; global cleanup and final confirmation precede further measurements"
 }
