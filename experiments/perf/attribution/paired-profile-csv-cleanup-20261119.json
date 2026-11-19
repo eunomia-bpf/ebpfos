@@ -1,0 +1,40 @@
+{
+  "reference": "19103844c9",
+  "source_revision": "dfa3759c92486ef19a37fa57391887d7117978c9",
+  "inputs": "/workspaces/repository/results/test-framework-cleanup-20261119/fork8-rederived",
+  "checks": {
+    "paired.csv": true,
+    "summary.json": true,
+    "stdout": true,
+    "crlf_only": true
+  },
+  "paired_csv_bytes": 10082,
+  "scope": "Retained fork8 serialization only; historical source inspected in memory without a source copy. Same process preserves tied-row iteration order. No guest/current image/compiled input read/new sample or performance claim. Historical exact image/kernel/host attribution remains unrecorded.",
+  "stdout": "{\"compiled_only_symbols\": 120, \"compiled_only_percent\": 41.87, \"native_only_percent\": 40.0}\n300000 iterations in 36.56 s: 121.87 us each\n300000 iterations in 43.98 s: 146.60 us each\n",
+  "synthetic_quoted_caller_checks": {
+    "paired.csv": true,
+    "callers.csv": true,
+    "summary.json": true,
+    "caller_crlf_only": true
+  },
+  "synthetic_scope": "Synthetic tables only: commas, quotes and UTF-8 names exercise actual before/after main with callers; no kernel-symbol or timing observation.",
+  "source_lines": {
+    "before": 163,
+    "after": 161,
+    "test_support_added": 0,
+    "new_public_test_items": 0
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/paired-profile-csv-control-20261119",
+  "source_change": "2d34d8af49",
+  "host_control": {
+    "job": 1609,
+    "trial": "1795112547112372864",
+    "passed": 1,
+    "seconds": 3.74,
+    "workers": 8,
+    "memory_gib": 4,
+    "raw": "/workspaces/store/queue/job-1609/trials/1795112547112372864/worker.log",
+    "scope": "Existing node includes installed-clang memfd userspace helper and parallel mapped-page forks; no project compiler/kernel product or KVM guest. Full runner checkout HEAD unrecorded."
+  },
+  "unchanged": "CRLF paired/caller tables, LF single-profile tables, field/order/rounding/extra-field errors, schemas, sampler/settings, six definitions, frozen compiler/kernel, paper/story/design and old raw"
+}

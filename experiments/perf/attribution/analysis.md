@@ -4479,3 +4479,44 @@ HEAD was not captured or reconstructed. Paper, story, design, old measured
 timings and all original raw stay unchanged. This report arithmetic fix is
 complete; final paired/profile measurements still require the actual complete
 isolation image and its own Native.
+
+### Cleaned-entry readiness and paired-report writers, November 19
+
+All 24 rows of the unchanged final-isolation reader plan expand successfully
+through the single-make entry at `19103844c9`, using eight parallel host
+previews. Exact commands, return codes and logs are retained in
+`raw/final-isolation-entry-preview-20261119/preview.json`. Existing generated
+index/stage includes are frozen only during these previews. Pair counts,
+durations, CPU binding and workload settings stay. The helper submake reports
+its three products up to date; this preview builds none of them. No guest,
+producer, current-image comparison or dependency binding occurs. These are
+prepared requests, not completed final-isolation observations. Real producer
+and six-number job identifiers remain to be recorded when announced.
+
+`2d34d8af49` removes two remaining private CSV writer constructions in the
+paired profile report by calling the existing shared stream writer. Both
+paired/caller tables explicitly retain CRLF, while single-profile tables keep
+their existing LF. Field selection/order, extra-field exceptions, row sorting,
+all arithmetic, reader schemas and sampling/settings stay. Production source
+changes from 163 to 161 lines, with no new helper, test support or public item.
+This bounded reduction does not establish the global framework reduction.
+
+Queue 1609 / trial 1795112547112372864 passes the existing profile/lifecycle
+host node in 3.74 seconds, eight workers and 4 GiB after its make dry-run. It
+covers empty/busy/caller report behavior and also executes its existing
+installed-clang memfd userspace helper and parallel mapped-page fork controls.
+No project compiler/kernel product or KVM guest runs. Source references
+identify the change; the direct host job did not record its full runner HEAD.
+
+An independent serialization inspection invokes the historical and current
+reader in the same Python process on retained fork8 data, preserving existing
+tied-row iteration order. All 10,082 paired CSV bytes, summary JSON bytes and
+stdout agree. A separate synthetic fixture with commas, quotes and Unicode
+caller names gives byte-equal paired/caller CSVs and summary, including CRLF.
+Historical Python source is inspected in memory through Git; no source tree
+copy exists. Original raw/reports remain. These controls establish report
+compatibility only, with zero new timing/RIP samples, ratio, kernel-symbol
+claim or causal attribution. Config/evidence are in
+`paired-profile-csv-cleanup-20261119.json` and
+`raw/paired-profile-csv-control-20261119/`. The frozen kernel/compiler,
+measurement definitions, benchmark settings, paper, story and design stay.
