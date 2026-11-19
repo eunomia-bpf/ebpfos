@@ -221,9 +221,6 @@ def _run(args):
         raise RuntimeError('no guest fits this job\'s budget: guest %d MiB needs %d MiB '
                            'plus the host reserve; raise the job memory budget'
                            % (args.memory_mib, args.memory_mib+512))
-    while not capacity:
-        time.sleep(1)
-        capacity = guest_capacity(args.memory_mib)
     workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
     print('export batch workers:', workers, flush=True)
     executor = ThreadPoolExecutor(max_workers=workers)
