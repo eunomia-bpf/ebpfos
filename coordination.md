@@ -3188,3 +3188,21 @@ Plots: all 22 `/workspaces/...` references in `retained-plots.json` resolve, and
 USECASE 2026-11-19 13:51 UTC: 7e91f954e2 publishes a documentation-only closeout clarification in the existing case-study analyses. Case 3 now names the retained job 1155 wakeup chain and exact marker-versus-final-maximum evidence, with kernel 8630c440b1, its own image sizes/mtimes and existing CSV/raw anchors. Native marked/final maximum is 16,305 us; compiled marked cycle 31,577 us differs from the unmarked final maximum 70,293 us. No stack is assigned to that final maximum or the later plain ten-pair tails. Case 4 names original shmem_file_splice_read via discovered shmem_file_operations.splice_read and distinguishes separate helper engagement from client continuity/integrity; no per-HTTP-request method-entry or request-boundary selector claim. No source mechanism, new test, guest, build, render or measured value changed. Previous 27-item host proof was not repeated. Write-ups are ready with their earlier-image limitations.
 
 USECASE 2026-11-19 13:55 UTC: completed the literature-context portion of the retained case-study-3 write-up from the original OSPERT 2024 proceedings, Section III (printed page 8) and Table I/Section IV (printed page 9). The existing PREEMPT_RT numbers and their 124-versus-125 us table/prose discrepancy stay unchanged. The analysis now records Linux 6.6.21, Debian 12, priority 99, intentional migration and the published duration/load, alongside the distinct retained pinned-vCPU settings. The primary-method link and a setting comparison make clear that these published finite observations provide no RT/eBPFOS ratio, frozen-image result or hard bound. This is report-only research; no benchmark command, guest, build, measured value, compiler/kernel source or test changed.
+
+CONFIGS 2026-11-19 15:50 UTC: `regression_matrix` has been naming modules deleted on
+2026-10-28. `30d105c9b8` removed `tools/eval/whole_image/link_census.py` and
+`link_entries.py` (with `test_link_census.py`) and dropped `link-census`/`link-entries`
+from CENSUS in the same commit -- USECASE's attribution to `41f6535da4` is off by one
+commit, that one unregistered `hub-checks`, `resume-open-image` and `run`. The matrix
+still used them in four places, and `command()` hides a missing script:
+`command(Path('.../link_entries.py'))` returns `[python, tools/eval/__main__.py,
+'link-entries']`, a name that is not in CENSUS either.
+
+`184421964d`: `command()` now raises `FileNotFoundError` naming the retired script;
+`regression_matrix.execute` keeps its receipts/state/`EBPFOS_LIBBPF_ARCHIVE`/TMPDIR
+contract on the surviving `scratch_space`, and still takes `source_run` from the child's
+`run <path>;` line that `:385` reads. `start_census` fails with the reason instead of
+launching a dead command. `pytest tools/eval tools/aot/test_rung.py`: 58 passed, 12
+deselected, 4 subtests. Consequence worth stating: a matrix cell or census cannot run
+until those two modules return or the cells are re-pointed; I made the failure explicit
+and invented no replacement pipeline.
