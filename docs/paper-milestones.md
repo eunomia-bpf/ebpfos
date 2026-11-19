@@ -85,8 +85,9 @@ For each milestone, when reached:
     `refused 0`, `same_processes True`, and **`bodies_recorded 1` with
     `in_flight_body_matches_phase True` in 16 of 16** — the operation in
     flight across a switch ran the body that phase published. One row per
-    measured job, these columns read from the run's own `scoped.csv` and
-    `judgement.csv`:
+    measured run — a queued job's id, or `rehearsal-<date>` where the run was a
+    real two-phase guest outside the queue — with these columns read from the
+    run's own `scoped.csv` and `judgement.csv`:
     [experiments/usecases/component-composition/runs-2026-11-19.csv](../../experiments/usecases/component-composition/runs-2026-11-19.csv).
   - Case study 2's five injected variants, also on the frozen image, are job
     **1509** (`--verified-only`): the four usable ones are **admitted** and
