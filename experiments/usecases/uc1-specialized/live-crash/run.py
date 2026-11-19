@@ -50,7 +50,7 @@ def main():
         print(json.dumps(dict(branch_controls='host and KVM passed',
                               live_replays='not run', raw=str(out))))
         return
-    command = [sys.executable, ROOT/'experiments/measure/live_transaction.py', '--tree', tree,
+    command = [sys.executable, '-m', 'tools.eval', 'live', '--tree', tree,
                '--raw', out/'replay', '--workers', str(args.workers), '--no-isolate', '--progress',
                '--timeout', str(config['timeout_seconds']), '--samples', '3600',
                '--sample-delay', '1', '--sample-interval', '0.25',
@@ -60,7 +60,7 @@ def main():
     with (out/'replay.log').open('w') as stream:
         subprocess.run(command, check=True, stdout=stream, stderr=subprocess.STDOUT)
     failures = (out/'replay/failed-batches.txt').read_text().strip()
-    from experiments.measure.live_transaction import healthy
+    from tools.eval.live_transaction import healthy
     rows = []
     oracle_label = Path(config['transactions'][0]).name.removeprefix('work-')
     oracle = gzip.decompress((out/'replay/native'/oracle_label/'run/during.txt.gz').read_bytes())

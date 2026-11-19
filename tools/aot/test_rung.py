@@ -542,7 +542,7 @@ def test_live_split_sizes_every_piece_under_the_guest_load_ceiling(tmp_path):
     # (2,404 of 8,808 guests, only 1,212 complete). The split now covers the
     # largest batch, so no piece is over the ceiling.
     import json
-    from experiments.measure import live_transaction
+    from tools.eval import live_transaction
     from tools.aot.tree import live_config
     tree = tmp_path/'tree'
     (tree/'inputs/export').mkdir(parents=True)
@@ -570,7 +570,7 @@ def test_a_live_plan_names_the_census_verdict_instead_of_asking_again(tmp_path):
     batch through the census loader answered all 1,948 targets.
     """
     import json
-    from experiments.measure import live_transaction
+    from tools.eval import live_transaction
     tree = tmp_path/'tree'
     (tree/'inputs/export/batch-000').mkdir(parents=True)
     (tree/'inputs/prepared/export').mkdir(parents=True)
@@ -624,7 +624,7 @@ def test_an_image_without_cgroups_carries_no_aot_live_arm(tmp_path):
     guests of 01-minimal, each naming `cgroup: No such file or directory`.
     The arm is skipped, and it says why, so the number is unknown and not 0.
     """
-    from experiments.measure import live_transaction
+    from tools.eval import live_transaction
     tree = tmp_path/'tree'
     (tree/'inputs').mkdir(parents=True)
     (tree/'inputs/kernel.config').write_text('# CONFIG_CGROUPS is not set\nCONFIG_SMP=y\n')
@@ -655,3 +655,74 @@ def test_a_rung_live_target_passes_the_census_it_was_given(tmp_path):
     assert command[command.index('--census')+1] == str(tmp_path/'census')
     aot_tree.live_config(tree)
     assert '--census' not in json.loads((tree/'inputs/measurement-live.json').read_text())['live']['command']
+
+
+def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
+    """`rung-build` must not take an image another measurement is reading.
+
+    The tree holds one image at a time, so a switch waits on a marker written
+    by the measuring lane. The wait is recorded before the first poll (a
+    waiting build must be distinguishable from a stuck one), an absent marker
+    exits 3 without touching the tree, and the steps' own rc lines are read
+    back from tree_steps.sh's record rather than assumed from one exit code.
+    """
+    from tools.aot import tree as aot_tree
+    from unittest.mock import patch
+    record = tmp_path/'records'
+    marker = tmp_path/'marker'
+    with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
+        assert aot_tree.wait_and_build(tmp_path/'tree', '02-network', marker, record, timeout=1) == 3
+        assert not call.called, 'an absent marker must not reach make'
+    waiting = json.loads((record/'wait.json').read_text())['wait']
+    assert waiting['found'] is False and waiting['polls'] >= 1
+    # A present marker builds the rung through the one image entry point, and
+    # each step's rc comes from the record tree_steps.sh writes.
+    marker.write_text('')
+    (record/'times.txt').write_text('target=config rc=0 seconds=12.0 start=1\n'
+                                     'target=boot rc=0 seconds=3700.0 start=13\n')
+    with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
+        assert aot_tree.wait_and_build(tmp_path/'tree', '03-filesystems', marker, record, timeout=1) == 0
+    command = call.call_args.args[0]
+    assert command[:5] == ['make', '-f', 'tools/aot/tree.mk', 'T='+str(tmp_path/'tree'), 'JOBS=16']
+    assert 'RUNG=03-filesystems' in command and 'image' in command and 'OUT='+str(record) in command
+    state = json.loads((record/'wait.json').read_text())
+    assert [step['target'] for step in state['steps']] == ['config', 'boot']
+    assert state['steps'][1]['seconds'] == 3700.0
+
+
+def test_a_live_in_window_runs_in_the_boot_folder_it_was_published_to(tmp_path):
+    """A rung's live transaction belongs to the boot that built its image.
+
+    `make ... live` rebuilds and re-boots a tree the caller already booted.
+    The step finds the boot's raw folder from the rung's own latest report --
+    `boot` stamps a fresh timestamp every run, so a caller path would point at
+    an older image's attempt -- and finishes that report instead of filing a
+    second one. A folder with no boot has no oracle, so the step refuses it.
+    """
+    from tools.aot import tree as aot_tree
+    from unittest.mock import patch
+    out = tmp_path/'measure'
+    raw = tmp_path/'raw/measure-20260101T000000Z'
+    (raw).mkdir(parents=True)
+    report = out/'rungs'/'02-network'/'2026-01-01'
+    report.mkdir(parents=True)
+    (report/'result.json').write_text(json.dumps(dict(raw=str(raw), timestamp='2026-01-01T00:00:00+00:00')))
+    tree = tmp_path/'tree'
+    (tree/'inputs/export/batch-000').mkdir(parents=True)
+    (tree/'inputs/export/batches.json').write_text('[]')
+    (tree/'inputs/export/batch-000/image.tsv').write_text('object-0_0.o\tn\tf\tauto\t-\n')
+    (tree/'inputs/measurement.json').write_text('{}')
+    # No boot in the folder: the transaction has no oracle to compare with.
+    with patch.object(aot_tree.subprocess, 'call', return_value=0):
+        assert aot_tree.live_in_window(tree, '02-network', out=out) == 2
+    (raw/'boot.json').write_text('{}')
+    with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
+        assert aot_tree.live_in_window(tree, '02-network', out=out) == 0
+    calls = [call.args[0] for call in call.call_args_list]
+    assert calls[0][:4] == [sys.executable, '-m', 'tools.aot.tree', 'live-config']
+    measure = calls[1]
+    assert measure[1:4] == ['-m', 'tools.eval.measure', '--config']
+    # The report it finishes is the boot's own: a fresh run would re-boot the
+    # same image and file the boot a second time.
+    assert '--resume' in measure and measure[measure.index('--rung')+1] == '02-network'
+    assert json.loads((raw/'live-in-window.json').read_text())[-1]['step'] == 'live'

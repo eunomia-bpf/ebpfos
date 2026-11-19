@@ -33,6 +33,16 @@ def main(argv=None):
     if name == 'measure':
         from tools.eval.measure import main as measure
         return measure(args)
+    if name == 'live':
+        # The live transaction is a step of the measurement command, not a
+        # second entry point: the rung commands reach it as `tools.eval live`.
+        prior_path = sys.path[:]
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from tools.eval.live_transaction import main as transaction
+            return transaction(args)
+        finally:
+            sys.path[:] = prior_path
     area, registry = 'whole_image', CENSUS
     display = name
     if name == 'baseline':

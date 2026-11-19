@@ -55,7 +55,7 @@ The operator, 2026-11-14 (through the kprog coordinator, for all research projec
 | KOPS | will (verify) | the KOperation semantics and descriptors in the kernel; tools/aot/native_sequence.py and the native-sequence lowering; runtime/tests/fixtures/inlineasm*; experiments/verifier/*/kops/ |
 | CORE | phobos-vt (configurations) | the build pipeline and its locks (experiments/edit-loop/, tools/aot/tree.mk, tools/aot/build.py, link.py, export.py, place_sections.py); tools/jobs and tools/kvm_guest; the live transaction and composition runtime; experiments/usecases/component-composition/; experiments/correctness/ |
 | PERF | phobos-vt (configurations) | the compiler and code generation (tools/componentizer, the LLVM BPF backend patches) and the x86 JIT (kernel/arch/x86/net); performance measurements |
-| CONFIGS | phobos-vt (configurations) | configs/ and the per-configuration build fixes; the measurement command and experiments/measure/ (runs.csv and per-definition tables of every configuration) |
+| CONFIGS | phobos-vt (configurations) | configs/ and the per-configuration build fixes; the measurement command and experiments/measure/ (runs.csv and per-definition tables of every configuration). The measurement's own steps are the command's: the live transaction is `tools.eval live`, and the rung build and live window are `tools.aot.tree` steps behind tree.mk's `rung-build` and `live-in-window` targets |
 | USECASE | phobos-vt (configurations) | experiments/usecases/uc1-specialized/ and the specialization tooling it uses |
 | Coordinator | both | docs/design.md, docs/design/, formal/design.md, docs/user-instruction.md, docs/implementation.md, docs/paper/ |
 

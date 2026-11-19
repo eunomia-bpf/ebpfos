@@ -5,7 +5,7 @@ mechanism of the arm and restored (tools.eval.measure.publication_outcome), in a
 workload output matched the Native oracle. A batch whose guest did not finish proves nothing
 for its definitions: they stay unknown, and are counted apart.
 
-usage: python3 experiments/measure/live_summary.py LIVE_RAW_DIR [LATER_RAW_DIR ...] OUT.csv
+usage: python3 -m tools.eval.live_summary LIVE_RAW_DIR [LATER_RAW_DIR ...] OUT.csv
 
 Later raw dirs replace whole batches of the first. A number with no run behind it is blank, never 0.
 """

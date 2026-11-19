@@ -12,8 +12,9 @@ each, parallel), and the per-batch receipts are joined into one transaction per 
 The workload output of each arm is compared with the oracle by tools.eval.measure
 (replacement_rows), which also reads the per-function receipts.
 
-usage (run by tools.eval.measure through the config's live command):
-  python3 experiments/measure/live_transaction.py --tree T --raw RAW/live
+usage (a step of the measurement command; tools.eval.measure reaches it through
+the recipe's live command, and a caller may run it directly):
+  python3 -m tools.eval live --tree T --raw RAW/live
 """
 import argparse
 import gzip
@@ -417,7 +418,7 @@ def tier_check(raw):
             writer.writerows(rows)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--census', type=Path,
@@ -448,7 +449,7 @@ def main():
     parser.add_argument('--kselftest', action='store_true', help='run the system-call selftests too during the publish window')
     parser.add_argument('--kselftest-timeout', type=int, default=10)
     parser.add_argument('--image-link', type=Path, default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
     cut = batches(tree, args.census)
@@ -686,6 +687,7 @@ def main():
     if args.only:
         return
     join_arms(raw, cut)
+    return 0
     print('live transaction complete', flush=True)
 
 
@@ -753,4 +755,4 @@ def join_arms(raw, cut):
         (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

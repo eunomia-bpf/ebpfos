@@ -4,6 +4,9 @@ The boolean retains each handler's original use of its return value as the
 process exit status. Handlers that only printed their result still exit zero.
 """
 CENSUS = {
+    # The live transaction of number 5: it has no library module of its own,
+    # and cli.main dispatches it before the registry.
+    'live': (None, True),
     'image-workloads': ('image_workloads', False),
     'image-tiers': ('image_tiers', False),
     'cache': ('cache', False),

@@ -410,7 +410,7 @@ class Measurement(unittest.TestCase):
     def test_live_records_require_every_copy_restore_and_matching_outputs_and_images(self):
         # A retained transaction names functions, not reusable export ordinals.
         # The old ordinal now holds a different function after a config change.
-        from experiments.measure.live_transaction import replay_batches
+        from tools.eval.live_transaction import replay_batches
         with tempfile.TemporaryDirectory() as directory:
             prior = Path(directory)/'work-original'
             prior.mkdir()
@@ -1209,7 +1209,7 @@ class Measurement(unittest.TestCase):
         # split by halving; taking the label from the plan alone raised
         # StopIteration after 11-15's 6,403 leaves and no joined receipt was
         # ever written, so live_replaceable stayed empty.
-        from experiments.measure.live_transaction import join_arms
+        from tools.eval.live_transaction import join_arms
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory)
             def guest(arm, label, receipt=None, run_files=True):
@@ -1255,7 +1255,7 @@ class Measurement(unittest.TestCase):
         # names every target. Accepted on that alone, six of fourteen pieces of
         # batch-000 sat at `linked 0` with no `-rest`/`-killer` retry, and the
         # live column stayed empty (raw/case1/20261117/proof-split14).
-        from experiments.measure.live_transaction import answered, healthy
+        from tools.eval.live_transaction import answered, healthy
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)/'aot/batch-000-c00'
             (folder/'run').mkdir(parents=True)
@@ -1284,7 +1284,7 @@ class Measurement(unittest.TestCase):
             self.assertEqual((healthy(folder, lines), answered(folder, lines)), (True, True))
 
     def test_a_live_arm_with_no_receipt_is_an_error_not_an_empty_transaction(self):
-        from experiments.measure.live_transaction import join_arms
+        from tools.eval.live_transaction import join_arms
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory)
             for arm in ('native', 'runtime', 'aot'):
@@ -1301,7 +1301,7 @@ class Measurement(unittest.TestCase):
         # none, so the whole piece's answers are gone and only then is halving
         # worth a guest. A receipt that names every target is the evidence for
         # all of them even when an object inside it was refused.
-        from experiments.measure.live_transaction import answered
+        from tools.eval.live_transaction import answered
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)/'piece'
             (folder/'run').mkdir(parents=True)
@@ -1317,7 +1317,7 @@ class Measurement(unittest.TestCase):
             (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(
                 dict(returncode=-22, publication_attempted=True, functions=[dict(function='a')])).encode()))
             self.assertFalse(answered(folder, lines))  # b unanswered
-        from experiments.measure.live_transaction import resumable_pieces, archive_interrupted
+        from tools.eval.live_transaction import resumable_pieces, archive_interrupted
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory)
             # A completed export and a failed parent with retained children
@@ -1348,7 +1348,7 @@ class Measurement(unittest.TestCase):
         # The loader prints `loading <object>` before each object and writes its
         # receipt once, at the end; a guest killed mid-load leaves that line as
         # the only record of where it died.
-        from experiments.measure.live_transaction import loading_object
+        from tools.eval.live_transaction import loading_object
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)/'piece'
             (folder/'run').mkdir(parents=True)
@@ -1368,7 +1368,7 @@ class Measurement(unittest.TestCase):
         133-object piece into 132 whole plus the killer alone, so the piece
         needed one level per object: 25 of 322 pieces published in five hours.
         """
-        from experiments.measure.live_transaction import carried, isolate_parts
+        from tools.eval.live_transaction import carried, isolate_parts
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)/'piece'
             (folder/'run').mkdir(parents=True)

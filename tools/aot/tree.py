@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from tools.aot.outputs import write_if_changed
@@ -183,7 +184,7 @@ def recipe(tree, rung, jobs, workload_path=None):
 def live_workers(memory_mib=6144, reserve_mib=12*1024):
     """Concurrent live guests this host can hold: available memory less the
     reserve, one guest each; never fewer than one. The size is the live guest's
-    own (experiments/measure/live_transaction.py:GUEST_MIB), which the census
+    own (tools/eval/live_transaction.py:GUEST_MIB), which the census
     measured for this image."""
     available = next(int(line.split()[1])//1024 for line in Path('/proc/meminfo').read_text().splitlines()
                      if line.startswith('MemAvailable:'))
@@ -191,13 +192,13 @@ def live_workers(memory_mib=6144, reserve_mib=12*1024):
 
 
 def live_config(tree, census=None):
-    """measurement.json plus the live transaction (experiments/measure/live_transaction.py).
+    """measurement.json plus the live transaction (tools/eval/live_transaction.py).
 
     `census` is the census whose verdicts the plan names. Without it the plan
     says `auto` for every definition, which makes each live guest re-run the
-    verifier (see experiments/measure/live_transaction.py:census_tiers).
+    verifier (see tools/eval/live_transaction.py:census_tiers).
     """
-    from experiments.measure import live_transaction
+    from tools.eval import live_transaction
     result = json.loads((tree/'inputs/measurement.json').read_text())
     outputs = [dict(file='during.txt')]
     # One piece must fit a guest's measured load ceiling, or its own OOM killer
@@ -209,7 +210,7 @@ def live_config(tree, census=None):
                   for label in json.loads((tree/'inputs/export/batches.json').read_text()))
     split = -(-largest // live_transaction.GUEST_LOAD_CEILING)
     result['live'] = dict(
-        command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
+        command=[sys.executable, '-m', 'tools.eval', 'live',
                  '--tree', str(tree), '--raw', '{raw}', '--split', str(split),
                  '--progress', '--timeout', '1800',
                  '--workers', str(live_workers(memory_mib=live_transaction.GUEST_MIB))]
@@ -235,9 +236,150 @@ def config(tree, kernel, rung, extra=()):
     write_if_changed(record, json.dumps(dict(saved, measurement_rung=rung), indent=2)+'\n')
 
 
+def step_times(path):
+    """Read tree_steps.sh's own record: "target=NAME rc=N seconds=N start=N"."""
+    steps = []
+    path = Path(path)
+    if not path.is_file():
+        return steps
+    for line in path.read_text().splitlines():
+        fields = dict(field.split('=', 1) for field in line.split() if '=' in field)
+        if 'target' not in fields or 'rc' not in fields:
+            continue
+        steps.append(dict(target=fields['target'], rc=int(fields['rc']), seconds=float(fields['seconds'])))
+    return steps
+
+
+def wait_for_marker(marker, timeout, interval=30):
+    """Wait until `marker` exists; (found, polls, seconds) for the record."""
+    started, polls = time.monotonic(), 0
+    while not marker.exists():
+        elapsed = time.monotonic()-started
+        remaining = timeout-elapsed if timeout else None
+        if remaining is not None and remaining <= 0:
+            return False, polls, round(elapsed, 1)
+        polls += 1
+        time.sleep(interval if remaining is None else min(interval, remaining))
+    return True, polls, round(time.monotonic()-started, 1)
+
+
+def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config', 'boot')):
+    """Build one rung once the measurements reading the current image are done.
+
+    The tree holds one image and one base at a time (operator, 2026-11-11), so
+    a rung switch must wait until the measurements that read the current image
+    have finished. `marker` is a file, not a queue dependency: a queued
+    `--after` follows a job id, and the measurements are several jobs whose
+    last one is not known when this is queued. The wait and every step's
+    outcome go to `out/wait.json`, written before the first poll so a waiting
+    build is distinguishable from a stuck one.
+
+    The marker records an instant, not a state: once written it stays, so a
+    second round needs its own marker path or it will not wait at all.
+    """
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    state = dict(rung=rung, marker=str(marker), tree=str(tree), targets=list(targets),
+                 commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                 kernel=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT/'kernel', text=True).strip(),
+                 started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    state['wait'] = dict(found=False, polls=0, waited_seconds=0.0, state='waiting')
+    write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
+    found, polls, seconds = wait_for_marker(Path(marker), timeout)
+    state['wait'] = dict(found=found, polls=polls, waited_seconds=seconds)
+    write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
+    print('waited %s seconds, marker found %s' % (seconds, found), flush=True)
+    if not found:
+        print('marker did not appear: a rung switch now would take the image the measuring '
+              'lane is still reading', flush=True)
+        return 3
+    # The rung switch and the build through the tree's one image entry point,
+    # so no lane carries a second copy of the target loop. The steps' rc and
+    # wall time are read back from the record tree_steps.sh writes.
+    started = time.time()
+    code = subprocess.call(['make', '-f', 'tools/aot/tree.mk', 'T='+str(tree), 'JOBS='+str(jobs),
+                            'RUNG='+rung, 'image', 'OUT='+str(out)], cwd=str(ROOT))
+    state['steps'] = step_times(out/'times.txt') or [
+        dict(target=target, rc=code, seconds=None) for target in targets]
+    write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
+    for step in state['steps']:
+        print('target=%s rc=%s' % (step['target'], step['rc']), flush=True)
+    print('steps finished in %.1f s, rc %d' % (time.time()-started, code), flush=True)
+    return code
+
+
+def live_in_window(tree, rung, raw=None, census=None, verdicts=None, verdict_fallback=None,
+                   out=None, jobs=16, resume_live=False):
+    """Run a rung's live transaction inside the image the rung just built.
+
+    A rung is one image at a time, so its live transaction must run before the
+    next rung's `config` replaces the image. `make ... live` does that, but
+    its `live: boot` prerequisite rebuilds and re-boots a tree the caller
+    already booted, doubling every rung's wall time. This runs the same two
+    commands `live` runs -- live-config, then tools.eval.measure -- in the
+    boot's own raw folder, so the six numbers come out of one attempt and one
+    image. The folder is the one the rung's own `boot` target published, read
+    from the rung's latest report rather than a caller path, since `boot`
+    stamps its raw with a fresh timestamp on every run.
+    """
+    out = Path(out) if out else ROOT/'experiments/measure'
+    if raw is None:
+        reports = sorted((out/'rungs'/rung).glob('????-??-??*/result.json'),
+                         key=lambda path: json.loads(path.read_text())['timestamp'])
+        if not reports:
+            print('%s has no measured attempt to run a live transaction in' % rung, flush=True)
+            return 2
+        raw = Path(json.loads(reports[-1].read_text())['raw'])
+    raw = Path(raw).resolve()
+    print('live transaction in the boot raw %s' % raw, flush=True)
+    steps = []
+
+    def step(name, command, **kwargs):
+        started = time.time()
+        print('%s: %s' % (name, ' '.join(map(str, command))), flush=True)
+        code = subprocess.call([str(argument) for argument in command], cwd=str(ROOT), **kwargs)
+        steps.append(dict(step=name, rc=code, seconds=round(time.time()-started, 1)))
+        write_if_changed(raw/'live-in-window.json', json.dumps(steps, indent=2)+'\n')
+        return code
+
+    # The plan's tier column decides whether a guest runs the verifier at all,
+    # so it is never left to the export's `auto`. A rung's own export
+    # directory is the record of the tier each body was admitted at; the
+    # manifest beside the batches is not, because the image-link path writes
+    # it and labels every admitted body `trusted` (it cost the isolation row
+    # its verified column). Offline, a census or manifest may be named.
+    census = Path(census) if census else tree/'inputs/export'
+    if step('live-config', [sys.executable, '-m', 'tools.aot.tree', 'live-config',
+                            '--tree', str(tree), '--census', str(census)]):
+        return 1
+    if resume_live:
+        path = tree/'inputs/measurement-live.json'
+        content = json.loads(path.read_text())
+        if '--resume' not in content['live']['command']:
+            content['live']['command'].append('--resume')
+        write_if_changed(path, json.dumps(content, indent=2)+'\n')
+    if not (raw/'boot.json').is_file():
+        print('no boot in %s: the live transaction has no oracle to compare with' % raw, flush=True)
+        return 2
+    # --resume finishes the boot's own attempt: every stage whose command is
+    # unchanged is reused from that raw, and the live stage -- which that
+    # attempt did not have -- runs and is published into the same report. A
+    # fresh run would re-boot the same image and file the boot a second time.
+    measure = [sys.executable, '-m', 'tools.eval.measure',
+               '--config', str(tree/'inputs/measurement-live.json'),
+               '--out', str(out), '--rung', rung, '--resume']
+    if verdicts:
+        measure += ['--verdicts', str(verdicts)]
+    if verdict_fallback:
+        measure += ['--verdict-fallback', str(verdict_fallback)]
+    return step('live', measure, env=dict(os.environ, JOBS=str(jobs)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'live-config', 'config', 'components', 'rung'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe',
+                                         'live-config', 'config', 'components', 'rung',
+                                         'wait-and-build', 'live-in-window'])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung')
@@ -245,6 +387,19 @@ def main():
     parser.add_argument('--jobs', type=int, default=16)
     parser.add_argument('--census', type=Path,
                         help='the census whose verdicts a live plan names (live-config)')
+    parser.add_argument('--wait-for', type=Path, help='marker a rung switch waits for (wait-and-build)')
+    parser.add_argument('--timeout', type=int, default=0,
+                        help='seconds to wait for the marker; 0 waits without limit')
+    parser.add_argument('--out', type=Path, help='record folder (wait-and-build) or measure root (live-in-window)')
+    parser.add_argument('--measure-targets', default='config,boot',
+                        help='wait-and-build steps, comma separated')
+    parser.add_argument('--raw', type=Path, help="the boot's raw folder (live-in-window)")
+    parser.add_argument('--verdicts', type=Path,
+                        help='verdict record the measurement labels bodies with (live-in-window)')
+    parser.add_argument('--verdict-fallback', type=Path,
+                        help='second verdict record for definitions the first never answered')
+    parser.add_argument('--resume-live', action='store_true',
+                        help='continue completed pieces of this same installed-image live run')
     parser.add_argument('--extra-fragment', action='append', default=[],
                         help='a Kconfig fragment merged after the rung\'s own; '
                              'one extra file varies a symbol without '
@@ -264,10 +419,22 @@ def main():
         live_config(tree, args.census)
     elif args.step == 'rung':
         print(configuration_rung(tree) or '')
+    elif args.step == 'wait-and-build':
+        if not (args.rung and args.wait_for and args.out):
+            parser.error('wait-and-build needs --rung, --wait-for and --out')
+        return wait_and_build(tree, args.rung, args.wait_for, args.out, timeout=args.timeout,
+                              jobs=args.jobs, targets=tuple(filter(None, args.measure_targets.split(','))))
+    elif args.step == 'live-in-window':
+        if not args.rung:
+            parser.error('live-in-window needs --rung')
+        return live_in_window(tree, args.rung, raw=args.raw, census=args.census, verdicts=args.verdicts,
+                              verdict_fallback=args.verdict_fallback, out=args.out, jobs=args.jobs,
+                              resume_live=args.resume_live)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
          'percpu-layout': percpu_layout, 'components': components}[args.step](tree)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

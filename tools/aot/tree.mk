@@ -631,6 +631,34 @@ live: boot
 	  $(if $(RUNG),--rung $(RUNG),) --out experiments/measure \
 	  --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
 
+# The live transaction in the image an already-measured boot built, in that
+# boot's own raw folder: the same two steps as `live`, without its `boot`
+# prerequisite re-booting a tree a caller already booted. It is how a rung gets
+# its number 5 inside the one image it built (a rung is one image at a time).
+#   make ... live-in-window RUNG=<rung> [RAW_FOLDER=<boot raw>] [CENSUS=...]
+RAW_FOLDER ?=
+LIVE_IN_WINDOW_ARGS = $(if $(RAW_FOLDER),--raw $(RAW_FOLDER),) $(if $(CENSUS),--census $(CENSUS),) \
+	$(if $(VERDICTS),--verdicts $(VERDICTS),) $(if $(VERDICT_FALLBACK),--verdict-fallback $(VERDICT_FALLBACK),) \
+	$(if $(RESUME_LIVE),--resume-live,)
+.PHONY: live-in-window
+live-in-window:
+	@test -n "$(RUNG)" || { echo "set RUNG=<configuration> for target live-in-window" >&2; exit 2; }
+	$(PYTHON) -m tools.aot.tree live-in-window --tree $(T) --rung $(RUNG) --jobs $(JOBS) \
+	  $(LIVE_IN_WINDOW_ARGS)
+
+# Build a rung once the measurements reading the current image are done. The
+# marker is a file, not a job id: the measurements are several jobs, and their
+# last one is not known when this is queued.
+#   make ... rung-build RUNG=<rung> OUT=<records> WAIT_FOR=<marker> [TIMEOUT=s]
+WAIT_FOR ?=
+TIMEOUT ?= 0
+.PHONY: rung-build
+rung-build:
+	@test -n "$(RUNG)" -a -n "$(OUT)" -a -n "$(WAIT_FOR)" || \
+	  { echo "set RUNG=<rung> OUT=<records> WAIT_FOR=<marker> for target rung-build" >&2; exit 2; }
+	$(PYTHON) -m tools.aot.tree wait-and-build --tree $(T) --rung $(RUNG) --wait-for $(WAIT_FOR) \
+	  --out $(OUT) --timeout $(TIMEOUT) --jobs $(JOBS) --measure-targets $(IMAGE_TARGETS)
+
 # The smallest prefix of A's programs whose image fails B: one link and one
 # boot per step on the current exports, then the whole image again
 # (experiments/edit-loop/boot_bisect.py).
