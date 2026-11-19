@@ -124,6 +124,25 @@ class GuestLifecycle(unittest.TestCase):
         self.assertEqual(records[0]['caller']['status'],'read_error')
         self.assertEqual(commands[-2:],['cont','close'])
         self.assertEqual(diagnostic['rounds'],1)
+        # Execute the userspace mapped-page diagnostic without creating a
+        # kernel/build copy or another persistent benchmark binary.
+        source = Path(__file__).resolve().parents[2]/'experiments/perf/attribution/syscall-bench.c'
+        executable = os.memfd_create('profile-fork-controls',0)
+        try:
+            binary = f'/proc/self/fd/{executable}'
+            subprocess.run(['clang-18','-O2','-static',str(source),'-o',binary],
+                           pass_fds=(executable,),check=True,capture_output=True)
+            from concurrent.futures import ThreadPoolExecutor
+            def mapped(pages):
+                result = subprocess.run([binary,'fork-map','8'],pass_fds=(executable,),
+                    env=dict(os.environ,PROFILE_FORK_PAGES=str(pages)),
+                    check=True,capture_output=True,text=True)
+                self.assertTrue(result.stdout.startswith('fork-map,8,'))
+                self.assertIn(f'pages={pages} bytes={pages*4096} touched=1',result.stderr)
+            with ThreadPoolExecutor(max_workers=3) as workers:
+                list(workers.map(mapped,(0,256,4096)))
+        finally:
+            os.close(executable)
         # Active output outlives the silence allowance, including output
         # without newlines. Once it stops, the independent watcher expires.
         code = ('import os,time; '
