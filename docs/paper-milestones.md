@@ -911,3 +911,9 @@ top-level config only — but they were a real reader trap: a stage receipt **is
 first-class input, so a stale copied config inside one could have won a selection, and
 one did point Rung 1 at an isolation count for part of a day (`21f2a33cf5`'s correction
 of the "never reached a number" claim stands).
+
+## Builds of 2026-11-19 15:55 UTC (operator: "你要确保用完整的镜像 ... 然后严格禁止重新编译了")
+
+Plan (coordinator, from the operator words of 2026-11-19 15:5x): each remaining configuration is built exactly once at a9fb3c7c94 and fully measured before the next build, because the tree holds one image: (1) 02-network: build, boot, census, live, then its row; (2) 03-filesystems: the same; (3) 04-isolation last, the complete image (NET, EXT4, OVERLAY_FS, CGROUPS, NAMESPACES, HIGH_RES_TIMERS, HZ_1000): build, boot, its six numbers, then on it the M10 composition, case studies 1 to 5, the ten pairs against its own Native, the fork and file-stat profile. The isolation image then stays in the tree and nothing is compiled again (strictly). No step overwrites an image before its configuration work is finished; before each next build the owner lists in coordination.md every lane remaining work on the current image.
+
+This replaces the 08:25 "no image is built again" line and the State table's "out of reach" list, which these builds answer.
