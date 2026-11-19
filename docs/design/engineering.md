@@ -604,3 +604,17 @@ excludes README pointers and does not claim a global 70 percent reduction.
 Before any build-script change, the 01-minimal `image`, `verified-census`
 and `live` dry runs all returned zero; the 3/47/72-line outputs are retained
 under the shared tree's `raw/build-cleanup-cmake-20261119/before/`.
+After the CMake recipe cleanup at `fec0844735`, those same three dry runs
+return zero and match the saved outputs byte-for-byte. Two field-authority
+object-copy recipe templates become one loop, retaining two targets and their
+original copy commands, output paths, dependencies and order. Removing the
+unconditional `if(TRUE)` wrapper takes the six live source files to 1,399
+lines (338 fewer live lines than the scoped baseline; 335 retained in archive).
+The existing host test gains 31 support lines and no new test item. Queue1016
+passes in 1.17 seconds, including real `cmake -P` expansion with recording
+commands; no full project configuration, compilation or guest occurs. The
+Python configure/build argument controls still intercept their processes.
+`experiments/testclean/cmake-cleanup-20261119.json` records exact counts and
+raw paths. Standard CMake parallel and ccache child protocols remain: the
+explicit `--jobs` argument already selects the former, including nested
+pahole builds. Neither compiler implementation nor measurement settings change.

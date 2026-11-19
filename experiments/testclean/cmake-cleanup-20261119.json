@@ -1,0 +1,43 @@
+{
+  "baseline_revision": "193130b1c3",
+  "archive_revision": "60419e2f76",
+  "recipe_revision": "fec08447353c2f65ba39b1e7ed4ba54e3f06ee47",
+  "scope": "tools/toolchain Python/CMake sources and tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt; README pointers excluded",
+  "before": {"live_source_files": 7, "live_source_lines": 1737, "python_module_cli_entries": 2},
+  "after": {"live_source_files": 6, "live_source_lines": 1399, "python_module_cli_entries": 1},
+  "archived_source_lines": 335,
+  "archive_bytes_unchanged": true,
+  "configure_command_constructors": {"before": 1, "after": 1},
+  "build_command_constructors": {"before": 1, "after": 1},
+  "object_publication_recipe_templates": {"before": 2, "after": 1},
+  "published_object_targets": {"before": 2, "after": 2},
+  "test_support_lines_added": 31,
+  "dry_run": {
+    "tree": "/workspaces/store/trees/edit-loop-native",
+    "rung": "01-minimal",
+    "jobs": 16,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/build-cleanup-cmake-20261119",
+    "targets": {
+      "image": {"before_rc": 0, "after_rc": 0, "lines": 3, "bytes_equal": true},
+      "verified-census": {"before_rc": 0, "after_rc": 0, "lines": 47, "bytes_equal": true},
+      "live": {"before_rc": 0, "after_rc": 0, "lines": 72, "bytes_equal": true}
+    }
+  },
+  "control": {
+    "job": 1016,
+    "trial": "1795104469407225402",
+    "receipt": "/workspaces/store/queue/job-1016/trials/1795104469407225402/receipt.json",
+    "test": "tests/test_toolchain.py::test_build_all_stops_at_the_first_failure",
+    "result": "1 passed",
+    "seconds": 1.17,
+    "workers": 16,
+    "memory_gib": 4,
+    "cmake_mode": "-P with recording add_custom_command/add_custom_target functions",
+    "limitations": "Checks exact expanded output paths, copy command, dependencies and target order; does not configure or compile the full project. Configure/build/install/lock processes in the existing Python argument control are intercepted."
+  },
+  "compiler_calls": 0,
+  "guest_runs": 0,
+  "new_definition_proofs": 0,
+  "measurement_definitions_changed": false,
+  "standard_environment_protocols_retained": ["CMAKE_BUILD_PARALLEL_LEVEL", "CCACHE_DIR", "CCACHE_BASEDIR", "CCACHE_NOHASHDIR", "CCACHE_MAXSIZE"]
+}

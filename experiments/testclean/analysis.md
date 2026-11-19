@@ -5054,3 +5054,50 @@ Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-runtime-build-jour
 This proves shared logger contracts and imports, not guest/compiler behavior.
 No build, guest or new definition proof occurs; settings and raw stay.
 No metric extractor changed, so unchanged historical extractors are not rerun.
+
+## CMake and toolchain build-script cleanup, 2026-11-19
+
+The question is whether the assigned build scripts can lose dead routes and
+repeated recipes while retaining their commands before CORE's ordered builds.
+The scoped baseline is193130b1c3. Before editing, all three 01-minimal dry
+runs (`image`, `verified-census`, `live`,16workers) returned zero; their
+3/47/72-line outputs are retained in the shared tree's
+`raw/build-cleanup-cmake-20261119/before/`. The after outputs atfec0844735
+are byte-for-byte equal, without normalized paths or reordered commands.
+
+Commit60419e2f76 archives the unused335-line migration builder byte-for-byte
+with README pointers. A tracked caller review found documentation/history
+mentions but no current dispatcher, make or test invocation. Its old source
+copies and comparison builds remain historical code, never executed here.
+Commitfec0844735 shares the field-authority object-copy recipe and removes
+an unconditional CMake wrapper. Both target names, order, paths, copy command
+and dependencies stay. Owned live Python/CMake source lines1737→1399 across
+seven→sixfiles;335lines stay archived and3lines are removed from the recipe.
+There is one configure constructor and one build constructor before and after;
+the retired standalone comparison module reduces module CLI entries2→1.
+No claim of global70percent reduction follows from this bounded count.
+
+| Check | Result | Scope |
+|---|---|---|
+| Three before/after make dry runs | zero return codes; bytes equal | Requested 01-minimal commands only |
+| Queue1016 host item | 1passed,1.17s,16workers/4GiB | Existing argument control and real CMake script expansion |
+| Archived diagnostic | bytes unchanged | Source preserved; no historical comparison executed |
+
+Queue1016/trial1795104469407225402 runs the existing first-failure item on
+fec0844735 after its dry run. The added31lines of support execute the actual
+publication loop through `cmake -P`, with recording implementations of
+add_custom_command/add_custom_target. Independent expected calls check both
+commands, paths, dependencies and target order. Existing Python configure,
+build, install and lock operations are intercepted; no compiler or guest runs.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/steps-kops-cmake-publication-host-20261119/kops-host-controls.log`.
+
+This establishes recipe/argument compatibility, not compiled-image equality
+or a boot. CMAKE_BUILD_PARALLEL_LEVEL still carries the explicit jobs choice
+to nested pahole builds and configure-time builds; ccache settings also retain
+their standard child protocol. The frozen C++ implementation, kernel, compiler
+flags, measurement definitions and benchmark/resource defaults stay. No new
+definition proof is produced. CORE retains the image-entry cleanup and ordered
+builds; this completes the assigned CMake/toolchain cleanup slice. The earlier
+2016-row CSV replay remains valid for its own unchanged serializer and is not
+repeated for this unrelated recipe change. Counts and receipts are in
+[cmake-cleanup-20261119.json](cmake-cleanup-20261119.json).
