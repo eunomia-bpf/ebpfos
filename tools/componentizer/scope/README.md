@@ -156,7 +156,9 @@ keeps source and prepared-unit scans separate.
 in KVM using the shared guest. The fixture observes original callback results
 and state; its checks are outside the generated native entry. Its failed
 controls and successful test do not establish a Linux admission gain.
-`scope_codegen.py` compares compiled units before linking, and
+The archived
+[`scope_codegen.py`](../../../archive/tools/eval/whole_image/scope_codegen.py)
+compared compiled units before linking, and
 `scope_report.py` joins candidate status and both frozen lists. An unmeasured
 function keeps a pending tier; absent metadata never means fully proven.
 
@@ -244,7 +246,9 @@ from result annotations. Unknown/mixed function tags and annotated pointer
 types retain their exclusions; the loop tag remains in emitted BTF. This
 repairs E preparation without enabling E in the default pipeline.
 
-`scope_header_rebuild.py` rebuilds the consumers of a changed header from
+The retired
+[`scope_header_rebuild.py`](../../../archive/tools/eval/whole_image/scope_header_rebuild.py)
+rebuilt the consumers of a changed header from
 retained commands and two explicit source trees. The retired
 [`scope_class_compile.py`](../../../archive/tools/eval/whole_image/scope_class_compile.py)
 compares a complete selected source class, preserving every compiler stop.
@@ -257,6 +261,12 @@ comparisons do not establish a whole-image gain. These two archived builders
 are historical source records; current commands do not invoke them. The
 metadata-only terminal-authority reader keeps its JSON writer locally and
 does not import the retired loader.
+
+The register-call ABI replay builder is also retained at
+[`scope_callx_replay.py`](../../../archive/tools/eval/whole_image/scope_callx_replay.py).
+The live `scope_codegen.py` keeps only the saved-ELF section reader used by
+the existing object, BTF and trusted-tier reports. These report calculations
+retain their original module paths and function bodies.
 
 `build_compare_records.sh OUTPUT` builds the read-only `compare_records.cpp` diagnostic. `--inventory INPUT` reports every defined function’s actual scope record; `--compare MANIFEST` reads tab-separated ID, function, before path and after path columns. It reports the two records and a hash of the remaining printed LLVM IR, preserving use-list order, attributes and other metadata. Only function scope records and the textual ModuleID comment are removed for that diagnostic comparison; source_filename stays intact. Inputs can be plain or compressed. It emits no bitcode, assigns no final tier and establishes no compiler or execution-equivalence proof.
 

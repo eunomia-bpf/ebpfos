@@ -5,3 +5,9 @@ the current pipeline and libraries. It has no command-line entry.
 Its retired parser/watch entry is preserved in
 [archive/tools/eval/whole_image](../../../archive/tools/eval/whole_image/README.md).
 Historical rerun descriptions are records of their original interface.
+
+The same archive retains the disconnected class-comparison, header-rebuild,
+register-call replay and scope-codegen builders. The active saved-ELF section
+reader remains in `scope_codegen.py`; terminal-authority metadata reporting
+retains its JSON writer without importing a retired guest loader. Saved
+report calculations, raw inputs and current registered commands are retained.

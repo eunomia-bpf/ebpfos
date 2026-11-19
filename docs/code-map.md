@@ -2062,11 +2062,11 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Read emitted-body scope facts over complete, saved compiled populations. | [scope_body_records.py](../tools/eval/whole_image/scope_body_records.py) |
 | Compare emitted BTF graphs, retaining every type, name and annotation. | [scope_btf_compare.py](../tools/eval/whole_image/scope_btf_compare.py) |
 | Read actual BTF function interfaces for compiler/import diagnostics. | [scope_btf_interfaces.py](../tools/eval/whole_image/scope_btf_interfaces.py) |
-| Compile retained units with the register-call ABI and compare saved objects. | [scope_callx_replay.py](../tools/eval/whole_image/scope_callx_replay.py) |
+| Historical register-call ABI compiler replay; retired builder preserved. | [scope_callx_replay.py](../archive/tools/eval/whole_image/scope_callx_replay.py) |
 | Report the complete indirect-call class and retained compiler controls. | [scope_callx_report.py](../tools/eval/whole_image/scope_callx_report.py) |
 | Historical selected-class compiler comparison; retired builder preserved, outside the current command registry. | [scope_class_compile.py](../archive/tools/eval/whole_image/scope_class_compile.py) |
 | Historical two-compiler class loader; retired builder preserved, outside the current command registry. | [scope_class_load.py](../archive/tools/eval/whole_image/scope_class_load.py) |
-| Compare scope-only variants with every original compiled ELF. | [scope_codegen.py](../tools/eval/whole_image/scope_codegen.py) |
+| Read saved ELF sections for retained object/BTF/trusted-tier comparisons; historical compiler-variant builder archived. | [scope_codegen.py](../tools/eval/whole_image/scope_codegen.py), [retired builder](../archive/tools/eval/whole_image/scope_codegen.py) |
 | Rank a completed compiler checkpoint separately from pending admission. | [scope_compile_failures.py](../tools/eval/whole_image/scope_compile_failures.py) |
 | Count scope compiler deltas over the complete baseline, not selected pairs. | [scope_compiler_report.py](../tools/eval/whole_image/scope_compiler_report.py) |
 | Measure source-contract retention across optional C and E preparation. | [scope_composition.py](../tools/eval/whole_image/scope_composition.py) |
@@ -2077,7 +2077,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Stage shared or smaller field tables with identical bound permissions. | [scope_fields.py](../tools/eval/whole_image/scope_fields.py) |
 | Measure the experimental C field interface in one synthetic KVM fixture. | [scope_fixture.py](../tools/eval/whole_image/scope_fixture.py) |
 | Drain completed scope objects while the whole-image preparation continues. | [scope_follow.py](../tools/eval/whole_image/scope_follow.py) |
-| Rebuild a header's compiler consumers from retained commands and source trees. | [scope_header_rebuild.py](../tools/eval/whole_image/scope_header_rebuild.py) |
+| Historical header-consumer rebuild from retained commands; retired builder preserved. | [scope_header_rebuild.py](../archive/tools/eval/whole_image/scope_header_rebuild.py) |
 | Build and compare single-register C record calls in real KVM guests. | [scope_integer_record.py](../tools/eval/whole_image/scope_integer_record.py) |
 | Extract compiler, tier and KVM results for the C record result class. | [scope_integer_record_report.py](../tools/eval/whole_image/scope_integer_record_report.py) |
 | Read finished scope intervals without changing workers, verdicts or tiers. | [scope_interval.py](../tools/eval/whole_image/scope_interval.py) |

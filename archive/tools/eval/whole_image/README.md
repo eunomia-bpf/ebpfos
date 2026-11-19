@@ -10,6 +10,13 @@ Their original configurations, inventory references and raw evidence stay at
 their recorded paths. The metadata-only terminal-authority reader remains in
 `tools/eval/whole_image/scope_terminal_authority.py`; its JSON writer no longer
 imports the retired loader and keeps the same format and error behavior.
+
+`scope_header_rebuild.py`, `scope_callx_replay.py` and `scope_codegen.py`
+preserve three further retired builders byte-for-byte from `5fac13f739`.
+Their handlers likewise have no current registry, build, job or library
+caller. The live `scope_codegen.sections` reader remains at its original
+module path with an unchanged function body, used by retained object, BTF
+and trusted-tier reports. No archived compiler or builder is executed.
 `run_entry.py` preserves the original `main` parser/watch function from
 `tools/eval/whole_image/run.py` at `ec9013eb6d`, plus its argparse import.
 The function body is unchanged. This is a historical fragment whose globals
