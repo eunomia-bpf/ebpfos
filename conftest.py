@@ -43,6 +43,9 @@ def pytest_addoption(parser):
     parser.addoption('--guest-results', type=Path, help='raw guest output directory')
     parser.addoption('--runtime-tree', type=Path, help='shared persistent tree for runtime controls')
     parser.addoption('--source-baseline', action='store_true', help='expect the Native source-address baseline refusals')
+    parser.addoption('--image-link-inputs', type=Path, help='prepared image-link fixture directory')
+    parser.addoption('--tier-loader', type=Path, help='existing image-link loader for tier controls')
+    parser.addoption('--aot-export', type=Path, help='existing exporter for empty-plan controls')
     parser.addoption('--guest-config', type=Path, help='JSON mapping guest case directories or test files to argument lists')
 
 

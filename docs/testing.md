@@ -20,6 +20,26 @@ FileCheck specifications under `tests/compiler/` are pytest items through
 its format adapter; the existing LLVM semantics are retained. To select a
 host case, use `python -m pytest PATH -k NAME`.
 
+Runtime controls select the shared tree with `--runtime-tree`, prepared
+image-link fixtures with `--image-link-inputs`, and existing tier/export
+tools with `--tier-loader` and `--aot-export`. `--source-baseline` selects
+the source-address baseline expectation. These arguments replace the former
+environment selections. Per-case settings use the existing `--guest-config`
+JSON file: a test-file path (preferred) or case-directory path maps to a list
+of command arguments. For example:
+
+```json
+{
+  "runtime/tests/test_image_source_kvm.py": ["--inputs", "/path/to/prepared", "--target", "seq_putc"],
+  "runtime/tests/test_image_canary_kvm.py": ["--inputs", "/path/to/prepared", "--request-inputs", "/path/to/requests", "--request-baseline"]
+}
+```
+
+The source check also accepts `--module`, `--callback` and
+`--expect-trusted-callx 0|1`. The canary check also accepts `--btf`, `--linker`,
+`--file-inputs` and `--global-bundle`. Inputs and image builds remain separate;
+configuration parsing does not prepare or build them.
+
 
 
 Compiler helper cases are registered in `tests/compiler/cases.json` and run

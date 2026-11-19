@@ -2,7 +2,6 @@
 import gzip
 import csv
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -220,9 +219,9 @@ set -e
 @pytest.mark.guest
 @pytest.mark.parametrize('outcome', ['success', 'failed-workload', 'failed-publication'])
 def test_verifier_first_transaction(request, tmp_path, outcome):
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_INPUTS')
+    supplied = request.config.getoption('--image-link-inputs')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_INPUTS to prepared image-link fixtures')
+        pytest.skip('provide --image-link-inputs for prepared image-link fixtures')
     inputs = Path(supplied)
     source = tmp_path/'tiers.c'
     source.write_text('''
@@ -306,7 +305,7 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
             prepare([dict(entry, object=str(compact)) for entry in publication], bundle)
     metadata = bundle/'functions.tsv'
     metadata.write_bytes(metadata.read_bytes().rstrip(b'\n').replace(b'\n', b'\r\n'))
-    files = {'image-link': Path(os.environ['EBPFOS_TIER_LOADER']), 'fixture.ko': inputs/'fixture.ko'}
+    files = {'image-link': Path(request.config.getoption('--tier-loader')), 'fixture.ko': inputs/'fixture.ko'}
     files.update({'image/'+p.name: p for p in bundle.iterdir()})
     if outcome == 'failed-publication':
         # Keep a loaded-but-unbindable transaction in the same failure control.
@@ -415,9 +414,9 @@ set -e
 
 @pytest.mark.guest
 def test_empty_aot_export_is_valid_without_a_live_publication(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_AOT_EXPORT')
+    supplied = request.config.getoption('--aot-export')
     if not supplied:
-        pytest.skip('set EBPFOS_AOT_EXPORT to the production AOT exporter')
+        pytest.skip('provide --aot-export for the production AOT exporter')
     plan = tmp_path/'image.tsv'
     plan.write_text('')
     # Read the full namespace while real JIT symbols are live, and again

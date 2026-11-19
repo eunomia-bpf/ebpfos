@@ -1,16 +1,16 @@
 """Cgroup selection and concurrent container versions through image links."""
+import argparse
 import gzip
 import csv
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import struct
 
 import pytest
 
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_arguments, guest
 from tools import toolchain
 from tools.eval.function_table import observe
 from runtime.link.image import prepare
@@ -20,13 +20,26 @@ from tools.aot.elf import ELF
 from tests.toolchain import libbpf
 
 
+def options(request):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path)
+    parser.add_argument('--btf', type=Path)
+    parser.add_argument('--linker', type=Path)
+    parser.add_argument('--request-inputs', type=Path)
+    parser.add_argument('--file-inputs', type=Path)
+    parser.add_argument('--request-baseline', action='store_true')
+    parser.add_argument('--global-bundle', type=Path)
+    return parser.parse_args(case_arguments(request.config.getoption('--guest-config'), __file__) or [])
+
+
 @pytest.mark.function_check
 @pytest.mark.guest
 def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iterations='128'):
     """Two live containers share lower pages through every scoped switch."""
     configured = request.config.getoption('--runtime-tree')
     tree = Path(configured).resolve() if configured else None
-    supplied = os.environ.get('EBPFOS_AOTDEMO_INPUTS')
+    args = options(request)
+    supplied = args.inputs
     if not (tree or supplied):
         pytest.skip('select a persistent runtime tree or prepared AOT container image')
     inputs = tree/'inputs' if tree else Path(supplied)
@@ -40,17 +53,18 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
         (output/'export-receipt.json').write_text((inputs/'export/receipt.json').read_text())
         observe('runtime-cohort',mode='per-scope',counts=counts,
                 export_receipt=str(output/'export-receipt.json'),sdk=str(tree/'build'))
-    request_inputs = os.environ.get('EBPFOS_PLT_REQUEST_INPUTS')
+    request_inputs = args.request_inputs
     if request_inputs:
         prepared = Path(request_inputs)
-        _file_operations_scope(request, tmp_path, inputs, prepared, prepared/'ovl-fsync.o')
+        _file_operations_scope(request, tmp_path, inputs, prepared, prepared/'ovl-fsync.o',
+                               requests=True, baseline=args.request_baseline)
         return
     library = tree/'toolchain/llvm-bpf/libbpf/libbpf.a' if tree else libbpf()
     header = tmp_path/'btf-header'
     subprocess.run(['clang-18', '-O2', '-I'+str(root/'kernel/tools/lib'),
                     root/'tools/componentizer/btf/btf_header.c', library,
                     '-lelf', '-lz', '-lzstd', '-o', header], check=True)
-    btf = Path(os.environ.get('EBPFOS_AOTDEMO_BTF', inputs/'aot.vmlinux'))
+    btf = args.btf or inputs/'aot.vmlinux'
     linked = ELF(btf, relocatable=False)
     symbols = {linked.symbol_name(s): (s, linked.symbol_sections[i])
                for i, s in enumerate(linked.symbols)}
@@ -100,7 +114,7 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
     load = tmp_path/'load.bc'
     subprocess.run([(tree/'compiler/census-unit' if tree else inputs/'census-unit'), ir, 'ovl_fsync', load], check=True)
     emit(tmp_path, load, obj, codegen=str(tree/'compiler/bpf-codegen' if tree else inputs/'bpf-codegen'))
-    file_inputs = os.environ.get('EBPFOS_PLT_FILE_INPUTS')
+    file_inputs = args.file_inputs
     if file_inputs:
         _file_operations_scope(request, tmp_path, inputs, Path(file_inputs), obj)
         return
@@ -113,7 +127,7 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
         subprocess.run(['clang-18', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
                         str(Path(__file__).with_name('image_canary_probe.c')), '-o', probe], check=True)
     loader=tree/'toolchain/llvm-bpf/bin/image-link' if tree else (
-        Path(os.environ['EBPFOS_AOTDEMO_LINKER']) if 'EBPFOS_AOTDEMO_LINKER' in os.environ else toolchain.path('image-link'))
+        args.linker or toolchain.path('image-link'))
     files = {'probe': probe, 'image-link':loader,
              'lower.img':tree/'inputs/workloads/per-scope/lower.img' if tree else inputs/'lower.img'}
     files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
@@ -199,7 +213,7 @@ done
     assert not any(marker in dmesg for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
 
 
-def _file_operations_scope(request, work, inputs, supplied, body):
+def _file_operations_scope(request, work, inputs, supplied, body, *, requests=False, baseline=False):
     output = request.config.getoption('--guest-results')
     image = request.config.getoption('--kernel-image')
     assert output and image
@@ -243,9 +257,8 @@ while ! /bin/busybox rmmod kernel_rule_fixture; do
 done
 /bin/busybox dmesg > /output/dmesg
 """
-    requests = bool(os.environ.get('EBPFOS_PLT_REQUEST_INPUTS'))
     if requests:
-        launch = launch.replace('L6_PLT_FILE_POC=1', 'L6_PLT_REQUESTS=1'+(' L6_PLT_REQUEST_BASELINE=1' if os.environ.get('EBPFOS_PLT_REQUEST_BASELINE') == '1' else ''))
+        launch = launch.replace('L6_PLT_FILE_POC=1', 'L6_PLT_REQUESTS=1'+(' L6_PLT_REQUEST_BASELINE=1' if baseline else ''))
     guest(work/'file-guest', output, image, files, launch, 'process-file',
           memory_mib=2048, timeout_seconds=1800 if requests else 600, retire_staging=True,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
@@ -258,7 +271,6 @@ done
     assert checks and all(row['passed'] == '1' for row in checks)
     if requests:
         rows = list(csv.DictReader(io.StringIO(read('requests.csv'))))
-        baseline = os.environ.get('EBPFOS_PLT_REQUEST_BASELINE') == '1'
         assert len(rows) == (1 if baseline else 12)
         assert all(row['iterations'] == '1000000' and row['wrong'] == '0' for row in rows)
         if not baseline:
@@ -286,9 +298,9 @@ done
 
 @pytest.mark.guest
 def test_image_canary(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_INPUTS')
+    supplied = request.config.getoption('--image-link-inputs')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_INPUTS to prepared image-link inputs')
+        pytest.skip('provide --image-link-inputs for prepared image-link inputs')
     inputs = Path(supplied)
     files = {'image-link': toolchain.path('image-link'), 'probe': inputs/'canary-probe'}
     for path in (inputs/'canary').iterdir():
@@ -324,7 +336,7 @@ set -e
 (/bin/busybox sh -c 'echo 0 > /sys/fs/cgroup/canary/cgroup.procs; exec /probe native') > /output/canary-restored.txt
 {source_restored}
 '''
-    global_bundle = os.environ.get('EBPFOS_IMAGE_GLOBAL_BUNDLE')
+    global_bundle = options(request).global_bundle
     if global_bundle:
         global_bundle = Path(global_bundle)
         for path in global_bundle.iterdir():

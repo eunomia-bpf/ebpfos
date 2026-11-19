@@ -1,6 +1,5 @@
 """One real image-link owner across multiple objects, with guaranteed restore."""
 import gzip
-import os
 from pathlib import Path
 
 import pytest
@@ -10,9 +9,9 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 def test_image_link(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_INPUTS')
+    supplied = request.config.getoption('--image-link-inputs')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_INPUTS to prepared image-link inputs')
+        pytest.skip('provide --image-link-inputs for prepared image-link inputs')
     inputs = Path(supplied)
     output = request.config.getoption('--guest-results')
     output.mkdir(parents=True, exist_ok=True)

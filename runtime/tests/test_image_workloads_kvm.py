@@ -1,5 +1,4 @@
 """The W3 runner on a partial entry-link fixture, not a whole eBPF kernel."""
-import os
 from pathlib import Path
 
 import pytest
@@ -9,9 +8,9 @@ from tools.eval.whole_image.image_workloads import run
 
 @pytest.mark.guest
 def test_image_workloads(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_IMAGE_LINK_INPUTS')
+    supplied = request.config.getoption('--image-link-inputs')
     if not supplied:
-        pytest.skip('set EBPFOS_IMAGE_LINK_INPUTS to prepared image-link inputs')
+        pytest.skip('provide --image-link-inputs for prepared image-link inputs')
     inputs = Path(supplied)
     config = dict(kernel_image=str(request.config.getoption('--kernel-image')),
                   loader=str(inputs/'image-link'), bundle=str(inputs/'trusted'),

@@ -1034,6 +1034,23 @@ class Measurement(unittest.TestCase):
             source = test_image_source_kvm.options(request)
             self.assertEqual((source.inputs, source.module, source.callback, source.target,
                               source.expect_trusted_callx), (None, None, False, None, '1'))
+            from runtime.tests import test_image_canary_kvm
+            config.write_text(json.dumps({'runtime/tests/test_image_canary_kvm.py':
+                ['--inputs', str(root/'canary'), '--btf', str(root/'aot.vmlinux'),
+                 '--linker', str(root/'image-link'), '--request-inputs', str(root/'requests'),
+                 '--file-inputs', str(root/'files'), '--request-baseline',
+                 '--global-bundle', str(root/'global')]}))
+            request.config.getoption = lambda name: config
+            canary = test_image_canary_kvm.options(request)
+            self.assertEqual((canary.inputs, canary.btf, canary.linker, canary.request_inputs,
+                              canary.file_inputs, canary.request_baseline, canary.global_bundle),
+                             (root/'canary', root/'aot.vmlinux', root/'image-link', root/'requests',
+                              root/'files', True, root/'global'))
+            request.config.getoption = lambda name: None
+            canary = test_image_canary_kvm.options(request)
+            self.assertEqual((canary.inputs, canary.btf, canary.linker, canary.request_inputs,
+                              canary.file_inputs, canary.request_baseline, canary.global_bundle),
+                             (None, None, None, None, None, False, None))
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
