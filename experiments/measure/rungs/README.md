@@ -7,7 +7,22 @@ comes from its own configured ELF and C inventory. The command reads tiers
 from the final linked ELF after native/AOT output parity in real KVM.
 
 The four configurations are 01-minimal, 02-network, 03-filesystems and
-04-isolation (tools/aot/rung.py). AOTINIT supplies the minimal one; AOTALL
+04-isolation (tools/aot/rung.py).
+
+A rung is built and measured through `tools/aot/tree.mk`, which is the only
+place these steps live; this directory holds results, not runners:
+
+| step | target | implementation |
+|---|---|---|
+| switch the rung and build the image | `image` (`OUT=<records>`) | `tools/aot/tree_steps.sh` under `step_profile` |
+| build only once a measuring lane's marker exists | `rung-build` (`RUNG`, `OUT`, `WAIT_FOR`) | `tools/aot/tree.wait_and_build` |
+| a boot already made, its live transaction | `live-in-window` (`RUNG`) | `tools/aot/tree.live_in_window` |
+
+`experiments/measure/rungs/{wait-and-build,live-in-window}.py` used to sit here
+as the same two runners as standalone scripts; both are gone, and the targets
+above are their one home.
+
+AOTINIT supplies the minimal one; AOTALL
 supplies networking, filesystem and isolation. Their input handoffs are
 experiments/aot/a3c/measure-handoff.md and
 experiments/aot/a3/measure-handoff.md. No reached-rung input recipe is yet
