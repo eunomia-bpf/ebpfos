@@ -21,6 +21,14 @@ those too. The census loads are component loads (`image_link.c:658` sets
 `BPF_F_EBPFOS_COMPONENT` on every load), so in these dumps the only writer of
 `probe_load` is the `address_word` branch.
 
+A dump is only readable this way if its load carried the component flag. The
+old `raw/verification-kvm` dumps (job 891) came from a `--dump-jited` image
+path load, where `fixups.c:1018` rewrites *every* read of a pointer-typed
+register, so `probe_reads` there counts that branch's output too; all eleven of
+them reading 0 says those bodies read no pointer register, which is not a
+statement about `address_word` at all. A census batch (`image_link.c:658` sets
+`BPF_F_EBPFOS_COMPONENT`) is the only kind that answers the question.
+
 One difference from a census run to keep in mind when comparing: the driver's
 `--dump-jited` sets `verification_only` but not `rejection_log_level = 5`, as
 `--verify-only` does (`runtime/aot/image_export.c:533-540`). A log level does
