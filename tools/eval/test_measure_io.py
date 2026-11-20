@@ -626,6 +626,7 @@ class MeasurementIOAssertions:
         self._record_storage_observations()
         self._partial_source_dependencies()
         self._partial_compiler_checkpoint()
+        self._closure_decoder_observations()
 
     def _partial_source_dependencies(self):
         from tools.eval.whole_image import source_dependency_frontier as frontier
@@ -642,6 +643,26 @@ class MeasurementIOAssertions:
         self.assertEqual(roots[0]['source_internal_callees_unobserved'],1)
         self.assertEqual(roots[0]['unresolved_source_internal_targets'],1)
         self.assertIsNone(next(row for row in roots if row['function']=='unobserved')['compiled'])
+
+    def _closure_decoder_observations(self):
+        from tools.eval.whole_image.call_free_closure import elf_root,scan_code
+        from tools.aot.elf import ELF
+        import struct
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'root.ll';source.write_text('define i64 @root() { ret i64 7 }')
+            output=root/'root.o'
+            subprocess.run(['llc-18','-march=bpf','-filetype=obj',source,'-o',output],check=True)
+            image=ELF(output,machine=None)
+            symbol=next(symbol for symbol in image.symbols if image.symbol_name(symbol)=='root')
+            image.add_global('root',symbol[3],symbol[4],size=symbol[5],kind=2)
+            image.header[2]=62  # Header observation differs; payload remains BPF bytes.
+            image.write(output)
+            view=elf_root(output.read_bytes(),'root')
+            self.assertEqual(view['call_instructions'],0)
+            self.assertGreater(view['root_bytes'],0)
+            continuation=bytes([0x18,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0])
+            self.assertEqual(scan_code(continuation)['call_instructions'],0)
+            with self.assertRaises(struct.error):scan_code(b'\x18')
 
     def _partial_compiler_checkpoint(self):
         from tools.eval.whole_image import compiler_checkpoint as checkpoint

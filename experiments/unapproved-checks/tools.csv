@@ -867,3 +867,14 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:67,Unknown internal-source targets refuse the dependency report,none,deleted
 51a54a96bb,tools/eval/whole_image/compiler_checkpoint.py:20,Exact prepared-terminal population gate refuses partial compiler checkpoint,none,deleted
 51a54a96bb,tools/eval/whole_image/compiler_checkpoint.py:66,Compiler-checkpoint source snapshot producer,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:11,Extra ELF architecture preflight before canonical decoding,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:13,Raw header section population preflight before canonical decoding,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:18,Extra section extent preflight,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:22,Extra string-table admission preflight,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:27,Extra symbol-table stride preflight before canonical decoding,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:34,Exact root-symbol cardinality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:37,Extra executable-root alignment and extent gate,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:43,Extra relocation-table preflight before canonical decoding,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:48,Extra relocation symbol index preflight,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:63,Continuation opcode admission gate before recording instruction bytes,none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:87,LLVM report exact root cardinality gate,none,deleted

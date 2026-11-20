@@ -7,45 +7,32 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from retention import retained_loads, load_records
 
 def elf_root(obj,name):
-    if obj[:6]!=b'\x7fELF\x02\x01' or struct.unpack_from('<H',obj,18)[0]!=247:
-        raise ValueError('unsupported ELF format')
-    header=EHDR.unpack_from(obj);size,count,names=header[11:14]
-    if size!=64 or not count or names>=count:raise ValueError('unsupported section layout')
     image=ELF(bytes(obj),relocatable=False,machine=None,load_symbols=False)
-    sections=[section.header for section in image.sections]
+    sections=[section.header for section in image.sections];count=len(sections);names=image.shstr
     def data(s):
         start,length=s[4:6]
-        if start+length>len(obj):raise ValueError('truncated section')
         return obj[start:start+length]
     strings=data(sections[names])
     def string(table,at):
-        if at>=len(table)or b'\0'not in table[at:]:raise ValueError('invalid string offset')
         return table[at:].split(b'\0',1)[0].decode()
     symbol_tables={};roots=[]
     for i,s in enumerate(sections):
         if s[1]!=2:continue
-        if s[9]!=24 or s[5]%24 or s[6]>=count:raise ValueError('unsupported symbol table')
         data(s);text=data(sections[s[6]]);symbols=[]
         for n,info,other,section,value,length in image.symbol_entries(i):
             symbol=dict(name=string(text,n),type=info&15,section=section,start=value,size=length)
             symbols.append(symbol)
             if symbol['name']==name and symbol['type']==2 and 0<section<count:roots.append(symbol)
         symbol_tables[i]=symbols
-    if len(roots)!=1:raise ValueError('missing or ambiguous actual root symbol')
-    root=roots[0];section=sections[root['section']];start,length=root['start'],root['size']
-    if not section[2]&4 or not length or start%8 or length%8 or start+length>section[5]:
-        raise ValueError('invalid executable root extent')
+    root=next(iter(roots));section=sections[root['section']];start,length=root['start'],root['size']
     code=data(section)[start:start+length]
     shape=scan_code(code);references=0
     for i,s in enumerate(sections):
         if s[1]not in [4,9]or s[7]!=root['section']:continue
-        step=24 if s[1]==4 else 16
-        if s[9]!=step or s[5]%step or s[6]not in symbol_tables:raise ValueError('unsupported relocation table')
         data(s)
         for location,info,*_ in image.relocation_entries(i):
             if not start<=location<start+length:continue
             symbols=symbol_tables[s[6]];index=info>>32
-            if index>=len(symbols):raise ValueError('invalid relocation symbol')
             target=symbols[index];index=target['section']
             references+=int(target['type']==2 or (0<index<count and bool(sections[index][2]&4)))
     exceptions=sum(s[5]for s in sections if string(strings,s[0])=='.ebpfos.exceptions')
@@ -56,11 +43,11 @@ def elf_root(obj,name):
 def scan_code(code):
     calls=references=implicit=0;at=0
     while at<len(code):
-        op=code[at];registers=code[at+1]
+        op,registers,_,_=struct.unpack_from('<BBhi',code,at)
         calls+=int(op&0xf0==0x80 and op&7 in [5,6])
         implicit+=int(op&7==0 and op&0xe0 in [0x20,0x40])
         if op==0x18:
-            if at+16>len(code)or code[at+8]!=0:raise ValueError('invalid double-width immediate')
+            struct.unpack_from('<BBhi',code,at+8)
             references+=int(registers>>4==4)
             at+=16
         else:at+=8
@@ -84,8 +71,7 @@ def llvm_view(path,name):
     sections={r['Section']['Index']:r['Section']for r in report['Sections']}
     symbols=[r['Symbol']for r in report['Symbols']]
     roots=[r for r in symbols if r['Name']['Name']==name and r['Type']['Value']==2]
-    if len(roots)!=1:raise ValueError('LLVM root symbol unavailable')
-    root=roots[0];start,size=root['Value'],root['Size'];index=root['Section']['Value']
+    root=next(iter(roots));start,size=root['Value'],root['Size'];index=root['Section']['Value']
     relocs=[]
     for group in report['Relocations']:
         if sections[group['SectionIndex']]['Info']!=index:continue
