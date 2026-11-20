@@ -305,3 +305,5 @@ scripts/mod/modpost.c,809,7538567c23,Expanded other-text mismatch checker classi
 scripts/mod/modpost.c,813,7538567c23,Expanded init/exit mismatch checker classification to suffixed init/exit text sections,none,none,removed,66bc070c2
 kernel/bpf/btf.c,8504,7538567c23,Orphan publication-only verified/unused predicate after removal of the publication argument query,none,none,removed,a722dceaf
 kernel/ebpfos/ptview.c,130,7538567c23,Inactive pointer-view admission traversal performed page-table lookups whose results were discarded,none,none,removed,9a5e3c7fa
+kernel/ebpfos/koperation_native_arguments.h,43,7538567c23,Inactive whole-program native-argument capture ordering scan whose computed capture index was discarded,none,none,removed,1ace35d4d
+kernel/ebpfos/koperation_native_arguments.h,59,7538567c23,Inactive native-argument branch reentry scan whose decoded displacement was discarded,none,none,removed,1ace35d4d
