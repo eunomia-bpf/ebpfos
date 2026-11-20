@@ -78,6 +78,7 @@ def test_cgroup_targets_keep_each_programs_actual_provider(tmp_path, artifacts):
     work, _ = artifacts
     source = (ROOT/'runtime/link/component_version.c').read_text()
     entry = source[source.index('static int entry_programs('):source.index('int rt_component_version_link(')]
+    types = source[source.index('static int compare_member('):source.index('void rt_component_version_close(')]
     harness = r'''
 #include <assert.h>
 #include <errno.h>
@@ -105,7 +106,7 @@ static int map_update(int map,const void *key,const void *value,__u64 flags) {
  memcpy(&last,(const char *)value+32,sizeof(last));
  assert(first==9 && last==11);return -EPERM;
 }
-struct member {char *name;int fd,entry,table_only;char **bindings;size_t binding_count;};
+struct member {char *name;int fd,entry,table_only,kind;char *target;char **bindings;size_t binding_count;};
 struct operations_table {int fd;};
 struct rt_component_version {struct member *members;size_t count,table_count;struct operations_table *tables;};
 static struct btf *core;
@@ -186,8 +187,16 @@ static int global_publish(int program,int target,enum bpf_attach_type kind,
 #define bpf_link_create global_publish
 #define close release_fd
 '''
-    harness += entry + r'''
+    harness += types + entry + r'''
 int main(void) {
+ struct btf *external=btf__new_empty();assert(!libbpf_get_error(external));
+ int external_int=btf__add_int(external,"int",4,BTF_INT_SIGNED);
+ int external_proto=btf__add_func_proto(external,external_int);
+ assert(btf__add_func(external,"imported",BTF_FUNC_EXTERN,external_proto)>0);
+ struct member imported={.name="imported"};
+ struct rt_component_version external_version={.members=&imported,.count=1};
+ assert(!member_types(&external_version,external) && imported.kind==1);
+ btf__free(external);
  /* Resolve coordinates from real BTF without turning source extents into an
   * admission rule. These metadata-only calls neither read nor publish data. */
  struct btf *methods=btf__new_empty();assert(!libbpf_get_error(methods));

@@ -2465,7 +2465,7 @@ def test_a_batch_control_reads_the_evidence_a_nonzero_batch_left(tmp_path, monke
     batch = tmp_path/'census/batch-008'
     batch.mkdir(parents=True)
     (batch/'command.json').write_text(json.dumps(
-        ['image_export', '--memory-mib', '6144', '--run', 'x', '--output', 'y']))
+        ['image_export', '--memory-mib', '6144', '--run', 'x', '--output', 'y', '--files', 'files.json']))
     (batch/'image.tsv').write_text('a.o\tp1\tf1\tauto\t-\nb.o\tp2\tf2\tauto\t-\n')
     (batch/'files.json').write_text('{}')
     output = tmp_path/'control'
