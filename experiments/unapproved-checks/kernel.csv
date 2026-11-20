@@ -310,3 +310,8 @@ kernel/ebpfos/koperation_native_arguments.h,59,7538567c23,Inactive native-argume
 kernel/ebpfos/rule_tasks.c,43,7538567c23,Existing task binding ignored outside task context,none,none,removed,65dadb522
 kernel/ebpfos/rule_tasks_plt.h,31,7538567c23,Existing PLT request binding ignored outside task context or on a kernel thread,none,none,removed,65dadb522
 kernel/ebpfos/operations.c,591,7538567c23,Operations owner preparation discarded an existing task/request decision outside task context or without a user mm,none,none,removed,65dadb522
+kernel/bpf/btf.c,10175,7538567c23,Implicit native prototype lookup truncated the name to a project fixed buffer,none,none,removed,0fcee0025
+kernel/bpf/verifier.c,3142,7538567c23,Source function name retained a fixed buffer after its length refusal had been removed,none,none,removed,0fcee0025
+kernel/bpf/verifier.c,3147,7538567c23,Optional source function alias tag query failure refused the call instead of using its default symbol name,none,none,removed,0fcee0025
+kernel/bpf/verifier.c,24319,7538567c23,Source symbol name retained a fixed buffer after its length refusal had been removed,none,none,removed,0fcee0025
+kernel/bpf/verifier.c,24342,7538567c23,Optional source symbol alias tag query failure refused the load instead of using its default symbol name,none,none,removed,0fcee0025

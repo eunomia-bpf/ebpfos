@@ -656,3 +656,13 @@ Jobs1067 and1068 passed on the committed sources above, in4.25 and5.45seconds
 respectively. Job1067 compiled koperation.o;1068 compiled rule_tasks.o and
 operations.o and syntax-checked the enabled PLT task branch. These are host
 compilation diagnostics. New guest loads and newly verified definitions:0.
+
+Kernel0fcee0025 removes three remaining fixed native metadata name buffers.
+The implicit-argument prototype lookup now constructs its complete _impl name.
+Source function and symbol lookups copy the complete selected name into sized
+storage; their November4 length refusals had already gone at7538567c23, leaving
+unbounded copies into fixed arrays. Optional alias-tag query errors now use
+the existing default symbol-name path, just as absent optional tags do. Actual
+allocation and final symbol lookup failures remain operation errors; no new
+name eligibility rule or cutoff is introduced. Focused BTF/verifier object
+compilation follows, with the retained configuration and image unchanged.
