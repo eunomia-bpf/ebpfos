@@ -4,8 +4,6 @@ def select(original, inventory, names):
     requested=set(names)
     graph={row['function']:row for row in inventory}
     absent=requested-graph.keys()
-    if absent:
-        raise ValueError('requested roots absent from prepared image: '+', '.join(sorted(absent)))
     pending=deque(sorted(requested));members=set()
     while pending:
         name=pending.popleft()

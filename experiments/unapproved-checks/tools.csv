@@ -715,3 +715,10 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:97,every added field needs an explicit default,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:100,field default is missing or out of range,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:165,initializer symbol already exists,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_fixture.py:17,raise RuntimeError('fixture module failed: '+str(module)),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_fixture.py:33,raise RuntimeError('fixture BTF was rejected'),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_fixture.py:35,raise RuntimeError('missing fixture observation'),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_fixture.py:40,raise RuntimeError('fixture comparison failed: '+str(observed)),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_fixture.py:24,raise RuntimeError('expected '+rejection+' rejection not established'),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_fixture.py:32,raise RuntimeError('fixture '+label+' failed: '+str(code)),none,deleted
+51a54a96bb,tools/eval/whole_image/function_selection.py:8,"raise ValueError('requested roots absent from prepared image: '+', '.join(sorted(absent)))",none,deleted

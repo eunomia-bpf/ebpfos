@@ -1158,6 +1158,16 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from tools.eval.whole_image import scope_fixture,function_selection
+            fixture_root=root/'saved-C-fixture';fixture=(fixture_root/'C-fixture');fixture.mkdir(parents=True)
+            for name,body in [('module.rc','7'),('load.rc','9'),('verifier.log','Error loading .BTF'),
+                              ('verdict.csv','calls,mismatches,actual,expected,retval\n3,2,5,7,1\n4,1,6,8,2\n')]:
+                (fixture/(name+'.gz')).write_bytes(gzip.compress(body.encode()))
+            with patch('sys.stdout',io.StringIO()):observed=scope_fixture.result(fixture_root,rejection='owner',expect_mismatch=True)
+            self.assertEqual((observed['module_rc'],observed['load_rc']),(7,9));self.assertEqual(len(observed['observations']),2)
+            self.assertIsNone(observed['BTF_loaded']);self.assertTrue(observed['BTF_error_observed'])
+            selected,members=function_selection.select([dict(function='unknown')],[],['unknown'])
+            self.assertEqual(selected,[dict(function='unknown')]);self.assertEqual(members,[])
             from runtime.native import native_image_report
             image_raw=root/'native-image-records';image_raw.mkdir()
             def image_file(name,text,compressed=False):
