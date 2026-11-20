@@ -1483,7 +1483,11 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             raw = p/'raw'
             report.mkdir(parents=True); raw.mkdir()
             saved = dict(staged=True, definitions='d.tsv', census=str(p), native_vmlinux='native',
-                         boot=dict(aot_vmlinux='aot'))
+                         boot=dict(aot_vmlinux='aot'),
+                         # What a boot writes: the export manifest, which labels every
+                         # admitted body `trusted`. A resume that keeps it publishes a
+                         # blank `verified` even when a census answered the same image.
+                         verdicts=str(p/'export-manifest.json'))
             (report/'config.json').write_text(json.dumps(saved))
             (report/'result.json').write_text(json.dumps(dict(
                 status='passed', stage='image-tiers', error='', raw=str(raw),
@@ -1498,12 +1502,17 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             with patch.object(measure, 'measure', return_value=0) as execution:
                 self.assertEqual(measure.measurement_main([
                     '--config', str(p/'recipe.json'), '--out', str(p/'measure'), '--raw', str(raw),
-                    '--verdicts', str(p/'manifest.json'), '--live-raw', str(raw), '--resume']), 0)
+                    '--verdicts', str(p/'census'), '--live-raw', str(raw), '--resume']), 0)
             supplied = execution.call_args.args[0]
             # The saved config had no `live`, so a resume without this merge
             # publishes a boot report and leaves the live number unknown.
             self.assertEqual(supplied['live'], recipe['live'])
-            self.assertEqual(supplied['verdicts'], str((p/'manifest.json').resolve()))
+            # A verdict record named for this publication wins over the one the
+            # boot saved. Keeping the saved export manifest is what published a
+            # blank `verified` while the image's own census answered 22,061 of
+            # 31,750 (04-isolation 11-18, 02-network 11-19).
+            self.assertEqual(supplied['verdicts'], str((p/'census').resolve()))
+            self.assertNotEqual(supplied['verdicts'], saved['verdicts'])
             # The rung's census is measured after its boot, so the boot's saved
             # config has no `verification_census`; the merge is what lets the
             # resuming publish fill number 4's build-time half instead of

@@ -1452,8 +1452,19 @@ def measurement_main(argv=None):
             # could never be published from the same raw (2026-11-18). The
             # supplied recipe wins for a stage the saved config lacks, and
             # --live-raw reaches it like it does on a fresh attempt.
-            for key in ('live', 'verdicts', 'verdict_fallback', 'verification_census'):
+            for key in ('live', 'verification_census'):
                 if key in config and key not in saved_config:
+                    saved_config[key] = config[key]
+            # A verdict record named on the command line wins, because it is a
+            # statement about this publication rather than a stage the attempt
+            # recorded. Taking the saved record first is what made a rung's live
+            # publish keep the export manifest the boot wrote -- which labels
+            # every admitted body `trusted` -- instead of the census measured on
+            # the same image, leaving number 4 blank (02-network and
+            # 04-isolation, 2026-11-19/20). Nothing supplied keeps the saved
+            # record, so a bare `--resume` republishes what the attempt held.
+            for key in ('verdicts', 'verdict_fallback'):
+                if key in config:
                     saved_config[key] = config[key]
             # The attempt's own record names what it measured: the tree may
             # have switched rung since (2026-11-19: the tree held 02-network
