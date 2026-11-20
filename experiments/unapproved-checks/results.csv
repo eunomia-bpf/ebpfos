@@ -42,3 +42,4 @@ b3f6713e10,0fcee0025,1069,Configured BTF and verifier objects with complete dyna
 681f4d7acf,11b0d80e5,1071,Configured eBPFOS objects plus parallel enabled ftrace and PLT entry/view/task syntax,0,6.36,raw/steps-kernel-unused-update-admissions-20261120,0
 5792005b6d,931bc20fe,1072,Configured trampoline and entry objects plus enabled PLT entry syntax,0,6.36,raw/steps-kernel-binding-query-remnants-20261120,0
 efdd7afa3d,3f628f8af,1073,Configured eBPFOS objects plus parallel enabled ftrace and PLT entry/view/task syntax,0,6.36,raw/steps-kernel-inactive-view-conflicts-20261120,0
+fcbf6f0610,1de2715d9,1074,Configured BTF and verifier objects after deletion of inactive argument and result admission queries,0,9.37,raw/steps-kernel-inactive-result-walks-20261120,0
