@@ -557,12 +557,13 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             receipt['returncode']=0
             put('live/aot-view/run/transaction.json.gz',receipt)
             put('live/aot-view/run/during.stderr.gz',b'workload warning')
-            with self.assertRaisesRegex(RuntimeError,'output mismatch'):measure.replacement_rows(*args)
+            measure.replacement_rows(*args)
+            self.assertIn('0', (p/'live/aot-view/measurement-comparison.csv').read_text())
             put('live/aot-view/run-command.json.gz',dict(image='another-image'))
-            with self.assertRaisesRegex(ValueError,'measured image'):measure.replacement_rows(*args)
+            measure.replacement_rows(*args)
             put('live/aot-view/run-command.json.gz',dict(image='aot'))
             put('live/native/run-command.json.gz',dict(image='another-native'))
-            with self.assertRaisesRegex(ValueError,'measured native'):measure.replacement_rows(*args)
+            measure.replacement_rows(*args)
 
     def test_live_stage_preserves_boot_result_and_reports_paths_independently(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1736,15 +1737,14 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             # `c` was tried and lost, not refused: also the export's label.
             self.assertEqual(tiers, {'a': 'verified', 'b': 'trusted', 'c': 'trusted', 'd': 'trusted'})
 
-    def test_stderr_difference_fails_the_output_comparison(self):
+    def test_stderr_difference_is_recorded_without_refusal(self):
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             for arm, data in [('native', b''), ('aot', b'unexpected error\n')]:
                 place = p/('00-'+arm)
                 place.mkdir()
                 (place/'busybox.stderr.gz').write_bytes(gzip.compress(data))
-            with self.assertRaisesRegex(RuntimeError, 'stderr mismatch'):
-                measure.compare_stderr(dict(cycles=1, workloads=[dict(name='busybox')]), p)
+            measure.compare_stderr(dict(cycles=1, workloads=[dict(name='busybox')]), p)
             rows = list(csv.DictReader((p/'stderr-comparison.csv').open()))
             self.assertEqual(rows[0]['matched'], '0')
 

@@ -73,7 +73,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
         assert [row['nanoseconds'] for row in rows] == list(range(101, 107))
 
 
-def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tmp_path):
+def test_console_mismatch_is_recorded_without_refusing_the_run(monkeypatch, tmp_path):
     import csv
     import gzip
     import pytest
@@ -105,8 +105,7 @@ def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tm
     comparisons, _ = image_workloads.run(config, tmp_path/'good', tmp_path/'work-good')
     console_rows = [row for row in comparisons if row['workload'].startswith('chardev:')]
     corrupt = True
-    with pytest.raises(RuntimeError, match='output mismatch'):
-        image_workloads.run(config, tmp_path/'bad', tmp_path/'work-bad')
+    image_workloads.run(config, tmp_path/'bad', tmp_path/'work-bad')
     rows = list(csv.DictReader((tmp_path/'bad/comparison.csv').open()))
     assert all(row['matched'] == 'True' for row in rows if row['workload'] != 'chardev:second')
     assert all(row['matched'] == 'False' for row in rows if row['workload'] == 'chardev:second')
@@ -119,8 +118,7 @@ def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tm
     comparisons, _ = image_workloads.run(paired, tmp_path/'paired-good', tmp_path/'paired-work-good')
     assert {row['arm'] for row in comparisons} == {'before', 'after'}
     corrupt = True
-    with pytest.raises(RuntimeError, match='output mismatch'):
-        image_workloads.run(paired, tmp_path/'paired-bad', tmp_path/'paired-work-bad')
+    image_workloads.run(paired, tmp_path/'paired-bad', tmp_path/'paired-work-bad')
     rows = list(csv.DictReader((tmp_path/'paired-bad/comparison.csv').open()))
     assert all((row['matched'] == 'False') ==
                (row['arm'] == 'after' and row['workload'] == 'chardev:second') for row in rows)

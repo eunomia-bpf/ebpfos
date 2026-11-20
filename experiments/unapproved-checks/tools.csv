@@ -10,3 +10,15 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/image_link.c:1050,Pre-publication target type and name agreement gate,none,deleted
 51a54a96bb,runtime/link/image_link.c:1068,Rejects empty publication before the kernel can decide,none,deleted
 51a54a96bb,runtime/link/image_tiers.h:120,Counts the unapproved verified-only policy refusal as a distinct scope verdict,none,deleted
+51a54a96bb,tools/eval/measure.py:578,Rejects a live result because its image path differs from the boot path,none,deleted
+51a54a96bb,tools/eval/measure.py:581,Rejects a live result because its native oracle path differs,none,deleted
+51a54a96bb,tools/eval/measure.py:597,Refuses to join publication outcomes after a nonzero workload launch,none,deleted
+51a54a96bb,tools/eval/measure.py:605,Refuses live publication counts unless every compared output matches,none,deleted
+51a54a96bb,tools/eval/measure.py:633,Refuses measurement after stderr mismatch,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:26,Workload file-name whitelist,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:28,Duplicate workload-name refusal,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:35,Empty workload-set refusal,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:144,Nonzero workload launcher refuses the comparison,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:151,Nonzero workload status refuses the comparison,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:166,Timed workload must have exactly one CSV row,none,deleted
+51a54a96bb,tools/eval/whole_image/image_workloads.py:190,Output mismatch refuses the complete workload run,none,deleted
