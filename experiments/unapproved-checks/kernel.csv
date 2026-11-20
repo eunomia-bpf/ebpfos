@@ -335,3 +335,11 @@ kernel/ebpfos/ptview.c,255,7538567c23,Unused pointer-view changed-byte overlap a
 kernel/ebpfos/views.c,317,7538567c23,Unused task-view original-address and syscall-slot overlap admission predicate,none,none,removed,3f628f8af
 kernel/ebpfos/views.c,332,7538567c23,Inactive task/operations conflict callback with an empty syscall-slot loop,none,none,removed,3f628f8af
 kernel/ebpfos/views.c,346,7538567c23,Task/operations admission adapter repeated the operations visitor only for the inactive callback,none,none,removed,3f628f8af
+kernel/bpf/btf.c,8563,7538567c23,Unused second return-alias tag query after the conflicting-result-tag refusal had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf.c,8566,7538567c23,Unused return type traversal after the input-relative result-shape refusal had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf.c,8651,7538567c23,Unused read-only result pointee and extent traversal after its metadata admission checks had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf.c,8672,7538567c23,Unused NULL-result type traversal after its metadata admission check had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf.c,8892,7538567c23,Unused buffer count argument type readback after its metadata admission check had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf.c,8943,7538567c23,Unused trusted interior-pointer type readback after its offset admission check had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf.c,10262,7538567c23,Empty KOperation registration preflight block retaining only an unused descriptor read,none,none,removed,1de2715d9
+kernel/bpf/verifier.c,18526,7538567c23,Unused native indirect-call provider metadata after its program-domain admission check had already been removed,none,none,removed,1de2715d9
