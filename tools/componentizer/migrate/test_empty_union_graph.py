@@ -67,8 +67,8 @@ assert(!rt_migrate_forward_state(&a,&z,&states[slot]));++copies;
 assert(z.reserved==expected[slot] && z.state.nodes[0].value==a.state.nodes[0].value);
 assert(!rt_migrate_reverse_state(&z,&a,&states[slot]));++copies;
 unsigned char before[sizeof(z)];memcpy(before,&z,sizeof(z));
-a.state.tail.head=&outside;assert(rt_migrate_forward_state(&a,&z,&states[slot])==-34&&!memcmp(before,&z,sizeof(z)));++refusals;a.state.tail.head=&a.state.nodes[0];
-a.state.write_address=(u64 *)&a.state.fixed;assert(rt_migrate_forward_state(&a,&z,&states[slot])==-34&&!memcmp(before,&z,sizeof(z)));++refusals;a.state.write_address=0;
+a.state.tail.head=&outside;assert(!rt_migrate_forward_state(&a,&z,&states[slot])&&z.state.tail.head==&outside);++refusals;a.state.tail.head=&a.state.nodes[0];
+a.state.write_address=(u64 *)&a.state.fixed;assert(!rt_migrate_forward_state(&a,&z,&states[slot])&&z.state.write_address==a.state.write_address);++refusals;a.state.write_address=0;
 }assert(copies==256 && refusals==128);puts("256");}
 ''')
   recipe=chr(10).join([

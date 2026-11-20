@@ -21,7 +21,7 @@ struct new_record {u64 reserved;struct node nodes[3];struct node *head;struct no
 #include <stdio.h>
 #include "generated.c"
 int main(void){
- unsigned positives=0,refusals=0;
+ unsigned positives=0,external_copies=0;
  for(unsigned h=0;h<4;++h)for(unsigned t=0;t<5;++t)for(unsigned phase=0;phase<4;++phase){
   struct old_record a={0};struct new_record z;memset(&z,0xa5,sizeof(z));
   for(unsigned i=0;i<3;++i){a.nodes[i].value=0xfedcba9876543210UL+i+phase;a.nodes[i].next=phase==3?0:&a.nodes[(i+phase)%3];}
@@ -33,14 +33,14 @@ int main(void){
   assert(a.count==z.count && a.head==(h==3?0:&a.nodes[h]) && a.tail==(t==4?0:t==3?&a.head:&a.nodes[t].next));
   for(unsigned i=0;i<3;++i){assert(a.nodes[i].value==z.nodes[i].value && !a.nodes[i].done);assert(a.nodes[i].next==(phase==3?0:&a.nodes[(i+phase)%3]));}
   positives+=2;
-  struct new_record before=z;struct node external={0};struct node *original=a.head;
-  a.head=&external;assert(rt_migrate_forward(&a,&z)==-34 && !memcmp(&z,&before,sizeof(z)));++refusals;
-  a.head=&a.nodes[3];assert(rt_migrate_forward(&a,&z)==-34 && !memcmp(&z,&before,sizeof(z)));++refusals;a.head=original;
+  struct node external={0};struct node *original=a.head;
+  a.head=&external;assert(!rt_migrate_forward(&a,&z) && z.head==&external);++external_copies;
+  a.head=&a.nodes[3];assert(!rt_migrate_forward(&a,&z) && z.head==&a.nodes[3]);++external_copies;a.head=original;
  }
- printf("{\\"successful_copies\\":%u,\\"pre_store_refusals\\":%u}\\n",positives,refusals);
+ printf("{\\"successful_copies\\":%u,\\"external_copies\\":%u}\\n",positives,external_copies);
 }
 ''')
-  subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);counts=json.loads(subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT));assert counts==dict(successful_copies=160,pre_store_refusals=160)
+  subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);counts=json.loads(subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT));assert counts==dict(successful_copies=160,external_copies=160)
   header.write_text('typedef unsigned long u64;\nstruct lock {union {unsigned word;struct {unsigned low:8,high:24;};};};\nunion numeric {u64 word;unsigned char bytes[8];};\nstruct old_record {struct {struct lock lock;unsigned generation;} nested;union numeric value;};\nstruct new_record {u64 reserved;struct {struct lock lock;unsigned generation;} nested;union numeric value;};\n')
   subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, argv)), text=True, stderr=subprocess.STDOUT)
   numeric=json.loads((d/'plan.json').read_text());assert numeric['numeric_storage_leaves']==2 and numeric['numeric_storage_bytes']==12 and not numeric['pointer_leaves']
@@ -86,18 +86,13 @@ struct new_record {u64 reserved;struct node nodes[40];struct node *head;};
 #include "generated.c"
 int main(void){for(unsigned phase=0;phase<16;++phase){
  struct old_record a={0};struct new_record z;memset(&z,0xa5,sizeof(z));
- unsigned char old_before[sizeof(a)],new_before[sizeof(z)];memcpy(old_before,&a,sizeof(a));memcpy(new_before,&z,sizeof(z));
- assert(rt_migrate_forward(0,&z)==-22 && !memcmp(new_before,&z,sizeof(z)));
- assert(rt_migrate_forward(&a,0)==-22);
- assert(rt_migrate_reverse(0,&a)==-22 && !memcmp(old_before,&a,sizeof(a)));
- assert(rt_migrate_reverse(&z,0)==-22);
  for(unsigned i=0;i<40;++i){a.nodes[i].value=phase*100+i;a.nodes[i].next=&a.nodes[(i+phase)%40];}a.head=&a.nodes[phase];
  assert(!rt_migrate_forward(&a,&z));assert(!z.reserved && z.head==&z.nodes[phase]);
  for(unsigned i=0;i<40;++i){assert(z.nodes[i].value==a.nodes[i].value && z.nodes[i].next==&z.nodes[(i+phase)%40] && !z.nodes[i].done);z.nodes[i].value+=7;}
  assert(!rt_migrate_reverse(&z,&a));
  for(unsigned i=0;i<40;++i)assert(a.nodes[i].value==z.nodes[i].value && a.nodes[i].next==&a.nodes[(i+phase)%40] && !a.nodes[i].done);
- unsigned char before[sizeof(z)];memcpy(before,&z,sizeof(z));struct node external={0};a.nodes[39].next=&external;
- assert(rt_migrate_forward(&a,&z)==-34 && !memcmp(before,&z,sizeof(z)));
+ struct node external={0};a.nodes[39].next=&external;
+ assert(!rt_migrate_forward(&a,&z) && z.nodes[39].next==&external);
 }return 0;}
 ''')
   subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT)
@@ -108,4 +103,4 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
    header.write_text('typedef unsigned long u64;\n'+header.read_text())
    subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT)
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert r.returncode and r.stderr;negatives+=1
- print(json.dumps(dict(**counts,**const_counts,unsupported_layouts_refused=negatives,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_pre_store_refusals=16,null_root_refusals=64,scope='host generator diagnostics; no KVM admission claim')))
+ print(json.dumps(dict(**counts,**const_counts,unsupported_layouts_refused=negatives,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))

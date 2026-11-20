@@ -76,3 +76,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/native_set/record_adapters.cpp:224,Emits a null-frame refusal before the original native function,none,deleted
 51a54a96bb,tools/componentizer/native_set/record_adapters.cpp:230,Emits null-pointer argument refusals before original native calls,none,deleted
 51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:118,Emits a null source or target refusal in value migration,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:229,Emits membership validation returning ERANGE for external pointers,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:235,Emits null-source and invalid-selector refusals in pointer check helpers,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:246,Emits null-root and invalid-selector refusals in pointer store helpers,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:269,Runs generated pointer-membership check before copying helper fields,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:279,Emits external-pointer refusal before destination stores,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:286,Emits null source and target migration preflight,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:298,Emits a separate validation phase in large graph visits,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:335,Emits null-root refusal in split migration entry,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:339,Refuses a migration when any validation visit rejects,none,deleted
