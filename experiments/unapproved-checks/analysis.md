@@ -1063,3 +1063,13 @@ CONFIGS's remaining red export control is a source/harness mismatch at the old p
 Fetched origin/main and observed tools cut `d92532eb09bb59472e3006121202a639c2aa7f98` at `2026-11-20T09:00:30Z`. Last tools source change is a05aeeb7a3; subsequent USECASE commits are records and consumer configurations. tools.csv now records 841 deleted sites, 70 rows marked exactly `remaining in final image`, and 3 retained operator-approved KOperation protections. Inventory remains partial; this is the source cut, not a completed deletion sweep or a prediction that every metadata gate is exercised by census. config.json records the observed cut separately from this later publication tip. All24 host jobs1770–1793 ended:18 return zero,6 corrected failed attempts retained;168 cumulative receipts. No image/kernel build, guest, official coverage or new Native ratio.
 
 All remaining listed tool guards carry the mandated final-image label. Their individual runtime effects remain unmeasured.
+
+Job1089 failed before protected boot. The Native step returned2 after426s;
+queue wrapper returned1. The raw native.log reports modpost exception-table
+references to .init.text.<function> as unauthorized targets. Removing shared
+section-pattern expansion in66bc070c2 deleted both the extra from-section
+checking and the existing allowed-target relaxation. The latter should have
+stayed. This is an actual build failure at cutd7eaa641d, not a guest failure or
+a definition verdict. No replacement Native was installed by this attempt.
+The follow-up will separate the relaxation from the extra checker scope and
+record any build-tool repair revision separately from the09:00 cut.
