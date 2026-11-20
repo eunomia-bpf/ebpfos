@@ -681,3 +681,9 @@ submits the single04-isolation image build after boot passes. The label-only
 census follows at the cut pin. Until the cut, changes are deletions and only
 the lowering needed by those deletions. This supersedes the earlier order in
 which a matching guest artifact would first have to come from CORE.
+
+Kernelccaeeb113 removes leftover inactive entry preflight storage/parameters,
+unused task-view root eligibility accounting and an unreachable task-view slot
+refusal. It also removes comments that still claimed absent context/ABI/shared-mm
+policy. Entry decoding, actual displacement publication, bound leases and
+retirement behavior stay as before. The original rel8 field remains open.

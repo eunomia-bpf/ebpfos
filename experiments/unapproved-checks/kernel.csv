@@ -316,3 +316,5 @@ kernel/bpf/verifier.c,3147,7538567c23,Optional source function alias tag query f
 kernel/bpf/verifier.c,24319,7538567c23,Source symbol name retained a fixed buffer after its length refusal had been removed,none,none,removed,0fcee0025
 kernel/bpf/verifier.c,24342,7538567c23,Optional source symbol alias tag query failure refused the load instead of using its default symbol name,none,none,removed,0fcee0025
 kernel/bpf/btf.c,9043,7538567c23,Project argument annotations expanded the upstream nonpointer pointer-tag refusal,none,none,removed,a98d6182b
+kernel/ebpfos/views.c,160,7538567c23,Inactive task-view syscall-root admission accounting whose final count was discarded,none,none,removed,ccaeeb113
+kernel/ebpfos/views.c,180,7538567c23,Unreachable task-view slot refusal for errors the slot lookup never returns,none,none,removed,ccaeeb113
