@@ -297,3 +297,4 @@ arch/x86/net/bpf_jit_comp.c,4517,7538567c23,Unused native-call marshaller emitte
 kernel/bpf/trampoline.c,1573,7538567c23,Unused native-call marshaller API weak unsupported-operation refusal,none,none,removed,a54d02aad
 kernel/bpf/verifier.c,18542,7538567c23,Unused per-call native-provider context obligation bits and final instruction census for deleted RCU publication policy,none,none,removed,2c77a83f1
 kernel/bpf/trampoline.c,1305,7538567c23,Unused borrowed-RCU invocation adapters with extra migration-context pairing after their publication consumer was deleted,none,none,removed,2c77a83f1
+arch/x86/net/bpf_jit_comp.c,4279,7538567c23,New body-replacement invocation inherited a runtime skip test although its dedicated body-entry routine always returns nonzero,none,none,removed,9639e9de4

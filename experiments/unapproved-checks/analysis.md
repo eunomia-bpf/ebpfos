@@ -573,3 +573,15 @@ one two-stage name-buffer removal into one row per original source location.
 The name-buffer row retains both steps:0407 removed whole-BTF refusal, c522
 removed the remaining optional-metadata cutoff. Earlier commits and every raw
 job observation remain available. Current inventory is298 unique locations.
+
+Job1062 passed in18.42 seconds on actual parentb482e73ae6/kernela9df9abec:
+configured BPF/eBPFOS/x86 JIT objects and enabled-feature syntax controls.
+Further invocation review found that the new BPF_TRACE_REPLACE path inherited
+the stock tracing runtime skip-test bytes. Its dedicated __bpf_prog_enter_body
+sets the run context and returns bpf_prog_start_time, which is always nonzero;
+it has no recursion-skip outcome. Kernel9639e9de4 omits that test/conditional
+branch when emitting a body replacement. Ordinary upstream observation paths
+retain their guard; run-context setup/restore and statistics pairing stay.
+The CSV cites the added replacement call at original4279, rather than calling
+the pre-existing upstream emitter a project-added check. Current inventory is
+299 unique locations; the latest x86 change needs focused compilation.
