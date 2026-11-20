@@ -205,6 +205,7 @@ $(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.j
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
 	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
 	  --native-symbols $(IN)/native-callable-symbols.txt --object-arguments $(C)/types.so \
+	  $(if $(RETAINED_ONLY),--reuse-providers,) \
 	  $(if $(wildcard $(IN)/prepared/preparation.csv),--reuse-prepared $(IN)/prepared)
 	touch $@
 

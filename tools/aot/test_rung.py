@@ -325,6 +325,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     steps = [json.loads(line) for line in calls.read_text().splitlines()]
     assert [row[:2] for row in steps] == [['-m','tools.aot.build_export'],
         ['-m','tools.aot.census'], ['-m','tools.aot.prepare_image_inputs']]
+    assert '--reuse-providers' in steps[1]
     assert (fast/'inputs/prepared/pools.json').exists()
     assert preparation.stat().st_mtime > 2
     subprocess.run([*command,'verified-package'],check=True,stdout=subprocess.DEVNULL)
@@ -341,6 +342,9 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     source_calls = [row for line in calls.read_text().splitlines()[len(mixed):]
                     if (row := json.loads(line))[:2] == ['-f','tools/aot/units.mk']]
     assert len(source_calls) == 1
+    source_packages = [row for line in calls.read_text().splitlines()[len(mixed):]
+                       if (row := json.loads(line))[:2] == ['-m','tools.aot.census']]
+    assert source_packages and all('--reuse-providers' not in row for row in source_packages)
     assert source_calls[0][-1] == 'all'
     # Resource observations do not add a job admission or termination gate.
     from tools.jobs import limited_call, memory_budget

@@ -1579,6 +1579,25 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     assert json.loads((output/'7/provider-units-0.json').read_text())==['9']
     assert (output/'7/program.o').is_file()
 
+    # A retained census rebinds Native metadata without updating its provider
+    # corpus, even when the provider's Source changed since lowering.
+    retained = (helper/'lowered.bc').read_bytes(), (helper/'lowered.bc').stat().st_mtime_ns
+    (tmp_path/'fresh-helper.c').write_text('long helper(long x) { return x*19; }\n')
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',
+                    tmp_path/'fresh-helper.c','-o',helper/'source.bc'],check=True)
+    compiler = build('../aot/census_unit.cpp')
+    def retained_run(command, *args, **kwargs):
+        assert command[0] != 'make', 'retained packaging invoked the Source producer'
+        return real_run(command, *args, **kwargs)
+    with monkeypatch.context() as retained_patch:
+        retained_patch.setattr(subprocess, 'run', retained_run)
+        prepare(tmp_path/'census',native,output,compiler,
+                toolchain.path('bpf-codegen'),reuse_prepared=output,providers=providers,
+                native_symbols=tmp_path/'native-functions.txt',jobs=1,build_providers=False)
+    assert retained == ((helper/'lowered.bc').read_bytes(), (helper/'lowered.bc').stat().st_mtime_ns)
+    text=subprocess.check_output(['llvm-dis-18',output/'7/load.bc','-o','-'],text=True)
+    assert re.search(r'mul[^\n]*17',text) or re.search(r'shl[^\n]*4',text)
+
     # While one make owns the writer, concurrent import discoveries form
     # one following batch. A failed writer must also wake every waiter.
     from concurrent.futures import ThreadPoolExecutor
