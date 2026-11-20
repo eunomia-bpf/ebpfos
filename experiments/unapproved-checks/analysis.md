@@ -96,6 +96,11 @@ inventory or a final handoff. No approval is inferred for those open entries.
 The next confirmation first compiles the latest BPF/JIT/BTF source in the shared
 build; the verify-only census follows the complete sweep. No image is built.
 
+Job 1034 reached the BTF tool compile and stopped on a const-qualification
+mismatch in the new absent-DATASEC clone. Kernel `d98cc5055` corrects the call
+to libbpf's borrowed-base API. The original failure remains in results.csv and
+raw output; the same object range is retried before a census or handoff.
+
 KOperation descriptor null guards, the size-coercion early return, and compiled
 instruction preservation remain. The inventory quotes the operator's November13
 inline-assembly instruction for those protections. At the starting kernel,
