@@ -376,6 +376,33 @@ def test_extended_section_indices(tmp_path):
     subprocess.check_output(('ld.lld-18', '-r', str(output), '-o', str(tmp_path / 'relinked.o')), text=True)
 
 
+    # Pool records may point at resident mutable data, in either pointer
+    # width and either ELF relocation encoding. Link and execute both forms.
+    from tools.aot.constant_pools import pool
+    from tools.aot.elf import RELA
+    for encoding in (4,9):
+        data=ELF.empty();data.header[2]=247
+        constant=data.add_section('.rodata.constant',struct.pack('<qII',8,0,0x7abc1234),flags=2,align=8)
+        resident=data.add_section('.data.resident',b'\0'*16,flags=3,align=8)
+        data.add_global('resident',resident,size=16);data.symbols[-1][1]=0x11
+        data.add_section('.BPF.aot.pools',b'.rodata.constant\0fixture_pool\0')
+        relocations=(RELA.pack(0,(1<<32)|2,8)+RELA.pack(8,(1<<32)|3,0) if encoding==4 else
+                     struct.pack('<QQQQ',0,(1<<32)|2,8,(1<<32)|3))
+        data.add_section(('.rela' if encoding==4 else '.rel')+'.rodata.constant',relocations,
+                         kind=encoding,link=data.symtab,info=constant,align=8,entsize=24 if encoding==4 else 16)
+        original=tmp_path/f'pool-{encoding}.o';sidecar=tmp_path/f'pool-{encoding}-native.o'
+        data.write(original)
+        assert pool(original,tmp_path/f'pool-{encoding}-program.o',sidecar)
+        source.write_text('#include <assert.h>\n#include <stdint.h>\n'
+          'long resident[2]={19,23};extern struct {long *pointer;unsigned low,padding;} fixture_pool;\n'
+          'int main(void){assert(fixture_pool.pointer==&resident[1]&&*fixture_pool.pointer==23);\n'
+          'assert(fixture_pool.low==(uint32_t)(uintptr_t)resident&&fixture_pool.padding==0x7abc1234);\n'
+          'resident[1]=29;assert(*fixture_pool.pointer==29);return 0;}\n')
+        binary=tmp_path/f'pool-{encoding}-run'
+        subprocess.run(['clang-18','-no-pie',source,sidecar,'-o',binary],check=True)
+        subprocess.run([binary],check=True)
+
+
 def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path, monkeypatch):
     source = tmp_path/'source.c'
     source.write_text('int original(int x) { return x+1; }\n'

@@ -59,23 +59,21 @@ def pool(source, output, sidecar, names=None, namespace=None):
         width = 24 if rel.header[1] == 4 else 16
         for at in range(0, len(rel.data), width):
             offset, info = struct.unpack_from('<QQ', rel.data, at)
-            if info & 0xffffffff != 2:  # R_BPF_64_ABS64, an eight-byte address in data
-                raise ValueError('unsupported constant data relocation')
+            native_kind, pointer_bytes = {2: (1, 8), 3: (10, 4)}[info & 0xffffffff]
             sym_index = info >> 32
             sym = image.symbols[sym_index]
             target = image.symbol_sections[sym_index]
-            addend = struct.unpack_from('<q', rel.data, at+16)[0] if width == 24 else struct.unpack_from('<q', image.sections[index].data, offset)[0]
+            addend = struct.unpack_from('<q', rel.data, at+16)[0] if width == 24 else \
+                struct.unpack_from('<q' if pointer_bytes == 8 else '<i', image.sections[index].data, offset)[0]
             if target in sections:
                 symbol = sections[target]
                 addend += sym[4]
             else:
                 symbol = image.symbol_name(sym)
-                if not symbol or (target and sym[1] & 15 != 2):
-                    raise ValueError('constant points into non-private source storage')
             data.add_global(symbol, 0)
-            records.append(RELA.pack(offset, ((len(data.symbols)-1) << 32) | 1, addend))
+            records.append(RELA.pack(offset, ((len(data.symbols)-1) << 32) | native_kind, addend))
             payload = bytearray(data.sections[targets[index]].data)
-            payload[offset:offset+8] = b'\0'*8
+            payload[offset:offset+pointer_bytes] = b'\0'*pointer_bytes
             data.sections[targets[index]].data = bytes(payload)
         members[index].append(data.add_section('.rela'+data.sections[targets[index]].name, b''.join(records),
                          kind=4, flags=0x200, link=data.symtab, info=targets[index], align=8, entsize=24))
