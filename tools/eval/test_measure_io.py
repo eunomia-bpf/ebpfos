@@ -828,6 +828,24 @@ class MeasurementIOAssertions:
             self.assertEqual(observed_counts['compiler_losses'],0)
             self.assertEqual(table(compiler_out/'failure-classes.csv'),[])
 
+            from tools.eval.whole_image.retention import bundle_raw
+            from zipfile import ZipFile
+            original_raw=root/'retain-raw';original_raw.mkdir()
+            (original_raw/'first.log').write_bytes(b'first observation')
+            bundle_raw(original_raw)
+            self.assertEqual((original_raw/'first.log').read_bytes(),b'first observation')
+            target=original_raw.with_suffix('.zip')
+            with ZipFile(target) as archive:self.assertEqual(archive.read('first.log'),b'first observation')
+            (original_raw/'second.log').write_bytes(b'second observation')
+            bundle_raw(original_raw)
+            with ZipFile(target) as archive:self.assertEqual(archive.read('second.log'),b'second observation')
+            previous=list(root.glob('retain-raw-previous-*.zip'));self.assertEqual(len(previous),1)
+            with ZipFile(previous[0]) as archive:self.assertEqual(archive.read('first.log'),b'first observation')
+            (original_raw/'third.log').write_bytes(b'third observation')
+            with patch.object(ZipFile,'write',side_effect=OSError('fixture archive write failure')):
+                with self.assertRaisesRegex(OSError,'fixture archive write failure'):bundle_raw(original_raw)
+            self.assertTrue(original_raw.with_suffix('.zip.tmp').exists())
+            self.assertEqual((original_raw/'third.log').read_bytes(),b'third observation')
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)

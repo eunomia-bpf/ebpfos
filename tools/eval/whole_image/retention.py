@@ -6,7 +6,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import tarfile
 import time
 from contextlib import nullcontext
@@ -122,14 +121,11 @@ def preserve_metadata(directory, history):
                     archive.extractfile(path.name).read() == payload[path.name] for path in paths):
                 return
     temporary = target.with_name(target.name + '.tmp')
-    try:
-        with tarfile.open(temporary, 'w:gz', compresslevel=1) as archive:
-            for name, data in payload.items():
-                member = tarfile.TarInfo(name); member.size = len(data)
-                archive.addfile(member, io.BytesIO(data))
-        temporary.replace(target)
-    finally:
-        temporary.unlink(missing_ok=True)
+    with tarfile.open(temporary, 'w:gz', compresslevel=1) as archive:
+        for name, data in payload.items():
+            member = tarfile.TarInfo(name); member.size = len(data)
+            archive.addfile(member, io.BytesIO(data))
+    temporary.replace(target)
 
 
 def preserve_archived_metadata(raw, history):
@@ -138,24 +134,21 @@ def preserve_archived_metadata(raw, history):
     if not target.exists():
         prefix = raw.name.removesuffix('.tar.gz') + '/'
         temporary = target.with_name(target.name + '.tmp')
-        try:
-            with tarfile.open(raw, 'r:gz') as source, \
-                 tarfile.open(temporary, 'w:gz', compresslevel=1) as output:
-                for member in source:
-                    name = member.name.removeprefix(prefix)
-                    if member.isfile() and name in METADATA:
-                        member.name = name
-                        data = retained_data(name, source.extractfile(member).read())
-                        member.size = len(data)
-                        output.addfile(member, io.BytesIO(data))
-            # An incomplete or diagnostic archive is not a completed full run.
-            with tarfile.open(temporary, 'r:gz') as archive:
-                if not {'summary.json.gz', 'per-function.jsonl.gz'} <= set(archive.getnames()): return False
-                with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
-                    if json.load(stream)['diagnostic']: return False
-            temporary.replace(target)
-        finally:
-            temporary.unlink(missing_ok=True)
+        with tarfile.open(raw, 'r:gz') as source, \
+             tarfile.open(temporary, 'w:gz', compresslevel=1) as output:
+            for member in source:
+                name = member.name.removeprefix(prefix)
+                if member.isfile() and name in METADATA:
+                    member.name = name
+                    data = retained_data(name, source.extractfile(member).read())
+                    member.size = len(data)
+                    output.addfile(member, io.BytesIO(data))
+        # An incomplete or diagnostic archive is not a completed full run.
+        with tarfile.open(temporary, 'r:gz') as archive:
+            if not {'summary.json.gz', 'per-function.jsonl.gz'} <= set(archive.getnames()): return False
+            with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
+                if json.load(stream)['diagnostic']: return False
+        temporary.replace(target)
     with tarfile.open(target, 'r:gz') as archive:
         if 'per-function.jsonl.gz' not in archive.getnames(): return False
         with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
@@ -193,35 +186,25 @@ def bundle_raw(path):
     temporary = target.with_name(target.name + '.tmp')
     members = {member.relative_to(path).as_posix(): member
                for member in sorted(path.rglob('*')) if member.is_file()}
-    try:
-        with ZipFile(target) if target.exists() else nullcontext(None) as previous:
+    with ZipFile(target) if target.exists() else nullcontext(None) as previous:
+        if previous is not None:
+            names = set(previous.namelist())
+            if all(name in names and previous.read(name) == member.read_bytes()
+                   for name, member in members.items()):
+                # The current raw files are already represented.
+                return
+        with ZipFile(temporary, 'w', compression=ZIP_STORED) as archive:
             if previous is not None:
-                bad = previous.testzip()
-                if bad is not None: raise RuntimeError(f'raw bundle CRC failure: {path}/{bad}')
-                names = set(previous.namelist())
-                if all(name in names and previous.read(name) == member.read_bytes()
-                       for name, member in members.items()):
-                    # Interrupted directory removal left an unchanged subset.
-                    shutil.rmtree(path)
-                    return
-            with ZipFile(temporary, 'w', compression=ZIP_STORED) as archive:
-                if previous is not None:
-                    for member in previous.infolist():
-                        if member.filename not in members:
-                            archive.writestr(member, previous.read(member))
-                for name, member in members.items():
-                    archive.write(member, name)
-        with ZipFile(temporary) as archive:
-            bad = archive.testzip()
-            if bad is not None: raise RuntimeError(f'raw bundle CRC failure: {path}/{bad}')
-        if target.exists():
-            # The old attempts remain available after publishing the merged
-            # archive. A hard link retains them without copying their bytes.
-            os.link(target, path.with_name(path.name+f'-previous-{time.time_ns()}.zip'))
-        temporary.replace(target)
-        shutil.rmtree(path)
-    finally:
-        temporary.unlink(missing_ok=True)
+                for member in previous.infolist():
+                    if member.filename not in members:
+                        archive.writestr(member, previous.read(member))
+            for name, member in members.items():
+                archive.write(member, name)
+    if target.exists():
+        # The old attempts remain available after publishing the merged
+        # archive. A hard link retains them without copying their bytes.
+        os.link(target, path.with_name(path.name+f'-previous-{time.time_ns()}.zip'))
+    temporary.replace(target)
 
 
 def retained_loads(source, indices):

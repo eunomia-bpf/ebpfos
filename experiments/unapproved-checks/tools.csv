@@ -433,3 +433,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:67,Refuses pointer-valued field loads before ordinary address relayout,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:72,Refuses pointer-valued field stores and observed pointer escapes before relayout,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:102,Refuses a moved field by extent or unchanged-alignment policy before native lowering,none,deleted
+51a54a96bb,tools/eval/whole_image/retention.py:199,Adds a complete existing ZIP CRC preflight before retaining resumed raw observations,none,deleted
+51a54a96bb,tools/eval/whole_image/retention.py:215,Adds a complete new ZIP CRC preflight before publishing its raw bundle,none,deleted
