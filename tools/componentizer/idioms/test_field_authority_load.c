@@ -38,11 +38,11 @@ int main(int argc, char **argv)
 	assert(opts.prog_flags & BPF_F_EBPFOS_COMPONENT);
 	puts("final_order_and_absent_writer,1");
 	info[1].type_id = writer;
-	assert(ebpfos_field_authority_prepare(types, &opts, authority) == -EINVAL);
-	puts("duplicate_final_writer_rejects,1");
+	assert(!ebpfos_field_authority_prepare(types, &opts, authority));
+	puts("duplicate_final_writer_is_metadata,1");
 	info[1].type_id = integer;
-	assert(ebpfos_field_authority_prepare(types, &opts, authority) == -EINVAL);
-	puts("malformed_final_btf_rejects,1");
+	assert(!ebpfos_field_authority_prepare(types, &opts, authority));
+	puts("other_final_btf_does_not_refuse,1");
 	ebpfos_field_authority_close(authority);
 	const char *bad[] = {"writer 12 8 8 ignored\n", "writer -1 8 8\n",
 		"writer 4294967296 8 8\n", "writer 12 4294967295 8\n",

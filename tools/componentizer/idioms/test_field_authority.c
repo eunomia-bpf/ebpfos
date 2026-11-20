@@ -27,18 +27,19 @@ int main(void)
 	assert(bound[0].offset == 8 && bound[0].size == 8);
 	puts("exact_field_span,1");
 	info[1].type_id = writer;
-	assert(BIND(rows, 2, 2) == -EINVAL && count == 0);
-	puts("ambiguous_writer_rejects,1");
+	assert(!BIND(rows, 2, 2) && count == 1 && bound[0].func_info_idx == 2);
+	puts("repeated_writer_uses_final_order,1");
 	info[1].type_id = other;
-	assert(BIND(rows, 1, 0) == -E2BIG && count == 0);
-	puts("capacity_rejects,1");
+	/* The actual caller-owned array still has two elements. */
+	assert(!BIND(rows, 1, 0) && count == 1);
+	puts("nominal_capacity_does_not_gate,1");
 	info[1].type_id = integer;
-	assert(BIND(rows, 1, 2) == -EINVAL && count == 0);
-	puts("nonfunction_btf_rejects,1");
+	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 2);
+	puts("other_btf_records_do_not_refuse,1");
 	info[1].type_id = other;
 	rows[0].size = 9;
-	assert(BIND(rows, 1, 2) == -EINVAL && count == 0);
-	puts("invalid_span_rejects,1");
+	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].size == 9);
+	puts("span_is_forwarded,1");
 	rows[0].size = 8;
 	assert(!BIND(rows + 1, 1, 2) && count == 0);
 	puts("absent_function_grants_nothing,1");
@@ -52,8 +53,8 @@ int main(void)
 	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 2);
 	puts("encoded_final_writer,1");
 	info[1].type_id = writer;
-	assert(BIND(rows, 1, 2) == -EINVAL && count == 0);
-	puts("encoded_and_literal_ambiguity_rejects,1");
+	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 2);
+	puts("encoded_and_literal_use_final_order,1");
 	info[1].type_id = other;
 	rows[0].function = "other";
 	assert(!BIND(rows, 1, 2) && count == 1 && bound[0].func_info_idx == 1);

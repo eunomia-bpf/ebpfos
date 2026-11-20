@@ -173,6 +173,20 @@ int main(void) {
       'assert(a.mode==first&&a.payload.value==456);return 0;}\n')
     subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
+    # Execute the existing C binding controls against canonical shared
+    # field-metadata objects and real libbpf BTF; no kernel load is made.
+    libbpf=toolchain.path('libbpf',jobs=4)
+    for case in ('field_authority','field_authority_load'):
+        objects=[toolchain.path('field-authority.o',jobs=4)]
+        if case.endswith('_load'):
+            objects.append(toolchain.path('field-authority-load.o',jobs=4))
+        control=tmp_path/(case+'-control')
+        subprocess.run(['clang-18','-O2','-I'+str(root/'kernel/tools/lib'),
+                        '-I'+str(toolchain.path('libcomponent.so',jobs=4).parent.parent/'uapi'),
+                        '-I'+str(root/'kernel/tools/include/uapi'),
+                        root/'tools/componentizer/idioms'/('test_'+case+'.c'),
+                        *objects,libbpf,'-lelf','-lz','-lzstd','-o',control],check=True)
+        subprocess.run([control,*([tmp_path/'fields.tsv'] if case.endswith('_load') else [])],check=True)
     # Empty component metadata reaches the real libbpf object reader without
     # making a kernel load. Its programs remain unloaded and are closed here.
     import ctypes as C

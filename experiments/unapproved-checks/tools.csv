@@ -342,3 +342,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/replace.py:111,Refuses native patch metadata by an exact record divisibility preflight,none,deleted
 51a54a96bb,tools/aot/constant_pools.py:62,Refuses constant-data relocation classes before generic width conversion,none,deleted
 51a54a96bb,tools/aot/constant_pools.py:73,Refuses constant references to resident storage by extra copy-permission policy,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority.c:39,Refuses field metadata binding by an output-pointer preflight,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority.c:42,Refuses field metadata by extra function-info pointer count and stride preconditions,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority.c:52,Refuses compiler field rows by name BTF-ID size and offset policies,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority.c:63,Refuses field binding when another BTF record is not a function,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority.c:71,Refuses field metadata with repeated function matches,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority.c:75,Refuses compiler field metadata by an additional capacity or count gate,none,deleted
