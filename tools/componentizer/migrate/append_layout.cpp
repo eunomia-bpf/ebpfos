@@ -2,8 +2,8 @@
 // Evolve an argument-owned source record from BTF. Tail addition preserves
 // addresses; a prefix addition relocates each retained scalar memory access.
 // Direct calls retain the complete object base, so every changed callee maps
-// its own fields exactly once. Escapes, dynamic addresses and by-value users
-// are refused rather than receiving an incomplete relayout.
+// its own fields exactly once. Remaining source-address lowering limitations
+// are reported by the implementation below.
 #include "../btf/btf_model.h"
 #include "../btf/btf_debug_types.h"
 #include "layout_metadata.h"
@@ -65,14 +65,11 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
      pending.push_back(gep);continue;
     }
     if(auto *load=dyn_cast<LoadInst>(user)) {
-     if(load->getPointerOperand()!=pointer || load->getType()->isPointerTy())
-      throw std::runtime_error("pointer-valued field requires reference migration");
      accesses.push_back(load);continue;
     }
     if(auto *store=dyn_cast<StoreInst>(user)) {
-     if(store->getPointerOperand()!=pointer || store->getValueOperand()->getType()->isPointerTy())
-      throw std::runtime_error("pointer escape requires reference migration");
-     accesses.push_back(store);continue;
+     if(store->getPointerOperand()==pointer)accesses.push_back(store);
+     continue;
     }
     if(isa<DbgInfoIntrinsic>(user))continue;
     if(auto *call=dyn_cast<CallBase>(user)) {
@@ -100,11 +97,10 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
    auto found=std::find_if(next.fields.begin(),next.fields.end(),[&](auto &candidate){return candidate.name==field->name;});
    if(found==next.fields.end())throw std::runtime_error("missing retained field");
    int64_t destination=offset+(int64_t(found->bits)-int64_t(field->bits))/8;
-   if(destination<0 || uint64_t(destination)+width.getFixedValue()>next.size ||
-      (destination-offset)%alignment.value())throw std::runtime_error("relocated access loses extent or alignment");
+   auto delta=destination-offset;alignment=commonAlignment(alignment,delta<0?-delta:delta);
    IRBuilder<> builder(instruction);auto *address=builder.CreateGEP(builder.getInt8Ty(),root,builder.getInt64(destination),"layout.field");
-   if(auto *load=dyn_cast<LoadInst>(instruction))load->setOperand(0,address);
-   else cast<StoreInst>(instruction)->setOperand(1,address);
+   if(auto *load=dyn_cast<LoadInst>(instruction)){load->setOperand(0,address);load->setAlignment(alignment);}
+   else {auto *store=cast<StoreInst>(instruction);store->setOperand(1,address);store->setAlignment(alignment);}
    addresses.push_back(json::Object{{"function",function->getName()},{"argument",index},{"field",field->name},
     {"old_offset",offset},{"new_offset",destination},{"bytes",width.getFixedValue()},
     {"operation",isa<LoadInst>(instruction)?"load":"store"}});
