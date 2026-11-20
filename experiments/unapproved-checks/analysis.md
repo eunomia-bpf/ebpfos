@@ -641,3 +641,13 @@ both scans; proof instantiation, descriptor bindings and emitted native bytes
 stay as before. A stale frame-address comment that still claimed excluded
 tail-call/exception contexts is corrected. The current inventory has308
 unique original source locations; focused koperation.o compilation follows.
+
+The retained-binding review found three remaining context vetoes. The
+ordinary task-decision query ignored an existing binding outside task context;
+the PLT query also ignored it on a kernel thread. Operations owner preparation
+added another in_task/user-mm condition before querying. Kernel65dadb522
+removes those vetoes. A captured PLT request still owns its existing binding
+through the same enter/leave and reference operations; an unbound query still
+returns NULL. Allocation-mode selection and actual binding transport remain.
+The existing syntax-control targets gain the PLT task branch with its Kconfig
+Tasks RCU dependency, without changing the retained config or building an image.

@@ -307,3 +307,6 @@ kernel/bpf/btf.c,8504,7538567c23,Orphan publication-only verified/unused predica
 kernel/ebpfos/ptview.c,130,7538567c23,Inactive pointer-view admission traversal performed page-table lookups whose results were discarded,none,none,removed,9a5e3c7fa
 kernel/ebpfos/koperation_native_arguments.h,43,7538567c23,Inactive whole-program native-argument capture ordering scan whose computed capture index was discarded,none,none,removed,1ace35d4d
 kernel/ebpfos/koperation_native_arguments.h,59,7538567c23,Inactive native-argument branch reentry scan whose decoded displacement was discarded,none,none,removed,1ace35d4d
+kernel/ebpfos/rule_tasks.c,43,7538567c23,Existing task binding ignored outside task context,none,none,removed,65dadb522
+kernel/ebpfos/rule_tasks_plt.h,31,7538567c23,Existing PLT request binding ignored outside task context or on a kernel thread,none,none,removed,65dadb522
+kernel/ebpfos/operations.c,591,7538567c23,Operations owner preparation discarded an existing task/request decision outside task context or without a user mm,none,none,removed,65dadb522
