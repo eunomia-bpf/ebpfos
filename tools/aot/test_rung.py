@@ -306,6 +306,12 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     fast = tmp_path/'retained-validation'
     (fast/'inputs/prepared').mkdir(parents=True)
     (fast/'inputs/native.btf').write_bytes(b'unchanged BTF')
+    # `native-sections.tsv` is a prerequisite of packaging (VERIFIED
+    # 713d1ded17). The real writer keeps equal bytes' file and time, so a
+    # relink that adds no section re-packages nothing; the fixture supplies
+    # the fact, as it supplies native.btf, and make then finds it current.
+    sections_fact = fast/'inputs/native-sections.tsv'
+    sections_fact.write_text('f\t.text\n'); os.utime(sections_fact, (3,3))
     preparation = fast/'inputs/prepared/preparation.csv'; preparation.write_text('old preparation\n')
     os.utime(fast/'inputs/native.btf', (1,1));os.utime(preparation, (2,2))
     changed = fast/'units/0/lowered.bc';changed.parent.mkdir(parents=True);changed.write_bytes(b'new lowering')
@@ -314,7 +320,7 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     recorder = fast/'record-make'
     recorder.write_text('#!'+sys.executable+'\nimport json,sys\nwith open('+repr(str(calls))+',"a") as f: f.write(json.dumps(sys.argv[1:])+"\\n")\n')
     recorder.chmod(0o755)
-    retained = ['inputs/native.btf','inputs/native.o','inputs/percpu-layout.tsv',
+    retained = ['inputs/native.btf','inputs/native-sections.tsv','inputs/native.o','inputs/percpu-layout.tsv',
                 'inputs/native-callable-symbols.txt','raw/bindings.log',
                 *('compiler/'+name for name in ('census-unit','bpf-codegen','types.so',
                                                 'constant-names','koperation-ids'))]
@@ -323,9 +329,11 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
                'RUNG=01-minimal','T='+str(fast),'PYTHON='+str(recorder),'MAKE='+str(recorder)]
     subprocess.run([*command,'verified-inputs'],check=True,stdout=subprocess.DEVNULL)
     steps = [json.loads(line) for line in calls.read_text().splitlines()]
+    # The supplied `native-sections.tsv` fact is current, so the reader that
+    # VERIFIED 713d1ded17 put in this graph settles and adds no step.
     assert [row[:2] for row in steps] == [['-m','tools.aot.build_export'],
         ['-m','tools.aot.census'], ['-m','tools.aot.prepare_image_inputs']]
-    assert '--reuse-providers' in steps[1]
+    assert '--reuse-providers' in steps[1], 'the census reuses retained providers, not Source'
     assert (fast/'inputs/prepared/pools.json').exists()
     assert preparation.stat().st_mtime > 2
     subprocess.run([*command,'verified-package'],check=True,stdout=subprocess.DEVNULL)
@@ -445,6 +453,11 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     inputs=persistent/'inputs';inputs.mkdir()
     (inputs/'source-modules.json').write_text(json.dumps([str(ir)]))
     (inputs/'linked-ir.bc').symlink_to(ir)
+    # `units.mk`'s BASE_FACTS (VERIFIED 713d1ded17): the lowering stages
+    # depend on the Native facts, so the fixture supplies them, as a real
+    # tree's own rules do.
+    for fact in ('native.btf','native-sections.tsv','percpu-layout.tsv'):
+        (inputs/fact).write_text('fact\n')
     stage_rules=('$(T)/units/%/result.json: $(T)/src/%.bc\n'
                  '\t@mkdir -p $(@D)\n'
                  '\t@printf \'{"stage":"compiled"}\\n\' > $@\n')

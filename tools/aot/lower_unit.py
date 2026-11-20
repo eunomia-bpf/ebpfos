@@ -20,7 +20,15 @@ def make_rules(tree, compiler, native, planned=None):
     units.mkdir(parents=True, exist_ok=True)
     run = runner(tree, native)
     planned = stages(run, compiler) if planned is None else planned
-    lines = ['.SECONDARY:', '.SECONDEXPANSION:']
+    # `stages.mk` names $(BASE_FACTS) on the edges whose stages read the base
+    # image, and it is also read on its own (`make -f units/stages.mk`, and
+    # the packaging test's fixture), where units.mk's assignment is absent and
+    # the name expanded to nothing: those edges then lost their Native-fact
+    # prerequisites, so rewriting native.btf woke no stage (test_census,
+    # 2026-11-20). The default is units.mk's set, so the two agree and the
+    # file stands alone.
+    lines = ['.SECONDARY:', '.SECONDEXPANSION:',
+             'BASE_FACTS ?= $(T)/inputs/native.btf $(T)/inputs/native-sections.tsv $(T)/inputs/percpu-layout.tsv']
     previous = None
     for name, plugins, passes in [*planned, ('codegen', [], None)]:
         recipe = units/(name+'.recipe.json')

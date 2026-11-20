@@ -2084,6 +2084,10 @@ def qualify_stage_make(work):
     (work/'inputs').mkdir()
     layout = work/'inputs/percpu-layout.tsv'
     layout.write_text('counter\t0\n')
+    # The stage edges name BASE_FACTS (2026-11-20); the fixture supplies the
+    # facts a real tree's rules write, so those edges have prerequisites.
+    (work/'inputs/native.btf').write_bytes(b'fixture BTF\n')
+    (work/'inputs/native-sections.tsv').write_text('body\t.text\n')
     source = work/'src/0_16.bc'
     source.parent.mkdir()
     original = work/'source.ll'
@@ -2233,24 +2237,34 @@ def qualify_stage_make(work):
     product = (unit/'program.o').read_bytes(), (unit/'program.o').stat().st_mtime_ns
     build()
     assert stamps() == before
-    # A detached diagnostic BTF is not the kernel's actual type graph.
+    # A detached diagnostic BTF is not the kernel's actual type graph, but the
+    # stages that read EBPFOS_TYPE_BTF name it in BASE_FACTS (2026-11-20), so
+    # rewriting its bytes refreshes them; the emitted program and its time
+    # survive because the outputs are equal.
     (work/'inputs/native.btf').write_bytes(b'new numbering')
     build()
-    assert stamps() == before
-    # Every stage whose recipe reads Native must refresh after its metadata
-    # changes. Equal outputs still preserve the emitted program and its time.
+    assert all(stamps()[name] != value for name, value in before.items())
+    before = stamps()
+    # A forced build with the same bytes reuses the equal outputs and keeps
+    # every stamp's time, which is the contract the fact edges must not break.
     build('-W', native)
-    rebound = stamps()
-    assert all(rebound[name] != value for name, value in before.items())
-    before = rebound
-    # The exact assembly edge stays asleep when only the CPU layout changes.
+    assert stamps() == before
+    # The CPU layout is a BASE_FACT, and every stage whose recipe names a
+    # Native fact refreshes when it changes; assembly names
+    # EBPFASM_FILES_FEATURES, EBPFOS_NATIVE_* and EBPFOS_TYPE_BTF, so it is
+    # one of them (no stage here reads only the source).
     layout.write_text('counter\t384\n')
     build()
-    assert stamps() == before
+    after_layout = stamps()
+    assert all(after_layout[name] != value for name, value in before.items())
+    before = after_layout
+    # `abi.so` is a tool of the `late` stage, so forcing it remakes `late`
+    # and everything after it; the stages before it keep their times.
     build('-W', compiler/'abi.so')
     after = stamps()
     assert after['late'] != before['late']
-    assert {k: v for k, v in after.items() if k != 'late'} == {k: v for k, v in before.items() if k != 'late'}
+    assert (after['assembly'], after['kernel-globals']) == (before['assembly'], before['kernel-globals'])
+    assert after['codegen'] != before['codegen']
     assert product == ((unit/'program.o').read_bytes(), (unit/'program.o').stat().st_mtime_ns)
     build()
     assert stamps() == after
