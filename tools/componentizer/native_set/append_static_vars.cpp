@@ -256,7 +256,21 @@ int main(int argc,char **argv) {
       else for(unsigned k=0;k<btf_vlen(type);++k)all.push_back(btf_var_secinfos(type)[k]);
       for(auto c:additions[id])all.push_back(c);
       std::sort(all.begin(),all.end(),[](auto a,auto b){return a.offset<b.offset;});
-      for(auto c:all)if(btf__add_datasec_var_info(out,c.type,c.offset,c.size)<0)return 5;
+      // Pahole's global-var encoding emits one VAR per DWARF DIE, and the
+      // kernel's __weak-then-strong definitions (init/version.c) leave two
+      // DIEs for one address. Both copies describe the same variable, and the
+      // kernel's datasec check requires strictly advancing offsets, so keep
+      // the first and drop a later copy that has the same name and offset.
+      // The names are compared through this tool's own view; a different
+      // variable at a shared offset (a union alternative) keeps its own name
+      // and therefore both entries.
+      std::set<std::pair<std::string,unsigned>> placed;
+      for(auto c:all) {
+        auto *variable=both.type(c.type);
+        if(variable && btf_is_var(variable) &&
+            !placed.insert({both.name(c.type),c.offset}).second)continue;
+        if(btf__add_datasec_var_info(out,c.type,c.offset,c.size)<0)return 5;
+      }
     } else added=btf__add_type(out,old.data,type);
     if(added<0 || unsigned(added)!=id)return 5;
   }
