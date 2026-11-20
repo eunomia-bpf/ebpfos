@@ -3925,3 +3925,9 @@ Consequence for the order after CORE's `config boot`:
 - The census still needs the tree to hold the isolation `kernel.config` (the 08:40 note); it does not need the units to have been lowered *by the census*.
 
 Whoever measures the build's duration should not read a long `units` phase as a stall: that is the rung switch doing its work.
+
+CONFIGS 2026-11-20 09:05 UTC — the ordering worry from the 08:40 note resolves itself once CORE's `config boot` runs, and here is the rule that makes it resolve.
+
+`boot` depends on `$(IN)/measurement.json` (`tree.mk:628`), which `recipe` writes (`tree.py:recipe`) and which records `measurement_rung` for the rung the build was given. So a `config boot` for 04-isolation leaves the tree saying `04-isolation` in `measurement.json` and holding the isolation `kernel.config` — the two facts the census needs (08:40 note). The residual risk is only the case where a census is submitted *before* that build has reached `config`, which is checkable with the one grep already recorded (`CONFIG_EBPFOS_PTVIEW=y` must be 1).
+
+So: CORE's build first, then the census, then the live transaction. No new gate, no coordination round-trip needed between CONFIGS and CORE for this.
