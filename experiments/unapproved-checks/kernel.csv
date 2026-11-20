@@ -169,3 +169,9 @@ kernel/ebpfos/operations.c,315,7538567c23,BPF helper lookup of an operations map
 arch/x86/net/bpf_jit_comp.c,1232,7538567c23,AOT immediate binding names truncated to the project request-symbol width,none,none,removed,6ad3fcf1a
 arch/x86/net/bpf_jit_comp.c,3568,7538567c23,AOT sizing stopped after its additional fixed twenty-pass ceiling,none,none,removed,d4d5191a8
 arch/x86/net/bpf_jit_comp.c,3589,7538567c23,AOT export refused a positive final JIT result whose byte length differed from sizing,none,none,removed,d4d5191a8
+kernel/bpf/verifier.c,23152,7538567c23,Inactive stable-readonly-result validator whose body already returned success at the starting kernel,none,none,removed,379aa912b
+kernel/bpf/verifier.c,23184,7538567c23,Native hidden-result exit traversal could refuse on additional record-layout metadata lookup,none,none,removed,379aa912b
+kernel/bpf/verifier.c,23211,7538567c23,Inactive input-relative result identity comparison whose success and failure arms both accepted,none,none,removed,379aa912b
+kernel/bpf/verifier.c,23235,7538567c23,Inactive permanent-result provenance comparison whose success and failure arms both accepted,none,none,removed,379aa912b
+kernel/bpf/native_abi.h,102,7538567c23,Native pointer-word metadata traversal refused an unresolved or zero-stride array element,none,none,removed,4a981ccab
+kernel/bpf/native_abi.h,117,7538567c23,Native pointer-word metadata traversal refused an unresolved embedded member size,none,none,removed,4a981ccab

@@ -289,3 +289,25 @@ a destination. The existing host fixture covers both directions at kernel
 window extremes and still executes both PLT forms. The original one-byte
 caller case remains explicitly open; neighboring bytes and its opcode stay
 unchanged. These source facts do not replace a new-kernel guest run.
+
+Job1044 passed on parent `841f04be62`, kernel `f3533b8a3`, in 7.27
+seconds: eBPFOS objects, operations controller syntax and48 entry host controls.
+The four added controls reconstruct both entry and caller destinations at the
+kernel executable window extremes. The existing near/absolute and conditional
+branch controls also passed. No guest or new definition verdict occurred.
+
+`379aa912b` removes the residual hidden-result exit traversal, which could still
+fail on a project record-layout query even though its stable-storage validator
+had already become a success stub before this sweep. It also deletes that
+stub and inactive origin/provenance comparisons whose two arms both returned
+success. Ordinary register-read checks, nullable precision propagation, upstream
+return handling and KOperation protections retain their current behavior.
+The CSV distinguishes the traversal's actual failure path from inactive code.
+
+`4a981ccab` removes additional native pointer-word layout refusals on unresolved
+or zero-stride array elements and unresolved embedded member extents. Such a
+query supplies no pointer-word descriptor for the unknown span; it grants no
+pointer capability and no fabricated memory extent. The enclosing ordinary
+BTF/ABI operations and verifier still report their own results. This is the
+same conservative descriptor treatment used for unknown native pointee sizes,
+not an extra ordinary-code admission rule. Focused object confirmation follows.

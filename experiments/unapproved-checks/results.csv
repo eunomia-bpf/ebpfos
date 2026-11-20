@@ -12,3 +12,4 @@ a087d55d0a,b47c02e95,1040,Existing focused export test with actual long-name rec
 0469a53144,3caaa9ee6,1041,Object confirmation caught two immediate-binding callers using the prior resolver signature,2,16.30,raw/steps-kernel-sweep-name-confirmation-20261120,0
 554d035a65,44c822150,1042,Parallel BPF and eBPFOS and x86 objects plus BTF tools and operations syntax and focused AOT name/cleanup test,0,52.45,raw/steps-kernel-resolver-repair-confirmation-20261120,0
 61702ebd84,d4d5191a8,1043,Parallel x86 JIT objects and focused AOT sizing/name/cleanup host control,0,41.31,raw/steps-kernel-aot-sizing-controls-20261120,0
+841f04be62,f3533b8a3,1044,eBPFOS object compile and operations syntax plus 48 entry-encoding host controls,0,7.27,raw/steps-kernel-rel32-window-controls-20261120,0
