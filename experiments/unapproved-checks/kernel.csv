@@ -55,7 +55,7 @@ kernel/ebpfos/function_entry_slots.h,67,7538567c23,Module entry table contents o
 kernel/ebpfos/function_entry_slots.h,74,7538567c23,Module entry metadata offset other than zero or four,none,none,removed,2ea32d4b9
 kernel/ebpfos/function_entry_slots.h,75,7538567c23,Module entry metadata without matching readable ENDBR bytes,none,none,removed,2ea32d4b9
 kernel/ebpfos/function_entry_slots.h,77,7538567c23,Module entry outside the kprobe blacklist,none,none,removed,2ea32d4b9
-kernel/ebpfos/function_entries.c,114,7538567c23,Entry text location inside a project noinstr exclusion,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entries.c,109,7538567c23,Entry text location inside a project noinstr exclusion,none,none,removed,2ea32d4b9
 kernel/ebpfos/function_entries.c,482,7538567c23,Module entry BTF ordinal inside the core type range,none,none,removed,2ea32d4b9
 kernel/ebpfos/function_entry_calls.h,99,7538567c23,Module caller scan when a resident text symbol has no declared extent,none,none,removed,2ea32d4b9
 kernel/ebpfos/function_entry_calls.h,100,7538567c23,Module caller scan when declared symbol end is outside project text eligibility,none,none,removed,2ea32d4b9
@@ -104,3 +104,9 @@ kernel/bpf/verifier.c,3248,7538567c23,KOperation requirements without a bound de
 kernel/bpf/verifier.c,5720,7538567c23,KOperation lowering without a bound descriptor,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
 kernel/bpf/verifier.c,8737,7538567c23,Return immediately from size coercion at eight bytes or wider,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
 kernel/bpf/verifier.c,26908,7538567c23,Keep compiled definition instructions independent of verifier fact refinements,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
+include/linux/bpf_native_seq.h,34,7538567c23,Trusted native-record lookup offset or alignment or minimum size preflight,none,none,removed,23cff3f50
+include/linux/bpf_native_seq.h,38,7538567c23,Trusted native-record magic and version and offsets and counts and reserved-field preflight,none,none,removed,23cff3f50
+tools/bpf/resolve_btfids/percpu_layout.c,75,7538567c23,Generated BTF type ID differs from its predicted ID,none,none,removed,23cff3f50
+tools/bpf/resolve_btfids/percpu_layout.c,80,7538567c23,Generated BTF DATASEC ID differs from its predicted ID,none,none,removed,23cff3f50
+tools/bpf/resolve_btfids/percpu_layout.c,87,7538567c23,Generated BTF root struct ID differs from its predicted ID,none,none,removed,23cff3f50
+tools/bpf/resolve_btfids/percpu_layout.c,97,7538567c23,Generated BTF alias variable ID differs from its predicted ID,none,none,removed,23cff3f50
