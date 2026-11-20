@@ -103,6 +103,7 @@ def variant_reports(specifications, rows, names, coverage, loops, cohorts, out):
             measured = apply_compiler_pairs(rows, pairs, option,
                 lambda pair: json_gz(directory/(pair['id']+'.json.gz')))
         ranked, projection, compiled = summarize(measured, names, coverage, loops)
+        paired_names = before.keys() & {row['function'] for row in measured}
         label = dict(option=option, post_A_D=False,
             scope='separate option compiler output; combined A-D admissions pending')
         classes.extend(dict(**label, **{k: v for k, v in row.items() if k != 'scope'})
@@ -112,7 +113,7 @@ def variant_reports(specifications, rows, names, coverage, loops, cohorts, out):
         changes = defaultdict(list)
         for row in measured:
             name = row['function']
-            if name not in names:
+            if name not in names or name not in before:
                 continue
             previous = before[name]
             first = 'compiled' if previous['compiled'] else failure_class(previous)
@@ -134,14 +135,14 @@ def variant_reports(specifications, rows, names, coverage, loops, cohorts, out):
                 present=len(selected & names),
                 before_compiled=len(selected & baseline_compiled),
                 after_compiled=len(selected & compiled),
-                compiler_gains=len(selected & (compiled-baseline_compiled)),
-                compiler_losses=len(selected & (baseline_compiled-compiled))))
+                compiler_gains=len(selected & paired_names & (compiled-baseline_compiled)),
+                compiler_losses=len(selected & paired_names & (baseline_compiled-compiled))))
         for cohort, selected in [('originals', names), ('helpers', helpers)]:
             counts.append(dict(**label, cohort=cohort, functions=len(selected),
                 before_compiled=len(selected & baseline_compiled),
                 after_compiled=len(selected & all_compiled),
-                compiler_gains=len(selected & (all_compiled-baseline_compiled)),
-                compiler_losses=len(selected & (baseline_compiled-all_compiled))))
+                compiler_gains=len(selected & paired_names & (all_compiled-baseline_compiled)),
+                compiler_losses=len(selected & paired_names & (baseline_compiled-all_compiled))))
     for filename, table in [('variant-failure-classes.csv', classes),
                             ('variant-source-projection.csv', projections),
                             ('variant-frozen.csv', frozen),

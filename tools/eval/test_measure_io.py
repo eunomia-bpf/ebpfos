@@ -806,6 +806,28 @@ class MeasurementIOAssertions:
             classes,projection,compiled=compiler.summarize(changed,{'μ,f','g','new-name','unobserved'}, {}, {})
             self.assertEqual(classes,[])
             self.assertEqual(next(row['functions'] for row in projection if row['compiler_state']=='not_recorded'),1)
+            lines(source/'compilation-only.jsonl.gz',changed)
+            packed(source/'compiler-checkpoint.json.gz',dict(original_denominator=99,inventory=999,compiled_originals=999))
+            originals_csv=root/'requested-originals.tsv.gz'
+            originals_csv.write_bytes(gzip.compress('function\nμ,f\ng\nnew-name\nunobserved\n'.encode()))
+            writes=root/'writes.tsv.gz';writes.write_bytes(gzip.compress(b'function\tbtf_id\tsource\n'))
+            loops=root/'loops.jsonl.gz';lines(loops,[])
+            baseline_rows=root/'baseline.jsonl.gz';lines(baseline_rows,[*rows,dict(function='unobserved',compiled=True)])
+            cohorts=root/'cohorts.json';cohorts.write_text(json.dumps(dict(requested=['μ,f','g','new-name','unobserved'])))
+            compiler_configuration=root/'compiler-selection.json'
+            compiler_configuration.write_text(json.dumps(dict(census=str(source),originals=str(originals_csv),
+                write_types=str(writes),loop_contracts=str(loops),baseline=str(source),
+                baseline_compilation=str(baseline_rows),names=str(cohorts))))
+            compiler_out=root/'compiler-report'
+            with patch.object(sys,'argv',['scope-compile-failures','--config',str(compiler_configuration),'--out',str(compiler_out)]):
+                compiler.main()
+            observed_counts=json.loads((compiler_out/'counts.json').read_text())
+            self.assertEqual(observed_counts['unobserved_originals'],1)
+            self.assertEqual(observed_counts['failed_originals'],0)
+            self.assertEqual(observed_counts['compiler_gains'],1)
+            self.assertEqual(observed_counts['compiler_losses'],0)
+            self.assertEqual(table(compiler_out/'failure-classes.csv'),[])
+
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)
