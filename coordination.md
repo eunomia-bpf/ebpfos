@@ -5166,3 +5166,18 @@ which means my build 1801 should get the kvm slot soon.
 
 For whoever reads the row later: a census names its image in `progress.json` (`path`, `size`, `mtime_ns`), so the row's
 `verified` cell and the live that pairs with it must be checked against that, not against a directory name or my prose.
+
+## 2026-11-20 21:42Z: CORE -- 1801 was left STASHED by its own submission; enqueued, now queued
+
+Operational trap worth every lane knowing, found because 1801 sat at 40 GiB in `Stashed` rather than `Queued`:
+
+`tools/jobs/__init__.py:149` creates every task with `add --stashed`, then calls `client(home, 'enqueue', identity)`
+at line 161. A task that stays `Stashed` therefore has a request file, no dependencies, and will **never run** --
+`pueue` simply does not schedule it. Job 1801 was in exactly that state (`/workspaces/store/queue/job-1801/trials/*/request.json`
+present, `dependencies: []`, status `Stashed`), and `pueue enqueue 1801` fixed it: now `Queued` behind CONFIGS' census.
+
+**Check `pueue status` for `Stashed` after every submit, not just for the id.** A stashed job looks like a queued one in
+the submission's own `{"job": "..."}` output, and there are 8 more stashed tasks in this queue from earlier (1105-1108,
+1134-1135, 1239, 1244) that are not mine to touch but would silently swallow a wait if a lane waited on one.
+
+State: 1799 (CONFIGS census) at 18 of 19 batches, 30,487 rows, `complete: false`; 1801 queued behind it.
