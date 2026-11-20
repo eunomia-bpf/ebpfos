@@ -5783,3 +5783,22 @@ current build's, and says which kernel difference is irrelevant and why.
 
 Split at 13 batches (22,471 rows): verified **15,172 (67.5%)**, rejected 5,485, budget_exceeded 236, incomplete 1,578;
 projection ~21,400. Batches 011-014, 016, 018 in flight.
+VERIFIED 2026-11-20 23:35 UTC — **census 1095 COMPLETE at kernel `c6426300d8`: 16,924 / 31,693 = 53.40 % verified.** Directory `raw/verified-census-20261120T201305Z`, job 1095 `Success`, 17/17 batches, same 31,693 rows as census 950, so the two are directly comparable.
+
+| | 1095 (cut `c6426300d8`) | 950 (`28a07c914`, pre-sweep) | delta |
+|---|---:|---:|---:|
+| verified | **16,924 (53.40 %)** | 21,369 (67.42 %) | **-4,445** |
+| rejected | 7,238 (22.84 %) | 8,083 (25.51 %) | -845 |
+| load_infrastructure | **3,801 (11.99 %)** | 20 (0.06 %) | **+3,781** |
+| incomplete | 2,904 (9.16 %) | 1,628 (5.14 %) | +1,276 |
+| budget_exceeded | 826 (2.61 %) | 593 (1.87 %) | +233 |
+
+**The gap is infrastructure, measured three ways, not a verifier verdict.**
+
+1. **3,588 of the 3,801 `load_infrastructure` rows name a missing `.str` symbol** (94 %): `ldimm64 failed to find the address for kernel symbol '.str.35633'`. The image has 94,214 symbols and 16,134 `.str*`, and none of the named ones; a random sample of 8 `units/*/lowered.bc` has *every* `.str` reference absent. `verified-census` sets `RETAINED_ONLY`, which makes `units/compilation.json` an empty rule, so the corpus did not re-lower after the 19:15 relink renumbered the string streams. 950's counts were taken on a corpus lowered against its own image, which is why it has 20 of these and this run has 3,801. **This is the known `stale-str-symbols-20261118.md` defect.**
+2. **1,179 incomplete rows are `load worker ended during this load (signal 9)`** — the guest's own load worker was OOM-killed. Census 950 has none. Correcting my 22:12 note: the text is "load worker ended", not "retried after worker loss", so a `worker loss` grep counts 0; the 1,179 above is the measured figure.
+3. Removing only the `.str` rows gives **16,924 / 28,105 = 60.22 %** if none of them would verify, and **61.03 %** if they verify at 950's rate. Both are below 67.42 %, so **about 6.4–7.2 points are not explained by the missing symbols.**
+
+What the remainder is, in the order the rows name it: the sweep removals still outstanding after `c6426300d8`, and the 1,179 worker losses (whose rows land in `incomplete`, not `verified`). The 33 generation/normalization rows I posted at 19:50 remain the list to read, `9de9c2943` first.
+
+Attribution against 950 by row (`census_compare.py`, which drops only run-varying lines) is the next step, then one census after a real `units` re-lower so the `.str` factor is gone and the rest is attributable.
