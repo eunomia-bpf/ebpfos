@@ -143,3 +143,10 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/census_unit.cpp:162,Refuses packaging on aggregate ABI restoration result,none,deleted
 51a54a96bb,tools/aot/census_unit.cpp:169,Refuses packaging on finite-pointer ABI restoration result,none,deleted
 51a54a96bb,tools/aot/census_unit.cpp:347,Adds an LLVM verification admission pass after census packaging,none,deleted
+51a54a96bb,tools/eval/live_transaction.py:714,Aborts every live-arm join if an arm lacks workload run files,none,deleted
+51a54a96bb,tools/eval/live_transaction.py:751,Aborts every live-arm join if an arm lacks transaction receipts,none,deleted
+51a54a96bb,runtime/link/image.py:436,Refuses the image preparation CLI before compiling IR with its supplied driver,none,deleted
+51a54a96bb,tools/aot/export.py:91,Aborts collection after retaining usable exports from a partial failed load,none,deleted
+51a54a96bb,tools/aot/export.py:124,Refuses collection by load-tier and error-sign preflight,none,deleted
+51a54a96bb,tools/aot/export.py:174,Excludes JIT export bodies by a build-caller name prefix,none,deleted
+51a54a96bb,tools/aot/export.py:205,Refuses exported JIT objects by a collector tier precondition,none,deleted

@@ -87,9 +87,6 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
             command_result(export_rc, ['image_export'])
         manifest = _collect(raw, output, native, tool, config, sites, constant_pools, sections,
                             derived_sections, partial=partial, reuse_programs=reuse_programs, retained=retained)
-        if partial:
-            raise RuntimeError('image_export reported failed loads; exported objects kept, see '
-                               + str(Path(output)/'failures.json'))
         return manifest
 
 
@@ -111,7 +108,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
     rejections, native_records = {}, []
     for row in csv_rows(raw/'run/objects/loads.csv.gz'):
-        if partial and row['tier'] == 'pipeline_bug':
+        if row['tier'] == 'pipeline_bug':
             # The function stays native in the image; its failed load is reported.
             failures.append(dict(function=row['function'], program=row.get('program', ''),
                                  load_error=int(row['load_error']), reason=row.get('rejection', '')))
@@ -119,9 +116,6 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                                        load_tier='native', export_errno='', object='',
                                        reason='pipeline_bug_'+row['load_error']))
             continue
-        if row['tier'] not in ('verified', 'trusted', 'trusted_load_ok', 'native') or (
-                (row['tier'] == 'native') != (int(row['load_error']) < 0)):
-            raise RuntimeError('AOT load failed without a JIT verdict: '+str(row))
         if row['tier'] == 'native':
             native_records.append(dict(function=row['function'], program='', index='',
                                        load_tier='native', export_errno='', object='',
@@ -168,8 +162,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         subprogram = row['index'] != '0'
         symbol = f"{name}__{scope}_{row['program'].replace('-', '_')}" if subprogram else name
         choices = [] if subprogram else functions.get(name, [])
-        # Build-only callers never enter the image.
-        if name.startswith('__wk_load_test') or symbol in used_names:
+        if symbol in used_names:
             continue
         if subprogram and row['program'] not in programs:
             continue  # its entry is not in the image, so nothing calls it
@@ -201,8 +194,6 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         # shape. Preserve the emitted object for the actual image link, which
         # resolves its displaced instructions and surviving references.
         tier = exported_tier(row, load_verdict)
-        if not reason and tier == 'native':
-            raise RuntimeError('AOT export returned an unknown tier: ' + name)
         mapped = [] if subprogram else sites.get(name, [])
         # Original native patch records belong to displaced instructions.
         # The JIT object and objtool describe the generated instructions;

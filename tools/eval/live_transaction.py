@@ -710,13 +710,12 @@ def join_arms(raw, cut):
         present = [label for label, _, _ in cut if all((folder/label/'run'/name).is_file() for name in ('launch.rc.gz', 'during.txt.gz'))]
         present += [path.parent.parent.name for path in sorted(folder.glob('*/run/during.txt.gz'))
                     if (path.parent/'launch.rc.gz').is_file()]
-        if not present:
-            raise RuntimeError('%s: no arm guest wrote during.txt.gz; the workload comparison has no run files' % arm)
-        label = present[0]
-        shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
-        (folder/'run').mkdir(exist_ok=True)
-        for name in ('launch.rc.gz', 'during.txt.gz'):
-            shutil.copyfile(folder/label/'run'/name, folder/'run'/name)
+        if present:
+            label = present[0]
+            shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
+            (folder/'run').mkdir(exist_ok=True)
+            for name in ('launch.rc.gz', 'during.txt.gz'):
+                shutil.copyfile(folder/label/'run'/name, folder/'run'/name)
         if arm == 'native':
             continue
         joined, returncode, leaf_receipts, published = None, 0, 0, False
@@ -746,9 +745,7 @@ def join_arms(raw, cut):
                     for tier in set(joined.get('function_counts', {})) |
                                set(receipt.get('function_counts', {}))}
         if joined is None:
-            # An arm that ran and wrote no receipt answers nothing about any
-            # definition; say so rather than publish an empty transaction.
-            raise RuntimeError('%s: %d leaf folders, none wrote transaction.json.gz' % (arm, len(leaves)))
+            continue
         joined['returncode'] = returncode
         joined['leaves'] = leaf_receipts
         # The arm attempted publication when any of its pieces did; a piece

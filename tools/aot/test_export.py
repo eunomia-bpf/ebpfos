@@ -335,7 +335,7 @@ def test_exporter_failure_cannot_publish_an_empty_or_stale_manifest(tmp_path):
 
 
 @pytest.mark.parametrize('tier,error', [('native', -95), ('pipeline_bug', -2), ('trusted', -13)])
-def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, error):
+def test_empty_export_keeps_load_results_without_refusing_collection(tmp_path, tier, error):
     import csv
     import gzip
     from runtime.link.pipeline import PipelineBug
@@ -351,12 +351,9 @@ def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, err
     (objects/'loads.csv.gz').write_bytes(gzip.compress(
         f'function,tier,load_error,verified_error,program\nbody,{tier},{error},-13,entry\n'.encode()))
     output = tmp_path/'output'
-    if tier != 'native':
-        with pytest.raises(PipelineBug):
-            collect(tmp_path/'raw', output, native, None, None)
-        assert not (output/'manifest.json').exists()
-    else:
-        assert collect(tmp_path/'raw', output, native, None, None) == []
+    assert collect(tmp_path/'raw', output, native, None, None) == []
+    assert (output/'manifest.json').is_file()
+    if tier == 'native':
         records = list(csv.DictReader((output/'functions.csv').open()))
         assert records[0]['load_tier'] == 'native'
         assert records[0]['reason'] == 'jit_errno_-95'

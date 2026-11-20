@@ -1827,7 +1827,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                            dict(function='g', tier='trusted')])).encode()))
             self.assertEqual((healthy(folder, lines), answered(folder, lines)), (True, True))
 
-    def test_a_live_arm_with_no_receipt_is_an_error_not_an_empty_transaction(self):
+    def test_a_live_arm_with_no_receipt_keeps_its_missing_transaction(self):
         from tools.eval.live_transaction import join_arms
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory)
@@ -1837,8 +1837,9 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 (place/'run-command.json.gz').write_bytes(gzip.compress(b'{}'))
                 for name in ('launch.rc.gz', 'during.txt.gz'):
                     (place/'run'/name).write_bytes(gzip.compress(b'output\n'))
-            with self.assertRaisesRegex(RuntimeError, 'none wrote transaction.json.gz'):
-                join_arms(raw, [('batch-000-c00', [], {})])
+            join_arms(raw, [('batch-000-c00', [], {})])
+            self.assertFalse((raw/'runtime/run/transaction.json.gz').exists())
+            self.assertFalse((raw/'aot/run/transaction.json.gz').exists())
 
     def test_a_piece_that_lost_a_target_is_the_only_one_halved(self):
         # A receipt is written once, at the end of a load; an OOM kill leaves

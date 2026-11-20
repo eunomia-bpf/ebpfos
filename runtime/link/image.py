@@ -432,8 +432,6 @@ def main():
     args = parser.parse_args()
     entries = json.loads(args.entries.read_text())
     if any('ir' in e for e in entries):
-        if not args.driver:
-            parser.error('IR entries require --driver')
         entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen,
                                   packager=args.packager.resolve() if args.packager else None,
                                   contracts=args.contracts)
