@@ -91,6 +91,7 @@ int main(void) {
     includes=tmp_path/'linux';includes.mkdir()
     for name in ('errno.h','livepatch.h','slab.h'):
         (includes/name).write_text('')
+    (includes/'errno.h').write_text('#include_next <linux/errno.h>\n')
     source.write_text(r'''
 #include <assert.h>
 #include <stdbool.h>
