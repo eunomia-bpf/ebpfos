@@ -119,7 +119,17 @@ def _lower_stage(compiler, native, source, unit, name, recipe):
                       stage='compiled' if result['stage'] == 'ready' else result['stage'],
                       object=str(unit/'program.o') if result['stage'] == 'ready' else '',
                       error=result['error'])
-    write_if_changed(unit/('result.json' if name == 'codegen' else name+'.json'),
-                     json.dumps(result, indent=2)+'\n')
+    record = unit/('result.json' if name == 'codegen' else name+'.json')
+    write_if_changed(record, json.dumps(result, indent=2)+'\n')
     # Completion time belongs to the make edge, never to an unchanged product.
-    (unit/(name+'.stamp')).touch()
+    stamp = unit/(name+'.stamp')
+    stamp.touch()
+    # The stage's declared products are certified by this stamp through an
+    # empty-recipe rule, and GNU make only counts such a target as made when
+    # its file is at least as new as the stamp. Touching the stamp last left
+    # every product strictly older, so make remade each one on every pass with
+    # no recipe to run: job 1797 walked the whole index and wrapped from
+    # 0_36991 back to 0_684 with 0 new results. Giving the products the
+    # stamp's own time keeps one unchanged pass from waking the next.
+    if record.is_file() and record.stat().st_mtime < stamp.stat().st_mtime:
+        os.utime(record, ns=(stamp.stat().st_atime_ns, stamp.stat().st_mtime_ns))
