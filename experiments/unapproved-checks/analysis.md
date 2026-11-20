@@ -768,6 +768,13 @@ large width to signed int must not introduce another load refusal. Existing
 value facts and upstream access checks remain. Stale comments claiming an
 enforced write contract are removed. Focused verifier compilation follows.
 
+Job1075 passed verifier.o in9.37seconds. This turn's nine focused jobs1067–1075
+all passed on their recorded sources. Current source is1e2ffc4e2,87 small
+kernel commits after7538567c23. Inventory345 original sites:311 removed,
+27 retained KOperation semantic recognizers,4 retained protections,2 identified
+upstream relaxations and1 pending rel8 encoder. The cut is still09:00UTC;
+this source is intermediate and has no new guest/verdict result yet.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
