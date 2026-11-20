@@ -20,3 +20,4 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T03:11:59Z,1644,1795144184874352487,host_tests,1,"1 failed, 13 passed in 34.74s",/workspaces/store/queue/job-1644/trials/1795144184874352487/receipt.json
 2026-11-20T03:11:59Z,1645,1795144227858109701,host_tests,0,3 passed in 0.55s,/workspaces/store/queue/job-1645/trials/1795144227858109701/receipt.json
 2026-11-20T03:11:59Z,1646,1795144274739550545,host_tests,0,3 passed in 4.83s,/workspaces/store/queue/job-1646/trials/1795144274739550545/receipt.json
+2026-11-20T03:17:46Z,1647,1795144570580053473,host_tests,0,1 passed in 0.20s,/workspaces/store/queue/job-1647/trials/1795144570580053473/receipt.json
