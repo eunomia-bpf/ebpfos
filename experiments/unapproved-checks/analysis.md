@@ -223,3 +223,12 @@ sharing the existing value lookup; the standard helper representation of an
 absent key remains NULL. The existing `--map-methods` control now checks lookup
 presence before deletion and absence afterward. Its real guest execution is
 still pending the completed-sweep kernel artifact.
+
+Job 1042 passed on parent `554d035a65`, kernel `44c822150`, in 52.45
+seconds, with 16 workers and a 12 GiB budget. It compiled the BPF/eBPFOS and
+x86 JIT/text-patching objects plus BTF tools, checked the operations controller
+syntax, and passed the existing focused export host-test node. This includes
+the actual optional-name chooser and complete-name allocation/cleanup code.
+No kernel link, image/base replacement, guest run or new verifier label occurred.
+The duplicate summary row for job 1036 was consolidated; its raw is retained.
+Job 1041 wall time is corrected from the queue receipt to 16.30 seconds.
