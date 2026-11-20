@@ -232,3 +232,12 @@ the actual optional-name chooser and complete-name allocation/cleanup code.
 No kernel link, image/base replacement, guest run or new verifier label occurred.
 The duplicate summary row for job 1036 was consolidated; its raw is retained.
 Job 1041 wall time is corrected from the queue receipt to 16.30 seconds.
+
+Kernel `d4d5191a8` removes the separate AOT twenty-pass ceiling and final
+positive-length equality refusal. Sizing runs until the JIT reports a fixed
+point; export records the positive length the final JIT actually returns.
+Real JIT failure returns still propagate. The existing host control exercises
+the actual sizing loop with convergence after 25 calls, a real negative sizing
+return, a changed positive final length, and zero/negative final returns. These
+controlled JIT responses are diagnostics of the export wrapper, not kernel
+execution or instruction-semantics proofs. Confirmation is queued next.
