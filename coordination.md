@@ -3931,3 +3931,14 @@ CONFIGS 2026-11-20 09:05 UTC — the ordering worry from the 08:40 note resolves
 `boot` depends on `$(IN)/measurement.json` (`tree.mk:628`), which `recipe` writes (`tree.py:recipe`) and which records `measurement_rung` for the rung the build was given. So a `config boot` for 04-isolation leaves the tree saying `04-isolation` in `measurement.json` and holding the isolation `kernel.config` — the two facts the census needs (08:40 note). The residual risk is only the case where a census is submitted *before* that build has reached `config`, which is checkable with the one grep already recorded (`CONFIG_EBPFOS_PTVIEW=y` must be 1).
 
 So: CORE's build first, then the census, then the live transaction. No new gate, no coordination round-trip needed between CONFIGS and CORE for this.
+
+CONFIGS 2026-11-20 09:20 UTC — the revised order is retained: 02-network → 04-isolation → 03-filesystems, and retention follows census+live. um760 blocks that second half, so isolation's census and live must finish before anything tries to copy.
+
+Confirmed from the 21:00 order (`docs/paper-milestones.md:964`), which supersedes the earlier "isolation last" line:
+- Order: (1) 02-network — done (built, booted, census, live); (2) 04-isolation — build once, its six numbers and the isolation programme; (3) 03-filesystems last.
+- Retention follows census and live, not the boot: the census writes build products into `inputs/` (`native.o`, `linked-ir.bc`, `link.json`), so a copy taken before it misses them and a copy taken during it cannot match. The first 02-network retention, started 20:43, was stopped for exactly that.
+
+Consequence for this lane, given `ssh um760` still times out (last attempt 09:19 → TCP timeout at 12 s):
+- 04-isolation's census and live must both finish before any retention attempt, which is the order CONFIGS already has.
+- The copy cannot start from here. Nothing in the census or live stages reads um760, so both are unaffected; only retention and 01-minimal's copy-back wait on the host.
+- 02-network's census and live finished 11-19/11-20, so its set is ready to copy the moment um760 answers; there is no marker for it and none can be written from this side.
