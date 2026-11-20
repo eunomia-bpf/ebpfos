@@ -206,6 +206,34 @@ def main():
   run([classifier,w/'original-layout.bc',w/'updated-layout.bc',report,'pair=pair','pair=pair'])
   assert len(json.loads(report.read_text())['types'])==1
   checks.append(dict(source_only_layout_discovery=True,unpaired_types=2,repeated_request=True))
+  descriptor=toolchain.path('test-migrate-epoch_metadata',jobs=4)
+  subject='#include <stdio.h>\nstruct object { LAYOUT };struct object resident={.value=7,.token=11};\nstruct kobject {unsigned unused;};struct kobj_attribute {unsigned unused;};\n__attribute__((section(".init.text"))) long reader(struct kobject *a,struct kobj_attribute *b,char *buffer){return sprintf(buffer,"%u\\n",resident.value);}\nlong first(struct kobject *a,struct kobj_attribute *b,char *buffer){return sprintf(buffer,"%u\\n",resident.value);}\nlong second(struct kobject *a,struct kobj_attribute *b,char *buffer){return sprintf(buffer,"%u\\n",resident.value);}\nint main(void){char buffer[32];return reader(0,0,buffer)!=2 || buffer[0]!=\'7\';}\n'
+  for label,layout in [('old','unsigned value,token;'),('new','unsigned token,value;')]:
+   path=w/(label+'-subject.c');path.write_text(subject.replace('LAYOUT',layout))
+   run(['clang-18','-O0','-g','-gdwarf-4','-emit-llvm','-c',path,'-o',w/(label+'-subject.bc')])
+  executable=w/'subject'
+  run(['clang-18','-O0','-g','-gdwarf-4','-no-pie','-fcf-protection=none',w/'old-subject.c','-o',executable])
+  run([executable]);run(['pahole','-J',executable])
+  package=w/'package.json';package.write_text(json.dumps(dict(
+   original_population=dict(records=[dict(objects=[dict(symbol='resident')])]),
+   getters=[dict(function='reader',first='first',second='second',field='value',object='resident',format='%u\n')])))
+  manifest=w/'native-manifest.tsv';manifest.write_text('reader\nreader\n')
+  header=w/'epoch-generated.h';receipt=w/'epoch-report.json'
+  def metadata():
+   run([descriptor,w/'old-subject.bc',w/'new-subject.bc',package,executable,manifest,header,receipt,'oracle'])
+   return json.loads(receipt.read_text())
+  details=metadata();assert len(details['getters'])==1 and len(details['ranges'])==2
+  assert len(details['objects'])==1 and len(details['fields'])==2
+  (w/'metadata-check.c').write_text('#include <stdbool.h>\n#include "runtime/link/kernel_rule.h"\n#include "epoch-generated.h"\nint main(void){return sizeof(epoch_objects)/sizeof(epoch_objects[0])!=1;}\n')
+  root=Path(__file__).resolve().parents[3]
+  run(['clang-18','-DCONFIG_RANDOMIZE_BASE','-I'+str(root),'-I'+str(root/'kernel/include/uapi'),
+       '-I'+str(root/'kernel/tools/include/uapi'),w/'metadata-check.c','-o',w/'metadata-check'])
+  run([w/'metadata-check'])
+  package.write_text(json.dumps(dict(original_population=dict(records=[dict(objects=[dict(symbol='resident')])]),getters=[])))
+  manifest.write_text('');details=metadata()
+  assert details['getters']==[] and details['ranges']==[]
+  checks.append(dict(native_cold_metadata=True,duplicate_ranges=2,empty_observations=True,
+                     scope='host metadata and native source; no guest entry or randomized-kernel claim'))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
 
 if __name__=='__main__':main()

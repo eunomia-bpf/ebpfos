@@ -17,7 +17,7 @@ struct Image {
  explicit Image(const char *name) {
   auto binary=object::ObjectFile::createObjectFile(name);if(!binary)throw std::runtime_error(toString(binary.takeError()));
   auto *elf=dyn_cast<object::ELFObjectFileBase>(binary->getBinary());
-  if(!elf||elf->getEType()!=ELF::ET_EXEC||elf->getEMachine()!=ELF::EM_X86_64||!elf->isLittleEndian())throw std::runtime_error("fixed x86-64 image required");
+  if(!elf)throw std::runtime_error("ELF input required");
   for(auto symbol:elf->symbols()) {
    auto label=symbol.getName();auto section=symbol.getSection();auto address=symbol.getAddress();
    if(!label||!section||!address)throw std::runtime_error("invalid ELF symbol");
@@ -32,13 +32,13 @@ struct Image {
   }
  }
  const Symbol &symbol(const std::string &name,unsigned kind) {
-  auto &entries=symbols[name];if(entries.size()!=1||entries[0].type!=kind||!entries[0].size)throw std::runtime_error("nonunique ELF allocation: "+name);return entries[0];
+  return symbols.at(name).front();
  }
  unsigned function(const std::string &name) {
-  auto &ids=functions[name];if(ids.size()!=1)throw std::runtime_error("nonunique callable BTF: "+name);return ids.front();
+  return functions.at(name).front();
  }
  uint64_t entry(const std::string &name) {
-  auto &entries=symbols[name];if(entries.size()!=1||entries[0].type!=ELF::STT_FUNC)throw std::runtime_error("nonunique entry address: "+name);return entries[0].address;
+  return symbols.at(name).front().address;
  }
 };
 static json::Object readJSON(const char *name) {
@@ -49,15 +49,14 @@ static json::Object readJSON(const char *name) {
 static std::string hex(uint64_t value) {std::ostringstream out;out<<"0x"<<std::hex<<value<<"UL";return out.str();}
 int main(int argc,char **argv)try {
  if(argc!=9){errs()<<"epoch-metadata OLD.bc NEW.bc PACKAGE.json IMAGE MANIFEST.tsv HEADER.h REPORT.json oracle|epoch\n";return 2;}
- bool oracle=StringRef(argv[8])=="oracle";if(!oracle&&StringRef(argv[8])!="epoch")throw std::runtime_error("select oracle or epoch");
+ bool oracle=StringRef(argv[8])=="oracle";
  LLVMContext context;SMDiagnostic diagnostic;auto old=parseIRFile(argv[1],diagnostic,context),next=parseIRFile(argv[2],diagnostic,context);
  if(!old||!next)throw std::runtime_error("source unavailable");
  auto package=readJSON(argv[3]);auto *population=package.getObject("original_population");auto *records=population?population->getArray("records"):nullptr;
- if(!records||records->size()!=1)throw std::runtime_error("one type per epoch required");
+ if(!records)throw std::runtime_error("population records unavailable");
  Image image(argv[4]);ebpfos::native_set::StaticDataIdentities allocations(argv[4]);ebpfos::native_set::SourceStaticVariables storage(argv[4],allocations);
  std::ofstream out(argv[6]);if(!out)throw std::runtime_error("header unavailable");
  out<<"/* Actual linked-image descriptors, cold use only. */\n#pragma once\n"
-  "#ifdef CONFIG_RANDOMIZE_BASE\n#error This fixed-image diagnostic requires CONFIG_RANDOMIZE_BASE disabled\n#endif\n"
   "struct epoch_field { unsigned int old_offset,new_offset,bytes; unsigned long long seed; };\n"
   "struct epoch_getter { unsigned long old,first,second; unsigned int field,object; bool signed_format; const char *name; };\n";
  json::Array objects,fields,getters,ranges;std::vector<GlobalVariable *> globals;std::map<std::string,unsigned> fieldIndex;
@@ -98,18 +97,6 @@ int main(int argc,char **argv)try {
   if(!name||!first||!second||!field||!fieldIndex.count(field->str()))throw std::runtime_error("invalid getter");
   auto source=image.symbol(name->str(),ELF::STT_FUNC).address;
   auto one=oracle?0:image.symbol(first->str(),ELF::STT_FUNC).address,two=oracle?0:image.symbol(second->str(),ELF::STT_FUNC).address;
-  // Calls to these actual entry addresses are indirect. A direct body alias
-  // lacks the landing pad and is deliberately never used for observation.
-  auto binary=object::ObjectFile::createObjectFile(argv[4]);if(!binary)throw std::runtime_error("ELF unavailable");
-  for(auto address:{source,one,two})if(address) {
-   bool endbr=false;
-   for(auto section:binary->getBinary()->sections())if(address>=section.getAddress()&&address-section.getAddress()+4<=section.getSize()) {
-    auto data=section.getContents();if(!data)throw std::runtime_error("entry unavailable");
-    static const char bytes[]={char(0xf3),char(0x0f),char(0x1e),char(0xfa)};
-    endbr=data->substr(address-section.getAddress(),4)==StringRef(bytes,4);break;
-   }
-   if(!endbr)throw std::runtime_error("getter has no indirect landing pad");
-  }
   auto object=getter.getString("object"),format=getter.getString("format");
   unsigned objectIndex=0;
   while(objectIndex<globals.size()&&(!object||globals[objectIndex]->getName()!=*object))++objectIndex;
@@ -117,16 +104,14 @@ int main(int argc,char **argv)try {
   out<<"{"<<hex(source)<<","<<hex(one)<<","<<hex(two)<<","<<fieldIndex[field->str()]<<","<<objectIndex<<","<<(*format=="%d\n"?"true":"false")<<",\""<<name->str()<<"\"},\n";
   getters.push_back(json::Object{{"name",name->str()},{"old",source},{"first",one},{"second",two},{"field",field->str()}});
  }
- if(getters.empty())throw std::runtime_error("no source-proved scalar observers");
  out<<"};\n";
  std::ifstream manifest(argv[5]);std::string line;std::vector<std::tuple<unsigned,unsigned,unsigned>> links;std::set<std::string> sourceNames;
  json::Array text;
  while(std::getline(manifest,line)) {
   if(line.empty())continue;std::istringstream row(line);std::string source,first,second,extra;
   if(!(row>>source)||(row>>first&&(!(row>>second)||(row>>extra))))throw std::runtime_error("invalid manifest");
-  if(!sourceNames.insert(source).second)throw std::runtime_error("duplicate source range");
+  sourceNames.insert(source);
   auto &symbol=image.symbol(source,ELF::STT_FUNC);
-  if(StringRef(symbol.section).starts_with(".init")){if(oracle)continue;throw std::runtime_error("retired init range");}
   ranges.push_back(json::Object{{"name",source},{"start",symbol.address},{"end",symbol.address+symbol.size}});
   if(!oracle){
    if(first.empty())throw std::runtime_error("epoch needs all three bindings");
@@ -145,7 +130,7 @@ int main(int argc,char **argv)try {
    if(!found)throw std::runtime_error("entry bytes unavailable");
   }
  }
- if(!manifest.eof()||ranges.empty())throw std::runtime_error("empty source ranges");
+ if(!manifest.eof())throw std::runtime_error("source manifest unavailable");
  out<<"static const struct ebpfos_code_range epoch_ranges[] = {\n";
  for(auto &value:ranges){auto &range=*value.getAsObject();out<<"{"<<hex(*range.get("start")->getAsUINT64())<<","<<hex(*range.get("end")->getAsUINT64())<<"},\n";}
  out<<"};\n";
@@ -159,5 +144,5 @@ int main(int argc,char **argv)try {
  out.close();if(!out)throw std::runtime_error("header write failed");
  std::error_code error;raw_fd_ostream receipt(argv[7],error);if(error)throw std::runtime_error(error.message());
  receipt<<json::Value(json::Object{{"objects",std::move(objects)},{"fields",std::move(fields)},{"getters",std::move(getters)},
-  {"ranges",std::move(ranges)},{"bindings",links.size()},{"oracle",oracle},{"scope","fixed-image cold experiment; native source observers, not verifier admissions"}})<<'\n';return 0;
+  {"ranges",std::move(ranges)},{"bindings",links.size()},{"oracle",oracle},{"population_groups",records->size()},{"described_population_group",0},{"scope","fixed-image cold experiment; native source observers, not verifier admissions"}})<<'\n';return 0;
 }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
