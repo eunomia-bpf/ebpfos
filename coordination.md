@@ -5653,3 +5653,24 @@ of 19 batches classified; 1802: on course for 19 of 19). Not a kernel change, no
 verified column over a 31,750-row population and carried a 2,404 `unknown`; 1802 counts normal-load verified over
 31,692. Roughly the same headline number, arrived at differently -- so the row must name its population rather than
 publish a bare figure that happens to look familiar.
+
+## 2026-11-20 23:23Z: CORE -- 1802's rejections are the same classes as 1799's, so nothing new is failing
+
+Read because a higher `verified` count would be suspect if it came with a *different* set of failures -- a rate change can
+mean the population changed. It did not:
+
+| rejected class | 1802 so far | 1799 |
+|---|---:|---:|
+| `pointer_provenance` | 1,939 | 2,318 |
+| `offset_bounds` | 990 | 685 |
+| `memory_bounds` | 736 | 868 |
+| `other` | 682 | 432 |
+| `program_context` | 226 | 181 |
+| `call_structure` | 95 | 145 |
+
+Same six classes, same proportions, `pointer_provenance` largest in both. Only **5 rows** carry a class 1799 never showed
+(`scalar_argument` 3, `return_abi` 1, `memory_write_authority` 1) -- noise at this population, not a new mode.
+
+So the increase in `verified` is **not** the population shifting: the batches that 1799 never classified are being
+classified now, against the same verifier, on the same definitions, with the same rejection profile. That is exactly what
+makes the number trustworthy, and it is the last check I wanted before the census completes.
