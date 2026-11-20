@@ -626,6 +626,12 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     records.write_text('program,index,tier,error,file,bytes\n'
                        f'target,0,1,0,jit.o,{jit.stat().st_size}\n')
     tiers = tmp_path/'tiers.csv'
+    from tools.aot.alternatives import erase_replacements
+    clipped=ELF(context)
+    original_section=next(sec for _,name,sec,_,_ in clipped.functions() if name=='target')
+    original_bytes=clipped.sections[original_section].data
+    erase_replacements(clipped,{original_section:[(-2,len(original_bytes)+10),(999,1002)]})
+    assert clipped.sections[original_section].data==original_bytes[:-2]+b'\x90'*2
     counts = link(context, output, tiers, replacements=manifest([records]),
                   btf_ids={'__ebpfos_btf_id_struct__sample': 23})
     assert counts == dict(verified=0, trusted=1, native=1, replaced_sections=2, mode='jit')
@@ -772,14 +778,7 @@ def test_manifest_records_all_exports_and_uses_actual_verified_export(tmp_path):
 
 
 def test_compacted_bug_records_keep_native_pc_relative_users(tmp_path):
-    root = Path(__file__).resolve().parents[2]
-    work = root/'.build/kernel-x86_64'
-    if not (work/'tools/objtool/arch/x86/lib/inat-tables.c').is_file():
-        pytest.skip('kernel instruction tables are not built')
-    from tools.aot.x86 import build_decoder
     from tools.aot.replace import replace_functions, relocations
-    decoder = tmp_path/'decoder.so'
-    build_decoder(root/'kernel', work, decoder)
     source, native = tmp_path/'native.S', tmp_path/'native.o'
     source.write_text('''
 .section .text.target,"ax",@progbits
@@ -825,7 +824,7 @@ kept_entry:
     source.write_text('int target(void) { return 2; }')
     jit = tmp_path/'jit.o'
     subprocess.check_output(('clang-18', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(jit)), text=True)
-    replace_functions(image, {'target': jit}, record_sizes={'__bug_table': 16}, decoder=decoder)
+    replace_functions(image, {'target': jit}, record_sizes={'__bug_table': 16})
     combined = tmp_path/'combined.o'
     image.write(combined)
     assert len(next(s.data for s in ELF(combined).sections if s.name == '__bug_table')) == 16

@@ -28,6 +28,12 @@ def admitted(row, scope):
     return row.get(key, row.get('verification') if scope == 'load' else None) == 'admitted'
 
 
+def observed(row, scope):
+    if row.get('compiled') is False:return True
+    if scope=='own':return row.get('own_body_verdict') in ('admitted','rejected') or row.get('admitted') is True
+    return row.get('rc') is not None or row.get('load_verification') in ('admitted','verifier_failure','libbpf_failure','btf_failure')
+
+
 def delta(rows, before):
     known = [row for row in rows if row['function'] in before]
     result = dict(selected=len(rows), known_before=len(known),
@@ -36,20 +42,18 @@ def delta(rows, before):
             'dependency_not_compiled' for r in known),
         pending_before=len(rows)-len(known))
     for scope in ['own', 'load']:
-        result[scope+'_gain'] = sum(admitted(r, scope) and not admitted(before[r['function']], scope) for r in known)
-        result[scope+'_loss'] = sum(not admitted(r, scope) and admitted(before[r['function']], scope) for r in known)
+        paired=[r for r in known if observed(r,scope) and observed(before[r['function']],scope)]
+        result[scope+'_known_pairs']=len(paired)
+        result[scope+'_gain'] = sum(admitted(r, scope) and not admitted(before[r['function']], scope) for r in paired)
+        result[scope+'_loss'] = sum(not admitted(r, scope) and admitted(before[r['function']], scope) for r in paired)
     return result
 
 
 def before_rows(compiler, preparation, loads):
     """Keep observed preparation refusals, superseded by later actual loads."""
     result = {name: dict(row) for name, row in compiler.items()}
-    if any(row['compiled'] for row in result.values()):
-        raise ValueError('compiler-before contains successful rows')
     for receipt in preparation:
         name = receipt['function']
-        if name in result:
-            raise ValueError('preparation refusal overlaps compiler failure: '+name)
         # Decode an archived host-refusal receipt. This historical reader
         # neither decides admission nor schedules a program load.
         row = dict(receipt, compiled=True, verification='dependency_not_compiled',
@@ -59,21 +63,15 @@ def before_rows(compiler, preparation, loads):
         result[name] = row
     for row in loads:
         name = row['function']
-        if name in compiler:
-            raise ValueError('compiler failures overlap completed baseline loads')
         result[name] = row
     return result
 
 
 def extend(prior, additions):
     result = {r['function']: dict(r) for r in prior}
-    if len(result) != len(prior): raise ValueError('duplicate prior function')
-    indices = {int(r['id']) for r in prior}
     for row in additions:
         name = row['function']
-        if name in result or int(row['id']) in indices:
-            raise ValueError('overlapping completed addition: '+name)
-        result[name] = dict(row); indices.add(int(row['id']))
+        result[name] = dict(row)
     return list(result.values())
 
 
@@ -95,11 +93,8 @@ def main():
         additions = []
         for path in source['additions']:
             rows = records(path)
-            if cohort != 'WK':
-                summary = read_packed_json(Path(path).with_name('summary.json.gz'))
-                if len(rows) != summary.get('programs', summary.get('completed_programs')):
-                    raise ValueError('unfinished finite batch: '+path)
-            batches.append(dict(cohort=cohort, path=path, records=len(rows)))
+            summary = read_packed_json(Path(path).with_name('summary.json.gz')) if cohort!='WK' else None
+            batches.append(dict(cohort=cohort,path=path,records=len(rows),reported_summary=summary))
             additions.extend(rows)
         rows = extend(records(source['prior']), additions)
         # Only expand the formerly unspecified diagnostic family. Preserve all
@@ -138,7 +133,7 @@ def main():
                 whole_frozen_replay=False, in_place_binding=False))
         for row in rows:
             old = before.get(row['function'])
-            if old is not None and any(admitted(row, s) != admitted(old, s) for s in ['own', 'load']):
+            if old is not None and any(observed(row,s) and observed(old,s) and admitted(row,s)!=admitted(old,s) for s in ['own','load']):
                 changes.append(dict(option=option, function=row['function'],
                     before_verification=old.get('verification', ''),
                     before_own_verdict=old.get('own_body_verdict', 'not_checked'),

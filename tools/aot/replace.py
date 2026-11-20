@@ -140,8 +140,9 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
         for offset, info, _ in relocations(rel):
             if original[info >> 32][0] in removed and info & 0xffffffff in (2, 4):
                 queries.setdefault(rel.header[7], set()).add(offset)
-    if queries and not decoder:
-        raise ValueError('Native PC-relative patch-table references need the kernel x86 decoder')
+    if queries and decoder is None:
+        from tools import toolchain
+        decoder=toolchain.path('x86-decoder.so')
     biases = {section: instruction_biases(decoder, image.sections[section].data, places)
               for section, places in queries.items()}
     for rel in image.sections:

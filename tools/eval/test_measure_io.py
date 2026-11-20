@@ -971,6 +971,15 @@ class MeasurementIOAssertions:
             self.assertEqual(whole['originals']['before_label_disagreements'],'1')
             self.assertEqual(whole['unclassified']['compiled'],'1')
             self.assertEqual(whole['unclassified']['compiler_gains'],'0')
+            from tools.eval.whole_image import scope_snapshot
+            prior=[dict(id=1,function='same',compiled=True),dict(id=1,function='same',compiled=False)]
+            latest=dict(id=1,function='same',compiled=True,own_body_verdict='admitted',load_verification='admitted',rc=0)
+            self.assertEqual(scope_snapshot.extend(prior,[latest]),[latest])
+            self.assertEqual(scope_snapshot.before_rows({'same':prior[0]},[dict(function='same',callees=['callee'])],[latest]),{'same':latest})
+            unknown=dict(id=1,function='same',compiled=True,own_body_verdict='not_checked')
+            delta=scope_snapshot.delta([unknown],{'same':latest})
+            self.assertEqual(delta['own_loss'],0);self.assertEqual(delta['load_loss'],0)
+            self.assertEqual(delta['own_known_pairs'],0)
             # Metadata reports preserve partial/outside observations without
             # declaring their source compilation or input bytes verified.
             lines(raw/'A-source.jsonl.gz',[dict(function='outside',status='observed',A_candidates=1)])

@@ -474,3 +474,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/evidence.py:440,Refuses diagnostic CSV output or publication at an unapproved fixed byte threshold,none,deleted
 51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:36,Refuses diagnostic CSV output or publication at an unapproved fixed byte threshold,none,deleted
 51a54a96bb,tools/componentizer/discovery/binding_domains.py:228,Refuses diagnostic CSV output or publication at an unapproved fixed byte threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_snapshot.py:47,Refuses successful rows in compiler-before observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_snapshot.py:51,Refuses overlapping compiler and preparation observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_snapshot.py:62,Refuses actual baseline loads overlapping compiler observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_snapshot.py:70,Refuses repeated prior function observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_snapshot.py:74,Refuses additions overlapping source names or numeric IDs,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_snapshot.py:100,Requires exact saved summary cardinality before snapshotting a finite batch,none,deleted
+51a54a96bb,tools/aot/replace.py:150,Refuses patch-table relocation without an explicitly supplied decoder,none,deleted
+51a54a96bb,tools/aot/alternatives.py:204,Refuses code retirement ranges before applying ordinary physical byte slicing,none,deleted

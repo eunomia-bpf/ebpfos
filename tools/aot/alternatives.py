@@ -198,12 +198,12 @@ def retired_replacements(image, replaced, width, patch_tables, decoder=None):
 def erase_replacements(image, ranges):
     # Preserve offsets of all retained code. These bytes have no live caller
     # or alternative entry; NOPs also let final objtool decode the section.
+    ranges={section:[slice(a,z).indices(len(image.sections[section].data))[:2] for a,z in intervals]
+            for section,intervals in ranges.items()}
     for section, intervals in ranges.items():
         data = bytearray(image.sections[section].data)
         for start, end in intervals:
-            if not 0 <= start <= end <= len(data):
-                raise ValueError('Native side-code range exceeds its code section')
-            data[start:end] = b'\x90'*(end-start)
+            data[start:end] = b'\x90'*len(data[start:end])
         image.sections[section].data = bytes(data)
     for rel in image.sections:
         if rel.header[1] != 4 or rel.header[7] not in ranges:
