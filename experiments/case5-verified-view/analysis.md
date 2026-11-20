@@ -1,6 +1,30 @@
 # Case study 5 execution record
 
-Current deliverable, November19 13:41 assignment: the
+Next step, November20 08:51 assignment: prepare the same service-path and
+subsystem analysis for the coming isolation census while the cut-kernel build
+runs. Use the existing `paths.py` reader and its published-verification and
+source-definition inputs; retain the lookup/permission, read/write/fsync/mmap,
+copy-up and union scopes. This changes neither the case nor the six common
+measurement definitions.
+
+The input record will identify the actual census checker kernel, its lowered
+definition corpus, and the ELF used for graph extraction separately from the
+compiled isolation image. CORE's new image and a will Native census are separate
+observations. Reuse a graph only with its original image label; a new-image
+reachability claim needs the corresponding graph from that image. Inputs from
+the other Workspace arrive through committed repository results. Missing roots,
+unresolved indirect transfers, ambiguous names and absent verdicts remain
+explicit in the existing output fields.
+
+Run the existing reader over the path inputs in parallel once the new census
+is published. Preserve per-definition rows and the per-path/subsystem tables;
+show verified, trusted, unknown and unmatched rows with the reader's existing
+denominator. Report the share of matched definitions separately from the
+observation that every reachable row is verified. Old census1502 tables stay
+labelled with their original cohort. This preparation supplies no new verdict,
+runtime isolation or container-execution claim and requires no guest.
+
+Previous deliverable, November19 13:41 assignment: the
 [census1502 service-path/subsystem write-up](census1502-analysis.md), with
 [its inputs and image evidence](census1502-config.json). It uses the existing
 tables from `8eb891794e` and identifies the source pin, verification guest,
