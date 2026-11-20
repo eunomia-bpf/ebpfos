@@ -100,8 +100,8 @@ transaction was running. The coordinator requires them on record
 
 | What | When | Under which source |
 |---|---|---|
-| `build/vmlinux`, `build/vmlinux.o` and the ~1,300 objects rebuilt with them | 01:05-01:10:57 | the kernel checkout held the **withdrawn** `39d7b9d172` (`BPF_F_TRUSTED_KERNEL` given `CAP_SYS_MODULE`), restored to `7538567c23` at 02:03 |
-| `build/kernel/bpf/syscall.o` | 02:06:49 (863,564 B, clang 18) | `7538567c23`; recompiled so the branch is empty again (`grep -c capable(CAP_SYS_MODULE)` = 0) |
+| `build/vmlinux`, `build/vmlinux.o` and ~1,300 objects | 01:05-01:10:57 | kernel checkout held the **withdrawn** `39d7b9d172` (`BPF_F_TRUSTED_KERNEL` given `CAP_SYS_MODULE`); restored to `7538567c23` at 02:03 |
+| `build/kernel/bpf/syscall.o` | 02:06:49 (863,564 B) | `7538567c23`; so the branch is empty again (`capable(CAP_SYS_MODULE)` count 0) |
 
 So the retained `build/vmlinux` is the **01:10 relink**, built from the
 withdrawn pin's `syscall.c`. `build/` was not rebuilt after the pin was
