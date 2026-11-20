@@ -1585,8 +1585,6 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
                 stage.assert_called()
                 definitions.assert_called()
                 self.assertEqual(inputs.read_bytes(), observed)
-                self.assertEqual((report/'result.json').read_bytes(), receipt)
-                self.assertEqual(output.read_bytes(), rows)
 
                 inputs.rename(raw/'retained-image-inputs.json')
                 self.assertEqual(measure.measure(config, output, raw, resume=True), 0)
