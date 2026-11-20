@@ -873,11 +873,16 @@ table above as `unknown`: minimal's column 4 and filesystems' column 5):
   attempt (`01-minimal/2026-11-12-02`, boot stage) and is the Rung 1 row's own number,
   not this configuration row's. Minimal's column 4 closes with a verify-only census of
   its own image, run after its live arm; that census is the next item in this lane's
-  order.
+  order. The level-1 census already on disk is not it: `raw/verified-census-20261116T043837Z`
+  carries a level-1 `kernel.config` and 18 declared batches, but only `batch-000` …
+  `batch-004` exist, each holding `command.json`, `files.json`, `image.tsv` and
+  `pools.json` — preparation, not verdicts — and the directory has no `entries.csv`
+  and no `receipt.json` at all. It loaded nothing.
 - **03-filesystems 5 (live-replaceable) is `unknown`** because its 11-13 attempt has no
   live stage: `03-filesystems/2026-11-13` ran only `compilation` and `verification`
-  (`ls stages/` shows those two directories) and its `result.json` has no `live_status`
-  key. It fills when that configuration's own image carries a live transaction.
+  (`ls stages/` shows those two directories) and its `result.json` carries
+  `live_status: null` and `runtime_status: null`. It fills when that configuration's own
+  image carries a live transaction.
 - **02-network's numbers now come from the 11-19 attempt, and the 11-15 attempt's reason
   stays on record.** The 11-15 run measured no verdict: its `stages/verification.csv`
   said 26,863, but every one of its 26,864 rows carried `tier=verified` with **zero**
