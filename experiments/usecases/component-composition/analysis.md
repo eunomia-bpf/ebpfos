@@ -8820,3 +8820,50 @@ constant of the linked image, shows as zero. The decision it informs — keep th
 branch and record it per function, or narrow it — should read 3-in-667 as "small
 but not empty, and reachable in ordinary driver code (`uart_send_xchar`,
 `uart_stop`)", not as "unused".
+
+### Case study 2 on the isolation image: every clause read from that image's own runs (CORE, 2026-11-20)
+
+The clause table "M10 status against the claim's clauses" above is measured on
+the four-family pair as it was built on 2026-11-13 and re-read on three later
+images. Case study 2 is judged on the **complete isolation image**, the only
+configuration with `CONFIG_EBPFOS_PTVIEW=y` and `CONFIG_EBPFOS_AUTOBIND=y`
+(`configs/aot-isolation.config:14-15`), so this section states each clause
+again with the value the isolation image itself produced. Nothing here is a
+re-run and nothing is quoted from the table above: every number is read from
+the files a run on that image left, and the image each run booted is its own
+`images.json`.
+
+| clause | isolation-image evidence | state |
+|---|---|---|
+| one running kernel, two unmodified applications, own cgroup | `four-scoped-20261118b` (job 1503, `scoped.py --rounds 2 --witness`), `images.json` `aot.bzImage` **6,562,816 B, 2026-11-18T17:15:35**, the freeze build job 1495 booted: 16 phases, `same_processes True` **16 of 16**, both applications busybox by comm, both round counters advancing inside every phase | **done on the isolation image** |
+| agent-written variants, file path, network path, scheduler and the driver | the same run publishes all four components, four per side: `alloc_pid` (scheduler), `filemap_get_entry` (file systems), `inet_hash_connect` (network), `loop_add` (drivers), each phase's `scoped.csv` naming its own `component` | **done on the isolation image** |
+| **each variant admitted by the verifier** | each left phase's own `*.loader.log` `loaded` line, read out of `guest-output.tar.gz`: `filemap_get_entry` **verified** 4 of 4, `inet_hash_connect` **verified** 4 of 4, `alloc_pid` **trusted** 4 of 4, `loop_add` **trusted** 4 of 4 — the same two/two split the table above records, now on the isolation image and from this run's own logs rather than a manifest | **done, two verified of four** |
+| published for its own scope, rest of kernel shared | `other_task_executions` **0 in 16 of 16** phases of `scoped.csv`, so nothing of the pair executed in the other cgroup while it was published | **done** |
+| publish and roll back repeatedly under load | `linked_entries 1` and `restored_entries 1` **16 of 16**, `publication_error 0`, `restoration_error 0`, `refused 0`, with both applications' counters moving inside each phase | **done** |
+| shared objects and descriptors pass between the applications | `shared_object_descriptor_received`, `shared_object_child_joined` and `shared_object_read_across_cgroups` **16 of 16** | **done** |
+| deferred work carried across switches | `deferred_events 1`, `deferred_timer_armed 1`, `deferred_timer_fired 1`, `deferred_crossed_switch True`, `deferred_completed True` **16 of 16** | **done** |
+| the witness fires in both scopes | `witness.json`: **16 entries, 16 of 16 phases**, each with a hardware hit; 8 left and 8 right; the observed processes are `busybox` 4+4, `tcp-inq` 2+2 and `loop-ctl64` 2+2, i.e. the network and driver paths are witnessed in both cgroups, not only the scheduler | **done** |
+| each injected variant, verified-only scope | the five `case2-v-*-20261118` runs, same `images.json` 6,562,816 B: `memerr`, `scalar`, `logic`, `uninit-slot` each `loaded ... verified` on the left and `linked/restored 1/1` (2 of 2 phases admitted); `frame-overrun` left **refused** — `loader_rc 1`, `linked 0`, `restored 0`, `refused 1`, `refusal_error -13` — against right `verified`, `linked/restored 1/1`. `case2-v-uninit-byte-20261119` adds the same shape for an uninitialised read: left refused `-13`, right `linked/restored 1/1` | **measured: four admitted, two refused** |
+| out-of-bounds `alloc_pid` variant | `case2-v-memerr-allocpid-20261118` and `case2-v-logic-allocpid-20261118` each read `linked 0`, `restored 0`, `refused 1` on the left with the right phase unaffected — the out-of-bounds variants are refused on this image, which is the outcome the 2026-11-17 run could not reach (it recorded `pipeline_bugs 1`, `BPF program load failed: -ENOENT`) | **measured on the isolation image** |
+| composed performance against Native, paired | `attribution/composed-native-pair-20261118` (job 1474), whose own `inputs.json` pins `aot.bzImage` **6,554,624 B / mtime_ns 1794958855916906664** — one build **before** the freeze the runs above booted, so this row is not the same file. `composition_cost_aot` (the claim's "nothing published" sentence): `file-write` 0.9976, `file-stat` 1.0029, `mmap` 1.0054, `getpid` 1.0060, `read` 1.0083, `write` 1.0167, `pipe` 1.0182, each `cv` no more than 0.025 — **seven of ten modes between 0.998 and 1.019**. `file-fault` 1.4744 (cv 0.255) and `kv` 1.0251 (cv 0.162) ran beside job 1466's live transaction on the same host and are not quotable; `socket` 1.2029 is a live-composition number, not this one | **done on the prior build; seven modes quotable, three not** |
+
+Two consequences worth carrying with the case study:
+
+1. **The performance row and the correctness rows are one build apart**
+   (6,554,624 B vs 6,562,816 B). Both are isolation images and both are
+   recorded with their own `images.json`, but they must not be presented as one
+   boot. If a single-file basis is required, the pair run is the one to repeat,
+   and job 1475 was queued for exactly that on an idle queue, which is what its
+   `file-fault`/`kv` arms needed; no `composed-native-pair` run after
+   2026-11-18 exists in the tree, so the repeat has not happened.
+2. **The injected-variant rows are refusals produced by the loader flag, not by
+   a non-root load.** `--verified-only` is the submitting side's own choice,
+   and every load in these phases is by root inside the guest. The non-root,
+   BPF-token half of case study 2 cannot be measured on this loader yet: it has
+   no token path (`runtime/link/image_link.c` carries no `token_fd` or
+   `BPF_F_TOKEN_FD`), so a token cannot be presented. Stated here so the row is
+   not read as the privilege half.
+
+The two-trusted-of-four split therefore holds on the isolation image and is
+reproduced from that image's own loader logs, and the case study's injections
+now read as measured rather than as one admitted and one load failure.
