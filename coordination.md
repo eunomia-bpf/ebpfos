@@ -4851,3 +4851,30 @@ check.
 Job 1797 was killed at 20:05Z; its record keeps `config rc=0`, the full twelve-stage re-lower, then the cycle. Next is
 one more submission on this fix -- all twelve stages are already done for the corpus, so the run should go straight to
 the link.
+
+## 2026-11-20 20:15Z: CORE -- CORRECTION: the empty-recipe theory was wrong; measured, and 1798 is submitted
+
+My 20:05/20:10Z posts called 1797 a cycle on `result.json`'s empty recipe and said the fix was proven. **The evidence
+since contradicts the mechanism**, so here is the correction before anyone relies on it:
+
+- A stale product is **not** remade: `units/0_12845/result.json` was older than its `codegen.stamp`, and plain
+  `make -f units/stages.mk .../result.json` printed **"is up to date"**. Same for `units/0_37207/lowered.bc` (older
+  than `type-names.stamp`, still "up to date"). So an empty-recipe target with a newer prerequisite is fine, and the
+  34,637 stale `result.json` files were never the trigger.
+- What actually re-entered was `_unit_memory_dispatch` launching **`make -f tools/aot/units.mk ... <explicit
+  lowered.bc list>`**, 120 times with **1,501 distinct units**, and the unit ids were non-monotonic
+  (0_37181 -> 0_9992 -> 0_18302), i.e. make re-targeting units it had already satisfied. The "wrap" I reported was
+  that re-targeting, not a loop over the index.
+- The one real mtime defect I found stands on its own merits and is fixed either way (`62050553d2`): a stage's record
+  was strictly older than the stamp certifying it, and it now shares the stamp's time. It is just **not** what stalled
+  1797.
+
+**What did change, and why 1798 can proceed:** the twelve unit stages are complete for the corpus
+(`assembly`/`types`/`idioms`/`optimize`/`refine`/`codegen`/`constant-data`/`kernel-globals`/`memory-lowering`/
+`object-arguments`/`stack-records`/`type-names` all 31,692), `units/compilation.json` was written 19:43,
+`inputs/prepared/preparation.csv` at 20:09, and a fresh `make -n ... image` now reports **0** unit sentences and no
+missing rules -- i.e. make sees no unit work left. Only `inputs/aot.vmlinux` is still the old 11-19 file, so the run
+should go straight to the link and the boot.
+
+**Submitted job 1798** at `REV=1a68f50ea2`, OUT `raw/steps-20261120-isolation-cut-6`, kernel `c6426300d8`, kvm/CORE/
+40 GiB. Its `times.txt` and the BTF check decide whether the image finally installs.
