@@ -843,3 +843,10 @@ metadata no longer forces an extra stack argument read just for that removed
 obligation. This adds no generated code or runtime check. Focused verifier
 object compilation follows; boot and definition-level verdicts remain pending
 the09:00UTC cut. Measurement definitions and census defaults are unchanged.
+
+Job1080 passed verifier.o on16e97161f in8.47seconds.
+Kernel2ea0b11ad deletes the matching residual precision obligations on nullable
+global arguments and result contracts. It keeps the upstream NULL argument
+acceptance and existing return-register reads. The unused Boolean projection
+only fed a deleted value check and is removed with its precision traversal.
+The common model state and generated definition are unchanged.
