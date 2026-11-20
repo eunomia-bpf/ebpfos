@@ -449,8 +449,8 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_interval.py:218,Refuses repeated observations or overlap with preceding intervals,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_interval.py:222,Refuses an interval whose saved summary programs differ from its actual rows,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_interval.py:231,Refuses a saved function label differing from the compiled inventory,none,deleted
-51a54a96bb,runtime/link/btf_slots.h:167,Refuses path coordinates exceeding UINT32 instead of normal unsigned conversion,none,deleted
-51a54a96bb,runtime/link/btf_slots.h:280,Refuses ordinary local storage lookup when several same-name local observations remain,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:154,Refuses path coordinates exceeding UINT32 instead of normal unsigned conversion,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:281,Refuses ordinary local storage lookup when several same-name local observations remain,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_report.py:23,Requires exact A B C original-name coverage before rendering source candidates,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_report.py:25,Requires exact D compiled-name coverage before rendering source candidates,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_compiler_report.py:33,Refuses compiler comparisons containing names outside the baseline,none,deleted
@@ -484,3 +484,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/alternatives.py:204,Refuses code retirement ranges before applying ordinary physical byte slicing,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_callx_report.py:41,Requires exact class before and after cardinality before reporting observations,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_callx_report.py:45,Requires exact scope-readback coverage before reporting indirect-call compiler output,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:46,Requires exact compiler cohort before reporting native registration observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:50,Requires exact emitted-unit scope coverage before native reporting,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:56,Refuses registration observations absent from either saved ABI table,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:117,Refuses nonzero saved guest launch status before reporting raw outcomes,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:119,Requires exact saved control row counts and pass labels,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:121,Refuses recorded native oracle errors or mismatches before reporting,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:125,Requires an exact successful comparison counter marker before reporting,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:133,Requires a hard-coded native registration count and success string before reporting,none,deleted

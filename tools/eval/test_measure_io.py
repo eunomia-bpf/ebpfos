@@ -1037,6 +1037,33 @@ class MeasurementIOAssertions:
             self.assertEqual(table(out/'results.csv')[0]['losses'],'0')
             self.assertEqual(table(out/'failure-classes.csv'),[])
 
+            from tools.eval.whole_image import scope_native_report
+            native_raw=root/'native-reader';native_raw.mkdir()
+            native_source=root/'native-source';lines(native_source/'compilation-only.jsonl.gz',rows)
+            (native_raw/'selection.json').write_text(json.dumps([dict(function='g',native_caller=True),dict(function='μ,f',native_caller=False)]))
+            (native_raw/'current-image-compile').mkdir();(native_raw/'native-abi').mkdir();(native_raw/'scope-records').mkdir()
+            (native_raw/'current-image-compile/compilation.json').write_text(json.dumps([*facts[:2],facts[2]]))
+            (native_raw/'current-image-registration.json').write_text(json.dumps(dict(existing=0,additional=1,entries=[dict(function='g',native_symbol='missing-abi',status='selected')])))
+            for name in ('entry-owners','owner-retained-entries'):(native_raw/'native-abi'/f'{name}.json').write_text('[]')
+            def native_record(label,leaf,body):
+                path=native_raw/label/'fixture'/(leaf+'.gz');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(body.encode()))
+            for label in ('callx-controls-final','abi-controls-final'):
+                native_record(label,'launch.rc','7')
+                native_record(label,'kernel.log','native kfunc set: count=999 registration=-1 replacement=0\n')
+            native_record('callx-controls-final','results.csv','program,load_rc,passed\npartial,1,0\n')
+            native_record('abi-controls-final','results.csv','oracle_errors,mismatches,native_comparisons\n1,2,3\n')
+            native_record('callx-controls-final','probe.stderr','no completed fixture counter observation')
+            native_config=root/'native-config.json';native_config.write_text(json.dumps(dict(source=str(native_source),frozen=str(root/'frozen.json'))))
+            native_out=root/'native-report'
+            with patch.object(sys,'argv',['native-report','--config',str(native_config),'--raw',str(native_raw),'--out',str(native_out)]),patch('sys.stdout',io.StringIO()):
+                scope_native_report.main()
+            self.assertEqual(table(native_out/'losses.csv'),[])
+            observations=table(native_out/'kvm.csv')
+            self.assertEqual(observations[0]['passed'],'0');self.assertEqual(observations[0]['fixture_rc'],'7')
+            self.assertEqual(observations[-1]['passed'],'');self.assertEqual(observations[-1]['comparisons'],'')
+            self.assertEqual(table(native_out/'registration.csv')[0]['count'],'999')
+            self.assertEqual(table(native_out/'registration.csv')[0]['registration'],'-1')
+            self.assertEqual(next(row['losses'] for row in table(native_out/'results.csv') if row['metric']=='compiled functions'),'0')
             # Saved argument reports keep false filtering and sorted-shard
             # overwrite order, without applying a compiler scope or a tier.
             historical = dict(id=2, function='μ,f', compiled=True, admitted=True,
