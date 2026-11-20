@@ -176,3 +176,10 @@ symbol strings and frees those strings on request cleanup, removing the fixed
 record-name refusal. The existing export control now exercises actual record
 functions with 1,024-byte names, growth beyond 32 records and a failed string
 allocation, alongside its existing cleanup checks. Confirmation is pending.
+
+Job 1038 compiled kernel `b3974209c` and passed the 44 entry controls, then
+stopped before host-test collection because `/usr/bin/python3` lacks pytest.
+The existing full-test interpreter has pytest/xdist; the retry selects that
+interpreter explicitly. This failure is infrastructure, not a kernel verdict.
+A subsequent source review also removed the last entry-preparation FUNC-kind
+admission predicate; that source change needs object confirmation as well.
