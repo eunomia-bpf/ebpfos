@@ -319,3 +319,18 @@ descriptors instead of refusing the whole map; other known fields and the
 original table remain. The normal BTF resolver's ERR_PTR result is treated as
 unknown metadata in that enumeration, so an unresolved size is not used as a
 stride. No new admission predicate or call-path check is added.
+
+Job1045 confirms the result-metadata removals through55452a544: actual parent
+c7b559dfec, BPF/eBPFOS objects and operations-controller syntax,9.37 seconds,
+16 workers and12GiB. No guest or image/base build was performed.
+
+Kernel eab6ab21d removes the instruction-service program-domain filters and
+the shared component/sleepability/program-type predicate. Five wrappers had
+already become inert after removal of their common filter; the other filters
+still denied services based on component status, attach/program type or
+sleepability. The approved KOperation instruction semantics do not approve
+these separate domain-admission policies. BTF registration and exact semantic
+descriptors remain; opcode/payload checks, proof expansion, faithful native
+emission and its architecture requirements are unchanged. This also removes
+the stale header comment claiming deleted native-closure checks were mandatory.
+The full upstream-diff inventory is still in progress.

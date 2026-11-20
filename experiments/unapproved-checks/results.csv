@@ -13,3 +13,4 @@ a087d55d0a,b47c02e95,1040,Existing focused export test with actual long-name rec
 554d035a65,44c822150,1042,Parallel BPF and eBPFOS and x86 objects plus BTF tools and operations syntax and focused AOT name/cleanup test,0,52.45,raw/steps-kernel-resolver-repair-confirmation-20261120,0
 61702ebd84,d4d5191a8,1043,Parallel x86 JIT objects and focused AOT sizing/name/cleanup host control,0,41.31,raw/steps-kernel-aot-sizing-controls-20261120,0
 841f04be62,f3533b8a3,1044,eBPFOS object compile and operations syntax plus 48 entry-encoding host controls,0,7.27,raw/steps-kernel-rel32-window-controls-20261120,0
+c7b559dfec,55452a544,1045,Parallel BPF and eBPFOS objects plus operations controller syntax after result-metadata refusal removal,0,9.37,raw/steps-kernel-result-metadata-removal-20261120,0

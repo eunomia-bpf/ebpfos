@@ -177,3 +177,20 @@ kernel/bpf/native_abi.h,102,7538567c23,Native pointer-word metadata traversal re
 kernel/bpf/native_abi.h,117,7538567c23,Native pointer-word metadata traversal refused an unresolved embedded member size,none,none,removed,4a981ccab
 kernel/ebpfos/operations.c,198,7538567c23,Operations-map allocation refused the anchor BTF record based on an added VAR-kind preflight,none,none,removed,55452a544
 kernel/ebpfos/operations.c,72,7538567c23,Operations field enumeration refused the whole map on an unknown array-element layout,none,none,removed,55452a544
+kernel/ebpfos/buffer_mov.c,110,7538567c23,Inactive adapter for the deleted service context admission (buffer_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/fault_loads.c,118,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (fault_mov_component_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/fault_rep.c,158,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (rep_component_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/invalid_opcode.c,59,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (ud2_component_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/koperation.c,1604,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (ebpfos_kprog_terminal_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/koperation.c,1749,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (ebpfos_kprog_component_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/locked_bits.c,70,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (locked_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/locked_xchg.c,58,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (xchg_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/percpu_arithmetic.c,163,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (arithmetic_component_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/percpu_cmpxchg.c,114,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (compare_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/percpu_stores.c,177,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (store_component_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/percpu_xadd.c,114,7538567c23,Program type/component/sleepability domain policy for instruction and proof services (xadd_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/rdmsr.c,140,7538567c23,Inactive adapter for the deleted service context admission (rdmsr_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/syscall_kfuncs.h,32,7538567c23,Inactive adapter for the deleted service context admission (ebpfos_syscall_kfunc_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/user_access_window.c,136,7538567c23,Inactive adapter for the deleted service context admission (window_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/wrmsr.c,135,7538567c23,Inactive adapter for the deleted service context admission (wrmsr_context_filter),none,none,removed,eab6ab21d
+kernel/ebpfos/component_context.h,7,7538567c23,"Shared component flag, sleepability, tracing attach-type and program-type domain admission predicate",none,none,removed,eab6ab21d
