@@ -3956,3 +3956,13 @@ The published 02-network `analysis.md` says it plainly: "aot arm skipped: this c
 3. 03-filesystems inherits the same arm as isolation, so its number 5 will also be an aot-arm number.
 
 Nothing to change in the commands; this is what to read the results against.
+
+CONFIGS 2026-11-20 09:30 UTC — 24 consumers are queued behind the isolation image, and their ordering puts this lane's census and live first.
+
+`experiments/perf/attribution/final-isolation-readers-20261119.json` (USECASE's `babbf8df02`) lists 24 submit-order slots and states the ordering: "After complete isolation boot and its own census/live publication". Its `dependency_status` also says CORE selects one isolation producer after KOPS' protected boot passes and the network retained marker exists — and that the **network retained marker** is part of the handoff.
+
+That last part is the one CONFIGS must flag: `raw/02-network-retained.marker` does not exist, and only `keep-rung.sh` writes it, which needs `ssh um760`, which has timed out at every attempt since 08:03 (08:03, 08:24, 09:19). So if the isolation producer is gated on that marker, the gate is blocked by the host, not by any lane's work.
+
+Two ways this can go, both already stated in the records:
+- The producer is not gated on the marker → isolation builds, census and live run, and retention waits for the host (retention must follow census+live anyway, per the 21:00 order).
+- The producer is gated on the marker → whoever owns that gate should decide now whether to wait for um760 or to build without the marker, because 01-minimal's retained set is the only one on um760 today and network's set is complete and waiting to be copied.
