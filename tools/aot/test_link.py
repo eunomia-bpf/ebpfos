@@ -259,6 +259,29 @@ int main() {
     observed=subprocess.check_output(['llvm-readelf-18','--relocations','--symbols',finished],text=True)
     assert 'external' in observed and '__SCT__sample' in observed and 'key' in observed
 
+    from tools.aot.native_sequence import merge_native
+    assembly=tmp_path/'native-sequence.S'
+    assembly.write_text('.comm native_storage,8,8\n.text\n.local fragment\n.type fragment,@function\nfragment: mov native_storage(%rip),%eax\nret\n.size fragment,.-fragment\n.section .note.GNU-stack,"",@progbits\n')
+    native_object=tmp_path/'native-sequence.o'
+    subprocess.run(['clang-18','-c',assembly,'-o',native_object],check=True)
+    payload=native_object.read_bytes();native=ELF(payload)
+    code=next(section.data for section in native.sections if section.name=='.text')
+    transport=ELF.empty();text=transport.add_section('.text',code,flags=6,align=8)
+    transport.add_global('root',text,size=len(code));transport.symbols[-1][1]=0x12
+    header=struct.Struct('<IIHH7I4H4I');values=[0]*19;values[5]=header.size;values[6]=len(payload)
+    record=header.pack(*values)+payload
+    note=struct.pack('<4I',0,99,1,7)+struct.pack('<4I',0,len(record),len(native.sections),0)+struct.pack('<'+'I'*len(native.sections),*([0]*len(native.sections)))+record
+    transport.add_section('.bpf.aot.native',note)
+    merge_native(transport,owner='root')
+    retained=tmp_path/'native-sequence-retained.o';transport.write(retained)
+    result=ELF(retained)
+    common=next(symbol for symbol in result.symbols if result.symbol_name(symbol)=='native_storage')
+    assert common[3]==0xfff2 and common[4:6]==[8,8]
+    source=tmp_path/'native-sequence-main.c';source.write_text('extern unsigned long native_storage;extern unsigned root(void);int main(void){native_storage=7;return root()!=7;}\n')
+    executable=tmp_path/'native-sequence-check'
+    subprocess.run(['clang-18','-no-pie',source,retained,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
+
 
 def test_identity_relocations_and_init_lifetime(tmp_path):
     source = tmp_path/'source.c'

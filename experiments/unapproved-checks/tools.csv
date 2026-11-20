@@ -525,3 +525,4 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/discovery/binding_domains.py:215,Refuses repeated inventory names before reporting binding observations,none,deleted
 51a54a96bb,tools/componentizer/discovery/binding_domains.py:222,Requires every requested frozen name before reporting available binding observations,none,deleted
 51a54a96bb,tools/eval/whole_image/regression_sources.py:85,Refuses a diagnostic regression extract after writing at a fixed byte threshold,none,deleted
+51a54a96bb,tools/aot/native_sequence.py:34,Refuses native-sequence metadata by extra magic version and reserved-field predicates before ordinary decoding,none,deleted

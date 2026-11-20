@@ -31,8 +31,6 @@ def merge_native(image, owner=None):
         return
     data = note.data
     magic, version, count, reserved = struct.unpack_from('<4I', data)
-    if (magic, version, reserved) != (0x314A534E, 1, 0):
-        raise ValueError('unknown JIT native-sequence export format')
     text = next(i for i, s in enumerate(image.sections) if s.header[2] & 4)
     function = owner or next(image.functions())[1]
     main = bytearray(image.sections[text].data)
@@ -109,7 +107,7 @@ def merge_native(image, owner=None):
             elif section == 0:
                 # Preserve the native symbol name for the final kernel link.
                 pass
-            elif section == 0xfff1:
+            elif section in (0xfff1,0xfff2):
                 name = unique if local else name
             else:
                 if section not in remap:
@@ -119,7 +117,8 @@ def merge_native(image, owner=None):
             if section == 0xfff1:
                 image.add_absolute(name, value)
             else:
-                image.add_global(name, section, value, sym[5])
+                image.add_global(name,section,value,sym[5])
+                if section==0xfff2:image.symbols[-1][3]=0xfff2
             if section == 0:
                 image.symbols[-1][1] = sym[1]
             elif sym[1] & 15 != 3:
