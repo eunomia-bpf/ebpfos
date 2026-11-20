@@ -115,7 +115,7 @@ int main(int argc,char **argv) {
   for(bool reverse:{false,true}) {
    auto &from=reverse?z:a;auto &to=reverse?a:z;
    output<<"static int rt_migrate_"<<(reverse?"reverse":"forward")<<"_copy(const struct "<<from.name<<" *restrict source, struct "<<to.name<<" *restrict target, "
-    <<value_layout::stateValueType(z.name,added->name)<<(reverse?" *":" ")<<"added_value) {\n if (!source || !target) return -22;\n";
+    <<value_layout::stateValueType(z.name,added->name)<<(reverse?" *":" ")<<"added_value) {\n";
    output<<" __builtin_memset(target,0,sizeof(*target));\n";
    if(guarded)for(auto &leaf:guardedCopies) {
     auto path=leaf.path.substr(1);

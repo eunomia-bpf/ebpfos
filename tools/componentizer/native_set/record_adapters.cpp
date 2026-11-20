@@ -210,10 +210,9 @@ int main(int argc,char **argv) {
         }
         if(!btf_vlen(type))shim+="void";
         shim+=") {\n  struct "+record+" *frame = "+allocation+"();\n";
-        shim+="  if (!frame) { bpf_ebpfos_kop_ud2_terminal(); __builtin_unreachable(); }\n";
         for(unsigned i=0;i<btf_vlen(type);++i)
           shim+="  frame->arg"+std::to_string(i)+" = arg"+std::to_string(i)+";\n";
-        shim+="  int status = "+symbol+"(frame);\n  if (status) { "+release+"(frame); bpf_ebpfos_kop_ud2_terminal(); __builtin_unreachable(); }\n";
+        shim+="  (void)"+symbol+"(frame);\n";
         if(type->type)shim+="  "+valueName(type->type)+" result = frame->result;\n";
         shim+="  "+release+"(frame);\n  return"+(type->type?std::string(" result"):std::string())+";\n}\n";
         auto before=body.rfind("#else\n");body.insert(before,shim);
@@ -221,14 +220,7 @@ int main(int argc,char **argv) {
       }
       body+="__attribute__((__noinline__,__used__)) struct "+record+" *"+allocation+"(void) { return __ebpfos_native_frame_alloc(sizeof(struct "+record+")); }\n";
       body+="__attribute__((__noinline__,__used__)) void "+release+"(struct "+record+" *frame) { __ebpfos_native_frame_free(frame); }\n";
-      body+="__attribute__((__noinline__,__used__)) int "+symbol+"(struct "+record+" *frame) {\n  if (!frame) return -22;\n";
-      for(unsigned i=0;i<btf_vlen(type);++i) {
-        auto *argument=image.type(image.strip(btf_params(type)[i].type));
-        // Ordinary native pointer arguments are nonnull at the original
-        // kfunc boundary. The frame's construction phase is nullable, so the
-        // generated native bridge must check before calling the original.
-        if(argument && btf_is_ptr(argument))body+="  if (!frame->arg"+std::to_string(i)+") return -22;\n";
-      }
+      body+="__attribute__((__noinline__,__used__)) int "+symbol+"(struct "+record+" *frame) {\n";
       row["allocation"]=allocation;row["release"]=release;
       row["allocation_flags"]="KF_ACQUIRE | KF_RET_NULL";row["release_flags"]="KF_RELEASE";
     } else body+="__attribute__((__noinline__,__used__)) void "+symbol+"(struct "+record+" *frame) {\n  ";

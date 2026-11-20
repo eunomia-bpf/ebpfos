@@ -31,11 +31,9 @@ __attribute__((noinline)) int RT_EPOCH_ENTRY(unsigned int action)
 #endif
  if(action==RT_EPOCH_COMMIT_ONLY)
   return RT_EPOCH_COMMIT(&workspace.target,sizeof(workspace.target),RT_EPOCH_REVERSE);
- if(action!=RT_EPOCH_APPLY&&action!=RT_EPOCH_PREPARE_ONLY)return -22;
  error=RT_EPOCH_PREPARE(&workspace.source,sizeof(workspace.source));
  if(error)return error;
  count=workspace.source.header.count;
- if(count>RT_EPOCH_CAPACITY)return -7;
  workspace.target.header.count=count;workspace.target.header.reserved=0;
 #pragma clang loop unroll(disable)
  for(i=0;i<count;++i){
