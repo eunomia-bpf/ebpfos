@@ -373,3 +373,48 @@ answer and not an artifact of either stage.
 Prior rows show what this stage reported when it had a real verdict record: 02-network
 2026-11-15-02 published `verified` 26,863 here, so a populated build-time column is the normal
 state, and blank since 2026-11-16 is the regression the export-label change introduced.
+
+## 2026-11-20: the 117 definitions of the live transaction without a receipt
+
+The live run (job 1620, ended 11-20 05:31) split 25,030 planned definitions into leaf pieces; the
+terminal leaves that could not split further and still failed are 129 pieces naming 129 distinct
+definitions. Each joins as `unknown`, never 0, because a piece without a receipt establishes no
+accepted program. The coordinator asked for the 117 counted at 05:18; the raw holds 129 today, and
+the difference is 12 pieces the resume retry (`--resume` in `live-interrupted-000`) recovered. What
+the 129 are, by cause, each read from the piece's own `run/link.rc.gz`, `run/controller.stderr.gz`
+and `run-output.tar.gz:kernel.log`:
+
+| Cause | Pieces | Named definitions (examples) | Evidence |
+|---|---:|---|---|
+| guest OOM: `image-link` killed, `link.rc=137` | 113 | x86_schedule_events; hpet_cpuhp_online; csum_partial; bpf_clear_singular_ids | dmesg `oom-kill:...task=image-link`, `Out of memory: Killed process 72 (image-link)` |
+| rc=1: no legacy compiler stack size (BTF frames check) | 15 | get_reg_offset; rb_irq_work_queue; default_do_nmi; writeback_inodes_wb | controller.stderr `object-0_NNN.o: no legacy compiler stack size for <fn>; kernel checks BTF frames` |
+| no `link.rc` recorded (interrupted) | 1 | sock_map_free | piece has no run receipt at all |
+| **total** | **129** | | |
+
+Sizes and memory, per piece:
+
+- Object size does not predict the OOM. The 113 OOM pieces load objects of median 21,192 B
+  (p90 72,696 B), against a corpus median of 18,552 B (p90 58,320 B); both spread over the same
+  range (OOM min 10,656 B, max 283,208 B).
+- The killed `image-link` itself is small at the kill: `total-vm` 16,096–17,008 kB (mean 16,166),
+  `anon-rss` 1,156–5,532 kB (mean 3,827) across the 113. It is not the process that holds the
+  memory.
+- The memory is guest kernel slab. At every one of the 113 kills, `slab_unreclaimable` reads
+  5,892–5,914 MiB of the 6,144 MiB guest (`-m 6144`), `slab_reclaimable` 0, free 15–21 MiB,
+  `unevictable` 5 MiB; `image-link`'s own rss is a few MiB. The OOM is CONSTRAINT_NONE inside the
+  guest: the piece's loads filled unreclaimable kernel slab, so whichever definition loads next is
+  killed, and the piece's first-named function is the record's label, not the memory's owner.
+- The 113 therefore share one mechanism, not 113 causes. Per piece, the named function is one name
+  from a piece holding up to 150 loads (GUEST_LOAD_CEILING); the tier of the 113 named names is
+  `pipeline_bug` for 112 and one name absent from `tier-check.csv` (cell_abi_type_alignment.11938, a
+  compiler-generated local). The named names lean `pipeline_bug` because that tier dominates the
+  piece contents, not because the OOM selects them.
+- The 15 rc=1 pieces are different: each names one definition whose own object fails the kernel's
+  BTF frames check (`no legacy compiler stack size`); 10 of the 15 are `verified` and 5 `trusted`.
+  Their host peak RSS is 299–4,450 MiB (median 312 MiB), i.e. they complete normally and return
+  rc=1. All 15 carry the frames message; 5 of them also print `libbpf: failed to load object` for
+  the same object on the line before it.
+
+The number the row publishes is unaffected: `live` counts `published=1`, and none of the 129 has a
+receipt, so they read `unknown` in the joined transaction (the `missing_same_image_transaction_receipt`
+class, 1,951 definitions at publish time) and no 0 is claimed for them.

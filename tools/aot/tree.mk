@@ -105,7 +105,17 @@ sync:
 $(T)/pahole: FORCE
 	$(PYTHON) -m tools.toolchain pahole --output $@
 
-native: sync $(T)/pahole
+# The Native link and every reader below take their configuration from
+# $(T)/kernel.config, and until 2026-11-20 that file had no rule at all: it
+# appeared only when someone typed `make config`. A census submitted as
+# RUNG=04-isolation then read whichever configuration the tree happened to
+# hold and labelled the result isolation (the censuses on disk separate
+# cleanly -- PTVIEW 0/0/0, 0/1/0, 1/1/1 -- so the file, not the label, says
+# what was measured). `config` is that file's one writer; making it a
+# prerequisite of the targets that read it runs it first, and
+# write_if_changed keeps an unchanged rung's bytes and mtime, so a repeat
+# costs the 10 s configure and wakes nothing downstream.
+native: sync $(T)/pahole config
 	$(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
 	  --inputs $(IN) --config $(T)/kernel.config --native-ir $(IN)/linked-ir.bc \
 	  --pahole scripts/pahole-globals.sh --pahole-binary $(T)/pahole --native-only --jobs $(JOBS)
