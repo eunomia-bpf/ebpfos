@@ -175,3 +175,5 @@ kernel/bpf/verifier.c,23211,7538567c23,Inactive input-relative result identity c
 kernel/bpf/verifier.c,23235,7538567c23,Inactive permanent-result provenance comparison whose success and failure arms both accepted,none,none,removed,379aa912b
 kernel/bpf/native_abi.h,102,7538567c23,Native pointer-word metadata traversal refused an unresolved or zero-stride array element,none,none,removed,4a981ccab
 kernel/bpf/native_abi.h,117,7538567c23,Native pointer-word metadata traversal refused an unresolved embedded member size,none,none,removed,4a981ccab
+kernel/ebpfos/operations.c,198,7538567c23,Operations-map allocation refused the anchor BTF record based on an added VAR-kind preflight,none,none,removed,55452a544
+kernel/ebpfos/operations.c,72,7538567c23,Operations field enumeration refused the whole map on an unknown array-element layout,none,none,removed,55452a544
