@@ -743,7 +743,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_roots.h:202,Remaining: opaque additions need a side-field initialization/lifetime policy,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:207,Remaining: opaque field representation requires migration,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:273,Remaining: unaccounted opaque state access needs another layout policy,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:20,Remaining: object side fields require matching little-endian 64-bit pointer ABIs,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:20,object side fields require matching little-endian 64-bit pointer ABIs,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,pending
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,pending
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:51,Remaining: added object field needs a full-width integer,none,pending
@@ -757,7 +757,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/pointer_core.h:197,Remaining: added or removed argument fields require another layout policy,none,pending
 51a54a96bb,tools/componentizer/migrate/pointer_core.h:201,Remaining: changed argument field representation requires migration,none,pending
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:25,Remaining: field has no source member index,none,pending
-51a54a96bb,tools/componentizer/migrate/core_fields.cpp:45,Remaining: CO-RE needs the same named source record,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:45,CO-RE needs the same named source record,none,deleted
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:50,Remaining: changed field representation requires migration,none,pending
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:55,Remaining: CO-RE needs the original storage class,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:15,Remaining: missing nonnegative geometry: ,none,pending

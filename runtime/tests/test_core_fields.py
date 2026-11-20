@@ -13,9 +13,9 @@ def test_static_field_core(tmp_path):
 struct unrelated { word *pointer; }; struct unrelated untouched;
 word unrelated(void){return untouched.pointer!=0;}
 '''
-    def source(label,fields,extra='',triple='bpf'):
+    def source(label,fields,extra='',triple='bpf',record='object'):
         path=tmp_path/(label+'.c')
-        path.write_text(common+'struct object {'+fields+'};\nstruct object state={.value=5,.other=19};\n'
+        path.write_text(common+'struct '+record+' {'+fields+'};\nstruct '+record+' state={.value=5,.other=19};\n'
                         'word update(word x){__atomic_fetch_add(&state.value,x,__ATOMIC_SEQ_CST);return state.value+3*state.other;}\n'+extra)
         subprocess.run(['clang-18','-target',triple,'-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/(label+'.bc')],check=True)
         return tmp_path/(label+'.bc')
@@ -34,7 +34,7 @@ word unrelated(void){return untouched.pointer!=0;}
 
     # A conservative original alignment reaches the real Native backend.
     native_old=source('native-old','word value;word other;',triple='x86_64-unknown-linux-gnu')
-    native_new=source('native-new','word other;word value;',triple='x86_64-unknown-linux-gnu')
+    native_new=source('native-new','word other;word value;',triple='x86_64-unknown-linux-gnu',record='renamed_object')
     text=subprocess.check_output(['llvm-dis-18',native_old,'-o','-'],text=True)
     line=next(line for line in text.splitlines() if line.startswith('@state ='))
     lowered=re.sub(r'align \d+','align 1',line);assert lowered!=line

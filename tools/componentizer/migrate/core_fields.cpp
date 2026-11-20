@@ -41,8 +41,6 @@ int main(int argc,char **argv) {
    auto old=record(*original,before->getDataLayout()),next=record(global,layout);
    auto *oldType=cast<DICompositeType>(plain(old.debug->getVariable()->getType()));
    auto *newType=cast<DICompositeType>(plain(next.debug->getVariable()->getType()));
-   if(newType->getName().empty()||newType->getName()!=oldType->getName())
-    throw std::runtime_error("CO-RE needs the same named source record");
    bool moved=false;
    for(auto &[name,field]:old.fields) {
     auto &other=next.fields.at(name);

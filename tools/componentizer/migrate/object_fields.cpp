@@ -15,9 +15,6 @@ int main(int argc,char **argv) {
   LLVMContext context;SMDiagnostic diagnostic;auto before=parseIRFile(argv[1],diagnostic,context),after=parseIRFile(argv[2],diagnostic,context);
   if(!before||!after){diagnostic.print(argv[0],errs());return 2;}
   const auto &layout=after->getDataLayout();
-  if(layout.getStringRepresentation()!=before->getDataLayout().getStringRepresentation()||
-     !layout.isLittleEndian()||layout.getPointerSizeInBits()!=64)
-   throw std::runtime_error("object side fields require matching little-endian 64-bit pointer ABIs");
   auto *oldState=description(*before,argv[7]),*newState=description(*after,argv[7]);
   auto *oldOwner=description(*before,argv[5]),*newOwner=description(*after,argv[5]);
   std::set<std::pair<DIType *,DIType *>> seen;
@@ -118,14 +115,14 @@ int main(int argc,char **argv) {
   auto *cu=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"LLVM object side-field lowering",false,"",0);
   auto *forward=debug.createReplaceableCompositeType(dwarf::DW_TAG_structure_type,view->getName(),cu,file,0);
   SmallVector<Metadata *,8> members;
-  auto *oldPointer=debug.createPointerType(oldState,64);
-  members.push_back(debug.createMemberType(forward,"original",file,0,64,64,0,DINode::FlagZero,oldPointer));
+  auto *oldPointer=debug.createPointerType(oldState,layout.getPointerSizeInBits());
+  members.push_back(debug.createMemberType(forward,"original",file,0,layout.getPointerSizeInBits(),layout.getPointerABIAlignment(0).value()*8,0,DINode::FlagZero,oldPointer));
   for(auto &[name,field]:additions)members.push_back(debug.createMemberType(forward,name,file,0,field.size*8,
    layout.getABITypeAlign(field.type).value()*8,positions->getElementOffsetInBits(indexes.at(name)),DINode::FlagZero,field.debug));
   auto *viewDebug=debug.createStructType(cu,view->getName(),file,0,layout.getTypeAllocSizeInBits(view),
    layout.getABITypeAlign(view).value()*8,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
   debug.replaceTemporary(TempDIType(forward),viewDebug);debug.retainType(viewDebug);
-  auto *viewPointer=debug.createPointerType(viewDebug,64);json::Array accessesReport,storage;
+  auto *viewPointer=debug.createPointerType(viewDebug,layout.getPointerSizeInBits());json::Array accessesReport,storage;
   for(auto &plan:plans) {
    // The loaded pointer now denotes the physical side view, not the logical
    // expanded source record. Do not retain its old size/alignment promises.
@@ -160,7 +157,7 @@ int main(int argc,char **argv) {
   if(model->hasFnAttribute(Attribute::NoRedZone))init->addFnAttr(Attribute::NoRedZone);
   for(auto name:{"target-cpu","target-features","tune-cpu","frame-pointer","function-return"})
    if(model->hasFnAttribute(name))init->addFnAttr(model->getFnAttribute(name));
-  auto *voidPointer=debug.createPointerType(nullptr,64);auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
+  auto *voidPointer=debug.createPointerType(nullptr,layout.getPointerSizeInBits());auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
   auto *scope=debug.createFunction(cu,init->getName(),init->getName(),file,1,debug.createSubroutineType(debug.getOrCreateTypeArray({integer,voidPointer,voidPointer,voidPointer})),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
   init->setSubprogram(scope);builder.SetInsertPoint(BasicBlock::Create(context,"entry",init));builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
   builder.CreateStore(init->getArg(0),builder.CreateStructGEP(view,init->getArg(1),0));
