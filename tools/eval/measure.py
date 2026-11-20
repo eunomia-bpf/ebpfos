@@ -56,8 +56,6 @@ def command(module, options, *subcommands):
 
 def memory_record(raw, stage):
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('Less than 6 GB available; memory-heavy step was not started')
     (raw/(stage+'-memory.txt')).write_text(memory)
 
 
@@ -757,20 +755,11 @@ def image_identity(raw):
 
 
 def retain_image_inputs(raw, observed, *, resume=False):
-    """Keep a stage cohort tied to its recorded file observations."""
+    """Retain file observations without making them a resume precondition."""
     raw = Path(raw)
     raw.mkdir(parents=True, exist_ok=True)
     inputs_path = raw/'image-inputs.json'
-    if resume:
-        if not inputs_path.is_file():
-            print('retained attempt has no image input observations; '
-                  'report its retained results without resuming execution', file=sys.stderr)
-            return False
-        if json.loads(inputs_path.read_text()) != observed:
-            print('image inputs changed since the retained attempt; '
-                  'report its retained results without resuming execution', file=sys.stderr)
-            return False
-    else:
+    if not resume:
         if inputs_path.exists() and json.loads(inputs_path.read_text()) != observed:
             index = 0
             while (raw/f'image-inputs-previous-{index:03d}.json').exists():
@@ -787,11 +776,7 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
         # live stage reruns nothing, and the boot stage still measures this image.
         config = dict(config, live=dict(config['live'], retained_raw=str(Path(live_raw).resolve())))
     output, raw = Path(output), Path(raw)
-    # Before overwriting reports or reading an ELF, distinguish the old boots
-    # from today's files at the same paths. --republish reads retained rows
-    # without reaching this execution path, including legacy raw folders.
-    if not retain_image_inputs(raw, image_inputs(config), resume=resume):
-        return 1
+    retain_image_inputs(raw, image_inputs(config), resume=resume)
     from tools.eval.function_table import load
     if resume:
         # Only this attempt's saved observation describes its source record.

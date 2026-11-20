@@ -1,0 +1,10 @@
+{
+  "operator_order": "改成我没说的都禁止加, 去把所有我没批准的都删掉",
+  "operator_date": "2026-11-20",
+  "source_revision": "51a54a96bb",
+  "lane": "USECASE",
+  "scope": ["tools/aot", "tools/componentizer", "runtime", "generated code", "tools/eval", "tools/jobs"],
+  "inventory": "tools.csv",
+  "status": "in_progress",
+  "validation": "make -n of build targets and focused unit tests; no image build"
+}

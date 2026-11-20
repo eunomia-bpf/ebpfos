@@ -452,8 +452,7 @@ def main(argv=None):
     images = dict(native_vmlinux=inputs/'native.vmlinux', boot=dict(
         native_image=inputs/'native.bzImage', aot_image=inputs/'aot.bzImage',
         aot_vmlinux=inputs/'aot.vmlinux'))
-    if not retain_image_inputs(raw, image_inputs(images), resume=args.resume):
-        return 1
+    retain_image_inputs(raw, image_inputs(images), resume=args.resume)
     cut = batches(tree, args.census)
     if args.from_work:
         cut = replay_batches(cut, args.from_work)
