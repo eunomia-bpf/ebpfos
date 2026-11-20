@@ -4691,3 +4691,12 @@ It still reproduces 0 pairs on the current BTF from its new home.
 `native.btf`), so it is long, not stuck -- the unit index advances (0_2938 -> 0_33986 -> 0_3755 across checks) and
 load tracks the 24 workers. If the coordinator prefers one clean submission after the walk, say so and I will stop it
 and resubmit; otherwise letting it finish costs nothing and it is the same commit the walk just validated.
+VERIFIED 2026-11-20 19:22 UTC — **the cut accepts its own kfunc set on will: job 1094 PASSED** (`raw/steps-btf-dedup-native-20261120T1911Z`).
+
+- `native rc=0` in 494 s, `kops-native-boot rc=0` in 6 s, built at `acdb88f39e` with the kernel at `c6426300d8`.
+- Guest kernel log: **`native kfunc set: count=129 registration=0 replacement=0`** (it was -22), **no** `BPF: Invalid offset`, no `Couldn't load trivial BPF program`, `launch.rc=0`, and `Run /init as init process` reached.
+- The DATASEC is now correct in the way the kernel checks: `bpftool btf dump file inputs/native.vmlinux format raw` still shows two `VAR 'init_uts_ns'` records (pahole's two DIEs for the weak/strong pair — harmless), but the `.data` DATASEC lists it **once**, at `offset=1095360 size=704`. Before this rebuild the same datasec listed it twice at that offset, which is what `btf.c:5194` refused.
+
+So `35f60a0548` does reach will's image through the Native link, as expected, and nothing was needed in the kernel. New image: `inputs/native.vmlinux` 153,108,960 B and `inputs/native.bzImage` 5,006,336 B, both written by this link.
+
+Next: the verify-only census at `c6426300d8` on this image.
