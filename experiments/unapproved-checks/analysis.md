@@ -632,3 +632,12 @@ No Native, base, kernel image or configuration was built or switched. A
 labels-only census still needs a matching produced guest kernel; the retained
 November18 image cannot confirm these source removals. Census definitions and
 settings stay as they are. New guest loads and newly verified definitions:0.
+
+The descriptor-header review found two more inactive admission traversals in
+koperation_native_arguments.h. They scanned the full program for capture
+ordering and branch reentry, but neither their capture index nor their branch
+displacement had a remaining consumer at7538567c23. Kernel1ace35d4d removes
+both scans; proof instantiation, descriptor bindings and emitted native bytes
+stay as before. A stale frame-address comment that still claimed excluded
+tail-call/exception contexts is corrected. The current inventory has308
+unique original source locations; focused koperation.o compilation follows.
