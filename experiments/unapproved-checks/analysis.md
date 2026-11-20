@@ -928,3 +928,13 @@ KOperation and upstream explicit probe instruction semantics stay unchanged.
 This preserves the approved compiled-definition protection and deletes extra
 ordinary-code runtime checking. Focused BPF/eBPFOS/JIT compilation follows.
 Measurement definitions/defaults are unchanged; guest evidence awaits the cut.
+
+Job1085 passed the BPF/eBPFOS/x86 JIT object set on5b6c74a6e in9.38seconds.
+Its process-tree RSS peak was2823852KiB, with at least27812MiB host memory
+available. Current tools.jobs records the declared12GiB budget as observation
+only, so this report does not claim cgroup enforcement. Earlier raw observations
+retain their original memory mechanism. The inventory is370 original sites:
+336 removed,27 retained KOperation semantic recognizers,4 retained protections,
+2 identified upstream relaxations and1 pending rel8 encoder. All55 job
+observations1031–1085 remain. No new image, boot, census or definition verdict
+is claimed before the09:00UTC cut.
