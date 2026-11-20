@@ -18,6 +18,8 @@ compared with their original bodies before an added diff line is classified.
 | --- | --- | --- |
 | `7e6e7e8a9` | Removed four component-frame compilation assertions, component-specific context admission and owner-based syscall write exclusion | Source change committed and pushed; focused build and verify-only census pending |
 | `8c8269b7e` | Deleted map exclusivity gates, counters and release warnings; restored upstream map-in-map deferred freeing | Source change committed and pushed; focused Kbuild confirmation pending |
+| `8a748c17e` | Removed transaction parameter/encoding/count/preflight restrictions and project transaction lockdep assertions | Focused Kbuild confirmation pending |
+| `a6aac1673` | Removed linked-register compile assertion and added native-argument register write exclusion | Focused Kbuild confirmation pending |
 
 This inventory is in progress, not a completed audit. The first change covers
 the policies above; the remaining kernel diff is still being reviewed. No
@@ -33,3 +35,14 @@ still uses upstream's `free_after_mult_rcu_gp`/`free_after_rcu_gp` selection and
 
 `kops-kernel-objects` in the existing KOPS make include provides focused Kbuild
 confirmation in the sole existing build directory. It builds objects only.
+
+Initial object job 1031 stopped before compilation because `MAKEFILES=...` was
+passed as a step rather than through the environment. Its raw output is retained
+at `raw/steps-kernel-check-removal-20261120`. The corrected job passes the make
+include through the environment. The wrapper's `image` target receives only
+`IMAGE_TARGETS=kops-kernel-objects`; it selects no image build or image boot.
+
+The upstream `__text_poke` byte-comparison `BUG_ON` was moved to the Native
+backing by the project. Its two-page form retains that upstream behavior; it is
+not an added eBPFOS refusal. Similarly, changing `BPF_REG_FP + 1 != MAX_BPF_REG`
+to `BPF_REG_FP >= MAX_BPF_REG` relaxes an upstream compile assertion and stays.
