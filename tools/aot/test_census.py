@@ -101,6 +101,14 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert files[snapshot.name] == str(snapshot)
         assert read_entry_program(snapshot) == 'entry'
         assert load_sections(files) == {'entry-0': {'entry': '.text'}}
+    # A complete name/value pair needs no additional terminal NUL to be read.
+    from tools.aot.elf import ELF
+    image=ELF(snapshot,machine=247)
+    for section in image.sections:
+        if section.name=='.BPF.native_sections':section.data=section.data.rstrip(b'\0')
+    nonterminated=tmp_path/'nonterminated.o';image.write(nonterminated)
+    assert read_entry_program(nonterminated)=='entry'
+    assert load_sections({**files,snapshot.name:str(nonterminated)})=={'entry-0':{'entry':'.text'}}
     # Replayed components use the same transaction preparer, including its
     # operations, authority and native-member records, after input replacement.
     from tools.eval.whole_image.component_replay import prepare_replay

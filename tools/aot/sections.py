@@ -15,8 +15,6 @@ def _read_sections(image, record_section):
         if section.name != record_section:
             continue
         fields = section.data.split(b'\0')
-        if fields[-1] or len(fields) % 2 != 1:
-            raise ValueError('malformed compiler section records: '+record_section)
         for offset in range(0, len(fields)-1, 2):
             name, value = (field.decode() for field in fields[offset:offset+2])
             result[name] = value

@@ -250,3 +250,4 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/elf.py:327,Refuses BTF extension headers by exact protocol values,none,deleted
 51a54a96bb,tools/aot/elf.py:344,Refuses BTF extension records whose stride has extra fields,none,deleted
 51a54a96bb,tools/aot/elf.py:361,Refuses decoded BTF extension ranges by exact byte-end equality,none,deleted
+51a54a96bb,tools/aot/sections.py:19,Refuses complete compiler section record pairs by trailing-NUL and field-count preflight,none,deleted
