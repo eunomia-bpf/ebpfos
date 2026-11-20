@@ -28,7 +28,7 @@ unaffected tasks (operator, 2026-10: "去做, 自己调整, 以后不要问我")
 
 ## Rule hygiene
 
-The operator, 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看"; then, on the relaxations of b907d6efa3: "这些是我的原话. 这些不能还款[放宽]", "kops 确实没有退役.", "确保没有做错, 并且每一个原话都记录下来". Then: "不新建 worktree 结果一出来就提交, 有更改就提交 git, 但不能改论文 不许 revert 提交 都是我的原话. 我没说的不能收紧, 可以放宽 这个你自己斟酌一下, 可以按照我的意思来, 但是有可能你检查不完全导致出错, 自己判断, 要不还是不要放宽, 除非 blovk 了. 这些是要记录在 workspace 里面, 全部适用的". A rule that cites the operator's words stays as written. No rule is tightened; a rule is relaxed only when it blocks work. Every rule names the operator words it comes from, or says that it is a coordinator rule (operator, 2026-09-25: "明确反对过多的规则相互干扰").
+The operator, 2026-11-14 (relayed by the kprog coordinator): "我没说的不能收紧, 可以放宽"; "还有没有过于严格的自我限制? 去看看, 所有实验也得看看"; then, on the relaxations of b907d6efa3: "这些是我的原话. 这些不能还款" (the coordinator reads 还款 as 放宽), "kops 确实没有退役.", "确保没有做错, 并且每一个原话都记录下来". Then: "不新建 worktree 结果一出来就提交, 有更改就提交 git, 但不能改论文 不许 revert 提交 都是我的原话. 我没说的不能收紧, 可以放宽 这个你自己斟酌一下, 可以按照我的意思来, 但是有可能你检查不完全导致出错, 自己判断, 要不还是不要放宽, 除非 blovk 了. 这些是要记录在 workspace 里面, 全部适用的". A rule that cites the operator's words stays as written. No rule is tightened; a rule is relaxed only when it blocks work. Every rule names the operator words it comes from, or says that it is a coordinator rule (operator, 2026-09-25: "明确反对过多的规则相互干扰").
 
 Keep rules few and non-contradictory. Before adding one, delete or merge an
 existing rule covering the same ground; each rule lives in exactly one place,
