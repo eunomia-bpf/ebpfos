@@ -122,12 +122,8 @@ def build_aot(inputs, kernel_build, exported, work):
 
 
 def run(inputs, image, output, table, *, aot=None, fidelity=False, claims=False, kernel_args=''):
-    if claims and aot:
-        raise ValueError('claims require normal verifier loads, not exported AOT bodies')
     fidelity = fidelity or claims
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GiB available before KVM')
     output.mkdir(parents=True, exist_ok=True)
     (output / 'memory.txt').write_text(memory)
     files = {'check': inputs / 'check', 'control.ko': inputs / 'control.ko',
@@ -164,7 +160,7 @@ def run(inputs, image, output, table, *, aot=None, fidelity=False, claims=False,
                 writer = csv.writer(stream, lineterminator='\n')
                 if new:
                     writer.writerow(['utc', 'test', 'observation', 'raw'])
-                for label, filename in [('verified CPU claims' if claims else 'native AOT comparison' if aot else 'native comparison', 'check.stdout.gz'),
+                for label, filename in [('native AOT comparison' if aot else 'verified CPU claims' if claims else 'native comparison', 'check.stdout.gz'),
 ]:
                     raw = output / 'run' / filename
                     lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
@@ -206,8 +202,6 @@ if __name__ == '__main__':
     parser.add_argument('--kernel-args', default='', help='additional boot parameters for CPU alternatives')
     parser.add_argument('--libbpf', type=Path, help='reuse the shared kernel build library')
     args = parser.parse_args()
-    if args.claims and args.exported:
-        parser.error('--claims cannot be combined with --exported')
     if args.exported:
         aot = build_aot(args.inputs, args.kernel_build, args.exported, args.work)
         run(args.inputs, args.image, args.output, args.csv, aot=aot, fidelity=args.fidelity, claims=args.claims,

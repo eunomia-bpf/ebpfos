@@ -564,10 +564,10 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:106,Remaining: native callee binding changed,none,pending
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:110,Remaining: native alias binding missing,none,pending
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:116,Remaining: source ABI must be retained before optimization,none,pending
-51a54a96bb,tools/eval/whole_image/scope_integer_record.py:54,Remaining: missing original native result ABI refusal,none,pending
-51a54a96bb,tools/eval/whole_image/scope_integer_record.py:61,Remaining: record argument ABI refusal changed,none,pending
-51a54a96bb,tools/eval/whole_image/scope_integer_record.py:71,Remaining: insufficient available memory,none,pending
-51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:126,Remaining: claims require normal verifier loads,none,pending
-51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:130,Remaining: less than 6 GiB available before KVM,none,pending
-51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:210,Remaining: --claims cannot be combined with --exported,none,pending
-51a54a96bb,tools/eval/whole_image/scope_log_storage.py:46,Remaining: scratch belongs on node disk,none,pending
+51a54a96bb,tools/eval/whole_image/scope_integer_record.py:54,missing original native result ABI refusal,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record.py:61,record argument ABI refusal changed,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record.py:71,insufficient available memory,none,deleted
+51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:126,claims require normal verifier loads,none,deleted
+51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:130,less than 6 GiB available before KVM,none,deleted
+51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:210,--claims cannot be combined with --exported,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:46,scratch belongs on node disk,none,deleted

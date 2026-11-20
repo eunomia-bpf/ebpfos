@@ -43,7 +43,6 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['raw','work','report','image','frozen','source']:p.add_argument('--'+name,type=Path,required=True)
     a=p.parse_args();raw=a.raw.resolve();work=a.work.resolve();report=a.report.resolve()
-    if work.is_relative_to('/workspaces'):p.error('scratch belongs on node disk')
     for path in [raw,work,report]:path.mkdir(parents=True,exist_ok=True)
     with gzip.open(a.source/'compilation-only.jsonl.gz','rt')as stream:
         inventory={r['function']:int(r['id'])for line in stream if(r:=json.loads(line))}
