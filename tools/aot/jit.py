@@ -16,8 +16,6 @@ from tools.aot.native_sequence import merge_native
 def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
     image = ELF(source)
     functions = list(image.functions())
-    if len(functions) != 1:
-        raise ValueError('one JIT function per input object is required')
     symbol, function, text, start, size = functions[0]
     merge_native(image, owner)
     if section is not None:
@@ -32,8 +30,6 @@ def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
     offsets = struct.unpack('<' + 'I' * (len(offsets_section.data) // 4), offsets_section.data)
 
     def point(insn):
-        if not isinstance(insn, int) or not 0 <= insn < len(offsets):
-            raise ValueError('patch site outside the rewritten program')
         return offsets[insn]
 
     def undefined(name):
@@ -62,21 +58,13 @@ def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
             addend -= start
         image.sections[rela].data += RELA.pack(offset, (target << 32) | kind, addend)
 
-    ranges = []
     for site in sites:
         kind = site['kind']
         address = point(site['insn']) + site.get('byte_offset', 0)
         end = point(site['end_insn']) if 'end_insn' in site else address + 5
-        if not start <= address < end <= start + size:
-            raise ValueError('patch range outside the emitted function')
-        # Alternatives can share an original range (ALTERNATIVE_2). Other
-        # overlapping patch sites would let independent kernel patchers collide.
-        ranges.append((address, end, kind))
         if kind == 'alternative':
             replacement = bytes.fromhex(site['replacement'])
             length = end - address
-            if len(replacement) > length or max(length, len(replacement)) > 255:
-                raise ValueError('alternative exceeds the reserved native patch range')
             alt, alt_rela = table('.altinstructions', align=1, entsize=14)
             new, new_rela = table('.altinstr_replacement', flags=6, align=1)
             base = len(image.sections[alt].data)
@@ -91,30 +79,18 @@ def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
             relocate(alt_rela, base, text_symbol, 2, address)
             relocate(alt_rela, base + 4, replacement_symbol, 2)
             for rel in site.get('relocations', []):
-                offset, width = rel['offset'], 8 if rel['type'] == 1 else 4
-                if not 0 <= offset <= len(replacement) - width:
-                    raise ValueError('replacement relocation outside its bytes')
+                offset = rel['offset']
                 relocate(new_rela, new_offset + offset, undefined(rel['symbol']), rel['type'], rel.get('addend', 0))
         elif kind == 'jump_label':
-            # x86 jump labels reserve an unconditional five-byte JMP or NOP.
-            code = image.sections[text].data[address:end]
-            if len(code) != 5 or not (code[:1] == b'\xe9' or code == b'\x0f\x1f\x44\x00\x00'):
-                raise ValueError('jump label requires the kernel five-byte patch slot')
             index, rela = table('__jump_table', flags=3, align=8, entsize=16)
             base = len(image.sections[index].data)
             image.sections[index].data += b'\0' * 16
             relocate(rela, base, text_symbol, 2, address)
             target = point(site['target_insn'])
-            if not start <= target < start + size:
-                raise ValueError('jump-label target outside the emitted function')
             relocate(rela, base + 4, text_symbol, 2, target)
             flags = site.get('key_flags', 0)
-            if flags & ~3:
-                raise ValueError('invalid static-key flags')
             relocate(rela, base + 8, undefined(site['key']), 24, flags)  # R_X86_64_PC64
         elif kind == 'static_call':
-            if end - address != 5 or image.sections[text].data[address] not in (0xe8, 0xe9):
-                raise ValueError('static call requires a five-byte call or tail jump')
             key = site['key']
             undefined(key)
             target = undefined('__SCT__' + key[len('__SCK__'):])

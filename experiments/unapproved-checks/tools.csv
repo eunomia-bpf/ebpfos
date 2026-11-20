@@ -326,3 +326,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_rank.py:122,Refuses the entire report when D input coverage is incomplete,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_rank.py:133,Refuses report rendering when a requested cohort name is absent,none,deleted
 51a54a96bb,tools/aot/tasks.py:29,Refuses task-offset metadata by a separate BTF magic preflight,none,deleted
+51a54a96bb,tools/aot/jit.py:19,Refuses JIT objects containing multiple function definitions,none,deleted
+51a54a96bb,tools/aot/jit.py:35,Refuses patch coordinates by a separate type and index preflight,none,deleted
+51a54a96bb,tools/aot/jit.py:70,Refuses patch metadata outside a selected function extent,none,deleted
+51a54a96bb,tools/aot/jit.py:78,Refuses alternative metadata by extra reserved-range and byte-size predicates,none,deleted
+51a54a96bb,tools/aot/jit.py:95,Refuses replacement relocation coordinates by a separate byte-extent preflight,none,deleted
+51a54a96bb,tools/aot/jit.py:101,Refuses jump-label metadata by a separate instruction-byte predicate,none,deleted
+51a54a96bb,tools/aot/jit.py:108,Refuses jump-label targets outside a selected function extent,none,deleted
+51a54a96bb,tools/aot/jit.py:112,Refuses static-key metadata by an added flag mask,none,deleted
+51a54a96bb,tools/aot/jit.py:116,Refuses static-call metadata by a separate opcode and width predicate,none,deleted
