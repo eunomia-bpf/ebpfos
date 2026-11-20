@@ -69,6 +69,19 @@ int main() {
    assert(entry_native_instruction(&slot,0,code));
    assert(!std::memcmp(code,canonical?entry_native_emulation:entry_native_nop,5));++controls;
   }
+  // Core text and module/BPF execmem occupy one rel32 kernel window. Check
+  // both directions at its extremes, for entry jumps and caller operands.
+  for(unsigned long source:{0xffffffff80000000UL,0xfffffffffefffff0UL})
+   for(unsigned long target:{0xffffffff80000000UL,0xfffffffffefffff0UL}) {
+    unsigned char code[5];entry_native_jump(source,target,code);
+    int32_t displacement;std::memcpy(&displacement,code+1,4);
+    assert(source+5+static_cast<long>(displacement)==target);
+    entry_native_slot slot{};slot.ip=source;slot.target[0]=target;
+    slot.displacement_size=4;
+    assert(entry_native_instruction(&slot,1,code));
+    std::memcpy(&displacement,code,4);
+    assert(source+4+static_cast<long>(displacement)==target);++controls;
+   }
   // Execute both edges of real conditional tail calls. The allocator crash
   // came from rewriting a six-byte JE as a five-byte unconditional JMP.
   // The same displacement-only publication covers prefixes and rel8 loops.

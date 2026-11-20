@@ -278,3 +278,14 @@ assertion. They were previously described as added checks in a later progress
 paragraph. Their source remains relaxed; the CSV now distinguishes those two
 upstream relaxations from unapproved additions. This changes the audit
 classification, not a measurement definition, source instruction or verdict.
+
+Kernel `f3533b8a3` removes the entry and caller rel32 fit refusals. The actual
+x86-64 core text, module text, ftrace and BPF execmem ranges all lie in the
+existing kernel text window (`arch/x86/mm/init.c`, `pgtable_64_types.h`, and
+`kernel/bpf/core.c`). The fixed entry encoder uses the same rel32 encoding
+as upstream `__text_gen_insn`, which has no rel32 admission test. Allocated
+PLT stubs still select their near or complete absolute form without refusing
+a destination. The existing host fixture covers both directions at kernel
+window extremes and still executes both PLT forms. The original one-byte
+caller case remains explicitly open; neighboring bytes and its opcode stay
+unchanged. These source facts do not replace a new-kernel guest run.

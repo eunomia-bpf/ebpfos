@@ -123,8 +123,8 @@ kernel/ebpfos/operations.c,149,7538567c23,Module section-derived operations stor
 kernel/ebpfos/operations.c,160,7538567c23,Anchor-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
 kernel/ebpfos/operations.c,316,7538567c23,BPF helper update of an operations map is unimplemented,none,none,removed,13fb13ae9
 kernel/ebpfos/operations.c,317,7538567c23,Deletion of an operations map entry is unimplemented,none,none,removed,13fb13ae9
-kernel/ebpfos/entry_slot_instruction.h,37,7538567c23,Entry relative branch representation outside a signed 32-bit displacement,none,none,pending review,
-kernel/ebpfos/entry_slot_instruction.h,52,7538567c23,Decoded caller displacement outside its original one-byte or four-byte representation,none,none,pending review,
+kernel/ebpfos/entry_slot_instruction.h,37,7538567c23,Entry relative branch representation outside a signed 32-bit displacement,none,none,removed,f3533b8a3
+kernel/ebpfos/entry_slot_instruction.h,52,7538567c23,Decoded caller displacement outside its original one-byte representation; four-byte refusal removed in f3533b8a3,none,none,pending review,
 kernel/ebpfos/function_entry_plt.h,89,7538567c23,Generated PLT branch outside its signed 32-bit displacement representation,none,none,removed,9b38a2924
 tools/bpf/resolve_btfids/storage_vars.h,23,7538567c23,BTF reconstruction whose reference names a dropped or unavailable type,none,none,removed,9de9c2943
 tools/bpf/resolve_btfids/storage_vars.h,56,7538567c23,Flexible storage eligibility for unresolved or zero-sized elements or depth above 64,none,none,removed,9de9c2943
