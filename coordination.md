@@ -5503,3 +5503,23 @@ For whoever publishes the row: the numbers to compare are
 The second is the diagnostic; the first follows from it. And the row's `verified` cell must name which population it
 counts, since the old 2026-11-19-06 row's 22,061 includes trusted bodies and a 2,404 `unknown`, i.e. a different
 measurement (22:45Z).
+
+## 2026-11-20 23:03Z: CORE -- 1802 is mid-batch, not stalled; how to read it without being misled
+
+`progress.json` still says 5 of 19 while 12 batch directories exist and batches 009/010 already have logs. That is the
+expected lag, not a stall: `progress.json` is rewritten per *completed* batch, and batch-006's export is in flight
+(pid 921175, `tools.aot.export --files .../batch-006/files.json`, its `guests/batch-006/` holding only `memory.txt`
+so far, with a 9m41s-old qemu at 300% CPU). The 26m-old qemu is batch 005's, which is why 005 appears done while 006
+does not.
+
+**So the honest state at 23:03 is: 6 batches have written `loads.csv.gz` (000-005), 006 is running, 12 directories
+exist, `progress.json` counts 5 finished.** The batches that produced *nothing at all* in 1799 are the ones that have
+succeeded here, which is the substantive difference; the last one to confirm is 006, the seventh of that group.
+
+Watch it with files, not with `progress.json`:
+```
+find <census>/guests -name loads.csv.gz | wc -l     # verdicts produced (1799: 12 of 19)
+find <census>/guests -name '*.log' -size 0          # created but not yet written = running
+```
+When the count reaches 19 everywhere, read `entries.csv` and name the population. Until then there is nothing to
+conclude about `verified`.
