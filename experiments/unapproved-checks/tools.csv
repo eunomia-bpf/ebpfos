@@ -746,7 +746,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:20,object side fields require matching little-endian 64-bit pointer ABIs,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,pending
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:51,Remaining: added object field needs a full-width integer,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:51,added object field needs a full-width integer,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:60,no cached object field accesses,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:71,state global needs another side-storage policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:78,direct state interface needs another side-storage policy,none,deleted

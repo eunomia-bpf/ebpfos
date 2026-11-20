@@ -45,7 +45,6 @@ int main(int argc,char **argv) {
      if(found==fields.end()||!sameFieldType(field,found->second))throw std::runtime_error("retained field representation changed");
     }
     for(auto &[name,field]:fields)if(!oldFields.count(name)) {
-     if(!scalarInteger(field))throw std::runtime_error("added object field needs a full-width integer");
      additions[name]=field;
     }
     // Access carries pointers into its field map; rebuild after moving maps.
@@ -127,7 +126,10 @@ int main(int argc,char **argv) {
   init->setSubprogram(scope);builder.SetInsertPoint(BasicBlock::Create(context,"entry",init));builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
   builder.CreateStore(init->getArg(0),builder.CreateStructGEP(view,init->getArg(1),0));
   for(auto &[name,field]:additions) {
-   builder.CreateStore(ConstantInt::get(context,defaults.at(name).zextOrTrunc(field.size*8)),builder.CreateStructGEP(view,init->getArg(1),indexes.at(name)));
+   Constant *value=ConstantInt::get(context,defaults.at(name).zextOrTrunc(layout.getTypeSizeInBits(field.type).getFixedValue()));
+   if(field.type->isPointerTy())value=ConstantExpr::getIntToPtr(value,field.type);
+   else if(!field.type->isIntegerTy())value=ConstantExpr::getBitCast(value,field.type);
+   builder.CreateStore(value,builder.CreateStructGEP(view,init->getArg(1),indexes.at(name)));
    storage.push_back(json::Object{{"field",name},{"offset",int64_t(positions->getElementOffset(indexes.at(name)))},{"bytes",int64_t(field.size)}});
   }
   builder.CreateRet(builder.getInt32(0));debug.finalize();
@@ -135,7 +137,7 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"side_bytes",int64_t(layout.getTypeAllocSize(view))},{"side_alignment",int64_t(layout.getABITypeAlign(view).value())},
-   {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",init->getName()},{"storage",std::move(storage)},
+   {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",init->getName()},{"default_representation","target field bits"},{"storage",std::move(storage)},
    {"accesses",std::move(accessesReport)},{"scope","cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
