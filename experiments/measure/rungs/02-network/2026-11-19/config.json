@@ -124,5 +124,43 @@
     "scope": "configuration-time source record; image producer unestablished"
   },
   "live_path": "aot",
-  "live_notes": []
+  "live_notes": [],
+  "live": {
+    "function_events_position": 3,
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "tools.eval",
+      "live",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--raw",
+      "{raw}",
+      "--split",
+      "14",
+      "--progress",
+      "--timeout",
+      "1800",
+      "--workers",
+      "7",
+      "--census",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261119T213344Z"
+    ],
+    "native_arm": "native",
+    "arms": {
+      "runtime": "runtime",
+      "aot": "aot"
+    },
+    "outputs": [
+      {
+        "file": "during.txt"
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "file": "during.txt"
+      }
+    ]
+  },
+  "completed_items": []
 }

@@ -36,6 +36,15 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 Recorded entries by tier: pipeline_bug 1 trusted_load_ok 26866.
 
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1830 |
+| aot_outside_core_text | 15 |
+| runtime_hang | 6 |
+| export_failed | 1 |
+
 Observed failures:
 
 | Phase | Class | Definitions | Examples |
