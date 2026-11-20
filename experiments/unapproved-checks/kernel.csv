@@ -110,3 +110,19 @@ tools/bpf/resolve_btfids/percpu_layout.c,75,7538567c23,Generated BTF type ID dif
 tools/bpf/resolve_btfids/percpu_layout.c,80,7538567c23,Generated BTF DATASEC ID differs from its predicted ID,none,none,removed,23cff3f50
 tools/bpf/resolve_btfids/percpu_layout.c,87,7538567c23,Generated BTF root struct ID differs from its predicted ID,none,none,removed,23cff3f50
 tools/bpf/resolve_btfids/percpu_layout.c,97,7538567c23,Generated BTF alias variable ID differs from its predicted ID,none,none,removed,23cff3f50
+kernel/bpf/verifier.c,10910,7538567c23,Added warning on a native memory argument pointer register outside the project argument set,none,none,removed,00ee4b2ef
+kernel/ebpfos/entry_slot_instruction.h,48,7538567c23,Entry instruction generation index greater than two,none,none,removed,00ee4b2ef
+kernel/ebpfos/function_layout.h,129,7538567c23,Unused native variadic-tail compatibility contract,none,none,removed,00ee4b2ef
+kernel/ebpfos/native_set.c,60,7538567c23,Native kfunc calls without the project component flag,none,none,removed,3a91bbd61
+kernel/ebpfos/native_set.c,70,7538567c23,Native kfunc calls outside selected tracing and native-entry contexts or from sleepable programs,none,none,removed,3a91bbd61
+kernel/ebpfos/syscall_kfuncs.h,37,7538567c23,Project syscall kfunc eligibility by program type and attach type and sleepability and component flag,none,none,removed,3a91bbd61
+kernel/ebpfos/operations.c,100,7538567c23,Operations storage outside project core data regions or symbol extent rules,none,none,removed,3a91bbd61
+kernel/ebpfos/operations.c,113,7538567c23,Operations storage outside project module data regions and extents,none,none,removed,3a91bbd61
+kernel/ebpfos/operations.c,144,7538567c23,Operations storage rejected by additional DATASEC allocation extent preflight,none,none,removed,3a91bbd61
+kernel/ebpfos/operations.c,149,7538567c23,Module section-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
+kernel/ebpfos/operations.c,160,7538567c23,Anchor-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
+kernel/ebpfos/operations.c,316,7538567c23,BPF helper update of an operations map is unimplemented,none,none,pending review,
+kernel/ebpfos/operations.c,317,7538567c23,Deletion of an operations map entry is unimplemented,none,none,pending review,
+kernel/ebpfos/entry_slot_instruction.h,37,7538567c23,Entry relative branch representation outside a signed 32-bit displacement,none,none,pending review,
+kernel/ebpfos/entry_slot_instruction.h,52,7538567c23,Decoded caller displacement outside its original one-byte or four-byte representation,none,none,pending review,
+kernel/ebpfos/function_entry_plt.h,89,7538567c23,Generated PLT branch outside its signed 32-bit displacement representation,none,none,pending review,
