@@ -1,0 +1,9 @@
+{
+  "upstream_kernel": "25c76bea853d0db65b51fb4697a47cbfd9e35e76",
+  "upstream_tag": "v7.1.8",
+  "starting_kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+  "instruction": "docs/user-instruction.md: operator 2026-11-20 01:03 UTC",
+  "inventory": "kernel.csv",
+  "inventory_status": "in progress",
+  "verification": "pending verify-only census; no image build"
+}
