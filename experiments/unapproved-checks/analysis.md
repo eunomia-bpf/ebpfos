@@ -241,3 +241,14 @@ the actual sizing loop with convergence after 25 calls, a real negative sizing
 return, a changed positive final length, and zero/negative final returns. These
 controlled JIT responses are diagnostics of the export wrapper, not kernel
 execution or instruction-semantics proofs. Confirmation is queued next.
+
+Job 1043 passed x86 JIT object compilation and the extended export control on
+parent `61702ebd84`, kernel `d4d5191a8`, in 41.31 seconds (16 workers,
+12 GiB budget). Both late convergence and actual negative JIT responses were
+exercised. No guest ran.
+
+The existing operations KVM node now also consumes the shared `--guest-config`
+argument mapping: its argument list takes `--inputs <prepared-directory>` and
+`--methods-only`. The emitted run config records that mode. This makes the
+prepared method check runnable through the existing pytest command when its
+new-kernel inputs are available; it does not build those inputs or an image.

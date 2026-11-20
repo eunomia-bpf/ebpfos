@@ -8,15 +8,18 @@ import subprocess
 
 import pytest
 
-from tools.kvm_guest import guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_operations_entry_transactions(request, tmp_path, *, supplied=None, methods_only=False):
+    if supplied is None:
+        supplied = case_option(request, '--inputs', type=Path)
+        methods_only = methods_only or case_option(request, '--methods-only', flag=True)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
-        pytest.skip('source-built inputs required (supplied argument)')
+        pytest.skip('source-built inputs required (--inputs in --guest-config)')
     inputs = Path(supplied)
     assert image and image.is_file() and output
     output.mkdir(parents=True, exist_ok=True)
@@ -31,7 +34,7 @@ def test_operations_entry_transactions(request, tmp_path, *, supplied=None, meth
         launch = launch.replace('/controller >', '/controller --map-methods >')
     (output / 'config.json').write_text(json.dumps(dict(
         image=str(image), files={k: str(v) for k, v in files.items()},
-        launch=launch.splitlines(), memory_mib=2048, cpus=4,
+        launch=launch.splitlines(), memory_mib=2048, cpus=4, methods_only=methods_only,
         scope='generated BTF tables and native/BPF diagnostic source fixtures; no Linux-source admissions'),
         indent=2) + '\n')
     guest(tmp_path, output, image, files, launch, 'operations', memory_mib=2048,
