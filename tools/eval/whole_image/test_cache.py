@@ -48,7 +48,7 @@ class ImageInputs(unittest.TestCase):
             launch.reset_mock()
             from tools import toolchain
             self.assertEqual(component_census.build_loader({}, root), root/'component-load')
-            self.assertIn(str(toolchain.path('libbpf')), list(map(str, launch.call_args.args[0])))
+            self.assertIn(str(toolchain.HOME/'llvm-bpf/libbpf/libbpf.a'), list(map(str, launch.call_args.args[0])))
         self.assertEqual(config, dict(libbpf=str(library)))
 
     def test_historical_environment_keeps_its_canonical_inputs(self):
