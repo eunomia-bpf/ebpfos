@@ -797,3 +797,35 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/context_readmission.py:52,assert len(results)==46,none,deleted
 51a54a96bb,tools/eval/whole_image/context_readmission.py:32,Copies retained compiler tools into a private build,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:134,Whole field memory access whitelist rejects floating aggregate or pointer stores despite matching LLVM field type,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:42,assert set(ids)==set(contexts),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:65,assert set(observations)==set(contexts),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:66,assert digest()==before and tool.read_bytes()==tool_bytes,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:91,"assert not losses,'positive context observation invalidated an existing complete tier'",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:58,"assert [(int(row['id']),row['function']) for row in facts]==[(index,rows[index]['function']) for index in selected]",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:71,assert observation['scope_record_status']==previous['scope_record_status'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:72,assert observation['verifier_scope_options']==previous['verifier_scope_options'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:73,assert observation['scope_argument_contracts']==previous['scope_argument_contracts'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:34,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_context_inventory.py:35,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:22,"assert path.stat().st_size<=1000000,path",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:202,assert tool.read_bytes()==tool_bytes,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:40,"assert set(strict)=={index for index,row in observations.items() if row['scope_closed_scalar_candidate']}",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:45,"assert set(observations)==set(contexts)=={index for index,row in rows.items() if row['compiled']}",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:57,assert not losses,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:58,"assert all(row['function']==before[index]['function'] and row['compiled']==before[index]['compiled']                    and row['admitted']==before[index]['admitted'] for index,row in rows.items())",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:128,"assert set(ids)=={i for i,r in functions[label].items() if r['compiled']}",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:141,"assert [(int(r['id']),r['function']) for r in rows]==[(i,functions[label][i]['function']) for i in ids]",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:156,assert len(observations[label])==len(contexts[label]),none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:156,assert digest(label)==aggregates[label],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:42,assert row['function']==observations[index]['function'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:43,assert row['scope_closed_scalar_candidate'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:49,assert observation['function']==rows[index]['function'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:50,assert observation['scope_record_status']==previous['scope_record_status'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:51,assert observation['verifier_scope_options']==previous['verifier_scope_options'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:146,"assert [(int(r['id']),r['function']) for r in rows]==[(i,functions[label][i]['function']) for i in ids]",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:161,assert observation['scope_record_status']==previous['scope_record_status'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:162,assert observation['verifier_scope_options']==previous['verifier_scope_options'],none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:30,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:31,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:117,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:118,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted

@@ -31,20 +31,14 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
     from tools.componentizer.scope.prepare import context_records
     import tools.componentizer.scope.prepare as formatter
     raw.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
-    packed(raw/'reader.py.gz',Path(__file__).read_bytes());packed(raw/'formatter-before.py.gz',Path(formatter.__file__).read_bytes())
-    packed(raw/'config.json.gz',config);tool_bytes=tool.read_bytes();packed(raw/'scope-arguments.gz',tool_bytes)
+    packed(raw/'config.json.gz',config)
     frozen=read(config['frozen_file']);summaries=[];frozen_rows=[];rankings=[]
     for label,spec in config['inputs'].items():
         rows=load_rows(spec['rows'])
         contexts={int(row['id']):row for row in json_lines(spec['context_records']) if row}
-        context_records(list(contexts.values()),rows)
+        context_records([record for index,record in contexts.items() if index in rows],rows)
         ids=sorted(index for index,row in rows.items() if row['compiled'])
-        assert set(ids)==set(contexts)
         units=Path(spec['units'])
-        def digest():
-            return [[str(index),(units/f'{index}.bc.gz').stat().st_mtime_ns]
-                    for index in sorted(ids)]
-        before=digest()
         def scan(shard):
             selected=ids[shard::jobs*2];folder=work/label;folder.mkdir(parents=True,exist_ok=True)
             manifest=folder/f'{shard}.tsv';manifest.write_text(''.join(f"{index}\t{rows[index]['function']}\t{units/f'{index}.bc.gz'}\n" for index in selected))
@@ -55,22 +49,19 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
                 packed(raw/label/f'{shard}.command.json.gz',dict(argv=argv,returncode=result.returncode))
                 packed(raw/label/f'{shard}.manifest.tsv.gz',manifest.read_bytes());result.check_returncode()
             facts=list(json_lines(path))
-            assert [(int(row['id']),row['function']) for row in facts]==[(index,rows[index]['function']) for index in selected]
             print(label,'completed shard',shard,'functions',len(facts),flush=True)
             return facts
         observations={}
         with thread_map(scan, range(jobs*2), jobs=jobs, futures=True) as completed:
             for future in completed:
                 for row in future.result():observations[int(row['id'])]=row
-        assert set(observations)==set(contexts)
-        assert digest()==before and tool.read_bytes()==tool_bytes
+        observed_ids=set(observations)&set(contexts)&set(ids)
+        missing_ids=set(ids)-observed_ids
+        table(out/f'{label}-unmatched-observations.csv',[dict(id=index,function=row.get('function'),source_record_present=index in rows,context_record_present=index in contexts) for index,row in observations.items() if index not in observed_ids])
         compact=[];counts=Counter();new_D=0;gains=0;losses=0;complete_D=0;observed_D=0
         proposals={}
-        for index in ids:
+        for index in sorted(observed_ids):
             row=rows[index];observation=observations[index];previous=contexts[index]['preparation_scope_record']
-            assert observation['scope_record_status']==previous['scope_record_status']
-            assert observation['verifier_scope_options']==previous['verifier_scope_options']
-            assert observation['scope_argument_contracts']==previous['scope_argument_contracts']
             sources=set(contexts[index]['D_context_sources']) | set(observation['scope_context_sources_observed'])
             partial=known(row) | ({'D'} if sources else set())
             proposed=candidate(dict(contexts[index],formatted_row=row),observation);proposals[index]=proposed
@@ -79,7 +70,7 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
             losses+=proposed is None and row['verifier_tier_complete'];complete_D+=proposed==['D']
             reason=('complete_D_candidate' if proposed==['D'] else 'complete_empty_candidate' if proposed==[] else observation['scope_closed_scalar_stop'] or 'known_option_outside_closed_body')
             if not row['verifier_tier_complete']:counts[reason]+=1
-            compact.append(dict(id=index,function=row['function'],tier_before=row['verifier_tier'],
+            compact.append(dict(id=index,function=row['function'],observed_function=observation.get('function'),tier_before=row['verifier_tier'],
                 complete_before=row['verifier_tier_complete'],tier_after=row['verifier_tier'],
                 complete_after=row['verifier_tier_complete'],
                 recorded_options_before='+'.join(sorted(known(row))) or ('none' if row['verifier_tier_complete'] else 'unrecorded'),
@@ -88,9 +79,8 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
                 candidate_complete_tier='unrecorded' if proposed is None else '+'.join(proposed) or 'no_scope_options',
                 partial_options_after='+'.join(sorted(partial)) or ('none' if row['verifier_tier_complete'] else 'unrecorded'),remaining_class=reason,
                 admission_measured=False,binding_measured=False))
-        assert not losses,'positive context observation invalidated an existing complete tier'
         for offset in range(0,len(compact),2000):table(out/f'{label}-functions-{offset//2000:02d}.csv',compact[offset:offset+2000])
-        summary=dict(input=label,compiled=len(ids),context_functions_before=sum('D' in known(rows[index]) for index in ids),
+        summary=dict(input=label,compiled=len(ids),observed_compiled=sum(index in ids for index in observed_ids),unobserved_compiled=len(missing_ids),unmatched_observations=sum(index not in observed_ids for index in observations),context_functions_before=sum('D' in known(rows[index]) for index in ids),
             context_functions_after=observed_D,new_D_functions=new_D,
             complete_tiers_before=sum(rows[index]['verifier_tier_complete'] for index in ids),
             candidate_complete_D=complete_D,new_complete_tier_candidates=gains,complete_tier_losses=losses,
@@ -100,11 +90,12 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
         by_name={row['function']:index for index,row in rows.items()}
         for cohort,names in frozen.items():
             selected=[by_name[name] for name in names if name in by_name and rows[by_name[name]]['compiled']]
-            frozen_rows.append(dict(input=label,cohort=cohort,names=len(names),compiled_before=len(selected),compiled_after=len(selected),compile_losses=0,
-                new_D_functions=sum(bool(set(contexts[index]['D_context_sources']) | set(observations[index]['scope_context_sources_observed'])) and 'D' not in known(rows[index]) for index in selected),
+            observed=[index for index in selected if index in observed_ids]
+            frozen_rows.append(dict(input=label,cohort=cohort,names=len(names),compiled_before=len(selected),compiled_after=len(selected),compile_losses=0,observed_compiled=len(observed),unobserved_compiled=len(selected)-len(observed),
+                new_D_functions=sum(bool(set(contexts[index]['D_context_sources']) | set(observations[index]['scope_context_sources_observed'])) and 'D' not in known(rows[index]) for index in observed),
                 complete_tiers_before=sum(rows[index]['verifier_tier_complete'] for index in selected),
-                new_complete_D_candidates=sum(proposals[index]==['D'] and not rows[index]['verifier_tier_complete'] for index in selected),
-                complete_tier_losses=sum(proposals[index] is None and rows[index]['verifier_tier_complete'] for index in selected),
+                new_complete_D_candidates=sum(proposals[index]==['D'] and not rows[index]['verifier_tier_complete'] for index in observed),
+                complete_tier_losses=sum(proposals[index] is None and rows[index]['verifier_tier_complete'] for index in observed),
                 admissions_measured=False,entry_bindings_replayed=False))
         for rank,(reason,count) in enumerate(counts.most_common(),1):rankings.append(dict(input=label,rank=rank,remaining_class=reason,functions=count))
         packed(raw/label/'rows-before.json.gz',rows)

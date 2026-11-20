@@ -1158,6 +1158,34 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from tools.eval.whole_image import scope_body_records,scope_context_inventory
+            scope_saved=root/'saved-body-observations';scope_saved.mkdir()
+            source_rows={2:dict(id=2,function='known',compiled=True,admitted=True,verifier_tier='none',verifier_tier_complete=True),
+                         3:dict(id=3,function='unobserved',compiled=True,admitted=False,verifier_tier='unrecorded',verifier_tier_complete=False)}
+            preparation=dict(scope_record_status='absent',verifier_scope_options=None,scope_argument_contracts={})
+            context=dict(id=2,function='known',D_candidate=False,D_context_sources=[],preparation_scope_record=preparation)
+            observation=dict(id=2,function='changed-name',scope_record_status='recorded',verifier_scope_options=['D'],scope_argument_contracts={},
+                scope_context_sources_observed=['cpu'],scope_closed_body_options=['D'],scope_closed_scalar_candidate=False,
+                scope_closed_scalar_stop='observed stop',scope_closed_scalar_local_stop='local',scope_private_stack_accesses=0,scope_defined_calls=0)
+            lines(scope_saved/'raw/cohort/0.jsonl.gz',[observation,dict(observation,id=99,function='outside')])
+            lines(scope_saved/'raw/cohort/1.jsonl.gz',[])
+            lines(scope_saved/'contexts.jsonl.gz',[context])
+            packed(scope_saved/'rows.json.gz',source_rows);packed(scope_saved/'frozen.json.gz',dict(cohort=['known','unobserved']))
+            scope_config=dict(frozen_file=str(scope_saved/'frozen.json.gz'),inputs=dict(cohort=dict(rows=str(scope_saved/'rows.json.gz'),
+                context_records=str(scope_saved/'contexts.jsonl.gz'),units=str(scope_saved/'units'))))
+            (scope_saved/'config.json').write_text(json.dumps(scope_config))
+            with patch.object(sys,'argv',['scope-body-records','--config',str(scope_saved/'config.json'),'--raw',str(scope_saved/'raw'),
+                '--out',str(scope_saved/'out'),'--work',str(scope_saved/'work'),'--tool',str(scope_saved/'unread-tool'),'--jobs','1','--report-only']),patch('sys.stdout',io.StringIO()):scope_body_records.main()
+            report=table(scope_saved/'out/results.csv')[0]
+            self.assertEqual(report['compiled'],'2');self.assertEqual(report['observed_records'],'1');self.assertEqual(report['unobserved_compiled'],'1')
+            self.assertEqual(table(scope_saved/'out/cohort-unmatched-observations.csv')[0]['function'],'outside')
+            self.assertEqual(table(scope_saved/'out/cohort-functions-00.csv')[0]['observed_function'],'changed-name')
+            with patch('sys.stdout',io.StringIO()):scope_body_records.write_tiers(scope_config,scope_saved/'raw',scope_saved/'tiers',scope_saved/'tier-raw')
+            tiers=table(scope_saved/'tiers/results.csv')[0]
+            self.assertEqual(tiers['tier_losses'],'1');self.assertEqual(tiers['unobserved_compiled'],'1')
+            self.assertFalse((scope_saved/'raw/scope-arguments.gz').exists());self.assertFalse((scope_saved/'tier-raw/formatter.py.gz').exists())
+            with patch('sys.stdout',io.StringIO()):contexts=scope_context_inventory.run(scope_config,scope_saved/'unread-tool',scope_saved/'raw',scope_saved/'context-out',scope_saved/'context-work',jobs=1,report_only=True)
+            self.assertEqual(contexts[0]['unobserved_compiled'],1);self.assertEqual(contexts[0]['unmatched_observations'],1)
             from tools.eval.whole_image import context_readmission,context_report,context_finish,context_retire
             import zipfile
             context_root=root/'saved-context';context_raw=context_root/'raw';context_out=context_root/'out';context_work=context_root/'work'
