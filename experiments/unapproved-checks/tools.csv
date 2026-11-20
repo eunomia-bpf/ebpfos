@@ -216,3 +216,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/component_version.c:716,Refuses operation table bindings to non-entry component members,none,deleted
 51a54a96bb,runtime/link/component_version.c:729,Refuses table map types before the actual kernel operation,none,deleted
 51a54a96bb,runtime/link/component_version.c:759,Refuses loading unless map and recorded table counts match,none,deleted
+51a54a96bb,runtime/link/component_version.c:186,Refuses a second program with the same requested component binding,none,deleted
+51a54a96bb,runtime/link/component_version.c:193,Refuses an entry without a matching program before the object load,none,deleted

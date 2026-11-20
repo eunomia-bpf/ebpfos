@@ -182,14 +182,12 @@ int rt_component_version_open(const char *path, const char *const *members, size
   }
   if (!member) continue;
   
-  if (member->program) {error = -EEXIST;goto fail;}
+  free(member->target);
   member->target = strdup(target);if (!member->target) {error = -ENOMEM;goto fail;}
   member->program = program;
   if (native) member->kind = 3;
   if (!native) bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
  }
- for (size_t i = 0; i < count; ++i)
-  if (v->members[i].entry && !v->members[i].program) {error = -ENOENT;goto fail;}
  error = member_types(v,bpf_object__btf(v->object));if (error) goto fail;
  *out = v;return 0;
 fail:

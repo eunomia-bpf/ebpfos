@@ -167,3 +167,10 @@ int main(void) {
     result=library.rt_component_version_open(str(schema).encode(),empty,0,empty,0,C.byref(handle))
     assert result==0 and handle.value
     library.rt_component_version_close(handle)
+    source.write_text('__attribute__((section("component/first"))) int first(void *ctx) { return 1; }\n'
+                      '__attribute__((section("component/first"))) int second(void *ctx) { return 2; }\n')
+    subprocess.run(['clang-18','-target','bpf','-O0','-g','-c',source,'-o',schema],check=True)
+    names=(C.c_char_p*1)(b'first');handle=C.c_void_p()
+    result=library.rt_component_version_open(str(schema).encode(),names,1,names,1,C.byref(handle))
+    assert result==0 and handle.value
+    library.rt_component_version_close(handle)
