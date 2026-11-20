@@ -155,3 +155,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/census_export.py:547,Adds positive batch-size memory and timeout CLI preconditions,none,deleted
 51a54a96bb,tools/aot/census_export.py:73,Aborts census collection after retaining batch infrastructure failures,none,deleted
 51a54a96bb,tools/aot/census_export.py:223,Refuses any guest when an inferred memory capacity is zero,none,deleted
+51a54a96bb,runtime/link/components.py:364,Returns a failure exit code after writing source-user discovery data by status precondition,none,deleted
+51a54a96bb,runtime/link/components.py:368,Refuses component discovery by the wrapper IR or build precondition,none,deleted
+51a54a96bb,runtime/link/components.py:400,Refuses component listing and version actions before opening the catalog,none,deleted
+51a54a96bb,runtime/link/components.py:406,Refuses version actions before catalog lookup of the component,none,deleted
+51a54a96bb,runtime/link/components.py:412,Refuses IR preparation by work and output preconditions,none,deleted
+51a54a96bb,runtime/link/components.py:415,Refuses prepare-only mode by a wrapper source-kind precondition,none,deleted
+51a54a96bb,runtime/link/components.py:418,Refuses native source preparation by work and output preconditions,none,deleted
+51a54a96bb,runtime/link/components.py:432,Refuses loading before the underlying pin operation,none,deleted

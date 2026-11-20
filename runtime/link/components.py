@@ -360,12 +360,8 @@ def main(arguments=None):
                               source_tree=args.source_tree, out=args.work)
         data = (json.dumps(result, indent=2)+'\n').encode()
         args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
-        if result['status'] != 'prepared':
-            raise SystemExit(1)
         return
     if args.command == 'discover':
-        if args.ir is None and args.build is None:
-            parser.error('discover needs --ir or --build')
         catalog=Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
                                     after_initmem=args.after_initmem, changed_members=args.per_view_change,
                                     build=args.build,source_tree=args.source_tree,reader=args.reader,task_view=args.task_view,source_modules=args.source_module)
@@ -396,26 +392,16 @@ def main(arguments=None):
             with ComponentLink.open(args.link_pin, library=args.library) as link:
                 print(json.dumps(link.info()))
             return
-        if not args.catalog:
-            parser.error('--catalog is required to list components or versions')
         catalog = Components.open(args.catalog)
         if args.command == 'list' and not args.version_pin:
             print(json.dumps(catalog.get(args.name) if args.name else catalog.list(kind=args.kind)))
             return
-        if not args.component:
-            parser.error('--component is required for a version')
         component = catalog.get(args.component)
         native = None
         if args.command == 'load':
             if args.ir:
-                if not args.work or not args.out:
-                    parser.error('--ir requires --work and --out')
                 args.object = ComponentVersion.build(component, args.ir, work=args.work, out=args.out)
-            if args.prepare_only and not (args.native_source or args.ir):
-                parser.error('--prepare-only requires --native-source or --ir')
             if args.native_source:
-                if not args.work or not args.out:
-                    parser.error('--native-source requires --work and --out')
                 native = NativeComponent.build(component, args.native_source, work=args.work, out=args.out)
             elif args.native_bundle:
                 native = NativeComponent(args.native_bundle)
@@ -428,8 +414,6 @@ def main(arguments=None):
                 print(json.dumps(dict(component=component['id'], native_module=native.module,
                                       bundle=str(native.directory), staged_native=len(native.document['versions'][0]['entries']))))
                 return
-            if not args.pin:
-                parser.error('--pin is required to load a version')
         if args.command == 'unload' and args.native_bundle and not args.version_pin.exists():
             NativeComponent(args.native_bundle).uninstall(library=args.library, wait=10)
             print(json.dumps(dict(unpinned=True, native_unloaded=True)))
