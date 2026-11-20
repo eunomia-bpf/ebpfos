@@ -95,17 +95,26 @@ int main(int argc,char **argv)try {
  ValueToValueMapTy imported;
  for(auto &global:next->globals()) {
   auto *original=old->getGlobalVariable(global.getName(),true);
-  std::set<std::pair<Type *,Type *>> seen;
-  if(!original)throw std::runtime_error("native data binding missing: "+global.getName().str());
+  if(!original)original=new GlobalVariable(*old,global.getValueType(),global.isConstant(),
+    GlobalValue::ExternalLinkage,nullptr,global.getName(),nullptr,global.getThreadLocalMode(),global.getAddressSpace());
   imported[&global]=original;
  }
  for(auto &function:*next) {
-  auto *original=old->getFunction(function.getName());std::set<std::pair<Type *,Type *>> seen;
-  if(!original)throw std::runtime_error("native callee binding changed: "+function.getName().str());
+  auto *original=old->getFunction(function.getName());
+  if(!original){
+   original=Function::Create(function.getFunctionType(),GlobalValue::ExternalLinkage,
+                             function.getAddressSpace(),function.getName(),old.get());
+   original->copyAttributesFrom(&function);
+  }
   imported[&function]=original;
  }
  for(auto &alias:next->aliases()) {
-  auto *original=old->getNamedAlias(alias.getName());if(!original)throw std::runtime_error("native alias binding missing");imported[&alias]=original;
+  Value *original=old->getNamedValue(alias.getName());
+  if(!original){
+   if(auto *type=dyn_cast<FunctionType>(alias.getValueType()))original=old->getOrInsertFunction(alias.getName(),type).getCallee();
+   else original=old->getOrInsertGlobal(alias.getName(),alias.getValueType());
+  }
+  imported[&alias]=original;
  }
  std::ofstream manifest(argv[6]),roots(argv[7]);if(!manifest||!roots)throw std::runtime_error("native output unavailable");
  SmallVector<GlobalValue *,64> keep;json::Array functions,getters;unsigned index=0;

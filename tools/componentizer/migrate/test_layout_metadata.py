@@ -276,7 +276,8 @@ def main():
   checks.append(dict(native_epoch_without_standalone_verifier=True,requested_accessors=0))
   epoch_source='struct record {unsigned a,b;};\n__attribute__((used)) static struct record resident={7,11};\nunsigned __ebpfos_epoch_v1_0=99;\n__attribute__((noinline)) unsigned accessor(unsigned n){asm volatile("" : : "r"(&resident) : "memory");resident.a+=n;return resident.a+resident.b;}\n'
   for label in ('before','after'):
-   path=w/(label+'-epoch.c');path.write_text(epoch_source)
+   extra='\nunsigned additional_data;unsigned additional_function(unsigned x){return x+1;}extern unsigned additional_alias __attribute__((alias("additional_data")));\n' if label=='after' else ''
+   path=w/(label+'-epoch.c');path.write_text(epoch_source+extra)
    run(['clang-18','-O0','-g','-gdwarf-4','-emit-llvm','-c',path,'-o',w/(label+'-epoch.bc')])
   requested=w/'requested-records.json'
   requested.write_text(json.dumps(dict(records=[dict(source_candidate=True,name='record',
@@ -289,7 +290,7 @@ def main():
   assert source=='accessor' and first!='__ebpfos_epoch_v1_0'
   (w/'epoch-harness.c').write_text('extern unsigned accessor(unsigned);extern unsigned first(unsigned) __asm__("'+first+'");extern unsigned second(unsigned) __asm__("'+second+'");extern unsigned __ebpfos_epoch_v1_0;int main(void){return accessor(1)!=19 || first(2)!=21 || second(3)!=24 || __ebpfos_epoch_v1_0!=99;}\n')
   run(['clang-18',prepared,w/'epoch-harness.c','-no-pie','-o',w/'prepared-native']);run([w/'prepared-native'])
-  checks.append(dict(native_epoch_accessors=1,changed_selection=True,llvm_name_collision=True,
+  checks.append(dict(native_epoch_accessors=1,changed_selection=True,llvm_name_collision=True,unreferenced_new_declarations=True,
                      scope='host compilation and shared native storage; no epoch publication'))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
 
