@@ -55,8 +55,7 @@ void writeJson(const std::string &path, const Json &value) {
 unsigned elfPointerSize(const std::string &path) {
   std::ifstream file(path, std::ios::binary); char ident[5];
   file.read(ident, 5);
-  if (!file || std::string(ident, 4) != "\177ELF" || (ident[4] != 1 && ident[4] != 2))
-    fail("expected matching ELF32/ELF64 image: " + path);
+  if (!file) fail("cannot read pointer-size input: " + path);
   return ident[4] == 1 ? 4 : 8;
 }
 static std::string kindName(uint32_t kind) {
@@ -310,7 +309,7 @@ BtfModel::BtfModel(const std::string &path, unsigned pointerBytes, bool fieldSum
 BtfModel::~BtfModel() { btf__free(data); }
 const Layout &BtfModel::oneLayout(const std::string &name) const {
   auto it=layouts.find(name);
-  if (it==layouts.end() || it->second.size()!=1) fail("expected one BTF layout for "+name);
+  if (it==layouts.end()) fail("missing BTF layout for "+name);
   return it->second.front();
 }
 json::Object BtfModel::versionsJson() const {

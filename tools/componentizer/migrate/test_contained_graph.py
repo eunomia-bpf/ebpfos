@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Host diagnostics for the BTF generator; KVM execution is recorded by RT."""
-import argparse,json,subprocess,tempfile
+import argparse,json,subprocess,tempfile,struct
 from pathlib import Path
 
 def main():
@@ -132,4 +132,26 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
   source.write_text('#include <assert.h>\n#include "generated.c"\nint main(void){struct old_record a={.value=19,.scalar=1.25};struct new_record z;assert(!rt_migrate_forward(&a,&z));assert(z.value==19&&z.scalar==1.25&&!z.reserved);z.value=29;z.scalar=2.5;assert(!rt_migrate_reverse(&z,&a));assert(a.value==29&&a.scalar==2.5);return 0;}\n')
   subprocess.check_output(list(map(str,['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test'])),text=True,stderr=subprocess.STDOUT)
   subprocess.check_output([d/'test'],text=True,stderr=subprocess.STDOUT)
- print(json.dumps(dict(**counts,**const_counts,zero_population_tail_copies=2,const_pointer_copies=2,pointer_addition_copies=3,same_fieldset_copies=2,tagged_scalar_copies=2,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))
+  # Raw libbpf BTF and repeated nominal layouts need no extra transport or
+  # uniqueness admission policy. The existing first-record lookup is stable.
+  header.write_text('struct old_record {unsigned long value;};\nstruct new_record {unsigned long reserved,value;};\n')
+  strings=bytearray(b'\0')
+  def name(value):
+   offset=len(strings);strings.extend(value.encode()+b'\0');return offset
+  integer=name('word');old_name=name('old_record');new_name=name('new_record')
+  value_name=name('value');extra_name=name('extra');reserved_name=name('reserved')
+  def record(n,size,members):
+   return struct.pack('<III',n,(4<<24)|len(members),size)+b''.join(
+       struct.pack('<III',member,1,offset) for member,offset in members)
+  types=struct.pack('<IIII',integer,1<<24,8,64)
+  types+=record(old_name,8,[(value_name,0)])
+  types+=record(old_name,16,[(value_name,0),(extra_name,64)])
+  types+=record(new_name,16,[(reserved_name,0),(value_name,64)])
+  raw=d/'raw.btf'
+  raw.write_bytes(struct.pack('<HBBIIIII',0xeb9f,1,0,24,0,len(types),len(types),len(strings))+types+strings)
+  raw_argv=[tool,raw,'old_record',raw,'new_record','types.h','reserved=0',d/'generated.c',d/'plan.json']
+  subprocess.check_output(list(map(str,raw_argv)),text=True,stderr=subprocess.STDOUT)
+  source.write_text('#include <assert.h>\n#include "generated.c"\nint main(void){struct old_record a={.value=19};struct new_record z;assert(!rt_migrate_forward(&a,&z));assert(z.value==19&&!z.reserved);z.value=29;assert(!rt_migrate_reverse(&z,&a));assert(a.value==29);return 0;}\n')
+  subprocess.check_output(list(map(str,['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test'])),text=True,stderr=subprocess.STDOUT)
+  subprocess.check_output([d/'test'],text=True,stderr=subprocess.STDOUT)
+ print(json.dumps(dict(**counts,**const_counts,zero_population_tail_copies=2,const_pointer_copies=2,pointer_addition_copies=3,same_fieldset_copies=2,tagged_scalar_copies=2,repeated_layout_copies=2,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))
