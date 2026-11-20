@@ -116,6 +116,13 @@ kops-proof-objects:
 	$(MAKE) -C $(T)/kernel O=$(T)/build LLVM=-18 -j$(JOBS) \
 	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
 	  $(KOPS_KERNEL_OBJECTS)
+.PHONY: kops-native-boot
+# The coordinator's November20 09:00 cut precedes the explicit native step.
+# This target only boots that existing artifact through the shared launcher.
+kops-native-boot:
+	$(PYTHON) -m tools.kvm_guest --config experiments/unapproved-checks/config.json \
+	  --image $(IN)/native.bzImage --work $(OUT)/native-boot/staging \
+	  --out $(OUT)/native-boot --memory-mib 2048
 .PHONY: kops-operations-methods-objects
 kops-operations-methods-objects: kops-proof-objects
 	clang-18 -fsyntax-only -I$(KERNEL)/include/uapi -I$(KERNEL)/tools/include \

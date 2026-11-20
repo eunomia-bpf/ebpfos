@@ -705,3 +705,12 @@ and cleanup conditions, dead error assignments and old-generation readback
 are deleted as well. Kernel11b0d80e5 removes the uncalled operations target-set
 and cross-rule overlap admission predicates and their declarations. The
 operations set equality fast path used during composition remains.
+
+Job1071 passed configured eBPFOS compilation and the parallel enabled ftrace,
+PLT entry/view/task syntax paths on11b0d80e5 in6.36seconds. No guest ran.
+The experiment config now supplies the post-cut boot launch to the existing
+tools.kvm_guest command; kops-native-boot delegates to that command without
+building an artifact or supplying protection-disabling kernel arguments.
+After09:00, the canonical tree job can run the existing native target and
+then kops-native-boot. It must use the actual cut source; this preparation
+does not submit or execute that build before the cut.
