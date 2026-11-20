@@ -237,8 +237,9 @@ int main() {
     from tools.aot.elf import RELA
     transport=ELF.empty()
     text=transport.add_section('.text',b'\x90'*40,flags=6,align=8)
+    helper=transport.add_section('.text.helper',b'\xc3',flags=6)
+    transport.add_global('helper',helper,size=1);transport.symbols[-1][1]=0x12
     transport.add_global('root',text,size=5);transport.symbols[-1][1]=0x12
-    transport.add_global('helper',text,offset=12,size=5);transport.symbols[-1][1]=0x12
     transport.add_section('.bpf.aot.offsets',struct.pack('<5I',0,10,20,30,40))
     transport.add_section('.rela.text',b'',kind=4,link=transport.symtab,info=text,align=8,entsize=RELA.size)
     source=tmp_path/'transport.o';finished=tmp_path/'transport-finished.o';transport.write(source)
@@ -247,10 +248,11 @@ int main() {
            dict(kind='jump_label',insn=0,end_insn=1,target_insn=4,key='key',key_flags=4),
            dict(kind='jump_label',insn=-1,target_insn=4,key='key',key_flags=4),
            dict(kind='static_call',insn=2,end_insn=3,key='__SCK__sample')]
-    finish(source,finished,sites)
+    finish(source,finished,sites,owner='root',section='.init.text.root')
     emitted=ELF(finished)
     assert len(list(emitted.functions()))==2
-    assert next(section.data for section in emitted.sections if section.name=='.text')==b'\x90'*40
+    assert next(section.data for section in emitted.sections if section.name=='.init.text.root')==b'\x90'*40
+    assert next(section.data for section in emitted.sections if section.name=='.text.helper')==b'\xc3'
     observed=subprocess.check_output(['llvm-readelf-18','--relocations','--symbols',finished],text=True)
     assert 'external' in observed and '__SCT__sample' in observed and 'key' in observed
 

@@ -16,7 +16,8 @@ from tools.aot.native_sequence import merge_native
 def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
     image = ELF(source)
     functions = list(image.functions())
-    symbol, function, text, start, size = functions[0]
+    symbol, function, text, start, size = next(
+        (entry for entry in functions if entry[1] == owner), functions[0])
     merge_native(image, owner)
     if section is not None:
         # Keep the original lifetime and native section classification.
