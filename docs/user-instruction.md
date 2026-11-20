@@ -2089,14 +2089,6 @@ Recorded 2026-11-19 about 16:05 UTC, after the coordinator planned the network, 
 
 Applied: every configuration keeps its own built image set, copied to um760:/srv/archive/ebpfos-images/phobos-vt/<rung>/ after its build and restored by copying, never by compiling; the build scripts are cleaned before the three builds, checked by an unchanged make -n of the 01-minimal targets.
 
-Recorded 2026-11-19T22:40:00Z, coordinator correction (six-hour audit 2026-11-19 18, finding 5):
-
-> Coordinator, 2026-11-19 22:38 UTC (six-hour audit 2026-11-19 18, finding 5): two coordination files exist. Between phobos lanes the one file is /workspaces/.agent-state/ebpfos-lanes/coordination.md, the one your brief names; the repository's coordination.md carries only what crosses to will (KOPS, VERIFIED) through Git. Analysis notes go to your notes file or the experiment's analysis.md. Every time you write in a heading or note comes from `date -u` at the moment of writing.
-
-Recorded 2026-11-20T00:42:28Z, coordinator automatic-retention handoff:
-
-> Coordinator, 2026-11-20 00:40 UTC: the 02-network copy starts by itself when live 1620 ends with Success (um760 after-job.sh, then keep-rung.sh, which writes raw/02-network-retained.marker; about two hours). Between the end of 1620 and that marker, submit no job that touches the tree; a job that only waits on that marker (WAIT_FOR=.../02-network-retained.marker, as 1622) is fine and does not hold the copy. If 1620 fails, the copy does not start: resubmit live, and the starter is restarted by the coordinator.
-
 Recorded 2026-11-20 about 01:03 UTC. The operator quoted the coordinator's report of the 00:5x decision (add a CAP_SYS_MODULE privilege check to the BPF_F_TRUSTED_KERNEL load branch, called a design requirement because docs/case-studies.md section 2 is approved) and wrote:
 
 > ??????? 改成我没说的都禁止加, 去把所有我没批准的都删掉

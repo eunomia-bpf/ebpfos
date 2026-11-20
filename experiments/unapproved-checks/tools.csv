@@ -163,11 +163,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/components.py:415,Refuses prepare-only mode by a wrapper source-kind precondition,none,deleted
 51a54a96bb,runtime/link/components.py:418,Refuses native source preparation by work and output preconditions,none,deleted
 51a54a96bb,runtime/link/components.py:432,Refuses loading before the underlying pin operation,none,deleted
-51a54a96bb,runtime/link/imports.py:57,Excludes a requested declaration because it belongs to a component member,none,deleted
-51a54a96bb,runtime/link/imports.py:59,Excludes catalog declarations when multiple providers are recorded,none,deleted
-51a54a96bb,runtime/link/imports.py:61,Excludes catalog providers absent from the host symbol set,none,deleted
-51a54a96bb,runtime/link/imports.py:62,Excludes catalog declarations with pending source-context contracts,none,deleted
-51a54a96bb,runtime/link/imports.py:95,Skips object import discovery using the ready metadata precondition,none,deleted
-51a54a96bb,runtime/link/imports.py:104,Excludes undefined object symbols absent from the catalog or image function whitelist,none,deleted
-51a54a96bb,runtime/link/imports.py:140,Excludes pending contracts from prototype registration requests,none,deleted
-51a54a96bb,runtime/link/imports.py:170,Requires and reads context-report permission flags before selecting declarations,none,deleted
+51a54a96bb,runtime/link/imports.py:59,Excludes a requested declaration because it belongs to a component member,none,deleted
+51a54a96bb,runtime/link/imports.py:61,Excludes catalog declarations when multiple providers are recorded,none,deleted
+51a54a96bb,runtime/link/imports.py:63,Excludes catalog providers absent from the host symbol set,none,deleted
+51a54a96bb,runtime/link/imports.py:64,Excludes catalog declarations with pending source-context contracts,none,deleted
+51a54a96bb,runtime/link/imports.py:92,Skips object import discovery using the ready metadata precondition,none,deleted
+51a54a96bb,runtime/link/imports.py:101,Excludes undefined object symbols absent from the catalog or image function whitelist,none,deleted
+51a54a96bb,runtime/link/imports.py:141,Excludes pending contracts from prototype registration requests,none,deleted
+51a54a96bb,runtime/link/imports.py:169,Requires and reads context-report permission flags before selecting declarations,none,deleted
