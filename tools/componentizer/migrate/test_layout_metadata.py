@@ -220,6 +220,16 @@ def main():
    assert json.loads((w/(label+'-packed.json')).read_text())['packed_permutations']==2
   checks.append(dict(packed_byte_orders=['little','big'],llvm_interpreter=True,
                      scope='stock LLVM optimizer/interpreter diagnostics; no big-endian hardware or KVM claim'))
+  (w/'wide-types.h').write_text('struct wide_old {unsigned long a,b;};struct wide_new {unsigned long reserved,b,a;};\n')
+  (w/'wide-schema.c').write_text('#include "wide-types.h"\nstruct wide_old a;struct wide_new b;\n')
+  (w/'wide-body.c').write_text('#include "wide-types.h"\nvoid wide(struct wide_old *p){unsigned __int128 v;__builtin_memcpy(&v,p,16);v+=((unsigned __int128)1<<64)+1;__builtin_memcpy(p,&v,16);}')
+  run(['clang-18','-target','bpf','-O2','-g','-c',w/'wide-schema.c','-o',w/'wide-schema.o'])
+  run(['clang-18','-O2','-g','-emit-llvm','-c',w/'wide-body.c','-o',w/'wide-body.bc'])
+  run([a.value,w/'wide-body.bc',w/'wide-schema.o','wide_old',w/'wide-schema.o','wide_new',w/'wide-layout.bc',w/'wide-layout.json','reserved'])
+  (w/'wide-main.c').write_text('#include "wide-types.h"\nvoid wide(struct wide_new *);int main(void){struct wide_new p={.reserved=0,.a=7,.b=11};wide(&p);return p.a!=8 || p.b!=12 || p.reserved!=0;}')
+  run(['clang-18','-O2',w/'wide-layout.bc',w/'wide-main.c','-o',w/'wide-check']);run([w/'wide-check'])
+  assert json.loads((w/'wide-layout.json').read_text())['packed_permutations']==2
+  checks.append(dict(packed_value_bits=128,native_host_value_check=True))
   (w/'pointer-types.h').write_text('struct pointer_old {unsigned *pointer;unsigned value;};struct __attribute__((packed)) pointer_new {char added;unsigned value;unsigned *pointer;};\n')
   (w/'pointer-schema.c').write_text('#include "pointer-types.h"\nstruct pointer_old a;struct pointer_new b;\n')
   (w/'pointer-body.c').write_text('#include "pointer-types.h"\nvoid pointer_body(struct pointer_old *p,unsigned *replacement){*p->pointer+=p->value;p->pointer=replacement;}\n')

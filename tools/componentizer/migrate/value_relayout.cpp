@@ -145,7 +145,7 @@ int main(int argc,char **argv) {
     auto *load=dyn_cast<LoadInst>(instruction);auto *store=dyn_cast<StoreInst>(instruction);
     Value *pointer=load?load->getPointerOperand():store->getPointerOperand();Type *type=load?load->getType():store->getValueOperand()->getType();
     layout_metadata::RecordAddress sourceAddress(pointer,dl);int64_t offset=sourceAddress.within(old.size(root.oldId));auto *base=sourceAddress.base;auto bytes=dl.getTypeStoreSize(type).getFixedValue();
-    if(base!=root.value || offset<0 || !bytes || bytes>8)throw std::runtime_error("unrepresentable source memory access");
+    if(base!=root.value || offset<0 || !bytes)throw std::runtime_error("unrepresentable source memory access");
     std::vector<Piece> pieces;uint64_t covered=0,newBase=~0ULL,newEnd=0;
     for(auto &leaf:values.leaves)if(leaf.before>=uint64_t(offset) && leaf.before+leaf.bytes<=uint64_t(offset)+bytes) {
      pieces.push_back({leaf.before,leaf.after,leaf.bytes,leaf.path});covered+=leaf.bytes;newBase=std::min(newBase,leaf.after);newEnd=std::max(newEnd,leaf.after+leaf.bytes);
