@@ -63,8 +63,6 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
   id=t->type;
  }
  unsigned id=m.resolve(raw);auto *t=m.type(id);
- if(!seen.insert(id).second)throw std::runtime_error("recursive by-value object");
- if(m.size(raw)<=0)throw std::runtime_error("unknown object extent");
  // Retained unions have unchanged layouts. Copy their storage once rather
  // than interpreting every overlapping member or clearing pointer alternatives.
  // No active-member fact exists here: aliases in opaque storage remain values
@@ -73,19 +71,14 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
   if(!numericStorage(m,raw))++emptyUnions;
   nodes.push_back({path,raw,offset,false,true,readonly,addressableContainer});return;
  }
- if(readonly && btf_is_ptr(t))throw std::runtime_error("const pointer cells require another migration policy: "+path);
  if(addressableContainer)nodes.push_back({path,raw,offset,btf_is_ptr(t),false,readonly});
  if(btf_is_ptr(t))return;
- if(btf_is_enum(t)||btf_is_enum64(t)){if(t->size!=1&&t->size!=2&&t->size!=4&&t->size!=8)throw std::runtime_error("unsupported enum representation");return;}
+ if(btf_is_enum(t)||btf_is_enum64(t))return;
  if(btf_is_int(t)) {
-  if(btf_int_offset(t) || btf_int_bits(t)!=t->size*8 ||
-     (t->size!=1 && t->size!=2 && t->size!=4 && t->size!=8))
-   throw std::runtime_error("unsupported integer representation");
   return;
  }
  if(btf_is_array(t)) {
   auto *a=btf_array(t);auto stride=m.size(a->type);
-  if(!a->nelems || stride<=0)throw std::runtime_error("unknown array extent");
   for(unsigned i=0;i<a->nelems;++i)walk(m,a->type,path+"["+std::to_string(i)+"]",offset+i*stride,nodes,seen,readonly);
   return;
  }

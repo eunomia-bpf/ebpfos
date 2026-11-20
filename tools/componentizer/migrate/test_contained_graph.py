@@ -97,10 +97,16 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
 ''')
   subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT)
   negatives=0
-  for field in ('u64 flexible[];','void *const fixed;'):
+  for field in ('u64 flexible[];',):
    header.write_text('struct old_record {unsigned long value;'+field+'};\nstruct new_record {unsigned long reserved;unsigned long value;'+field+'};\n')
-   # Flexible extents and const pointer cells remain unsupported here.
+   # This mode still lacks a source extent for a flexible population.
    header.write_text('typedef unsigned long u64;\n'+header.read_text())
    subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT)
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert r.returncode and r.stderr;negatives+=1
- print(json.dumps(dict(**counts,**const_counts,unsupported_layouts_refused=negatives,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))
+  header.write_text('struct old_record {unsigned long value;void *const fixed;};\nstruct new_record {unsigned long reserved;unsigned long value;void *const fixed;};\n')
+  subprocess.check_output(list(map(str,['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o'])),text=True,stderr=subprocess.STDOUT)
+  subprocess.check_output(list(map(str,argv)),text=True,stderr=subprocess.STDOUT)
+  source.write_text('#include <assert.h>\n#include "generated.c"\nint main(void){int owned=3;struct old_record a={.value=9,.fixed=&owned};struct new_record z={.reserved=5,.fixed=&owned};assert(!rt_migrate_forward(&a,&z));assert(z.fixed==&owned&&z.value==9&&!z.reserved);z.value=19;assert(!rt_migrate_reverse(&z,&a));assert(a.fixed==&owned&&a.value==19);return 0;}\n')
+  subprocess.check_output(list(map(str,['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test'])),text=True,stderr=subprocess.STDOUT)
+  subprocess.check_output([d/'test'],text=True,stderr=subprocess.STDOUT)
+ print(json.dumps(dict(**counts,**const_counts,unsupported_layouts_refused=negatives,const_pointer_copies=2,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))
