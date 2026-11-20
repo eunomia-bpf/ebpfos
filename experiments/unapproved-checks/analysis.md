@@ -416,3 +416,13 @@ result is a failure, not a completed confirmation. Retry keeps the actual
 configuration and selects its related objects plus kprobes.o. The enabled
 dynamic-ftrace source path is not claimed compiled; no config/image build or
 configuration switch is performed to conceal that limit. Raw failure stays.
+
+The inventory now explicitly names the27 native instruction-proof recognition
+predicates as retained KOperation semantics, alongside the four earlier
+protection rows. Their approval is the operator's November13 instruction
+about inline assembly, not a design/case-study citation. These predicates
+recognize bytes, operand effects, control flow and actual exception/alternative
+semantics for a proof; unsupported forms keep the existing trusted route.
+They do not impose a program-domain or publication policy on ordinary code.
+This records the scope retained by the deletion campaign; it reports no newly
+proved definition and does not assert the complete source audit is finished.
