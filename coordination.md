@@ -5842,3 +5842,25 @@ puts the biggest number for `incomplete` at the top.
 
 Also verified: `accepted.json` and `entries.csv` agree exactly on 1799 (11,492 both), so either may be cited for the
 definition count.
+
+## 2026-11-20 23:46Z: CORE -- the last two batches are slow but demonstrably progressing; 17 of 19
+
+Batches 012 and 013 are the only ones left, and they have run 29 and 28 minutes where earlier batches finished in 10-20.
+Measured rather than assumed:
+
+- **Output is advancing steadily**: `/proc/<pid>/io` `wchar` went 137,946 -> 166,775 and 124,696 -> 165,890 over about
+  five minutes, i.e. roughly **6 KB of guest output per minute each**, with `rchar` pinned at ~7.39 MB and CPU at 301%.
+  A stalled or retrying-forever guest would not move `wchar` at that rate.
+- **It is not input size**: `files.json` and `image.tsv` are the same as the fast batches (batch-012 393,690 B / 1,958
+  definitions; batch-013 397,710 B / 1,978; batch-000 was 388,071 B / 1,991).
+- **And there is no contention**: only two guests remain, host load 8.7 when the pool drained.
+
+So the likeliest explanation is the loader's own retry loop re-running misses inside one guest run (`verify_all`), which is
+exactly the path that produced the `-62` `incomplete` rows in 1799 -- but that is an inference, not a measurement, and the
+batches have not failed.
+
+**Nothing here changes the number.** At 17 batches (25,913 rows) the split is verified **17,342 (66.9%)**, rejected 6,454,
+budget_exceeded 285, incomplete 1,832, projecting **~21,200**, and the rate has held 65-72% in every batch. The two
+remaining batches are ~2,000 definitions each, so they move the final total by roughly 1,350 verified apiece.
+
+Waiting on `receipt.json` (final aggregation), which is the completion signal; a watcher is blocked on it.
