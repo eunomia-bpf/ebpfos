@@ -35,3 +35,10 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/plan/rdmsr_data.h:8,RDMSR semantics recipe requires the decoded RDMSR operation,"2026-11-13: 内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活 (docs/user-instruction.md:1869)",retained
 51a54a96bb,tools/componentizer/plan/wrmsr_data.h:8,WRMSR semantics recipe requires the decoded WRMSR operation,"2026-11-13: 内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活 (docs/user-instruction.md:1869)",retained
 51a54a96bb,tools/componentizer/plan/fault_store_data.h:14,Faulting-store semantics recipe requires its decoded store operation,"2026-11-13: 内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活 (docs/user-instruction.md:1869)",retained
+51a54a96bb,tools/jobs/__init__.py:24,Clamps declared job budget below host available memory minus a fixed reserve,none,deleted
+51a54a96bb,tools/jobs/__init__.py:39,Installs per-job cgroup allocation and OOM enforcement gates,none,deleted
+51a54a96bb,tools/jobs/__init__.py:53,Installs an inherited RLIMIT_AS allocation refusal,none,deleted
+51a54a96bb,tools/jobs/__init__.py:85,Kills the job when observed process-tree PSS exceeds the declared threshold,none,deleted
+51a54a96bb,tools/jobs/__init__.py:207,Defers job launch below fixed free-memory and workspace/scratch-disk thresholds,none,deleted
+51a54a96bb,tools/jobs/__main__.py:35,Rejects submission without a nonempty command before Pueue receives it,none,deleted
+51a54a96bb,tools/jobs/__main__.py:40,Rejects a nonpositive memory reference before Pueue receives it,none,deleted

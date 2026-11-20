@@ -1,4 +1,4 @@
-"""Thin Pueue adapter for frozen builds, resource admission and lane wake-up."""
+"""Pueue commands, resource observations and lane wake-up."""
 import base64
 import json
 import os
@@ -8,7 +8,6 @@ import subprocess
 import sys
 import time
 import tempfile
-import resource
 import signal
 
 from tools.common import file_lock
@@ -21,45 +20,22 @@ GIB = 1024 ** 3
 def memory_budget(spec, *, available_gib=None, reserve_gib=12):
     declared = int(float(spec.get('memory_gib', {'heavy': 40, 'kvm': 12, 'light': 4}[
         spec.get('group', 'heavy')])) * GIB)
-    return declared if available_gib is None else min(declared, max(0, available_gib-reserve_gib)*GIB)
+    return declared
 
 
 def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
                  cgroup_root=Path('/sys/fs/cgroup'), declared_budget=None):
-    """Keep one job's allocation failure inside its process group/cgroup."""
+    """Record resources and propagate the command's own result."""
     from tools.aot.step_profile import process_tree_memory
-    group = None
-    failure = None
-    try:
-        relative = next(line.split(':', 2)[2] for line in
-                        Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::'))
-        parent = cgroup_root/relative.lstrip('/')
-        group = parent/('ebpfos-'+trial.parent.parent.name+'-'+trial.name)
-        group.mkdir(exist_ok=True)
-        if not (group/'memory.max').exists():
-            (parent/'cgroup.subtree_control').write_text('+memory')
-        (group/'memory.max').write_text(str(budget))
-        (group/'memory.swap.max').write_text('0')
-        (group/'memory.oom.group').write_text('1')
-    except (OSError, StopIteration) as error:
-        failure = str(error)
-        group = None
     result = dict(budget_bytes=budget, declared_budget_bytes=budget if declared_budget is None else declared_budget,
-                  mechanism='cgroup-v2' if group else 'prlimit-as-and-tree-pss',
-                  cgroup=str(group) if group else None, cgroup_unavailable=failure)
-    def limits():
-        # Inherited by every child; PSS supervision also bounds their sum when
-        # the container cannot delegate its memory controller.
-        resource.setrlimit(resource.RLIMIT_AS, (budget, budget))
-        if group:
-            (group/'cgroup.procs').write_text(str(os.getpid()))
+                  mechanism='observation-only', cgroup=None, cgroup_unavailable=None)
     peak = proportional_peak = fallbacks = 0
     exceeded = False
     with (trial/'memory-limit.jsonl').open('a') as evidence:
         evidence.write(json.dumps(dict(result, event='start'))+'\n'); evidence.flush()
         child = subprocess.Popen(command, cwd=cwd, stdout=log, stderr=log,
                                  stdin=subprocess.DEVNULL, env=environment,
-                                 start_new_session=True, preexec_fn=limits)
+                                 start_new_session=True)
         # An external kill (the queue stopping the job) reaches this process
         # only; the session Popen started keeps running, so its make and
         # compiler children outlive the receipt and keep the tree lock. Kill
@@ -84,11 +60,7 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
             peak = max(peak, sample['rss_kib']*1024)
             proportional_peak = max(proportional_peak, sample['pss_kib']*1024)
             fallbacks = max(fallbacks, sample['pss_fallback_processes'])
-            if not group and sample['pss_kib']*1024 > budget:
-                exceeded = True
-                # This session belongs only to the queued job and its children.
-                os.killpg(child.pid, signal.SIGKILL)
-                break
+            exceeded |= sample['pss_kib']*1024 > budget
             try:
                 child.wait(timeout=interval)
             except subprocess.TimeoutExpired:
@@ -99,9 +71,6 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
                       sampled_tree_pss_peak_bytes=proportional_peak,
                       pss_fallback_processes=fallbacks,
                       aggregate_budget_exceeded=exceeded)
-        if group:
-            result['memory_peak_bytes'] = int((group/'memory.peak').read_text())
-            result['memory_events'] = (group/'memory.events').read_text()
         evidence.write(json.dumps(dict(result, event='end'))+'\n')
     return result['returncode']
 
@@ -194,18 +163,8 @@ def run(request, home=HOME):
     home, request = Path(home), Path(request)
     spec = json.loads(request.read_text())
     key, trial = spec['key'], request.parent
-    minimum_memory, minimum_disk, minimum_scratch = (
-        (2, 2, 2) if spec.get('group') == 'light' else (12, 20, 15))
     with file_lock(home/key/'run.lock'):
-        while True:
-            memory = subprocess.check_output(['free', '-g'], text=True)
-            free = int(memory.splitlines()[1].split()[-1])
-            disk = os.statvfs('/workspaces')
-            scratch = os.statvfs('/var/tmp')
-            if (free > minimum_memory and disk.f_bavail*disk.f_frsize >= minimum_disk*GIB
-                    and scratch.f_bavail*scratch.f_frsize >= minimum_scratch*GIB):
-                break
-            time.sleep(30)
+        memory = subprocess.check_output(['free', '-g'], text=True)
         _atomic_path, _atomic_text = trial/'memory.txt', memory
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)
@@ -218,7 +177,7 @@ def run(request, home=HOME):
         scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
             code = limited_call(command, cwd=cwd, log=log, trial=trial,
-                                budget=memory_budget(spec, available_gib=free, reserve_gib=minimum_memory),
+                                budget=memory_budget(spec),
                                 declared_budget=memory_budget(spec),
                                 environment=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(scratch)))
         # What the job left beside what it started with: a job that runs its
