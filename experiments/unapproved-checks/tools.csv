@@ -408,3 +408,4 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/epoch_metadata.cpp:127,Refuses repeated source ranges in a descriptor manifest,none,deleted
 51a54a96bb,tools/componentizer/migrate/epoch_metadata.cpp:129,Refuses or suppresses cold descriptors by an init-section lifetime preflight,none,deleted
 51a54a96bb,tools/componentizer/migrate/epoch_metadata.cpp:148,Refuses cold descriptor emission with an empty range set,none,deleted
+51a54a96bb,tools/componentizer/migrate/epoch_metadata.cpp:70,Requires typed-allocation identity proof for an ordinary cold native-symbol binding,none,deleted
