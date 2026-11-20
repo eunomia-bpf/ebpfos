@@ -4617,3 +4617,15 @@ deleted).
 State of the coordinator's question: the duplicate VAR is fixed and proven on a real build artifact (0 pairs, 0
 datasec ordering violations, guest capture reports 768 bits). What has blocked the last two runs is this makefile
 gap, not the kernel and not the fix.
+
+## 2026-11-20 19:52Z: CORE -- job 1797 is past both makefile failures and is in the unit-lowering stage
+
+`config rc=0/11 s`; at 18:48 the run has **0** "No rule to make target" lines and **0** `make: ***` errors, where
+1796 died on the first at 37 s. The submake dispatch that failed is past, and the run is now in the long stage:
+`lower_unit` with 23 workers, 36,747 `units/*/result.json` present and climbing. So the two makefile gaps are closed
+in practice, not only in the dry run.
+
+Why this stage is long here: the BTF change is a real `.BTF` change, so the units whose edges read `native.btf` /
+`native-sections.tsv` re-lower. That is the cost VERIFIED's `713d1ded17` was designed to avoid for a *verifier* edit;
+this build changes the image's BTF, so the re-lower is expected. I will post the receipt, the step timings and the
+installed image's size and mtime when `times.txt` records `boot rc=0`, which is CONFIGS' cue for the census.
