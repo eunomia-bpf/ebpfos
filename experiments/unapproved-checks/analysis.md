@@ -761,6 +761,13 @@ isolation image result. Census defaults and measurement definitions stay as
 they are. The boot recipe's dry-run selects native then kops-native-boot only;
 no such build or guest has yet been submitted.
 
+Kernel1e2ffc4e2 removes the leftover negative-width refusal propagation from
+optional field-range metadata. The metadata helper now only returns a width
+or zero, after its earlier validation refusals were removed; converting a
+large width to signed int must not introduce another load refusal. Existing
+value facts and upstream access checks remain. Stale comments claiming an
+enforced write contract are removed. Focused verifier compilation follows.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
