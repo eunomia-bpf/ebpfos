@@ -841,6 +841,16 @@ that block names a file and its size).
 | 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
 | 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
 
+The kernel column is the pin each attempt ran at. `04-isolation`'s next build and
+`03-filesystems`' build run at `39d7b9d172`, not `7538567c23`; the difference between the
+two is one branch and nothing else (coordinator, 2026-11-20 00:43 UTC, audit finding 1):
+`kernel/bpf/syscall.c`'s `BPF_F_TRUSTED_KERNEL` branch now returns `-EPERM` unless
+`capable(CAP_SYS_MODULE)`, so an ordinary user's version is accepted only into the
+verified tier, which `docs/case-studies.md` section 2 states as approved. The branch was
+empty at `7538567c23`, so any caller holding the flag skipped the verifier. The image path
+loads as root and is unaffected; `01-minimal` and `02-network` keep their own pins and are
+not rebuilt.
+
 What each row's open cells mean, stated rather than left blank (three remain: minimal's
 column 4, and the two figures' column 5):
 

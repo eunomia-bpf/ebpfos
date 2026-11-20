@@ -91,10 +91,20 @@ Read this first; the long file carries the measurements and their derivations.
   1516 shows it failing inside the verifier on an unresolved ksymbol
   (`alloc_pid.__key`, `-ENOENT`) before any memory-error verdict, and
   `alloc_pid` is trusted in the image anyway. **Decided (coordinator,
-  2026-11-19 20:50, applying "所有都不能问我" of 2026-11-15):** case study 2 uses
-  a variant whose defect the existing verifier tracks; a new rule for typed
-  dereferences would need the operator's explicit approval (2026-11-04:
-  "需要增加的话需要我明确批准"), so none is added. Nothing in `docs/` was edited.
+  2026-11-19 20:50) and then withdrawn (coordinator, 2026-11-20 00:43, audit
+  items 3-1 and 4-1):** the 20:50 decision was that case study 2 uses a
+  variant whose defect the existing verifier tracks; it is withdrawn because
+  choosing an injected variant by whether the verifier catches it changes the
+  approved setup by its result. Every injection is reported as measured, each
+  with its reason: `memerr` and `scalar` are **accepted** as verified,
+  `frame-overrun` is **refused**, and `logic` is **accepted** as the logic
+  error. On the isolation image the four are re-run from a process without
+  root that holds only a BPF token, and the trusted-flag load is shown to be
+  refused with `-EPERM`; that is the kernel branch the same ruling added
+  (`kernel/bpf/syscall.c`, pin `39d7b9d172`, the one-branch difference from
+  `7538567c23`). No new verifier rule is added, so nothing needed the
+  operator's approval under 2026-11-04 ("需要增加的话需要我明确批准"). Nothing
+  in `docs/` was edited.
   **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
   the string `__key` appears in none of the census's 31,750 rows, so it is a
   property of the standalone 1516 run, not of the 3,040 `pointer_provenance`
