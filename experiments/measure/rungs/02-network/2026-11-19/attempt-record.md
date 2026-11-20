@@ -225,6 +225,20 @@ and returns silently when `QMP()` raises `OSError`, while guests finish in about
 36 s. `executed_while_published` is therefore a sampling fact, not image
 evidence, and column 5 does not depend on it.
 
+### The source-copy record is absent by construction
+
+`runtime/link/image_tiers.h:37` defines `append_member`, the only writer of
+`function_member.scope`, and nothing calls it: a search over `runtime/` outside
+the kernel source finds only the definition. So `member.scope` is always NULL
+and `image_tiers.h:229` writes `"scope_record":null` for every copy — measured
+on the arm, 1,758 sampled copies, all null. Every definition therefore carries
+`missing_unique_source_copy_coverage` in its `live_cause`. That is a record gap,
+not evidence about the definition: `publication_outcome` keeps it in `notes`,
+and notes do not gate `published`/`restored`, so column 5 is unaffected — but a
+reader of the per-definition rows should not take it as a per-definition fact,
+and any count of "definitions with a recorded source copy" from this arm would
+be zero for a reason that has nothing to do with the definitions.
+
 ### The arm spans two loader binaries
 
 `/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link` was replaced at
