@@ -77,12 +77,19 @@ cannot exist before its image does, so the order is fixed: build and boot (the r
 that is one build job plus a `verified-census` job (job 1616's shape: `make -f tools/aot/tree.mk
 RUNG=<rung> verified-census`, ~2 h) plus a 23 s publish. Do not report the row as finished before the
 repair, and do not treat a blank `verified` as a zero or as "the verifier accepted nothing".
-## 2026-11-20: the same trap on `--verdicts` during a resume
+## 2026-11-20: the same trap on `--verdicts` during a resume (fixed the same day)
 
-`measure --resume` merges a supplied `live`/`verdicts`/`verdict_fallback`/`verification_census`
-into the saved config **only when the saved config lacks the key** (`measure.py:1418`). The
-02-network attempt's saved config already had `verdicts` (the export manifest), so passing
-`--verdicts <census>` on the resume silently did nothing and the row stayed blank. Two ways out,
-both used: patch the saved `config.json` first (CORE's `c259dfcddd`), or pass
-`--verification-census`, which is a key the saved config lacks. Verify by reading the published
-`config.json` afterwards, not by trusting the flags.
+`measure --resume` used to merge a supplied `live`/`verdicts`/`verdict_fallback`/
+`verification_census` into the saved config **only when the saved config lacked the key**
+(`measure.py:1418`, before `6bb7ec84fb`). The 02-network attempt's saved config already had
+`verdicts` (the export manifest), so passing `--verdicts <census>` on the resume silently did
+nothing and the row stayed blank. Two ways out worked then: patch the saved `config.json` first
+(CORE's `c259dfcddd`), or pass `--verification-census`, a key the saved config lacked.
+
+The rule is now split by what the key means. `verdicts` and `verdict_fallback` are statements
+about *this publication*, so a supplied record overwrites the saved one; `live` and
+`verification_census` are stages/records the boot could not have written, so they keep the
+absent-key rule. A bare `--resume` still republishes what the attempt held. The trap to remember
+is the one that stays: a boot's own `verdicts` is the export manifest, which labels every body
+`trusted` — so a resume that does *not* name a census inherits a blank `verified`, and the fix is
+to name the census, not to re-run anything.
