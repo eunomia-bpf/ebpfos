@@ -762,15 +762,15 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:55,Original storage class preflight; imports now use actual Native storage qualifiers,none,deleted
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:15,Remaining: missing nonnegative geometry: ,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:18,Remaining: missing source identity: ,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:74,Remaining: configured source flow required,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:76,Remaining: static span ABI requires 64-bit pointers,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:74,Source-flow schema admission; unavailable input produces an explicitly unavailable empty observation,none,deleted
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:76,Extra 64-bit-only pointer ABI preflight before actual LLVM target emission,none,deleted
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:111,Remaining: missing function-static source identity,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:116,Remaining: fragmented original static storage,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:124,Remaining: source storage geometry required,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:127,Remaining: unknown source record,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:129,Remaining: complete source geometry required,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:138,Remaining: population geometry overflow,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:159,Remaining: static population output already exists,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:159,Fixed output symbol-name preflight; report actual LLVM-selected output names,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:37,Exact single debug declaration admission before source field names or offsets,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:45,Exact single debug declaration admission before source field names or offsets,none,deleted
 51a54a96bb,tools/eval/whole_image/open_image_frontier.py:44,raise ValueError('first-stop phase partition differs: '+phase),none,deleted

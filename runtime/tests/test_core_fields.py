@@ -100,3 +100,23 @@ word unrelated(void){return untouched.pointer!=0;}
     main=tmp_path/'tls-main.c'
     main.write_text('typedef unsigned long word;struct object {word value,other;};__thread struct object state={5,19};word tls_update(word);int main(void){return tls_update(7)!=69 || state.value!=12 || state.other!=19;}')
     executable=tmp_path/'tls-check';subprocess.run(['clang-18',output,main,'-o',executable],check=True);subprocess.run([executable],check=True)
+
+    static=toolchain.path('test-migrate-static_roots')
+    source_flow=tmp_path/'empty-source-flow.json'
+    source_flow.write_text('{"source_flow":{"schema":99,"records":[],"storage":[]}}')
+    output=tmp_path/'empty-static.bc';report=tmp_path/'empty-static.json'
+    subprocess.run([static,native_old,source_flow,output,report],check=True)
+    first=json.loads(report.read_text());assert first['source_flow_available'] and first['populations']==[]
+    repeated=tmp_path/'repeated-static.bc';repeat_report=tmp_path/'repeated-static.json'
+    subprocess.run([static,output,source_flow,repeated,repeat_report],check=True)
+    second=json.loads(repeat_report.read_text())
+    assert second['spans_symbol']!=first['spans_symbol']
+    assert second['count_symbol']!=first['count_symbol']
+    subprocess.run(['llc-18','-filetype=obj',repeated,'-o',tmp_path/'repeated-static.o'],check=True)
+    source_flow.write_text('{}')
+    subprocess.run([static,native_old,source_flow,output,report],check=True)
+    assert json.loads(report.read_text())['source_flow_available'] is False
+    narrow=tmp_path/'narrow-static.bc'
+    subprocess.run(['clang-18','-target','i386-unknown-linux-gnu','-O1','-g','-emit-llvm','-c',tmp_path/'tls-old.c','-o',narrow],check=True)
+    subprocess.run([static,narrow,source_flow,output,report],check=True)
+    subprocess.run(['llc-18','-filetype=obj',output,'-o',tmp_path/'narrow-static.o'],check=True)

@@ -71,9 +71,10 @@ int main(int argc,char **argv)try {
  if(!module){diagnostic.print(argv[0],errs());return 2;}
  auto input=e2::readJson(argv[2]);auto *document=input.getAsObject();
  auto *flow=document?document->getObject("source_flow"):nullptr;
- if(!flow||flow->getInteger("schema")!=1)throw std::runtime_error("configured source flow required");
+ bool sourceFlowAvailable=bool(flow);
+ json::Object emptyFlow{{"records",json::Array()},{"storage",json::Array()}};
+ if(!flow)flow=&emptyFlow;
  const auto &layout=module->getDataLayout();
- if(layout.getPointerSize()!=8)throw std::runtime_error("static span ABI requires 64-bit pointers");
  auto *pointer=PointerType::getUnqual(context);auto *u64=Type::getInt64Ty(context);auto *u32=Type::getInt32Ty(context);
  auto *dimension=StructType::get(context,{u64,u64});
  auto *span=StructType::get(context,{pointer,u64,u64,u64,pointer,u32,u32});
@@ -155,14 +156,14 @@ int main(int argc,char **argv)try {
     {"symbol",root->getName()},{"offset",bits/8},{"bytes",bytes},{"extent",extent},{"objects",count}});
   }
  }
- for(auto name:{"ebpfos_static_spans","ebpfos_static_span_count"})if(module->getNamedValue(name))
-  throw std::runtime_error("static population output already exists");
  auto *array=ArrayType::get(span,spans.size());
- new GlobalVariable(*module,array,true,GlobalValue::ExternalLinkage,ConstantArray::get(array,spans),"ebpfos_static_spans");
- new GlobalVariable(*module,u32,true,GlobalValue::ExternalLinkage,ConstantInt::get(u32,spans.size()),"ebpfos_static_span_count");
+ auto *table=new GlobalVariable(*module,array,true,GlobalValue::ExternalLinkage,ConstantArray::get(array,spans),"ebpfos_static_spans");
+ auto *total=new GlobalVariable(*module,u32,true,GlobalValue::ExternalLinkage,ConstantInt::get(u32,spans.size()),"ebpfos_static_span_count");
  
  std::error_code error;raw_fd_ostream out(argv[3],error);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,out);
- e2::writeJson(argv[4],json::Object{{"records",std::move(records)},{"populations",std::move(populations)},
-  {"obligations",std::move(obligations)},{"scope","original static allocation spans only; complete users, dynamic populations and stopped lifetime are epoch admission duties"}});
+ e2::writeJson(argv[4],json::Object{{"source_flow_available",sourceFlowAvailable},
+  {"spans_symbol",table->getName()},{"count_symbol",total->getName()},
+  {"records",std::move(records)},{"populations",std::move(populations)},
+  {"obligations",std::move(obligations)},{"scope","original static allocation spans only; available configured observations only; no complete source, lifetime or dynamic-population proof"}});
  return 0;
 }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
