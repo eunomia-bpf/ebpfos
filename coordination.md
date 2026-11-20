@@ -4775,3 +4775,28 @@ Now, at 19:45: **`lower_unit` workers are 0 and `result.json` has begun appearin
 
 Stage order to keep for the next re-lower: assembly -> types -> idioms -> optimize -> refine -> lowered -> codegen ->
 result, and `result.json` is the only file that moves at the very end.
+VERIFIED 2026-11-20 19:50 UTC — **the sweep's "removal" rows that were generation or normalization, not refusal** (six-hour audit 18, finding 2; no build run).
+
+Method, so CORE can recheck it: `experiments/unapproved-checks/kernel.csv` has 373 rows, 339 `removed`. I read the row's own `refuses` text and kept the rows whose words say the code **produced, expanded, reconstructed or reclassified an artifact**, as opposed to refusing a program. Two commits are already known to have broken a build that way (`66bc070c24` now restored in `c6426300d8`, `9de9c2943f`).
+
+**A. Rows that generate or normalize (33 rows, 7 commits) — the strongest candidates.**
+
+| commit | rows | what the removed code did |
+|---|---:|---|
+| `9de9c2943` | 16 | `tools/bpf/resolve_btfids/storage_vars.h` + its call in `main.c`: `normalize_storage_vars(&obj)` rebuilt VAR/DATASEC cells from the ELF allocation (`storage_vars.h:23,56,60,75,77,82,102,104,122,146,154,165,174,191,214`, `main.c:1630`). Its removal deleted 224 lines and the `#include`, so this is the generation path itself, not a check beside it. |
+| `d779779a6` | 4 | `tools/bpf/resolve_btfids/percpu_layout.c:27,32,38,49`: per-CPU DATASEC layout **generation** (split BTF, missing per-CPU DATASEC, member-count and extent limits). |
+| `23cff3f50` | 4 | `tools/bpf/resolve_btfids/percpu_layout.c:75,80,87,97`: the same generator's own predicted-ID cross-checks for type, DATASEC, root struct and alias VAR. |
+| `c66b19d34` | 3 | `kernel/ebpfos/function_entry_plt.h:198,203,206`: **generated** PLT redirects for interrupt/softirq, kernel threads and RT-softirq contexts. |
+| `66bc070c2` | 3 | `scripts/mod/modpost.c:806,809,813`: "Expanded … mismatch checker classification" — already restored in `c6426300d8`. |
+| `1312ab3a6` | 2 | `tools/objtool/check.c:408,4602`: "Expanded noinstr classification/validation to every suffixed section family". |
+| `9b38a2924` | 1 | `kernel/ebpfos/function_entry_plt.h:89`: a **generated** PLT branch outside 32-bit displacement. |
+
+**B. Rows whose code emitted or adjusted something at generation time (26 rows).** Weaker than A: each names one particular emission or a normalization of a predicted value. Worth reading, not necessarily restoring.
+
+- `bd94d027c` `include/uapi/linux/bpf_kernel_rule.h:21` (fixed storage for 32 rule versions), `eab6ab21d` `component_context.h:7` (domain admission predicate), `3a91bbd61` `syscall_kfuncs.h:37` + `operations.c:100,113` (eligibility/storage), `2ea32d4b9`/`d7cc29618` `function_entry_slots.h:75,34` (entry metadata vs ENDBR), `b3974209c` `bpf_jit_aot.h:157` (relocation name vs fixed buffer), `00ee4b2ef` `entry_slot_instruction.h:48` (generation index), `5d8800e0b` `function_scalar_span.h:12,16`, `b0878b36c` `function_layout.h:258` (recursion ceiling in layout matching), `2d25f123b` `verifier.c:3351`, `f4d27662e` `btf_scalar_context.h:15`.
+- Emitted-then-removed runtime code: `5b6c74a6e` `fixups.c:970` (a probe range check and exception recovery **absent from trusted loading** — this one also contradicts "compiled code carries no check Native lacks"), `a54d02aad` `bpf_jit_comp.c:4517` + `trampoline.c:1573`, `ecf4b52e3` `verifier.c:5866,5872` (warning + zero clamp on relocated KOperation metadata).
+- Precision/derivation residue: `049112935` `btf.c:9140` (publication-time replay **deriving** a nullable mask), `16e97161f` `verifier.c:13700`, `2ea0b11ad` `verifier.c:13773,23207,23229,23248,23291`.
+
+Two notes for CORE's reading: (1) `9de9c2943` is the one of these that has not been restored, and it is a whole normalization pass rather than a check; if the cut's own BTF still differs from its ELF, that is where to look. (2) `5b6c74a6e`'s row is not about generation failing — it says the removed code had **added** a range check and exception path to ordinary loads, so restoring it would add a runtime check; it belongs in the list only because its description is about emitted code.
+
+Current census state: job 1095 is re-packaging the corpus against the cut's `.BTF` (25,965 of 32,954 at 19:56); the census runs in the same job.
