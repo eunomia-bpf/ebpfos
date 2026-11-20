@@ -1491,7 +1491,8 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             # No tree recipe here, so the configuration comes from the label;
             # with a tree the tree's own record decides it.
             recipe = dict(saved, measurement_rung='04-isolation', tree=str(p/'tree'),
-                          live=dict(command=['true'], arms=dict(aot='aot'), outputs=[dict(file='during.txt')]))
+                          live=dict(command=['true'], arms=dict(aot='aot'), outputs=[dict(file='during.txt')]),
+                          verification_census=str(p/'census'))
             (p/'tree/inputs').mkdir(parents=True)
             (p/'recipe.json').write_text(json.dumps(recipe))
             with patch.object(measure, 'measure', return_value=0) as execution:
@@ -1503,6 +1504,11 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             # publishes a boot report and leaves the live number unknown.
             self.assertEqual(supplied['live'], recipe['live'])
             self.assertEqual(supplied['verdicts'], str((p/'manifest.json').resolve()))
+            # The rung's census is measured after its boot, so the boot's saved
+            # config has no `verification_census`; the merge is what lets the
+            # resuming publish fill number 4's build-time half instead of
+            # leaving it blank (02-network, 11-19).
+            self.assertEqual(supplied['verification_census'], str(p/'census'))
             self.assertTrue(execution.call_args.kwargs['resume'])
             self.assertEqual(execution.call_args.kwargs['live_raw'], raw,
                              'the live folder reaches measure() on a resume too')
