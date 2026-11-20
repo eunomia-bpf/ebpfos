@@ -383,3 +383,14 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/layout_types.cpp:132,Refuses source layout discovery without an additional BTF pair,none,deleted
 51a54a96bb,tools/componentizer/migrate/layout_types.cpp:148,Refuses the report because an original type lacks a counterpart,none,deleted
 51a54a96bb,tools/componentizer/migrate/layout_types.cpp:150,Refuses the report because a new type lacks a counterpart,none,deleted
+51a54a96bb,runtime/link/image_link.c:325,Suppresses legacy frame observations by name width and trailing-data policies,none,deleted
+51a54a96bb,runtime/link/image_link.c:328,Suppresses frame metadata containing repeated function names,none,deleted
+51a54a96bb,runtime/link/image_link.c:362,Refuses plan target IDs by extra width and token-tail preconditions,none,deleted
+51a54a96bb,runtime/link/image_link.c:365,Refuses unknown optional table marker labels,none,deleted
+51a54a96bb,runtime/link/image_link.c:367,Refuses a declared zero target ID outside the table-only case,none,deleted
+51a54a96bb,runtime/link/image_link.c:370,Refuses empty plan field values before their actual consumers,none,deleted
+51a54a96bb,runtime/link/image_link.c:374,Refuses load requests outside a fixed tier label list,none,deleted
+51a54a96bb,runtime/link/image_link.c:377,Refuses repeated replacement target bindings,none,deleted
+51a54a96bb,runtime/link/image_link.c:383,Refuses repeated program bindings with different requested tier policies,none,deleted
+51a54a96bb,runtime/link/image_link.c:396,Refuses repeated object paths naming different optional frame tables,none,deleted
+51a54a96bb,runtime/link/image_link.c:954,Refuses an empty replacement plan before the transaction or workload decides,none,deleted

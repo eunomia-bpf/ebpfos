@@ -187,6 +187,32 @@ int main(void) {
                         root/'tools/componentizer/idioms'/('test_'+case+'.c'),
                         *objects,libbpf,'-lelf','-lz','-lzstd','-o',control],check=True)
         subprocess.run([control,*([tmp_path/'fields.tsv'] if case.endswith('_load') else [])],check=True)
+    # Read the real loader's plan/frame functions without entering its CLI,
+    # loading BPF, publishing replacements or running a workload.
+    loader=toolchain.path('image-link',jobs=4)
+    sdk=loader.parent.parent
+    harness=tmp_path/'plan-control.c'
+    harness.write_text('#define main image_link_cli\n#include "'+str(root/'runtime/link/image_link.c')+'"\n#undef main\n#include <assert.h>\n'
+      'int main(int argc,char **argv){assert(argc==3);assert(!read_plan(argv[1])&&!count);\n'
+      'assert(!read_plan(argv[2])&&count==5);assert(entries[1].load_index==0);\n'
+      'assert(entries[2].target_id==0&&!entries[2].table_only);\n'
+      'assert(!entries[3].table_only&&!entries[4].target[0]);\n'
+      'assert(!read_frames(objects)&&objects->nframes==2);return 0;}\n')
+    empty_plan=tmp_path/'empty-plan.tsv';empty_plan.write_text('')
+    frames=tmp_path/'frames.tsv';frames.write_text('entry\t4294967296 extra\nentry\t8\n')
+    plan=tmp_path/'plan.tsv'
+    plan.write_text('program.o\tentry\ttarget\ttrusted\t'+str(frames)+'\n'
+      'program.o\tentry\ttarget\tverified\tother-frames\n'
+      'program.o\tentry\ttarget\tauto\t'+str(frames)+'\t0\n'
+      'program.o\tentry\ttarget\tcustom\tother-frames\t0\tcustom\n'
+      'program.o\tentry\t\ttrusted\t'+str(frames)+'\n')
+    control=tmp_path/'plan-control'
+    objects=sdk/'CMakeFiles/image-link.dir/source/runtime/link'
+    subprocess.run(['clang-18','-O2','-I'+str(root/'kernel/tools/lib'),
+                    '-I'+str(sdk/'uapi'),'-I'+str(root/'kernel/tools/include/uapi'),
+                    harness,*[objects/(name+'.c.o') for name in ('entry_bpf','kernel_rule','cgroup_rule')],
+                    libbpf,'-lelf','-lz','-lzstd','-lpthread','-o',control],check=True)
+    subprocess.run([control,empty_plan,plan],check=True)
     # Empty component metadata reaches the real libbpf object reader without
     # making a kernel load. Its programs remain unloaded and are closed here.
     import ctypes as C

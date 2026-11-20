@@ -303,11 +303,7 @@ static int read_frames(struct object *object)
   if (!tab) {rc = -EINVAL;break;}
   *tab++ = 0;errno = 0;
   unsigned long size = strtoul(tab, &end, 10);
-  if (!*line || errno || end == tab || size > UINT32_MAX ||
-      (*end && strcmp(end, "\n"))) {rc = -EINVAL;break;}
-  for (size_t i = 0; i < object->nframes; ++i)
-   if (!strcmp(line, object->frames[i].name)) {rc = -EINVAL;break;}
-  if (rc) break;
+  if (errno || end == tab) {rc = -EINVAL;break;}
   struct frame *frames = reallocarray(object->frames, object->nframes + 1, sizeof(*frames));
   if (!frames) {rc = -ENOMEM;break;}
   object->frames = frames;
@@ -340,31 +336,23 @@ static int read_plan(const char *path)
   if (cursor) {
    char *id = strsep(&cursor, "\t"), *end;errno = 0;
    unsigned long value = strtoul(id, &end, 10);
-   if (errno || end == id || *end || value > UINT32_MAX) {rc = -EINVAL;break;}
+   if (errno || end == id) {rc = -EINVAL;break;}
    target_id = value;
    if (cursor) {
-    if (strcmp(cursor, "table")) {rc = -EINVAL;break;}
-    table_only = true;
-   } else if (!value) {rc = -EINVAL;break;}
+    table_only = !strcmp(cursor, "table");
+   }
   }
   for (size_t i = 0; i < 5; ++i)
-   if (!field[i] || !*field[i]) rc = -EINVAL;
+   if (!field[i]) rc = -EINVAL;
   if (rc) break;
   unsigned tier = !strcmp(field[3], "trusted") ? BPF_PROG_TIER_TRUSTED : BPF_PROG_TIER_VERIFIED;
   bool automatic = !strcmp(field[3], "auto");
-  if (strcmp(field[3], "trusted") && strcmp(field[3], "verified") && !automatic) {rc = -EINVAL;break;}
   size_t load_index = count;
   for (size_t i = 0; i < count; ++i) {
-   if (!table_only && !entries[i].table_only && !strcmp(entries[i].target, field[2]) && entries[i].target_id == target_id)
-    rc = -EINVAL;
    if (!strcmp(entries[i].object->path, field[0]) && !strcmp(entries[i].program, field[1])) {
     load_index = entries[i].load_index;
-    /* A callable has one loading policy. Each target still receives its
-     * own ABI/context check in the kernel's atomic entry transaction. */
-    if (entries[i].tier != tier || entries[i].automatic != automatic) rc = -EINVAL;
    }
   }
-  if (rc) break;
   struct object *object;
   for (object = objects; object; object = object->next)
    if (!strcmp(object->path, field[0])) break;
@@ -374,7 +362,7 @@ static int read_plan(const char *path)
    object->next = objects;objects = object;
    object->path = strdup(field[0]);object->frames_path = strdup(field[4]);
    if (!object->path || !object->frames_path) {rc = -ENOMEM;break;}
-  } else if (strcmp(object->frames_path, field[4])) {rc = -EINVAL;break;}
+  }
   struct entry *grown = reallocarray(entries, count + 1, sizeof(*entries));
   if (!grown) {rc = -ENOMEM;break;}
   entries = grown;
@@ -907,7 +895,6 @@ int main(int argc, char **argv)
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
- if (!rc && !count) rc = -EINVAL;
  if (rc) goto done;
  restore_files = reserve_file_descriptors(&workload_files);
  /* Relative object/frame paths in the plan resolve beside the plan. */
