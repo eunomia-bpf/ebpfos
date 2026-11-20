@@ -1,3 +1,5 @@
+- [The export manifest labels every admitted body trusted](export-manifest-labels-every-body-trusted.md) — Measurement: a row built from the exporter's manifest publishes `verified` blank (35,362 of 35,362 entries `trusted`), the census of the same image is its verdict record, and the manifest belongs as `--verdict-fallback` or the census's lost definitions become `native`.
+
 # Recent lesson entries
 
 - [Two cgroup sides need two processes](two-cgroup-sides-need-two-processes.md) — `$$` is the parent shell's pid, so two sides written the obvious way land in one cgroup and the change looks inert.
