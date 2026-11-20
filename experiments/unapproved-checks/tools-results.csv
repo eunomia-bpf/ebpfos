@@ -116,3 +116,25 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T06:56:55Z,1740,1795157182055279961,host_tests,0,1 passed in 2.26s,/workspaces/store/queue/job-1740/trials/1795157182055279961/receipt.json
 2026-11-20T06:56:55Z,1741,1795157490653661476,host_tests,0,1 passed in 1.69s,/workspaces/store/queue/job-1741/trials/1795157490653661476/receipt.json
 2026-11-20T06:56:55Z,1742,1795157763913066460,host_syntax,0,host source syntax passed; controllers not executed,/workspaces/store/queue/job-1742/trials/1795157763913066460/receipt.json
+2026-11-20T07:49:16Z,1743,1795158538771632217,host_tools,1,LLVM interpreter rejected debug intrinsic; raw failure retained,/workspaces/store/queue/job-1743/trials/1795158538771632217/receipt.json
+2026-11-20T07:49:16Z,1744,1795158779165121701,host_tools,1,Unoptimized big-endian interpreter control returned 1; raw retained,/workspaces/store/queue/job-1744/trials/1795158779165121701/receipt.json
+2026-11-20T07:49:16Z,1745,1795158811515653492,host_tools,1,Native declarations tool links; earlier big-endian interpreter control returned 1,/workspaces/store/queue/job-1745/trials/1795158811515653492/receipt.json
+2026-11-20T07:49:16Z,1746,1795159023702004597,host_tools,0,Source layout host controls passed; optimized LLVM byte-order diagnostics and native declaration control,/workspaces/store/queue/job-1746/trials/1795159023702004597/receipt.json
+2026-11-20T07:49:16Z,1747,1795159216555921616,host_tools,0,Pointer-value relayout and source layout host controls passed,/workspaces/store/queue/job-1747/trials/1795159216555921616/receipt.json
+2026-11-20T07:49:16Z,1748,1795159347028260926,host_tools,0,Positive and negative dynamic record index native controls passed,/workspaces/store/queue/job-1748/trials/1795159347028260926/receipt.json
+2026-11-20T07:49:16Z,1749,1795159463273582772,host_tools,0,Native preservation empty repeated and absent selections: 1 passed,/workspaces/store/queue/job-1749/trials/1795159463273582772/receipt.json
+2026-11-20T07:49:16Z,1750,1795159569212029707,host_tools,0,Native source extraction: 5 passed; actual host links and unresolved-link failure observed,/workspaces/store/queue/job-1750/trials/1795159569212029707/receipt.json
+2026-11-20T07:49:16Z,1751,1795159706969614368,host_tools,0,AOT repeated entry relocations and omitted symbol real-link controls: 2 passed,/workspaces/store/queue/job-1751/trials/1795159706969614368/receipt.json
+2026-11-20T07:49:16Z,1752,1795159808474262135,host_tools,0,Current publication bytes and foreign Git stage preservation: 1 passed,/workspaces/store/queue/job-1752/trials/1795159808474262135/receipt.json
+2026-11-20T07:49:16Z,1753,1795159877017624827,host_tools,0,Owned rows and ordinary Git control: 1 passed,/workspaces/store/queue/job-1753/trials/1795159877017624827/receipt.json
+2026-11-20T07:49:16Z,1754,1795160110576403216,host_tools,0,Saved closure observations and actual BPF object: 1 passed; recorded load remains failed,/workspaces/store/queue/job-1754/trials/1795160110576403216/receipt.json
+2026-11-20T07:49:16Z,1755,1795160216537613201,host_tools,0,Native source and publication host controls: 6 passed,/workspaces/store/queue/job-1755/trials/1795160216537613201/receipt.json
+2026-11-20T07:49:16Z,1756,1795160320285009338,host_tools,1,C++ local-name collision stopped canonical core-fields host compile,/workspaces/store/queue/job-1756/trials/1795160320285009338/receipt.json
+2026-11-20T07:49:16Z,1757,1795160321040625634,host_tools,1,C++ local-name collision stopped canonical object-fields host compile,/workspaces/store/queue/job-1757/trials/1795160321040625634/receipt.json
+2026-11-20T07:49:16Z,1758,1795160412101899686,host_tools,0,Corrected atomic alignment native execution control: 1 passed,/workspaces/store/queue/job-1758/trials/1795160412101899686/receipt.json
+2026-11-20T07:49:16Z,1759,1795160412851939775,host_tools,0,Corrected canonical object-fields host tool linked,/workspaces/store/queue/job-1759/trials/1795160412851939775/receipt.json
+2026-11-20T07:49:16Z,1760,1795160544036024418,host_tools,0,Failed native switch records and actual matched columns: 1 passed,/workspaces/store/queue/job-1760/trials/1795160544036024418/receipt.json
+2026-11-20T07:49:16Z,1761,1795160657662905026,host_tools,1,Side-field fixture lacked retained source IR shape; raw failure retained,/workspaces/store/queue/job-1761/trials/1795160657662905026/receipt.json
+2026-11-20T07:49:16Z,1762,1795160740371547414,host_tools,0,Corrected side-field default and initializer collision native execution: 1 passed,/workspaces/store/queue/job-1762/trials/1795160740371547414/receipt.json
+2026-11-20T07:49:16Z,1763,1795160818556654824,host_tools,0,Saved synthetic fixture failures and unknown root selection: 1 passed,/workspaces/store/queue/job-1763/trials/1795160818556654824/receipt.json
+2026-11-20T07:49:16Z,1764,1795160874698870860,host_tools,0,128-bit packed relayout native execution and source layout host controls passed,/workspaces/store/queue/job-1764/trials/1795160874698870860/receipt.json

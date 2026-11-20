@@ -723,3 +723,51 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_fixture.py:32,raise RuntimeError('fixture '+label+' failed: '+str(code)),none,deleted
 51a54a96bb,tools/eval/whole_image/function_selection.py:8,"raise ValueError('requested roots absent from prepared image: '+', '.join(sorted(absent)))",none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:158,Packed source value memory width above eight bytes refuses relayout,none,deleted
+51a54a96bb,tools/componentizer/migrate/field_records.h:74,Remaining: incomplete source record,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:81,Remaining: field relocation needs named complete byte-aligned members,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:87,Remaining: source field has no exact IR cell,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:91,Remaining: empty source record,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:96,Remaining: record needs one source declaration,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:122,Remaining: dynamic object reference needs another side-storage policy,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:134,"Remaining: escaping, pointer-store or aggregate object reference needs another policy",none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:141,Remaining: access is not one complete scalar or pointer field,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:157,Remaining: original storage has no compile unit,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:25,Remaining: missing complete source record,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:43,Remaining: cached record has no complete source IR shape,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:57,Remaining: cached pointer needs its complete source variable type,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:78,Remaining: incomplete source function signature,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:85,Remaining: owner data field is absent,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:88,Remaining: owner data slot must be an ordinary void pointer,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:92,Remaining: owner data slot requires a complete pointer load,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:199,Remaining: opaque field relocation needs matching source pointer ABIs,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:202,Remaining: opaque additions need a side-field initialization/lifetime policy,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:207,Remaining: opaque field representation requires migration,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:273,Remaining: unaccounted opaque state access needs another layout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:20,Remaining: object side fields require matching little-endian 64-bit pointer ABIs,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:51,Remaining: added object field needs a full-width integer,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:60,Remaining: no cached object field accesses,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:71,Remaining: state global needs another side-storage policy,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:78,Remaining: direct state interface needs another side-storage policy,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:86,Remaining: unaccounted state variable needs another side-storage policy,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:91,Remaining: state access outside cached owner slot,none,pending
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:125,Remaining: record argument has no complete source IR shape,none,pending
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:135,Remaining: record argument field has no source index,none,pending
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:197,Remaining: added or removed argument fields require another layout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:201,Remaining: changed argument field representation requires migration,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:25,Remaining: field has no source member index,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:45,Remaining: CO-RE needs the same named source record,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:50,Remaining: changed field representation requires migration,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:55,Remaining: CO-RE needs the original storage class,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:15,Remaining: missing nonnegative geometry: ,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:18,Remaining: missing source identity: ,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:74,Remaining: configured source flow required,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:76,Remaining: static span ABI requires 64-bit pointers,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:111,Remaining: missing function-static source identity,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:116,Remaining: fragmented original static storage,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:124,Remaining: source storage geometry required,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:127,Remaining: unknown source record,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:129,Remaining: complete source geometry required,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:138,Remaining: population geometry overflow,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:159,Remaining: static population output already exists,none,pending
