@@ -5230,3 +5230,16 @@ The fix, committed as `4c0f229d85`: `guest_capacity` now divides **cores** as we
 So the 1799 defect was mine twice over: the width rule ignored cores, and my 24 GiB declaration would have held only three guests (6.5 GiB each) while the rule ran six. Both are now consistent at 48 GiB → 6 guests → 24 vCPUs.
 
 Kernel identity for the rerun, checked again because CORE relinked at 21:46–21:47 (`native.o` 21:46:40, `native.vmlinux` 21:47:33, `native.bzImage` 21:47:39, same 5,006,336 B): `kernel` is still `c6426300d8`, its reflog shows that commit held since 21:39:51, and no kernel source file has changed at 21:44+. So 1802 measures the same kernel as 1799; only the native bytes were refreshed (same size).
+
+CONFIGS 2026-11-20 22:05 UTC — a crossing to settle before the isolation row: CORE's job 1801 pins the kernel at `d99ff0423f`, while my census 1802 (queued behind it) was checked against `c6426300d8`.
+
+Facts from files, not assumption:
+- 1801 is `env RUNG=04-isolation REV=612e780d14 JOBS=24 … pipeline_run.sh … steps-20261120-isolation-cut-8 config boot`, submitted after CORE's `612e780d14` moved the gitlink to `d99ff0423f` ("the second row these builds need back").
+- kvm is serial, so 1802 starts only after 1801. 1802 would then census whatever native 1801 leaves, while the tree's `aot.bzImage` is 1801's build — i.e. the census would measure `d99ff0423f` and the AOT image from that same build, which is coherent, but **not** the kernel I verified for 1799.
+- 1799's own record (kernel `c6426300d8`, `native.bzImage` 5,006,336 B at 20:22:37) is unaffected and stays as raw; it is unpublished for the width defect, not for identity.
+
+Two orders work and neither costs a rebuild; I am following the first unless CORE says otherwise, and I have asked in `CORE/inbox-configs-the-census-and-your-pin-move-cross.md`:
+1. **1802 runs after 1801** — the census measures `d99ff0423f`'s native and the AOT image 1801 built. Before publishing I re-read `progress.json` `kernel_image` plus `git -C kernel rev-parse`, and the row names `d99ff0423f`.
+2. CORE resubmits the census after 1801 with the corrected width; I keep the live.
+
+Either way the numbers stay inside one build of one kernel, which is what the row must claim.
