@@ -95,3 +95,24 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T06:00:10Z,1719,1795154368975711040,host_tests,0,1 passed in 0.10s,/workspaces/store/queue/job-1719/trials/1795154368975711040/receipt.json
 2026-11-20T06:03:14Z,1720,1795154494719237104,host_tests,0,1 passed in 1.33s,/workspaces/store/queue/job-1720/trials/1795154494719237104/receipt.json
 2026-11-20T06:03:14Z,1721,1795154561842015394,host_tests,0,1 passed in 1.28s,/workspaces/store/queue/job-1721/trials/1795154561842015394/receipt.json
+2026-11-20T06:56:55Z,1722,1795154911001389224,host_tests,1,1 failed in 1.71s,/workspaces/store/queue/job-1722/trials/1795154911001389224/receipt.json
+2026-11-20T06:56:55Z,1723,1795154979129325793,host_tests,0,1 passed in 1.64s,/workspaces/store/queue/job-1723/trials/1795154979129325793/receipt.json
+2026-11-20T06:56:55Z,1724,1795155006633987588,host_tests,0,"18 passed, 2 skipped in 7.32s",/workspaces/store/queue/job-1724/trials/1795155006633987588/receipt.json
+2026-11-20T06:56:55Z,1725,1795155208369756805,host_tests,0,1 passed in 1.30s,/workspaces/store/queue/job-1725/trials/1795155208369756805/receipt.json
+2026-11-20T06:56:55Z,1726,1795155297375470511,host_tests,0,1 passed in 2.98s,/workspaces/store/queue/job-1726/trials/1795155297375470511/receipt.json
+2026-11-20T06:56:55Z,1727,1795155365641500770,host_tests,0,1 passed in 1.28s,/workspaces/store/queue/job-1727/trials/1795155365641500770/receipt.json
+2026-11-20T06:56:55Z,1728,1795155570185437967,host_tests,1,1 failed in 1.20s,/workspaces/store/queue/job-1728/trials/1795155570185437967/receipt.json
+2026-11-20T06:56:55Z,1729,1795155624250311531,host_tests,1,1 failed in 1.20s,/workspaces/store/queue/job-1729/trials/1795155624250311531/receipt.json
+2026-11-20T06:56:55Z,1730,1795155777305810324,host_tests,0,1 passed in 1.31s,/workspaces/store/queue/job-1730/trials/1795155777305810324/receipt.json
+2026-11-20T06:56:55Z,1731,1795155911335979754,host_tests,0,"20 passed, 1 skipped in 10.16s",/workspaces/store/queue/job-1731/trials/1795155911335979754/receipt.json
+2026-11-20T06:56:55Z,1732,1795155967867547312,host_tests,1,1 failed in 0.25s,/workspaces/store/queue/job-1732/trials/1795155967867547312/receipt.json
+2026-11-20T06:56:55Z,1733,1795155995741287167,host_tests,0,1 passed in 1.36s,/workspaces/store/queue/job-1733/trials/1795155995741287167/receipt.json
+2026-11-20T06:56:55Z,1734,1795156194910725264,host_tests,0,1 passed in 1.28s,/workspaces/store/queue/job-1734/trials/1795156194910725264/receipt.json
+2026-11-20T06:56:55Z,1735,1795156341524974392,host_tests,0,1 passed in 1.26s,/workspaces/store/queue/job-1735/trials/1795156341524974392/receipt.json
+2026-11-20T06:56:55Z,1736,1795156560377657456,host_tests,0,1 passed in 2.30s,/workspaces/store/queue/job-1736/trials/1795156560377657456/receipt.json
+2026-11-20T06:56:55Z,1737,1795156643854641149,host_tests,0,1 passed in 2.29s,/workspaces/store/queue/job-1737/trials/1795156643854641149/receipt.json
+2026-11-20T06:56:55Z,1738,1795156760760614232,host_tests,0,1 passed in 2.31s,/workspaces/store/queue/job-1738/trials/1795156760760614232/receipt.json
+2026-11-20T06:56:55Z,1739,1795157098101849278,host_tests,0,4 passed in 1.57s,/workspaces/store/queue/job-1739/trials/1795157098101849278/receipt.json
+2026-11-20T06:56:55Z,1740,1795157182055279961,host_tests,0,1 passed in 2.26s,/workspaces/store/queue/job-1740/trials/1795157182055279961/receipt.json
+2026-11-20T06:56:55Z,1741,1795157490653661476,host_tests,0,1 passed in 1.69s,/workspaces/store/queue/job-1741/trials/1795157490653661476/receipt.json
+2026-11-20T06:56:55Z,1742,1795157763913066460,host_syntax,0,host source syntax passed; controllers not executed,/workspaces/store/queue/job-1742/trials/1795157763913066460/receipt.json
