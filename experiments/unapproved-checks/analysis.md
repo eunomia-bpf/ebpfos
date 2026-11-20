@@ -16,12 +16,12 @@ compared with their original bodies before an added diff line is classified.
 
 | Kernel change | Result | Verification |
 | --- | --- | --- |
-| `7e6e7e8a9` | Removed four component-frame compilation assertions, component-specific context admission and owner-based syscall write exclusion | Source change committed and pushed; focused build and verify-only census pending |
-| `8c8269b7e` | Deleted map exclusivity gates, counters and release warnings; restored upstream map-in-map deferred freeing | Source change committed and pushed; focused Kbuild confirmation pending |
-| `8a748c17e` | Removed transaction parameter/encoding/count/preflight restrictions and project transaction lockdep assertions | Focused Kbuild confirmation pending |
-| `a6aac1673` | Removed linked-register compile assertion and added native-argument register write exclusion | Focused Kbuild confirmation pending |
-| `bd94d027c` | Removed rule helper/context/eligibility restrictions; replaced 32 fixed slots with request-sized storage | Focused Kbuild confirmation pending |
-| `2803cb811` | Removed callback layout and descriptor prechecks and callable-metadata refusal; deleted unused checked-value allocation | Focused Kbuild confirmation pending |
+| `7e6e7e8a9` | Removed four component-frame compilation assertions, component-specific context admission and owner-based syscall write exclusion | Focused objects PASS1032; matching-kernel guest pending |
+| `8c8269b7e` | Deleted map exclusivity gates, counters and release warnings; restored upstream map-in-map deferred freeing | Focused objects PASS1032; matching-kernel guest pending |
+| `8a748c17e` | Removed transaction parameter/encoding/count/preflight restrictions and project transaction lockdep assertions | Focused objects PASS1032; matching-kernel guest pending |
+| `a6aac1673` | Removed linked-register compile assertion and added native-argument register write exclusion | Focused objects PASS1032; matching-kernel guest pending |
+| `bd94d027c` | Removed rule helper/context/eligibility restrictions; replaced 32 fixed slots with request-sized storage | Focused objects PASS1033; matching-kernel guest pending |
+| `2803cb811` | Removed callback layout and descriptor prechecks and callable-metadata refusal; deleted unused checked-value allocation | Focused objects PASS1033; matching-kernel guest pending |
 
 This inventory is in progress, not a completed audit. The first change covers
 the policies above; the remaining kernel diff is still being reviewed. No
@@ -466,3 +466,20 @@ kernel/trace/Kconfig235-243, so the ftrace control now includes that standard
 feature dependency. The3.34-second aggregate failure stays. Only the ftrace
 control needs retry; the passing PLT controls are not repeated. Job1054 actual
 parent is corrected to cb317e4551 from its worker log after the shared rebase.
+
+Job1056 PASS: actual parent2ee78fdc3e/kernel5fd555687,2.44 seconds,
+enabled dynamic-ftrace syntax with its stock fentry and task-RCU dependencies.
+Together with the successful PLT entry/view syntax in1055, the changed dormant
+source branches now have compiler syntax confirmation. This is not an enabled
+configuration object/link or a KVM execution result. The retained .config mtime
+is2026-11-18 12:16:45 UTC; Native bzImage/vmlinux remain at November18 11:58 UTC.
+No configuration, base or image was rebuilt, copied or switched in this turn.
+
+Current intermediate tip is5fd555687 (50 kernel commits after7538567c23).
+The255-row inventory has221 removals,27 retained instruction-semantic
+recognizers,4 retained protections,2 explicitly identified upstream relaxations
+and1 pending original rel8 caller-displacement case. An unavailable short
+displacement is not silently truncated, nor is an unperformed publication
+reported successful. Full upstream-diff completeness and the matching-kernel
+verify-only census remain unfinished; this is not CORE's final build handoff.
+The measurement definitions and frozen census settings remain unchanged.
