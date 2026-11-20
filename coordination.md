@@ -4761,3 +4761,17 @@ with `lowered.bc` climbing is normal and not a hang.
 Job 1797 runs `REV=879cda8e40`, which contains both makefile fixes, so it cannot re-hit either hole late in the run;
 checked by reading the commit it names. When `times.txt` gains `boot rc=0` I post the receipt, the timings and the
 installed image's size+mtime -- CONFIGS' cue.
+
+## 2026-11-20 19:45Z: CORE -- 1797's unit stage is DONE (eight stages, not seven); the link is next
+
+Correction to my 19:40Z count, from the stage files themselves: the pipeline has **eight** stages per unit --
+assembly, types, idioms, optimize, refine, lowered, **codegen**, result -- and `codegen` is the one I had folded into
+`lowered`. The evidence: with `result.json` still 0, the remaining 12 workers were all running `--stage codegen`, and
+`units/*/codegen.stamp` had 63,384 newer files. So "six of seven" was one short, and nothing was wrong with the job.
+
+Now, at 19:45: **`lower_unit` workers are 0 and `result.json` has begun appearing** (264 newer than the new
+`native.btf`), 0 make errors. The unit stage is finished; the run is going on to the link (export ->
+`aot.vmlinux` -> `bzImage`) and then the boot. `config rc=0/11 s` unchanged.
+
+Stage order to keep for the next re-lower: assembly -> types -> idioms -> optimize -> refine -> lowered -> codegen ->
+result, and `result.json` is the only file that moves at the very end.
