@@ -110,10 +110,13 @@ def merge_native(image, owner=None):
             elif section in (0xfff1,0xfff2):
                 name = unique if local else name
             else:
-                if section not in remap:
-                    raise ValueError('native relocation refers to an unemitted section')
-                value += bases[section]
-                section, name = remap[section], unique if local else name
+                if section in remap:
+                    value += bases[section]
+                    section, name = remap[section], unique if local else name
+                else:
+                    # A non-emitted payload supplies no definition here.
+                    # The ordinary final linker resolves its original name.
+                    section, value = 0, 0
             if section == 0xfff1:
                 image.add_absolute(name, value)
             else:

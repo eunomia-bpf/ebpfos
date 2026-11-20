@@ -290,6 +290,19 @@ int main() {
     subprocess.run(['clang-18','-no-pie',source,retained,'-o',executable],check=True)
     subprocess.run([executable],check=True)
 
+    native=ELF(native_object)
+    omitted=native.add_section('.unemitted',b'\0'*8,kind=3)
+    symbol=next(i for i,s in enumerate(native.symbols) if native.symbol_name(s)=='native_storage')
+    native.symbols[symbol][3]=omitted;native.symbols[symbol][4]=0;native.symbol_sections[symbol]=omitted
+    native.write(native_object);payload=native_object.read_bytes()
+    transport=ELF.empty();text=transport.add_section('.text',code,flags=6,align=8)
+    transport.add_global('root',text,size=len(code));transport.symbols[-1][1]=0x12
+    values[6]=len(payload);record=header.pack(*values)+payload
+    note=struct.pack('<4I',0,99,1,7)+struct.pack('<4I',0,len(record),len(native.sections),0)+struct.pack('<'+'I'*len(native.sections),*([0]*len(native.sections)))+record
+    transport.add_section('.bpf.aot.native',note);merge_native(transport,owner='root');transport.write(retained)
+    failed=subprocess.run(['clang-18','-no-pie',source,retained,'-o',executable],capture_output=True,text=True)
+    assert failed.returncode and 'native_storage' in failed.stderr
+
 
 def test_identity_relocations_and_init_lifetime(tmp_path):
     source = tmp_path/'source.c'
@@ -868,7 +881,7 @@ kept_entry:
     source.write_text('int target(void) { return 2; }')
     jit = tmp_path/'jit.o'
     subprocess.check_output(('clang-18', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(jit)), text=True)
-    replace_functions(image, {'target': jit}, record_sizes={'__bug_table': 16})
+    replace_functions(image, {'target': jit})
     combined = tmp_path/'combined.o'
     image.write(combined)
     assert len(next(s.data for s in ELF(combined).sections if s.name == '__bug_table')) == 16
@@ -879,3 +892,14 @@ kept_entry:
     binary = tmp_path/'test'
     subprocess.check_output(('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
+
+    # A retained code reference into the retired record reaches the ordinary
+    # native linker as unresolved data, without being rebound to a live row.
+    unavailable=ELF(native)
+    refs=next(section for section in unavailable.sections if section.name=='.rela.text.keeper')
+    from tools.aot.elf import RELA
+    refs.data=b''.join(RELA.pack(offset,info,addend-16) for offset,info,addend in relocations(refs))
+    replace_functions(unavailable,{'target':jit})
+    unavailable.write(combined)
+    failed=subprocess.run(['clang-18','-no-pie',main,combined,'-o',binary],capture_output=True,text=True)
+    assert failed.returncode and '__ebpfos_removed_record_' in failed.stderr

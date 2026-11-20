@@ -5,6 +5,7 @@ belong to the removed instructions; JIT objects supply their own records.
 """
 from bisect import bisect_left, bisect_right
 import struct
+from math import gcd
 from tools.aot.elf import ELF, RELA, XINDEX, ordinary_index, object_input
 from tools.aot.x86 import instruction_biases, relative_branches, relax_branches
 from tools.aot.alternatives import contains, erase_replacements, retired_replacements
@@ -101,7 +102,11 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
         if not sites:
             continue
         if not width:
-            raise ValueError('Native patch table needs its image BTF layout: '+target.name)
+            # Executable-address relocations repeat at the native record
+            # stride. The full payload supplies the one-record case too.
+            starts=sorted({offset for offset,info,_ in records
+                if image.sections[image.symbol_sections[info >> 32]].header[2] & 4})
+            width=gcd(len(target.data),*(b-a for a,b in zip(starts,starts[1:])))
         dead = {offset//width for offset in sites}
         kept = [n for n in range(len(target.data)//width) if n not in dead]
         offsets = {old: new for new, old in enumerate(kept)}
@@ -114,7 +119,7 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
         width, offsets, dead = removed[section]
         record, within = divmod(value, width)
         if record in dead:
-            raise ValueError('Reference to removed native patch record: '+image.sections[section].name)
+            return None
         return (record-bisect_left(dead, record))*width+within
 
     # Table symbols may name boundaries or entries, rather than section bases.
@@ -157,12 +162,18 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
             if section not in removed:
                 continue
             bias = biases.get(rel.header[7], {}).get(offset, 0)
-            try:
-                translated = position(section, value+addend+bias)
-            except ValueError:
-                if source.header[2] & 2:
-                    raise
-                continue  # Discarded local debug locations are not live references.
+            translated = position(section, value+addend+bias)
+            if translated is None:
+                if not source.header[2] & 2:
+                    continue  # Retain raw debug references without a live binding.
+                # Retired bytes have no live definition. Keep a named ordinary
+                # unresolved relocation, rather than redirecting it to another
+                # record or refusing the complete object before the final link.
+                name='__ebpfos_removed_record_'+image.sections[section].name.encode().hex()+'_'+str(value+addend+bias)
+                image.add_global(name,0)
+                record[1]=((len(image.symbols)-1)<<32)|(info & 0xffffffff)
+                record[2]=-bias
+                continue
             record[2] = translated-image.symbols[index][4]-bias
         rel.data = b''.join(RELA.pack(*r) for r in records)
 
