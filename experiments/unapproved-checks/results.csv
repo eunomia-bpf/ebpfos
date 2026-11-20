@@ -15,3 +15,4 @@ a087d55d0a,b47c02e95,1040,Existing focused export test with actual long-name rec
 841f04be62,f3533b8a3,1044,eBPFOS object compile and operations syntax plus 48 entry-encoding host controls,0,7.27,raw/steps-kernel-rel32-window-controls-20261120,0
 c7b559dfec,55452a544,1045,Parallel BPF and eBPFOS objects plus operations controller syntax after result-metadata refusal removal,0,9.37,raw/steps-kernel-result-metadata-removal-20261120,0
 55b9b282f8,eab6ab21d,1046,eBPFOS objects and operations controller syntax after instruction-service domain filter removal,0,5.45,raw/steps-kernel-service-domain-removal-20261120,0
+6d3aa55b39,161e4baee,1047,BTF and eBPFOS objects plus operations syntax after context and dormant result gate removal,0,7.26,raw/steps-kernel-context-gate-removal-20261120,0

@@ -196,8 +196,23 @@ kernel/ebpfos/wrmsr.c,135,7538567c23,Inactive adapter for the deleted service co
 kernel/ebpfos/component_context.h,7,7538567c23,"Shared component flag, sleepability, tracing attach-type and program-type domain admission predicate",none,none,removed,eab6ab21d
 kernel/bpf/btf.c,7240,7538567c23,Tracing access to an argument marked unused by target global-function verification,none,none,removed,a7eb33391
 kernel/bpf/btf.c,7499,7538567c23,Native pointer-cell array metadata traversal refused unknown or zero-stride element layout,none,none,removed,a7eb33391
-kernel/ebpfos/function_entry_calls.h,8,7538567c23,Unused section-name predicate supplying extra noinstr publication-domain policy,none,none,removed,8d0d97c22
+kernel/ebpfos/function_entry_calls.h,8,7538567c23,Shared section-name predicate supplying extra noinstr publication-domain policy,none,none,removed,8d0d97c22
 kernel/ebpfos/function_entries.c,485,7538567c23,Module noinstr functions forced through caller scanning even when a reserved entry is available,none,none,removed,8d0d97c22
 kernel/ebpfos/native_result_returns.h,15,7538567c23,Inactive whole-program two-result exit writer-presence and first-result condition,none,none,removed,161e4baee
 kernel/ebpfos/native_result_returns.h,21,7538567c23,Inactive two-result exit branch-bypass restriction,none,none,removed,161e4baee
 kernel/ebpfos/native_result_returns.h,31,7538567c23,Inactive two-result exit instruction-shape and doubleword-immediate truncation admission,none,none,removed,161e4baee
+kernel/bpf/verifier.c,13358,7538567c23,Inactive native record pointer-value validator already returning success at the starting source,none,none,removed,5e9575fbe
+kernel/bpf/verifier.c,13374,7538567c23,Native caller record argument traversed pointer layout only for an inactive value checker,none,none,removed,5e9575fbe
+kernel/bpf/verifier.c,13454,7538567c23,Inactive scalar-record caller bounds check and byte traversal whose result was discarded,none,none,removed,5e9575fbe
+kernel/bpf/verifier.c,13609,7538567c23,Inactive native global scalar-stack bounds check and byte traversal whose result was discarded,none,none,removed,cac9143af
+kernel/bpf/verifier.c,13685,7538567c23,Optional global buffer declaration triggered additional read/write-span traversal and count materialization,none,none,removed,cac9143af
+kernel/bpf/verifier.c,13735,7538567c23,Literal-null predicate added to the upstream global pointer-memory nullable-type condition,none,none,removed,cac9143af
+kernel/bpf/verifier.c,17479,7538567c23,Inactive optional native scalar-maximum validator already returning success,none,none,removed,cac9143af
+kernel/bpf/verifier.c,17486,7538567c23,Inactive optional native scalar-alignment validator already returning success,none,none,removed,cac9143af
+kernel/bpf/verifier.c,17622,7538567c23,Inactive native address-argument validator already returning success,none,none,removed,cac9143af
+kernel/bpf/verifier.c,17880,7538567c23,Optional native arg:sz declaration triggered additional pointer/count memory-span refusal,none,none,removed,cac9143af
+kernel/bpf/verifier.c,18193,7538567c23,Inactive negative-result refusal on optional metadata reader that only returns zero or one,none,none,removed,cac9143af
+kernel/bpf/verifier.c,9098,7538567c23,Inactive pointer-value-store validator reduced to its non-refusing field classification,none,none,removed,65e0ecf34
+kernel/bpf/verifier.c,9130,7538567c23,Inactive component field-write-authority validator and caller gates,none,none,removed,65e0ecf34
+kernel/bpf/verifier.c,3351,7538567c23,Native instruction-semantic matching required a separate eBPFOS component marker,none,none,removed,2d25f123b
+kernel/bpf/verifier.c,5970,7538567c23,Additional KOperation opcode subjected to the existing ordinary function-call capability refusal,none,none,removed,2d25f123b

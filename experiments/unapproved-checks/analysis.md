@@ -359,3 +359,24 @@ and errors returned by existing module/BTF APIs are not independent admission
 policies. Upstream btf_populate_kfunc_set already contains the count-overflow,
 filter-count and duplicate module-hook conditions; their moved forms are not
 project additions. The overall262-file source review is still in progress.
+
+Job1047 PASS: actual parent6d3aa55b39/kernel161e4baee,7.26 seconds,
+16 workers/12GiB, BTF/eBPFOS objects and operations-controller syntax.
+
+Kernels5e9575fbe and cac9143af remove inactive record-value and scalar-stack
+validation traversals, plus optional argument-metadata admission: extra
+global buffer-span/count traversal, literal-NULL global-memory predicate,
+optional native arg:sz memory-span refusal, and inactive scalar maximum,
+alignment/address validators and negative-metadata-reader adapters. Writable
+arguments still invalidate stale caller stack facts. The standard upstream
+kfunc memory/length path and native operand transport remain. Removing these
+optional declaration checks is not a proof of those declaration preconditions.
+
+Kernel65e0ecf34 removes the inactive field-authority validator and its callers;
+the former pointer-value-store validator is reduced to the field-kind query
+that its callers actually consume. Kernel2d25f123b removes the separate
+component-marker precondition for native instruction matching and the added
+KOperation opcode's participation in the ordinary-call capability gate.
+Architecture/opcode/ELF/recovery semantics and the original ordinary-call
+capability check remain. No compiled instruction or native call path changes.
+Confirmation for these latest verifier-only changes follows.
