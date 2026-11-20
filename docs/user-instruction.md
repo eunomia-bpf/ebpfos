@@ -1636,11 +1636,13 @@ Recorded 2026-11-18 06:5x UTC, while the coordinator was writing docs/paper-1201
 > 论文不重要, 现在情况如何,完整说?
 
 Applied: the experiments and the freeze come first; the coordinator's paper-1201 work waits for the freeze numbers.
+
 Recorded 2026-11-18 07:5x UTC, after the coordinator reported that a verifier change rebuilds the kernel and, through make's timestamps on inputs/native.vmlinux, repackages every unit (will job 868: 1 h 24 min, 31,690 program.o rewritten, 0 bound.o changed), and that PERF's static instruction work was stopped in favour of profiling:
 
 > perf 也不需要做了? verifier 要确保不允许重新编译.
 
 Applied: a verifier change rebuilds only the verifier in the kernel the verify-only guests boot; it recompiles no unit, repackages nothing and relinks no image (docs/design/changes.md 2026-11-14 already says so). The first sentence is a question; the coordinator answered it in chat.
+
 Recorded 2026-11-18 about 15:00 UTC, after the coordinator's hourly report (three contributor lanes always at the one-hour cap; whole-image live 1466 to be stopped at 15:20 if still running; code clean-up after 11-23):
 
 > 两个 contributor, 不是 3 个
@@ -1648,6 +1650,7 @@ Recorded 2026-11-18 about 15:00 UTC, after the coordinator's hourly report (thre
 > 现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了
 
 Applied at about 15:05 UTC: every lane on both Workspaces stopped (STOP files, running turns ended), queue job 1466 killed with its guests, both queues paused. The kernel pin and the compiler are frozen at a9fb3c7c94 (kernel 7538567c23): no more kernel or compiler commits until the numbers are published, and each configuration's image is built once at that commit. The lanes restart by priority with two contributor lanes (CORE, CONFIGS) and the two assistant lanes (USECASE, KOPS, back when the cluster login returns at 2026-11-19 05:36 UTC); VERIFIED stays stopped.
+
 Recorded 2026-11-19 about 07:00 UTC, after the coordinator reported that the frozen isolation image had been replaced by the minimal build and was to be rebuilt:
 
 > ????? 干嘛还在重建? 现在做了啥? 下一步优先级是?
@@ -1657,11 +1660,13 @@ Recorded 2026-11-19 about 07:00 UTC, after the coordinator reported that the fro
 > 有混乱先清理
 
 Applied: clean-up comes before any further measurement (behaviour unchanged, the frozen kernel and compiler untouched, moves never deletes); the isolation image is rebuilt once after it, and its identity must match job 1495; the remaining isolation work and the other configurations follow.
+
 Recorded 2026-11-19 about 08:25 UTC, after the coordinator wrote that the freeze forbids kernel and compiler changes but not image builds:
 
 > 禁止重新构建镜像??? 我们还能做啥? 还要做啥
 
 Applied: no image is built again (no isolation rebuild, no network or file systems build); the remaining work uses existing images and retained raw only.
+
 Recorded 2026-11-19 about 15:00 UTC, after the coordinator listed case studies 3 and 4, the pairs and the fork profile as out of reach without a rebuild:
 
 > case study 3（实时）、case study 4（运行中切换）、十组配对和 fork 长剖析，都没有冻结镜像上的结果 ... 这个不用重建也可以做啊
@@ -1669,11 +1674,13 @@ Recorded 2026-11-19 about 15:00 UTC, after the coordinator listed case studies 3
 > 镜像编译一次以后就不要编译了. 记住. case study 和 verify 和动态替换之类的都可以基于当前来做对吧???
 
 Applied: an image built once is never built again (every lane prompt). The image that exists is the 01-minimal AOT build at a9fb3c7c94; the isolation build of job 1495 was replaced in place on 11-19 05:52 by the minimal build. Verification and live replacement run on the minimal image; the case-study parts minimal supports run there, and the parts that need isolation features are stated as such.
+
 Recorded 2026-11-19 about 15:55 UTC, after the coordinator listed what the 01-minimal image cannot give:
 
 > 你要确保用完整的镜像, 有网络、ext4、overlayfs、cgroups、namespaces，也没有 1 kHz 时钟等等东西, 吧数据都测试出来, 然后严格禁止重新编译了. M10 组合（网络、文件系统组件） 不能：minimal 没有这些组件 / 十组配对（编译版对原生） 不能：没有配套的 minimal Native / network、file systems 的新数 不能 也要有
 
 Applied: Plan (coordinator, from the operator words of 2026-11-19 15:5x): each remaining configuration is built exactly once at a9fb3c7c94 and fully measured before the next build, because the tree holds one image: (1) 02-network: build, boot, census, live, then its row; (2) 03-filesystems: the same; (3) 04-isolation last, the complete image (NET, EXT4, OVERLAY_FS, CGROUPS, NAMESPACES, HIGH_RES_TIMERS, HZ_1000): build, boot, its six numbers, then on it the M10 composition, case studies 1 to 5, the ten pairs against its own Native, the fork and file-stat profile. The isolation image then stays in the tree and nothing is compiled again (strictly). No step overwrites an image before its configuration work is finished; before each next build the owner lists in coordination.md every lane remaining work on the current image.
+
 Recorded 2026-11-19 about 16:05 UTC, after the coordinator planned the network, file systems and isolation builds:
 
 > * 编译树同一时间只能放一个镜像，所以 network 和 file systems 各编一次、测完六个数，再编完整的 isolation 镜像??? 不应该每一个都留一个吗????
@@ -1681,6 +1688,7 @@ Recorded 2026-11-19 about 16:05 UTC, after the coordinator planned the network, 
 > 编译脚本也需要整理清理
 
 Applied: every configuration keeps its own built image set, copied to um760:/srv/archive/ebpfos-images/phobos-vt/<rung>/ after its build and restored by copying, never by compiling; the build scripts are cleaned before the three builds, checked by an unchanged make -n of the 01-minimal targets.
+
 Recorded 2026-11-20 about 01:03 UTC. The operator quoted the coordinator's report of the 00:5x decision (add a CAP_SYS_MODULE privilege check to the BPF_F_TRUSTED_KERNEL load branch, called a design requirement because docs/case-studies.md section 2 is approved) and wrote:
 
 > ??????? 改成我没说的都禁止加, 去把所有我没批准的都删掉
