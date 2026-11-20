@@ -267,11 +267,7 @@ static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
  long long bytes = btf__resolve_size(btf, resolved);
  if (bytes < 0) return bytes;
  uint32_t allocated = cell_storage_extent(btf, variable);
- if (allocated) {
-  if (allocated < (uint64_t)bytes) return -EINVAL;
-  bytes = allocated;
- }
- if (!bytes || bytes > UINT32_MAX) return -EINVAL;
+ if (allocated) bytes = allocated;
  int fd = rt_operations_map_create(source, resolved, variable, bytes, NULL);
  if (fd < 0) return -errno;
  int error = bpf_map__reuse_fd(map, fd);close(fd);
@@ -283,13 +279,15 @@ struct rt_btf_method {uint32_t offset;int fd;};
 static inline int rt_btf_operations_populate(int map, uint32_t size,
  const struct rt_btf_method *methods, size_t count)
 {
- void *value = calloc(1, size);uint32_t key = 0;
+ size_t bytes = size;
+ for (size_t i = 0; i < count; ++i) {
+  size_t end = (size_t)methods[i].offset + sizeof(uint64_t);
+  if (end > bytes) bytes = end;
+ }
+ void *value = calloc(1, bytes);uint32_t key = 0;
  if (!value) return -ENOMEM;
  for (size_t i = 0; i < count; ++i) {
   uint64_t fd = methods[i].fd;
-  if (methods[i].offset > size || sizeof(fd) > size - methods[i].offset) {
-   free(value);return -EINVAL;
-  }
   memcpy((char *)value + methods[i].offset, &fd, sizeof(fd));
  }
  int error = bpf_map_update_elem(map, &key, value, BPF_ANY);

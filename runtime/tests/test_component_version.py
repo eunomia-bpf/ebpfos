@@ -91,11 +91,20 @@ def test_cgroup_targets_keep_each_programs_actual_provider(tmp_path, artifacts):
 #include "runtime/link/cgroup_rule.h"
 static int program_info(int,struct bpf_prog_info *,__u32 *);
 static struct btf *jit_types(__u32);
+static int map_update(int,const void *,const void *,__u64);
+#define bpf_map_update_elem map_update
 #define bpf_prog_get_info_by_fd program_info
 #define btf__load_from_kernel_by_id jit_types
 #include "runtime/link/btf_slots.h"
 #undef bpf_prog_get_info_by_fd
 #undef btf__load_from_kernel_by_id
+#undef bpf_map_update_elem
+static int map_update(int map,const void *key,const void *value,__u64 flags) {
+ assert(map==77 && !*(const uint32_t *)key && flags==BPF_ANY);
+ uint64_t first,last;memcpy(&first,value,sizeof(first));
+ memcpy(&last,(const char *)value+32,sizeof(last));
+ assert(first==9 && last==11);return -EPERM;
+}
 struct member {char *name;int fd,entry,table_only;char **bindings;size_t binding_count;};
 struct operations_table {int fd;};
 struct rt_component_version {struct member *members;size_t count,table_count;struct operations_table *tables;};
@@ -194,6 +203,10 @@ int main(void) {
  assert(!rt_btf_method_slot(methods,method_record,"methods[4]",&method_offset,&method_type));
  assert(method_offset==32 && method_type==(unsigned)method_proto);
  btf__free(methods);
+ /* Local buffer sizing follows all requested stores; the backend's error
+  * remains visible. This stub is not a kernel map-publication test. */
+ const struct rt_btf_method updates[]={{.offset=0,.fd=9},{.offset=32,.fd=11}};
+ assert(rt_btf_operations_populate(77,16,updates,2)==-EPERM);
  struct btf *storage=btf__new_empty();assert(!libbpf_get_error(storage));
  int integer=btf__add_int(storage,"int",4,BTF_INT_SIGNED);
  int unique=btf__add_var(storage,"unique_local",BTF_VAR_STATIC,integer);

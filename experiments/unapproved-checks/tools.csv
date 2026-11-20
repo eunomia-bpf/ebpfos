@@ -267,3 +267,6 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:83,Refuses additional or already retained defaulted fields by a cardinality precondition,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:60,Refuses tagged field domains before the actual C compiler,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:92,Refuses terminal scalar kinds by a generator-side whitelist,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:297,Refuses operation maps whose storage extent is smaller than the declared BTF type,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:300,Refuses operation map sizes before the kernel map API decides,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:316,Refuses requested operation stores by a local declared-size gate,none,deleted
