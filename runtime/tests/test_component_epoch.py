@@ -157,3 +157,13 @@ int main(void) {
       'z.value=29;assert(!rt_migrate_reverse(&z,&a));assert(a.pointer==&value && a.value==29);return 0;}\n')
     subprocess.run(['clang-18','-O2',source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
+    # Empty component metadata reaches the real libbpf object reader without
+    # making a kernel load. Its programs remain unloaded and are closed here.
+    import ctypes as C
+    from runtime.link.component_version import _library
+    library=_library(toolchain.path('libcomponent.so',jobs=4))
+    handle=C.c_void_p()
+    empty=(C.c_char_p*0)()
+    result=library.rt_component_version_open(str(schema).encode(),empty,0,empty,0,C.byref(handle))
+    assert result==0 and handle.value
+    library.rt_component_version_close(handle)

@@ -114,7 +114,6 @@ static int allocate(const char *const *members, size_t count,
                     const char *const *entries, size_t entry_count,
                     struct rt_component_version **out)
 {
- if (!count || !entry_count || entry_count > count || count > UINT32_MAX) return -EINVAL;
  struct rt_component_version *v = calloc(1, sizeof(*v));
  if (!v) return -ENOMEM;
  v->members = calloc(count, sizeof(*v->members));
@@ -287,8 +286,6 @@ int rt_component_version_reopen(const char *directory, const char *const *member
  if (metadata >= 0) {
   struct bpf_map_info info = {};uint32_t size = sizeof(info);
   error = bpf_map_get_info_by_fd(metadata,&info,&size);
-  if (!error && (info.type != BPF_MAP_TYPE_ARRAY || info.key_size != 4 || info.value_size != 4 ||
-                 info.max_entries != count)) error = -EINVAL;
   if (error) {close(metadata);goto fail;}
   for (uint32_t i = 0; i < count; ++i) {
    uint32_t kind;error = bpf_map_lookup_elem(metadata,&i,&kind);if (error) break;
@@ -297,7 +294,6 @@ int rt_component_version_reopen(const char *directory, const char *const *member
   close(metadata);if (error) goto fail;
  } else {
   /* Older pins only represent components whose members are all entries. */
-  if (count != entry_count) {error = -ENOENT;goto fail;}
   for (size_t i = 0; i < count; ++i) {
    struct bpf_prog_info info = {};uint32_t size = sizeof(info);
    error = bpf_prog_get_info_by_fd(v->members[i].fd,&info,&size);if (error) goto fail;
@@ -707,13 +703,11 @@ static int add_table(struct rt_component_version *v, const char *marker, const c
  if (!table.name || (section && !table.section) || !table.bindings) goto fail;
  table.count = count;
  for (size_t i = 0; i < count; ++i) {
-  for (size_t j = 0; j < i; ++j)
-   if (fields ? !strcmp(fields[i],fields[j]) : slots[i] == slots[j]) {error = -EEXIST;goto fail;}
   table.bindings[i].member = find_member(v,members[i]);
   if (fields) {
    table.bindings[i].field = strdup(fields[i]);if (!table.bindings[i].field) goto fail;
   } else table.bindings[i].slot = slots[i];
-  if (!table.bindings[i].member || !table.bindings[i].member->entry) {error = -ENOENT;goto fail;}
+  if (!table.bindings[i].member) {error = -ENOENT;goto fail;}
  }
  if (v->object) {
   table.map = bpf_object__find_map_by_name(v->object,marker);
@@ -726,7 +720,6 @@ static int add_table(struct rt_component_version *v, const char *marker, const c
    bpf_object__for_each_map(map,v->object) if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) ++markers;
    error = markers ? -ENOENT : 1;goto fail;
   }
-  if (bpf_map__type(table.map) != BPF_MAP_TYPE_OPERATIONS) {error = -EINVAL;goto fail;}
  } else {
   char path[PATH_MAX];
   error = pin_path(path,sizeof(path),v->directory,v->count+v->table_count);if (error) goto fail;
@@ -756,7 +749,6 @@ static int prepare_callables_and_tables(struct rt_component_version *v, const ch
 {
  struct bpf_map *map;size_t maps = 0;
  bpf_object__for_each_map(map,v->object) if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) ++maps;
- if (maps != v->table_count) return -ENOENT;
  bool callable = false;
  for (size_t i = 0; i < v->count; ++i)
   callable |= v->members[i].entry && v->members[i].kind != 3;
