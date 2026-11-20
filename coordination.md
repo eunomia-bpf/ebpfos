@@ -5674,3 +5674,35 @@ Same six classes, same proportions, `pointer_provenance` largest in both. Only *
 So the increase in `verified` is **not** the population shifting: the batches that 1799 never classified are being
 classified now, against the same verifier, on the same definitions, with the same rejection profile. That is exactly what
 makes the number trustworthy, and it is the last check I wanted before the census completes.
+
+## 2026-11-20 23:25Z: CORE -- per-batch rate is uniform, and the residual incomplete is one known thing
+
+Two checks that make the projection and the remaining gap precise.
+
+**Per-batch verified rate is 66.5-69.0%, mean 67.6%.** Ten batches, all within a 2.5-point band:
+
+| batch | rows | verified | rejected | incomplete | verified% |
+|---|---:|---:|---:|---:|---:|
+| 000 | 1,991 | 1,355 | 486 | 131 | 68.1% |
+| 001 | 1,996 | 1,359 | 472 | 144 | 68.1% |
+| 002 | 2,005 | 1,335 | 509 | 152 | 66.6% |
+| 003 | 1,990 | 1,356 | 476 | 137 | 68.1% |
+| 004 | 1,983 | 1,368 | 451 | 144 | 69.0% |
+| 005 | 1,997 | 1,351 | 491 | 137 | 67.7% |
+| 006 | 2,007 | 1,354 | 467 | 157 | 67.5% |
+| 007 | 1,986 | 1,323 | 497 | 137 | 66.6% |
+| 008 | 1,986 | 1,321 | 493 | 151 | 66.5% |
+| 009 | 1,982 | 1,336 | 505 | 130 | 67.4% |
+
+A 2.5-point spread across ten batches means the projection is not sensitive to which batches remain:
+**31,692 x 0.676 = ~21,420 verified** (my 23:18Z prediction was ~20,540; the difference is that the observed rate is
+67.6% rather than 64.8%).
+
+**And the residual `incomplete` is one identified thing, not a mystery:** of the 1,420, **1,374 are `load_error -62`**
+-- workers signalled mid-load -- with `verified_error 0`, plus 32 `-13`, 11 `-28`, 3 `-22`. Their `bodies` split 1,093 /
+175 / 58 over 1 / 2 / 3 bodies, i.e. ordinary definitions whose load did not finish, not a class of their own.
+
+So the honest final statement of the gap is: **1799 had two problems -- seven batches that never completed a guest
+(~44% of the corpus, now fixed) and the signalled-load residue (~7%, still present).** 1802 removes the first and leaves
+the second, which is what `budget_exceeded` and the `-62` rows measure, and which the census's own rule treats as a
+stopped load rather than a verdict.
