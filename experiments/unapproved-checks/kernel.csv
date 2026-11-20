@@ -352,3 +352,8 @@ kernel/bpf/verifier.c,13834,7538567c23,Residual global-result metadata refusal p
 kernel/bpf/verifier.c,13842,7538567c23,Global-summary synthetic pointer-field write access check replaced by shared result state transfer,none,none,removed,d4b63248f
 kernel/bpf/verifier.c,13846,7538567c23,Global-summary synthetic scalar-byte write access check replaced by the existing stack clobber,none,none,removed,d4b63248f
 kernel/bpf/verifier.c,13983,7538567c23,Global-call hidden-result stack-bounds preflight whose result was discarded before the actual state transfer,none,none,removed,d4b63248f
+kernel/bpf/verifier.c,13298,7538567c23,Obsolete native scalar-width precision backtracking after its value admission checks were removed,none,none,removed,16e97161f
+kernel/bpf/verifier.c,13493,7538567c23,Obsolete nullable callback precision backtracking after its callback admission checks were removed,none,none,removed,16e97161f
+kernel/bpf/verifier.c,13596,7538567c23,Scalar metadata forced an unnecessary stack argument read after its bound obligation was removed,none,none,removed,16e97161f
+kernel/bpf/verifier.c,13627,7538567c23,Nullable callback-count traversal retained metadata read and precision failures after its count checks were removed,none,none,removed,16e97161f
+kernel/bpf/verifier.c,13700,7538567c23,Scalar maximum metadata retained a precision failure after its range admission check was removed,none,none,removed,16e97161f
