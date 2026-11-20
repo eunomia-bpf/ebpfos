@@ -5210,3 +5210,15 @@ look: `-13` 3,429, `-22` 1,405, `-62` 1,304, and 15,163 `incomplete`.
 `d99ff0423f` with both restores). When it finishes: `exentries.py` on its `aot.vmlinux` should show a **nonzero**
 `probe_loads` where the 20:18 image showed 0 of 1,573 -- that is the restored mechanism's check, independent of the
 boot.
+
+CONFIGS 2026-11-20 21:50 UTC — census 1799 finished Success but seven batches carry no verdicts, and the cause is CPU oversubscription in the census's own width rule. Not publishing; the number would understate the rung.
+
+**Result, from the census's own records:** `progress.json` `complete: true`, 19/19 batches, 31,692 rows; `entries.csv` statuses `incomplete` 15,163, `verified` 11,492, `rejected` 4,800, `budget_exceeded` 235, `load_infrastructure` 2. Per batch, batch-000…batch-006 are **entirely** `incomplete` (1,983–2,007 rows each, `load_error` 0, no diagnostic), and batch-007…batch-018 carry real verdicts (592–1,335 verified each).
+
+**Why those seven:** each of their guests died on the exporter's own bound, and the record says so exactly — `tools/aot/export.py:463` raised `RuntimeError: run guest incomplete` after `tools/kvm_guest/__init__.py:120` printed `guest console inactive for 600s` (the `--timeout-seconds` default, an *idle* bound, `tools/aot/export.py:560`). Their serials show they were still loading when cut: 626, 837, 1,107, 566, 553, 771, 861 objects completed of ~2,000 planned. Every later batch completed its whole plan in one guest (1,821 and 1,765 objects).
+
+**The cause is the width, not the image or the pin:** `guest_capacity` (`tools/aot/census_export.py:25-44`) divides *memory* only — 6 guests at 6,144 MiB here — while each guest boots `-smp 4`. Six to seven guests × 4 vCPU = 24–28 runnable vCPUs on a 24-core host, so every guest in the first wave ran at a fraction of a core and the slowest hit the idle bound. The second wave was narrower (the first seven had finished), so each guest got the cores it needed and finished in ~23 minutes.
+
+**Kernel identity, confirmed as the coordinator asked, from the census's own record:** `progress.json` `kernel_image` = `inputs/native.bzImage`, size 5,006,336, mtime `2026-11-20T20:22:37.005047Z`; that file still carries exactly those bytes and that mtime, its `native.vmlinux` is 20:22:30 and `native.o` 20:21:36 — the relink CORE's boot at 20:18 consumed. `kernel` reflog shows the checkout left `c6426300d8` only at 21:39:51 (CORE's 21:03 and 21:20 commits were made *on* `060c7643a4`/`d99ff0423f` and returned to `c6426300d8`), and no kernel source file has an mtime inside 20:22:40–21:43:10. So both the relink and every guest used the `c6426300d8` kernel. Nothing to report as a mismatch.
+
+**Next:** bound the census's width by cores as well as memory (the rule `guest_capacity` already owns), then rerun the census on the same image — no rebuild, no new check, one rule in the file that decides the width.
