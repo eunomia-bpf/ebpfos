@@ -957,3 +957,17 @@ code leases and retirement operations are unchanged. The analogous upstream
 struct_ops syscall lookup returns a zero value for its initial state. This
 adds no lookup rule, runtime guard or helper. Focused operations.o compilation
 follows; measurement definitions/defaults remain unchanged.
+
+Job1087 passed operations.o ond7eaa641d in4.25seconds. The current inventory
+records373 original locations:339 removed,27 retained KOperation semantic
+recognizers,4 protections,2 identified upstream relaxations and1 pending rel8
+encoder. This turn's jobs1083–1087 all passed; all57 observations1031–1087,
+including previous failures, remain recorded. The cut is09:00UTC and source
+review is still intermediate. No guest or definition-level verdict was run.
+
+CONFIGS'07:55 report concerns the parent's still-pinned7538567c23 on phobos-vt.
+The export fixture consumes the current kernel header here;1078 and1079 passed
+on the recorded cleanup kernels with their matching named-string AOT structures.
+That host evidence does not assert a pass at the old pin. CORE's post-boot
+cut-pin update resolves this temporary cross-checkout test/API mismatch; no
+second old-kernel implementation or second kernel tree is introduced here.
