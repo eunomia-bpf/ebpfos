@@ -5,3 +5,4 @@ a4e607417a,3a91bbd61,1034,Latest object confirmation stopped on const qualifier 
 b620c8192b,d98cc5055,1035,Latest parallel BPF and eBPFOS and x86 JIT objects plus BTF tools with retained Native flags,0,22.33,raw/steps-kernel-removal-object-repair-20261120,0
 e7ec3e800a,47c7bab4c,1036,Parallel BPF and eBPFOS and x86 JIT objects plus operations controller syntax,0,9.37,raw/steps-operations-methods-objects-20261120,0
 e7ec3e800a,47c7bab4c,1036,Parallel BPF and eBPFOS and x86 JIT objects and operations-map controller syntax,0,9.37,raw/steps-operations-methods-objects-20261120,0
+bf6d73d34f,9b38a2924,1037,Parallel object compile and operations syntax and 44 real entry-encoder host controls,0,25.34,raw/steps-kernel-branch-controls-20261120,0

@@ -164,3 +164,15 @@ host entry-slot fixture now includes both forms and actual host execution;
 its queued confirmation is pending and is not a guest result. Original caller
 slots still retain two open displacement constraints because their existing
 instruction has a fixed width; changes must preserve its opcode and neighbors.
+
+Job 1037 succeeded on parent `bf6d73d34f`, kernel `9b38a2924`, in 25.34 seconds,
+with the same 16-worker/12 GiB budget. It compiled the changed objects/BTF tool,
+checked the operations controller, and ran 44 entry-slot host controls including
+near and absolute jump execution. No guest or image ran.
+
+`2a298e208` removes the additional native aggregate scalar-depth and by-value
+storage-size cutoffs. `b3974209c` gives AOT relocation records owned complete
+symbol strings and frees those strings on request cleanup, removing the fixed
+record-name refusal. The existing export control now exercises actual record
+functions with 1,024-byte names, growth beyond 32 records and a failed string
+allocation, alongside its existing cleanup checks. Confirmation is pending.

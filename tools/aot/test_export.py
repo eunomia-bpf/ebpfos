@@ -398,16 +398,32 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     body = jit.split('int bpf_jit_aot(', 1)[1]
     setup = body[body.index('\tprog = kmemdup(source,'):body.index('\tfor (i = 0; i <= source->len; i++)')]
     cleanup = body[body.index('out:\n'):body.index('\n\tkvfree(aot.records);')]
+    aot_header = (Path(__file__).resolve().parents[2]/'kernel/arch/x86/net/bpf_jit_aot.h').read_text()
+    record = aot_header[aot_header.index('struct bpf_aot_record {'):aot_header.index('\nstruct bpf_aot_context {')]
+    record_functions = aot_header[aot_header.index('static int aot_record('):aot_header.index('static int aot_record_address(')]
     harness = r'''
 #include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <elf.h>
 #include <stdlib.h>
 #include <string.h>
+typedef uint32_t u32;
+typedef int64_t s64;
+''' + record + r'''
+struct bpf_aot_context {
+ unsigned long *entries;
+ bool final;
+ int error;
+ u32 nr_records, capacity;
+ struct bpf_aot_record *records;
+};
 struct bpf_prog_aux { void *native_image, *extable; int *poke_tab; size_t size_poke_tab; };
 struct bpf_prog { size_t len; struct bpf_prog_aux *aux; };
 /* The spliced region also allocates the entry bitmap the JIT collects entry
  * points in; it is one more counted allocation, freed in the same region's
  * cleanup. */
-static struct { unsigned long *entries; } aot;
+static struct bpf_aot_context aot;
 static int calls, fail_at, allocated, released, native_released;
 static int source_native, request_native, source_poke;
 static void *allocate(size_t n) {
@@ -432,8 +448,18 @@ static void kfree(void *p) {
 }
 #define kvfree kfree
 #define GFP_KERNEL 0
+#define ENOMEM 12
 #define bpf_prog_size(n) sizeof(struct bpf_prog)
 #define array_size(n, size) ((n) * (size))
+static void *kvrealloc(void *p, size_t size, int flags) {
+ if (!p) return allocate(size);
+ void *q = realloc(p, size); assert(q); return q;
+}
+static char *kstrdup(const char *text, int flags) {
+ size_t size = strlen(text) + 1;
+ char *copy = allocate(size); if (copy) memcpy(copy, text, size); return copy;
+}
+''' + record_functions + r'''
 static void native_image_free(void *p) {
  assert(p != &source_native);
  if (p) { assert(p == &request_native); ++native_released; }
@@ -455,11 +481,27 @@ static void exercise(int failure, int has_pokes) {
  assert(native_released == (failure == 0));
  assert(original.native_image == &source_native && original.poke_tab == &source_poke);
 }
+static void exercise_names(void) {
+ char name[1025]; memset(name, 'r', sizeof(name)); name[1024]=0;
+ calls=allocated=released=0; fail_at=0;
+ aot=(struct bpf_aot_context){.final=true};
+ for (int i=0; i<33; ++i) {
+  assert(aot_record(&aot, i, 2, name, i, false)==0);
+  assert(strlen(aot.records[i].name)==1024 && !strcmp(aot.records[i].name,name));
+ }
+ name[0]='x'; assert(aot.records[0].name[0]=='r');
+ aot_records_free_names(&aot); kvfree(aot.records); assert(allocated==released);
+ calls=allocated=released=0; fail_at=2;
+ aot=(struct bpf_aot_context){.final=true};
+ assert(aot_record(&aot, 0, 2, name, 0, false)==-ENOMEM);
+ aot_records_free_names(&aot); kvfree(aot.records); assert(allocated==released);
+}
 int main(void) {
  for (int pokes=0; pokes<2; ++pokes) {
   exercise(0, pokes);
   for (int failure=1; failure<=3+pokes; ++failure) exercise(failure, pokes);
  }
+ exercise_names();
 }
 '''
     allocation_control = tmp_path/'aot-request-allocation-control'
