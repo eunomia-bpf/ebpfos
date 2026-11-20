@@ -126,16 +126,14 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
    else if(auto *atomic=dyn_cast_or_null<AtomicRMWInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getValOperand()->getType();}
    else if(auto *atomic=dyn_cast_or_null<AtomicCmpXchgInst>(memory)){pointer=atomic->getPointerOperand();type=atomic->getNewValOperand()->getType();}
    else if(isa<DbgInfoIntrinsic>(user))continue;
-   bool pointerLoad=isa_and_nonnull<LoadInst>(memory)&&type&&type->isPointerTy();
-   if(pointer!=value||!type||(!type->isIntegerTy()&&!pointerLoad)) {
+   if(pointer!=value||!type) {
     errs()<<"field reference from "<<root->getName()<<": "<<*user<<'\n';
     throw std::runtime_error("escaping, pointer-store or aggregate object reference needs another policy");
    }
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
    Field *field=nullptr;
    for(auto &[name,candidate]:fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
-      ((type->isIntegerTy()&&candidate.size*8==type->getIntegerBitWidth()&&scalarInteger(candidate)) ||
-       (pointerLoad&&type==candidate.type&&pointerField(candidate,layout))))field=&candidate;
+      type==candidate.type&&layout.getTypeStoreSize(type)==candidate.size)field=&candidate;
    if(base!=root||!field)throw std::runtime_error("access is not one complete scalar or pointer field");
    result.push_back({memory,field});
   }
@@ -152,10 +150,11 @@ void unit(Module &module,DIGlobalVariableExpression *variable) {
   if(auto *function=dyn_cast<DISubprogram>(scope)){cu=function->getUnit();break;}
   scope=scope->getScope();
  }
- if(!cu)throw std::runtime_error("original storage has no compile unit");
- auto *units=module.getOrInsertNamedMetadata("llvm.dbg.cu");
- for(auto *existing:units->operands())if(existing==cu)return;
- units->addOperand(cu);
+ if(cu) {
+  auto *units=module.getOrInsertNamedMetadata("llvm.dbg.cu");
+  for(auto *existing:units->operands())if(existing==cu)return;
+  units->addOperand(cu);
+ }
 }
 void originalWrites(Record &before,const DataLayout &layout,GlobalVariable *native,Module &next,
  const std::set<User *> *boundCalls=nullptr,const std::set<Argument *> *arguments=nullptr) {

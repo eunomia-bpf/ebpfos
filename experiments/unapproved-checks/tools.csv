@@ -729,9 +729,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/field_records.h:91,empty source record,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:96,record needs one source declaration,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:122,Remaining: dynamic object reference needs another side-storage policy,none,pending
-51a54a96bb,tools/componentizer/migrate/field_records.h:134,"Remaining: escaping, pointer-store or aggregate object reference needs another policy",none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:134,Remaining: escaping root or non-memory field user,none,pending
 51a54a96bb,tools/componentizer/migrate/field_records.h:141,Remaining: access is not one complete scalar or pointer field,none,pending
-51a54a96bb,tools/componentizer/migrate/field_records.h:157,Remaining: original storage has no compile unit,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:157,original storage has no compile unit,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_roots.h:25,Remaining: missing complete source record,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:43,Remaining: cached record has no complete source IR shape,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:57,Remaining: cached pointer needs its complete source variable type,none,pending
@@ -796,3 +796,4 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/context_readmission.py:51,"assert ready.exists(),(p.returncode,p.stderr.decode()[-2000:])",none,deleted
 51a54a96bb,tools/eval/whole_image/context_readmission.py:52,assert len(results)==46,none,deleted
 51a54a96bb,tools/eval/whole_image/context_readmission.py:32,Copies retained compiler tools into a private build,none,deleted
+51a54a96bb,tools/componentizer/migrate/field_records.h:134,Whole field memory access whitelist rejects floating aggregate or pointer stores despite matching LLVM field type,none,deleted

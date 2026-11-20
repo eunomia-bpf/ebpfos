@@ -73,3 +73,15 @@ word unrelated(void){return untouched.pointer!=0;}
     main.write_text('typedef unsigned long word;struct owner {void *data;};struct old {word padding,value;};struct view {void *original;word extra;};word entry(struct owner*);int initialize(void);int generated(void*,void*,void*) __asm__("'+initializer+'");int main(void){struct old old={11,7};struct view view={0};struct owner owner={&view};return generated(&old,&view,0)!=0 || entry(&owner)!=49 || initialize()!=17 || view.extra!=42;}')
     executable=tmp_path/'side-check'
     subprocess.run(['clang-18',emitted,main,'-o',executable],check=True);subprocess.run([executable],check=True)
+
+    # Whole typed fields retain their ordinary LLVM operations; floating
+    # loads/stores and pointer stores need no separate admission whitelist.
+    for label,fields in [('typed-old','float value;double other;int *pointer;'),('typed-new','int *pointer;double other;float value;')]:
+        path=tmp_path/(label+'.c')
+        path.write_text('struct typed {'+fields+'};struct typed state={.value=1.25f,.other=2.5,.pointer=0};float typed_update(float x,int *p){state.value+=x;state.pointer=p;return state.value+(float)state.other;}')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/(label+'.bc')],check=True)
+    output=tmp_path/'typed-layout.bc'
+    subprocess.run([tool,tmp_path/'typed-old.bc',tmp_path/'typed-new.bc',output,tmp_path/'typed-layout.json'],check=True)
+    main=tmp_path/'typed-main.c'
+    main.write_text('struct typed {float value;double other;int *pointer;};struct typed state={1.25f,2.5,0};float typed_update(float,int*);int main(void){int next=7;return typed_update(3.5f,&next)!=7.25f || state.value!=4.75f || state.other!=2.5 || state.pointer!=&next;}')
+    executable=tmp_path/'typed-check';subprocess.run(['clang-18',output,main,'-o',executable],check=True);subprocess.run([executable],check=True)
