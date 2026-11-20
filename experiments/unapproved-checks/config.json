@@ -28,7 +28,8 @@
   "starting_kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
   "instruction": "docs/user-instruction.md: operator 2026-11-20 01:03 UTC",
   "inventory": "kernel.csv",
-  "inventory_status": "in progress",
+  "inventory_status": "2026-11-20 09:00 UTC cut: 373 original sites; 339 removed, 31 retained KOperation semantics/protections, 2 upstream relaxations, 1 remaining in final image",
+  "cut_kernel": "d7eaa641dce97edca5fe3d2649ed9a9c2659511c",
   "verification": "after the 2026-11-20 09:00 UTC cut: sole verify-only kernel build, protected boot, then labels-only census",
   "launch": [
     "uname -r > /output/kernel-release.txt"
