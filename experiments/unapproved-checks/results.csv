@@ -18,3 +18,4 @@ c7b559dfec,55452a544,1045,Parallel BPF and eBPFOS objects plus operations contro
 6d3aa55b39,161e4baee,1047,BTF and eBPFOS objects plus operations syntax after context and dormant result gate removal,0,7.26,raw/steps-kernel-context-gate-removal-20261120,0
 17d2aa17e8,2d25f123b,1048,Verifier object compile after optional native argument and dormant field-admission cleanup,0,9.37,raw/steps-kernel-optional-argument-removal-20261120,0
 7b94f3a719,cceb99587,1049,Parallel BPF and eBPFOS and x86 JIT objects plus operations syntax after authority metadata removal,0,16.61,raw/steps-kernel-authority-metadata-removal-20261120,0
+43e51282e2,06de098cb,1050,Kbuild stopped because ftrace.o was forced while retained CONFIG_FUNCTION_TRACER is disabled,2,11.49,raw/steps-kernel-text-policy-removal-20261120,0
