@@ -5706,3 +5706,26 @@ So the honest final statement of the gap is: **1799 had two problems -- seven ba
 (~44% of the corpus, now fixed) and the signalled-load residue (~7%, still present).** 1802 removes the first and leaves
 the second, which is what `budget_exceeded` and the `-62` rows measure, and which the census's own rule treats as a
 stopped load rather than a verdict.
+
+## 2026-11-20 23:28Z: CORE -- 11 of 19 batches, rate steady at 67.7%, projection ~21,450
+
+Updated split as the census runs (11 batches, 20,757 rows):
+
+| status | rows | share |
+|---|---:|---:|
+| `verified` | **14,051** | 67.7% |
+| `rejected` | 5,042 | 24.3% |
+| `budget_exceeded` | 202 | 1.0% |
+| `incomplete` | 1,462 | 7.0% |
+
+**Per-batch: 66.5-69.0% across the first ten, and batch-015 (partial, 834 rows) at 71.1%** -- so the rate is not drifting
+as the census advances, and the projection moves with it only in the third digit: **~21,450** now, was ~21,420 at ten
+batches, and my recorded prediction at 23:18Z was ~20,540 (the difference is entirely that the observed rate is 67.7%
+rather than the 64.8% I carried from 1799's classified batches).
+
+Batches 010-014 and 016 are in flight (six wide guests at host load 24.65, ~20 minutes each); 015 finished at 23:25. Six
+of nineteen to go after those, then the aggregation steps.
+
+Nothing changes in what the row will say: ~21,450 verified of 31,692 on the one isolation image (20:18, 6,538,240 B, boot
+rc 0) at kernel `c6426300d8`, with the difference from 1799's 11,492 attributable to seven batches that had produced no
+load verdicts at all -- 1799 12 of 19 batches classified, 1802 on course for 19 of 19.
