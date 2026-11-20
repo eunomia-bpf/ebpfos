@@ -78,3 +78,50 @@ So the JIT can encode what the verifier marks, and the exception table has an en
 restored. The proof of behaviour remains the isolation image's next boot plus the five injected-variant runs reading
 the probe mechanism again. If the restored commit's own report needs a different shape than the sweep's, that shows in
 the boot, not here.
+
+---
+
+# Coordinator's decisions, 2026-11-20 21:39Z: neither restore stands; the pin is `c6426300d8`
+
+Recorded verbatim in effect, because they reverse the two conclusions above and the reasons generalise beyond them.
+
+## (1) The 04-isolation image of 20:18 is *the* isolation build
+
+`inputs/aot.bzImage` 6,538,240 B at 20:18 (repository `1b52da8d64`, boot `rc 0`) is the one isolation build, and its
+census is **CONFIGS' job 1799**. It is not built again -- operator 2026-11-19: **"镜像编译一次以后就不要编译了"**. So no
+submission of mine may replace that image, and the second-build verification I queued for it (probe loads, boot) does
+not apply: there will be no second build to measure.
+
+## (2) `5b6c74a6e` is NOT restored: plain loads, like Native
+
+The `probe_load` mark and the `BPF_LDX | BPF_PROBE_MEM` conversion go against the operator's **2026-11-13** decision --
+compiled code reads kernel pointers with plain loads like Native ("我们禁止任何额外的运行时检查对吧?"). The
+`probe_loads = 0` I measured in the 20:18 image (`exentries.py`: 0 of 1,573 exception entries) is therefore **the
+intended state, not a defect**. My reading -- that case study 2's injected reads needed the probe behaviour -- was an
+argument about mechanism, not about what the operator decided; the decision wins.
+
+## (3) `23cff3f50` is NOT restored: its native-seq validation and the `core.c` guard are checks
+
+`bpf_native_seq_get`'s 19 validity conditions and the `if (!seq) continue;` I added at `core.c:419-430` are **checks**,
+and operator 2026-11-20: **"改成我没说的都禁止加, 去把所有我没批准的都删掉"**. So the guard I introduced is itself an
+unapproved addition, even though it is what makes the restored accessor safe. Both go.
+
+## What that leaves
+
+- **Pin: `c6426300d8`** (coordinator commit), kernel checkout and gitlink both back there. Kernel commits
+  **`060c7643a4`** and **`d99ff0423f`** stay in `ebpfos/v7.1.8` history, unused.
+- **03-filesystems** later builds on `c6426300d8` as well.
+- **Job 1801** (my build of `612e780d14`) was stopped and removed; nothing was deleted.
+- Of the 33 generation rows, the answer to "which does 03-filesystems or 04-isolation need back" is now **none**:
+  `66bc070c2` was already restored by `c6426300d8`, the PLT rows are compiled out of both rungs, `9de9c2943`'s
+  normalisation is already done by the tree's completer, and the two I had restored are checks or an unapproved
+  run-time probe.
+
+## The rule this leaves for the next reader
+
+Two rows were restored here, on evidence that was correct about the mechanism and wrong about the standing decision:
+`probe_load` genuinely was absent and case study 2 genuinely is written against it, and `bpf_native_seq_get` genuinely
+does read a userspace-supplied array. What neither reading weighed is that the operator had **already decided** both
+questions -- against run-time probes on 2026-11-13, and against unapproved additions on 2026-11-20. A mechanism
+argument does not reopen a decision the operator made. Read `docs/user-instruction.md` for the standing words **before**
+concluding that something absent must be restored.
