@@ -35,8 +35,11 @@ policy includes removing those unmatched release paths. The inner-map reference
 still uses upstream's `free_after_mult_rcu_gp`/`free_after_rcu_gp` selection and
 `bpf_map_put`; map lifetime is not replaced by an immediate free.
 
-`kops-kernel-objects` in the existing KOPS make include provides focused Kbuild
-confirmation in the sole existing build directory. It builds objects only.
+Object confirmation uses `kops-proof-objects` in the existing KOPS make include,
+with `KOPS_KERNEL_OBJECTS` selecting the affected source objects/directories.
+The temporary `kops-kernel-objects` recipe used by job 1032 was folded into that
+existing target. It uses the retained Native compiler flags and sole build tree;
+there is no second object-build implementation.
 
 Initial object job 1031 stopped before compilation because `MAKEFILES=...` was
 passed as a step rather than through the environment. Its raw output is retained
@@ -54,6 +57,13 @@ Job 1032 succeeded on `a6aac1673` in 12.39 seconds: parallel Kbuild of
 `arch/x86/kernel/text-poke-epoch.o`, 16 workers and a 12 GiB queue budget.
 It linked no kernel, base or image and ran no guest. This is compilation
 evidence for the first four kernel commits, not a verifier verdict.
+
+Further pushed changes: `2ea32d4b9` and `d7cc29618` remove native publication
+eligibility checks; `c66b19d34` removes generated PLT context gates and CFI/PLT
+configuration exclusions; `7331432a0` removes per-CPU alias preflight, option
+combination admission and duplicate alias-tag refusal. The upstream kallsyms
+ambiguity check and malformed-input parser failures stay: both exist in
+v7.1.8, although the project moved their implementations.
 
 Rule version storage now follows the requested count at create and update;
 removing the fixed 32-element arrays does not replace them with another cap.
