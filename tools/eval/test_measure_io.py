@@ -1164,7 +1164,7 @@ printf 'libbpf raw bytes\n'
             packed(frontier_raw/'stream-publication.json.gz',dict(batch=0,counts=dict(completed=99,compiled=99)))
             packed(frontier_raw/'batches/0000/audit.json.gz',dict(own_body_evidence_matches=False))
             lines(frontier_raw/'batches/0000/per-function.jsonl.gz',[dict(id=1,function='known',compiled=True,admitted=False,rc=7,
-                own_body_verdict='not_checked',compiler_stage='compiled',first_diagnostic='recorded load failure')])
+                own_body_verdict='not_checked',compiler_stage='compiled',verification='load_entry',first_diagnostic='recorded load failure')])
             members=root/'experiments/wk-module-cut/large-members.csv';members.parent.mkdir(parents=True,exist_ok=True)
             members.write_text('function,module\nknown,kernel/sched\n')
             busybox=root/'experiments/m2-busybox-set/canonical-executed.tsv';busybox.parent.mkdir(parents=True,exist_ok=True);busybox.write_text('function\nknown\n')
