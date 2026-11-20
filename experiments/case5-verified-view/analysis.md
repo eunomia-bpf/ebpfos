@@ -35,6 +35,12 @@ reachable-name cohort with the new labels; it does not reconstruct a graph.
 The input publication paths will be filled from the actual new publication
 rather than guessed from the current mutable Native files. No new guest,
 compiler, kernel build or producer target is needed for this table step.
+In the retained-table reader, top-level `all_static_reachable_verified` uses
+the input CSV's historical statuses. The incoming publication is reported
+under `published_comparison`; its exact-match, tier and missing-name rows are
+the evidence for the new comparison. The historical boolean is not a result
+of the new census. This distinction needs a caption, not another admission
+check or a change to the measurement definitions.
 
 Previous deliverable, November19 13:41 assignment: the
 [census1502 service-path/subsystem write-up](census1502-analysis.md), with
