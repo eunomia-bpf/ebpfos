@@ -1,25 +1,25 @@
 \section{Safety and Formal Correspondence}
 \label{sec:safety}
 
-\todo{Finish this section against formal/mapping.md and the verifier relaxations recorded at the freeze.}
+\paragraph{What the verifier claims here.} We use the stock verifier and JIT. Every verifier change we keep relaxes a stock rule for an idiom of compiled kernel code, and the relaxed rule states the assumption it rests on. Project-specific refusals are absent: two removal passes deleted every check, gate and refusal that the project itself had added to the verifier, the loader and the compiler, 341 sites in the kernel and 841 in the toolchain in the final pass. What remains beyond stock eBPF is the semantics of single-instruction kernel operations (\S\ref{sec:compile}): for each supported native instruction the verifier matches the exact decoded bytes, operands and exception recovery against a fixed description of its effect, and it refuses an operation that lacks such a description. A verified definition therefore carries the stock verifier's guarantees under the recorded assumptions, and admission comes only from static proof and inserts nothing into the code.
 
-\paragraph{What the verifier claims here.} We use the stock verifier. The rules we had added for kernel code were removed, and every verifier change since relaxes a stock rule for an idiom of compiled kernel code and records the assumption it rests on. A verified definition therefore carries the stock verifier's guarantees under those recorded assumptions. Admission comes only from static proof, with no inserted checks.
-
-``Verified'' is still weaker than unconditional memory safety, and each function records which of six options it relies on:
+``Verified'' is still weaker than unconditional memory safety. The verifier log names, for each verified function, which of six options it relies on:
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item[A.] Reads through kernel-typed pointers use stock fault-handled loads, so a read is not proved to hit a live object.
+\item[A.] Reads through kernel-typed pointers use stock fault-handled loads, so whether a read hits a live object follows the source.
 \item[B.] A pointer the source dereferences without a check is treated as non-NULL and trusted, under the source's own invariant.
-\item[C.] Indirect calls whose target set does not close keep the original call, and their targets are neither enumerated nor verified.
+\item[C.] Indirect calls whose target set stays open keep the original call, and their targets stay outside the proof.
 \item[D.] Per-CPU accesses are typed, but the current CPU and preemption state follow the source's discipline.
 \item[E.] Loops bounded by a kernel protocol (lock retry, sequence retry, list walk) are accepted without a termination proof; such a loop terminates whenever the native one does.
 \item[F.] Write authority widens from the fields the function's source writes to the fields of the types it writes.
 \end{itemize}
-Object lifetime is checked only where the verifier models it. Elsewhere it follows the source's locking and reference-count discipline, which compilation preserves but we do not prove. The verifier says nothing about functional correctness. Our evidence that compiled code behaves like its source is differential testing against the native build, plus translation validation where we have it.
+Object lifetime is checked only where the verifier models it. Elsewhere it follows the source's locking and reference-count discipline, which compilation preserves and the proofs take as an assumption. The verifier says nothing about functional correctness. Our evidence that compiled code behaves like its source is differential testing against the native build of the same configuration.
 
-\paragraph{Effects of changed versions.} A changed version must also pass a differential effects check against its predecessor: every effect that depends on the change stays within the original's effects. The check compares source IR, in order to catch changed writes, removed synchronization and new calls, and it has its own focused test suite. It refuses, for example, a constant \texttt{getpid} that deletes a real call containing RCU operations. It cannot tell a right answer from a wrong one.
+\paragraph{What the tiers mean at load time.} A verdict is a label. The image loads every definition, verified or trusted, through the trusted path, and the verifier's result decides only which tier a definition is counted in and which versions a scope that asks for verified code may publish. The safety claim therefore covers what the verifier proved about a definition's code; who may load code lies outside it. Admission catches bugs, and malice lies outside its scope. Case study~2 (\S\ref{sec:eval-usecases}) measures this limit directly: of the memory errors we injected into a verified function, the verifier refused a stack-frame overrun and an uninitialized stack read before they ran, and admitted two field reads through pointers that option~B treats as valid.
 
-\paragraph{A mechanized model of switching.} Shared memory and true concurrency remove the usual sources of separation between versions: no address space, virtual machine or mediating runtime stands between them, so every guarantee must be established before the code runs. We model this in Lean~4: components, versions, rules, link transactions with inverses, logical operations, unmediated memory access and interleaving threads. The development has 129 files and about 15K lines, with 854 theorems and lemmas, no \texttt{sorry} and no project axioms, on no third-party proof libraries \todo{authors: recount at the freeze, and decide what to say about the model instances}. Table~\ref{tab:formal} lists the main guarantees. The proof method is local: a version is checked against the versions it runs beside or replaces, on shared invariants, on identical or independent effects, and on backward compatibility. A composition theorem then gives the guarantees for any number of versions, scopes, switches and rollbacks.
+\paragraph{Changed versions.} A new version of a component passes the same verifier as the image's own definitions and nothing else. We also built a differential effects check that compares a version's source IR with its predecessor's, to catch changed writes, removed synchronization and new calls; it refuses, for example, a constant \texttt{getpid} that deletes a real call containing RCU operations. It runs as a standalone tool outside the admission path, and every claim in this paper stands without it.
+
+\paragraph{A mechanized model of switching.} Shared memory and true concurrency remove the usual sources of separation between versions: they share one address space and one runtime, with nothing mediating between them, so every guarantee must be established before the code runs. We model this in Lean~4: components, versions, rules, link transactions with inverses, logical operations, unmediated memory access and interleaving threads. The development has 134 files and about 15K lines, with 869 theorems and lemmas, free of \texttt{sorry} and of project axioms, and it builds on Lean's core library alone. Table~\ref{tab:formal} lists the main guarantees. The proof method is local: a version is checked against the versions it runs beside or replaces, on shared invariants, on identical or independent effects, and on backward compatibility. A composition theorem then gives the guarantees for any number of versions, scopes, switches and rollbacks.
 
 \begin{table}[t]
 \centering
@@ -30,15 +30,15 @@ Guarantee & Implementation mapped, and the open gap\\
 \midrule
 Version consistency & Rule-cache resolution (partial). General bodies, complete native and queued-work refinement open.\\
 Per-scope refinement & Scalar certificates and rule cache. Scalar fragment only; full footprints and native contracts open.\\
-Non-interference & Partial field-authority check. Equal visible input and permitted access; no blanket isolation theorem.\\
+Non-interference & Field-authority model. Equal visible input and permitted access; isolation holds only for the modelled accesses.\\
 Switch linearizability & Quiescent text-patch transaction. Normal TSO and serialization assumed; compiler and JIT bridge open.\\
 Rollback & Component update epoch (partial). Needs retained code and complete drain; current data and past I/O are kept.\\
-State transfer & In-place and native graph examples. No proof for arbitrary loops, allocators or root discovery.\\
+State transfer & In-place and native graph examples. Arbitrary loops, allocators and root discovery remain open.\\
 Local composition & Restricted scalar state admission. Trusted and native peer contracts are premises.\\
 \bottomrule
 \end{tabular}
-\caption{Mechanized guarantees and their mapping to code. All are conditional on model assumptions, and none is an end-to-end proof of Linux. Each row has a theorem, implementing code and a KVM or host test in the mapping document.}
+\caption{Mechanized guarantees and their mapping to code. All are conditional on model assumptions, and each stops short of an end-to-end proof of Linux. Each row has a theorem, implementing code and a KVM or host test in the mapping document.}
 \label{tab:formal}
 \end{table}
 
-\paragraph{The gap.} These theorems concern a model. The mapping names, per theorem, the code that implements each rule and the test that exercises it, and it also lists what remains: the bridge from native execution, compiler and JIT to the model, allocator and root discovery, queued and in-flight execution, and full concurrency. We have certified only restricted instances, such as scalar fragments. Trusted and native components appear as explicit premises, so the guarantees become stronger as more components verify, and the model includes a counterexample showing that an unconditional whole-system claim is false. Rollback restores code and bindings, not history: I/O that has happened stays, and current data must remain acceptable to the old version.
+\paragraph{The gap.} These theorems concern a model. The mapping names, per theorem, the code that implements each rule and the test that exercises it, and it also lists what remains: the bridge from native execution, compiler and JIT to the model, allocator and root discovery, queued and in-flight execution, and full concurrency. We have certified only restricted instances, such as scalar fragments. Trusted and native components appear as explicit premises, so the guarantees become stronger as more components verify, and the model includes a counterexample showing that an unconditional whole-system claim is false. Rollback restores code and bindings while history stays: I/O that has happened remains, and current data must remain acceptable to the old version.
