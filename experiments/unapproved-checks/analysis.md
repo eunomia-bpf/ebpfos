@@ -311,3 +311,11 @@ pointer capability and no fabricated memory extent. The enclosing ordinary
 BTF/ABI operations and verifier still report their own results. This is the
 same conservative descriptor treatment used for unknown native pointee sizes,
 not an extra ordinary-code admission rule. Focused object confirmation follows.
+
+`55452a544` removes the separate operations-anchor VAR-kind preflight. The
+existing source storage lookup and ordinary record-size operation remain.
+Unknown or zero-stride array-element layouts now contribute no callback-field
+descriptors instead of refusing the whole map; other known fields and the
+original table remain. The normal BTF resolver's ERR_PTR result is treated as
+unknown metadata in that enumeration, so an unresolved size is not used as a
+stride. No new admission predicate or call-path check is added.
