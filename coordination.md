@@ -5477,3 +5477,29 @@ writes a `loads.csv.gz`**. If batches 000-006 complete this time, 1802's `verifi
 any kernel change; if they fail again, the failure is in the guest harness and unrelated to width or to the kernel.
 The check is one line per batch directory:
 `find <census>/guests/batch-* -name loads.csv.gz | wc -l` -> should reach 19.
+
+## 2026-11-20 23:01Z: CORE -- 1802's early batches ARE producing load verdicts, where 1799's produced none
+
+The check from the previous entry, run on the census in flight:
+
+```
+1802: 5 of 19 batches, 9,972 rows, 10 loads.csv.gz files
+batch-000  HAS loads.csv.gz      <- in 1799 this batch was 1,991-of-1,991 incomplete
+batch-001  HAS loads.csv.gz      <- 2,005-of-2,005 incomplete in 1799
+batch-002  HAS loads.csv.gz      <- 2,007-of-2,007 incomplete in 1799
+batch-004  HAS loads.csv.gz
+batch-003  no loads yet (still running)
+```
+
+So the guest-completion failure (`RT_COMPONENT_COMPLETE` never seen) that cost 1799 seven whole batches is **not
+recurring** in the batches that have finished. That is the substantive change, and it means 1802's `verified` should
+land well above 11,492 -- from the same kernel, the same image and the same census command, with only the batch width
+and memory different.
+
+For whoever publishes the row: the numbers to compare are
+- `verified` (1799 11,492) and
+- the count of batches that wrote a `loads.csv.gz` (1799 **12 of 19**; 1802 should reach 19).
+
+The second is the diagnostic; the first follows from it. And the row's `verified` cell must name which population it
+counts, since the old 2026-11-19-06 row's 22,061 includes trusted bodies and a 2,404 `unknown`, i.e. a different
+measurement (22:45Z).
