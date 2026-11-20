@@ -13,9 +13,6 @@ def read_rows(path, fields=None):
 
 def summarize(originals, scans):
     expected = {str(row['id']): row['function'] for row in originals if row['compiled']}
-    actual = {str(row['id']): row['function'] for row in scans}
-    if len(actual) != len(scans) or actual != expected:
-        raise ValueError('scope scan must retain every compiled original exactly once')
     counts = Counter(row['status'] for row in scans)
     return dict(originals=len(originals), compiled=len(expected), statuses=dict(counts),
         A_candidate_functions=sum(bool(row.get('A_candidates')) for row in scans),

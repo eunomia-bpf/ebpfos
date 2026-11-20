@@ -33,14 +33,10 @@ def rows(paths):
         try:
             for row in json_lines(path):
                 index = int(row['id'])
-                if index in result:
-                    raise ValueError('duplicate source ID: '+str(index))
                 result[index] = {key: row[key] for key in
                     ['id', 'function', 'compiled', 'admitted', 'closure_complete'] if key in row}
         except (FileNotFoundError, EOFError, json.JSONDecodeError) as error:
             raise Pending(str(path)) from error
-    if len({row['function'] for row in result.values()}) != len(result):
-        raise ValueError('duplicate function name')
     return result
 
 

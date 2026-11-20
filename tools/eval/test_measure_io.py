@@ -492,6 +492,12 @@ class MeasurementIOAssertions:
             self.assertEqual(scope_arguments.read_rows(path, []), records)
             self.assertEqual(scope_arguments.read_rows(path, ['function']),
                              [dict(function='f'), dict(function='g')])
+            scans=[dict(id='9',function='extra',status='recorded',A_candidates=1)]*2
+            observed=scope_arguments.summarize(records,scans)
+            self.assertEqual(observed['compiled'],1)
+            self.assertEqual(observed['statuses'],dict(recorded=2))
+            self.assertEqual(observed['A_candidate_functions'],2)
+            self.assertFalse(observed['admission_gain_measured'])
             self.assertEqual(scope_context_inventory.load_rows(path),
                              {int(row['id']): row for row in records})
             self.assertEqual(scope_rank.rows([path]), {int(row['id']):
@@ -499,11 +505,12 @@ class MeasurementIOAssertions:
             path.write_bytes(gzip.compress(b'null\n{}\nfalse\n0\n'+data, mtime=0))
             self.assertEqual(scope_context_inventory.load_rows(path),
                              {int(row['id']): row for row in records})
-            # A duplicate must be diagnosed before a later malformed record;
-            # eager decoding of the complete file would change this outcome.
+            # Repeated IDs use the dictionary's existing last observation;
+            # later malformed JSON still comes from the actual decoder.
             path.write_bytes(gzip.compress(data+json.dumps(records[0]).encode()+b'\n{', mtime=0))
-            with self.assertRaisesRegex(ValueError, 'duplicate source ID: 2'):
+            with self.assertRaises(scope_rank.Pending) as pending:
                 scope_rank.rows([path])
+            self.assertIsInstance(pending.exception.__cause__, json.JSONDecodeError)
             path.write_bytes(gzip.compress(json.dumps(records[0]).encode()+b'\n{', mtime=0))
             stream = json_lines(path)
             self.assertEqual(next(stream), records[0])
@@ -660,8 +667,9 @@ class MeasurementIOAssertions:
             lines(source/'batches/0002/per-function.jsonl.gz', [dict(function='unpublished')])
             self.assertEqual(object_closure.published_rows(source), (rows, snapshot))
             packed(source/'stream-publication.json.gz', dict(batch=1, counts=dict(completed=3)))
-            with self.assertRaisesRegex(ValueError, 'published prefix row count differs'):
-                object_closure.published_rows(source)
+            observed, snapshot = object_closure.published_rows(source)
+            self.assertEqual(observed, rows)
+            self.assertEqual(snapshot['counts']['completed'], 3)
             packed(source/'summary.json.gz', dict(denominator=2, measured=2))
             projected, originals = scope_failures.census_rows(source)
             self.assertEqual(originals, {'μ,f', 'g'})

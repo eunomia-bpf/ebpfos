@@ -287,3 +287,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/kernel_comparison.py:66,Refuses comparison by exact function coverage,none,deleted
 51a54a96bb,tools/eval/whole_image/kernel_comparison.py:71,Refuses comparison by exact saved summary equality,none,deleted
 51a54a96bb,tools/eval/whole_image/kernel_comparison.py:124,Refuses report publication by fixed line and word counts,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:36,Refuses repeated source IDs in a retained report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:42,Refuses repeated function names in a retained report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_arguments.py:16,Refuses argument observations by exact source coverage,none,deleted
+51a54a96bb,tools/eval/whole_image/object_closure.py:18,Refuses scope rendering by fixed canonical population counts,none,deleted
+51a54a96bb,tools/eval/whole_image/object_closure.py:30,Refuses published rows by exact saved count equality,none,deleted
+51a54a96bb,tools/eval/whole_image/object_closure.py:83,Refuses report publication by a redundant cohort-disjointness assertion,none,deleted
