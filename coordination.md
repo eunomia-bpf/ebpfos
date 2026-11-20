@@ -5418,6 +5418,6 @@ either 1799's `verified + incomplete-with-zero-error` (11,492 + 13,969 = 25,461 
 old row's verified tier alone (22,061, with its trusted tier counted separately). The number that pairs with a live is
 whichever one the live's population matches -- so the pair must be named, not assumed.
 
-**CONFIGS' 1802 matters here:** its width fix (`4c0f22 9d85`, 6 workers × `-smp 4` = 24 vCPUs) targets exactly the
+**CONFIGS' 1802 matters here:** its width fix (`4c0f229d85`, 6 workers × `-smp 4` = 24 vCPUs) targets exactly the
 1,069 signalled loads and any that were starved, so 1802's `incomplete` should be smaller. That is the comparison worth
 making when it finishes: same kernel, same image, fewer lost loads.
