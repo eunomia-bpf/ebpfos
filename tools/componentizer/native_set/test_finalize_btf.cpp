@@ -2,6 +2,8 @@
 // Metadata controls, not an execution fixture or an alternative type checker.
 #include "finalize_btf.h"
 #include <bpf/libbpf.h>
+#include "../../../kernel/kernel/ebpfos/function_layout.h"
+#include "../../../kernel/tools/lib/bpf/native_types.h"
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
@@ -63,6 +65,31 @@ static void controls() {
   require(btf__add_datasec(b,".data",8)>0);
   require(!btf__add_datasec_var_info(b,variable,0,8));
   require(!(prototype(b,"original")==prototype(b,"duplicate")));
+  // Real BTF metadata walks continue past the removed project cutoffs.
+  int aligned=btf__add_struct(b,"deep_aligned",64);
+  require(aligned>0 && !btf__add_field(b,"value",word,0,0));
+  require(btf__add_decl_tag(b,"bpf:abi-align:64",aligned,-1)>0);
+  int left=aligned,right=aligned;
+  for(unsigned i=0;i<96;++i) {
+    left=btf__add_typedef(b,("deep_left_"+std::to_string(i)).c_str(),left);
+    right=btf__add_typedef(b,("deep_right_"+std::to_string(i)).c_str(),right);
+    require(left>0 && right>0);
+  }
+  require(cell_abi_record_value(b,left));
+  require(cell_abi_type_alignment(b,left)==64);
+  require(cell_layout(b,left,b,right,0,false));
+  int arrays=word,wrapper=word;
+  for(unsigned i=0;i<40;++i) {
+    arrays=btf__add_array(b,integer,arrays,1);require(arrays>0);
+  }
+  __u64 elements=0;__u32 element=0;
+  require(btf_native_array_elements(b,arrays,&elements,&element));
+  require(elements==1 && element==unsigned(word));
+  for(unsigned i=0;i<24;++i) {
+    int next=btf__add_struct(b,("deep_scalar_"+std::to_string(i)).c_str(),8);
+    require(next>0 && !btf__add_field(b,"value",wrapper,0,0));wrapper=next;
+  }
+  require(btf_native_scalar_type(b,wrapper)==word);
   require(!ebpfos::native_set::finalizeBtf(b));
   require((prototype(b,"original")==prototype(b,"duplicate")));
   for(auto symbol:{"other","field","width","qualified","tagged","contract","result"})

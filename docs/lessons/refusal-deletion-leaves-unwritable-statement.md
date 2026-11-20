@@ -53,3 +53,13 @@ fentry/task-RCU dependencies. PLT entry/view parsing passed in1055 and dynamic
 ftrace parsing passed in1056; configured objects passed in1051. These establish
 syntax and configured-object scope, not an enabled-feature link or guest run.
 Raw paths and the setup failures are in experiments/unapproved-checks/results.csv.
+
+The November20 source review found another lost assignment in the starting
+7538567c23 kernel. The November4 deletion788f38b038 removed the optional
+trusted stack-size copy together with its refusal branch; a non-native-frame
+subprogram then received an unassigned depth, or the previous frame's depth.
+0c8dd75b9 consumes a successful optional copy and otherwise retains that
+subprogram's existing depth, with native frame metadata taking precedence.
+No metadata failure or size is turned into a new load gate. The actual C
+assignment region is exercised by the existing export host-test node; a guest
+claim still needs the matching produced kernel.
