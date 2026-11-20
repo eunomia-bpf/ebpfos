@@ -91,6 +91,28 @@ def percpu_layout(tree):
     write_if_changed(tree/'inputs/percpu-layout.tsv', ''.join(lines))
 
 
+def sections_table(tree):
+    """Each function's section in the Native object, as a fact make can compare.
+
+    Packaging reads only this out of `native.o`: the walk that names a
+    definition's entry section and the sections a source function came from.
+    The object's mtime therefore stood for the whole corpus's freshness, and a
+    verifier edit - which relinks the object and changes nothing here -
+    re-packaged all 71,948 units (operator, 2026-11-18: "verifier 要确保不允许
+    重新编译"). This table is the fact itself: equal bytes keep their file and
+    time, so a relink that adds no section wakes nothing, and a real section
+    change still does.
+    """
+    from tools.aot.elf import ELF
+    image = ELF(tree/'inputs/native.o')
+    rows = {}
+    for _, name, section, _, _ in image.functions():
+        rows.setdefault(name, []).append(image.sections[section].name)
+    write_if_changed(tree/'inputs/native-sections.tsv',
+                     ''.join('%s\t%s\n' % (name, ';'.join(sorted(set(sections))))
+                             for name, sections in sorted(rows.items())))
+
+
 def inventory(tree):
     """The function inventory of each Native module, for measurement."""
     for index, module in enumerate(modules(tree)):
@@ -407,7 +429,7 @@ def live_in_window(tree, rung, raw=None, census=None, verdicts=None, verdict_fal
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe',
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'sections', 'percpu-layout', 'recipe',
                                          'live-config', 'config', 'components', 'rung',
                                          'wait-and-build', 'live-in-window'])
     parser.add_argument('--tree', type=Path, required=True)
@@ -459,7 +481,8 @@ def main():
                               resume_live=args.resume_live, function_events=args.function_events)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
-         'percpu-layout': percpu_layout, 'components': components}[args.step](tree)
+         'sections': sections_table, 'percpu-layout': percpu_layout,
+         'components': components}[args.step](tree)
     return 0
 
 

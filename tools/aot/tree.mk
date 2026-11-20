@@ -172,6 +172,13 @@ $(RAW)/native.btf.stamp: $(IN)/native.vmlinux
 	touch $@
 $(IN)/native.btf: $(RAW)/native.btf.stamp ;
 
+# The one fact packaging reads out of native.o: each function's section. It is
+# written through write_if_changed, so a relink that adds no section keeps the
+# file and its time and re-packages nothing, while a real section change still
+# does (operator, 2026-11-18: "verifier 要确保不允许重新编译").
+$(IN)/native-sections.tsv: $(IN)/native.o tools/aot/tree.py $(C)/types.so
+	$(PYTHON) -m tools.aot.tree sections --tree $(T)
+
 # The linked IR reduced to the bodies a readonly reader can import, with the
 # metadata they reach (component_link::keepNativeReaders). The types stage
 # opens it for each unit in place of the whole linked IR.
@@ -211,7 +218,7 @@ $(IN)/native-callable-symbols.txt: $(RAW)/native-callable.stamp ;
 CENSUS_CODE := tools/aot/census.py tools/aot/sections.py tools/aot/reemit.py runtime/link/pipeline.py
 POOLS_CODE := tools/aot/prepare_image_inputs.py tools/aot/bind_koperations.py tools/aot/constant_pools.py \
   tools/aot/frames.py tools/aot/prepare.py runtime/link/image.py
-$(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(C)/types.so $(CENSUS_CODE)
+$(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native-sections.tsv $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(C)/types.so $(CENSUS_CODE)
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
 	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
 	  --native-symbols $(IN)/native-callable-symbols.txt --object-arguments $(C)/types.so \
@@ -375,7 +382,7 @@ verified-global-tool:
 verified-lower: native
 	$(UNITS) -j$(JOBS) all
 
-verified-inputs: native $(IN)/native.btf $(IN)/exporter/image_export verified-package
+verified-inputs: native $(IN)/native.btf $(IN)/native-sections.tsv $(IN)/exporter/image_export verified-package
 
 # Package the retained compiled corpus without building an image or driver.
 verified-package: $(IN)/prepared/pools.json
