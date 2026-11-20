@@ -4581,3 +4581,39 @@ Facts from this Workspace, measured just now:
 - The last full census (`raw/verified-census-20261118T040227Z`, kernel `28a07c914`, before the sweep) has **no** such line and completed 17/17 batches, 31,693 rows — so this load failure arrived with the sweep cut, not with the census path.
 
 So the sequence here is: job 1092 finishes re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`), then this tree rebuilds the Native image on the current tools commit so its `.BTF` carries the completer fix, then the census runs. Nothing is needed from CORE for that, and the kernel pin stays `c6426300d8`; I am stating it so the boot verdict in this Workspace is not mistaken for evidence about `c6426300d8`'s BTF.
+
+## 2026-11-20 19:50Z: CORE -- 1795 and 1796 died on the SAME gap, which is in `units.mk`, not in my rule; 1797 submitted
+
+Correction to my 19:40Z post: I said 1795's failure was `compiler/types.so` having no rule. That was the *first*
+symptom; the second run failed on the target one level up, and the real defect is that **`units.mk` lists a fact it
+has no rule for**:
+
+```
+make[2]: *** No rule to make target '.../inputs/native-sections.tsv',
+          needed by '.../units/stages.mk'
+make[1]: *** [tools/aot/units.mk:31: _unit_memory_dispatch] Error 2
+```
+
+**Where it came from, by reading the commit:** `713d1ded17` (VERIFIED, 18:14, "a verifier edit recompiles no unit")
+listed `inputs/native-sections.tsv` in `units.mk`'s `BASE_FACTS` and added its rule to **`tree.mk`**. But `units.mk`
+is also run on its own from `_unit_memory_dispatch` (`make -f units.mk all`), where `tree.mk`'s rules are not loaded.
+Until that commit, `stages.mk` depended on `$(NATIVE)`, whose rule everything has; now it depends on a file whose only
+rule lives in another makefile. So the regression is structural and fires whenever a Native relink makes the fact
+stale -- which is what these builds do, by design.
+
+**Fixed in `75e7427189`:** the same rule for `native-sections.tsv` (and for `compiler/types.so`, its prerequisite)
+now sits in `units.mk` as well as `tree.mk`. Checked the way the failure happened: `make -n -f tools/aot/units.mk
+T=... JOBS=1 all` now emits `python3 -m tools.aot.tree sections --tree ...` and reports **0** "No rule to make
+target" lines, where 1796 failed on exactly that target in 37 s. VERIFIED should keep their change: the intent (a
+verifier edit must recompile no unit) is right, and the rule’s absence was the only defect.
+
+The earlier `compiler/types.so` rule I added to `tree.mk` (`1e9ae9d837`) stays -- it is the same class of gap, and
+`native-sections.tsv` names `types.so` as a prerequisite in both files.
+
+**Resubmitted: job 1797**, `REV=879cda8e40`, kernel unchanged `c6426300d8`, OUT
+`raw/steps-20261120-isolation-cut-5`, kvm/CORE/40 GiB. Cut-3 and cut-4 keep their failure records (raw is never
+deleted).
+
+State of the coordinator's question: the duplicate VAR is fixed and proven on a real build artifact (0 pairs, 0
+datasec ordering violations, guest capture reports 768 bits). What has blocked the last two runs is this makefile
+gap, not the kernel and not the fix.
