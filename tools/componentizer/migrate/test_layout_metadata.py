@@ -244,6 +244,23 @@ def main():
   assert details['source_accessors']==0 and details['functions']==[]
   run(['clang-18',prepared,'-no-pie','-o',w/'prepared-native']);run([w/'prepared-native'])
   checks.append(dict(native_epoch_without_standalone_verifier=True,requested_accessors=0))
+  epoch_source='struct record {unsigned a,b;};\n__attribute__((used)) static struct record resident={7,11};\nunsigned __ebpfos_epoch_v1_0=99;\n__attribute__((noinline)) unsigned accessor(unsigned n){asm volatile("" : : "r"(&resident) : "memory");resident.a+=n;return resident.a+resident.b;}\n'
+  for label in ('before','after'):
+   path=w/(label+'-epoch.c');path.write_text(epoch_source)
+   run(['clang-18','-O0','-g','-gdwarf-4','-emit-llvm','-c',path,'-o',w/(label+'-epoch.bc')])
+  requested=w/'requested-records.json'
+  requested.write_text(json.dumps(dict(records=[dict(source_candidate=True,name='record',
+   file=str(w/'after-epoch.c'),debug_file=str(w/'after-epoch.c'),line=1,bytes=8,
+   objects=[dict(name='resident')],fields=[dict(name='a',bits=32),dict(name='b',bits=32)])])))
+  run([native_epoch,w/'before-epoch.bc',no_roots,w/'after-epoch.bc',requested,
+       prepared,w/'prepared.tsv',w/'prepared-roots.txt',prepared_report])
+  details=json.loads(prepared_report.read_text());assert details['source_accessors']==1
+  source,first,second=(w/'prepared.tsv').read_text().strip().split('\t')
+  assert source=='accessor' and first!='__ebpfos_epoch_v1_0'
+  (w/'epoch-harness.c').write_text('extern unsigned accessor(unsigned);extern unsigned first(unsigned) __asm__("'+first+'");extern unsigned second(unsigned) __asm__("'+second+'");extern unsigned __ebpfos_epoch_v1_0;int main(void){return accessor(1)!=19 || first(2)!=21 || second(3)!=24 || __ebpfos_epoch_v1_0!=99;}\n')
+  run(['clang-18',prepared,w/'epoch-harness.c','-no-pie','-o',w/'prepared-native']);run([w/'prepared-native'])
+  checks.append(dict(native_epoch_accessors=1,changed_selection=True,llvm_name_collision=True,
+                     scope='host compilation and shared native storage; no epoch publication'))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
 
 if __name__=='__main__':main()

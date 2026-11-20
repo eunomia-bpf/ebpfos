@@ -91,7 +91,7 @@ int main(int argc,char **argv)try {
  json::Object contract{{"status","not_run"},{"scope","standalone verifier is unconnected"}};
  optimize(*old);optimize(*next);
  auto before=ebpfos::migrate::analyzeNominal(*old,oldRecords,false),after=ebpfos::migrate::analyzeNominal(*next,newRecords,false);
- auto selected=users(before);if(selected!=users(after))throw std::runtime_error("native accessor set changed");
+ auto selected=users(before),candidateUsers=users(after);selected.insert(candidateUsers.begin(),candidateUsers.end());
  ValueToValueMapTy imported;
  for(auto &global:next->globals()) {
   auto *original=old->getGlobalVariable(global.getName(),true);
@@ -115,8 +115,8 @@ int main(int argc,char **argv)try {
   std::string versions[2];roots<<name<<'\n';
   for(unsigned generation=0;generation<2;++generation) {
    auto prefix="__ebpfos_epoch_v"+std::to_string(generation+1)+"_"+std::to_string(index);
-   if(old->getNamedValue(prefix))throw std::runtime_error("native epoch name collision");
    auto *version=Function::Create(candidate->getFunctionType(),GlobalValue::ExternalLinkage,prefix,*old);
+   prefix=version->getName().str();
    version->copyAttributesFrom(candidate);version->setLinkage(GlobalValue::ExternalLinkage);version->setDSOLocal(true);
    ValueToValueMapTy values;for(auto entry:imported)values[entry.first]=entry.second;
    auto argument=version->arg_begin();for(auto &parameter:candidate->args())values[&parameter]=&*argument++;
