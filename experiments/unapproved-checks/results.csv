@@ -57,3 +57,4 @@ b37d04c8c0,d10eadd83,1082,Existing resolve_btfids tool compiled after removal of
 0ec4bbd03b,ecf4b52e3,1086,Configured verifier object after deletion of extra proof relocation warning clamps,0,9.37,raw/steps-kernel-proof-relocation-clamps-20261120,0
 e03ab91425,d7eaa641d,1087,Configured operations object after removal of readiness lookup refusal with publication ordering retained,0,4.25,raw/steps-kernel-operations-lookup-readiness-20261120,0
 4632a8bda8,d7eaa641d,1088,Existing provider import and make graph host nodes passed retained IR reuse without Source production and normal producer behavior,0,138.02,raw/steps-kops-retained-provider-controls-20261120,0
+d92532eb09,d7eaa641d,1089,Native build failed at modpost after shared text patterns lost suffixed exception-target allowance; step rc2 and queue rc1; protected boot not reached,2,426.00,raw/steps-kops-cut-native-boot-20261120T0900Z,0

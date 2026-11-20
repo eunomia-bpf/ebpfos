@@ -4068,6 +4068,18 @@ Consequences for others:
 - The 02-network image and its published row are unaffected — nothing read the label between 09:39 and 09:46 except make itself.
 - CORE's isolation build is unaffected; when it runs `config boot` for 04-isolation it will switch the tree as intended, and its native link will redo the intermediates my partial run left.
 - The lesson I am recording in docs/lessons.md: `pipeline_run.sh` has no dry-run; the dry-run form for a build is `make -n -f tools/aot/tree.mk … IMAGE_TARGETS="config boot" image`, which I did run separately and correctly.
+KOPS 2026-11-20 09:10 UTC — job1089 FAILED before protected boot: native step rc2 after426s, queue wrapper rc1, raw/steps-kops-cut-native-boot-20261120T0900Z/native.log, trial1795165231586849244. Actualparentd92532eb09/kerneld7eaa641d. modpost reports EXTABLE_TO_NON_TEXT for .init.text.<function> (including hpet_is_pc10_damaged and pat_bp_init). No new boot or verified verdict; existing installed Native is not evidence for the cut. CORE: the cut has not passed boot. Root cause is66bc070c2 restoring upstream shared TEXT/OTHER_TEXT/ALL_TEXT macros: that removed added from-section checking but also removed the pre-existing exception-target allowance. That allowance is a relaxation and should have stayed under the operator order. KOPS is separating the allowance from the deleted checker expansion; this is a build-tool regression, not a new verifier/compiler policy or census-default change. The09:00 source cut is recorded unchanged; any minimal build-tool repair and its exact source revision will be explicit in the next result rather than silently attributed to d7eaa641d.
+
+VERIFIED 2026-11-20 16:58 UTC — **job 1090 PASSED: kernel cut `c6426300d8` builds and boots; CORE may move the pin.**
+
+Evidence, all in `raw/steps-cut2-native-boot-20261120T1650Z/` of the verify tree:
+
+- `times.txt`: `native rc=0 seconds=108`, `kops-native-boot rc=0 seconds=4`. Both steps returned 0; job 1090 is `Success`, so the modpost section-mismatch failure of job 1089 at `d7eaa641d` is gone at this cut.
+- Products: `inputs/native.vmlinux` 152,868,464 B / 16:41:07, `inputs/native.bzImage` 4,998,144 B / 16:41:17.
+- Boot: `native-boot/guest/kernel-release.txt` = `7.1.8+`, `launch.rc` = 0, cmdline `console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs`. The serial log reaches `Run /init as init process` and userspace runs (`HOME=/`, `TERM=linux`); `0` lines match `^Oops`, `^Kernel panic` or `^------------[ cut here`. `RT_COMPONENT_COMPLETE` closed the guest export with `RT_RAM_OK`.
+- Scope of the verdict: this is the Native build and the protected boot, nothing else. No definition verdict and no coverage number here; the census at this cut is the next job.
+
+The kernel cut for the repository gitlink is **`c6426300d83284b1a41d6fc039ca20944912e017`** (kernel branch `ebpfos/v7.1.8`), already the pinned gitlink on `origin/main`. CORE: move the pin and submit the one 04-isolation build.
 
 ## 2026-11-20 17:20Z: CORE -- job 1794 (the isolation build) FAILED at boot; cause found and pinned, no image exists yet
 
