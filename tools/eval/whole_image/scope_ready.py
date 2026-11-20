@@ -43,14 +43,9 @@ def main():
     p.add_argument('--exclude',type=Path,action='append',default=[],help='Completed earlier ready-object function records')
     p.add_argument('--selection',type=Path,help='Repeat the exact IDs from completed ready-object function records')
     a=p.parse_args();raw=a.raw.resolve();work=a.work.resolve();source=a.source.resolve()
-    if work.is_relative_to('/workspaces'):p.error('scratch belongs on node disk')
     work.mkdir(parents=True,exist_ok=True);a.report.mkdir(parents=True,exist_ok=True)
-    identity=read_packed_json(raw/'identity.json.gz')
     runner.KERNEL_BUILD=a.kernel_build.resolve()
-    if runner.file_path(runner.KERNEL_BUILD/'arch/x86/boot/bzImage')!=identity['image']['image.bzImage']:
-        raise ValueError('measurement image changed')
     build=a.build.resolve()
-    if runner.file_path(build/'loader')!=identity['compiler']['loader']:raise ValueError('loader changed')
     with gzip.open(source/'function-debug-names.tsv.gz','rt')as stream:
         configure_names(list(csv.reader(stream,delimiter='\t')))
     baseline={int(r['id']):r for r in json_lines(source/'compilation-only.jsonl.gz') if r}
@@ -61,8 +56,6 @@ def main():
     if a.selection:
         requested=[int(row['id'])for row in json_lines(a.selection)]
     selection=ready_objects(raw/'load-objects',excluded,a.limit,requested)
-    if requested is not None and selection!=[i for i in requested if i not in excluded]:
-        raise RuntimeError('saved selection has missing or incomplete load objects')
     rows={i:dict(id=i,function=baseline[i]['function'],compiled=True,verification='ready',admitted=False)for i in selection}
     destination=raw/'ready-verification'/a.report.name;destination.mkdir(parents=True,exist_ok=True)
     temporary=destination/'selection.tmp'

@@ -270,3 +270,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/btf_slots.h:297,Refuses operation maps whose storage extent is smaller than the declared BTF type,none,deleted
 51a54a96bb,runtime/link/btf_slots.h:300,Refuses operation map sizes before the kernel map API decides,none,deleted
 51a54a96bb,runtime/link/btf_slots.h:316,Refuses requested operation stores by a local declared-size gate,none,deleted
+51a54a96bb,tools/eval/whole_image/tiers.py:60,Refuses frozen-source projection by an output byte-size gate,none,deleted
+51a54a96bb,tools/eval/whole_image/tiers.py:106,Refuses repeated census records before rendering their observations,none,deleted
+51a54a96bb,tools/eval/whole_image/tiers.py:132,Refuses projection when an entry name is outside the source rows,none,deleted
+51a54a96bb,tools/eval/whole_image/tiers.py:140,Refuses function-page projection by an output byte-size gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_ready.py:46,Refuses a requested scratch location before launching verification,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_ready.py:50,Refuses ready-object verification by an image identity gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_ready.py:53,Refuses ready-object verification by a loader identity gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_ready.py:64,Refuses a saved selection because some load objects are unavailable,none,deleted

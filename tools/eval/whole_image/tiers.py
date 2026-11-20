@@ -57,7 +57,6 @@ def project_frozen_source(cohorts, source_rows, out):
         path = out / ('frozen-source-' + label + '.csv')
         with path.open('w') as stream:
             write_csv_stream(stream, records, list(frozen_source_record('', None)))
-        if path.stat().st_size > 1_000_000:raise ValueError('CSV exceeds repository limit: ' + str(path))
         summaries.append(dict(cohort=label, names=len(names),
             present=sum(r['present_in_census'] for r in records),
             compiled=sum(r['compiled'] == 1 for r in records),
@@ -103,7 +102,6 @@ def project(source, entries, out, frozen=None):
     try:
         for index, row in enumerate(json_lines(source)):
             name = row['function']
-            if name in seen:raise ValueError('duplicate census name: ' + name)
             seen.add(name)
             value = tier(row)
             if name in wanted:
@@ -129,15 +127,12 @@ def project(source, entries, out, frozen=None):
             writer.writerow(record)
     finally:
         if stream is not None:stream.close()
-    if set(links) - seen:raise ValueError('entry table contains names outside the source census')
     with (out / 'results.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator='\n');writer.writeheader()
         for value, counts in sorted(groups.items()):
             record=dict(tier=value, **counts)
             if entries is None:record['verified_linked']=''
             writer.writerow(record)
-    for path in parts:
-        if path.stat().st_size > 1_000_000:raise ValueError('CSV exceeds repository limit: ' + str(path))
     if frozen is not None:
         project_frozen_source(cohorts, source_rows, out)
     if frozen is not None and entries is not None:

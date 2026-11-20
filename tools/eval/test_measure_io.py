@@ -439,7 +439,7 @@ class MeasurementIOAssertions:
                 b'null\n{}\n{"id":1,"function":"f"}\n{"id":2,"function":"g"}\n'))
             excluded, selected = root/'excluded.jsonl.gz', root/'selected.jsonl.gz'
             excluded.write_bytes(gzip.compress(b'{"id":2}\n'))
-            selected.write_bytes(gzip.compress(b'{"id":1}\n{"id":2}\n'))
+            selected.write_bytes(gzip.compress(b'{"id":1}\n{"id":2}\n{"id":9}\n'))
             def verified(build, raw, selection, rows, work, **options):
                 rows[1].update(own_body_verdict='admitted', rc=0, hidden='original detail')
                 return dict(reused=0, fresh_verdicts=1)
@@ -456,7 +456,7 @@ class MeasurementIOAssertions:
                     patch.object(scope_ready, 'verify', side_effect=verified), \
                     patch.object(scope_ready, 'collect_evidence'):
                 scope_ready.main()
-            ready.assert_called_once_with(raw/'load-objects', {2}, 128, [1, 2])
+            ready.assert_called_once_with(raw/'load-objects', {2}, 128, [1, 2, 9])
             self.assertEqual((report/'functions.csv').read_text(),
                 'id,function,compiled,verification,admitted,own_body_verdict,verdict_cached\n'
                 '1,f,True,ready,False,admitted,\n')
@@ -588,17 +588,21 @@ class MeasurementIOAssertions:
             self.assertEqual(table(root/'out/functions-01.csv')[0]['scope_record_complete'], '0')
             self.assertEqual(table(root/'out/frozen-cohort.csv')[-1], dict(
                 function='absent', present_in_census='0', verified_linked='0'))
-            # A bad entry join leaves the same function page, before results publication.
+            # Unmatched entry rows do not suppress the source projection.
             lines(entries, [dict(function='outside', linked=True)])
-            with self.assertRaisesRegex(ValueError, 'entry table contains names outside'):
-                tiers.project(source, entries, root/'outside')
+            tiers.project(source, entries, root/'outside')
             self.assertEqual(len(table(root/'outside/functions-01.csv')), 2)
-            self.assertFalse((root/'outside/results.csv').exists())
-            # Duplicate detection still precedes decoding a later malformed line.
+            self.assertTrue((root/'outside/results.csv').exists())
+            # Duplicate source records remain in their page; an actual later
+            # malformed JSON record still reports the decoder's own failure.
             source.write_bytes(gzip.compress((json.dumps(row)+'\n').encode()*2+b'{\n', mtime=0))
-            with self.assertRaisesRegex(ValueError, 'duplicate census name'):
+            with self.assertRaises(json.JSONDecodeError):
                 tiers.project(source, None, root/'duplicate')
-            self.assertEqual(len(table(root/'duplicate/functions-01.csv')), 1)
+            self.assertEqual(len(table(root/'duplicate/functions-01.csv')), 2)
+            lines(source, [row, row])
+            result = tiers.project(source, None, root/'repeated')
+            self.assertEqual(result['functions'], 1)
+            self.assertEqual(result['groups']['A']['functions'], 2)
             lines(source, [dict(function='f'+str(i)) for i in range(4001)])
             result = tiers.project(source, None, root/'pages')
             self.assertEqual(result['functions'], 4001)
