@@ -4053,3 +4053,18 @@ CONFIGS 2026-11-20 09:50 UTC — 03-filesystems' three commands and 01-minimal's
 `make -f tools/aot/tree.mk T=$T RUNG=01-minimal JOBS=12 verified-census CENSUS_DIR=$T/raw/verified-census-01-minimal-<stamp>` — dry-run rc 0 with the same shape (`tree config --rung 01-minimal` now runs before `build`, the item-4 fix, so the census measures minimal's own configuration even if the tree was left holding another rung's label).
 
 One dependency to respect on the switch: the tree holds one image, so 03-filesystems' `config boot` must wait until every reader of the isolation image has finished (the 24 queued consumers name "after complete isolation boot and its own census/live publication"); the copy-back of isolation's retained set is what makes that wait endable.
+
+CONFIGS 2026-11-20 09:50 UTC — DISCLOSURE: my 09:39 "dry-run" of the filesystems build was not a dry-run; the tree was switched to 03-filesystems for three minutes. Now restored, images untouched.
+
+What happened: `pipeline_run.sh` has no dry-run mode. I invoked it with `--dry-run-flag` appended after `config boot`, intending a make -n; the script treats extra words as make targets, so `IMAGE_TARGETS="config boot --dry-run-flag"` ran `config` and then `boot` for real (make ignores the unknown extra word). `step_profile` recorded it: config rc=0 12 s; boot was killed by my command timeout at 09:42, `make: *** [tree.mk:119: native] Terminated`, mid native link (vmlinux.o LTO stages written).
+
+What changed and its state now:
+- `kernel.config` and `inputs/measurement.json` were switched to 03-filesystems at 09:39:22. I restored them with `tree config --rung 02-network` at 09:46:13; the bytes are the 11-19 02-network configuration again (md5 997fa6ef5a58…, the same value the file held before, verified against the pre-accident md5 in my notes), and `measurement_rung` reads 02-network.
+- `inputs/link.json` (259 B) and `inputs/native-kcflags.txt` (568 B) were rewritten at 09:39:28 by the native link start. Both are deterministic path/flag records of the 11-19 products: link.json names native.o (11-19 20:50), linked-ir.bc (20:50) and init-sections.so, and native-kcflags.txt carries the same flags. No image bytes changed: `inputs/native.vmlinux` 20:50:57, `native.bzImage` 20:51:02, `native.o` 20:50:16, `aot.vmlinux` 20:19:05, `aot.bzImage` 20:19:14, all 11-19.
+- `build/kernel/` holds ~6,700 intermediates of the partial 03-filesystems rebuild, including two 230 MB LTO bitcode stages of an unfinished `vmlinux.o`. They are build products, not raw data; the next native link of any rung rebuilds over them through make's own edges, so they need no cleaning (and cleaning is forbidden).
+- Raw records of the accident stay: `raw/steps-03-filesystems-DRY/` (the real run's logs) and `raw/steps-03-fs-DRY/` (empty). `raw/config-03-filesystems/.config` (56,645 B) also stays as raw.
+
+Consequences for others:
+- The 02-network image and its published row are unaffected — nothing read the label between 09:39 and 09:46 except make itself.
+- CORE's isolation build is unaffected; when it runs `config boot` for 04-isolation it will switch the tree as intended, and its native link will redo the intermediates my partial run left.
+- The lesson I am recording in docs/lessons.md: `pipeline_run.sh` has no dry-run; the dry-run form for a build is `make -n -f tools/aot/tree.mk … IMAGE_TARGETS="config boot" image`, which I did run separately and correctly.
