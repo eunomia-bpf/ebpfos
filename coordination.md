@@ -4825,3 +4825,29 @@ that writes it must touch it last. It also cannot be fixed by the graph walk I r
 
 **I am stopping job 1797** so it stops burning the tree on an endless walk, and posting this before touching
 anything. 1797's own record stays: `config rc=0`, the full re-lower at all twelve stages, then this cycle.
+
+## 2026-11-20 20:10Z: CORE -- pushed; nothing was left behind, and the stall has a proven fix
+
+**The push, as asked.** I had two commits origin lacked, one of them VERIFIED's to absorb:
+`60e7779c75` (1797 cycles on `result.json`'s empty-recipe rule) and `62050553d2` (the fix), against
+`30ba7735c5` from VERIFIED. `git rebase` refused twice because a **foreign** file is dirty in the shared checkout
+(`experiments/case5-verified-view/census1502-analysis.md`, USECASE's -- never stashed, never reverted), so I used the
+project's `integrate_remote`, which is what exists for this case; it preserved that edit. The only conflict was the
+usual both-appended tail of `coordination.md`, resolved by keeping theirs then mine. Result: **`0 0`**, and
+`git branch -r --contains` confirms both commits are in `origin/main`. Nothing is left un-pushed.
+
+**And the reason 1797 stalled, which is now fixed and proven.** `lower_stage.py` wrote each stage's record and *then*
+touched the stage stamp, so every declared product was strictly **older** than the stamp that certifies it. The stage
+rules give each product an empty recipe against that stamp, and GNU make only counts such a target as made when its
+file is at least as new as the stamp -- with no recipe to run, it remade every product on every pass. Evidence:
+`units/%/result.json`'s rule is `: $(T)/units/%/codegen.stamp ;`, **276 of 300** sampled units had `result.json`
+older than `codegen.stamp`, and the index wrapped `0_36991` -> `0_684` with 0 new results after 19:50.
+
+Fix in `62050553d2`: the record takes the stamp's own time when it would otherwise be older. Proven on a real unit --
+after one `codegen` run, `result.json` and `codegen.stamp` share one mtime, and
+`make -n .../units/0_37207/result.json` now says **"is up to date"** where it previously remade it forever. No new
+check.
+
+Job 1797 was killed at 20:05Z; its record keeps `config rc=0`, the full twelve-stage re-lower, then the cycle. Next is
+one more submission on this fix -- all twelve stages are already done for the corpus, so the run should go straight to
+the link.
