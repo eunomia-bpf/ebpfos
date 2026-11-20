@@ -206,13 +206,13 @@ def main():
   for label,triple in [('little','x86_64-unknown-linux-gnu'),('big','powerpc64-unknown-linux-gnu')]:
    run(['clang-18','-target',triple,'-O2','-g','-emit-llvm','-c',w/'packed-body.c','-o',w/(label+'-packed.bc')])
    run([a.value,w/(label+'-packed.bc'),w/'schema.o','record',w/'schema.o','moved',w/(label+'-packed-layout.bc'),w/(label+'-packed.json'),'reserved'])
-   run(['clang-18','-target',triple,'-O0','-emit-llvm','-c',w/'packed-main.c','-o',w/(label+'-main.bc')])
+   run(['clang-18','-target',triple,'-O2','-emit-llvm','-c',w/'packed-main.c','-o',w/(label+'-main.bc')])
    run(['llvm-link-18',w/(label+'-packed-layout.bc'),w/(label+'-main.bc'),'-o',w/(label+'-packed-program.bc')])
-   run(['opt-18','--strip-debug',w/(label+'-packed-program.bc'),'-o',w/(label+'-packed-execution.bc')])
+   run(['opt-18','--strip-debug','--passes=default<O2>',w/(label+'-packed-program.bc'),'-o',w/(label+'-packed-execution.bc')])
    run(['lli-18','--force-interpreter',w/(label+'-packed-execution.bc')])
    assert json.loads((w/(label+'-packed.json')).read_text())['packed_permutations']==2
   checks.append(dict(packed_byte_orders=['little','big'],llvm_interpreter=True,
-                     scope='stock LLVM interpreter diagnostics; no big-endian hardware or KVM claim'))
+                     scope='stock LLVM optimizer/interpreter diagnostics; no big-endian hardware or KVM claim'))
   (w/'pointer-types.h').write_text('struct pointer_old {unsigned *pointer;unsigned value;};struct __attribute__((packed)) pointer_new {char added;unsigned value;unsigned *pointer;};\n')
   (w/'pointer-schema.c').write_text('#include "pointer-types.h"\nstruct pointer_old a;struct pointer_new b;\n')
   (w/'pointer-body.c').write_text('#include "pointer-types.h"\nvoid pointer_body(struct pointer_old *p,unsigned *replacement){*p->pointer+=p->value;p->pointer=replacement;}\n')
