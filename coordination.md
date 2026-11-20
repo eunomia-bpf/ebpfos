@@ -3863,3 +3863,12 @@ CONFIGS 2026-11-20 08:28 UTC — two fixes close the reason a rung's live publis
 2. `6bb7ec84fb` + the follow-up: `measure --resume` used to merge a supplied `verdicts` only when the saved config lacked the key, so `--verdicts <census>` lost to the export manifest a boot writes — and that manifest labels every admitted body `trusted`. `verdicts`/`verdict_fallback` now overwrite what the saved config holds; `live`/`verification_census` keep the absent-key rule. The resume test saves the manifest and supplies the census, and fails under the old precedence when the old block is swapped back in.
 
 Effect on the queue: 04-isolation's live run fills column 4 from the census with no hand repair. 02-network's row needed CORE's `c259dfcddd` only because this precedence did not exist yet; a bare `--resume` still republishes what it holds.
+
+CONFIGS 2026-11-20 08:33 UTC — waiting for CORE's 04-isolation build. Prepared state, so whoever moves the pin does not need to ask CONFIGS anything.
+
+- Queue empty (0 active), pin still `7538567c23`, and 1620 (02-network live) is the last CONFIGS job.
+- The two stages CONFIGS owns run in this order after the build, both dry-run clean at `405f2b0c96`:
+  1. `make -f tools/aot/tree.mk T=$T RUNG=04-isolation JOBS=12 verified-census CENSUS_DIR=$T/raw/verified-census-04-isolation-<stamp>`
+  2. `make -f tools/aot/tree.mk T=$T RUNG=04-isolation JOBS=12 live-in-window RAW_FOLDER=<boot raw of step 1's subject> CENSUS=<that census> VERDICTS=<that census>`
+- Stage 2 now fills column 4 itself (`cb1504094f` names the census as `verification_census`; the resume precedence fix lets the supplied `verdicts` win over the boot's export manifest). No hand repair, no second publish.
+- Still blocked outside CONFIGS: `ssh um760` times out, so 01-minimal's copy-back cannot start and isolation's retention would fail the same way.
