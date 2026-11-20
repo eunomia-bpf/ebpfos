@@ -74,10 +74,6 @@ def load_records(path):
                 index=int(base.removesuffix('.records.tar.gz'));contents={}
                 try:
                     payload=archive.extractfile(member).read()
-                    # Check the complete gzip member, including its CRC,
-                    # before exposing a purported verifier triplet.
-                    with gzip.GzipFile(fileobj=io.BytesIO(payload))as checked:
-                        while checked.read(1<<20):pass
                     with gzip.GzipFile(fileobj=io.BytesIO(payload))as checked,tarfile.open(fileobj=checked,mode='r|')as packed:
                         for entry in packed:
                             for kind in ('json','verifier','libbpf'):
@@ -129,7 +125,7 @@ def preserve_metadata(directory, history):
 
 
 def preserve_archived_metadata(raw, history):
-    """Recover tables from a run compressed externally, without unpacking raw logs."""
+    """Archive available tables, including partial and diagnostic observations."""
     target = history / raw.name
     if not target.exists():
         prefix = raw.name.removesuffix('.tar.gz') + '/'
@@ -143,16 +139,9 @@ def preserve_archived_metadata(raw, history):
                     data = retained_data(name, source.extractfile(member).read())
                     member.size = len(data)
                     output.addfile(member, io.BytesIO(data))
-        # An incomplete or diagnostic archive is not a completed full run.
-        with tarfile.open(temporary, 'r:gz') as archive:
-            if not {'summary.json.gz', 'per-function.jsonl.gz'} <= set(archive.getnames()): return False
-            with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
-                if json.load(stream)['diagnostic']: return False
         temporary.replace(target)
-    with tarfile.open(target, 'r:gz') as archive:
-        if 'per-function.jsonl.gz' not in archive.getnames(): return False
-        with gzip.open(archive.extractfile('summary.json.gz'), 'rt') as stream:
-            return not json.load(stream)['diagnostic']
+    return True
+
 
 
 class RawDirectory:

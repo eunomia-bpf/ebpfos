@@ -435,3 +435,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:102,Refuses a moved field by extent or unchanged-alignment policy before native lowering,none,deleted
 51a54a96bb,tools/eval/whole_image/retention.py:199,Adds a complete existing ZIP CRC preflight before retaining resumed raw observations,none,deleted
 51a54a96bb,tools/eval/whole_image/retention.py:215,Adds a complete new ZIP CRC preflight before publishing its raw bundle,none,deleted
+51a54a96bb,tools/eval/whole_image/retention.py:77,Adds an extra full nested-gzip CRC preflight before the ordinary tar decoder,none,deleted
+51a54a96bb,tools/eval/whole_image/retention.py:154,Refuses metadata publication without exact completed-run member names,none,deleted
+51a54a96bb,tools/eval/whole_image/retention.py:156,Refuses diagnostic metadata before archive publication,none,deleted
+51a54a96bb,tools/eval/whole_image/retention.py:160,Treats an existing partial or diagnostic metadata archive as a refused retention,none,deleted

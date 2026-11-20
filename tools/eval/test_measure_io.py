@@ -846,6 +846,19 @@ class MeasurementIOAssertions:
                 with self.assertRaisesRegex(OSError,'fixture archive write failure'):bundle_raw(original_raw)
             self.assertTrue(original_raw.with_suffix('.zip.tmp').exists())
             self.assertEqual((original_raw/'third.log').read_bytes(),b'third observation')
+            from tools.eval.whole_image.retention import preserve_archived_metadata
+            import tarfile
+            archive_path=root/'diagnostic-run.tar.gz';history=root/'history';history.mkdir()
+            with tarfile.open(archive_path,'w:gz') as archive:
+                payload=gzip.compress(b'{"diagnostic":true,"measured":1}')
+                member=tarfile.TarInfo('diagnostic-run/summary.json.gz');member.size=len(payload)
+                archive.addfile(member,io.BytesIO(payload))
+            self.assertTrue(preserve_archived_metadata(archive_path,history))
+            self.assertTrue(archive_path.exists())
+            with tarfile.open(history/archive_path.name,'r:gz') as archive:
+                diagnostic=json.loads(gzip.decompress(archive.extractfile('summary.json.gz').read()))
+            self.assertTrue(diagnostic['diagnostic']);self.assertEqual(diagnostic['measured'],1)
+
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)
