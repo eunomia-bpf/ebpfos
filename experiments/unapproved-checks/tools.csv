@@ -862,3 +862,6 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/run.py:198,Refuses resumed global boundary by saved identity equality,none,deleted
 51a54a96bb,tools/eval/whole_image/run.py:201,Refuses resumed inline bodies by saved identity equality,none,deleted
 51a54a96bb,tools/eval/whole_image/run.py:1166,Refuses supplied field table without a selected private kernel build,none,deleted
+51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:24,Duplicate source identity refusal before dependency projection,none,deleted
+51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:36,Exact source/census population equality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:67,Unknown internal-source targets refuse the dependency report,none,deleted

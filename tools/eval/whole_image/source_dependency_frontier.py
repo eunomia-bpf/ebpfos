@@ -20,28 +20,25 @@ def read(path, delimiter=','):
 
 def graph_from_inventory(inventory):
     names = {row['id']: row['function'] for row in inventory}
-    if len(names) != len(inventory) or len(set(names.values())) != len(names):
-        raise ValueError('original inventory has duplicate identities')
     graph = {}
     for row in inventory:
         graph[row['function']] = dict(
-            callees=','.join(names[i] for i in row['internal_callees'].split(',') if i),
+            callees=','.join(names.get(i,'[unresolved source id '+i+']') for i in row['internal_callees'].split(',') if i),
             indirect=row['indirect_calls'])
     return graph
 
 
 def project(inventory, verdicts, linked, busybox, scheduler):
     graph = graph_from_inventory(inventory)
-    if set(graph) != set(verdicts):
-        raise ValueError('census and original inventory populations differ')
-    compiled = {name for name, row in verdicts.items() if row['after_compiled'] == '1'}
-    own = {name for name, row in verdicts.items() if row['after_own'] == 'admitted'}
-    missing = set(graph) - compiled
+    compiled = {name for name, row in verdicts.items() if name in graph and row['after_compiled'] == '1'}
+    own = {name for name, row in verdicts.items() if name in graph and row['after_own'] == 'admitted'}
+    missing = {name for name in graph if name in verdicts and verdicts[name]['after_compiled'] == '0'}
+    unknown = set(graph)-set(verdicts)
     reverse = {name: dict(callees='', indirect='0') for name in graph}
     callers = {name: set() for name in graph}
     for name, row in graph.items():
         for target in filter(None, row['callees'].split(',')):
-            callers[target].add(name)
+            if target in callers:callers[target].add(name)
     for name, names in callers.items():
         reverse[name]['callees'] = ','.join(sorted(names))
     back = Reachability(reverse)
@@ -63,13 +60,13 @@ def project(inventory, verdicts, linked, busybox, scheduler):
     for row in inventory:
         name = row['function']
         members, external, indirect = forward(name)
-        if external:
-            raise ValueError('internal inventory edge lacks an original body')
         absent = (members - {name}) & missing
-        roots.append(dict(function=name, compiled=int(name in compiled),
-            own_admitted=int(name in own), linked=int(name in linked),
+        roots.append(dict(function=name, compiled=int(name in compiled) if name in verdicts else None,
+            own_admitted=int(name in own) if name in verdicts else None, linked=int(name in linked),
             BusyBox=int(name in busybox), scheduler=int(name in scheduler),
             source_internal_callees_uncompiled=len(absent),
+            source_internal_callees_unobserved=len((members-{name})&unknown),
+            unresolved_source_internal_targets=len(external),
             reaches_source_indirect_call=int(indirect),
             source_external_calls=int(row['donor_calls']),
             source_assembly_sites=int(row['asm_sites'])))
@@ -116,7 +113,8 @@ def main():
     for scope, subset in [('whole image', roots), ('BusyBox', [r for r in roots if r['BusyBox']]),
                           ('kernel/sched', [r for r in roots if r['scheduler']])]:
         scopes.append(dict(scope=scope, originals=len(subset),
-            compiled=sum(r['compiled'] for r in subset),
+            compiled=sum(r['compiled'] or 0 for r in subset),
+            unobserved_originals=sum(r['compiled'] is None for r in subset),
             compiled_with_uncompiled_source_callee=sum(bool(r['compiled'] and r['source_internal_callees_uncompiled']) for r in subset),
             own_with_uncompiled_source_callee=sum(bool(r['own_admitted'] and r['source_internal_callees_uncompiled']) for r in subset),
             linked_with_uncompiled_source_callee=sum(bool(r['linked'] and r['source_internal_callees_uncompiled']) for r in subset),

@@ -624,6 +624,23 @@ class MeasurementIOAssertions:
         self._tier_projection_stream_contracts()
         self._terminal_authority_metadata_contract()
         self._record_storage_observations()
+        self._partial_source_dependencies()
+
+    def _partial_source_dependencies(self):
+        from tools.eval.whole_image import source_dependency_frontier as frontier
+        rows=[dict(id='1',function='root',internal_callees='2,3,99',indirect_calls='0',donor_calls='0',asm_sites='0'),
+              dict(id='2',function='failed',internal_callees='',indirect_calls='0',donor_calls='0',asm_sites='0'),
+              dict(id='3',function='unobserved',internal_callees='',indirect_calls='0',donor_calls='0',asm_sites='0')]
+        verdicts=dict(root=dict(after_compiled='1',after_own='admitted',after_cause=''),
+                      failed=dict(after_compiled='0',after_own='not_admitted',after_cause='recorded compiler failure'),
+                      outside=dict(after_compiled='1',after_own='admitted',after_cause=''))
+        graph,ranking,roots=frontier.project(rows+[rows[1]],verdicts,set(),set(),set())
+        self.assertEqual(len(graph),3)
+        self.assertEqual([row['callee'] for row in ranking],['failed'])
+        self.assertEqual(roots[0]['source_internal_callees_uncompiled'],1)
+        self.assertEqual(roots[0]['source_internal_callees_unobserved'],1)
+        self.assertEqual(roots[0]['unresolved_source_internal_targets'],1)
+        self.assertIsNone(next(row for row in roots if row['function']=='unobserved')['compiled'])
 
     def _record_storage_observations(self):
         from tools.eval.whole_image import scope_log_storage as storage
