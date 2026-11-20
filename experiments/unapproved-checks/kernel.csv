@@ -78,7 +78,7 @@ kernel/ebpfos/function_entry_slots.h,39,7538567c23,Core entry outside the kprobe
 tools/bpf/resolve_btfids/native_set.h,76,7538567c23,Native metadata lookup with duplicate named BTF records,none,none,removed,0407beb06
 tools/bpf/resolve_btfids/native_set.h,275,7538567c23,Kernel BTF emission with native metadata and a base BTF object,none,none,removed,0407beb06
 tools/bpf/resolve_btfids/native_set.h,284,7538567c23,Kernel BTF emission on project native code-symbol eligibility failure,none,none,removed,0407beb06
-tools/bpf/resolve_btfids/native_set.h,297,7538567c23,Kernel BTF emission when an optional prototype record name exceeds a project buffer,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,297,7538567c23,Kernel BTF emission refused an optional prototype name exceeding a project buffer; 0407 removed the refusal and c522 removed the remaining metadata cutoff,none,none,removed,c5225f180
 tools/bpf/resolve_btfids/native_set.h,303,7538567c23,Kernel BTF emission when an optional native prototype is unavailable,none,none,removed,0407beb06
 tools/bpf/resolve_btfids/native_set.h,307,7538567c23,Kernel BTF emission on optional project native prototype or tag validation,none,none,removed,0407beb06
 tools/bpf/resolve_btfids/native_set.h,319,7538567c23,Kernel BTF emission when a project argument-contract function is absent,none,none,removed,0407beb06
@@ -258,7 +258,6 @@ kernel/bpf/verifier.c,7644,7538567c23,Component-specific exclusion from upstream
 kernel/bpf/native_rcu_requirements.h,15,7538567c23,Unused post-verification propagation and retained fields for native RCU admission obligations,none,none,removed,fe61c4b5a
 kernel/bpf/verifier.c,7964,7538567c23,Inactive component context-range validator and its direct/helper-access refusal adapters,none,none,removed,2decaef1f
 include/linux/bpf_verifier.h,713,7538567c23,Unused call-site bits and assignments for the deleted native RCU admission obligation pass,none,none,removed,ad53b40c8
-tools/bpf/resolve_btfids/native_set.h,297,7538567c23,Optional native prototype metadata silently omitted when the generated symbol name exceeded 255 bytes,none,none,removed,c5225f180
 tools/lib/bpf/bpf.c,775,7538567c23,Entry link creation refused nonzero fields beyond the entry options member before the kernel operation,none,none,removed,b0a4665b9
 tools/objtool/check.c,408,7538567c23,Expanded noinstr classification from exact upstream section names to suffixed section families,none,none,removed,1312ab3a6
 tools/objtool/check.c,4602,7538567c23,Expanded noinstr validation and unwind-hint checks to every suffixed section family,none,none,removed,1312ab3a6
@@ -294,6 +293,7 @@ kernel/ebpfos/views.c,99,7538567c23,Inactive task-view retirement scan refusal a
 kernel/ebpfos/operations.c,339,7538567c23,Inactive operations retirement scan refusal and unreachable retry branch,none,none,removed,e73cd13f5
 kernel/ebpfos/function_entry_plt.h,74,7538567c23,Inactive PLT retirement scan refusal and unreachable retry branch,none,none,removed,e73cd13f5
 kernel/ebpfos/function_entries.c,180,7538567c23,Inactive native entry ownership admission checker and its publication adapters,none,none,removed,fa8559bb1
-kernel/bpf/verifier.c,7205,7538567c23,Native padding state excluded from upstream privileged ordinary fixed-offset stack reads,none,none,removed,9edf1b2e2
-kernel/bpf/verifier.c,10646,7538567c23,Native padding state excluded from upstream privileged helper and variable-offset stack reads,none,none,removed,9edf1b2e2
-kernel/bpf/states.c,944,7538567c23,Extra immutable native input witness comparison after its result-contract checker was removed,none,none,removed,0d345a1ad
+arch/x86/net/bpf_jit_comp.c,4517,7538567c23,Unused native-call marshaller emitted a callback-result runtime test and fallback branch,none,none,removed,a54d02aad
+kernel/bpf/trampoline.c,1573,7538567c23,Unused native-call marshaller API weak unsupported-operation refusal,none,none,removed,a54d02aad
+kernel/bpf/verifier.c,18542,7538567c23,Unused per-call native-provider context obligation bits and final instruction census for deleted RCU publication policy,none,none,removed,2c77a83f1
+kernel/bpf/trampoline.c,1305,7538567c23,Unused borrowed-RCU invocation adapters with extra migration-context pairing after their publication consumer was deleted,none,none,removed,2c77a83f1
