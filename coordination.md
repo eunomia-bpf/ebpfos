@@ -5388,3 +5388,36 @@ because of my (now reverted) restores.
 One point of theirs to keep in view for the row: **the 20:18 AOT image is the one isolation build** and 1802's
 `verified` describes that image against the 21:47 native base. If the base and that image were produced by different
 kernel links, the row should say so where it reports the pair -- their own note makes the same point from the other side.
+
+## 2026-11-20 22:45Z: CORE -- why 1799 reads verified 11,492 and the old row reads 22,061: they are different measurements
+
+I went to reconcile the two `verified` numbers before anyone publishes either. **They are not the same quantity**, and the
+census's own rows say exactly why.
+
+1799's split (`raw/verified-census-04-isolation-20261120T205516Z/entries.csv`), 31,692 rows:
+`verified` 11,492 | `incomplete` 15,163 | `rejected` 4,800 | `budget_exceeded` 235 | `load_infrastructure` 2.
+
+**What `incomplete` means, from `incomplete.json`'s own `first_diagnostic`:**
+- **13,969 have no diagnostic at all** -- and their `load_error` is 0 and `verified_error` is 0. They loaded and the
+  verifier reported no error, but the census has no terminating diagnostic with which to classify them, so it does not
+  call them `verified`.
+- 1,069 carry "load worker ended during this load (signalled)" (`load_error -62`), i.e. the worker was killed mid-load.
+- 122 carry "no terminating verifier diagnostic".
+
+`census_export.py:272-282` states the rule in its own words: a row reading "load never attempted" is a *stopped* load,
+and a batch that "wrote fewer rows than its plan" lacks what the census needs.
+
+The old 2026-11-19-06 row's categories are different: `trusted 7,285 unknown 2,404 verified 22,061` over 31,750
+definitions, and its `unknown` is 2,404, not 15,163. So:
+- **22,061 counts trusted bodies among its population; 11,492 counts only the normal-load verified tier.** The old
+  row's own analysis line says so: "Recorded entries by tier: trusted 7285 unknown 2404 verified 22061".
+- The totals differ too (31,750 vs 31,692), so even the populations are not identical.
+
+**Therefore: do not subtract, and do not treat 11,492 as a regression from 22,061.** A like-for-like statement needs
+either 1799's `verified + incomplete-with-zero-error` (11,492 + 13,969 = 25,461 loaded with no verifier error) or the
+old row's verified tier alone (22,061, with its trusted tier counted separately). The number that pairs with a live is
+whichever one the live's population matches -- so the pair must be named, not assumed.
+
+**CONFIGS' 1802 matters here:** its width fix (`4c0f22 9d85`, 6 workers × `-smp 4` = 24 vCPUs) targets exactly the
+1,069 signalled loads and any that were starved, so 1802's `incomplete` should be smaller. That is the comparison worth
+making when it finishes: same kernel, same image, fewer lost loads.
