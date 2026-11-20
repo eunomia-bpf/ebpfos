@@ -5819,3 +5819,26 @@ breakdown and `incomplete.json` the residual.
 
 Split at 16 batches (25,913 rows): verified **17,342 (66.9%)**, rejected 6,454, budget_exceeded 285, incomplete 1,832;
 projection **~21,200**. Batches 012, 013 and 016 are the last three, and a watcher is blocked on them.
+
+## 2026-11-20 23:38Z: CORE -- the census writes three counts of different things; the row must quote the right one
+
+Checked the artifacts against 1799 before quoting 1802, because two of them look interchangeable and are not:
+
+| artifact | counts | 1799's value | agrees with |
+|---|---|---:|---|
+| `accepted.json` | one object per **verified definition** (`object`,`program`,`function`,`bodies`) | **11,492** | entries.csv's `status == verified` rows: **11,492**, exact |
+| `entries.csv` | one row per **definition**, all statuses | 31,692 rows | -- |
+| `classes.csv` | one row per (status, error class, native_sequence), with `entry_programs` and `bodies` summed | `verified` -> `entry_programs 9,676`, `bodies 10,359` | **not** 11,492 -- different unit |
+
+`census_export.py:402-406` builds `classes` as `entry_programs += 1` per row and `bodies += row['bodies']`, so
+`classes.csv` aggregates **entry programs and their bodies**, while `accepted.json`/`entries.csv` count **definitions**.
+For 1799 that is 11,492 definitions across 9,676 verified entry programs carrying 10,359 bodies. All three are correct;
+they answer different questions.
+
+**So the row's `verified` cell is 11,492-style: the definition count from `accepted.json`**, and if a body-level figure
+is ever wanted it is `classes.csv`'s `bodies` column, labelled as such. Quoting 9,676 or 10,359 in the definitions cell
+would be a category error -- and it is an easy one to make, since `classes.csv` sorts by `entry_programs` descending and
+puts the biggest number for `incomplete` at the top.
+
+Also verified: `accepted.json` and `entries.csv` agree exactly on 1799 (11,492 both), so either may be cited for the
+definition count.
