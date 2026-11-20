@@ -783,27 +783,36 @@ preparation also discarded an extra stack-bounds preflight before its real
 result transfer; the transfer still performs its existing state updates.
 No generated instruction or actual caller stack clobber changes.
 
-Two additional original sites remain explicit pending entries: synthetic
-pointer-field and scalar-byte writes in the registered-kfunc result transfer.
-Those calls both validate and initialize tracked stack state. Deleting their
-effect together with the refusal would leave output bytes or pointer facts
-stale, while retaining a validation call with its error ignored would keep
-the unapproved checker. They need the same distinction between a refusal and
-the operation's state transfer used by the earlier clobber repair. No approval
-is inferred from that need. Until resolved, they stay pending alongside rel8;
-the09:00 cut rule applies to every pending entry.
+Two further sites coupled synthetic pointer-field/scalar-byte access checks
+to registered-kfunc result state updates. Kernelfb30f3264 removes those access
+checks. The existing clobber invalidates the output range, and declared pointer
+words transfer directly into existing complete tracked stack slots. A variable,
+unaligned or out-of-model destination adds no pointer fact and does not refuse
+the call. No source-memory bound, runtime instruction or ordinary opcode check
+is added. Register-return handling and actual type-resolution errors remain.
+The slots are model storage, not a new caller eligibility rule.
 
-Job1076 passed verifier.o on4509829e2 in9.36seconds. The necessary state-transfer
-companion60387e3a4 retains the fixed register displacement when invalidating
-stack bytes reached by a native callee. The removed preflight had previously
-covered part of that effect; the remaining clobber used only the variable
-offset and could leave the actual output range stale. Including reg->off in
-both range endpoints repairs the existing transfer without a new refusal,
-caller condition or emitted instruction. The existing export host-test node
-now executes the actual C transfer against positive/negative fixed offsets,
-variable ranges, an outer frame, nested spilled pointers and a non-stack value.
-It adds no test node and builds no second kernel tree. Focused confirmation
-of the companion follows.
+Job1076 passed verifier.o on4509829e2 in9.36seconds. The attempted companion
+60387e3a4 assumed the old separate reg->off representation. Job1077 failed
+compilation before its host fixture ran: this kernel keeps the complete offset
+in var_off/bounds and has no such member. Its step rc2 and wrapper rc1 remain
+recorded. Kerneld4cb19e55 corrects the source to the current representation,
+retaining the original clobber semantics. The host shim is corrected too.
+The existing export test node now executes actual C clobber/result-transfer
+code with constant/variable addresses, an outer frame, nested pointers, exact
+pointer-word storage and non-stack/unaligned/out-of-model destinations. It adds
+no test node or kernel copy. Focused confirmation follows; these host models
+do not establish a whole-definition proof or guest execution.
+
+Job1078 passed verifier.o and that existing host node on d4cb19e55 in46.43seconds
+(pytest:1 passed in36.25seconds). The actual C routines cover six clobber and
+six result-transfer scenarios; the type/ABI helper shims do not stand in for
+real BTF resolution. Register-return behavior is included. The failed1077
+source assumption remains explicit in results.csv. The inventory now has349
+original sites:315 removed,27 retained KOperation semantic recognizers,
+4 retained protections,2 identified upstream relaxations and1 pending rel8
+encoder. No Native/base/image build, guest load or new definition verdict ran.
+Measurement definitions and census defaults remain unchanged.
 
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
