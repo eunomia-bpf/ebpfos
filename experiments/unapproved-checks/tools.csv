@@ -22,3 +22,16 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/image_workloads.py:151,Nonzero workload status refuses the comparison,none,deleted
 51a54a96bb,tools/eval/whole_image/image_workloads.py:166,Timed workload must have exactly one CSV row,none,deleted
 51a54a96bb,tools/eval/whole_image/image_workloads.py:190,Output mismatch refuses the complete workload run,none,deleted
+51a54a96bb,tools/componentizer/component_link/elf_prepare.cpp:129,Compiler pass rejects personality-bearing functions before LLVM emission,none,deleted
+51a54a96bb,tools/componentizer/component_link/elf_prepare.cpp:132,Compiler pass rejects EH instructions before LLVM emission,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:363,Post-link exact original-instruction identity gate,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:366,Post-link initializer pointer identity gate,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:369,Post-link storage allocation count equality gate,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:370,Post-link selected-function availability gate,none,deleted
+51a54a96bb,tools/aot/link.py:89,Additional JIT object original-name and zero-offset precondition,none,deleted
+51a54a96bb,tools/aot/link.py:131,Nonempty native executable-definition precondition,none,deleted
+51a54a96bb,tools/aot/link.py:144,Unique native section precondition before normal linker,none,deleted
+51a54a96bb,tools/aot/prepare.py:63,Guest input-name identity collision precondition,none,deleted
+51a54a96bb,tools/componentizer/plan/rdmsr_data.h:8,RDMSR semantics recipe requires the decoded RDMSR operation,"2026-11-13: 内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活 (docs/user-instruction.md:1869)",retained
+51a54a96bb,tools/componentizer/plan/wrmsr_data.h:8,WRMSR semantics recipe requires the decoded WRMSR operation,"2026-11-13: 内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活 (docs/user-instruction.md:1869)",retained
+51a54a96bb,tools/componentizer/plan/fault_store_data.h:14,Faulting-store semantics recipe requires its decoded store operation,"2026-11-13: 内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活 (docs/user-instruction.md:1869)",retained

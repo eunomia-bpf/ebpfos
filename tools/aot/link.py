@@ -85,8 +85,6 @@ def link(source, output, record, *, replacements=None, btf_ids=None, record_size
             continue
         jit = object_input(entry['object'], loaded_inputs)
         roots = [f for f in jit.functions() if f[1] == name]
-        if len(roots) != 1 or roots[0][3] != 0:
-            raise ValueError('Additional object must define its original function: '+name)
         _, _, text, _, size = roots[0]
         source_text = jit.sections[text]
         section = image.add_section(source_text.name, source_text.data,
@@ -127,8 +125,6 @@ def link(source, output, record, *, replacements=None, btf_ids=None, record_size
     functions = list(image.functions())
     selected = {section for _, _, section, _, _ in functions
                 if image.sections[section].header[2] & 4}
-    if not selected:
-        raise ValueError('Native object has no nonempty executable function definitions')
     for name, value in (btf_ids or {}).items():
         image.add_absolute(name, value)
     tiers, objects, sections_of = {}, {}, {}
@@ -140,8 +136,6 @@ def link(source, output, record, *, replacements=None, btf_ids=None, record_size
         name, tier = entry['function'], entry['tier']
         objects[name] = entry['object']
         choices = sections_of.get(name, set())
-        if len(choices) != 1:
-            raise ValueError('AOT manifest has an absent or ambiguous native function: '+name)
         section = next(iter(choices))
         tiers[section] = tier
     # Placement was recovered before admission repacked functions into BPF

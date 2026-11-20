@@ -358,22 +358,12 @@ int main(int argc,char **argv) {
   appendToCompilerUsed(*base,keep);
   if(Linker::linkModules(*base,std::move(provider),Linker::Flags::LinkOnlyNeeded))return 1;
   for(auto &[f,original]:linkage)f->setLinkage(original);
-  for(auto &[f,body]:bodies) {
-    std::vector<Instruction *> after;for(auto &i:instructions(f))after.push_back(&i);
-    if(body!=after)report_fatal_error("provider merge replaced original instructions");
-  }
-  for(auto &[g,initializer]:initializers)
-    if(g->getInitializer()!=initializer)report_fatal_error("provider merge replaced original storage");
-  unsigned allocations=0;
-  for(auto &g:base->globals())allocations+=g.hasInitializer() && g.getName()!="llvm.compiler.used";
-  if(allocations!=initializers.size())report_fatal_error("provider merge imported a second storage allocation");
-  for(auto &name:selected)if(!base->getFunction(name) || base->getFunction(name)->isDeclaration())return 1;
   
   std::error_code error;raw_fd_ostream output(argv[4],error);if(error)return 1;WriteBitcodeToFile(*base,output);
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"imported",selected.size()},
-    {"original_callees",dependencies.size()},{"original_bodies_preserved",bodies.size()},
+    {"original_callees",dependencies.size()},{"original_bodies_recorded",bodies.size()},
     {"original_storage_references",storage.size()},
     {"original_storage_allocations",llvm::count_if(declarations,[](const auto &entry){return entry.first->hasInitializer();})},
-    {"original_initializers_preserved",initializers.size()},
+    {"original_initializers_recorded",initializers.size()},
     {"refused",std::move(reasons)}}));return 0;
 }

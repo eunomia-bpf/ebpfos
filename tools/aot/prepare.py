@@ -59,8 +59,6 @@ def prepare(source, output):
         if frames != '-':
             paths[frames] = str(source/frames)
         for name, path in paths.items():
-            if name in files and files[name] != path:
-                raise ValueError('Guest input name has two source files: '+name)
             files[name] = path
         # The production loader tries verification before its trusted path.
         plan.append('\t'.join((obj, program, function, 'auto', frames, *binding)))
