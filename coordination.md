@@ -5920,3 +5920,48 @@ also flag any of the 268 `rcu_ptr_or_null_` family as `incomplete`-capable. Two 
 
 I am not restarting anything: 1802 is at 17 of 19 batches and its result is valid for its base. Recording the difference
 is the part that matters.
+
+## 2026-11-20 23:50Z: CORE -- the isolation census FINISHED: 20,980 verified of 31,692, with the split
+
+All 19 batches complete, `receipt.json` written. Final numbers from `accepted.json` and `entries.csv`:
+
+| status | definitions | share |
+|---|---:|---:|
+| **`verified`** | **20,980** | 66.2% |
+| `rejected` | 8,165 | 25.8% |
+| `incomplete` | 2,193 | 6.9% |
+| `budget_exceeded` | 354 | 1.1% |
+| **total** | **31,692** | 100% |
+
+`accepted.json` and `entries.csv` agree (`len(accepted.json)` = 20,980 = the verified rows). The `incomplete` residue is
+`load_error -62` for **2,039** of the 2,193 (workers signalled mid-load), plus -13 74, -14 55, -28 21 -- the same
+signal-residue class as before, not a new failure. `receipt.json` additionally records `entry_programs` 31,692, `bodies`
+42,237 (with private subprogram copies), `target_functions` 25 / 12 verified, and 22,425 source-invariant-metadata
+entries of which 12,318 verified.
+
+**Against the two predictions I had committed to before the result existed:**
+- my 23:18Z projection from 1799's rate: **~20,540**; the 23:25Z revision: **~21,400**; actual **20,980** -- inside both,
+  within 2% of the later one.
+- the three checkable statements: **19 of 19 batches produced verdicts** (1799: 12 of 19); `verified` near 20,500
+  (**20,980**); `incomplete` small (**2,193**, against 1799's 15,163). All three held.
+
+**The row's `verified` cell, with its population named:** *20,980 of 31,692 definitions verified by a normal
+`BPF_PROG_LOAD` (load returned 0 and the verifier reported error 0) -- no trusted retry, no JIT object export, no
+workload boot.*
+
+**And its provenance, which now has a wrinkle that must be stated:** the numbers were measured against a Native base
+linked **21:47 from `d99ff0423f`**, whose `.BTF` type graph equals the current build's (239,170 lines on both). That base
+contains two of the three kernel restorations now in the pin `a8b5e8dcc9` -- CORE's `probe_load` + `PROBE_MEM` and the
+native-seq validation are in it, VERIFIED's **RCU-scope restoration is not**. So about **667** of the 8,165 `rejected`
+are the `rcu_ptr_or_null_` family (`268 rcu_ptr_or_null_`, 35 `rcu_untrusted_ptr_or_null_`, 32 `percpu_ptr_or_null_`
+math, 13 `ptr_or_null_` math) that VERIFIED's own account says need `in_rcu_cs`'s `ebpfos_component` branch -- which this
+base lacks.
+
+**So there are two honest options and the row must say which it took:**
+1. publish **20,980 of 31,692** as the census of the 20:18 image against the 21:47 base, naming the pin it was built from
+   (`d99ff0423f`) and noting that a base at `a8b5e8dcc9` would be expected to admit roughly 667 more;
+2. re-run the census on a base built at `a8b5e8dcc9` and publish that -- a *measurement*, not an image build, so it does
+   not touch "镜像编译一次以后就不要编译了".
+
+I am not choosing for the row's owner. What is settled is the arithmetic and the cause of the gap; what is not is which of
+the two the row publishes.
