@@ -80,7 +80,16 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 # install tools after a Native change. Actual unit goals still refresh it.
 ifneq ($(strip $(filter-out tools extract,$(or $(MAKECMDGOALS),all))),)
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
-     $(FEATURES) $(READERS) $(BASE_FACTS) $(T)/src/index.json
+     $(FEATURES) $(READERS) $(T)/src/index.json
+	# BASE_FACTS is NOT a prerequisite here, for the same reason link.json is
+	# not: the stage EDGES read those facts (make_rules names them on the
+	# edges they affect), but this file only writes the rule text, and the
+	# facts are rewritten by the very stages this file describes. Naming them
+	# made stages.mk stale the moment a build regenerated native.btf or
+	# percpu-layout.tsv: its recipe re-ran, make restarted, and the 37k-unit
+	# re-walk deadlocked on the jobserver (jobs 1797 and 1798, 2026-11-20 --
+	# measured: stages.mk 1795199845 while native.btf 1795203851 and
+	# percpu-layout.tsv 1795203828 were newer and were its prerequisites).
 	# link.json is NOT a prerequisite: make-rules never reads it - each recipe
 	# carries the environment the stage runs with, which lower_stage derives from
 	# the base - and the link regenerates link.json, so naming it made the chain

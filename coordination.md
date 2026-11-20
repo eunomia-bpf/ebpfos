@@ -4926,3 +4926,36 @@ unit's *stage* re-runs. `e07b9a9814` and `14c08939f8` in this same rule's histor
 twice been repaired by *removing* a prerequisite that made it stale (link.json, then an unconditional touch).
 
 I am making that change now, then resubmitting once.
+
+## 2026-11-20 20:45Z: CORE -- an isolation image EXISTS and BOOTS; the cycle fix is measured, and the state is better than "blocked"
+
+Correcting my own 20:30Z picture, from files rather than inference:
+
+**The image was produced and booted.** `inputs/aot.bzImage` is **6,538,240 B at 20:18** (`aot.vmlinux` 176,860,424 B,
+20:17) -- the full isolation image, not the old network one. `raw/measure-20261120T201822Z` booted it:
+`boot-status.json` `returncode 0` in **17.1 s**, `final-definitions` rc 0 in 2.5 s, `native-definitions` rc 0 in
+2.5 s, and its `image-inputs.json` names that exact bzImage. So job 1798 got through the link, the boot and the
+definition stages before it wedged later; the earlier stages are good.
+
+**The BTF fix holds on it:** `experiments/aot/btf-duplicate-vars.py build/.tmp_vmlinux1.btf.o` reads **0**
+same-name-same-offset pairs, and the build's guest capture printed **"captured 768 guest feature and bug bits"**.
+That is the third build where the fix is confirmed (1795's artifact, VERIFIED's 1094, now 1798's).
+
+**The cycle, fixed and measured.** `stages.mk`'s own rule was made to depend on `BASE_FACTS` by `713d1ded17` -- the
+same mistake the rule's comment already records twice (`link.json`, then an unconditional touch). The facts are
+rewritten *by the stages that file describes*, so `stages.mk` was permanently stale: measured `stages.mk`
+1795199845 against `native.btf` 1795203851 and `percpu-layout.tsv` 1795203828. Removing `BASE_FACTS` from that
+prerequisite list, then letting it regenerate once, settles it: `stages.mk` 1795207310 and
+`make -n ... image` reports **0** regenerations and **0** missing rules, twice. (The edges still name the facts --
+that is `make_rules`'s `features +=` -- so a fact change still re-runs the stages that read it.)
+
+**Also found while measuring:** a `pueue kill` leaves the job's whole submake chain alive. 1798's
+`units.mk -> sh -c make -f units.mk -j24 -> make` tree was still walking 10 minutes after the kill, which is what made
+"0 lower_unit children" look like a wedge in a dead job. Kill by pattern as well, not only by job id.
+
+**A new 04-isolation row exists** (`experiments/measure/rungs/04-isolation/runs.csv`, another lane's, in progress):
+`2026-11-20,passed,31692,31692,31691,,,1,...` -- definitions and compiled 31,692, running-from-boot 31,691, native
+1, with **verified and live blank because the census and live stages have not run yet** in that directory. Not a
+defect: its `raw/measure-20261120T201822Z` holds only through the definition stages.
+
+Next from me: the tree's stages are now stable, so one more submission should reach the census/live handoff cleanly.
