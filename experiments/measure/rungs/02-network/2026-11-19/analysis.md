@@ -53,3 +53,41 @@ Result: passed.
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
 Conclusion: The paired AOT workloads match native Linux; this describes the supplied image only.
+
+## 2026-11-20T02:47:44Z: source exposure during live task 1620
+
+
+The coordinator requested a before/after record at the supplied boundary
+2026-11-20 02:23 UTC, without rerunning any guest. Read-only host task 1632
+captured the surviving per-batch command and serial-file time observations in
+[batch-timeline-20261120.csv](batch-timeline-20261120.csv). This is a snapshot
+while live task 1620 is still running, not a new measurement or its final row.
+
+| Surviving record window | Batch records |
+| --- | ---: |
+| Serial capture completed before the boundary | 1850 |
+| Command capture written after the boundary | 305 |
+| Crosses the boundary or lacks a completed serial capture | 7 |
+
+Command captures span 2026-11-19T23:06:40.637449+00:00 through
+2026-11-20T02:46:18.516678+00:00. Each CSV row names the actual arm, batch,
+raw directory, file times and the latest tools/runtime change committed by
+that command-record time. The sweep's substantive commits in this interval
+are `57512deffb` (image-observation and memory-start refusals), `cddff398f6`
+(publication policy), `17d003064e` (output gates), `3e82193e5c` (compiler/AOT
+preconditions), `13692f992c` (queue gates), and `ca71c2b36b` (live-summary
+gates and this read-only exporter). Test-only fixes can also appear in the
+CSV's checkout-history field. The six measurement definitions are unchanged.
+
+These bounds do not establish each guest's loaded source revision. Command
+capture precedes memory admission, and a serial file is written after its
+run. The long-lived Python transaction process started before the sweep and
+can retain already-imported code; fresh helper processes can read later
+checkout contents. At inspection the staged loader path's file observation
+still dated from November 19; that observation alone does not establish its
+bytes or source revision. Per-batch loaded commits were not recorded, so the
+CSV states `loaded_commit=unrecorded` instead of inferring execution identity
+from checkout commit times. Earlier same-path raw overwritten by a retry is
+not reconstructed here. Output comparisons and publication receipts retain
+their own scope; this timeline supports neither an isolated compiler delta
+nor a claim that all post-boundary guests executed all removed checks.
