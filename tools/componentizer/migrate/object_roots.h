@@ -144,7 +144,7 @@ void relocateRootFields(Module &module,LoadInst *root,DICompositeType *oldState,
    store->setOperand(1,address);store->setAlignment(std::min(store->getAlign(),available));
   }else {
    if(auto *atomic=dyn_cast<AtomicRMWInst>(instruction))atomic->setAlignment(std::min(atomic->getAlign(),available));
-   else {auto *atomic=cast<AtomicCmpXchgInst>(instruction);atomic->setAlignment(std::min(atomic->getAlign(),available));}
+   else {auto *compare=cast<AtomicCmpXchgInst>(instruction);compare->setAlignment(std::min(compare->getAlign(),available));}
    instruction->setOperand(0,address);
   }
   clearFieldAliases(*instruction);

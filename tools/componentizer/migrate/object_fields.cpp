@@ -153,7 +153,7 @@ int main(int argc,char **argv) {
      store->setOperand(1,pointer);store->setAlignment(std::min(store->getAlign(),available));
     }else {
      if(auto *atomic=dyn_cast<AtomicRMWInst>(instruction))atomic->setAlignment(std::min(atomic->getAlign(),available));
-     else {auto *atomic=cast<AtomicCmpXchgInst>(instruction);atomic->setAlignment(std::min(atomic->getAlign(),available));}
+     else {auto *compare=cast<AtomicCmpXchgInst>(instruction);compare->setAlignment(std::min(compare->getAlign(),available));}
      instruction->setOperand(0,pointer);
     }
     for(auto kind:{LLVMContext::MD_tbaa,LLVMContext::MD_tbaa_struct,LLVMContext::MD_alias_scope,LLVMContext::MD_noalias})instruction->setMetadata(kind,nullptr);
