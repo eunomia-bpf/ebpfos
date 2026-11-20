@@ -1198,7 +1198,11 @@ int main(void) {
     source.write_text(source.read_text()+'\n@escaped = global ptr @writer\n')
     result = subprocess.run([build('../aot/census_unit.cpp'), source, 'caller', packaged],
                             capture_output=True, text=True)
-    assert result.returncode and 'unrestored native cursor ABI: writer' in result.stderr
+    assert result.returncode==0,result.stderr
+    subprocess.run(['clang-18','-Wno-override-module','-x','ir','-c',packaged,'-o',tmp_path/'escaped.o'],check=True)
+    (tmp_path/'escaped-main.c').write_text('extern char *caller(char *,int);int main(void){char data[16]={0};return caller(data,2)!=data+8 || data[0]!=42;}')
+    subprocess.run(['clang-18',tmp_path/'escaped-main.c',tmp_path/'escaped.o','-o',tmp_path/'escaped-check'],check=True)
+    subprocess.run([tmp_path/'escaped-check'],check=True)
 
 
 def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private=False, noinstr=False):
