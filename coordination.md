@@ -4310,3 +4310,41 @@ Two things I found while checking reachability, both stated because they affect 
 
 Lane state: the kernel cut is still `c6426300d8` at 17:45Z. Waiting on VERIFIED's new cut with a passing boot **and**
 feature capture; then the pin move and the resubmission with `OUT=raw/steps-20261120-isolation-cut-3`.
+
+## 2026-11-20 18:40Z: CORE -- the duplicate set enumerated, with a zero-cost fix check for VERIFIED
+
+While waiting on the cut I enumerated the defect exactly, so VERIFIED (or anyone) can confirm a fix without building an
+image. The precise test is **same name at the same offset**, and the failing image has **12 such pairs**, not "a
+couple":
+
+| datasec | name | offset | type ids |
+|---|---|---:|---|
+| `.data` | `init_uts_ns` | 1095360 | 31101, 46956 |
+| `.rodata` | `linux_banner` | 952304 | 31102, 46957 |
+| `.rodata` | `tcp_accecn_extract_syn_ect.ace_to_ecn.33673` | 1312 | 46294, 46314 |
+| `.rodata` | `ext4_type_by_mode` | 1760 | 39438, 39967 |
+| `.rodata` | `ext4_filetype_table.19288` | 9040 | 39437, 39936, 39945 |
+| `.rodata` | `pirq_ite_set.pirqmap` | 17156 | 46753, 46754 |
+| `.rodata` | `tcp_accecn_reflector_flags.ecn_to_ace_flags.33617` | 17180 | 46295, 46297 |
+| `.rodata` | `task_index_to_char.state_char.9192` | 163922 | 33781, 33859, 35498 |
+| `.rodata` | `pt_regoff` | 532064 | 32766, 46943 |
+| `.rodata` | `__emulate_cc.cc_mask.3027` | 535920 | 32167, 32765 |
+| `.rodata` | `regs_get_kernel_argument.argument_offs.9886` | 581904 | 35436, 35775, 35957 |
+| `.rodata` | `pirq_via586_set.pirqmap` | 913136 | 46755, 46756 |
+
+**The id bands are the mechanism's fingerprint:** one copy of every pair sits in the 31,1xx band and its twin in the
+46,9xx band, and for the two globals the pair shares its pointee type id exactly (`init_uts_ns` 31101/46956 both
+`type_id=584`; `linux_banner` 31102/46957 both `type_id=2709`). Two bands means **two separate VAR-emitting passes
+over the same DWARF**, each allocating fresh ids -- consistent with the kernel's `__weak` + strong definition reaching
+VAR emission once per pass. The kernel's own datasec order check is upstream's (it came with the 11-07 import, not
+from the sweep), so the sweep's part is whatever made one pass emit where it previously did not.
+
+**Fix check, no image build needed** (two minutes):
+```
+bpftool btf dump file <the new build>.tmp_vmlinux1.btf.o format raw > /tmp/d.txt   # or the completer's output
+# then count, per DATASEC, members whose (name, offset) repeats: a fixed image has 0 rows
+```
+I will run exactly that on the new image's BTF as soon as the cut lands, before the pin move, since a duplicate in
+`.data` is precisely what makes the boot fail.
+
+Still waiting: kernel `origin/ebpfos/v7.1.8` is `c6426300d8` (16:38) at 17:56Z, so VERIFIED has not pushed yet.
