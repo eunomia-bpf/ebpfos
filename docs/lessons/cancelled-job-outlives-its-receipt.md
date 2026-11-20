@@ -143,3 +143,29 @@ checkpoint behavior and normal load commands stay. This closes Python
 exception cleanup ordering; it is separate from the signal-handler and
 SIGKILL cases above. Raw/control details are in the
 [test cleanup analysis](../../experiments/testclean/analysis.md#collector-interruption-repair-2026-11-19).
+
+## A stopped wait looks like a finished one in Pueue
+
+Measured 2026-11-20. CORE stopped two waiting rung builds with
+`pkill -TERM -f rung-04-isolation-...`: job 1623 (the withdrawn kernel pin) and
+job 1624 (a 4-hour wait that could not cover the measurement). Both were still
+in `wait-and-build --wait-only`, holding no tree writes — their attempt folders
+had only `wait.json`, `config.log`, `cpu.log`, `make.log`, `memory.csv` and
+`step-state.json`.
+
+Pueue reported both as `Done`. The trial's own `receipt.json` said
+`"returncode": 1` with a one-line `worker.log`, and `Done` came from the
+runner's own exit, not from the job. So `pueue status` says nothing about
+whether a wait, a build or a boot succeeded:
+
+- read the trial `receipt.json`'s `returncode` and `status`, and the job's own
+  artifact (`wait.json`'s `wait.state`, the stage's `result.json`), before
+  treating a `Done` job as a finished step;
+- an interrupted wait leaves exactly the files above and nothing in the tree,
+  which is also the cheapest way to confirm the kill cost no build work.
+
+The rule for the wait itself: `tree.mk` ships `TIMEOUT ?= 0`, meaning wait
+forever. A wait queued behind a long measurement must either leave `TIMEOUT`
+unset or set it above a measured projection — 1624's 14,400 s looked generous
+against a 4.6 h projection and would have expired ~1.2 h early, and
+`wait-and-build` then returns 3 without building.
