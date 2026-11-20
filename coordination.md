@@ -6040,3 +6040,24 @@ same census the column 4 figure did -- internally consistent, and against the 21
 For the row's final reading, then, the coherent set is: **columns 1-4 and 5 all against the 21:47 Native base**, with the
 attempt id pointing at a directory whose own `image-inputs.json` records the earlier 18:26 base. One sentence naming the
 21:47 base fixes it, and no number changes.
+
+## 2026-11-20 23:58Z: CORE -- live 1803 is in its runtime arm and writes into the row's own attempt
+
+Live 1803 (`--kvm`, CONFIGS, 40 GiB, `JOBS=16`, `CENSUS=...T215758Z`) started 23:50 and is running 5 guests. Measured
+state:
+
+- **`raw/measure-20261120T201822Z/live.log` is being appended** (23:56) and `live/`, `live-command.json`,
+  `live-in-window.json` are in place, so the live writes into **the row's own attempt directory** -- the same one whose
+  columns 1-3 come from. Good: column 5 will sit beside the attempt it belongs to.
+- `live-in-window.json` records `live-config` `rc 0` in 0.1 s. Then the arms:
+  **36 `runtime batch-*` lines done, 0 `aot batch-*`** -- it is working through the runtime arm first.
+- 1797's attempt took **6 h 24 m** for this stage, so this is a long job, not a stuck one; the guests are alive.
+
+**What column 5 will be read from**, confirmed in code rather than recalled: `measure.py:571-592` joins each arm's
+per-copy publication/restore records and compares the workload outputs byte-for-byte against the native baseline after
+`offset`. It needs **both** arms (`spec['native_arm']` as baseline, the selected arm as the comparison), so the runtime
+arm going first is the expected order and the aot arm supplies the definitions' own copies.
+
+**When it publishes, the checks are:** column 5 filled (not blank -- a blank there with a completed live would be a new
+defect, since the four known blank-column-4 paths were already closed); the value is a definition count in the same
+population as column 4 (31,692); and it pairs with census `...T215758Z`, which it names.
