@@ -26,6 +26,10 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | live_replaceable | unknown |
 | native | 1 |
 
+Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number stays unknown for this configuration, not zero.
+
+Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
+
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
 Refused definitions by verifier class, over the whole image (every refused definition once, largest class first; the export's own terminating diagnostic and the shared classifier name each one; [full table](refusal-histogram.csv)). A fix starts from the largest class:

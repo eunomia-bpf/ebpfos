@@ -22,9 +22,13 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | definitions | 26867 |
 | compiled | 26867 |
 | running_ebpf_from_boot | 26866 |
-| verified | unknown |
+| verified | 18794 |
 | live_replaceable | unknown |
 | native | 1 |
+
+Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number stays unknown for this configuration, not zero.
+
+Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -32,7 +36,7 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 | Class | Refused definitions | Distinct causes | Most frequent cause | Examples |
 |---|---:|---:|---|---|
-| other | 26866 | 1 | unrecorded verifier rejection | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
+| other | 8072 | 1 | unrecorded verifier rejection | IO_APIC_get_PCI_irq_vector; ____sys_recvmsg; ____sys_sendmsg |
 
 Recorded entries by tier: pipeline_bug 1 trusted_load_ok 26866.
 
@@ -56,10 +60,10 @@ Unavailable per-definition evidence:
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
 | replacement | missing_same_image_transaction_receipt | 26867 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
-| loading | missing_recorded_diagnostic | 26866 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
+| loading | missing_recorded_diagnostic | 8072 | IO_APIC_get_PCI_irq_vector; ____sys_recvmsg; ____sys_sendmsg |
 
 Result: passed.
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
-Conclusion: The paired AOT workloads match native Linux; this describes the supplied image only.
+Conclusion: The workload comparison observations are retained; output equality is not a measurement precondition.

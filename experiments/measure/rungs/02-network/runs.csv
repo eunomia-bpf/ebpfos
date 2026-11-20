@@ -5,4 +5,4 @@ build-stages,passed,28299,28299,,,,,7.858065505512059,/workspaces/repository/res
 2026-11-13-02,failed,25987,25987,,11800,,,12.837082840502262,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T191450Z
 2026-11-15,failed,,,,0,,534,4084.0,/workspaces/store/trees/edit-loop-native/raw/steps-configs-network-20261115
 2026-11-15-02,passed,26864,26864,26863,,,1,19.576888847048394,/workspaces/store/trees/edit-loop-native/raw/measure-20261115T092755Z
-2026-11-19,passed,26867,26867,26866,,24327,1,23093.438446731074,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z
+2026-11-19,passed,26867,26867,26866,18794,24327,1,23093.438446731074,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z

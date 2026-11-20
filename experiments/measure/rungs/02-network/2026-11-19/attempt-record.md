@@ -304,3 +304,45 @@ trusted tier exists for — `func#0 relies on verifier option B/C`,
 `program of this type cannot use helper …` — and 129 one-line pieces could not
 be split further, so their definitions are among the 114 above. The workload
 output still matched (`during.txt` matched = 1).
+
+## 2026-11-20: `verified` column corrected from blank to 18,794 (no guest rerun)
+
+The row first published with `verified` blank. Cause, traced to one line: the measurement
+recipe named the export manifest as the verdict record (`tools/aot/tree.py`, `verdicts=`), and
+that manifest no longer carries a verifier verdict at all -- it labels every admitted body
+`trusted` (35,362 of 35,362 entries; `inputs/export/<batch>/objects/functions.csv` likewise,
+2,712 of 2,712 in batch-000), because the image loads every body with `BPF_F_TRUSTED_KERNEL` to
+obtain its JIT image. `tools/eval/measure.py:213-245 verdict_labels` already accepted a census
+directory as the other record of the same fact; the recipe just never named one.
+
+Correction, and why it is the same number and not a new definition: the census used is this
+image's own. `raw/verified-census-20261119T213344Z/census-summary.txt` states
+`# image: inputs/aot.bzImage 5436416 B 20:19:14, aot.vmlinux 141422224 B 20:19:05` and
+`# kernel 7538567c23`, definitions 26,867 -- and `inputs/aot.vmlinux` is 141,422,224 B at
+20:19:05, the same file the row measures, at the same pin, with the same denominator. The census
+verified 18,794 definitions; the corrected row reports 18,794.
+
+The manifest stays as `verdict_fallback`, which is what that field exists for: a definition the
+census's loader never answered (1,751 `incomplete`, 2 `load_infrastructure`) keeps the label the
+export gave it instead of falling to `native`. That is why column 3 (26,866) and column 6
+(native 1) do not move. Without the fallback the same census gives running 25,114 and native
+1,753 -- a different, worse answer, and not this one.
+
+| Measure | before | after |
+|---|---:|---:|
+| Definitions | 26,867 | 26,867 |
+| Compiled | 26,867 | 26,867 |
+| Running as eBPF from boot | 26,866 | 26,866 |
+| Verified | blank | 18,794 |
+| Live-replaceable (runtime path) | 24,327 | 24,327 |
+| Native | 1 | 1 |
+
+Trusted is 26,866 - 18,794 = 8,072. Per-definition rows: 26,867, tier verified 18,794 /
+trusted 8,072 / native 1; `verified` 1 for 18,794 and 0 for 8,073 (the non-running native
+definition included); `live_replaceable` unchanged at 24,327 set and 2,540 blank.
+
+How: `measure --resume` of the same attempt with `--live-raw` pointing at its own raw
+(`raw/measure-20261119T201928Z`) and the census as `--verdicts`. No stage re-ran, no guest
+booted, and the live transaction was joined from the receipts already on disk; the run took 23 s
+and its row replaces the previous one in `runs.csv` in place. The image, the kernel pin and the
+raw folder are the original attempt's.

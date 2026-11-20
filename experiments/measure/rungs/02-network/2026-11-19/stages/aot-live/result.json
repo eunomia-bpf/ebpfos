@@ -6,14 +6,14 @@
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
   "step_seconds": 23093.438446731074,
   "completed_items": [],
-  "timestamp": "2026-11-20T05:31:21.689811+00:00",
+  "timestamp": "2026-11-20T06:13:50.455545+00:00",
   "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/image-inputs.json",
   "repository": {
-    "commit": "451400e825772e4cb87affd0f29016f1bd5ea8a0",
-    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/config.json\nexperiments/measure/rungs/02-network/2026-11-19/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/compilation.csv\nexperiments/measure/rungs/02-network/2026-11-19/stages/compilation/config.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/compilation/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/runs.csv\nexperiments/measure/rungs/02-network/2026-11-19/stages/verification.csv\nexperiments/measure/rungs/02-network/2026-11-19/stages/verification/config.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/verification/result.json"
+    "commit": "74e97b45d43c7b65d36e80e7974452cf731ac054",
+    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/config.json"
   },
   "images": [],
-  "stage_use": "fresh+retained",
+  "stage_use": "retained",
   "image_identity": [
     {
       "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",

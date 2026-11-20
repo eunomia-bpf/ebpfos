@@ -1,2 +1,2 @@
 run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
-aot-live,skipped,26867,26867,26866,,,,23093.438446731074,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z
+aot-live,skipped,26867,26867,26866,18794,,,23093.438446731074,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z

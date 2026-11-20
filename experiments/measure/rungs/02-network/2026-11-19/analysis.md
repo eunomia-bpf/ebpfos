@@ -22,7 +22,7 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | definitions | 26867 |
 | compiled | 26867 |
 | running_ebpf_from_boot | 26866 |
-| verified | unknown |
+| verified | 18794 |
 | live_replaceable | 24327 |
 | native | 1 |
 
@@ -34,7 +34,8 @@ Live-replaceable by body tier (a trusted body met no verifier):
 
 | Tier | Definitions | Live-replaceable | With a transaction |
 |---|---:|---:|---:|
-| trusted | 26866 | 24327 | 24327 |
+| verified | 18794 | 17053 | 17053 |
+| trusted | 8072 | 7274 | 7274 |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -42,7 +43,7 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 | Class | Refused definitions | Distinct causes | Most frequent cause | Examples |
 |---|---:|---:|---|---|
-| other | 26866 | 1 | unrecorded verifier rejection | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
+| other | 8072 | 1 | unrecorded verifier rejection | IO_APIC_get_PCI_irq_vector; ____sys_recvmsg; ____sys_sendmsg |
 
 Recorded entries by tier: pipeline_bug 1 trusted_load_ok 26866.
 
@@ -65,8 +66,8 @@ Unavailable per-definition evidence:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
-| loading | missing_recorded_diagnostic | 26866 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
 | replacement | missing_unique_source_copy_coverage | 24327 | IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf |
+| loading | missing_recorded_diagnostic | 8072 | IO_APIC_get_PCI_irq_vector; ____sys_recvmsg; ____sys_sendmsg |
 | replacement | missing_same_image_transaction_receipt | 1951 | __absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin |
 | replacement | missing_publication_record;missing_unique_source_copy_coverage;replacement transaction reported failures: returncode=-22, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/live/runtime | 589 | BUG_func; ___gnet_stats_copy_basic; ___slab_alloc |
 
@@ -74,4 +75,4 @@ Result: passed.
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
-Conclusion: The paired AOT workloads match native Linux; this describes the supplied image only.
+Conclusion: The workload comparison observations are retained; output equality is not a measurement precondition.

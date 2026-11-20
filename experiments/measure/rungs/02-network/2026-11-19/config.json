@@ -52,7 +52,7 @@
     "/workspaces/store/trees/edit-loop-native/inputs/export/batch-017/objects/functions.csv",
     "/workspaces/store/trees/edit-loop-native/inputs/export/batch-018/objects/functions.csv"
   ],
-  "verdicts": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "verdicts": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261119T213344Z",
   "boot": {
     "workloads": [
       {
@@ -163,7 +163,9 @@
       {
         "file": "during.txt"
       }
-    ]
+    ],
+    "retained_raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z"
   },
-  "completed_items": []
+  "completed_items": [],
+  "verdict_fallback": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json"
 }
