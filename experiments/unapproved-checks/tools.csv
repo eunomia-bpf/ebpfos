@@ -887,3 +887,29 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/closure_events.py:31,Exception payload name-character whitelist,none,deleted
 51a54a96bb,tools/eval/whole_image/closure_events.py:33,Nonempty exception declaration gate,none,deleted
 51a54a96bb,tools/eval/whole_image/closure_events.py:46,Earlier exception label requires nonempty current declarations,none,deleted
+51a54a96bb,tools/eval/whole_image/hub_sources.py:51,Remaining explicit gate or unavailable lowering: raise ValueError('frozen runner has no unique assembly pass recipe'),none,pending
+51a54a96bb,tools/eval/whole_image/context_admit.py:10,Remaining explicit gate or unavailable lowering: selected=[r for r in rows if r['reason']=='native-entry: emitted_native_contract_context_contract'];assert len(selected)==22,none,pending
+51a54a96bb,tools/eval/whole_image/context_admit.py:19,"Remaining explicit gate or unavailable lowering: assert all(p.is_file()for p in [source,obj,fields])",none,pending
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:15,Remaining explicit gate or unavailable lowering: raise ValueError('unknown verdict scope: '+scope),none,pending
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:31,Remaining explicit gate or unavailable lowering: if len(old)!=len(before):raise ValueError('duplicate earlier original'),none,pending
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:33,Remaining explicit gate or unavailable lowering: if len(set(names))!=len(names):raise ValueError('duplicate current original'),none,pending
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:34,Remaining explicit gate or unavailable lowering: if not set(names)<=old.keys():raise ValueError('unmatched current original'),none,pending
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:87,Remaining explicit gate or unavailable lowering: raise ValueError('baseline must be a completed census'),none,pending
+51a54a96bb,tools/eval/whole_image/scope_affected.py:34,Remaining explicit gate or unavailable lowering: raise ValueError('expected relocatable BPF ELF64'),none,pending
+51a54a96bb,tools/eval/whole_image/scope_affected.py:46,Remaining explicit gate or unavailable lowering: if table[9]!=24:raise ValueError('unexpected symbol table stride'),none,pending
+51a54a96bb,tools/eval/whole_image/scope_affected.py:69,Remaining explicit gate or unavailable lowering: if row['id']in required:raise ValueError('unchanged compiled object unavailable: '+str(path)),none,pending
+51a54a96bb,tools/eval/whole_image/hub_checks.py:144,Remaining explicit gate or unavailable lowering: raise RuntimeError('full watcher assembly census is unavailable: '+str(active_catalog)),none,pending
+51a54a96bb,tools/eval/whole_image/hub_checks.py:235,Remaining explicit gate or unavailable lowering: else: raise RuntimeError('compiled dependency closure did not settle'),none,pending
+51a54a96bb,tools/eval/whole_image/hub_checks.py:330,Remaining explicit gate or unavailable lowering: if index in seen:raise RuntimeError('duplicate scoped load evidence'),none,pending
+51a54a96bb,tools/eval/whole_image/hub_checks.py:333,Remaining explicit gate or unavailable lowering: if seen!=set(ready):raise RuntimeError('missing scoped load triplets'),none,pending
+51a54a96bb,tools/eval/whole_image/hub_checks.py:336,Remaining explicit gate or unavailable lowering: if row['admitted']!=recovered[index]['admitted'] or row['own_body_verdict']!=recovered[index]['own_body_verdict']:raise RuntimeError('scoped own-body evidence differs'),none,pending
+51a54a96bb,tools/eval/whole_image/run.py:1439,Remaining explicit gate or unavailable lowering: if names!=set(selection['requested']):raise ValueError('resumed diagnostic changed its selected roots'),none,pending
+51a54a96bb,tools/eval/whole_image/run.py:1602,Remaining explicit gate or unavailable lowering: raise ValueError('saved diagnostic report changed its selected roots'),none,pending
+51a54a96bb,tools/eval/whole_image/run.py:1054,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'loaders still missing records after individual guest retry: {pending}'),none,pending
+51a54a96bb,tools/eval/whole_image/run.py:1000,Remaining explicit gate or unavailable lowering: raise ValueError('zstd result stream requires its frozen result-codec'),none,pending
+51a54a96bb,tools/eval/whole_image/component_census.py:480,"Remaining explicit gate or unavailable lowering: raise ValueError('whole-image component census needs --component-config with matching source_ir, catalog and compiler recipe')",none,pending
+51a54a96bb,tools/eval/whole_image/component_census.py:495,Remaining explicit gate or unavailable lowering: raise ValueError('component census needs --kernel-build or an image in its recipe'),none,pending
+51a54a96bb,tools/aot/build.py:206,Remaining explicit gate or unavailable lowering: raise RuntimeError('unhandled native Kbuild producer: '+shlex.join(args)),none,pending
+51a54a96bb,tools/aot/build.py:248,Remaining explicit gate or unavailable lowering: raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o'),none,pending
+51a54a96bb,tools/aot/native_sequence_probe.py:242,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'AOT differential comparison failed: {checks!r}'),none,pending
+51a54a96bb,tools/aot/native_sequence_probe.py:352,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'AOT boot differential comparison failed: {status!r}'),none,pending
