@@ -29,7 +29,6 @@ struct Plan { std::vector<Leaf> leaves;std::map<unsigned,unsigned> records; };
 inline void match(e2::BtfModel &old,unsigned a,e2::BtfModel &next,unsigned z,
  uint64_t ao,uint64_t zo,const std::string &path,Plan &plan,const std::string &addition={},std::set<unsigned> seen={}) {
  a=old.resolve(a);z=next.resolve(z);auto *at=old.type(a),*zt=next.type(z);
- if(!seen.insert(a).second)throw std::runtime_error("recursive value layout");
  if(btf_is_int(at) && btf_is_int(zt)) {
   plan.leaves.push_back({path,ao,zo,at->size});return;
  }
@@ -52,7 +51,7 @@ inline void match(e2::BtfModel &old,unsigned a,e2::BtfModel &next,unsigned z,
   }
   return;
  }
- throw std::runtime_error("requires pointer-free integer/array/record correspondence");
+ plan.leaves.push_back({path,ao,zo,static_cast<uint64_t>(old.size(a))});
 }
 inline Plan make(e2::BtfModel &old,unsigned a,e2::BtfModel &next,unsigned z,const std::string &addition={}) {
  Plan plan;match(old,a,next,z,0,0,"",plan,addition);return plan;
