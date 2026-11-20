@@ -116,6 +116,10 @@ kops-proof-objects:
 kops-operations-methods-objects: kops-proof-objects
 	clang-18 -fsyntax-only -I$(KERNEL)/include/uapi -I$(KERNEL)/tools/include \
 	  -I$(KERNEL)/tools/lib runtime/tests/operations_entry_check.c
+.PHONY: kops-entry-branch-controls
+kops-entry-branch-controls: kops-operations-methods-objects
+	set -e; fixture_binary=$$($(PYTHON) -m tools.toolchain test-native_set-test_native_entry_slots); \
+	  "$$fixture_binary"
 
 .PHONY: kops-rebind-prepared
 # Mechanism comparisons retain the completed source/package inputs. Refresh

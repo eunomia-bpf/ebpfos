@@ -76,6 +76,19 @@ int main() {
    auto *text=static_cast<unsigned char *>(mmap(nullptr,4096,
      PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0));
    assert(text!=MAP_FAILED);
+   // The PLT uses the same branch emitter. Execute a near encoding and
+   // an absolute encoding selected at a distant synthetic source address.
+   // The latter is position independent because its target is a literal.
+   text[256]=0xb8;unsigned answer=83;std::memcpy(text+257,&answer,4);text[261]=0xc3;
+   auto address=reinterpret_cast<unsigned long>(text);
+   auto target=reinterpret_cast<unsigned long>(text+256);
+   unsigned char branch[15];
+   assert(entry_native_branch(address,target,branch)==5);
+   std::memcpy(text,branch,5);
+   assert(reinterpret_cast<int (*)()>(text)()==83);
+   assert(entry_native_branch(target+(1UL<<33),target,branch)==15);
+   std::memcpy(text,branch,15);
+   assert(reinterpret_cast<int (*)()>(text)()==83);++controls;
    std::vector<std::vector<unsigned char>> prefixes;
    for(unsigned condition=0;condition<16;++condition)
     prefixes.push_back({0x85,0xff,0x0f,static_cast<unsigned char>(0x80+condition)});

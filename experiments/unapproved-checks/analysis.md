@@ -153,3 +153,14 @@ Native text-backing comparison BUG_ONs and the new native-call trampoline
 position warning/refusal. These checks had no approving operator sentence.
 The custom fixed-width branch encoders and remaining source scope are still
 under review; the inventory is incremental and CORE has no final build handoff.
+
+The PLT no longer rejects a destination outside rel32 range. Kernel
+`9b38a2924` reuses the entry encoder for near jumps and emits a 15-byte
+RIP-relative absolute jump otherwise. The latter preserves registers and flags;
+its NOTRACK prefix keeps the replaced direct branch's landing-pad behavior.
+Allocated stub capacity includes the larger leaf. This removes the PLT's
+`-ERANGE` admission path rather than truncating a destination. The existing
+host entry-slot fixture now includes both forms and actual host execution;
+its queued confirmation is pending and is not a guest result. Original caller
+slots still retain two open displacement constraints because their existing
+instruction has a fixed width; changes must preserve its opcode and neighbors.
