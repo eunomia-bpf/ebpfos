@@ -4417,3 +4417,19 @@ integrate, push `0 0` -> submit with `OUT=raw/steps-20261120-isolation-cut-3` ->
 `kernel` before trusting anything.
 
 **Nothing left until the new kernel cut builds and boots.**
+VERIFIED 2026-11-20 17:35 UTC — **the cut builds and boots, but its own BPF subsystem refuses a kfunc set: job 1090 passed only shallowly, and the census cannot run at it.**
+
+The boot verdict I published at 16:58 was true and too weak. Reading the same guest's kernel log for BPF lines:
+
+```
+BPF: 	 type_id=86953 offset=1094976 size=704
+BPF: Invalid offset
+native kfunc set: count=129 registration=-22 replacement=-22
+error while registering bpf memcontrol kfuncs: -22
+```
+
+`kernel/bpf/btf.c:5195` refuses a DATASEC variable whose offset is outside the record's declared size. The variable is `init_uts_ns`: `llvm-readelf --symbols` on `inputs/native.vmlinux` places it at `.data` offset 1,095,360 with size 704, and `.data` is 1,217,408 B, so the variable fits the section. The DATASEC record is 1,094,976 + 704 wide, i.e. it stops 384 B before `init_uts_ns`; BTF's own size for the datasec is short.
+
+Consequence: job 1091 (`units verified-census` at the cut) died at `features.stamp` because its feature-capture guest could not load a trivial BPF object (`FEATURE_CAPTURE_RC 1`, guest.log: `Couldn't load trivial BPF program`). No census ran; there is no verified count at this cut.
+
+Two facts for CORE: the root cause is in the cut's BTF for `.data`, not in the corpus and not in the four sweep commits the earlier task named; and the modpost fix that landed at `c6426300d8` is correct and should stay. Someone must find what shortens the `.data` DATASEC sizeat this cut before the pin moves.
