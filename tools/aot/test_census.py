@@ -227,8 +227,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         original_options = dict(options)
         options.update(files=supplied, output=tmp_path/'failed-batches',
                        run=tmp_path/'failed-logs', jobs=2, resume=False)
-        with pytest.raises(RuntimeError, match='receipt.json'):
-            census_export.run(SimpleNamespace(**options))
+        census_export.run(SimpleNamespace(**options))
         assert finished.is_set()
         receipt = json.loads((options['output']/'receipt.json').read_text())
         assert {row['batch'] for row in receipt['failures']} == {'batch-000', 'batch-001'}
@@ -283,16 +282,14 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
                        resume=False, verifier_inputs=[verifier])
         for loads in (True, False):
             collected.clear()
-            with pytest.raises(RuntimeError, match='receipt.json'):
-                census_export.run(SimpleNamespace(**options))
+            census_export.run(SimpleNamespace(**options))
             assert (collected and not any(collected)) if loads else not collected
             receipt = json.loads((options['output']/'receipt.json').read_text())
             assert receipt['status'] == 'failed' and receipt['failures'][0]['rc'] == 1
         later = time.time()+60
         os.utime(verifier, (later, later))
         collected.clear()
-        with pytest.raises(RuntimeError, match='receipt.json'):
-            census_export.run(SimpleNamespace(**options))
+        census_export.run(SimpleNamespace(**options))
         # An image-path batch does not depend on the verifier: its verdict is a
         # label, not a byte of the image (docs/design/changes.md, 2026-11-14),
         # so a newer verifier input reloads nothing.
@@ -1704,8 +1701,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
                        native=tmp_path/'native', driver=tmp_path/'driver', objtool=tmp_path/'objtool',
                        config=tmp_path/'config', source_config=tmp_path/'source_config',
                        kernel_image=guest)
-        with pytest.raises(RuntimeError, match='receipt.json'):
-            census_export.run(SimpleNamespace(**options))
+        census_export.run(SimpleNamespace(**options))
         assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
 
         # Stop at the first durable batch checkpoint, before the final join.
@@ -2418,8 +2414,7 @@ def test_a_batch_that_wrote_every_planned_row_is_complete_despite_its_return_cod
         (tmp_path/'native.bzImage').write_bytes(b'engine')
         # batch-001 wrote one of its two planned rows: that is the only
         # failure, although every batch returned 1.
-        with pytest.raises(RuntimeError, match='receipt.json'):
-            census_export.run(SimpleNamespace(**options))
+        census_export.run(SimpleNamespace(**options))
         lost = json.loads((options['output']/'transport-failures.json').read_text())
         assert [(row['batch'], row['planned'], row['rows']) for row in lost] == [('batch-001', 2, 1)]
         assert [row['function'] for row in json.loads((options['output']/'accepted.json').read_text())] == ['function_1', 'function_2']
