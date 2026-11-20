@@ -34,3 +34,4 @@ b482e73ae6,a9df9abec,1062,Configured BPF/eBPFOS/x86 JIT objects and controller s
 fb050fee74,9639e9de4,1063,Configured x86 JIT objects after removal of the body replacement runtime skip branch,0,5.45,raw/steps-kernel-body-runtime-guard-20261120,0
 d5ed02a5e0,a722dceaf,1064,Configured BPF/eBPFOS/x86 JIT objects after removal of unused publication argument readback,0,16.31,raw/steps-kernel-argument-readback-removal-20261120,0
 29c344dcd7,66bc070c2,1065,Focused host modpost tool compilation with upstream section-check scope,0,3.34,raw/steps-kernel-modpost-scope-20261120,0
+c2fe091a8a,9a5e3c7fa,1066,Configured BTF and pointer-view objects after deletion of the inactive pointer-view admission traversal,0,6.36,raw/steps-kernel-pointer-view-cleanup-20261120,0

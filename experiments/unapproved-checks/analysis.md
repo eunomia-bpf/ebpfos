@@ -610,3 +610,25 @@ the complete pointer update still goes to the same publication visitor.
 The orphan publication-only predicate at originalbtf.c:8504 is now separately
 indexed undera722dceaf. The inventory has306 unique source locations. The final
 pointer-view source step needs its focused object confirmation.
+
+Job1066 passed in6.36 seconds on actual parentc2fe091a8a/kernel9a5e3c7fa,
+compiling the configured BTF and pointer-view objects. All ten focused jobs
+1057–1066 in this turn passed, and all36 observations1031–1066, including the
+earlier failures, remain in results.csv. The kernel source tip9a5e3c7fa is
+pushed (76 commits after7538567c23); the parent pin remains753 for CORE.
+The306-location inventory has272 removals,27 retained KOperation semantic
+recognizers,4 retained protections,2 identified upstream relaxations and1 open
+original rel8 caller encoder. Duplicate original locations have been merged.
+Full upstream-diff completeness remains under review. This is an intermediate
+source report, not the final CORE build handoff or a guest/census result.
+
+The rel8 entry is an actual one-byte encoding failure at publication, with
+no approving operator sentence recorded. An arbitrary replacement address
+does not fit that field. Silently truncating it, overwriting following live
+instructions, replacing it with a kernel BUG or reporting successful
+publication without the update would change the operation. The inventory
+keeps this unresolved rather than calling a safety argument operator approval.
+No Native, base, kernel image or configuration was built or switched. A
+labels-only census still needs a matching produced guest kernel; the retained
+November18 image cannot confirm these source removals. Census definitions and
+settings stay as they are. New guest loads and newly verified definitions:0.
