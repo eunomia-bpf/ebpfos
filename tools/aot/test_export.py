@@ -619,7 +619,11 @@ int main(void) {
     # Exercise the real state transfer left after deleting call preflights.
     # This kernel stores complete pointer offsets in var_off and its bounds.
     clobber = verifier[verifier.index('static void clobber_stack_argument('):
-                       verifier.index('\nstatic int btf_check_func_arg_match(')]
+                       verifier.index('\nstatic void native_result_buffer_word(')]
+    word_transfer = verifier[verifier.index('static void native_result_buffer_word('):
+                             verifier.index('\nstatic int btf_check_func_arg_match(')]
+    global_transfer = verifier[verifier.index('static void native_result_buffer_state('):
+                               verifier.index('\n/* Compare BTF of a function call')]
     result_transfer = verifier[verifier.index('static int native_prototype_record_result('):
                                verifier.index('\nstatic int native_call_named_args(')]
     clobber_control = r'''
@@ -634,13 +638,18 @@ typedef int64_t s64;
 enum {SCALAR_VALUE, PTR_TO_STACK, PTR_RESULT=7};
 enum {STACK_ZERO, STACK_INVALID, STACK_MISC, STACK_SPILL, STACK_POISON};
 struct tnum {uint64_t value, mask;};
-struct bpf_reg_state {int type, frameno;struct tnum var_off;s64 smin_value,smax_value;};
+struct bpf_reg_state {int type, frameno;struct tnum var_off;s64 smin_value,smax_value;
+ u32 mem_size,mem_stable;};
 struct bpf_stack_state {struct bpf_reg_state spilled_ptr;u8 slot_type[8];};
 struct bpf_func_state {u32 allocated_stack;struct bpf_stack_state stack[16];};
-struct auxiliary {bool trusted_kernel,returns_two_regs;};
+struct bpf_native_abi {struct {u32 size;} args[1];u32 result_word_mask,result_words;};
+struct bpf_subprog_info {struct bpf_native_abi native_abi;bool readonly_stack_result;};
+struct btf;
+struct function_info {u32 type_id;};
+struct auxiliary {bool trusted_kernel,returns_two_regs;struct btf *btf;struct function_info *func_info;};
 struct program {struct auxiliary *aux;};
 struct bpf_verifier_env {struct bpf_func_state frames[2];struct bpf_reg_state regs[15];
- struct program *prog;unsigned scratched;};
+ struct program *prog;unsigned scratched;int log;struct bpf_subprog_info subprog_info[1];};
 #define base_type(type) (type)
 static bool tnum_is_const(struct tnum t) {return !t.mask;}
 static struct bpf_func_state *bpf_func(struct bpf_verifier_env *env, struct bpf_reg_state *reg)
@@ -655,25 +664,35 @@ static void scrub_spilled_slot(u8 *type)
 #define BPF_REG_1 1
 #define BPF_REG_3 3
 #define BIT(n) (1U<<(n))
+#define PTR_TO_MEM 8
+#define MEM_RDONLY BIT(8)
+#define BPF_MEM_KERNEL_STABLE 1
 #define min(a,b) ((a)<(b)?(a):(b))
 #define __free(kind)
 struct btf {};
 struct btf_type {u32 type,size;};
-struct bpf_native_abi {struct {u32 size;} args[1];u32 result_word_mask,result_words;};
-struct native_arg_scope {int unused;};
+struct native_arg_scope {struct bpf_reg_state *reg;};
 static struct btf_type return_type={.size=24};
 static struct auxiliary auxiliary;
 static struct program program={&auxiliary};
+static struct btf fixture_btf;
+static struct function_info fixture_function={.type_id=1};
+static bool metadata_failure;
 static struct bpf_reg_state *cur_regs(struct bpf_verifier_env *env) {return env->regs;}
 static struct auxiliary *cur_aux(struct bpf_verifier_env *env) {return env->prog->aux;}
 static const struct btf_type *btf_type_skip_modifiers(struct btf *btf,u32 id,void *unused)
 {return &return_type;}
+static const struct btf_type *btf_type_by_id(struct btf *btf,u32 id) {return &return_type;}
 static int bpf_native_abi_plan(struct btf *btf,const struct btf_type *p,
  struct bpf_native_abi *abi,bool trusted)
 {*abi=(struct bpf_native_abi){.args={{return_type.size}},.result_word_mask=3,.result_words=2};return 0;}
 static int btf_native_pointer_word(struct btf *btf,u32 id,u32 offset,u32 *pointer)
 {*pointer=offset==8 ? 7 : 0;return 0;}
-static void native_value_scope(struct bpf_verifier_env *env,struct native_arg_scope *scope,u32 regno) {}
+static void native_value_scope(struct bpf_verifier_env *env,struct native_arg_scope *scope,u32 regno)
+{scope->reg=&env->regs[regno];}
+static void __mark_reg_known_zero(struct bpf_reg_state *reg) {*reg=(struct bpf_reg_state){};}
+static int btf_native_record_ro_size(struct btf *btf,const struct btf_type *fn,u32 word,u32 *bytes,void *log)
+{if (metadata_failure) return -22;*bytes=word==1?16:0;return 0;}
 static int native_prototype_pointer_result(struct bpf_verifier_env *env,struct btf *btf,u32 id,u32 regno)
 {env->regs[regno]=(struct bpf_reg_state){.type=PTR_RESULT,.var_off={.value=123}};return 0;}
 static void save_register_state(struct bpf_verifier_env *env,struct bpf_func_state *frame,
@@ -685,14 +704,16 @@ static void mark_reg_unknown(struct bpf_verifier_env *env,struct bpf_reg_state *
 static void mark_btf_func_reg_size(struct bpf_verifier_env *env,u32 regno,u32 bytes) {}
 static void mark_native_result_prefix(struct bpf_verifier_env *env,u32 regno,u32 bytes) {}
 static u32 bpf_native_result_bytes(const struct bpf_native_abi *abi,u32 size,u32 physical) {return 8;}
-''' + result_transfer + r'''
+''' + word_transfer + global_transfer + result_transfer + r'''
 static struct bpf_reg_state pointer(s64 value, int fixed)
 {return (struct bpf_reg_state){.type=PTR_TO_STACK,.var_off={.value=value+fixed}};}
 static int byte(struct bpf_verifier_env *env, int frame, int address)
 {int n=-address-1;return env->frames[frame].stack[n/8].slot_type[n%8];}
 static void fresh(struct bpf_verifier_env *env)
 {memset(env,0,sizeof(*env));env->frames[0].allocated_stack=128;env->frames[1].allocated_stack=128;
- env->prog=&program;auxiliary=(struct auxiliary){};return_type.size=24;}
+ env->prog=&program;auxiliary=(struct auxiliary){.btf=&fixture_btf,.func_info=&fixture_function};
+ return_type.size=24;metadata_failure=false;
+ env->subprog_info[0]=(struct bpf_subprog_info){.native_abi={.args={{24}}},.readonly_stack_result=true};}
 int main(void) {
  struct bpf_verifier_env env;
  struct bpf_reg_state p;
@@ -740,6 +761,18 @@ int main(void) {
  fresh(&env);return_type.size=16;
  assert(!native_prototype_record_result(&env,&btf,&proto,false));
  assert(env.regs[0].type==SCALAR_VALUE && env.regs[3].type==PTR_RESULT && auxiliary.returns_two_regs);
+ fresh(&env);env.regs[1]=pointer(-48,0);native_result_buffer_state(&env,0);
+ assert(byte(&env,0,-48)==STACK_MISC && byte(&env,0,-25)==STACK_MISC);
+ assert(byte(&env,0,-40)==STACK_SPILL && env.scratched==BIT(4));
+ assert(env.frames[0].stack[4].spilled_ptr.type==(PTR_TO_MEM|MEM_RDONLY));
+ assert(env.frames[0].stack[4].spilled_ptr.mem_size==16);
+ assert(env.frames[0].stack[4].spilled_ptr.mem_stable==BPF_MEM_KERNEL_STABLE);
+ fresh(&env);env.regs[1]=pointer(-45,0);native_result_buffer_state(&env,0);
+ assert(byte(&env,0,-37)==STACK_MISC && !env.scratched);
+ fresh(&env);env.regs[1]=pointer(-48,0);metadata_failure=true;native_result_buffer_state(&env,0);
+ assert(byte(&env,0,-40)==STACK_MISC && !env.scratched);
+ fresh(&env);env.regs[1].type=PTR_RESULT;native_result_buffer_state(&env,0);
+ assert(byte(&env,0,-1)==STACK_ZERO && !env.scratched);
 }
 '''
     clobber_binary = tmp_path/'native-stack-clobber-control'

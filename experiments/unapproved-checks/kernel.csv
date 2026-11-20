@@ -348,3 +348,7 @@ kernel/bpf/verifier.c,17688,7538567c23,Native kfunc hidden-result bounds preflig
 kernel/bpf/verifier.c,18451,7538567c23,Ordinary native call ran a hidden-result write checker whose return was discarded and whose facts were subsequently clobbered,none,none,removed,4509829e2
 kernel/bpf/verifier.c,17584,7538567c23,Synthetic hidden-result pointer-field access check replaced by the existing stack clobber and pointer-word state transfer,none,none,removed,fb30f3264
 kernel/bpf/verifier.c,17588,7538567c23,Synthetic hidden-result scalar-byte access check replaced by the existing stack clobber,none,none,removed,fb30f3264
+kernel/bpf/verifier.c,13834,7538567c23,Residual global-result metadata refusal propagation after its metadata validator had become non-refusing,none,none,removed,d4b63248f
+kernel/bpf/verifier.c,13842,7538567c23,Global-summary synthetic pointer-field write access check replaced by shared result state transfer,none,none,removed,d4b63248f
+kernel/bpf/verifier.c,13846,7538567c23,Global-summary synthetic scalar-byte write access check replaced by the existing stack clobber,none,none,removed,d4b63248f
+kernel/bpf/verifier.c,13983,7538567c23,Global-call hidden-result stack-bounds preflight whose result was discarded before the actual state transfer,none,none,removed,d4b63248f
