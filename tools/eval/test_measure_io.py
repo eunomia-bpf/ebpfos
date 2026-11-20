@@ -625,6 +625,7 @@ class MeasurementIOAssertions:
         self._terminal_authority_metadata_contract()
         self._record_storage_observations()
         self._partial_source_dependencies()
+        self._partial_compiler_checkpoint()
 
     def _partial_source_dependencies(self):
         from tools.eval.whole_image import source_dependency_frontier as frontier
@@ -641,6 +642,29 @@ class MeasurementIOAssertions:
         self.assertEqual(roots[0]['source_internal_callees_unobserved'],1)
         self.assertEqual(roots[0]['unresolved_source_internal_targets'],1)
         self.assertIsNone(next(row for row in roots if row['function']=='unobserved')['compiled'])
+
+    def _partial_compiler_checkpoint(self):
+        from tools.eval.whole_image import compiler_checkpoint as checkpoint
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);current=root/'current';current.mkdir();prior=root/'prior';prior.mkdir()
+            (current/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(input={
+                'linked-ir.bc':'source','vmlinux.btf':'btf','image.bzImage':'image'})).encode()))
+            before=[dict(function=name,compiled=True,admitted=False,closure_complete=False) for name in ['root','unobserved']]
+            (prior/'per-function.jsonl.gz').write_bytes(gzip.compress(b''.join(json.dumps(row).encode()+b'\n' for row in before)))
+            inventory=[dict(function='root',callees='unobserved',indirect='0'),
+                       dict(function='unobserved',callees='',indirect='0')]
+            rows={1:dict(id=1,function='root',compiled=True),2:dict(id=2,function='outside',compiled=True),
+                  3:dict(id=3,function='outside',compiled=True)}
+            with patch.object(checkpoint,'previous_reports',return_value=[dict(raw='prior')]):
+                summary,saved=checkpoint.record(current,{'root','unobserved'},inventory,rows,
+                    dict(elapsed_seconds=1,operations=2))
+            self.assertEqual(summary['unobserved_originals'],1)
+            self.assertEqual(summary['source_roots_with_unobserved_callees'],1)
+            self.assertEqual(summary['auxiliary_total'],2)
+            self.assertEqual(summary['repeated_observed_names'],1)
+            self.assertEqual(summary['delta']['lost'],[])
+            self.assertEqual(summary['unmatched_observed_names'],['outside'])
+            self.assertEqual(len(saved),3)
 
     def _record_storage_observations(self):
         from tools.eval.whole_image import scope_log_storage as storage

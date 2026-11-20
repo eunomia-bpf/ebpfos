@@ -865,3 +865,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:24,Duplicate source identity refusal before dependency projection,none,deleted
 51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:36,Exact source/census population equality gate,none,deleted
 51a54a96bb,tools/eval/whole_image/source_dependency_frontier.py:67,Unknown internal-source targets refuse the dependency report,none,deleted
+51a54a96bb,tools/eval/whole_image/compiler_checkpoint.py:20,Exact prepared-terminal population gate refuses partial compiler checkpoint,none,deleted
+51a54a96bb,tools/eval/whole_image/compiler_checkpoint.py:66,Compiler-checkpoint source snapshot producer,none,deleted
