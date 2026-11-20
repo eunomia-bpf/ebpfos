@@ -985,3 +985,12 @@ introduced. The existing provider-import fixture now keeps lowered x*17 beside
 a newer Source x*19 and must package x*17 without a make, preserving lowered
 bytes/mtime. The existing make-graph test covers retained and normal arguments.
 Focused queued host confirmation follows; no production unit or image ran.
+
+The retained-census dry-run completed successfully and passes --reuse-providers
+to preparation, with no Source unit producer command. Two existing host nodes
+are queued in1088 at parent4632a8bda8, kernel d7eaa641d; their result is pending.
+Current guest-capacity calculation yields three6144MiB guests. The queue now
+observes declared memory instead of enforcing RLIMIT_AS, so the later census
+will declare24GiB to cover those guests plus packaging/host work; guest/load/CPU
+settings stay6144MiB/4loads/60seconds. No production Source, Native or image was
+rebuilt by this dry-run or the host-fixture submission.
