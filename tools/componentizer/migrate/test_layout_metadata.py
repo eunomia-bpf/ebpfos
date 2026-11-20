@@ -174,7 +174,7 @@ def main():
  with tempfile.TemporaryDirectory(prefix='rt-layout-metadata-') as temporary:
   w=Path(temporary)
   (w/'types.h').write_text('struct record {unsigned a,b;};\nstruct tail {unsigned a,b;unsigned long long reserved;};\nstruct moved {unsigned long long reserved;unsigned b,a;};\nstruct mixed {unsigned a;void *reserved;unsigned b;int extra;};\nstruct reorder {unsigned b,a;};\n')
-  (w/'body.c').write_text('#include "types.h"\n__attribute__((noinline)) void body(struct record *p){p->a+=p->b;}\n')
+  (w/'body.c').write_text('#include "types.h"\n__attribute__((noinline)) void body(struct record *p){if(!p)return;p->a+=p->b;}\n')
   (w/'schema.c').write_text('#include "types.h"\nstruct record a;struct tail b;struct moved c;struct mixed d;struct reorder e;\n')
   run(['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-emit-llvm','-c',w/'body.c','-o',w/'body.bc'])
   run([a.units,'--input',w/'body.bc','--out',w/'units','--select-function=body'])
@@ -189,7 +189,7 @@ def main():
     checks.append(dict(layout=label,caller_type=argument,accepted=valid))
    initializer='.a=7,.b=11'+(', .reserved=0' if target!='reorder' else '')
    retained=' || p.reserved!=0' if target!='reorder' else ''
-   (w/(label+'-main.c')).write_text('#include "types.h"\nextern void body(struct '+target+' *);\nint main(void){struct '+target+' p={'+initializer+'};body(&p);return p.a!=18 || p.b!=11'+retained+';}\n')
+   (w/(label+'-main.c')).write_text('#include "types.h"\nextern void body(struct '+target+' *);\nint main(void){struct '+target+' p={'+initializer+'};body(0);body(&p);return p.a!=18 || p.b!=11'+retained+';}\n')
    run(['clang-18','-O2',w/(label+'.bc'),w/(label+'-main.c'),'-o',w/(label+'-check')]);run([w/(label+'-check')])
    checks.append(dict(layout=label,native_host_value_check=True))
   (w/'indexed-body.c').write_text('#include "types.h"\nvoid indexed(struct record *p,long index){p[index].a+=p[index].b;}\n')

@@ -129,6 +129,7 @@ int main(int argc,char **argv) {
       if(store->getPointerOperand()==pointer)memory.push_back(store);continue;
      }
      if(isa<DbgInfoIntrinsic>(user))continue;
+     if(pointer==root.value&&isa<ICmpInst>(user))continue;
      if(auto *intrinsic=dyn_cast<IntrinsicInst>(user))if(intrinsic->getIntrinsicID()==Intrinsic::lifetime_start || intrinsic->getIntrinsicID()==Intrinsic::lifetime_end) {
       continue;
      }

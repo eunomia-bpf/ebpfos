@@ -70,6 +70,7 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
      continue;
     }
     if(isa<DbgInfoIntrinsic>(user))continue;
+    if(pointer==root&&isa<ICmpInst>(user))continue;
     if(auto *call=dyn_cast<CallBase>(user)) {
      auto *callee=call->getCalledFunction();auto found=owners.find(callee);
      

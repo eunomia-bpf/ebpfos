@@ -535,7 +535,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/replace.py:569,Unsupported JIT symbol section,none,deleted
 51a54a96bb,tools/aot/native_sequence.py:116,native relocation refers to an unemitted section,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:63,dynamic or mixed pointer requires another relayout policy,none,deleted
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Remaining: escaping or interpreted pointer requires another relayout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Remaining: non-memory use of derived field or interpreted pointer,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:92,Remaining: unresolved source field address,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:98,Remaining: source access crosses a field or object boundary,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:100,Remaining: missing retained field,none,pending
@@ -555,7 +555,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:134,pointer-valued field requires reference migration,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:138,pointer escape requires reference migration,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:143,unknown lifetime root,none,deleted
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:151,Remaining: escaping or interpreted pointer requires another relayout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:151,Remaining: non-memory use of derived field or interpreted pointer,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:158,"Remaining: source memory base, offset and empty-width preconditions",none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:163,Remaining: access is not a contiguous retained value group,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:189,unrepresentable source debug fragment,none,deleted
@@ -829,3 +829,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_body_records.py:31,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
 51a54a96bb,tools/eval/whole_image/scope_body_records.py:117,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
 51a54a96bb,tools/eval/whole_image/scope_body_records.py:118,"Copies reader, formatter source or compiler binary for equality/readback admission",none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Refuses an original object-base pointer comparison already present on the source path,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:151,Refuses an original object-base pointer comparison already present on the source path,none,deleted
