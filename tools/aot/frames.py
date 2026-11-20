@@ -30,8 +30,6 @@ def frames(path):
             cursor += 8
             size = shift = 0
             while True:
-                if cursor >= len(section.data) or shift >= 35:
-                    raise ValueError('invalid compiler stack-size record')
                 byte = section.data[cursor]
                 cursor += 1
                 size |= (byte & 127) << shift
@@ -39,8 +37,6 @@ def frames(path):
                     break
                 shift += 7
             names = locations.get(targets.get(address), [])
-            if not names:
-                raise ValueError('compiler stack record has no function')
             for name in names:
                 sizes[name] = size
     return sizes

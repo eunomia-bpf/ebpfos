@@ -1088,6 +1088,21 @@ long entry(long x) {
         ['llvm-readelf-18', '--elf-output-style=JSON', '--stack-sizes', obj]))[0]['StackSizes']
     expected = {name: row['Entry']['Size'] for row in records for name in row['Entry']['Functions']}
     assert frames(obj) == expected
+    # Decode a complete wide ULEB value and leave an unattributed record
+    # unassigned. Truncated records still fail at the actual byte read.
+    from tools.aot.elf import ELF, RELA
+    image=ELF.empty();image.header[2]=247
+    text=image.add_section('.text',b'\0'*8,flags=6,align=8)
+    image.add_global('frame',text,size=8);image.symbols[-1][1]=0x12
+    stack=image.add_section('.stack_sizes',b'\0'*8+b'\x80'*5+b'\x20'+b'\0'*8+b'\x01')
+    image.add_section('.rela.stack_sizes',RELA.pack(0,(1<<32)|2,0),kind=4,
+                      link=image.symtab,info=stack,align=8,entsize=RELA.size)
+    wide=tmp_path/'wide-frame.o';image.write(wide)
+    assert frames(wide)=={'frame':1<<40}
+    image.sections[stack].data=b'\0'*8+b'\x80'
+    image.write(wide)
+    with pytest.raises(IndexError):
+        frames(wide)
 
 
 def test_native_retention_does_not_import_unrelated_boot_storage(tmp_path):
