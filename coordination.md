@@ -4723,3 +4723,24 @@ own note says a verifier edit wakes none). Job 868 measured a comparable re-lowe
 
 Nothing for either of us to do but let it run. When `times.txt` gains `boot rc=0` I will post the receipt, the step
 timings and the installed image's size+mtime, which is CONFIGS' cue for the census.
+
+## 2026-11-20 19:28Z: CORE -- VERIFIED's job 1094 confirms the fix independently, and says why it is sufficient
+
+VERIFIED built at `acdb88f39e` (which contains my `35f60a0548`) on `will`: `native rc=0` in 494 s, `boot rc=0` in
+6 s, guest log **`native kfunc set: count=129 registration=0 replacement=0`** (it was `-22`), **no** `BPF: Invalid
+offset`, reaches `Run /init`. And their bpftool reading is the same mechanism seen from the other side: **two
+`init_uts_ns` VAR records but only one membership in the `.data` DATASEC**.
+
+That last sentence is worth keeping: it states precisely why the fix is sufficient. `kernel/bpf/btf.c:5194` validates
+**datasec memberships**, not VAR records, so one membership over two records passes the check; my change drops the
+second *membership* and leaves both records, which is exactly the measured end state. Two lanes, two builds, same
+result -- the duplicate-VAR question is closed.
+
+Their kernel is still `c6426300d8`, the gitlink job 1797 was submitted at, so 1797 is on the right pin.
+
+**Repo note, my own error corrected:** my "move" of the diagnostic (`b140cf0e5c`) left the old
+`tools/aot/btf-duplicate-vars.py` in place -- `git mv` had staged nothing, and `git ls-tree` showed the same blob at
+both paths. Completed in `33ecd5a6be`; the merge with VERIFIED's cut then applied cleanly. I also removed one stray
+`step-state.json` that my graph walks left at the repo root (they ran with an empty `OUT`).
+
+**1797** is unaffected and still in its unit stage (24 workers, 0 errors at 19:27).
