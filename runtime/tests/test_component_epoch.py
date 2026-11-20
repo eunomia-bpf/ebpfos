@@ -52,10 +52,38 @@ def test_unsupported_scope_keeps_epoch_request(prepared):
             assert failure.value.errno==errno.EOPNOTSUPP
 
 
-def test_callback_component_requires_its_version_pin():
+def test_native_epoch_adapters_do_not_add_preconditions(tmp_path):
     root=Path(__file__).resolve().parents[2]
-    result=subprocess.run(['python3',root/'tools/rt.py','components','update',
-        '--catalog','/unused','--component','code','--version-pin','/unused',
-        '--link-pin','/unused','--migration-component','callbacks'],capture_output=True,text=True)
-    assert result.returncode==2
-    assert '--migration-component requires --migration-version-pin' in result.stderr
+    source=tmp_path/'epoch.c'
+    source.write_text(r'''
+#include <assert.h>
+#include "object_epoch.h"
+#include "epoch_capture.h"
+static int apply(void *context,unsigned int action) {
+ int *value=context;*value+=action==RT_EPOCH_APPLY?10:-10;return 0;
+}
+int main(void) {
+ struct rt_epoch_object object={.version=7};int calls=0;
+ assert(rt_epoch_object_migrate(&object,1,2,apply,&calls)==0);
+ assert(object.version==2 && calls==10);
+ unsigned char frame[64]={0},backup[16]={0};void *targets[2];int payload=17;
+ struct rt_epoch_snapshot snapshot={.targets=targets,.backup=backup,
+  .capacity=2,.record_bytes=sizeof(payload)};
+ assert(rt_epoch_snapshot_begin(&snapshot,frame,0)==0);
+ assert(rt_epoch_snapshot_add(&snapshot,frame,&payload)==0);
+ rt_epoch_snapshot_finish(&snapshot,frame);
+ *(int *)rt_epoch_records(frame)=32;
+ assert(rt_epoch_snapshot_commit(&snapshot,frame,0)==0 && payload==32);
+ rt_epoch_snapshot_restore(&snapshot);assert(payload==17);
+ assert(rt_epoch_snapshot_enumerate(&snapshot,frame,0)==0);
+ assert(rt_epoch_snapshot_enumerate_add(&snapshot,&payload)==0);
+ rt_epoch_snapshot_enumerate_finish(&snapshot);
+ struct rt_epoch_snapshot *set[]={&snapshot};
+ assert(rt_epoch_snapshot_capture_all(set,1)==0);
+ payload=45;rt_epoch_snapshot_restore(&snapshot);assert(payload==17);
+ return 0;
+}
+''')
+    binary=tmp_path/'epoch'
+    subprocess.run(['clang-18','-O2','-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
+    subprocess.run([binary],check=True)

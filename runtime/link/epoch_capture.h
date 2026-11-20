@@ -2,41 +2,15 @@
 #ifndef RT_EPOCH_CAPTURE_H
 #define RT_EPOCH_CAPTURE_H
 #include "epoch_snapshot.h"
-/* Descriptors and address arrays are private Native control storage. All
- * populations must enumerate before any data buffer is written. This checks
- * declared virtual spans; allocation validity/lifetime and other mappings of
- * the same memory remain source-adapter contracts.
- */
-static inline int rt_epoch_capture_overlap(const void *a,__UINTPTR_TYPE__ bytes,
-                                           const void *b,__UINTPTR_TYPE__ other)
-{
- (void)a;(void)bytes;(void)b;(void)other;
- return 0;
-}
+/* Descriptors and address arrays are private Native control storage.
+ * Grouped enumeration records payloads before copying their data buffers. */
 static inline int rt_epoch_snapshot_enumerate(struct rt_epoch_snapshot *s,void *frame,unsigned int bytes)
 {
  s->ready=0;s->count=0;s->enumerated=0;s->captured=0;s->frame=frame;s->frame_bytes=bytes;
- int error=rt_epoch_snapshot_frame(s,bytes);if(error)return error;
- unsigned int storage=rt_epoch_snapshot_storage_bytes(s),target=rt_epoch_snapshot_target_bytes(s);
- if(storage<s->record_bytes||storage<target||s->capacity>(~0U-sizeof(struct rt_epoch_population_header))/storage||
-    s->capacity>(~0U-sizeof(struct rt_epoch_population_header))/target)return -22;
- if(s->capacity&&(!s->targets||!s->backup))return -22;
- if(s->preserved_count&&!s->preserved)return -22;
- unsigned int end=0;
- for(unsigned int i=0;i<s->preserved_count;++i){
-  const struct rt_epoch_range *p=&s->preserved[i];
-  if(!p->bytes||p->offset<end||p->offset>s->record_bytes||p->bytes>s->record_bytes-p->offset||
-     p->offset>target||p->bytes>target-p->offset)return -22;
-  end=p->offset+p->bytes;
- }
  return 0;
 }
 static inline int rt_epoch_snapshot_enumerate_add_state(struct rt_epoch_snapshot *s,void *payload,void *generation_state)
 {
- if(!s->targets)return -22;
- if(s->count>=s->capacity)return -7;
- int error=rt_epoch_snapshot_span(payload,rt_epoch_snapshot_storage_bytes(s));if(error)return error;
- error=rt_epoch_snapshot_overlaps(s,payload,rt_epoch_snapshot_storage_bytes(s));if(error)return error;
  s->targets[s->count]=payload;
  if(s->generation_field_count)s->generation_states[s->count]=generation_state;
  ++s->count;return 0;
@@ -45,43 +19,8 @@ static inline int rt_epoch_snapshot_enumerate_add(struct rt_epoch_snapshot *s,vo
 {return rt_epoch_snapshot_enumerate_add_state(s,payload,0);}
 static inline void rt_epoch_snapshot_enumerate_finish(struct rt_epoch_snapshot *s)
 {s->enumerated=1;}
-/* Check a writable data buffer against every payload and private control span.
- * Zero-capacity data arrays have no span; the source frame still has a header.
- */
-static inline int rt_epoch_capture_buffer(struct rt_epoch_snapshot *const *set,unsigned int count,
-                                          const void *buffer,__UINTPTR_TYPE__ bytes)
-{
- (void)set;(void)count;(void)buffer;(void)bytes;
- return 0;
-}
 static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const *set,unsigned int count)
 {
- __UINTPTR_TYPE__ control_bytes;
- if(!count||!set||__builtin_mul_overflow((__UINTPTR_TYPE__)count,sizeof(*set),&control_bytes))return -22;
- for(unsigned int i=0;i<count;++i){
-  struct rt_epoch_snapshot *s=set[i];
-  if(!s||s->count>s->capacity||
-     __builtin_mul_overflow((__UINTPTR_TYPE__)s->capacity,sizeof(*s->targets),&control_bytes)||
-     __builtin_mul_overflow((__UINTPTR_TYPE__)s->preserved_count,sizeof(*s->preserved),&control_bytes))return -22;
- }
- // Validate the whole transaction before clearing a hole or copying a value.
- for(unsigned int i=0;i<count;++i){
-  struct rt_epoch_snapshot *s=set[i];
-  const void *buffers[]={s->frame,s->backup};
-  __UINTPTR_TYPE__ sizes[]={s->frame_bytes,(__UINTPTR_TYPE__)s->capacity*rt_epoch_snapshot_storage_bytes(s)};
-  for(unsigned int b=0;b<2;++b){
-   int error=rt_epoch_capture_buffer(set,count,buffers[b],sizes[b]);if(error)return error;
-   for(unsigned int j=0;j<=i;++j){
-    struct rt_epoch_snapshot *p=set[j];
-    if(j<i||b){error=rt_epoch_capture_overlap(buffers[b],sizes[b],p->frame,p->frame_bytes);if(error)return error;}
-    if(j<i){error=rt_epoch_capture_overlap(buffers[b],sizes[b],p->backup,
-       (__UINTPTR_TYPE__)p->capacity*rt_epoch_snapshot_storage_bytes(p));if(error)return error;}
-   }
-  }
-  for(unsigned int j=0;j<s->count;++j)for(unsigned int p=0;p<i;++p){
-   int error=rt_epoch_snapshot_overlaps(set[p],s->targets[j],rt_epoch_snapshot_storage_bytes(s));if(error)return error;
-  }
- }
  for(unsigned int i=0;i<count;++i){
   struct rt_epoch_snapshot *s=set[i];unsigned int storage=rt_epoch_snapshot_storage_bytes(s);
   if(s->preserved_count){

@@ -44,3 +44,28 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/jobs/__main__.py:40,Rejects a nonpositive memory reference before Pueue receives it,none,deleted
 51a54a96bb,tools/eval/live_summary.py:90,Suppresses batch outcomes when receipt membership differs from the plan,none,deleted
 51a54a96bb,tools/eval/live_summary.py:94,Suppresses batch outcomes after native-output mismatch,none,deleted
+51a54a96bb,runtime/link/object_epoch.h:25,Object pointer and zero-version precondition,none,deleted
+51a54a96bb,runtime/link/object_epoch.h:26,Version tag equality skips migration,none,deleted
+51a54a96bb,runtime/link/object_epoch.h:27,Unexpected prior version refuses migration,none,deleted
+51a54a96bb,runtime/link/object_epoch.h:28,Null migration action precondition,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:46,Snapshot stride and capacity overflow admission gate,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:47,Snapshot frame byte-count precondition,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:96,Snapshot source target and allocator extent agreement gate,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:97,Snapshot capacity arithmetic overflow gate,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:100,Snapshot preserved-range pointer precondition,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:104,Snapshot preserved-range order and extent validation,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:122,Snapshot payload address and span precondition,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:137,Snapshot destination and previous-population pointer gate,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:138,Snapshot enumeration capacity refusal,none,deleted
+51a54a96bb,runtime/link/epoch_snapshot.h:145,Previous snapshot count and target validity gate,none,deleted
+51a54a96bb,runtime/link/epoch_capture.h:21,Capture storage and capacity extent agreement gate,none,deleted
+51a54a96bb,runtime/link/epoch_capture.h:23,Capture target backup and preserved-range pointer gates,none,deleted
+51a54a96bb,runtime/link/epoch_capture.h:28,Capture preserved-range order and extent validation,none,deleted
+51a54a96bb,runtime/link/epoch_capture.h:36,Capture target pointer and enumeration capacity preconditions,none,deleted
+51a54a96bb,runtime/link/epoch_capture.h:60,Grouped capture population count pointer and arithmetic preconditions,none,deleted
+51a54a96bb,runtime/link/epoch_capture.h:63,Grouped capture control-array count and arithmetic gates,none,deleted
+51a54a96bb,runtime/link/components.py:388,Migration callback component requires an independently pinned version,none,deleted
+51a54a96bb,runtime/link/static_population.h:25,Refuses static spans whose storage extent or dimension descriptors fail preflight,none,deleted
+51a54a96bb,runtime/link/static_population.h:30,Refuses zero dimensions and arithmetic-overflow preflight,none,deleted
+51a54a96bb,runtime/link/static_population.h:34,Refuses static enumeration exceeding extent or declared capacity,none,deleted
+51a54a96bb,runtime/link/static_population.h:36,Refuses static source addresses through the span preflight,none,deleted

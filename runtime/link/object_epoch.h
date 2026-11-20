@@ -3,8 +3,7 @@
 #define RT_OBJECT_EPOCH_H
 #include "epoch_population.h"
 /* Native owner metadata, separate from the managed payload. Version IDs name
- * the owner's prepared layout/conversion generations; the link plan retains
- * their BTF hashes. Zero is invalid, including during conversion or after free.
+ * the owner's prepared layout/conversion generations.
  *
  * Call only at first access, under the owner's existing exclusion, after all
  * operations/aliases using the previous layout have drained. Publish/cache
@@ -22,10 +21,6 @@ static inline void rt_epoch_object_forget(struct rt_epoch_object *object)
 static inline int rt_epoch_object_migrate(struct rt_epoch_object *object,
  unsigned long long from,unsigned long long to,rt_epoch_object_action action,void *context)
 {
- if(!object||!from||!to)return -22;
- if(object->version==to)return 0;
- if(object->version!=from)return -116;
- if(!action)return -22;
  object->version=0;
  int error=action(context,RT_EPOCH_APPLY);
  if(error){

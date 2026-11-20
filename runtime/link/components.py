@@ -384,8 +384,6 @@ def main(arguments=None):
         args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
         print(json.dumps(plan))
         return
-    if args.command == 'update' and args.migration_component and not args.migration_version_pin:
-        parser.error('--migration-component requires --migration-version-pin')
     from runtime.link.component_version import ComponentVersion, ComponentLink
     from runtime.link.native_component import NativeComponent
     try:
