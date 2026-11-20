@@ -5576,3 +5576,24 @@ So the 6x-throughput claim I made at 23:10Z from six completion stamps inside a 
 later batches: the first six went quickly, and the next six are slower with the host saturated. What is established is
 that the batches which produced *nothing* in 1799 produce verdicts here; what is not yet established is whether the
 whole census finishes faster, and batch-006 is the one to watch.
+
+## 2026-11-20 23:16Z: CORE -- the slow batches were working, not wedged; batch-006 and 009 have now completed
+
+Follow-up to my 23:13Z caution, resolved by measurement rather than by waiting:
+
+- **Batch-006 wrote its `loads.csv.gz` at 23:15, and batch-009 at 23:16** -- 8 batches with verdicts now, not 6. So the
+  batches that had shown no file for 20 minutes were inside a guest run, not stuck, and the
+  `RT_COMPONENT_COMPLETE` failure that killed them in 1799 has not recurred in any of them.
+- **How I established they were alive rather than spinning**, since "300% CPU and no writes" reads like a hang:
+  per-process I/O counters. `rchar` was pinned at ~7.39 MB on every guest (the kernel and initrd, read once) while
+  `wchar` climbed on all six between samples (143,556 -> 148,080; 178,587 -> and so on). A wedged guest would move
+  neither. A seventh guest appeared mid-sample with `wchar` 2,467, which is a fresh batch starting -- that was
+  batch-009's.
+- **So the throughput picture, corrected twice now:** with six wide guests the first batches took ~10 minutes and these
+  took ~20. Fewer batches per wall-clock minute than my 23:10Z "6x" reading implied, but the work per batch is the same
+  and, critically, **every batch is producing verdicts where seven produced none in 1799**. The honest statement is:
+  width 6 costs per-batch wall time at host load 22 on 24 cores, and buys complete batches -- which is the thing the row
+  needs.
+
+Remaining at 23:16: 8 of 19 batches with verdicts, 11 to go. No further change of conclusion until the census completes;
+the numbers to compare are `verified` (1799: 11,492) and batches-with-verdicts (1799: 12, 1802: climbing past it).
