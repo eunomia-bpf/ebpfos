@@ -643,7 +643,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Rebind one KOperation's ID/payload in census and the backend, and normalize each source module before provider imports merge their ID tables. | [koperation_rebind.h](../tools/componentizer/plan/koperation_rebind.h) |
 | Replay one retained verification batch or its short plan through the current loader; report actual rows, recorded tiers, OOM evidence and retained baseline admissions without changing the source census. | [batch_control.py](../tools/aot/batch_control.py) |
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
-| Count same-name-same-offset VAR duplicates per DATASEC in a built image's BTF; the kernel rejects the .data one, so a bootable image reads 0. | [btf-duplicate-vars.py](../tools/aot/btf-duplicate-vars.py) |
+| Count same-name-same-offset VAR duplicates per DATASEC in a built image's BTF; the kernel rejects the .data one, so a bootable image reads 0. One-off diagnostic for the 2026-11-20 duplicate-VAR defect; no pipeline step runs it. | [btf-duplicate-vars.py](../experiments/aot/btf-duplicate-vars.py) |
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
 | Build native and AOT kernels with Kbuild, completing Native detached BTF storage before linking; compile focused objects with the same configuration and LLVM recipe without replacing installed images. | [build.py](../tools/aot/build.py) |
