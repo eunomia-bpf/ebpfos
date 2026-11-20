@@ -1158,6 +1158,33 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from tools.eval.whole_image import context_readmission,context_report,context_finish,context_retire
+            import zipfile
+            context_root=root/'saved-context';context_raw=context_root/'raw';context_out=context_root/'out';context_work=context_root/'work'
+            for directory in [context_raw,context_out,context_work]:directory.mkdir(parents=True,exist_ok=True)
+            marker=context_work/'fixture-input';marker.write_bytes(b'retained input observation')
+            context_state=context_root/'.build/wk-whole-kernel/context-readmission-current.json';context_state.parent.mkdir(parents=True)
+            context_state.write_text(json.dumps(dict(raw=str(context_raw),out=str(context_out),build=str(context_work),phase='saved')))
+            (context_out/'preparation.csv').write_text('function,status,stage,reason\nfirst,refused,emit,recorded reason\nsecond,emitted,storage,recorded storage\n')
+            packed(context_raw/'body-admission-3/verified.json.gz',[])
+            archive=context_raw/'derived-inputs.zip'
+            with zipfile.ZipFile(archive,'w') as saved:saved.writestr('observation.txt','saved observation')
+            before_archive=archive.read_bytes()
+            with patch.object(context_readmission,'ROOT',context_root),patch('sys.stdout',io.StringIO()):context_readmission.main()
+            self.assertEqual(table(context_out/'counts.csv')[0]['selected'],'2')
+            with patch.object(context_report,'ROOT',context_root),patch.object(sys,'argv',['context-report',str(context_raw),str(context_out)]),patch('sys.stdout',io.StringIO()):context_report.main()
+            self.assertEqual(table(context_out/'counts.csv')[0]['selected_historical_names'],'2')
+            self.assertEqual(table(context_out/'counts.csv')[0]['compiled_bodies'],'0')
+            (context_out/'counts.csv').write_text('changed\n1\n')
+            with patch.object(context_finish,'ROOT',context_root),patch('sys.stdout',io.StringIO()):context_finish.main()
+            observed=table(context_out/'independent-readback.csv')
+            self.assertTrue(observed);self.assertTrue(all(row['reader_rc']=='0' for row in observed))
+            self.assertTrue(any(row['byte_identical']=='False' for row in observed))
+            with patch.object(context_retire,'ROOT',context_root),patch('sys.stdout',io.StringIO()):context_retire.main()
+            self.assertEqual(table(context_out/'build-retirement.csv')[0]['outputs_deleted'],'0')
+            self.assertEqual(marker.read_bytes(),b'retained input observation');self.assertEqual(archive.read_bytes(),before_archive)
+            self.assertFalse((context_out/'reader-observations/repository').exists())
+            self.assertEqual(json.loads(context_state.read_text())['phase'],'saved')
             from tools.eval.whole_image import open_image_frontier
             frontier_raw=root/'frontier-raw';frontier_raw.mkdir()
             frontier_out=root/'archive/experiments/wk-whole-kernel/open-image/frontier-raw';frontier_out.mkdir(parents=True)

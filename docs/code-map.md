@@ -2007,10 +2007,10 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide component load implementation; entry points `main`. | [component_load.c](../tools/eval/whole_image/component_load.c) |
 | Replace rebuilt component records and prepare one whole-image transaction. | [component_replay.py](../tools/eval/whole_image/component_replay.py) |
 | Use the shared source pipeline to distinguish body admission from entry refusal. | [context_admit.py](../tools/eval/whole_image/context_admit.py) |
-| Archive the scoped compiler inputs and replay body/entry reporting independently. | [context_finish.py](../tools/eval/whole_image/context_finish.py) |
-| Reprepare the measured context-repair cut through the ordinary shared compiler. | [context_readmission.py](../tools/eval/whole_image/context_readmission.py) |
+| Report retained context artifacts and current shared-reader observations. | [context_finish.py](../tools/eval/whole_image/context_finish.py) |
+| Read saved context-repair preparation outcomes without a private compiler copy. | [context_readmission.py](../tools/eval/whole_image/context_readmission.py) |
 | Summarize actual host entry refusals and separately attributed KVM body loads. | [context_report.py](../tools/eval/whole_image/context_report.py) |
-| Retire the scoped readmission build after its exact analysis and CSVs are pushed. | [context_retire.py](../tools/eval/whole_image/context_retire.py) |
+| Record retained context artifacts without deleting builds or replaying source copies. | [context_retire.py](../tools/eval/whole_image/context_retire.py) |
 | Retain reusable compiler inputs independently of the disposable node cache. | [durable_inputs.py](../tools/eval/whole_image/durable_inputs.py) |
 | Build the existing component entry tools; retain their small source closure. | [entry_tools.py](../tools/eval/whole_image/entry_tools.py) |
 | Keep the census sections of STATUS on one published measurement cohort. | [epoch_status.py](../tools/eval/whole_image/epoch_status.py) |

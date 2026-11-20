@@ -20,7 +20,7 @@ def main():
  records=[];subprograms=[];classes=Counter();body_classes=Counter();callees=Counter()
  for row in prepared:
   name=row['function'];body=by_name.get(name);verdict=body['verdict']if body else{}
-  cause='entry: unproved context transfer'if row['stage']=='emit'else'storage: no equal task_struct layout'
+  cause=(('entry: ' if row['stage']=='emit' else row['stage']+': ')+row.get('reason','unrecorded'))
   classes[cause]+=1
   if body and verdict['rc']:
    body_cause=verdict.get('load_verifier_class')or verdict.get('verifier_class')or'unknown'
@@ -54,22 +54,15 @@ def main():
  table(out,'entry-classes',[dict(cause=k,functions=classes[k],owner='P/RT'if k.startswith('entry:')else'U/P',scope='actual host preparation first stop; no body-verifier inference')for k in sorted(set(classes)|set(zeros),key=lambda k:(-classes[k],k))])
  table(out,'body-classes',[dict(cause=k,functions=n,owner='P/RT',scope='actual complete-object KVM first stop')for k,n in body_classes.most_common()])
  table(out,'native-callee-blockers',[dict(callee=k,functions_blocked=n,scope='actual native-call permission first stops; later stops censored')for k,n in callees.most_common()])
- counts=dict(selected_historical_names=46,host_context_refusals=22,host_storage_layout_refusals=24,compiled_bodies=22,own_body_admitted=sum(r['own_body_admitted']for r in records),complete_objects_admitted=sum(r['complete_object_admitted']for r in records),own_positive_helper_refused=sum(r['own_body_admitted']and not r['complete_object_admitted']for r in records),successful_KVM_guests=1,QEMU_attempts=2,pre_guest_source_failure=1,new_links=0,new_witnesses=0,emitted_closure_established=0)
+ counts=dict(selected_historical_names=len(prepared),host_context_refusals=sum(r['stage']=='emit' for r in prepared),
+  host_storage_layout_refusals=sum(r['stage']=='storage' for r in prepared),compiled_bodies=sum(r['compiled'] for r in records),
+  own_body_admitted=sum(r['own_body_admitted']for r in records),complete_objects_admitted=sum(r['complete_object_admitted']for r in records),
+  own_positive_helper_refused=sum(r['own_body_admitted']and not r['complete_object_admitted']for r in records),
+  successful_KVM_guests=state.get('successful_KVM_guests') if state is not None else None,
+  QEMU_attempts=None,pre_guest_source_failure=None,new_links=0,new_witnesses=0,emitted_closure_established=None)
  table(out,'counts',[counts])
- (out/'analysis.md').write_text('''# Context-transfer readmission after the boundary repair
-
- Raw: `'''+str(raw.relative_to(ROOT)if raw.is_relative_to(ROOT)else Path('results')/raw.name)+'''/`. P's real20-case-per-image experiment removes two false context preparations;its104 unsupported transfer interfaces intersect46 historically linked names. This scoped replay attempts those46 actual original bodies through the shared compiler against the repaired c1c7a8cd5 image. It does not replace the running whole-image compiler epoch or invent46 new verifier rejections.
-
-**Zero entries readmit:**22 preparations reach `emitted_native_contract_context_contract`;24 stop earlier because no equal native task_struct storage layout is established. [Every outcome](functions.csv),[normalized entry classes](entry-classes.csv). No missing type/storage binding is bypassed. The historical79 source receipts for46 names are withheld from the eligible headline,including3 scheduler and13 BusyBox-path names;new checked cohorts may readmit them. The one union retains3,526 names/260 historical execution witnesses. This is eligibility tightening,not proof that46 native semantics regressed.
-
-The22 real completed compiler objects are reused without recompilation in the shared source pipeline's verify phase. One real4CPU/4096MiB KVM guest on the same repaired image establishes **22 compiled /12 independently named own-body admissions /11 complete-object admissions**. Eleven objects reject a native call permission;five stop on queued_write_lock_slowpath. `r_stop` independently admits its own body,then its real global native-call helper rejects _raw_read_unlock. [Per-subprogram attribution](per-subprogram.csv),[actual callee ranking](native-callee-blockers.csv),[body first causes](body-classes.csv). No admitted object is published or executed:the independent entry-context obligation still refuses all22. Checked native imports remain;strict all-source/eBPF closure andsource equivalence are unproved. No placeholder body,verifier semantic relaxation,budget change ornew KOperation.
-
-Recorded image;LLVM18.1.3/BPFv4,frozen95c4 source plugins andP's repaired entry tools. Unchanged1M instruction limit,inherited2048-subprogram cap versus upstream256. [Tool/image identities](identities.csv),[retained source units](selected-sources.csv). Canonical whole IR/BTF/images are read in place. The preparation cut changes image andentry tools,so no isolated compiler-rule admission gain is inferred.
-
-Two earlier attempts remain raw:the first incorrectly reused a discarded unit.bc path andmade no guest call;the second launches QEMU but cannot boot because P retires the former image-build location. P's retained-input CSV locates the byte-identical produced image;the corrected attempt borrows it there,without copying an image orrecompiling the22 bodies. These are infrastructure failures,not verifier refusals. The successful actual loader receipts andper-function logs remain compressed. The retired-root lesson is updated withthis evidence.
-''')
- (raw/'report-source.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
- if state is not None:
-  state['phase']='measured:46 entry refusals;22 bodies/12 own/11 complete;0 new links;one real KVM guest';state['successful_KVM_guests']=1
-  (ROOT/'.build/wk-whole-kernel/context-readmission-current.json').write_text(json.dumps(state))
+ (out/'analysis.md').write_text('Saved context preparation and body-load observations.\n\n'+
+  f"{counts['selected_historical_names']} preparation records; {counts['compiled_bodies']} recorded compiled bodies; "+
+  f"{counts['own_body_admitted']} saved own-body admissions; {counts['complete_objects_admitted']} complete-object admissions.\n\n"+
+  'Source and entry diagnostics stay in their recorded rows. Missing body receipts remain unobserved; this reader performs no new compilation, guest run, publication or closure proof.\n')
  print(json.dumps(counts),flush=True)

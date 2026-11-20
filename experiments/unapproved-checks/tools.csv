@@ -777,3 +777,22 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/open_image_frontier.py:68,raise ValueError('published named-body audit disagrees'),none,deleted
 51a54a96bb,tools/eval/whole_image/open_image_frontier.py:97,raise ValueError('published batch count mismatch: '+key),none,deleted
 51a54a96bb,tools/eval/whole_image/open_image_frontier.py:77,raise ValueError('report reparse changed a measured flag'),none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:26,assert z.testzip()is None,none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:43,"assert p.returncode==0,p.stderr.decode()",none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:27,assert z.read('build/'+str(p.relative_to(work)))==p.read_bytes(),none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:28,assert z.read('symlinks/'+str(p.relative_to(work))).decode()==os.readlink(p),none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:29,assert z.read('borrowed-compiler-tools/'+p.name)==p.read_bytes(),none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:46,"assert p.read_bytes()==(out/p.name).read_bytes(),p.name",none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:37,Extracts and executes a private repository source copy,none,deleted
+51a54a96bb,tools/eval/whole_image/context_finish.py:18,Archives private build/source products as another copy,none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:32,assert archive.testzip() is None,none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:52,"assert command.returncode==0,command.stderr.decode()",none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:36,assert archive.read('build/'+str(p.relative_to(work)))==p.read_bytes(),none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:57,"assert p.read_bytes()==(out/p.name).read_bytes(),p.name",none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:38,assert archive.read('symlinks/'+str(p.relative_to(work))).decode()==os.readlink(p),none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:39,Deletes the scoped build through the obsolete retirement helper,none,deleted
+51a54a96bb,tools/eval/whole_image/context_retire.py:43,Extracts and executes a private repository source copy,none,deleted
+51a54a96bb,tools/eval/whole_image/context_readmission.py:25,assert len(selected)==46,none,deleted
+51a54a96bb,tools/eval/whole_image/context_readmission.py:51,"assert ready.exists(),(p.returncode,p.stderr.decode()[-2000:])",none,deleted
+51a54a96bb,tools/eval/whole_image/context_readmission.py:52,assert len(results)==46,none,deleted
+51a54a96bb,tools/eval/whole_image/context_readmission.py:32,Copies retained compiler tools into a private build,none,deleted
