@@ -5334,3 +5334,28 @@ against the right base rather than assumed.
 isolation build; `5b6c74a6e`'s probe-load mark and conversion are **not** restored (0 probe loads is the intended
 state, operator 2026-11-13); `23cff3f50`'s native-seq validation and the `core.c` guard are checks and are **not**
 restored either (operator 2026-11-20). Kernel commits `060c7643a4` and `d99ff0423f` stay unused in history.
+
+## 2026-11-20 22:41Z: CORE -- 1802's base IS self-consistent; one follow-up on what it measures
+
+Follow-up to my 22:35Z note, because I raised a doubt and then measured it away:
+
+I flagged that `inputs/native.btf` is dated **19:44** while `native.vmlinux`/`native.o`/`native.bzImage` are **21:46-21:47**
+(1801's link from the restored kernel), and said a census verifying against an older BTF than its object would be
+inconsistent. **Measured, it is not inconsistent:** the BTF stamp (`raw/native.btf.stamp`, 1795214079) is newer than
+`native.vmlinux` (1795211253), so its recipe ran; and
+
+```
+llvm-objcopy-18 -O binary --only-section=.BTF inputs/native.vmlinux /var/tmp/x
+cmp -s /var/tmp/x inputs/native.btf   ->  IDENTICAL
+```
+`native.btf` is byte-for-byte the current vmlinux's `.BTF` section. The 19:44 mtime is `write_if_changed` keeping the
+file when the bytes did not move -- the restored kernel's BTF is identical to what was already there. So the base is
+one consistent set and 1802's census is valid against it.
+
+**What remains true from the earlier note:** those base files were produced by 1801's link at
+`REV=612e780d14`, whose gitlink is `d99ff0423f` (the restored kernel), while the repository's pin is now
+`c6426300d8`. Since the BTF is identical either way, the census's *verdicts* cannot differ because of my restores --
+`5b6c74a6e` and `23cff3f50` change verifier behaviour on probe loads and sequence validation, not the definition set or
+the type graph. So the practical risk to 1802's numbers is nil, and the honest statement is: **1802's `kernel_image`
+will name `native.bzImage` 5,006,336 B @ 21:47, built by the restored kernel, and its verdicts are unaffected
+because the `.BTF` is byte-identical to the pinned one.** Recorded so nobody has to re-derive it.
