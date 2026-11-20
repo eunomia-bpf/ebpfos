@@ -40,6 +40,16 @@ NATIVE := $(T)/inputs/native.vmlinux
 # relinks the image and changes none of them, so it re-lowers no unit
 # (operator, 2026-11-18: "verifier 要确保不允许重新编译").
 BASE_FACTS := $(T)/inputs/native.btf $(T)/inputs/native-sections.tsv $(T)/inputs/percpu-layout.tsv
+# BASE_FACTS names this fact, and this file is also run on its own
+# (`make -f units.mk all`), where tree.mk's rule for it is not loaded. Without
+# a rule here make reported "No rule to make target .../native-sections.tsv,
+# needed by .../units/stages.mk" (jobs 1795 and 1796, 2026-11-20) whenever a
+# Native relink made the fact stale. The recipe is the same one tree.mk uses.
+$(T)/inputs/native-sections.tsv: $(T)/inputs/native.o tools/aot/tree.py $(T)/compiler/types.so
+	$(PYTHON) -m tools.aot.tree sections --tree $(T)
+$(T)/compiler/types.so: tools/componentizer/btf/btf_model.cpp tools/toolchain/targets.cmake
+	mkdir -p $(T)/compiler
+	$(PYTHON) -m tools.toolchain types.so --output $@
 MODULES := $(T)/inputs/source-modules.json
 # The assembler selects alternatives from the native image's captured features.
 FEATURES := $(wildcard $(T)/inputs/feature-bits.tsv)
