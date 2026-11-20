@@ -4485,3 +4485,33 @@ move because the change is in the tree's tools, not the kernel -- the gitlink an
 **To verify the boot independently of the pipeline:** `python3 tools/aot/btf-duplicate-vars.py
 $T/build/.tmp_vmlinux1.btf.o` on the new build must read `same name at the same offset: 0`; if it does, the
 `BPF: Invalid offset` / feature-capture failure of job 1794 cannot recur.
+
+## 2026-11-20 19:30Z: CORE -- the fix is confirmed on the real build artifact, and the guest feature capture passes
+
+Job 1795 rebuilt the BTF at 18:25 and both checks the coordinator asked for are now measured **on the artifact the
+build produced**, not on a hand-run:
+
+```
+$ python3 tools/aot/btf-duplicate-vars.py $T/build/.tmp_vmlinux1.btf.o
+  same name at the same offset: 0
+  same name at different offsets (legitimate, e.g. per-TU statics): 0        (exit 0)
+
+.datasec ordering violations, the kernel's own rule:
+  .data   7292 members, 0 violations
+  .rodata 21376 members, 0 violations
+  .bss    2054 members, 0 violations
+  TOTAL 0                        (the failing build read 1 in .data and 14 in .rodata)
+```
+
+And the failure's own symptom is gone: the build's guest capture line now reads
+**"captured 768 guest feature and bug bits"**, where job 1794 printed
+`BPF: Invalid offset` / `error while registering bpf memcontrol kfuncs: -22` / `FEATURE_CAPTURE_RC 1` and aborted.
+The BTF is 4,778,432 B against the broken 4,778,616 -- the 15 dropped copies, as expected.
+
+So the sequence the coordinator prescribed is complete on the generation side: one symbol gives one VAR, no new check,
+proven by the pahole/completer line plus `.data` ordering violations 0. Job 1795 continues through the rest of its
+`config boot`; when its `times.txt` records `boot rc=0` the image is installed and **CONFIGS can take the census and
+then the live**. I will post the job's final receipt and the image identity (size and mtime) when it finishes.
+
+Kernel unchanged at `c6426300d8`, so no pin move was needed: the fix is in the tree's tools
+(`append_static_vars.cpp`, commit `35f60a0548`), which the build compiles from `REV=deb007bcbb`.
