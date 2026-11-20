@@ -194,6 +194,14 @@ ret
             if name == 'first':
                 originals['first_alias'] = originals[name]
             entries.append(dict(function=name, object=str(obj), tier='trusted'))
+        if retained:
+            # Repeated absolute relocations describe the same pointer; the
+            # final linker writes the same value for both observations.
+            original=ELF(native)
+            for section in original.sections:
+                if section.header[1]==4 and section.name=='.rela.rodata':
+                    section.data+=section.data
+            original.write(native)
         output = work/'image.o'
         link(native, output, work/'tiers.csv', replacements=entries)
         image = ELF(output)
@@ -492,6 +500,19 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path, monkey
     result = subprocess.run(['clang-18', '-no-pie', str(source), str(output),
                              '-o', str(binary)], capture_output=True, text=True)
     assert result.returncode and 'secret' in result.stderr
+
+    source.write_text('extern int omitted; int original(int x){return x+omitted;}')
+    dangling=tmp_path/'dangling.o'
+    subprocess.run(['clang-18','-O2','-fno-pic','-fno-pie','-fno-addrsig','-ffunction-sections','-c',source,'-o',dangling],check=True)
+    assembly=tmp_path/'omitted.S'
+    assembly.write_text('.section .orc_unwind,"a",@progbits\n.globl omitted\n.type omitted,@object\nomitted: .long 7\n.size omitted,4\n.section .note.GNU-stack,"",@progbits\n')
+    metadata=tmp_path/'omitted.o';subprocess.run(['clang-18','-c',assembly,'-o',metadata],check=True)
+    combined=tmp_path/'dangling-with-metadata.o'
+    subprocess.run(['ld.lld-18','-r',dangling,metadata,'-o',combined],check=True)
+    link(native,output,tmp_path/'dangling.csv',replacements=[dict(function='original',object=str(combined),tier='trusted')])
+    source.write_text('int original(int);int main(void){return original(3);}')
+    result=subprocess.run(['clang-18','-no-pie',source,output,'-o',binary],capture_output=True,text=True)
+    assert result.returncode and 'omitted' in result.stderr
 
 
 def test_consumed_runtime_capture_removes_only_the_old_patch_operand(tmp_path):

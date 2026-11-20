@@ -376,38 +376,29 @@ def replace_entry_table(image, entry_sites, replaced):
 
     def data(position, size):
         section, offset = position
-        if not 0 < section < len(image.sections) or offset < 0:
-            raise ValueError('Invalid native entry table position')
         payload = image.sections[section].data
-        if offset + size > len(payload):
-            raise ValueError('Truncated native entry table')
         return payload[offset:offset+size]
 
     def position(index, addend=0):
         return image.symbol_sections[index], image.symbols[index][4]+addend
 
     def pointer(at):
-        data(at, 8)
         if at[0] not in records:
             rows = records[at[0]] = {}
             for section in image.sections:
                 if (section.header[1] == 4 and section.header[6] == image.symtab
                         and section.header[7] == at[0]):
                     for offset, info, addend in relocations(section):
-                        rows.setdefault(offset, []).append((info, addend))
-        rows = records[at[0]].get(at[1], [])
-        if len(rows) != 1 or rows[0][0] & 0xffffffff != 1:
-            raise ValueError('Native entry pointer needs one absolute relocation')
-        info, addend = rows[0]
+                        if info & 0xffffffff == 1:
+                            rows[offset] = (info, addend)
+        info, addend = records[at[0]][at[1]]
         return info >> 32, addend
 
     sites = []
-    count = definitions.get(fields[2])
+    count = definitions[fields[2]] if definitions else None
     if count is not None:
         number, = struct.unpack('<I', data(position(count), 4))
         if number:
-            if fields[0] not in definitions:
-                raise ValueError('Native entry table has no functions pointer')
             table = position(*pointer(position(definitions[fields[0]])))
             data(table, number*8)
             offsets = bytes([4])*number
@@ -417,8 +408,6 @@ def replace_entry_table(image, entry_sites, replaced):
                 symbol, addend = pointer((table[0], table[1]+index*8))
                 if position(symbol, addend) not in replaced:
                     sites.append((symbol, addend, offset))
-    elif definitions:
-        raise ValueError('Native entry table has no count')
     sites.extend((symbol, 0, offset | 0x80) for symbol, offset, _ in entry_sites)
     if not sites and not definitions and not entry_sites:
         return
@@ -556,13 +545,15 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                 elif number not in referenced:
                     continue
                 else:
-                    raise ValueError('Unsupported JIT symbol section: '+spelling)
+                    # This section is regenerated or omitted from the import.
+                    # Leave its referenced symbol for the ordinary final link.
+                    mapped = 0
             else:
                 mapped = section_map[section]
             copied = symbol.copy()
             copied[0] = len(strings.data)
             strings.data += spelling.encode()+b'\0'
-            copied[4] += section_bias.get(section, 0)
+            copied[4] = (copied[4] + section_bias.get(section, 0)) if mapped else 0
             copied[3] = mapped if mapped < 0xff00 else 0xffff
             symbol_map[number] = len(image.symbols)
             names.setdefault(spelling, []).append(len(image.symbols))

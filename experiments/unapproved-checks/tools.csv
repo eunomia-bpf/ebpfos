@@ -528,11 +528,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/native_sequence.py:34,Refuses native-sequence metadata by extra magic version and reserved-field predicates before ordinary decoding,none,deleted
 51a54a96bb,tools/aot/replace.py:109,Remaining: Native patch table needs its image BTF layout,none,pending
 51a54a96bb,tools/aot/replace.py:124,Remaining: Reference to removed native patch record,none,pending
-51a54a96bb,tools/aot/replace.py:375,Remaining: Invalid native entry table position,none,pending
-51a54a96bb,tools/aot/replace.py:395,Remaining: Native entry pointer needs one absolute relocation,none,pending
-51a54a96bb,tools/aot/replace.py:405,Remaining: Native entry table has no functions pointer,none,pending
-51a54a96bb,tools/aot/replace.py:416,Remaining: Native entry table has no count,none,pending
-51a54a96bb,tools/aot/replace.py:569,Remaining: Unsupported JIT symbol section,none,pending
+51a54a96bb,tools/aot/replace.py:375,Invalid native entry table position,none,deleted
+51a54a96bb,tools/aot/replace.py:395,Native entry pointer needs one absolute relocation,none,deleted
+51a54a96bb,tools/aot/replace.py:405,Native entry table has no functions pointer,none,deleted
+51a54a96bb,tools/aot/replace.py:416,Native entry table has no count,none,deleted
+51a54a96bb,tools/aot/replace.py:569,Unsupported JIT symbol section,none,deleted
 51a54a96bb,tools/aot/native_sequence.py:116,Remaining: native relocation refers to an unemitted section,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:63,dynamic or mixed pointer requires another relayout policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Remaining: escaping or interpreted pointer requires another relayout policy,none,pending
@@ -596,3 +596,4 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/component_link/native_version.cpp:327,module assembly defines an unbound,none,deleted
 51a54a96bb,tools/componentizer/component_link/native_version.cpp:331,module assembly defines a non-export,none,deleted
 51a54a96bb,tools/componentizer/component_link/native_version.cpp:335,selected body uses its static-call,none,deleted
+51a54a96bb,tools/aot/replace.py:378,Native entry table byte extent preflight before ordinary unpacking,none,deleted
