@@ -225,6 +225,17 @@ and returns silently when `QMP()` raises `OSError`, while guests finish in about
 36 s. `executed_while_published` is therefore a sampling fact, not image
 evidence, and column 5 does not depend on it.
 
+### The arm spans two loader binaries
+
+`/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link` was replaced at
+2026-11-20 04:58:28 (`runtime/link/image_link.c` last changed 04:58:24,
+`4a45e2e49b`). Live task 1620 started at 23:06:23, and every guest executes that
+binary **by path**, so the arm is one transaction built by two loader revisions:
+3,708 pieces wrote their receipt before the swap and 1,200 after (latest
+05:19:33). The publication ratio is the same either side, so the swap did not
+change the outcome class — but the row is one arm, two loaders, and says so
+here for the same reason the checkout boundary below is recorded.
+
 ### The arm ran under later checkout contents than it started with
 
 Pieces launched after 2026-11-20 02:23 executed the modules imported at
