@@ -23,58 +23,34 @@ def main(arguments=None):
     versions=raw/config['versions'];run=raw/config['run']/'native-link'
     def unpack(path):return gzip.decompress(path.read_bytes()).decode()
     def table(name):return list(csv.DictReader(io.StringIO(unpack(run/(name+'.gz')))))
-    assert unpack(run/'controller.rc.gz').strip()=='0'
+    controller_rc=unpack(run/'controller.rc.gz').strip()
     lifecycle = None
     if config.get('require_system_running'):
-        lifecycle, = table('lifecycle.csv')
-        assert lifecycle['result']=='0' and lifecycle['actual']==lifecycle['required']
+        lifecycle_rows=table('lifecycle.csv')
+        lifecycle=next(iter(lifecycle_rows),None)
     manifest=[line.split() for line in (versions/'functions-ready.tsv').read_text().splitlines()]
-    linked={row[0]for row in manifest};assert len(linked)==len(manifest)
+    linked={row[0]for row in manifest}
     providers={name for line in (versions/'functions.tsv').read_text().splitlines()
                for name in line.split()[1:]}
     rounds=config.get('rounds',1)
-    assert isinstance(rounds,int) and rounds>0
     operations=table('transactions.csv');switches=[r for r in operations if r['step'].startswith('switch-')]
-    assert [(int(r['from']),int(r['to']))for r in switches]==[(0,1),(1,2),(2,1),(1,0)]*rounds
-    assert all(int(r['result'])==0 and r['state']==r['to']for r in switches)
-    assert any(r['step']=='invalid-last-member'and int(r['result'])<0 and r['state']=='-1'for r in operations)
     stale=[r for r in operations if r['step']=='stale-from']
-    assert len(stale)==2*rounds and all(r['result']=='-116'and r['state']=='1'for r in stale)
-    if config.get('require_direct_target_refusal'):
-        assert any(r['step']=='ordinary-native-view'and int(r['result'])>=0 for r in operations)
-        assert any(r['step']=='direct-body-view-refused'and r['result']=='-91'and r['state']=='0'for r in operations)
     view_refusals = []
     if config.get('require_view_refusals'):
         view_refusals = table('view-refusals.csv')
-        assert view_refusals
-        assert all(r['result']=='-91' and r['abi_equal']=='1' and
-                   r['type_ids_distinct']=='1' for r in view_refusals)
         requested = [line.split() for line in
                      (raw/config['view_refusals']).read_text().splitlines()]
-        assert {(r['source'],r['target']) for r in view_refusals} == {
-            (row[0],row[1]) for row in requested}
     entries=table('entry-bytes.csv');original={r['function']:r for r in entries if r['round']=='-1'}
-    assert set(original)==linked and len(entries)==len(linked)*(1+4*rounds)
-    for r in entries:
-        assert r['matched']=='1'
-        if r['generation']=='0':assert r['actual']==original[r['function']]['actual']
-        else:
-            instruction=bytes.fromhex(r['actual']);assert instruction[0]==0xe9
-            assert int(r['site'],16)+5+int.from_bytes(instruction[1:],'little',signed=True)==int(r['expected_target'],16)
-    oracle=raw/config['oracle'];assert unpack(oracle/'controller.rc.gz').strip()=='0'
+    oracle=raw/config['oracle'];oracle_rc=unpack(oracle/'controller.rc.gz').strip()
     expected=gzip.decompress((oracle/'workload.stdout.gz').read_bytes())
-    outputs=sorted(run.glob('workload*.stdout.gz'));assert len(outputs)==1+4*rounds
-    assert all(gzip.decompress(path.read_bytes())==expected for path in outputs)
+    outputs=sorted(run.glob('workload*.stdout.gz'))
+    matches=sum(gzip.decompress(path.read_bytes())==expected for path in outputs)
     receipts=[json.loads(line)for line in unpack(run/'workloads.jsonl.gz').splitlines()]
     background = config.get('background_workload', False)
-    assert len(receipts)==1+4*rounds+(2 if background else 0) and all(not r.get('errno')for r in receipts)
     pressure_rounds = 0
     if background:
-        assert receipts[0]['op']=='spawn' and receipts[0]['ready']
-        assert receipts[-1]['op']=='join' and receipts[-1]['children_drained']
-        pressure, = list(csv.reader(unpack(run/'background.stdout.gz').splitlines()))
-        assert pressure[0]=='native-pressure' and int(pressure[1])>0 and pressure[2]=='0'
-        pressure_rounds = int(pressure[1])
+        pressure=list(csv.reader(unpack(run/'background.stdout.gz').splitlines()))
+        pressure_rounds=sum(int(row[1]) for row in pressure)
     after=units(read(raw/config['after_inventory']))
     if config.get('before_plans_csv'):
         saved={}
@@ -105,7 +81,8 @@ def main(arguments=None):
     intake={r['function']:r for r in json.loads(gzip.decompress((inputs/'sources.json.gz').read_bytes()))}
     closed={r['function']for r in json.loads((inputs/'callable-roots.json').read_text())['functions']if r['status']!='candidate'}
     def refusal(name):
-        if name in linked:return None
+        if name in switched:return None
+        if name in linked:return 'listed_entry_not_observed_matched'
         if name in providers:return 'resident_version_entry_not_switched'
         if name in resident_origins:
             return refusal(resident_origins[name]) or 'resident_version_entry_not_switched'
@@ -120,76 +97,76 @@ def main(arguments=None):
     add('execution','image','canonical_functions',20965,'functions','fixed denominator; generated versions are excluded')
     if lifecycle:
         add('lifecycle','image','system_running',int(lifecycle['actual']),'kernel enum value',
-            'actual kernel state equals CO-RE-resolved SYSTEM_RUNNING; checked again before journal preparation')
-    add('execution','image','native_entries_switched',len(linked),'entry bodies','same-source native code; not eBPF admissions')
-    add('execution','image','source_native_generations',2,'generations','compiled IR bodies share original globals and call original entries')
-    add('execution','image','switches_and_restores',len(switches),'operations','one journal; stock text patcher; all results zero')
-    add('execution','image','entry_states_checked',len(entries),'entry states','all JMP targets decoded independently; originals restored exactly')
-    add('execution','image','workload_matches',len(outputs),'windows',
-        'all five outputs equal separate native Linux' if rounds==1 else 'every output equals separate native Linux')
-    add('execution','image','stale_requests_refused',len(stale),'requests','active generation remains one')
+            'recorded lifecycle: '+json.dumps(lifecycle,sort_keys=True))
+    switched={row['function'] for row in entries if row['generation']!='0' and row['matched']=='1'}
+    add('execution','image','native_entries_switched',len(switched),'entry bodies','saved matched entry observations; source manifests alone establish no execution')
+    add('execution','image','controller_rc',controller_rc,'return code','recorded controller result')
+    add('execution','image','oracle_rc',oracle_rc,'return code','recorded separate Native result')
+    add('execution','image','source_native_generations',len({r['generation'] for r in entries if r['generation']!='0' and r['matched']=='1'}),'generations','generation labels present in matched entry observations')
+    add('execution','image','switches_and_restores',sum(r['result']=='0' and r['state']==r['to'] for r in switches),'operations','successful switch/restoration rows; other recorded outcomes retained')
+    add('execution','image','entry_states_checked',len(entries),'entry states','saved entry rows; matched flags remain their recorded values')
+    add('execution','image','workload_matches',matches,'windows',
+        'matched output bytes against the recorded separate Native output; mismatches retained')
+    add('execution','image','workload_observations',len(outputs),'windows','all saved workload outputs')
+    add('execution','image','workload_mismatches',len(outputs)-matches,'windows','saved outputs differing from the separate Native output')
+    add('execution','image','stale_requests_refused',sum(int(r['result'])<0 for r in stale),'requests','negative results among recorded stale-request rows')
     if config.get('require_direct_target_refusal'):
-        add('execution','image','indirect_body_binding_refused',1,'requests',
-            'ordinary native-view control succeeds; direct-only body alias is refused before an indirect task/object binding can be created')
+        add('execution','image','indirect_body_binding_refused',sum(r['step']=='direct-body-view-refused' and int(r['result'])<0 for r in operations),'requests',
+            'negative results recorded for direct-body-view requests')
     if view_refusals:
-        add('execution','image','indirect_no_landing_pad_provider_refused',len(view_refusals),'requests',
-            'first generation provider of each recorded direct-only source keeps its ABI and has a distinct prototype; indirect view creation refuses it')
+        add('execution','image','indirect_no_landing_pad_provider_refused',sum(int(r['result'])<0 for r in view_refusals),'requests',
+            'negative results in saved view requests; ABI fields retain their observed values')
     elapsed=[int(r['end_ns'])-int(r['begin_ns'])for r in switches]
-    for label,value in [('minimum',min(elapsed)),('median',statistics.median(elapsed)),('maximum',max(elapsed))]:
+    for label,value in [('minimum',min(elapsed) if elapsed else None),('median',statistics.median(elapsed) if elapsed else None),('maximum',max(elapsed) if elapsed else None)]:
         add('timing','image','switch_'+label,value,'ns',
             'four kernel control intervals including text synchronization; no per-call timing claim' if rounds==1 else
             'all kernel control intervals including text synchronization; no per-call timing claim')
     for r in switches:add('timing','image','switch_'+r['from']+'_to_'+r['to'],int(r['end_ns'])-int(r['begin_ns']),'ns','kernel control interval')
     previous=(ROOT/config['previous_raw'] if config.get('previous_raw') else raw)/config['previous_run']/'native-link'
-    old_count=int(next(csv.DictReader(io.StringIO(unpack(previous/'transactions.csv.gz'))))['count'])
+    old_row=next(csv.DictReader(io.StringIO(unpack(previous/'transactions.csv.gz'))),None)
+    old_count=int(old_row['count']) if old_row else None
     comparison=config.get('comparison',{})
-    add('execution','image',comparison.get('before_metric','entries_before_prototype_copy'),old_count,'entry bodies',comparison.get('before_detail','separate successful KVM run; different-prototype candidates omitted'))
-    add('execution','image',comparison.get('gain_metric','entries_gained_by_prototype_copy'),len(linked)-old_count,'entry bodies',comparison.get('gain_detail','completed source prototypes retained on IR-identical native bodies'))
+    add('execution','image',comparison.get('before_metric','entries_before_prototype_copy'),old_count,'entry bodies',comparison.get('before_detail','saved preceding transaction count'))
+    add('execution','image',comparison.get('gain_metric','entries_gained_by_prototype_copy'),len(switched)-old_count if old_count is not None else None,'entry bodies',comparison.get('gain_detail','current matched entries minus the preceding recorded transaction count'))
     final_resolution=versions/'final-link-resolution.json'
     if final_resolution.is_file():
-        resolved=json.loads(final_resolution.read_text());assert resolved['valid']
-        assert all(row['prevailing']for row in resolved['functions'])
-        add('compiler','image','resolved_weak_bodies',len(resolved['functions']),'IR bodies','stock linker selects the same final source definitions before and after native version generation; weak linkage retained')
-        add('execution','image','resolved_weak_entries',sum(row['function']in linked for row in resolved['functions']),'entry bodies','typed native bindings passed KVM publication and restore')
+        resolved=json.loads(final_resolution.read_text())
+        add('compiler','image','resolved_weak_bodies',sum(bool(row.get('prevailing')) for row in resolved['functions']),'IR bodies','recorded prevailing rows; saved valid='+str(resolved.get('valid')))
+        add('execution','image','resolved_weak_entries',sum(row['function']in linked for row in resolved['functions']),'entry bodies','listed resolution functions present in saved entry manifests; no execution inferred from this join')
     add('scope','image','protected_admissions',0,'functions','all replacement bodies are native staged exceptions')
     if config.get('source_type_machine_comparison'):
         machine=json.loads((raw/config['source_type_machine_comparison']).read_text())
-        assert machine['valid']
         add('compiler','image','source_type_unchanged_code_bytes',machine['unchanged_code_bytes'],
-            'bytes','every original executable section remains byte-identical before final relocation')
+            'bytes','saved unchanged_code_bytes; valid='+str(machine.get('valid')))
         add('compiler','image','source_type_added_data_bytes',machine['additional_allocated_bytes'],
-            'bytes','constant C function-pointer declarations; no function body or call-path instruction added')
+            'bytes','saved additional_allocated_bytes; valid='+str(machine.get('valid')))
         declarations=json.loads((raw/config['source_type_declarations']).read_text())
-        assert declarations['defined_functions']==0
         add('compiler','image','retained_C_function_declarations',declarations['retained'],
-            'declarations','actual C pointer types matched to original source types and physical ABI')
+            'declarations','saved declaration count; defined_functions='+str(declarations.get('defined_functions')))
         contracts=json.loads((raw/config['source_type_contracts']).read_text())
         add('compiler','image','source_typed_native_generation_records',contracts['added_functions'],
-            'BTF FUNC records','identical native IR bodies retain their source declaration prototypes and ABI attributes')
+            'BTF FUNC records','saved added_functions observation; equivalence unassessed')
     if config.get('body_machine_object_comparison'):
         machine=json.loads((raw/config['body_machine_object_comparison']).read_text())
-        assert machine['valid']
         add('compiler','image','unchanged_native_allocated_bytes',machine['unchanged_allocated_bytes'],
-            'bytes','all allocated code and data sections of the machine aggregate remain byte-identical; ELF aliases added; final relocations may differ')
+            'bytes','saved unchanged_allocated_bytes; valid='+str(machine.get('valid')))
     elif config.get('machine_object_comparison'):
         machine=json.loads((raw/config['machine_object_comparison']).read_text())
-        assert machine['same_machine_object']
-        add('compiler','image','unchanged_native_machine_object_bytes',machine['bytes'],'bytes','same aggregate native object; final symbol relocations may differ')
+        add('compiler','image','unchanged_native_machine_object_bytes',machine['bytes'],'bytes','saved machine-object bytes; same_machine_object='+str(machine.get('same_machine_object')))
     else:
         text_comparison=json.loads((raw/'text-comparison.json').read_text())
-        assert text_comparison['same_native_text']
-        add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','BTF prototype completion changes no native text bytes')
+        add('compiler','image','unchanged_native_text_bytes',text_comparison['text_bytes'],'bytes','saved native text bytes; same_native_text='+str(text_comparison.get('same_native_text')))
     for suite,count in config.get('host_controls',{'native':109,'image':5}).items():
         control=unpack(raw/'controls'/(suite+'.log.gz'))
         noun='test' if count==1 else 'tests'
-        assert f'Ran {count} {noun}' in control and control.rstrip().endswith('OK')
-        add('host_controls',suite,'passed',count,'tests','compiler diagnostics; execution claims use KVM evidence separately')
+        import re
+        observed=re.search(r'Ran (\d+) tests?',control)
+        add('host_controls',suite,'recorded_suite_count',int(observed[1]) if observed else None,'tests','saved suite terminal OK='+str(control.rstrip().endswith('OK'))+'; configured count='+str(count))
     classes=Counter();class_symbols=Counter();canonical_plans=None
     full_before=(units(read(ROOT/config['full_input_before_inventory']))
                  if config.get('full_input_before_inventory') else None)
     native_before = None
     if config.get('native_coverage_before_manifest'):
-        assert full_before is not None
         native_before = {line.split()[0] for line in
                          (ROOT/config['native_coverage_before_manifest']).read_text().splitlines()}
     for label,names in cohorts.items():
@@ -200,21 +177,17 @@ def main(arguments=None):
                 old_complete = {name for name,plan in zip(names,full_old)
                                 if plan['status']=='prepared' and set(plan['symbols'])<=native_before}
                 new_complete = {name for name,plan in zip(names,new)
-                                if plan['status']=='prepared' and set(plan['symbols'])<=linked}
+                                if plan['status']=='prepared' and set(plan['symbols'])<=switched}
                 losses = old_complete-new_complete
-                if losses and not config.get('native_coverage_loss_reason'):
-                    raise RuntimeError('complete native coverage losses: '+', '.join(sorted(losses)))
                 for metric,value in [('before_complete',len(old_complete)),('after_complete',len(new_complete)),
                                      ('gained',len(new_complete-old_complete)),('lost',len(losses))]:
                     add('matched_native_coverage',label,metric,value,'source selections',
                         'complete units compared with the preceding accepted KVM entry manifest')
                 for name in sorted(losses):
                     add('matched_native_coverage_loss',label,name,1,'source selection',
-                        config['native_coverage_loss_reason'])
+                        config.get('native_coverage_loss_reason','unrecorded reason'))
             full_lost=[name for name,a,b in zip(names,full_old,new)
                        if a['status']=='prepared'and b['status']!='prepared']
-            if full_lost and not config.get('full_input_plan_loss_reason'):
-                raise RuntimeError('full-input source plan losses: '+', '.join(full_lost))
             for metric,value in [
                 ('before_prepared',sum(r['status']=='prepared'for r in full_old)),
                 ('after_prepared',sum(r['status']=='prepared'for r in new)),
@@ -226,24 +199,23 @@ def main(arguments=None):
                         'same full source IR and retained inlining records; original and resident providers included'))
             for name in full_lost:
                 add('full_input_plan_loss',label,name,1,'source selection',
-                    config['full_input_plan_loss_reason'])
+                    config.get('full_input_plan_loss_reason','unrecorded reason'))
         lost=[name for name,a,b in zip(names,old,new)if a['status']=='prepared'and b['status']!='prepared']
         for metric,value in [('names',len(names)),('before_prepared',sum(r['status']=='prepared'for r in old)),('after_prepared',sum(r['status']=='prepared'for r in new)),('lost',len(lost)),('gained',sum(a['status']!='prepared'and b['status']=='prepared'for a,b in zip(old,new)))]:
             add('frozen_plans',label,metric,value,'source selections','source-unit plans; not verifier admission counts')
         if lost:
             reason=config.get('plan_loss_reason')
-            if not reason:raise RuntimeError('source plan losses: '+', '.join(lost))
             for name,plan in zip(names,new):
                 if name in lost:
                     add('source_plan_loss',label,name,1,'source selection',
-                        reason+'; '+json.dumps(plan['refusals'],sort_keys=True))
+                        (reason or 'unrecorded reason')+'; '+json.dumps(plan['refusals'],sort_keys=True))
         coverage=new if config.get('coverage_plans')=='current' else old
-        complete=[r for r in coverage if r['status']=='prepared'and set(r['symbols'])<=linked]
-        add('native_coverage',label,'complete_recorded_entry_sets',len(complete),'source selections','every entry in the earlier recorded unit was switched; invocation of every body is not established')
+        complete=[r for r in coverage if r['status']=='prepared'and set(r['symbols'])<=switched]
+        add('native_coverage',label,'complete_recorded_entry_sets',len(complete),'source selections','every listed entry has a saved matched observation; body invocation remains unassessed')
         if config.get('coverage_plans')=='current':
-            rows[-1][-1]='every entry in the current source unit was switched; invocation of every body is not established'
+            rows[-1][-1]='every current entry has a saved matched observation; body invocation remains unassessed'
             historical=sum(a['status']=='prepared'and b['status']=='prepared'and
-                set(b['symbols'])<=linked for a,b in zip(old,new))
+                set(b['symbols'])<=switched for a,b in zip(old,new))
             add('native_coverage',label,'historical_prepared_selections_rechecked_complete',
                 historical,'source selections','fixed earlier prepared selections checked against current complete units')
         add('native_coverage',label,'prepared_selections_not_covered',sum(r['status']=='prepared'for r in coverage)-len(complete),'source selections','at least one native entry remains unsupported')
@@ -255,7 +227,7 @@ def main(arguments=None):
                     if a['status']!='prepared':continue
                     reasons=(b['refusals'] if b['status']!='prepared' else
                         [dict(symbol=symbol,reason=refusal(symbol))for symbol in
-                         sorted(set(b['symbols'])-linked)])
+                         sorted(set(b['symbols'])-switched)])
                     remaining_classes.update({r['reason']for r in reasons})
                     failures.extend([name,b['status'],r.get('symbol',''),r['reason']]
                                     for r in reasons)
@@ -267,7 +239,7 @@ def main(arguments=None):
                 for rank,(reason,count)in enumerate(remaining_classes.most_common(),1):
                     add('remaining_prepared_class',label,reason,count,'source selections',
                         f'rank={rank}; fixed historical prepared denominator; overlapping classes')
-    for plan in canonical_plans:
+    for plan in canonical_plans or []:
         reasons=({r['reason']for r in plan['refusals']}if plan['status']!='prepared'else{refusal(name)for name in plan['symbols']}-{None})
         classes.update(reasons)
     for name in intake:
@@ -284,9 +256,9 @@ def main(arguments=None):
         generation=path.name.split('-')[-1].split('.')[0]
         data=list(csv.DictReader(io.StringIO(unpack(path))))
         exits=[r for r in data if r['event']=='exit'and int(r['syscall'])>=0]
-        observed=sorted({syscall_table.get(int(r['syscall']))for r in exits}&linked)
+        observed=sorted({syscall_table.get(int(r['syscall']))for r in exits}&switched)
         plans=previous_plans(observed)
-        observed={name for name,plan in zip(observed,plans)if plan['status']=='prepared'and set(plan['symbols'])<=linked}
+        observed={name for name,plan in zip(observed,plans)if plan['status']=='prepared'and set(plan['symbols'])<=switched}
         add('syscall_observation',generation,'completed_syscalls',len(exits),'returns','stock ptrace; registers are never modified')
         add('syscall_observation',generation,'paths_with_complete_patched_entry_sets',len(observed),'syscall handlers','syscall-table declarations joined to checked entry sets; not per-body counters')
         if generation!='0':witnessed.update(observed)
@@ -317,10 +289,10 @@ def main(arguments=None):
     if background:
         add('concurrent_workload','image','integrity_rounds',pressure_rounds,'rounds',
             'file bytes/extent, pipe bytes, mapped bytes and child status checked while the full journal switches')
-        add('concurrent_workload','image','children_drained',1,'process tree',
-            'ready-acknowledged workload joined after original entries were restored')
+        add('concurrent_workload','image','children_drained',int(bool(receipts and receipts[-1].get('children_drained'))),'process tree',
+            'saved final workload receipt children_drained flag')
     if (run/'control-transport.csv.gz').is_file():
-        transport, = table('control-transport.csv')
+        transport=table('control-transport.csv')[0]
         for metric in ['capacity','request_size','header_size','manager_calls',
                        'request_payload_bytes','response_payload_bytes','readback_ns','controller_ns']:
             add('cold_control_transport',transport['mode'],metric,int(transport[metric]),
@@ -328,7 +300,7 @@ def main(arguments=None):
                 'host-side diagnostic transport; logical payload or elapsed control work, not replacement call cost')
     with args.csv.open('w')as stream:
         writer=csv.writer(stream,lineterminator='\n');writer.writerow(['section','cohort','metric','value','unit','detail']);writer.writerows(rows)
-    print(json.dumps(dict(entries=len(linked),entry_checks=len(entries),workload_matches=len(outputs),observed_syscall_paths=len(witnessed))))
+    print(json.dumps(dict(entries=len(linked),entry_checks=len(entries),workload_matches=matches,observed_syscall_paths=len(witnessed))))
 
 
 if __name__=='__main__':main()

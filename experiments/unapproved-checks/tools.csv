@@ -674,3 +674,40 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:151,"if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:154,"if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:158,"if(alignment>available)throw std::runtime_error(""atomic side-field alignment is insufficient"");",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:26,assert unpack(run/'controller.rc.gz').strip()=='0',none,deleted
+51a54a96bb,runtime/native/native_image_report.py:32,assert len(linked)==len(manifest),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:36,"assert isinstance(rounds,int) and rounds>0",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:38,"assert [(int(r['from']),int(r['to']))for r in switches]==[(0,1),(1,2),(2,1),(1,0)]*rounds",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:39,assert all(int(r['result'])==0 and r['state']==r['to']for r in switches),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:40,assert any(r['step']=='invalid-last-member'and int(r['result'])<0 and r['state']=='-1'for r in operations),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:42,assert len(stale)==2*rounds and all(r['result']=='-116'and r['state']=='1'for r in stale),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:57,assert set(original)==linked and len(entries)==len(linked)*(1+4*rounds),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:64,assert unpack(oracle/'controller.rc.gz').strip()=='0',none,deleted
+51a54a96bb,runtime/native/native_image_report.py:66,assert len(outputs)==1+4*rounds,none,deleted
+51a54a96bb,runtime/native/native_image_report.py:67,assert all(gzip.decompress(path.read_bytes())==expected for path in outputs),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:70,assert len(receipts)==1+4*rounds+(2 if background else 0) and all(not r.get('errno')for r in receipts),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:30,assert lifecycle['result']=='0' and lifecycle['actual']==lifecycle['required'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:44,assert any(r['step']=='ordinary-native-view'and int(r['result'])>=0 for r in operations),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:45,assert any(r['step']=='direct-body-view-refused'and r['result']=='-91'and r['state']=='0'for r in operations),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:49,assert view_refusals,none,deleted
+51a54a96bb,runtime/native/native_image_report.py:50,assert all(r['result']=='-91' and r['abi_equal']=='1' and                    r['type_ids_distinct']=='1' for r in view_refusals),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:54,"assert {(r['source'],r['target']) for r in view_refusals} == {             (row[0],row[1]) for row in requested}",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:59,assert r['matched']=='1',none,deleted
+51a54a96bb,runtime/native/native_image_report.py:73,assert receipts[0]['op']=='spawn' and receipts[0]['ready'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:74,assert receipts[-1]['op']=='join' and receipts[-1]['children_drained'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:76,assert pressure[0]=='native-pressure' and int(pressure[1])>0 and pressure[2]=='0',none,deleted
+51a54a96bb,runtime/native/native_image_report.py:150,assert resolved['valid'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:151,assert all(row['prevailing']for row in resolved['functions']),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:157,assert machine['valid'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:163,assert declarations['defined_functions']==0,none,deleted
+51a54a96bb,runtime/native/native_image_report.py:171,assert machine['valid'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:185,assert f'Ran {count} {noun}' in control and control.rstrip().endswith('OK'),none,deleted
+51a54a96bb,runtime/native/native_image_report.py:192,assert full_before is not None,none,deleted
+51a54a96bb,runtime/native/native_image_report.py:60,assert r['actual']==original[r['function']]['actual'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:62,assert instruction[0]==0xe9,none,deleted
+51a54a96bb,runtime/native/native_image_report.py:63,"assert int(r['site'],16)+5+int.from_bytes(instruction[1:],'little',signed=True)==int(r['expected_target'],16)",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:176,assert machine['same_machine_object'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:180,assert text_comparison['same_native_text'],none,deleted
+51a54a96bb,runtime/native/native_image_report.py:217,"raise RuntimeError('full-input source plan losses: '+', '.join(full_lost))",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:235,"raise RuntimeError('source plan losses: '+', '.join(lost))",none,deleted
+51a54a96bb,runtime/native/native_image_report.py:206,"raise RuntimeError('complete native coverage losses: '+', '.join(sorted(losses)))",none,deleted

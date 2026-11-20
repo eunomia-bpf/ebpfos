@@ -1158,6 +1158,41 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from runtime.native import native_image_report
+            image_raw=root/'native-image-records';image_raw.mkdir()
+            def image_file(name,text,compressed=False):
+                target=image_raw/name;target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(gzip.compress(text.encode()) if compressed else text.encode())
+            image_file('versions/functions-ready.tsv','foo first second\nfoo first second\n')
+            image_file('versions/functions.tsv','foo first second\n')
+            image_file('versions/versions.json',json.dumps(dict(functions=[])))
+            image_file('run/native-link/controller.rc.gz','7',True)
+            image_file('run/native-link/lifecycle.csv.gz','result,actual,required\n5,2,3\n',True)
+            image_file('run/native-link/transactions.csv.gz','step,from,to,result,state,begin_ns,end_ns,count\nswitch-0,0,1,-5,0,10,20,1\n',True)
+            image_file('run/native-link/entry-bytes.csv.gz','function,round,generation,matched,actual,site,expected_target\nfoo,0,1,0,,0,0\n',True)
+            image_file('run/native-link/workload0.stdout.gz','different',True)
+            image_file('run/native-link/workloads.jsonl.gz','{"errno":5}\n',True)
+            image_file('oracle/controller.rc.gz','9',True);image_file('oracle/workload.stdout.gz','expected',True)
+            image_file('previous/native-link/transactions.csv.gz','step,count\n',True)
+            image_file('after.json',json.dumps(dict(entries=[],functions=[])))
+            image_file('before.json',json.dumps(dict(entries=[],functions=[])))
+            image_file('image-build/native-entry-reservations.json.gz',json.dumps(dict(reservations=dict(functions=[]))),True)
+            image_file('sources.json.gz','[]',True);image_file('callable-roots.json','{"functions":[]}')
+            image_file('text-comparison.json','{"same_native_text":false,"text_bytes":99}')
+            image_file('controls/native.log.gz','Ran 2 tests\nFAILED\n',True)
+            image_file('syscalls.txt','')
+            native_config=image_raw/'config.json';native_config.write_text(json.dumps(dict(versions='versions',run='run',oracle='oracle',
+                after_inventory='after.json',before_inventory=str(image_raw/'before.json'),cohorts={},previous_run='previous',
+                syscall_table=str(image_raw/'syscalls.txt'),require_system_running=True,require_direct_target_refusal=True,host_controls=dict(native=1))))
+            native_csv=image_raw/'report.csv'
+            with patch.object(native_image_report,'ROOT',root),patch('sys.stdout',io.StringIO()):
+                native_image_report.main(['--config',str(native_config),'--raw',str(image_raw),'--csv',str(native_csv)])
+            observed={row['metric']:row for row in table(native_csv)}
+            self.assertEqual(observed['controller_rc']['value'],'7');self.assertEqual(observed['oracle_rc']['value'],'9')
+            self.assertEqual(observed['native_entries_switched']['value'],'0')
+            self.assertEqual(observed['workload_matches']['value'],'0');self.assertEqual(observed['workload_mismatches']['value'],'1')
+            self.assertEqual(observed['recorded_suite_count']['value'],'2');self.assertIn('False',observed['recorded_suite_count']['detail'])
+            self.assertEqual(observed['entries_gained_by_prototype_copy']['value'],'')
             from tools.eval.whole_image.helper_closure import audit_bodies,call_offsets
             from tools.eval.whole_image.read_helper_closure import readback as helper_observations
             self.assertEqual(call_offsets(bytes.fromhex('8500000000000000')),[0])
