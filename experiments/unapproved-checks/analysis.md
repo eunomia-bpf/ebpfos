@@ -938,3 +938,11 @@ retain their original memory mechanism. The inventory is370 original sites:
 2 identified upstream relaxations and1 pending rel8 encoder. All55 job
 observations1031–1085 remain. No new image, boot, census or definition verdict
 is claimed before the09:00UTC cut.
+
+Kernelecf4b52e3 removes two added internal warning/zero-clamp checks after
+proof-region metadata relocation. The existing bounded program indices and
+nonoverlapping regions determine the same arithmetic shift; these checks
+are internal assertions rather than instruction-semantic recognition. The
+actual calculated offsets and approved semantic validation remain. No runtime
+instruction, admission rule or extra proof obligation is introduced. Focused
+verifier compilation follows, with measurement definitions unchanged.

@@ -369,3 +369,5 @@ tools/lib/bpf/libbpf.c,10166,7538567c23,Added eBPFOS field metadata setter refus
 kernel/bpf/syscall.c,3250,7538567c23,Unused load-time entry binding preflight retained after its callable admission checks were removed; computed address was discarded,none,none,removed,b5151adef
 kernel/bpf/verifier.c,10275,7538567c23,Verifier facts selected an added fault-handling probe for an ordinary compiled address-word read,none,none,removed,5b6c74a6e
 kernel/bpf/fixups.c,970,7538567c23,Added fact-controlled ordinary load conversion emitted a probe address-range check and exception recovery absent from trusted loading,none,none,removed,5b6c74a6e
+kernel/bpf/verifier.c,5866,7538567c23,Added internal warning and zero clamp on relocated KOperation backedge metadata after the existing index shift,none,none,removed,ecf4b52e3
+kernel/bpf/verifier.c,5872,7538567c23,Added internal warning and zero clamp on relocated KOperation region metadata after the existing index shift,none,none,removed,ecf4b52e3
