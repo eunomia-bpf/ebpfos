@@ -56,9 +56,14 @@ ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': 
 # the census's own failed-load guests show no OOM at all
 # (raw/verified-census-20261116T043837Z, 5 failures, all timeouts where a load
 # took 200-3,040 s), against 36 of 36 OOM-killed at 6,144
-# (raw/verified-census-20261118T211847Z). Guest RSS equals its configured RAM,
-# so the worker count follows this size.
+# (raw/verified-census-20261118T211847Z). A guest's measured peak RSS is its
+# configured RAM plus ~1 GiB (8,471,096 KiB for an 8,192 guest), and the
+# worker count divides the host's free memory by that, so this size buys the
+# OOM margin at half the former width: on a quiet 61 GiB host with the 12 GiB
+# reserve, 4 guests at 8 GiB against 7 at 6 GiB. That is the trade the
+# measurement pays for; it is a width change, not a wall-time one per guest.
 GUEST_MIB = 8192
+
 
 # Loads one guest of GUEST_MIB can carry before its own OOM killer takes
 # image-link: 11-15's 2,404 OOM-killed guests held a median of 8 loads, 41 at
