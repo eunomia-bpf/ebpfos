@@ -15,9 +15,7 @@ class FieldTables:
         local=self.run/'link'/str(index)/'field-authority.tsv.gz'
         if not local.is_file():return b''
         extra=gzip.decompress(local.read_bytes())
-        header,separator,body=extra.partition(b'\n')
-        if header!=b'function\tbtf_id\toffset\tsize'or not separator:
-            raise ValueError('invalid linked field-authority table')
+        body=extra.removeprefix(b'function\tbtf_id\toffset\tsize\n')
         return ((b''if self.base.endswith(b'\n')else b'\n')+body)if self.base else extra
 
     def compact_common(self,obj,protocols):
@@ -78,8 +76,7 @@ compact_retries() {
   # The frozen loader closes this verifier file before creating its JSON.
   if /bin/busybox gzip -c "$log" > "$log.gz.tmp"; then
    /bin/busybox mv "$log.gz.tmp" "$log.gz"
-   /bin/busybox rm -f "$log"
-  else /bin/busybox rm -f "$log.gz.tmp"; fi
+  fi
  done
 }
 if [ "$packed_records" = 1 ]; then
@@ -90,12 +87,10 @@ if [ "$packed_records" = 1 ]; then
  /bin/busybox touch /output/$id.loader-done
  wait "$watcher"
  compact_retries
- /bin/busybox rm -f /output/$id.loader-done
 else
  /loader /$id.o /output/$id $fields > /output/$id.libbpf 2>&1
  result=$?
 fi
-if [ "$fields" = "/output/$1.fields" ]; then /bin/busybox rm -f "$fields"; fi
 if [ "$packed_records" = 1 ] && [ -f /output/$id.json ] && [ -f /output/$id.verifier ]; then
  set --
  for file in /output/$id.*; do
@@ -104,8 +99,7 @@ if [ "$packed_records" = 1 ] && [ -f /output/$id.json ] && [ -f /output/$id.veri
  done
  if (set -o pipefail; /bin/busybox tar -cf - -C /output "$@" | /bin/busybox gzip -c > /output/$id.records.tmp); then
   /bin/busybox mv /output/$id.records.tmp /output/$id.records.tar.gz
-  for file in "$@"; do /bin/busybox rm -f "/output/$file"; done
- else /bin/busybox rm -f /output/$id.records.tmp; fi
+ fi
 fi
 exit "$result"
 '''

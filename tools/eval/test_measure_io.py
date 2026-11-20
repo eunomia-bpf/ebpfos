@@ -660,6 +660,28 @@ class MeasurementIOAssertions:
             with (report/'F-frozen-fields.csv').open() as stream:
                 self.assertEqual(next(csv.DictReader(stream))['verifier_binding_replay'], 'False')
 
+        from tools.eval.whole_image.scope_fields import ONE,FieldTables
+        import tarfile
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);output=root/'output';output.mkdir()
+            loader=root/'loader'
+            loader.write_text('#!/bin/sh\nprintf '{"rc":0}\\n' > "$2.json"\nprintf 'verifier raw bytes' > "$2.verifier"\nprintf 'retry raw bytes' > "$2.log-8.verifier"\nprintf '{"rc":0}\\n' > "$2.log-8.json"\nprintf 'libbpf raw bytes\\n'\n')
+            loader.chmod(0o755)
+            script=root/'one.sh';script.write_text(ONE.replace('/output',str(output)).replace('/loader',str(loader)))
+            subprocess.run(['/bin/busybox','sh','-n',str(script)],check=True)
+            subprocess.run(['/bin/busybox','sh',str(script),'7','1'],check=True)
+            self.assertEqual((output/'7.verifier').read_bytes(),b'verifier raw bytes')
+            self.assertEqual((output/'7.log-8.verifier').read_bytes(),b'retry raw bytes')
+            self.assertEqual(gzip.decompress((output/'7.log-8.verifier.gz').read_bytes()),b'retry raw bytes')
+            with tarfile.open(output/'7.records.tar.gz','r:gz') as archive:
+                self.assertEqual(archive.extractfile('7.verifier').read(),b'verifier raw bytes')
+                self.assertEqual(archive.extractfile('7.log-8.verifier').read(),b'retry raw bytes')
+            fields=root/'field-authority.tsv.gz';fields.write_bytes(gzip.compress(b'function\tbtf_id\toffset\tsize\n'))
+            linked=root/'link/7';linked.mkdir(parents=True)
+            (linked/'field-authority.tsv.gz').write_bytes(gzip.compress(b'wrong header\nrow retained for actual parser\n'))
+            table=FieldTables(root)
+            self.assertIn(b'wrong header',table.suffix(7))
+
     def _tier_projection_stream_contracts(self):
         from tools.eval.whole_image import tiers
         with tempfile.TemporaryDirectory() as directory:
