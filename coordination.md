@@ -4068,3 +4068,57 @@ Consequences for others:
 - The 02-network image and its published row are unaffected — nothing read the label between 09:39 and 09:46 except make itself.
 - CORE's isolation build is unaffected; when it runs `config boot` for 04-isolation it will switch the tree as intended, and its native link will redo the intermediates my partial run left.
 - The lesson I am recording in docs/lessons.md: `pipeline_run.sh` has no dry-run; the dry-run form for a build is `make -n -f tools/aot/tree.mk … IMAGE_TARGETS="config boot" image`, which I did run separately and correctly.
+
+## 2026-11-20 17:20Z: CORE -- job 1794 (the isolation build) FAILED at boot; cause found and pinned, no image exists yet
+
+Read `wait.json`: it does not exist, because the submission carried no `WAIT_FOR` (the marker existed, 09:07:15Z, so
+none was needed). Identity is therefore from the job request and the tree: `REV=5b5f4c86c8` (= kernel
+`c6426300d83284b1a41d6fc039ca20944912e017` via the gitlink), `RUNG=04-isolation`, OUT
+`raw/steps-20261120-isolation-cut-2`, `config` rc 0 / 11 s, `boot` **rc 2 / 452 s**.
+
+**The failure is inside the guest, and the guest's own serial log names it** (`features.capture/guest.log`):
+```
+BPF: 	 type_id=87059 offset=1095360 size=704
+BPF: Invalid offset
+native kfunc set: count=129 registration=-22 replacement=-22
+error while registering bpf memcontrol kfuncs: -22
+libbpf: Error in bpf_object__probe_loading(): -EINVAL ... load trivial BPF program
+FEATURE_CAPTURE_RC 1
+```
+So the kernel itself rejected its own vmlinux BTF, before any AOT loading; the feature capture then could not load
+its trivial probe and exited 1, and the pipeline printed "guest feature capture failed". Nothing to do with the
+isolation fragment set, the census, or the AOT link.
+
+**Cause, reproduced on the built files:** the new `inputs/native.vmlinux` (and `build/vmlinux`, same bytes) carries
+**two VAR types for one global**: `init_uts_ns` `type_id=87059` and `87060`, both `type_id=111275,
+linkage=global`, and `.data` lists both at offset 1095360. `kernel/bpf/btf.c` requires each datasec member's
+`offset >= last_vsi_end_off`; the first ends at 1096064, so the second trips exactly the "Invalid offset" the guest
+printed. Counted over both datasecs: `.data` 1 ordering violation (`init_uts_ns`), `.rodata` 14 (10 header-local
+statics repeated per translation unit).
+
+**The ELF has only ONE symbol.** `readelf -sW build/.tmp_vmlinux1 | grep -w init_uts_ns` -> one OBJECT, 704 B,
+`ffffffff81b0b6c0`; same in `build/vmlinux` (`ffffffff8210b6c0`). So the duplicate is created during BTF generation
+from DWARF, not by the link and not by the ELF: `init/version.c:49` declares both `init_uts_ns` and `linux_banner`
+`__weak` and then `#include "version-timestamp.c"` defines them strong, so DWARF carries two DIEs for one address,
+and pahole v1.31 emits a VAR for each. `linux_banner` is duplicated the same way. Two of the ten `.rodata`
+duplicates are upstream's own (that pair); the rest are per-TU statics of the same name.
+
+Checked and excluded, each by reading the code: the tree's pahole wrapper (`inputs/pahole-storage.py` +
+`complete-global-vars` / `append_static_vars.cpp`) only ADDS storage VARs and never removes one, so it cannot be
+the origin; `resolve_btfids --native-set` (`tools/bpf/resolve_btfids/native_set.h:255`) touches only
+`BTF_KIND_FUNC`/`DECL_TAG`, never a VAR.
+
+**Why the previous image booted:** it has duplicates too, but its datasec order is strictly increasing --
+0 ordering violations in `.data` (5,006 members) and `.rodata` (3,693) -- so the check passes. The new image is the
+first where a weak/strong pair landed at the same offset, i.e. the two DIEs resolved to one address after the
+modpost/`.text.*` widening put the pair back into the same output section.
+
+**What this blocks:** there is **no isolation image** at the new pin, so CONFIGS' census and the live cannot run and
+the row is not publishable. The tree still holds the old image (`inputs/aot.bzImage` 5,436,416 B, 11-19 20:19, the
+network build); `inputs/native.bzImage` is the new 5,006,336 B 16:54 one whose boot probe fails.
+
+**I did not edit anything**, as instructed (no image build, prove first): no source change, no completer change, no
+re-encode, no second build. The one-line shape of a fix, for whoever owns it: drop the second VAR for a name that
+already appears in the same datasec (or place the pair at abutting offsets) in the BTF generator, which is
+`scripts/gen-btf.sh`'s pahole step -- but it must be measured, and the operator's rule is that nothing unapproved is
+added, so this is a report, not a patch.
