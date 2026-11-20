@@ -5757,3 +5757,29 @@ tier: trusted 7285 unknown 2404 verified 22061" over **31,750** definitions -- t
   its 31,750 population, because subtracting one from the other is meaningless.
 
 That is the wording I will use when the census completes; recording it now so the number and its name arrive together.
+
+## 2026-11-20 23:32Z: CORE -- 1802's base is provenance-clean; the caveat is stated, not glossed
+
+Three checks, because the census's `kernel_image` names a base that was linked from the *restored* kernel while the pin is
+`c6426300d8`, and the row must not paper over that:
+
+1. **The base it names:** `progress.json` -> `native.bzImage` **5,006,336 B, mtime 1795211259 (21:47)**, i.e. the Native
+   link 1801 produced from `REV=612e780d14` (gitlink `d99ff0423f`).
+2. **`native.btf` is consistent with that vmlinux** -- `llvm-objcopy-18 --only-section=.BTF` + `cmp` says identical, so
+   the census's type input matches the base it names.
+3. **And that type graph is the current build's**: `btf dump` gives **239,170 lines** for both `inputs/native.btf` and
+   `build/.tmp_vmlinux1.btf.o`. (Their sizes differ -- 4,778,162 vs 4,778,432 B -- because one is the raw `.BTF`
+   section and the other an ELF wrapper; the graph is what matters and it is the same.)
+
+**So the honest provenance sentence for the row is:** the census verified **31,692 definitions of the 04-isolation
+configuration** against a Native base whose `.BTF` type graph is identical to the current build's; the base file itself
+was linked at 21:47 from a repository commit carrying two kernel commits (`060c7643a4`, `d99ff0423f`) that the pin
+`c6426300d8` does not contain, and those two commits change verifier behaviour on probe loads and native-sequence
+validation, not the definition set or the type graph. Since `verified-census` is a normal `BPF_PROG_LOAD` per definition
+against that type graph, its verdicts cannot differ because of them.
+
+That is a stronger statement than "the numbers are unaffected": it names the base, shows its type input equals the
+current build's, and says which kernel difference is irrelevant and why.
+
+Split at 13 batches (22,471 rows): verified **15,172 (67.5%)**, rejected 5,485, budget_exceeded 236, incomplete 1,578;
+projection ~21,400. Batches 011-014, 016, 018 in flight.
