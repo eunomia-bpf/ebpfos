@@ -1,0 +1,9 @@
+path,line,source_commit,refuses,operator_date,operator_sentence,disposition,kernel_commit
+kernel/bpf/syscall.c,65,7538567c23,Compilation when component input offset differs from 40,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,66,7538567c23,Compilation when component status offset differs from 168,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,67,7538567c23,Compilation when component output offset differs from 176,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,68,7538567c23,Compilation when component call frame size differs from 304,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,1015,7538567c23,Syscall write permission for a map with an eBPFOS component owner,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,6662,7538567c23,Component context accesses with a negative offset or nonstandard width or misalignment,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,6668,7538567c23,Writes below component call frame status,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,6673,7538567c23,Component context accesses outside its fixed call frame,none,none,removed,7e6e7e8a9

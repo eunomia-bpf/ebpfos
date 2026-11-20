@@ -1,10 +1,19 @@
 {
   "operator_order": "改成我没说的都禁止加, 去把所有我没批准的都删掉",
   "operator_date": "2026-11-20",
-  "source_revision": "51a54a96bb",
-  "lane": "USECASE",
-  "scope": ["tools/aot", "tools/componentizer", "runtime", "generated code", "tools/eval", "tools/jobs"],
-  "inventory": "tools.csv",
-  "status": "in_progress",
-  "validation": "make -n of build targets and focused unit tests; no image build"
+  "tools_sweep": {
+    "source_revision": "51a54a96bb",
+    "lane": "USECASE",
+    "scope": ["tools/aot", "tools/componentizer", "runtime", "generated code", "tools/eval", "tools/jobs"],
+    "inventory": "tools.csv",
+    "status": "in_progress",
+    "validation": "make -n of build targets and focused unit tests; no image build"
+  },
+  "upstream_kernel": "25c76bea853d0db65b51fb4697a47cbfd9e35e76",
+  "upstream_tag": "v7.1.8",
+  "starting_kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+  "instruction": "docs/user-instruction.md: operator 2026-11-20 01:03 UTC",
+  "inventory": "kernel.csv",
+  "inventory_status": "in progress",
+  "verification": "pending verify-only census; no image build"
 }

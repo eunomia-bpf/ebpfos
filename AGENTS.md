@@ -120,9 +120,6 @@ Execution claims require a real KVM run (host builds and mocks are
 diagnostics) with raw output under `results/<run>/` (untracked). Each run appends its key
 data (verdicts, timings, focused-test results) to the lane's CSV, at most 1 MB per file.
 One analysis.md is written when a PoC or schedule item finishes; there are no
-per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). The daily and weekly reports in `docs/reports/` are kept (operator, 2026-10-29). Raw output stays: raw data is moved, never deleted (line 12; the operator's 2026-11-11 words on line 5, "所有原始数据不允许删掉", replaced his 2026-11-02 permission for rebuildable large raw files, which docs/user-instruction.md keeps verbatim). Add no check,
-gate, signature, identity binding or provenance list that does not protect a
-real safety property or catch a real observed bug; delete such checks when
-found. No tool refuses a compiled function or component before the compiler,
+per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). The daily and weekly reports in `docs/reports/` are kept (operator, 2026-10-29). Raw output stays: raw data is moved, never deleted (line 12; the operator's 2026-11-11 words on line 5, "所有原始数据不允许删掉", replaced his 2026-11-02 permission for rebuildable large raw files, which docs/user-instruction.md keeps verbatim). Add no check, gate, signature, identity binding or provenance list the operator did not approve, and delete such checks when found (operator, 2026-11-20: "改成我没说的都禁止加, 去把所有我没批准的都删掉"; a real safety property or an observed bug is no approval). No tool refuses a compiled function or component before the compiler,
 verifier or JIT decides; a verifier rejection means the trusted tier, not
 native (design constraint in docs/design/staged-plan.md; operator, 2026-10-29).
