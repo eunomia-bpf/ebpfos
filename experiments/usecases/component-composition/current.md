@@ -98,13 +98,13 @@ Read this first; the long file carries the measurements and their derivations.
   approved setup by its result. Every injection is reported as measured, each
   with its reason: `memerr` and `scalar` are **accepted** as verified,
   `frame-overrun` is **refused**, and `logic` is **accepted** as the logic
-  error. On the isolation image the four are re-run from a process without
-  root that holds only a BPF token, and the trusted-flag load is shown to be
-  refused with `-EPERM`; that is the kernel branch the same ruling added
-  (`kernel/bpf/syscall.c`, pin `39d7b9d172`, the one-branch difference from
-  `7538567c23`). No new verifier rule is added, so nothing needed the
-  operator's approval under 2026-11-04 ("需要增加的话需要我明确批准"). Nothing
-  in `docs/` was edited.
+  error. The non-root BPF-token re-run and the trusted-flag `-EPERM`
+  demonstration that the same ruling added are **withdrawn** (coordinator,
+  2026-11-20 01:03 UTC, operator order "改成我没说的都禁止加, 去把所有我没批准
+  的都删掉"): the kernel branch went out with them, so the four are reported
+  on the image as measured and nothing else is claimed for this case. No new
+  verifier rule is added, so nothing needed the operator's approval under
+  2026-11-04 ("需要增加的话需要我明确批准").
   **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
   the string `__key` appears in none of the census's 31,750 rows, so it is a
   property of the standalone 1516 run, not of the 3,040 `pointer_provenance`
