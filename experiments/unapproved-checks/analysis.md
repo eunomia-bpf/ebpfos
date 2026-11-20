@@ -65,6 +65,25 @@ combination admission and duplicate alias-tag refusal. The upstream kallsyms
 ambiguity check and malformed-input parser failures stay: both exist in
 v7.1.8, although the project moved their implementations.
 
+Job 1033 succeeded on `7331432a0` in 33.49 seconds, including the x86 JIT and
+resolve_btfids/libbpf with the retained Native compile flags. Its recipe commit
+was `509eb6daef`; the requested ancestor was `a18f8bfbcf`. The worker log records
+the actual parent and kernel, and these actual identities appear in results.csv.
+
+The later changes remove optional native-contract generation as a kernel-BTF
+admission gate (`0407beb06`), the unnecessary post-verification resource-check
+traversal (`4b8adca55`), project field obligations and per-CPU layout preflights
+(`d779779a6`), and unused contract checkers (`5d8800e0b`). Native pointers with
+unknown extent retain a zero-byte descriptor (`a4262d7f7`); their later accesses
+still enter the ordinary verifier. Final object confirmation and census remain
+pending for these later commits.
+
+KOperation descriptor null guards, the size-coercion early return, and compiled
+instruction preservation remain. The inventory quotes the operator's November13
+inline-assembly instruction for those protections. At the starting kernel,
+`bpf_validate_kop_proof_seq` already returns zero; this sweep makes no additional
+claim that this separate helper validates a proof sequence.
+
 Rule version storage now follows the requested count at create and update;
 removing the fixed 32-element arrays does not replace them with another cap.
 Callback binding retains a loaded program's ordinary entry as its default and

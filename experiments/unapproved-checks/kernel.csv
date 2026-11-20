@@ -75,3 +75,32 @@ kernel/ebpfos/function_native.h,77,7538567c23,Module function lookup using a cor
 kernel/ebpfos/function_entry_slots.h,32,7538567c23,Core entry metadata offset other than zero or four,none,none,removed,d7cc29618
 kernel/ebpfos/function_entry_slots.h,34,7538567c23,Core entry metadata without matching readable ENDBR bytes,none,none,removed,d7cc29618
 kernel/ebpfos/function_entry_slots.h,39,7538567c23,Core entry outside the kprobe blacklist,none,none,removed,d7cc29618
+tools/bpf/resolve_btfids/native_set.h,76,7538567c23,Native metadata lookup with duplicate named BTF records,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,275,7538567c23,Kernel BTF emission with native metadata and a base BTF object,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,284,7538567c23,Kernel BTF emission on project native code-symbol eligibility failure,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,297,7538567c23,Kernel BTF emission when an optional prototype record name exceeds a project buffer,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,303,7538567c23,Kernel BTF emission when an optional native prototype is unavailable,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,307,7538567c23,Kernel BTF emission on optional project native prototype or tag validation,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,319,7538567c23,Kernel BTF emission when a project argument-contract function is absent,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,322,7538567c23,Kernel BTF emission when a project argument-contract ordinal exceeds its prototype,none,none,removed,0407beb06
+tools/bpf/resolve_btfids/native_set.h,333,7538567c23,Kernel BTF emission when a project argument contract cannot be produced,none,none,removed,0407beb06
+kernel/bpf/native_call_resources.h,15,7538567c23,Post-verification native-resource checking traversal and its added allocation failure,none,none,removed,4b8adca55
+tools/bpf/resolve_btfids/percpu_layout.c,27,7538567c23,Per-CPU layout generation for split BTF or already named area records,none,none,removed,d779779a6
+tools/bpf/resolve_btfids/percpu_layout.c,32,7538567c23,Per-CPU layout generation when no per-CPU DATASEC exists,none,none,removed,d779779a6
+tools/bpf/resolve_btfids/percpu_layout.c,38,7538567c23,Per-CPU layout generation at project member-count or section-size limits,none,none,removed,d779779a6
+tools/bpf/resolve_btfids/percpu_layout.c,49,7538567c23,Per-CPU layout generation on project variable extent or overlap preflight,none,none,removed,d779779a6
+tools/bpf/resolve_btfids/percpu_layout.c,113,7538567c23,Field obligation injection and its TSV shape and type and field eligibility checks,none,none,removed,d779779a6
+tools/bpf/resolve_btfids/field-obligations.tsv,2,7538567c23,Project nonnull store requirement for the current_task per-CPU field,none,none,removed,d779779a6
+kernel/bpf/verifier.c,24650,7538567c23,Inactive project plain-data-map sharing eligibility calculation,none,none,removed,5d8800e0b
+kernel/ebpfos/kernel_rule.c,452,7538567c23,Unused project rule overlap and cgroup-scope eligibility calculation,none,none,removed,5d8800e0b
+kernel/bpf/btf.c,9117,7538567c23,Unused project record-entry nullability and pointer contract checker,none,none,removed,5d8800e0b
+kernel/ebpfos/function_scalar_span.h,12,7538567c23,Unused scalar-span storage checker depth limit of 64,none,none,removed,5d8800e0b
+kernel/ebpfos/function_scalar_span.h,16,7538567c23,Unused scalar-span storage checker refusal on declaration tags,none,none,removed,5d8800e0b
+kernel/ebpfos/function_scalar_span.h,24,7538567c23,Unused scalar-span array shape and extent eligibility,none,none,removed,5d8800e0b
+kernel/ebpfos/function_scalar_span.h,28,7538567c23,Unused scalar-span aggregate and size eligibility,none,none,removed,5d8800e0b
+kernel/ebpfos/function_scalar_span.h,42,7538567c23,Unused scalar-span byte-array representation and extent eligibility,none,none,removed,5d8800e0b
+kernel/bpf/btf.c,9106,7538567c23,Native pointer argument with unknown or zero pointee extent,none,none,removed,a4262d7f7
+kernel/bpf/verifier.c,3248,7538567c23,KOperation requirements without a bound descriptor,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
+kernel/bpf/verifier.c,5720,7538567c23,KOperation lowering without a bound descriptor,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
+kernel/bpf/verifier.c,8737,7538567c23,Return immediately from size coercion at eight bytes or wider,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
+kernel/bpf/verifier.c,26908,7538567c23,Keep compiled definition instructions independent of verifier fact refinements,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained protection,7538567c23
