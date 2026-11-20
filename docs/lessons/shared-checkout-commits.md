@@ -770,3 +770,6 @@ a3286c6355. No history rewrite or revert was used. `git commit --only --
 <owned paths>` selects the owned paths while retaining other staged changes
 for their owner. Check the actual commit paths before publishing, particularly
 when another lane is moving files.
+
+
+2026-11-20T04:42:51Z: USECASE graph control 1669 was submitted after a live shared Git index lock made the preceding commit fail. The shell continued to the submission because dependent commands did not stop on that failure. Its successful raw output remains an uncommitted-source diagnostic. Commit ad615aa88f then succeeded after the lock cleared naturally; committed-source control 1670 passed. Later dependent commit, dry-run and submission commands stop on the first failed command. The receipts are in experiments/unapproved-checks/tools-results.csv.
