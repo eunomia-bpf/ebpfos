@@ -451,3 +451,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_interval.py:231,Refuses a saved function label differing from the compiled inventory,none,deleted
 51a54a96bb,runtime/link/btf_slots.h:167,Refuses path coordinates exceeding UINT32 instead of normal unsigned conversion,none,deleted
 51a54a96bb,runtime/link/btf_slots.h:280,Refuses ordinary local storage lookup when several same-name local observations remain,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_report.py:23,Requires exact A B C original-name coverage before rendering source candidates,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_report.py:25,Requires exact D compiled-name coverage before rendering source candidates,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compiler_report.py:33,Refuses compiler comparisons containing names outside the baseline,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compiler_report.py:35,Refuses a compiler comparison whose before labels differ from baseline observations,none,deleted

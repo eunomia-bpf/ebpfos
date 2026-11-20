@@ -964,6 +964,28 @@ class MeasurementIOAssertions:
             whole = table(out/'compiler-whole-image.csv')
             self.assertEqual([(r['scope'], r['functions'], r['compiled']) for r in whole],
                              [('originals', '2', '1'), ('helpers', '0', '0')])
+            lines(raw/'A-source.jsonl.gz',[dict(function='g',A_candidates=1)])
+            lines(raw/'D-0.jsonl.gz',[dict(function='outside',D_candidate=True)])
+            with patch.object(sys,'argv',['scope-report','--config',str(config),'--report',str(out)]),patch('sys.stdout',io.StringIO()):
+                scope_report.main()
+            candidates={row['option']:row for row in table(out/'step2-candidates.csv')}
+            self.assertEqual(candidates['A']['scanned_originals'],'1')
+            self.assertEqual(candidates['A']['unscanned_originals'],'1')
+            self.assertEqual(candidates['D']['scanned_originals'],'0')
+            self.assertEqual(candidates['D']['additional_observations'],'1')
+            self.assertEqual(next(row['A_source'] for row in table(out/'scope-status-00.csv') if row['function']=='μ,f'),'')
+            (source/'source-names.gz').write_bytes(gzip.compress('μ,f\t2\ng\t1\nunobserved\t99\n'.encode()))
+            comparison=root/'compiler-pairs.csv';comparison.write_text('function,before_compiled,A_compiled\ng,True,True\nnew-helper,False,True\n')
+            with patch.object(sys,'argv',['compiler-report','--config',str(config),'--comparison','A='+str(comparison),'--report',str(out)]),patch('sys.stdout',io.StringIO()):
+                scope_compiler_report.main()
+            whole={row['scope']:row for row in table(out/'compiler-whole-image.csv')}
+            self.assertEqual(whole['originals']['functions'],'3')
+            self.assertEqual(whole['originals']['before_observed'],'2')
+            self.assertEqual(whole['originals']['compiler_gains'],'1')
+            self.assertEqual(whole['originals']['compiler_losses'],'0')
+            self.assertEqual(whole['originals']['before_label_disagreements'],'1')
+            self.assertEqual(whole['unclassified']['compiled'],'1')
+            self.assertEqual(whole['unclassified']['compiler_gains'],'0')
             # The indirect-call report skips false records in both inventories.
             lines(source/'scope/context-records.jsonl.gz', [None, {},
                 dict(function='μ,f', D_candidate=True)])

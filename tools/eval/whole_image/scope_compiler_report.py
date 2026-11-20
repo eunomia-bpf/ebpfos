@@ -28,24 +28,28 @@ def main():
     for specification in a.comparison:
         option,path=specification.split('=',1)
         with Path(path).open()as stream:comparisons[option]={r['function']:r for r in csv.DictReader(stream)}
+    unmatched=set().union(*(set(pairs) for pairs in comparisons.values()))-baseline.keys()-originals
+    if unmatched:cohorts['unclassified']=unmatched
     rows=[]
     for option,pairs in sorted(comparisons.items()):
-        if set(pairs)-baseline.keys():raise ValueError('comparison has names outside the baseline')
-        for name,pair in pairs.items():
-            if(pair['before_compiled']=='True')!=baseline[name]['compiled']:
-                raise ValueError('comparison before outcome differs from baseline: '+name)
+        disagreement=sum((pair['before_compiled']=='True')!=baseline[name]['compiled']
+                         for name,pair in pairs.items() if name in baseline)
         for scope,names in cohorts.items():
-            before={name:baseline[name]['compiled']for name in names}
-            after={name:pairs[name][option+'_compiled']=='True'if name in pairs else before[name]for name in names}
-            gain=sum(after[n]and not before[n]for n in names);loss=sum(before[n]and not after[n]for n in names)
-            rows.append(dict(option=option,scope=scope,functions=len(names),before_compiled=sum(before.values()),
-                compiled=sum(after.values()),compiler_gains=gain,compiler_losses=loss,net_compiler_gain=gain-loss,
+            before={name:baseline.get(name,{}).get('compiled') for name in names}
+            after={name:pairs[name][option+'_compiled']=='True' if name in pairs else before[name] for name in names}
+            gain=sum(after[n] is True and before[n] is False for n in names)
+            loss=sum(before[n] is True and after[n] is False for n in names)
+            rows.append(dict(option=option,scope=scope,functions=len(names),
+                before_observed=sum(v is not None for v in before.values()),after_observed=sum(v is not None for v in after.values()),
+                before_compiled=sum(v is True for v in before.values()),compiled=sum(v is True for v in after.values()),
+                compiler_gains=gain,compiler_losses=loss,net_compiler_gain=gain-loss,
+                before_label_disagreements=disagreement,additional_pair_names=len(set(pairs)-baseline.keys()),
                 admission_gain=0 if option in a.unchanged else'',admission_gain_measured=False,
                 admission_delta_method='identical verifier inputs'if option in a.unchanged else'pending KVM comparison',
                 default_enabled=False))
     a.report.mkdir(parents=True,exist_ok=True);write(a.report/'compiler-whole-image.csv',rows)
-    counts={scope:Counter(normalize_cause_label(baseline[n]['compiler_cause'])for n in names
-                         if not baseline[n]['compiled'])for scope,names in cohorts.items()}
+    counts={scope:Counter(normalize_cause_label(baseline[n].get('compiler_cause') or baseline[n].get('compiler_stage','unknown'))for n in names
+                         if n in baseline and baseline[n]['compiled'] is False)for scope,names in cohorts.items()}
     total=counts['originals']+counts['helpers']
     write(a.report/'baseline-compiler-classes.csv',[dict(rank=i+1,failure_class=c,functions=n,
         originals=counts['originals'][c],helpers=counts['helpers'][c])for i,(c,n)in enumerate(total.most_common())])
