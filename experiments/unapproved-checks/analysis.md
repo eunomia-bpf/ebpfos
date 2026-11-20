@@ -1004,3 +1004,25 @@ reuse only for retained readers. No test node was added. These are host
 integration controls; no production unit, Native, image or guest was built.
 All58 completed job observations1031–1088 are recorded. Kernel inventory and
 frozen measurement definitions/defaults are unchanged.
+
+
+## 2026-11-20T08:56:53Z: USECASE tools source checkpoint before the 09:00 cut
+
+The operator's deletion sweep asks which local preconditions refuse compilation, metadata, saved observations or measurement reporting without an approving operator sentence. This checkpoint covers the shared source and canonical host toolchain only: kernel7538567c23 stays pinned, and no image/kernel build or KVM guest ran. tools.csv records 841 deleted sites, 70 known pending rows and 3 retained operator-approved KOperation protections. The list remains partial; newly found report and historical-tool gates account for26 additional pending rows beyond the44 remaining migration rows. The 09:00 cut and final-image labels are recorded separately at the actual cut.
+
+| Host evidence | Result | Limit |
+| --- | --- | --- |
+| Jobs1770–1793 | 24 jobs; 18 return zero, 6 return nonzero | Every failed output remains beside its correction; no guest result |
+| Latest1793 | 1 passed in2.49s | Real LLVM BPF object decoding and synthetic exception metadata; no BPF load |
+| Final isolation readers, preview at08:56:01Z | 24 make -n commands return0 with8 parallel preview workers | No compiler, image wrapper, guest, queue submission or persistent-tree write |
+| Cumulative tools-results.csv | 168 receipts | Host diagnostics, not official six-number or performance results |
+
+The changes retain native COMMON and omitted-section linker behavior, infer patch-table widths from actual relocation geometry, and leave removed-record references to ordinary linker errors. Historical context tools observe saved preparation and archive data instead of rebuilding source or copying tools. The retired snapshot garbage collector performs no queue export or filesystem deletion. Migration controls execute typed float/pointer fields and defaults, original TLS storage, independent source allocations and dynamic source pointer tests; static population metadata supports observed output-name collisions and32-bit target object emission. These bounded Native controls establish neither arbitrary migration correctness nor kernel admission.
+
+Saved context/body/argument records, source dependencies, compiler checkpoints, transport logs and closure metadata retain available observations, changed names, unmatched IDs, missing rows and actual return codes. Unobserved outcomes stay unknown. Projection differences stay visible. Ordinary parser, compiler, linker, libbpf and I/O failures remain real errors. No independent equivalence, closure or lifetime proof is claimed; measurement definitions are unchanged.
+
+The six failed attempts are1775 (empty ranking CSV lacked a schema, fixed by48e828811f and passed1777),1779 (stale loader-refusal assertion),1780 (test called the tool getter again while inspecting its mocked command; corrected1781),1783/1784 (original TLS intrinsic was not yet followed, corrected59832022f5 and passed1785/1786), and1791 (fixture used an unsupported ELF editor keyword, correctedc3e6531468 and passed1792). Raw data stays. The final transport metadata control1793 passes after these corrections.
+
+Current isolation preparation drops the stale1622 producer dependency. CORE's actual post-cut producer and its wait.json commit/kernel will be recorded when handed over. Submission order is existing userspace helpers, real-time cyclictest/ros2_control and attribution, large-application switch preparations and four switch consumers, ten alternating own-Native pairs, then fork/file-stat profiles and existing mapped-page controls. Counts, commands, durations, CPU pinning, benchmark settings, paper, story and design stay fixed. Timing uses the idle pinned host coordinated locally, and every observation is retained. PREEMPT_RT remains published comparison only.
+
+CONFIGS's remaining red export control is a source/harness mismatch at the old pin: the fixture expects dynamic record names, aot_records_free_names and fallback function names, while7538567c23 has a fixed name array and no such cleanup helper. The post-cut kernel pin must be tested with its actual source; a successful old-pin compilation cannot be fabricated by substituting another kernel implementation. Follow this item after the cut handoff.
