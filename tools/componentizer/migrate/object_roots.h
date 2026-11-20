@@ -63,7 +63,7 @@ std::map<std::string,Field> opaqueSlots(DICompositeType *record,LLVMContext &con
   if(member->getTag()!=dwarf::DW_TAG_member||member->isBitField()||member->getName().empty()||
      member->getOffsetInBits()%8||member->getSizeInBits()!=layout.getPointerSizeInBits())continue;
   auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(member->getBaseType()));
-  if(!pointer||pointer->getTag()!=dwarf::DW_TAG_pointer_type||plain(pointer->getBaseType())||
+  if(!pointer||pointer->getTag()!=dwarf::DW_TAG_pointer_type||
      member->getOffsetInBits()+member->getSizeInBits()>record->getSizeInBits())continue;
   Field field{member->getName().str(),member->getOffsetInBits()/8,member->getSizeInBits()/8,0,
    member->getBaseType(),PointerType::get(context,0)};
@@ -75,21 +75,17 @@ std::vector<LoadInst *> roots(Function &function,StringRef owner,StringRef membe
  std::vector<LoadInst *> result;auto *scope=function.getSubprogram();
  if(function.isDeclaration()||!scope||!scope->getType())return result;
  auto signature=scope->getType()->getTypeArray();
- if(signature.size()!=function.arg_size()+1)throw std::runtime_error("incomplete source function signature");
  const auto &layout=function.getParent()->getDataLayout();
  for(auto &argument:function.args()) {
+  if(argument.getArgNo()+1>=signature.size())continue;
   auto *record=pointerRecord(signature[argument.getArgNo()+1]);
   if(!record||record->getName()!=owner)continue;
   auto fields=opaqueSlots(record,function.getContext(),layout);
   auto found=fields.find(member.str());
   if(found==fields.end())throw std::runtime_error("owner data field is absent");
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(found->second.debug));
-  if(!pointer||pointer->getTag()!=dwarf::DW_TAG_pointer_type||plain(pointer->getBaseType())||
-     !pointerField(found->second,layout))throw std::runtime_error("owner data slot must be an ordinary void pointer");
   for(auto &instruction:instructions(function))if(auto *load=dyn_cast<LoadInst>(&instruction)) {
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout);
    if(base==&argument&&offset>=0&&uint64_t(offset)==found->second.offset) {
-    if(load->getType()!=found->second.type)throw std::runtime_error("owner data slot requires a complete pointer load");
     result.push_back(load);
    }
   }

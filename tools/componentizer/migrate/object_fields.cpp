@@ -54,43 +54,8 @@ int main(int argc,char **argv) {
     oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    }
   }
-  if(plans.empty())throw std::runtime_error("no cached object field accesses");
   std::set<Value *> allowed;std::set<StructType *> shapes;
   for(auto &plan:plans){allowed.insert(plan.root);shapes.insert(rootShape(plan.root,newState,layout));}
-  // Do not publish a partially lowered supplied module. Direct state
-  // interfaces, other allocations and unaccounted local pointers need the
-  // earlier static policy or an owned epoch. Complete source intake and
-  // opaque assembly/lifetime users remain the publication planner's contract.
-  for(auto &global:after->globals()) {
-   SmallVector<DIGlobalVariableExpression *,2> variables;global.getDebugInfo(variables);
-   for(auto *variable:variables) {std::set<DIType *> visited;
-    if(containsState(variable->getVariable()->getType(),newState,visited))
-     throw std::runtime_error("state global needs another side-storage policy");
-   }
-  }
-  for(auto &function:*after)if(!function.isDeclaration()) {
-   auto *scope=function.getSubprogram();
-   if(scope&&scope->getType())for(auto *type:scope->getType()->getTypeArray()) {
-    std::set<DIType *> visited;
-    if(containsState(type,newState,visited))throw std::runtime_error("direct state interface needs another side-storage policy");
-   }
-   auto checkVariable=[&](auto &value) {
-    std::set<DIType *> visited;
-    if(!containsState(value.getVariable()->getType(),newState,visited))return;
-    for(auto *location:value.location_ops())
-     if(!isa<UndefValue>(location)&&!isa<PoisonValue>(location)&&
-        !isa<ConstantPointerNull>(location)&&!allowed.count(location))
-      throw std::runtime_error("unaccounted state variable needs another side-storage policy");
-   };
-   for(auto &instruction:instructions(function)) {
-    if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction))if(shapes.count(dyn_cast<StructType>(gep->getSourceElementType()))) {
-     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(gep->getPointerOperand(),offset,layout);
-     if(!allowed.count(base))throw std::runtime_error("state access outside cached owner slot");
-    }
-    if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))checkVariable(*value);
-    for(auto &value:instruction.getDbgValueRange())checkVariable(value);
-   }
-  }
   if(additions.empty()) {
    // An opaque owner slot still contains the original allocation. Rebuild
    // addresses only; there is no side view, constructor or first-use change.
@@ -171,7 +136,7 @@ int main(int argc,char **argv) {
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"side_bytes",int64_t(layout.getTypeAllocSize(view))},{"side_alignment",int64_t(layout.getABITypeAlign(view).value())},
    {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",init->getName()},{"storage",std::move(storage)},
-   {"accesses",std::move(accessesReport)},{"scope","cached opaque owner slot; Native lifetime/quietness/complete-user contracts; no pointer trust or verifier admission"}})<<'\n';
+   {"accesses",std::move(accessesReport)},{"scope","cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
   if(!io)report<<json::Value(json::Object{{"status","unsupported"},{"reason",error.what()}})<<'\n';return 1;

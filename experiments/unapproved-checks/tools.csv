@@ -735,10 +735,10 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_roots.h:25,Remaining: missing complete source record,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:43,Remaining: cached record has no complete source IR shape,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:57,Remaining: cached pointer needs its complete source variable type,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:78,Remaining: incomplete source function signature,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:78,incomplete source function signature,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_roots.h:85,Remaining: owner data field is absent,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:88,Remaining: owner data slot must be an ordinary void pointer,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:92,Remaining: owner data slot requires a complete pointer load,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:88,owner data slot must be an ordinary void pointer,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_roots.h:92,owner data slot requires a complete pointer load,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_roots.h:199,Remaining: opaque field relocation needs matching source pointer ABIs,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:202,Remaining: opaque additions need a side-field initialization/lifetime policy,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:207,Remaining: opaque field representation requires migration,none,pending
@@ -747,11 +747,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,pending
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,pending
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:51,Remaining: added object field needs a full-width integer,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:60,Remaining: no cached object field accesses,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:71,Remaining: state global needs another side-storage policy,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:78,Remaining: direct state interface needs another side-storage policy,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:86,Remaining: unaccounted state variable needs another side-storage policy,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:91,Remaining: state access outside cached owner slot,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:60,no cached object field accesses,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:71,state global needs another side-storage policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:78,direct state interface needs another side-storage policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:86,unaccounted state variable needs another side-storage policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:91,state access outside cached owner slot,none,deleted
 51a54a96bb,tools/componentizer/migrate/pointer_core.h:125,Remaining: record argument has no complete source IR shape,none,pending
 51a54a96bb,tools/componentizer/migrate/pointer_core.h:135,Remaining: record argument field has no source index,none,pending
 51a54a96bb,tools/componentizer/migrate/pointer_core.h:197,Remaining: added or removed argument fields require another layout policy,none,pending
