@@ -44,3 +44,34 @@ kernel/ebpfos/operations.c,258,7538567c23,Callback descriptor value above INT_MA
 kernel/ebpfos/operations.c,269,7538567c23,Callback publication when original and field prototypes do not match project layout comparison,none,none,removed,2803cb811
 kernel/ebpfos/operations.c,278,7538567c23,Callback publication on the project prototype refusal result,none,none,removed,2803cb811
 kernel/ebpfos/function_contract.h,82,7538567c23,Function binding when compiled callable metadata lookup fails,none,none,removed,2803cb811
+kernel/ebpfos/function_native.h,16,7538567c23,Trace entry outside the project maximum entry offset,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_native.h,41,7538567c23,Module symbols with duplicate names or different kind or binding or declared extent,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_native.h,50,7538567c23,Module function symbols outside project resident-text eligibility,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_native.h,60,7538567c23,Core symbol candidate outside project text eligibility,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_native.h,61,7538567c23,Core symbol spelling resolving to different addresses,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_native.h,80,7538567c23,Resolved core function outside project text eligibility,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_slots.h,61,7538567c23,Module entry table symbols outside project read-only ranges,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_slots.h,67,7538567c23,Module entry table contents outside project read-only ranges,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_slots.h,74,7538567c23,Module entry metadata offset other than zero or four,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_slots.h,75,7538567c23,Module entry metadata without matching readable ENDBR bytes,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_slots.h,77,7538567c23,Module entry outside the kprobe blacklist,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entries.c,114,7538567c23,Entry text location inside a project noinstr exclusion,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entries.c,482,7538567c23,Module entry BTF ordinal inside the core type range,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_calls.h,99,7538567c23,Module caller scan when a resident text symbol has no declared extent,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_calls.h,100,7538567c23,Module caller scan when declared symbol end is outside project text eligibility,none,none,removed,2ea32d4b9
+kernel/ebpfos/function_entry_plt.h,198,7538567c23,Generated PLT redirects interrupt or softirq context to its native default,none,none,removed,c66b19d34
+kernel/ebpfos/function_entry_plt.h,203,7538567c23,Generated PLT redirects kernel threads to its native default,none,none,removed,c66b19d34
+kernel/ebpfos/function_entry_plt.h,206,7538567c23,Generated PLT redirects real-time softirq context to its native default,none,none,removed,c66b19d34
+kernel/ebpfos/Kconfig,29,7538567c23,Entry-link configuration when CFI is enabled,none,none,removed,c66b19d34
+kernel/ebpfos/Kconfig,49,7538567c23,Page-view configuration with X86_5LEVEL or PLT,none,none,removed,c66b19d34
+tools/bpf/resolve_btfids/main.c,634,7538567c23,Per-CPU BTF layout alias preflight without a DATASEC or ELF symbol table,none,none,removed,7331432a0
+tools/bpf/resolve_btfids/main.c,640,7538567c23,Per-CPU alias preflight on ELF symbol-section parsing failure,none,none,removed,7331432a0
+tools/bpf/resolve_btfids/main.c,647,7538567c23,Per-CPU alias preflight on symbol decoding failure,none,none,removed,7331432a0
+tools/bpf/resolve_btfids/main.c,653,7538567c23,Per-CPU alias preflight on alias-section parsing failure,none,none,removed,7331432a0
+tools/bpf/resolve_btfids/main.c,662,7538567c23,Per-CPU alias preflight when name or offset or extent fails the project alias contract,none,none,removed,7331432a0
+tools/bpf/resolve_btfids/main.c,1601,7538567c23,Preserve-ID mode combined with BTF transformation or raw-ID output options,none,none,removed,7331432a0
+tools/lib/bpf/libbpf.c,4444,7538567c23,Duplicate or empty native alias declaration tag,none,none,removed,7331432a0
+kernel/ebpfos/function_native.h,77,7538567c23,Module function lookup using a core BTF ordinal,none,none,removed,d7cc29618
+kernel/ebpfos/function_entry_slots.h,32,7538567c23,Core entry metadata offset other than zero or four,none,none,removed,d7cc29618
+kernel/ebpfos/function_entry_slots.h,34,7538567c23,Core entry metadata without matching readable ENDBR bytes,none,none,removed,d7cc29618
+kernel/ebpfos/function_entry_slots.h,39,7538567c23,Core entry outside the kprobe blacklist,none,none,removed,d7cc29618

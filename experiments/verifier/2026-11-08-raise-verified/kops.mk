@@ -34,11 +34,6 @@ KOPS_HOST_TESTS ?= tools/eval/test_measure.py::Measurement::test_original_defini
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  $(KOPS_HOST_TESTS)
-.PHONY: kops-kernel-objects
-# Focused Kbuild confirmation in the existing tree; no link, base or image.
-KOPS_KERNEL_OBJECTS ?= kernel/bpf/
-kops-kernel-objects:
-	$(MAKE) -C $(KERNEL) O=$(T)/build LLVM=-18 -j$(JOBS) $(KOPS_KERNEL_OBJECTS)
 .PHONY: kops-report-csv-controls
 kops-report-csv-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
@@ -107,14 +102,16 @@ kops-definition-subset: $(if $(KOPS_COLLECT_ONLY)$(KOPS_COLLECT_CENSUSES),,$(T)/
 	  --output $(RAW)/kops-definition-subset-$(KOPS_RUN)
 
 .PHONY: kops-proof-objects
+# Focused Kbuild confirmation uses the existing build and its Native flags.
+KOPS_KERNEL_OBJECTS ?= kernel/bpf/verifier.o kernel/bpf/liveness.o kernel/bpf/backtrack.o kernel/ebpfos/koperation.o \
+  kernel/ebpfos/rdmsr.o kernel/ebpfos/wrmsr.o \
+  kernel/ebpfos/fault_loads.o kernel/ebpfos/fault_stores.o kernel/ebpfos/fault_movzx.o kernel/ebpfos/buffer_mov.o \
+  kernel/ebpfos/percpu_arithmetic.o kernel/ebpfos/percpu_xadd.o \
+  kernel/ebpfos/percpu_cmpxchg.o kernel/ebpfos/percpu_stores.o
 kops-proof-objects:
 	$(MAKE) -C $(T)/kernel O=$(T)/build LLVM=-18 -j$(JOBS) \
 	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
-	  kernel/bpf/verifier.o kernel/bpf/liveness.o kernel/bpf/backtrack.o kernel/ebpfos/koperation.o \
-	  kernel/ebpfos/rdmsr.o kernel/ebpfos/wrmsr.o \
-	  kernel/ebpfos/fault_loads.o kernel/ebpfos/fault_stores.o kernel/ebpfos/fault_movzx.o kernel/ebpfos/buffer_mov.o \
-	  kernel/ebpfos/percpu_arithmetic.o kernel/ebpfos/percpu_xadd.o \
-	  kernel/ebpfos/percpu_cmpxchg.o kernel/ebpfos/percpu_stores.o
+	  $(KOPS_KERNEL_OBJECTS)
 
 .PHONY: kops-rebind-prepared
 # Mechanism comparisons retain the completed source/package inputs. Refresh
