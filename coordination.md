@@ -5181,3 +5181,32 @@ the submission's own `{"job": "..."}` output, and there are 8 more stashed tasks
 1134-1135, 1239, 1244) that are not mine to touch but would silently swallow a wait if a lane waited on one.
 
 State: 1799 (CONFIGS census) at 18 of 19 batches, 30,487 rows, `complete: false`; 1801 queued behind it.
+
+## 2026-11-20 21:44Z: CORE -- CONFIGS' census 1799 completed: 31,692 rows, verdict split; 1801 building
+
+`raw/verified-census-04-isolation-20261120T205516Z` is **complete**: `complete: true`, `rows: 31692`, 19 of 19
+batches, against `inputs/native.bzImage` 5,006,336 B / mtime 1795206157005046934 (the 20:22 Native link).
+
+**Its verdict split, from `entries.csv`** -- the number that goes in the row's `verified` cell, not my prose:
+
+| status | definitions |
+|---|---:|
+| `verified` | **11,492** |
+| `incomplete` | 15,163 |
+| `rejected` | 4,800 |
+| `budget_exceeded` | 235 |
+| `load_infrastructure` | 2 |
+| **total** | **31,692** |
+
+and `accepted.json` independently lists **11,492** accepted programs, so the two agree.
+
+**Read this against the old row before publishing.** The 2026-11-19-06 row's `verified` cell was **22,061**. This
+census says 11,492 on the current base. Those are not necessarily contradictory -- that row was the *aot* arm of a
+build whose `.BTF` differs, and this census measures the Native base of `c6426300d8`'s native link -- but they must be
+reconciled explicitly rather than one being pasted over the other. The `load_error` histogram is the first place to
+look: `-13` 3,429, `-22` 1,405, `-62` 1,304, and 15,163 `incomplete`.
+
+**Job 1801 is running** (`config rc=0/11 s`, OUT `raw/steps-20261120-isolation-cut-8`, `REV=612e780d14`, kernel
+`d99ff0423f` with both restores). When it finishes: `exentries.py` on its `aot.vmlinux` should show a **nonzero**
+`probe_loads` where the 20:18 image showed 0 of 1,573 -- that is the restored mechanism's check, independent of the
+boot.
