@@ -38,6 +38,15 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
     plugin=build('migrate/layout_users.cpp',plugin=True)
     reader=build('component_link/link_units.cpp')
     facts,inventory,catalog,plan=prepare_private_users(tmp_path,plugin,reader)
+    # A source diagnostic must not discard available entry bindings from this
+    # unit or its independently prepared peers.
+    from runtime.link.link_units import units, transaction
+    prepared=units(inventory)
+    observed=copy.deepcopy(prepared)
+    observed[0]['refusals'].append(dict(symbol='diagnostic',reason='source_observation_gap'))
+    selected=transaction(observed,[row['function']for row in observed])
+    assert set(selected['symbols'])=={symbol for row in observed for symbol in row['symbols']}
+    assert any(row['reason']=='source_observation_gap'for row in selected['refusals'])
     holders=[c for c in catalog['components']if'layout_sum'in c['members']]
     assert len(holders)==2
     assert {tuple(c['entry_points'])for c in holders}=={('rt_users_read',),('rt_users_add',)}

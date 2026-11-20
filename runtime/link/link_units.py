@@ -93,12 +93,9 @@ def _transaction(by_name, by_source_name, names, reserve_entries):
             requires_system_running |= row.get('requires_system_running', False)
             failures = [failure for failure in row['refusals']
                         if not (reserve_entries and failure['reason'] == 'missing_entry')]
-            if failures:
-                refused.extend(dict(function=name, **failure) for failure in failures)
-            else:
-                symbols.update(row['symbols'])
-    # No partially prepared selection escapes to a caller on failure.
-    result = dict(functions=requested, symbols=[] if refused else sorted(symbols),
+            refused.extend(dict(function=name, **failure) for failure in failures)
+            symbols.update(row['symbols'])
+    result = dict(functions=requested, symbols=sorted(symbols),
                   refusals=refused, status='blocked' if refused else 'prepared')
     if requires_system_running:
         result['requires_system_running'] = True
@@ -120,8 +117,6 @@ def check_manifest(plan, lines):
         if not line.strip() or line.lstrip().startswith('#'):
             continue
         fields = line.split()
-        if len(fields) != 3:
-            raise ValueError('native manifest needs three names per row')
         symbols.append(fields[0])
     missing = sorted(set(plan['symbols']) - set(symbols))
     extra = sorted(set(symbols) - set(plan['symbols']))
