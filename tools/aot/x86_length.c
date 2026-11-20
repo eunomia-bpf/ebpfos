@@ -42,21 +42,28 @@ int aot_x86_flow(const unsigned char *bytes, unsigned int length,
  return insn.length;
 }
 
-/* The relative operand of a resolved assembler branch has no ELF relocation.
- * Expose its real field coordinates so a section edit can give it one.
+/* Resolved assembler branches and RIP-relative data/address operands have no
+ * ELF relocation. Expose their fields so a section edit can give them one.
  */
 int aot_x86_relative(const unsigned char *bytes, unsigned int length,
                      int *displacement, unsigned int *offset,
-                     unsigned int *width)
+                     unsigned int *width, unsigned int *control_flow)
 {
  struct insn insn;
  unsigned int flags;
  int size = aot_x86_flow(bytes, length, displacement, &flags);
- *offset = *width = 0;
- if (size < 0 || !(flags & 1)) return size;
+ *offset = *width = *control_flow = 0;
+ if (size < 0) return size;
  if (length > MAX_INSN_SIZE) length = MAX_INSN_SIZE;
  if (insn_decode(&insn, bytes, length, INSN_MODE_64)) return -1;
- *offset = insn_offset_immediate(&insn);
- *width = insn.immediate.nbytes;
+ if (flags & 1) {
+  *offset = insn_offset_immediate(&insn);
+  *width = insn.immediate.nbytes;
+  *control_flow = 1;
+ } else if (insn_rip_relative(&insn)) {
+  *displacement = insn.displacement.value;
+  *offset = insn_offset_displacement(&insn);
+  *width = insn.displacement.nbytes;
+ }
  return size;
 }

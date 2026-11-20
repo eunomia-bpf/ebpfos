@@ -78,25 +78,28 @@ def branch_relocations(tool, data, places):
 
 
 def relative_branches(tool, data, ranges, relocations):
-    """Read resolved branches in native code extents, excluding data/padding."""
+    """Read resolved PC-relative operands in code extents, excluding padding."""
     library = ctypes.CDLL(str(tool))
     decode = library.aot_x86_relative
     decode.argtypes = (ctypes.c_void_p, ctypes.c_uint, ctypes.POINTER(ctypes.c_int),
-                       ctypes.POINTER(ctypes.c_uint), ctypes.POINTER(ctypes.c_uint))
+                       ctypes.POINTER(ctypes.c_uint), ctypes.POINTER(ctypes.c_uint),
+                       ctypes.POINTER(ctypes.c_uint))
     decode.restype = ctypes.c_int
     buffer = ctypes.create_string_buffer(data)
     address, result, seen = ctypes.addressof(buffer), [], set()
     for start, end in sorted(ranges):
         while start < end:
             displacement, field, width = ctypes.c_int(), ctypes.c_uint(), ctypes.c_uint()
+            control_flow = ctypes.c_uint()
             count = decode(address+start, end-start, ctypes.byref(displacement),
-                           ctypes.byref(field), ctypes.byref(width))
+                           ctypes.byref(field), ctypes.byref(width), ctypes.byref(control_flow))
             if count <= 0:
                 raise ValueError(f'Kernel x86 decoder cannot decode native offset {start}')
             if width.value and start not in seen and not any(
-                    start <= at < start+count for at in relocations):
+                    start+field.value <= at < start+field.value+width.value for at in relocations):
                 result.append(dict(start=start, end=start+count, field=start+field.value,
-                                   width=width.value, target=start+count+displacement.value))
+                                   width=width.value, target=start+count+displacement.value,
+                                   control_flow=bool(control_flow.value)))
                 seen.add(start)
             start += count
     return result
