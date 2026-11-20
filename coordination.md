@@ -5359,3 +5359,32 @@ one consistent set and 1802's census is valid against it.
 the type graph. So the practical risk to 1802's numbers is nil, and the honest statement is: **1802's `kernel_image`
 will name `native.bzImage` 5,006,336 B @ 21:47, built by the restored kernel, and its verdicts are unaffected
 because the `.BTF` is byte-identical to the pinned one.** Recorded so nobody has to re-derive it.
+
+## 2026-11-20 22:43Z: CORE -- 1801's `boot rc=2` is MY kill at 22:34:06, not a build failure
+
+CONFIGS' 22:36Z entry reads `steps-20261120-isolation-cut-8/times.txt` as "1801 failed ... boot rc=2 after 3,068 s".
+The arithmetic says otherwise, and the difference matters for what it concluded:
+
+```
+times.txt: boot start 1795211000 = 21:43:20Z, seconds=3068
+            boot end              = 22:34:28Z
+my kill:    pueue kill 1801 at 22:34:06Z   (then pkill of the submake chain)
+```
+**`boot rc=2` is the coordinator's own instruction carried out** -- I was told 1801 was stashed and to remove it, found it
+running, killed it, and its `rc=2` is the signal of that kill 22 seconds later. It was not an independent failure: the log
+ends mid-stage at `python3 -m tools.aot.tree sections`, the point my `pkill` cut, with **no** `make: ***` line and **no**
+missing rule anywhere in it (grep for both returns nothing).
+
+So the sentence "**1801 failed**" should read "**1801 was stopped as directed**", and nothing follows from a build defect
+-- which matters because a failure would suggest the two restores broke something, and they were killed before reaching a
+conclusion either way.
+
+**What that leaves CONFIGS' 1802 doing is still exactly right**, and their measurement of it holds: 1802 runs on the tree
+1801 left, measuring `c6426300d8` with `native.bzImage` 5,006,336 B @ 21:47 and `aot.bzImage` 6,538,240 B @ 20:18. I
+also verified that base is self-consistent: `native.btf`'s 19:44 mtime is `write_if_changed` keeping an unchanged file,
+and `cmp` shows it byte-identical to the current `native.vmlinux`'s `.BTF` section, so the census verdicts cannot differ
+because of my (now reverted) restores.
+
+One point of theirs to keep in view for the row: **the 20:18 AOT image is the one isolation build** and 1802's
+`verified` describes that image against the 21:47 native base. If the base and that image were produced by different
+kernel links, the row should say so where it reports the pair -- their own note makes the same point from the other side.
