@@ -130,7 +130,8 @@ kops-dormant-syntax:
 # Compile the dormant branches without an object or a configuration update.
 kops-ftrace-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
-	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE -DCC_USING_FENTRY -mfentry \
+	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE -DCONFIG_TASKS_RUDE_RCU \
+	  -DCC_USING_FENTRY -mfentry \
 	  $(abspath $(KERNEL))/kernel/trace/ftrace.c
 kops-plt-entry-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \

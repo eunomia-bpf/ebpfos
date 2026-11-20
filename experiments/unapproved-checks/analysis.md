@@ -458,3 +458,11 @@ uses that actual compiler feature pair, as kernel/Makefile1044-1047 does.
 The grouped syntax target runs its three compilers with parallel make inside
 one pipeline step, preserving the pipeline's serial stage ordering. The
 1.24-second setup failure remains recorded; no product source was changed.
+
+Job1055 ran all three syntax controls in parallel. The PLT entry and view
+translation units passed; ftrace.c reached its body and lacked the declaration
+for synchronize_rcu_tasks_rude. FUNCTION_TRACER selects TASKS_RUDE_RCU in
+kernel/trace/Kconfig235-243, so the ftrace control now includes that standard
+feature dependency. The3.34-second aggregate failure stays. Only the ftrace
+control needs retry; the passing PLT controls are not repeated. Job1054 actual
+parent is corrected to cb317e4551 from its worker log after the shared rebase.
