@@ -277,6 +277,23 @@ kernel/bpf/btf_global_access.h,61,7538567c23,Scalar global type classification s
 kernel/bpf/btf_field_range.h,54,7538567c23,Optional field range metadata omitted beyond 32 aggregate nesting steps,none,none,removed,b0878b36c
 tools/lib/bpf/native_types.h,25,7538567c23,Native array metadata comparison stopped after 32 dimensions,none,none,removed,b0878b36c
 tools/lib/bpf/native_types.h,68,7538567c23,Native scalar ABI metadata comparison stopped after 16 transparent wrappers,none,none,removed,b0878b36c
+kernel/bpf/verifier.c,26539,7538567c23,Verified body replacement refused an upstream noreturn-deny target as an extra attach-type policy,none,none,removed,74de41310
+kernel/bpf/btf.c,2272,7538567c23,Native scalar-region query imposed an extra aggregate recursion ceiling,none,none,removed,4e3d58de8
+kernel/bpf/btf.c,2352,7538567c23,Native integer-word field query imposed an extra aggregate recursion ceiling,none,none,removed,4e3d58de8
+kernel/bpf/btf.c,2409,7538567c23,Native scalar-layout query imposed an extra aggregate recursion ceiling,none,none,removed,4e3d58de8
+kernel/ebpfos/function_lifetime.h,17,7538567c23,Unused code-address containment scan supplied to already non-scanning retirement adapters,none,none,removed,e73cd13f5
+kernel/ebpfos/function_lifetime.h,33,7538567c23,Unused function-address escape predicate for retirement policy,none,none,removed,e73cd13f5
+kernel/ebpfos/function_lifetime.h,59,7538567c23,Inactive retirement scan result and callback parameters already returning success after grace periods,none,none,removed,e73cd13f5
+kernel/ebpfos/function_lifetime.h,71,7538567c23,Inactive stopped-code scan adapter already returning success,none,none,removed,e73cd13f5
+kernel/ebpfos/code_quiescence.c,18,7538567c23,Unused stopped-code range scan passed to a non-refusing compatibility entry,none,none,removed,e73cd13f5
+kernel/ebpfos/function_entries.c,198,7538567c23,Inactive caller-stopped publication refusal adapter,none,none,removed,e73cd13f5
+kernel/ebpfos/function_entries.c,311,7538567c23,Inactive entry-generation scan refusals and unreachable retirement retry branches,none,none,removed,e73cd13f5
+kernel/ebpfos/function_entries.c,380,7538567c23,Inactive source-module retirement scan refusal adapter,none,none,removed,e73cd13f5
+kernel/ebpfos/function_entry_epoch.h,50,7538567c23,Inactive migration stopped-code scan refusal adapter,none,none,removed,e73cd13f5
+kernel/ebpfos/views.c,99,7538567c23,Inactive task-view retirement scan refusal and unreachable retry branch,none,none,removed,e73cd13f5
+kernel/ebpfos/operations.c,339,7538567c23,Inactive operations retirement scan refusal and unreachable retry branch,none,none,removed,e73cd13f5
+kernel/ebpfos/function_entry_plt.h,74,7538567c23,Inactive PLT retirement scan refusal and unreachable retry branch,none,none,removed,e73cd13f5
+kernel/ebpfos/function_entries.c,180,7538567c23,Inactive native entry ownership admission checker and its publication adapters,none,none,removed,fa8559bb1
 kernel/bpf/verifier.c,7205,7538567c23,Native padding state excluded from upstream privileged ordinary fixed-offset stack reads,none,none,removed,9edf1b2e2
 kernel/bpf/verifier.c,10646,7538567c23,Native padding state excluded from upstream privileged helper and variable-offset stack reads,none,none,removed,9edf1b2e2
 kernel/bpf/states.c,944,7538567c23,Extra immutable native input witness comparison after its result-contract checker was removed,none,none,removed,0d345a1ad

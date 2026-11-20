@@ -28,3 +28,4 @@ def11de39f,5fd555687,1055,Parallel PLT entry/view syntax passed; enabled ftrace 
 73fb18d2cb,2decaef1f,1057,Configured BPF/eBPFOS/x86 JIT objects and controller syntax plus enabled ftrace and PLT syntax controls,0,18.40,raw/steps-kernel-upstream-rcu-scope-20261120,0
 ed39318596,c5225f180,1058,Configured BPF/eBPFOS/x86 JIT and BTF-tool objects plus controller and enabled ftrace/PLT syntax,0,16.30,raw/steps-kernel-native-name-uncapped-20261120,0
 30dfb81e88,0d345a1ad,1059,Configured BPF/eBPFOS/x86 JIT and module objects plus libbpf/objtool/BTF tools and enabled feature syntax,0,25.34,raw/steps-kernel-host-tool-gates-20261120,0
+ff5f97bd9d,0c8dd75b9,1060,Configured BPF/eBPFOS/x86 JIT and BTF tools; 247 BTF metadata controls; existing AOT/trusted-frame host node passed,0,64.51,raw/steps-kernel-metadata-depth-controls-20261120,0

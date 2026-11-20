@@ -541,3 +541,19 @@ does not refuse a load; it retains that existing fallback. This adds no size cap
 or frame admission gate. The existing export host-test node executes the actual
 assignment region with native/legacy/missing/unreadable inputs and multiple
 subprograms. This diagnostic does not execute a complete verifier or guest.
+
+Job1060 passed in64.51 seconds on actual parentff5f97bd9d/kernel0c8dd75b9:
+configured objects and BTF tools;247 real BTF metadata controls; the existing
+export test node passed in40.60 seconds, including the trusted-frame assignment
+region. No new pytest node was added. The actual guest/census remains pending.
+
+Kernel74de41310 removes the extra replacement-only noreturn target policy;
+4e3d58de8 removes three further native BTF query recursion ceilings. Kernels
+e73cd13f5/fa8559bb1 remove inactive retirement/stopped-code/ownership scan
+interfaces, callbacks and unreachable refusal/retry branches. At7538567c23
+these scan adapters already returned success; the code-address predicates
+therefore did not execute. Retirement's existing RCU and Tasks RCU grace
+periods, program/module references, real publication errors and their retry
+handling remain. The compatibility range entry remains non-refusing. These
+deletions do not establish sleeping-frame or escaped-pointer lifetime proofs.
+Configured objects and enabled PLT syntax need confirmation after this batch.
