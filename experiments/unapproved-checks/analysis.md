@@ -651,3 +651,8 @@ through the same enter/leave and reference operations; an unbound query still
 returns NULL. Allocation-mode selection and actual binding transport remain.
 The existing syntax-control targets gain the PLT task branch with its Kconfig
 Tasks RCU dependency, without changing the retained config or building an image.
+
+Jobs1067 and1068 passed on the committed sources above, in4.25 and5.45seconds
+respectively. Job1067 compiled koperation.o;1068 compiled rule_tasks.o and
+operations.o and syntax-checked the enabled PLT task branch. These are host
+compilation diagnostics. New guest loads and newly verified definitions:0.
