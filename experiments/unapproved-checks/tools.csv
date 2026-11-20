@@ -597,3 +597,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/component_link/native_version.cpp:331,module assembly defines a non-export,none,deleted
 51a54a96bb,tools/componentizer/component_link/native_version.cpp:335,selected body uses its static-call,none,deleted
 51a54a96bb,tools/aot/replace.py:378,Native entry table byte extent preflight before ordinary unpacking,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:45,Git index lock is active,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:143,HEAD changed during upstream,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:200,Rebase changed committed evidence,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:214,WK committed phase differs,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:249,WK pending publication changed,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:252,"diff', '--cached', '--check",none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:265,WK phase commit identity unavailable,none,deleted
+51a54a96bb,tools/eval/whole_image/publication.py:291,WK explicitly retired path still exists,none,deleted

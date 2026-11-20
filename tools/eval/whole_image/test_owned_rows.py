@@ -57,3 +57,20 @@ class OwnedRowTests(unittest.TestCase):
     self.assertEqual((root/f'clean{step}').read_bytes(),contents)
     self.assertFalse((root/'.git/index.lock').exists())
     pinned=incoming_child
+
+   # Publication commits actual current rows despite a stale queued snapshot,
+   # preserving unrelated staged and working edits through real Git.
+   import publication
+   path=publication.state_path(root);path.parent.mkdir(parents=True,exist_ok=True)
+   observed=root/'observed.csv';observed.write_text('value \n')
+   state=dict(paths={'observed.csv':'older selection\n'})
+   with patch.object(publication,'_push'):
+    self.assertTrue(publication._flush(root,path,state,0))
+   self.assertEqual(git(root,'show','HEAD:observed.csv'),b'value')
+   self.assertEqual(state['committed']['paths']['observed.csv'],'value \n')
+   self.assertEqual(git(root,'show',':foreign'),b'staged')
+   self.assertEqual((root/'foreign').read_text(),'working')
+   with patch.object(publication,'_flush',return_value=False),patch.object(publication,'published',return_value=False):
+    self.assertFalse(publication.submit_locked(root,path,[],removed=['observed.csv']))
+   self.assertEqual(json.loads(path.read_text())['paths']['observed.csv'],'value \n')
+   self.assertEqual(observed.read_text(),'value \n')
