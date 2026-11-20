@@ -623,6 +623,52 @@ class MeasurementIOAssertions:
         self._report_json_lines_contracts()
         self._tier_projection_stream_contracts()
         self._terminal_authority_metadata_contract()
+        self._record_storage_observations()
+
+    def _record_storage_observations(self):
+        from tools.eval.whole_image import scope_log_storage as storage
+        import tarfile
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'source';source.mkdir()
+            (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(b'{"id":7,"function":"first"}\n'))
+            frozen=root/'frozen.json.gz';frozen.write_bytes(gzip.compress(b'{"selected":["first"]}'))
+            raw,report=root/'raw',root/'report'
+            def retained_guest(work,output,image,inputs,launch,label,**options):
+                # Write synthetic saved observations only; execute no guest or loader.
+                leaf=output/'record-storage';leaf.mkdir(parents=True)
+                (leaf/'stress.rc.gz').write_bytes(gzip.compress(b'7'))
+                (leaf/'storage-kib.gz').write_bytes(gzip.compress(b'12 records'))
+                data=storage.packed_record(7,dict(json=b'{"transport_only":false}',
+                    verifier=b'bad',libbpf=b'xx',
+                    **{'log-8388608.verifier.gz':gzip.compress(b'\0'*5)}))
+                with tarfile.open(output/'record-storage-output.tar.gz','w:gz') as archive:
+                    item=tarfile.TarInfo('7.records.tar.gz');item.size=len(data)
+                    archive.addfile(item,io.BytesIO(data))
+            original=storage.load_records
+            def observations(path):
+                for index,rows in original(path):
+                    if path.name.endswith('-transport.tar.gz'):
+                        rows=dict(rows,verifier=b'changed transport observation')
+                    yield index,rows
+            args=['record-storage','--raw',str(raw),'--work',str(root/'work'),
+                '--report',str(report),'--image',str(root/'image'),
+                '--frozen',str(frozen),'--source',str(source)]
+            with patch.object(sys,'argv',args),patch.object(storage,'guest',side_effect=retained_guest) as guest, \
+                    patch.object(storage,'load_records',side_effect=observations),patch('sys.stdout',io.StringIO()):
+                storage.main()
+            guest.assert_called_once()
+            summary=json.loads(gzip.decompress((raw/'summary.json.gz').read_bytes()))
+            self.assertEqual(summary['writer_returncode'],7)
+            self.assertEqual(summary['synthetic_records'],1)
+            self.assertEqual(summary['missing_records'],47)
+            self.assertEqual(summary['uncompressed_log_bytes'],10)
+            self.assertFalse(summary['all_payload_bytes_equal'])
+            with (report/'frozen.csv').open() as stream:transport=next(csv.DictReader(stream))
+            self.assertEqual(transport['changed_rows'],'1')
+            self.assertEqual(transport['transport_rows_equal'],'0')
+            retry=storage.check_retry_records(raw/'kvm/record-storage-output.tar.gz',64*1024*1024)
+            self.assertEqual(retry,[dict(index=7,bytes=5,bytes_equal=False)])
+            self.assertTrue((raw/'selected-transport.tar.gz').exists())
 
     def _terminal_authority_metadata_contract(self):
         from tools.eval.whole_image import scope_terminal_authority as terminal

@@ -836,3 +836,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/rebuild_snapshot.py:132,Lock and pin policy selects build/source outputs for recursive deletion,none,deleted
 51a54a96bb,tools/eval/whole_image/rebuild_snapshot.py:141,Link-count policy selects source blobs for deletion,none,deleted
 51a54a96bb,tools/eval/whole_image/rebuild_snapshot.py:146,Task state and pin policy selects scratch output for recursive deletion,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:37,Retry-log byte equality refuses all saved transport observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:59,Frozen transport exact-output equality refuses its report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:83,Nonzero writer return code refuses the storage report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:86,Fixture metadata label refuses actual observed rows,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:88,Primary log byte equality refuses the storage report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:89,Stderr byte equality refuses the storage report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:91,Exact expected output membership refuses partial observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_log_storage.py:92,Exact retry membership refuses the storage report,none,deleted

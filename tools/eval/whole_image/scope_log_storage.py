@@ -24,7 +24,7 @@ def packed_record(index,rows):
 
 
 def check_retry_records(path,size):
-    found=set()
+    found=[]
     with tarfile.open(path,'r:gz')as outer:
         for member in outer:
             if not member.isfile()or not member.name.endswith('.records.tar.gz'):continue
@@ -34,8 +34,8 @@ def check_retry_records(path,size):
                 for entry in inner:
                     if entry.name!=f'{index}.log-8388608.verifier.gz':continue
                     raw=gzip.decompress(inner.extractfile(entry).read())
-                    if len(raw)!=size or raw.strip(b'\0'):raise ValueError('retry log bytes changed')
-                    found.add(index)
+                    found.append(dict(index=index,bytes=len(raw),
+                        bytes_equal=len(raw)==size and not raw.strip(b'\0')))
     return found
 
 
@@ -56,11 +56,15 @@ def main():
                 data=packed_record(index,rows);member=tarfile.TarInfo(f'{index}.records.tar.gz');member.size=len(data)
                 archive.addfile(member,io.BytesIO(data))
         actual=dict(load_records(path))
-        if actual!=expected:raise ValueError('frozen transport rows changed')
-        frozen.append(dict(list=label,names=len(names),transport_rows_equal=len(actual),losses=0,
+        equal=sum(actual.get(index)==rows for index,rows in expected.items())
+        frozen.append(dict(list=label,names=len(names),transport_rows_equal=equal,
+            losses=sum(index not in actual for index in expected),
+            changed_rows=sum(index in actual and actual[index]!=rows for index,rows in expected.items()),
+            extra_rows=sum(index not in expected for index in actual),
             fixture='synthetic metadata named by the real frozen list; no verifier results',new_verifier_runs=0,new_binding_replay=False))
     with(report/'frozen.csv').open('w')as stream:
-        write_csv_stream(stream, frozen, list(frozen[0]))
+        write_csv_stream(stream, frozen, ['list','names','transport_rows_equal','losses',
+            'changed_rows','extra_rows','fixture','new_verifier_runs','new_binding_replay'])
     count=48;size=64*1024*1024
     loader=work/'loader';loader.write_text('#!/bin/busybox sh\n'
         '/bin/busybox dd if=/dev/zero of="$2.log-8388608.verifier" bs=1048576 count=64 2>/dev/null || exit 1\n'
@@ -80,20 +84,39 @@ def main():
     guest(work/'guest',raw/'kvm',a.image.resolve(),dict(loader=loader,one=one,ids=ids),launch,
         'record-storage',memory_mib=4096,timeout_seconds=1800,retire_staging=True)
     output=raw/'kvm/record-storage'
-    if int(gzip.decompress((output/'stress.rc.gz').read_bytes())):raise RuntimeError('synthetic writer failed')
-    seen=set()
+    writer_returncode=int(gzip.decompress((output/'stress.rc.gz').read_bytes()))
+    observed=[]
     for index,rows in load_records(raw/'kvm/record-storage-output.tar.gz'):
-        if not json.loads(rows['json']).get('transport_only'):raise ValueError('unexpected fixture payload')
-        if len(rows['verifier'])!=size or rows['verifier'].strip(b'\0'):
-            raise ValueError('synthetic bytes changed')
-        if len(rows['libbpf'])!=size or rows['libbpf'].strip(b'\0'):raise ValueError('stderr bytes changed')
-        seen.add(index)
-    if seen!=set(range(count)):raise ValueError('synthetic output records missing')
-    if check_retry_records(raw/'kvm/record-storage-output.tar.gz',size)!=seen:raise ValueError('retry logs missing')
+        verifier,stderr=rows.get('verifier'),rows.get('libbpf')
+        observed.append(dict(index=index,
+            transport_only=json.loads(rows['json']).get('transport_only') if 'json' in rows else None,
+            primary_log_bytes=len(verifier) if verifier is not None else None,
+            stderr_bytes=len(stderr) if stderr is not None else None,
+            primary_bytes_equal=verifier is not None and len(verifier)==size and not verifier.strip(b'\0'),
+            stderr_bytes_equal=stderr is not None and len(stderr)==size and not stderr.strip(b'\0')))
+    retries=check_retry_records(raw/'kvm/record-storage-output.tar.gz',size)
+    seen={row['index'] for row in observed};retry_seen={row['index'] for row in retries}
     allocated_kib=int(gzip.decompress((output/'storage-kib.gz').read_bytes()).split()[0])
-    summary=dict(synthetic_records=count,uncompressed_log_bytes=count*size*3,primary_log_bytes=count*size,retry_log_bytes=count*size,stderr_bytes=count*size,log_filesystem_limit_bytes=384*1024*1024,
-        allocated_log_kib=allocated_kib,all_payload_bytes_equal=True,BPF_programs_loaded=0,eBPF_components_executed=0,
+    primary_bytes=sum(row['primary_log_bytes'] or 0 for row in observed)
+    stderr_bytes=sum(row['stderr_bytes'] or 0 for row in observed)
+    retry_bytes=sum(row['bytes'] for row in retries)
+    summary=dict(synthetic_records_requested=count,synthetic_records=len(seen),writer_returncode=writer_returncode,
+        missing_records=len(set(range(count))-seen),extra_records=len(seen-set(range(count))),
+        repeated_records=len(observed)-len(seen),missing_retry_records=len(seen-retry_seen),
+        extra_retry_records=len(retry_seen-seen),
+        uncompressed_log_bytes=primary_bytes+retry_bytes+stderr_bytes,
+        primary_log_bytes=primary_bytes,retry_log_bytes=retry_bytes,stderr_bytes=stderr_bytes,
+        log_filesystem_limit_bytes=384*1024*1024,allocated_log_kib=allocated_kib,
+        all_payload_bytes_equal=bool(observed) and seen==set(range(count)) and retry_seen==seen
+            and all(row['primary_bytes_equal'] and row['stderr_bytes_equal'] and row['transport_only'] for row in observed)
+            and all(row['bytes_equal'] for row in retries),
+        BPF_programs_loaded=0,eBPF_components_executed=0,
         whole_image_gain_measured=False)
+    for name,rows,fields in [('records',observed,['index','transport_only','primary_log_bytes',
+            'stderr_bytes','primary_bytes_equal','stderr_bytes_equal']),
+            ('retry-records',retries,['index','bytes','bytes_equal'])]:
+        with (report/(name+'.csv')).open('w') as stream:
+            write_csv_stream(stream,rows,fields)
     (raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(summary).encode()))
     with(report/'results.csv').open('w')as stream:
         write_csv_stream(stream, [summary], list(summary))
