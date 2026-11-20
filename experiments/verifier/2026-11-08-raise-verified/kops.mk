@@ -121,6 +121,20 @@ kops-entry-branch-controls: kops-operations-methods-objects
 	set -e; fixture_binary=$$($(PYTHON) -m tools.toolchain test-component_link-test_native_entry_slots); \
 	  "$$fixture_binary"
 
+# Compiler-only controls use the retained Kbuild flags without writing objects
+# or changing .config. Independent feature paths run through parallel make.
+.PHONY: kops-ftrace-syntax kops-plt-entry-syntax kops-plt-view-syntax
+# Compile the dormant branches without an object or a configuration update.
+kops-ftrace-syntax:
+	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
+	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE $(KERNEL)/kernel/trace/ftrace.c
+kops-plt-entry-syntax:
+	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
+	  -DCONFIG_EBPFOS_PLT $(KERNEL)/kernel/ebpfos/function_entries.c
+kops-plt-view-syntax:
+	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
+	  -DCONFIG_EBPFOS_PLT $(KERNEL)/kernel/ebpfos/views.c
+
 .PHONY: kops-rebind-prepared
 # Mechanism comparisons retain the completed source/package inputs. Refresh
 # only their existing target-BTF binding and pools against the new Native.

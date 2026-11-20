@@ -253,3 +253,4 @@ kernel/bpf/verifier.c,5030,7538567c23,"MSR instruction proof matches called/inli
 kernel/bpf/verifier.c,5116,7538567c23,"Architectural-operation proof matches decoded opcode, operand/register masks and declared machine effects",2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained KOperation semantics,
 kernel/bpf/verifier.c,5315,7538567c23,Native read-modify-write proof resolves the actual exception recovery and modified error register,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained KOperation semantics,
 kernel/bpf/verifier.c,5366,7538567c23,"Native read-modify-write proof matches lock/opcode, width, compare/write behavior, operands and recovery",2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained KOperation semantics,
+kernel/bpf/btf.c,8689,7538567c23,Optional permanent-readonly result metadata refused the function when its extra BTF target resolution failed,none,none,removed,5fd555687
