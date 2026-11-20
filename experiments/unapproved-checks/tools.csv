@@ -297,3 +297,6 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/frames.py:42,Refuses a stack-size report when a record has no function attribution,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_ready.py:27,Suppresses requested objects through a full gzip transport preflight before the backend reads them,none,deleted
 51a54a96bb,tools/eval/whole_image/linked_authority.py:30,Refuses linked declaration-table data by an exact header and newline preflight,none,deleted
+51a54a96bb,runtime/link/component_version.c:78,Refuses component metadata because a tag names an unrequested member,none,deleted
+51a54a96bb,runtime/link/component_version.c:86,Refuses external function metadata before the libbpf loader decides,none,deleted
+51a54a96bb,runtime/link/component_version.c:131,Refuses entry declarations missing from the separate requested member list,none,deleted

@@ -75,7 +75,7 @@ static int member_types(struct rt_component_version *v, const struct btf *btf)
   const char *split = strchr(tag+strlen(prefix),'/');
   char *name = strndup(tag+strlen(prefix),split-tag-strlen(prefix));if (!name) return -ENOMEM;
   struct member *member = find_member(v,name);free(name);
-  if (!member) return -EINVAL;
+  if (!member) continue;
   member->kind = 3;member->target = strdup(split+1);if (!member->target) return -ENOMEM;
  }
  for (size_t i = 0; i < v->count; ++i) {
@@ -83,7 +83,6 @@ static int member_types(struct rt_component_version *v, const struct btf *btf)
   int id = btf__find_by_name_kind(btf,member->name,BTF_KIND_FUNC);
   if (id < 0) return -ENOENT;
   int linkage = btf_vlen(btf__type_by_id(btf,id));
-  if (linkage == BTF_FUNC_EXTERN) return -ENOENT;
   member->kind = linkage == BTF_FUNC_STATIC ? 2 : 1;
  }
  return 0;
@@ -116,7 +115,7 @@ static int allocate(const char *const *members, size_t count,
 {
  struct rt_component_version *v = calloc(1, sizeof(*v));
  if (!v) return -ENOMEM;
- v->members = calloc(count, sizeof(*v->members));
+ v->members = calloc(count + entry_count, sizeof(*v->members));
  if (!v->members) {free(v);return -ENOMEM;}
  v->count = count;
  for (size_t i = 0; i < count; ++i) v->members[i].fd = -1;
@@ -127,7 +126,14 @@ static int allocate(const char *const *members, size_t count,
  qsort(v->members, count, sizeof(*v->members), compare_member);
  for (size_t i = 0; i < entry_count; ++i) {
   struct member *member = find_member(v, entries[i]);
-  if (!member) {rt_component_version_close(v);return -EINVAL;}
+  if (!member) {
+   member = &v->members[v->count++];member->fd = -1;
+   member->name = strdup(entries[i]);
+   if (!member->name) {rt_component_version_close(v);return -ENOMEM;}
+   member->entry = 1;
+   qsort(v->members, v->count, sizeof(*v->members), compare_member);
+   continue;
+  }
   member->entry = 1;
  }
  v->entry_count = entry_count;*out = v;return 0;
