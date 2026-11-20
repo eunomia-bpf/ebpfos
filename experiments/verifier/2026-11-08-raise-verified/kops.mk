@@ -127,13 +127,13 @@ kops-entry-branch-controls: kops-operations-methods-objects
 # Compile the dormant branches without an object or a configuration update.
 kops-ftrace-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
-	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE $(KERNEL)/kernel/trace/ftrace.c
+	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE $(abspath $(KERNEL))/kernel/trace/ftrace.c
 kops-plt-entry-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
-	  -DCONFIG_EBPFOS_PLT $(KERNEL)/kernel/ebpfos/function_entries.c
+	  -DCONFIG_EBPFOS_PLT $(abspath $(KERNEL))/kernel/ebpfos/function_entries.c
 kops-plt-view-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
-	  -DCONFIG_EBPFOS_PLT $(KERNEL)/kernel/ebpfos/views.c
+	  -DCONFIG_EBPFOS_PLT $(abspath $(KERNEL))/kernel/ebpfos/views.c
 
 .PHONY: kops-rebind-prepared
 # Mechanism comparisons retain the completed source/package inputs. Refresh

@@ -439,3 +439,15 @@ Kernel5fd555687 removes a remaining refusal from optional permanent-readonly
 result metadata. Failure of its extra BTF target query leaves that result
 unclassified instead of failing function preparation. No missing type identity
 is invented. The ordinary verifier can still decide the actual instructions.
+
+Job1052 PASS: actual parent e075ab1aa1/kernel5fd555687,6.35 seconds,
+16 workers/12GiB, changed BTF object.
+
+Dormant-branch controls reuse one response file derived from the retained
+kprobes.o compiler command, removing dependency/output options and using
+-fsyntax-only. Separate parallel compiler invocations activate only the ftrace
+or PLT branch being inspected. They write no object and change neither the
+retained configuration nor an image/base. Job1053 stopped before parsing:
+KERNEL was relative to the repository, while the syntax recipe changes to
+the build directory. The recipe now expands the source path to an absolute
+path before changing directories. The1.24-second failure is retained.
