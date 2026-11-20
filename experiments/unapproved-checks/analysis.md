@@ -887,3 +887,10 @@ before; ordinary upstream libbpf setters and kernel operations remain unchanged.
 These added policy checks had no approving operator sentence. Focused compilation
 uses the existing resolve_btfids/libbpf build in the sole retained tree; no image
 or guest is selected. Measurement definitions and census defaults stay unchanged.
+
+Job1083 passed onca635894e in6.37seconds: the log records a fresh libbpf.o
+compile, its archive link and resolve_btfids link. The inventory has367 original
+locations,333 removed; the other dispositions remain27 KOperation semantic
+recognizers,4 protections,2 upstream relaxations and1 pending rel8 encoder.
+All53 job observations remain recorded, including earlier failed attempts.
+No guest or definition-level verdict was run, and the sole Native is unchanged.
