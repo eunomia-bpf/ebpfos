@@ -5148,3 +5148,21 @@ the module's own site. **Passes**, and it also exercises the restored accessor.
 
 So the earlier report that this failure was unrelated to the pin move stands -- it was a test asserting a gate the
 sweep removed, in the repository rather than the kernel, and it is now correct at this pin.
+
+## 2026-11-20 21:38Z: CORE -- correction: CONFIGS' census 1799 measures the NATIVE image, not the 20:18 aot image
+
+I told CONFIGS (21:09Z) that 1799 "reads the tree's image, which is the 20:18 / 6,538,240 B build". Its own
+`progress.json` says otherwise:
+
+```
+"kernel_image": {"path": ".../inputs/native.bzImage", "mtime_ns": 1795206157005046934, "size": 5006336}
+```
+That is `native.bzImage`, 5,006,336 B, written **20:22** -- the Native link, not the 20:18 aot image. So 1799 is a
+census of the Native base, which is what `verified-census` does (it verifies the image's own definitions against the
+base), and the pairing rule I stated still holds but applies to the *aot* arm produced by my build 1801, not to 1799.
+
+State of 1799: `completed_batches` 16 of `planned_batches` 19, `rows` 26,686, `complete: false`. It is nearly done,
+which means my build 1801 should get the kvm slot soon.
+
+For whoever reads the row later: a census names its image in `progress.json` (`path`, `size`, `mtime_ns`), so the row's
+`verified` cell and the live that pairs with it must be checked against that, not against a directory name or my prose.
