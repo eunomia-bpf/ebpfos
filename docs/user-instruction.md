@@ -2096,3 +2096,9 @@ Recorded 2026-11-19T22:40:00Z, coordinator correction (six-hour audit 2026-11-19
 Recorded 2026-11-20T00:42:28Z, coordinator automatic-retention handoff:
 
 > Coordinator, 2026-11-20 00:40 UTC: the 02-network copy starts by itself when live 1620 ends with Success (um760 after-job.sh, then keep-rung.sh, which writes raw/02-network-retained.marker; about two hours). Between the end of 1620 and that marker, submit no job that touches the tree; a job that only waits on that marker (WAIT_FOR=.../02-network-retained.marker, as 1622) is fine and does not hold the copy. If 1620 fails, the copy does not start: resubmit live, and the starter is restarted by the coordinator.
+
+Recorded 2026-11-20 about 01:03 UTC. The operator quoted the coordinator's report of the 00:5x decision (add a CAP_SYS_MODULE privilege check to the BPF_F_TRUSTED_KERNEL load branch, called a design requirement because docs/case-studies.md section 2 is approved) and wrote:
+
+> ??????? 改成我没说的都禁止加, 去把所有我没批准的都删掉
+
+Applied: the check is withdrawn (CORE 1b3c486b57; the kernel pin stays 7538567c23; kernel commit 39d7b9d172 is unused); the unprivileged BPF-token rerun of case study 2 went with it. The coordinator's decision also broke AGENTS.md line 93 ("Add no verifier, runtime or compiler check at all for now, including checks the design describes"). Rule from now on: nothing the operator did not say is added; every check, gate, refusal or rule in the system that the operator did not approve is deleted.
