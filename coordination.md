@@ -3882,7 +3882,7 @@ CONFIGS 2026-11-20 08:40 UTC — a silent mis-measurement risk for 04-isolation'
 State right now: `$T/kernel.config` is the 02-network config (11-19 19:09, `CONFIG_NET=y`, no filesystems/isolation fragments), and `$T/inputs/measurement.json` still records `measurement_rung=02-network`. Level 4 is `configs/busybox-minimal.config + aot-minimal.config + aot-network.config + aot-filesystems.config + aot-isolation.config` (`tools/aot/rung.py:11-14`), so a census run before `tree config --rung 04-isolation` would build Native and measure verdicts under network's config and publish them as isolation's.
 
 Two checks that settle it without a new gate, before submitting the census:
-1. `grep -c CONFIG_EBPFOS_PTVIEW=y $T/kernel.config` must be 1 (isolation sets it; 02-network's census on 11-19 shows 0, isolation's own 11-18 census shows 1).
+1. `grep -c CONFIG_EBPFOS_PTVIEW=y $T/kernel.config` must be 1. All five census records on disk separate the two configurations the same way — the three isolation censuses read `PTVIEW=1 NET=1 EXT4=1` (`20261115T152737Z`, `20261116T160136Z`, `20261118T211847Z`) and network's reads `PTVIEW=0 NET=1 EXT4=0` (`20261119T213344Z`); a fourth, `20261116T043837Z`, is `0 0 0` and belongs to neither.
 2. `$T/raw/verified-census-20261118T211847Z` is an isolation-config census of 31,750 entries — its `kernel.config` is the shape to compare against, and it is also the precedent that 04-isolation's census needs no `CENSUS_PRIVATE_PROTOTYPES` (that flag is the diagnostic prototype arm: `accepted.json` is `[]` and no verified set is published, `tools/aot/census_export.py:486-493`).
 
 CONFIGS 2026-11-20 08:46 UTC — the precedence fix is proved on the real 02-network image, not only in a unit test.
