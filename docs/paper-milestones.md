@@ -832,17 +832,30 @@ redefines them. Every row below is read from
 `experiments/measure/rungs/<configuration>/runs.csv` and the attempt's `result.json`;
 the kernel column is the gitlink `git ls-tree <attempt commit> kernel`, and the image
 column is the attempt's recorded `definition_image` (or the `image_times` block where
-that block names a file and its size).
+that block names a file and its size). The sweep-cut column names the point in the
+unapproved-check clean-up at which that configuration's image was built, because two rows
+were built before the clean-up and two after it, and their verified shares are not
+directly comparable (coordinator, 2026-11-20 06:18; audit 2026-11-20 06 finding 5).
 
-| Configuration | Attempt | Kernel (gitlink at the receipt commit) | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
-|---|---|---:|---|---:|---:|---:|---:|---:|---:|
-| 01-minimal | `2026-11-19` (receipt commit `db8d0ff333`) | `7538567c23` | `inputs/aot.vmlinux`, 110,579,552 B; this attempt's `image_times` records the bytes but no mtime | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
-| 02-network | `2026-11-15-02` (receipt commit `f4babafec5`) | `ec59ec433a` | `inputs/aot.vmlinux`, its 11-15 build; this attempt's `image_times` has no mtime and the path has been rewritten since | 26,864 | 26,864 | 26,863 | unknown (11-13 census: 11,800) | unknown | 1 |
-| 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
-| 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
+| Configuration | Attempt | Kernel (gitlink at the receipt commit) | Sweep cut | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 01-minimal | `2026-11-19` (receipt commit `db8d0ff333`) | `7538567c23` | before the clean-up | `inputs/aot.vmlinux`, 110,579,552 B; this attempt's `image_times` records the bytes but no mtime | 22,217 | 22,217 | 22,216 | unknown | 20,117 | 1 |
+| 02-network | `2026-11-19` (receipt commit `8f0b43af48`) | `7538567c23` | before the clean-up: the project's own refusals are still in the kernel | `inputs/aot.vmlinux`, 141,422,224 B at 2026-11-19T20:19:05Z, and `inputs/aot.bzImage` 5,436,416 B at 20:19:14Z | 26,867 | 26,867 | 26,866 | 18,794 | 24,327 | 1 |
+| 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | before the clean-up | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
+| 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | before the clean-up | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
 
-What each row's open cells mean, stated rather than left blank (three remain: minimal's
-column 4, and the two figures' column 5):
+The 02-network row is the fresh 11-19 attempt, not the 11-15 one this table carried
+first. Its own records: job 1615 built and booted the image (boot matched Native on
+busybox, virtio, network and rungconsole), job 1616 ran the verify-only census
+(`raw/verified-census-20261119T213344Z`, 18,794 verified of 26,867, the census's own
+summary naming `aot.vmlinux 141422224 B 20:19:05`; that is the image column above), and
+job 1620 ran the live transaction, which published column 5. Column 4 joins the census by
+name against the export manifest as fallback. The rows below that still describe the
+11-15 attempt are kept for the two figures they state (11,800 and 11,093), which are
+different attempts of the same configurations.
+
+What each row's open cells mean, stated rather than left blank (two remain, both in the
+table above as `unknown`: minimal's column 4 and filesystems' column 5):
 
 - **01-minimal 4 (verified) is `unknown`, not 7,559.** The `2026-11-19` attempt ran
   compilation, build-time verification, boot and the live runtime arm, but its
@@ -851,41 +864,34 @@ column 4, and the two figures' column 5):
   22,216 with `verified` empty. Its published `runs.csv` row therefore leaves column 4
   blank. The 7,559 that `docs/function-status.md` shows for Rung 1 is a **different**
   attempt (`01-minimal/2026-11-12-02`, boot stage) and is the Rung 1 row's own number,
-  not this configuration row's. Minimal needs a matching Native to close column 4; that
-  took a guest, and the 08:25 order ended guests.
-- **02-network and 03-filesystems 5 (live-replaceable) are `unknown`** because neither
-  attempt has a live stage at all: `02-network/2026-11-15-02` and
-  `03-filesystems/2026-11-13` each ran only `compilation` and `verification`
-  (`ls stages/` shows those two directories). `result.json` for both has no
-  `live_status` key. Filling column 5 needed a live transaction on each configuration's
-  own image in a guest, which the 08:25 order forbids.
-- **02-network 4 (verified) is `unknown` on the 11-15 attempt, because that run
-  measured no verdict.** Its `stages/verification.csv` says 26,863, but every one of
-  those 26,864 rows carries `tier=verified` with **zero** refused, and the number is
-  exactly its `running_ebpf_from_boot` — the image path loads every body through
-  `BPF_F_TRUSTED_KERNEL` for its JIT image and asks the verifier nothing, so the
-  export's per-body label is not a verdict (the 11-15 daily report says "verified not
-  measured (image path)"). The 18 batches of that export agree: `loads.csv` totals
-  26,863 `verified` and 1 `pipeline_bug`, with no `rejected` or `incomplete` row. The
-  `runs.csv` row for `2026-11-15-02` therefore leaves the column empty, and
-  `docs/function-status.md` now follows it (Rung 2 reads `11800/25987`).
-- **The 02-network census that did measure verdicts is 11-13: 11,800 of 25,987.**
+  not this configuration row's. Minimal's column 4 closes with a verify-only census of
+  its own image, run after its live arm; that census is the next item in this lane's
+  order.
+- **03-filesystems 5 (live-replaceable) is `unknown`** because its 11-13 attempt has no
+  live stage: `03-filesystems/2026-11-13` ran only `compilation` and `verification`
+  (`ls stages/` shows those two directories) and its `result.json` has no `live_status`
+  key. It fills when that configuration's own image carries a live transaction.
+- **02-network's numbers now come from the 11-19 attempt, and the 11-15 attempt's reason
+  stays on record.** The 11-15 run measured no verdict: its `stages/verification.csv`
+  said 26,863, but every one of its 26,864 rows carried `tier=verified` with **zero**
+  refused, exactly its `running_ebpf_from_boot` — the image path loads every body through
+  `BPF_F_TRUSTED_KERNEL` for its JIT image and asks the verifier nothing, so the export's
+  per-body label is not a verdict. The 11-19 attempt closes that column with a census of
+  its own image (`raw/verified-census-20261119T213344Z`, 18,794 verified of 26,867,
+  69.95%), which is a count the verifier produced rather than a label the export carried.
+- **The 02-network census that predates 11-19 is 11-13: 11,800 of 25,987, superseded.**
   `02-network/2026-11-13-02` ran a normal-verifier census on kernel `9cd6d3bb60`
   (`dc08cae9c2`'s gitlink) on 2026-11-13, and its `stages/verification.csv` splits
-  11,800 `verified` from 14,187 `trusted` — the shape a verdict count has. That
-  attempt then failed its boot (`result.json` stage `boot`, 19:24:41), which is why it
-  is not the row's attempt; it is the configuration's measured verified number. A
-  separating check follows from the same rule: the three isolation
+  11,800 `verified` from 14,187 `trusted` — the shape a verdict count has. That attempt
+  then failed its boot (`result.json` stage `boot`, 19:24:41), so it was never that day's
+  row. A separating check follows from the same rule: the three isolation
   `verified-census-*` directories (`20261115T152737Z`, `20261116T160136Z`,
   `20261118T211847Z`) hold 31,697/31,747/31,750 rows, which is the isolation
   configuration's definition count, not network's 25,987, and each of their
-  `kernel.config` carries `CONFIG_EBPFOS_PTVIEW=y`, which only isolation sets; so
-  none of those three is a network census, and network's 11-13 stage above is the only
-  verdict count that predates the 11-19 attempt. (Added 2026-11-20 04:00 UTC: one later
-  census on disk *is* network's -- `verified-census-20261119T213344Z`, 26,868 rows,
+  `kernel.config` carries `CONFIG_EBPFOS_PTVIEW=y`, which only isolation sets. The
+  census that is network's own is `verified-census-20261119T213344Z`: 26,867 rows,
   `CONFIG_EBPFOS_PTVIEW` unset and `CONFIG_NET=y`, taken 21:33 on the 11-19 attempt's
-  image. It measures 18,794 verified of the attempt's 26,867 definitions; see the
-  attempts' own rows, not this note, for that number.)
+  image, 18,794 verified — the number in the row above.
 - **03-filesystems 4 is 11,093, and 10,938 is a different stage.** The build-time
   `stages/verification.csv` summary says 10,938; the attempt's own `2026-11-13.csv`
   (`record=aot`, the after-boot stage) says 11,093, and `runs.csv` publishes 11,093.
@@ -903,10 +909,12 @@ column 4, and the two figures' column 5):
   thing: those are "later observations of mutable input paths". So the row names which
   build the attempt read but claims no size or mtime for it.
 
-**Two configurations ran on the frozen kernel, two did not.** 01-minimal and
-04-isolation both name `7538567c23`, the current `kernel` gitlink. 02-network
-(`ec59ec433a`) and 03-filesystems (`c7ed17bc56`) are earlier pins and are labelled
-`earlier kernel` in the table of claims above.
+**Three configurations name the pin the tree holds, one does not.** 01-minimal,
+02-network (its 11-19 attempt) and 04-isolation all name `7538567c23`, the current
+`kernel` gitlink. 03-filesystems (`c7ed17bc56`) is an earlier pin and is labelled
+`earlier kernel` in the table of claims above. The pin alone does not place a row: the
+sweep-cut column says whether that image was built before or after the unapproved-check
+clean-up, which is the other half of what makes two rows comparable.
 
 ### Rung 1 row: which attempts claim it, and the eight old stage labels (CONFIGS, 2026-11-19 16:05 UTC)
 
