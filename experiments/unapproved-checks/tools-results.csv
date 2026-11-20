@@ -24,3 +24,4 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T03:47:19Z,1648,1795146135982466420,host_tests,0,1 passed in 0.73s,/workspaces/store/queue/job-1648/trials/1795146135982466420/receipt.json
 2026-11-20T03:47:19Z,1649,1795146251171042768,host_tests,0,4 passed in 37.20s,/workspaces/store/queue/job-1649/trials/1795146251171042768/receipt.json
 2026-11-20T03:47:19Z,1650,1795146253747157077,host_tests,0,1 passed in 7.87s,/workspaces/store/queue/job-1650/trials/1795146253747157077/receipt.json
+2026-11-20T03:49:22Z,1651,1795146436910653984,host_tests,0,1 passed in 7.09s,/workspaces/store/queue/job-1651/trials/1795146436910653984/receipt.json
