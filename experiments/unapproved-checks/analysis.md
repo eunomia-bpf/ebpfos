@@ -850,3 +850,8 @@ global arguments and result contracts. It keeps the upstream NULL argument
 acceptance and existing return-register reads. The unused Boolean projection
 only fed a deleted value check and is removed with its precision traversal.
 The common model state and generated definition are unchanged.
+
+Job1081 passed verifier.o on2ea0b11ad in9.37seconds. The inventory now records
+363 original locations:329 removed,27 retained KOperation semantic recognizers,
+4 retained protections,2 identified upstream relaxations and1 pending rel8
+encoder. No guest load or new definition-level verdict was run.
