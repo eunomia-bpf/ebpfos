@@ -357,3 +357,8 @@ kernel/bpf/verifier.c,13493,7538567c23,Obsolete nullable callback precision back
 kernel/bpf/verifier.c,13596,7538567c23,Scalar metadata forced an unnecessary stack argument read after its bound obligation was removed,none,none,removed,16e97161f
 kernel/bpf/verifier.c,13627,7538567c23,Nullable callback-count traversal retained metadata read and precision failures after its count checks were removed,none,none,removed,16e97161f
 kernel/bpf/verifier.c,13700,7538567c23,Scalar maximum metadata retained a precision failure after its range admission check was removed,none,none,removed,16e97161f
+kernel/bpf/verifier.c,13773,7538567c23,Extra nullable global-pointer precision failure beyond the upstream nullable-argument acceptance,none,none,removed,2ea0b11ad
+kernel/bpf/verifier.c,23207,7538567c23,Nullable argument-derived result retained a precision failure after its result identity check was removed,none,none,removed,2ea0b11ad
+kernel/bpf/verifier.c,23229,7538567c23,Nullable readonly BTF result retained a precision failure after its result contract check was removed,none,none,removed,2ea0b11ad
+kernel/bpf/verifier.c,23248,7538567c23,Declared null result retained a precision failure after its result contract check was removed,none,none,removed,2ea0b11ad
+kernel/bpf/verifier.c,23291,7538567c23,Boolean result retained an unused projection and precision failure after its value check was removed,none,none,removed,2ea0b11ad
