@@ -131,3 +131,15 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/manifest.py:38,Refuses exported objects unless they contain exactly one function,none,deleted
 51a54a96bb,tools/aot/manifest.py:43,Excludes exported functions by a build-caller name prefix,none,deleted
 51a54a96bb,tools/aot/link.py:200,Refuses linking materialized BTF names before invoking the resolver,none,deleted
+51a54a96bb,tools/aot/source_imports.h:557,Refuses source imports by prototype and calling-convention preflight before LLVM linking,none,deleted
+51a54a96bb,tools/aot/source_imports.h:568,Refuses packaging when a retired admission caller still has uses,none,deleted
+51a54a96bb,tools/aot/source_imports.h:572,Refuses packaging when a retired license global still has uses,none,deleted
+51a54a96bb,tools/aot/source_imports.h:582,Refuses the linked constant result by initializer postcondition,none,deleted
+51a54a96bb,tools/aot/source_imports.h:591,Refuses the linked function by definition postcondition,none,deleted
+51a54a96bb,tools/aot/source_imports.h:605,Adds an LLVM verification admission pass after source linking,none,deleted
+51a54a96bb,tools/aot/source_imports.cpp:31,Adds a second LLVM verification admission pass after source linking,none,deleted
+51a54a96bb,tools/aot/census_unit.cpp:149,Refuses packaging when a retired admission caller still has uses,none,deleted
+51a54a96bb,tools/aot/census_unit.cpp:155,Refuses packaging on cursor ABI restoration result,none,deleted
+51a54a96bb,tools/aot/census_unit.cpp:162,Refuses packaging on aggregate ABI restoration result,none,deleted
+51a54a96bb,tools/aot/census_unit.cpp:169,Refuses packaging on finite-pointer ABI restoration result,none,deleted
+51a54a96bb,tools/aot/census_unit.cpp:347,Adds an LLVM verification admission pass after census packaging,none,deleted

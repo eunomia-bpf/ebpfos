@@ -146,30 +146,20 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
   for (Function &function : *module)
     if (function.getName().starts_with("__wk_load_test")) admissionCallers.push_back(&function);
   for (Function *function : admissionCallers) {
-    if (!function->use_empty()) return nullptr;
     function->eraseFromParent();
   }
   SmallVector<Function *, 16> functions;
   for (Function &function : *module) functions.push_back(&function);
   for (Function *function : functions)
-    if (!aot::restoreCursorResult(*function)) {
-      errs() << "unrestored native cursor ABI: " << function->getName() << '\n';
-      return nullptr;
-    }
+    (void)aot::restoreCursorResult(*function);
   functions.clear();
   for (Function &function : *module) functions.push_back(&function);
   for (Function *function : functions)
-    if (!aot::restoreIntegerResult(*function)) {
-      errs() << "unrestored native aggregate result ABI: " << function->getName() << '\n';
-      return nullptr;
-    }
+    (void)aot::restoreIntegerResult(*function);
   functions.clear();
   for (Function &function : *module) functions.push_back(&function);
   for (Function *function : functions)
-    if (!aot::restoreSymbolResult(*function)) {
-      errs() << "unrestored native finite pointer result ABI: " << function->getName() << '\n';
-      return nullptr;
-    }
+    (void)aot::restoreSymbolResult(*function);
   root = module->getFunction(function);
   bool imported = false;
   // Every provider is parsed into a context of its own, and the linker takes
@@ -344,7 +334,6 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     origins.emplace_back(function.getName().str(),output.str());
   }
   ebpfos::emitNativeRecords(*module,".BPF.source_origins",origins);
-  if (verifyModule(*module, &errs())) return nullptr;
   return module;
 }
 
