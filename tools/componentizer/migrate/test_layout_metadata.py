@@ -224,7 +224,7 @@ def main():
    return json.loads(receipt.read_text())
   details=metadata();assert len(details['getters'])==1 and len(details['ranges'])==2
   assert len(details['objects'])==1 and len(details['fields'])==2
-  (w/'metadata-check.c').write_text('#include <stdbool.h>\n#include "runtime/link/kernel_rule.h"\n#include "epoch-generated.h"\nint main(void){return sizeof(epoch_objects)/sizeof(epoch_objects[0])!=1;}\n')
+  (w/'metadata-check.c').write_text('#include <stdbool.h>\n#include "kernel/kernel/ebpfos/code_quiescence.h"\n#include "epoch-generated.h"\nint main(void){return sizeof(epoch_objects)/sizeof(epoch_objects[0])!=1;}\n')
   root=Path(__file__).resolve().parents[3]
   run(['clang-18','-DCONFIG_RANDOMIZE_BASE','-I'+str(root),'-I'+str(root/'kernel/include/uapi'),
        '-I'+str(root/'kernel/tools/include/uapi'),w/'metadata-check.c','-o',w/'metadata-check'])
