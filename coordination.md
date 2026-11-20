@@ -5729,3 +5729,31 @@ of nineteen to go after those, then the aggregation steps.
 Nothing changes in what the row will say: ~21,450 verified of 31,692 on the one isolation image (20:18, 6,538,240 B, boot
 rc 0) at kernel `c6426300d8`, with the difference from 1799's 11,492 attributable to seven batches that had produced no
 load verdicts at all -- 1799 12 of 19 batches classified, 1802 on course for 19 of 19.
+
+## 2026-11-20 23:29Z: CORE -- the census carries no tier column, which settles how the row must be worded
+
+Checked because the comparison with the old row's 22,061 turns on it:
+
+```
+entries.csv columns with 'tier' or 'trusted':  []       <- none
+status values: budget_exceeded, incomplete, rejected, verified
+a verified row: status=verified, first_error_class=verified, bodies=1, load_error=0, verified_error=0
+```
+
+So `verified-census`'s output is **one measurement**: a normal `BPF_PROG_LOAD` succeeded and the verifier reported
+error 0. There is no trusted column, no per-row tier, and no "unknown" category of its own -- a definition either
+classified or did not.
+
+**That makes the old row's 22,061 explicitly not comparable.** That row's own analysis line reads "Recorded entries by
+tier: trusted 7285 unknown 2404 verified 22061" over **31,750** definitions -- three categories, the largest of which
+(trusted) is a *different tier* from what this census counts, and its population is 58 definitions larger.
+`21,4xx` here and `22,061` there are close by coincidence of arithmetic, not by being the same measurement.
+
+**So the row's `verified` cell must say what it counts**, in the row itself and not only in an analysis note:
+- what: normal-load `verified` (load rc 0, verifier error 0), no trusted retry, no JIT export, no workload boot;
+- population: 31,692 definitions;
+- image: `inputs/aot.bzImage` 6,538,240 B, 2026-11-20T20:18, boot rc 0; kernel `c6426300d8`;
+- and if a reader wants to compare with 2026-11-19-06's 22,061, the note must give that row's three-category split and
+  its 31,750 population, because subtracting one from the other is meaningless.
+
+That is the wording I will use when the census completes; recording it now so the number and its name arrive together.
