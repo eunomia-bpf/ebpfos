@@ -409,6 +409,7 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
 #include <stdlib.h>
 #include <string.h>
 typedef uint32_t u32;
+typedef uint64_t u64;
 typedef int64_t s64;
 ''' + record + r'''
 struct bpf_aot_context {
