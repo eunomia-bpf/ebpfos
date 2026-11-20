@@ -412,3 +412,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:92,Calls the standalone epoch verifier and gates native preparation on its allowed verdict,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:96,Refuses native preparation when discovered old and new accessor sets differ,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:120,Refuses a generated epoch name collision before LLVM assigns its actual symbol,none,deleted
+51a54a96bb,tools/aot/replace.py:465,Refuses multiple native symbol observations before ordinary symbol selection,none,deleted
+51a54a96bb,tools/aot/replace.py:471,Refuses JIT roots away from offset zero or with repeated symbol observations,none,deleted
+51a54a96bb,tools/aot/replace.py:496,Refuses surviving native metadata references to old interior instruction offsets,none,deleted
+51a54a96bb,tools/aot/replace.py:605,Adds a new kprobe exclusion table for every retained JIT entry patch site,none,deleted

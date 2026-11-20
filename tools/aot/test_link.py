@@ -79,14 +79,17 @@ ret
         subprocess.check_output(('clang-18', '-c', str(source), '-o', str(obj)), text=True)
         entries.append(dict(function=name, object=str(obj), tier='trusted'))
     output = tmp_path/'image.o'
-    if reader not in ('displaced', 'all-displaced'):
-        with pytest.raises(ValueError, match='Live native reference to a replaced instruction'):
-            link(native, output, tmp_path/'tiers.csv', replacements=entries)
-        return
     link(native, output, tmp_path/'tiers.csv', replacements=entries)
     image = ELF(output)
-    assert next(s for s in image.sections if s.name == '.rodata.table').data == b''
-    assert next(s for s in image.sections if s.name == '.rela.rodata.table').data == b''
+    table = next(s for s in image.sections if s.name == '.rodata.table').data
+    records = next(s for s in image.sections if s.name == '.rela.rodata.table').data
+    if reader in ('displaced', 'all-displaced'):
+        assert table == records == b''
+    else:
+        assert len(table) == 16+(4 if reader == 'gap' else 0)
+        assert len(records) == 48
+    # Retained address tables are linked observations; the replacement no
+    # longer reads them. This does not execute an arbitrary old interior target.
     main = tmp_path/'main.c'
     main.write_text('extern int subject(int);\n'
                     'int main(void) {return subject(0) == 99 && subject(1) == 99 ? 0 : 1;}\n')
@@ -612,9 +615,12 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     # This native machine-code fixture exercises the ELF object interface. It
     # is a host linker diagnostic, not a JIT or verifier execution claim.
     source.write_text('extern int global; extern char __ebpfos_btf_id_struct__sample;\n'
+                     '__attribute__((noinline)) int helper(int x) { return x*3; }\n'
                      'int target(int x) { return x*2+global+(unsigned long)&__ebpfos_btf_id_struct__sample; }')
     jit = tmp_path/'jit.o'
     subprocess.check_output(('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(jit)), text=True)
+    root_offset = next(f[3] for f in ELF(jit).functions() if f[1] == 'target')
+    assert root_offset > 0
     output = tmp_path/'replaced.o'
     records = tmp_path/'objects.csv'
     records.write_text('program,index,tier,error,file,bytes\n'
@@ -627,7 +633,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     old_sites = next(s for s in result.sections if s.name == '__mcount_loc')
     assert len(old_sites.data) == 8
     function = next(f for f in result.functions() if f[1] == 'target')
-    assert function[3] == 16
+    assert function[3] == 16+root_offset
     assert result.sections[function[2]].name == '.init.text.target'
     main = tmp_path/'main.c'
     main.write_text('extern int target(int), caller(int); extern int (*initcall)(int);\n'

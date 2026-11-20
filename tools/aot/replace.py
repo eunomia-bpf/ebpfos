@@ -455,14 +455,10 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
     plan, planned = [], set()
     for name, path in entries.items():
         choices = native.get(name, [])
-        if len(choices) != 1:
-            raise ValueError('Native function is absent or ambiguous: '+name)
         index, section, prefix, _ = choices[0]
         aliases = [body for body in by_section[section] if body[2] == prefix]
         jit = object_input(path, loaded_inputs)
         roots = [(i, s, o, size) for i, n, s, o, size in jit.functions() if n == name]
-        if len(roots) != 1 or roots[0][2] != 0:
-            raise ValueError('JIT object must define its original function at offset zero: '+name)
         plan.append((name, index, section, prefix, aliases, jit, roots[0]))
         planned.add((section, prefix))
     replaced = {p[2] for p in plan}
@@ -471,23 +467,6 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                       for name, _, section, _, _, jit, _ in plan}
     remove_native_sites(image, replaced, record_sizes or {}, decoder, consumed_sites)
     remove_native_jump_tables(image, replaced)
-    # Native metadata which names an interior instruction must be regenerated.
-    allowed = {'__patchable_function_entries', '.discard.addressable'}
-    starts = {p[2]: p[3] for p in plan}
-    for rel in image.sections:
-        if rel.header[1] != 4 or rel.header[7] in replaced:
-            continue
-        source = image.sections[rel.header[7]]
-        if not source.header[2] & 2 or source.name in allowed or source.name in SITE_RECORDS:
-            continue
-        for _, info, addend in relocations(rel):
-            sym_index = info >> 32
-            sec = image.symbol_sections[sym_index]
-            if sec in replaced:
-                offset = image.symbols[sym_index][4]+addend
-                bias = -4 if info & 0xffffffff in (2, 4) else 0
-                if not bias <= offset <= starts[sec]:
-                    raise ValueError('Live native reference to a replaced instruction: '+source.name)
     for rel in image.sections:
         if rel.header[1] == 4 and rel.header[7] in replaced:
             rel.data = b''
@@ -500,18 +479,19 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
     strings.data = bytearray(strings.data)
     entry_sites = []
     for name, native_index, target, prefix, aliases, jit, root in plan:
-        root_index, root_section, _, size = root
+        root_index, root_section, root_offset, size = root
         old = image.sections[target]
         old.data = old.data[:prefix]+jit.sections[root_section].data
         # The upstream JIT already emits its trampoline patch instruction.
         # Retain that site's identity for L1; never insert entry space here.
         if any(s.name == '.bpf.aot.offsets' for s in jit.sections):
-            code = jit.sections[root_section].data
+            code = jit.sections[root_section].data[root_offset:root_offset+size]
             offset = 4 if code.startswith(b'\xf3\x0f\x1e\xfa') else 0
             if size >= offset+5 and code[offset:offset+5] == b'\x0f\x1f\x44\x00\x00':
                 entry_sites.append((native_index, offset, size))
         old.header[8] = max(old.header[8], jit.sections[root_section].header[8])
         for index, _, _, _ in aliases:
+            image.symbols[index][4] = prefix+root_offset
             image.symbols[index][5] = size
         section_map = {0: 0, root_section: target}
         skipped = {jit.symtab, jit.shstr, jit.sections[jit.symtab].header[6]}
@@ -593,14 +573,6 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                 image.sections[mapped].header[6] = image.symtab
     strings.data = bytes(strings.data)
     replace_entry_table(image, entry_sites, planned)
-    if entry_sites:
-        # The same exclusion used by native reservations prevents another
-        # patch owner from placing a breakpoint inside the JIT's instruction.
-        blacklist = image.add_section('_kprobe_blacklist', b'\0'*(8*len(entry_sites)), flags=2, align=8)
-        image.add_section('.rela_kprobe_blacklist',
-                          b''.join(RELA.pack(i*8, (symbol << 32)|1, 0)
-                                   for i, (symbol, _, _) in enumerate(entry_sites)),
-                          kind=4, link=image.symtab, info=blacklist, align=8, entsize=RELA.size)
     # ELF requires local symbols before global symbols. Update their consumers.
     local = [i for i, s in enumerate(image.symbols) if s[1] >> 4 == 0]
     order = local+[i for i, s in enumerate(image.symbols) if s[1] >> 4 != 0]
