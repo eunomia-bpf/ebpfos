@@ -5889,3 +5889,34 @@ budget_exceeded 285, incomplete 1,832, projecting **~21,200**, and the rate has 
 remaining batches are ~2,000 definitions each, so they move the final total by roughly 1,350 verified apiece.
 
 Waiting on `receipt.json` (final aggregation), which is the completion signal; a watcher is blocked on it.
+
+## 2026-11-20 23:48Z: CORE -- the pin moved under the census: `a8b5e8dcc9` now, and the base 1802 verified does not contain it
+
+VERIFIED has moved the kernel pin while 1802 runs, and what they restored changes how 1802's number must be read.
+
+**The pin is `a8b5e8dcc9`**, not `c6426300d8` (verified: `git ls-tree HEAD kernel`). `git diff --stat c6426300d8
+a8b5e8dcc9` is 8 files / 131 insertions, and among them:
+- **`include/linux/bpf_native_seq.h` +19 and `kernel/bpf/fixups.c` +18** -- the two things I had restored and the
+  coordinator had me drop. VERIFIED's own words: "*rebased onto CORE's probe_load restoration*". So the probe-load mark
+  and the native-seq validation are **in the pin now**, and the coordinator's 21:39Z decision to drop them has been
+  superseded by VERIFIED's later restoration.
+- `kernel/bpf/native_rcu_requirements.h` (+44), `in_rcu_cs`'s `ebpfos_component` branch, and both `requires_rcu` fields --
+  the RCU scope that `fe61c4b5ac` deleted.
+
+**Why this matters for 1802's number:** the tree's Native base is still **21:47** (`native.vmlinux` 153,108,960 B,
+`native.btf` 4,778,162 B), built from `d99ff0423f` -- which has my two restores but **not** VERIFIED's RCU restoration.
+And VERIFIED's own account of the 667 regressions identifies them by class: "268 `rcu_ptr_or_null_`, 35
+`rcu_untrusted_ptr_or_null_`, 32 `percpu_ptr_or_null_` math and 13 `ptr_or_null_` math", the family that needs the
+`in_rcu_cs` branch. So 1802's `rejected` count carries approximately 667 definitions that `a8b5e8dcc9` admits.
+
+**Therefore:** 1802's split is a faithful measurement **of the 21:47 base**, and a re-run on a base built at
+`a8b5e8dcc9` would be expected to move roughly 667 definitions from `rejected` toward `verified` (to ~18,000+), and would
+also flag any of the 268 `rcu_ptr_or_null_` family as `incomplete`-capable. Two consequences to state rather than guess:
+1. The row must name the base it measured: `native.bzImage` 5,006,336 B @ 21:47, built from `d99ff0423f`, i.e. the pin
+   **before** `a8b5e8dcc9`.
+2. Whether the row should instead wait for a census on the new pin is a decision for whoever owns the row -- a census
+   re-run is a *measurement*, not an image build, so it does not conflict with "镜像编译一次以后就不要编译了".
+   The image itself (aot.bzImage 6,538,240 B @ 20:18) is unchanged either way.
+
+I am not restarting anything: 1802 is at 17 of 19 batches and its result is valid for its base. Recording the difference
+is the part that matters.
