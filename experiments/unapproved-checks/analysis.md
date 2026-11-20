@@ -84,6 +84,18 @@ accessor and predicted-ID equality gates in per-CPU BTF generation. KOperation
 semantic matchers retain their own approved proof preconditions. The ordinary
 BTF constructors still report their own operation failures.
 
+`00ee4b2ef` removes the additional pointer-register warning, the two-generation
+admission predicate and an unused variadic compatibility checker. `3a91bbd61`
+removes native/syscall kfunc domain filters and operations-storage eligibility.
+Ordinary function registration and actual symbol lookup remain.
+
+The CSV also records open items with `pending review`. In particular the
+operations map's unimplemented helper-update/delete methods and the custom
+branch encoders still need resolution. This is not the complete 262-file
+inventory or a final handoff. No approval is inferred for those open entries.
+The next confirmation first compiles the latest BPF/JIT/BTF source in the shared
+build; the verify-only census follows the complete sweep. No image is built.
+
 KOperation descriptor null guards, the size-coercion early return, and compiled
 instruction preservation remain. The inventory quotes the operator's November13
 inline-assembly instruction for those protections. At the starting kernel,
