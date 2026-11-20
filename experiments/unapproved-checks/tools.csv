@@ -238,9 +238,15 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/btf_slots.h:225,Refuses resolved member size outside parent extent,none,deleted
 51a54a96bb,runtime/link/btf_slots.h:229,Refuses each path step by current extent,none,deleted
 51a54a96bb,runtime/link/btf_slots.h:241,Refuses final pointer coordinates by host size or 32-bit range preflight,none,deleted
-51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:64,Adds a recursive by-value graph admission guard,none,deleted
-51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:65,Refuses graph values by an object-extent precondition,none,deleted
-51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:74,Refuses retained const pointer cells,none,deleted
-51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:77,Refuses enum representations by a width whitelist,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:66,Adds a recursive by-value graph admission guard,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:67,Refuses graph values by an object-extent precondition,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:76,Refuses retained const pointer cells,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:79,Refuses enum representations by a width whitelist,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:81,Refuses integer representations by bit and width policy,none,deleted
-51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:87,Refuses graph arrays by a nonempty and stride precondition,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:88,Refuses graph arrays by a nonempty and stride precondition,none,deleted
+51a54a96bb,tools/aot/elf.py:55,Adds a header identity and length admission check before ELF decoding,none,deleted
+51a54a96bb,tools/aot/elf.py:60,Refuses ELF readers by machine type relocation mode or section header size,none,deleted
+51a54a96bb,tools/aot/elf.py:182,Refuses ELF writing by an object-kind precondition,none,deleted
+51a54a96bb,tools/aot/elf.py:327,Refuses BTF extension headers by exact protocol values,none,deleted
+51a54a96bb,tools/aot/elf.py:344,Refuses BTF extension records whose stride has extra fields,none,deleted
+51a54a96bb,tools/aot/elf.py:361,Refuses decoded BTF extension ranges by exact byte-end equality,none,deleted

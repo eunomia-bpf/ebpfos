@@ -324,6 +324,14 @@ __attribute__((noinline)) int third(int x) { return first(x) + second(x); }
     assert tables['trusted'].split(b'\n')[0] == b'function,native_section,offset,size,replacement'
 
 def test_extended_section_indices(tmp_path):
+    # BTF.ext records may carry trailing fields. Consume the declared stride
+    # while retaining the known offset/type prefix and section order.
+    from tools.aot.elf import btf_extensions
+    names=b'\0.text\0'
+    btf=struct.pack('<HBBIIIII',0xeb9f,1,0,24,0,0,0,len(names))+names
+    records=struct.pack('<III',12,1,2)+struct.pack('<IIIIII',0,5,99,8,6,100)
+    extended=struct.pack('<HBBIIIII',0xeb9f,1,0,24,0,len(records),0,0)+records
+    assert btf_extensions(extended,btf,{5:50,6:60})==[('func',b'.text'.hex(),[[0,50],[8,60]])]
     source, native = tmp_path/'source.c', tmp_path/'native.o'
     source.write_text('int ordinary(void) { return 3; }')
     subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)

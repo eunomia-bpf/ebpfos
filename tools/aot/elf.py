@@ -51,13 +51,7 @@ class ELF:
             # write() encodes them (audit 2026-11-07 F32: a general parser
             # took 758 of 866 seconds of one AOT link).
             ident = stream.read(EHDR.size)
-            if len(ident) < EHDR.size or ident[:6] != b'\x7fELF\x02\x01':
-                raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
             self.header = list(EHDR.unpack(ident))
-            if ((machine is not None and self.header[2] != machine) or
-                    (relocatable and (self.header[1] != 1 or self.header[5])) or
-                    self.header[11] != SHDR.size):
-                raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
             table, first = b'', [0]*10
             if self.header[6]:
                 stream.seek(self.header[6])
@@ -178,8 +172,6 @@ class ELF:
         return remap
 
     def write(self, path):
-        if self.header[1] != 1:
-            raise ValueError('Only relocatable ELF objects can be written')
         # Encode section indices above SHN_LORESERVE through SHT_SYMTAB_SHNDX.
         extended = []
         for symbol, section in zip(self.symbols, self.symbol_sections):
@@ -323,8 +315,6 @@ def btf_extensions(data, btf, mapping=None):
     if data is None:
         return None
     magic, version, flags, header = struct.unpack_from('<HBBI', data)
-    if (magic, version, flags) != (0xeb9f, 1, 0) or header not in (24, 32):
-        raise ValueError('unsupported BTF.ext header')
     btf_header = struct.unpack_from('<I', btf, 4)[0]
     strings_offset, strings_length = struct.unpack_from('<II', btf, 16)
     strings = btf[btf_header+strings_offset:btf_header+strings_offset+strings_length]
@@ -340,15 +330,13 @@ def btf_extensions(data, btf, mapping=None):
         position, end = header+offset, header+offset+length
         stride = struct.unpack_from('<I', data, position)[0]
         position += 4
-        if stride != size:
-            raise ValueError('unsupported BTF.ext record size')
         while position < end:
             section, count = struct.unpack_from('<II', data, position)
             position += 8
             records = []
             for _ in range(count):
                 values = list(struct.unpack_from('<'+'I'*(size//4), data, position))
-                position += size
+                position += stride
                 if kind in ('func', 'core') and mapping is not None:
                     values[1] = mapping[values[1]]
                 if kind == 'line':
@@ -357,8 +345,6 @@ def btf_extensions(data, btf, mapping=None):
                     values[2] = name(values[2])
                 records.append(values)
             rows.append((kind, name(section), records))
-        if position != end:
-            raise ValueError('invalid BTF.ext record range')
     return rows
 
 
