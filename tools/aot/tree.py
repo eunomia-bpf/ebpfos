@@ -175,6 +175,14 @@ def recipe(tree, rung, jobs, workload_path=None, census=None):
                   # verdicts; the export manifest supplies remaining labels.
                   verdicts=str(census if census is not None else exported/'manifest.json'),
                   verdict_fallback=str(exported/'manifest.json'),
+                  # `verification_census` is the same census read as the
+                  # build-time half of number 4: measure.py's verification_rows
+                  # reads its entries.csv, where `verdicts` alone only labels
+                  # the image's placement. Without it the build-time stage
+                  # publishes a blank `verified` (2026-11-20, 02-network). The
+                  # key must be absent, not empty, when no census is named: a
+                  # resume then lets a supplied --verification-census through.
+                  **({'verification_census': str(census)} if census is not None else {}),
                   boot=boot, source_state=str(tree/'raw/source-state.json'), tree=str(tree),
                   input_scope='Persistent build tree '+str(tree)+', updated in place by tools/aot/tree.mk.')
     receipt = exported/'receipt.json'
@@ -220,6 +228,15 @@ def live_config(tree, census=None):
                 + (['--census', str(census)] if census else []),
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
         outputs=outputs, runtime_outputs=outputs)
+    if census and (Path(census)/'entries.csv').is_file():
+        # Number 4's build-time half is read from the census's own
+        # entries.csv (measure.py:verification_rows); `verdicts` only labels
+        # placement in the live plan. This rung's census is measured after its
+        # boot, so measurement.json -- written by recipe, before that census
+        # existed -- cannot name it, and a live publish without this key
+        # publishes a blank `verified` (02-network, 11-19). A fallback export
+        # directory has no entries.csv and stays as the caller named it.
+        result['verification_census'] = str(census)
     write_if_changed(tree/'inputs/measurement-live.json', json.dumps(result, indent=2)+'\n')
 
 

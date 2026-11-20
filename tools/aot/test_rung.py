@@ -701,8 +701,21 @@ def test_a_rung_live_target_passes_the_census_it_was_given(tmp_path):
     aot_tree.live_config(tree, tmp_path/'census')
     command = json.loads((tree/'inputs/measurement-live.json').read_text())['live']['command']
     assert command[command.index('--census')+1] == str(tmp_path/'census')
+    # A census states its verdicts in entries.csv, and that file is number 4's
+    # build-time half (measure.py:verification_rows). The rung's census is
+    # measured after its boot, so measurement.json cannot name it; a publish
+    # without this key leaves `verified` blank (02-network, 11-19). An export
+    # directory has no entries.csv and stays the caller's `verdicts` alone.
+    assert 'verification_census' not in json.loads((tree/'inputs/measurement-live.json').read_text())
+    (tmp_path/'census').mkdir()
+    (tmp_path/'census'/'entries.csv').write_text('object,program,status\n'
+                                                  'object-0_0.o,f,verified\n')
+    aot_tree.live_config(tree, tmp_path/'census')
+    assert json.loads((tree/'inputs/measurement-live.json').read_text())['verification_census'] == str(tmp_path/'census')
     aot_tree.live_config(tree)
-    assert '--census' not in json.loads((tree/'inputs/measurement-live.json').read_text())['live']['command']
+    saved = json.loads((tree/'inputs/measurement-live.json').read_text())
+    assert '--census' not in saved['live']['command']
+    assert 'verification_census' not in saved
 
 
 def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
@@ -797,4 +810,8 @@ def test_a_live_in_window_runs_in_the_boot_folder_it_was_published_to(tmp_path):
     configuration=json.loads((tree/'inputs/measurement.json').read_text())
     assert configuration['verdicts']==str(census)
     assert configuration['verdict_fallback']==str(tree/'inputs/export/manifest.json')
+    # `verified-measurement` publishes straight from this recipe, so the same
+    # census has to arrive as number 4's build-time half, not only as the
+    # live plan's tier label.
+    assert configuration['verification_census']==str(census)
 
