@@ -2404,7 +2404,9 @@ def test_a_batch_that_wrote_every_planned_row_is_complete_despite_its_return_cod
     with monkeypatch.context() as patch:
         patch.setattr(census_export, 'ELF', lambda _, **options: SimpleNamespace(functions=lambda: []))
         patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
-        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
+        # An inferred zero capacity no longer blocks collection. The fake
+        # exporter still supplies its real partial-result rows below.
+        patch.setattr(census_export, 'guest_capacity', lambda _: 0)
         options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
                        constant_pools=None, batch_size=2, collect_only=False, resume=False,
                        memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True,
