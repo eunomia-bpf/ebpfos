@@ -651,3 +651,46 @@ through the same enter/leave and reference operations; an unbound query still
 returns NULL. Allocation-mode selection and actual binding transport remain.
 The existing syntax-control targets gain the PLT task branch with its Kconfig
 Tasks RCU dependency, without changing the retained config or building an image.
+
+Jobs1067 and1068 passed on the committed sources above, in4.25 and5.45seconds
+respectively. Job1067 compiled koperation.o;1068 compiled rule_tasks.o and
+operations.o and syntax-checked the enabled PLT task branch. These are host
+compilation diagnostics. New guest loads and newly verified definitions:0.
+
+Kernel0fcee0025 removes three remaining fixed native metadata name buffers.
+The implicit-argument prototype lookup now constructs its complete _impl name.
+Source function and symbol lookups copy the complete selected name into sized
+storage; their November4 length refusals had already gone at7538567c23, leaving
+unbounded copies into fixed arrays. Optional alias-tag query errors now use
+the existing default symbol-name path, just as absent optional tags do. Actual
+allocation and final symbol lookup failures remain operation errors; no new
+name eligibility rule or cutoff is introduced. Focused BTF/verifier object
+compilation follows, with the retained configuration and image unchanged.
+
+Job1069 passed that compilation in9.38seconds. Kernela98d6182b then restores
+the upstream nonpointer argument refusal condition to its original tag bits;
+project callback/count/readonly/address/offset annotations no longer expand
+that condition. Upstream pointer-tag validation remains as written.
+
+The coordinator's06:18 decision sets the sweep cut at09:00UTC onNovember20.
+The cut is the last kernel commit pushed by then; open CSV entries at the cut
+will be marked `remaining in final image`. Right after the cut, KOPS builds
+the sole verify-only kernel at that pin on will and performs protected boot,
+then records its result in coordination.md. CORE moves the parent pin and
+submits the single04-isolation image build after boot passes. The label-only
+census follows at the cut pin. Until the cut, changes are deletions and only
+the lowering needed by those deletions. This supersedes the earlier order in
+which a matching guest artifact would first have to come from CORE.
+
+Kernelccaeeb113 removes leftover inactive entry preflight storage/parameters,
+unused task-view root eligibility accounting and an unreachable task-view slot
+refusal. It also removes comments that still claimed absent context/ABI/shared-mm
+policy. Entry decoding, actual displacement publication, bound leases and
+retirement behavior stay as before. The original rel8 field remains open.
+
+Job1070 passed the changed BTF/entry/view object compilation and enabled PLT
+entry/view syntax in9.37seconds, on kernelccaeeb113. The latest source has81
+small kernel commits after7538567c23. The inventory has319 rows:285 removed,
+27 retained KOperation semantic recognizers,4 retained KOperation protections,
+2 identified upstream relaxations and1 pending rel8 encoder. This is an
+intermediate source result before the09:00 cut, not a guest result.
