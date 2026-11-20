@@ -315,3 +315,4 @@ kernel/bpf/verifier.c,3142,7538567c23,Source function name retained a fixed buff
 kernel/bpf/verifier.c,3147,7538567c23,Optional source function alias tag query failure refused the call instead of using its default symbol name,none,none,removed,0fcee0025
 kernel/bpf/verifier.c,24319,7538567c23,Source symbol name retained a fixed buffer after its length refusal had been removed,none,none,removed,0fcee0025
 kernel/bpf/verifier.c,24342,7538567c23,Optional source symbol alias tag query failure refused the load instead of using its default symbol name,none,none,removed,0fcee0025
+kernel/bpf/btf.c,9043,7538567c23,Project argument annotations expanded the upstream nonpointer pointer-tag refusal,none,none,removed,a98d6182b

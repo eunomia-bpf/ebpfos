@@ -666,3 +666,18 @@ the existing default symbol-name path, just as absent optional tags do. Actual
 allocation and final symbol lookup failures remain operation errors; no new
 name eligibility rule or cutoff is introduced. Focused BTF/verifier object
 compilation follows, with the retained configuration and image unchanged.
+
+Job1069 passed that compilation in9.38seconds. Kernela98d6182b then restores
+the upstream nonpointer argument refusal condition to its original tag bits;
+project callback/count/readonly/address/offset annotations no longer expand
+that condition. Upstream pointer-tag validation remains as written.
+
+The coordinator's06:18 decision sets the sweep cut at09:00UTC onNovember20.
+The cut is the last kernel commit pushed by then; open CSV entries at the cut
+will be marked `remaining in final image`. Right after the cut, KOPS builds
+the sole verify-only kernel at that pin on will and performs protected boot,
+then records its result in coordination.md. CORE moves the parent pin and
+submits the single04-isolation image build after boot passes. The label-only
+census follows at the cut pin. Until the cut, changes are deletions and only
+the lowering needed by those deletions. This supersedes the earlier order in
+which a matching guest artifact would first have to come from CORE.

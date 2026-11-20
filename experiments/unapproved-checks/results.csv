@@ -37,3 +37,4 @@ d5ed02a5e0,a722dceaf,1064,Configured BPF/eBPFOS/x86 JIT objects after removal of
 c2fe091a8a,9a5e3c7fa,1066,Configured BTF and pointer-view objects after deletion of the inactive pointer-view admission traversal,0,6.36,raw/steps-kernel-pointer-view-cleanup-20261120,0
 55886bf31a,1ace35d4d,1067,Configured KOperation object after deletion of inactive capture scans,0,4.25,raw/steps-kernel-inactive-capture-scans-20261120,0
 892de527e6,65dadb522,1068,Configured task binding and operations objects plus enabled PLT task syntax,0,5.45,raw/steps-kernel-retained-binding-domain-20261120,0
+b3f6713e10,0fcee0025,1069,Configured BTF and verifier objects with complete dynamically allocated native metadata names,0,9.38,raw/steps-kernel-complete-metadata-names-20261120,0
