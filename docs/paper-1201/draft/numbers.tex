@@ -1,40 +1,46 @@
-% One place for the published rung numbers. Refresh from the latest published measurement.
-% Source: experiments/measure/rungs/01-minimal/2026-11-12.csv (commit 78db70befa)
-\newcommand{\RoneDefinitions}{21,327}
-\newcommand{\RoneCompiled}{21,327}
-\newcommand{\RoneRunning}{21,325}
-\newcommand{\RoneVerified}{7,559}
-\newcommand{\RoneTrusted}{13,766}
-\newcommand{\RoneNative}{2}
-\newcommand{\RoneVerifiedShare}{35.4\%}
-% Source: experiments/measure/rungs/02-network/2026-11-03.csv (Native42/AOT45)
-\newcommand{\RtwoDefinitions}{25,877}
-\newcommand{\RtwoCompiled}{25,877}
-\newcommand{\RtwoRunning}{25,877}
-\newcommand{\RtwoVerified}{2,179}
-\newcommand{\RtwoTrusted}{23,698}
-\newcommand{\RtwoNative}{0}
-\newcommand{\RtwoVerifiedShare}{8.4\%}
-% Source: experiments/measure/rungs/03-filesystems/2026-11-03.csv (Native36/AOT50). The verified count is under investigation.
-\newcommand{\RthreeDefinitions}{27,387}
-\newcommand{\RthreeCompiled}{27,387}
-\newcommand{\RthreeRunning}{27,387}
-\newcommand{\RthreeVerified}{744}
-\newcommand{\RthreeTrusted}{26,643}
-\newcommand{\RthreeNative}{0}
-\newcommand{\RthreeVerifiedShare}{2.7\%}
-% Source: experiments/measure/rungs/04-isolation/2026-11-12-02 (commit f5f0ed2477). Live-replaceable was measured before the
-% conditional-tail-jump publisher fix (kernel 74dc902d15) and is remeasured on the rebuilt image.
-\newcommand{\RfourDefinitions}{29,422}
-\newcommand{\RfourCompiled}{29,422}
-\newcommand{\RfourRunning}{29,417}
-\newcommand{\RfourVerified}{9,671}
-\newcommand{\RfourTrusted}{19,746}
-\newcommand{\RfourNative}{5}
-\newcommand{\RfourVerifiedShare}{32.9\%}
-\newcommand{\RfourLiveReplaceable}{26,947}
-\newcommand{\RfourLiveVerified}{8,747}
-\newcommand{\RfourLiveTrusted}{18,199}
-% Source: experiments/correctness/ltp and kselftest (commits 2cca3cea1f, cfdd5e1d56): outcomes identical to Native.
+% One place for the published configuration numbers (the six numbers of docs/measurement.md).
+% Each value is read from experiments/measure/rungs/<configuration>/runs.csv; "trusted" is derived as compiled minus verified.
+% Final values come from the builds of 2026-11-19/20 (docs/paper-milestones.md, "Builds of 2026-11-19 15:55 UTC"):
+% 02-network at kernel 7538567c23; 04-isolation and 03-filesystems at the sweep cut d7eaa641dc; 01-minimal census after its copy-back.
+
+% 01-minimal, row 2026-11-19 (kernel 7538567c23). Verified awaits its census.
+\newcommand{\RoneDefinitions}{22,217}
+\newcommand{\RoneCompiled}{22,217}
+\newcommand{\RoneRunning}{22,216}
+\newcommand{\RoneVerified}{\todo{census}}
+\newcommand{\RoneTrusted}{\todo{census}}
+\newcommand{\RoneNative}{1}
+\newcommand{\RoneVerifiedShare}{\todo{census}}
+\newcommand{\RoneLiveReplaceable}{20,117}
+% 02-network, row 2026-11-19 (kernel 7538567c23; build 2026-11-19 20:20, census 20:47-22:54, live 23:06-05:31).
+\newcommand{\RtwoDefinitions}{26,867}
+\newcommand{\RtwoCompiled}{26,867}
+\newcommand{\RtwoRunning}{26,866}
+\newcommand{\RtwoVerified}{18,794}
+\newcommand{\RtwoTrusted}{8,073}
+\newcommand{\RtwoNative}{1}
+\newcommand{\RtwoVerifiedShare}{70.0\%}
+\newcommand{\RtwoLiveReplaceable}{24,327}
+% 03-filesystems: rebuilt at the sweep cut; the 11-13 row (kernel c7ed17bc56) used older rules and is superseded.
+\newcommand{\RthreeDefinitions}{\todo{build}}
+\newcommand{\RthreeCompiled}{\todo{build}}
+\newcommand{\RthreeRunning}{\todo{build}}
+\newcommand{\RthreeVerified}{\todo{census}}
+\newcommand{\RthreeTrusted}{\todo{census}}
+\newcommand{\RthreeNative}{\todo{build}}
+\newcommand{\RthreeVerifiedShare}{\todo{census}}
+\newcommand{\RthreeLiveReplaceable}{\todo{live}}
+% 04-isolation: row 2026-11-19-06 (kernel 7538567c23, image of job 1495), replaced by the build at the sweep cut.
+\newcommand{\RfourDefinitions}{31,750}
+\newcommand{\RfourCompiled}{31,750}
+\newcommand{\RfourRunning}{31,749}
+\newcommand{\RfourVerified}{22,061}
+\newcommand{\RfourTrusted}{9,689}
+\newcommand{\RfourNative}{1}
+\newcommand{\RfourVerifiedShare}{69.5\%}
+\newcommand{\RfourLiveReplaceable}{29,145}
+\newcommand{\RfourLiveVerified}{\todo{live}}
+\newcommand{\RfourLiveTrusted}{\todo{live}}
+% Source: experiments/correctness/ltp and kselftest (commits 2cca3cea1f, cfdd5e1d56): outcomes identical to Native. Rerun on the final image.
 \newcommand{\LtpIdentical}{214}
 \newcommand{\KselftestIdentical}{125}
