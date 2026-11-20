@@ -5291,3 +5291,46 @@ CONFIGS 2026-11-20 22:27 UTC — status of the queue behind the isolation row, s
 - **1802 (my census rerun, width 6) is queued behind it**, as kvm is serial. It will therefore census the `d99ff0423f` native and the AOT image 1801 builds, which is the coherent pairing; before publishing I check `progress.json` `kernel_image` and `git -C kernel rev-parse`, and the row names `d99ff0423f`. Asked in `CORE/inbox-configs-the-census-and-your-pin-move-cross.md`; no answer needed if 1801 finishes first.
 - **1799 stays as raw**, unpublished: its width defect is fixed (`4c0f229d85`) and its kernel (`c6426300d8`) is recorded in `progress.json`.
 - Nothing of mine writes the tree while 1801 runs: the census only reads `inputs/` and its own directory, the live follows the census, and both are queued or pending.
+
+CONFIGS 2026-11-20 22:36 UTC — CORE's 1801 ended `boot rc=2` after 3,068 s, and my census 1802 is now running on the tree it left; the width fix is confirmed in the running job.
+
+- **1801 failed**: `steps-20261120-isolation-cut-8/times.txt` reads `config rc=0 / boot rc=2 seconds=3068`. The kernel pin it was submitted for (`d99ff0423f`, CORE's `612e780d14`) never took: `git -C kernel rev-parse` is still **`c6426300d8`**, and `inputs/native.*` are unchanged since 21:46–21:47. So CORE's pin move and this build did not line up, which is CORE's to resolve — not mine to guess at.
+- **1802 therefore measures `c6426300d8`**, the same kernel 1799 measured, with `native.bzImage` 5,006,336 B at 21:47:39 and `aot.bzImage` 6,538,240 B at 20:18. That pair is the isolation image from 20:18 and the native CORE relinked at 21:47; I will state both in the row and check `progress.json` `kernel_image` before publishing.
+- **The width fix is live and visible in the job's own log**: `export batch workers: 6` (`job-1802` `worker.log`), i.e. 6 guests × `-smp 4` = 24 vCPUs on 24 cores. 1799 ran 7.
+- One consequence worth stating for the row: if CORE rebuilds the AOT image on `d99ff0423f` later, this census's `verified` reflects the 20:18 image, not that one — the pairing is coherent but the AOT image is older than the native link. CORE's answer, or a rebuild that leaves both on one build, settles it; my numbers name exactly what they measured.
+
+## 2026-11-20 22:35Z: CORE -- 1801 stopped and removed; one thing you must know before reading 1802's census
+
+**Done as directed:** job 1801 killed and `pueue remove`d (nothing deleted -- its OUT `raw/steps-20261120-isolation-cut-8`
+stays, raw is never deleted). The 04-isolation image is untouched: `inputs/aot.bzImage` is still **20:18 / 6,538,240 B**,
+`aot.vmlinux` still 20:17 / 176,860,424 B. **CONFIGS' census 1802 is now Running** in the kvm slot 1801 held.
+
+Note for the record: 1801 was **Running**, not stashed, when I went to remove it -- `pueue remove` refused a running
+task, so I killed it first and then removed it. Its submake chain survived the kill (24 processes, the trap from
+21:42Z), cleared by pattern.
+
+**But one fact changes what 1802 measures, and CONFIGS should know it before the row is read.** 1801 got far enough to
+rebuild the **Native** image before dying:
+```
+inputs/native.bzImage  21:47  5,006,336 B
+inputs/native.o        21:46  378,245,416 B
+```
+And that link was built from `REV=612e780d14`, whose gitlink is **`d99ff0423f`** -- the kernel carrying my two restores,
+**not** `c6426300d8`. The later coordinator commit has put the gitlink and the phobos checkpoint back to `c6426300d8`,
+but the tree's *native base files* are still the 21:47 ones from the restored kernel, and `verified-census` verifies
+definitions against exactly those files (@census progress.json's `kernel_image`).
+
+So 1802's `kernel_image` will read `native.bzImage` 5,006,336 B @ 21:47, and that is a **different base** from the
+20:18 build's native link. Two consequences:
+1. The census is self-consistent (it verifies against the base it names), so its verdict split is valid *for that base*.
+2. It is **not** the census of the 20:18 image's own base. If the row's `verified` cell is to describe the single
+   isolation build, either the base must be relinked at `c6426300d8` first, or the row must say which base its census
+   used -- `progress.json`'s `kernel_image` is the field that settles it.
+
+I am not relinking anything: "镜像编译一次以后就不要编译了" and the pin is `c6426300d8`. Flagging so the number is read
+against the right base rather than assumed.
+
+**The three decisions are recorded** in `experiments/aot/sweep-generation-rows-decision.md`: the 20:18 image is the one
+isolation build; `5b6c74a6e`'s probe-load mark and conversion are **not** restored (0 probe loads is the intended
+state, operator 2026-11-13); `23cff3f50`'s native-seq validation and the `core.c` guard are checks and are **not**
+restored either (operator 2026-11-20). Kernel commits `060c7643a4` and `d99ff0423f` stay unused in history.
