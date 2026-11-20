@@ -1032,6 +1032,87 @@ def cells(value):
     return str(value).replace('|', '\\|').replace('\n', ' ')
 
 
+def kernel_pin(config):
+    """The kernel commit the attempt's own configuration-time record names.
+
+    It is what the tree held when the attempt was configured, not a claim
+    about which commit produced the image (the record says so itself). A row
+    that names no pin cannot be placed against the kernel its numbers came
+    from, so the pin is printed beside them (coordinator, 2026-11-20 06:18).
+    """
+    record = (config.get('source_state_observation') or {}).get('record') or {}
+    return (record.get('kernel') or {}).get('commit') or ''
+
+
+def comparison_rows(raw):
+    """Each recorded workload beside the output comparison it was timed with.
+
+    A paired number is a paired number only when both arms produced the same
+    output, so `matched` is published next to the timing and the paper selects
+    the `matched=1` rows. This adds no gate: a mismatch is reported, and the
+    stage still publishes every number it measured (coordinator, 2026-11-20
+    06:18, audit 2026-11-20 06 finding 2).
+    """
+    raw = Path(raw)
+
+    def rows(folder, name):
+        path = raw/folder/name
+        return table(path) if path.is_file() else []
+
+    compared = []
+    for stage in ('boot', 'runtime'):
+        matched = {(row.get('cycle'), row.get('workload')): row.get('matched')
+                   for row in rows(stage, 'comparison.csv')}
+        stderr = {(row.get('cycle'), row.get('workload')): row.get('matched')
+                  for row in rows(stage, 'stderr-comparison.csv')}
+        for row in rows(stage, 'timings.csv'):
+            key = (row.get('cycle'), row.get('workload'))
+            compared.append(dict(stage=stage, arm=row.get('arm', ''),
+                                 workload=row.get('workload', ''),
+                                 matched=matched.get(key, ''), stderr=stderr.get(key, ''),
+                                 operations=row.get('operations', ''),
+                                 nanoseconds=row.get('nanoseconds', ''),
+                                 per_operation=row.get('ns_per_operation', '')))
+    # The live arms compare the workload output they ran under the transaction
+    # rather than a timing, so their row carries the comparison alone.
+    for folder, arm in (('runtime', 'runtime'), ('aot-view', 'aot')):
+        for row in rows('live/'+folder, 'measurement-comparison.csv'):
+            compared.append(dict(stage='live', arm=arm, workload=row.get('file', ''),
+                                 matched=row.get('matched', ''), stderr='', operations='',
+                                 nanoseconds='', per_operation=''))
+    return compared
+
+
+def record_image_observations(config, raw, stage):
+    """Append what the image paths hold at each publish; never compare them.
+
+    A resumed attempt keeps its attempt-start `image-inputs.json`, so a pass
+    that publishes later gives no record of what was on disk when it read.
+    Each publish therefore appends its own observation, which is a record and
+    no precondition: a swapped image is visible in the table and still
+    publishes (coordinator, 2026-11-20 06:18; audit 2026-11-20 06 finding 2).
+    """
+    path = Path(raw)/'image-observations.csv'
+    try:
+        observed = image_inputs(config)
+    except (OSError, ValueError):
+        return
+    rows = {}
+    for row in table(path) if path.is_file() else []:
+        rows[(row['observed_at'], row['path'])] = row
+    moment = datetime.now(timezone.utc).isoformat()
+    for name, facts in observed.items():
+        rows[(moment, name)] = dict(
+            stage=stage, observed_at=moment, path=name,
+            bytes='' if facts is None else facts['bytes'],
+            mtime='' if facts is None else
+            datetime.fromtimestamp(facts['mtime_ns']//10**9, timezone.utc).isoformat(timespec='seconds'),
+            state='observed at publish time; no comparison' if facts is not None
+            else 'recorded absent at publish time')
+    write_tiers(path, list(rows.values()))
+    return path
+
+
 def live_exclusions(config, raw):
     """What the live transaction left out and why, largest cause first.
 
@@ -1100,6 +1181,7 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     identity = image_identity(raw)
     receipt['image_identity'] = identity
     receipt['source_state_observation'] = config.get('source_state_observation')
+    receipt['kernel_pin'] = kernel_pin(config)
     # Running a fresh metadata command does not rebuild its supplied image,
     # compiler census or compiled bodies. Cohort freshness is explicit input
     # metadata; command reuse is recorded separately as stage_use.
@@ -1110,6 +1192,10 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     live_receipt = report/'stages/aot-live/result.json'
     if config.get('live') and live_receipt.exists():
         receipt['live_status'] = json.loads(live_receipt.read_text())['status']
+    observations = record_image_observations(config, raw, stage)
+    if observations:
+        receipt['image_observations'] = str(observations)
+        shutil.copyfile(observations, report/'image-observations.csv')
     (report/'result.json').write_text(json.dumps(receipt, indent=2)+'\n')
     lane_csv = output.parent/'runs.csv'
     runs = read_tiers(lane_csv) if lane_csv.exists() else []
@@ -1121,7 +1207,10 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     lines = ['# Kernel measurement', '', 'Path: '+path+'. Stage: '+stage+'.', '', 'Scope: '+config.get('input_scope', 'Configured C definitions; missing stage evidence remains unknown.') , '',
              'Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?', '',
              'Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `'+str(raw)+'`.', '',
-             'Definition image: `'+str(definition_image)+'`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.', '']
+             'Definition image: `'+str(definition_image)+'`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.',
+             'Kernel: `'+(kernel_pin(config) or 'unrecorded')+'`, the commit the attempt\'s configuration-time record names. '
+             'What the image paths hold at each publish is in [image-observations.csv](image-observations.csv); '
+             'it is a record, and no pass was refused on it.', '']
     if identity:
         lines += ['Image file observations recorded at attempt start (execution is separate evidence):', '']
         for fact in identity:
@@ -1131,6 +1220,16 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     lines += ['| Measure | Definitions |', '|---|---:|']
     for row in summary:
         lines.append('| '+row['metric']+(' / '+row['cause'] if row['cause'] else '')+' | '+str(row['value'] if row['value'] != '' else 'unknown')+' |')
+    compared = comparison_rows(raw)
+    if compared:
+        lines += ['', 'Each timed workload beside the output comparison it ran with. A mismatch is '
+                  'reported here and refuses nothing; the paper takes the `matched` rows:',
+                  '', '| Stage | Arm | Workload | Matched | Stderr matched | Operations | Nanoseconds | ns/operation |',
+                  '|---|---|---|---:|---:|---:|---:|---:|']
+        for row in compared:
+            lines.append('| '+' | '.join(cells(value) for value in
+                (row['stage'], row['arm'], row['workload'], row['matched'], row['stderr'],
+                 row['operations'], row['nanoseconds'], row['per_operation']))+' |')
 
     # Number 5 split by body tier: a trusted body never met the verifier, so its
     # replacement is a different claim from a verified body's. Reported beside

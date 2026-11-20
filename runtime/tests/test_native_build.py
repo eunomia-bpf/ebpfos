@@ -442,18 +442,29 @@ class NativeSource(unittest.TestCase):
 
 
 
-    def test_static_native_fastcc_is_not_called_as_c(self):
+    def test_native_source_compilation_defers_admission_to_backend(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
         native=self.native_reference(source)
         q=subprocess.run(list(map(str, ('llvm-dis-18', native, '-o', '-'))), capture_output=True);self.assertEqual(q.returncode,0,q.stderr)
         (self.root/'wrong.ll').write_bytes(q.stdout.replace(b'define internal ',b'define internal fastcc ',1))
-        q,_=self.extract(source,native=self.root/'wrong.ll')
-        self.assertNotEqual(q.returncode,0)
-        self.assertIn(b'external, fixed C ABI',q.stderr)
-
-
-
-
+        q,ir=self.extract(source,native=self.root/'wrong.ll')
+        self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int version_0(int,int);int main(void){return version_0(3,5)!=56;}')
+        subprocess.run(['clang-18',self.root/'final.ll',self.root/'main.c','-o',self.root/'check'],check=True)
+        subprocess.run([self.root/'check'],check=True)
+        # Missing original private bindings remain actual native link errors.
+        q,ir=self.extract('extern int source_value;static __attribute__((noinline)) int helper(int x){return source_value+x;}int entry(int x){return helper(x);}')
+        self.assertEqual(q.returncode,0,q.stderr)
+        (self.root/'main.c').write_text('int source_value=7;int version_0(int);int main(void){return version_0(3)!=10;}')
+        q=subprocess.run(['clang-18',self.root/'final.ll',self.root/'main.c','-o',self.root/'unbound'],capture_output=True)
+        self.assertNotEqual(q.returncode,0);self.assertIn(b'helper',q.stderr)
+        # Assembly storage is passed to the real assembler, rather than omitted.
+        q,ir=self.extract('__asm__(".data\\n.globl custom_storage\\ncustom_storage: .long 31\\n.text\\n");extern int custom_storage;int entry(void){return custom_storage;}')
+        self.assertEqual(q.returncode,0,q.stderr)
+        self.assertGreater(json.loads((self.root/'extract.json').read_text())['source_translation_unit_asm_bytes'],0)
+        (self.root/'main.c').write_text('int version_0(void);int main(void){return version_0()!=31;}')
+        subprocess.run(['clang-18',self.root/'final.ll',self.root/'main.c','-o',self.root/'check'],check=True)
+        subprocess.run([self.root/'check'],check=True)
 
     def test_multi_unit_calls_follow_the_selected_generation(self):
         # The header edit reaches two separately compiled translation units.

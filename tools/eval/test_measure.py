@@ -1748,6 +1748,71 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             rows = list(csv.DictReader((p/'stderr-comparison.csv').open()))
             self.assertEqual(rows[0]['matched'], '0')
 
+    def test_a_timing_is_published_beside_the_comparison_it_ran_with(self):
+        """A timed workload carries its `matched` cell, and the mismatch refuses nothing.
+
+        Removing the output-mismatch refusal left the numbers without the fact
+        that decides what they mean: a timing whose two arms printed different
+        output is not a paired number. The comparison is published next to it
+        and the paper selects `matched=1` (coordinator, 2026-11-20 06:18).
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory)
+            (raw/'boot').mkdir()
+            (raw/'boot/timings.csv').write_text(
+                'cycle,arm,workload,nanoseconds,ns_per_operation\n'
+                '0,native,busybox,100,10\n0,aot,busybox,120,12\n0,aot,virtio,90,9\n')
+            (raw/'boot/comparison.csv').write_text(
+                'cycle,workload,matched\n0,busybox,True\n0,virtio,False\n')
+            (raw/'boot/stderr-comparison.csv').write_text(
+                'cycle,workload,matched\n0,busybox,1\n0,virtio,0\n')
+            rows = measure.comparison_rows(raw)
+            self.assertEqual([(r['workload'], r['matched'], r['stderr']) for r in rows],
+                             [('busybox', 'True', '1'), ('busybox', 'True', '1'),
+                              ('virtio', 'False', '0')])
+            self.assertEqual([r['nanoseconds'] for r in rows], ['100', '120', '90'])
+            # No comparison record at all stays blank, never a fabricated match.
+            self.assertEqual(measure.comparison_rows(raw/'missing'), [])
+
+    def test_the_attempts_kernel_pin_is_read_from_its_own_record(self):
+        """Each row names the kernel it was configured on.
+
+        The pin is the configuration-time record's own field, read beside the
+        six numbers so the row can be placed against the kernel it came from;
+        an attempt with no record says so rather than inheriting today's pin
+        (coordinator, 2026-11-20 06:18).
+        """
+        config = dict(source_state_observation=dict(record=dict(kernel=dict(commit='7538567c23'))))
+        self.assertEqual(measure.kernel_pin(config), '7538567c23')
+        self.assertEqual(measure.kernel_pin({}), '')
+        self.assertEqual(measure.kernel_pin(dict(source_state_observation=dict(record=None))), '')
+
+    def test_each_publish_records_what_the_image_paths_hold(self):
+        """A later pass appends its own observation instead of refusing.
+
+        The attempt-start record describes the start; a resumed publish reads
+        whatever is on disk then, and with no comparison a swapped image is
+        invisible. Both observations are kept, side by side, in publish order
+        (coordinator, 2026-11-20 06:18).
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)
+            image, kernel = p/'aot.vmlinux', p/'native.vmlinux'
+            image.write_bytes(b'first')
+            kernel.write_bytes(b'kernel')
+            config = dict(native_vmlinux=str(kernel), boot=dict(aot_vmlinux=str(image)))
+            measure.record_image_observations(config, p, 'inputs')
+            image.write_bytes(b'second image, longer')
+            os.utime(image, ns=(2_000_000_000*10**9,)*2)
+            measure.record_image_observations(config, p, 'live')
+            rows = list(csv.DictReader((p/'image-observations.csv').open()))
+            by_stage = {row['stage']: {Path(r['path']).name: r['bytes'] for r in rows if r['stage'] == row['stage']}
+                        for row in rows}
+            self.assertEqual(by_stage['inputs'][image.name], '5')
+            self.assertEqual(by_stage['live'][image.name], '20')
+            self.assertEqual(by_stage['live'][kernel.name], '6')
+            self.assertNotIn('refused', (p/'image-observations.csv').read_text())
+
     def test_joined_transaction_takes_run_files_from_any_leaf_and_keeps_each_leafs_answer(self):
         # A leaf folder, not a plan label, holds the guest files once a batch is
         # split by halving; taking the label from the plan alone raised

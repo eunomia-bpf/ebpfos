@@ -6,11 +6,11 @@
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
   "step_seconds": 23093.438446731074,
   "completed_items": [],
-  "timestamp": "2026-11-20T06:20:40.124815+00:00",
+  "timestamp": "2026-11-20T07:25:34.229640+00:00",
   "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/image-inputs.json",
   "repository": {
-    "commit": "8f0b43af48629ab4751b6ed388aa9fdfc14de501",
-    "drafts": "experiments/case5-verified-view/census1502-analysis.md"
+    "commit": "01ee59da573c209be05664c4d984e0e73ac5f146",
+    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/aot-boot/analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/stages/aot-boot/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/aot-live/analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/stages/aot-live/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/compilation/analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/stages/compilation/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/runtime/analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/stages/runtime/result.json\nexperiments/measure/rungs/02-network/2026-11-19/stages/verification/analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/stages/verification/result.json\ntools/eval/measure.py\ntools/eval/test_measure.py"
   },
   "images": [],
   "stage_use": "retained",
@@ -58,7 +58,9 @@
     },
     "scope": "configuration-time source record; image producer unestablished"
   },
+  "kernel_pin": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
   "input_use": "unrecorded",
   "runtime_status": "failed",
-  "live_status": "skipped"
+  "live_status": "skipped",
+  "image_observations": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/image-observations.csv"
 }

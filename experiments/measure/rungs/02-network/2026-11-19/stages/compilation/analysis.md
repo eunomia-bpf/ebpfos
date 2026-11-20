@@ -9,6 +9,7 @@ Question: how many C definitions in the configured ELF image compile, run from b
 Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z`.
 
 Definition image: `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
+Kernel: `7538567c23e20a0480e3e0b4777359f5983dd5f4`, the commit the attempt's configuration-time record names. What the image paths hold at each publish is in [image-observations.csv](image-observations.csv); it is a record, and no pass was refused on it.
 
 Image file observations recorded at attempt start (execution is separate evidence):
 
@@ -25,6 +26,18 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | verified | unknown |
 | live_replaceable | unknown |
 | native | unknown |
+
+Each timed workload beside the output comparison it ran with. A mismatch is reported here and refuses nothing; the paper takes the `matched` rows:
+
+| Stage | Arm | Workload | Matched | Stderr matched | Operations | Nanoseconds | ns/operation |
+|---|---|---|---:|---:|---:|---:|---:|
+| boot | native | busybox | True | 1 |  |  |  |
+| boot | native | virtio | True | 1 |  |  |  |
+| boot | native | network | True | 1 |  |  |  |
+| boot | aot | busybox | True | 1 |  |  |  |
+| boot | aot | virtio | True | 1 |  |  |  |
+| boot | aot | network | True | 1 |  |  |  |
+| live | runtime | during.txt | 1 |  |  |  |  |
 
 Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number stays unknown for this configuration, not zero.
 

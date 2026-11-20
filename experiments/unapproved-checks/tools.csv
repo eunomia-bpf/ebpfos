@@ -577,3 +577,22 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:62,Empty or duplicate requested native entry refuses preparation,none,deleted
 51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:107,Native body comparator disagreement refuses emitted source,none,deleted
 51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:125,Zero prepared ABI entries refuse the whole module output,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:75,empty native source unit,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:109,native public data import needs,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:113,invalid native data import,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:120,missing native data source,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:146,native data import needs,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:159,invalid native import alias,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:160,function is both changed and imported,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:161,missing native import source,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:174,native import needs its preserved source C ABI,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:193,missing source definition,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:206,native source entry needs an external,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:230,private function import needs,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:236,non-C imported call ABI,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:241,private mutable storage needs,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:245,alias import needs,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:321,module assembly needs retained,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:327,module assembly defines an unbound,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:331,module assembly defines a non-export,none,deleted
+51a54a96bb,tools/componentizer/component_link/native_version.cpp:335,selected body uses its static-call,none,deleted
