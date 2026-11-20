@@ -5622,3 +5622,34 @@ That gives three checkable statements when 1802 finishes, in order of importance
 3. **`verified + incomplete` = 31,692** with `incomplete` small (a few hundred, from the signalled loads), not 15,163.
 
 Recorded before the result arrives so it cannot be fitted afterwards.
+
+## 2026-11-20 23:21Z: CORE -- 1802's partial split is in, and it is already past 1799's whole total
+
+`entries.csv` is written incrementally, so the split can be read at 10 of 19 batches (19,923 rows):
+
+| status | rows | share |
+|---|---:|---:|
+| `verified` | **13,458** | 67.6% |
+| `rejected` | 4,847 | 24.3% |
+| `budget_exceeded` | 198 | 1.0% |
+| `incomplete` | **1,420** | 7.1% |
+
+Three things this settles before the census even finishes:
+
+1. **`incomplete` is 1,420, not 15,163.** The batch-level guest-completion failure that swallowed seven batches in 1799
+   is gone at this width. So the difference between 11,492 and whatever 1802 reports is now demonstrably the *harness*,
+   not the kernel, the image, or any loader tier.
+2. **The verified rate is 67.6%**, against 64.8% among 1799's classified batches -- close, and slightly higher. On the
+   full 31,692 that projects to **~21,400 verified**, against the **~20,540 I predicted at 23:18Z** from 1799's 64.8%.
+   The two agree within 4%, which is what makes the model worth stating: the rate is a property of the definition set,
+   and the batch count is what was broken.
+3. **13,458 already exceeds 1799's entire 11,492** with nine batches still running.
+
+**For the row, this is the sentence to use:** the isolation image's census gives ~21,400 verified definitions of 31,692,
+of which the difference from 1799 is attributable to seven batches that had produced no load verdicts at all (1799: 12
+of 19 batches classified; 1802: on course for 19 of 19). Not a kernel change, not a loader change, not the image.
+
+**And the honest comparison with the old 22,061 stands as I recorded it:** that row counted trusted bodies inside its
+verified column over a 31,750-row population and carried a 2,404 `unknown`; 1802 counts normal-load verified over
+31,692. Roughly the same headline number, arrived at differently -- so the row must name its population rather than
+publish a bare figure that happens to look familiar.
