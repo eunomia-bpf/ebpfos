@@ -17,8 +17,6 @@ from tools.common import thread_map, write_csv_stream
 
 def replay(args):
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('trusted compiler preparation needs 6 GiB available')
     args.raw.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.raw / 'memory.txt').write_text(memory)
@@ -73,5 +71,4 @@ def main():
     parser.add_argument('--all',action='store_true')
     parser.add_argument('--jobs',type=int,default=2)
     args=parser.parse_args()
-    if not 1 <= args.jobs <= 4:parser.error('jobs must be between one and four')
     replay(args)

@@ -308,3 +308,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/image_link.c:624,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted
 51a54a96bb,tools/componentizer/whole_kernel/batch_load.cpp:71,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted
 51a54a96bb,tools/componentizer/native_set/protocol_load.c:86,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted
+51a54a96bb,tools/eval/whole_image/trusted.py:20,Refuses trusted preparation by a fixed six-GiB memory threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/trusted.py:78,Refuses the requested worker count above four or below one,none,deleted

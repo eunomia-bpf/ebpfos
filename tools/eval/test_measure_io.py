@@ -422,6 +422,27 @@ class MeasurementIOAssertions:
         from tools.common import write_csv
         from tools.eval.whole_image import scope_saved, scope_ready
         from tools.eval.whole_image import linked_authority
+        from tools.eval.whole_image import trusted
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'source';source.mkdir()
+            (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(
+                b'{"id":"1","function":"f","compiled":false}\n'))
+            frozen=root/'frozen.json';frozen.write_text('{"cohort":["f"]}')
+            raw=root/'raw';summary=root/'summary.csv'
+            argv=['trusted','--source',str(source),'--frozen',str(frozen),
+                  '--codegen',str(root/'unused-codegen'),'--raw',str(raw),
+                  '--out',str(root/'out'),'--summary',str(summary),
+                  '--scratch',str(root/'scratch'),'--jobs','8']
+            memory='total used free shared buff/cache available\nMem: 1 1 0 0 0 0\n'
+            with patch.object(sys,'argv',argv), \
+                    patch.object(trusted.subprocess,'check_output',return_value=memory), \
+                    patch.object(trusted.subprocess,'run',side_effect=AssertionError('unexpected compiler')):
+                trusted.main()
+            self.assertEqual((raw/'memory.txt').read_text(),memory)
+            with summary.open() as stream:records=list(csv.DictReader(stream))
+            self.assertEqual(records[0]['saved_compiled'],'0')
+            self.assertEqual(records[0]['before'],'0')
+            self.assertEqual(records[0]['after'],'0')
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);objects=root/'objects';objects.mkdir()
             (objects/'1.o.gz').write_bytes(b'incomplete transport')
