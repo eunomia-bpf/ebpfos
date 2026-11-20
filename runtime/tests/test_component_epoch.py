@@ -86,3 +86,21 @@ int main(void) {
     binary=tmp_path/'epoch'
     subprocess.run(['clang-18','-O2','-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
+    # Compile and execute retained pointer migration in the ordinary mode;
+    # the generated C, rather than a preflight type whitelist, decides it.
+    from tools import toolchain
+    header=tmp_path/'types.h'
+    header.write_text('struct before {int *pointer;unsigned value;};\n'
+                      'struct after {unsigned added;int *pointer;unsigned value;};\n')
+    source.write_text('#include "types.h"\nstruct before a;struct after z;\n')
+    schema=tmp_path/'schema.o'
+    subprocess.run(['clang-18','-target','bpf','-O0','-g','-c',source,'-o',schema],check=True)
+    generator=toolchain.path('test-migrate-typed_migration',jobs=4)
+    subprocess.run([generator,schema,'before',schema,'after','types.h','added=7',
+                    tmp_path/'generated.c',tmp_path/'migration.json'],check=True)
+    source.write_text('#include <assert.h>\n#include "generated.c"\n'
+      'int main(void) { int value=13; struct before a={&value,19};struct after z;\n'
+      'assert(!rt_migrate_forward(&a,&z));assert(z.pointer==&value && z.value==19 && z.added==7);\n'
+      'z.value=29;assert(!rt_migrate_reverse(&z,&a));assert(a.pointer==&value && a.value==29);return 0;}\n')
+    subprocess.run(['clang-18','-O2',source,'-o',binary],check=True)
+    subprocess.run([binary],check=True)

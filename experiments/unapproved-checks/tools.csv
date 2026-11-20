@@ -186,3 +186,19 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:147,Rejects registration when BTF records contain more than one matching function,none,deleted
 51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:148,Adds a project FUNC_PROTO preflight after the BTF reader,none,deleted
 51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:151,Rejects requested registration because original BTF carries a kfunc tag,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:24,Refuses unsized arrays during the guarded leaf walk,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:33,Refuses overlapping guarded fields,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:36,Refuses guarded field extents before generated C compilation,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:37,Refuses guarded member spellings,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:40,Refuses bitfield kinds before generated C compilation,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:50,Runs a recursive type-only migration admission walk,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:55,Refuses retained nested bitfields in ordinary migration mode,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:60,Refuses ordinary migration of retained pointer or other noninteger values,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:66,Refuses a migration mode by a wrapper option spelling,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:70,Refuses C type or header spelling before the C compiler,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:72,Refuses missing default separators before ordinary parsing,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:74,Refuses default literal spelling before numeric parsing,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:80,Refuses destination field representation before C emission,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:87,Refuses defaults and destination fields by width signedness and magnitude policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:91,Refuses retained field representation before C emission,none,deleted
+51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:106,Refuses overlapping source or destination fields,none,deleted
