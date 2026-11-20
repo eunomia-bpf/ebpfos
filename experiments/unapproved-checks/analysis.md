@@ -203,3 +203,12 @@ ABI planner now reads the BTF argument prefix directly rather than adding a
 separate prototype/ellipsis-shape refusal. Upstream BTF parsing and normal
 verifier operand checks still supply their original errors. The final focused
 object confirmation follows these last source changes.
+
+`3caaa9ee6` removes mandatory BTF naming for AOT export: BTF function names
+remain preferred, with the existing registered program name or object name
+as the fallback. Address binding passes borrowed complete BTF strings directly
+to the owned relocation record; kallsyms retains its upstream name interface.
+The constant-pool lookup key is allocated at its actual length. A map without
+a BTF binding allows the existing address namespaces to try resolution. No
+function is relabeled by these export changes. The existing host control also
+covers name selection with and without BTF and with long BTF names.

@@ -401,6 +401,7 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     aot_header = (Path(__file__).resolve().parents[2]/'kernel/arch/x86/net/bpf_jit_aot.h').read_text()
     record = aot_header[aot_header.index('struct bpf_aot_record {'):aot_header.index('\nstruct bpf_aot_context {')]
     record_functions = aot_header[aot_header.index('static int aot_record('):aot_header.index('static int aot_record_address(')]
+    name_function = aot_header[aot_header.index('static const char *aot_function_name('):aot_header.index('static int aot_map_name(')]
     harness = r'''
 #include <assert.h>
 #include <stdbool.h>
@@ -419,8 +420,20 @@ struct bpf_aot_context {
  u32 nr_records, capacity;
  struct bpf_aot_record *records;
 };
-struct bpf_prog_aux { void *native_image, *extable; int *poke_tab; size_t size_poke_tab; };
+struct btf_type { u32 name_off; bool func; };
+struct btf { struct btf_type type; const char *name; };
+struct bpf_func_info { u32 type_id; };
+struct bpf_prog_aux {
+ void *native_image, *extable; int *poke_tab; size_t size_poke_tab;
+ struct btf *btf; struct bpf_func_info *func_info; u32 func_idx, func_info_cnt;
+ struct { char name[512]; } ksym;
+ char name[16];
+};
 struct bpf_prog { size_t len; struct bpf_prog_aux *aux; };
+static const struct btf_type *btf_type_by_id(struct btf *btf, u32 id) { return id==1?&btf->type:NULL; }
+static bool btf_type_is_func(const struct btf_type *type) { return type->func; }
+static const char *btf_name_by_offset(struct btf *btf, u32 offset) { return btf->name; }
+''' + name_function + r'''
 /* The spliced region also allocates the entry bitmap the JIT collects entry
  * points in; it is one more counted allocation, freed in the same region's
  * cleanup. */
@@ -484,6 +497,16 @@ static void exercise(int failure, int has_pokes) {
 }
 static void exercise_names(void) {
  char name[1025]; memset(name, 'r', sizeof(name)); name[1024]=0;
+ struct bpf_prog_aux aux={.name="entry"}; struct bpf_prog program={.aux=&aux};
+ assert(!strcmp(aot_function_name(&program),"entry"));
+ strcpy(aux.ksym.name,"registered_program");
+ assert(!strcmp(aot_function_name(&program),"registered_program"));
+ struct btf btf={.type={.func=true},.name=name}; struct bpf_func_info info={.type_id=1};
+ aux.btf=&btf; aux.func_info=&info; aux.func_info_cnt=1;
+ assert(strlen(aot_function_name(&program))==1024 && !strcmp(aot_function_name(&program),name));
+ btf.type.func=false; assert(!strcmp(aot_function_name(&program),"registered_program"));
+ aux.btf=NULL; aux.ksym.name[0]=aux.name[0]=0;
+ assert(!strcmp(aot_function_name(&program),"bpf_prog"));
  calls=allocated=released=0; fail_at=0;
  aot=(struct bpf_aot_context){.final=true};
  for (int i=0; i<33; ++i) {
