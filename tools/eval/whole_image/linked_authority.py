@@ -27,8 +27,6 @@ def table(raw, index):
     if local.is_file():
         extra = gzip.decompress(local.read_bytes())
         header, separator, body = extra.partition(b'\n')
-        if header != b'function\tbtf_id\toffset\tsize' or not separator:
-            raise ValueError('invalid linked field-authority table')
         data = (data + (b'\n' if not data.endswith(b'\n') else b'') + body
                 if data else extra)
     return data

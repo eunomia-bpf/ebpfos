@@ -421,6 +421,18 @@ class MeasurementIOAssertions:
     def _extra_field_csv_contracts(self):
         from tools.common import write_csv
         from tools.eval.whole_image import scope_saved, scope_ready
+        from tools.eval.whole_image import linked_authority
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);objects=root/'objects';objects.mkdir()
+            (objects/'1.o.gz').write_bytes(b'incomplete transport')
+            self.assertEqual(scope_ready.ready_objects(objects),[1])
+            self.assertEqual(scope_ready.ready_objects(objects,requested=[9,1]),[9,1])
+            header=b'function\tbtf_id\toffset\tsize\n'
+            (root/'field-authority.tsv.gz').write_bytes(gzip.compress(header+b'f\t1\t0\t8\n'))
+            local=root/'link/3';local.mkdir(parents=True)
+            (local/'field-authority.tsv.gz').write_bytes(gzip.compress(
+                header.rstrip(b'\n')+b'\r\ng\t2\t8\t8\n'))
+            self.assertEqual(linked_authority.table(root,3),header+b'f\t1\t0\t8\ng\t2\t8\t8\n')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path = root/'saved.csv'

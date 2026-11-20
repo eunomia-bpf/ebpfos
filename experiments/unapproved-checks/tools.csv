@@ -295,3 +295,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/object_closure.py:83,Refuses report publication by a redundant cohort-disjointness assertion,none,deleted
 51a54a96bb,tools/aot/frames.py:33,Refuses compiler stack records by an added fixed ULEB width and buffer preflight,none,deleted
 51a54a96bb,tools/aot/frames.py:42,Refuses a stack-size report when a record has no function attribution,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_ready.py:27,Suppresses requested objects through a full gzip transport preflight before the backend reads them,none,deleted
+51a54a96bb,tools/eval/whole_image/linked_authority.py:30,Refuses linked declaration-table data by an exact header and newline preflight,none,deleted

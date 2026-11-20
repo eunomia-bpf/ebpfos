@@ -26,10 +26,6 @@ def ready_objects(directory,excluded=(),limit=None,requested=None):
     for path in candidates:
         index=int(path.name.split('.')[0])
         if index in excluded:continue
-        try:
-            with gzip.open(path,'rb')as stream:
-                while stream.read(1<<20):pass
-        except(EOFError,OSError):continue # A preparation writer may still be packing it.
         selected.append(index)
         if requested is None and limit is not None and len(selected)>=limit:break
     return selected
