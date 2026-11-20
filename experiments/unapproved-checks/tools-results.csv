@@ -143,3 +143,12 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T07:56:52Z,1767,1795161282827337283,host_tools,1,Frontier fixture omitted required saved verification field; raw parser failure retained,/workspaces/store/queue/job-1767/trials/1795161282827337283/receipt.json
 2026-11-20T07:56:52Z,1768,1795161339400951216,host_tools,0,Corrected partial frontier projection preserves actual outcome flags: 1 passed,/workspaces/store/queue/job-1768/trials/1795161339400951216/receipt.json
 2026-11-20T07:59:40Z,1769,1795161516897723422,host_tools,0,Retired native cursor refusal expectation replaced by actual packaged native caller execution: 1 passed,/workspaces/store/queue/job-1769/trials/1795161516897723422/receipt.json
+2026-11-20T08:35:43Z,1770,1795161962805841001,host_tests,0,2 passed in 3.02s,/workspaces/store/queue/job-1770/trials/1795161962805841001/receipt.json
+2026-11-20T08:35:43Z,1771,1795162270828857680,host_tests,0,1 passed in 2.46s,/workspaces/store/queue/job-1771/trials/1795162270828857680/receipt.json
+2026-11-20T08:35:43Z,1772,1795162400099523630,host_tests,0,PASS: tools/componentizer/migrate/test_layout_metadata.py,/workspaces/store/queue/job-1772/trials/1795162400099523630/receipt.json
+2026-11-20T08:35:43Z,1773,1795162535408428454,host_tests,0,1 passed in 12.58s,/workspaces/store/queue/job-1773/trials/1795162535408428454/receipt.json
+2026-11-20T08:35:43Z,1774,1795162795975448816,host_tests,0,1 passed in 12.56s,/workspaces/store/queue/job-1774/trials/1795162795975448816/receipt.json
+2026-11-20T08:35:43Z,1775,1795163095439677598,host_tests,1,1 failed in 1.07s,/workspaces/store/queue/job-1775/trials/1795163095439677598/receipt.json
+2026-11-20T08:35:43Z,1776,1795163234641556007,host_tests,0,1 passed in 7.68s,/workspaces/store/queue/job-1776/trials/1795163234641556007/receipt.json
+2026-11-20T08:35:43Z,1777,1795163315843769627,host_tests,0,1 passed in 2.51s,/workspaces/store/queue/job-1777/trials/1795163315843769627/receipt.json
+2026-11-20T08:35:43Z,1778,1795163482413563494,host_tests,0,PASS: tools/componentizer/migrate/test_layout_metadata.py,/workspaces/store/queue/job-1778/trials/1795163482413563494/receipt.json

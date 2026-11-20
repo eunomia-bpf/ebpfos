@@ -28,6 +28,7 @@ class ImageInputs(unittest.TestCase):
             self.assertFalse('P_X86_TABLE' in env)
             self._component_loader_selection(root)
             self._scoped_archive_selection(root)
+            self._retired_snapshot_cleanup(root)
 
     def _component_loader_selection(self, root):
         import json
@@ -56,6 +57,22 @@ class ImageInputs(unittest.TestCase):
         self.assertEqual(env['EBPFOS_TYPE_BTF'], str(run.CANONICAL/'vmlinux.btf'))
         self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'], str(run.CANONICAL/'feature-bits.tsv'))
         self.assertEqual(env['P_X86_TABLE'], str(run.CANONICAL/'p-source-table.tsv'))
+
+    def _retired_snapshot_cleanup(self, root):
+        from tools.eval.whole_image.rebuild_snapshot import gc
+        raw = root/'queue/job/trials/one/raw'
+        raw.mkdir(parents=True)
+        output = raw/'worker.log'
+        output.write_bytes(b'raw observation')
+        build = root/'native/one/build'
+        build.mkdir(parents=True)
+        product = build/'native.o'
+        product.write_bytes(b'one retained product')
+        with patch('tools.jobs.client', side_effect=AssertionError('queue export')):
+            self.assertEqual(gc(root/'queue'), [])
+            self.assertEqual(gc(root/'queue', dry_run=True), [])
+        self.assertEqual(output.read_bytes(), b'raw observation')
+        self.assertEqual(product.read_bytes(), b'one retained product')
 
     def _scoped_archive_selection(self, root):
         from types import SimpleNamespace
