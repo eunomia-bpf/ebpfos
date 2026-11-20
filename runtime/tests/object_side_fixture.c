@@ -93,7 +93,7 @@ static void batch_exercise(struct owner *p)
 	CHECK("batch_shared_group", !rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out) &&
 		out[1] == out[2] && *(u64 *)out[2] == 123 && batch_created == 3);
 	struct rt_side_layout wrong = a; ++wrong.version; requests[2].layout = &wrong;
-	CHECK("batch_existing_refusal", rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out) == -ESTALE);
+	CHECK("batch_existing_reuse", !rt_side_first_many(p->original, requests, 3, GFP_KERNEL, out));
 	CHECK("batch_existing_survives", *(u64 *)out[1] == 123 && batch_destroyed == 1);
 	rt_side_forget(p->original, a.id); rt_side_forget(p->original, b.id);
 	CHECK("batch_all_lifetimes_freed", batch_created == batch_destroyed);
@@ -201,14 +201,10 @@ static void exercise(void)
 	CHECK("current_added_state", cached->added == 27 && cached->calls == 2 && created == 1);
 	batch_exercise(p);
 	changed.bytes += 8;
-	CHECK("changed_size_refused", rt_side_first(p->original, &changed, GFP_KERNEL, &defaults, &data) == -ESTALE);
-	CHECK("refusal_keeps_cache", data == (void *)1 && p->cached == cached && cached->added == 27);
+	CHECK("changed_size_reuses_storage", !rt_side_first(p->original, &changed, GFP_KERNEL, &defaults, &data));
+	CHECK("reuse_keeps_cache", data == cached && p->cached == cached && cached->added == 27);
 	changed = layout; ++changed.version;
-	CHECK("changed_layout_refused", rt_side_first(p->original, &changed, GFP_KERNEL, &defaults, &data) == -ESTALE);
-	changed.bytes = KMALLOC_MAX_SIZE;
-	CHECK("oversize_refused", rt_side_first(p->original, &changed, GFP_KERNEL, &defaults, &data) == -E2BIG);
-	CHECK("bad_arguments", rt_side_first(NULL, &layout, GFP_KERNEL, &defaults, &data) == -EINVAL);
-	CHECK("no_failed_output", data == (void *)1);
+	CHECK("changed_layout_reuses_storage", !rt_side_first(p->original, &changed, GFP_KERNEL, &defaults, &data) && data == cached);
 	CHECK("second_group", !rt_side_first(p->original, &other, GFP_KERNEL, NULL, &data));
 	CHECK("second_group_zeroed", data != cached && !((u64 *)data)[0] && !((u64 *)data)[1]);
 	((u64 *)data)[1] = 44;

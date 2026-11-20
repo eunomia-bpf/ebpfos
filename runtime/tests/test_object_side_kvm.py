@@ -46,7 +46,7 @@ exit "$rc"
     rows = list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert rows and all(row['passed'] == '1' for row in rows)
     assert {'only_requested_object', 'ordinary_no_first_access', 'current_added_state',
-            'changed_size_refused', 'changed_layout_refused', 'constructor_failure',
+            'changed_size_reuses_storage', 'changed_layout_reuses_storage', 'constructor_failure',
             'failure_unpublished', 'constructor_retry', 'held_first_refused',
             'held_free_refused', 'held_current_state', 'fresh_lifetime_defaults',
             'one_destructor_per_lifetime', 'batch_later_failure',

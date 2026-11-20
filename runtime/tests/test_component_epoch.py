@@ -86,6 +86,58 @@ int main(void) {
     binary=tmp_path/'epoch'
     subprocess.run(['clang-18','-O2','-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
+    # Exercise the actual side adapter with a host stand-in for the livepatch
+    # allocation API. Kernel lifetime behavior remains covered by its KVM case.
+    includes=tmp_path/'linux';includes.mkdir()
+    for name in ('errno.h','livepatch.h','slab.h'):
+        (includes/name).write_text('')
+    source.write_text(r'''
+#include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <errno.h>
+typedef unsigned gfp_t;
+#define kcalloc(n,s,f) calloc(n,s)
+#define kfree(p) free(p)
+static void *shadow;
+static void *klp_shadow_get(void *object,unsigned long id) {return shadow;}
+static void *klp_shadow_get_or_alloc(void *object,unsigned long id,size_t bytes,
+ unsigned flags,int (*ctor)(void *,void *,void *),void *work) {
+ if(shadow)return shadow;
+ void *candidate=calloc(1,bytes);
+ if(!candidate)return 0;
+ if(ctor(object,candidate,work)){free(candidate);return 0;}
+ return shadow=candidate;
+}
+static void klp_shadow_free(void *object,unsigned long id,void (*dtor)(void *,void *)) {
+ if(shadow){dtor(object,shadow);free(shadow);shadow=0;}
+}
+#include "object_side.h"
+static int constructs,destructs;
+static int construct(void *object,void *data,void *context) {
+ if(*(int *)context<0)return -ECANCELED;
+ ++constructs;*(int *)data=*(int *)context;return 0;
+}
+static void destroy(void *object,void *data){++destructs;}
+int main(void) {
+ int object=1,value=27;void *first=0,*second=0;
+ struct rt_side_layout layout={.id=1,.version=3,.bytes=sizeof(int),.init=construct,.destroy=destroy};
+ assert(!rt_side_first(&object,&layout,0,&value,&first));
+ layout.version=9;layout.bytes+=16;
+ assert(!rt_side_first(&object,&layout,0,&value,&second));
+ assert(first==second && *(int *)second==27 && constructs==1);
+ struct rt_side_request requests[]={{&layout,&value},{&layout,&value}};
+ void *outputs[2];assert(!rt_side_first_many(&object,requests,2,0,outputs));
+ assert(outputs[0]==first && outputs[1]==first && constructs==1);
+ rt_side_forget(&object,1);assert(destructs==1);
+ value=-1;second=(void *)1;
+ assert(rt_side_first(&object,&layout,0,&value,&second)==-ECANCELED);
+ assert(second==(void *)1 && !shadow && constructs==1);
+ return 0;
+}
+''')
+    subprocess.run(['clang-18','-O2','-I'+str(tmp_path),'-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
     # Compile and execute retained pointer migration in the ordinary mode;
     # the generated C, rather than a preflight type whitelist, decides it.
     from tools import toolchain

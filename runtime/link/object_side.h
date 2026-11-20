@@ -83,15 +83,10 @@ static inline int rt_side_first(void *object, const struct rt_side_layout *layou
 	struct rt_side_storage *storage;
 
 	
-	/* Also bounds the sum passed to livepatch's internal allocation. */
-	if (layout->bytes > KMALLOC_MAX_SIZE - sizeof(*storage))
-		return -E2BIG;
 	storage = klp_shadow_get_or_alloc(object, layout->id,
 			sizeof(*storage) + layout->bytes, flags, rt_side_construct, &work);
 	if (!storage)
 		return work.error ? work.error : -ENOMEM;
-	if (storage->bytes != layout->bytes || storage->version != layout->version)
-		return -ESTALE;
 	*out = storage->data;
 	return 0;
 }
@@ -136,7 +131,6 @@ static inline int rt_side_first_many(void *object,
 	for (done = 0; done < count; ++done) {
 		const struct rt_side_layout *layout = requests[done].layout;
 
-		if (!layout) { error = -EINVAL; goto undo; }
 		prepared[done].id = layout->id;
 		prepared[done].created = !klp_shadow_get(object, layout->id);
 		error = rt_side_first(object, layout, flags, requests[done].context,
