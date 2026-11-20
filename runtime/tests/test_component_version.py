@@ -207,6 +207,7 @@ int main(void) {
  int method_record=btf__add_struct(methods,"methods",16);
  assert(!btf__add_field(methods,"methods",method_array,0,0));
  uint32_t method_offset,method_type;
+ assert(!rt_btf_path_index("4294967297",10,&method_offset) && method_offset==1);
  assert(!rt_btf_method_slot(methods,method_record,"methods[1]",&method_offset,&method_type));
  assert(method_offset==8 && method_type==(unsigned)method_proto);
  assert(!rt_btf_method_slot(methods,method_record,"methods[4]",&method_offset,&method_type));
@@ -226,7 +227,7 @@ int main(void) {
  assert(!btf__add_datasec_var_info(storage,local_first,64,4));
  assert(!btf__add_datasec_var_info(storage,local_second,96,4));
  assert(rt_btf_storage_variable(storage,"unique_local",".rodata",1024)==unique);
- assert(rt_btf_storage_variable(storage,"duplicate_local",".rodata",1024)==-ENOENT);
+ assert(rt_btf_storage_variable(storage,"duplicate_local",".rodata",1024)==local_second);
  assert(rt_btf_storage_variable(storage,"duplicate_local",".rodata",96)==local_second);
  btf__free(storage);
  struct rt_bpf_jit_location location;

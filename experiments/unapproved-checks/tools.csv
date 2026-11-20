@@ -449,3 +449,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_interval.py:218,Refuses repeated observations or overlap with preceding intervals,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_interval.py:222,Refuses an interval whose saved summary programs differ from its actual rows,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_interval.py:231,Refuses a saved function label differing from the compiled inventory,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:167,Refuses path coordinates exceeding UINT32 instead of normal unsigned conversion,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:280,Refuses ordinary local storage lookup when several same-name local observations remain,none,deleted

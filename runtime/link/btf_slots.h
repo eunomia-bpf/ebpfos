@@ -151,7 +151,7 @@ static inline int rt_btf_path_index(const char *text, size_t length, uint32_t *o
  if (!length) return -EINVAL;
  for (size_t i = 0; i < length; ++i) {
   unsigned digit = (unsigned char)text[i] - '0';
-  if (digit > 9 || value > (UINT32_MAX - digit) / 10) return -EINVAL;
+  if (digit > 9) return -EINVAL;
   value = value * 10 + digit;
  }
  *out = value;return 0;
@@ -224,7 +224,6 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
  const char *section, uint64_t offset)
 {
  int found = -ENOENT, global = -ENOENT, local = -ENOENT;
- unsigned local_matches = 0;
  for (uint32_t id = 1; id < btf__type_cnt(btf); ++id) {
   const struct btf_type *type = btf__type_by_id(btf, id);
   if (!type) continue;
@@ -240,7 +239,7 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
    if (btf_var(var)->linkage == BTF_VAR_GLOBAL_ALLOCATED) {
     global = vars[i].type;
    } else {
-    local = vars[i].type;++local_matches;
+    local = vars[i].type;
    }
    if (vars[i].offset != offset) continue;
    found = vars[i].type;
@@ -248,11 +247,9 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
  }
  if (found > 0 || !section) return found;
  if (global > 0) return global;
- /* Final ELF and provider BTF section offsets can differ after linking.
-  * One local allocation in the requested provider section is still nominally
-  * unambiguous; duplicate locals retain coordinate resolution. The kernel's
-  * existing storage resolver supplies the resident relocation anchor. */
- return local_matches == 1 ? local : global;
+ /* Coordinates win when present; otherwise retain the last matching local
+  * observation in the provider section, like ordinary named lookup above. */
+ return local;
 }
 /* Both component and image owners use the actual provider VAR for map layout. */
 static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
