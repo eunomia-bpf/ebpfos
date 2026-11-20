@@ -793,6 +793,18 @@ the operation's state transfer used by the earlier clobber repair. No approval
 is inferred from that need. Until resolved, they stay pending alongside rel8;
 the09:00 cut rule applies to every pending entry.
 
+Job1076 passed verifier.o on4509829e2 in9.36seconds. The necessary state-transfer
+companion60387e3a4 retains the fixed register displacement when invalidating
+stack bytes reached by a native callee. The removed preflight had previously
+covered part of that effect; the remaining clobber used only the variable
+offset and could leave the actual output range stale. Including reg->off in
+both range endpoints repairs the existing transfer without a new refusal,
+caller condition or emitted instruction. The existing export host-test node
+now executes the actual C transfer against positive/negative fixed offsets,
+variable ranges, an outer frame, nested spilled pointers and a non-stack value.
+It adds no test node and builds no second kernel tree. Focused confirmation
+of the companion follows.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
