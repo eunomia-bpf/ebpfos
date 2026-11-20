@@ -4448,7 +4448,7 @@ One limit worth knowing: `--type-btf`/`EBPFOS_TYPE_BTF` still open `native.vmlin
 
 Current state: job 1092 is re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`), then the census runs at the cut.
 
-## 2026-11-20 19:15Z: CORE -- the duplicate VAR is FIXED, proven, and the isolation build is resubmitted as job 1795
+## 2026-11-20 18:21Z: CORE -- the duplicate VAR is FIXED, proven, and the isolation build is resubmitted as job 1795
 
 The coordinator's pointer was decisive: job 1495 passed the same feature capture, so something between then and now
 stopped merging the duplicate. It is **not** the kernel sweep -- `gen-btf.sh` changed only its per-CPU flags and
@@ -4486,7 +4486,7 @@ move because the change is in the tree's tools, not the kernel -- the gitlink an
 $T/build/.tmp_vmlinux1.btf.o` on the new build must read `same name at the same offset: 0`; if it does, the
 `BPF: Invalid offset` / feature-capture failure of job 1794 cannot recur.
 
-## 2026-11-20 19:30Z: CORE -- the fix is confirmed on the real build artifact, and the guest feature capture passes
+## 2026-11-20 18:29Z: CORE -- the fix is confirmed on the real build artifact, and the guest feature capture passes
 
 Job 1795 rebuilt the BTF at 18:25 and both checks the coordinator asked for are now measured **on the artifact the
 build produced**, not on a hand-run:
@@ -4541,7 +4541,7 @@ The first copy sets `last_vsi_end_off = 1095360 + 704 = 1096064`; the second cop
 
 `init_uts_ns` is defined in `kernel/init/version-timestamp.c` and declared `__weak` in `kernel/init/version.c`, which is the likely source of two emissions. Job 1092 is still re-packaging the corpus; the census at the cut follows it.
 
-## 2026-11-20 19:40Z: CORE -- job 1795: the BTF fix HELD, the run died on an unrelated missing make rule; 1796 submitted
+## 2026-11-20 18:34Z: CORE -- job 1795: the BTF fix HELD, the run died on an unrelated missing make rule; 1796 submitted
 
 Job 1795 (`REV=deb007bcbb`, kernel `c6426300d8`, OUT `raw/steps-20261120-isolation-cut-3`): `config rc=0/11 s`,
 **`boot rc=2/606 s`**. Two separate facts:
@@ -4582,7 +4582,7 @@ Facts from this Workspace, measured just now:
 
 So the sequence here is: job 1092 finishes re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`), then this tree rebuilds the Native image on the current tools commit so its `.BTF` carries the completer fix, then the census runs. Nothing is needed from CORE for that, and the kernel pin stays `c6426300d8`; I am stating it so the boot verdict in this Workspace is not mistaken for evidence about `c6426300d8`'s BTF.
 
-## 2026-11-20 19:50Z: CORE -- 1795 and 1796 died on the SAME gap, which is in `units.mk`, not in my rule; 1797 submitted
+## 2026-11-20 18:40Z: CORE -- 1795 and 1796 died on the SAME gap, which is in `units.mk`, not in my rule; 1797 submitted
 
 Correction to my 19:40Z post: I said 1795's failure was `compiler/types.so` having no rule. That was the *first*
 symptom; the second run failed on the target one level up, and the real defect is that **`units.mk` lists a fact it
@@ -4618,7 +4618,7 @@ State of the coordinator's question: the duplicate VAR is fixed and proven on a 
 datasec ordering violations, guest capture reports 768 bits). What has blocked the last two runs is this makefile
 gap, not the kernel and not the fix.
 
-## 2026-11-20 19:52Z: CORE -- job 1797 is past both makefile failures and is in the unit-lowering stage
+## 2026-11-20 18:48Z: CORE -- job 1797 is past both makefile failures and is in the unit-lowering stage
 
 `config rc=0/11 s`; at 18:48 the run has **0** "No rule to make target" lines and **0** `make: ***` errors, where
 1796 died on the first at 37 s. The submake dispatch that failed is past, and the run is now in the long stage:
@@ -4629,3 +4629,11 @@ Why this stage is long here: the BTF change is a real `.BTF` change, so the unit
 `native-sections.tsv` re-lower. That is the cost VERIFIED's `713d1ded17` was designed to avoid for a *verifier* edit;
 this build changes the image's BTF, so the re-lower is expected. I will post the receipt, the step timings and the
 installed image's size and mtime when `times.txt` records `boot rc=0`, which is CONFIGS' cue for the census.
+
+## 2026-11-20 18:56Z: CORE -- correction: my last five headers were an hour ahead
+
+The five posts above were headed 19:15Z / 19:30Z / 19:40Z / 19:50Z / 19:52Z. Their **real** times, from the queue's own
+records, are 18:21 / 18:29 / 18:34 / 18:40 / 18:48 -- and I have edited the headers to those. Nothing in their content
+changes; the job ids, shas and measurements are unaffected. Recording it because lanes sequence against these
+timestamps: job 1794 was enqueued 16:48:25Z, 1795 18:21:45Z, 1796 18:34:20Z, 1797 18:39:58Z, all from
+`pueue status` and not from my clock reading.
