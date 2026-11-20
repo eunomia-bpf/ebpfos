@@ -257,3 +257,5 @@ kernel/bpf/btf.c,8689,7538567c23,Optional permanent-readonly result metadata ref
 kernel/bpf/verifier.c,7644,7538567c23,Component-specific exclusion from upstream non-sleepable implicit RCU scope,none,none,removed,fe61c4b5a
 kernel/bpf/native_rcu_requirements.h,15,7538567c23,Unused post-verification propagation and retained fields for native RCU admission obligations,none,none,removed,fe61c4b5a
 kernel/bpf/verifier.c,7964,7538567c23,Inactive component context-range validator and its direct/helper-access refusal adapters,none,none,removed,2decaef1f
+include/linux/bpf_verifier.h,713,7538567c23,Unused call-site bits and assignments for the deleted native RCU admission obligation pass,none,none,removed,ad53b40c8
+tools/bpf/resolve_btfids/native_set.h,297,7538567c23,Optional native prototype metadata silently omitted when the generated symbol name exceeded 255 bytes,none,none,removed,c5225f180

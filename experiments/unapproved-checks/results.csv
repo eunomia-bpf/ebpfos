@@ -25,3 +25,4 @@ e075ab1aa1,5fd555687,1052,BTF object compile after optional permanent-result met
 cb317e4551,5fd555687,1054,Ftrace syntax setup omitted the standard Kbuild CC_USING_FENTRY flag required by the enabled branch,2,1.24,raw/steps-kernel-dormant-branch-syntax-retry-20261120,0
 def11de39f,5fd555687,1055,Parallel PLT entry/view syntax passed; enabled ftrace syntax requires its standard TASKS_RUDE_RCU dependency,2,3.34,raw/steps-kernel-dormant-branch-final-syntax-20261120,0
 2ee78fdc3e,5fd555687,1056,Enabled dynamic-ftrace syntax with its standard compiler and task-RCU dependencies,0,2.44,raw/steps-kernel-ftrace-final-syntax-20261120,0
+73fb18d2cb,2decaef1f,1057,Configured BPF/eBPFOS/x86 JIT objects and controller syntax plus enabled ftrace and PLT syntax controls,0,18.40,raw/steps-kernel-upstream-rcu-scope-20261120,0

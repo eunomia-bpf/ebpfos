@@ -498,3 +498,12 @@ Kernel2decaef1f deletes the inactive component context-range validator and its
 two caller adapters; the helper already returned success at7538567c23.
 The normal upstream context access and register/memory routines remain.
 Configured object and enabled-branch syntax confirmation follow this batch.
+
+Job1057 passed in18.40 seconds on actual parent73fb18d2cb/kernel2decaef1f:
+configured BPF/eBPFOS/x86 JIT objects, controller syntax, and enabled ftrace
+and PLT syntax controls. Kernelad53b40c8 then removes the unused per-call RCU
+bits and assignments left by the deleted propagation pass. Kernelc5225f180
+replaces the fixed256-byte generated native prototype name with an allocated
+full name; names beyond the old cutoff can participate in optional BTF
+metadata generation. Allocation failure keeps the existing optional-metadata
+behavior. These last two source steps need focused compilation confirmation.
