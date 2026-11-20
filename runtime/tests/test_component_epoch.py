@@ -157,6 +157,22 @@ int main(void) {
       'z.value=29;assert(!rt_migrate_reverse(&z,&a));assert(a.pointer==&value && a.value==29);return 0;}\n')
     subprocess.run(['clang-18','-O2',source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
+    # The alternate emitter copies enum and union storage through actual C
+    # fields. Extra new fields use its existing zero initialization.
+    header.write_text('enum mode {first=1,second=2};union payload {unsigned long value;unsigned char bytes[8];};\n'
+                      'struct before {enum mode mode;union payload payload;};\n'
+                      'struct after {unsigned extra,added;enum mode mode;union payload payload;};\n')
+    source.write_text('#include "types.h"\nstruct before a;struct after z;\n')
+    subprocess.run(['clang-18','-target','bpf','-O0','-g','-c',source,'-o',schema],check=True)
+    subprocess.run([generator,schema,'before',schema,'after','types.h','added=7',
+                    tmp_path/'generated.c',tmp_path/'migration.json','--require-null-pointers'],check=True)
+    source.write_text('#include <assert.h>\n#include "generated.c"\n'
+      'int main(void){struct before a={.mode=second,.payload.value=123};struct after z;\n'
+      'assert(!rt_migrate_forward(&a,&z));assert(z.mode==second&&z.payload.value==123&&z.added==7&&!z.extra);\n'
+      'z.mode=first;z.payload.value=456;assert(!rt_migrate_reverse(&z,&a));\n'
+      'assert(a.mode==first&&a.payload.value==456);return 0;}\n')
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
     # Empty component metadata reaches the real libbpf object reader without
     # making a kernel load. Its programs remain unloaded and are closed here.
     import ctypes as C
