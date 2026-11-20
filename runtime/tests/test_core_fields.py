@@ -49,7 +49,7 @@ word unrelated(void){return untouched.pointer!=0;}
     subprocess.run([executable],check=True)
 
     side=toolchain.path('test-migrate-object_fields')
-    for label,fields,read in [('side-old','word value;','p->value'),('side-new','word value,extra;','p->value+p->extra')]:
+    for label,fields,read in [('side-old','word padding,value;','p->value'),('side-new','word padding,value,extra;','p->value+p->extra')]:
         text='typedef unsigned long word;struct owner {void *data;};struct state {'+fields+'};word entry(struct owner *o){struct state *p=o->data;return '+read+';}int initialize(void){return 17;}'
         path=tmp_path/(label+'.c');path.write_text(text)
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/(label+'.bc')],check=True)
@@ -57,6 +57,6 @@ word unrelated(void){return untouched.pointer!=0;}
     subprocess.run([side,tmp_path/'side-old.bc',tmp_path/'side-new.bc',emitted,report,'owner','data','state','initialize','extra=3','extra=0x1000000000000002a','unused=99'],check=True)
     initializer=json.loads(report.read_text())['initializer'];assert initializer!='initialize'
     main=tmp_path/'side-main.c'
-    main.write_text('typedef unsigned long word;struct owner {void *data;};struct old {word value;};struct view {void *original;word extra;};word entry(struct owner*);int initialize(void);int generated(void*,void*,void*) __asm__("'+initializer+'");int main(void){struct old old={7};struct view view={0};struct owner owner={&view};return generated(&old,&view,0)!=0 || entry(&owner)!=49 || initialize()!=17 || view.extra!=42;}')
+    main.write_text('typedef unsigned long word;struct owner {void *data;};struct old {word padding,value;};struct view {void *original;word extra;};word entry(struct owner*);int initialize(void);int generated(void*,void*,void*) __asm__("'+initializer+'");int main(void){struct old old={11,7};struct view view={0};struct owner owner={&view};return generated(&old,&view,0)!=0 || entry(&owner)!=49 || initialize()!=17 || view.extra!=42;}')
     executable=tmp_path/'side-check'
     subprocess.run(['clang-18',emitted,main,'-o',executable],check=True);subprocess.run([executable],check=True)
