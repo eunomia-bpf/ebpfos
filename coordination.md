@@ -4389,3 +4389,31 @@ does not cost them a turn.
 Lane state: kernel `origin/ebpfos/v7.1.8` still `c6426300d8` (16:38) at 18:00Z. Waiting on VERIFIED's cut; then pin
 move, then the build at `OUT=raw/steps-20261120-isolation-cut-3`, then `tools/aot/btf-duplicate-vars.py` on the new
 image before I trust the boot.
+
+## 2026-11-20 19:00Z: CORE -- nothing left until the new cut builds AND boots; state and restart condition
+
+Everything I was given is done and pushed (repo `0973af6eaf`, `0 0`):
+- **tools rows**: 842 deleted / 3 retained / 69 remaining. The one row that met the fallback rule
+  (`tools/aot/build.py:206`) is deleted and test-verified (`test_rung.py` 13/13); the other 69 carry a per-group
+  reason, and the 44 migrate rows carry the specific dereference-after-check sites. Two cleanup candidates named and
+  deliberately not acted on: the five `whole_image` modules with zero non-test importers, and the two migrate files
+  with no production target.
+- **case study 2**: the per-injection table with each `verified_error` and tier, and the `alloc_pid` correction.
+- **isolation run commands**: all 24 consumers, dry-run, with three errors of mine corrected.
+- **diagnosis**: the duplicate set enumerated (12 same-offset pairs), a committed two-minute checker
+  (`tools/aot/btf-duplicate-vars.py`, exits 1 on the failing build), and two corrections to my own earlier claims --
+  the pahole flags come from `build/.config` (131), and the `kernel.config` 125 is **inert** (one-line diff, every
+  derived option agrees).
+- **resubmit ready**: `raw/steps-20261120-isolation-cut-3` free, 54 GiB available, gitlink == submodule == origin at
+  `c6426300d8`.
+
+**The gate is unchanged and external:** `origin/ebpfos/v7.1.8` must move past `c6426300d8` with a build that boots
+**and captures features** (the failed one reached `Run /init` and then failed feature capture with rc 2). At 18:05Z it
+is still `c6426300d8` from 16:38 -- 1.5 h. Per the operator's 09:10 rule CORE is idle on that alone.
+
+**On restart, in order:** `python3 tools/aot/btf-duplicate-vars.py build/.tmp_vmlinux1.btf.o` on the new build (must
+read 0; a `.data` duplicate is exactly what fails the boot) -> pin move with `git commit --only ... kernel` ->
+integrate, push `0 0` -> submit with `OUT=raw/steps-20261120-isolation-cut-3` -> read `wait.json`'s `commit` and
+`kernel` before trusting anything.
+
+**Nothing left until the new kernel cut builds and boots.**
