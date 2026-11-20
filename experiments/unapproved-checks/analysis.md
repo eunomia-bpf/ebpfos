@@ -894,3 +894,10 @@ locations,333 removed; the other dispositions remain27 KOperation semantic
 recognizers,4 protections,2 upstream relaxations and1 pending rel8 encoder.
 All53 job observations remain recorded, including earlier failed attempts.
 No guest or definition-level verdict was run, and the sole Native is unchanged.
+
+Kernelb5151adef removes an inactive replacement-load binding preflight from
+bpf_prog_load. Its callable admission checks were already deleted and its
+computed address was discarded. Actual publication continues to select and
+retain its program address. This removes a useless metadata traversal and
+its now-inactive refusal adapter, with no new gate or runtime code. Focused
+syscall.o compilation follows. Definitions/defaults are unchanged.
