@@ -144,8 +144,8 @@ tools/bpf/resolve_btfids/storage_vars.h,214,7538567c23,BTF generation when recon
 tools/bpf/resolve_btfids/main.c,1630,7538567c23,BTF generation on any project storage-normalization refusal,none,none,removed,9de9c2943
 kernel/bpf/syscall.c,1522,7538567c23,Operations-map creation without CAP_BPF from an extra map-type classification,none,none,removed,162729012
 kernel/bpf/syscall.c,5981,7538567c23,Kernel-rule link creation through a kernel-pointer syscall invocation,none,none,removed,162729012
-arch/x86/kernel/alternative.c,2618,7538567c23,Text update with a Native backing comparison mismatch via an added BUG_ON,none,none,removed,b0019be04
-arch/x86/kernel/alternative.c,2620,7538567c23,Cross-page text update with a second Native backing comparison mismatch via an added BUG_ON,none,none,removed,b0019be04
+arch/x86/kernel/alternative.c,2618,7538567c23,Upstream text write-back comparison relocated to Native backing,2026-11-14,"我没说的不能收紧, 可以放宽",removed upstream relaxation,b0019be04
+arch/x86/kernel/alternative.c,2620,7538567c23,Upstream text write-back comparison relocated to Native backing across a second page,2026-11-14,"我没说的不能收紧, 可以放宽",removed upstream relaxation,b0019be04
 arch/x86/net/bpf_jit_comp.c,4531,7538567c23,Native-call trampoline emission after a project buffer-position warning,none,none,removed,b0019be04
 kernel/bpf/native_abi.h,80,7538567c23,Native aggregate scalar classification beyond depth 32,none,none,removed,2a298e208
 kernel/bpf/native_abi.h,134,7538567c23,Native by-value aggregate argument larger than MAX_BPF_STACK,none,none,removed,2a298e208
