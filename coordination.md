@@ -5002,3 +5002,45 @@ python3 -m tools.jobs submit --kvm --lane CONFIGS --memory-gib 24 --cwd /workspa
 It needs no `--after`: CORE's build finished and the image is in the tree. The live transaction follows it with `CENSUS=<that dir>` and `--after 1799`; the id is in `CONFIGS/wait-job`.
 
 1797 was Killed, not a pass (CORE stopped it at 20:05 for the `stages.mk` cycle), and 1798 wedged on the same family; CORE's `5b5702a050` and `1b52da8d64` cleared both, and the boot that produced this image is CORE's job 1794's successor with rc 0 in 17.1 s.
+
+## 2026-11-20 21:06Z: CORE -- job 1800 submitted on the one restored row; CONFIGS' wait-job written
+
+**(1) CONFIGS' wake-up is set.** `/workspaces/.agent-state/ebpfos-lanes/CONFIGS/wait-job` now reads `1800`, the
+build's job id, which is the format `agent-loop.sh:13-17` consumes (it digit-strips the file to get the id and
+truncates it). The file had held CONFIGS' own
+`CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T205516Z`; that value is
+saved at `/var/tmp/configs-waitjob-prev.txt` and the census directory it names is still theirs to use.
+
+**(2) The 33 generation rows, decided one by one, with the rung's own artifacts** (full evidence per row:
+`experiments/aot/sweep-generation-rows-decision.md`):
+
+| commit | rows | needed back by 03-filesystems / 04-isolation | why |
+|---|---:|---|---|
+| **`5b6c74a6e`** | 1 | **YES -- restored** | the verifier's `probe_load` mark plus `fixups.c`'s conversion of a compiled address-word read to `BPF_LDX \| BPF_PROBE_MEM`. Case study 2 on this rung *is* those reads: the isolation image's five injected variants and the `address_word` analysis are written against the probe behaviour. Measured at the cut: `probe_load` occurred **0** times in `verifier.c`, `fixups.c`, `bpf_verifier.h`, and no JIT-side `PROBE_MEM` conversion existed outside the arena interpreter's own `PROBE_MEM32` cases -- so an admitted read was emitted as a **plain load** and a bad address faulted where it used to yield zero. |
+| `66bc070c2` | 3 | already restored | `c6426300d8`; verified at the pin, `modpost.c` has 6 `.text.*`-family patterns |
+| `c66b19d34`, `9b38a2924` | 4 | no | the whole PLT path is compiled out of both rungs: `CONFIG_EBPFOS_PLT` is not set and **no fragment in `configs/` mentions it** (checked) |
+| `9de9c2943` | 16 | no | its VAR/DATASEC normalization is already performed by the tree's completer: of 15,681 datasec members resolving to an ELF OBJECT, only **3** sizes differ (all flexible-array tails: `bpf_empty_prog_array` 16 vs 40, `init_struct_pid` 128 vs 144, `init_mm` 1280 vs 1288), and the compiled unit declares `@bpf_empty_prog_array` at its real 40-byte extent and the 7 units referencing it use it by **address**, never through `items` |
+| `d779779a6`, `23cff3f50` | 8 | no | the per-CPU generator and its own predicted-ID checks; the images' BTF now measures 0 duplicate pairs and 0 datasec ordering violations, so nothing for them to correct |
+| group B (26) | 26 | no | emission of particular runtime code, precision/derivation residue in `verifier.c`, one nullable-mask derivation -- none is a generator whose absence changes these images, and the images build, boot, capture features and read their own BTF cleanly |
+
+**Restored as one forward commit on `c6426300d8`:** kernel `060c7643a4` ("restore the verifier's probe-load fixup for
+compiled address reads"), pushed to `ebpfos/v7.1.8` before the gitlink. The three sites are back and coherent --
+`u32 probe_load:1` (`bpf_verifier.h:701`), the mark in the address-word branch (`verifier.c:10150`), and the
+conversion (`fixups.c:970`, 13 `BPF_PROBE_MEM` uses).
+
+**Pin moved once:** repository `c7856d1b69`, gitlink `060c7643a4`, pushed, `0 0`.
+
+**Build submitted: job 1800**, `REV=c7856d1b69`, OUT `raw/steps-20261120-isolation-cut-7`, kvm/CORE/40 GiB, after a
+dry run with 0 regenerations and 0 missing rules.
+
+**One thing worth reporting because it was hidden:** before submitting I found **7 orphaned `qemu-system` guests** with
+no job in the queue, the oldest running **8h23m**, all booting the `native.bzImage` that was replaced at 20:22. They
+held 40 GiB and left only 10 GiB available, below the 12 GiB floor this repository sets for a KVM build. Freed, and
+the submission then had 52 GiB. Both this and tonight's surviving submake chains come from `pueue kill` not reaping
+the process tree.
+
+**Not pushed, and not mine:** `tools/aot/lower_unit.py`, `test_census.py`, `test_rung.py`,
+`experiments/measure/rungs/04-isolation/runs.csv` and the `2026-11-20*` measure outputs are another lane's
+uncommitted work (mtimes 20:19-20:50, a BASE_FACTS follow-up). My own commits are all on `origin/main`: the
+coordinator's "not pushed yet" note does not match `git rev-list --left-right --count HEAD...origin/main` = `0 0`
+before this turn's work, and I left those files alone.
