@@ -714,3 +714,11 @@ building an artifact or supplying protection-disabling kernel arguments.
 After09:00, the canonical tree job can run the existing native target and
 then kops-native-boot. It must use the actual cut source; this preparation
 does not submit or execute that build before the cut.
+
+The native-plus-boot dry-run passes and selects exactly the existing Native
+build followed by the shared guest launcher; it selects no config, unit,
+export or AOT image target. Kernel931bc20fe deletes two binding metadata
+queries whose results no longer feed admission, and the unused trampoline
+update callback-kind classification and stale policy comment. The actual
+entry/export lookup and trampoline preparation/publication/grace periods
+remain. Focused compilation follows.

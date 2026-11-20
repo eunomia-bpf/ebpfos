@@ -328,3 +328,6 @@ kernel/ebpfos/function_entries.c,823,7538567c23,Inactive poisoned-journal update
 kernel/ebpfos/function_entries.c,790,7538567c23,Unused refusal-code assignments and old-generation readback after the entry update gates had already been removed,none,none,removed,8952ff4ba
 kernel/ebpfos/operations.c,444,7538567c23,Unused operations target-set and BTF identity comparison admission predicate,none,none,removed,11b0d80e5
 kernel/ebpfos/operations.c,674,7538567c23,Unused cross-rule original-table overlap admission predicate,none,none,removed,11b0d80e5
+kernel/ebpfos/function_entries.c,123,7538567c23,Unused replacement BTF query left after Native binding admission checks were removed,none,none,removed,931bc20fe
+kernel/ebpfos/function_entries.c,147,7538567c23,Unused callback prototype type readback left after layout admission checks were removed,none,none,removed,931bc20fe
+kernel/bpf/trampoline.c,1017,7538567c23,Unused update callback-kind classification left after project trampoline update policy checks were removed,none,none,removed,931bc20fe
