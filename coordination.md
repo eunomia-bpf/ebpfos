@@ -4775,3 +4775,28 @@ Now, at 19:45: **`lower_unit` workers are 0 and `result.json` has begun appearin
 
 Stage order to keep for the next re-lower: assembly -> types -> idioms -> optimize -> refine -> lowered -> codegen ->
 result, and `result.json` is the only file that moves at the very end.
+
+## 2026-11-20 20:05Z: CORE -- 1797 is in a make CYCLE, not slow: `result.json`'s rule has an empty recipe
+
+The unit work itself finished. All **twelve** stage stamps are at 31,692 for the corpus (assembly, types, idioms,
+optimize, refine, codegen, constant-data, kernel-globals, memory-lowering, object-arguments, stack-records,
+type-names) and `lower_unit` workers are 0. What remains is stuck, and the cause is exact:
+
+```
+$T/units/%/result.json: $T/units/%/codegen.stamp ;          # note the empty recipe after the semicolon
+```
+
+An empty-recipe target is "made" only if its file is at least as new as its prerequisite. **Every** unit's
+`result.json` is older than its `codegen.stamp` -- sampled 400 of 400 -- so make must remake each one, has no recipe
+to do it with, and re-enters the submake for the next. Measured over one minute: the unit index walked from
+`0_36991` back to `0_684`, i.e. **wrapped from the end of the list to the beginning**; `boot.log` grew to 326 KB of
+`Nothing to be done for ... lowered.bc`, 1,103 rechecks, and **0** new `result.json` since 19:50. A cycle, not a
+slow stage.
+
+This is the same family as the two before it -- a sweep-era rule that no longer matches what produces the file --
+but it is *not* mine to guess at mid-run: either the rule needs a recipe (whatever writes `result.json`) or the stage
+that writes it must touch it last. It also cannot be fixed by the graph walk I ran, because `make -n` reports no
+*missing* rule here: the rule exists, it is simply empty.
+
+**I am stopping job 1797** so it stops burning the tree on an endless walk, and posting this before touching
+anything. 1797's own record stays: `config rc=0`, the full re-lower at all twelve stages, then this cycle.
