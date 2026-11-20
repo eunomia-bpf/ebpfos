@@ -82,8 +82,6 @@ def publish(raw, previous, output):
         (counts, ['metric', 'value'], [dict(metric=k, value=v) for k, v in summary.items()])]:
         with path.open('w') as stream:
             write_csv_stream(stream, values, fields)
-        if path.stat().st_size > 1_000_000:
-            raise ValueError('regression input extract exceeds 1 MB')
     analysis = output/'regression-typed-inputs.md'
     analysis.write_text(f'''# Scoped regression inputs before retirement
 

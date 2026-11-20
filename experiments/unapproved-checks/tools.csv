@@ -521,3 +521,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/component_census.py:108,Refuses to report a failed component load without an additional JIT emission error marker,none,deleted
 51a54a96bb,tools/eval/whole_image/component_census.py:172,Refuses missing explicit libbpf archive instead of using the canonical archive,none,deleted
 51a54a96bb,tools/eval/whole_image/component_census.py:367,Refuses component census below an unapproved fixed available-memory threshold,none,deleted
+51a54a96bb,tools/componentizer/discovery/binding_domains.py:201,Refuses an overlapping binding classification instead of reporting its observed sets,none,deleted
+51a54a96bb,tools/componentizer/discovery/binding_domains.py:215,Refuses repeated inventory names before reporting binding observations,none,deleted
+51a54a96bb,tools/componentizer/discovery/binding_domains.py:222,Requires every requested frozen name before reporting available binding observations,none,deleted
+51a54a96bb,tools/eval/whole_image/regression_sources.py:85,Refuses a diagnostic regression extract after writing at a fixed byte threshold,none,deleted

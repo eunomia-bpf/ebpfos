@@ -198,11 +198,11 @@ def main():
         row['entry'] = int(row['function'] in syscall_targets) | (2 * int(row['function'] in object_targets))
         row.pop('ir')  # Every inventory function has a definition; preserve the count in summary.
         row['global_path'] = int(row['function'] in global_paths)
-        assert not (row['global_path'] and row['per_process']), row['function']
         for key in CONTEXTS:
             row[key] = known[key]
     summary['recovered_global_bypass'] = sum(row['global_path'] for row in rows)
-    summary['unresolved_binding_domain'] = len(rows) - summary['per_process'] - summary['recovered_global_bypass']
+    summary['unresolved_binding_domain']=sum(not row['global_path'] and not row['per_process'] for row in rows)
+    summary['overlapping_bindings']=sum(bool(row['global_path'] and row['per_process']) for row in rows)
     summary['syscall_entry_targets'] = sum(bool(row['entry'] & 1) for row in rows)
     summary['object_entry_targets'] = sum(bool(row['entry'] & 2) for row in rows)
     summary['entry_targets'] = sum(bool(row['entry']) for row in rows)
@@ -212,14 +212,13 @@ def main():
                         'possible is a bitmask after escaped-function signature fanout. '
                         'per_process requires binding reach and no unbound global path in that expanded model; '
                         'not a points-to, object-ownership or binding-admission proof.')
-    assert len({row['function'] for row in rows}) == len(rows), 'duplicate inventory names'
+    summary['duplicate_inventory_rows']=len(rows)-len({row['function'] for row in rows})
     names = {row['function'] for row in rows}
     summary['frozen_name_coverage'] = {}
     for specification in args.cohort:
         label, path = specification.split('=', 1)
         frozen = set(Path(path).read_text().splitlines())
         summary['frozen_name_coverage'][label] = dict(names=len(frozen), missing=sorted(frozen - names))
-        assert not frozen - names, (label, frozen - names)
     args.csv.parent.mkdir(parents=True, exist_ok=True)
     with args.csv.open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
@@ -231,9 +230,6 @@ def main():
                                             *([('image', args.image)] if args.image else [])]}
     summary['kvm_runs'] = 0
     (out/'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
-    for relative in ['tools/componentizer/discovery/binding_domains.py', 'tools/componentizer/binding_domains.cpp']:
-        (out/(relative.replace('/', '-')+'.gz')).write_bytes(gzip.compress((ROOT/relative).read_bytes()))
-    (out/'extractor.gz').write_bytes(gzip.compress(extractor.read_bytes()))
     print(json.dumps({key: summary[key] for key in ['functions', 'contexts', 'per_process', 'unbound', 'approximate']}))
 
 

@@ -1158,6 +1158,21 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from tools.componentizer.discovery import binding_domains
+            binding_work=root/'binding-work';binding_out=root/'binding-out';binding_work.mkdir();binding_out.mkdir()
+            (binding_work/'graph.json').write_text(json.dumps(dict(nodes=[dict(function='known',definition='definition',indirect_sites=0)],edges=[],root_evidence=[])))
+            packed(binding_out/'commands.json.gz',[])
+            binding_inventory=root/'binding-inventory.tsv';binding_inventory.write_text('function\nknown\nknown\n')
+            binding_names=root/'binding-names.txt';binding_names.write_text('known\nmissing\n')
+            binding_csv=binding_out/'rows.csv'
+            with patch.object(sys,'argv',['binding-domains','--ir',str(root/'unused-binding.bc'),'--inventory',str(binding_inventory),
+                    '--work',str(binding_work),'--out',str(binding_out),'--csv',str(binding_csv),'--resume','--cohort','requested='+str(binding_names)]),patch('sys.stdout',io.StringIO()):
+                binding_domains.main()
+            binding_summary=json.loads((binding_out/'summary.json').read_text())
+            self.assertEqual(binding_summary['duplicate_inventory_rows'],1)
+            self.assertEqual(binding_summary['frozen_name_coverage']['requested']['missing'],['missing'])
+            self.assertEqual(len(table(binding_csv)),2)
+            self.assertFalse((binding_out/'extractor.gz').exists())
             # Saved argument reports keep false filtering and sorted-shard
             # overwrite order, without applying a compiler scope or a tier.
             historical = dict(id=2, function='μ,f', compiled=True, admitted=True,
