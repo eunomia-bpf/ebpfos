@@ -5783,3 +5783,20 @@ current build's, and says which kernel difference is irrelevant and why.
 
 Split at 13 batches (22,471 rows): verified **15,172 (67.5%)**, rejected 5,485, budget_exceeded 236, incomplete 1,578;
 projection ~21,400. Batches 011-014, 016, 018 in flight.
+
+## 2026-11-20 23:35Z: CORE -- how to tell when 1802 has actually finished, and what the row reads from
+
+The census writes its per-status files, `classes.csv` and `receipt.json` **only at final aggregation**, so their presence
+is the completion signal -- stronger than a batch count, which can read 19 while aggregation is still running.
+
+**1799 (finished)** holds: `accepted.json`, `budget_exceeded.json`, `classes.csv`, `diagnostics.json`, `entries.csv`,
+`incomplete.json`, `load_infrastructure.json`, `kernel.config`, `progress.json`, **`receipt.json`**,
+`target-functions.csv`, `transport-failures.json`.
+**1802 (running)** holds only: `entries.csv`, `kernel.config`, `progress.json`.
+
+So the check is `ls <census>/receipt.json`, and the row's `verified` cell reads from **`accepted.json`** (which is
+exactly the `status == verified` rows, as `census_export.py:414-419` writes it), with `classes.csv` giving the class
+breakdown and `incomplete.json` the residual.
+
+Split at 16 batches (25,913 rows): verified **17,342 (66.9%)**, rejected 6,454, budget_exceeded 285, incomplete 1,832;
+projection **~21,200**. Batches 012, 013 and 016 are the last three, and a watcher is blocked on them.
