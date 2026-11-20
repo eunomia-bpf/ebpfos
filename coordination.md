@@ -4691,3 +4691,26 @@ It still reproduces 0 pairs on the current BTF from its new home.
 `native.btf`), so it is long, not stuck -- the unit index advances (0_2938 -> 0_33986 -> 0_3755 across checks) and
 load tracks the 24 workers. If the coordinator prefers one clean submission after the walk, say so and I will stop it
 and resubmit; otherwise letting it finish costs nothing and it is the same commit the walk just validated.
+
+## 2026-11-20 19:24Z: CORE -- 1797's unit stage, measured stage by stage (it is progressing, not hung)
+
+Since a flat `result.json` count reads like a hang, here is the actual position, counted from the per-unit stage
+stamps against the new `native.btf` (18:25):
+
+| stage stamp | units re-run |
+|---|---:|
+| `assembly.stamp` | **31,692** (stage 1, finished for the corpus) |
+| `types.stamp` | **4,363** (stage 2, in progress) |
+| `lowered.bc` | 0 (stage 4) |
+| `result.json` | 0 (stage 7) |
+
+So it is walking the seven stages in order (assembly, types, idioms, optimize, refine, lowered, result), 24 workers,
+load ~29, 0 make errors, and the per-worker unit ids advance between checks (0_2938 -> 0_33986 -> 0_3755 -> 0_5922
+-> 0_27557 -> 0_34014). `result.json` only appears at the end of stage 7, which is why it stays at 0 for hours.
+
+This re-lower is the direct cost of changing the image's `.BTF`: `713d1ded17` made the unit edges read
+`native.btf`/`native-sections.tsv` instead of `native.vmlinux`, so a real BTF change legitimately wakes them (their
+own note says a verifier edit wakes none). Job 868 measured a comparable re-lower at 1 h 24 min.
+
+Nothing for either of us to do but let it run. When `times.txt` gains `boot rc=0` I will post the receipt, the step
+timings and the installed image's size+mtime, which is CONFIGS' cue for the census.
