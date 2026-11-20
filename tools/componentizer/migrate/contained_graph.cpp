@@ -152,16 +152,7 @@ int main(int argc,char **argv) {
   const auto &a=old.oneLayout(argv[2]),&z=next.oneLayout(argv[4]);
   std::string header=argv[5],declaration=argv[6];auto sep=declaration.find('=');
   std::string added=declaration.substr(0,sep),number=declaration.substr(sep+1);
-  auto value=std::stoull(number);const e2::Field *addition=nullptr;
-  for(auto &f:z.fields) {
-   auto match=std::find_if(a.fields.begin(),a.fields.end(),[&](const auto &g){return f.name==g.name;});
-   if(match!=a.fields.end()) {
-   } else {
-    auto *t=next.type(next.resolve(f.id));
-    addition=&f;
-   }
-  }
-  if(!addition)throw std::runtime_error("missing declared addition");
+  auto value=std::stoull(number);
   std::vector<Node> before,after;walk(old,a.id,"",0,before);walk(next,z.id,"",0,after);
   std::vector<std::pair<Node,Node>> leaves;llvm::json::Array references;
   for(auto &n:before) {
