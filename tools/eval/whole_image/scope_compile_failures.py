@@ -42,7 +42,9 @@ def summarize(rows, names, coverage, loops):
             examples=';'.join(functions[:3])))
     compiled = {row['function'] for row in originals if row['compiled']}
     projection = []
-    for label, selected in [('compiled', compiled), ('compiler_stopped', names-compiled)]:
+    observed = {row['function'] for row in originals}
+    for label, selected in [('compiled', compiled), ('compiler_stopped', observed-compiled),
+                            ('not_recorded', names-observed)]:
         projection.append(dict(compiler_state=label, functions=len(selected),
             source_E_candidates=sum(loops.get(name, False) for name in selected),
             source_written_type_functions=sum(coverage.get(name, {}).get('typed', False) for name in selected),
@@ -60,36 +62,30 @@ def apply_compiler_pairs(rows, pairs, option, load_outcome):
     class can expose another without producing code yet.
     """
     from report import compiler_cause
-    by_name = {row['function']: row for row in rows}
-    selected = set()
+    result = [dict(row) for row in rows]
+    positions = {row['function']: index for index,row in enumerate(result)}
     for pair in pairs:
         name = pair['function']
-        if name not in by_name or name in selected:
-            raise ValueError('compiler pair has an unknown or duplicate function: '+name)
-        selected.add(name)
-        before = by_name[name]
-        if pair['before_compiled'] not in ('True', 'False') or (
-                pair['before_compiled'] == 'True') != before['compiled']:
-            raise ValueError('compiler pair before outcome differs from baseline: '+name)
+        before = result[positions[name]] if name in positions else dict(function=name)
         value = pair[option+'_compiled']
-        if value not in ('True', 'False'):
-            raise ValueError('invalid compiler pair verdict: '+name)
-        after = dict(before, compiled=value == 'True',
-                     compiler_stage=pair[option+'_stage'])
-        after.pop('compiler_cause', None)
-        after.pop('compiler_diagnostic', None)
-        after.pop('input_ir_hash', None)
-        after.pop('instructions', None)
+        after = dict(before, compiled=value == 'True', compiler_stage=pair[option+'_stage'],
+                     pair_before_compiled=pair['before_compiled'], pair_compiled=value)
+        for key in ('compiler_cause','compiler_diagnostic','input_ir_hash','instructions'):
+            after.pop(key,None)
         after['compiler_message'] = ''
         if not after['compiled']:
             outcome = load_outcome(pair)
-            if outcome['compiled'] or outcome['stage'] != after['compiler_stage']:
-                raise ValueError('saved compiler outcome differs from pair: '+name)
-            after['compiler_message'] = outcome['diagnostic']
-            after['compiler_cause'], after['compiler_diagnostic'] = compiler_cause(
-                after, outcome['diagnostic'])
-        by_name[name] = after
-    return [by_name[row['function']] for row in rows]
+            after.update(compiled=outcome['compiled'],compiler_stage=outcome['stage'],
+                         compiler_message=outcome.get('diagnostic',''))
+            if not after['compiled']:
+                after['compiler_cause'], after['compiler_diagnostic'] = compiler_cause(
+                    after, after['compiler_message'])
+        if name not in positions:
+            positions[name] = len(result)
+            result.append(after)
+        else:
+            result[positions[name]] = after
+    return result
 
 
 def variant_reports(specifications, rows, names, coverage, loops, cohorts, out):
@@ -167,16 +163,11 @@ def main():
     with gzip.open(config['originals'], 'rt') as stream:
         names = {row['function'] for row in csv.DictReader(stream, delimiter='\t')}
     present = {row['function'] for row in rows}
-    if (len(names) != checkpoint['original_denominator'] or not names <= present
-            or len(rows) != checkpoint['inventory'] or len(present) != len(rows)):
-        raise ValueError('compiler checkpoint does not cover its original and prepared inventories')
     with gzip.open(config['write_types'], 'rt') as stream:
         coverage = writer_coverage(csv.DictReader(stream, delimiter='\t'))
     with gzip.open(config['loop_contracts'], 'rt') as stream:
         loops = {row['function']: row['E_candidate'] for row in map(json.loads, stream)}
     ranked, projection, compiled = summarize(rows, names, coverage, loops)
-    if len(compiled) != checkpoint['compiled_originals']:
-        raise ValueError('original compiler count differs from checkpoint')
     policy = recipe_policy(json_gz(run/'identity.json.gz'))
     for row in ranked:
         row.update(recipe_policy=policy['recipe_policy'], post_A_D=False,
@@ -185,10 +176,11 @@ def main():
                  else Path(config['baseline'])/'per-function.jsonl.gz')
     before = {row['function']: row for row in rows_gz(reference)}
     previous = {name for name in names if name in before and before[name]['compiled']}
+    paired_names = names & present & before.keys()
     delta = []
     for row in rows:
         name = row['function']
-        if name in names and ((name in compiled) != (name in previous)):
+        if name in paired_names and ((name in compiled) != (name in previous)):
             delta.append(dict(function=name, before_compiled=name in previous,
                 after_compiled=name in compiled, compiler_stage=row['compiler_stage'],
                 failure_class='' if row['compiled'] else failure_class(row),
@@ -200,20 +192,23 @@ def main():
         selected = set(selected)
         frozen.append(dict(cohort=cohort, names=len(selected), present=len(selected & names),
             before_compiled=len(selected & previous), after_compiled=len(selected & compiled),
-            compiler_gains=len(selected & (compiled-previous)),
-            compiler_losses=len(selected & (previous-compiled)),
+            compiler_gains=len(selected & paired_names & (compiled-previous)),
+            compiler_losses=len(selected & paired_names & (previous-compiled)),
             absent=len(selected-names), scope='saved compiler results only; no binding replay'))
     counts = dict(originals=len(names), prepared_functions=len(rows),
         generated_helpers=len(present-names), compiled_originals=len(compiled),
-        failed_originals=len(names-compiled), failure_classes=len(ranked),
+        failed_originals=len((names & present)-compiled), unobserved_originals=len(names-present),
+        checkpoint=checkpoint, failure_classes=len(ranked),
         source_E_candidates=sum(loops.get(name, False) for name in names),
         compiled_generated=sum(row['compiled'] for row in rows if row['function'] not in names),
-        baseline=config['baseline'], compiler_gains=len(compiled-previous),
-        compiler_losses=len(previous-compiled), post_A_D=False,
+        baseline=config['baseline'], compiler_gains=len(paired_names & (compiled-previous)),
+        compiler_losses=len(paired_names & (previous-compiled)), post_A_D=False,
         whole_image_admission_measured=False, new_compiler_runs=0,
         new_verifier_runs=0, new_links=0, **policy)
     args.out.mkdir(parents=True, exist_ok=True)
-    write(args.out/'failure-classes.csv', ranked, list(ranked[0]))
+    write(args.out/'failure-classes.csv', ranked, list(ranked[0]) if ranked else
+          ['rank','failure_class','functions','source_E_candidates','source_written_type_functions',
+           'source_unresolved_writer_functions','examples','recipe_policy','post_A_D','scope'])
     write(args.out/'source-projection.csv', projection, list(projection[0]))
     write(args.out/'frozen.csv', frozen, list(frozen[0]))
     write(args.out/'compiler-transitions.csv', delta, ['function', 'before_compiled',

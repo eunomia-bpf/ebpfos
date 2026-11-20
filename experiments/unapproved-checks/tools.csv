@@ -424,3 +424,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_failures.py:190,Requires exact helper name coverage and uniqueness before ranking,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_failures.py:205,Refuses helper-report requests beside selected load outcomes,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_failures.py:212,Refuses preparation command observations beside selected load outcomes,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compile_failures.py:67,Refuses unknown or repeated function observations in compiler pairs,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compile_failures.py:71,Refuses compiler pair before labels differing from the baseline,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compile_failures.py:75,Refuses an unrecognized pair verdict before reading the actual backend outcome,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compile_failures.py:86,Refuses saved compiler outcomes differing from pair labels,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compile_failures.py:169,Requires exact original and prepared inventory cardinality before compiler ranking,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_compile_failures.py:178,Requires exact checkpoint compiled count before compiler ranking,none,deleted

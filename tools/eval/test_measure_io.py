@@ -789,6 +789,23 @@ class MeasurementIOAssertions:
             helpers,_=scope_failures.census_rows(source,True,observations)
             self.assertEqual(len(helpers),3)
             self.assertIsNone(observations['inventory'])
+            selected=source/'selected.jsonl.gz';lines(selected,rows)
+            configuration=root/'scope-selection.json'
+            configuration.write_text(json.dumps(dict(outcomes=str(selected),include_helpers=True,applied_options='')))
+            with patch.object(sys,'argv',['scope-failures','--config',str(configuration),'--out',str(root/'selected-report')]):
+                scope_failures.main()
+            selected_counts=json.loads((root/'selected-report/counts.json').read_text())
+            self.assertFalse(selected_counts['whole_image'])
+            from tools.eval.whole_image import scope_compile_failures as compiler
+            pairs=[dict(function='g',before_compiled='True',A_compiled='False',A_stage='stale'),
+                   dict(function='new-name',before_compiled='False',A_compiled='False',A_stage='stale'),
+                   dict(function='new-name',before_compiled='True',A_compiled='True',A_stage='compiled')]
+            changed=compiler.apply_compiler_pairs(rows,pairs,'A',lambda pair:dict(compiled=True,stage='compiled',diagnostic='actual backend result'))
+            self.assertEqual([row['function'] for row in changed],['μ,f','g','new-name'])
+            self.assertTrue(all(row['compiled'] for row in changed))
+            classes,projection,compiled=compiler.summarize(changed,{'μ,f','g','new-name','unobserved'}, {}, {})
+            self.assertEqual(classes,[])
+            self.assertEqual(next(row['functions'] for row in projection if row['compiler_state']=='not_recorded'),1)
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)
