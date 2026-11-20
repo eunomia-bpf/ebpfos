@@ -47,3 +47,4 @@ fcbf6f0610,1de2715d9,1074,Configured BTF and verifier objects after deletion of 
 05c2abd043,4509829e2,1076,Configured verifier object after deletion of redundant native hidden-result preflights,0,9.36,raw/steps-kernel-hidden-result-preflights-20261120,0
 2fd3e9b92d,60387e3a4,1077,Verifier compilation failed on an incorrect old register-offset field assumption before the host fixture ran,2,5.45,raw/steps-kernel-hidden-result-clobber-controls-20261120,0
 a6716c99a5,d4cb19e55,1078,Verifier compilation and existing export host node passed with actual clobber and result-state transfer controls,0,46.43,raw/steps-kernel-result-transfer-controls-20261120,0
+4adb39698e,d4b63248f,1079,Verifier compilation and existing export host node passed shared native and global result state transfer controls,0,44.32,raw/steps-kernel-shared-result-transfer-controls-20261120,0

@@ -831,3 +831,15 @@ operations traversal. The actual change collector still visits each operation
 and task mapping, and the syscall selection bitmap remains live in task-table
 copying. This removes inactive policy, without changing mapping composition or
 turning a host compilation result into a guest verdict.
+
+Job1079 passed verifier.o and the existing host node on d4b63248f in44.32seconds
+(pytest:1 passed in34.62seconds), including sixteen state-transfer scenarios.
+
+Kernel16e97161f removes obsolete scalar-width, nullable-callback and callback-count
+precision traversals. The corresponding value/admission checks were already
+removed, leaving only unnecessary precision/read failures. Declared independent
+entry facts and ordinary upstream argument checks remain. Scalar maximum
+metadata no longer forces an extra stack argument read just for that removed
+obligation. This adds no generated code or runtime check. Focused verifier
+object compilation follows; boot and definition-level verdicts remain pending
+the09:00UTC cut. Measurement definitions and census defaults are unchanged.
