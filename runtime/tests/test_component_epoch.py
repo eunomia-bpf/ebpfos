@@ -210,7 +210,7 @@ int main(void) {
     objects=sdk/'CMakeFiles/image-link.dir/source/runtime/link'
     subprocess.run(['clang-18','-O2','-I'+str(root/'kernel/tools/lib'),
                     '-I'+str(sdk/'uapi'),'-I'+str(root/'kernel/tools/include/uapi'),
-                    harness,*[objects/(name+'.c.o') for name in ('entry_bpf','kernel_rule','cgroup_rule')],
+                    '-I'+str(root/'kernel/include/uapi'),harness,*[objects/(name+'.c.o') for name in ('entry_bpf','kernel_rule','cgroup_rule')],
                     libbpf,'-lelf','-lz','-lzstd','-lpthread','-o',control],check=True)
     subprocess.run([control,empty_plan,plan],check=True)
     # Empty component metadata reaches the real libbpf object reader without
