@@ -6,3 +6,4 @@ b620c8192b,d98cc5055,1035,Latest parallel BPF and eBPFOS and x86 JIT objects plu
 e7ec3e800a,47c7bab4c,1036,Parallel BPF and eBPFOS and x86 JIT objects plus operations controller syntax,0,9.37,raw/steps-operations-methods-objects-20261120,0
 e7ec3e800a,47c7bab4c,1036,Parallel BPF and eBPFOS and x86 JIT objects and operations-map controller syntax,0,9.37,raw/steps-operations-methods-objects-20261120,0
 bf6d73d34f,9b38a2924,1037,Parallel object compile and operations syntax and 44 real entry-encoder host controls,0,25.34,raw/steps-kernel-branch-controls-20261120,0
+ebf688f4ab,b3974209c,1038,Object and entry controls passed; host-test stage could not import pytest,2,17.20,raw/steps-kernel-native-name-controls-20261120,0
