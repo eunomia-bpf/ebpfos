@@ -501,3 +501,8 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:95,Requires exactly five successful zero-mismatch control expectations,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:104,Requires exact before and after family names before result-class reporting,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_fields.py:19,Refuses a linked field-table header before the actual binder can parse its unchanged bytes,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:43,Refuses terminal metadata work directories under workspaces,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:85,Refuses collector comparisons when ordinary scalar or site metadata differs,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:96,Requires exact prepared and terminal union equality with loader metadata,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:98,Refuses an observed authority withdrawal before reporting its removed rows,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:145,Refuses available load-object reports when a permission projection is unavailable,none,deleted

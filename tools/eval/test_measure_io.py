@@ -650,7 +650,7 @@ class MeasurementIOAssertions:
             self.assertEqual(summary, dict(class_functions=1, terminal_units=0,
                 before_common_rows=0, after_common_rows=0, added_rows=0, removed_rows=0,
                 new_KVM_runs=0, whole_terminal_replay=False, available_load_objects=0,
-                changed_bound_tables=0, changed_bound_row_sets=0))
+                changed_bound_tables=0,changed_bound_row_sets=0,projected_load_objects=0))
             self.assertEqual((raw/'summary.json').read_text(), json.dumps(summary, indent=2)+'\n')
             self.assertEqual(gzip.decompress((raw/'after.tsv.gz').read_bytes()), header)
             with (report/'F-terminal-units.csv').open() as stream:
@@ -660,6 +660,34 @@ class MeasurementIOAssertions:
             with (report/'F-frozen-fields.csv').open() as stream:
                 self.assertEqual(next(csv.DictReader(stream))['verifier_binding_replay'], 'False')
 
+            # Terminal metadata differences remain observations; source
+            # projection failure stays unknown rather than a fabricated table.
+            actual.write_bytes(gzip.compress(header+b'unfinished\t1\t0\t4\n'))
+            prepared_after=root/'prepared-after.tsv.gz';prepared_after.write_bytes(gzip.compress(header))
+            config_data=json.loads(config.read_text());config_data.update(prepared_after=str(prepared_after),collector_before='before-collector',collector_after='after-collector',BTF='unused')
+            config.write_text(json.dumps(config_data))
+            (source/'terminal-field-authority.json.gz').write_bytes(gzip.compress(b'{"units":[{"function":"unfinished"}]}'))
+            (source/'compilation-only.jsonl.gz').write_bytes(gzip.compress(b'{"id":7,"function":"unfinished","compiled":true}\n'))
+            (source/'units').mkdir();(source/'units/7.bc.gz').write_bytes(gzip.compress(b'synthetic collector input'))
+            (source/'load-objects').mkdir();(source/'load-objects/7.o.gz').write_bytes(gzip.compress(b'unknown ELF metadata'))
+            from types import SimpleNamespace
+            def collect(argv,**kwargs):
+                arm=argv[0].split('-')[0]
+                Path(argv[argv.index('--table')+1]).write_text(arm+' scalar facts\n')
+                Path(argv[argv.index('--report')+1]).write_text(arm+' site facts\n')
+                Path(argv[argv.index('--load-table')+1]).write_bytes(header+(b'unfinished\t2\t8\t4\n' if arm=='before' else b''))
+                return SimpleNamespace(returncode=0,stdout='',stderr='',check_returncode=lambda:None)
+            with patch.object(sys,'argv',['terminal-authority','--config',str(config),'--work',str(root/'work'),'--raw',str(raw),'--report',str(report)]),patch.object(subprocess,'run',side_effect=collect),patch('sys.stdout',io.StringIO()):
+                terminal.main()
+            with (report/'F-terminal-class.csv').open() as stream:comparison=next(csv.DictReader(stream))
+            self.assertEqual(comparison['before_matches_actual'],'False')
+            self.assertEqual(comparison['removed_rows'],'2')
+            with (report/'F-terminal-units.csv').open() as stream:observed=next(csv.DictReader(stream))
+            self.assertEqual(observed['same_scalar_facts'],'False');self.assertEqual(observed['same_site_facts'],'False')
+            summary=json.loads((raw/'summary.json').read_text())
+            self.assertEqual(summary['removed_rows'],1);self.assertEqual(summary['projected_load_objects'],0)
+            with (report/'F-bound-fields.csv').open() as stream:projection=next(csv.DictReader(stream))
+            self.assertEqual(projection['load_object_available'],'True');self.assertEqual(projection['projection_available'],'False')
         from tools.eval.whole_image.scope_fields import ONE,FieldTables
         import tarfile
         with tempfile.TemporaryDirectory() as directory:
