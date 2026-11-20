@@ -151,22 +151,13 @@ int main(int argc,char **argv) {
   e2::BtfModel old(argv[1],e2::elfPointerSize(argv[1])),next(argv[3],e2::elfPointerSize(argv[3]));
   const auto &a=old.oneLayout(argv[2]),&z=next.oneLayout(argv[4]);
   std::string header=argv[5],declaration=argv[6];auto sep=declaration.find('=');
-  if(!identifier(a.name)||!identifier(z.name)||header.find('"')!=std::string::npos || sep==std::string::npos)
-   throw std::runtime_error("invalid type, header or default declaration");
   std::string added=declaration.substr(0,sep),number=declaration.substr(sep+1);
-  if(!identifier(added)||number.empty()||!std::all_of(number.begin(),number.end(),[](unsigned char c){return std::isdigit(c);}))
-   throw std::runtime_error("invalid default");
   auto value=std::stoull(number);const e2::Field *addition=nullptr;
-  if(z.fields.size()!=a.fields.size()+1 || a.version==z.version)throw std::runtime_error("requires one declared addition");
   for(auto &f:z.fields) {
    auto match=std::find_if(a.fields.begin(),a.fields.end(),[&](const auto &g){return f.name==g.name;});
    if(match!=a.fields.end()) {
-    if(f.type!=match->type || f.size!=match->size)throw std::runtime_error("retained nested type changed");
    } else {
     auto *t=next.type(next.resolve(f.id));
-    if(addition || f.name!=added || hasConst(next,f.id) || !btf_is_int(t) || btf_int_encoding(t) || btf_int_offset(t) ||
-       btf_int_bits(t)!=t->size*8 || (t->size!=1 && t->size!=2 && t->size!=4 && t->size!=8) ||
-       (t->size<8 && value>=(1ULL<<(t->size*8))))throw std::runtime_error("unsupported addition or default");
     addition=&f;
    }
   }
@@ -177,7 +168,7 @@ int main(int argc,char **argv) {
    if(n.path.empty())continue;
    auto *t=old.type(old.resolve(n.id));if(!btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t) && !n.pointer && !n.representation)continue;
    auto match=std::find_if(after.begin(),after.end(),[&](const auto &m){return n.path==m.path;});
-   if(match==after.end() || n.width!=match->width || old.shape(n.id)!=next.shape(match->id))throw std::runtime_error("incomplete leaf correspondence: "+n.path);
+   if(match==after.end())throw std::runtime_error("missing retained leaf: "+n.path);
    leaves.push_back({n,*match});
   }
   std::ofstream output(argv[7]);if(!output)throw std::runtime_error("cannot open C output");

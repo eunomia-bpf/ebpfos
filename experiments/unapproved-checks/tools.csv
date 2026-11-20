@@ -251,3 +251,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/elf.py:344,Refuses BTF extension records whose stride has extra fields,none,deleted
 51a54a96bb,tools/aot/elf.py:361,Refuses decoded BTF extension ranges by exact byte-end equality,none,deleted
 51a54a96bb,tools/aot/sections.py:19,Refuses complete compiler section record pairs by trailing-NUL and field-count preflight,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:164,Refuses C type header or declaration spelling before C emission,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:167,Refuses default expression spelling before numeric parsing,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:170,Refuses graph layouts by exact field count or version comparison,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:174,Refuses retained fields by type and size equality,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:179,Refuses addition types qualifiers widths or literal magnitude,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:189,Refuses matched leaf representations by type shape or bitfield width,none,deleted
