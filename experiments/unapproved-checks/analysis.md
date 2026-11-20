@@ -426,3 +426,16 @@ semantics for a proof; unsupported forms keep the existing trusted route.
 They do not impose a program-domain or publication policy on ordinary code.
 This records the scope retained by the deletion campaign; it reports no newly
 proved definition and does not assert the complete source audit is finished.
+
+Job1051 PASS on actual parent15376d992f/kernel06de098cb,3.34 seconds,
+16 workers/12GiB. The selected BPF/eBPFOS/x86 JIT/kprobes objects and controller
+syntax pass in the retained configuration. CONFIG_EBPFOS_KOPERATION,
+CONFIG_EBPFOS_ENTRY_LINK, CONFIG_EBPFOS_PTVIEW and CONFIG_KPROBES are enabled;
+CONFIG_FUNCTION_TRACER and CONFIG_EBPFOS_PLT are disabled. This is explicit
+conditional-path scope, not a claim that the ftrace-enabled or PLT bodies were
+compiled. Their outstanding confirmation cannot be hidden behind this result.
+
+Kernel5fd555687 removes a remaining refusal from optional permanent-readonly
+result metadata. Failure of its extra BTF target query leaves that result
+unclassified instead of failing function preparation. No missing type identity
+is invented. The ordinary verifier can still decide the actual instructions.
