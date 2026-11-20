@@ -156,10 +156,11 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
 def test_failed_member_makes_entire_component_native_and_retains_proof_failure():
     component = dict(members=['entry', 'private'])
     log = "Validating private() func#2...\n0: (79) r0 = *(u64 *)(r1 +0)\nR1 invalid mem access 'scalar'\n"
-    from runtime.link.pipeline import PipelineBug
-    with pytest.raises(PipelineBug):
-        load_verdict(component, dict(rc=-13), dict(rc=-22), log,
-                     'libbpf: failed to resolve extern private')
+    unknown=load_verdict(component,dict(rc=-13),dict(rc=-22),log,
+                         'libbpf: failed to resolve extern private')
+    assert unknown['tier'] is None
+    unknown_rows=list(function_rows([dict(component,id='unresolved')],[unknown]))
+    assert all(row['tier'] is None for row in unknown_rows)
     result = load_verdict(component, dict(rc=-13), dict(rc=-95, native_error=-95), log,
                           'upstream JIT returned no image')
     assert result['tier'] == 'native'
@@ -312,9 +313,8 @@ def test_llvm_names_the_private_member_whose_codegen_failed():
 
 
 def test_production_loader_builds_without_the_publication_entry_point(tmp_path):
-    from tests.toolchain import libbpf
     from tools.eval.whole_image.component_census import build_loader
-    loader = build_loader(dict(libbpf=str(libbpf())), tmp_path)
+    loader=build_loader({},tmp_path)
     result = subprocess.run([loader], capture_output=True)
     assert result.returncode == 2
     assert b'component-load PLAN PREFIX' in result.stderr
@@ -430,9 +430,9 @@ def test_measurement_timeout_is_not_a_verifier_rejection():
     assert result['failure']['failure_class'] == 'verified_load_timeout'
     assert result['failure']['failed_member'] is None
     assert result['verified_load']['rc'] is None
-    from runtime.link.pipeline import PipelineBug
-    with pytest.raises(PipelineBug):
-        load_verdict(dict(members=['entry']), timeout, timeout)
+    unknown=load_verdict(dict(members=['entry']),timeout,timeout)
+    assert unknown['tier'] is None
+    assert unknown['failure']['failure_class']=='trusted_load_timeout'
 
 
 def test_saved_attribution_keeps_named_body_evidence_and_removes_container_guesses():

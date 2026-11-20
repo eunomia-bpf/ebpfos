@@ -104,12 +104,8 @@ def load_verdict(component, verified, trusted, verified_log='', trusted_log=''):
     checks = verdicts(verified_log, verified['rc'] != 0, verifier_failure)
     failed = next((c for c in checks if c['verdict'] == 'rejected'
                    and c['function'] in component['members']), None)
-    if verified['rc'] != 0 and not (trusted and trusted['rc'] == 0):
-        if not (trusted and trusted.get('native_error')):
-            from runtime.link.pipeline import PipelineBug
-            raise PipelineBug('component load failed without a JIT emission verdict: '+
-                              json.dumps(dict(verified=verified, trusted=trusted)))
-    tier = 'verified' if verified['rc'] == 0 else 'trusted' if trusted and trusted['rc'] == 0 else 'native'
+    tier=('verified' if verified['rc']==0 else 'trusted' if trusted and trusted['rc']==0 else
+          'native' if trusted and trusted.get('native_error') else None)
     failure = None
     if verified.get('outcome') in {'timeout', 'kernel_fault'}:
         failure = dict(stage='measurement', failure_class='verified_load_'+verified['outcome'],
@@ -121,10 +117,10 @@ def load_verdict(component, verified, trusted, verified_log='', trusted_log=''):
                        diagnostic=diagnostic)
         if verified.get('verifier_log_full') and verified['rc'] == -28:
             failure.update(stage='diagnostic', failure_class='verifier_log_full')
-    if tier == 'native' and trusted and trusted.get('outcome') in {'timeout', 'kernel_fault'}:
+    if tier in ('native',None) and trusted and trusted.get('outcome') in {'timeout', 'kernel_fault'}:
         failure = dict(stage='measurement', failure_class='trusted_load_'+trusted['outcome'],
                        failed_member=None, diagnostic=trusted['diagnostic'], verified_failure=failure)
-    elif tier == 'native' and trusted:
+    elif tier in ('native',None) and trusted:
         diagnostic, _ = verifier_failure(trusted_log)
         # Preserve the proof failure separately from a later trusted fixup or
         # relocation failure. Neither is a host dependency-screen verdict.
@@ -143,7 +139,8 @@ def function_rows(components, records):
     for name, instances in sorted(copies.items()):
         # Shared private members may appear in several objects. The headline
         # uses the weakest resident copy, while keeping every copy's outcome.
-        tier = max((record['tier'] for _, record in instances), key=TIER_ORDER.get)
+        tiers=[record['tier'] for _,record in instances]
+        tier=max(tiers,key=TIER_ORDER.get) if all(t in TIER_ORDER for t in tiers) else None
         yield dict(function=name, tier=tier, component_copies=len(instances),
                    compiled=any(record.get('compiled', False) for _, record in instances),
                    compiled_component_copies=sum(bool(record.get('compiled')) for _, record in instances),
@@ -168,9 +165,8 @@ def refresh_attribution(component, failure):
 
 
 def build_loader(config, out):
-    library = config.get('libbpf')
-    if not library:
-        raise ValueError('component census requires its image libbpf archive (--component-config libbpf)')
+    from tools import toolchain
+    library=config.get('libbpf') or toolchain.path('libbpf')
     binary = out/'component-load'
     command = ['clang-18', '-O2', '-static', '-ffunction-sections', '-Wl,--gc-sections',
                '-I'+str(ROOT/'kernel/tools/lib'),
@@ -363,9 +359,6 @@ def measure_batch(components, entries, indices, loader, image, run, scratch, num
 
 def run(config, output, *, image, jobs=2, batch_size=32, resume=False):
     """Use the source-image recipe and catalog without altering the compiler."""
-    memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('component census requires at least 6 GiB available')
     started = time.monotonic()
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -462,10 +455,12 @@ def run(config, output, *, image, jobs=2, batch_size=32, resume=False):
                    component_tiers=dict(Counter(record['tier'] for record in records)),
                    function_tiers=dict(Counter(row['tier'] for row in functions)),
                    emitted_functions=len({member for record in records if record['compiled'] for member in record['members']}),
-                   loaded_compiled_functions=sum(row['tier'] != 'native' for row in functions),
+                   loaded_compiled_functions=sum(row['tier'] in ('verified','trusted') for row in functions),
                    kvm_components=sum(record['compiled'] for record in records),
                    elapsed_seconds=prior_elapsed+time.monotonic()-started,
-                   tier_rule='weakest copy across all catalog components', complete=True)
+                   tier_rule='weakest observed copy across all catalog components; absent load outcomes remain unknown',
+                   unresolved_functions=sum(row['tier'] is None for row in functions),
+                   complete=all(row['tier'] is not None for row in functions))
     (output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     return summary
 

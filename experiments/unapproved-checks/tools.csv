@@ -518,3 +518,6 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:30,Requires exact captured root size and byte equality before reporting,none,deleted
 51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:31,Refuses repeated captured proof names,none,deleted
 51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:34,Requires exact agreement between captured proof names and published claim names,none,deleted
+51a54a96bb,tools/eval/whole_image/component_census.py:108,Refuses to report a failed component load without an additional JIT emission error marker,none,deleted
+51a54a96bb,tools/eval/whole_image/component_census.py:172,Refuses missing explicit libbpf archive instead of using the canonical archive,none,deleted
+51a54a96bb,tools/eval/whole_image/component_census.py:367,Refuses component census below an unapproved fixed available-memory threshold,none,deleted
