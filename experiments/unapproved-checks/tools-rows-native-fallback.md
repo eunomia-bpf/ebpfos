@@ -49,6 +49,26 @@ Evidence, per file, that the row is a tool-level inapplicability rather than a t
 | `core_fields.cpp` | 2 | `"field has no source member index"`, `"changed field representation requires migration"` |
 | `static_roots.cpp` | 8 | `"missing nonnegative geometry"`, `"missing source identity"`, `"missing function-static source identity"`, `"fragmented original static storage"`, `"source storage geometry required"`, `"unknown source record"`, `"complete source geometry required"`, `"population geometry overflow"`. Note the distinction inside this file: geometry that *fails a test* is recorded as an **obligation** and the tool continues; only a *malformed input* throws. |
 
+**A stronger reason than "the epoch comes next", verified by reading the code:** in most of these rows the
+statement after the check dereferences the very thing the check established, so deleting the check is a **null or
+out-of-range dereference, not a fallback**. Four examples, each read at `51a54a96bb`:
+
+- `object_roots.h:14-15` -- `if(!result) throw ...; return result;`. Delete the line and the function returns null.
+- `object_roots.h:74` -- `if(found==fields.end()) throw`; the next line begins `for(auto &instruction:...)` on the
+  record `found` was looked up in, and later uses `found->second`.
+- `pointer_core.h:127-128` and `:137` -- `if(!shape) throw ...; return shape;` and a function whose only statement
+  is the throw, so its caller gets garbage.
+- `field_records.h:87-88` -- `if(index==type->getNumElements()) throw`; the next line indexes
+  `type->getElementType(index)` with that same out-of-range `index`.
+- `value_relayout.cpp:86-87` -- `throw` where `formals`/`roots` were not filled; the next line pushes
+  `plan.records.at(found->second)` with `found` possibly `end()`.
+- `append_layout.cpp:95-100` -- `if(!field) throw`; then `field->name` and `field->bits` on the next lines.
+
+So for these rows the "construct" is not a function body at all: it is a **layout-migration tool's own input
+precondition**, and removing the check turns a reported inapplicability into a crash in the compiler tool. The native
+fallback is not reachable from here, because nothing in this family chooses an execution tier (`migrate/README.md`:
+"This analysis neither selects an execution tier nor refuses function compilation").
+
 **A further fact that decides the group on its own:** `prepare_layout_update` has **no caller anywhere in the
 repository** (`grep -rn prepare_layout_update` finds only its definition, its docstring in `component_version.md`
 and `migrate/README.md`). These 44 refusals are on a path nothing in the image build or the measurement runs today,
