@@ -121,8 +121,6 @@ def start(home=HOME):
                 break
             except subprocess.CalledProcessError:
                 time.sleep(.1)
-        else:
-            raise RuntimeError('pueued did not open its socket')
         groups = json.loads(client(home, 'group', '--json'))
         # Two kvm jobs at once: a live configuration and a build each hold one
         # guest at a time, and the queue already waits for memory (operator,

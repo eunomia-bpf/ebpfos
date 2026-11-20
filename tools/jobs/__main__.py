@@ -18,10 +18,10 @@ def main():
         elif action in ('run', 'callback'):
             sub.add_argument('job')
         elif action == 'submit':
-            group = sub.add_mutually_exclusive_group(required=True)
+            group = sub.add_mutually_exclusive_group()
             for name in ('heavy', 'light', 'kvm'):
                 group.add_argument('--'+name, dest='group', action='store_const', const=name)
-            sub.add_argument('--lane', required=True)
+            sub.add_argument('--lane')
             sub.add_argument('--cwd', type=Path, default=Path.cwd())
             sub.add_argument('--priority', type=int, default=0)
             sub.add_argument('--memory-gib', type=float,
@@ -32,7 +32,7 @@ def main():
     if args.action == 'submit':
         command = args.command[1:] if args.command[:1] == ['--'] else args.command
         spec = dict(command=command, cwd=str(args.cwd.resolve()),
-                    lane=args.lane, group=args.group, priority=args.priority)
+                    lane=args.lane, group=args.group or 'heavy', priority=args.priority)
         if args.memory_gib is not None:
             spec['memory_gib'] = args.memory_gib
         identity, request = submit(spec, home=args.home, after=args.after)
