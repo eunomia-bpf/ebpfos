@@ -2087,7 +2087,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Check cold-loader record storage, without loading an eBPF program. | [scope_log_storage.py](../tools/eval/whole_image/scope_log_storage.py) |
 | Read whole-function native registration and compiler-class measurements. | [scope_native_report.py](../tools/eval/whole_image/scope_native_report.py) |
 | Compare complete per-function compiler output; infer no verifier gain. | [scope_object_report.py](../tools/eval/whole_image/scope_object_report.py) |
-| Rank finished A-D comparisons; incomplete measurements have no gain order. | [scope_rank.py](../tools/eval/whole_image/scope_rank.py) |
+| Rank available A-D observations; unavailable outcomes remain unranked. | [scope_rank.py](../tools/eval/whole_image/scope_rank.py) |
 | Verify finished scope load objects while their preparation continues. | [scope_ready.py](../tools/eval/whole_image/scope_ready.py) |
 | Read compiler scope metadata without assigning admission or final tiers. | [scope_records.py](../tools/eval/whole_image/scope_records.py) |
 | Join scope candidates and frozen names without inventing final tiers. | [scope_report.py](../tools/eval/whole_image/scope_report.py) |

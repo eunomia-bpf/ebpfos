@@ -1,4 +1,4 @@
-"""Rank finished A-D comparisons; incomplete measurements have no gain order.
+"""Rank available A-D observations; unavailable outcomes remain unranked.
 
 This is a report reader. It changes no compiler option, verdict or tier.
 Originals and compiler helpers both contribute to net own-body admission gain.
@@ -41,15 +41,14 @@ def rows(paths):
 
 
 def compare(before, after, originals, option):
-    if before.keys() != after.keys() or any(
-            before[index]['function'] != row['function'] for index, row in after.items()):
-        raise ValueError(option+': incomplete or changed function inventory')
+    common = {index for index in before.keys() & after.keys()
+              if before[index]['function'] == after[index]['function']}
     output = []
-    for label, indices in [('originals', originals), ('helpers', before.keys()-originals),
-                           ('all', before.keys())]:
+    for label, indices in [('originals', common & originals), ('helpers', common-originals),
+                           ('all', common)]:
         def count(data, key):
             return sum(bool(data[index][key]) for index in indices)
-        record = dict(option=option, scope=label, functions=len(indices),
+        record = dict(option=option, scope=label, functions=len(indices), verifier_inputs_equal='',
                       before_compiled=count(before, 'compiled'), compiled=count(after, 'compiled'))
         for key, name in [('admitted', 'own'), ('closure_complete', 'closure')]:
             gains = sum(after[index][key] and not before[index][key] for index in indices)
@@ -62,73 +61,45 @@ def compare(before, after, originals, option):
 
 def measure(config):
     source = Path(config['source'])
-    summary = read(source/'summary.json.gz')
-    if (summary.get('diagnostic') or not summary.get('denominator') or
-            summary.get('measured') != summary['denominator']):
-        raise Pending('baseline is not a finished whole-image census')
-    # Wait on small completion receipts before parsing the large row streams.
-    finished = {}
-    for option in 'ABC':
-        directory = Path(config['options'][option])
-        saved = read(directory/'summary.json.gz')
-        if saved.get('option') != option or not saved.get('whole_image_admission_gain_measured'):
-            raise Pending(option+': whole-image comparison is unfinished')
-        # The comparison controller already checks image/compiler identities.
-        # Its baseline path prevents accidentally joining a different run here.
-        identity = read(directory/'identity.json.gz')
-        if Path(identity['baseline']).resolve() != source.resolve():
-            raise ValueError(option+': comparison uses a different baseline')
-        finished[option] = saved
     with gzip.open(source/'functions.tsv.gz', 'rt') as stream:
         graph = {row['function']: row for row in csv.DictReader(stream, delimiter='\t')}
     before = rows([source/'per-function.jsonl.gz', source/'auxiliary-functions.jsonl.gz'])
     original_rows = rows([source/'per-function.jsonl.gz'])
     originals = set(original_rows)
-    if len(originals) != summary['measured'] or set(graph) != {r['function'] for r in before.values()}:
-        raise ValueError('baseline lacks original or helper outcomes')
     complete = complete_functions(list(before.values()), graph)
     for row in before.values():
         row['closure_complete'] = row['function'] in complete
     output = []
     for option in 'ABC':
         directory = Path(config['options'][option])
-        saved = finished[option]
         after = rows([directory/'outcomes.jsonl.gz'])
         observed = compare(before, after, originals, option)
-        for actual in observed[:2]:
-            expected = next(r for r in saved['summaries'] if r['scope'] == actual['scope'])
-            for report_key, saved_key in [('functions', 'functions'), ('before_compiled', 'before_compiled'),
-                    ('compiled', 'compiled'), ('own_before', 'before_own_admitted'),
-                    ('own_after', 'own_admitted'), ('own_gains', 'own_gains'), ('own_losses', 'own_losses'),
-                    ('closure_before', 'before_closure'), ('closure_after', 'closure')]:
-                if actual[report_key] != expected[saved_key]:
-                    raise ValueError(option+': summary differs from named rows: '+report_key)
         output.extend(observed)
-    # D is report-only: its committed input-equality table covers every
-    # baseline compiled body, so the identical inputs reuse baseline verdicts.
-    equal = {}
+    # D has no new load result. Equality is a recorded observation; changed
+    # or incomplete input tables leave its after-values and rank unknown.
+    inputs = []
     for path in config['D_input_tables']:
         with Path(path).open() as stream:
-            for row in csv.DictReader(stream):
-                index = int(row['id'])
-                if index in equal or row['same_verifier_input'] != 'True':
-                    raise ValueError('D: duplicate or changed verifier input')
-                equal[index] = row['function']
+            inputs.extend(csv.DictReader(stream))
+    equal = {int(row['id']): row['function'] for row in inputs}
     compiled = {index: row['function'] for index, row in before.items() if row['compiled']}
-    if equal != compiled:
-        raise ValueError('D: identical-input report lacks a compiled body')
-    output.extend(compare(before, before, originals, 'D'))
-    gains = sorted({r['own_net_gain'] for r in output if r['scope'] == 'all'}, reverse=True)
+    same = equal == compiled and all(row['same_verifier_input'] == 'True' for row in inputs)
+    for record in compare(before, before, originals, 'D'):
+        record['verifier_inputs_equal'] = same
+        if not same:
+            for key in ('compiled','own_after','own_gains','own_losses','own_net_gain',
+                        'closure_after','closure_gains','closure_losses','closure_net_gain'):
+                record[key] = ''
+        output.append(record)
+    gains = sorted({r['own_net_gain'] for r in output
+                    if r['scope'] == 'all' and isinstance(r['own_net_gain'], int)}, reverse=True)
     ranks = {gain: index+1 for index, gain in enumerate(gains)}
     totals = {r['option']: r for r in output if r['scope'] == 'all'}
     for row in output:
-        row.update(gain_rank=ranks[totals[row['option']]['own_net_gain']],
+        row.update(gain_rank=ranks.get(totals[row['option']]['own_net_gain'], ''),
                    default_enabled=False, final_tiers_recorded=False)
     frozen = read(Path(config['frozen']))
-    names = {r['function'] for r in before.values()}
-    if any(set(cohort)-names for cohort in frozen.values()):
-        raise ValueError('frozen name absent from whole-image comparison')
-    return sorted(output, key=lambda r: (r['gain_rank'], r['option'], r['scope'])), {
+    return sorted(output, key=lambda r: (r['gain_rank'] or float('inf'), r['option'], r['scope'])), {
         label: len(cohort) for label, cohort in frozen.items()}
 
 
@@ -155,5 +126,6 @@ def main():
     with temporary.open('w') as stream:
         write_csv_stream(stream, result, list(result[0]))
     temporary.replace(target)
-    print(json.dumps(dict(frozen_names_covered=frozen, options_ranked=4,
+    print(json.dumps(dict(frozen_names_requested=frozen,
+                         options_ranked=len({row['option'] for row in result if row['gain_rank'] != ''}),
                          default_pipeline_changed=False, final_tiers_recorded=False)), flush=True)

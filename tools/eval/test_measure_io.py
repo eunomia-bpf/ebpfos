@@ -547,6 +547,37 @@ class MeasurementIOAssertions:
             self.assertEqual(observed['statuses'],dict(recorded=2))
             self.assertEqual(observed['A_candidate_functions'],2)
             self.assertFalse(observed['admission_gain_measured'])
+            baseline=root/'rank-source';baseline.mkdir()
+            def packed_rows(path,values):
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes(gzip.compress(''.join(json.dumps(row)+'\n' for row in values).encode()))
+            base=dict(id='1',function='f',compiled=True,admitted=True,closure_complete=True)
+            packed_rows(baseline/'per-function.jsonl.gz',[base])
+            packed_rows(baseline/'auxiliary-functions.jsonl.gz',[])
+            (baseline/'functions.tsv.gz').write_bytes(gzip.compress(b'function\tcallees\tindirect\nf\t\t0\n'))
+            options={option:str(root/option) for option in 'ABC'}
+            for option in 'ABC':
+                packed_rows(Path(options[option])/'outcomes.jsonl.gz',
+                    [dict(base,admitted=False)] if option=='A' else [])
+            equal=root/'D.csv';equal.write_text('id,function,same_verifier_input\n1,f,False\n')
+            frozen=root/'requested.json';frozen.write_text('{"cohort":["f","absent"]}')
+            config=dict(source=str(baseline),options=options,D_input_tables=[str(equal)],frozen=str(frozen))
+            ranked,requested=scope_rank.measure(config)
+            self.assertEqual(requested,dict(cohort=2))
+            d=next(row for row in ranked if row['option']=='D' and row['scope']=='all')
+            self.assertFalse(d['verifier_inputs_equal'])
+            self.assertEqual((d['own_after'],d['gain_rank']),('',''))
+            self.assertEqual(next(row for row in ranked if row['option']=='B' and row['scope']=='all')['functions'],0)
+            config_path=root/'rank.json';config_path.write_text(json.dumps(config))
+            with patch.object(sys,'argv',['scope-rank','--config',str(config_path),'--out',str(root/'rank-out')]):
+                scope_rank.main()
+            with (root/'rank-out/results.csv').open() as stream:rendered=list(csv.DictReader(stream))
+            self.assertEqual(next(row for row in rendered if row['option']=='D')['gain_rank'],'')
+            equal.write_text('id,function,same_verifier_input\n1,f,True\n1,f,True\n')
+            ranked,_=scope_rank.measure(config)
+            d=next(row for row in ranked if row['option']=='D' and row['scope']=='all')
+            self.assertEqual(d['own_after'],1)
+            self.assertTrue(d['verifier_inputs_equal'])
             self.assertEqual(scope_context_inventory.load_rows(path),
                              {int(row['id']): row for row in records})
             self.assertEqual(scope_rank.rows([path]), {int(row['id']):

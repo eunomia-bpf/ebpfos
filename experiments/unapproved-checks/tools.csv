@@ -316,3 +316,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/native_sequence_probe.py:231,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted
 51a54a96bb,tools/aot/native_sequence_probe.py:252,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted
 51a54a96bb,tools/aot/native_sequence_probe.py:342,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:48,Refuses scope comparisons by exact function inventory equality,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:70,Refuses baseline reports by whole-image completion metadata,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:78,Refuses option reports by fixed completion and option labels,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:84,Refuses scope reports by exact saved baseline identity,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:91,Refuses baseline reports by exact source and helper population coverage,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:108,Refuses scope reports by exact saved summary equality,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:118,Refuses D report rendering by duplicate or changed input records,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:122,Refuses the entire report when D input coverage is incomplete,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_rank.py:133,Refuses report rendering when a requested cohort name is absent,none,deleted
