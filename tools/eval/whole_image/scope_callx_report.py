@@ -39,7 +39,8 @@ def main():
     class_scope = {r['function']: r for line in Path(config['class_scope']).read_text().splitlines()
                    if (r := json.loads(line))}
     requested_names=set(names)
-    names |= before.keys() | after.keys() | class_scope.keys()    functions = []
+    names |= before.keys() | after.keys() | class_scope.keys()
+    functions = []
     for name in sorted(names):
         a,b,old=before.get(name,{}),after.get(name,{}),current.get(name,{})
         functions.append(dict(function=name,source_id=b.get('source_id'),requested=name in requested_names,

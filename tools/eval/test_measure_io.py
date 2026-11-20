@@ -1025,6 +1025,9 @@ class MeasurementIOAssertions:
             with patch.object(sys, 'argv', ['callx-report', '--config', str(config), '--out', str(out)]), \
                     patch('sys.stdout', io.StringIO()):
                 scope_callx_report.main()
+            self.assertEqual([(r['function'],r['observed_tier']) for r in table(out/'functions.csv')],
+                             [('g','uncompiled'),('μ,f','D')])
+            self.assertEqual(table(out/'all_retained-functions-001.csv')[0]['observed_tier'],'D')
             (class_raw/'compilation.json').write_text(json.dumps([row for row in facts if row['mode']=='before']))
             (root/'scope.jsonl').write_text('')
             with patch.object(sys,'argv',['scope-callx-report','--config',str(config),'--out',str(out)]),patch('sys.stdout',io.StringIO()):
@@ -1034,9 +1037,6 @@ class MeasurementIOAssertions:
             self.assertEqual(table(out/'results.csv')[0]['losses'],'0')
             self.assertEqual(table(out/'failure-classes.csv'),[])
 
-            self.assertEqual([(r['function'], r['observed_tier']) for r in table(out/'functions.csv')],
-                             [('g', 'uncompiled'), ('μ,f', 'D')])
-            self.assertEqual(table(out/'all_retained-functions-001.csv')[0]['observed_tier'], 'D')
             # Saved argument reports keep false filtering and sorted-shard
             # overwrite order, without applying a compiler scope or a tier.
             historical = dict(id=2, function='μ,f', compiled=True, admitted=True,
