@@ -48,8 +48,6 @@ def main(arguments=None):
                         help='optional final-image source-unit inventory for user closure')
     parser.add_argument('--workers', type=int, default=2)
     args = parser.parse_args(arguments)
-    if args.workers < 1:
-        parser.error('positive worker count required')
     base, source, out = args.base.resolve(), args.source.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     memory = subprocess.check_output(['free', '-g'], text=True)

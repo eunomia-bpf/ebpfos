@@ -543,8 +543,6 @@ def main():
     args = parser.parse_args()
     if args.private_prototypes:
         args.verify_only = True
-    if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
-        parser.error('batch size, memory and timeout must be positive')
     run(args)
 
 

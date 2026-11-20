@@ -150,3 +150,6 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/export.py:124,Refuses collection by load-tier and error-sign preflight,none,deleted
 51a54a96bb,tools/aot/export.py:174,Excludes JIT export bodies by a build-caller name prefix,none,deleted
 51a54a96bb,tools/aot/export.py:205,Refuses exported JIT objects by a collector tier precondition,none,deleted
+51a54a96bb,runtime/link/imports.py:25,Refuses declaration tokens through a fixed regex before kernel compilation,none,deleted
+51a54a96bb,runtime/link/source_populations.py:52,Adds a positive-worker CLI precondition before the thread pool,none,deleted
+51a54a96bb,tools/aot/census_export.py:547,Adds positive batch-size memory and timeout CLI preconditions,none,deleted

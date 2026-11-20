@@ -22,8 +22,6 @@ def kernel_directive(line,kind):
   if kind in {'NATIVE_ARG','NATIVE_POINTEE_TAG'}and index==2:continue
   if value.startswith('"'):
    token=json.loads(value)
-   if not isinstance(token,str)or not re.fullmatch(r'[A-Za-z_0-9| \t]+',token):
-    raise ValueError('invalid kernel declaration token: '+value)
    arguments[index]=token;changed=True
  return kind+'('+', '.join(value.strip()for value in arguments)+')'if changed else line
 
