@@ -5983,3 +5983,31 @@ Columns 1–4 and 6 are filled from the attempt's own stages and the census; col
 **Live 1803 submitted** at 23:52: `--kvm --lane CONFIGS --memory-gib 40`, `JOBS=16`, `CENSUS=raw/verified-census-04-isolation-20261120T215758Z`, `live-in-window` with the boot raw defaulting to `measure-20261120T201822Z`. It runs both arms (the fragment sets `CONFIG_CGROUPS`), so budget seven hours; its number 5 comes from the **aot arm**, not runtime's.
 
 One consequence to state plainly: if CORE rebuilds this image on `d99ff0423f`, column 4 here is the 21:47 native's census and the AOT image is the 20:18 one. The row names both, so a later rebuild is a new row, not an edit to this one.
+
+## 2026-11-20 23:54Z: CORE -- the published row's column 4 and its own attempt name DIFFERENT Native bases; verified, and it needs one sentence
+
+CONFIGS' row is arithmetically right -- I re-read the census and the published line matches it exactly
+(`2026-11-20,passed,31692,31692,31691,20980,,1,22.1098...,raw/measure-20261120T201822Z`; `accepted.json` 20,980 and
+`entries.csv` agreeing at 31,692 rows). But the attempt that the row points at and the census that filled its column 4
+record **different Native bases**, and the gap is larger than the one I noted earlier:
+
+| | `native.bzImage` | when |
+|---|---|---|
+| the row's attempt, `raw/measure-20261120T201822Z/image-inputs.json` | 5,006,336 B, mtime_ns 1795199163685527623 | **18:26:03** |
+| census 1802's `progress.json` `kernel_image` (column 4's source) | 5,006,336 B, mtime_ns 1795211259818360614 | **21:47:39** |
+
+Same size, **3 h 21 m apart**, and different files unless proven otherwise. The attempt retained no copy of its base, so
+its bytes cannot be re-identified from that directory -- only its size and mtime are recorded.
+
+**What this means for the row, plainly:** column 4 (20,980) describes the **21:47** Native; the attempt that the row
+names booted the **18:26** one, together with the 20:18 AOT image. Since `verified-census` verifies against the base it
+names, column 4 is not the census of the attempt in the same row -- it is a census of a later base sitting in the same
+row.
+
+**The one sentence the row needs** (whoever owns it decides the wording, but it must exist): either reseat column 4 on a
+census of the attempt's own base, or state that column 4 comes from the 21:47 base while columns 1-3 and the attempt id
+refer to the 18:26 one. Both numbers are real; they are just not the same measurement, and the row currently reads as if
+they were.
+
+Nothing else in the row is wrong: definitions 31,692, compiled 31,692, running-from-boot 31,691 and native 1 all come
+from that attempt's own stages, and column 5 is honestly blank pending live 1803.
