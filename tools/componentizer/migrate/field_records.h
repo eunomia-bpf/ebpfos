@@ -34,7 +34,7 @@ DIType *plain(DIType *type) {
 }
 std::set<std::string> names(GlobalVariable &global) {
  SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
- std::set<std::string> result;if(info.size()!=1)return result;
+ std::set<std::string> result;if(info.empty())return result;
  auto *type=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
  if(type)for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node))
   if(field->getTag()==dwarf::DW_TAG_member)result.insert(field->getName().str());
@@ -42,7 +42,7 @@ std::set<std::string> names(GlobalVariable &global) {
 }
 std::map<std::string,uint64_t> offsets(GlobalVariable &global) {
  SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
- std::map<std::string,uint64_t> result;if(info.size()!=1)return result;
+ std::map<std::string,uint64_t> result;if(info.empty())return result;
  auto *type=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
  if(type)for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node))
   if(field->getTag()==dwarf::DW_TAG_member)result[field->getName().str()]=field->getOffsetInBits();
@@ -88,12 +88,10 @@ std::map<std::string,Field> recordFields(StructType *type,DICompositeType *debug
   Field field{member->getName().str(),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
   result.emplace(field.name,field);
  }
- if(result.empty())throw std::runtime_error("empty source record");
  return result;
 }
 Record record(GlobalVariable &global,const DataLayout &layout) {
  SmallVector<DIGlobalVariableExpression *,2> info;global.getDebugInfo(info);
- if(info.size()!=1)throw std::runtime_error("record needs one source declaration");
  auto *debug=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
  return {&global,info[0],recordFields(dyn_cast<StructType>(global.getValueType()),debug,layout)};
 }

@@ -2,6 +2,7 @@
 from tools import toolchain
 import json
 import re
+from pathlib import Path
 import subprocess
 
 
@@ -38,6 +39,18 @@ word unrelated(void){return untouched.pointer!=0;}
     line=next(line for line in text.splitlines() if line.startswith('@state ='))
     lowered=re.sub(r'align \d+','align 1',line);assert lowered!=line
     original=tmp_path/'native-low-alignment.ll';original.write_text(text.replace(line,lowered))
+    # Keep two distinct debug expressions for the same physical allocation.
+    def repeated_description(input_path,label):
+        text=Path(input_path).read_text() if str(input_path).endswith('.ll') else subprocess.check_output(['llvm-dis-18',input_path,'-o','-'],text=True)
+        declaration=next(line for line in text.splitlines() if line.startswith('@state ='))
+        ident=re.search(r'!dbg !(\d+)',declaration)[1]
+        expression=next(line for line in text.splitlines() if line.startswith('!'+ident+' = '))
+        index=max(int(value) for value in re.findall(r'^!(\d+) =',text,re.M))+1
+        duplicate=expression.replace('!'+ident+' = ','!'+str(index)+' = ',1).replace('!DIExpression()','!DIExpression(DW_OP_plus_uconst, 0)')
+        target=tmp_path/(label+'.ll');target.write_text(text.replace(declaration,declaration+', !dbg !'+str(index))+'\n'+duplicate+'\n')
+        return target
+    original=repeated_description(original,'old-repeated-debug')
+    native_new=repeated_description(native_new,'new-repeated-debug')
     output=tmp_path/'native-layout.bc'
     subprocess.run([tool,original,native_new,output,tmp_path/'native-layout.json'],check=True)
     emitted=subprocess.check_output(['llvm-dis-18',output,'-o','-'],text=True)
