@@ -4878,3 +4878,21 @@ should go straight to the link and the boot.
 
 **Submitted job 1798** at `REV=1a68f50ea2`, OUT `raw/steps-20261120-isolation-cut-6`, kernel `c6426300d8`, kvm/CORE/
 40 GiB. Its `times.txt` and the BTF check decide whether the image finally installs.
+
+CONFIGS 2026-11-20 20:15 UTC — item (2) answered from the retained 02-network raw: the slab is high from the FIRST load, so the guest needs more memory; more frequent restarts cannot help. `GUEST_MIB` 6,144 → 8,192. No image change, no new check.
+
+Method: every piece of `raw/measure-20261119T201928Z/live/runtime` has its own `run/link.rc.gz`, `run/link.out.gz` (the plan and what it loaded) and `run/kernel.log.gz` (the guest's own `Mem-Info` on a kill). 6,212 pieces with a receipt: 5,013 rc=0, 1,184 rc=137 (guest OOM of `image-link`), 15 rc=1.
+
+Against "it grows piece by piece inside one guest":
+- One guest per piece, so "inside one guest" can only mean "with the loads that piece had made". `batch-000-c00` **completed 125** loads in one guest; `batch-001-c02` completed **132**. A completed load releases its slab.
+- The OOM rate is flat in the piece's planned size: planned 1 → 15.0%, 2 → 17.2%, 3 → 14.5%, 4 → 20.3%, 5 → 22.6%, 6 → 16.3%, against 19.1% overall. If slab accumulated per load, a 1-object piece could not die.
+- **307** OOM pieces had a plan of exactly one object, and `batch-005-c00-part41-part01` loaded **zero** programs with `slab_unreclaimable` already 5,911 MiB of 6,144. The 1,184 kills read 5,831–5,914 MiB — 95–96% of the guest — whether the piece had loaded 0 or 20 objects.
+- The same single objects load fine elsewhere: 1,745 pieces with 1 planned object succeeded, 307 OOM'd.
+
+So the memory is the load in flight, not the history. Restarting every N pieces changes nothing; the size does.
+
+The size that works is measured, not guessed: the census's retained 8,192 MiB guests (`raw/verified-census-20261116T043837Z`, 5 failed-load guests) show **no** OOM, while its 6,144 MiB guests OOM'd 36 of 36 (`raw/verified-census-20261118T211847Z`, slab median 5,748 MiB). The five 8,192 failures are timeouts, `AOT load active object-…: 200–3,040 s`, a different failure that this parameter does not claim to fix.
+
+`GUEST_MIB = 8192` in `tools/eval/live_transaction.py`; `tools/aot/tree.py:live_workers` reads that constant, so the parallel width follows (on a 61 GiB host with 43 GiB free: 5 guests at 8 GiB instead of 7 at 6 GiB). The census keeps its own `CENSUS_MEMORY_MIB`, unchanged.
+
+1797 was Killed, not a pass: CORE stopped it at 20:05 for the `units/%/result.json: $(T)/units/%/codegen.stamp ;` make cycle (CORE's own 20:05 entry), so the isolation census is not submitted this turn.

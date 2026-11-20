@@ -44,14 +44,21 @@ for i in 1 2 3; do ( : ); done; echo forked
 EXCLUDED = {'planned': set(), 'export_failed': set(), 'retired_init_text': set()}
 ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': ('aot', 'kernel_rule')}
 
-# A live guest is 6,144 MiB: the census measured that size for this image
-# (tools/aot/tree.mk, CENSUS_MEMORY_MIB), because one definition's verifier
-# state fills 4,096 MiB. At 4,096 the guest's own OOM killer took image-link
-# (link.rc 137) in 68 of 73 guests and the slab plateau was 3.87 GiB even in a
-# guest that had completed two loads, so no receipt was written at all
-# (measure-live-20261116T144247Z). Guest RSS equals its configured RAM, so
-# the worker count follows this size.
-GUEST_MIB = 6144
+# A live guest is 8,192 MiB. The size is the one at which the guest's own OOM
+# killer stopped taking image-link: measured on the retained 02-network live raw
+# (raw/measure-20261119T201928Z, 6,212 pieces), slab_unreclaimable sat at
+# 5,831-5,914 MiB of a 6,144 MiB guest in 1,184 pieces, and 307 of those had a
+# plan of exactly ONE object, one of them having loaded nothing at all -- so the
+# slab is high from the first load and does not grow piece by piece. Frequent
+# restarts therefore cannot help, and only more memory can. A 125-load piece
+# succeeds in the same run, so a completed load does release its slab; what
+# fills the guest is the load in flight, not the ones before it. At 8,192 MiB
+# the census's own failed-load guests show no OOM at all
+# (raw/verified-census-20261116T043837Z, 5 failures, all timeouts where a load
+# took 200-3,040 s), against 36 of 36 OOM-killed at 6,144
+# (raw/verified-census-20261118T211847Z). Guest RSS equals its configured RAM,
+# so the worker count follows this size.
+GUEST_MIB = 8192
 
 # Loads one guest of GUEST_MIB can carry before its own OOM killer takes
 # image-link: 11-15's 2,404 OOM-killed guests held a median of 8 loads, 41 at
