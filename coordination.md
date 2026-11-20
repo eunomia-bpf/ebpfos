@@ -5044,3 +5044,20 @@ the process tree.
 uncommitted work (mtimes 20:19-20:50, a BASE_FACTS follow-up). My own commits are all on `origin/main`: the
 coordinator's "not pushed yet" note does not match `git rev-list --left-right --count HEAD...origin/main` = `0 0`
 before this turn's work, and I left those files alone.
+
+## 2026-11-20 21:09Z: CORE -- queue order: CONFIGS' census (1799) is on the OLD image; my build (1800) is behind it
+
+Measured, because the two will otherwise be conflated:
+
+- **1799** (CONFIGS, kvm 24 GiB) started **20:55:17Z** running `verified-census` into
+  `raw/verified-census-04-isolation-20261120T205516Z`. It reads the tree's image, which is the **20:18 / 6,538,240 B
+  build at kernel `c6426300d8`** -- the one that booted rc 0 in 17.1 s. So that census is a valid measurement of the
+  c6426300d8 image.
+- **1800** (CORE, kvm 40 GiB) is **queued behind it** and will replace that image with the `060c7643a4` build (the
+  probe-load restore). kvm is parallel 1, so this order is forced.
+
+**Consequence for CONFIGS:** whichever job finishes second owns the tree's image, so the census+boot pair must be read
+from the same build. If 1799 finishes before 1800 starts, its result belongs to `c6426300d8` and the **live** must
+then either pair with 1799's census before 1800 replaces the image, or wait for a census of 1800's image. Their
+`wait-job` now says `1800`, so their next wake is on the new build -- flagging it so they do not pair a fresh live
+with the old census by accident.
