@@ -112,7 +112,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 - Commit results as soon as they exist, and commit every change to git; the paper is changed only with the operator's yes (operator, 2026-11-14: "结果一出来就提交, 有更改就提交 git, 但不能改论文"). No revert commits (operator, 2026-11-14: "不许 revert 提交").
 - Before a job likely to use more than 8 GB (kernel link, full compile, census, KVM guest), read `free -g`. If under 12 GB is available, wait or do other work and retry; the Workspace was out-of-memory killed on 2026-11-03. Run at most one kernel link per lane at a time. (Coordinator rule after the 2026-11-03 out-of-memory kill; no operator words.)
 - Start every commit subject with the lane name and a colon. (Coordinator rule; no operator words.)
-- No lane waits (operator, 2026-11-20: "CORE 等待中? 禁止有 lane 在等待."): a lane whose next step depends on a job or another lane works meanwhile on the next item that needs neither, and the coordinator gives every lane such work.
+- No lane waits (operator, 2026-11-20: "CORE 等待中? 禁止有 lane 在等待.", "如果在等的就关掉 lane是不是"): a lane with real work keeps working; a lane whose only next step is to wait for a job, a build or another lane is turned off and started again when that is ready.
 - After 3–6 hours without clear progress, stop and review the route (operator: "如果一段时间(3-6h)没有明确进展, 就得看看是不是路线不对, 是不是卡住了").
 
 ## Execution evidence
