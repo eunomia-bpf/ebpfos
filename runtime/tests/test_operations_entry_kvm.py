@@ -1,5 +1,4 @@
 """BTF-generated operation objects and creation-time bindings in real KVM."""
-import argparse
 import csv
 import gzip
 import io
@@ -9,19 +8,14 @@ import subprocess
 
 import pytest
 
-from tools.kvm_guest import case_arguments, guest
+from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
 def test_operations_entry_transactions(request, tmp_path, *, supplied=None, methods_only=False):
     if supplied is None:
-        parser = argparse.ArgumentParser(description=__doc__)
-        parser.add_argument('--inputs', type=Path)
-        parser.add_argument('--methods-only', action='store_true')
-        args = parser.parse_args(case_arguments(
-            request.config.getoption('--guest-config'), request.node.nodeid) or [])
-        supplied = args.inputs
-        methods_only = methods_only or args.methods_only
+        supplied = case_option(request, '--inputs', type=Path)
+        methods_only = methods_only or case_option(request, '--methods-only', flag=True)
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
