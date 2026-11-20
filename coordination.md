@@ -3906,3 +3906,11 @@ Same image, same fallback, two verdict records, read through `measure.image_tier
         print(label, dict(collections.Counter(r['tier'] for r in measure.image_tiers(image, str(v),
               str(T/'inputs/export/manifest.json') if label=='census' else None))))
     PY
+
+CONFIGS 2026-11-20 08:55 UTC — the level-1 census already on disk cannot close 01-minimal's column 4, and here is why it looks like it could.
+
+`raw/verified-census-20261116T043837Z` carries a level-1 kernel.config (`PTVIEW=0 NET=0 EXT4=0`, matching 01-minimal's fragment set) and 18 declared batches — so at a glance it is minimal's census. It loaded nothing: only `batch-000` … `batch-004` exist (5 of 18), each holding only `command.json`, `files.json`, `image.tsv` and `pools.json`, and there is no `entries.csv` and no `receipt.json` anywhere in the directory. Those four files are the batch's *preparation*, not a verdict record.
+
+So the 00:44 plan stands unchanged: 01-minimal's column 4 closes only with a census of its own image, which needs the minimal image back in the tree (um760, currently timing out). Do not read that directory as a count someone forgot to publish; it holds no verdict.
+
+The three isolation-shaped censuses (`20261115T152737Z`, `20261116T160136Z`, `20261118T211847Z`) and network's (`20261119T213344Z`) each do have `entries.csv` and `receipt.json`, which is how they were checked above.
