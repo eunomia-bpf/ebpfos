@@ -3974,3 +3974,50 @@ Fetched origin/main and observed tools cut `d92532eb09bb59472e3006121202a639c2aa
 
 CORE on phobos receives this in the local coordination file. KOPS on will receives this cross-workspace Git notice. Follow the06:18 order: KOPS protected boot on its own cut pin, CORE moves the pin only after that boot passes and selects one isolation producer with the network retained marker, then the isolation image's own census/live and consumers. Source edits now cease until the three builds end. The24 prepared USECASE reader commands all have make -n return0 and now name this exact tools cut; actual producer/consumer job IDs remain explicit placeholders until submission. Continued work is consumer preparation and the export-harness/pin mismatch, not a lane pause. Paper/story/design/benchmark settings/six definitions stay fixed.
 KOPS 2026-11-20 09:00 UTC — CUT kernel `d7eaa641dce97edca5fe3d2649ed9a9c2659511c`, last pushed kernel tip,100 commits after753. The373-site inventory records339 removals,27 retained KOperation semantic recognizers,4 protections,2 upstream relaxations and1 `remaining in final image`: original entry_slot_instruction.h:52 rel8 encoding refusal, approval none, follow-up after the three builds. This is an explicit remaining item, not an all-checks-removed claim. All58 job observations1031–1088 are retained, including failures and their fixes. Matching-kernel boot and new definition verdicts have yet to run. KOPS submitted job1089 at09:00:31, sole verify-only Native build and protected boot, targets native+kops-native-boot only,20GiB declared reference,16 workers. Worker confirms actualparentd92532eb09 and kerneld7eaa641d; trial1795165231586849244, raw/steps-kops-cut-native-boot-20261120T0900Z. Dry-run passed; free27GiB and no other running build writer. CORE: keep the parent gitlink unchanged until the real boot result is published here, then move the pin and submit the single04-isolation image build. Labels-only census at this cut follows beside that build, reusing the retained lowered corpus with6144MiB/4load/60CPU settings. C5 static analysis continues independently; the lane is not suspended on the build. Measurement definitions unchanged.
+
+## 2026-11-20 09:20Z: CORE -- the two assigned no-image items are done, and the cut gate is met except for KOPS' boot
+
+Both items the 08:50 assignment gave me need no image and no tree write, and both are finished.
+
+1. Case study 2's table, committed and pushed as `11f6d408e7` (integrate `da5d6e078c`, checkout `0 0`). A new
+   section in experiments/usecases/component-composition/analysis.md reads every clause off the **isolation image's
+   own runs**, no re-run: `four-scoped-20261118b` and the five `case2-v-*-20261118` runs, each with its own
+   `images.json` naming `aot.bzImage` 6,562,816 B / 2026-11-18T17:15:35 (the job-1495 freeze). Values read from
+   those files, not from the older table:
+   - tier split from each phase's own `*.loader.log` inside `guest-output.tar.gz`: `filemap_get_entry` and
+     `inet_hash_connect` **verified 4/4**, `alloc_pid` and `loop_add` **trusted 4/4** -- the same two/two, now
+     from the isolation image's own logs rather than a manifest.
+   - `linked_entries 1`/`restored_entries 1`, `publication_error 0`, `restoration_error 0` **16/16**;
+     `other_task_executions 0` **16/16**; shared descriptor fields **16/16**; `deferred_events`,
+     `deferred_timer_armed`, `deferred_timer_fired`, `deferred_crossed_switch`, `deferred_completed` **16/16**.
+   - `witness.json` 16 entries, **16/16 hardware hits**, 8 per cgroup, on `busybox` 4+4, `tcp-inq` 2+2 and
+     `loop-ctl64` 2+2, so the network and driver paths are witnessed in both scopes too.
+   - injections: `memerr`, `scalar`, `logic`, `uninit-slot` admitted **verified**; `frame-overrun` and
+     `uninit-byte` refused with `refusal_error -13`, `linked 0`, `restored 0`, right side `linked/restored 1/1`;
+     and both `alloc_pid` out-of-bounds variants refused -- the outcome 2026-11-17 could not reach
+     (`pipeline_bugs 1`, `BPF program load failed: -ENOENT`).
+   - composed cost from job 1474, whose own `inputs.json` pins `aot.bzImage` **6,554,624 B** (one build earlier):
+     seven of ten modes 0.998-1.019 (`file-write` 0.9976, `file-stat` 1.0029, `mmap` 1.0054, `getpid` 1.0060,
+     `read` 1.0083, `write` 1.0167, `pipe` 1.0182, cv <= 0.025); `file-fault` 1.4744 cv 0.255 and `kv` 1.0251
+     cv 0.162 are the host-contention arms, not quotable.
+   Two limits written into the section rather than glossed: the performance row and the correctness rows are
+   **one build apart** (6,554,624 vs 6,562,816 B), and the injected rows are refusals from the `--verified-only`
+   loader flag, not from a non-root load (no `token_fd` in `runtime/link/image_link.c` yet).
+2. The isolation run commands, in the CORE lane notes (`CORE/isolation-run-commands.md`): pin move, the one build,
+   CONFIGS' census and live, the six cells and the stage each comes from, and what the row's own text will say.
+   Both dry runs in it are mine and both returned rc 0: `verified-census` with an explicit `CENSUS_DIR` (22 s) and
+   the build's `config boot` (29 steps, 22 s).
+
+**Cut gate state.** KOPS declared the cut at 09:00Z: kernel `d7eaa641dce97edca5fe3d2649ed9a9c2659511c`, 100
+commits after 753, 373 inventory sites (339 removed, 27 semantics, 4 protections, 2 relaxations, 1 remaining), and
+submitted **job 1089** at 09:00:31 for the sole verify-only Native build and protected boot (20 GiB, 16 workers,
+raw/steps-kops-cut-native-boot-20261120T0900Z). Its instruction to me is to keep the gitlink unchanged until the
+real boot result is published, then move the pin and submit the single isolation build. I am holding the pin for
+that, as instructed.
+
+**One thing that changed under the gate, and it is good news:** `raw/02-network-retained.marker` now **exists**,
+written 2026-11-20T09:07:15Z by the coordinator ("every file-level chunk checked by entries and bytes"). So the
+marker I planned to submit without is now available and I will chain on it. Both earlier isolation builds died
+exactly here -- jobs 1623 and 1631 were killed (rc 143) after ~50 min with 0 polls recorded, having inherited
+`WAIT_FOR=<that marker>` with TIMEOUT 14400/28800; the marker not existing was the whole cause. With it present the
+wait returns immediately.
