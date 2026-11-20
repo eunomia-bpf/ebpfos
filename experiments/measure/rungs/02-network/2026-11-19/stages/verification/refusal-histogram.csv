@@ -1,2 +1,17 @@
 class,definitions,top_cause,causes,examples
-other,26866,unrecorded verifier rejection,1,BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV
+pointer_provenance,2440,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,144,page_fault_oops; perf_trace_task_prctl_unknown; perf_trace_cpuhp_exit
+memory_bounds,1085,"invalid access to memory, mem_size=1 off=1 size=1",412,set_memory_x; set_memory_uc; set_memory_p
+offset_bounds,966,value -17179869184 makes rdonly_mem pointer be out of bounds,340,phys_pud_init; add_sysfs_param; dec_ucount
+other,834,program of this type cannot use helper bpf_unspec#0,108,phys_p4d_init; kernel_ident_mapping_free; flush_tlb_multi
+program_context,286,program must be sleepable to call sleepable kfunc _copy_from_user,38,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+call_structure,194,recursive call from __nla_validate_parse() to __nla_validate_parse(),96,native_scalar_record_arg; check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id
+ownership,80,R1 must be referenced or trusted,3,do_syslog; prb_read_valid; lru_activate
+stack,78,cannot spill pointers to stack into stack frame of the caller,37,__arg_track_join; proc_task_name; intel_pmu_drain_pebs_icl
+btf_prototype,57,arg#0 has unsupported set of tags,18,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+pointer_member_access,35,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4,14,srcu_barrier; trace_event_dyn_try_get_ref; alloc_fs_context
+memory_alignment,21,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,6,__x64_sys_dup2; uart_ioctl; folio_lock_anon_vma_read
+loop_bound,13,infinite loop detected at insn 55,13,tracing_wait_pipe; acpi_power_get_inferred_state; show_pwq
+scalar_argument,4,R2 is not a scalar,1,__apply_microcode_amd; __apply_microcode; perf_restore_debug_store
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
+memory_write_authority,1,R1 cannot write into rdonly_untrusted_mem,1,d_same_name
+register_initialization,1,R2 !read_ok,1,hash_cands

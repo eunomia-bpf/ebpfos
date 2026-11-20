@@ -38,7 +38,7 @@ Refused definitions by verifier class, over the whole image (every refused defin
 |---|---:|---:|---|---|
 | — | None recorded | — | — | — |
 
-Recorded entries by tier: pipeline_bug 1 trusted_load_ok 26866.
+Recorded entries by tier: trusted 6097 unknown 1976 verified 18794.
 
 Left out of the live transaction, by cause (the run's own record):
 

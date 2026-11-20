@@ -43,9 +43,24 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 | Class | Refused definitions | Distinct causes | Most frequent cause | Examples |
 |---|---:|---:|---|---|
-| other | 8072 | 1 | unrecorded verifier rejection | IO_APIC_get_PCI_irq_vector; ____sys_recvmsg; ____sys_sendmsg |
+| pointer_provenance | 2440 | 144 | math between percpu_ptr_ pointer and register with unbounded min value is not allowed | page_fault_oops; perf_trace_task_prctl_unknown; perf_trace_cpuhp_exit |
+| memory_bounds | 1085 | 412 | invalid access to memory, mem_size=1 off=1 size=1 | set_memory_x; set_memory_uc; set_memory_p |
+| offset_bounds | 966 | 340 | value -17179869184 makes rdonly_mem pointer be out of bounds | phys_pud_init; add_sysfs_param; dec_ucount |
+| other | 834 | 108 | program of this type cannot use helper bpf_unspec#0 | phys_p4d_init; kernel_ident_mapping_free; flush_tlb_multi |
+| program_context | 286 | 38 | program must be sleepable to call sleepable kfunc _copy_from_user | __x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user |
+| call_structure | 194 | 96 | recursive call from __nla_validate_parse() to __nla_validate_parse() | native_scalar_record_arg; check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id |
+| ownership | 80 | 3 | R1 must be referenced or trusted | do_syslog; prb_read_valid; lru_activate |
+| stack | 78 | 37 | cannot spill pointers to stack into stack frame of the caller | __arg_track_join; proc_task_name; intel_pmu_drain_pebs_icl |
+| btf_prototype | 57 | 18 | arg#0 has unsupported set of tags | bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset |
+| pointer_member_access | 35 | 14 | cannot access ptr member next with moff 0 in struct list_head with off 0 size 4 | srcu_barrier; trace_event_dyn_try_get_ref; alloc_fs_context |
+| memory_alignment | 21 | 6 | misaligned access off (0x0; 0xffffffffffffffff)+0 size 8 | __x64_sys_dup2; uart_ioctl; folio_lock_anon_vma_read |
+| loop_bound | 13 | 13 | infinite loop detected at insn 55 | tracing_wait_pipe; acpi_power_get_inferred_state; show_pwq |
+| scalar_argument | 4 | 1 | R2 is not a scalar | __apply_microcode_amd; __apply_microcode; perf_restore_debug_store |
+| return_abi | 2 | 2 | Global function format_decode() return value not void or scalar. Only those are supported. | format_decode; next_tgid |
+| memory_write_authority | 1 | 1 | R1 cannot write into rdonly_untrusted_mem | d_same_name |
+| register_initialization | 1 | 1 | R2 !read_ok | hash_cands |
 
-Recorded entries by tier: pipeline_bug 1 trusted_load_ok 26866.
+Recorded entries by tier: trusted 6097 unknown 1976 verified 18794.
 
 Left out of the live transaction, by cause (the run's own record):
 

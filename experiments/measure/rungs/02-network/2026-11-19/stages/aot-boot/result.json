@@ -6,11 +6,11 @@
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
   "step_seconds": 23093.438446731074,
   "completed_items": [],
-  "timestamp": "2026-11-20T06:13:44.436982+00:00",
+  "timestamp": "2026-11-20T06:20:34.444582+00:00",
   "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/image-inputs.json",
   "repository": {
-    "commit": "74e97b45d43c7b65d36e80e7974452cf731ac054",
-    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/02-network/2026-11-19/config.json"
+    "commit": "8f0b43af48629ab4751b6ed388aa9fdfc14de501",
+    "drafts": "experiments/case5-verified-view/census1502-analysis.md"
   },
   "images": [],
   "stage_use": "retained",

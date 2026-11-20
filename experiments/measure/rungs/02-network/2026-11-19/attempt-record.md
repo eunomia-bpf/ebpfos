@@ -346,3 +346,30 @@ How: `measure --resume` of the same attempt with `--live-raw` pointing at its ow
 booted, and the live transaction was joined from the receipts already on disk; the run took 23 s
 and its row replaces the previous one in `runs.csv` in place. The image, the kernel pin and the
 raw folder are the original attempt's.
+
+## 2026-11-20: the build-time half of column 4 is filled by the same census
+
+`stages/verification.csv` also published `verified` blank, from the same cause: the stage's own
+config named no `verification_census`, so it read its verdicts from `verification_records` (the
+export's per-batch `functions.csv`), which labels every body `trusted`. Its `verified` is the
+pre-boot half of number 4 -- "before boot, the compiled definitions it accepts at build time" -- so
+a blank there is a missing measurement, not a zero.
+
+Repaired in the same publish, by adding `--verification-census` (the census directory) to the
+`--resume` command. The stage now reads:
+
+| Measure | Definitions |
+|---|---:|
+| definitions | 26,867 |
+| compiled | 26,867 |
+| verified | 18,794 |
+| native | (empty; build-time stage reports no native split) |
+
+The boot stage's row is unchanged (26,866 running, 18,794 verified, 24,327 live, 1 native), and
+`runs.csv` is unchanged. The two halves agree at 18,794 because both come from the same census of
+the same image at the same pin -- which is the consistency check that the number is the verifier's
+answer and not an artifact of either stage.
+
+Prior rows show what this stage reported when it had a real verdict record: 02-network
+2026-11-15-02 published `verified` 26,863 here, so a populated build-time column is the normal
+state, and blank since 2026-11-16 is the regression the export-label change introduced.

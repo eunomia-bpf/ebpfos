@@ -168,5 +168,6 @@
   },
   "completed_items": [],
   "verdict_fallback": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261119T213344Z",
   "measurement_path": "aot"
 }

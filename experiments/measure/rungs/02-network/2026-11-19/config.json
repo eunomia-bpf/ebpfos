@@ -167,5 +167,6 @@
     "retained_raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z"
   },
   "completed_items": [],
-  "verdict_fallback": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json"
+  "verdict_fallback": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261119T213344Z"
 }
