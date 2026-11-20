@@ -344,3 +344,7 @@ kernel/bpf/btf.c,8943,7538567c23,Unused trusted interior-pointer type readback a
 kernel/bpf/btf.c,10262,7538567c23,Empty KOperation registration preflight block retaining only an unused descriptor read,none,none,removed,1de2715d9
 kernel/bpf/verifier.c,18526,7538567c23,Unused native indirect-call provider metadata after its program-domain admission check had already been removed,none,none,removed,1de2715d9
 kernel/bpf/btf_field_range.h,101,7538567c23,Leftover optional field-metadata refusal on a negative signed width after the metadata validator had already been removed,none,none,removed,1e2ffc4e2
+kernel/bpf/verifier.c,17688,7538567c23,Native kfunc hidden-result bounds preflight whose return was discarded before the actual result transfer,none,none,removed,4509829e2
+kernel/bpf/verifier.c,18451,7538567c23,Ordinary native call ran a hidden-result write checker whose return was discarded and whose facts were subsequently clobbered,none,none,removed,4509829e2
+kernel/bpf/verifier.c,17584,7538567c23,Synthetic hidden-result pointer-field write can refuse while also initializing tracked stack state,none,none,pending review,
+kernel/bpf/verifier.c,17588,7538567c23,Synthetic hidden-result scalar-byte write can refuse while also initializing tracked stack state,none,none,pending review,

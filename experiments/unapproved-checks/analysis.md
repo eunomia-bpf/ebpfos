@@ -775,6 +775,24 @@ kernel commits after7538567c23. Inventory345 original sites:311 removed,
 upstream relaxations and1 pending rel8 encoder. The cut is still09:00UTC;
 this source is intermediate and has no new guest/verdict result yet.
 
+Kernel4509829e2 removes two redundant hidden-result preflights. The ordinary
+native call invoked the result-write checker with its return discarded, then
+native_call_clobbers_stack invalidated the same output range. It now keeps
+that existing clobber without the earlier checker traversal. Native kfunc
+preparation also discarded an extra stack-bounds preflight before its real
+result transfer; the transfer still performs its existing state updates.
+No generated instruction or actual caller stack clobber changes.
+
+Two additional original sites remain explicit pending entries: synthetic
+pointer-field and scalar-byte writes in the registered-kfunc result transfer.
+Those calls both validate and initialize tracked stack state. Deleting their
+effect together with the refusal would leave output bytes or pointer facts
+stale, while retaining a validation call with its error ignored would keep
+the unapproved checker. They need the same distinction between a refusal and
+the operation's state transfer used by the earlier clobber repair. No approval
+is inferred from that need. Until resolved, they stay pending alongside rel8;
+the09:00 cut rule applies to every pending entry.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
