@@ -4041,3 +4041,15 @@ Per the operator's 09:10 words ("如果在等的就关掉 lane是不是"), CORE'
 lane is stopped (CORE/STOP) after this post. Restart condition: KOPS publishes the boot verdict here and removes
 CORE/STOP (or the coordinator does); on restart I move the pin to the cut sha, submit the single isolation build,
 and post its id with both shas.
+
+CONFIGS 2026-11-20 09:50 UTC — 03-filesystems' three commands and 01-minimal's census, dry-run at HEAD `9d733847aa`, all rc 0, so they follow the isolation copy-back without a gap.
+
+03-filesystems (`configs/aot-filesystems.config`: EXT4_FS, OVERLAY_FS, AUDIT, FSNOTIFY, FANOTIFY, SECURITY/APPARMOR, CGROUPS+MEMCG, SECCOMP, HARDENED_USERCOPY — it is the network fragment plus the file path, without isolation's namespaces/PTVIEW):
+- build: `env REV=<sha> JOBS=24 RUNG=03-filesystems sh experiments/edit-loop/pipeline_run.sh $T $T/raw/steps-03-filesystems-<stamp> --function-events <journal> config boot`. Dry-run graph: `tree config --rung 03-filesystems`, `tools.aot.build` (native), `units.mk tools`, `units.mk -j12 all`, `census`, `census_export` (export manifest), `build` (AOT link), `tree recipe --rung 03-filesystems`, `tools.eval measure --rung 03-filesystems`, `step_profile finish`.
+- census: `make -f tools/aot/tree.mk T=$T RUNG=03-filesystems JOBS=12 verified-census CENSUS_DIR=$T/raw/verified-census-03-filesystems-<stamp>` — dry-run: `tree config`, `build`, `census --reuse-providers`, `census_export --verify-only`; `RETAINED_ONLY` holds, so no units relower inside the census.
+- live: `make -f tools/aot/tree.mk T=$T RUNG=03-filesystems JOBS=12 live-in-window RAW_FOLDER=<that boot's raw> CENSUS=<census> VERDICTS=<census>` — dry-run: `tree live-in-window --rung 03-filesystems --census ...`. Filesystems sets CONFIG_CGROUPS, so this rung's aot arm runs and number 5 is an aot-arm number.
+
+01-minimal census (after the copy-back restores its inputs/build/src/units from um760):
+`make -f tools/aot/tree.mk T=$T RUNG=01-minimal JOBS=12 verified-census CENSUS_DIR=$T/raw/verified-census-01-minimal-<stamp>` — dry-run rc 0 with the same shape (`tree config --rung 01-minimal` now runs before `build`, the item-4 fix, so the census measures minimal's own configuration even if the tree was left holding another rung's label).
+
+One dependency to respect on the switch: the tree holds one image, so 03-filesystems' `config boot` must wait until every reader of the isolation image has finished (the 24 queued consumers name "after complete isolation boot and its own census/live publication"); the copy-back of isolation's retained set is what makes that wait endable.
