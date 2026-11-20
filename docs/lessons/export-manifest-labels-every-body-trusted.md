@@ -77,3 +77,12 @@ cannot exist before its image does, so the order is fixed: build and boot (the r
 that is one build job plus a `verified-census` job (job 1616's shape: `make -f tools/aot/tree.mk
 RUNG=<rung> verified-census`, ~2 h) plus a 23 s publish. Do not report the row as finished before the
 repair, and do not treat a blank `verified` as a zero or as "the verifier accepted nothing".
+## 2026-11-20: the same trap on `--verdicts` during a resume
+
+`measure --resume` merges a supplied `live`/`verdicts`/`verdict_fallback`/`verification_census`
+into the saved config **only when the saved config lacks the key** (`measure.py:1418`). The
+02-network attempt's saved config already had `verdicts` (the export manifest), so passing
+`--verdicts <census>` on the resume silently did nothing and the row stayed blank. Two ways out,
+both used: patch the saved `config.json` first (CORE's `c259dfcddd`), or pass
+`--verification-census`, which is a key the saved config lacks. Verify by reading the published
+`config.json` afterwards, not by trusting the flags.
