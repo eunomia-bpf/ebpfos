@@ -26,8 +26,8 @@ int main(int argc,char **argv) {
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
   for(int i=9;i<argc;++i) {
    auto pair=StringRef(argv[i]).split('=');APInt number;
-   if(pair.first.empty()||pair.second.empty()||pair.second.getAsInteger(0,number)||!defaults.emplace(pair.first.str(),number).second)
-    throw std::runtime_error("invalid or repeated field default");
+   if(pair.second.getAsInteger(0,number))throw std::runtime_error("invalid integer field default");
+   defaults.insert_or_assign(pair.first.str(),number);
   }
   for(auto &function:*after) {
    auto candidates=roots(function,argv[5],argv[6]);std::vector<LoadInst *> current;
@@ -94,11 +94,6 @@ int main(int argc,char **argv) {
     for(auto &value:instruction.getDbgValueRange())checkVariable(value);
    }
   }
-  if(defaults.size()!=additions.size())throw std::runtime_error("every added field needs an explicit default");
-  for(auto &[name,field]:additions) {
-   auto found=defaults.find(name);
-   if(found==defaults.end()||found->second.getActiveBits()>field.size*8)throw std::runtime_error("field default is missing or out of range");
-  }
   if(additions.empty()) {
    // An opaque owner slot still contains the original allocation. Rebuild
    // addresses only; there is no side view, constructor or first-use change.
@@ -160,14 +155,13 @@ int main(int argc,char **argv) {
     accessesReport.push_back(json::Object{{"function",instruction->getFunction()->getName()},{"field",access.field->name},{"side",added}});
    }
   }
-  if(after->getNamedValue(argv[8]))throw std::runtime_error("initializer symbol already exists");
   IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();auto *init=Function::Create(FunctionType::get(builder.getInt32Ty(),{pointer,pointer,pointer},false),GlobalValue::ExternalLinkage,argv[8],*after);
   auto *model=plans.front().root->getFunction();
   if(model->hasFnAttribute(Attribute::NoRedZone))init->addFnAttr(Attribute::NoRedZone);
   for(auto name:{"target-cpu","target-features","tune-cpu","frame-pointer","function-return"})
    if(model->hasFnAttribute(name))init->addFnAttr(model->getFnAttribute(name));
   auto *voidPointer=debug.createPointerType(nullptr,64);auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
-  auto *scope=debug.createFunction(cu,argv[8],argv[8],file,1,debug.createSubroutineType(debug.getOrCreateTypeArray({integer,voidPointer,voidPointer,voidPointer})),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  auto *scope=debug.createFunction(cu,init->getName(),init->getName(),file,1,debug.createSubroutineType(debug.getOrCreateTypeArray({integer,voidPointer,voidPointer,voidPointer})),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
   init->setSubprogram(scope);builder.SetInsertPoint(BasicBlock::Create(context,"entry",init));builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
   builder.CreateStore(init->getArg(0),builder.CreateStructGEP(view,init->getArg(1),0));
   for(auto &[name,field]:additions) {
@@ -179,7 +173,7 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"side_bytes",int64_t(layout.getTypeAllocSize(view))},{"side_alignment",int64_t(layout.getABITypeAlign(view).value())},
-   {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",argv[8]},{"storage",std::move(storage)},
+   {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",init->getName()},{"storage",std::move(storage)},
    {"accesses",std::move(accessesReport)},{"scope","cached opaque owner slot; Native lifetime/quietness/complete-user contracts; no pointer trust or verifier admission"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);

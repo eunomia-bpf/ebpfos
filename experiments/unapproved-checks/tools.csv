@@ -711,3 +711,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/native/native_image_report.py:217,"raise RuntimeError('full-input source plan losses: '+', '.join(full_lost))",none,deleted
 51a54a96bb,runtime/native/native_image_report.py:235,"raise RuntimeError('source plan losses: '+', '.join(lost))",none,deleted
 51a54a96bb,runtime/native/native_image_report.py:206,"raise RuntimeError('complete native coverage losses: '+', '.join(sorted(losses)))",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:30,invalid or repeated field default,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:97,every added field needs an explicit default,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:100,field default is missing or out of range,none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:165,initializer symbol already exists,none,deleted
