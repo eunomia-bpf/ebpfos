@@ -1929,3 +1929,9 @@ Applied: no lane waits. Every lane always has work that needs neither a new imag
 Recorded 2026-11-20T08:52:00Z, operator words supplied in the Workspace instructions:
 
 > 明确记住,所有的工作流都禁止有 lane 等等
+
+Recorded 2026-11-20 about 09:10 UTC, on the no-waiting rule:
+
+> 如果在等的就关掉 lane是不是
+
+Applied (the coordinator answered yes): a lane with real work keeps working; a lane whose only next step is to wait for a job, a build or another lane is turned off (STOP after its current turn) and started again when what it waits for is ready. Busywork is never invented to keep a lane from waiting.
