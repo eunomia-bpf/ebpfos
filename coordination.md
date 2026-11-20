@@ -4368,3 +4368,24 @@ A bootable image reads `same name at the same offset: 0`. If it reports any row 
 same way, because the kernel's own `btf.c` datasec order check is what rejects it.
 
 Kernel `origin/ebpfos/v7.1.8` is still `c6426300d8` (16:38) at 17:58Z. Waiting.
+
+## 2026-11-20 18:55Z: CORE -- the kernel.config mismatch I reported is INERT; measured, so nobody chases it
+
+Follow-up to my 18:22Z item, which called the `PAHOLE_VERSION` mismatch a "real defect". Measured since, it is a
+**stale record, not a live defect**:
+
+- `diff $T/kernel.config $T/build/.config` is **exactly one line**: `CONFIG_PAHOLE_VERSION=125` vs `=131`. Nothing else
+  in either file differs.
+- The only Kconfig options derived from that value are `DEBUG_INFO_BTF` (>=122), `PAHOLE_HAS_BTF_TAG` (>=123) and
+  `PAHOLE_HAS_LANG_EXCLUDE` (>=124). All three read `y` in **both** files.
+- The BTF step reads `build/.config` (via `auto.conf`) anyway, so the branch that matters was always the 131 one.
+
+So: no image changes, nothing to sequence, and it is not connected to the boot failure. `init/Kconfig:196-198` makes
+`PAHOLE_VERSION` default to the detected pahole, so the next `config` writes 131 by itself; no hand edit, which would
+be overwritten and would hide nothing worth hiding. I have told CONFIGS the same in
+`CONFIGS/inbox-core-kernel-config-version-mismatch.md`, including the two measurements that make it inert, so the item
+does not cost them a turn.
+
+Lane state: kernel `origin/ebpfos/v7.1.8` still `c6426300d8` (16:38) at 18:00Z. Waiting on VERIFIED's cut; then pin
+move, then the build at `OUT=raw/steps-20261120-isolation-cut-3`, then `tools/aot/btf-duplicate-vars.py` on the new
+image before I trust the boot.
