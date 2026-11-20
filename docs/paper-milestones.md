@@ -851,6 +851,13 @@ finding 5).
 | 03-filesystems | `2026-11-13` (receipt commit `7c4dcb5b45`) | `c7ed17bc56` | before the clean-up | `inputs/aot.vmlinux`, its 11-13 build; its raw is now empty, so no bytes or mtime | 29,904 | 29,904 | 29,900 | 11,093 | unknown | 4 |
 | 04-isolation | `2026-11-19-06` (receipt commit `3506f5ecd8`) | `7538567c23` | before the clean-up | `inputs/aot.bzImage` of the 1495 build; its **bytes are gone**, replaced in place at 05:52 by the minimal build, so no size or mtime is claimed | 31,750 | 31,750 | 31,749 | 22,061 | 29,145 | 1 |
 
+Two of the four built sets are now retained on um760, so their bytes survive later tree
+switches: 01-minimal since 2026-11-19T18:44:26Z and 02-network since 2026-11-20T09:07:15Z
+(`raw/<rung>-retained.marker`; inputs, build, src, units, checked by entries and bytes).
+03-filesystems' and 04-isolation's sets are retained after their own census and live
+publish, in that order, because the census writes build products into `inputs/`
+(`native.o`, `linked-ir.bc`, `link.json`) that a copy taken earlier would miss.
+
 The 02-network row is the fresh 11-19 attempt, not the 11-15 one this table carried
 first. Its own records: job 1615 built and booted the image (boot matched Native on
 busybox, virtio, network and rungconsole), job 1616 ran the verify-only census
