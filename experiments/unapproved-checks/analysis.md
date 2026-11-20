@@ -855,3 +855,10 @@ Job1081 passed verifier.o on2ea0b11ad in9.37seconds. The inventory now records
 363 original locations:329 removed,27 retained KOperation semantic recognizers,
 4 retained protections,2 identified upstream relaxations and1 pending rel8
 encoder. No guest load or new definition-level verdict was run.
+
+Kerneld10eadd83 removes two inactive eligibility preflights from optional native
+BTF metadata production: code-symbol section/type/size/duplicate policy and
+prototype-member duplicate/bitfield policy. Callers had already stopped
+propagating those errors. Symbol presence and actual function-pointer type
+resolution still supply the metadata; parser/allocation errors remain actual
+operations. This deletes unused policy and does not change measurement settings.
