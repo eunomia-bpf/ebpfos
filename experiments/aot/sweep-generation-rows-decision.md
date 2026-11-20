@@ -27,7 +27,7 @@ one fragment (`aot-isolation.config`), so a decision that holds for isolation ho
 | `c66b19d34` | 3 | generated PLT redirects for interrupt, softirq, kernel-thread and RT-softirq contexts | **NO** | PLT is compiled out of both rungs (`CONFIG_EBPFOS_PLT` not set, no fragment enables it), so this generated code is not in either image. |
 | `9b38a2924` | 1 | PLT branch for targets outside 32-bit displacement | **NO** | same: PLT compiled out. |
 | `d779779a6` | 4 | per-CPU DATASEC layout **generation** (split BTF, missing per-CPU DATASEC, member-count and extent limits) | **NO, and the opposite is true** | This is the commit the coordinator asked me to look at for the duplicate-VAR defect, and it is not the cause: the duplicate came from pahole 1.31's `global_var` emitting one VAR per DWARF DIE, already fixed in `35f60a0548` by merging same-name-same-offset datasec members. The image's BTF now reads **0** duplicate pairs and **0** datasec ordering violations, and its guest boot captured features. Restoring this generator's pre-flight limits would add back a step the current path does not need. |
-| `23cff3f50` | 4 | the same generator's predicted-ID cross-checks (type, DATASEC, root struct, alias VAR) | **NO** | Checks on that generator's own output; with the images' BTF measuring clean there is nothing for them to correct, and they are refusals rather than production. |
+| **`23cff3f50`** | 4 | the same generator's predicted-ID cross-checks, **and 19 validity conditions in `bpf_native_seq_get`** | **YES -- restored** | I first called these "checks on a generator whose output measures clean". Half is (four `if (err != <expected id>)` comparisons in `percpu_layout.c`). **The other half is not a check**: it left `bpf_native_seq_get` returning `aux->native_seqs + offset` unchecked. `kernel/bpf/syscall.c:3091` fills that array with `kvmemdup_bpfptr(attr->native_seqs, attr->native_seqs_size)` -- **a userspace pointer at a loader-stated size** -- and `verifier.c:3309`, `cfg.c:459`, `liveness.c:264/2289`, `core.c:420` all walk its offsets, counts, masks and reserved bytes. Without the magic/version/size/bounds tests those reads trust whatever the loader wrote, and these images use native sequences throughout. |
 
 Group B (26 rows, weaker by VERIFIED's own reading) was checked the same way and has **no candidate** for these
 rungs beyond the one above: they are emission of particular runtime code (`bd94d027c` fixed storage for 32 rule
@@ -38,13 +38,27 @@ their own BTF cleanly, which is the measurement that would show a missing genera
 
 ## Net
 
-**Exactly one row needs restoring for 03-filesystems and 04-isolation: `5b6c74a6e`** -- the verifier's `probe_load`
-mark plus the `fixups.c` conversion to `BPF_LDX | BPF_PROBE_MEM`. It goes in as a forward commit on top of
-`c6426300d8`, in the sweep's own style, and then the pin moves once for both builds.
+**Two rows need restoring for 03-filesystems and 04-isolation:**
 
-The other 32 rows are either already restored (`66bc070c2`), compiled out of these rungs (`c66b19d34`,
+1. **`5b6c74a6e`** -- the verifier's `probe_load` mark plus `fixups.c`'s conversion to `BPF_LDX | BPF_PROBE_MEM`,
+   which case study 2's injected reads on this rung are written against. Restored as kernel `060c7643a4`.
+2. **`23cff3f50`** -- the 19 validity conditions `bpf_native_seq_get` applies to a **userspace-supplied** record
+   array, plus the four predicted-ID comparisons. Restored as kernel `d99ff0423f`, which also adds the guard that the
+   accessor's return value needs at `core.c:419-430` (the only one of its four callers that dereferenced it
+   unconditionally).
+
+Both are forward commits on `c6426300d8` in the sweep's own style, and the pin then moves **once** for both builds.
+
+The other 31 rows are either already restored (`66bc070c2`), compiled out of these rungs (`c66b19d34`,
 `9b38a2924`), already performed by the tree's completer (`9de9c2943`), or checks on a generator whose output the
-image measures clean (`d779779a6`, `23cff3f50`, and group B).
+image measures clean (`d779779a6` and group B).
+
+**The `23cff3f50` reversal is worth stating plainly, because it is the kind of error this exercise exists to catch:**
+I read VERIFIED's own summary ("the same generator's predicted-ID cross-checks") and classified the whole commit from
+that sentence. Four of its lines are exactly that; the other nineteen are a validation gate on data that arrives from
+userspace through `attr->native_seqs`, and deleting them left the verifier walking loader-chosen offsets and masks. The
+row text was not wrong, it was partial -- so the rule I should have applied to every row is the one that caught it:
+read the diff, not the row.
 
 ## The restore is complete and scoped, checked end to end
 
