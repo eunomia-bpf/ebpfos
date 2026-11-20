@@ -5597,3 +5597,28 @@ Follow-up to my 23:13Z caution, resolved by measurement rather than by waiting:
 
 Remaining at 23:16: 8 of 19 batches with verdicts, 11 to go. No further change of conclusion until the census completes;
 the numbers to compare are `verified` (1799: 11,492) and batches-with-verdicts (1799: 12, 1802: climbing past it).
+
+## 2026-11-20 23:18Z: CORE -- a concrete prediction for 1802's `verified`, so the result can be checked rather than just read
+
+From 1799's own rows, the arithmetic of its 11,492 is now exact: **every one of them came from the 12 batches that
+produced verdicts**, and the 7 without contributed exactly zero.
+
+```
+1799: 12 batches with verdicts, covering 17,723 rows, of which 11,492 verified  ->  64.8%
+      7 batches with no verdicts, covering ~13,969 rows                     ->   0
+```
+So the 64.8% is the verified rate **among batches that actually classified**, and it is the right rate to carry
+forward.
+
+**Prediction for 1802, testable:** if all 19 batches classify at a similar rate, `verified` should land near
+**31,692 x 0.648 = ~20,540** -- not 11,492, and still short of the old 2026-11-19-06 row's 22,061, which counted
+trusted bodies and a different (31,750-row) population.
+
+That gives three checkable statements when 1802 finishes, in order of importance:
+1. **batches with verdicts = 19** (1799: 12). If it is fewer, the guest-completion failure recurred and the number is
+   partial.
+2. **`verified` near 20,500**. Materially below that means a *new* classification failure, not the old one, and the
+   difference is the thing to investigate.
+3. **`verified + incomplete` = 31,692** with `incomplete` small (a few hundred, from the signalled loads), not 15,163.
+
+Recorded before the result arrives so it cannot be fitted afterwards.
