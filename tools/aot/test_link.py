@@ -628,7 +628,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     tiers = tmp_path/'tiers.csv'
     counts = link(context, output, tiers, replacements=manifest([records]),
                   btf_ids={'__ebpfos_btf_id_struct__sample': 23})
-    assert counts == dict(verified=0, trusted=1, native=1, replaced_sections=2, mode='jit')
+    assert counts == dict(verified=0, trusted=2, native=1, replaced_sections=3, mode='jit')
     result = ELF(output)
     old_sites = next(s for s in result.sections if s.name == '__mcount_loc')
     assert len(old_sites.data) == 8
