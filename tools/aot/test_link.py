@@ -274,6 +274,22 @@ int regular(int x) { return local(x) + boot(x); }
     assert '.rodata.ebpfos.aot.tiers' in sections
     symbols = subprocess.check_output(('llvm-nm-18', str(replacement)), text=True)
     assert '__ebpfos_aot_tiers_start' in symbols
+    # Export merging must keep the owning unit's body and storage even when
+    # a provider's debug identity and initializer disagree. LLVM links it.
+    provider = tmp_path/'provider.c'
+    provider.write_text('int global=99;\n'
+        '__attribute__((noinline)) static int local(int x) { return x-100; }\n'
+        'int added(int x) { return local(x)+global; }\n')
+    base_ir, provider_ir, joined = [tmp_path/name for name in ('base.bc','provider.bc','joined.bc')]
+    for before, after in [(source,base_ir),(provider,provider_ir)]:
+        subprocess.run(['clang-18','-O0','-emit-llvm','-c',before,'-o',after],check=True)
+    names=tmp_path/'exports.txt';names.write_text('added\nadded\n')
+    merger=toolchain.path('test-native_set-merge_provider_exports',jobs=4)
+    subprocess.run([merger,base_ir,provider_ir,names,joined],check=True)
+    main.write_text('extern int regular(int); extern int added(int);\n'
+        'int main(void) { return regular(3)==24 && added(3)==21 ? 0 : 1; }\n')
+    subprocess.run(['clang-18',main,joined,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
 
 def test_a_verdict_change_leaves_the_linked_placement_identical(tmp_path):
     """A verifier change must relink nothing (docs/design/changes.md:175).

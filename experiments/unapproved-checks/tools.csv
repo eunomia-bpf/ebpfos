@@ -109,3 +109,20 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/component_epoch.h:70,Refuses a nonzero expected count with a null expected view,none,deleted
 51a54a96bb,runtime/link/layout_users.py:35,Refuses operation-table components during layout source-user closure,none,deleted
 51a54a96bb,runtime/link/layout_flow.py:19,Refuses source-flow input by schema-number gate,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:225,Refuses provider and owning modules by target triple or data-layout equality,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:229,Refuses repeated export names,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:230,Refuses an empty export selection,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:260,Refuses provider callees absent from the owning native unit,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:261,Refuses different callee declaration availability,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:265,Refuses external callees without identical strong C declarations,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:267,Refuses physical ABI or function-attribute differences before LLVM links,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:268,Refuses callee linkage differences before LLVM links,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:270,Refuses unavailable or different callee source identity,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:273,Refuses incomplete or different source debug prototypes,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:285,Refuses storage without debug source identity and equal initializers,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:289,Refuses aliases and block-address dependencies by identity preflight,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:296,Refuses exports already present in the owning unit,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:299,Refuses provider exports by strong-C definition preflight,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:303,Refuses inline assembly before the existing lowering and linker,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:307,Refuses extra function data by owning-unit identity preflight,none,deleted
+51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:309,Stops the merge whenever the preflight refusal list is nonempty,none,deleted
