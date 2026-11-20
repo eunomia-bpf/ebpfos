@@ -139,3 +139,17 @@ Callback binding retains a loaded program's ordinary entry as its default and
 uses a named compiled export when available, rather than rejecting missing
 project callable metadata. The complete audit and verify-only census remain
 pending; CORE's image build is not ready for handoff.
+
+Job 1036 compiled kernel `47c7bab4c` on parent `e7ec3e800a` and checked the
+operations controller syntax successfully in 9.37 seconds, with 16 workers and
+a 12 GiB budget. The new map-method behavior still needs an actual guest run.
+
+`9de9c2943` removes the whole extra storage VAR/DATASEC filtering pass, including
+its ELF extent, overlap, flexible-tail, depth and reconstructed-ID admission
+conditions. Ordinary BTF construction and per-CPU layout generation remain.
+`162729012` removes the added operations-map capability classification and the
+kernel-pointer refusal on kernel-rule link creation. `b0019be04` removes the
+Native text-backing comparison BUG_ONs and the new native-call trampoline
+position warning/refusal. These checks had no approving operator sentence.
+The custom fixed-width branch encoders and remaining source scope are still
+under review; the inventory is incremental and CORE has no final build handoff.
