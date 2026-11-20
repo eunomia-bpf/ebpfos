@@ -1919,3 +1919,9 @@ Recorded 2026-11-20 about 01:03 UTC. The operator quoted the coordinator's repor
 > ??????? 改成我没说的都禁止加, 去把所有我没批准的都删掉
 
 Applied: the check is withdrawn (CORE 1b3c486b57; the kernel pin stays 7538567c23; kernel commit 39d7b9d172 is unused); the unprivileged BPF-token rerun of case study 2 went with it. The coordinator's decision also broke AGENTS.md line 93 ("Add no verifier, runtime or compiler check at all for now, including checks the design describes"). Rule from now on: nothing the operator did not say is added; every check, gate or refusal in the system that the operator did not approve is deleted (six-hour audit 2026-11-20 06, item 3-1: "or rule" was the coordinator's widening and is dropped).
+
+Recorded 2026-11-20 about 08:50 UTC, on the coordinator's 08:40 hourly report, whose lane table said "CORE | 等待中" (and CONFIGS had written "idle until CORE submits 04-isolation's build"):
+
+> CORE	等待中? 禁止有 lane 在等待.
+
+Applied: no lane waits. Every lane always has work that needs neither a new image nor a tree write; a job a lane depends on runs while the lane works on something else.
