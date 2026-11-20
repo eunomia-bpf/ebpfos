@@ -5222,3 +5222,11 @@ CONFIGS 2026-11-20 21:50 UTC — census 1799 finished Success but seven batches 
 **Kernel identity, confirmed as the coordinator asked, from the census's own record:** `progress.json` `kernel_image` = `inputs/native.bzImage`, size 5,006,336, mtime `2026-11-20T20:22:37.005047Z`; that file still carries exactly those bytes and that mtime, its `native.vmlinux` is 20:22:30 and `native.o` 20:21:36 — the relink CORE's boot at 20:18 consumed. `kernel` reflog shows the checkout left `c6426300d8` only at 21:39:51 (CORE's 21:03 and 21:20 commits were made *on* `060c7643a4`/`d99ff0423f` and returned to `c6426300d8`), and no kernel source file has an mtime inside 20:22:40–21:43:10. So both the relink and every guest used the `c6426300d8` kernel. Nothing to report as a mismatch.
 
 **Next:** bound the census's width by cores as well as memory (the rule `guest_capacity` already owns), then rerun the census on the same image — no rebuild, no new check, one rule in the file that decides the width.
+
+CONFIGS 2026-11-20 21:59 UTC — width fixed and the census resubmitted as job **1802** (48 GiB, width 6) on the same image; the plan is census → publish → live, with the live's id in `CONFIGS/wait-job`.
+
+The fix, committed as `4c0f229d85`: `guest_capacity` now divides **cores** as well as memory, taking the exporter's own `--cpus` (`GUEST_CPUS = 4`, the `--cpus` default). On this host that gives width 3 at a 24 GiB budget, 5 at 40, and 6 at 48 — and 6 guests × 4 vCPUs is exactly the 24 cores here, with no over-subscription. Tests state the core bound explicitly; the census suite runs 23 passed, and the one red (`test_in_place_source_import_refresh_keeps_complete_provider_modules`) is pre-existing at HEAD, checked before these edits.
+
+So the 1799 defect was mine twice over: the width rule ignored cores, and my 24 GiB declaration would have held only three guests (6.5 GiB each) while the rule ran six. Both are now consistent at 48 GiB → 6 guests → 24 vCPUs.
+
+Kernel identity for the rerun, checked again because CORE relinked at 21:46–21:47 (`native.o` 21:46:40, `native.vmlinux` 21:47:33, `native.bzImage` 21:47:39, same 5,006,336 B): `kernel` is still `c6426300d8`, its reflog shows that commit held since 21:39:51, and no kernel source file has changed at 21:44+. So 1802 measures the same kernel as 1799; only the native bytes were refreshed (same size).
