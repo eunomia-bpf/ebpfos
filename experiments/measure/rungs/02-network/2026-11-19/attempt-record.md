@@ -258,3 +258,49 @@ Pieces launched after 2026-11-20 02:23 executed the modules imported at
 boundary). The per-command record is
 [batch-timeline-20261120.csv](batch-timeline-20261120.csv); pieces that ran
 after the boundary name their `loaded_commit` as `unrecorded`.
+
+## The row as published
+
+`measure` (the live parent, pid 1965745) published at 2026-11-20 05:31:22Z when
+the live process wrote its join, replacing the `2026-11-19` row in
+[runs.csv](../runs.csv) in place:
+
+| Column | Value |
+| --- | ---: |
+| definitions | 26,867 |
+| compiled | 26,867 |
+| running as eBPF | 26,866 |
+| verified | blank (no verifier evidence in the image path) |
+| live-replaceable | **24,327** (90.5% of the denominator) |
+| native | 1 |
+| wall time | 23,093 s |
+
+The per-definition table is 26,867 rows in six chunks (`2026-11-19.csv` plus
+`-001` … `-005`), because `write_tiers` splits at 1 MB. Every row is one of the
+26,866 trusted definitions or the single native one.
+
+Column 5 accounts for its own gap exactly. 2,540 definitions are not
+replaceable:
+
+| Cause | Definitions | What it is |
+| --- | ---: | --- |
+| `missing_same_image_transaction_receipt` | 1,951 | no record of the definition in the transaction |
+| `missing_publication_record;…` | 589 | a copy with an attach target published nothing |
+
+The 1,951 reconcile with the arm's exclusion list without remainder: 1,837 are
+excluded (`retired_init_text` 1,830, `runtime_hang` 6, `export_failed` 1), 114
+are planned and not excluded but produced no receipt (pieces the isolation
+finished as one-line failures, below), and 15 are excluded yet did get a receipt
+(`aot_outside_core_text`), so they are counted in the receipt rather than the
+gap. 1,837 + 114 = 1,951.
+
+### The runtime stage is recorded `failed`, and why that is not a row failure
+
+The joined receipt's `returncode` is the first nonzero leaf's
+(`live_transaction.py:730`), so 15 of 5,905 pieces returning `-22` make
+`live_error` non-empty and the stage `failed`; the row itself stays `passed`
+because its status is the boot stage's. The 15 pieces hold the rejections the
+trusted tier exists for — `func#0 relies on verifier option B/C`,
+`program of this type cannot use helper …` — and 129 one-line pieces could not
+be split further, so their definitions are among the 114 above. The workload
+output still matched (`during.txt` matched = 1).

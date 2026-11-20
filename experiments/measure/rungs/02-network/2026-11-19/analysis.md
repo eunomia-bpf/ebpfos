@@ -23,8 +23,18 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | compiled | 26867 |
 | running_ebpf_from_boot | 26866 |
 | verified | unknown |
-| live_replaceable | unknown |
+| live_replaceable | 24327 |
 | native | 1 |
+
+Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number stays unknown for this configuration, not zero.
+
+Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
+
+Live-replaceable by body tier (a trusted body met no verifier):
+
+| Tier | Definitions | Live-replaceable | With a transaction |
+|---|---:|---:|---:|
+| trusted | 26866 | 24327 | 24327 |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -35,6 +45,15 @@ Refused definitions by verifier class, over the whole image (every refused defin
 | other | 26866 | 1 | unrecorded verifier rejection | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
 
 Recorded entries by tier: pipeline_bug 1 trusted_load_ok 26866.
+
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1830 |
+| aot_outside_core_text | 15 |
+| runtime_hang | 6 |
+| export_failed | 1 |
 
 Observed failures:
 
@@ -47,17 +66,12 @@ Unavailable per-definition evidence:
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
 | loading | missing_recorded_diagnostic | 26866 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
+| replacement | missing_unique_source_copy_coverage | 24327 | IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf |
+| replacement | missing_same_image_transaction_receipt | 1951 | __absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin |
+| replacement | missing_publication_record;missing_unique_source_copy_coverage;replacement transaction reported failures: returncode=-22, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/live/runtime | 589 | BUG_func; ___gnet_stats_copy_basic; ___slab_alloc |
 
 Result: passed.
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
 Conclusion: The paired AOT workloads match native Linux; this describes the supplied image only.
-
-## Attempt record
-
-Host-side records that `measure` does not regenerate are in
-[attempt-record.md](attempt-record.md): the source-exposure timeline through
-2026-11-20T02:46:18Z and what `build/` and `inputs/` hold after the two hand
-compiles. This file is rewritten in full whenever the attempt is published, so
-those records are not kept here.

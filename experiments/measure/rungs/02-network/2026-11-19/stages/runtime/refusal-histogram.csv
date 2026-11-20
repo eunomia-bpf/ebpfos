@@ -1,0 +1,2 @@
+class,definitions,top_cause,causes,examples
+other,4870,unrecorded verifier rejection,1,____sys_recvmsg; ___bpf_copy_key; ___d_drop

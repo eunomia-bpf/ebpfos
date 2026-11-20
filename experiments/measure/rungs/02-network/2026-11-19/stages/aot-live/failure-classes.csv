@@ -1,0 +1,4 @@
+phase,failure_class,evidence,definitions,examples,raw
+replacement,"aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number stays unknown for this configuration, not zero",observed,26867,BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z
+loading,missing_recorded_diagnostic,unrecorded,26866,BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z
+loading,pipeline_bug_-524,observed,1,bpf_ebpfos_x86_wbnoinvd,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z

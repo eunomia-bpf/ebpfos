@@ -123,8 +123,11 @@
     },
     "scope": "configuration-time source record; image producer unestablished"
   },
-  "live_path": "aot",
-  "live_notes": [],
+  "live_path": "runtime",
+  "live_notes": [
+    "aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number stays unknown for this configuration, not zero",
+    "number 5 comes from the runtime path: the aot live arm did not run on this image"
+  ],
   "live": {
     "function_events_position": 3,
     "command": [
