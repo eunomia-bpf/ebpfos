@@ -23,11 +23,19 @@ compared with their original bodies before an added diff line is classified.
 | `bd94d027c` | Removed rule helper/context/eligibility restrictions; replaced 32 fixed slots with request-sized storage | Focused objects PASS1033; matching-kernel guest pending |
 | `2803cb811` | Removed callback layout and descriptor prechecks and callable-metadata refusal; deleted unused checked-value allocation | Focused objects PASS1033; matching-kernel guest pending |
 
-This inventory is in progress, not a completed audit. The first change covers
-the policies above; the remaining kernel diff is still being reviewed. No
-image, guest run or new verified-definition result is claimed. CORE owns the
-parent kernel pin and the subsequent single isolation image build after the
-kernel and tools sweeps finish. Measurement definitions are unchanged.
+The November20 09:00UTC cut is kernel
+`d7eaa641dce97edca5fe3d2649ed9a9c2659511c`, pushed before the cut, with100
+kernel commits after the starting pin. The inventory records373 original
+source sites:339 removed,27 retained KOperation instruction-semantic
+recognizers,4 retained protections,2 upstream relaxations and1 explicitly
+`remaining in final image` item without approval. It does not claim that every
+added refusal was eliminated. All58 job observations1031–1088, including failed
+attempts, remain in results.csv. Focused object and host controls are distinct
+from the matching-kernel boot and definition census, which have yet to run.
+CORE owns the parent kernel pin and the subsequent single isolation image
+build after the cut kernel's protected boot passes. Measurement definitions
+and census settings are unchanged. The per-step entries below are historical
+progress records at their stated source revisions.
 
 Map admission acquisitions had already been removed in the starting source,
 while mmap and iterator/map-in-map release bookkeeping remained. Removing this
@@ -681,6 +689,17 @@ submits the single04-isolation image build after boot passes. The label-only
 census follows at the cut pin. Until the cut, changes are deletions and only
 the lowering needed by those deletions. This supersedes the earlier order in
 which a matching guest artifact would first have to come from CORE.
+
+The remaining short-displacement item is the original
+`entry_slot_instruction.h:52` inventory row. Current
+`function_entry_calls.h` records the decoded instruction's actual immediate
+width; `function_entry_slots.h` publishes that width and propagates the
+encoder's failure as `-ERANGE`. The one-byte case therefore still refuses an
+unrepresentable replacement destination. It is not approved. Truncating its
+destination, overwriting adjacent live instructions or claiming a skipped
+caller was updated would not implement the requested deletion. Implementation
+follow-up is recorded for after the three builds; the cut records the item as
+remaining rather than claiming the sweep eliminated every added refusal.
 
 Kernelccaeeb113 removes leftover inactive entry preflight storage/parameters,
 unused task-view root eligibility accounting and an unreachable task-view slot
