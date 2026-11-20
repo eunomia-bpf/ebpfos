@@ -343,3 +343,4 @@ kernel/bpf/btf.c,8892,7538567c23,Unused buffer count argument type readback afte
 kernel/bpf/btf.c,8943,7538567c23,Unused trusted interior-pointer type readback after its offset admission check had already been removed,none,none,removed,1de2715d9
 kernel/bpf/btf.c,10262,7538567c23,Empty KOperation registration preflight block retaining only an unused descriptor read,none,none,removed,1de2715d9
 kernel/bpf/verifier.c,18526,7538567c23,Unused native indirect-call provider metadata after its program-domain admission check had already been removed,none,none,removed,1de2715d9
+kernel/bpf/btf_field_range.h,101,7538567c23,Leftover optional field-metadata refusal on a negative signed width after the metadata validator had already been removed,none,none,removed,1e2ffc4e2

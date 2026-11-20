@@ -745,6 +745,36 @@ remain. Kconfig help stops claiming an administrator-only Native admission
 that the current implementation no longer imposes; no configuration symbol
 or default changes. Focused BTF/verifier object compilation follows.
 
+Job1074 passed those objects in9.37seconds on1de2715d9. All eight focused
+jobs1067–1074 in this turn passed; their actual worker revisions, raw paths and
+zero guest-load counts are in results.csv. The inventory is344 original source
+locations:310 removed,27 retained KOperation semantic recognizers,4 retained
+protections,2 identified upstream relaxations and1 pending rel8 encoder. The
+source is86 small commits after7538567c23 and is still intermediate before the
+09:00 cut. No new definition-level proof or guest execution is claimed.
+
+The post-cut existing verified-census recipe reuses the retained lowered
+corpus and refreshes Native-dependent preparation and bindings; it never
+requests the Source units target. Its result must state the cut guest kernel
+and the retained corpus it actually loaded, separately from CORE's subsequent
+isolation image result. Census defaults and measurement definitions stay as
+they are. The boot recipe's dry-run selects native then kops-native-boot only;
+no such build or guest has yet been submitted.
+
+Kernel1e2ffc4e2 removes the leftover negative-width refusal propagation from
+optional field-range metadata. The metadata helper now only returns a width
+or zero, after its earlier validation refusals were removed; converting a
+large width to signed int must not introduce another load refusal. Existing
+value facts and upstream access checks remain. Stale comments claiming an
+enforced write contract are removed. Focused verifier compilation follows.
+
+Job1075 passed verifier.o in9.37seconds. This turn's nine focused jobs1067–1075
+all passed on their recorded sources. Current source is1e2ffc4e2,87 small
+kernel commits after7538567c23. Inventory345 original sites:311 removed,
+27 retained KOperation semantic recognizers,4 retained protections,2 identified
+upstream relaxations and1 pending rel8 encoder. The cut is still09:00UTC;
+this source is intermediate and has no new guest/verdict result yet.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
