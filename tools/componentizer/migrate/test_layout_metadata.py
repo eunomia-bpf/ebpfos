@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Retained source contracts must evolve with actual record layouts."""
 from tools.common import run_logged
+from tools import toolchain
 import argparse, json, tempfile
 from pathlib import Path
 
@@ -191,6 +192,20 @@ def main():
    (w/(label+'-main.c')).write_text('#include "types.h"\nextern void body(struct '+target+' *);\nint main(void){struct '+target+' p={'+initializer+'};body(&p);return p.a!=18 || p.b!=11'+retained+';}\n')
    run(['clang-18','-O2',w/(label+'.bc'),w/(label+'-main.c'),'-o',w/(label+'-check')]);run([w/(label+'-check')])
    checks.append(dict(layout=label,native_host_value_check=True))
+  classifier=toolchain.path('layout-types',jobs=4)
+  (w/'original-layout.c').write_text('struct pair {unsigned value;};struct removed {unsigned token;};struct pair current;struct removed retired;\n')
+  (w/'updated-layout.c').write_text('struct pair {unsigned long value;};struct added {unsigned token;};struct pair current;struct added created;\n')
+  for label in ('original','updated'):
+   run(['clang-18','-O0','-g','-emit-llvm','-c',w/(label+'-layout.c'),'-o',w/(label+'-layout.bc')])
+  report=w/'source-layouts.json'
+  run([classifier,w/'original-layout.bc',w/'updated-layout.bc',report,'--discover'])
+  records=json.loads(report.read_text())['types']
+  assert any(record['type']=='pair' and record['target_type']=='pair' for record in records)
+  assert any(record['type']=='removed' and record['new_bytes'] is None for record in records)
+  assert any(record['target_type']=='added' and record['old_bytes'] is None for record in records)
+  run([classifier,w/'original-layout.bc',w/'updated-layout.bc',report,'pair=pair','pair=pair'])
+  assert len(json.loads(report.read_text())['types'])==1
+  checks.append(dict(source_only_layout_discovery=True,unpaired_types=2,repeated_request=True))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
 
 if __name__=='__main__':main()

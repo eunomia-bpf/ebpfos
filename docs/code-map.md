@@ -1247,7 +1247,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Job | Module |
 |---|---|
 | Generate a new BTF struct version by appending one unsigned integer field. Growing an embedded value would also require relayout of its parent. | [add_btf_field.c](../tools/componentizer/migrate/add_btf_field.c) |
-| Evolve an argument-owned source record from BTF. Tail addition preserves addresses; a prefix addition relocates each retained scalar memory access. Direct calls retain the complete object base, so every changed callee maps its own fields exactly once. Escapes, dynamic addresses and by-value users are refused rather than receiving an… | [append_layout.cpp](../tools/componentizer/migrate/append_layout.cpp) |
+| Evolve argument-owned field addresses and source metadata using the shared BTF type decoder. | [append_layout.cpp](../tools/componentizer/migrate/append_layout.cpp) |
 | Provide build layout fields implementation. | [build-layout-fields.sh](../tools/componentizer/migrate/build-layout-fields.sh) |
 | Provide build layout types implementation. | [build-layout-types.sh](../tools/componentizer/migrate/build-layout-types.sh) |
 | Provide build layout users implementation. | [build-layout-users.sh](../tools/componentizer/migrate/build-layout-users.sh) |
@@ -1286,7 +1286,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Test LLVM migration emission against real Clang BTF and native memory. | [test_version_pass.py](../tools/componentizer/migrate/test_version_pass.py) |
 | BTF-derived record migration with actual C contracts and checked domains. | [typed_migration.cpp](../tools/componentizer/migrate/typed_migration.cpp) |
 | Recursive BTF value correspondence and shared per-object migration-state emission. | [value_layout.h](../tools/componentizer/migrate/value_layout.h) |
-| Recompile pointer-owned integer records and statically allocated local samples. Packed loads/stores keep their widths; only their register representation changes when retained fields move inside a machine word. | [value_relayout.cpp](../tools/componentizer/migrate/value_relayout.cpp) |
+| Recompile owned record values and local storage, sharing BTF type metadata with other source-layout tools. | [value_relayout.cpp](../tools/componentizer/migrate/value_relayout.cpp) |
 | BTF schema migration emitted as LLVM IR; the native backend owns codegen. | [version_pass.cpp](../tools/componentizer/migrate/version_pass.cpp) |
 
 ### tools/componentizer/native_set

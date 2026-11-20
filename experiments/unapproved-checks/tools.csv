@@ -377,3 +377,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:51,Refuses source record relayout except exactly one added field,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:65,Refuses source records by exact debug-member count,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:67,Refuses source metadata by an extra debug-member eligibility walk,none,deleted
+51a54a96bb,tools/componentizer/migrate/layout_types.cpp:58,Suppresses layout strategy alternatives by field spelling and byte-extent preflight,none,deleted
+51a54a96bb,tools/componentizer/migrate/layout_types.cpp:63,Suppresses layout alternatives for empty records,none,deleted
+51a54a96bb,tools/componentizer/migrate/layout_types.cpp:129,Refuses duplicate or empty requested layout names,none,deleted
+51a54a96bb,tools/componentizer/migrate/layout_types.cpp:132,Refuses source layout discovery without an additional BTF pair,none,deleted
+51a54a96bb,tools/componentizer/migrate/layout_types.cpp:148,Refuses the report because an original type lacks a counterpart,none,deleted
+51a54a96bb,tools/componentizer/migrate/layout_types.cpp:150,Refuses the report because a new type lacks a counterpart,none,deleted

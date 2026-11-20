@@ -55,12 +55,8 @@ std::map<std::string,DIDerivedType *> fields(DICompositeType *record) {
  std::map<std::string,DIDerivedType *> result;
  for(auto *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
-  if(member->getName().empty()||member->isBitField()||!member->getSizeInBits()||
-     member->getSizeInBits()%8||member->getOffsetInBits()%8||!member->getBaseType()||
-     !result.emplace(member->getName().str(),member).second)
-   throw std::runtime_error("layout alternatives need named complete byte-aligned fields");
+  result[member->getName().str()]=member;
  }
- if(result.empty())throw std::runtime_error("layout alternatives need a nonempty record");
  return result;
 }
 bool integer(DIDerivedType *field) {
@@ -126,37 +122,35 @@ int main(int argc,char **argv) {
   for(int i=4;i<end;++i) {
    if(StringRef(argv[i])=="--discover"){discover=true;continue;}
    auto [name,target]=StringRef(argv[i]).split('=');if(target.empty())target=name;
-   if(name.empty()||!requested.emplace(name.str(),target.str()).second)
-    throw std::runtime_error("one requested layout per source type required");
+   requested[name.str()]=target.str();
   }
-  if(discover&&!nativeOld)throw std::runtime_error("layout discovery requires old and new source-matched BTF");
   auto original=sourceRecords(*before),updated=sourceRecords(*after);
   if(discover)for(auto &[name,records]:original) {
    if(!updated.count(name)||requested.count(name))continue;
-   // Named pointers use nominal pointees in the existing BTF layout hash.
+   // Named pointers use nominal pointees in the existing BTF layout record.
    // A changed pointee is discovered separately, not a moved pointer cell.
    if(sameRecords(records,updated.at(name)))continue;
    auto *record=sourceRecord(original,name),*next=sourceRecord(updated,name);
-   unsigned a=nativeOld->one(BTF_KIND_STRUCT,name),b=nativeNew->one(BTF_KIND_STRUCT,name);
    
-   if(modelOld->oneLayout(name).version!=modelNew->oneLayout(name).version)requested.emplace(name,name);
+   if(!nativeOld || modelOld->oneLayout(name).version!=modelNew->oneLayout(name).version)requested.emplace(name,name);
    
   }
+  json::Array types;
   if(discover) {
    std::set<std::string> pairedTargets;
    for(auto &[name,target]:requested)if(original.count(name)&&updated.count(target))pairedTargets.insert(target);
    for(auto &[name,records]:original)if(!updated.count(name)&&!requested.count(name))
-    throw std::runtime_error("unmatched original source type needs an explicit layout policy: "+name);
+    types.push_back(json::Object{{"type",name},{"target_type",""},{"strategy","unpaired"},
+      {"reason","new source counterpart unavailable"},{"old_bytes",int64_t(records.front()->getSizeInBits()/8)},{"new_bytes",nullptr}});
    for(auto &[name,records]:updated)if(!original.count(name)&&!pairedTargets.count(name))
-    throw std::runtime_error("unmatched new source type needs an explicit layout policy: "+name);
+    types.push_back(json::Object{{"type",""},{"target_type",name},{"strategy","unpaired"},
+      {"reason","original source counterpart unavailable"},{"old_bytes",nullptr},{"new_bytes",int64_t(records.front()->getSizeInBits()/8)}});
   }
-  json::Array types;
   for(auto &[name,target]:requested) {
    if(discover&&!original.count(name)&&!updated.count(target))continue;
    auto *old=sourceRecord(original,name),*next=sourceRecord(updated,target);
    auto record=classify(name,old,next);
    if(nativeOld) {
-    unsigned a=nativeOld->one(BTF_KIND_STRUCT,name),b=nativeNew->one(BTF_KIND_STRUCT,target);
     
     record["old_version"]=modelOld->oneLayout(name).version;
     record["new_version"]=modelNew->oneLayout(target).version;
@@ -167,7 +161,7 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream report(argv[3],error);if(error)return 2;
   report<<json::Value(json::Object{{"types",std::move(types)},
    {"discovered",discover},
-   {"scope",discover?"changed named struct layouts retained in both supplied modules plus explicit correspondences; source-matched BTF; no ownership, complete-image input or population proof":
+   {"scope",discover?"supplied source layouts and explicit correspondences; unavailable counterparts recorded; no ownership, complete-image input or population proof":
                       "requested complete source layouts; transformations must still handle their actual uses; no ownership or population proof"}})<<'\n';
  }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
  return 0;
