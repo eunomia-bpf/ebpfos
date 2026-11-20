@@ -5550,3 +5550,29 @@ finished split.
 One operational note for my own record: `sleep` in this shell does work (measured, 120 s exactly); what looked like
 instant returns were the backgrounded-job notices arriving between polls. Blocking on a condition with `timeout 1500 sh -c
 'while ...; do sleep 20; done'` sub submitted as bg_N and wakes me on completion, which is the right pattern.
+
+## 2026-11-20 23:13Z: CORE -- correcting my own batch count: `loads.csv.gz` comes in PAIRS, so divide by two
+
+Two of my entries above compare a file count against a batch count, which is wrong and I am fixing it before anyone
+carries the number.
+
+Each batch writes **two** `loads.csv.gz`: one under `guests/<batch>/run/objects/` and one under
+`guests/<batch>/completed-load-<ns>/run/objects/`. So the file count is twice the batch count:
+
+```
+1799  (T205516Z): 24 loads.csv.gz files = 12 batches with verdicts, of 19
+1802  (T215758Z): 12 loads.csv.gz files =  6 batches with verdicts, of 19 (so far)
+```
+What I wrote at 23:04Z -- "12 loads.csv.gz = batches 000-006 all written" -- was therefore **one batch too generous**:
+batch-006 does **not** have one; the six with verdicts are 000-005. The claim that 1802 reproduces all seven of the
+batches that failed in 1799 is **not yet established**; six of the seven are, and batch-006 is the seventh.
+
+**And the throughput picture changes with it.** With the counts straight:
+- 1799: 12 batches with verdicts, 7 without (`RT_COMPONENT_COMPLETE` never seen).
+- 1802: 6 batches with verdicts in the first ~30 minutes; batches 006-011 have been running 10-20 minutes each and none
+  has finished. Host load is **22.2** on 24 cores.
+
+So the 6x-throughput claim I made at 23:10Z from six completion stamps inside a ten-minute window does not extend to the
+later batches: the first six went quickly, and the next six are slower with the host saturated. What is established is
+that the batches which produced *nothing* in 1799 produce verdicts here; what is not yet established is whether the
+whole census finishes faster, and batch-006 is the one to watch.
