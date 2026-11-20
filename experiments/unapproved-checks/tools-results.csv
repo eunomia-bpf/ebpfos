@@ -142,3 +142,4 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T07:56:52Z,1766,1795161190223621021,host_tools,0,Renamed source record and target pointer metadata native execution: 1 passed,/workspaces/store/queue/job-1766/trials/1795161190223621021/receipt.json
 2026-11-20T07:56:52Z,1767,1795161282827337283,host_tools,1,Frontier fixture omitted required saved verification field; raw parser failure retained,/workspaces/store/queue/job-1767/trials/1795161282827337283/receipt.json
 2026-11-20T07:56:52Z,1768,1795161339400951216,host_tools,0,Corrected partial frontier projection preserves actual outcome flags: 1 passed,/workspaces/store/queue/job-1768/trials/1795161339400951216/receipt.json
+2026-11-20T07:59:40Z,1769,1795161516897723422,host_tools,0,Retired native cursor refusal expectation replaced by actual packaged native caller execution: 1 passed,/workspaces/store/queue/job-1769/trials/1795161516897723422/receipt.json
