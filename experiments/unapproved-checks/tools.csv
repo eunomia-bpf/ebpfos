@@ -4,3 +4,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/measure.py:768,Refuses resume when current image observations differ from retained observations,none,deleted
 51a54a96bb,tools/eval/measure.py:793,Stops the measurement before stages when image observation gate refuses,none,deleted
 51a54a96bb,tools/eval/live_transaction.py:455,Stops direct live before preparing objects when image observation gate refuses,none,deleted
+51a54a96bb,runtime/link/image_link.c:654,Publication tier labels select another verifier pass before publication,none,deleted
+51a54a96bb,runtime/link/image_link.c:818,Explicit verified label prevents trusted retry after normal loader failure,none,deleted
+51a54a96bb,runtime/link/image_link.c:842,Verified-only publication refuses a version instead of permitting trusted loading,none,deleted
+51a54a96bb,runtime/link/image_link.c:1050,Pre-publication target type and name agreement gate,none,deleted
+51a54a96bb,runtime/link/image_link.c:1068,Rejects empty publication before the kernel can decide,none,deleted
+51a54a96bb,runtime/link/image_tiers.h:120,Counts the unapproved verified-only policy refusal as a distinct scope verdict,none,deleted

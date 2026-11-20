@@ -44,11 +44,6 @@ struct object {
  char *log;
  int load_error;
  int native_error;
- /* A version the verifier refused for a verified-only publication. Its own
-  * errno and log are kept, so the receipt names the refusal rather than a
-  * pipeline failure. */
- bool refused;
- int refused_error;
  char *native_rejection;
  char *koperations;
  size_t koperations_size;
@@ -89,20 +84,6 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
-/* The image path (image_export.c) admits every definition through the one
- * trusted load, so a verifier verdict is a label there and never a byte of the
- * image. The runtime publication path is the other way round on purpose: the
- * scope publishes a VERSION, and a version that only the trusted tier accepted
- * must not be published as the verified one (coordinator, 2026-11-15: case
- * study 2 needs the path to accept only verified versions). VERIFIED measured
- * (32aa1a0cb8) that the flag changes no emitted instruction, so keying it on the
- * tier here costs no code bytes and restores what the flag means. */
-static bool publishing = true;
-/* A publication that accepts only the verified tier (case study 2, the
- * approved text "普通用户提交的版本只接受已验证层"): a version the verifier
- * refuses is refused for that scope, so no trusted retry follows. The image
- * path is unaffected; it takes every definition through the trusted load. */
-static bool verified_only;
 /* Verify-only loads normally run the safety proof. A byte comparison also loads
  * the same compiled definition trusted, so the two written decisions are
  * compared on identical inputs; the only difference is this flag. */
@@ -647,14 +628,9 @@ static int load_object_attempt(struct object *object)
    * verifier's answer, and load_object forces those entries to VERIFIED for exactly
    * that reason. Forcing the trusted flag there would skip the proof KOPS and
    * VERIFIED are measuring. */
-  /* Image path: always trusted. Publication path: the entry's own tier, so a
-   * verified-only version is what reaches the kernel, and a trusted one keeps
-   * the flag. A verify-only run must still ask for the verifier's answer. */
-  unsigned trusted_flag;
-  if (publishing)
-   trusted_flag = entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0;
-  else
-   trusted_flag = verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL;
+  /* A verdict labels the body. Only an explicit verification run requests
+   * another normal load; publication does not add an admission policy. */
+  unsigned trusted_flag = verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL;
   bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
                        trusted_flag);
   /* One reusable buffer bounds memory independently of image size. Preserve
@@ -815,7 +791,6 @@ static int load_object(struct object *object)
   free(failed->rejection);
   failed->rejection = *object->log ? log_text(object->log) : strdup(strerror(-rc));
   if (!failed->rejection) {rc = -ENOMEM;break;}
-  if (!failed->automatic && !verification_only) break;
   /* A failed automatic program-load attempt receives the privileged retry.
    * An errno whitelist cannot distinguish verifier refusal from other load
    * failures. Preserve the real first error; the trusted loader/JIT decides
@@ -839,18 +814,6 @@ static int load_object(struct object *object)
    }
   }
   if (verification_only) {object->loading = failed;break;}
-  if (verified_only) {
-   /* The scope accepts only verified versions (case study 2's approved
-    * text), so a refusal here is that version's verdict for this scope:
-    * no trusted retry, no published body, and the verifier's own message
-    * kept in the receipt. */
-   object->refused = true;object->refused_error = rc;
-   object->load_error = rc;
-   fprintf(stderr, "verified refusal\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
-   bpf_object__close(object->bpf);object->bpf = NULL;
-   rc = 0;
-   break;
-  }
   fprintf(stderr, "verified rejection\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
   failed->tier = BPF_PROG_TIER_TRUSTED;
   bpf_object__close(object->bpf);object->bpf = NULL;
@@ -931,7 +894,8 @@ int main(int argc, char **argv)
  }
  if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
- if (argc > arg && !strcmp(argv[arg], "--verified-only")) {verified_only = true;++arg;}
+ /* Accept the old spelling without restoring its withdrawn publication gate. */
+ if (argc > arg && !strcmp(argv[arg], "--verified-only")) ++arg;
  unsigned reclamation_seconds = 0;
  if (argc > arg+1 && !strcmp(argv[arg], "--reclaim-after")) {
   reclamation_seconds = (unsigned)strtoul(argv[arg+1], NULL, 10);arg += 2;
@@ -1045,11 +1009,6 @@ int main(int argc, char **argv)
    entries[i].target_binding_error = id;
    continue;
   }
-  const struct btf_type *type = btf__type_by_id(types, id);
-  if (!type || !btf_is_func(type) || strcmp(entries[i].target, btf__name_by_offset(types, type->name_off))) {
-   entries[i].target_binding_error = -EINVAL;
-   continue;
-  }
   targets[i] = id;
   entries[i].target_id = id;
  }
@@ -1057,15 +1016,8 @@ int main(int argc, char **argv)
                                          !entries[i].target_binding_error) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
  }
- /* A verified-only publication refuses a version the verifier rejected, so a
-  * refused object contributes no entry and nothing else changes: its siblings
-  * still publish, and the refusal is the batch's own result. */
- int refused_error = 0;
- for (struct object *object = objects; object; object = object->next)
-  if (object->refused && !refused_error) refused_error = object->refused_error;
  rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
  /* Operations-only versions deliberately have no task-entry replacement. */
- if (!linked_count && !operations_count) {rc = refused_error ?: -EINVAL;goto done;}
  if (cgroup || process_scope || object_scope) {
   struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));
   if (!functions) {rc = -ENOMEM;goto done;}

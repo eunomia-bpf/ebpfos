@@ -505,7 +505,6 @@ int main(int argc, char **argv)
 	 * is not the runtime publication path: every definition takes the one trusted
 	 * load here, as the image requires. image_link.c defaults the opposite way
 	 * because for it publication is the whole job. */
-	publishing = false;
 	progress = fopen("/dev/console", "we");
 	if (progress) setvbuf(progress, NULL, _IONBF, 0);
 	char path[2048];

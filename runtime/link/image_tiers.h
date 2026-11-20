@@ -115,9 +115,6 @@ static unsigned member_tier(const struct function_member *member)
  if (!member->entry) return 2;
  if (member->entry->fd < 0) {
   if (member->entry->object->native_error) return 2;
-  /* A version the verifier refused for a verified-only publication is that
-   * version's verdict, not a pipeline failure. */
-  if (member->entry->object->refused) return 4;
   return 3;
  }
  return member->entry->tier == BPF_PROG_TIER_TRUSTED ? 1 : 0;
@@ -161,11 +158,8 @@ static void entry_receipt(FILE *file, const struct entry *entry,
  }
  fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ?
          entry->object->native_error ? "native" :
-         entry->object->refused ? "refused" : "pipeline_bug" :
+         "pipeline_bug" :
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
- /* A refused version's own errno, so the scope's verdict names the
-  * verifier's answer rather than the batch's status. */
- if (entry->object->refused) fprintf(file, ",\"refusal_error\":%d", entry->object->refused_error);
  /* The verdict label above is the ledger. The kernel's own answer is reported
   * beside it, because since every definition loads trusted the two differ and
   * only this one says what executed (USECASE, 2026-11-14 18:40). */
