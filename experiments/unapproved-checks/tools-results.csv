@@ -1,0 +1,22 @@
+observed_at_utc,job,trial,kind,returncode,summary,receipt
+2026-11-20T03:11:59Z,1625,1795141445848489193,host_tests,1,1 failed in 0.19s,/workspaces/store/queue/job-1625/trials/1795141445848489193/receipt.json
+2026-11-20T03:11:59Z,1626,1795141491139225431,host_tests,0,1 passed in 0.30s,/workspaces/store/queue/job-1626/trials/1795141491139225431/receipt.json
+2026-11-20T03:11:59Z,1627,1795141956564438406,host_tests,0,6 passed in 38.18s,/workspaces/store/queue/job-1627/trials/1795141956564438406/receipt.json
+2026-11-20T03:11:59Z,1628,1795142259027591048,host_tool_build,0,,/workspaces/store/queue/job-1628/trials/1795142259027591048/receipt.json
+2026-11-20T03:11:59Z,1629,1795142474979267812,host_tests,0,3 passed in 1.10s,/workspaces/store/queue/job-1629/trials/1795142474979267812/receipt.json
+2026-11-20T03:11:59Z,1630,1795142531133321562,host_tests,0,1 passed in 14.30s,/workspaces/store/queue/job-1630/trials/1795142531133321562/receipt.json
+2026-11-20T03:11:59Z,1632,1795142784456976946,passive_timeline,0,,/workspaces/store/queue/job-1632/trials/1795142784456976946/receipt.json
+2026-11-20T03:11:59Z,1633,1795143203378920632,host_tests,0,1 passed in 0.56s,/workspaces/store/queue/job-1633/trials/1795143203378920632/receipt.json
+2026-11-20T03:11:59Z,1634,1795143299004700317,host_tool_build,0,,/workspaces/store/queue/job-1634/trials/1795143299004700317/receipt.json
+2026-11-20T03:11:59Z,1635,1795143437181050135,host_tests,0,"{""successful_copies"": 160, ""external_copies"": 160, ""const_copies"": 128, ""const_pre_store_refusals"": 0, ""unsupported_layouts_refused"": 2, ""numeric_storage_copies"": 128, ""numeric_storage_bytes"": 12, ""large_graph_copies"": 32, ""large_graph_external_copies"": 16, ""scope"": ""host generator diagnostics; no KVM admission claim""}; PASS: tools/componentizer/migrate/test_contained_graph.py",/workspaces/store/queue/job-1635/trials/1795143437181050135/receipt.json
+2026-11-20T03:11:59Z,1636,1795143439825815127,host_tests,0,"{""successful_copies"": 256, ""host"": ""passed"", ""opaque_union_views"": 3, ""scope"": ""generated C union and per-object added-state preservation; typed contained references; no eBPF admission or union-pointer relocation claim""}; PASS: tools/componentizer/migrate/test_empty_union_graph.py",/workspaces/store/queue/job-1636/trials/1795143439825815127/receipt.json
+2026-11-20T03:11:59Z,1637,1795143569478040228,host_tests,0,1 passed in 14.85s,/workspaces/store/queue/job-1637/trials/1795143569478040228/receipt.json
+2026-11-20T03:11:59Z,1638,1795143612281672985,host_tool_build,0,,/workspaces/store/queue/job-1638/trials/1795143612281672985/receipt.json
+2026-11-20T03:11:59Z,1639,1795143691109976935,host_tests,0,1 passed in 6.39s,/workspaces/store/queue/job-1639/trials/1795143691109976935/receipt.json
+2026-11-20T03:11:59Z,1640,1795143760481005175,host_tests,0,1 passed in 5.63s,/workspaces/store/queue/job-1640/trials/1795143760481005175/receipt.json
+2026-11-20T03:11:59Z,1641,1795143945225685160,host_tests,0,1 passed in 0.46s,/workspaces/store/queue/job-1641/trials/1795143945225685160/receipt.json
+2026-11-20T03:11:59Z,1642,1795144009673031663,host_tests,0,3 passed in 66.84s (0:01:06),/workspaces/store/queue/job-1642/trials/1795144009673031663/receipt.json
+2026-11-20T03:11:59Z,1643,1795144090417124156,host_tests,0,5 passed in 0.76s,/workspaces/store/queue/job-1643/trials/1795144090417124156/receipt.json
+2026-11-20T03:11:59Z,1644,1795144184874352487,host_tests,1,"1 failed, 13 passed in 34.74s",/workspaces/store/queue/job-1644/trials/1795144184874352487/receipt.json
+2026-11-20T03:11:59Z,1645,1795144227858109701,host_tests,0,3 passed in 0.55s,/workspaces/store/queue/job-1645/trials/1795144227858109701/receipt.json
+2026-11-20T03:11:59Z,1646,1795144274739550545,host_tests,0,3 passed in 4.83s,/workspaces/store/queue/job-1646/trials/1795144274739550545/receipt.json
