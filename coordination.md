@@ -4896,3 +4896,33 @@ The size that works is measured, not guessed: the census's retained 8,192 MiB gu
 `GUEST_MIB = 8192` in `tools/eval/live_transaction.py`; `tools/aot/tree.py:live_workers` reads that constant, so the parallel width follows (on a 61 GiB host with 43 GiB free: 5 guests at 8 GiB instead of 7 at 6 GiB). The census keeps its own `CENSUS_MEMORY_MIB`, unchanged.
 
 1797 was Killed, not a pass: CORE stopped it at 20:05 for the `units/%/result.json: $(T)/units/%/codegen.stamp ;` make cycle (CORE's own 20:05 entry), so the isolation census is not submitted this turn.
+
+## 2026-11-20 20:30Z: CORE -- 1798 WEDGED, and the cause is the `stages.mk` <-> BASE_FACTS cycle; 1798 killed
+
+1798 reached the BTF step and passed it -- `build/.tmp_vmlinux1.btf.o` reads **0** duplicate pairs and the guest
+capture printed **"captured 768 guest feature and bug bits"**, so the duplicate-VAR fix held on a second build. Then it
+wedged in the unit stage, and the cause is now exact rather than inferred:
+
+```
+units/stages.mk             1795199845
+inputs/native.btf           1795203851   <- newer, and a prerequisite of stages.mk
+inputs/percpu-layout.tsv    1795203828   <- newer, and a prerequisite of stages.mk
+inputs/native-sections.tsv  1795199845
+```
+
+`713d1ded17` made `units.mk`'s stage edges read `BASE_FACTS`, and also put `BASE_FACTS` on **`stages.mk`'s own
+prerequisite list**. But `native.btf` and `percpu-layout.tsv` are rewritten by the facts step *after* `stages.mk` is
+generated, so `stages.mk` is permanently stale: its recipe re-runs, make restarts, and each restart re-walks the 37k
+unit targets. Every process then sits in `futex_do_wait` on the jobserver -- measured: make + `sh -c make -f
+tools/aot/units.mk` alive, **0** `lower_unit` children, log frozen at 807,384 B for minutes, 119 "resetting jobserver
+mode" warnings in 1797 (0 in the earlier cut and cut-2 logs, so the cycle began with that change).
+
+**1798 killed** at 20:30Z. Its record keeps `config rc=0`, the BTF step's 0 duplicates, and the capture's 768 bits.
+
+**The fix, and it follows the file's own history:** `stages.mk` generates the *rule text*, which depends on the
+source and the tool, not on the image's BTF facts. Its prerequisites should be the things that change the rules
+(`lower_unit.py`, `lower_stage.py`, the recipes, `src/index.json`), not `BASE_FACTS`, which only decide whether a
+unit's *stage* re-runs. `e07b9a9814` and `14c08939f8` in this same rule's history are the pattern: the rule has
+twice been repaired by *removing* a prerequisite that made it stale (link.json, then an unconditional touch).
+
+I am making that change now, then resubmitting once.
