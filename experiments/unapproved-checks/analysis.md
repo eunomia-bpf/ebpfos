@@ -901,3 +901,17 @@ computed address was discarded. Actual publication continues to select and
 retain its program address. This removes a useless metadata traversal and
 its now-inactive refusal adapter, with no new gate or runtime code. Focused
 syscall.o compilation follows. Definitions/defaults are unchanged.
+
+Job1084 passed syscall.o onb5151adef in5.45seconds. Inventory368 original
+locations:334 removed,27 KOperation semantic recognizers,4 protections,2
+identified upstream relaxations and1 pending rel8 encoder. All54 job
+observations1031–1084 are retained. No guest or new definition verdict ran.
+
+Peripheral review distinguishes upstream behavior from extra policy: the arena
+writecnt close balances the upstream writable-mmap increment after arena
+replaces default vm_ops; it is not the removed eBPFOS exclusivity counter.
+The kallsyms ambiguity/parser failures exist upstream, while the project moved
+their implementation. Native ABI register/memory classification chooses a real
+calling convention. These remain actual operations or upstream behavior; no
+new operator approval is inferred. Existing context BTF tags retain metadata
+and do not enable another source diagnostic in this deletion step.
