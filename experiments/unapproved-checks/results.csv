@@ -1,10 +1,10 @@
 parent_commit,kernel_commit,job,check,returncode,wall_seconds,raw,new_guest_loads
+5ea1268d14,8c8269b7e,1031,Runner stopped before compilation because MAKEFILES was supplied as a step,2,1.23,raw/steps-kernel-check-removal-20261120,0
 a18f8bfbcf,a6aac1673,1032,Parallel Kbuild BPF and eBPFOS directories plus two modified x86 objects,0,12.39,raw/steps-kernel-check-removal-objects-20261120,0
 278faabd6d,d7cc29618,1033,Parallel BPF and eBPFOS and x86 JIT objects plus BTF tools with retained Native flags,0,33.49,raw/steps-kernel-removal-native-flags-20261120,0
 a4e607417a,3a91bbd61,1034,Latest object confirmation stopped on const qualifier mismatch in per-CPU BTF clone,2,2.44,raw/steps-kernel-removal-final-objects-20261120,0
 b620c8192b,d98cc5055,1035,Latest parallel BPF and eBPFOS and x86 JIT objects plus BTF tools with retained Native flags,0,22.33,raw/steps-kernel-removal-object-repair-20261120,0
 e7ec3e800a,47c7bab4c,1036,Parallel BPF and eBPFOS and x86 JIT objects plus operations controller syntax,0,9.37,raw/steps-operations-methods-objects-20261120,0
-e7ec3e800a,47c7bab4c,1036,Parallel BPF and eBPFOS and x86 JIT objects and operations-map controller syntax,0,9.37,raw/steps-operations-methods-objects-20261120,0
 bf6d73d34f,9b38a2924,1037,Parallel object compile and operations syntax and 44 real entry-encoder host controls,0,25.34,raw/steps-kernel-branch-controls-20261120,0
 ebf688f4ab,b3974209c,1038,Object and entry controls passed; host-test stage could not import pytest,2,17.20,raw/steps-kernel-native-name-controls-20261120,0
 82bcd9789f,b47c02e95,1039,Objects and operations syntax passed; spliced AOT name fixture lacked u64 typedef,2,7.26,raw/steps-kernel-native-name-retry-20261120,0
