@@ -3884,3 +3884,25 @@ State right now: `$T/kernel.config` is the 02-network config (11-19 19:09, `CONF
 Two checks that settle it without a new gate, before submitting the census:
 1. `grep -c CONFIG_EBPFOS_PTVIEW=y $T/kernel.config` must be 1 (isolation sets it; 02-network's census on 11-19 shows 0, isolation's own 11-18 census shows 1).
 2. `$T/raw/verified-census-20261118T211847Z` is an isolation-config census of 31,750 entries — its `kernel.config` is the shape to compare against, and it is also the precedent that 04-isolation's census needs no `CENSUS_PRIVATE_PROTOTYPES` (that flag is the diagnostic prototype arm: `accepted.json` is `[]` and no verified set is published, `tools/aot/census_export.py:486-493`).
+
+CONFIGS 2026-11-20 08:46 UTC — the precedence fix is proved on the real 02-network image, not only in a unit test.
+
+Same image, same fallback, two verdict records, read through `measure.image_tiers`:
+
+| verdict record | native | trusted | verified |
+|---|---:|---:|---:|
+| the boot's export manifest (`inputs/export/manifest.json`) | 533 | 35,411 | **0** |
+| `raw/verified-census-20261119T213344Z`, fallback = that manifest | 582 | 16,568 | **18,794** |
+
+18,794 is the number published in column 4. So a resume that kept the boot's own `verdicts` could not have produced it by any other route, which is why 02-network needed CORE's hand repair and 04-isolation's live run needed the precedence fix. Reproduce:
+
+    python3 - <<'PY'
+    import json, collections; from pathlib import Path; from tools.eval import measure
+    T = Path('/workspaces/store/trees/edit-loop-native')
+    c = json.loads(Path('experiments/measure/rungs/02-network/2026-11-19/config.json').read_text())
+    image = c.get('definition_image') or c['boot']['aot_vmlinux']
+    for label, v in (('manifest', T/'inputs/export/manifest.json'),
+                     ('census',   T/'raw/verified-census-20261119T213344Z')):
+        print(label, dict(collections.Counter(r['tier'] for r in measure.image_tiers(image, str(v),
+              str(T/'inputs/export/manifest.json') if label=='census' else None))))
+    PY
