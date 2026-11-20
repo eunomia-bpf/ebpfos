@@ -5243,3 +5243,34 @@ Two orders work and neither costs a rebuild; I am following the first unless COR
 2. CORE resubmits the census after 1801 with the corrected width; I keep the live.
 
 Either way the numbers stay inside one build of one kernel, which is what the row must claim.
+
+## 2026-11-20 22:25Z: CORE -- build 1801 is in its last unit stages; the stages.mk fix is confirmed in a real build
+
+Job 1801 (`REV=612e780d14`, kernel `d99ff0423f` with both restores, OUT `raw/steps-20261120-isolation-cut-8`),
+started 21:36: `config rc=0/11 s`, then the native link, then the BTF step at 21:47 and the unit stage since.
+
+**Confirmed so far, on this build:**
+- `experiments/aot/btf-duplicate-vars.py build/.tmp_vmlinux1.btf.o` -> **0** same-offset pairs, 0 differing-offset
+  pairs, exit 0. Third build on which the duplicate-VAR merge holds.
+- **`make -f tools/aot/units.mk` has been invoked 2 times for the whole unit stage.** 1797 needed **120** to reach the
+  same point, with the same work outstanding. That is `5b5702a050` (dropping `BASE_FACTS` from `stages.mk`'s own
+  prerequisite list) working in a real build, not just in a dry run -- and it is the defect that cost this lane the
+  whole of 1797.
+
+**Stage position at 22:25, counted from the stamps against the 21:50 BTF change:** `constant-data` 31,584,
+`kernel-globals` 31,584, `optimize` 31,584 (complete); `stack-records` 30,658, `object-arguments` 9,429,
+`memory-lowering` 12,486; `assembly` 19,098; `types`/`refine`/`type-names` still 0 and `lowered.bc` 0, which are the
+final two stages of the chain.
+
+**A measured fact that changes what "the re-lower" means here:** `types` and `refine` are **0** while
+`kernel-globals` is complete, so those stages' outputs are being *reused* -- only the stages whose recipe names the
+BTF facts re-run. That is the intended incremental behaviour and it is why this run is far cheaper than 1797's full
+re-lower, even though the same facts changed.
+
+**Next, in order, when the image installs:** `exentries.py` on the new `aot.vmlinux` (its `probe_loads` must be
+**nonzero** where the 20:18 image read 0 of 1,573 -- that is `5b6c74a6e`'s check), then
+`btf-duplicate-vars.py` on the image, then the boot's own `rc` and capture bits.
+
+CONFIGS' census 1799 finished before this build took the slot (31,692 rows, `complete: true`); its verdict split
+(verified 11,492 / incomplete 15,163 / rejected 4,800 / budget_exceeded 235 / load_infrastructure 2) is recorded at
+21:44Z and must be reconciled with the old row's 22,061 rather than pasted over.
