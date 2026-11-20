@@ -318,3 +318,13 @@ kernel/bpf/verifier.c,24342,7538567c23,Optional source symbol alias tag query fa
 kernel/bpf/btf.c,9043,7538567c23,Project argument annotations expanded the upstream nonpointer pointer-tag refusal,none,none,removed,a98d6182b
 kernel/ebpfos/views.c,160,7538567c23,Inactive task-view syscall-root admission accounting whose final count was discarded,none,none,removed,ccaeeb113
 kernel/ebpfos/views.c,180,7538567c23,Unreachable task-view slot refusal for errors the slot lookup never returns,none,none,removed,ccaeeb113
+kernel/ebpfos/function_entries.c,761,7538567c23,Entry update copied an expected old-program list used only by an already removed comparison gate,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,763,7538567c23,Entry update allocated expected-program references only for an already removed comparison gate,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,767,7538567c23,Entry update required every unused expected old-program descriptor to resolve,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,783,7538567c23,Entry update copied an expected old-operations list used only by an already removed comparison gate,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,785,7538567c23,Entry update required an unused expected old-operations set to prepare successfully,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,347,7538567c23,Inactive poisoned-journal retirement gate with no producer of the poisoned state,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,823,7538567c23,Inactive poisoned-journal update cleanup condition with no producer of the poisoned state,none,none,removed,8952ff4ba
+kernel/ebpfos/function_entries.c,790,7538567c23,Unused refusal-code assignments and old-generation readback after the entry update gates had already been removed,none,none,removed,8952ff4ba
+kernel/ebpfos/operations.c,444,7538567c23,Unused operations target-set and BTF identity comparison admission predicate,none,none,removed,11b0d80e5
+kernel/ebpfos/operations.c,674,7538567c23,Unused cross-rule original-table overlap admission predicate,none,none,removed,11b0d80e5

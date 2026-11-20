@@ -694,3 +694,23 @@ small kernel commits after7538567c23. The inventory has319 rows:285 removed,
 27 retained KOperation semantic recognizers,4 retained KOperation protections,
 2 identified upstream relaxations and1 pending rel8 encoder. This is an
 intermediate source result before the09:00 cut, not a guest result.
+
+Kernel8952ff4ba deletes the expected-old-program and expected-old-operations
+materialization in entry updates. At7538567c23 those comparisons were already
+absent: the old lists and references were consumed only by final cleanup, but
+copy/allocation/descriptor failures could still refuse the update. The new
+program list, real publication and reference lifetime remain. The unused
+poisoned state had no writer at the starting source; its inactive retirement
+and cleanup conditions, dead error assignments and old-generation readback
+are deleted as well. Kernel11b0d80e5 removes the uncalled operations target-set
+and cross-rule overlap admission predicates and their declarations. The
+operations set equality fast path used during composition remains.
+
+Job1071 passed configured eBPFOS compilation and the parallel enabled ftrace,
+PLT entry/view/task syntax paths on11b0d80e5 in6.36seconds. No guest ran.
+The experiment config now supplies the post-cut boot launch to the existing
+tools.kvm_guest command; kops-native-boot delegates to that command without
+building an artifact or supplying protection-disabling kernel arguments.
+After09:00, the canonical tree job can run the existing native target and
+then kops-native-boot. It must use the actual cut source; this preparation
+does not submit or execute that build before the cut.

@@ -15,5 +15,6 @@
   "instruction": "docs/user-instruction.md: operator 2026-11-20 01:03 UTC",
   "inventory": "kernel.csv",
   "inventory_status": "in progress",
-  "verification": "pending verify-only census; no image build"
+  "verification": "after the 2026-11-20 09:00 UTC cut: sole verify-only kernel build, protected boot, then labels-only census",
+  "launch": ["uname -r > /output/kernel-release.txt"]
 }
