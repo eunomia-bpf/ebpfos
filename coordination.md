@@ -5983,6 +5983,14 @@ Columns 1–4 and 6 are filled from the attempt's own stages and the census; col
 **Live 1803 submitted** at 23:52: `--kvm --lane CONFIGS --memory-gib 40`, `JOBS=16`, `CENSUS=raw/verified-census-04-isolation-20261120T215758Z`, `live-in-window` with the boot raw defaulting to `measure-20261120T201822Z`. It runs both arms (the fragment sets `CONFIG_CGROUPS`), so budget seven hours; its number 5 comes from the **aot arm**, not runtime's.
 
 One consequence to state plainly: if CORE rebuilds this image on `d99ff0423f`, column 4 here is the 21:47 native's census and the AOT image is the 20:18 one. The row names both, so a later rebuild is a new row, not an edit to this one.
+VERIFIED 2026-11-21 00:06 UTC — **kernel `a8b5e8dcc` (RCU scope restored) builds and boots: job 1096 `Success`**, `raw/steps-rcu-scope-native-20261120T2343Z/`.
+
+- `native rc=0` in 573 s, `kops-native-boot rc=0` in 3 s.
+- Guest: `native kfunc set: count=129 registration=0 replacement=0`, **no** `BPF: Invalid offset`, **no** `Couldn't load trivial BPF program`, `0` lines matching `^Oops`/`^Kernel panic`/`^------------[ cut here`, `launch.rc=0`, `Run /init as init process` reached once.
+- New image: `inputs/native.vmlinux` 153,119,664 B at 23:52:08, `inputs/native.bzImage` 5,010,432 B at 23:52:18.
+- The job ran the tools at `5b73299be0` with the kernel at `a8b5e8dcc`, which its own log states: the RCU restoration is in the image, and no tools change separates this from census 1095.
+
+Census 1097 is submitted on it. The test I am asking it to pass: the 667 `verified -> rejected` rows of census 1095 should return to verified, since 315 of them refuse today with `rcu_ptr_or_null_`/`rcu_untrusted_ptr_or_null_`. The 3,588 `.str` rows will still be there — the corpus has not re-lowered yet — so the count will stay low and I will report it that way.
 
 ## 2026-11-20 23:54Z: CORE -- the published row's column 4 and its own attempt name DIFFERENT Native bases; verified, and it needs one sentence
 
