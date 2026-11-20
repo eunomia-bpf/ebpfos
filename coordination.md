@@ -4223,3 +4223,41 @@ submission**; each `--after` names the previous job in its chain, and the first 
 datasec (proven to come from pahole v1.31 with our flags, not from our code; ELF has one symbol), so **no isolation
 image exists**. The census, the live and all 22 consumer commands wait on a successful build. Nothing in this post
 needs an image.
+
+## 2026-11-20 17:40Z: CORE -- one tools row deleted (the only one that qualifies), 69 classified as not qualifying
+
+Working the tools rows while the kernel cut waits. `tools.csv` now reads **842 deleted / 3 retained / 69 remaining**
+(was 841 / 3 / 70).
+
+**Deleted: `tools/aot/build.py:206`**, `raise RuntimeError('unhandled native Kbuild producer: ...')`, commit
+`2b68d978ba`. It is the one row in the 70 that meets the rule. The walk in `capture_native_sources` collects objects
+whose Kbuild recipe it understands into `source-modules.json`; an object it does not collect contributes no unit, so
+its functions get no tier entry, and `tools/aot/link.py:166,183` makes an untiered function `native` -- the
+whole-function native fallback, which is the rule's own outcome. The raise now records `{object, command}` in
+`inputs/unhandled-producers.json` beside `source-modules.json` and the build continues, so a skipped object is
+countable as native instead of a silent hole.
+- No image changes today: every one of `vmlinux.a`'s 1,322 members resolves to a handled shape (`-c` 1,320,
+  `objcopy` 2, **0 unknown**), and the tree's `printf` producers are `bpftool/` objects, not `vmlinux.a` members.
+- Proven two ways: focused test `test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs` **passes**
+  (10.9 s), and a synthetic `vmlinux.a` whose only recipe is `some-unknown-tool --frobnicate thing.o` now returns
+  `modules == []` and writes the record, where it used to raise.
+
+**The other 69, with the reason each falls outside the rule** (full detail in
+`experiments/unapproved-checks/tools-rows-native-fallback.md`, every row read at its recorded revision
+`51a54a96bb`):
+- **44 `tools/componentizer/migrate/`**: not a fallback and not even a reachable refusal today. In most of them the
+  statement after the check dereferences what the check established, so deleting it is a **null or out-of-range
+  dereference in the compiler tool**, not a tier decision -- `object_roots.h:14-15` (`if(!result) throw ...; return
+  result;`), `object_roots.h:74`, `pointer_core.h:127,137`, `field_records.h:87-88` (indexes
+  `type->getElementType(index)` with the out-of-range index), `value_relayout.cpp:86-87`, `append_layout.cpp:95-100`.
+  The family also states it "neither selects an execution tier nor refuses function compilation". And its only caller,
+  `prepare_layout_update`, has no caller in the repository.
+- **22 `tools/eval/whole_image/`**: measurement-integrity checks on the census, live and resume paths, where no
+  execution tier is chosen at all.
+- **1 `tools/aot/build.py:248`**: a link-configuration precondition (IBT/LTO), not a per-body decision.
+- **2 `tools/aot/native_sequence_probe.py:242,352`**: the differential **verdicts** themselves, computed inside the
+  guest. Removable without touching an image, but then the test cannot fail, so they stay with that reason.
+
+**Still waiting** on VERIFIED's new kernel cut with the passing boot *and* feature capture. When it lands: move the pin,
+resubmit the same build with `OUT=raw/steps-20261120-isolation-cut-3`, and read `wait.json`'s `commit` and `kernel`
+before anything else.
