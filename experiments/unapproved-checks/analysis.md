@@ -915,3 +915,16 @@ their implementation. Native ABI register/memory classification chooses a real
 calling convention. These remain actual operations or upstream behavior; no
 new operator approval is inferred. Existing context BTF tags retain metadata
 and do not enable another source diagnostic in this deletion step.
+
+Kernel5b6c74a6e deletes a missed ordinary-code runtime guard and its metadata
+producer. A scalar address-word read set probe_load during normal verification;
+fixups converted that compiled load to BPF_PROBE_MEM/BPF_PROBE_MEMSX and added
+an exception entry. Trusted preparation never established that flag, so the
+labeling load could change instructions relative to the trusted image. The
+conversion adds a runtime address-range check and recovery absent from the
+original plain load. Both the producer and consumer are removed, together with
+the unused auxiliary bit. Address-word facts still model the read result; actual
+KOperation and upstream explicit probe instruction semantics stay unchanged.
+This preserves the approved compiled-definition protection and deletes extra
+ordinary-code runtime checking. Focused BPF/eBPFOS/JIT compilation follows.
+Measurement definitions/defaults are unchanged; guest evidence awaits the cut.

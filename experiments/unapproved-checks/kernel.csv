@@ -367,3 +367,5 @@ tools/bpf/resolve_btfids/native_set.h,132,7538567c23,Inactive optional prototype
 tools/lib/bpf/libbpf.c,10164,7538567c23,Added eBPFOS field metadata setter refused an already loaded object before the kernel load path,none,none,removed,ca635894e
 tools/lib/bpf/libbpf.c,10166,7538567c23,Added eBPFOS field metadata setter refused a pointer/count combination before the kernel load path,none,none,removed,ca635894e
 kernel/bpf/syscall.c,3250,7538567c23,Unused load-time entry binding preflight retained after its callable admission checks were removed; computed address was discarded,none,none,removed,b5151adef
+kernel/bpf/verifier.c,10275,7538567c23,Verifier facts selected an added fault-handling probe for an ordinary compiled address-word read,none,none,removed,5b6c74a6e
+kernel/bpf/fixups.c,970,7538567c23,Added fact-controlled ordinary load conversion emitted a probe address-range check and exception recovery absent from trusted loading,none,none,removed,5b6c74a6e
