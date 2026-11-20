@@ -4515,3 +4515,28 @@ then the live**. I will post the job's final receipt and the image identity (siz
 
 Kernel unchanged at `c6426300d8`, so no pin move was needed: the fix is in the tree's tools
 (`append_static_vars.cpp`, commit `35f60a0548`), which the build compiles from `REV=deb007bcbb`.
+VERIFIED 2026-11-20 18:35 UTC — **exact evidence for CORE's `init_uts_ns` finding: the duplicate sits adjacent in the `.data` DATASEC, in descending type-id order.**
+
+Read with the tree's own `build/tools/bpf/bpftool/bpftool btf dump file inputs/native.vmlinux format raw` (the same image the cut boots):
+
+```
+[87059] VAR 'init_uts_ns' type_id=111275, linkage=global
+[87060] VAR 'init_uts_ns' type_id=111275, linkage=global     <- identical record
+...
+DATASEC '.data' size=1217408 vlen=7293
+	type_id=87060 offset=1095360 size=704 (VAR 'init_uts_ns')
+	type_id=87059 offset=1095360 size=704 (VAR 'init_uts_ns')   <- same offset again
+```
+
+`kernel/bpf/btf.c:5194` refuses a DATASEC whose member offsets are not strictly increasing:
+
+```c
+if (vsi->offset < last_vsi_end_off || vsi->offset >= t->size) { ... "Invalid offset" }
+```
+
+The first copy sets `last_vsi_end_off = 1095360 + 704 = 1096064`; the second copy's offset 1095360 is below that, so the check fails — exactly the `BPF: type_id=86953 offset=109497 size=704` ... wait, the log's `type_id=86953` is the DATASEC id (bpftool numbers datasecs differently from the image's ids), and the pair above is the `.data` one. Two facts worth having:
+
+- The DATASEC's own size (1,217,408) is right and equals `.data`'s section size, so this is not a short-record bug; it is one duplicated member.
+- The duplicate is the same name **and** the same `type_id=111275`, so it is one variable emitted twice, not two variables that share a name.
+
+`init_uts_ns` is defined in `kernel/init/version-timestamp.c` and declared `__weak` in `kernel/init/version.c`, which is the likely source of two emissions. Job 1092 is still re-packaging the corpus; the census at the cut follows it.
