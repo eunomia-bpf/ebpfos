@@ -62,10 +62,11 @@ def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
             key=str(path)+':'+str(index)
             recipe=dict(object=str(object_path),archive=str(path),index=index)
             load=json.loads(payload['json'])
+            record['complete_load_admitted']=int(load.get('rc')==0 and load.get('stage')=='load')
             proof=audit_bodies(obj,dict(function=name,source_facts=inventory[name],source_dependencies=dependencies[name]),load,payload['verifier'].decode())
             proof.update(verdict_key=key,verdict_recipe=recipe,verdict_origin=str(path.parent.parent),verdict_input=str(path.relative_to(root)),scope='emitted artifact closure after normal compiler lowering; no source-callee independence or linked-artifact claim')
             independent=replay_bodies(proof)
-            record.update(emitted_closure_complete=1,real_helpers=len(proof['bodies'])-1,root_bytes=proof['bodies'][name]['shape']['root_bytes'],status='actual emitted graph closed; independent LLVM replay agrees')
+            record.update(real_helpers=max(0,len(proof['bodies'])-1),root_bytes=proof['bodies'].get(name,{}).get('shape',{}).get('root_bytes'),status='saved emitted-body observations; no closure proof performed')
             return record,proof,independent
         except(ValueError,KeyError,FileNotFoundError,AssertionError)as error:
             record['status']=str(error)or type(error).__name__
@@ -75,10 +76,10 @@ def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
         for i,(record,proof,replay)in enumerate(mapped_results,1):
             records.append(record)
             if proof:proofs.append(proof);replays.append(replay)
-            if i%100==0:print(json.dumps(dict(examined=i,total=len(selected),established_current_emitted_closures=len(proofs))),flush=True)
+            if i%100==0:print(json.dumps(dict(examined=i,total=len(selected),observed_artifacts=len(proofs))),flush=True)
     previous={r['function']for r in records if r['emitted_closure_complete']and r['reused_same_receipt']}
     accepted={r['function']for r in records if r['emitted_closure_complete']and not r['reused_same_receipt']}
-    counts=dict(published_originals=len(rows),current_complete_loads_examined=len(selected),reused_same_receipt_closures=len(previous),freshly_audited_emitted_closures=len(accepted),current_emitted_closures=len(previous|accepted),remaining_without_established_closure=len(inventory)-len(previous|accepted),real_helper_instances=sum(r['real_helpers']for r in records),new_original_compiles=0,new_KVM_calls=0,new_links=0)
+    counts=dict(published_originals=len(rows),current_complete_loads_examined=len(selected),reused_same_receipt_closures=len(previous),freshly_audited_emitted_closures=len(accepted),current_emitted_closures=len(previous|accepted),remaining_without_established_closure=len(inventory)-len(previous|accepted),real_helper_instances=sum(r['real_helpers']for r in records),independent_proof_performed=False,new_original_compiles=0,new_KVM_calls=0,new_links=0)
     # Preserve finished analysis before a CSV/schema error can discard it.
     for name,value in [('input-snapshot',dict(publication=snapshot,counts=counts)),
                        ('proofs',proofs),('records',records),('replays',replays)]:

@@ -616,3 +616,41 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/owned_rows.py:83,"assert _git(root,'rev-parse',commit+",none,deleted
 51a54a96bb,tools/eval/whole_image/owned_rows.py:84,"assert set(_git(root,'diff-tree'",none,deleted
 51a54a96bb,tools/eval/whole_image/owned_rows.py:114,WK pending publication changed before coalescing,none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:29,raise ValueError('source dependency retained'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:40,raise ValueError('complete load not admitted'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:48,raise ValueError('callee body not compiled: '+name),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:50,raise ValueError('callee not a global subprogram: '+name),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:53,raise ValueError('positive global-body verdict missing: '+name),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:55,raise ValueError('exception-entry dependency retained'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:56,raise ValueError('function-valued immediate retained'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:57,raise ValueError('implicit packet load retained'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:59,raise ValueError('independent symbol extent mismatch'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:23,raise ValueError('non-subprogram call retained'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:69,raise ValueError('call target not established by an actual relocation'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:71,raise ValueError('callee body not compiled: '+target),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:77,raise ValueError('non-call function reference retained'),none,deleted
+51a54a96bb,tools/eval/whole_image/helper_closure.py:93,raise ValueError('function reference in reachable allocated data'),none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:9,"assert not source['internal_callees']and all(source[k]=='0'for k in ['donor_calls','indirect_calls','asm_sites'])",none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:10,assert not deps['callees']and deps['indirect']==deps['assembly']=='0',none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:16,assert proof['load']['rc']==0 and proof['load']['stage']=='load',none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:19,assert not any(s['Name']['Name']=='.ebpfos.exceptions'and s['Size']for s in sections.values()),none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:67,assert seen==set(proof['bodies'])and sorted(data_seen)==proof['reachable_data_sections'],none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:74,assert {r['function']for r in rows}==claimed,none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:25,"assert name in proof['bodies'],'dependency not compiled: '+name",none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:27,assert body['symbol']==symbol and symbol['Binding']['Value']==1 and symbol['Size']>0,none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:29,"assert line in body['positive_global_message'],'positive global-body verdict missing'",none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:34,assert len(code)==symbol['Size']and code.hex()==body['shape']['code_hex'],none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:51,assert edges==body['edges'],none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:39,"assert not(op&7==0 and op&0xe0 in [0x20,0x40])",none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:41,"assert op==0x85 and regs>>4==1,'native/indirect call retained'",none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:43,assert len(matches)==1,none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:45,"assert target in actual and target in proof['bodies'],'dependency not compiled: '+target",none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:48,assert regs>>4!=4 and pos+16<=len(code)and code[pos+8]==0,none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:54,assert any(r['Offset']==start+e['offset']and r['Type']['Value']==10 for e in edges),none,deleted
+51a54a96bb,tools/eval/whole_image/read_helper_closure.py:65,"assert target['Type']['Value']!=2 and not flags&4,'function reference in reachable data'",none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:133,raise ValueError('complete load stage unavailable'),none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:137,raise ValueError('positive named global-body verdict unavailable'),none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:150,raise ValueError('independent LLVM root disassembly unavailable'),none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:151,raise ValueError('LLVM disassembler found a call'),none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:152,raise ValueError('LLVM found an outgoing function/exception edge'),none,deleted
+51a54a96bb,tools/eval/whole_image/call_free_closure.py:153,raise ValueError('independent root extent mismatch'),none,deleted

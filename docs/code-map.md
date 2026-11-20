@@ -1995,7 +1995,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Named loss triage from completed, comparable original-function tables. | [admission_losses.py](../tools/eval/whole_image/admission_losses.py) |
 | Keep admitted typed IR as compressed runtime inputs, separate from build units. | [admitted_sources.py](../tools/eval/whole_image/admitted_sources.py) |
 | Join canonical BusyBox trace names to measured whole-image closure flags. | [busybox_coverage.py](../tools/eval/whole_image/busybox_coverage.py) |
-| Audit call-free source leaves against their actual admitted ELF and receipt. | [call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) |
+| Collect selected call-free-source ELF and receipt observations without a closure proof. | [call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) |
 | Compare immutable named prefixes, preserving own and complete-load stops. | [checkpoint_delta.py](../tools/eval/whole_image/checkpoint_delta.py) |
 | Short canonical census headline; counts and cause examples live in CSV. | [closed_status.py](../tools/eval/whole_image/closed_status.py) |
 | Inventory declared exception-entry obligations without inferring reachability. | [closure_events.py](../tools/eval/whole_image/closure_events.py) |
@@ -2021,7 +2021,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Select diagnostic roots with their real eBPF callee closure. | [function_selection.py](../tools/eval/whole_image/function_selection.py) |
 | Freeze the coordinator's observed headline drop and subsequent checked gains. | [headline_attribution.py](../tools/eval/whole_image/headline_attribution.py) |
 | Explain named link and witness gains/losses against published headline values. | [headline_changes.py](../tools/eval/whole_image/headline_changes.py) |
-| Shared BPF instruction traversal and read-only closure audit of actual globally admitted roots and real helpers. | [helper_closure.py](../tools/eval/whole_image/helper_closure.py) |
+| Shared BPF instruction traversal and collection of emitted helper bodies and saved load observations. | [helper_closure.py](../tools/eval/whole_image/helper_closure.py) |
 | Classify saved open-census stops; never assert facts or issue verifier loads. | [hint_triage.py](../tools/eval/whole_image/hint_triage.py) |
 | Keep scoped hub measurements beside, and distinct from, full-run totals. | [hub_board.py](../tools/eval/whole_image/hub_board.py) |
 | Scoped hub libraries, configuration adapters and retained reports; legacy watch/CLI entry archived. | [hub_checks.py](../tools/eval/whole_image/hub_checks.py), [retired entry](../archive/tools/eval/whole_image/hub_checks_entry.py) |
@@ -2044,7 +2044,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Publish an explicit verified WK selection through the shared Git workflow. | [publish_step.py](../tools/eval/whole_image/publish_step.py) |
 | Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |
 | Report saved closure claims and LLVM metadata disagreements without an admission verdict. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
-| Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
+| Report captured helper-body and load observations without a closure verdict. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
 | Export queued and compiler snapshots through one implementation; collect snapshots and regenerable completed-stage intermediates. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py); historical compiler-command replay is retired under [archive/tools/rebuild_compiler.py](../archive/tools/rebuild_compiler.py). |
 | Qualify rung-unit identity across a tracked verifier edit through shared Native builds and the production extractor/cache recipes. | [incremental_source.py](../archive/experiments/pipeline/incremental_source.py), [incremental-config.json](../archive/experiments/pipeline/incremental-config.json). |
 | Cross retained compiler snapshots with the historical and current recipes; keep controller temporary paths in child environments, with explicit propagation to supervisor, recipe and census commands. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |

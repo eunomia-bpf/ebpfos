@@ -1158,6 +1158,21 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from tools.eval.whole_image.helper_closure import audit_bodies,call_offsets
+            from tools.eval.whole_image.read_helper_closure import readback as helper_observations
+            self.assertEqual(call_offsets(bytes.fromhex('8500000000000000')),[0])
+            body_source=root/'helper-observation.c';body_object=root/'helper-observation.o'
+            body_source.write_text('__attribute__((noinline)) int helper(int x){return x+3;}int root(int x){return helper(x)*2;}')
+            subprocess.run(['clang-18','-target','bpf','-O2','-c',body_source,'-o',body_object],check=True)
+            captured=audit_bodies(body_object.read_bytes(),dict(function='root',source_facts={},source_dependencies={}),dict(rc=7,stage='failed'),'')
+            self.assertFalse(captured['independent_proof_performed']);self.assertEqual(captured['load']['rc'],7)
+            self.assertIn('root',captured['bodies']);self.assertIn('helper',captured['bodies'])
+            self.assertEqual(captured['bodies']['root']['positive_global_message'],'')
+            packed(closure_raw/'proofs.json.gz',[captured,captured,dict(function='missing',load=dict(rc=3,stage='open'))])
+            observations=helper_observations(closure_raw,closure_out)
+            self.assertEqual(len(observations),3);self.assertEqual(observations[0]['load_rc'],7)
+            self.assertIsNone(observations[0]['closed_bodies']);self.assertFalse(observations[0]['independent_proof_performed'])
+            self.assertEqual(observations[2]['observed_bodies'],0)
             from tools.componentizer.discovery import binding_domains
             binding_work=root/'binding-work';binding_out=root/'binding-out';binding_work.mkdir();binding_out.mkdir()
             (binding_work/'graph.json').write_text(json.dumps(dict(nodes=[dict(function='known',definition='definition',indirect_sites=0)],edges=[],root_evidence=[])))

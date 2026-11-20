@@ -1,8 +1,4 @@
-"""Audit call-free source leaves against their actual admitted ELF and receipt.
-
-This establishes a conservative closure lower bound. Other functions remain
-unassessed by this audit; a failed audit is not a compiler/verifier rejection.
-"""
+"""Collect selected call-free-source ELF and receipt observations without proof."""
 from tools.aot.elf import ELF, EHDR, ELFError
 from pathlib import Path
 import argparse,csv,gzip,io,json,re,struct,subprocess,sys,tempfile
@@ -125,34 +121,21 @@ def measure(source,out,scratch,jobs):
             key=str(path)+':'+str(index)
             recipe=dict(object=str(object_path),archive=str(path),index=index)
             load=json.loads(payload['json'])
+            record.update(load_rc=load.get('rc'),complete_object_admitted=int(load.get('rc')==0 and load.get('stage')=='load'))
             record.update(verdict_key=key,verdict_origin=str(path.parent.parent),verdict_input=str(path.relative_to(root)))
             proof.update(load=load,load_object=str(object_path))
-            if load['rc']or not complete_loaded(row):
-                record.update(complete_object_admitted=0,status='own body admitted; complete load rejected; no closure credit')
-                return record,proof
-            if load['stage']!='load':raise ValueError('complete load stage unavailable')
             spelling=row['own_body_evidence']['raw_function']
             message=("('"+spelling+"') is safe for any args that match its prototype").encode()
-            if message not in payload['verifier']:
-                raise ValueError('positive named global-body verdict unavailable')
-            proof.update(verifier_global_line=next(line.decode()for line in payload['verifier'].splitlines()if message in line),verifier_global_name=spelling,verdict_key=key,verdict_recipe=recipe)
+            proof.update(verifier_global_line=next((line.decode()for line in payload['verifier'].splitlines()if message in line),''),verifier_global_name=spelling,verdict_key=key,verdict_recipe=recipe)
             shape=elf_root(obj,name)
             record.update(verdict_key=key,verdict_origin=str(path.parent.parent),verdict_input=str(path.relative_to(root)),**{k:v for k,v in shape.items()if k!='code_hex'})
             proof.update(shape=shape,source_facts=inventory[name],source_dependencies=dependencies.get(name),load=load)
-            if any(shape[k]for k in ['call_instructions','function_values','function_relocations','exception_bytes','implicit_packet_loads']):
-                record['status']='call/function-value/exception edge retained; no closure credit'
-            elif not dependency_leaf(dependencies.get(name)):
-                record['status']='source function-value/indirect/assembly dependency retained; no closure credit'
-            else:
-                with tempfile.TemporaryDirectory(dir=scratch)as folder:
-                    p=Path(folder)/'actual-admitted.o';p.write_bytes(obj)
-                    view=llvm_view(p,name)
-                if ('<'+name+'>:')not in view['disassembly']:raise ValueError('independent LLVM root disassembly unavailable')
-                if re.search(r'\bcall(?:x)?\s',view['disassembly']):raise ValueError('LLVM disassembler found a call')
-                if view['exception_bytes']or any(r['function']or r['executable']for r in view['root_relocations']):raise ValueError('LLVM found an outgoing function/exception edge')
-                if view['root']['Value']!=shape['root_start']or view['root']['Size']!=shape['root_bytes']:raise ValueError('independent root extent mismatch')
-                proof['LLVM']=view
-                record.update(closure_complete=1,status='call-free source and actual universally admitted root; singleton eBPF closure')
+            with tempfile.TemporaryDirectory(dir=scratch)as folder:
+                p=Path(folder)/'actual-admitted.o';p.write_bytes(obj)
+                view=llvm_view(p,name)
+            proof['LLVM']=view
+            proof['independent_proof_performed']=False
+            record.update(closure_complete=None,status='saved artifact and load observations; no closure proof performed')
         except (ValueError,FileNotFoundError,KeyError,struct.error,ELFError)as error:
             record['status']='unavailable audit evidence: '+str(error)
         return record,proof
@@ -160,7 +143,7 @@ def measure(source,out,scratch,jobs):
     records=[r for r,_ in results];proofs=[p for _,p in results]
     table(out,'functions',records)
     accepted=[r for r in records if r['closure_complete']]
-    summary=dict(original_functions=len(inventory),source_call_asm_free_leaves=sum(source_leaf(r)for r in inventory.values()),own_admitted_leaves=len(selected),eligible_complete_admitted_leaves=sum(complete_loaded(r)for r in selected),own_only_complete_load_rejected=sum(not complete_loaded(r)for r in selected),singleton_closures_established=len(accepted),unassessed_originals=len(inventory)-len(accepted),new_KVM_calls=0,new_original_compiles=0,scope='lower bound from exact prior KVM-loaded roots; not a complete closure census or source-equivalence proof')
+    summary=dict(original_functions=len(inventory),source_call_asm_free_leaves=sum(source_leaf(r)for r in inventory.values()),own_admitted_leaves=len(selected),eligible_complete_admitted_leaves=sum(complete_loaded(r)for r in selected),own_only_complete_load_rejected=sum(not complete_loaded(r)for r in selected),singleton_closures_established=len(accepted),unassessed_originals=len(inventory)-len(accepted),new_KVM_calls=0,new_original_compiles=0,independent_proof_performed=False,scope='saved selected artifacts and load observations; no closure or source-equivalence proof performed')
     table(out,'counts',[summary])
     table(out,'causes',[dict(cause=c,functions=sum(r['status']==c for r in records))for c in sorted({r['status']for r in records},key=lambda c:-sum(r['status']==c for r in records))])
     write_packed(raw/'proofs.json.gz', proofs, parents=False, mtime=0)
