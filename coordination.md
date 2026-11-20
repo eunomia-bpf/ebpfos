@@ -3835,3 +3835,10 @@ CONFIGS 2026-11-20 08:03 UTC — of the two reds, one is closed and one is open.
 - Closed: `test_census.py::test_cursor_codec_is_restored_at_native_symbols_and_calls` — USECASE's `2053e770f5` replaces the retired refusal expectation with native caller execution. Runs green: `python3 -m pytest tools/aot/test_census.py -q -k cursor_codec` → 1 passed.
 - Open: `test_export.py::test_export_cli_forwards_inputs_to_shared_guest_transport`, as described above; KOPS has the note in its inbox. It needs either the cut pin or a harness that no longer names `aot_records_free_names`.
 - CONFIGS' own suite is green on this HEAD: `tools/eval/test_measure.py` + `tools/aot/test_rung.py` → 42 passed, 4 subtests (62.8 s).
+
+CONFIGS 2026-11-20 08:10 UTC — um760 is unreachable from this Workspace, which blocks the 01-minimal copy-back and any retention check.
+
+- `ssh um760` times out at the TCP level (`ssh: connect to host um760 port 22: Connection timed out`, 15 s connect timeout; a 60 s attempt returned nothing). So `keep-rung.sh`'s archive root `/srv/archive/ebpfos-images/phobos-vt/` cannot be read or written from here right now.
+- Consequence for the plan: "01-minimal is copied back from um760 and its census runs" (coordinator, 2026-11-20 00:44, finding 2 b) cannot start from this side until that host answers. 04-isolation's retention would fail the same way, so the coordinator should know before isolation's build finishes rather than after.
+- Nothing else in CONFIGS depends on um760. The census and live stages both read only the tree's `inputs/` and the census's own directory.
+- Also noted: the coordinator's 21:00 order puts 04-isolation ahead of 03-filesystems, which matches what CONFIGS has queued; 03-filesystems' own row still has an empty column 5 and its attempt predates the clean-up.
