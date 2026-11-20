@@ -51,3 +51,4 @@ a6716c99a5,d4cb19e55,1078,Verifier compilation and existing export host node pas
 fb155e5954,16e97161f,1080,Configured verifier object after removal of obsolete scalar and callback precision obligations,0,8.47,raw/steps-kernel-obsolete-precision-20261120,0
 e6cd4a2baf,2ea0b11ad,1081,Configured verifier object after removal of residual result contract precision obligations,0,9.37,raw/steps-kernel-result-precision-20261120,0
 b37d04c8c0,d10eadd83,1082,Existing resolve_btfids tool compiled after removal of inactive native metadata eligibility policies,0,2.44,raw/steps-kernel-native-metadata-preflights-20261120,0
+57d44e1360,ca635894e,1083,Existing resolve_btfids and libbpf rebuilt after deletion of added field-metadata setter admissions,0,6.37,raw/steps-kernel-field-setter-admissions-20261120,0
