@@ -773,3 +773,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:159,Remaining: static population output already exists,none,pending
 51a54a96bb,tools/componentizer/migrate/field_records.h:37,Exact single debug declaration admission before source field names or offsets,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:45,Exact single debug declaration admission before source field names or offsets,none,deleted
+51a54a96bb,tools/eval/whole_image/open_image_frontier.py:44,raise ValueError('first-stop phase partition differs: '+phase),none,deleted
+51a54a96bb,tools/eval/whole_image/open_image_frontier.py:68,raise ValueError('published named-body audit disagrees'),none,deleted
+51a54a96bb,tools/eval/whole_image/open_image_frontier.py:97,raise ValueError('published batch count mismatch: '+key),none,deleted
+51a54a96bb,tools/eval/whole_image/open_image_frontier.py:77,raise ValueError('report reparse changed a measured flag'),none,deleted

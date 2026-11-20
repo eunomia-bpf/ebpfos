@@ -1158,6 +1158,23 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
             self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
             self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
+            from tools.eval.whole_image import open_image_frontier
+            frontier_raw=root/'frontier-raw';frontier_raw.mkdir()
+            frontier_out=root/'archive/experiments/wk-whole-kernel/open-image/frontier-raw';frontier_out.mkdir(parents=True)
+            packed(frontier_raw/'stream-publication.json.gz',dict(batch=0,counts=dict(completed=99,compiled=99)))
+            packed(frontier_raw/'batches/0000/audit.json.gz',dict(own_body_evidence_matches=False))
+            lines(frontier_raw/'batches/0000/per-function.jsonl.gz',[dict(id=1,function='known',compiled=True,admitted=False,rc=7,
+                own_body_verdict='not_checked',compiler_stage='compiled',first_diagnostic='recorded load failure')])
+            members=root/'experiments/wk-module-cut/large-members.csv';members.parent.mkdir(parents=True,exist_ok=True)
+            members.write_text('function,module\nknown,kernel/sched\n')
+            busybox=root/'experiments/m2-busybox-set/canonical-executed.tsv';busybox.parent.mkdir(parents=True,exist_ok=True);busybox.write_text('function\nknown\n')
+            def alter_diagnostic(raw,rows):rows[0]['compiled']=False
+            with patch.object(open_image_frontier,'ROOT',root),patch.object(open_image_frontier,'enrich_compiler_failures',side_effect=alter_diagnostic):
+                open_image_frontier.render(frontier_raw)
+            frontier_counts={row['metric']:row['value'] for row in table(frontier_out/'frontier-counts.csv')}
+            self.assertEqual(frontier_counts['compiled'],'1');self.assertEqual(frontier_counts['published_compiled'],'99')
+            self.assertEqual(frontier_counts['published_named_body_audit_mismatch_batches'],'1')
+            self.assertEqual(table(frontier_out/'frontier-batch-0000.csv')[0]['load_rc'],'7')
             from tools.eval.whole_image import scope_fixture,function_selection
             fixture_root=root/'saved-C-fixture';fixture=(fixture_root/'C-fixture');fixture.mkdir(parents=True)
             for name,body in [('module.rc','7'),('load.rc','9'),('verifier.log','Error loading .BTF'),
