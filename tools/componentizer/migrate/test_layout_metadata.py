@@ -208,7 +208,8 @@ def main():
    run([a.value,w/(label+'-packed.bc'),w/'schema.o','record',w/'schema.o','moved',w/(label+'-packed-layout.bc'),w/(label+'-packed.json'),'reserved'])
    run(['clang-18','-target',triple,'-O0','-emit-llvm','-c',w/'packed-main.c','-o',w/(label+'-main.bc')])
    run(['llvm-link-18',w/(label+'-packed-layout.bc'),w/(label+'-main.bc'),'-o',w/(label+'-packed-program.bc')])
-   run(['lli-18','--force-interpreter',w/(label+'-packed-program.bc')])
+   run(['opt-18','--strip-debug',w/(label+'-packed-program.bc'),'-o',w/(label+'-packed-execution.bc')])
+   run(['lli-18','--force-interpreter',w/(label+'-packed-execution.bc')])
    assert json.loads((w/(label+'-packed.json')).read_text())['packed_permutations']==2
   checks.append(dict(packed_byte_orders=['little','big'],llvm_interpreter=True,
                      scope='stock LLVM interpreter diagnostics; no big-endian hardware or KVM claim'))
