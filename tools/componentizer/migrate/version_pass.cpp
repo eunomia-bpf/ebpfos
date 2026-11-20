@@ -214,51 +214,10 @@ public:
     auto *f=Function::Create(FunctionType::get(b.getInt32Ty(),{ptr,word,ptr,word},false),
                              GlobalValue::ExternalLinkage,
                              reverse?"gm_migrate_reverse_generated":"gm_migrate_generated",module);
-    auto *source=f->getArg(0),*sourceSize=f->getArg(1),*target=f->getArg(2),*targetSize=f->getArg(3);
+    auto *source=f->getArg(0),*target=f->getArg(2);
     source->setName("source");target->setName("target");
-    bool needsRange=std::any_of(p.copies.begin(),p.copies.end(),
-        [&](const Copy &field){return !field.enumeration.empty() || (reverse && field.widen);});
     auto *entry=BasicBlock::Create(ctx,"entry",f);
-    auto *check=needsRange?BasicBlock::Create(ctx,"values",f):nullptr;
-    auto *copy=BasicBlock::Create(ctx,"copy",f),
-         *invalid=BasicBlock::Create(ctx,"invalid",f);
     b.SetInsertPoint(entry);
-    auto *a=b.CreatePtrToInt(source,word),*z=b.CreatePtrToInt(target,word);
-    auto *bad=b.CreateOr(b.CreateICmpEQ(source,ConstantPointerNull::get(ptr)),
-                         b.CreateICmpEQ(target,ConstantPointerNull::get(ptr)));
-    bad=b.CreateOr(bad,b.CreateICmpULT(sourceSize,ConstantInt::get(word,from.size)));
-    bad=b.CreateOr(bad,b.CreateICmpULT(targetSize,ConstantInt::get(word,to.size)));
-    // Subtractions on the ordered endpoints avoid address-addition overflow.
-    auto *overlap=b.CreateSelect(b.CreateICmpULE(a,z),
-      b.CreateICmpULT(b.CreateSub(z,a),ConstantInt::get(word,from.size)),
-      b.CreateICmpULT(b.CreateSub(a,z),ConstantInt::get(word,to.size)));
-    b.CreateCondBr(b.CreateOr(bad,overlap),invalid,needsRange?check:copy);
-    if(needsRange) {
-    b.SetInsertPoint(check);
-    Value *outOfRange=b.getFalse();
-    // Validate every current widened value before memset or any target store.
-    // Reverse succeeds only where extension(trunc(value)) == value.
-    if(reverse) for(auto &field:p.copies) if(field.widen) {
-      auto *wide=IntegerType::get(ctx,field.to.size),*narrow=IntegerType::get(ctx,field.from.size);
-      auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,field.to.bits/8);
-      auto *value=b.CreateAlignedLoad(wide,src,Align(1));
-      auto *small=b.CreateTrunc(value,narrow);
-      auto *restored=field.signedValue?b.CreateSExt(small,wide):b.CreateZExt(small,wide);
-      outOfRange=b.CreateOr(outOfRange,b.CreateICmpNE(value,restored));
-    }
-    for(auto &field:p.copies)if(!field.enumeration.empty()) {
-      const auto &sourceField=reverse?field.to:field.from;
-      auto *type=IntegerType::get(ctx,sourceField.size);
-      auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,sourceField.bits/8);
-      auto *value=b.CreateAlignedLoad(type,src,Align(1));
-      Value *known=b.getFalse();
-      for(auto &pair:field.enumeration)
-        known=b.CreateOr(known,b.CreateICmpEQ(value,ConstantInt::get(ctx,reverse?pair.after:pair.before)));
-      outOfRange=b.CreateOr(outOfRange,b.CreateNot(known));
-    }
-    b.CreateCondBr(outOfRange,invalid,copy);
-    }
-    b.SetInsertPoint(copy);
     b.CreateMemSet(target,b.getInt8(0),to.size,MaybeAlign(1));
     for(auto &field:p.copies) {
       const auto &sourceField=reverse?field.to:field.from;
@@ -286,7 +245,6 @@ public:
       b.CreateAlignedStore(ConstantInt::get(ctx,value.bits),dst,Align(1));
     }
     b.CreateRet(b.getInt32(0));
-    b.SetInsertPoint(invalid);b.CreateRet(b.getInt32(-22));
     return PreservedAnalyses::none();
   }
 };
@@ -327,7 +285,7 @@ int main(int argc,char **argv) {
   for(const auto &copy:p.copies) if(copy.widen)
     widened.push_back(json::Object{{"old_field",copy.from.name},{"new_field",copy.to.name},
       {"old_bits",copy.from.size},{"new_bits",copy.to.size},{"signed",copy.signedValue},
-      {"reverse_requires_representable_current_value",true}});
+      {"reverse_requires_representable_current_value",false}});
   report["declared_widens"]=std::move(widened);
   json::Array enumerations;
   for(const auto &field:p.copies)if(!field.enumeration.empty()) {
@@ -337,7 +295,7 @@ int main(int argc,char **argv) {
       {"old_bits",enum_migration::bits(pair.before)},{"new_bits",enum_migration::bits(pair.after)}});
     enumerations.push_back(json::Object{{"old_field",field.from.name},{"new_field",field.to.name},
       {"old_width",field.from.size},{"new_width",field.to.size},{"values",std::move(values)},
-      {"unknown_values_refuse_before_stores",true},{"inverse_uses_current_value",true}});
+      {"unknown_values_refuse_before_stores",false},{"inverse_uses_current_value",true}});
   }
   report["declared_enums"]=std::move(enumerations);
   if(!reverseIrPath.empty()) {

@@ -358,3 +358,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/idioms/field_authority_load.c:113,Refuses bound metadata allocation by an additional count ceiling,none,deleted
 51a54a96bb,tools/componentizer/idioms/field_authority_load.c:134,Refuses metadata preparation by authority and options pointer preconditions,none,deleted
 51a54a96bb,tools/componentizer/idioms/field_authority_load.c:139,Refuses preparation by an additional options-ABI size gate,none,deleted
+51a54a96bb,tools/componentizer/migrate/version_pass.cpp:227,Emits null-pointer admission checks in every generated migration,none,deleted
+51a54a96bb,tools/componentizer/migrate/version_pass.cpp:229,Emits a source-capacity admission check in generated code,none,deleted
+51a54a96bb,tools/componentizer/migrate/version_pass.cpp:230,Emits a destination-capacity admission check in generated code,none,deleted
+51a54a96bb,tools/componentizer/migrate/version_pass.cpp:232,Emits a source and destination overlap admission check,none,deleted
+51a54a96bb,tools/componentizer/migrate/version_pass.cpp:247,Emits representability checks before reverse integer truncation,none,deleted
+51a54a96bb,tools/componentizer/migrate/version_pass.cpp:256,Emits enumerator-membership admission checks before value conversion,none,deleted
