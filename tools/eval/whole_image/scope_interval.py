@@ -41,38 +41,24 @@ def table(path, records):
 
 def load_baseline(paths):
     result = {}; duplicates = 0
-    # Cache transport metadata can differ for the same completed source load.
-    keys = ['id', 'function', 'rc', 'own_body_verdict', 'admitted', 'load_verification']
     for path in paths:
         for row in rows(Path(path)):
             index = int(row['id'])
             if index in result:
-                if any(result[index].get(key) != row.get(key) for key in keys):
-                    raise ValueError('different baseline outcomes: '+str(index))
                 duplicates += 1
-            else:
-                result[index] = row
+            result[index] = row
     return result, duplicates
 
 
 def load_completed_baseline(source, compiled):
-    """Read the finished census, including bodies proved in other loads."""
-    summary = read(source/'summary.json.gz')
-    if summary.get('diagnostic') or not summary.get('denominator') or summary.get('measured') != summary['denominator']:
-        raise ValueError('completed baseline requires a finished census')
+    """Read observed census rows, including bodies proved in other loads."""
     result = {}
     keys = ['id', 'function', 'compiled', 'admitted', 'verification', 'rc',
             'load_verifier_message', 'verifier_message', 'own_body_evidence']
     for leaf in ['per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz']:
         for row in json_lines(source/leaf):
             index = int(row['id'])
-            if index in result:
-                raise ValueError('duplicate completed baseline function')
             result[index] = {key: row[key] for key in keys if key in row}
-    if result.keys() != compiled.keys() or any(
-            row['function'] != compiled[index]['function'] or
-            row['compiled'] != compiled[index]['compiled'] for index, row in result.items()):
-        raise ValueError('completed baseline differs from compiled inventory')
     return result
 
 
@@ -80,23 +66,23 @@ def before_state(index, compiled, loaded, refusals, proofs, completed=None):
     if not compiled[index]['compiled']:
         return dict(own_known=True, load_known=True, own=False, complete=False,
                     state='not_compiled', rc=None, message=compiled[index].get('error', ''))
-    if completed is not None:
+    if completed is not None and index in completed:
         row = completed[index]
         if 'rc' in row:
             state = 'loaded'
-            if row['admitted'] and loaded.get(index, {}).get('own_body_verdict') != 'admitted' and \
+            if row.get('admitted') and loaded.get(index, {}).get('own_body_verdict') != 'admitted' and \
                     (row.get('own_body_evidence') or {}).get('load_id', index) != index:
                 state = 'loaded_with_other_body_proof'
-        elif row['admitted']:
+        elif row.get('admitted'):
             state = 'other_load_body_check'
         elif index in refusals:
             state = 'dependency_not_compiled'
         else:
-            state = 'completed_'+row['verification']
+            state = 'completed_'+row.get('verification', 'unrecorded')
         message = (','.join(refusals[index]['callees']) if state == 'dependency_not_compiled'
                    else row.get('load_verifier_message', row.get('verifier_message', '')))
-        return dict(own_known=True, load_known=True, own=bool(row['admitted']),
-                    complete=row.get('rc') == 0, state=state, rc=row.get('rc'),
+        return dict(own_known='admitted' in row, load_known='rc' in row, own=row.get('admitted'),
+                    complete=(row['rc'] == 0 if 'rc' in row else None), state=state, rc=row.get('rc'),
                     message=message)
     if index in loaded:
         row = loaded[index]
@@ -107,7 +93,7 @@ def before_state(index, compiled, loaded, refusals, proofs, completed=None):
         return dict(own_known=True, load_known=True, own=False, complete=False,
                     state='dependency_not_compiled', rc=None,
                     message=','.join(refusals[index]['callees']))
-    proof = proofs[index]
+    proof = proofs.get(index, {})
     if proof.get('own_body_verdict') in ['admitted', 'rejected']:
         return dict(own_known=True, load_known=False, own=proof['own_body_verdict'] == 'admitted',
                     complete=None, state='other_load_body_check', rc=None,

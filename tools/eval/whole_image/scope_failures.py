@@ -163,7 +163,7 @@ def rank(rows, coverage=None, loops=None):
     return ranked, candidates, dict(totals)
 
 
-def census_rows(run, include_helpers=False):
+def census_rows(run, include_helpers=False, observations=None):
     """Read only diagnostic fields; transitive closure lists are not needed."""
     keys = {'id', 'function', 'compiled', 'compiler_stage', 'compiler_message', 'rc',
             'own_body_verdict', 'verification', 'verifier_class', 'verifier_message',
@@ -179,16 +179,17 @@ def census_rows(run, include_helpers=False):
         return result
     originals = read(run/'per-function.jsonl.gz')
     rows = originals + read(run/'auxiliary-functions.jsonl.gz') if include_helpers else originals
-    with gzip.open(run/'summary.json.gz', 'rt') as stream:
-        summary = json.load(stream)
-    if summary.get('diagnostic') or len(originals) != summary['denominator'] or summary['measured'] != len(originals):
-        raise ValueError('census is incomplete; use its existing partial report')
-    if include_helpers:
+    summary = None
+    if (run/'summary.json.gz').exists():
+        with gzip.open(run/'summary.json.gz', 'rt') as stream:
+            summary = json.load(stream)
+    inventory = None
+    if include_helpers and (run/'functions.tsv.gz').exists():
         with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
-            inventory = {row['function'] for row in csv.DictReader(stream, delimiter='\t')}
-        names = [row['function'] for row in rows]
-        if len(set(names)) != len(names) or set(names) != inventory:
-            raise ValueError('census lacks original or helper outcomes')
+            inventory = [row['function'] for row in csv.DictReader(stream, delimiter='\t')]
+    if observations is not None:
+        observations.update(summary=summary, original_rows=len(originals), observed_rows=len(rows),
+                            inventory=inventory)
     return rows, {row['function'] for row in originals}
 
 
@@ -201,16 +202,13 @@ def main():
     selected = config.get('outcomes')
     run = Path(selected).parent if selected else Path(config['census'])
     include_helpers = bool(config.get('include_helpers'))
+    census_observations = {}
     if selected:
-        if include_helpers:
-            parser.error('include_helpers requires a completed census')
         rows = list(json_lines(Path(selected)))
     else:
-        rows, originals = census_rows(run, include_helpers)
+        rows, originals = census_rows(run, include_helpers, census_observations)
     stops = {}
     if config.get('preparation_commands'):
-        if selected:
-            parser.error('preparation_commands requires a completed census')
         with gzip.open(run/'identity.json.gz', 'rt') as stream:
             stages = json.load(stream).get('lowering_stages', [])
         stops = preparation_stops(run, rows, stages)
@@ -231,7 +229,7 @@ def main():
             loops = {row['function']: row['E_candidate'] for row in map(json.loads, stream)}
     ranked, candidates, totals = rank(rows, coverage, loops)
     # Selected load controls are useful feedback but never a whole-image
-    # table. Census input still requires the complete recorded denominator.
+    # table. A census report retains the summary beside actual observed rows.
     whole_image = not selected
     identity = run / 'identity.json.gz'
     policy = recipe_policy({})
@@ -248,7 +246,7 @@ def main():
               ['id', 'function', 'command_stage', 'return_code', 'failure_class',
                'own_body_verdict', 'command_is_verifier_rejection'])
     unit_counts = []
-    if include_helpers:
+    if include_helpers and not selected:
         ranked = []
         for unit_scope, subset in [('originals', [row for row in rows if row['function'] in originals]),
                                    ('helpers', [row for row in rows if row['function'] not in originals]),
@@ -267,7 +265,7 @@ def main():
     write(args.out / 'observed-options.csv', candidates,
           ['function', 'scope', 'option', 'stage', 'failure_class', 'message'])
     totals.update(applied_options=config['applied_options'], census=str(run),
-                  include_helpers=include_helpers,
+                  include_helpers=include_helpers, census_observations=census_observations,
                   whole_image=whole_image, selected_outcomes=selected,
                   post_A_D=post_A_D,
                   post_A_D_requested=config['applied_options'] == 'ABCD',

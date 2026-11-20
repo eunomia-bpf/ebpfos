@@ -416,3 +416,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/replace.py:471,Refuses JIT roots away from offset zero or with repeated symbol observations,none,deleted
 51a54a96bb,tools/aot/replace.py:496,Refuses surviving native metadata references to old interior instruction offsets,none,deleted
 51a54a96bb,tools/aot/replace.py:605,Adds a new kprobe exclusion table for every retained JIT entry patch site,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:50,Refuses differing saved observations for a repeated baseline ID,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:61,Requires a finished census summary before reading baseline observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:69,Refuses repeated IDs in completed-baseline inputs,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:72,Refuses baseline input labels or inventory differing from compiled observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_failures.py:184,Refuses diagnostic or partial census observations before failure ranking,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_failures.py:190,Requires exact helper name coverage and uniqueness before ranking,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_failures.py:205,Refuses helper-report requests beside selected load outcomes,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_failures.py:212,Refuses preparation command observations beside selected load outcomes,none,deleted

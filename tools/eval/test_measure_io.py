@@ -622,6 +622,19 @@ class MeasurementIOAssertions:
             self.assertEqual(scope_interval.load_completed_baseline(root,
                 {int(row['id']): row for row in records}), {int(row['id']):
                 {key: row[key] for key in ('id', 'function', 'compiled')} for row in records})
+            scope_interval.packed(root/'summary.json.gz',dict(diagnostic=True,denominator=99,measured=1))
+            changed=dict(records[0],function='observed-other-name')
+            (root/'auxiliary-functions.jsonl.gz').write_bytes(gzip.compress(
+                (json.dumps(changed)+'\n').encode(),mtime=0))
+            saved=scope_interval.load_completed_baseline(root,{999:dict(function='unobserved',compiled=True)})
+            self.assertEqual(saved[int(changed['id'])]['function'],'observed-other-name')
+            observed=root/'observed-loads.jsonl.gz'
+            observed.write_bytes(gzip.compress(('\n'.join(map(json.dumps,[records[0],changed]))+'\n').encode()))
+            baseline,repeats=scope_interval.load_baseline([observed])
+            self.assertEqual(repeats,1)
+            self.assertEqual(baseline[int(changed['id'])]['function'],'observed-other-name')
+            state=scope_interval.before_state(999,{999:dict(compiled=True)},{},{},{},saved)
+            self.assertFalse(state['own_known']);self.assertIsNone(state['own'])
         self._report_json_lines_contracts()
         self._tier_projection_stream_contracts()
         self._terminal_authority_metadata_contract()
@@ -768,8 +781,14 @@ class MeasurementIOAssertions:
             self.assertEqual(originals, {'μ,f', 'g'})
             self.assertEqual([r['rc'] for r in projected], [None, None])
             packed(source/'summary.json.gz', dict(denominator=2, measured=1))
-            with self.assertRaisesRegex(ValueError, 'census is incomplete'):
-                scope_failures.census_rows(source)
+            observations={}
+            partial, names = scope_failures.census_rows(source, observations=observations)
+            self.assertEqual(partial,projected)
+            self.assertEqual(observations['summary']['measured'],1)
+            lines(source/'auxiliary-functions.jsonl.gz',[rows[0]])
+            helpers,_=scope_failures.census_rows(source,True,observations)
+            self.assertEqual(len(helpers),3)
+            self.assertIsNone(observations['inventory'])
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)
