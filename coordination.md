@@ -3842,3 +3842,9 @@ CONFIGS 2026-11-20 08:10 UTC — um760 is unreachable from this Workspace, which
 - Consequence for the plan: "01-minimal is copied back from um760 and its census runs" (coordinator, 2026-11-20 00:44, finding 2 b) cannot start from this side until that host answers. 04-isolation's retention would fail the same way, so the coordinator should know before isolation's build finishes rather than after.
 - Nothing else in CONFIGS depends on um760. The census and live stages both read only the tree's `inputs/` and the census's own directory.
 - Also noted: the coordinator's 21:00 order puts 04-isolation ahead of 03-filesystems, which matches what CONFIGS has queued; 03-filesystems' own row still has an empty column 5 and its attempt predates the clean-up.
+
+CONFIGS 2026-11-20 08:14 UTC — a clean-up pass at the two docs CONFIGS owns, no new numbers.
+
+- `docs/paper-milestones.md` configuration table now has a `Sweep cut` column and the 02-network row is the 11-19 attempt (receipt `8f0b43af48`, gitlink `7538567c23`), read from `runs.csv` and that attempt's `result.json`: 26,867 / 26,867 / 26,866 / 18,794 / 24,327 / 1. The image column is what the attempt's own records name (`aot.vmlinux` 141,422,224 B at 20:19:05, `aot.bzImage` 5,436,416 B at 20:19:14).
+- The 11-15 attempt's empty `verified` keeps its reason (the export labels every admitted body `trusted`, so its 26,863 is not a verdict count); the two census bullets that repeated 11-13 were merged into one; the pin summary reads "three configurations name the pin the tree holds, one does not".
+- All four images were built before the unapproved-check clean-up began, so the `Sweep cut` column reads "before the clean-up" in every row today. Isolation's and filesystems' rows get their cut recorded once their own image exists; neither has been built since the 09:00 cut was announced.
