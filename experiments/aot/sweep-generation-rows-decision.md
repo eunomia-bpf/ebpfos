@@ -46,6 +46,21 @@ The other 32 rows are either already restored (`66bc070c2`), compiled out of the
 `9b38a2924`), already performed by the tree's completer (`9de9c2943`), or checks on a generator whose output the
 image measures clean (`d779779a6`, `23cff3f50`, and group B).
 
-One caveat stated plainly: the restore is decided by what the images contain, and the proof of it will be the
-isolation image's next boot plus the five injected-variant runs reading the probe mechanism again. If the restored
-commit's own report needs a different shape than the sweep's, that shows in the boot, not here.
+## The restore is complete and scoped, checked end to end
+
+Chaining the four sites rather than trusting that a revert is coherent:
+
+1. **Mark:** `verifier.c:10147-10152`, inside `reg->type == SCALAR_VALUE && reg->address_word &&
+   env->prog->aux->ebpfos_component` -- so **only compiled component definitions** are marked. Plain trusted and
+   verified loads elsewhere in a program are untouched, which is the narrow scope these images need.
+2. **Gate on faultability:** a constant address of the linked image (`tnum_is_const` and `>= 0xffffffff80000000`)
+   costs no fixup, matching Native loading it plainly; a store is left plain.
+3. **Convert:** `fixups.c:970-983` turns a marked `BPF_READ` into `BPF_LDX | BPF_PROBE_MEM` (or `PROBE_MEMSX`) and
+   increments `prog->aux->num_exentries`.
+4. **Emit:** `arch/x86/net/bpf_jit_comp.c:2748-2760` has explicit `BPF_LDX | BPF_PROBE_MEM` and `PROBE_MEMSX` cases
+   for B/H/W/DW, and populates extable entries at lines ~2706/2832 bounded by `num_exentries`.
+
+So the JIT can encode what the verifier marks, and the exception table has an entry for each -- there is no half
+restored. The proof of behaviour remains the isolation image's next boot plus the five injected-variant runs reading
+the probe mechanism again. If the restored commit's own report needs a different shape than the sweep's, that shows in
+the boot, not here.
