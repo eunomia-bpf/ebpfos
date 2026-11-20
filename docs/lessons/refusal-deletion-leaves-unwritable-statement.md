@@ -42,3 +42,14 @@ the native syscall. Restore the __set_bit write on each matched syscall;
 do not restore the uniqueness refusal. The function check keeps its actual
 syscall result and rollback comparisons. Evidence:
 results/function-ftrace-empty-core/kvm-physical-incoming.
+
+The November20 removal sweep also exposed a configuration trap: forcing
+ftrace.o while FUNCTION_TRACER is disabled produces missing ftrace_ops and
+ftrace_stub declarations (job1050), regardless of the deleted policy body.
+Keep that failure separate from a source regression. With configuration/image
+updates excluded, the existing KOPS control uses the retained Kbuild arguments
+for syntax-only compilation, enabling the inspected branch and its standard
+fentry/task-RCU dependencies. PLT entry/view parsing passed in1055 and dynamic
+ftrace parsing passed in1056; configured objects passed in1051. These establish
+syntax and configured-object scope, not an enabled-feature link or guest run.
+Raw paths and the setup failures are in experiments/unapproved-checks/results.csv.
