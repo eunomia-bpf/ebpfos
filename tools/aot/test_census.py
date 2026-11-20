@@ -19,14 +19,15 @@ from tools.aot.census import prepare
 def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
-    assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=40*gib) == 8
+    cores = max(1, (os.cpu_count() or 4)//4)
+    assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=40*gib) == min(8, cores)
     assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=8*gib) == 1
-    assert guest_capacity(4096, available_bytes=16*gib, budget_bytes=40*gib) == 2
+    assert guest_capacity(4096, available_bytes=16*gib, budget_bytes=40*gib) == min(2, cores)
     assert guest_capacity(4096, available_bytes=61*gib, budget_bytes=2*gib) == 0
     # The census guest: 28 GiB of host memory with a 26 GiB job budget holds
     # three 6,144 MiB guests (each costs 6.5 GiB); 24 GiB holds two.
-    assert guest_capacity(6144, available_bytes=28*gib, budget_bytes=26*gib) == 3
-    assert guest_capacity(6144, available_bytes=24*gib, budget_bytes=20*gib) == 2
+    assert guest_capacity(6144, available_bytes=28*gib, budget_bytes=26*gib) == min(3, cores)
+    assert guest_capacity(6144, available_bytes=24*gib, budget_bytes=20*gib) == min(2, cores)
     from tools.aot.prepare import prepare as prepare_export
     source, output = tmp_path/'source', tmp_path/'export'
     source.mkdir()
@@ -226,7 +227,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
             def terminate(self):
                 raise AssertionError('one batch failure must not cancel other batches')
         patch.setattr(census_export.subprocess, 'Popen', FailingProcess)
-        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
+        patch.setattr(census_export, 'guest_capacity', lambda *_a, **_k: 2)
         multiple = dict(json.loads((output/'files.json').read_text()))
         plan = tmp_path/'two-batches.tsv'
         plan.write_text(Path(multiple['image.tsv']).read_text()*2)
@@ -1740,7 +1741,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     with monkeypatch.context() as patch:
         patch.setattr(census_export, 'ELF', lambda _, **options: SimpleNamespace(functions=lambda: []))
         patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
-        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
+        patch.setattr(census_export, 'guest_capacity', lambda *_a, **_k: 2)
         options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
                        constant_pools=None, batch_size=1, collect_only=False, resume=False,
                        memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True,
@@ -1808,7 +1809,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
                         assert late_ready.wait(5), 'third batch never began preparation'
                     raise KeyboardInterrupt
             with monkeypatch.context() as stopping:
-                stopping.setattr(census_export, 'guest_capacity', lambda _: workers)
+                stopping.setattr(census_export, 'guest_capacity', lambda *_a, **_k: workers)
                 stopping.setattr(census_export.subprocess, 'Popen', CancellingProcess)
                 stopping.setattr(census_export, 'write_if_changed', cancel_after_checkpoint)
                 with pytest.raises(KeyboardInterrupt):
@@ -2466,7 +2467,7 @@ def test_a_batch_that_wrote_every_planned_row_is_complete_despite_its_return_cod
         patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
         # An inferred zero capacity no longer blocks collection. The fake
         # exporter still supplies its real partial-result rows below.
-        patch.setattr(census_export, 'guest_capacity', lambda _: 0)
+        patch.setattr(census_export, 'guest_capacity', lambda *_a, **_k: 0)
         options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
                        constant_pools=None, batch_size=2, collect_only=False, resume=False,
                        memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True,

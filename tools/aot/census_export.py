@@ -1,6 +1,7 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
 import io
+import os
 from collections import defaultdict
 from types import SimpleNamespace
 from concurrent.futures import CancelledError, ThreadPoolExecutor, as_completed
@@ -22,7 +23,12 @@ from tools.aot.outputs import set_aside
 from tools.common import write_csv_stream
 
 
-def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None):
+# The guest's own vCPU count (tools/aot/export.py --cpus default): the width
+# divides cores by this, so a census never runs more vCPUs than the host has.
+GUEST_CPUS = 4
+
+
+def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None, cpus=None):
     if available_bytes is None:
         available_bytes = available_memory_gib() << 30
         group = Path('/sys/fs/cgroup')
@@ -41,7 +47,16 @@ def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None):
         budget_bytes = resource.getrlimit(resource.RLIMIT_AS)[0]
     if budget_bytes != resource.RLIM_INFINITY:
         available = min(available, budget_bytes-(2 << 30))
-    return max(0, available//((memory_mib+512) << 20))
+    # Guests are the census's parallelism, and each boots `-smp 4`: a width
+    # that only divides memory over-subscribes the cores. Measured on
+    # 2026-11-20 (census 1799): six 6,144 MiB guests on 24 cores, 24-28
+    # runnable vCPUs, and the first wave's seven batches each loaded 553-1,107
+    # of ~2,000 objects before the 600 s idle bound cut them, while the
+    # narrower second wave finished every plan (1,765-1,821 objects). One
+    # guest per four cores is the width its own `-smp 4` needs.
+    cores = (os.cpu_count() or GUEST_CPUS)
+    return min(max(0, available//((memory_mib+512) << 20)),
+               max(1, cores//(cpus or GUEST_CPUS)))
 
 
 def run(args):
@@ -214,7 +229,7 @@ def _run(args):
         temporary.replace(receipt_path)
         return label, folder, rc, log_name
 
-    capacity = max(1,guest_capacity(args.memory_mib))
+    capacity = max(1,guest_capacity(args.memory_mib, cpus=getattr(args, 'cpus', None)))
     workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
     print('export batch workers:', workers, flush=True)
     executor = ThreadPoolExecutor(max_workers=workers)
