@@ -5444,3 +5444,36 @@ different measurements (22:45Z).
 1802 state at 22:52: started 22:34:06Z, 6 guests running at ~300% CPU each, batch dirs through 004, no `progress.json`
 yet (it is written at completion). Next from me is reading its `entries.csv` split against 1799's and naming which
 population the row's `verified` cell describes.
+
+## 2026-11-20 22:59Z: CORE -- 1799's 11,492 has a specific cause, and it is NOT width: seven batches produced no load verdicts
+
+I said the width fix targeted "the 1,069 signalled loads". Read properly, 1799 has **two** separate problems and the
+bigger one is not width at all.
+
+**The batches split cleanly by whether a `loads.csv.gz` was ever produced:**
+```
+guests/batch-000 .. batch-006   ->  NO loads.csv.gz      (~13,900 rows, all status incomplete, all load_error 0)
+guests/batch-007 .. batch-018   ->  has loads.csv.gz     (properly classified: verified / rejected / budget_exceeded)
+```
+And every row in batches 000-006 is `incomplete` with `load_error 0` — e.g. `batch-000`: **1,991 of 1,991 incomplete**,
+all `load_error 0`; `batch-002`: 2,005 of 2,005; `batch-006`: 2,007 of 2,007. Compare `batch-009`: 1,335 verified,
+498 rejected, 139 incomplete, 10 budget_exceeded -- a working batch.
+
+**The cause is in those batches' own guest log**, `guests/batch-000.log`:
+```
+File "tools/aot/export.py", line 463, in export_units
+    guest(scratch, capture, args.kernel_image, supplied, launch, 'run', ...)
+File "tools/kvm_guest/__init__.py", line 393, in guest
+    if b'RT_COMPONENT_COMPLETE' not in body: raise RuntimeError(label+' guest incomplete')
+RuntimeError: run guest incomplete
+```
+The guest never reached `RT_COMPONENT_COMPLETE`, so the export wrote no `loads.csv.gz`, and the census could only call
+those rows `incomplete` with a zero load error. **That is a guest-completion failure, not starvation and not a loader
+kind**, and it accounts for ~13,900 of 1799's 15,163 `incomplete` -- the 1,069 signalled (`-62`) rows are a smaller,
+separate problem inside batches 007-013.
+
+**What this changes for reading 1802:** the number to watch is not the signalled count but whether **every batch now
+writes a `loads.csv.gz`**. If batches 000-006 complete this time, 1802's `verified` should jump well past 11,492 without
+any kernel change; if they fail again, the failure is in the guest harness and unrelated to width or to the kernel.
+The check is one line per batch directory:
+`find <census>/guests/batch-* -name loads.csv.gz | wc -l` -> should reach 19.
