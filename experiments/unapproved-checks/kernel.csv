@@ -36,3 +36,11 @@ arch/x86/kernel/text-poke-epoch.c,62,7538567c23,Quiescent text transaction callb
 arch/x86/kernel/text-poke-epoch.c,71,7538567c23,Quiescent text transaction preflight kernel read failure,none,none,removed,8a748c17e
 kernel/bpf/verifier.c,6408,7538567c23,Writes to new native argument stack and frame registers,none,none,removed,a6aac1673
 kernel/bpf/verifier.c,6449,7538567c23,Compilation when project linked register encoding exceeds 128 bits,none,none,removed,a6aac1673
+kernel/ebpfos/kernel_rule.c,54,7538567c23,Every helper call in a kernel rule program,none,none,removed,bd94d027c
+kernel/ebpfos/kernel_rule.c,59,7538567c23,Rule context writes or out-of-range or unaligned accesses,none,none,removed,bd94d027c
+kernel/ebpfos/kernel_rule.c,72,7538567c23,Rule program type or trusted tier or maps or BTF use in an unused eligibility predicate,none,none,removed,bd94d027c
+include/uapi/linux/bpf_kernel_rule.h,21,7538567c23,Fixed storage for only 32 rule versions,none,none,removed,bd94d027c
+kernel/ebpfos/operations.c,258,7538567c23,Callback descriptor value above INT_MAX before the ordinary BPF descriptor lookup,none,none,removed,2803cb811
+kernel/ebpfos/operations.c,269,7538567c23,Callback publication when original and field prototypes do not match project layout comparison,none,none,removed,2803cb811
+kernel/ebpfos/operations.c,278,7538567c23,Callback publication on the project prototype refusal result,none,none,removed,2803cb811
+kernel/ebpfos/function_contract.h,82,7538567c23,Function binding when compiled callable metadata lookup fails,none,none,removed,2803cb811

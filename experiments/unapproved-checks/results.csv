@@ -1,0 +1,2 @@
+parent_commit,kernel_commit,job,check,returncode,wall_seconds,raw,new_guest_loads
+a18f8bfbcf,a6aac1673,1032,Parallel Kbuild BPF and eBPFOS directories plus two modified x86 objects,0,12.39,raw/steps-kernel-check-removal-objects-20261120,0
