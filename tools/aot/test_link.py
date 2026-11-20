@@ -642,6 +642,33 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     subprocess.check_output(('clang-18', '-no-pie', str(main), str(output), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
 
+    # Several manifest entries can reference one object, one data allocation
+    # and a shared machine-code section. Import their definitions once.
+    source.write_text('extern int global; extern char __ebpfos_btf_id_struct__sample;\n'
+                     'int shared=3;\n'
+                     '__attribute__((noinline)) int helper(int x){return x+shared;}\n'
+                     'int target(int x){return helper(x)*2+global+(unsigned long)&__ebpfos_btf_id_struct__sample;}\n'
+                     'int (*shared_pointer)(int)=helper;\n')
+    subprocess.check_output(('clang-18','-O2','-fno-pic','-fno-pie','-fno-addrsig','-fno-asynchronous-unwind-tables','-c',str(source),'-o',str(jit)),text=True)
+    counts=link(context,output,tiers,replacements=manifest([records]),btf_ids={'__ebpfos_btf_id_struct__sample':23})
+    assert counts['trusted']==2 and counts['replaced_sections']==3
+    result=ELF(output)
+    assert sum(name=='helper' for _,name,_,_,_ in result.functions())==1
+    assert sum(name=='target' for _,name,_,_,_ in result.functions())==1
+    assert sum(result.symbol_name(symbol)=='shared' and section!=0 for symbol,section in zip(result.symbols,result.symbol_sections))==1
+    main.write_text('extern int target(int),caller(int),helper(int);extern int (*initcall)(int),(*shared_pointer)(int);int main(void){return target(4)!=46 || caller(4)!=46 || initcall(4)!=46 || helper(4)!=7 || shared_pointer(4)!=7;}')
+    subprocess.check_output(('clang-18','-no-pie',str(main),str(output),'-o',str(binary)),text=True)
+    subprocess.run([binary],check=True)
+    # A resolved short branch crosses the split, while a section-relative
+    # RIP load of a function address and a normal data relocation survive.
+    assembly=tmp_path/'jit.S'
+    assembly.write_text('.text\n.globl helper\n.type helper,@function\nhelper:\n.Lhelper:\nmov global(%rip),%eax\nadd %edi,%eax\nret\n.size helper,.-helper\n.globl target\n.type target,@function\ntarget:\ntest %edi,%edi\nje .Lhelper\npush %rbp\nmov %rsp,%rbp\nlea .Lhelper(%rip),%rax\ncall *%rax\nadd $1,%eax\npop %rbp\nret\n.size target,.-target\n.section .note.GNU-stack,"",@progbits\n')
+    subprocess.check_output(('clang-18','-c',str(assembly),'-o',str(jit)),text=True)
+    link(context,output,tiers,replacements=manifest([records]))
+    main.write_text('extern int target(int),caller(int),helper(int);extern int (*initcall)(int);int main(void){return target(0)!=9 || target(4)!=14 || caller(4)!=14 || initcall(4)!=14 || helper(4)!=13;}')
+    subprocess.check_output(('clang-18','-no-pie',str(main),str(output),'-o',str(binary)),text=True)
+    subprocess.run([binary],check=True)
+
 
 def test_clang_pass_splits_special_kernel_function_sections(tmp_path):
     plugin = tmp_path/'sections.so'

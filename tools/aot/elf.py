@@ -221,7 +221,7 @@ class ELF:
 
 
 def object_input(path, loaded):
-    """Read an immutable JIT input once for this link's BTF/import/replace phases."""
+    """Read a JIT input once for this link's BTF/import/replace phases."""
     name = str(path)
     if name not in loaded:
         loaded[name] = ELF(path)

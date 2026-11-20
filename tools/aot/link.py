@@ -76,6 +76,12 @@ def link(source, output, record, *, replacements=None, btf_ids=None, record_size
     # their actual exported text and symbols before resolving the complete
     # object set, then import their relocations through the same merge path.
     # No generated stub or alternate execution path enters the image.
+    exports = {}
+    for entry in replacements or []:
+        jit = object_input(entry['object'], loaded_inputs)
+        exports.setdefault(jit, set()).add(entry['function'])
+    for jit, selected_roots in exports.items():
+        separate_function_sections(jit, selected_roots, decoder, discard_selected=False)
     existing = {name for _, name, _, _, _ in image.functions()}
     for entry in replacements or []:
         name = entry['function']

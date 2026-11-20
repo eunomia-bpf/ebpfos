@@ -166,7 +166,7 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
         rel.data = b''.join(RELA.pack(*r) for r in records)
 
 
-def separate_function_sections(image, selected, decoder=None):
+def separate_function_sections(image, selected, decoder=None, *, discard_selected=True):
     """Give selected bodies in shared native text independent link sections.
 
     Retained neighbours keep their bytes. Resolved assembler branches become
@@ -188,6 +188,9 @@ def separate_function_sections(image, selected, decoder=None):
             groups.setdefault(section, {})[offset] = (name, size)
     if not groups:
         return
+    if decoder is None:
+        from tools import toolchain
+        decoder = toolchain.path('x86-decoder.so')
     original = list(zip(image.symbol_sections, (s[4] for s in image.symbols)))
     original_sections = list(image.sections)
     original_data = [section.data for section in original_sections]
@@ -202,13 +205,17 @@ def separate_function_sections(image, selected, decoder=None):
             ranges[section].append((start, start+size, destination))
         places = {at for rel, rows in records if rel.header[7] == section for at, _, _ in rows}
         retained = [(start, start+size) for _, _, start, size in by_section[section] if start not in bodies]
-        if retained and not decoder:
-            raise ValueError('Native branch relocation needs the kernel x86 decoder')
-        decoded = relative_branches(decoder, code.data, retained, places) if retained else []
-        external = {b['start'] for b in decoded if any(a <= b['target'] < z for a, z, _ in ranges[section])}
+        scanned = retained if discard_selected else [(a,a+size) for _,_,a,size in by_section[section]]
+        decoded = relative_branches(decoder, code.data, scanned, places) if scanned else []
+        def owner(offset):
+            return next((target for a,z,target in ranges[section] if a <= offset < z), section)
+        external = {b['start'] for b in decoded if owner(b['start']) != owner(b['target'])}
         data, translations[section], fields[section] = relax_branches(code.data, decoded, external)
         branches[section] = [b for b in decoded if b['start'] in external]
         code.data = data
+        if not discard_selected:
+            for a,z,target in ranges[section]:
+                image.sections[target].data = data[translations[section](a):translations[section](z)]
         # Keep the old section's geometry for every retained neighbour. No
         # native entry adapter or displaced function body remains here.
         erase_replacements(image, {section: [(translations[section](a), translations[section](z))
@@ -219,7 +226,8 @@ def separate_function_sections(image, selected, decoder=None):
         index = bisect_right(intervals, (offset, float('inf'), float('inf')))-1
         if index >= 0 and offset < intervals[index][1]:
             start, _, target = intervals[index]
-            return target, offset-start
+            return target, (offset-start if discard_selected else
+                            translations[section](offset)-translations[section](start))
         return section, translations[section](offset) if section in translations else offset
 
     # Determine PC-relative instruction bias before editing symbol values or
@@ -231,7 +239,7 @@ def separate_function_sections(image, selected, decoder=None):
             continue
         for at, info, _ in rows:
             if (original[info >> 32][0] in groups and info & 0xffffffff in (2, 4)
-                    and destination(source, at)[0] == source):
+                    and (not discard_selected or destination(source, at)[0] == source)):
                 queries.setdefault(source, set()).add(at)
     biases = {section: instruction_biases(decoder, original_data[section], places)
               for section, places in queries.items()}
@@ -240,8 +248,9 @@ def separate_function_sections(image, selected, decoder=None):
             continue
         mapped, value = destination(section, value)
         old_size = image.symbols[index][5]
-        if mapped == section and old_size:
-            image.symbols[index][5] = translations[section](original[index][1]+old_size)-value
+        if old_size and (mapped == section or not discard_selected):
+            image.symbols[index][5] = (translations[section](original[index][1]+old_size)-
+                                      translations[section](original[index][1]))
         image.symbol_sections[index] = mapped
         image.symbols[index][4] = value
 
@@ -270,7 +279,7 @@ def separate_function_sections(image, selected, decoder=None):
         source = rel.header[7]
         for at, info, addend in rows:
             mapped_source, mapped_at = destination(source, at)
-            if mapped_source != source:
+            if discard_selected and mapped_source != source:
                 continue  # Displaced instructions supply no native relocations.
             symbol, kind = info >> 32, info & 0xffffffff
             section, value = original[symbol]
@@ -285,7 +294,9 @@ def separate_function_sections(image, selected, decoder=None):
         for branch in rows:
             field, width, end = fields[section][branch['start']]
             target, offset = destination(section, branch['target'])
-            append(section, field, section_symbol(target), {1: 15, 2: 13, 4: 2}[width], offset-(end-field))
+            source, at = destination(section, branch['start'])
+            at += field-translations[section](branch['start'])
+            append(source, at, section_symbol(target), {1: 15, 2: 13, 4: 2}[width], offset-(end-field))
     for section, rows in pending.items():
         by_destination[section].data = b''.join(rows)
     # A split COMDAT member remains in its original group, including its new
@@ -478,6 +489,9 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
     strings = image.sections[image.sections[image.symtab].header[6]]
     strings.data = bytearray(strings.data)
     entry_sites = []
+    grouped = {}
+    for item in plan:
+        grouped.setdefault(item[5], []).append(item)
     for name, native_index, target, prefix, aliases, jit, root in plan:
         root_index, root_section, root_offset, size = root
         old = image.sections[target]
@@ -493,7 +507,9 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         for index, _, _, _ in aliases:
             image.symbols[index][4] = prefix+root_offset
             image.symbols[index][5] = size
-        section_map = {0: 0, root_section: target}
+    for jit, roots in grouped.items():
+        section_map = {0: 0, **{root[1]: target for _,_,target,_,_,_,root in roots}}
+        section_bias = {root[1]: prefix for _,_,_,prefix,_,_,root in roots}
         skipped = {jit.symtab, jit.shstr, jit.sections[jit.symtab].header[6]}
         # Final vmlinux objtool regenerates ORC over the complete linked image.
         for number, section in enumerate(jit.sections):
@@ -516,7 +532,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         referenced = {info >> 32 for section in jit.sections
                       if section.header[1] == 4 and section.header[7] in section_map
                       for _, info, _ in relocations(section)}
-        symbol_map = {0: 0, root_index: native_index}
+        symbol_map = {0: 0, **{root[0]: index for _,index,_,_,_,_,root in roots}}
         for number, symbol in enumerate(jit.symbols):
             if number in symbol_map:
                 continue
@@ -545,8 +561,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             copied = symbol.copy()
             copied[0] = len(strings.data)
             strings.data += spelling.encode()+b'\0'
-            if section == root_section:
-                copied[4] += prefix
+            copied[4] += section_bias.get(section, 0)
             copied[3] = mapped if mapped < 0xff00 else 0xffff
             symbol_map[number] = len(image.symbols)
             names.setdefault(spelling, []).append(len(image.symbols))
@@ -556,7 +571,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             if section.header[1] != 4 or section.header[7] not in section_map:
                 continue
             destination = section_map[section.header[7]]
-            bias = prefix if destination == target else 0
+            bias = section_bias.get(section.header[7], 0)
             data = b''.join(RELA.pack(offset+bias, (symbol_map[info >> 32] << 32)|(info & 0xffffffff), addend)
                             for offset, info, addend in relocations(section))
             existing = by_destination.get(destination)
