@@ -68,3 +68,11 @@ measurement;783f242a02 restores the newline and1733 passes. A literal shell
 fixture in66a3c2ec03 also failed host Python parsing before job submission;
 eb735e8326 quotes it as a multiline literal and1736 passes. These diagnostics
 are source syntax failures, not verifier outcomes.
+
+The same sweep's1077 stopped before its host fixture because60387e3a4 assumed
+the older separate bpf_reg_state.off field. The current kernel represents the
+complete pointer offset in var_off and its bounds. A host shim can accidentally
+invent a field the actual kernel no longer has, so compiling only that shim
+would miss the mistake. d4cb19e55 uses the current representation;1078 passes
+the verifier object and actual C clobber/result-transfer controls in the
+existing host node. This is source/fixture repair, not a guest verdict.

@@ -804,6 +804,16 @@ pointer-word storage and non-stack/unaligned/out-of-model destinations. It adds
 no test node or kernel copy. Focused confirmation follows; these host models
 do not establish a whole-definition proof or guest execution.
 
+Job1078 passed verifier.o and that existing host node on d4cb19e55 in46.43seconds
+(pytest:1 passed in36.25seconds). The actual C routines cover six clobber and
+six result-transfer scenarios; the type/ABI helper shims do not stand in for
+real BTF resolution. Register-return behavior is included. The failed1077
+source assumption remains explicit in results.csv. The inventory now has349
+original sites:315 removed,27 retained KOperation semantic recognizers,
+4 retained protections,2 identified upstream relaxations and1 pending rel8
+encoder. No Native/base/image build, guest load or new definition verdict ran.
+Measurement definitions and census defaults remain unchanged.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
