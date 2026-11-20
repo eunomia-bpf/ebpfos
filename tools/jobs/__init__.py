@@ -81,12 +81,16 @@ def client(home, *args, quiet=False):
                                     stderr=subprocess.DEVNULL if quiet else None)
 
 
+def task_states(home):
+    """Read Pueue's durable tasks without exporting the queue over its CLI."""
+    return json.loads((Path(home)/'pueue/state.json').read_text())['tasks']
+
+
 def start(home=HOME):
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
     with file_lock(home/'submit.lock'):
         try:
-            client(home, 'status', '--json', quiet=True)
             groups = json.loads(client(home, 'group', '--json'))
             if 'kvm' not in groups:
                 client(home, 'group', 'add', 'kvm')
@@ -113,7 +117,7 @@ def start(home=HOME):
         # pueued forks before its socket is ready.
         for attempt in range(100):
             try:
-                client(home, 'status', '--json', quiet=True)
+                client(home, 'group', '--json', quiet=True)
                 break
             except subprocess.CalledProcessError:
                 time.sleep(.1)
@@ -140,7 +144,7 @@ def submit(spec, *, home=HOME, after=()):
     start(home)
     home = Path(home)
     with file_lock(home/'submit.lock'):
-        tasks = json.loads(client(home, 'status', '--json'))['tasks']
+        tasks = task_states(home)
         key = 'job-'+str(max((int(identity) for identity in tasks), default=-1)+1)
         request = home/key/'trials'/str(time.time_ns())/'request.json'
         command = shlex.join([sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
@@ -194,7 +198,7 @@ def task_request(task):
 
 
 def callback(identity, home=HOME):
-    task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
+    task = task_states(home)[str(identity)]
     if not task.get('label') or 'Done' not in task['status']:
         return
     request = task_request(task)

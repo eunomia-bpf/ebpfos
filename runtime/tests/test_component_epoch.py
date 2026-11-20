@@ -143,8 +143,8 @@ int main(void) {
     # the generated C, rather than a preflight type whitelist, decides it.
     from tools import toolchain
     header=tmp_path/'types.h'
-    header.write_text('struct before {int *pointer;unsigned value;};\n'
-                      'struct after {unsigned added;int *pointer;unsigned value;};\n')
+    header.write_text('struct before {int *pointer;unsigned char value;};\n'
+                      'struct after {unsigned added;int *pointer;unsigned long value;};\n')
     source.write_text('#include "types.h"\nstruct before a;struct after z;\n')
     schema=tmp_path/'schema.o'
     subprocess.run(['clang-18','-target','bpf','-O0','-g','-c',source,'-o',schema],check=True)

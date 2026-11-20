@@ -218,3 +218,8 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/component_version.c:759,Refuses loading unless map and recorded table counts match,none,deleted
 51a54a96bb,runtime/link/component_version.c:186,Refuses a second program with the same requested component binding,none,deleted
 51a54a96bb,runtime/link/component_version.c:193,Refuses an entry without a matching program before the object load,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:34,Refuses integer value conversion by exact width encoding and offset policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:54,Refuses retained field representations before emitting C assignments,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:58,Refuses nested additions absent from an explicit declaration,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:59,Refuses record matching by exact retained-field count,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:62,Refuses overlapping source or destination value fields,none,deleted
