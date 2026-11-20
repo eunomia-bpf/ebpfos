@@ -657,7 +657,11 @@ class MeasurementIOAssertions:
             image.add_global('root',symbol[3],symbol[4],size=symbol[5])
             image.symbols[-1][1]=0x12
             image.header[2]=62  # Header observation differs; payload remains BPF bytes.
+            image.add_section('.ebpfos.exceptions',b'event\tname\npartial-without-newline')
             image.write(output)
+            from tools.eval.whole_image.closure_events import exception_names
+            events=exception_names(output.read_bytes())
+            self.assertEqual(events['targets'],['event\tname','partial-without-newline'])
             view=elf_root(output.read_bytes(),'root')
             self.assertEqual(view['call_instructions'],0)
             self.assertGreater(view['root_bytes'],0)

@@ -9,28 +9,12 @@ from retention import retained_loads, load_records
 
 
 def exception_names(obj):
-    if obj[:6]!=b'\x7fELF\x02\x01' or struct.unpack_from('<H',obj,18)[0]!=247:raise ValueError('expected little-endian ELF64 BPF object')
-    header=EHDR.unpack_from(obj);size,count,names=header[11:14]
-    if size!=64 or not count or names>=count:raise ValueError('unsupported section layout')
     image=ELF(bytes(obj),relocatable=False,machine=None,load_symbols=False)
-    sections=[section.header for section in image.sections]
-    def data(s):
-        if s[4]+s[5]>len(obj):raise ValueError('truncated section')
-        return obj[s[4]:s[4]+s[5]]
-    strings=data(sections[names]);payloads=[];targets=set()
-    for section in sections:
-        if section[0]>=len(strings):raise ValueError('invalid section name')
-        if strings[section[0]:].split(b'\0',1)[0]!=b'.ebpfos.exceptions':continue
-        payload=data(section);payloads.append(payload.hex())
-        if not payload or payload[-1]!=0:raise ValueError('unterminated exception entries')
-        named=False
-        for record in payload.split(b'\0'):
-            if not record:continue
-            if not record.endswith(b'\n'):raise ValueError('partial exception entry')
-            for name in record[:-1].split(b'\n'):
-                if not name or any(c in name for c in [b'\t',b'\r',b',']):raise ValueError('invalid exception entry name')
-                targets.add(name.decode());named=True
-        if not named:raise ValueError('empty exception entries')
+    targets=set();payloads=[]
+    for section in image.sections:
+        if section.name!='.ebpfos.exceptions':continue
+        payload=section.data;payloads.append(payload.hex())
+        targets.update(value.decode() for value in payload.replace(b'\0',b'\n').splitlines() if value)
     return dict(targets=sorted(targets),payloads=payloads)
 
 
@@ -43,7 +27,6 @@ def measure(source,audit,out):
         path,payload=inputs[int(r['id'])]
         object_path=path.parent.parent/'load-objects'/(str(r['id'])+'.o.gz')
         obj=gzip.decompress(object_path.read_bytes());facts=exception_names(obj)
-        if not facts['targets']:raise ValueError('claimed exception stop has no declared targets')
         return dict(function=r['function'],id=r['id'],**facts)
     with thread_map(one, selected) as mapped_results:facts=list(mapped_results)
     names=defaultdict(set)

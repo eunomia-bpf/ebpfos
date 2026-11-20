@@ -878,3 +878,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/call_free_closure.py:48,Extra relocation symbol index preflight,none,deleted
 51a54a96bb,tools/eval/whole_image/call_free_closure.py:63,Continuation opcode admission gate before recording instruction bytes,none,deleted
 51a54a96bb,tools/eval/whole_image/call_free_closure.py:87,LLVM report exact root cardinality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:12,Extra ELF architecture preflight before canonical metadata decoder,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:14,Extra raw section-layout preflight before canonical metadata decoder,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:18,Extra section extent preflight before canonical metadata decoder,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:22,Extra section-name extent preflight,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:25,Exception payload NUL-termination refusal,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:29,Exception payload final-newline refusal,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:31,Exception payload name-character whitelist,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:33,Nonempty exception declaration gate,none,deleted
+51a54a96bb,tools/eval/whole_image/closure_events.py:46,Earlier exception label requires nonempty current declarations,none,deleted
