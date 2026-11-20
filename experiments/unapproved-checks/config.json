@@ -1,13 +1,27 @@
 {
-  "operator_order": "改成我没说的都禁止加, 去把所有我没批准的都删掉",
+  "operator_order": "\u6539\u6210\u6211\u6ca1\u8bf4\u7684\u90fd\u7981\u6b62\u52a0, \u53bb\u628a\u6240\u6709\u6211\u6ca1\u6279\u51c6\u7684\u90fd\u5220\u6389",
   "operator_date": "2026-11-20",
   "tools_sweep": {
     "source_revision": "51a54a96bb",
     "lane": "USECASE",
-    "scope": ["tools/aot", "tools/componentizer", "runtime", "generated code", "tools/eval", "tools/jobs"],
+    "scope": [
+      "tools/aot",
+      "tools/componentizer",
+      "runtime",
+      "generated code",
+      "tools/eval",
+      "tools/jobs"
+    ],
     "inventory": "tools.csv",
-    "status": "in_progress",
-    "validation": "make -n of build targets and focused unit tests; no image build"
+    "status": "cut",
+    "validation": "make -n of build targets and focused unit tests; no image build",
+    "cut_revision": "d92532eb09bb59472e3006121202a639c2aa7f98",
+    "cut_observed_at_utc": "2026-11-20T09:00:30Z",
+    "deleted_sites": 841,
+    "remaining_sites": 70,
+    "retained_sites": 3,
+    "inventory_complete": false,
+    "last_tools_source_revision": "a05aeeb7a349eeac50528171ce67bd3be9c0e103"
   },
   "upstream_kernel": "25c76bea853d0db65b51fb4697a47cbfd9e35e76",
   "upstream_tag": "v7.1.8",
@@ -16,5 +30,7 @@
   "inventory": "kernel.csv",
   "inventory_status": "in progress",
   "verification": "after the 2026-11-20 09:00 UTC cut: sole verify-only kernel build, protected boot, then labels-only census",
-  "launch": ["uname -r > /output/kernel-release.txt"]
+  "launch": [
+    "uname -r > /output/kernel-release.txt"
+  ]
 }

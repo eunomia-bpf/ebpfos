@@ -1026,3 +1026,10 @@ The six failed attempts are1775 (empty ranking CSV lacked a schema, fixed by48e8
 Current isolation preparation drops the stale1622 producer dependency. CORE's actual post-cut producer and its wait.json commit/kernel will be recorded when handed over. Submission order is existing userspace helpers, real-time cyclictest/ros2_control and attribution, large-application switch preparations and four switch consumers, ten alternating own-Native pairs, then fork/file-stat profiles and existing mapped-page controls. Counts, commands, durations, CPU pinning, benchmark settings, paper, story and design stay fixed. Timing uses the idle pinned host coordinated locally, and every observation is retained. PREEMPT_RT remains published comparison only.
 
 CONFIGS's remaining red export control is a source/harness mismatch at the old pin: the fixture expects dynamic record names, aot_records_free_names and fallback function names, while7538567c23 has a fixed name array and no such cleanup helper. The post-cut kernel pin must be tested with its actual source; a successful old-pin compilation cannot be fabricated by substituting another kernel implementation. Follow this item after the cut handoff.
+
+
+## 2026-11-20T09:00:30Z: USECASE 09:00 tools cut, KOPS/CORE handoff
+
+Fetched origin/main and observed tools cut `d92532eb09bb59472e3006121202a639c2aa7f98` at `2026-11-20T09:00:30Z`. Last tools source change is a05aeeb7a3; subsequent USECASE commits are records and consumer configurations. tools.csv now records 841 deleted sites, 70 rows marked exactly `remaining in final image`, and 3 retained operator-approved KOperation protections. Inventory remains partial; this is the source cut, not a completed deletion sweep or a prediction that every metadata gate is exercised by census. config.json records the observed cut separately from this later publication tip. All24 host jobs1770–1793 ended:18 return zero,6 corrected failed attempts retained;168 cumulative receipts. No image/kernel build, guest, official coverage or new Native ratio.
+
+All remaining listed tool guards carry the mandated final-image label. Their individual runtime effects remain unmeasured.

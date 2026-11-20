@@ -535,29 +535,29 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/replace.py:569,Unsupported JIT symbol section,none,deleted
 51a54a96bb,tools/aot/native_sequence.py:116,native relocation refers to an unemitted section,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:63,dynamic or mixed pointer requires another relayout policy,none,deleted
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Remaining: non-memory use of derived field or interpreted pointer,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:92,Remaining: unresolved source field address,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:98,Remaining: source access crosses a field or object boundary,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:100,Remaining: missing retained field,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:162,Remaining: by-value signature requires relayout,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:167,Remaining: unsupported owned return or argument signature,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:170,Remaining: embedded argument user requires relayout,none,pending
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Remaining: non-memory use of derived field or interpreted pointer,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:92,Remaining: unresolved source field address,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:98,Remaining: source access crosses a field or object boundary,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:100,Remaining: missing retained field,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:162,Remaining: by-value signature requires relayout,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:167,Remaining: unsupported owned return or argument signature,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:170,Remaining: embedded argument user requires relayout,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:174,no argument-owned users,none,deleted
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:178,Remaining: owned global/container requires allocation relayout,none,pending
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:178,Remaining: owned global/container requires allocation relayout,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:54,packed source relayout requires little endian,none,deleted
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:77,Remaining: by-value signature requires allocation relayout,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:80,Remaining: owned return is unsupported,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:90,Remaining: local requires allocation relayout,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:77,Remaining: by-value signature requires allocation relayout,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:80,Remaining: owned return is unsupported,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:90,Remaining: local requires allocation relayout,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:94,no owned roots,none,deleted
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:99,Remaining: global producer requires another relayout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:99,Remaining: global producer requires another relayout policy,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:109,unknown local lifetime extent,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:130,dynamic or mixed pointer requires another relayout policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:134,pointer-valued field requires reference migration,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:138,pointer escape requires reference migration,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:143,unknown lifetime root,none,deleted
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:151,Remaining: non-memory use of derived field or interpreted pointer,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:158,"Remaining: source memory base, offset and empty-width preconditions",none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:163,Remaining: access is not a contiguous retained value group,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:151,Remaining: non-memory use of derived field or interpreted pointer,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:158,"Remaining: source memory base, offset and empty-width preconditions",none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:163,Remaining: access is not a contiguous retained value group,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:189,unrepresentable source debug fragment,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:191,unknown source fragment expression,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:101,native data binding missing,none,deleted
@@ -723,53 +723,53 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_fixture.py:32,raise RuntimeError('fixture '+label+' failed: '+str(code)),none,deleted
 51a54a96bb,tools/eval/whole_image/function_selection.py:8,"raise ValueError('requested roots absent from prepared image: '+', '.join(sorted(absent)))",none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:158,Packed source value memory width above eight bytes refuses relayout,none,deleted
-51a54a96bb,tools/componentizer/migrate/field_records.h:74,Remaining: incomplete source record,none,pending
-51a54a96bb,tools/componentizer/migrate/field_records.h:81,Remaining: field relocation needs named complete byte-aligned members,none,pending
-51a54a96bb,tools/componentizer/migrate/field_records.h:87,Remaining: source field has no exact IR cell,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:74,Remaining: incomplete source record,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/field_records.h:81,Remaining: field relocation needs named complete byte-aligned members,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/field_records.h:87,Remaining: source field has no exact IR cell,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/field_records.h:91,empty source record,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:96,record needs one source declaration,none,deleted
-51a54a96bb,tools/componentizer/migrate/field_records.h:122,Remaining: dynamic object reference needs another side-storage policy,none,pending
-51a54a96bb,tools/componentizer/migrate/field_records.h:134,Remaining: escaping root or non-memory field user,none,pending
-51a54a96bb,tools/componentizer/migrate/field_records.h:141,Remaining: access is not one complete scalar or pointer field,none,pending
+51a54a96bb,tools/componentizer/migrate/field_records.h:122,Remaining: dynamic object reference needs another side-storage policy,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/field_records.h:134,Remaining: escaping root or non-memory field user,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/field_records.h:141,Remaining: access is not one complete scalar or pointer field,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/field_records.h:157,original storage has no compile unit,none,deleted
-51a54a96bb,tools/componentizer/migrate/object_roots.h:25,Remaining: missing complete source record,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:43,Remaining: cached record has no complete source IR shape,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:57,Remaining: cached pointer needs its complete source variable type,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:25,Remaining: missing complete source record,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/object_roots.h:43,Remaining: cached record has no complete source IR shape,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/object_roots.h:57,Remaining: cached pointer needs its complete source variable type,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/object_roots.h:78,incomplete source function signature,none,deleted
-51a54a96bb,tools/componentizer/migrate/object_roots.h:85,Remaining: owner data field is absent,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:85,Remaining: owner data field is absent,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/object_roots.h:88,owner data slot must be an ordinary void pointer,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_roots.h:92,owner data slot requires a complete pointer load,none,deleted
-51a54a96bb,tools/componentizer/migrate/object_roots.h:199,Remaining: opaque field relocation needs matching source pointer ABIs,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:202,Remaining: opaque additions need a side-field initialization/lifetime policy,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:207,Remaining: opaque field representation requires migration,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:199,Remaining: opaque field relocation needs matching source pointer ABIs,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/object_roots.h:202,Remaining: opaque additions need a side-field initialization/lifetime policy,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/object_roots.h:207,Remaining: opaque field representation requires migration,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/object_roots.h:273,Whole-module closure precondition over independent opaque state accesses,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:20,object side fields require matching little-endian 64-bit pointer ABIs,none,deleted
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,pending
-51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,pending
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:51,added object field needs a full-width integer,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:60,no cached object field accesses,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:71,state global needs another side-storage policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:78,direct state interface needs another side-storage policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:86,unaccounted state variable needs another side-storage policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:91,state access outside cached owner slot,none,deleted
-51a54a96bb,tools/componentizer/migrate/pointer_core.h:125,Remaining: record argument has no complete source IR shape,none,pending
-51a54a96bb,tools/componentizer/migrate/pointer_core.h:135,Remaining: record argument field has no source index,none,pending
-51a54a96bb,tools/componentizer/migrate/pointer_core.h:197,Remaining: added or removed argument fields require another layout policy,none,pending
-51a54a96bb,tools/componentizer/migrate/pointer_core.h:201,Remaining: changed argument field representation requires migration,none,pending
-51a54a96bb,tools/componentizer/migrate/core_fields.cpp:25,Remaining: field has no source member index,none,pending
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:125,Remaining: record argument has no complete source IR shape,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:135,Remaining: record argument field has no source index,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:197,Remaining: added or removed argument fields require another layout policy,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:201,Remaining: changed argument field representation requires migration,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:25,Remaining: field has no source member index,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:45,CO-RE needs the same named source record,none,deleted
-51a54a96bb,tools/componentizer/migrate/core_fields.cpp:50,Remaining: changed field representation requires migration,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:50,Remaining: changed field representation requires migration,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:55,Original storage class preflight; imports now use actual Native storage qualifiers,none,deleted
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:15,Remaining: missing nonnegative geometry: ,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:18,Remaining: missing source identity: ,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:15,Remaining: missing nonnegative geometry: ,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:18,Remaining: missing source identity: ,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:74,Source-flow schema admission; unavailable input produces an explicitly unavailable empty observation,none,deleted
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:76,Extra 64-bit-only pointer ABI preflight before actual LLVM target emission,none,deleted
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:111,Remaining: missing function-static source identity,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:116,Remaining: fragmented original static storage,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:124,Remaining: source storage geometry required,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:127,Remaining: unknown source record,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:129,Remaining: complete source geometry required,none,pending
-51a54a96bb,tools/componentizer/migrate/static_roots.cpp:138,Remaining: population geometry overflow,none,pending
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:111,Remaining: missing function-static source identity,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:116,Remaining: fragmented original static storage,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:124,Remaining: source storage geometry required,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:127,Remaining: unknown source record,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:129,Remaining: complete source geometry required,none,remaining in final image
+51a54a96bb,tools/componentizer/migrate/static_roots.cpp:138,Remaining: population geometry overflow,none,remaining in final image
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:159,Fixed output symbol-name preflight; report actual LLVM-selected output names,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:37,Exact single debug declaration admission before source field names or offsets,none,deleted
 51a54a96bb,tools/componentizer/migrate/field_records.h:45,Exact single debug declaration admission before source field names or offsets,none,deleted
@@ -887,29 +887,29 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/closure_events.py:31,Exception payload name-character whitelist,none,deleted
 51a54a96bb,tools/eval/whole_image/closure_events.py:33,Nonempty exception declaration gate,none,deleted
 51a54a96bb,tools/eval/whole_image/closure_events.py:46,Earlier exception label requires nonempty current declarations,none,deleted
-51a54a96bb,tools/eval/whole_image/hub_sources.py:51,Remaining explicit gate or unavailable lowering: raise ValueError('frozen runner has no unique assembly pass recipe'),none,pending
-51a54a96bb,tools/eval/whole_image/context_admit.py:10,Remaining explicit gate or unavailable lowering: selected=[r for r in rows if r['reason']=='native-entry: emitted_native_contract_context_contract'];assert len(selected)==22,none,pending
-51a54a96bb,tools/eval/whole_image/context_admit.py:19,"Remaining explicit gate or unavailable lowering: assert all(p.is_file()for p in [source,obj,fields])",none,pending
-51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:15,Remaining explicit gate or unavailable lowering: raise ValueError('unknown verdict scope: '+scope),none,pending
-51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:31,Remaining explicit gate or unavailable lowering: if len(old)!=len(before):raise ValueError('duplicate earlier original'),none,pending
-51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:33,Remaining explicit gate or unavailable lowering: if len(set(names))!=len(names):raise ValueError('duplicate current original'),none,pending
-51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:34,Remaining explicit gate or unavailable lowering: if not set(names)<=old.keys():raise ValueError('unmatched current original'),none,pending
-51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:87,Remaining explicit gate or unavailable lowering: raise ValueError('baseline must be a completed census'),none,pending
-51a54a96bb,tools/eval/whole_image/scope_affected.py:34,Remaining explicit gate or unavailable lowering: raise ValueError('expected relocatable BPF ELF64'),none,pending
-51a54a96bb,tools/eval/whole_image/scope_affected.py:46,Remaining explicit gate or unavailable lowering: if table[9]!=24:raise ValueError('unexpected symbol table stride'),none,pending
-51a54a96bb,tools/eval/whole_image/scope_affected.py:69,Remaining explicit gate or unavailable lowering: if row['id']in required:raise ValueError('unchanged compiled object unavailable: '+str(path)),none,pending
-51a54a96bb,tools/eval/whole_image/hub_checks.py:144,Remaining explicit gate or unavailable lowering: raise RuntimeError('full watcher assembly census is unavailable: '+str(active_catalog)),none,pending
-51a54a96bb,tools/eval/whole_image/hub_checks.py:235,Remaining explicit gate or unavailable lowering: else: raise RuntimeError('compiled dependency closure did not settle'),none,pending
-51a54a96bb,tools/eval/whole_image/hub_checks.py:330,Remaining explicit gate or unavailable lowering: if index in seen:raise RuntimeError('duplicate scoped load evidence'),none,pending
-51a54a96bb,tools/eval/whole_image/hub_checks.py:333,Remaining explicit gate or unavailable lowering: if seen!=set(ready):raise RuntimeError('missing scoped load triplets'),none,pending
-51a54a96bb,tools/eval/whole_image/hub_checks.py:336,Remaining explicit gate or unavailable lowering: if row['admitted']!=recovered[index]['admitted'] or row['own_body_verdict']!=recovered[index]['own_body_verdict']:raise RuntimeError('scoped own-body evidence differs'),none,pending
-51a54a96bb,tools/eval/whole_image/run.py:1439,Remaining explicit gate or unavailable lowering: if names!=set(selection['requested']):raise ValueError('resumed diagnostic changed its selected roots'),none,pending
-51a54a96bb,tools/eval/whole_image/run.py:1602,Remaining explicit gate or unavailable lowering: raise ValueError('saved diagnostic report changed its selected roots'),none,pending
-51a54a96bb,tools/eval/whole_image/run.py:1054,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'loaders still missing records after individual guest retry: {pending}'),none,pending
-51a54a96bb,tools/eval/whole_image/run.py:1000,Remaining explicit gate or unavailable lowering: raise ValueError('zstd result stream requires its frozen result-codec'),none,pending
-51a54a96bb,tools/eval/whole_image/component_census.py:480,"Remaining explicit gate or unavailable lowering: raise ValueError('whole-image component census needs --component-config with matching source_ir, catalog and compiler recipe')",none,pending
-51a54a96bb,tools/eval/whole_image/component_census.py:495,Remaining explicit gate or unavailable lowering: raise ValueError('component census needs --kernel-build or an image in its recipe'),none,pending
-51a54a96bb,tools/aot/build.py:206,Remaining explicit gate or unavailable lowering: raise RuntimeError('unhandled native Kbuild producer: '+shlex.join(args)),none,pending
-51a54a96bb,tools/aot/build.py:248,Remaining explicit gate or unavailable lowering: raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o'),none,pending
-51a54a96bb,tools/aot/native_sequence_probe.py:242,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'AOT differential comparison failed: {checks!r}'),none,pending
-51a54a96bb,tools/aot/native_sequence_probe.py:352,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'AOT boot differential comparison failed: {status!r}'),none,pending
+51a54a96bb,tools/eval/whole_image/hub_sources.py:51,Remaining explicit gate or unavailable lowering: raise ValueError('frozen runner has no unique assembly pass recipe'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/context_admit.py:10,Remaining explicit gate or unavailable lowering: selected=[r for r in rows if r['reason']=='native-entry: emitted_native_contract_context_contract'];assert len(selected)==22,none,remaining in final image
+51a54a96bb,tools/eval/whole_image/context_admit.py:19,"Remaining explicit gate or unavailable lowering: assert all(p.is_file()for p in [source,obj,fields])",none,remaining in final image
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:15,Remaining explicit gate or unavailable lowering: raise ValueError('unknown verdict scope: '+scope),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:31,Remaining explicit gate or unavailable lowering: if len(old)!=len(before):raise ValueError('duplicate earlier original'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:33,Remaining explicit gate or unavailable lowering: if len(set(names))!=len(names):raise ValueError('duplicate current original'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:34,Remaining explicit gate or unavailable lowering: if not set(names)<=old.keys():raise ValueError('unmatched current original'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/checkpoint_delta.py:87,Remaining explicit gate or unavailable lowering: raise ValueError('baseline must be a completed census'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/scope_affected.py:34,Remaining explicit gate or unavailable lowering: raise ValueError('expected relocatable BPF ELF64'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/scope_affected.py:46,Remaining explicit gate or unavailable lowering: if table[9]!=24:raise ValueError('unexpected symbol table stride'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/scope_affected.py:69,Remaining explicit gate or unavailable lowering: if row['id']in required:raise ValueError('unchanged compiled object unavailable: '+str(path)),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/hub_checks.py:144,Remaining explicit gate or unavailable lowering: raise RuntimeError('full watcher assembly census is unavailable: '+str(active_catalog)),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/hub_checks.py:235,Remaining explicit gate or unavailable lowering: else: raise RuntimeError('compiled dependency closure did not settle'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/hub_checks.py:330,Remaining explicit gate or unavailable lowering: if index in seen:raise RuntimeError('duplicate scoped load evidence'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/hub_checks.py:333,Remaining explicit gate or unavailable lowering: if seen!=set(ready):raise RuntimeError('missing scoped load triplets'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/hub_checks.py:336,Remaining explicit gate or unavailable lowering: if row['admitted']!=recovered[index]['admitted'] or row['own_body_verdict']!=recovered[index]['own_body_verdict']:raise RuntimeError('scoped own-body evidence differs'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/run.py:1439,Remaining explicit gate or unavailable lowering: if names!=set(selection['requested']):raise ValueError('resumed diagnostic changed its selected roots'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/run.py:1602,Remaining explicit gate or unavailable lowering: raise ValueError('saved diagnostic report changed its selected roots'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/run.py:1054,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'loaders still missing records after individual guest retry: {pending}'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/run.py:1000,Remaining explicit gate or unavailable lowering: raise ValueError('zstd result stream requires its frozen result-codec'),none,remaining in final image
+51a54a96bb,tools/eval/whole_image/component_census.py:480,"Remaining explicit gate or unavailable lowering: raise ValueError('whole-image component census needs --component-config with matching source_ir, catalog and compiler recipe')",none,remaining in final image
+51a54a96bb,tools/eval/whole_image/component_census.py:495,Remaining explicit gate or unavailable lowering: raise ValueError('component census needs --kernel-build or an image in its recipe'),none,remaining in final image
+51a54a96bb,tools/aot/build.py:206,Remaining explicit gate or unavailable lowering: raise RuntimeError('unhandled native Kbuild producer: '+shlex.join(args)),none,remaining in final image
+51a54a96bb,tools/aot/build.py:248,Remaining explicit gate or unavailable lowering: raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o'),none,remaining in final image
+51a54a96bb,tools/aot/native_sequence_probe.py:242,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'AOT differential comparison failed: {checks!r}'),none,remaining in final image
+51a54a96bb,tools/aot/native_sequence_probe.py:352,Remaining explicit gate or unavailable lowering: raise RuntimeError(f'AOT boot differential comparison failed: {status!r}'),none,remaining in final image
