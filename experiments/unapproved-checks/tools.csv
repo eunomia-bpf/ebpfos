@@ -563,7 +563,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:101,native data binding missing,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:106,native callee binding changed,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:110,native alias binding missing,none,deleted
-51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:116,Remaining: source ABI must be retained before optimization,none,pending
+51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:116,source ABI must be retained before optimization,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_integer_record.py:54,missing original native result ABI refusal,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_integer_record.py:61,record argument ABI refusal changed,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_integer_record.py:71,insufficient available memory,none,deleted

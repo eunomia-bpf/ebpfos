@@ -318,6 +318,30 @@ def main():
   run(['clang-18',prepared,w/'epoch-harness.c','-no-pie','-o',w/'prepared-native']);run([w/'prepared-native'])
   checks.append(dict(native_epoch_accessors=1,changed_selection=True,llvm_name_collision=True,unreferenced_new_declarations=True,
                      scope='host compilation and shared native storage; no epoch publication'))
+  missing_records=w/'old-requested-records.json'
+  old_request=json.loads(requested.read_text());old_request['records'][0].update(file=str(w/'before-epoch.c'),debug_file=str(w/'before-epoch.c'))
+  missing_records.write_text(json.dumps(old_request))
+  (w/'no-accessor.c').write_text('unsigned unrelated(void){return 13;}')
+  run(['clang-18','-O0','-g','-gdwarf-4','-emit-llvm','-c',w/'no-accessor.c','-o',w/'no-accessor.bc'])
+  run([native_epoch,w/'before-epoch.bc',missing_records,w/'no-accessor.bc',no_roots,prepared,w/'prepared.tsv',w/'prepared-roots.txt',prepared_report])
+  details=json.loads(prepared_report.read_text())
+  assert details['selected_accessors']==1 and details['source_accessors']==0 and details['native_generations']==0
+  assert details['unavailable_accessors']==[dict(function='accessor',status='source_definition_unavailable')]
+  assert not (w/'prepared.tsv').read_text()
+  (w/'only-original-main.c').write_text('unsigned accessor(unsigned);int main(void){return accessor(1)!=19;}')
+  run(['clang-18',prepared,w/'only-original-main.c','-no-pie','-o',w/'only-original-check']);run([w/'only-original-check'])
+  # A newly selected definition can be emitted without a pre-existing old
+  # body. Its generated versions still bind to the actual original storage.
+  (w/'new-accessor.c').write_text(epoch_source.replace('accessor(', 'new_accessor('))
+  run(['clang-18','-O0','-g','-gdwarf-4','-emit-llvm','-c',w/'new-accessor.c','-o',w/'new-accessor.bc'])
+  new_request=json.loads(requested.read_text());new_request['records'][0].update(file=str(w/'new-accessor.c'),debug_file=str(w/'new-accessor.c'))
+  (w/'new-requested.json').write_text(json.dumps(new_request))
+  run([native_epoch,w/'before-epoch.bc',no_roots,w/'new-accessor.bc',w/'new-requested.json',prepared,w/'prepared.tsv',w/'prepared-roots.txt',prepared_report])
+  details=json.loads(prepared_report.read_text());assert details['source_accessors']==1 and not details['unavailable_accessors']
+  name,first,second=(w/'prepared.tsv').read_text().strip().split('\t');assert name=='new_accessor'
+  (w/'new-accessor-main.c').write_text('unsigned accessor(unsigned);unsigned first(unsigned) __asm__("'+first+'");unsigned second(unsigned) __asm__("'+second+'");int main(void){return accessor(1)!=19 || first(2)!=21 || second(3)!=24;}')
+  run(['clang-18',prepared,w/'new-accessor-main.c','-no-pie','-o',w/'new-accessor-check']);run([w/'new-accessor-check'])
+  checks.append(dict(unavailable_native_source_recorded=True,new_definition_versions_native_host=True,scope='host generation and actual storage; no binding or publication claim'))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
 
 if __name__=='__main__':main()

@@ -117,10 +117,13 @@ int main(int argc,char **argv)try {
   imported[&alias]=original;
  }
  std::ofstream manifest(argv[6]),roots(argv[7]);if(!manifest||!roots)throw std::runtime_error("native output unavailable");
- SmallVector<GlobalValue *,64> keep;json::Array functions,getters;unsigned index=0;
+ SmallVector<GlobalValue *,64> keep;json::Array functions,getters,unavailable;unsigned index=0;
  for(auto &name:selected) {
   auto *original=old->getFunction(name),*candidate=next->getFunction(name);
-  if(!original||!candidate||original->isDeclaration()||candidate->isDeclaration())throw std::runtime_error("source ABI must be retained before optimization: "+name);
+  if(!original)if(auto *alias=old->getNamedAlias(name))original=dyn_cast<Function>(alias->getAliaseeObject());
+  if(!candidate||candidate->isDeclaration()){
+   unavailable.push_back(json::Object{{"function",name},{"status","source_definition_unavailable"}});continue;
+  }
   std::string versions[2];roots<<name<<'\n';
   for(unsigned generation=0;generation<2;++generation) {
    auto prefix="__ebpfos_epoch_v"+std::to_string(generation+1)+"_"+std::to_string(index);
@@ -135,14 +138,14 @@ int main(int argc,char **argv)try {
   }
   manifest<<name<<'\t'<<versions[0]<<'\t'<<versions[1]<<'\n';
   functions.push_back(json::Object{{"source",name},{"function",name},{"first",versions[0]},{"second",versions[1]},
-   {"status","compiled_ir"},{"entry_offset",ebpfos::native_set::nativeEntryLandingPadBytes(*original)}});++index;
-  if(auto observer=getter(*original,before)) {
+   {"status","compiled_ir"},{"entry_offset",original?json::Value(ebpfos::native_set::nativeEntryLandingPadBytes(*original)):json::Value(nullptr)}});++index;
+  if(original)if(auto observer=getter(*original,before)) {
    (*observer)["first"]=versions[0];(*observer)["second"]=versions[1];getters.push_back(std::move(*observer));
   }
  }
  appendToCompilerUsed(*old,keep);write(*old,argv[5]);
  report(argv[8],json::Object{{"contract",std::move(contract)},{"original_population",std::move(before)},
   {"candidate_population",std::move(after)},{"functions",std::move(functions)},{"getters",std::move(getters)},
-  {"source_accessors",selected.size()},{"native_generations",2},{"shared_original_storage",true},
+  {"selected_accessors",selected.size()},{"source_accessors",index},{"unavailable_accessors",std::move(unavailable)},{"native_generations",index?2:0},{"shared_original_storage",true},
   {"scope","native staged epoch preparation; no publication or verifier admission"}});return 0;
 }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
