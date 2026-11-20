@@ -879,3 +879,11 @@ the shared guest launcher with four CPUs and its normal boot arguments. Those
 arguments do not disable protections. verified-census reuses the retained
 lowered corpus and refreshes its Native bindings, with6144MiB/4loads/60CPU-seconds
 unchanged. This is preparation, not a build/boot/census execution claim.
+
+Kernelca635894e deletes two missed pre-kernel admission checks from the added
+bpf_program__set_ebpfos_field_accesses API: object load state and a pointer/count
+consistency refusal. The setter keeps the supplied fields/count exactly as
+before; ordinary upstream libbpf setters and kernel operations remain unchanged.
+These added policy checks had no approving operator sentence. Focused compilation
+uses the existing resolve_btfids/libbpf build in the sole retained tree; no image
+or guest is selected. Measurement definitions and census defaults stay unchanged.
