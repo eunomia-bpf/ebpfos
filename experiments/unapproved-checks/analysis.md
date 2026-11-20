@@ -557,3 +557,19 @@ periods, program/module references, real publication errors and their retry
 handling remain. The compatibility range entry remains non-refusing. These
 deletions do not establish sleeping-frame or escaped-pointer lifetime proofs.
 Configured objects and enabled PLT syntax need confirmation after this batch.
+
+Job1061 passed in11.48 seconds on actual parent6340deb21a/kernelfa8559bb1:
+configured verifier/BTF/eBPFOS objects, controller syntax, and enabled-feature
+syntax controls. Kernela54d02aad then deletes the unused arch_prepare_bpf_call
+marshaller, its declaration and weak fallback: its generated callback-result
+test/fallback branch has no active caller. Kernel2c77a83f1 removes unused native
+call-context obligation bits and the borrowed-RCU invocation adapters left
+after their publication consumer was deleted. The ordinary upstream recursion,
+RCU, run-context and statistics paths remain. Kernel548-style comment cleanup
+is recorded by the actual following tip; these source steps need compilation.
+
+The current CSV consolidates three duplicate padding/witness descriptions and
+one two-stage name-buffer removal into one row per original source location.
+The name-buffer row retains both steps:0407 removed whole-BTF refusal, c522
+removed the remaining optional-metadata cutoff. Earlier commits and every raw
+job observation remain available. Current inventory is298 unique locations.
