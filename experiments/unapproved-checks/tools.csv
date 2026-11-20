@@ -42,3 +42,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/jobs/__init__.py:207,Defers job launch below fixed free-memory and workspace/scratch-disk thresholds,none,deleted
 51a54a96bb,tools/jobs/__main__.py:35,Rejects submission without a nonempty command before Pueue receives it,none,deleted
 51a54a96bb,tools/jobs/__main__.py:40,Rejects a nonpositive memory reference before Pueue receives it,none,deleted
+51a54a96bb,tools/eval/live_summary.py:90,Suppresses batch outcomes when receipt membership differs from the plan,none,deleted
+51a54a96bb,tools/eval/live_summary.py:94,Suppresses batch outcomes after native-output mismatch,none,deleted
