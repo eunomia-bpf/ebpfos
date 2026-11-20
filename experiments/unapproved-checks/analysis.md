@@ -380,3 +380,16 @@ KOperation opcode's participation in the ordinary-call capability gate.
 Architecture/opcode/ELF/recovery semantics and the original ordinary-call
 capability check remain. No compiled instruction or native call path changes.
 Confirmation for these latest verifier-only changes follows.
+
+Job1048 PASS: actual parent17d2aa17e8/kernel2d25f123b,9.37 seconds,
+16 workers/12GiB. This compiled the changed verifier object, with no guest.
+
+Kernel fd662c107 removes the extra call-exception metadata preflight before
+JIT emission and its two inactive instruction/subprogram traversals. The CFG
+annotation remains a non-refusing note; actual JIT emission still uses the
+existing recovery decoder. The inactive loop-contract error adapter is also
+replaced by its metadata note. Kernel cceb99587 removes unused field-authority
+load metadata: its copy/allocation failure could still reject a program even
+though no authority checker consumes the bytes. The auxiliary list and cleanup
+are removed; the UAPI fields remain accepted for existing producers. Empty
+trusted-load and native-attribute checking remnants are removed too.
