@@ -194,3 +194,10 @@ kernel/ebpfos/syscall_kfuncs.h,32,7538567c23,Inactive adapter for the deleted se
 kernel/ebpfos/user_access_window.c,136,7538567c23,Inactive adapter for the deleted service context admission (window_context_filter),none,none,removed,eab6ab21d
 kernel/ebpfos/wrmsr.c,135,7538567c23,Inactive adapter for the deleted service context admission (wrmsr_context_filter),none,none,removed,eab6ab21d
 kernel/ebpfos/component_context.h,7,7538567c23,"Shared component flag, sleepability, tracing attach-type and program-type domain admission predicate",none,none,removed,eab6ab21d
+kernel/bpf/btf.c,7240,7538567c23,Tracing access to an argument marked unused by target global-function verification,none,none,removed,a7eb33391
+kernel/bpf/btf.c,7499,7538567c23,Native pointer-cell array metadata traversal refused unknown or zero-stride element layout,none,none,removed,a7eb33391
+kernel/ebpfos/function_entry_calls.h,8,7538567c23,Unused section-name predicate supplying extra noinstr publication-domain policy,none,none,removed,8d0d97c22
+kernel/ebpfos/function_entries.c,485,7538567c23,Module noinstr functions forced through caller scanning even when a reserved entry is available,none,none,removed,8d0d97c22
+kernel/ebpfos/native_result_returns.h,15,7538567c23,Inactive whole-program two-result exit writer-presence and first-result condition,none,none,removed,161e4baee
+kernel/ebpfos/native_result_returns.h,21,7538567c23,Inactive two-result exit branch-bypass restriction,none,none,removed,161e4baee
+kernel/ebpfos/native_result_returns.h,31,7538567c23,Inactive two-result exit instruction-shape and doubleword-immediate truncation admission,none,none,removed,161e4baee

@@ -334,3 +334,28 @@ descriptors remain; opcode/payload checks, proof expansion, faithful native
 emission and its architecture requirements are unchanged. This also removes
 the stale header comment claiming deleted native-closure checks were mandatory.
 The full upstream-diff inventory is still in progress.
+
+Job1046 PASS: actual parent55b9b282f8/kernel eab6ab21d,5.45 seconds,
+16 workers/12GiB, eBPFOS objects and controller syntax. This confirms the
+domain-filter deletions without a kernel/image/base link or guest.
+
+Kernel a7eb33391 removes a separate tracing-context denial for a formal marked
+unused by the target verifier. It restores the ordinary BTF-context path.
+Unknown/zero-stride native array metadata now yields WALK_SCALAR rather than
+refusing verification; it supplies no pointer identity or capability.
+
+Kernel8d0d97c22 removes the module-noinstr section policy that bypassed an
+available existing entry reservation and forced caller rewriting. All sections
+now use the same reservation lookup, with the existing caller mechanism when
+no reservation exists. Kernel161e4baee deletes an inactive two-register return
+admission traversal, including writer-presence, branch-bypass and instruction
+shape conditions; it had no caller. Instruction-semantic descriptors stay.
+
+Additional scope reviewed here includes the non-x86 text-poke signature
+adapters; ordinary subsystem owner/lifetime hooks in fs, socket, scheduler,
+fork/exit/namespace/cgroup and io_uring; module-section allocation/finalization;
+and script section/exception relocation handling. Operation allocation errors
+and errors returned by existing module/BTF APIs are not independent admission
+policies. Upstream btf_populate_kfunc_set already contains the count-overflow,
+filter-count and duplicate module-hook conditions; their moved forms are not
+project additions. The overall262-file source review is still in progress.
