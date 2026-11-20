@@ -482,3 +482,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_snapshot.py:100,Requires exact saved summary cardinality before snapshotting a finite batch,none,deleted
 51a54a96bb,tools/aot/replace.py:150,Refuses patch-table relocation without an explicitly supplied decoder,none,deleted
 51a54a96bb,tools/aot/alternatives.py:204,Refuses code retirement ranges before applying ordinary physical byte slicing,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_callx_report.py:41,Requires exact class before and after cardinality before reporting observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_callx_report.py:45,Requires exact scope-readback coverage before reporting indirect-call compiler output,none,deleted

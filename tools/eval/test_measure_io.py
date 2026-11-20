@@ -1025,6 +1025,15 @@ class MeasurementIOAssertions:
             with patch.object(sys, 'argv', ['callx-report', '--config', str(config), '--out', str(out)]), \
                     patch('sys.stdout', io.StringIO()):
                 scope_callx_report.main()
+            (class_raw/'compilation.json').write_text(json.dumps([row for row in facts if row['mode']=='before']))
+            (root/'scope.jsonl').write_text('')
+            with patch.object(sys,'argv',['scope-callx-report','--config',str(config),'--out',str(out)]),patch('sys.stdout',io.StringIO()):
+                scope_callx_report.main()
+            partial=table(out/'functions.csv')
+            self.assertTrue(all(row['after_compiled']=='' and row['observed_tier']=='unrecorded' for row in partial))
+            self.assertEqual(table(out/'results.csv')[0]['losses'],'0')
+            self.assertEqual(table(out/'failure-classes.csv'),[])
+
             self.assertEqual([(r['function'], r['observed_tier']) for r in table(out/'functions.csv')],
                              [('g', 'uncompiled'), ('μ,f', 'D')])
             self.assertEqual(table(out/'all_retained-functions-001.csv')[0]['observed_tier'], 'D')

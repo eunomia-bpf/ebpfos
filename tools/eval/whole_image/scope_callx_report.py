@@ -36,20 +36,18 @@ def main():
     after = {r['function']: r for r in records if r['mode'] == 'after'}
     selected = json.loads(Path(config['selection']).read_text())
     names = {r['function'] for r in selected}
-    if set(before) != names or set(after) != names or len(records) != 2 * len(names):
-        raise ValueError('the class experiment is incomplete')
     class_scope = {r['function']: r for line in Path(config['class_scope']).read_text().splitlines()
                    if (r := json.loads(line))}
-    if set(class_scope) != {n for n in names if after[n]['compiled']}:
-        raise ValueError('scope readback is incomplete')
-    functions = []
+    requested_names=set(names)
+    names |= before.keys() | after.keys() | class_scope.keys()    functions = []
     for name in sorted(names):
-        a, b, old = before[name], after[name], current[name]
-        functions.append(dict(function=name, source_id=b['source_id'],
-                              before_compiled=a['compiled'], after_compiled=b['compiled'],
-                              before_stage=a['stage'], after_stage=b['stage'],
-                              saved_current_compiled=old['compiled'], saved_current_stage=old['compiler_stage'],
-                              observed_tier=tier(class_scope[name]) if b['compiled'] else 'uncompiled',
+        a,b,old=before.get(name,{}),after.get(name,{}),current.get(name,{})
+        functions.append(dict(function=name,source_id=b.get('source_id'),requested=name in requested_names,
+                              before_compiled=a.get('compiled'),after_compiled=b.get('compiled'),
+                              before_stage=a.get('stage'),after_stage=b.get('stage'),
+                              saved_current_compiled=old.get('compiled'),saved_current_stage=old.get('compiler_stage'),
+                              observed_tier=(tier(class_scope.get(name,{})) if b.get('compiled') is True else
+                                             'uncompiled' if b.get('compiled') is False else 'unrecorded'),
                               tier_complete=False, verifier_admission='not_run'))
     write_csv(out/'functions.csv', functions)
     cohorts = json.loads(Path(config['frozen']).read_text())
@@ -57,24 +55,24 @@ def main():
     for label, cohort in cohorts.items():
         affected = names & set(cohort)
         frozen_rows.append(dict(cohort=label, names=len(cohort), affected_names=len(affected),
-                                class_before=sum(before[n]['compiled'] for n in affected),
-                                class_after=sum(after[n]['compiled'] for n in affected),
-                                saved_current_compiled=sum(current[n]['compiled'] for n in affected),
-                                losses_vs_saved_current=sum(current[n]['compiled'] and not after[n]['compiled']
+                                class_before=sum(before.get(n,{}).get('compiled') is True for n in affected),
+                                class_after=sum(after.get(n,{}).get('compiled') is True for n in affected),
+                                saved_current_compiled=sum(current.get(n,{}).get('compiled') is True for n in affected),
+                                losses_vs_saved_current=sum(current.get(n,{}).get('compiled') is True and after.get(n,{}).get('compiled') is False
                                                             for n in affected)))
     write_csv(out/'class-frozen.csv', frozen_rows)
     failures = Counter(r['stage'] for r in after.values() if not r['compiled'])
-    write_csv(out/'failure-classes.csv', [dict(rank=i+1, stage=s, functions=n)
-                                         for i, (s, n) in enumerate(failures.most_common())])
+    write_table(out/'failure-classes.csv',[dict(rank=i+1,stage=s,functions=n)
+                                         for i,(s,n) in enumerate(failures.most_common())],['rank','stage','functions'])
     summaries = [dict(step='C_class', names=len(names), compiled_before=sum(r['compiled'] for r in before.values()),
                       compiled_after=sum(r['compiled'] for r in after.values()),
-                      gains=sum(not before[n]['compiled'] and after[n]['compiled'] for n in names),
-                      losses=sum(before[n]['compiled'] and not after[n]['compiled'] for n in names)),
+                      gains=sum(before.get(n,{}).get('compiled') is False and after.get(n,{}).get('compiled') is True for n in names),
+                      losses=sum(before.get(n,{}).get('compiled') is True and after.get(n,{}).get('compiled') is False for n in names)),
                  dict(step='C_class_vs_saved_current', names=len(names),
-                      compiled_before=sum(current[n]['compiled'] for n in names),
-                      compiled_after=sum(after[n]['compiled'] for n in names),
-                      gains=sum(not current[n]['compiled'] and after[n]['compiled'] for n in names),
-                      losses=sum(current[n]['compiled'] and not after[n]['compiled'] for n in names))]
+                      compiled_before=sum(current.get(n,{}).get('compiled') is True for n in names),
+                      compiled_after=sum(after.get(n,{}).get('compiled') is True for n in names),
+                      gains=sum(current.get(n,{}).get('compiled') is False and after.get(n,{}).get('compiled') is True for n in names),
+                      losses=sum(current.get(n,{}).get('compiled') is True and after.get(n,{}).get('compiled') is False for n in names))]
     for label, key in [('all_retained', 'retained_raw'), ('new_backend_frozen', 'retained_new_backend_raw')]:
         raw = Path(config[key])
         rows = list(map(json.loads, (raw/'functions.jsonl').read_text().splitlines()))
