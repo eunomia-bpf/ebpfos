@@ -86,18 +86,18 @@ static void probe(int fd,long seek,long ioctl_tag,long step,long other)
 /* These programs use ordinary map helpers, not any selected method. */
 #define INS(C,D,S,O,V) ((struct bpf_insn){.code=(C),.dst_reg=(D),.src_reg=(S),.off=(O),.imm=(V)})
 static int helper_baseline[2];
-static void helper_control(int map,int update,int private_table)
+static void helper_control(int map,int update,int private_table,int supported_methods)
 {
  struct bpf_insn code[16];unsigned n=0;
  code[n++]=INS(BPF_ST|BPF_MEM|BPF_W,10,0,-4,0);
- if(update){code[n++]=INS(BPF_ST|BPF_MEM|BPF_DW,10,0,-24,0);code[n++]=INS(BPF_ST|BPF_MEM|BPF_DW,10,0,-16,0);}
+ if(update==1){code[n++]=INS(BPF_ST|BPF_MEM|BPF_DW,10,0,-24,0);code[n++]=INS(BPF_ST|BPF_MEM|BPF_DW,10,0,-16,0);}
  code[n++]=INS(BPF_LD|BPF_DW|BPF_IMM,1,BPF_PSEUDO_MAP_FD,0,map);code[n++]=INS(0,0,0,0,0);
  code[n++]=INS(BPF_ALU64|BPF_MOV|BPF_X,2,10,0,0);code[n++]=INS(BPF_ALU64|BPF_ADD|BPF_K,2,0,0,-4);
- if(update){
+ if(update==1){
   code[n++]=INS(BPF_ALU64|BPF_MOV|BPF_X,3,10,0,0);code[n++]=INS(BPF_ALU64|BPF_ADD|BPF_K,3,0,0,-24);
   code[n++]=INS(BPF_ALU64|BPF_MOV|BPF_K,4,0,0,BPF_ANY);
  }
- code[n++]=INS(BPF_JMP|BPF_CALL,0,0,0,update?BPF_FUNC_map_update_elem:BPF_FUNC_map_lookup_elem);
+ code[n++]=INS(BPF_JMP|BPF_CALL,0,0,0,update==2?BPF_FUNC_map_delete_elem:update?BPF_FUNC_map_update_elem:BPF_FUNC_map_lookup_elem);
  if(!update){
   code[n++]=INS(BPF_JMP|BPF_JEQ|BPF_K,0,0,2,0);
   code[n++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,1);code[n++]=INS(BPF_JMP|BPF_EXIT,0,0,0,0);
@@ -107,11 +107,14 @@ static void helper_control(int map,int update,int private_table)
  static char log[65536];memset(log,0,sizeof(log));
  LIBBPF_OPTS(bpf_prog_load_opts,opts,.log_buf=log,.log_size=sizeof(log),.log_level=2,.prog_flags=BPF_F_SLEEPABLE);
  int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,update?"map_write":"map_read","GPL",code,n,&opts);
- char path[64];snprintf(path,sizeof(path),"/output/helper-%s-%s.log",private_table?"private":"array",update?"update":"lookup");FILE *f=fopen(path,"w");if(f){fwrite(log,1,strnlen(log,sizeof(log)),f);fclose(f);}
+ char path[64];snprintf(path,sizeof(path),"/output/helper-%s-%s.log",private_table?"private":"array",update==2?"delete":update?"update":"lookup");FILE *f=fopen(path,"w");if(f){fwrite(log,1,strnlen(log,sizeof(log)),f);fclose(f);}
+ if(supported_methods) check("helper_method_load",fd>=0,1);
  if(fd<0){check("helper_cold_refusal",private_table&&helper_baseline[update]&&errno==EINVAL,1);return;}
  LIBBPF_OPTS(bpf_test_run_opts,run);
  check("helper_test_run",result(bpf_prog_test_run_opts(fd,&run)),0);
- check(private_table?(update?"helper_update_refused":"helper_lookup_private"):(update?"helper_array_update":"helper_array_lookup"),run.retval,private_table?(update?(uint32_t)-EOPNOTSUPP:0):(update?0:1));
+ check(supported_methods?(update==2?"helper_delete":"helper_update"):
+       private_table?(update?"helper_update_refused":"helper_lookup_private"):(update?"helper_array_update":"helper_array_lookup"),
+       run.retval,supported_methods?0:private_table?(update?(uint32_t)-EOPNOTSUPP:0):(update?0:1));
  if(!private_table)helper_baseline[update]=1;
  close(fd);
 }
@@ -128,7 +131,7 @@ static struct bpf_link_info inspect(int link)
  struct bpf_link_info info={};uint32_t size=sizeof(info);check("link_info",result(bpf_link_get_info_by_fd(link,&info,&size)),0);
  check("entry_link",info.type,BPF_LINK_TYPE_ENTRY);check("two_operations",info.entry.operations_count,2);return info;
 }
-int main(void)
+int main(int argc,char **argv)
 {
  table=fopen("/output/operations-entry.csv","w");if(!table)return 2;
  fprintf(table,"check,expected,actual,passed\n");
@@ -143,6 +146,28 @@ int main(void)
  maps[0]=new_map(btf,files,"files_v1");maps[1]=new_map(btf,methods,"methods_v1");
  maps[2]=new_map(btf,files,"files_v2");maps[3]=new_map(btf,methods,"methods_v2");
  maps[4]=new_map(btf,files,"files_mixed");maps[5]=new_map(btf,files,"files_bpf");maps[6]=new_map(btf,files,"unready");
+ if(argc>1&&!strcmp(argv[1],"--map-methods")){
+  check("methods_initial_update",result(populate(maps[1],methods,programs[2],programs[3])),0);
+  uint32_t retained=program_id(programs[2]),key=0;
+  close(programs[2]);programs[2]=-1;
+  helper_control(maps[1],1,1,1);
+  void *value=calloc(1,methods.size);uint64_t observed[2];
+  check("helper_updated_value",result(bpf_map_lookup_elem(maps[1],&key,value)),0);
+  for(int i=0;i<2;++i){memcpy(&observed[i],value+methods.offset[i],8);check("helper_cleared_method",observed[i],0);}
+  int previous=bpf_prog_get_fd_by_id(retained);check("old_map_program_retained",previous>=0,1);close(previous);
+  check("methods_replacement",result(populate(maps[1],methods,programs[6],programs[7])),0);
+  map_ids(maps[1],methods,programs[6],programs[7]);
+  helper_control(maps[1],2,1,1);
+  check("helper_deleted_value",result(bpf_map_lookup_elem(maps[1],&key,value)),-ENOENT);
+  check("methods_reinsert",result(populate(maps[1],methods,programs[6],programs[7])),0);
+  map_ids(maps[1],methods,programs[6],programs[7]);
+  check("syscall_delete",result(bpf_map_delete_elem(maps[1],&key)),0);
+  check("syscall_deleted_value",result(bpf_map_lookup_elem(maps[1],&key,value)),-ENOENT);
+  previous=bpf_prog_get_fd_by_id(retained);check("deleted_map_retains_old_code",previous>=0,1);close(previous);
+  free(value);for(int i=0;i<7;++i)close(maps[i]);
+  for(int i=0;i<9;++i)if(programs[i]>=0)close(programs[i]);
+  close(btf);btf__free(types);btf__free(base);fclose(table);return 0;
+ }
  check("bad_final_member",result(populate(maps[0],files,programs[0],programs[8])),-EPROTOTYPE);
  uint32_t key=0;void *value=calloc(1,files.size);
  check("failed_map_unpublished",result(bpf_map_lookup_elem(maps[0],&key,value)),-ENOENT);
@@ -156,8 +181,8 @@ int main(void)
  check("populate_methods_v2",result(populate(maps[3],methods,programs[6],programs[7])),0);
  check("immutable_map",result(populate(maps[0],files,programs[4],programs[5])),-EBUSY);
  int array=bpf_map_create(BPF_MAP_TYPE_ARRAY,"helper_baseline",sizeof(uint32_t),methods.size,1,NULL);check("helper_array_create",array>=0,1);
- helper_control(array,0,0);helper_control(array,1,0);
- helper_control(maps[1],0,1);helper_control(maps[1],1,1);close(array);
+ helper_control(array,0,0,0);helper_control(array,1,0,0);
+ helper_control(maps[1],0,1,0);helper_control(maps[1],1,1,0);close(array);
  map_ids(maps[0],files,programs[0],programs[1]);map_ids(maps[1],methods,programs[2],programs[3]);
  FILE *device=fopen("/sys/class/misc/v-operations/dev","r");check("device_metadata",device!=NULL,1);
  unsigned major,minor;check("device_numbers",fscanf(device,"%u:%u",&major,&minor),2);fclose(device);

@@ -121,8 +121,29 @@ kernel/ebpfos/operations.c,113,7538567c23,Operations storage outside project mod
 kernel/ebpfos/operations.c,144,7538567c23,Operations storage rejected by additional DATASEC allocation extent preflight,none,none,removed,3a91bbd61
 kernel/ebpfos/operations.c,149,7538567c23,Module section-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
 kernel/ebpfos/operations.c,160,7538567c23,Anchor-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
-kernel/ebpfos/operations.c,316,7538567c23,BPF helper update of an operations map is unimplemented,none,none,pending review,
-kernel/ebpfos/operations.c,317,7538567c23,Deletion of an operations map entry is unimplemented,none,none,pending review,
+kernel/ebpfos/operations.c,316,7538567c23,BPF helper update of an operations map is unimplemented,none,none,removed,13fb13ae9
+kernel/ebpfos/operations.c,317,7538567c23,Deletion of an operations map entry is unimplemented,none,none,removed,13fb13ae9
 kernel/ebpfos/entry_slot_instruction.h,37,7538567c23,Entry relative branch representation outside a signed 32-bit displacement,none,none,pending review,
 kernel/ebpfos/entry_slot_instruction.h,52,7538567c23,Decoded caller displacement outside its original one-byte or four-byte representation,none,none,pending review,
 kernel/ebpfos/function_entry_plt.h,89,7538567c23,Generated PLT branch outside its signed 32-bit displacement representation,none,none,pending review,
+tools/bpf/resolve_btfids/storage_vars.h,23,7538567c23,BTF reconstruction whose reference names a dropped or unavailable type,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,56,7538567c23,Flexible storage eligibility for unresolved or zero-sized elements or depth above 64,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,60,7538567c23,Flexible storage eligibility for incomplete arrays or unsupported embedded member kinds,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,75,7538567c23,Flexible storage expansion without a nonempty struct and a larger allocation,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,77,7538567c23,Flexible storage expansion when tail is a bitfield or not exactly at nominal record end,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,82,7538567c23,Flexible storage expansion without an incomplete array and whole fixed-width elements,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,102,7538567c23,BTF generation when extra storage pass cannot inspect the ELF symbol table,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,104,7538567c23,BTF generation when extra storage pass cannot set pointer width,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,122,7538567c23,Storage variable metadata whose ELF symbol falls outside its section,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,146,7538567c23,BTF generation on a non-VAR storage declaration in the extra pass,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,154,7538567c23,Flexible storage expansion based on predicted allocation size and linkage,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,165,7538567c23,Flexible storage expansion when another ELF allocation overlaps,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,174,7538567c23,Storage VAR and DATASEC cells without a distinct exact ELF allocation and monotone bounded extent,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,191,7538567c23,Declaration annotations attached to an allocation removed by the extra pass,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/storage_vars.h,214,7538567c23,BTF generation when reconstruction changes predicted type IDs or references,none,none,removed,9de9c2943
+tools/bpf/resolve_btfids/main.c,1630,7538567c23,BTF generation on any project storage-normalization refusal,none,none,removed,9de9c2943
+kernel/bpf/syscall.c,1522,7538567c23,Operations-map creation without CAP_BPF from an extra map-type classification,none,none,removed,162729012
+kernel/bpf/syscall.c,5981,7538567c23,Kernel-rule link creation through a kernel-pointer syscall invocation,none,none,removed,162729012
+arch/x86/kernel/alternative.c,2618,7538567c23,Text update with a Native backing comparison mismatch via an added BUG_ON,none,none,removed,b0019be04
+arch/x86/kernel/alternative.c,2620,7538567c23,Cross-page text update with a second Native backing comparison mismatch via an added BUG_ON,none,none,removed,b0019be04
+arch/x86/net/bpf_jit_comp.c,4531,7538567c23,Native-call trampoline emission after a project buffer-position warning,none,none,removed,b0019be04

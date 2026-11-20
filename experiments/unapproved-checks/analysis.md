@@ -111,6 +111,22 @@ validate the new verifier. The final verify-only confirmation must name a guest
 kernel actually built from the completed sweep; it must not substitute an old
 base's labels for that evidence. KOPS has requested no base or image build.
 
+Kernel `13fb13ae9` removes the operations map's unsupported update/delete
+methods. Helper updates and syscall updates use the same existing implementation.
+An empty update restores original callbacks, while deletion also removes the
+queryable entry. Replacement releases the old map references and retains previous
+code journals until the map's final release; cached older bindings can still name
+those programs. The existing code-retirement mechanism owns their eventual release.
+Kernel `47c7bab4c` admits the operations map to the existing sleepable map path.
+No additional context or permission gate is introduced.
+
+The existing operations fixture has a `--map-methods` mode for real helper
+update/delete effects, reinsertion and old-program retention after closing its
+original descriptor. The existing KVM test accepts `methods_only=True`; it does
+not run the historical publication-refusal matrix in that mode. The additional
+object target compiles the product objects and checks the controller's syntax;
+the real KVM run still requires the new guest kernel.
+
 KOperation descriptor null guards, the size-coercion early return, and compiled
 instruction preservation remain. The inventory quotes the operator's November13
 inline-assembly instruction for those protections. At the starting kernel,
@@ -123,3 +139,17 @@ Callback binding retains a loaded program's ordinary entry as its default and
 uses a named compiled export when available, rather than rejecting missing
 project callable metadata. The complete audit and verify-only census remain
 pending; CORE's image build is not ready for handoff.
+
+Job 1036 compiled kernel `47c7bab4c` on parent `e7ec3e800a` and checked the
+operations controller syntax successfully in 9.37 seconds, with 16 workers and
+a 12 GiB budget. The new map-method behavior still needs an actual guest run.
+
+`9de9c2943` removes the whole extra storage VAR/DATASEC filtering pass, including
+its ELF extent, overlap, flexible-tail, depth and reconstructed-ID admission
+conditions. Ordinary BTF construction and per-CPU layout generation remain.
+`162729012` removes the added operations-map capability classification and the
+kernel-pointer refusal on kernel-rule link creation. `b0019be04` removes the
+Native text-backing comparison BUG_ONs and the new native-call trampoline
+position warning/refusal. These checks had no approving operator sentence.
+The custom fixed-width branch encoders and remaining source scope are still
+under review; the inventory is incremental and CORE has no final build handoff.
