@@ -994,3 +994,13 @@ observes declared memory instead of enforcing RLIMIT_AS, so the later census
 will declare24GiB to cover those guests plus packaging/host work; guest/load/CPU
 settings stay6144MiB/4loads/60seconds. No production Source, Native or image was
 rebuilt by this dry-run or the host-fixture submission.
+
+Job1088 passed both existing host nodes at4632a8bda8, kerneld7eaa641d,
+in138.02seconds (pytest2 passed in135.55seconds). Actual retained provider
+packaging kept x*17 despite newer Source x*19, preserving the lowered input
+bytes/mtime and invoking no provider make. Existing normal production and
+concurrent discovery/failure controls also passed. The make graph selects
+reuse only for retained readers. No test node was added. These are host
+integration controls; no production unit, Native, image or guest was built.
+All58 completed job observations1031–1088 are recorded. Kernel inventory and
+frozen measurement definitions/defaults are unchanged.
