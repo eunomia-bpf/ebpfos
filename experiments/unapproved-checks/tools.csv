@@ -300,3 +300,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/component_version.c:78,Refuses component metadata because a tag names an unrequested member,none,deleted
 51a54a96bb,runtime/link/component_version.c:86,Refuses external function metadata before the libbpf loader decides,none,deleted
 51a54a96bb,runtime/link/component_version.c:131,Refuses entry declarations missing from the separate requested member list,none,deleted
+51a54a96bb,tools/aot/batch_control.py:39,Refuses a retained batch report when requested object names are absent,none,deleted
+51a54a96bb,tools/aot/batch_control.py:101,Turns recorded row loss OOM or verdict changes into an additional output gate,none,deleted
+51a54a96bb,tools/aot/replay_batch.py:44,Refuses an empty diagnostic selection before rendering its report,none,deleted
+51a54a96bb,tools/aot/replay_batch.py:71,Turns recorded verdict loss or missing rows into an additional report result gate,none,deleted

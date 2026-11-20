@@ -2484,6 +2484,19 @@ def test_a_batch_control_reads_the_evidence_a_nonzero_batch_left(tmp_path, monke
     summary = json.loads((output/'completeness.json').read_text())
     assert (summary['load_rows'], summary['missing'], summary['loader_rc']) == (1, 1, 1)
     assert code == 1  # the missing row is reported, not swallowed
+    # A report of retained rows adds no second result-equality refusal.
+    reused=SimpleNamespace(census=tmp_path/'census',batch='008',output=tmp_path/'reused',
+        plan=None,objects=['outside'],baseline=None,load_cpu_seconds=60,memory_mib=6144,
+        load_jobs=2,reuse_run=output/'guest/failed-load-1')
+    assert batch_control.run(reused)==0
+    observed=json.loads((reused.output/'completeness.json').read_text())
+    assert observed['planned']==0 and observed['load_rows']==1 and observed['loader_rc'] is None
+    from tools.aot import replay_batch
+    (batch/'../entries.csv').write_text('object,batch,first_diagnostic\na.o,batch-008,other\n')
+    empty=tmp_path/'empty-replay'
+    assert replay_batch.run(SimpleNamespace(census=tmp_path/'census',output=empty,
+        diagnostic='absent',batches=None,objects=None))==0
+    assert json.loads((empty/'replay.json').read_text())==[]
 
 
 def test_an_unchanged_write_leaves_no_temporary_behind(tmp_path):

@@ -39,12 +39,10 @@ def retained(census, diagnostic, batches, objects):
 def run(args):
     census = Path(args.census)
     output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
     chosen = retained(census, args.diagnostic, set(args.batches or ()),
                       set(args.objects or ()))
-    if not chosen:
-        raise SystemExit('no retained entry carries a diagnostic starting '
-                         +repr(args.diagnostic))
-    summaries = []
+    summaries, codes = [], []
     for batch, objects in sorted(chosen.items()):
         folder = census / batch
         plan = [line for line in (folder / 'image.tsv').read_text().splitlines()
@@ -60,15 +58,13 @@ def run(args):
             output=here, reuse_run=None, baseline=None,
             memory_mib=args.memory_mib, load_jobs=args.load_jobs,
             load_cpu_seconds=args.load_cpu_seconds)
-        batch_control.run(options)
+        codes.append(batch_control.run(options))
         summary = json.loads((here / 'completeness.json').read_text())
         summary['objects'] = len(objects)
         summaries.append(summary)
         print(json.dumps(summary), flush=True)
     (output / 'replay.json').write_text(json.dumps(summaries, indent=2) + '\n')
-    lost = sum(len(row.get('lost_verified') or ()) for row in summaries)
-    missing = sum(row['missing'] for row in summaries)
-    return 0 if not (lost or missing) else 1
+    return next((code for code in codes if code), 0)
 
 
 def main():
