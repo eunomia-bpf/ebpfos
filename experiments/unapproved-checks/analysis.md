@@ -585,3 +585,19 @@ retain their guard; run-context setup/restore and statistics pairing stay.
 The CSV cites the added replacement call at original4279, rather than calling
 the pre-existing upstream emitter a project-added check. Current inventory is
 299 unique locations; the latest x86 change needs focused compilation.
+
+Job1063 passed in5.45 seconds on actual parentfb050fee74/kernel9639e9de4,
+confirming the changed x86 JIT objects. Kernel049112935 deletes the unused
+publication nullable-argument query and its extra module-namespace refusal;
+the verifier still acquires its actual BTF/module reference during argument
+preparation. The orphan publication-only unused-argument predicate is removed
+next. No pointer identity is invented to replace a failed real type lookup.
+
+Job1064 passed in16.31 seconds on actual parentd5ed02a5e0/kernela722dceaf,
+confirming configured BPF/eBPFOS/x86 JIT objects after the readback deletion.
+Kernel66bc070c2 restores upstream modpost section-check classification: the
+project had broadened mismatch checks to suffixed special-text sections.
+This removes the added checker scope while retaining actual linker placement
+support in the linker script. The modpost source now matches upstream in this
+file; its host-tool compilation is the next focused confirmation. Current
+inventory is304 unique original locations, with the rel8 case still open.
