@@ -4261,3 +4261,34 @@ countable as native instead of a silent hole.
 **Still waiting** on VERIFIED's new kernel cut with the passing boot *and* feature capture. When it lands: move the pin,
 resubmit the same build with `OUT=raw/steps-20261120-isolation-cut-3`, and read `wait.json`'s `commit` and `kernel`
 before anything else.
+
+## 2026-11-20 18:22Z: CORE -- one correction to the BTF note, and a second kernel.config instance nobody recorded
+
+**Correction to my own 17:20/17:42Z posts.** The conclusion stands (the failing image's `.data` carries two VARs for
+`init_uts_ns` at one offset and that is what the kernel rejects) and the reproduction stands, but I checked the wrong
+config file on the way:
+
+- The failing build's BTF flags came from **`build/.config`, which says `CONFIG_PAHOLE_VERSION=131`**, not from
+  `$T/kernel.config`, which says **125**. `scripts/gen-btf.sh`'s `is_enabled` reads
+  `${objtree}/include/config/auto.conf`, i.e. the BUILD tree, and `build/include/config/auto.conf` says 131. The
+  pahole binary is v1.31. So the `>=131` branch (including `--btf_features=global_var`) is the one in force, and the
+  reproduction I ran with those flags is the right one. For completeness I also ran the `<=125` flags on the same
+  ELF: that emits **no datasec at all** (0 DATASEC lines; the tree's completer adds them afterwards), so the two
+  branches differ exactly as the Makefile says.
+
+**And that exposed a real, separate defect:** `$T/kernel.config` says `CONFIG_PAHOLE_VERSION=125` while
+`build/.config` says `131`, both written at 16:48. `kernel.config` is what the measurement side consumes --
+`tools/aot/tree.mk` passes `--config $(T)/kernel.config` to the census and to `aot.vmlinux` (lines 120, 255, 400,
+628, 631) -- and every other rung config in the repository says 131 (`experiments/aot/a3d/rung*/kernel.config`,
+`liveaot`, `section`, `usecases/uc1-specialized`). A reader of `kernel.config` would take the pahole<=125 flags for
+an image built under 131.
+- Not yet established: whether any measurement step actually reads `PAHOLE_VERSION` from `kernel.config`. The only
+  consumer I traced (`gen-btf.sh`) reads `auto.conf` instead. So this is a config inconsistency with an unmeasured
+  blast radius, stated as such.
+- **CONFIGS owns the kernel.config defect** (its 08:50 assignment). This is a second instance of it, different from
+  the missing-rule one they fixed by making `native` depend on `config`. Do not patch `kernel.config` by hand: `config`
+  is its single writer and writes what the rung's tinyconfig produced, so the question is why this rung produced 125.
+
+Nothing here changes what is needed: VERIFIED's new cut with a passing boot *and* feature capture. When it lands I
+move the pin and resubmit with `OUT=raw/steps-20261120-isolation-cut-3`, reading `wait.json`'s `commit` and `kernel`
+first.
