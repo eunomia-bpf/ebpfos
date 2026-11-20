@@ -66,15 +66,14 @@ def complete_script(script, sections):
     for target, rows in additions.items():
         match = re.search(r'(?<![\w.])' + re.escape(target) + r'\s*:[^{]*\{', script)
         if not match:
-            raise ValueError('native linker script lacks output section ' + target)
+            continue
         begin = match.end() - 1
         end = closing(script, begin, '{', '}')
         boundary = {'.data': '_edata', '.bss': '__bss_stop'}.get(target)
         if boundary:
             marker = re.search(r'\b' + boundary + r'\s*=', script[begin:end])
-            if not marker:
-                raise ValueError('native linker script lacks boundary ' + boundary)
-            end = begin + marker.start()
+            if marker:
+                end = begin + marker.start()
         text = '\n /* Allocated inputs without a native script selector. */\n'
         for name, alignment in sorted(rows.items()):
             quoted = '"' + name.replace('\\', '\\\\').replace('"', '\\"') + '"'

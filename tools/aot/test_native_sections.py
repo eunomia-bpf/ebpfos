@@ -97,3 +97,20 @@ def test_relocatable_and_decompressor_links_keep_their_script(tmp_path):
     script.write_text('SECTIONS { .text : { *(.text*) } }')
     for arguments in [['-T', str(script)], ['-r', '-T', str(script)], ['-Ttext=0']]:
         assert link_arguments(arguments, tmp_path) == arguments
+    source=tmp_path/'data.s';obj=tmp_path/'data.o'
+    source.write_text('.section custom_data,"aw"\n.globl value\nvalue: .quad 19\n')
+    subprocess.run(['clang-18','-c',source,'-o',obj],check=True)
+    for label,template in [('orphan','SECTIONS { .text : { *(.text*) } }'),
+                           ('external-boundary','SECTIONS { .text : { *(.text*) } .data : { *(.data*) } _edata = .; }')]:
+        completed=complete_script(template,ELF(obj).sections)
+        actual=tmp_path/(label+'.lds');actual.write_text(completed)
+        output=tmp_path/(label+'.elf')
+        subprocess.run(['ld.lld-18','-T',actual,obj,'-o',output],check=True)
+        image=ELF(output,relocatable=False)
+        value=next(symbol for symbol in image.symbols if image.symbol_name(symbol)=='value')
+        section=image.sections[value[3]]
+        assert section.data[value[4]-section.header[3]:value[4]-section.header[3]+8]==(19).to_bytes(8,'little')
+        if label=='external-boundary':
+            assert section.name=='.data'
+            end=next(symbol[4] for symbol in image.symbols if image.symbol_name(symbol)=='_edata')
+            assert value[4]+8<=end

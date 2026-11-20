@@ -394,3 +394,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/image_link.c:383,Refuses repeated program bindings with different requested tier policies,none,deleted
 51a54a96bb,runtime/link/image_link.c:396,Refuses repeated object paths naming different optional frame tables,none,deleted
 51a54a96bb,runtime/link/image_link.c:954,Refuses an empty replacement plan before the transaction or workload decides,none,deleted
+51a54a96bb,tools/aot/native_sections.py:68,Refuses linker inputs when a named output section is absent instead of leaving placement to the native linker,none,deleted
+51a54a96bb,tools/aot/native_sections.py:75,Refuses linker scripts whose boundary marker is outside the selected section,none,deleted
