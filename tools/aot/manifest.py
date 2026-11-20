@@ -26,35 +26,27 @@ def manifest(records, *, native_image=None, selection=None):
             for row in csv.DictReader(stream):
                 decision = dict(program=row['program'], index=row['index'], function='',
                                 tier=row['tier'], selected=False, reason='export failed')
-                decisions.append(decision)
                 if int(row['error']):
-                    raise ValueError('AOT export failed: '+str(path)+': '+row['error'])
-                tier = {'0': 'verified', '1': 'trusted'}.get(row['tier'])
-                if tier is None:
-                    raise ValueError('Exporter record has no eBPF tier: '+str(path))
+                    decisions.append(decision)
+                    continue
+                tier = {'0': 'verified', '1': 'trusted'}.get(row['tier'], row['tier'])
                 obj = path.parent/row['file']
                 functions = list(ELF(obj).functions())
-                if len(functions) != 1:
-                    raise ValueError('Expected one original function per A1 object: '+str(obj))
-                name = functions[0][1]
-                decision.update(function=name, tier=tier)
-                if name.startswith('__wk_load_test'):
-                    decision['reason'] = 'build-only caller'
-                    continue
-                if name in entries and (entries[name]['tier'] == 'verified' or tier == 'trusted'):
-                    decision['reason'] = 'another export supplies this body'
-                    continue
-                if name in entries:
-                    for old in decisions[:-1]:
-                        if old['function'] == name and old['selected']:
-                            old.update(selected=False, reason='verified export supplies this body')
-                entries[name] = dict(function=name, object=str(obj.resolve()), tier=tier)
-                # Source bodies absent from optimized native text are ordinary
-                # additional JIT definitions. The final linker resolves symbols;
-                # a native name count cannot decide whether a body compiles.
-                if native is not None and name not in native:
-                    entries[name]['new'] = True
-                decision.update(selected=True, reason='selected original function')
+                for _, name, _, _, _ in functions:
+                    decision = dict(program=row['program'],index=row['index'],
+                                    function=name,tier=tier,selected=False,reason='export failed')
+                    decisions.append(decision)
+                    if name in entries and (entries[name]['tier'] == 'verified' or tier == 'trusted'):
+                        decision['reason'] = 'another export supplies this body'
+                        continue
+                    if name in entries:
+                        for old in decisions[:-1]:
+                            if old['function'] == name and old['selected']:
+                                old.update(selected=False, reason='verified export supplies this body')
+                    entries[name] = dict(function=name, object=str(obj.resolve()), tier=tier)
+                    if native is not None and name not in native:
+                        entries[name]['new'] = True
+                    decision.update(selected=True, reason='selected original function')
     if selection and decisions:
         write_tiers(selection, decisions)
     return list(entries.values())

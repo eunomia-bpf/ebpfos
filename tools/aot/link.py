@@ -196,8 +196,6 @@ def main():
     from tools.aot.btf import required_ids, resolve, record_sizes
     loaded_inputs = {}
     names = required_ids(entries, loaded_inputs=loaded_inputs)
-    if names and not (args.btf_image and args.btf_tool):
-        parser.error('Materialized BTF IDs need --btf-image and --btf-tool')
     ids = resolve(args.btf_tool, args.btf_image, names)
     widths = record_sizes(args.btf_tool, args.btf_image) if args.btf_image and args.btf_tool else None
     print(json.dumps(link(args.native, args.output, args.tiers,

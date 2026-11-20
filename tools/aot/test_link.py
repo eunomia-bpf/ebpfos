@@ -634,7 +634,7 @@ jmp __x86_return_thunk
     subprocess.run([binary], check=True)
 
 
-def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_path):
+def test_manifest_records_all_exports_and_uses_actual_verified_export(tmp_path):
     source, native = tmp_path/'source.c', tmp_path/'native.o'
     source.write_text('int original(int x) { return x+1; }\nint other(int x) { return x+2; }')
     subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
@@ -648,10 +648,20 @@ def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_pat
     records.write_text('program,index,tier,error,file,bytes\n'
                        'p,0,1,0,original.o,0\np,1,0,0,wrapper.o,0\np,2,0,0,original.o,0\n')
     entries = manifest([records], native_image=native, selection=selected)
-    assert entries == [dict(function='original', object=str(original), tier='verified')]
+    assert entries == [dict(function='original', object=str(original), tier='verified'),
+                       dict(function='__wk_load_test', object=str(wrapper), tier='verified',new=True)]
     rows = list(csv.DictReader(selected.open()))
-    assert [row['selected'] for row in rows] == ['False', 'False', 'True']
-    assert rows[1]['reason'] == 'build-only caller'
+    assert [row['selected'] for row in rows] == ['False', 'True', 'True']
+    assert rows[1]['reason'] == 'selected original function'
+    # One export may contain multiple definitions. A failed exporter row is
+    # retained as a failed decision while the usable object remains available.
+    records.write_text('program,index,tier,error,file,bytes\n'
+                      'p,0,1,5,absent.o,0\np,1,7,0,native.o,0\n')
+    entries=manifest([records],selection=selected)
+    assert {entry['function'] for entry in entries}=={'original','other'}
+    assert {entry['tier'] for entry in entries}=={'7'}
+    rows=list(csv.DictReader(selected.open()))
+    assert rows[0]['selected']=='False' and rows[0]['reason']=='export failed'
 
 
 def test_compacted_bug_records_keep_native_pc_relative_users(tmp_path):

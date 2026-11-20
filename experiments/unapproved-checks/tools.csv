@@ -126,3 +126,8 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:303,Refuses inline assembly before the existing lowering and linker,none,deleted
 51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:307,Refuses extra function data by owning-unit identity preflight,none,deleted
 51a54a96bb,tools/componentizer/native_set/merge_provider_exports.cpp:309,Stops the merge whenever the preflight refusal list is nonempty,none,deleted
+51a54a96bb,tools/aot/manifest.py:31,Aborts all linker input collection on a recorded exporter failure,none,deleted
+51a54a96bb,tools/aot/manifest.py:34,Refuses exporter tier values outside the collector whitelist,none,deleted
+51a54a96bb,tools/aot/manifest.py:38,Refuses exported objects unless they contain exactly one function,none,deleted
+51a54a96bb,tools/aot/manifest.py:43,Excludes exported functions by a build-caller name prefix,none,deleted
+51a54a96bb,tools/aot/link.py:200,Refuses linking materialized BTF names before invoking the resolver,none,deleted
