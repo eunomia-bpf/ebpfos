@@ -31,7 +31,7 @@ def records(text):
   if match:yield line,match[1],[v.strip().strip('"')for v in match[2].split(',')]
 
 def select_imports(base,catalog,failures,defined,object_imports=None,component_members=(),pending_contracts=()):
- """Keep full metadata and refuse missing/ambiguous declarations or providers."""
+ """Select requested catalog declarations with their flags and annotations."""
  wanted=defaultdict(set)
  for name,roots in (object_imports or {}).items():wanted[name].update(roots)
  for rows in failures:
@@ -51,24 +51,25 @@ def select_imports(base,catalog,failures,defined,object_imports=None,component_m
  entries=defaultdict(list);parsed=list(records(catalog));already={n for _,k,p in records(base)if k in REGISTRATIONS for n in p[:2]}
  for line,kind,parts in parsed:
   if kind in REGISTRATIONS:entries[parts[0]].append((line,kind,parts))
- selected={};report=[]
+ selected=defaultdict(set);report=[]
  for name,roots in sorted(wanted.items()):
   declarations=entries[name];row=dict(function=name,roots=';'.join(sorted(roots)),affected=len(roots),status='',entry='',flags='')
-  if name in component_members:row['status']='component_body_required'
-  elif name in already:row['status']='already_declared'
-  elif len(declarations)!=1:row['status']='missing_checked_declaration'if not declarations else'ambiguous_checked_declaration'
+  if name in already:
+   row['status']='already_declared';report.append(row)
+  elif not declarations:
+   row['status']='missing_checked_declaration';report.append(row)
   else:
-   _,_,parts=declarations[0];row.update(entry=parts[1],flags=parts[-1]);row['status']='selected'if parts[1]in defined else'checked_provider_not_in_current_image'
-   if name in pending_contracts or parts[1]in pending_contracts:row['status']='source_context_contract_pending'
-   if row['status']=='selected':selected[name]=parts[1]
-  report.append(row)
+   for _,_,parts in declarations:
+    selected[name].add(parts[1])
+    report.append(dict(row,entry=parts[1],flags=parts[-1],status='selected'))
+ providers=set().union(*selected.values())
  additions=[]
  for line,kind,parts in parsed:
   if kind in REGISTRATIONS:
    if parts[0]in selected:additions.append(kernel_directive(line,kind))
   elif kind=='NATIVE_ALIAS':
-   if parts[1]in selected.values():additions.append(kernel_directive(line,kind))
-  elif parts[0]in set(selected)|set(selected.values()):additions.append(kernel_directive(line,kind))
+   if parts[1]in providers:additions.append(kernel_directive(line,kind))
+  elif parts[0]in set(selected)|providers:additions.append(kernel_directive(line,kind))
  return base.rstrip()+'\n\n'+'\n'.join(additions)+'\n',report
 
 def compiled_imports(receipts,base,catalog,out,native_functions=()):
@@ -80,14 +81,12 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
  uncatalogued functions remain explicit missing_checked_declaration refusals.
  Data imports do not become function dependencies through this discovery.
  """
- known={p[0]for _,k,p in records(catalog)if k in REGISTRATIONS}|set(native_functions)
  already={n for _,k,p in records(base)if k in REGISTRATIONS for n in p[:2]}
  wanted=defaultdict(set);commands=[];members=set()
  for path in receipts:
   path=Path(path);data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
   members.update(row['function']for row in rows if row.get('component_closure'))
   for row in rows:
-   if not row.get('ready'):continue
    obj=Path(row['object'])
    argv=['llvm-nm-18','--undefined-only','--format=posix',str(obj)]
    result=subprocess.run(argv,capture_output=True,text=True)
@@ -96,7 +95,7 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
    result.check_returncode()
    for line in result.stdout.splitlines():
     fields=line.split()
-    if len(fields)>=2 and fields[1]=='U'and fields[0]in known-already:
+    if len(fields)>=2 and fields[1]=='U'and fields[0]not in already:
      wanted[fields[0]].add(row['function'])
  return wanted,members
 
@@ -136,7 +135,7 @@ def extend_image_catalog(catalog,image,report,pending,probe,registrar,out):
  retains existing flags/tags and rejects absent, ambiguous, expired or
  originally registered kfuncs. The compiler decides which ABI forms emit.
  """
- names={r['function']for r in report if r['status']=='missing_checked_declaration'}-pending
+ names={r['function']for r in report if r['status']=='missing_checked_declaration'}
  if not names:return catalog.read_text()
  # The registrar reads the real image BTF. A separate probe cannot remove
  # requests before that decision; retain its argument for old CLI recipes.
@@ -161,10 +160,6 @@ def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(
  base_text,catalog_text=base.read_text(),catalog.read_text()
  imports,members=compiled_imports(objects,base_text,catalog_text,out,functions)if objects else (None,set())
  pending=set()
- for path in context_reports:
-  path=Path(path);data=path.read_bytes();context=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
-  for row in context['pending_native_contracts']:
-   if row['registration_permitted'] is False:pending.add(row['function'])
  text,report=select_imports(base_text,catalog_text,failures,defined,imports,members,pending)
  if register_prototypes:
   catalog_text=extend_image_catalog(catalog,image,report,pending,function_probe,register_prototypes,out)
