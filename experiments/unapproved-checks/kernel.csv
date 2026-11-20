@@ -254,3 +254,6 @@ kernel/bpf/verifier.c,5116,7538567c23,"Architectural-operation proof matches dec
 kernel/bpf/verifier.c,5315,7538567c23,Native read-modify-write proof resolves the actual exception recovery and modified error register,2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained KOperation semantics,
 kernel/bpf/verifier.c,5366,7538567c23,"Native read-modify-write proof matches lock/opcode, width, compare/write behavior, operands and recovery",2026-11-13,"内联汇编,审核第四次提出: 去做, 另一个 assistant 去干活",retained KOperation semantics,
 kernel/bpf/btf.c,8689,7538567c23,Optional permanent-readonly result metadata refused the function when its extra BTF target resolution failed,none,none,removed,5fd555687
+kernel/bpf/verifier.c,7644,7538567c23,Component-specific exclusion from upstream non-sleepable implicit RCU scope,none,none,removed,fe61c4b5a
+kernel/bpf/native_rcu_requirements.h,15,7538567c23,Unused post-verification propagation and retained fields for native RCU admission obligations,none,none,removed,fe61c4b5a
+kernel/bpf/verifier.c,7964,7538567c23,Inactive component context-range validator and its direct/helper-access refusal adapters,none,none,removed,2decaef1f
