@@ -119,3 +119,19 @@ or the summary label alone, determines its meaning. The
 [focused report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732)
 and result note are corrected; the original base-mismatch inference is
 withdrawn, with raw data and actual verdicts unchanged.
+
+## 2026-11-20T04:19:21Z: persisted task state and completion callbacks
+
+The queue's durable task file supported submission numbering, but reading it
+in the completion callback left jobs 1659 and 1660 without receipts even
+though their live task status and later durable status were Done/Success.
+Running the existing callback again after completion recovered both receipts.
+A persistence/callback ordering race is the inference; the callback's original
+snapshot was not captured. No test or guest was rerun for those receipts.
+
+Completion now reads the daemon's live metadata for the one completed task
+through `pueue log --json --lines 0 <id>`. It captures no task output lines.
+Submission still reads the existing durable task file, and daemon availability
+uses the group query. Jobs 1661 and 1662 automatically wrote successful
+receipts with this path. The queue no longer runs the full status JSON query.
+This changes observation, adding no admission or verification rule.
