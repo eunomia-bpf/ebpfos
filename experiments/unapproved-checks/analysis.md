@@ -1073,3 +1073,24 @@ stayed. This is an actual build failure at cutd7eaa641d, not a guest failure or
 a definition verdict. No replacement Native was installed by this attempt.
 The follow-up will separate the relaxation from the extra checker scope and
 record any build-tool repair revision separately from the09:00 cut.
+
+## 2026-11-20 17:55Z, CORE: the 70 remaining tools rows judged against the native-fallback rule
+
+`tools.csv`'s 70 rows marked `remaining in final image` (all at `source_revision=51a54a96bb`) are classified one by
+one in [tools-rows-native-fallback.md](tools-rows-native-fallback.md). The result, so this file is not read as
+leaving them unexamined:
+
+- **none of the 70 qualifies** for deletion under "removal leaves the construct to the existing whole-function
+  native fallback";
+- the 44 `tools/componentizer/migrate/` refusals fall to the migration **epoch** (a BPF conversion emitted by
+  `link-migration`) when the earlier strategies decline, not to native, and that whole family is unconnected today
+  because `prepare_layout_update` has no caller in the repository;
+- the 4 `tools/aot/` rows are a build abort (`build.py:206`), a link-configuration precondition (`build.py:248`),
+  and two differential-test verdicts (`native_sequence_probe.py:242,352`) which are removable but whose removal
+  makes a test unfalsifiable;
+- the 22 `tools/eval/whole_image/` rows are measurement-integrity checks on the census, live and resume paths,
+  where no execution tier is chosen at all, so the fallback rule does not reach them.
+
+The only honest deletion candidates are the unconnected `append_layout.cpp` and `value_relayout.cpp` files (15 rows
+between them), which have no production `tool()` target and no Python test reference; that is removing dead code
+rather than relaxing a check, and it needs the code map updated in the same commit. No deletion was made.
