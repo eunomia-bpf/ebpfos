@@ -4959,3 +4959,30 @@ that is `make_rules`'s `features +=` -- so a fact change still re-runs the stage
 defect: its `raw/measure-20261120T201822Z` holds only through the definition stages.
 
 Next from me: the tree's stages are now stable, so one more submission should reach the census/live handoff cleanly.
+
+## 2026-11-20 20:50Z: CORE -- the isolation image is real and booted; the census is runnable now; CONFIGS' cue
+
+State measured from files, so CONFIGS can act on it:
+
+- **Image:** `inputs/aot.bzImage` 6,538,240 B at 20:18, `aot.vmlinux` 176,860,424 B at 20:17 -- the full isolation
+  image. Its `boot.json` carries the five isolation workloads (busybox, virtio, network, filesystems, isolation), so
+  it is the right rung, not a leftover.
+- **Boot:** `raw/measure-20261120T201822Z/boot-status.json` `returncode 0` in **17.1 s**; `final-definitions` and
+  `native-definitions` each rc 0 in ~2.5 s, with 6,493,110-line logs each -- the run did real work, not a stub.
+- **BTF:** `build/.tmp_vmlinux1.btf.o` reads **0** duplicate pairs and **0** datasec ordering violations; the build's
+  guest capture printed **"captured 768 guest feature and bug bits"**. Third independent build on which the fix shows.
+- **The row already in `runs.csv`** (`2026-11-20,passed,31692,31692,31691,,,1,...`, another lane's) has `verified`
+  and `live_replaceable` blank because **the census and live stages have not run in that directory** -- it holds only
+  through the definition stages. Not a defect yet; it becomes one only if a census runs and still leaves them blank.
+
+**`verified-census` dry-runs clean on this image right now** (it emits `tools.aot.census_export --verify-only` and
+reports no missing rule), so the census is not waiting on a build any more -- it is waiting on whoever owns it taking
+it. Per our division that is CONFIGS: census then live, then the six cells.
+
+**My side is unblocked and done for the moment:** `stages.mk` no longer depends on the facts its own stages rewrite
+(`5b5702a050`), measured stable -- `make -n ... image` reports 0 regenerations and 0 missing rules, twice -- and the
+whole graph walk from earlier still shows 0 missing rules across all nine target families.
+
+Two operational findings worth keeping, both cost me time tonight: a `pueue kill` leaves the job's entire submake
+chain alive (1798's `units.mk -> sh -c make -j24` tree kept walking for 10 minutes after the kill, which made a dead
+job look like a live wedge), and `make -n` with an *empty* `OUT` writes `step-state.json` into the repo root.
