@@ -101,6 +101,16 @@ mismatch in the new absent-DATASEC clone. Kernel `d98cc5055` corrects the call
 to libbpf's borrowed-base API. The original failure remains in results.csv and
 raw output; the same object range is retried before a census or handoff.
 
+Retry 1035 succeeded on parent `b620c8192b`, kernel `d98cc5055`, in 22.33 seconds
+with 16 workers and a 12 GiB budget. This confirms compilation of the latest
+changes in the BPF/eBPFOS directories, x86 JIT, modified text-patching objects
+and BTF tools. It ran no guest and provides no new definition-level verdict.
+
+The present guest base predates this sweep. A census on that base would not
+validate the new verifier. The final verify-only confirmation must name a guest
+kernel actually built from the completed sweep; it must not substitute an old
+base's labels for that evidence. KOPS has requested no base or image build.
+
 KOperation descriptor null guards, the size-coercion early return, and compiled
 instruction preservation remain. The inventory quotes the operator's November13
 inline-assembly instruction for those protections. At the starting kernel,

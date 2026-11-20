@@ -2,3 +2,4 @@ parent_commit,kernel_commit,job,check,returncode,wall_seconds,raw,new_guest_load
 a18f8bfbcf,a6aac1673,1032,Parallel Kbuild BPF and eBPFOS directories plus two modified x86 objects,0,12.39,raw/steps-kernel-check-removal-objects-20261120,0
 278faabd6d,d7cc29618,1033,Parallel BPF and eBPFOS and x86 JIT objects plus BTF tools with retained Native flags,0,33.49,raw/steps-kernel-removal-native-flags-20261120,0
 a4e607417a,3a91bbd61,1034,Latest object confirmation stopped on const qualifier mismatch in per-CPU BTF clone,2,2.44,raw/steps-kernel-removal-final-objects-20261120,0
+b620c8192b,d98cc5055,1035,Latest parallel BPF and eBPFOS and x86 JIT objects plus BTF tools with retained Native flags,0,22.33,raw/steps-kernel-removal-object-repair-20261120,0
