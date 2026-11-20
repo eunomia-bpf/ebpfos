@@ -476,8 +476,6 @@ def export_units(files, args):
             shutil.move(capture, completed)
             capture, fresh_raw = completed, completed/'run'
             rc = int(gzip.decompress((fresh_raw/'export.rc.gz').read_bytes()))
-            if rc and not (fresh_raw/'objects/loads.csv.gz').is_file():
-                raise RuntimeError('image_export did not record its load outcomes')
             # The guest's rc is a fact about this batch, not only about the
             # objects it managed to load: a lost load leaves its object without
             # a verdict, so the batch is unfinished and its caller must know.

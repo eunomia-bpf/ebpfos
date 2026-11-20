@@ -83,10 +83,7 @@ class NativeComponent:
     @staticmethod
     def _function(library, operation):
         lib = _library(library)
-        try:
-            function = getattr(lib, 'rt_component_module_'+operation)
-        except AttributeError as error:
-            raise OSError(errno.EOPNOTSUPP, 'component library lacks native module installation') from error
+        function = getattr(lib, 'rt_component_module_'+operation)
         function.argtypes = [C.c_char_p]
         function.restype = C.c_int
         return function

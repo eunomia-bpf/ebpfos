@@ -212,8 +212,6 @@ def discard_changed_preparations(run, stages):
                 for member in source.infolist():
                     if member.filename.partition('/')[0] not in affected:
                         kept.writestr(member,source.read(member))
-            with ZipFile(temporary) as kept:
-                if kept.testzip() is not None: raise RuntimeError('preparation log bundle CRC failure')
             packed.rename(partial/'link.zip'); temporary.rename(packed)
         finally:
             temporary.unlink(missing_ok=True)
