@@ -2028,7 +2028,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Adapt scoped tool builds to existing recipes; bind an explicit legacy archive getter only within the independent runner's build context, restoring it on exit. No source capture is run by the configuration controls. | [hub_sources.py](../tools/eval/whole_image/hub_sources.py) |
 | Prepare a verifier-first image transaction in bounded component batches. | [image_tiers.py](../tools/eval/whole_image/image_tiers.py) |
 | Compare workloads in separate native, AOT or entry-linked KVM boots. | [image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
-| Join audited stock/L1 measurements without reusing image-local bindings. | [kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) |
+| Join reported stock/L1 measurements without reusing image-local bindings. | [kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) |
 | Keep the coordinator's link headline independent of application trial counts. | [link_headline.py](../tools/eval/whole_image/link_headline.py) |
 | Declare source writes after linking, scoped to the actual loaded object. | [linked_authority.py](../tools/eval/whole_image/linked_authority.py) |
 | Read saved KVM verdicts and a read-only canonical LLVM module census. | [module_readiness.py](../tools/eval/whole_image/module_readiness.py) |

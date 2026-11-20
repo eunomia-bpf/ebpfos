@@ -633,6 +633,24 @@ class MeasurementIOAssertions:
             expected = {r['function']: {key:r.get(key) for key in
                 kernel_comparison.VERDICT_FIELDS} for r in rows}
             self.assertEqual(kernel_comparison.rows(source), expected)
+            # Report inputs can differ; actual rows still supply each count.
+            # A missing row stays null and cannot become a verdict gain/loss.
+            other = root/'comparison'
+            metric_row = dict(function='shared', compiled=True, admitted=False,
+                              closure_complete=False, own_body_verdict='rejected')
+            lines(source/'per-function.jsonl.gz', [metric_row, dict(metric_row,function='old-only')])
+            lines(other/'per-function.jsonl.gz', [dict(metric_row,admitted=True), dict(metric_row,function='new-only')])
+            packed(source/'identity.json.gz',dict(input={'image.bzImage':'old-image','vmlinux.btf':'old-btf'}))
+            packed(other/'identity.json.gz',dict(input={'image.bzImage':'new-image','vmlinux.btf':'new-btf'}))
+            # Summary and audit receipts are not prerequisites of this reader.
+            result, joined = kernel_comparison.compare(source,other)
+            self.assertEqual(result['stock_counts']['admitted'],0)
+            self.assertEqual(result['l1_counts']['admitted'],1)
+            self.assertEqual(result['changes']['admitted'],dict(net=1,gained=['shared'],lost=[]))
+            by_name={row['function']:row for row in joined}
+            self.assertIsNone(by_name['old-only']['l1'])
+            self.assertIsNone(by_name['new-only']['stock'])
+            lines(source/'per-function.jsonl.gz', rows)
             self.assertEqual(scope_follow.identifiers(source/'per-function.jsonl.gz'), {1, 2})
             self.assertEqual(object_closure.published_rows(source), (rows, None))
             snapshot = dict(batch=1, counts=dict(completed=2))
@@ -659,8 +677,7 @@ class MeasurementIOAssertions:
                 (source/'scope/context-records.jsonl.gz').write_bytes(gzip.compress(b'{\n', mtime=0))
                 self.assertFalse(scope_results.recover_context(source, {}))
             lines(source/'per-function.jsonl.gz', [rows[0], rows[0]])
-            with self.assertRaisesRegex(ValueError, 'duplicate original function'):
-                kernel_comparison.rows(source)
+            self.assertEqual(kernel_comparison.rows(source), {'μ,f': expected['μ,f']})
             lines(source/'per-function.jsonl.gz', [None])
             with self.assertRaises(TypeError):
                 kernel_comparison.rows(source)

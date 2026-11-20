@@ -278,3 +278,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_ready.py:50,Refuses ready-object verification by an image identity gate,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_ready.py:53,Refuses ready-object verification by a loader identity gate,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_ready.py:64,Refuses a saved selection because some load objects are unavailable,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:37,Refuses repeated original-function rows in a report,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:53,Refuses comparison by whole-image completion and audit preconditions,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:56,Refuses comparison by canonical build-arm labels,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:58,Refuses comparison by exact compiler and lowering-pass identity,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:61,Refuses comparison by exact source-input identity,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:63,Refuses comparison by exact saved measurement protocol,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:66,Refuses comparison by exact function coverage,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:71,Refuses comparison by exact saved summary equality,none,deleted
+51a54a96bb,tools/eval/whole_image/kernel_comparison.py:124,Refuses report publication by fixed line and word counts,none,deleted
