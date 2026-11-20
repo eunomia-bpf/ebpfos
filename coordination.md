@@ -5096,3 +5096,31 @@ written into `experiments/aot/sweep-generation-rows-decision.md` so the next rea
 The other 31 rows stand as decided: already restored (`66bc070c2`), compiled out of both rungs (`c66b19d34`,
 `9b38a2924`), already performed by the tree's completer (`9de9c2943`), or checks on a generator whose output these
 images measure clean (`d779779a6`, group B).
+
+## 2026-11-20 21:30Z: CORE -- a pre-existing test failure at this pin, NOT from my restores; and 9b38a2924's real nature
+
+Ran `runtime/tests/test_native_sequence_format.py` to check the restored native-seq accessor accepts the records our
+fixtures write. **The accessor's shape checks out arithmetically**: `sizeof(struct bpf_native_seq)` is 64
+(u32 magic,size + u16 version,header_size + 7 u32 + 4 u16 + u32 reserved[4] = 8+4+28+8+16), the fixtures write
+`0x3151534e, version 1, header_size 64` (`runtime/tests/fixtures/native_sequence_object.py:24`,
+`asmjit.py:83,146`), and every one of the 19 conditions holds for that header -- so the restore cannot reject the
+sequences our pipeline produces.
+
+**But one test in the file fails, and it is not mine:**
+`test_native_entry_context_keeps_trust_and_helper_restrictions` aborts at
+`runtime/tests/.../context.c:40`: `Assertion '!bpf_entry_text_location(&module,300,&f,&c) && !f && !c' failed`.
+Measured scope: `git -C kernel diff c6426300d8 d99ff0423f --stat` is **6 files** -- `bpf_native_seq.h`,
+`bpf_verifier.h`, `core.c`, `fixups.c`, `verifier.c`, `percpu_layout.c` -- and **none** is
+`kernel/ebpfos/function_entry_plt.h` or `include/linux/bpf_entry.h`, which is what that assertion exercises. So the
+failure is pre-existing at `c6426300d8` and belongs to whoever owns the entry path, not to this pin move.
+
+**One thing I should correct from my own decision document while I was there.** `9b38a2924` -- which I marked "not
+needed, PLT is compiled out" -- is **generation, not a gate**: it replaced `plt_rel`, which *refused* a target beyond
+32-bit displacement, with `entry_native_branch`, which **encodes** it. `c66b19d34` similarly deleted hand-emitted
+context redirects. So both are the generation class the coordinator asked about. My "not needed" holds **for the
+images** (`CONFIG_EBPFOS_PLT` is unset and no fragment enables it, verified), but not for anything that compiles PLT
+code directly -- which the failing test's neighbours do. If the coordinator wants these rungs' tests green rather than
+only their images correct, `9b38a2924` and `c66b19d34` are the two to look at first; I have not restored them because
+neither is in either image.
+
+Build state unchanged: **1801** queued on `REV=612e780d14` behind CONFIGS' census **1799**.
