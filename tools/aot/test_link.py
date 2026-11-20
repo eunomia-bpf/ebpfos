@@ -615,7 +615,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     # This native machine-code fixture exercises the ELF object interface. It
     # is a host linker diagnostic, not a JIT or verifier execution claim.
     source.write_text('extern int global; extern char __ebpfos_btf_id_struct__sample;\n'
-                     '__attribute__((noinline)) int helper(int x) { return x*3; }\n'
+                     '__asm__(".text\\n.space 16,0x90\\n");\n'
                      'int target(int x) { return x*2+global+(unsigned long)&__ebpfos_btf_id_struct__sample; }')
     jit = tmp_path/'jit.o'
     subprocess.check_output(('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(jit)), text=True)
@@ -628,7 +628,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     tiers = tmp_path/'tiers.csv'
     counts = link(context, output, tiers, replacements=manifest([records]),
                   btf_ids={'__ebpfos_btf_id_struct__sample': 23})
-    assert counts == dict(verified=0, trusted=2, native=1, replaced_sections=3, mode='jit')
+    assert counts == dict(verified=0, trusted=1, native=1, replaced_sections=2, mode='jit')
     result = ELF(output)
     old_sites = next(s for s in result.sections if s.name == '__mcount_loc')
     assert len(old_sites.data) == 8
