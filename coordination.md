@@ -4134,3 +4134,35 @@ re-encode, no second build. The one-line shape of a fix, for whoever owns it: dr
 already appears in the same datasec (or place the pair at abutting offsets) in the BTF generator, which is
 `scripts/gen-btf.sh`'s pahole step -- but it must be measured, and the operator's rule is that nothing unapproved is
 added, so this is a report, not a patch.
+
+## 2026-11-20 17:42Z: CORE -- the duplicate is proven to come from upstream pahole, not from our code
+
+Follow-up to the 17:20Z post, same failure, cause now isolated by experiment rather than by reading. On the retained
+pre-BTF ELF (`build/.tmp_vmlinux1`, 16:53), with exactly the flags `kernel/scripts/Makefile.btf` computes for
+`CONFIG_PAHOLE_VERSION=131` and nothing of ours in the path:
+
+```
+pahole -J -j24 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,decl_tag_kfuncs \
+       --btf_features=attributes --btf_features=layout --btf_features=global_var \
+       --btf_encode_detached=/var/tmp/pahole-full-20261120.BTF build/.tmp_vmlinux1        # rc 0, 9 s
+```
+its output contains **two VARs for `init_uts_ns`** (ids 31101 and 46956, both `type_id=584`, `linkage=global`) and
+`.data` lists both at offset 1095360, so `.data` has exactly **one ordering violation** (the first ends at 1096064).
+`.rodata` has 14 (10 per-translation-unit statics plus `linux_banner`'s weak/strong pair). The ELF has **one**
+`init_uts_ns` symbol (704 B OBJECT), so pahole is collapsing two DWARF DIEs onto one address without merging them.
+
+Exonerated byreading, each in the actual code: `inputs/pahole-storage.py` + `complete-global-vars`
+(`append_static_vars.cpp`) only add storage VARs; `resolve_btfids --native-set` (`native_set.h:255`) touches only
+`BTF_KIND_FUNC` and `DECL_TAG`. Nothing of ours creates it.
+
+Why only this image: `--btf_features=global_var` is the project's own line in `scripts/Makefile.btf` ("Native data
+imports need ordinary global VARs, not only per-CPU VARs"), and it applies only at pahole >= 131. That feature is
+what puts ordinary globals into `.data`'s VAR list at all, so the weak/strong pair reaches the list here for the
+first time as two entries at one offset. `init/version.c:49` is the pair: `init_uts_ns` and `linux_banner`
+declared `__weak`, then redefined strong by the included `version-timestamp.c`.
+
+Nobody needs an image build to check a fix: rerun the pahole line above on the retained `build/.tmp_vmlinux1` and
+count `.data` ordering violations -- 1 today, 0 when fixed.
+
+Status unchanged: **no isolation image exists**, so the census and live are blocked and the row is unpublishable.
+Nothing was edited; this is a measured report.
