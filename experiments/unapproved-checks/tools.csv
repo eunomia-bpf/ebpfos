@@ -662,3 +662,15 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/native/native_build.py:156,p.error('--source requires --recipe; --version supplies its own recipes'),none,deleted
 51a54a96bb,runtime/native/native_build.py:158,p.error('--units and --functions must be supplied together'),none,deleted
 51a54a96bb,runtime/native/native_build.py:160,p.error('--imports requires --native-ir and --extra-symbols'),none,deleted
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:83,"if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error(""native atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:86,"if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error(""native atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:90,"throw std::runtime_error(""native atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:214,"if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error(""native atomic argument alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:217,"if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error(""native atomic argument alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/pointer_core.h:221,"throw std::runtime_error(""native atomic argument alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_roots.h:142,"if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_roots.h:145,"if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_roots.h:149,"if(alignment>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:151,"if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:154,"if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error(""retained atomic field alignment is insufficient"");",none,deleted
+51a54a96bb,tools/componentizer/migrate/object_fields.cpp:158,"if(alignment>available)throw std::runtime_error(""atomic side-field alignment is insufficient"");",none,deleted

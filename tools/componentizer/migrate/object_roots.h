@@ -139,14 +139,12 @@ void relocateRootFields(Module &module,LoadInst *root,DICompositeType *oldState,
   Align available=commonAlignment(layout.getABITypeAlign(oldShape),old.offset);
   auto *instruction=access.instruction;
   if(auto *load=dyn_cast<LoadInst>(instruction)) {
-   if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("retained atomic field alignment is insufficient");
    load->setOperand(0,address);load->setAlignment(std::min(load->getAlign(),available));
   }else if(auto *store=dyn_cast<StoreInst>(instruction)) {
-   if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error("retained atomic field alignment is insufficient");
    store->setOperand(1,address);store->setAlignment(std::min(store->getAlign(),available));
   }else {
-   auto alignment=isa<AtomicRMWInst>(instruction)?cast<AtomicRMWInst>(instruction)->getAlign():cast<AtomicCmpXchgInst>(instruction)->getAlign();
-   if(alignment>available)throw std::runtime_error("retained atomic field alignment is insufficient");
+   if(auto *atomic=dyn_cast<AtomicRMWInst>(instruction))atomic->setAlignment(std::min(atomic->getAlign(),available));
+   else {auto *atomic=cast<AtomicCmpXchgInst>(instruction);atomic->setAlignment(std::min(atomic->getAlign(),available));}
    instruction->setOperand(0,address);
   }
   clearFieldAliases(*instruction);

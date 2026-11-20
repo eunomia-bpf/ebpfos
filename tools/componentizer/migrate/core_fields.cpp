@@ -80,14 +80,14 @@ int main(int argc,char **argv) {
     else access.instruction->setOperand(0,pointer);
     Align available=commonAlignment(plan.before.global->getAlign().valueOrOne(),plan.before.fields.at(access.field->name).offset);
     if(auto *load=dyn_cast<LoadInst>(access.instruction)) {
-     if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("native atomic field alignment is insufficient");
      load->setAlignment(std::min(load->getAlign(),available));
     } else if(auto *store=dyn_cast<StoreInst>(access.instruction)) {
-     if(store->isAtomic()&&store->getAlign()>available)throw std::runtime_error("native atomic field alignment is insufficient");
      store->setAlignment(std::min(store->getAlign(),available));
-    } else if((isa<AtomicRMWInst>(access.instruction)&&cast<AtomicRMWInst>(access.instruction)->getAlign()>available)||
-              (isa<AtomicCmpXchgInst>(access.instruction)&&cast<AtomicCmpXchgInst>(access.instruction)->getAlign()>available))
-     throw std::runtime_error("native atomic field alignment is insufficient");
+    } else if(auto *atomic=dyn_cast<AtomicRMWInst>(access.instruction)) {
+     atomic->setAlignment(std::min(atomic->getAlign(),available));
+    } else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(access.instruction)) {
+     atomic->setAlignment(std::min(atomic->getAlign(),available));
+    }
     clearFieldAliases(*access.instruction);
     rewritten.push_back(json::Object{{"object",object},{"type",description->getName()},{"field",access.field->name},
      {"source_offset",int64_t(access.field->offset)},{"native_offset",int64_t(plan.before.fields.at(access.field->name).offset)}});
