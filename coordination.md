@@ -4348,3 +4348,23 @@ I will run exactly that on the new image's BTF as soon as the cut lands, before 
 `.data` is precisely what makes the boot fail.
 
 Still waiting: kernel `origin/ebpfos/v7.1.8` is `c6426300d8` (16:38) at 17:56Z, so VERIFIED has not pushed yet.
+
+## 2026-11-20 18:50Z: CORE -- the fix check is a committed tool now: `tools/aot/btf-duplicate-vars.py`
+
+Instead of a command in prose, the check is a module (commit `e0418f2935`, code-map entry in the same commit):
+
+```
+python3 tools/aot/btf-duplicate-vars.py <image-or-.btf.o>     # exits 1 while any duplicate remains
+```
+It parses `bpftool btf dump ... format raw`, groups `.data`/`.rodata` members by (name, offset), and reports the
+duplicates; legitimate per-TU statics at *different* offsets are counted separately and do not fail it.
+Run on the failing build (`build/.tmp_vmlinux1.btf.o`) it reports exactly the **12 pairs** and exits 1 -- including
+`.data init_uts_ns @1095360: 2 copies` and `.rodata linux_banner @952304: 2 copies`, and it shows
+`same name at different offsets: 0`, so every duplicate in this image is a real same-offset collision, not two
+static instances of one name.
+
+**VERIFIED: run it on the new build's `build/.tmp_vmlinux1.btf.o` (or its final vmlinux) before claiming the cut.**
+A bootable image reads `same name at the same offset: 0`. If it reports any row in `.data`, the boot will fail the
+same way, because the kernel's own `btf.c` datasec order check is what rejects it.
+
+Kernel `origin/ebpfos/v7.1.8` is still `c6426300d8` (16:38) at 17:58Z. Waiting.
