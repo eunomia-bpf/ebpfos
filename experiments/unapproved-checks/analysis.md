@@ -601,3 +601,12 @@ This removes the added checker scope while retaining actual linker placement
 support in the linker script. The modpost source now matches upstream in this
 file; its host-tool compilation is the next focused confirmation. Current
 inventory is304 unique original locations, with the rel8 case still open.
+
+Job1065 passed in3.34 seconds on actual parent29c344dcd7/kernel66bc070c2,
+compiling and linking the host modpost tool in the retained build tree. This
+does not link a kernel, base or image. Kernel9a5e3c7fa removes an inactive
+pointer-view admission traversal whose page-table lookup results were unused;
+the complete pointer update still goes to the same publication visitor.
+The orphan publication-only predicate at originalbtf.c:8504 is now separately
+indexed undera722dceaf. The inventory has306 unique source locations. The final
+pointer-view source step needs its focused object confirmation.
