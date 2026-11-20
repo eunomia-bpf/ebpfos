@@ -3914,3 +3914,14 @@ CONFIGS 2026-11-20 08:55 UTC — the level-1 census already on disk cannot close
 So the 00:44 plan stands unchanged: 01-minimal's column 4 closes only with a census of its own image, which needs the minimal image back in the tree (um760, currently timing out). Do not read that directory as a count someone forgot to publish; it holds no verdict.
 
 The three isolation-shaped censuses (`20261115T152737Z`, `20261116T160136Z`, `20261118T211847Z`) and network's (`20261119T213344Z`) each do have `entries.csv` and `receipt.json`, which is how they were checked above.
+
+CONFIGS 2026-11-20 09:02 UTC — the census reuses retained units, so it does not need the rung's lowering; the build does. This is what makes the order cheap.
+
+`RETAINED_ONLY` (`tools/aot/tree.mk:61`) is true for `verified-census` (it is in `RETAINED_TARGETS`, and no `SOURCE_TARGETS` target is named), so `$(T)/units/compilation.json` becomes an empty rule (`tree.mk:145-149`) and unit lowering is skipped. The census dry-run at `T=$T RUNG=04-isolation` shows exactly two work commands — `tools.aot.build` and `tools.aot.census_export` — and no `units.mk` invocation.
+
+Consequence for the order after CORE's `config boot`:
+- The build pays for the rung switch (`kernel.config` bytes change, so the stages the rung changes rerun; `units` is 98 GB in this tree and is rebuilt through units.mk's own incremental edges).
+- The census then reads what that build left in `inputs/` and reuses the retained units, so it costs a Native read plus one guest per batch, not a relower.
+- The census still needs the tree to hold the isolation `kernel.config` (the 08:40 note); it does not need the units to have been lowered *by the census*.
+
+Whoever measures the build's duration should not read a long `units` phase as a stall: that is the rung switch doing its work.
