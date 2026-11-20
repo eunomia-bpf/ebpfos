@@ -234,6 +234,16 @@ def main():
   assert details['getters']==[] and details['ranges']==[]
   checks.append(dict(native_cold_metadata=True,duplicate_ranges=2,empty_observations=True,
                      scope='host metadata and native source; no guest entry or randomized-kernel claim'))
+  native_epoch=toolchain.path('test-migrate-native_epoch',jobs=4)
+  no_roots=w/'no-roots.json';no_roots.write_text(json.dumps(dict(records=[])))
+  prepared=w/'native-prepared.bc';prepared_report=w/'native-report.json'
+  run([native_epoch,w/'old-subject.bc',no_roots,w/'new-subject.bc',no_roots,
+       prepared,w/'prepared.tsv',w/'prepared-roots.txt',prepared_report])
+  details=json.loads(prepared_report.read_text())
+  assert details['contract']['status']=='not_run'
+  assert details['source_accessors']==0 and details['functions']==[]
+  run(['clang-18',prepared,'-no-pie','-o',w/'prepared-native']);run([w/'prepared-native'])
+  checks.append(dict(native_epoch_without_standalone_verifier=True,requested_accessors=0))
  print(json.dumps(dict(checks=checks,scope='host contract/code-generation diagnostics; no KVM verdict')))
 
 if __name__=='__main__':main()

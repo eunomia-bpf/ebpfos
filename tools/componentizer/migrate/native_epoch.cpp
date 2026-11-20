@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Compile a closed native epoch from its actual old/new C frontend inputs.
-#include "epoch_equivalence.h"
 #include "nominal_population.h"
 #include "../native_set/native_entry_convention.h"
 #include "../native_set/native_data.h"
@@ -89,8 +88,7 @@ int main(int argc,char **argv)try {
  auto old=parseIRFile(argv[1],diagnostic,context),next=parseIRFile(argv[3],diagnostic,context);
  if(!old||!next)throw std::runtime_error("source inputs unavailable");
  auto oldRecords=readJSON(argv[2]),newRecords=readJSON(argv[4]);
- auto contract=ebpfos::migrate::compareEpochModules(*old,oldRecords,*next,newRecords);
- if(!contract.getBoolean("allowed").value_or(false)){report(argv[8],std::move(contract));return 1;}
+ json::Object contract{{"status","not_run"},{"scope","standalone verifier is unconnected"}};
  optimize(*old);optimize(*next);
  auto before=ebpfos::migrate::analyzeNominal(*old,oldRecords,false),after=ebpfos::migrate::analyzeNominal(*next,newRecords,false);
  auto selected=users(before);if(selected!=users(after))throw std::runtime_error("native accessor set changed");

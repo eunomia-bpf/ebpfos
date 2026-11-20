@@ -3,7 +3,7 @@
 // The actual input IR is never changed or emitted. Temporary comparison
 // functions name fields in the original layout; stock LLVM compares them.
 #include "../../../../tools/componentizer/migrate/nominal_population.h"
-#include "../../../../tools/componentizer/migrate/epoch_equivalence.h"
+#include "epoch_equivalence.h"
 #include "../../../../tools/componentizer/native_set/native_data.h"
 #include "../effects/source_effects_core.h"
 #include "llvm/IR/DebugInfo.h"

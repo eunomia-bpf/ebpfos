@@ -1259,7 +1259,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Migrate a closed, by-value object graph. Pointer equality selects a BTF subobject; no pointer bits, offset integers or unchecked addresses are copied. | [contained_graph.cpp](../tools/componentizer/migrate/contained_graph.cpp) |
 | Emit standard field CO-RE relocations for static scalar record users. | [core_fields.cpp](../tools/componentizer/migrate/core_fields.cpp) |
 | Provide enum migration compiler interfaces; entry points `bits`. | [enum_migration.h](../tools/componentizer/migrate/enum_migration.h) |
-| An epoch contract only. This grants no ordinary co-running permission. | [epoch_equivalence.h](../tools/componentizer/migrate/epoch_equivalence.h) |
+| Standalone epoch comparison, unconnected to native preparation. | [epoch_equivalence.h](../verifier/tools/componentizer/migrate/epoch_equivalence.h) |
 | Cold descriptors from the actual fixed-address ELF, BTF and source layouts. | [epoch_metadata.cpp](../tools/componentizer/migrate/epoch_metadata.cpp) |
 | One wildcard denotes one fixed-array subscript, never an arbitrary suffix. | [field_paths.h](../tools/componentizer/migrate/field_paths.h) |
 | Kernel Native objects cannot use ELF interposition/GOT data references. Preserve their source binding; BPF imports keep their existing convention. | [field_records.h](../tools/componentizer/migrate/field_records.h) |
