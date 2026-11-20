@@ -216,3 +216,7 @@ kernel/bpf/verifier.c,9098,7538567c23,Inactive pointer-value-store validator red
 kernel/bpf/verifier.c,9130,7538567c23,Inactive component field-write-authority validator and caller gates,none,none,removed,65e0ecf34
 kernel/bpf/verifier.c,3351,7538567c23,Native instruction-semantic matching required a separate eBPFOS component marker,none,none,removed,2d25f123b
 kernel/bpf/verifier.c,5970,7538567c23,Additional KOperation opcode subjected to the existing ordinary function-call capability refusal,none,none,removed,2d25f123b
+kernel/bpf/verifier.c,3273,7538567c23,Verifier-side call-exception JIT metadata preflight before actual instruction emission,none,none,removed,fd662c107
+kernel/bpf/check_btf.c,149,7538567c23,Inactive loop-contract error adapter; retains the non-refusing loop-assumption note,none,none,removed,fd662c107
+kernel/bpf/syscall.c,2940,7538567c23,Inactive field-authority metadata multiplication preflight whose result was discarded,none,none,removed,cceb99587
+kernel/bpf/syscall.c,3094,7538567c23,Additional load-time allocation and user-copy refusal for unused field-authority metadata,none,none,removed,cceb99587
