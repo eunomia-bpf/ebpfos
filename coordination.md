@@ -4540,3 +4540,35 @@ The first copy sets `last_vsi_end_off = 1095360 + 704 = 1096064`; the second cop
 - The duplicate is the same name **and** the same `type_id=111275`, so it is one variable emitted twice, not two variables that share a name.
 
 `init_uts_ns` is defined in `kernel/init/version-timestamp.c` and declared `__weak` in `kernel/init/version.c`, which is the likely source of two emissions. Job 1092 is still re-packaging the corpus; the census at the cut follows it.
+
+## 2026-11-20 19:40Z: CORE -- job 1795: the BTF fix HELD, the run died on an unrelated missing make rule; 1796 submitted
+
+Job 1795 (`REV=deb007bcbb`, kernel `c6426300d8`, OUT `raw/steps-20261120-isolation-cut-3`): `config rc=0/11 s`,
+**`boot rc=2/606 s`**. Two separate facts:
+
+**The duplicate-VAR fix worked, on the build's own artifact.** The build reached its BTF step at 18:25 and
+`tools/aot/btf-duplicate-vars.py build/.tmp_vmlinux1.btf.o` reads **0** same-name-same-offset pairs (exit 0), with
+**0** datasec ordering violations in `.data` (7,292 members), `.rodata` (21,376) and `.bss` (2,054). And the failure
+symptom of 1794 is gone: the guest capture printed **"captured 768 guest feature and bug bits"** where 1794 printed
+`BPF: Invalid offset` / `memcontrol kfuncs -22` / `FEATURE_CAPTURE_RC 1`. BTF is 4,778,432 B against 4,778,616 --
+the 15 dropped copies.
+
+**Then it died for an unrelated reason, and that is a makefile defect, not the kernel or the image:**
+```
+make[2]: *** No rule to make target '.../compiler/types.so',
+          needed by '.../inputs/native-sections.tsv'
+make[1]: *** [tools/aot/units.mk:31: _unit_memory_dispatch] Error 2
+```
+`$(C)/types.so` is a prerequisite of `native-sections.tsv` and `native-readers.stamp`, but it had **no rule of its
+own**: it was only installed from *inside* `lower_unit --tools`'s recipe (`units.mk:55-56`). With `-j24` make can
+resolve the prerequisite before that recipe runs whenever a Native relink makes the fact stale -- which is exactly
+what this run did (native.o and native.vmlinux rebuilt 18:25, types.so still 16:55). Fixed in `1e9ae9d837` by giving
+it a rule matching the existing `$(C)/version-object` one, writing through the same installer so an unchanged tool
+keeps its time. Dry-run of the previously failing target now emits its recipe instead of "No rule".
+
+**Resubmitted: job 1796**, `REV=d1a5ed1c17`, kernel unchanged `c6426300d8`, OUT
+`raw/steps-20261120-isolation-cut-4` (cut-3 keeps its failure record; raw is never deleted). kvm, CORE, 40 GiB.
+
+So the coordinator's question is answered and closed: one symbol now gives one VAR, no new check was added, and the
+proof is the pahole/completer line plus `.data` ordering violations 0 on the real artifact. What remains between here
+and CONFIGS' census is only this build finishing its stages.
