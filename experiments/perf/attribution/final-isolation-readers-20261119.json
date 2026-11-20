@@ -3,17 +3,17 @@
   "purpose": "Final complete-isolation work under November19 operator plan; prepared readers only, not completed results",
   "tree": "/workspaces/store/trees/edit-loop-native",
   "rung": "04-isolation",
-  "kernel_revision": "7538567c23",
-  "compiler_revision": "a9fb3c7c94",
+  "kernel_revision": "record the actual CORE producer kernel after the protected cut-pin boot",
+  "compiler_revision": "record origin/main observed at the 2026-11-20 09:00 UTC tools cut",
   "measurement_reader_revision": "record actual HEAD at submission/start; this is separate from image producer",
   "lane": "USECASE",
   "memory_gib": 12,
-  "final_build_dependency": 1622,
-  "final_build_trial": "1795132100936665163",
-  "final_build_raw": "/workspaces/store/trees/edit-loop-native/raw/rung-04-isolation-20261119T234819Z",
-  "final_build_state": "waiting_for_02-network-retained.marker; not a completed isolation image",
-  "dependency_status": "CORE isolation producer1622 is the actual selected job, waiting on network retention. CONFIGS live1620 remains running at40GiB. After1620 Success the coordinator automatic copy runs before the marker; USECASE submits no tree-touching job during that interval. Actual isolation boot completion and isolation six-number jobs remain prerequisites for their prepared consumers; none is inferred from a network job or waiting1622.",
-  "ordering": "Coordinator correction2026-11-19T20:52Z: network, isolation, file systems. Each configuration: build+boot, census, live, all assigned consumers, coordinator retention, next build. Isolation preparations and all24 readers finish while isolation occupies the shared tree, before its retention and the file systems build. Timing and profiles follow isolation six numbers; guest jobs serial on host CPUs0-3. Every actual queue id is recorded when submitted.",
+  "final_build_dependency": null,
+  "final_build_trial": null,
+  "final_build_raw": null,
+  "final_build_state": "CORE producer not yet selected after the protected cut-pin boot",
+  "dependency_status": "CORE selects one isolation producer after KOPS protected boot passes and the network retained marker exists. Record the actual producer job and wait.json commit/kernel when handed over. Job1622 is historical and supplies no dependency for these consumers.",
+  "ordering": "After complete isolation boot and its own census/live publication: existing userspace helpers; case study3 cyclictest and ros2_control plus attribution; case study4 observer and both preparations, then four switch consumers; ten own-Native alternating pairs; fork and file-stat profiles with both arms and mapped-page diagnostic controls. CONFIGS and CORE use the local coordination file to keep timing cohorts on the idle pinned host. No source/image rebuild is requested by the reader submission order.",
   "host_conditions": "Coordinate phobos lane work through /workspaces/.agent-state/ebpfos-lanes/coordination.md for paired host use; retain every host/process/queue snapshot and label any contention. No automatic idle gate or sample exclusion.",
   "artifact_retention": "Coordinator owns per-configuration image-set archive/restoration. Coordinator2026-11-20T00:40Z: um760 after-job.sh starts keep-rung.sh only after network live1620 ends Success; the copy takes about two hours and writes raw/02-network-retained.marker. Between1620 Success and that marker, submit no job touching the tree; marker-only wait jobs such as1622 are allowed. If1620 fails, no copy starts: CONFIGS retries live and the coordinator restarts the starter. USECASE creates no source/worktree copy and requests no rebuild.",
   "benchmark_settings": "Existing config/commands/counts/durations unchanged. Final pair/profile consumers explicitly set PERF_PREPARED_TOOLS=1 and use staged paths; other callers retain incremental on-demand staging. Both consumers now share the one userspace producer.",
@@ -26,6 +26,33 @@
       ],
       "variables": {},
       "role": "one incremental userspace helper preparation before measurements",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case3",
+      "targets": [
+        "perf-realtime-pairs"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case3-ros2",
+      "targets": [
+        "perf-realtime-ros2-pairs"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case3-attribution",
+      "targets": [
+        "perf-realtime-attribute"
+      ],
+      "variables": {},
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
     },
     {
@@ -69,6 +96,72 @@
         "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/component"
       },
       "role": "prepare against that boot image own ELF/BTF before consumers; no kernel or image build",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-native-same-filesystem",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "native",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+        "PERF_SWITCH_PEER_SAMEFS": "1",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-aot-same-filesystem",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+        "PERF_SWITCH_PEER_SAMEFS": "1",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-native-mixed-filesystems",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "native",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
+      "execution_state": "prepared_not_submitted"
+    },
+    {
+      "run": "20261119-final-isolation-case4-aot-mixed-filesystems",
+      "targets": [
+        "perf-case-switch-run"
+      ],
+      "variables": {
+        "PERF_SWITCH_IMAGE": "aot",
+        "PERF_SWITCH_OBJECTS": "1",
+        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+        "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
+        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
+        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+      },
+      "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
       "execution_state": "prepared_not_submitted"
     },
     {
@@ -244,99 +337,6 @@
       },
       "role": "existing settings retained; observed host conditions and actual image recorded at execution",
       "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case3",
-      "targets": [
-        "perf-realtime-pairs"
-      ],
-      "variables": {},
-      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
-      "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case3-ros2",
-      "targets": [
-        "perf-realtime-ros2-pairs"
-      ],
-      "variables": {},
-      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
-      "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case3-attribution",
-      "targets": [
-        "perf-realtime-attribute"
-      ],
-      "variables": {},
-      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
-      "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case4-native-same-filesystem",
-      "targets": [
-        "perf-case-switch-run"
-      ],
-      "variables": {
-        "PERF_SWITCH_IMAGE": "native",
-        "PERF_SWITCH_OBJECTS": "1",
-        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
-        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
-        "PERF_SWITCH_PEER_SAMEFS": "1",
-        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
-        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
-      },
-      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
-      "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case4-aot-same-filesystem",
-      "targets": [
-        "perf-case-switch-run"
-      ],
-      "variables": {
-        "PERF_SWITCH_IMAGE": "aot",
-        "PERF_SWITCH_OBJECTS": "1",
-        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
-        "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
-        "PERF_SWITCH_PEER_SAMEFS": "1",
-        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
-        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
-      },
-      "role": "existing settings retained; observed host conditions and actual image recorded at execution",
-      "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case4-native-mixed-filesystems",
-      "targets": [
-        "perf-case-switch-run"
-      ],
-      "variables": {
-        "PERF_SWITCH_IMAGE": "native",
-        "PERF_SWITCH_OBJECTS": "1",
-        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
-        "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
-        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
-        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
-      },
-      "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
-      "execution_state": "prepared_not_submitted"
-    },
-    {
-      "run": "20261119-final-isolation-case4-aot-mixed-filesystems",
-      "targets": [
-        "perf-case-switch-run"
-      ],
-      "variables": {
-        "PERF_SWITCH_IMAGE": "aot",
-        "PERF_SWITCH_OBJECTS": "1",
-        "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
-        "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
-        "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
-        "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
-      },
-      "role": "existing mixed-filesystem peer control, three unchanged continuing apps",
-      "execution_state": "prepared_not_submitted"
     }
   ],
   "cleaned_entry_preview": {
@@ -390,5 +390,45 @@
       "retained_marker": "/workspaces/store/trees/edit-loop-native/raw/02-network-retained.marker",
       "followup": "CONFIGS continues retained live pieces with a fitting worker/job memory budget and publishes its row; coordinator retains the resulting inputs/build/src/units set only afterward. The20:43 copy was stopped20:52 because census mutates these products. CORE then builds isolation once. USECASE has no remaining network guest consumer. This network job is NOT the isolation dependency."
     }
+  },
+  "superseded_producer_observation": {
+    "observed_at_utc": "2026-11-20T08:56:01Z",
+    "job": 1622,
+    "trial": "1795132100936665163",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/rung-04-isolation-20261119T234819Z",
+    "status": "historical producer; not the selected post-cut dependency"
+  },
+  "cut_reader_preview": {
+    "observed_at_utc": "2026-11-20T08:56:01Z",
+    "source_revision": "91479434b63044f6a3ab9b60cd05f967063fa43d",
+    "rows": 24,
+    "returncodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw": "/workspaces/repository/results/final-isolation-cut-reader-preview",
+    "scope": "make -n only; no pipeline image wrapper, compiler, guest, submission or persistent-tree write"
   }
 }
