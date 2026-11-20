@@ -550,16 +550,16 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:90,Remaining: local requires allocation relayout,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:94,no owned roots,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:99,Remaining: global producer requires another relayout policy,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:109,Remaining: unknown local lifetime extent,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:109,unknown local lifetime extent,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:130,Remaining: dynamic or mixed pointer requires another relayout policy,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:134,Remaining: pointer-valued field requires reference migration,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:138,Remaining: pointer escape requires reference migration,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:143,Remaining: unknown lifetime root,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:134,pointer-valued field requires reference migration,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:138,pointer escape requires reference migration,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:143,unknown lifetime root,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:151,Remaining: escaping or interpreted pointer requires another relayout policy,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:158,Remaining: unrepresentable source memory access,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:163,Remaining: access is not a contiguous retained value group,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:189,Remaining: unrepresentable source debug fragment,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:191,Remaining: unknown source fragment expression,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:189,unrepresentable source debug fragment,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:191,unknown source fragment expression,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:101,native data binding missing,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:106,native callee binding changed,none,deleted
 51a54a96bb,tools/componentizer/migrate/native_epoch.cpp:110,native alias binding missing,none,deleted

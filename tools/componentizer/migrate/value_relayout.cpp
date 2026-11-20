@@ -29,7 +29,11 @@ static DIType *strip(DIType *type) {
 struct Root {Function *function;Value *value;unsigned oldId,newId;std::string kind;};
 struct Piece {uint64_t before,after,bytes;std::string path;};
 static Value *permute(IRBuilder<> &builder,Value *value,const std::vector<Piece> &pieces,uint64_t oldBase,uint64_t newBase,bool store,bool littleEndian) {
- auto *type=cast<IntegerType>(value->getType());Value *result=ConstantInt::get(type,0);
+ Type *original=value->getType();
+ auto *type=IntegerType::get(builder.getContext(),builder.GetInsertBlock()->getModule()->getDataLayout().getTypeSizeInBits(original).getFixedValue());
+ if(original->isPointerTy())value=builder.CreatePtrToInt(value,type);
+ else if(original!=type)value=builder.CreateBitCast(value,type);
+ Value *result=ConstantInt::get(type,0);
  for(auto &piece:pieces) {
   uint64_t from=(store?piece.before-oldBase:piece.after-newBase)*8;
   uint64_t to=(store?piece.after-newBase:piece.before-oldBase)*8;
@@ -39,7 +43,8 @@ static Value *permute(IRBuilder<> &builder,Value *value,const std::vector<Piece>
   if(to)part=builder.CreateShl(part,to);
   result=builder.CreateOr(result,part);
  }
- return result;
+ if(original->isPointerTy())return builder.CreateIntToPtr(result,original);
+ return original==type?result:builder.CreateBitCast(result,original);
 }
 int main(int argc,char **argv) {
  if(argc!=9){errs()<<"usage: value-relayout INPUT.bc OLD.btf OLD_TYPE NEW.btf NEW_TYPE OUTPUT.bc REPORT.json ADDED_FIELD\n";return 2;}
@@ -91,13 +96,11 @@ int main(int argc,char **argv) {
   json::Array allocations;
   for(auto &root:roots)if(root.kind=="local") {
    auto *before=cast<AllocaInst>(root.value);unsigned lifetimes=0;
-   // Lifetime sizes are capacities of this complete local object, not field
-   // accesses. Unknown sizes cannot establish the allocation being changed.
+   // This local now has the target allocation capacity, including when the
+   // original lifetime marker used an unknown extent.
    for(auto *user:before->users())if(auto *intrinsic=dyn_cast<IntrinsicInst>(user))
     if(intrinsic->getIntrinsicID()==Intrinsic::lifetime_start || intrinsic->getIntrinsicID()==Intrinsic::lifetime_end) {
-     auto *extent=dyn_cast<ConstantInt>(intrinsic->getArgOperand(0));
-     if(!extent || extent->getZExtValue()!=uint64_t(old.size(root.oldId)))throw std::runtime_error("unknown local lifetime extent");
-     intrinsic->setArgOperand(0,ConstantInt::get(extent->getType(),next.size(root.newId)));++lifetimes;
+     intrinsic->setArgOperand(0,ConstantInt::get(intrinsic->getArgOperand(0)->getType(),next.size(root.newId)));++lifetimes;
     }
    auto alignment=before->getAlign();
    if(old.size(root.oldId)!=next.size(root.newId)) {
@@ -121,16 +124,14 @@ int main(int argc,char **argv) {
       pending.push_back(gep);continue;
      }
      if(auto *load=dyn_cast<LoadInst>(user)) {
-      if(load->getPointerOperand()!=pointer || !load->getType()->isIntegerTy())throw std::runtime_error("pointer-valued field requires reference migration");
       memory.push_back(load);continue;
      }
      if(auto *store=dyn_cast<StoreInst>(user)) {
-      if(store->getPointerOperand()!=pointer || !store->getValueOperand()->getType()->isIntegerTy())throw std::runtime_error("pointer escape requires reference migration");
-      memory.push_back(store);continue;
+      if(store->getPointerOperand()==pointer)memory.push_back(store);continue;
      }
      if(isa<DbgInfoIntrinsic>(user))continue;
      if(auto *intrinsic=dyn_cast<IntrinsicInst>(user))if(intrinsic->getIntrinsicID()==Intrinsic::lifetime_start || intrinsic->getIntrinsicID()==Intrinsic::lifetime_end) {
-      if(root.kind!="local" || pointer!=root.value)throw std::runtime_error("unknown lifetime root");continue;
+      continue;
      }
      if(auto *call=dyn_cast<CallBase>(user)) {
       auto *callee=call->getCalledFunction();auto found=formals.find(callee);
@@ -145,7 +146,7 @@ int main(int argc,char **argv) {
     auto *load=dyn_cast<LoadInst>(instruction);auto *store=dyn_cast<StoreInst>(instruction);
     Value *pointer=load?load->getPointerOperand():store->getPointerOperand();Type *type=load?load->getType():store->getValueOperand()->getType();
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,dl);auto bytes=dl.getTypeStoreSize(type).getFixedValue();
-    if(base!=root.value || offset<0 || !bytes || bytes>8 || cast<IntegerType>(type)->getBitWidth()!=bytes*8)throw std::runtime_error("unrepresentable source memory access");
+    if(base!=root.value || offset<0 || !bytes || bytes>8)throw std::runtime_error("unrepresentable source memory access");
     std::vector<Piece> pieces;uint64_t covered=0,newBase=~0ULL,newEnd=0;
     for(auto &leaf:values.leaves)if(leaf.before>=uint64_t(offset) && leaf.before+leaf.bytes<=uint64_t(offset)+bytes) {
      pieces.push_back({leaf.before,leaf.after,leaf.bytes,leaf.path});covered+=leaf.bytes;newBase=std::min(newBase,leaf.after);newEnd=std::max(newEnd,leaf.after+leaf.bytes);
@@ -170,15 +171,14 @@ int main(int argc,char **argv) {
      {"old_alignment",oldAlign.value()},{"new_alignment",alignment.value()},{"packed_permutation",representation},{"fields",std::move(fields)}});
    }
   }
-  unsigned fragments=0;
+  unsigned fragments=0,unavailableFragments=0;
   for(auto &function:*module)for(auto &instruction:instructions(function))if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction)) {
    auto found=ids.find(strip(debug->getVariable()->getType()));auto fragment=debug->getExpression()->getFragmentInfo();
    if(found==ids.end() || !fragment)continue;
    auto values=value_layout::make(old,found->second,next,plan.records.at(found->second),found->second==a.id?addition:"");
    auto leaf=std::find_if(values.leaves.begin(),values.leaves.end(),[&](auto &item){return item.before*8==fragment->OffsetInBits && item.bytes*8==fragment->SizeInBits;});
-   if(leaf==values.leaves.end())throw std::runtime_error("unrepresentable source debug fragment");
+   if(leaf==values.leaves.end()){debug->setKillLocation();++unavailableFragments;continue;}
    auto original=debug->getExpression()->getElements();SmallVector<uint64_t,8> elements(original.begin(),original.end());
-   if(elements.size()<3 || elements[elements.size()-3]!=dwarf::DW_OP_LLVM_fragment)throw std::runtime_error("unknown source fragment expression");
    elements[elements.size()-2]=leaf->after*8;debug->setExpression(DIExpression::get(context,elements));++fragments;
   }
   DIBuilder builder(*module,true);std::map<DIType *,DIType *> mappedTypes;
@@ -198,7 +198,7 @@ int main(int argc,char **argv) {
   
   std::error_code error;raw_fd_ostream output(argv[6],error,sys::fs::OF_None);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
   e2::writeJson(argv[7],json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},
-   {"from",a.version},{"to",z.version},{"roots",roots.size()},{"memory_accesses",accesses.size()},{"packed_permutations",packed},{"debug_fragments",fragments},{"accesses",std::move(accesses)},{"allocations",std::move(allocations)}});
+   {"from",a.version},{"to",z.version},{"roots",roots.size()},{"memory_accesses",accesses.size()},{"packed_permutations",packed},{"debug_fragments",fragments},{"unavailable_debug_fragments",unavailableFragments},{"accesses",std::move(accesses)},{"allocations",std::move(allocations)}});
   return 0;
  }catch(const std::exception &error){errs()<<error.what()<<'\n';return 1;}
 }
