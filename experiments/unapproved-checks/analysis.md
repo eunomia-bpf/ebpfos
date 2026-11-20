@@ -524,3 +524,20 @@ comparison are deleted. Other state comparisons model still-live register
 facts; a failed pruning comparison explores another state rather than directly
 refusing a definition. Focused compilation follows these changes. Definitions
 and census settings remain unchanged; no guest load or image build occurred.
+
+Job1059 passed in25.34 seconds on actual parent30dfb81e88/kernel0d345a1ad,
+including module objects, libbpf, objtool and the enabled feature syntax controls.
+The next metadata step removes seven project traversal cutoffs and the extra
+scalar-context domain policy. Actual BTF/type interpretation remains; a record
+comparison does not invent a layout or a field extent. The existing BTF host
+fixture now exercises96 qualifiers,40 array dimensions and24 scalar wrappers.
+
+The starting kernel7538567c23 already has an unassigned trusted stack depth
+for a non-native-frame subprogram: the November4 refusal deletion also removed
+the legacy size-array copy. Kernel0c8dd75b9 restores optional successful copies
+and uses each subprogram's own existing depth otherwise. Native compiler frame
+metadata takes precedence. Missing, partial or unreadable optional legacy input
+does not refuse a load; it retains that existing fallback. This adds no size cap
+or frame admission gate. The existing export host-test node executes the actual
+assignment region with native/legacy/missing/unreadable inputs and multiple
+subprograms. This diagnostic does not execute a complete verifier or guest.

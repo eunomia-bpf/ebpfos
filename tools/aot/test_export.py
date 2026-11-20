@@ -567,6 +567,55 @@ int main(void) {
     subprocess.run(['clang-18', '-x', 'c', '-', '-o', allocation_control],
                    input=harness, text=True, check=True)
     subprocess.run([allocation_control], check=True)
+    # Execute the actual trusted-frame assignment region. The source's native
+    # frame, optional legacy array and existing fallback are distinct inputs;
+    # none introduces a frame-size admission check. Host diagnostic only.
+    verifier = (Path(__file__).resolve().parents[2]/'kernel/kernel/bpf/verifier.c').read_text()
+    frames = verifier.split('static int prepare_trusted_kernel(', 1)[1]
+    frames = frames[:frames.index('\tfor (i = 0; i < env->prog->len; i++)')]
+    frame_control = r'''
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <string.h>
+typedef uint32_t u32;
+typedef const void *bpfptr_t;
+typedef struct {bool is_kernel;} bpfptr_input;
+#define make_bpfptr(value, kernel) ((const void *)(uintptr_t)(value))
+#define max_t(type, a, b) ((type)(a) > (type)(b) ? (type)(a) : (type)(b))
+static int unreadable;
+static int copy_from_bpfptr_offset(void *dst, bpfptr_t src, unsigned off, unsigned size) {
+ if (unreadable) return 1;
+ memcpy(dst, (const char *)src+off,size);return 0;
+}
+struct frame {bool native_frame;u32 native_local_stack,stack_depth;};
+struct auxiliary {u32 stack_depth;};
+struct program {struct auxiliary *aux;};
+struct bpf_verifier_env {int subprog_cnt;struct frame *subprog_info;struct program *prog;};
+union bpf_attr {struct {uintptr_t trusted_stack_sizes;u32 trusted_stack_size_cnt;};};
+static int prepare_trusted_kernel(''' + frames.replace('bpfptr_t uattr)', 'bpfptr_input uattr)') + r'''
+ return 0;
+}
+int main(void) {
+ struct frame f[]={{true,123,5},{false,0,17},{false,0,29}};
+ struct auxiliary aux={};struct program prog={&aux};
+ struct bpf_verifier_env env={3,f,&prog};
+ u32 sizes[]={999,8192,16384};
+ union bpf_attr attr={.trusted_stack_sizes=(uintptr_t)sizes,.trusted_stack_size_cnt=3};
+ assert(!prepare_trusted_kernel(&env,&attr,(bpfptr_input){true}));
+ assert(f[0].stack_depth==123 && f[1].stack_depth==8192 && f[2].stack_depth==16384);
+ attr.trusted_stack_size_cnt=1;f[1].stack_depth=31;f[2].stack_depth=37;
+ assert(!prepare_trusted_kernel(&env,&attr,(bpfptr_input){true}));
+ assert(f[1].stack_depth==31 && f[2].stack_depth==37);
+ attr.trusted_stack_size_cnt=3;unreadable=1;
+ assert(!prepare_trusted_kernel(&env,&attr,(bpfptr_input){false}));
+ assert(f[1].stack_depth==31 && f[2].stack_depth==37 && aux.stack_depth==123);
+}
+'''
+    frame_binary = tmp_path/'trusted-frame-input-control'
+    subprocess.run(['clang-18', '-x', 'c', '-', '-o', frame_binary],
+                   input=frame_control, text=True, check=True)
+    subprocess.run([frame_binary], check=True)
     workers = path('test-image-export-workers')
     for losses, census in [(1, False), (2, False), (1, True), (2, True)]:
         capture = tmp_path/f'worker-loss-{losses}-{int(census)}'

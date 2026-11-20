@@ -266,6 +266,17 @@ kernel/module/kallsyms.c,39,7538567c23,Unused native entry exported-symbol exclu
 kernel/module/sysfs.c,67,7538567c23,Native module section lookup discarded an available address when a second same-named section appeared,none,none,removed,4306d8535
 kernel/bpf/verifier.c,6379,7538567c23,Inactive extra native input-width validator whose computed width already had no refusal consumer,none,none,removed,9edf1b2e2
 kernel/bpf/verifier.c,7150,7538567c23,Native padding state excluded from upstream privileged partial-spill stack reads,none,none,removed,9edf1b2e2
+kernel/bpf/verifier.c,7205,7538567c23,Native padding state excluded from upstream privileged ordinary stack reads,none,none,removed,9edf1b2e2
+kernel/bpf/verifier.c,10646,7538567c23,Native padding state excluded from upstream privileged helper memory stack reads,none,none,removed,9edf1b2e2
+kernel/bpf/states.c,944,7538567c23,Unused entry-result identity witness imposed an extra state-pruning comparison after its exit checker was removed,none,none,removed,0d345a1ad
+kernel/bpf/btf_scalar_context.h,15,7538567c23,Scalar context metadata ignored by extra component/capability/attach-type domain policy,none,none,removed,f4d27662e
+kernel/ebpfos/function_layout.h,163,7538567c23,Native record ABI classification stopped after 64 type qualifiers,none,none,removed,b0878b36c
+kernel/ebpfos/function_layout.h,190,7538567c23,Native ABI alignment lookup stopped after 64 type qualifiers,none,none,removed,b0878b36c
+kernel/ebpfos/function_layout.h,258,7538567c23,Native layout matching stopped after 64 recursive steps,none,none,removed,b0878b36c
+kernel/bpf/btf_global_access.h,61,7538567c23,Scalar global type classification stopped after 32 type qualifiers or arrays,none,none,removed,b0878b36c
+kernel/bpf/btf_field_range.h,54,7538567c23,Optional field range metadata omitted beyond 32 aggregate nesting steps,none,none,removed,b0878b36c
+tools/lib/bpf/native_types.h,25,7538567c23,Native array metadata comparison stopped after 32 dimensions,none,none,removed,b0878b36c
+tools/lib/bpf/native_types.h,68,7538567c23,Native scalar ABI metadata comparison stopped after 16 transparent wrappers,none,none,removed,b0878b36c
 kernel/bpf/verifier.c,7205,7538567c23,Native padding state excluded from upstream privileged ordinary fixed-offset stack reads,none,none,removed,9edf1b2e2
 kernel/bpf/verifier.c,10646,7538567c23,Native padding state excluded from upstream privileged helper and variable-offset stack reads,none,none,removed,9edf1b2e2
 kernel/bpf/states.c,944,7538567c23,Extra immutable native input witness comparison after its result-contract checker was removed,none,none,removed,0d345a1ad

@@ -34,6 +34,10 @@ KOPS_HOST_TESTS ?= tools/eval/test_measure.py::Measurement::test_original_defini
 kops-host-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q -n $(JOBS) \
 	  $(KOPS_HOST_TESTS)
+.PHONY: kops-native-metadata-controls
+kops-native-metadata-controls:
+	set -e; fixture_binary=$$($(PYTHON) -m tools.toolchain test-native_set-test_finalize_btf); \
+	  "$$fixture_binary"
 .PHONY: kops-report-csv-controls
 kops-report-csv-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
