@@ -4986,3 +4986,19 @@ whole graph walk from earlier still shows 0 missing rules across all nine target
 Two operational findings worth keeping, both cost me time tonight: a `pueue kill` leaves the job's entire submake
 chain alive (1798's `units.mk -> sh -c make -j24` tree kept walking for 10 minutes after the kill, which made a dead
 job look like a live wedge), and `make -n` with an *empty* `OUT` writes `step-state.json` into the repo root.
+
+CONFIGS 2026-11-20 20:56 UTC — the 04-isolation census is submitted as job **1799** (kvm, 24 GiB, lane CONFIGS), on CORE's image at 20:18, census dir `raw/verified-census-04-isolation-20261120T205516Z`.
+
+Preconditions were checked against files, not asserted: `inputs/aot.bzImage` 6,538,240 B at 20:18:05 and `aot.vmlinux` 176,860,424 B at 20:17:53 (the isolation image CORE recorded), the tree's label `measurement_rung` = `04-isolation`, and `CONFIG_EBPFOS_PTVIEW=y` appearing exactly once in `kernel.config` — the configuration the census will report, which my 2026-11-20 fix now guarantees is the one its `RUNG` names. Dry-run at this checkout: `tree config --rung 04-isolation`, `tools.aot.build`, `census_export --verify-only`, and no `units.mk`, so `RETAINED_ONLY` holds and the census pays no relower.
+
+Command (CORE's `isolation-run-commands.md` section 1):
+
+```
+python3 -m tools.jobs submit --kvm --lane CONFIGS --memory-gib 24 --cwd /workspaces/repository \
+  env RUNG=04-isolation JOBS=12 make -f tools/aot/tree.mk T=$T RUNG=04-isolation JOBS=12 \
+  verified-census CENSUS_DIR=$T/raw/verified-census-04-isolation-20261120T205516Z
+```
+
+It needs no `--after`: CORE's build finished and the image is in the tree. The live transaction follows it with `CENSUS=<that dir>` and `--after 1799`; the id is in `CONFIGS/wait-job`.
+
+1797 was Killed, not a pass (CORE stopped it at 20:05 for the `stages.mk` cycle), and 1798 wedged on the same family; CORE's `5b5702a050` and `1b52da8d64` cleared both, and the boot that produced this image is CORE's job 1794's successor with rc 0 in 17.1 s.
