@@ -1925,3 +1925,7 @@ Recorded 2026-11-20 about 08:50 UTC, on the coordinator's 08:40 hourly report, w
 > CORE	等待中? 禁止有 lane 在等待.
 
 Applied: no lane waits. Every lane always has work that needs neither a new image nor a tree write; a job a lane depends on runs while the lane works on something else.
+
+Recorded 2026-11-20T08:52:00Z, operator words supplied in the Workspace instructions:
+
+> 明确记住,所有的工作流都禁止有 lane 等等
