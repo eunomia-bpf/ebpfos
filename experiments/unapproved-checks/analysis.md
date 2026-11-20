@@ -862,3 +862,20 @@ prototype-member duplicate/bitfield policy. Callers had already stopped
 propagating those errors. Symbol presence and actual function-pointer type
 resolution still supply the metadata; parser/allocation errors remain actual
 operations. This deletes unused policy and does not change measurement settings.
+
+Job1082 passed the existing resolve_btfids build on d10eadd83 in2.44seconds.
+Inventory365 original locations:331 removed,27 retained KOperation semantic
+recognizers,4 retained protections,2 identified upstream relaxations and1
+pending original rel8 encoder. All52 job observations1031–1082 remain in
+results.csv, including failures. This turn ran seven focused jobs1076–1082:
+six passed;1077 failed on the offset member assumption and its correction
+passed1078. No Native/base/image/config target, guest or new verified definition
+ran. The source sweep remains intermediate until the09:00UTC cut.
+
+Read-only handoff review confirms that tree sync points to the sole current
+kernel source without checking out the parent gitlink. The native target uses
+that source and the retained configuration, then kops-native-boot delegates to
+the shared guest launcher with four CPUs and its normal boot arguments. Those
+arguments do not disable protections. verified-census reuses the retained
+lowered corpus and refreshes its Native bindings, with6144MiB/4loads/60CPU-seconds
+unchanged. This is preparation, not a build/boot/census execution claim.
