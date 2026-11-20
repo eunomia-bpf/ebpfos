@@ -37,6 +37,17 @@ build after the cut kernel's protected boot passes. Measurement definitions
 and census settings are unchanged. The per-step entries below are historical
 progress records at their stated source revisions.
 
+The will census reuses `/workspaces/store/trees/edit-loop-native/units`.
+Its existing `compilation.json` rows contain id, stage, object, error and
+function fields; they do not supply a kernel source revision. The retained
+stage recipes name their inputs and passes, not a source commit. They are not
+evidence that this corpus was regenerated at the cut. The census will label
+that retained lowered corpus with the cut checker; it does not establish that
+old generated code lost every removed producer check or that CORE's new
+isolation image contains these exact definitions. The corresponding new
+isolation publication is the input for the next C5 result. Current mutable
+Native files do not fill the missing historical source observation.
+
 Map admission acquisitions had already been removed in the starting source,
 while mmap and iterator/map-in-map release bookkeeping remained. Removing this
 policy includes removing those unmatched release paths. The inner-map reference
