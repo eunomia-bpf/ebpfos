@@ -6,4 +6,21 @@ kernel/bpf/syscall.c,68,7538567c23,Compilation when component call frame size di
 kernel/bpf/syscall.c,1015,7538567c23,Syscall write permission for a map with an eBPFOS component owner,none,none,removed,7e6e7e8a9
 kernel/bpf/syscall.c,6662,7538567c23,Component context accesses with a negative offset or nonstandard width or misalignment,none,none,removed,7e6e7e8a9
 kernel/bpf/syscall.c,6668,7538567c23,Writes below component call frame status,none,none,removed,7e6e7e8a9
-kernel/bpf/syscall.c,6673,7538567c23,Component context accesses outside its fixed call frame,none,none,removed,7e6e7e8a9
+kernel/bpf/syscall.c,6672,7538567c23,Component context accesses outside its fixed call frame,none,none,removed,7e6e7e8a9
+include/linux/bpf.h,360,7538567c23,Provider acquisition when another provider or reader or writer or mmap exists,none,none,removed,8c8269b7e
+include/linux/bpf.h,364,7538567c23,Provider acquisition by an auxiliary owner other than the recorded owner,none,none,removed,8c8269b7e
+include/linux/bpf.h,368,7538567c23,Ordinary program map acquisition with a provider owner or saturated user count,none,none,removed,8c8269b7e
+include/linux/bpf.h,383,7538567c23,External writer acquisition with a provider owner or saturated writer count,none,none,removed,8c8269b7e
+include/linux/bpf.h,396,7538567c23,External writer release with a zero project counter,none,none,removed,8c8269b7e
+include/linux/bpf.h,406,7538567c23,Mmap acquisition with a provider owner or saturated mmap count,none,none,removed,8c8269b7e
+include/linux/bpf.h,418,7538567c23,Mmap release with a zero project counter,none,none,removed,8c8269b7e
+kernel/bpf/map_in_map.c,127,7538567c23,Deferred inner-map release with inconsistent project writer counts,none,none,removed,8c8269b7e
+kernel/bpf/map_in_map.c,161,7538567c23,Deferred inner-map release with no project writer count,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,904,7538567c23,Map freeing warns on a project provider owner,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,905,7538567c23,Map freeing warns on project program users,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,906,7538567c23,Map freeing warns on project external writers,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,907,7538567c23,Map freeing warns on project user mmaps,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,908,7538567c23,Map freeing warns on project grace-period references,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,909,7538567c23,Map freeing warns on project next-period references,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,910,7538567c23,Map freeing warns on a queued project grace period,none,none,removed,8c8269b7e
+kernel/bpf/syscall.c,1089,7538567c23,Mmap clone opening when project exclusive acquisition fails,none,none,removed,8c8269b7e
