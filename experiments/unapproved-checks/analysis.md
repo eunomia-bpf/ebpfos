@@ -406,3 +406,23 @@ stub still refused nonempty reservations. All policy declarations, stubs,
 allocations, list bookkeeping and consumers are removed. Existing stock
 ftrace_text_reserved, tracing/probe registration, source-module ownership and
 actual text publication remain. Confirmation for this deletion follows.
+
+Job1050 failed at11.49 seconds on actual parent43e51282e2/kernel06de098cb.
+The requested direct ftrace.o target is inapplicable to the retained config:
+CONFIG_FUNCTION_TRACER is unset. Its first errors are undeclared ftrace_stub,
+FTRACE_OPS_FL_STUB and incomplete ftrace_ops. CONFIG_KPROBES is enabled.
+The product BPF/eBPFOS/JIT objects compiled in the same run, but the overall
+result is a failure, not a completed confirmation. Retry keeps the actual
+configuration and selects its related objects plus kprobes.o. The enabled
+dynamic-ftrace source path is not claimed compiled; no config/image build or
+configuration switch is performed to conceal that limit. Raw failure stays.
+
+The inventory now explicitly names the27 native instruction-proof recognition
+predicates as retained KOperation semantics, alongside the four earlier
+protection rows. Their approval is the operator's November13 instruction
+about inline assembly, not a design/case-study citation. These predicates
+recognize bytes, operand effects, control flow and actual exception/alternative
+semantics for a proof; unsupported forms keep the existing trusted route.
+They do not impose a program-domain or publication policy on ordinary code.
+This records the scope retained by the deletion campaign; it reports no newly
+proved definition and does not assert the complete source audit is finished.
