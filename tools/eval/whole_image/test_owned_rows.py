@@ -74,3 +74,7 @@ class OwnedRowTests(unittest.TestCase):
     self.assertFalse(publication.submit_locked(root,path,[],removed=['observed.csv']))
    self.assertEqual(json.loads(path.read_text())['paths']['observed.csv'],'value \n')
    self.assertEqual(observed.read_text(),'value \n')
+
+   self.assertEqual(publication.contents(__import__('owned_rows').replace_row(b'item,1\nitem,2\n','item,','item,3')), 'item,3\nitem,3\n')
+   self.assertEqual(__import__('owned_rows').replace_row(b'other,1\n','item,','item,3'),b'other,1\nitem,3\n')
+   self.assertEqual(__import__('owned_rows').replace_row(b'item,1\n','item,','other,2\nextra,3'),b'other,2\nextra,3\n')

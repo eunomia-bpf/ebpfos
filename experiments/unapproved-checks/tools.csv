@@ -605,3 +605,14 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/publication.py:252,"diff', '--cached', '--check",none,deleted
 51a54a96bb,tools/eval/whole_image/publication.py:265,WK phase commit identity unavailable,none,deleted
 51a54a96bb,tools/eval/whole_image/publication.py:291,WK explicitly retired path still exists,none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:16,owned table row is missing,none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:29,assert set(preserved_patch_edits),none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:45,paths=sorted(set(paths));assert,none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:63,--whitespace=error,none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:64,"diff','--cached','--check",none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:66,private index contains a foreign path,none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:68,HEAD moved during owned staging,none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:78,"assert kind in {'blob','commit'}",none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:83,"assert _git(root,'rev-parse',commit+",none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:84,"assert set(_git(root,'diff-tree'",none,deleted
+51a54a96bb,tools/eval/whole_image/owned_rows.py:114,WK pending publication changed before coalescing,none,deleted
