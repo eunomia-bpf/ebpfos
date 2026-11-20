@@ -36,6 +36,23 @@ versions, `eab6ab21d` a domain predicate, `3a91bbd61` syscall kfunc declarations
 is a generator whose absence changes what these images contain: the images build, boot, capture features and read
 their own BTF cleanly, which is the measurement that would show a missing generator.
 
+## The one fragment that differs between the two rungs, and the rows inside it
+
+Verified rather than assumed: `level_fragments('04-isolation')` minus `level_fragments('03-filesystems')` is exactly
+**`aot-isolation.config`**, so every decision above carries from one rung to the other except where that file matters.
+What it sets: `CONFIG_CGROUPS`, the namespace family, `CONFIG_BLK_DEV_LOOP`, `CONFIG_X86_5LEVEL=n`,
+**`CONFIG_EBPFOS_PTVIEW=y`**, **`CONFIG_EBPFOS_AUTOBIND=y`**, the use-case syscalls, and `CONFIG_HIGH_RES_TIMERS=y` with
+`CONFIG_HZ_1000=y`.
+
+The two options that exist only here are PTVIEW and AUTOBIND, and the inventory has exactly **two** rows in
+`kernel/ebpfos/ptview.c`:
+- line 130, "Inactive pointer-view admission traversal performed page-table lookups whose results were discarded" --
+  `removed` (`9a5e3c7fa`);
+- line 255, "Unused pointer-view changed-byte overlap admission predicate" -- `removed` (`3f628f8af`).
+
+Both are work that was *unused or discarded*, not generation, and neither appears in the 33-row list. So the fragment
+that distinguishes this rung has no sweep row whose absence could change what the image does.
+
 ## Net
 
 **Two rows need restoring for 03-filesystems and 04-isolation:**
