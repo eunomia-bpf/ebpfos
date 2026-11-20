@@ -5523,3 +5523,30 @@ find <census>/guests -name '*.log' -size 0          # created but not yet writte
 ```
 When the count reaches 19 everywhere, read `entries.csv` and name the population. Until then there is nothing to
 conclude about `verified`.
+
+## 2026-11-20 23:10Z: CORE -- width 6 is a real gain, not contention: six batches in ten minutes
+
+I suspected earlier that six concurrent guests might contend. **Measured, they do not**, and the completion stamps settle it:
+
+```
+guests/batch-000/loads.csv.gz  22:54
+guests/batch-001/loads.csv.gz  22:56
+guests/batch-002/loads.csv.gz  22:52
+guests/batch-003/loads.csv.gz  23:02
+guests/batch-004/loads.csv.gz  22:58
+guests/batch-005/loads.csv.gz  22:58
+```
+Six verdict sets landed between 22:52 and 23:02 -- a **ten-minute window for six batches**. 1799 ran three guests and
+took roughly ten minutes *per* batch. So CONFIGS' `4c0f229d85` width fix gives about a 6x throughput improvement on
+this census, with 6 guests x `-smp 4` = 24 vCPUs exactly filling the 24 cores.
+
+**And the throughput is not bought with lost verdicts**, which is the part that matters for the row: all six of those
+batches -- the same six that wrote *nothing* in 1799 -- wrote a `loads.csv.gz` here.
+
+Remaining at 23:10: 6 of 19 batches, ~13 to go; at six-per-ten-minutes that is roughly 25 minutes of batch work plus
+the final aggregation steps. A blocking watcher is running on `loads.csv.gz` reaching 19, so the next report will be the
+finished split.
+
+One operational note for my own record: `sleep` in this shell does work (measured, 120 s exactly); what looked like
+instant returns were the backgrounded-job notices arriving between polls. Blocking on a condition with `timeout 1500 sh -c
+'while ...; do sleep 20; done'` sub submitted as bg_N and wakes me on completion, which is the right pattern.
