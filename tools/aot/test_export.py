@@ -36,13 +36,12 @@ def test_export_errors_keep_the_function_native_and_report_it(tmp_path, error, e
         return
     # One function's export errno keeps that function native; the batch's
     # other objects stay, and the row names the errno (CONFIGS 8dbda77cd0).
-    # A failed load record (rc 1) then reports the batch after collecting it.
+    # A failed load record (rc 1) stays in the batch's failure data.
     if export_rc == '0':
         assert collect(tmp_path/'raw', output, native, None, None) == []
         assert not (output/'failures.json').exists()
     else:
-        with pytest.raises(RuntimeError):
-            collect(tmp_path/'raw', output, native, None, None)
+        assert collect(tmp_path/'raw', output, native, None, None) == []
         assert json.loads((output/'failures.json').read_text()) == [
             dict(function='body', program='entry', load_error=-int(error),
                  reason='AOT export errno '+error)]
