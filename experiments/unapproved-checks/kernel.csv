@@ -151,3 +151,12 @@ kernel/bpf/native_abi.h,80,7538567c23,Native aggregate scalar classification bey
 kernel/bpf/native_abi.h,134,7538567c23,Native by-value aggregate argument larger than MAX_BPF_STACK,none,none,removed,2a298e208
 arch/x86/net/bpf_jit_aot.h,157,7538567c23,AOT relocation symbol name longer than the project fixed-size record buffer,none,none,removed,b3974209c
 kernel/ebpfos/function_entries.c,480,7538567c23,Entry preparation when the named BTF record is absent or not a FUNC,none,none,removed,b47c02e95
+arch/x86/net/bpf_jit_native.h,38,7538567c23,Unused native record byte-range validation helper,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,117,7538567c23,Unused variadic-tail-unused eligibility checker,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,341,7538567c23,Unused result-subobject checker with depth bound and missing object/type exclusions,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,360,7538567c23,Unused result-subobject result-qualifier walk depth bound,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,383,7538567c23,Unused result-subobject void view requires unchanged address and qualifiers,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,396,7538567c23,Unused result-subobject object extent and result span constraint,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,407,7538567c23,Unused result-subobject bitfield and member offset/extent exclusions,none,none,removed,0e4565b79
+kernel/ebpfos/function_layout.h,420,7538567c23,Unused result-subobject complete-array and element-boundary constraint,none,none,removed,0e4565b79
+kernel/bpf/native_abi.h,171,7538567c23,Native argument planning refused by an added prototype and ellipsis-shape validator,none,none,removed,0a6e51e55

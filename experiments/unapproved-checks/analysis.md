@@ -189,3 +189,17 @@ The focused host test then reached its C fixture and failed because the fixture
 lacked the `u64` typedef used by the actual record implementation. The fixture
 now declares that kernel integer type. The next job retries only this host test;
 the already successful kernel object confirmation is not repeated.
+
+Job 1040 passed the existing export host-test node on parent `a087d55d0a`,
+kernel `b47c02e95`, in 43.42 seconds. Its actual record code retained 1,024-byte
+names across vector growth, owned a copy independent of caller storage, and
+released names and the vector after normal completion and a string-allocation
+failure. The same node's existing worker/transport controls passed. These are
+host diagnostics; all guest and definition-verdict columns remain zero.
+
+`0e4565b79` deletes unused native byte-range and input-relative-result contract
+checkers, including their depth, extent and qualifier restrictions. The native
+ABI planner now reads the BTF argument prefix directly rather than adding a
+separate prototype/ellipsis-shape refusal. Upstream BTF parsing and normal
+verifier operand checks still supply their original errors. The final focused
+object confirmation follows these last source changes.
