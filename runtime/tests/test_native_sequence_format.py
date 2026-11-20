@@ -74,8 +74,14 @@ int main(void) {
  trace=0;
  assert(bpf_entry_text_location(0,200,&f,&c)==204 && !f && c);
  assert(bpf_entry_text_location(&module,300,&f,&c)==304 && !f && c);
+ /* noinstr text no longer forces the direct-caller path
+  * (8d0d97c222): a recorded ftrace entry resolves it like any other
+  * module entry, so the same recorded site comes back with f set. */
  module.noinstr=true;trace=104;
- assert(!bpf_entry_text_location(&module,300,&f,&c) && !f && !c);
+ assert(bpf_entry_text_location(&module,300,&f,&c)==104 && f && !c);
+ module.noinstr=true;trace=0;
+ assert(bpf_entry_text_location(&module,300,&f,&c)==304 && !f && c);
+ trace=104;
  trace=0;core=0;
  assert(!bpf_entry_text_location(0,100,&f,&c) && !f);
  /* Private views and their observers also support original instructions.
