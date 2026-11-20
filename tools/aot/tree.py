@@ -420,8 +420,6 @@ def main():
         sync(tree, args.kernel)
     elif args.step == 'config':
         selected = args.rung or configuration_rung(tree)
-        if not selected:
-            parser.error('set --rung when configuring a new tree')
         config(tree, args.kernel, selected, args.extra_fragment)
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
@@ -430,14 +428,10 @@ def main():
     elif args.step == 'rung':
         print(configuration_rung(tree) or '')
     elif args.step == 'wait-and-build':
-        if not (args.rung and args.wait_for and args.out):
-            parser.error('wait-and-build needs --rung, --wait-for and --out')
         return wait_and_build(tree, args.rung, args.wait_for, args.out, timeout=args.timeout,
                               jobs=args.jobs, targets=tuple(args.measure_targets.replace(',', ' ').split()),
                               wait_only=args.wait_only)
     elif args.step == 'live-in-window':
-        if not args.rung:
-            parser.error('live-in-window needs --rung')
         return live_in_window(tree, args.rung, raw=args.raw, census=args.census, verdicts=args.verdicts,
                               verdict_fallback=args.verdict_fallback, out=args.out, jobs=args.jobs,
                               resume_live=args.resume_live, function_events=args.function_events)

@@ -85,3 +85,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:298,Emits a separate validation phase in large graph visits,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:335,Emits null-root refusal in split migration entry,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:339,Refuses a migration when any validation visit rejects,none,deleted
+51a54a96bb,tools/aot/tree.mk:64,Refuses all make targets without an explicit tree path,none,deleted
+51a54a96bb,tools/aot/tree.mk:83,Refuses image target without an explicit record directory,none,deleted
+51a54a96bb,tools/aot/tree.mk:87,Refuses rung-build without rung and marker arguments,none,deleted
+51a54a96bb,tools/aot/units.mk:26,Refuses make when the memory helper prints no worker limit,none,deleted
+51a54a96bb,tools/aot/units.mk:49,Refuses all unit make targets without an explicit tree path,none,deleted
+51a54a96bb,tools/aot/tree.py:424,Refuses configuration before invoking Kconfig when the rung is absent,none,deleted
+51a54a96bb,tools/aot/tree.py:434,Refuses wait-and-build for omitted command parameters,none,deleted
+51a54a96bb,tools/aot/tree.py:440,Refuses live-in-window for an omitted rung,none,deleted
+51a54a96bb,tools/eval/cli.py:17,Refuses generating an evaluation command if its old script path is absent,none,deleted

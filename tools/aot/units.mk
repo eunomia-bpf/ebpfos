@@ -22,9 +22,6 @@ override UNIT_JOBS := $(JOBS)
 else
 override UNIT_JOBS := $(shell $(PYTHON) -m tools.common --memory-jobs $(JOBS) --memory-root $(T)/units)
 endif
-ifeq ($(strip $(UNIT_JOBS)),)
-$(error memory worker limit unavailable)
-endif
 ifneq ($(_UNIT_MEMORY_LEVEL),$(MAKELEVEL))
 .DEFAULT_GOAL := all
 override _UNIT_MEMORY_GOALS := $(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)
@@ -44,10 +41,6 @@ READERS := $(wildcard $(T)/inputs/native-readers.bc)
 CONFIG := $(wildcard $(T)/kernel.config)
 SOURCES := $(wildcard $(T)/src/*.bc)
 RESULTS := $(patsubst $(T)/src/%.bc,$(T)/units/%/result.json,$(SOURCES))
-
-ifeq ($(T),)
-$(error set T to the build tree)
-endif
 
 .PHONY: all tools extract
 all: $(T)/units/compilation.json

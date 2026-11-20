@@ -60,10 +60,6 @@ SOURCE_TARGETS := all units export aot boot
 ENTRY_TARGETS = $(if $(filter image,$(MAKECMDGOALS)),$(IMAGE_TARGETS),$(MAKECMDGOALS))
 RETAINED_ONLY = $(and $(filter $(RETAINED_TARGETS),$(ENTRY_TARGETS)),$(if $(filter $(SOURCE_TARGETS),$(ENTRY_TARGETS)),,1))
 
-ifeq ($(T),)
-$(error set T to the build tree)
-endif
-
 .PHONY: all sync image native tools features units export aot
 all: boot
 
@@ -79,14 +75,6 @@ FUNCTION_EVENT_ARGS = $(if $(FUNCTION_EVENTS),--function-events '$(subst ','"'"'
 MEASUREMENT_COMMAND = $(PYTHON) -m tools.eval $(FUNCTION_EVENT_ARGS) measure
 BUILD_TARGETS = $(if $(filter-out rung-build,$(IMAGE_TARGETS)),$(IMAGE_TARGETS),config boot)
 ifneq ($(filter image rung-build,$(MAKECMDGOALS)),)
-ifeq ($(strip $(OUT)),)
-$(error set OUT=<records dir> for target image)
-endif
-ifneq ($(filter rung-build,$(MAKECMDGOALS) $(IMAGE_TARGETS)),)
-ifeq ($(and $(strip $(RUNG)),$(strip $(WAIT_FOR))),)
-$(error set RUNG=<rung> OUT=<records> WAIT_FOR=<marker> for target rung-build)
-endif
-endif
 # Stage order is serial; each heavy producer retains its own bounded parallelism.
 .NOTPARALLEL:
 _IMAGE_SHELL := $(SHELL)
