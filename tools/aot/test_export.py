@@ -402,6 +402,9 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     record = aot_header[aot_header.index('struct bpf_aot_record {'):aot_header.index('\nstruct bpf_aot_context {')]
     record_functions = aot_header[aot_header.index('static int aot_record('):aot_header.index('static int aot_record_address(')]
     name_function = aot_header[aot_header.index('static const char *aot_function_name('):aot_header.index('static int aot_map_name(')]
+    sizing = body[body.index('\tfor (pass = 0;'):body.index('\n\timage = kvzalloc')]
+    final_start = body.index('\terr = do_jit(NULL, prog, addrs, image, image, len,')
+    final_response = body[final_start:body.index('\tfor (i = 0; i < source->len; i++)', final_start)]
     harness = r'''
 #include <assert.h>
 #include <stdbool.h>
@@ -463,6 +466,8 @@ static void kfree(void *p) {
 #define kvfree kfree
 #define GFP_KERNEL 0
 #define ENOMEM 12
+#define EINVAL 22
+#define EFAULT 14
 #define bpf_prog_size(n) sizeof(struct bpf_prog)
 #define array_size(n, size) ((n) * (size))
 static void *kvrealloc(void *p, size_t size, int flags) {
@@ -520,12 +525,42 @@ static void exercise_names(void) {
  assert(aot_record(&aot, 0, 2, name, 0, false)==-ENOMEM);
  aot_records_free_names(&aot); kvfree(aot.records); assert(allocated==released);
 }
+struct jit_context { int unused; };
+static int sizing_calls, sizing_failure, final_result;
+static int do_jit(void *env, struct bpf_prog *prog, int *addrs, void *image,
+ void *writable, int oldlen, struct jit_context *ctx, bool padding) {
+ if (image) return final_result;
+ ++sizing_calls;
+ if (sizing_failure && sizing_calls==3) return -EINVAL;
+ return sizing_calls<25?sizing_calls:24;
+}
+static void cond_resched(void) {}
+static void exercise_sizing(int failure) {
+ struct bpf_prog *prog=NULL; int *addrs=NULL;
+ struct jit_context ctx={}; int pass, len=0, oldlen=0, err=0;
+ sizing_calls=0; sizing_failure=failure;
+''' + sizing + r'''
+out:
+ if (failure) assert(err==-EINVAL && sizing_calls==3);
+ else assert(!err && len==24 && sizing_calls==25);
+}
+static void exercise_final(int result) {
+ struct bpf_prog *prog=NULL; int *addrs=NULL; void *image=(void *)1;
+ struct jit_context ctx={}; int pass=24, len=12, err=0;
+ aot.error=0; final_result=result;
+''' + final_response + r'''
+out:
+ if (result>0) assert(len==result && err==result);
+ else assert(err==(result?result:-EFAULT));
+}
 int main(void) {
  for (int pokes=0; pokes<2; ++pokes) {
   exercise(0, pokes);
   for (int failure=1; failure<=3+pokes; ++failure) exercise(failure, pokes);
  }
  exercise_names();
+ exercise_sizing(0); exercise_sizing(1);
+ exercise_final(11); exercise_final(0); exercise_final(-EINVAL);
 }
 '''
     allocation_control = tmp_path/'aot-request-allocation-control'
