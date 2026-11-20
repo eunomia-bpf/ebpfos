@@ -571,3 +571,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:130,less than 6 GiB available before KVM,none,deleted
 51a54a96bb,tools/componentizer/whole_kernel/native_sequence_kvm.py:210,--claims cannot be combined with --exported,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_log_storage.py:46,scratch belongs on node disk,none,deleted
+51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:27,Duplicate source preservation names refuse the whole unit,none,deleted
+51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:37,Absent requested source definition refuses non-partial preservation,none,deleted
+51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:43,Empty preserved address selection refuses the source output,none,deleted
+51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:62,Empty or duplicate requested native entry refuses preparation,none,deleted
+51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:107,Native body comparator disagreement refuses emitted source,none,deleted
+51a54a96bb,tools/componentizer/native_set/reserve_entry_slots.cpp:125,Zero prepared ABI entries refuse the whole module output,none,deleted

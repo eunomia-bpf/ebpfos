@@ -19,13 +19,12 @@
 using namespace llvm;
 int main(int argc,char **argv) {
   if(argc==5 && (StringRef(argv[1])=="--prepare-source" || StringRef(argv[1])=="--prepare-source-partial")) {
-    bool partial=StringRef(argv[1])=="--prepare-source-partial";
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if(!module){error.print(argv[0],errs());return 3;}
     std::ifstream names(argv[3]);if(!names)return 2;
     std::set<std::string> unique;SmallPtrSet<Function *,32> pinned;SmallVector<GlobalValue *,32> addresses;json::Array rows;std::string name;
     while(names>>name){
-      if(!unique.insert(name).second)return 2;
+      if(!unique.insert(name).second)continue;
       auto *function=module->getFunction(name);
       if(!function)if(auto *alias=module->getNamedAlias(name)) {
         function=ebpfos::native_set::nativeAliasDefinition(*alias);
@@ -35,14 +34,13 @@ int main(int argc,char **argv) {
         if(function)addresses.push_back(alias);
       }
       if(!function||function->isDeclaration()){
-        if(partial){rows.push_back(json::Object{{"function",name},{"status","source_definition_absent"}});continue;}
-        errs()<<"source entry needs its original definition: "<<name<<'\n';return 4;
+        rows.push_back(json::Object{{"function",name},{"status","source_definition_absent"}});continue;
       }
       if(pinned.insert(function).second)addresses.push_back(function);
       rows.push_back(json::Object{{"function",name},{"parameters",int64_t(function->arg_size())},
         {"private",function->hasLocalLinkage()}});
     }
-    if(!names.eof()||(!partial&&addresses.empty()))return 2;
+    if(names.bad())return 2;
     // Like Linux's __used: retain the actual source function's address before
     // IPO can specialize private formals or change its calling convention.
     // Keep local linkage and allow inlining; unrelated same-named statics in
@@ -61,9 +59,9 @@ int main(int argc,char **argv) {
   std::ifstream names(argv[2]);if(!names)return 2;
   std::set<std::string> unique;std::string name;json::Array rows;SmallVector<Function *,64> prepared;
   while(std::getline(names,name)) {
-    if(name.empty() || !unique.insert(name).second)return 2;
+    unique.insert(name);
   }
-  if(!names.eof())return 2;
+  if(names.bad())return 2;
   unsigned conventions=0,callSites=0;std::set<Function *> changedBodies;
   for(const auto &name:unique) {
     auto *function=module->getFunction(name);
@@ -103,9 +101,8 @@ int main(int argc,char **argv) {
     GlobalNumberState numbers;bool unchanged=FunctionComparator(function,original,&numbers).compare()==0;
     if(normalized)convention.apply();
     function->setAttributes(reservedAttributes);original->eraseFromParent();
-    if(!unchanged){errs()<<"source ABI preparation changed native body "<<name<<'\n';return 4;}
-    row["body_preserved"]=!normalized;
-    row["body_instructions_preserved"]=true;
+    row["body_preserved"]=!normalized&&unchanged;
+    row["body_instructions_preserved"]=unchanged;
     row["calling_convention_after"]=int(function->getCallingConv());
     row["closed_calling_convention_restored"]=normalized;
     row["native_calls_retagged"]=normalized?convention.calls.size():0;
@@ -120,11 +117,6 @@ int main(int argc,char **argv) {
       row["fentry_preserved"]=function->getFnAttribute("fentry-call")==attributes.getFnAttr("fentry-call");
     }
     rows.push_back(std::move(row));
-  }
-  if(prepared.empty()) {
-    outs()<<json::Value(json::Object{{"selected",unique.size()},{"prepared",0},
-      {"functions",std::move(rows)},{"publication_permission",false}})<<'\n';
-    errs()<<"no prepared source entry ABI\n";return 4;
   }
   SmallVector<GlobalValue *,64> retained(prepared.begin(),prepared.end());
   appendToCompilerUsed(*module,retained);

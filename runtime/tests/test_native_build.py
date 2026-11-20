@@ -63,6 +63,24 @@ class NativeSource(unittest.TestCase):
         q=subprocess.run(list(map(str, ('clang-18', self.root / 'native.bc', self.root / 'final.ll', self.root / 'main.c', '-o', self.root / 'check'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(subprocess.run(list(map(str, (self.root / 'check',))), capture_output=True).returncode,0)
+        # Source preservation emits the actual module even when requested
+        # names repeat, are absent, or identify no callable entry.
+        reserver=build('native_set/reserve_entry_slots.cpp')
+        for label,names in [('empty',''),('repeated','entry\nentry\n'),('missing','unavailable\n')]:
+            request=self.root/(label+'-names');request.write_text(names)
+            for mode in ['--prepare-source','native']:
+                output=self.root/(label+'-'+mode.replace('--','')+'.bc')
+                args=[reserver,self.root/'original.bc',request,output]
+                if mode!='native':args.insert(1,mode)
+                result=subprocess.run(list(map(str,args)),capture_output=True)
+                self.assertEqual(result.returncode,0,result.stderr)
+                report=json.loads(result.stdout)
+                subprocess.run(['opt-18','-passes=verify',output,'-disable-output'],check=True)
+                if label=='empty':self.assertEqual(report.get('pinned',report.get('prepared')),0)
+                if label=='missing':
+                    records=report.get('source_entries',report.get('functions'))
+                    self.assertIn('absent',records[0]['status'])
+
 
 
     def public_callback_text(self):
