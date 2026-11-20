@@ -57,7 +57,7 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
                 for row in future.result():observations[int(row['id'])]=row
         observed_ids=set(observations)&set(contexts)&set(ids)
         missing_ids=set(ids)-observed_ids
-        table(out/f'{label}-unmatched-observations.csv',[dict(id=index,function=row.get('function'),source_record_present=index in rows,context_record_present=index in contexts) for index,row in observations.items() if index not in observed_ids])
+        table(out/f'{label}-unmatched-observations.csv',[dict(id=index,function=row.get('function'),source_record_present=index in rows,context_record_present=index in contexts) for index,row in observations.items() if index not in observed_ids],['id','function','source_record_present','context_record_present'])
         compact=[];counts=Counter();new_D=0;gains=0;losses=0;complete_D=0;observed_D=0
         proposals={}
         for index in sorted(observed_ids):
@@ -99,7 +99,7 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
                 admissions_measured=False,entry_bindings_replayed=False))
         for rank,(reason,count) in enumerate(counts.most_common(),1):rankings.append(dict(input=label,rank=rank,remaining_class=reason,functions=count))
         packed(raw/label/'rows-before.json.gz',rows)
-    table(out/'results.csv',summaries);table(out/'frozen.csv',frozen_rows);table(out/'ranking.csv',rankings)
+    table(out/'results.csv',summaries);table(out/'frozen.csv',frozen_rows);table(out/'ranking.csv',rankings,['input','rank','remaining_class','functions'])
     packed(raw/'summary.json.gz',summaries)
     return summaries
 

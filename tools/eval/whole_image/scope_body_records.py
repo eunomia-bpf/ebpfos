@@ -17,8 +17,8 @@ def packed(path,data):
     write_packed(path, data, binary=isinstance(data, bytes))
 
 
-def table(path,rows):
-    write(path, rows)
+def table(path,rows,fields=None):
+    write(path, rows, fields)
 
 
 def write_tiers(config, raw, out, tier_raw):
@@ -59,7 +59,7 @@ def write_tiers(config, raw, out, tier_raw):
         for offset in range(0,len(compact),2000):
             table(out/f'{label}-functions-{offset//2000:02d}.csv',compact[offset:offset+2000])
         complete=[row for row in selected if row['verifier_tier_complete']]
-        table(out/f'{label}-unmatched-observations.csv',[dict(id=index,function=row.get('function'),source_record_present=index in rows,context_record_present=index in contexts) for index,row in observations.items() if index not in rows or index not in contexts])
+        table(out/f'{label}-unmatched-observations.csv',[dict(id=index,function=row.get('function'),source_record_present=index in rows,context_record_present=index in contexts) for index,row in observations.items() if index not in rows or index not in contexts],['id','function','source_record_present','context_record_present'])
         summary=dict(input=label,compiled=len(selected),observed_records=len(records),unobserved_compiled=sum(int(row['id']) not in {int(record['id']) for record in records} for row in selected),
             complete_tiers_before=sum(row['verifier_tier_complete'] for row in before.values() if row['compiled']),
             complete_tiers_after=len(complete),tier_gains=len(gains),tier_losses=len(losses),
@@ -80,7 +80,7 @@ def write_tiers(config, raw, out, tier_raw):
                 in_place_bindings_replayed=False))
         packed(tier_raw/label/'rows.json.gz',rows)
         packed(tier_raw/label/'context-records.jsonl.gz',b''.join(json.dumps(record).encode()+b'\n' for record in records))
-    table(out/'results.csv',summaries);table(out/'frozen.csv',frozen_rows);table(out/'changes.csv',changes)
+    table(out/'results.csv',summaries);table(out/'frozen.csv',frozen_rows);table(out/'changes.csv',changes,['input','id','function','tier_before','tier_after','body_before','body_after'])
     packed(tier_raw/'summary.json.gz',summaries)
 
 
@@ -134,7 +134,7 @@ def main():
     for label in config['inputs']:
         known_ids=set(functions[label])&set(contexts[label])
         unmatched=[row for row in observations[label] if int(row['id']) not in known_ids]
-        table(args.out/f'{label}-unmatched-observations.csv',[dict(id=row['id'],function=row.get('function'),source_record_present=int(row['id']) in functions[label],context_record_present=int(row['id']) in contexts[label]) for row in unmatched])
+        table(args.out/f'{label}-unmatched-observations.csv',[dict(id=row['id'],function=row.get('function'),source_record_present=int(row['id']) in functions[label],context_record_present=int(row['id']) in contexts[label]) for row in unmatched],['id','function','source_record_present','context_record_present'])
         counts=Counter();body_counts=Counter();candidates=[];compact=[]
         for observation in observations[label]:
             index=int(observation['id'])
@@ -181,5 +181,5 @@ def main():
                 new_complete_candidates=len(new),new_candidate_body_proofs=sum(row['admitted'] for row in new),
                 in_place_bindings_replayed=False))
         print(json.dumps(summaries[-1]),flush=True)
-    table(args.out/'results.csv',summaries);table(args.out/'ranking.csv',ranking);table(args.out/'frozen.csv',frozen_rows)
+    table(args.out/'results.csv',summaries);table(args.out/'ranking.csv',ranking,['input','rank','remaining_class','functions','body_admitted']);table(args.out/'frozen.csv',frozen_rows)
     packed(args.raw/'summary.json.gz',summaries)
