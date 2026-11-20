@@ -183,3 +183,6 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:154,Refuses multiple original executable symbol records,none,deleted
 51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:155,Refuses init or exit text and zero-extent or data symbol records,none,deleted
 51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:156,Refuses symbol spellings through an identifier regex,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:147,Rejects registration when BTF records contain more than one matching function,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:148,Adds a project FUNC_PROTO preflight after the BTF reader,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:151,Rejects requested registration because original BTF carries a kfunc tag,none,deleted

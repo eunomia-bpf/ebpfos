@@ -82,13 +82,6 @@ int main(int argc, char **argv) {
   auto baseList = ebpfos::native_set::read(argv[2]);
   std::set<std::string> existing;
   for (const auto &entry : baseList.entries) existing.insert(entry.first);
-  // Never replace flags on a pre-existing kfunc (e.g. acquire/release).
-  std::set<unsigned> originalKfuncs;
-  for (unsigned id = 1; id < btf__type_cnt(image.data); ++id) {
-    auto *t = image.type(id);
-    if (btf_is_decl_tag(t) && image.name(id) == "bpf_kfunc" &&
-        btf_decl_tag(t)->component_idx == -1) originalKfuncs.insert(t->type);
-  }
   std::ofstream out(argv[5]);
   if (!out) { errs() << "cannot write boundary definition\n"; return 1; }
   out << base << "\n/* Generated native boundary: unchanged original FUNC prototypes. */\n";
@@ -116,12 +109,6 @@ int main(int argc, char **argv) {
         why += reason.str(); reasons.push_back(reason.str());
       };
       if (ids.empty()) reject("no original BTF FUNC prototype (missing or inline-only)");
-      else if (ids.size() != 1) reject("ambiguous original BTF FUNC prototype");
-      else if (!image.type(image.type(ids.front())->type) ||
-               !btf_is_func_proto(image.type(image.type(ids.front())->type)))
-        reject("invalid original FUNC_PROTO");
-      else if (originalKfuncs.count(ids.front()))
-        reject("existing kfunc flags must be retained by its original registration");
       if (!why.empty()) {
         row["status"] = "failed"; row["reason"] = why;
         row["reasons"] = std::move(reasons); ++failed;

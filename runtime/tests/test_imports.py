@@ -39,7 +39,7 @@ class Imports(unittest.TestCase):
    # Register from actual compiler BTF even when the original definition is
    # init text. Eligibility belongs to the subsequent compiler/load operation.
    from tools import toolchain
-   source.write_text('__attribute__((section(".init.text"))) int transient(int x) { return x+1; }\n')
+   source.write_text('__attribute__((btf_decl_tag("bpf_kfunc"),section(".init.text"))) int transient(int x) { return x+1; }\n')
    btf=root/'types.o';native=root/'native.o'
    subprocess.run(['clang-18','-target','bpf','-O0','-g','-c',source,'-o',btf],check=True)
    subprocess.run(['clang-18','-O0','-c',source,'-o',native],check=True)
