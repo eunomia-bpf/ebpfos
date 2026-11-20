@@ -144,3 +144,88 @@ What the boundary does and does not separate, checked against what the running p
 
 So the boundary splits launches, and the sweep's `tools/eval` edits did not reach the running
 transaction; the divisions are recorded here rather than rerun, as the coordinator directed.
+
+## The row's limits, established before the row is written
+
+Written while live task 1620 is still running, so that the numbers it fills are
+read with the right meaning. Nothing here reruns a guest; each item is a fact
+read from the arm's own receipts or from the code that turns them into a row.
+**Every count below is a snapshot taken while the arm was still running** (the
+per-copy class counts at 2026-11-20 07:05Z, the join losses at 07:20Z) and they
+move as pieces finish; the row's own numbers come from the join, and the shapes
+and causes here are what stay fixed, not the counts.
+
+### Column 5 counts publication and restoration, not verification
+
+`measure.py`'s `publication_outcome` returns `value=1` only when every copy of
+a definition published and was restored, and `''` otherwise. It never looks at
+the verifier's verdict, so a definition the census rejected can still count.
+Measured on the running arm: 4,811 names the census **rejected** are being
+published and restored. The column therefore answers "can this definition's
+body be replaced in the live kernel", not "was it verified".
+
+### Column 5 needs an attach target, so its ceiling is ~15.5k, not 25,015
+
+A copy's `publication` record is written only when the batch attempted
+publication and `entry_bound()` holds (`runtime/link/image_tiers.h:151`);
+`entry_bound` is false for a `table_only` callable reached through a prepared
+table, for a negative fd, and for an unbound target. Three classes do not
+reach it, each reported per name in `live_cause`:
+
+| Class | Copies/names seen | What it is |
+| --- | ---: | --- |
+| no attach target | 947 copies in leaf pieces | `program_type 26`/`attach_type 59` with `attach_btf_id 0` (struct-ops style), trusted tier |
+| `table_only` callable | by design | published through a prepared table field, no text target |
+| `pipeline_bug` | 941 copies in leaf pieces | `program_id 0`, `program_type 0`, `load_error 0`: the object loaded, the entry got no fd |
+
+Names with at least one attach target: 15,488; with at least one publication
+record: 15,023. So the 25,015 figure is a **name** ceiling — the names the live
+arm resolves a tier for — and publication is bounded separately by targets.
+A `null` publication record means "published through a table, or not published
+at all"; the two are not distinguishable from that field alone, which is why
+the gap is itemized from the tier rather than from one count.
+
+### Names that only a split parent piece holds do not reach the receipt
+
+`join_arms` takes a leaf to be a folder no other folder name starts with
+(`tools/eval/live_transaction.py:722-726`) and reads only leaves. A split does
+not always cover its parent: `batch-000-c00` holds 131 definitions and its six
+leaf parts together hold 87, so 44 exist in no leaf; `batch-000-c01` loses 10
+of 131; `batch-000-c01-part02` loses 6 of 17. Across the arm at 07:20Z, 2,286
+names appeared only in non-leaf pieces — 1,740 `pipeline_bug`, 397 verified and
+149 trusted with a real live verdict — and their parent batches ended `rc=0`, so
+these are not failed pieces whose evidence may be discarded. Reported to
+USECASE, who own the join; the numbers in the row are the leaves-only join
+until that is fixed, which under-reports live verdicts slightly (verified
+14,256 leaves-only against 14,278 leaves-and-parents when the parents were
+counted over the whole arm) and silently omits the answered definitions whose
+names no leaf carries.
+
+### The census's no-verdict names are inside the live ceiling, and live fills them
+
+The census's 1,976 no-verdict names (1,751 `incomplete`, 223
+`budget_exceeded`, 2 `load_infrastructure`) are almost all inside the live
+ceiling: only 105 are excluded (104 retired init text, 1 export failure). The
+live arm gives verdicts the census could not: 833 of them by 06:15Z (734
+trusted, 99 verified). Union of names verified by either measurement, inside
+the 25,015-name ceiling: **17,443** (the census's 17,344 plus 99 that only
+the live arm verified).
+
+### The execution witness is sparse, and does not bound the row
+
+1,344,048 IP samples across 207 pieces contain **none** in the JIT band
+(`0xffffffffa0000010`–`0xffffffffa0409000`); the land histogram is
+`default_idle` 4,720/6,320 and 1,672 of 2,219 pieces wrote no `rips` at all.
+Cause: `tools/kvm_guest/rip_sampler.py:77-88` waits `delay` (live default 30 s)
+and returns silently when `QMP()` raises `OSError`, while guests finish in about
+36 s. `executed_while_published` is therefore a sampling fact, not image
+evidence, and column 5 does not depend on it.
+
+### The arm ran under later checkout contents than it started with
+
+Pieces launched after 2026-11-20 02:23 executed the modules imported at
+23:06:39, while later pieces read the loader and prepared payload unchanged
+(0 of 882,617 prepared files and 0 of 366,499 export files newer than the
+boundary). The per-command record is
+[batch-timeline-20261120.csv](batch-timeline-20261120.csv); pieces that ran
+after the boundary name their `loaded_commit` as `unrecorded`.
