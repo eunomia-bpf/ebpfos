@@ -76,3 +76,71 @@ Next build at the final pin, not here: the withdrawn branch is out of the
 kernel, so `build/vmlinux` is not the image any later rung should keep as its
 own; a queued build relinks it from `inputs/` and `build/` at the pin the job
 starts on.
+
+## 2026-11-20T04:35Z: batches before and after the 02:23 sweep boundary (CONFIGS)
+
+The coordinator (2026-11-20 02:39 UTC) asked for which batches started before and after the
+02:23 UTC boundary, with the commits; nothing is rerun for it. Counted from the launch record
+each piece leaves (`live/<arm>/<piece>/run-command.json.gz`, written before the guest is
+admitted). Snapshot 2026-11-20T04:38:14Z while live task 1620 is still running: every plan
+piece's column is final (all 265 were launched before 23:59:36), the retry columns are
+through the snapshot and the at/after one keeps growing.
+
+| Batch | Plan piece launched | Retries before 02:23 | Retries at/after 02:23 |
+| --- | ---: | ---: | ---: |
+| `batch-000` | 23:06:40 | 134 | 157 |
+| `batch-001` | 23:08:25 | 66 | 124 |
+| `batch-002` | 23:11:35 | 130 | 138 |
+| `batch-003` | 23:15:42 | 163 | 164 |
+| `batch-004` | 23:17:57 | 257 | 172 |
+| `batch-005` | 23:20:55 | 63 | 108 |
+| `batch-006` | 23:24:05 | 95 | 143 |
+| `batch-007` | 23:27:30 | 92 | 141 |
+| `batch-008` | 23:30:47 | 103 | 145 |
+| `batch-009` | 23:33:50 | 125 | 100 |
+| `batch-010` | 23:36:42 | 122 | 151 |
+| `batch-011` | 23:40:17 | 119 | 102 |
+| `batch-012` | 23:43:11 | 60 | 82 |
+| `batch-013` | 23:46:29 | 24 | 59 |
+| `batch-014` | 23:53:24 | 25 | 19 |
+| `batch-015` | 23:57:08 | 3 | 1 |
+| `batch-016` | 23:57:48 | 1 | 4 |
+| `batch-017` | 23:58:34 | 5 | 6 |
+| `batch-018` | 23:59:12 | 4 | 7 |
+| total, runtime arm | 265 pieces, 23:06:40-23:59:36 | 1591 | 1823 |
+
+Every one of the 265 top-level plan pieces of the runtime arm was launched before 23:59:36,
+hence before the boundary; every piece at or after 02:23 is an isolation retry of an earlier
+piece. The native oracle arm is a single piece (`batch-000-c00`), launched 23:06:40, no retry.
+
+The commit each at/after-boundary retry launched under, read from the checkout's history at the
+launch record's time. At the snapshot that is 1,823 retries under 111 distinct checkouts; the
+six that carried the most:
+
+| Retry pieces | Checkout | Commit subject |
+| ---: | --- | --- |
+| 118 | `c18af21b3b` | CORE: record the two hand compiles and what build/ and inputs/ hold |
+| 100 | `a18f8bfbcf` | KOPS: inventory transaction and native register gate removals |
+| 82 | `fce3af96d3` | COORD: daily report 2026-11-19 |
+| 61 | `5482a41d1a` | CORE: integrate upstream preserving shared edits |
+| 61 | `bf6d73d34f` | KOPS: use the entry fixture target at its current module path |
+| 61 | `554d035a65` | KOPS: cover operations helper lookups and record resolver call repair |
+
+What the boundary does and does not separate, checked against what the running process holds:
+
+- The live process itself started 23:06:39 (`tools.eval live`, pid 1965879) and imported
+  `tools.eval.live_transaction`, `tools.eval.measure` and `tools.aot.prepare` at that moment,
+  so a retry launched after 02:23 executes those modules **as imported at 23:06:39**, not as
+  the checkout stood when the retry launched. `publication_outcome` (`measure.py`) and
+  `plan_inputs` (`prepare.py`) are byte-identical at run start and now (`git log -S` over
+  `451400e825..HEAD` returns no change to either).
+- Two things a guest does read at execution time: the loader binary
+  `/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link` (mtime 19 15:21:29, ctime
+  15:21:29, unchanged through the run) and the prepared payload under `inputs/prepared`
+  (0 of 882,617 files newer than 02:23; `inputs/export` likewise 0 of 366,499).
+- The parent `tools.eval measure` (pid 1965745) publishes after the run with the
+  `measure.py` it imported at 23:06:23, i.e. before `17d003064e` removed the output gates and
+  before `57512deffb`.
+
+So the boundary splits launches, and the sweep's `tools/eval` edits did not reach the running
+transaction; the divisions are recorded here rather than rerun, as the coordinator directed.
