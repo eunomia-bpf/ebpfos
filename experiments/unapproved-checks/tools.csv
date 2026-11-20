@@ -225,3 +225,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/value_layout.h:62,Refuses overlapping source or destination value fields,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_layout.h:32,Adds a recursive value-layout preflight before C emission,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_layout.h:66,Refuses other retained value kinds instead of emitting the existing C assignment,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:41,Refuses value array emission by equal count and nonempty shape policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_layout.h:43,Refuses array emission by element-stride preflight,none,deleted

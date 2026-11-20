@@ -34,9 +34,7 @@ inline void match(e2::BtfModel &old,unsigned a,e2::BtfModel &next,unsigned z,
  }
  if(btf_is_array(at) && btf_is_array(zt)) {
   auto *aa=btf_array(at),*za=btf_array(zt);
-  if(aa->nelems!=za->nelems || !aa->nelems)throw std::runtime_error("array shape changed");
   auto as=old.size(aa->type),zs=next.size(za->type);
-  if(as<=0 || zs<=0)throw std::runtime_error("unknown array element extent");
   for(unsigned i=0;i<aa->nelems;++i)match(old,aa->type,next,za->type,ao+i*as,zo+i*zs,path+"["+std::to_string(i)+"]",plan,{},seen);
   return;
  }
