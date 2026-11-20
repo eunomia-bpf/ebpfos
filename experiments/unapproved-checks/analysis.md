@@ -722,3 +722,11 @@ queries whose results no longer feed admission, and the unused trampoline
 update callback-kind classification and stale policy comment. The actual
 entry/export lookup and trampoline preparation/publication/grace periods
 remain. Focused compilation follows.
+
+Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
+on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
+overlap predicates, the empty task/operations conflict callback and its repeated
+operations traversal. The actual change collector still visits each operation
+and task mapping, and the syscall selection bitmap remains live in task-table
+copying. This removes inactive policy, without changing mapping composition or
+turning a host compilation result into a guest verdict.

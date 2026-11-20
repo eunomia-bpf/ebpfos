@@ -40,3 +40,4 @@ c2fe091a8a,9a5e3c7fa,1066,Configured BTF and pointer-view objects after deletion
 b3f6713e10,0fcee0025,1069,Configured BTF and verifier objects with complete dynamically allocated native metadata names,0,9.38,raw/steps-kernel-complete-metadata-names-20261120,0
 59ce833ede,ccaeeb113,1070,Configured BTF and entry/view objects plus enabled PLT entry and view syntax,0,9.37,raw/steps-kernel-entry-admission-remnants-20261120,0
 681f4d7acf,11b0d80e5,1071,Configured eBPFOS objects plus parallel enabled ftrace and PLT entry/view/task syntax,0,6.36,raw/steps-kernel-unused-update-admissions-20261120,0
+5792005b6d,931bc20fe,1072,Configured trampoline and entry objects plus enabled PLT entry syntax,0,6.36,raw/steps-kernel-binding-metadata-remnants-20261120,0

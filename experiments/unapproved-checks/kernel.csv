@@ -331,3 +331,7 @@ kernel/ebpfos/operations.c,674,7538567c23,Unused cross-rule original-table overl
 kernel/ebpfos/function_entries.c,123,7538567c23,Unused replacement BTF query left after Native binding admission checks were removed,none,none,removed,931bc20fe
 kernel/ebpfos/function_entries.c,147,7538567c23,Unused callback prototype type readback left after layout admission checks were removed,none,none,removed,931bc20fe
 kernel/bpf/trampoline.c,1017,7538567c23,Unused update callback-kind classification left after project trampoline update policy checks were removed,none,none,removed,931bc20fe
+kernel/ebpfos/ptview.c,255,7538567c23,Unused pointer-view changed-byte overlap admission predicate,none,none,removed,3f628f8af
+kernel/ebpfos/views.c,317,7538567c23,Unused task-view original-address and syscall-slot overlap admission predicate,none,none,removed,3f628f8af
+kernel/ebpfos/views.c,332,7538567c23,Inactive task/operations conflict callback with an empty syscall-slot loop,none,none,removed,3f628f8af
+kernel/ebpfos/views.c,346,7538567c23,Task/operations admission adapter repeated the operations visitor only for the inactive callback,none,none,removed,3f628f8af
