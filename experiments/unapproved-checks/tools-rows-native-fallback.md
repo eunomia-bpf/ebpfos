@@ -69,7 +69,7 @@ target at all.
 
 | row | text at 51a54a96bb | receiver if deleted | verdict |
 |---|---|---|---|
-| `build.py:206` | `raise RuntimeError('unhandled native Kbuild producer: '+...)` | the retention walk over Kbuild's recorded link commands stops at the first producer shape it does not know, i.e. **the AOT build aborts**; the function does not exist yet to fall back | **not deletable** — removing it turns an unknown producer into silence, and there is no per-function fallback at that level |
+| `build.py:206` | `raise RuntimeError('unhandled native Kbuild producer: '+...)` | **the native fallback, exactly.** The walk collects objects whose recipes it understands into `source-modules.json`; an object it skips contributes no unit, so its functions get no tier entry, and `tools/aot/link.py:166,183` makes `tiers.get(section,'native')` the default -- no tier entry means `native`. So deleting the raise leaves the unrecognised producer's functions native, which is the rule's own outcome | **deletable, with one condition**: the walk must reach the raise only after the object is recorded as skipped, otherwise the build proceeds with a silent hole and nothing counts it. Unreachable today -- every one of `vmlinux.a`'s 1,322 members resolves to a handled shape (`-c` 1,320, `objcopy` 2, **0 unknown**), and the only `printf` producers in the tree are under `build/bpftool/`, which is not a `vmlinux.a` member |
 | `build.py:248` | `raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o')` | a **configuration** precondition of the link, not a per-function construct | **not deletable** (it guards a link input, not a body) |
 | `native_sequence_probe.py:242` | `if checks != b'1023': raise RuntimeError('AOT differential comparison failed')` | nothing — it is the **test's verdict**, computed in the guest from expected vs actual, EFLAGS and the r12 clobber (`runtime/tests/native_sequence_aot_control.c:44-54`) | **deletable, and it should be**: deleting the comparison cannot route anything to native; the AOT path it guards is a differential test, not a lowering decision. This is the one row in the whole set whose removal changes no image at all. |
 | `native_sequence_probe.py:352` | `if status != b'0': raise RuntimeError('AOT boot differential comparison failed')` | same, for the boot probe | **deletable** for the same reason |
@@ -115,18 +115,36 @@ fallback" has no meaning for them: nothing here decides a tier. Each guards a st
 | group | rows | deletable under "leaves it to the native fallback"? | why |
 |---|---:|---|---|
 | `tools/componentizer/migrate/` | 44 | **no** | the substitute is the migration **epoch** (a BPF conversion), not native; and the whole family is unconnected today (`prepare_layout_update` has no caller) |
-| `tools/aot/build.py` | 2 | **no** | one is a build-abort, one a link-configuration precondition; neither is a per-body decision |
+| `tools/aot/build.py:206` | 1 | **yes, with the skip recorded** | an unhandled producer's functions land in the native set by `link.py`'s default tier; unreachable today (0 unknown among 1,322 members), and no test exercises it |
+| `tools/aot/build.py:248` | 1 | **no** | a link-configuration precondition (IBT/LTO), not a per-body decision |
 | `tools/aot/native_sequence_probe.py` | 2 | mechanically yes, but they are test verdicts | deleting them removes the test's ability to fail; recommend keeping |
 | `tools/eval/whole_image/` | 22 | **no** | measurement-integrity checks; no tier decision happens there |
 
-**Net: 0 of 70 rows qualify as "deletable because the construct then falls to the whole-function native
-fallback".** The four rows that could be deleted without touching the image are the two `native_sequence_probe`
-verdicts (and the two `native_sequence_probe` are the only ones I would call removable at all), and deleting them
-makes a differential test unfalsifiable — so the recommendation is to keep them and record the reason.
+**Net: 1 of 70 rows qualifies and is now deleted** -- `tools/aot/build.py:206` (see "Applied" below). The other
+69 do not.
 
-If the coordinator wants an actual deletion here rather than a classification, the honest candidates are the
-**unconnected** `append_layout.cpp` and `value_relayout.cpp` (15 rows between them), which have no production build
-target and no test reference: deleting the *files* would remove 15 refusals and no behaviour. That is a different
-act (removing dead code, not relaxing a check) and needs the code map updated in the same commit
-(`docs/code-map.md` lines for both files). I have not done it: the task asked which rows to delete under the
-fallback rule, and under that rule the answer is none.
+## Applied: `tools/aot/build.py:206`
+
+The one qualifying row is deleted, per the rule that the construct then falls to the whole-function native fallback:
+
+- The raise is gone; an unrecognised producer records `{object, command}` and the walk continues.
+- The record goes to `inputs/unhandled-producers.json`, beside `source-modules.json`, so a skipped object's
+  functions are countable as native rather than a silent hole (`tools/aot/link.py:183` already defaults an untiered
+  function to `native`).
+- Reachability before the change: every one of `vmlinux.a`'s 1,322 members resolved to a handled shape (`-c` 1,320,
+  `objcopy` 2, **0 unknown**), and the only `printf` producers in the tree sit under `build/bpftool/`, which is not a
+  `vmlinux.a` member. So this changes no image today; it removes a refusal that could only ever abort a build.
+- Focused test: `tools/aot/test_rung.py::test_make_tree_sync_extraction_and_retained_native_inputs` -- **passed**
+  (10.9 s). No other test names this path.
+- Proven directly, outside the test: a hand-made `vmlinux.a` whose only member's recipe is
+  `some-unknown-tool --frobnicate thing.o` returns `modules == []` and writes
+  `unhandled-producers.json == [{'object': 'thing.o', 'command': 'some-unknown-tool --frobnicate thing.o'}]`. Before
+  the change the same input raised.
+
+The two `native_sequence_probe` assertions are the only other rows removable without touching an image, and deleting
+them makes a differential test unfalsifiable, so they stay with that reason recorded.
+
+If the coordinator wants more deletions, the honest candidates are the **unconnected** `append_layout.cpp` and
+`value_relayout.cpp` (15 rows between them): they have no production `tool()` target and no Python test reference, so
+deleting the *files* would remove 15 refusals and no behaviour. That is removing dead code, not relaxing a check, and
+needs `docs/code-map.md` updated in the same commit. Not done here.

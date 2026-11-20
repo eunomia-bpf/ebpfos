@@ -118,7 +118,7 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
     """Retain original optimizer inputs and C units omitted by full LTO."""
     work, output = Path(work).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    seen, modules = set(), []
+    seen, modules, unhandled = set(), [], []
 
     def visit(path, prefix='', unit=None):
         path = (work/path).resolve()
@@ -195,17 +195,25 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
                            check=True, env=environment)
             modules.append(renamed)
             return
-        # A native relocatable link can combine ordinary C and assembly units.
-        # Follow those recorded inputs, instead of predicting function eligibility.
+        # A producer shape this walk does not recognise leaves its objects
+        # out of the retained module list, so their functions get no unit and
+        # no tier entry; tools/aot/link.py makes an untiered function native.
+        # That is the whole-function native fallback, so an unknown producer
+        # is recorded and the build continues rather than aborting.
         if '-r' in args:
             index = args.index('-o')
             for i, arg in enumerate(args):
                 if i != index+1 and not arg.startswith('-') and Path(arg).suffix in ('.o', '.a'):
                     visit(Path(arg), prefix)
             return
-        raise RuntimeError('unhandled native Kbuild producer: '+shlex.join(args))
+        unhandled.append(dict(object=str(path.relative_to(work)), command=shlex.join(args)))
 
     visit(work/'vmlinux.a')
+    # An object this walk could not attribute has no unit, so its functions
+    # are native (link.py's default tier). Publish them beside the modules so
+    # the native set stays countable instead of becoming a silent hole.
+    if unhandled:
+        (output.parent/'unhandled-producers.json').write_text(json.dumps(unhandled, indent=2)+'\n')
     return modules
 
 
