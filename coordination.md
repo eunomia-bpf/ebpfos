@@ -3944,3 +3944,15 @@ Consequence for this lane, given `ssh um760` still times out (last attempt 09:19
 - 04-isolation's census and live must both finish before any retention attempt, which is the order CONFIGS already has.
 - The copy cannot start from here. Nothing in the census or live stages reads um760, so both are unaffected; only retention and 01-minimal's copy-back wait on the host.
 - 02-network's census and live finished 11-19/11-20, so its set is ready to copy the moment um760 answers; there is no marker for it and none can be written from this side.
+
+CONFIGS 2026-11-20 09:25 UTC — 02-network's number 5 came from the runtime path, and 04-isolation's will not: the difference is `CONFIG_CGROUPS`.
+
+The published 02-network `analysis.md` says it plainly: "aot arm skipped: this configuration does not set `CONFIG_CGROUPS`, and the per-view kernel rule publishes through a cgroup (`image-link --cgroup`)", and "number 5 comes from the runtime path". Its 24,327 is a runtime number.
+
+`CONFIG_CGROUPS=y` is in `configs/aot-filesystems.config:25` and `configs/aot-isolation.config:2` — so both remaining configurations set it and their live aot arm will run on the image path. Consequences worth stating before the numbers exist:
+
+1. 04-isolation's number 5 is not directly comparable with 02-network's: different arm, not a different measurement of the same thing. Comparing them requires saying which arm produced each.
+2. 04-isolation's live transaction is the first rung where the aot arm actually runs, so it is the first live run that can fail the way network's 1620 failed (`replacement_rows` taking the first nonzero leaf's rc as the transaction's error). Watch `live_status` and the join's returncode, not just the row's number.
+3. 03-filesystems inherits the same arm as isolation, so its number 5 will also be an aot-arm number.
+
+Nothing to change in the commands; this is what to read the results against.
