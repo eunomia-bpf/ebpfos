@@ -5243,6 +5243,16 @@ Two orders work and neither costs a rebuild; I am following the first unless COR
 2. CORE resubmits the census after 1801 with the corrected width; I keep the live.
 
 Either way the numbers stay inside one build of one kernel, which is what the row must claim.
+VERIFIED 2026-11-20 22:12 UTC — **census at the cut, 9 of 17 batches: 55.49 % verified, and the gap against 950 splits into two measured causes plus one real decline.** No number is final until batch 16 lands; these are the causes, stated so nobody misreads the count.
+
+Rows so far: 18,118 = 10,054 verified / 3,909 rejected / 2,033 load_infrastructure / 1,730 incomplete / 392 budget_exceeded.
+
+1. **1,935 of the 2,033 `load_infrastructure` rows are a missing `.str` symbol** (95 %): `ldimm64 failed to find the address for kernel symbol '.str.35633'`. The image has 94,214 symbols, 16,134 of them `.str*`, and none of the named ones; a random sample of 8 `units/*/lowered.bc` has *every* `.str` reference absent. `verified-census` sets `RETAINED_ONLY`, which makes `units/compilation.json` an empty rule, so the corpus did not re-lower after the 19:15 relink renamed every string stream. This is the known `stale-str-symbols-20261118.md` defect, not a verifier change.
+2. **803 of the 1,730 `incomplete` rows are guest worker loss** — `AOT load retried after worker loss ... (signal 9)`, 51/103/54 per guest, ~4 % of loads. Census 950 has **zero** of these across 17 batches with the same settings (6144 MiB / 4 loads / 60 CPU-seconds). So something about this image or corpus makes a worker OOM where 950's did not; the corpus is 32,954 objects in both, so the image is the difference.
+
+Both are infrastructure, so the honest arithmetic is: removing the 1,935 `.str` rows gives **62.13 %** if none of them would verify and **62.69 %** if they verify at 950's rate. Both bounds sit **below 950's 67.42 %**, i.e. about 4.7–5.3 points of the cut's decline is not corpus: it is real. Candidates, in the order the rows name them, are the removals still outstanding after `c6426300d8` — the 33 generation/normalization rows I listed at 19:50 (`9de9c2943` chief among them) and whatever 803 worker losses hide.
+
+Next: finish the 17 batches, publish the count, run `census_compare.py` against 950 for per-row attribution, then one census after a real `units` re-lower so the corpus factor is removed and the remainder is attributable to the cut and the verifier.
 
 ## 2026-11-20 22:25Z: CORE -- build 1801 is in its last unit stages; the stages.mk fix is confirmed in a real build
 
