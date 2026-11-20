@@ -723,6 +723,20 @@ update callback-kind classification and stale policy comment. The actual
 entry/export lookup and trampoline preparation/publication/grace periods
 remain. Focused compilation follows.
 
+Job1072 passed the trampoline/entry objects and PLT entry syntax on931bc20fe;
+job1073 passed configured eBPFOS objects and the parallel enabled ftrace/PLT
+syntax paths on3f628f8af. Both took6.36seconds. The1072 raw path in results.csv
+is corrected to the request's actual binding-query-remnants directory; its
+source and outcome are unchanged. No guest or new definition verdict ran.
+
+Kernel3f628f8af removes unused pointer-view/task-view overlap predicates and
+the inactive task/operations conflict adapter, whose callback only walked an
+empty syscall-slot loop. The real operations-to-mapping visitor runs once as
+before. The syscall selection bitmap still supplies actual table copying and
+is retained. Current inventory:336 original locations,302 removed,27 retained
+KOperation semantic recognizers,4 retained protections,2 identified upstream
+relaxations and1 pending rel8 field. Source review continues until09:00UTC.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
