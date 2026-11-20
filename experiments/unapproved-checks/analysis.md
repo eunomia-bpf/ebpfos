@@ -946,3 +946,14 @@ are internal assertions rather than instruction-semantic recognition. The
 actual calculated offsets and approved semantic validation remain. No runtime
 instruction, admission rule or extra proof obligation is introduced. Focused
 verifier compilation follows, with measurement definitions unchanged.
+
+Job1086 passed verifier.o onecf4b52e3 in9.37seconds.
+Kerneld7eaa641d deletes the added readiness refusal on operations-map key-zero
+lookup. The existing allocated user buffer can be queried before update and
+after deletion, including its initial zero values. Key selection still returns
+not-found for keys outside this one-element map. The existing acquire load is
+retained for publication ordering; it no longer gates lookup. Actual update,
+code leases and retirement operations are unchanged. The analogous upstream
+struct_ops syscall lookup returns a zero value for its initial state. This
+adds no lookup rule, runtime guard or helper. Focused operations.o compilation
+follows; measurement definitions/defaults remain unchanged.
