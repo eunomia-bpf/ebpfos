@@ -483,3 +483,18 @@ displacement is not silently truncated, nor is an unperformed publication
 reported successful. Full upstream-diff completeness and the matching-kernel
 verify-only census remain unfinished; this is not CORE's final build handoff.
 The measurement definitions and frozen census settings remain unchanged.
+
+The remaining ordinary-code review found a live RCU scope restriction.
+Kernel fe61c4b5a restores in_rcu_cs to the upstream expression: explicit RCU
+locks, active locks or a non-sleepable state. The project had added a component
+marker exclusion, which changed pointer qualification and could cause ordinary
+access refusals. Its native-RCU obligation propagation pass, fields and copies
+have no remaining consumer after the earlier native binding-gate deletions and
+are removed too. Kernel239360001 removes their stale field comments. This
+restores the upstream verifier answer; it does not prove a separate native
+caller's RCU discipline. No extra protection is inferred approved.
+
+Kernel2decaef1f deletes the inactive component context-range validator and its
+two caller adapters; the helper already returned success at7538567c23.
+The normal upstream context access and register/memory routines remain.
+Configured object and enabled-branch syntax confirmation follow this batch.
