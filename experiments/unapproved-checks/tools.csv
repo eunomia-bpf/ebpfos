@@ -853,3 +853,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_argument_records.py:50,Post-format source compile admission and name equality gate,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_argument_records.py:98,Normal tier-group equality gate,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_argument_records.py:101,Frozen source CSV exact-byte gate,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:139,Removes a partially captured compiler input after copy replacement error,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:163,Refuses resumed configuration when requested BPF CPU differs from saved CPU,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:186,Refuses resumed source-body recipe by saved boolean equality,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:188,Refuses resumed linker map by extra saved file identity gate,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:193,Refuses resumed BTF and image by extra saved identity equality,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:196,Refuses resumed native selection by saved identity equality,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:198,Refuses resumed global boundary by saved identity equality,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:201,Refuses resumed inline bodies by saved identity equality,none,deleted
+51a54a96bb,tools/eval/whole_image/run.py:1166,Refuses supplied field table without a selected private kernel build,none,deleted

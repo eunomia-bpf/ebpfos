@@ -29,6 +29,7 @@ class ImageInputs(unittest.TestCase):
             self._component_loader_selection(root)
             self._scoped_archive_selection(root)
             self._retired_snapshot_cleanup(root)
+            self._resume_configuration(root)
 
     def _component_loader_selection(self, root):
         import json
@@ -57,6 +58,28 @@ class ImageInputs(unittest.TestCase):
         self.assertEqual(env['EBPFOS_TYPE_BTF'], str(run.CANONICAL/'vmlinux.btf'))
         self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'], str(run.CANONICAL/'feature-bits.tsv'))
         self.assertEqual(env['P_X86_TABLE'], str(run.CANONICAL/'p-source-table.tsv'))
+
+    def _resume_configuration(self, root):
+        from types import SimpleNamespace
+        selected=root/'selected-kernel'
+        args=SimpleNamespace(kernel_build=selected,bpf_cpu='v4',
+            native_set=root/'selected-native',native_registry=None,
+            native_preparation_set=root/'selected-boundary',preparation_linker_map=root/'selected-map')
+        recorded=dict(kernel_build=str(root/'recorded-kernel'),bpf_cpu='v3',
+            preserve_source_bodies=False,input={'linker.map':'different'})
+        names=('KERNEL_BUILD','NATIVE_SET','NATIVE_REGISTRY','NATIVE_PREPARATION_SET',
+            'BPF_CPU','PRESERVE_SOURCE_BODIES','PREPARATION_LINKER_MAP')
+        previous={name:getattr(run,name) for name in names}
+        try:
+            with patch.object(run,'file_path',side_effect=AssertionError('identity preflight')):
+                run.configure_image(args,recorded)
+            self.assertEqual(run.KERNEL_BUILD,selected)
+            self.assertEqual(run.BPF_CPU,'v4')
+            self.assertEqual(run.NATIVE_SET,args.native_set)
+            self.assertEqual(run.NATIVE_PREPARATION_SET,args.native_preparation_set)
+            self.assertEqual(run.PREPARATION_LINKER_MAP,args.preparation_linker_map)
+        finally:
+            for name,value in previous.items():setattr(run,name,value)
 
     def _retired_snapshot_cleanup(self, root):
         from tools.eval.whole_image.rebuild_snapshot import gc

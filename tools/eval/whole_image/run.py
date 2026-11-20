@@ -135,10 +135,7 @@ def native_inline_ir(build=None):
     with tempfile.NamedTemporaryFile(dir=frozen.parent, delete=False) as stream:
         temporary = Path(stream.name)
         stream.write(data)
-    try:
-        temporary.replace(frozen)
-    finally:
-        temporary.unlink(missing_ok=True)
+    temporary.replace(frozen)
     return frozen
 
 
@@ -159,8 +156,6 @@ def configure_image(args, identity=None):
     global KERNEL_BUILD, NATIVE_SET, NATIVE_REGISTRY, NATIVE_PREPARATION_SET, BPF_CPU, PRESERVE_SOURCE_BODIES, PREPARATION_LINKER_MAP
     requested_cpu = getattr(args,"bpf_cpu",None)
     recorded_cpu = identity.get("bpf_cpu","v3") if identity is not None else None
-    if requested_cpu and recorded_cpu and requested_cpu != recorded_cpu:
-        raise RuntimeError("resume requires the recorded BPF CPU; use fresh compilation for a different ISA")
     BPF_CPU = requested_cpu or recorded_cpu
     selected = args.kernel_build
     if selected is None:
@@ -181,24 +176,6 @@ def configure_image(args, identity=None):
     PRESERVE_SOURCE_BODIES = True
     linker_map=option('preparation_linker_map')
     PREPARATION_LINKER_MAP=Path(linker_map).resolve()if linker_map else None
-    if identity is not None:
-        if PRESERVE_SOURCE_BODIES!=bool(identity.get('preserve_source_bodies')):
-            raise RuntimeError('resume requires the recorded source-body preparation recipe')
-        if PREPARATION_LINKER_MAP is not None and file_path(PREPARATION_LINKER_MAP)!=identity['input'].get('linker.map'):
-            raise RuntimeError('resume requires the recorded preparation linker map')
-        # Numeric KOperation IDs in completed objects belong to this BTF/image.
-        # Changing the image requires compilation, not replaying stale objects.
-        for name, path in [('vmlinux.btf', image_btf()), ('image.bzImage', image_binary())]:
-            if file_path(path) != identity['input'][name]:
-                raise RuntimeError('resume requires the recorded descriptor BTF and image; recompile for a different kernel')
-        recorded = identity['input'].get('native-set.def')
-        if (file_path(NATIVE_SET) if NATIVE_SET else None) != recorded:
-            raise RuntimeError('resume requires the recorded native-set list; use a fresh preparation for changed native entries')
-        if (file_path(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None) != identity['input'].get('native-preparation.def'):
-            raise RuntimeError('resume requires the recorded global preparation boundary')
-        inline = native_inline_ir()
-        if identity['input'].get('native-inline.bc') != (file_path(inline) if inline else None):
-            raise RuntimeError('resume requires the recorded original inline bodies; recompile after changing them')
 
 
 def source_key():
@@ -1162,8 +1139,6 @@ def run_once(args):
         FROZEN_STAGES = direct_stages(stages(build, None, None))
     field_table = getattr(args, 'field_authority', None)
     if field_table:
-        if not KERNEL_BUILD:
-            raise RuntimeError('field authority requires the typed-store L1 kernel build')
         packed(run/'field-authority.tsv.gz', field_table.read_bytes())
     rc, names = cached_command('image/source-names',
         [build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'],
