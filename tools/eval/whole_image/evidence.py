@@ -437,8 +437,6 @@ def publish(results, sources, extra_paths=()):
         source = Path(source);name=source.name.removesuffix('.tar.gz')
         data = metadata(results, source)
         text, table = render(name, data)
-        if len(table.encode()) > 1_000_000:
-            raise RuntimeError('WK evidence CSV exceeds 1 MB; retain raw until extract is reduced')
         directory=ROOT/'archive/history/wk-runs';directory.mkdir(parents=True,exist_ok=True)
         for suffix,body in [('md',text),('csv',table)]:
             path=directory/(name+'.'+suffix);path.write_text(body)

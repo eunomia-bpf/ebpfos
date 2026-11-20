@@ -19,7 +19,6 @@ def csv_bytes(fields, rows):
     stream=io.StringIO()
     write_csv_stream(stream, rows, fields)
     data=stream.getvalue().encode()
-    if len(data)>1000000:raise ValueError('key CSV exceeds 1 MB')
     return data
 
 

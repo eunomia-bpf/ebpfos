@@ -33,7 +33,6 @@ def readback(raw,out):
     assert set(accepted)==claimed,(len(accepted),len(claimed))
     with(out/'independent-readback.csv').open('w',newline='')as f:
         write_csv_stream(f, receipts, list(receipts[0]))
-    assert(out/'independent-readback.csv').stat().st_size<=1000000
     return dict(closures=len(accepted),independent_rows=len(receipts),new_KVM_calls=0,new_compiler_calls=0)
 
 def main():

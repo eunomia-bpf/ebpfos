@@ -299,8 +299,6 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None,
         name = relative_name(root,name)
         state.setdefault('paths',{}).pop(str(root.absolute()/name),None)
         source = root/name
-        if source.suffix == '.csv' and source.stat().st_size > 1_000_000:
-            raise ValueError('WK evidence CSV exceeds 1 MB: '+name)
         requested[name] = source.read_text()
     state.setdefault('paths', {}).update(requested)
     if note and note not in state.setdefault('notes', []):

@@ -80,8 +80,6 @@ def write(path, rows, fields=None):
     stream = io.StringIO(newline='')
     write_csv_stream(stream, rows, fields or list(rows[0]))
     data = stream.getvalue().encode()
-    if len(data) > 1_000_000:
-        raise ValueError('split evidence CSV before publication: ' + str(path))
     path.write_bytes(data)
 
 

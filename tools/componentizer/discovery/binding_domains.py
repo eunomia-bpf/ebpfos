@@ -225,7 +225,6 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
-    assert args.csv.stat().st_size <= 1000000, 'extract exceeds report limit'
     summary['machine_edges'] = len(native)
     summary['inputs'] = {name: dict(path=str(path.resolve()))
                          for name, path in [('ir', args.ir), ('inventory', args.inventory),

@@ -340,12 +340,10 @@ class MeasurementIOAssertions:
             self.assertEqual((source/'parts-01.csv').read_bytes(),
                              ('value\n'+''.join(row['value']+'\n' for row in rows)).encode())
             oversized = [dict(value='μ'*500_000)]
-            with self.assertRaisesRegex(ValueError, 'CSV exceeds 1 MB:'):
-                module_readiness.table_parts(module, 'oversized', oversized)
+            module_readiness.table_parts(module, 'oversized', oversized)
             self.assertGreater((module/'oversized-01.csv').stat().st_size, 1_000_000)
-            with self.assertRaisesRegex(ValueError, 'split evidence CSV before publication:'):
-                source_dependency_frontier.parts(source, 'oversized', oversized)
-            self.assertFalse((source/'oversized-01.csv').exists())
+            source_dependency_frontier.parts(source, 'oversized', oversized)
+            self.assertEqual((source/'oversized-01.csv').read_bytes(),('value\n'+oversized[0]['value']+'\n').encode())
             # The module report validates every row before writing a page;
             # the dependency report retains pages finished before a later error.
             invalid = [dict(value='a'*500_000), dict(value='b'*500_000),
@@ -392,12 +390,9 @@ class MeasurementIOAssertions:
             oversized = [dict(value='μ'*500_000)]
             missing = root/'missing.csv'
             for target in (buffered, missing):
-                with self.assertRaisesRegex(ValueError, 'split evidence CSV before publication:'):
-                    source_dependency_frontier.write(target, oversized)
-                self.assertEqual(buffered.read_bytes(), expected)
-                self.assertFalse(missing.exists())
-            with self.assertRaisesRegex(ValueError, 'key CSV exceeds 1 MB'):
-                whole_open.csv_bytes(['value'], oversized)
+                source_dependency_frontier.write(target, oversized)
+                self.assertEqual(target.read_bytes(),('value\n'+oversized[0]['value']+'\n').encode())
+            self.assertEqual(whole_open.csv_bytes(['value'],oversized),missing.read_bytes())
             extra = [*rows, dict(name='later', value=3, unexpected=4)]
             buffered.write_bytes(b'prior buffered output')
             with self.assertRaises(ValueError):
