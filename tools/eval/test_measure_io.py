@@ -665,7 +665,13 @@ class MeasurementIOAssertions:
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);output=root/'output';output.mkdir()
             loader=root/'loader'
-            loader.write_text('#!/bin/sh\nprintf '{"rc":0}\\n' > "$2.json"\nprintf 'verifier raw bytes' > "$2.verifier"\nprintf 'retry raw bytes' > "$2.log-8.verifier"\nprintf '{"rc":0}\\n' > "$2.log-8.json"\nprintf 'libbpf raw bytes\\n'\n')
+            loader.write_text(r'''#!/bin/sh
+printf '{"rc":0}\n' > "$2.json"
+printf 'verifier raw bytes' > "$2.verifier"
+printf 'retry raw bytes' > "$2.log-8.verifier"
+printf '{"rc":0}\n' > "$2.log-8.json"
+printf 'libbpf raw bytes\n'
+''')
             loader.chmod(0o755)
             script=root/'one.sh';script.write_text(ONE.replace('/output',str(output)).replace('/loader',str(loader)))
             subprocess.run(['/bin/busybox','sh','-n',str(script)],check=True)
