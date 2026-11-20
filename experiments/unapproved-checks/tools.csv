@@ -312,3 +312,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/trusted.py:76,Refuses the requested worker count above four or below one,none,deleted
 51a54a96bb,tools/componentizer/btf/btf_model.cpp:58,Refuses pointer-size metadata by an ELF-only magic and class precondition,none,deleted
 51a54a96bb,tools/componentizer/btf/btf_model.cpp:313,Refuses nominal layout lookup when multiple BTF declarations share a name,none,deleted
+51a54a96bb,tools/aot/native_sequence_probe.py:148,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted
+51a54a96bb,tools/aot/native_sequence_probe.py:231,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted
+51a54a96bb,tools/aot/native_sequence_probe.py:252,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted
+51a54a96bb,tools/aot/native_sequence_probe.py:342,Refuses native-sequence diagnostics by a fixed six-GiB available-memory threshold,none,deleted

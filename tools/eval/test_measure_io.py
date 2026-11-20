@@ -422,6 +422,22 @@ class MeasurementIOAssertions:
         from tools.common import write_csv
         from tools.eval.whole_image import scope_saved, scope_ready
         from tools.eval.whole_image import linked_authority
+        from tools.aot import native_sequence_probe
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);output=root/'capture'
+            memory='total used free shared buff/cache available\nMem: 1 1 0 0 0 0\n'
+            class BackendError(RuntimeError):
+                pass
+            # A controlled backend failure stops this host diagnostic before
+            # a guest or module starts; resource observations do not refuse it.
+            with patch.object(native_sequence_probe.subprocess,'check_output',return_value=memory), \
+                    patch.object(native_sequence_probe,'guest',side_effect=BackendError('backend')) as launch, \
+                    patch.object(native_sequence_probe,'record_run') as record:
+                with self.assertRaises(BackendError):
+                    native_sequence_probe.run(root/'inputs',root/'image',output)
+            self.assertEqual((output/'memory.txt').read_text(),memory)
+            launch.assert_called_once()
+            record.assert_called_once_with(output,'runtime')
         from tools.eval.whole_image import trusted
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);source=root/'source';source.mkdir()

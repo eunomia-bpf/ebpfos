@@ -145,8 +145,6 @@ def build(inputs, build, work):
 
 def run(inputs, image, output):
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GiB available before the KVM run')
     output.mkdir(parents=True, exist_ok=True)
     (output / 'memory.txt').write_text(memory)
     files = {'check': inputs / 'check', 'control.ko': inputs / 'native_sequence_control.ko',
@@ -228,8 +226,6 @@ ret
               'cat /sys/module/asmjit_aot/parameters/checks > /output/checks\n'
               'rmmod asmjit_aot\nrmmod native_sequence_control\n')
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GiB available before the KVM run')
     with tempfile.TemporaryDirectory(prefix='asmjit-aot-guest-', dir='/var/tmp') as temporary:
         try:
             guest(Path(temporary), output, image, files, launch, 'run',
@@ -249,8 +245,6 @@ def boot_probe(inputs, build, image, exported, output, work, *, reuse_native=Fal
     output.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GiB available before the KVM run')
     command = ['make', '--no-print-directory', '-C', str(build), '-f',
                str(ROOT / 'kernel/Makefile'), 'O=' + str(build), 'LLVM=-18', '-j4']
     if not reuse_native and not (build / 'vmlinux.o').exists():
@@ -339,8 +333,6 @@ def boot_probe(inputs, build, image, exported, output, work, *, reuse_native=Fal
               'test "$reject_status" -eq 0 && test "$diagnostic_status" -eq 0\n'
               'echo $? > /output/check.rc\n')
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GiB available before the KVM run')
     with tempfile.TemporaryDirectory(prefix='asmjit-boot-guest-', dir='/var/tmp') as temporary:
         try:
             guest(Path(temporary), output, image, files, launch, 'run', memory_mib=2048,
