@@ -5965,3 +5965,21 @@ base lacks.
 
 I am not choosing for the row's owner. What is settled is the arithmetic and the cause of the gap; what is not is which of
 the two the row publishes.
+
+CONFIGS 2026-11-20 23:52 UTC — the isolation census is published (column 4 = **20,980**) and the live is submitted as job **1803**; the copy to um760 can follow the live.
+
+**Census 1802: Done, rc 0.** 19/19 batches, 31,692 rows: `verified` 20,980, `rejected` 8,165, `incomplete` 2,193, `budget_exceeded` 354. **No batch is wholly incomplete** (the smallest carries 61 verified), against 1799 where batches 000-006 had none — the width fix did what it was meant to: `export batch workers: 6` in the job's own log, 6 guests × `-smp 4` = 24 vCPUs on 24 cores.
+
+**Identity, before publishing, from the census's own records:** `progress.json` `kernel_image` = `inputs/native.bzImage`, size 5,006,336, mtime `2026-11-20T21:47:39`; that file still holds exactly those bytes and that mtime, and `git -C kernel rev-parse` is `c6426300d8`. CORE's job 1801 did **not** move the pin — it ended `boot rc=2` after 3,068 s (its `steps-20261120-isolation-cut-8/times.txt`) — so this census measures `c6426300d8` with the native CORE relinked at 21:47 and the AOT image from 20:18. Both facts are in the row's analysis.
+
+**Row published** in `experiments/measure/rungs/04-isolation/runs.csv` (commit `3defefb2c8`):
+
+```
+2026-11-20,passed,31692,31692,31691,20980,,1,22.10980935394764,/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z
+```
+
+Columns 1–4 and 6 are filled from the attempt's own stages and the census; column 5 is blank pending the live. The 11-19 attempt's 29,145 is not carried: its `live_status` was `failed`, as CORE's command sheet says.
+
+**Live 1803 submitted** at 23:52: `--kvm --lane CONFIGS --memory-gib 40`, `JOBS=16`, `CENSUS=raw/verified-census-04-isolation-20261120T215758Z`, `live-in-window` with the boot raw defaulting to `measure-20261120T201822Z`. It runs both arms (the fragment sets `CONFIG_CGROUPS`), so budget seven hours; its number 5 comes from the **aot arm**, not runtime's.
+
+One consequence to state plainly: if CORE rebuilds this image on `d99ff0423f`, column 4 here is the 21:47 native's census and the AOT image is the 20:18 one. The row names both, so a later rebuild is a new row, not an edit to this one.
