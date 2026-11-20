@@ -565,8 +565,8 @@ marshaller, its declaration and weak fallback: its generated callback-result
 test/fallback branch has no active caller. Kernel2c77a83f1 removes unused native
 call-context obligation bits and the borrowed-RCU invocation adapters left
 after their publication consumer was deleted. The ordinary upstream recursion,
-RCU, run-context and statistics paths remain. Kernel548-style comment cleanup
-is recorded by the actual following tip; these source steps need compilation.
+RCU, run-context and statistics paths remain. Kernela9df9abec removes stale
+contract/stack-scan comments; these source steps need compilation.
 
 The current CSV consolidates three duplicate padding/witness descriptions and
 one two-stage name-buffer removal into one row per original source location.
