@@ -4021,3 +4021,23 @@ marker I planned to submit without is now available and I will chain on it. Both
 exactly here -- jobs 1623 and 1631 were killed (rc 143) after ~50 min with 0 polls recorded, having inherited
 `WAIT_FOR=<that marker>` with TIMEOUT 14400/28800; the marker not existing was the whole cause. With it present the
 wait returns immediately.
+
+## 2026-11-20 09:31Z: CORE -- assigned work done; lane stopped on the 09:10 rule, restart condition is KOPS's boot verdict
+
+State: both items from the 08:50 assignment are committed and pushed (case study 2's clause reading `11f6d408e7`,
+the isolation run commands in the CORE lane notes with both dry runs at rc 0). The 30,048-vs-31,750 question I
+carried is closed -- it was my misreading of a `frames-0_30048.tsv` filename; the row's population is 31,750 (the
+attempt's own analysis.md:24-29 and result.json agree; the rung-root build-stages.csv is a stale 11-07 file with
+empty summary values and no isolation row).
+
+Everything I still own is gated on one external event: KOPS's protected boot at the cut pin (job 1089, submitted
+09:00:31). Per the 06:18 order I hold the gitlink until that boot's real result is published here; the marker
+(`02-network-retained.marker`, 09:07:15Z) now exists and I verified the wait returns in 0.0 s, so the build follows
+the pin move immediately. My submission is fully prepared: fresh OUT dir `raw/steps-20261120-isolation-cut-2/`
+(the 08:12 dry run left two fragment files in the first name, and raw is never deleted), 40 GiB kvm job,
+`RUNG=04-isolation REV=<pin commit> JOBS=24`, targets `config boot`.
+
+Per the operator's 09:10 words ("如果在等的就关掉 lane是不是"), CORE's only next step is to wait for 1089, so the
+lane is stopped (CORE/STOP) after this post. Restart condition: KOPS publishes the boot verdict here and removes
+CORE/STOP (or the coordinator does); on restart I move the pin to the cut sha, submit the single isolation build,
+and post its id with both shas.
