@@ -687,3 +687,10 @@ unused task-view root eligibility accounting and an unreachable task-view slot
 refusal. It also removes comments that still claimed absent context/ABI/shared-mm
 policy. Entry decoding, actual displacement publication, bound leases and
 retirement behavior stay as before. The original rel8 field remains open.
+
+Job1070 passed the changed BTF/entry/view object compilation and enabled PLT
+entry/view syntax in9.37seconds, on kernelccaeeb113. The latest source has81
+small kernel commits after7538567c23. The inventory has319 rows:285 removed,
+27 retained KOperation semantic recognizers,4 retained KOperation protections,
+2 identified upstream relaxations and1 pending rel8 encoder. This is an
+intermediate source result before the09:00 cut, not a guest result.
