@@ -773,3 +773,6 @@ when another lane is moving files.
 
 
 2026-11-20T04:42:51Z: USECASE graph control 1669 was submitted after a live shared Git index lock made the preceding commit fail. The shell continued to the submission because dependent commands did not stop on that failure. Its successful raw output remains an uncommitted-source diagnostic. Commit ad615aa88f then succeeded after the lock cleared naturally; committed-source control 1670 passed. Later dependent commit, dry-run and submission commands stop on the first failed command. The receipts are in experiments/unapproved-checks/tools-results.csv.
+
+
+2026-11-20T07:56:52Z: USECASE repeated the shared-index trap in e43fd75ec3: explicit add selected the native-extraction removal, while ordinary commit also captured concurrent staged network results, image-observation records and measurement-reader changes. CORE and CONFIGS were told the exact commit in the local coordination file and their lane inboxes. The committed foreign bytes stayed intact, and subsequent commits used git commit --only with owned paths. The source change's host controls passed separately; that does not attribute the other lanes' work or their validation to USECASE.

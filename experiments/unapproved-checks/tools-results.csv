@@ -138,3 +138,7 @@ observed_at_utc,job,trial,kind,returncode,summary,receipt
 2026-11-20T07:49:16Z,1762,1795160740371547414,host_tools,0,Corrected side-field default and initializer collision native execution: 1 passed,/workspaces/store/queue/job-1762/trials/1795160740371547414/receipt.json
 2026-11-20T07:49:16Z,1763,1795160818556654824,host_tools,0,Saved synthetic fixture failures and unknown root selection: 1 passed,/workspaces/store/queue/job-1763/trials/1795160818556654824/receipt.json
 2026-11-20T07:49:16Z,1764,1795160874698870860,host_tools,0,128-bit packed relayout native execution and source layout host controls passed,/workspaces/store/queue/job-1764/trials/1795160874698870860/receipt.json
+2026-11-20T07:56:52Z,1765,1795161088026346613,host_tools,0,Repeated debug declarations plus atomic and side-field native execution: 1 passed,/workspaces/store/queue/job-1765/trials/1795161088026346613/receipt.json
+2026-11-20T07:56:52Z,1766,1795161190223621021,host_tools,0,Renamed source record and target pointer metadata native execution: 1 passed,/workspaces/store/queue/job-1766/trials/1795161190223621021/receipt.json
+2026-11-20T07:56:52Z,1767,1795161282827337283,host_tools,1,Frontier fixture omitted required saved verification field; raw parser failure retained,/workspaces/store/queue/job-1767/trials/1795161282827337283/receipt.json
+2026-11-20T07:56:52Z,1768,1795161339400951216,host_tools,0,Corrected partial frontier projection preserves actual outcome flags: 1 passed,/workspaces/store/queue/job-1768/trials/1795161339400951216/receipt.json
