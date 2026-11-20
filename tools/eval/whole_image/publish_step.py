@@ -1,4 +1,4 @@
-"""Publish an explicit verified WK selection through the shared Git workflow."""
+"""Publish explicit WK paths and rows through the shared Git workflow."""
 import argparse
 import gzip
 import json
@@ -10,23 +10,6 @@ from tools.common import file_lock, write_packed
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
-
-
-def verify_selection(root, selection):
-    for path, expected in selection['expected'].items():
-        source = root / path
-        edits = selection.get('row_edits', {}).get(path)
-        if edits:
-            if isinstance(edits[0], str):
-                edits = [edits]
-            lines = source.read_text().splitlines()
-            for prefix, wanted in edits:
-                if [line for line in lines if line.startswith(prefix)] != [wanted]:
-                    raise ValueError('Verified owned row changed: ' + path + ' ' + prefix)
-            continue
-        actual = source.read_text() if source.exists() else None
-        if actual != expected:
-            raise ValueError('Verified selection changed: ' + path)
 
 
 def main():
@@ -48,7 +31,6 @@ def main():
         while True:
             try:
                 index_ready(ROOT)
-                verify_selection(ROOT, selection)
                 commit = _publish_reserved(ROOT, selection['paths'], selection['row_edits'], selection['note'],
                     patch_edits={path: value.encode() for path, value in selection.get('patch_edits', {}).items()},
                     coalesce_pending=True, pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',))

@@ -12,8 +12,6 @@ from tools.componentizer.native_set.compile_original_unit import recipe_commands
 def compiler_command(recipe):
     """Keep the actual target/configuration flags and replace only its input."""
     words = recipe_commands(recipe)[0]
-    if not words or not Path(words[0]).name.startswith('clang') or not words[-1].endswith('.c'):
-        raise ValueError('native versions require a saved Clang C compiler command')
     result = []
     skip = False
     for word in words[:-1]:
@@ -46,11 +44,10 @@ def objtool_command(recipe, obj, build=None):
         if (len(deferred) == 1 and Path(deferred[0][0]).name == 'objtool'
                 and '--link' in deferred[0] and deferred[0][-1] == 'vmlinux.o'):
             return None
-    if len(tail) != 1 or Path(tail[0][0]).name != 'objtool' or not tail[0][-1].endswith('.o'):
-        raise ValueError('native source modules currently require a saved objtool command')
-    if '--link' in tail[0]:
+    command = next((row for row in tail if Path(row[0]).name == 'objtool'), None)
+    if command is None or '--link' in command:
         return None
-    words = tail[0][:-1]
+    words = command[:-1]
     return [*words, *([] if '--module' in words else ['--module']), obj]
 
 
@@ -85,7 +82,7 @@ def version_sources(path):
 
 
 def complete_entries(receipts, roots):
-    """Refuse missing or repeated bodies before publishing a module manifest."""
+    """Join per-unit entry observations in requested order."""
     entries = {}
     for receipt in receipts:
         for entry in receipt['entries']:
@@ -150,14 +147,6 @@ def main(arguments=None):
     p.add_argument('--module', default='rt_source_versions')
     p.add_argument('--pahole', default='pahole')
     a = p.parse_args(arguments)
-    if not a.module.isidentifier():
-        p.error('C module name and at least one source version required')
-    if bool(a.source) != bool(a.recipe):
-        p.error('--source requires --recipe; --version supplies its own recipes')
-    if bool(a.units) != bool(a.functions):
-        p.error('--units and --functions must be supplied together')
-    if a.imports and (not a.native_ir or not a.extra_symbols):
-        p.error('--imports requires --native-ir and --extra-symbols')
     plan = None
     if a.units:
         from runtime.link.link_units import selection

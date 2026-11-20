@@ -78,3 +78,14 @@ class OwnedRowTests(unittest.TestCase):
    self.assertEqual(publication.contents(__import__('owned_rows').replace_row(b'item,1\nitem,2\n','item,','item,3')), 'item,3\nitem,3\n')
    self.assertEqual(__import__('owned_rows').replace_row(b'other,1\n','item,','item,3'),b'other,1\nitem,3\n')
    self.assertEqual(__import__('owned_rows').replace_row(b'item,1\n','item,','other,2\nextra,3'),b'other,2\nextra,3\n')
+
+   # The command forwards the requested paths even if the old expected
+   # snapshot differs; actual publishing remains covered by real Git above.
+   import gzip,sys
+   from tools.eval.whole_image import publish_step
+   request=root/'selection.json.gz';receipt=root/'selection-receipt.json.gz'
+   request.write_bytes(gzip.compress(json.dumps(dict(expected={'observed.csv':'older'},paths=['observed.csv'],row_edits={},note='WK: observed values')).encode()))
+   with patch.object(publish_step,'ROOT',root),patch.object(sys,'argv',['publish-step','--selection',str(request),'--receipt',str(receipt)]),patch('owned_rows._publish_reserved',return_value=git(root,'rev-parse','HEAD').decode()) as selected:
+    publish_step.main()
+   self.assertEqual(selected.call_args.args[1],['observed.csv'])
+   self.assertTrue(json.loads(gzip.decompress(receipt.read_bytes()))['pushed'])

@@ -654,3 +654,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/call_free_closure.py:151,raise ValueError('LLVM disassembler found a call'),none,deleted
 51a54a96bb,tools/eval/whole_image/call_free_closure.py:152,raise ValueError('LLVM found an outgoing function/exception edge'),none,deleted
 51a54a96bb,tools/eval/whole_image/call_free_closure.py:153,raise ValueError('independent root extent mismatch'),none,deleted
+51a54a96bb,tools/eval/whole_image/publish_step.py:29,raise ValueError('Verified selection changed: ' + path),none,deleted
+51a54a96bb,tools/eval/whole_image/publish_step.py:25,raise ValueError('Verified owned row changed: ' + path + ' ' + prefix),none,deleted
+51a54a96bb,runtime/native/native_build.py:16,raise ValueError('native versions require a saved Clang C compiler command'),none,deleted
+51a54a96bb,runtime/native/native_build.py:50,raise ValueError('native source modules currently require a saved objtool command'),none,deleted
+51a54a96bb,runtime/native/native_build.py:154,p.error('C module name and at least one source version required'),none,deleted
+51a54a96bb,runtime/native/native_build.py:156,p.error('--source requires --recipe; --version supplies its own recipes'),none,deleted
+51a54a96bb,runtime/native/native_build.py:158,p.error('--units and --functions must be supplied together'),none,deleted
+51a54a96bb,runtime/native/native_build.py:160,p.error('--imports requires --native-ir and --extra-symbols'),none,deleted
