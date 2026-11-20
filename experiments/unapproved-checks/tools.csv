@@ -439,3 +439,13 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/retention.py:153,Refuses metadata publication without exact completed-run member names,none,deleted
 51a54a96bb,tools/eval/whole_image/retention.py:155,Refuses diagnostic metadata before archive publication,none,deleted
 51a54a96bb,tools/eval/whole_image/retention.py:160,Treats an existing partial or diagnostic metadata archive as a refused retention,none,deleted
+51a54a96bb,tools/aot/replace.py:212,Refuses native section splitting without an explicitly supplied decoder instead of using the canonical decoder,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:139,Refuses raw readback when actual decoded outcomes differ from saved labels,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:153,Refuses an archive observation differing from the selected cache payload,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:156,Refuses readback when selected records are absent from an original archive,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:160,Refuses original guest command metadata unless exact KVM CPU and memory arguments match,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:188,Refuses overlapping baseline load and preparation-refusal observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:215,Refuses an interval whose outcomes differ from requested selection labels,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:218,Refuses repeated observations or overlap with preceding intervals,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:222,Refuses an interval whose saved summary programs differ from its actual rows,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_interval.py:231,Refuses a saved function label differing from the compiled inventory,none,deleted

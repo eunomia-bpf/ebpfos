@@ -677,7 +677,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Prepare pools and target KOperation bindings in one reusable input directory. | [prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) |
 | Resolve compiled callees absent from the producer's native BTF namespace. | [prepare_imports.py](../tools/aot/prepare_imports.py) |
 | Re-emit prepared boot inputs with a repaired upstream BPF backend. | [reemit.py](../tools/aot/reemit.py) |
-| Combine a relocatable JIT function with its native link context. | [replace.py](../tools/aot/replace.py) |
+| Import each relocatable JIT object once and split shared text while preserving PC-relative fields and native entry placement. | [replace.py](../tools/aot/replace.py) |
 | Configure an AOT kernel rung in its one reusable Kbuild directory. | [rung.py](../tools/aot/rung.py) |
 | Read the source section records carried through the LLVM BPF backend. | [sections.py](../tools/aot/sections.py) |
 | Resolve absent native imports from the census's already compiled bodies. | [source_imports.cpp](../tools/aot/source_imports.cpp) |

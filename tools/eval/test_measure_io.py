@@ -724,7 +724,7 @@ class MeasurementIOAssertions:
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,
             scope_results, scope_report, scope_compiler_report, scope_callx_report,
-            scope_failures, scope_argument_records, object_closure)
+            scope_failures, scope_argument_records, object_closure,scope_interval)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             def lines(path, values):
@@ -859,6 +859,57 @@ class MeasurementIOAssertions:
                 diagnostic=json.loads(gzip.decompress(archive.extractfile('summary.json.gz').read()))
             self.assertTrue(diagnostic['diagnostic']);self.assertEqual(diagnostic['measured'],1)
 
+            interval_source=root/'interval-source'
+            lines(interval_source/'compilation-only.jsonl.gz',[dict(id=1,function='observed',compiled=True)])
+            (interval_source/'function-debug-names.tsv.gz').write_bytes(gzip.compress(b'observed\tobserved\n'))
+            (interval_source/'source-names.gz').write_bytes(gzip.compress(b'observed\tsource.c\n'))
+            packed(interval_source/'load-dependency-refusals.json.gz',dict(rows=[dict(id=1,callees=['callee'])]))
+            baseline_path=root/'interval-baseline.jsonl.gz'
+            lines(baseline_path,[dict(id=1,function='observed',compiled=True,rc=1,admitted=False,own_body_verdict='rejected')])
+            frozen_path=root/'interval-frozen.json.gz';packed(frozen_path,dict(cohort=['observed','new-name']))
+            interval_cases=root/'interval-cases'
+            outcomes=[dict(id=1,function='observed',rc=0,own_body_verdict='admitted'),
+                      dict(id=1,function='renamed',rc=None,own_body_verdict='not_checked'),
+                      dict(id=99,function='new-name',rc=0,own_body_verdict='admitted')]
+            for number,saved_rows in [(1,outcomes),(2,outcomes[:1])]:
+                folder=interval_cases/'ready-verification'/f'A-follow-{number:04d}'
+                lines(folder/'functions.jsonl.gz',saved_rows)
+                lines(folder/'selection.jsonl.gz',[dict(id=123,function='requested-other')])
+                packed(folder/'summary.json.gz',dict(programs=999,verification=dict(reused=0,fresh_verdicts=999)))
+            interval_config=root/'interval.json';interval_config.write_text(json.dumps(dict(source=str(interval_source),
+                baseline_inputs=[str(baseline_path)],frozen=str(frozen_path),options=dict(A=dict(raw=str(interval_cases),first=1,last=2)))))
+            interval_raw=root/'interval-raw';interval_report=root/'interval-report'
+            with patch.object(sys,'argv',['scope-interval','--config',str(interval_config),'--raw',str(interval_raw),'--report',str(interval_report)]):
+                scope_interval.main()
+            actual=table(interval_report/'results.csv')[0]
+            self.assertEqual(actual['programs'],'4');self.assertEqual(actual['own_gains'],'2')
+            self.assertEqual(actual['own_losses'],'0');self.assertEqual(actual['complete_load_gains'],'2')
+            self.assertEqual(actual['newly_compiled_roots'],'0')
+            interval_rows=table(interval_report/'functions.csv')
+            renamed=next(row for row in interval_rows if row['function']=='renamed')
+            self.assertEqual(renamed['before_compiled'],'');self.assertEqual(renamed['complete_load'],'')
+            batches=scope_interval.read(interval_raw/'batches.json.gz')
+            self.assertFalse(batches[0]['selection_matches']);self.assertEqual(batches[0]['programs'],999)
+            self.assertEqual(batches[0]['observed_programs'],3);self.assertEqual(batches[0]['repeated_indices'],1)
+            self.assertEqual(batches[1]['overlap_ids'],[1])
+            # Actual tar/gzip records exercise mismatch reporting without
+            # claiming that this synthetic host fixture ran a guest.
+            archive_dir=root/'readback-cases';(archive_dir/'kvm').mkdir(parents=True)
+            archive_path=archive_dir/'kvm/control-output.tar.gz'
+            with tarfile.open(archive_path,'w:gz') as archive:
+                for payload in [dict(json=b'{"rc":1}',verifier=b'',libbpf=b''),
+                                dict(json=b'{"rc":0}',verifier=b"Func#0 ('observed') is safe for any args that match its prototype\n",libbpf=b'')]:
+                    for kind,body in payload.items():
+                        member=tarfile.TarInfo('1.'+kind);member.size=len(body);archive.addfile(member,io.BytesIO(body))
+            packed(archive_dir/'kvm/control-command.json.gz',dict(argv=['synthetic-qemu','-smp','2','-m','2048']))
+            readback_root=root/'interval-readback';readback_root.mkdir()
+            decoded,archives=scope_interval.readback(dict(options=dict(A=dict(raw=str(archive_dir)))),
+                [dict(option='A',id=1,function='observed',rc=1,own_body_verdict='rejected',load_class='fixture')],readback_root)
+            self.assertEqual(archives,1);self.assertFalse(decoded[0]['outcomes_equal'])
+            self.assertEqual(decoded[0]['raw_rc'],0)
+            details=scope_interval.read(readback_root/'original-archives.json.gz')[0]
+            self.assertEqual([row['matches_cache'] for row in details['payload_observations']],[False,True])
+            self.assertEqual(details['unobserved_ids'],[])
             with patch.object(scope_results, 'context_records') as attach:
                 self.assertFalse(scope_results.recover_context(source, {}))
                 lines(source/'scope/context-records.jsonl.gz', rows)
