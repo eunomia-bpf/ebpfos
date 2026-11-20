@@ -78,26 +78,6 @@ int main(int argc, char **argv) {
   }
   ebpfos::BTF image(argv[3]);
   if (!image.data) { errs() << image.error << '\n'; return 1; }
-  auto object = object::ObjectFile::createObjectFile(argv[4]);
-  if (!object) { errs() << toString(object.takeError()) << '\n'; return 1; }
-  if (!isa<object::ELFObjectFileBase>(object->getBinary())) {
-    errs() << "boundary registration requires original ELF\n"; return 1;
-  }
-  std::map<std::string, Code> code;
-  for (auto symbol : object->getBinary()->symbols()) {
-    auto name = symbol.getName(); auto section = symbol.getSection();
-    if (!name || !section) {
-      if (!name) consumeError(name.takeError());
-      if (!section) consumeError(section.takeError());
-      continue;
-    }
-    if (*section == object->getBinary()->section_end()) continue;
-    auto sectionName = (*section)->getName();
-    if (!sectionName) { consumeError(sectionName.takeError()); continue; }
-    auto &entry = code[name->str()]; ++entry.count;
-    entry.live = (*section)->isText() && object::ELFSymbolRef(symbol).getSize() &&
-      !sectionName->starts_with(".init") && !sectionName->starts_with(".exit");
-  }
   std::string base = read(argv[2]);
   auto baseList = ebpfos::native_set::read(argv[2]);
   std::set<std::string> existing;
@@ -113,7 +93,6 @@ int main(int argc, char **argv) {
   if (!out) { errs() << "cannot write boundary definition\n"; return 1; }
   out << base << "\n/* Generated native boundary: unchanged original FUNC prototypes. */\n";
   std::set<std::string> seen;
-  std::regex identifier("[A-Za-z_][A-Za-z_0-9]*");
   json::Array rows;
   unsigned selected = 0, failed = 0, retained = 0;
   for (const auto &requested : names(read(argv[1]))) {
@@ -122,14 +101,7 @@ int main(int argc, char **argv) {
     std::string why;
     auto ids = image.find(BTF_KIND_FUNC, name);
     auto mappedSource=baseList.sources.find(source);
-    if(mappedSource!=baseList.sources.end() && mappedSource->second!=name) {
-      // Check source ownership even when the requested native symbol is new.
-      // Otherwise this emits a second, conflicting source binding into the
-      // strict compiler list while the C capture preprocessor accepts it.
-      row["status"]="failed";row["reason"]="source already binds another native symbol";
-      row["reasons"]=json::Array{"source already binds another native symbol"};++failed;
-    }
-    else if (!seen.insert(name).second) row["status"] = "duplicate";
+    if (!seen.insert(name).second) row["status"] = "duplicate";
     else if (existing.count(name)) {
       if (mappedSource == baseList.sources.end())
         out << "NATIVE_ALIAS(" << formatv("{0}", json::Value(source)).str() << ", " << name << ")\n";
@@ -150,10 +122,6 @@ int main(int argc, char **argv) {
         reject("invalid original FUNC_PROTO");
       else if (originalKfuncs.count(ids.front()))
         reject("existing kfunc flags must be retained by its original registration");
-      if (!code.count(name)) reject("no original executable symbol (missing or inline-only)");
-      else if (code[name].count != 1) reject("ambiguous original executable symbol");
-      else if (!code[name].live) reject("not live executable code (data, zero extent, or init/exit lifetime)");
-      if (!std::regex_match(name, identifier)) reject("symbol needs an import alias");
       if (!why.empty()) {
         row["status"] = "failed"; row["reason"] = why;
         row["reasons"] = std::move(reasons); ++failed;

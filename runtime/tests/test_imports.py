@@ -36,4 +36,18 @@ class Imports(unittest.TestCase):
       'int main(void) { return existing==260 ? 0 : 1; }\n')
    subprocess.run(['clang-18',source,'-o',binary],check=True)
    subprocess.run([binary],check=True)
+   # Register from actual compiler BTF even when the original definition is
+   # init text. Eligibility belongs to the subsequent compiler/load operation.
+   from tools import toolchain
+   source.write_text('__attribute__((section(".init.text"))) int transient(int x) { return x+1; }\n')
+   btf=root/'types.o';native=root/'native.o'
+   subprocess.run(['clang-18','-target','bpf','-O0','-g','-c',source,'-o',btf],check=True)
+   subprocess.run(['clang-18','-O0','-c',source,'-o',native],check=True)
+   requests=root/'requests.txt';requests.write_text('transient\n')
+   empty=root/'empty.def';empty.write_text('')
+   registered=root/'registered.def'
+   registrar=toolchain.path('test-native_set-register_boundary',jobs=4)
+   result=json.loads(subprocess.check_output([registrar,requests,empty,btf,native,registered],text=True))
+   self.assertEqual(result['entries'][0]['status'],'selected')
+   self.assertIn('transient',registered.read_text())
  def failures(self,*names):return [[dict(function='caller',reason="libbpf: failed to find BTF for extern '"+name+"' [8] section: -2")for name in names]]

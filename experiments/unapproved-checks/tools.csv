@@ -175,5 +175,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/pipeline.py:216,Runs an extra whole-archive CRC gate before retaining prepared load logs,none,deleted
 51a54a96bb,tools/aot/export.py:489,Adds a load outcome file-existence precondition before reading guest output,none,deleted
 51a54a96bb,runtime/link/link_units.py:98,Withholds available symbols from a unit with source-observation failures,none,deleted
-51a54a96bb,runtime/link/link_units.py:104,Discards all transaction symbols when any source-selection diagnostic is recorded,none,deleted
+51a54a96bb,runtime/link/link_units.py:101,Discards all transaction symbols when any source-selection diagnostic is recorded,none,deleted
 51a54a96bb,runtime/link/link_units.py:124,Refuses parsing a native manifest row by exact column count,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:84,Requires a separate original ELF before emitting registration metadata,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:127,Refuses a declaration whose source name has an existing native mapping,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:153,Refuses metadata when the ELF lacks an original executable symbol,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:154,Refuses multiple original executable symbol records,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:155,Refuses init or exit text and zero-extent or data symbol records,none,deleted
+51a54a96bb,tools/componentizer/native_set/register_boundary.cpp:156,Refuses symbol spellings through an identifier regex,none,deleted
