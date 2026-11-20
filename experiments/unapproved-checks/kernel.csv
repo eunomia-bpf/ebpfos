@@ -366,3 +366,4 @@ tools/bpf/resolve_btfids/native_set.h,106,7538567c23,Inactive native code-symbol
 tools/bpf/resolve_btfids/native_set.h,132,7538567c23,Inactive optional prototype member duplicate and bitfield eligibility preflight,none,none,removed,d10eadd83
 tools/lib/bpf/libbpf.c,10164,7538567c23,Added eBPFOS field metadata setter refused an already loaded object before the kernel load path,none,none,removed,ca635894e
 tools/lib/bpf/libbpf.c,10166,7538567c23,Added eBPFOS field metadata setter refused a pointer/count combination before the kernel load path,none,none,removed,ca635894e
+kernel/bpf/syscall.c,3250,7538567c23,Unused load-time entry binding preflight retained after its callable admission checks were removed; computed address was discarded,none,none,removed,b5151adef
