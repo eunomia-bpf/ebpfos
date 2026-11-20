@@ -759,7 +759,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:25,Remaining: field has no source member index,none,pending
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:45,CO-RE needs the same named source record,none,deleted
 51a54a96bb,tools/componentizer/migrate/core_fields.cpp:50,Remaining: changed field representation requires migration,none,pending
-51a54a96bb,tools/componentizer/migrate/core_fields.cpp:55,Remaining: CO-RE needs the original storage class,none,pending
+51a54a96bb,tools/componentizer/migrate/core_fields.cpp:55,Original storage class preflight; imports now use actual Native storage qualifiers,none,deleted
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:15,Remaining: missing nonnegative geometry: ,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:18,Remaining: missing source identity: ,none,pending
 51a54a96bb,tools/componentizer/migrate/static_roots.cpp:74,Remaining: configured source flow required,none,pending

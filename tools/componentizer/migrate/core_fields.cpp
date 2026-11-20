@@ -49,8 +49,6 @@ int main(int argc,char **argv) {
     moved|=field.offset!=other.offset;
    }
    if(!moved)continue;
-   if(global.isThreadLocal()||global.getAddressSpace()||global.isConstant()!=original->isConstant())
-    throw std::runtime_error("CO-RE needs the original storage class");
    auto calls=fieldCalls(next.global,newType,*before),previous=fieldCalls(old.global,oldType,*after);
    auto memory=accesses(next.global,next.fields,layout,&calls.calls);
    plans.push_back({std::move(old),std::move(next),std::move(memory),std::move(previous)});
@@ -60,8 +58,9 @@ int main(int argc,char **argv) {
   relocatePointerFields(*before,*after,rewritten,&ownerViews);
   for(auto &plan:plans) {
    auto *source=plan.after.global;auto object=source->getName().str();
-   auto *native=new GlobalVariable(*after,plan.before.global->getValueType(),source->isConstant(),
-    GlobalValue::ExternalLinkage,nullptr,object+".native");
+   auto *native=new GlobalVariable(*after,plan.before.global->getValueType(),plan.before.global->isConstant(),
+    GlobalValue::ExternalLinkage,nullptr,object+".native",nullptr,
+    plan.before.global->getThreadLocalMode(),plan.before.global->getAddressSpace());
    native->setDSOLocal(false);native->setAlignment(plan.before.global->getAlign());
    nativeStorageBinding(*native,*plan.before.global);
    native->addDebugInfo(plan.before.debug);unit(*after,plan.before.debug);

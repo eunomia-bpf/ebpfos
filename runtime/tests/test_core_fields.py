@@ -86,3 +86,17 @@ word unrelated(void){return untouched.pointer!=0;}
     main=tmp_path/'typed-main.c'
     main.write_text('struct typed {float value;double other;int *pointer;};struct typed state={1.25f,2.5,0};float typed_update(float,int*);int main(void){int next=7;return typed_update(3.5f,&next)!=7.25f || state.value!=4.75f || state.other!=2.5 || state.pointer!=&next;}')
     executable=tmp_path/'typed-check';subprocess.run(['clang-18',output,main,'-o',executable],check=True);subprocess.run([executable],check=True)
+
+    # A candidate's source declaration need not repeat Native TLS storage.
+    # Preserve the actual original allocation's storage class in its import.
+    for label,fields,storage in [('tls-old','word value,other;','__thread '),
+                                 ('tls-new','word other,value;','')]:
+        path=tmp_path/(label+'.c')
+        path.write_text('typedef unsigned long word;struct object {'+fields+'};'+storage+
+            'struct object state={.value=5,.other=19};word tls_update(word x){state.value+=x;return state.value+3*state.other;}')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/(label+'.bc')],check=True)
+    output=tmp_path/'tls-layout.bc'
+    subprocess.run([tool,tmp_path/'tls-old.bc',tmp_path/'tls-new.bc',output,tmp_path/'tls-layout.json'],check=True)
+    main=tmp_path/'tls-main.c'
+    main.write_text('typedef unsigned long word;struct object {word value,other;};__thread struct object state={5,19};word tls_update(word);int main(void){return tls_update(7)!=69 || state.value!=12 || state.other!=19;}')
+    executable=tmp_path/'tls-check';subprocess.run(['clang-18',output,main,'-o',executable],check=True);subprocess.run([executable],check=True)
