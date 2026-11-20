@@ -5124,3 +5124,27 @@ only their images correct, `9b38a2924` and `c66b19d34` are the two to look at fi
 neither is in either image.
 
 Build state unchanged: **1801** queued on `REV=612e780d14` behind CONFIGS' census **1799**.
+
+## 2026-11-20 21:34Z: CORE -- the probe-load restore now has a before number, and a stale test is fixed
+
+**Measured evidence that `5b6c74a6e` was needed.** `tools/aot/exentries.py` counts the exception-table entries in a
+built image by type, including the `BPF_PROBE_MEM` (type 1) entries the removed `fixups.c` conversion generated:
+
+```
+image  probe_loads  kernel_entries  total
+aot.vmlinux (20:18, built WITHOUT the restore)   0   1,573   1,573
+```
+**Zero of 1,573.** The image has an exception table but not one probe-load entry, which is exactly what removing the
+mark-plus-conversion predicts. The build on `REV=612e780d14` should show a nonzero `probe_loads`; that is now a
+checkable before/after for the restored mechanism, independent of the boot.
+
+**A stale test, fixed (`bd6b595245`).** `runtime/tests/test_native_sequence_format.py` aborted at
+`assert(!bpf_entry_text_location(&module,300,&f,&c) && !f && !c)`. Cause: `8d0d97c222` (11-20 04:35, "use available
+entry slots without a noinstr section policy") removed `entry_module_noinstr` from the kernel -- it is absent from
+`function_entries.c` entirely -- but the test's stub kept the old contract and still asserted that a `noinstr` module
+yields no location. With a recorded ftrace entry, the current code returns it like any other module entry. The case is
+kept and now asserts both halves: with `trace` set it returns that entry and sets `f`; with `trace` cleared it returns
+the module's own site. **Passes**, and it also exercises the restored accessor.
+
+So the earlier report that this failure was unrelated to the pin move stands -- it was a test asserting a gate the
+sweep removed, in the repository rather than the kernel, and it is now correct at this pin.
