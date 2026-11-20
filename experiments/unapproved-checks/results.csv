@@ -33,3 +33,4 @@ ff5f97bd9d,0c8dd75b9,1060,Configured BPF/eBPFOS/x86 JIT and BTF tools; 247 BTF m
 b482e73ae6,a9df9abec,1062,Configured BPF/eBPFOS/x86 JIT objects and controller syntax plus enabled ftrace and PLT syntax controls,0,18.42,raw/steps-kernel-unused-emitter-removal-20261120,0
 fb050fee74,9639e9de4,1063,Configured x86 JIT objects after removal of the body replacement runtime skip branch,0,5.45,raw/steps-kernel-body-runtime-guard-20261120,0
 d5ed02a5e0,a722dceaf,1064,Configured BPF/eBPFOS/x86 JIT objects after removal of unused publication argument readback,0,16.31,raw/steps-kernel-argument-readback-removal-20261120,0
+29c344dcd7,66bc070c2,1065,Focused host modpost tool compilation with upstream section-check scope,0,3.34,raw/steps-kernel-modpost-scope-20261120,0

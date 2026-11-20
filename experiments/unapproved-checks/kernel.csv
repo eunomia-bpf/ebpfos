@@ -303,3 +303,5 @@ kernel/bpf/btf.c,8437,7538567c23,Unused publication-only module BTF namespace re
 scripts/mod/modpost.c,806,7538567c23,Expanded text-section mismatch checker classification to suffixed scheduler/kprobe/idle/noinstr sections,none,none,removed,66bc070c2
 scripts/mod/modpost.c,809,7538567c23,Expanded other-text mismatch checker classification to suffixed ref/spinlock/entry/IRQ sections,none,none,removed,66bc070c2
 scripts/mod/modpost.c,813,7538567c23,Expanded init/exit mismatch checker classification to suffixed init/exit text sections,none,none,removed,66bc070c2
+kernel/bpf/btf.c,8504,7538567c23,Orphan publication-only verified/unused predicate after removal of the publication argument query,none,none,removed,a722dceaf
+kernel/ebpfos/ptview.c,130,7538567c23,Inactive pointer-view admission traversal performed page-table lookups whose results were discarded,none,none,removed,9a5e3c7fa
