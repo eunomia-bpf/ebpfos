@@ -46,9 +46,9 @@ class ImageInputs(unittest.TestCase):
             self.assertEqual(json.loads((root/'loader-build.json').read_text()),
                              [str(argument) for argument in command])
             launch.reset_mock()
-            with self.assertRaisesRegex(ValueError, '--component-config libbpf'):
-                component_census.build_loader({}, root)
-            launch.assert_not_called()
+            from tools import toolchain
+            self.assertEqual(component_census.build_loader({}, root), root/'component-load')
+            self.assertIn(str(toolchain.path('libbpf')), list(map(str, launch.call_args.args[0])))
         self.assertEqual(config, dict(libbpf=str(library)))
 
     def test_historical_environment_keeps_its_canonical_inputs(self):
