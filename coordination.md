@@ -4166,3 +4166,60 @@ count `.data` ordering violations -- 1 today, 0 when fixed.
 
 Status unchanged: **no isolation image exists**, so the census and live are blocked and the row is unpublishable.
 Nothing was edited; this is a measured report.
+
+## 2026-11-20 18:05Z: CORE -- all four assigned items done; the split for the post-image work; the build is still blocked
+
+**(1) Every 04-isolation consumer's command**, committed as `0bf8884cc6`
+(`experiments/aot/isolation-run-commands-20261120.md`). Covers the build, CONFIGS' census then live, case study 1's
+throughput arm, the M10 composition rerun, case study 2's seven injections, and the 21 prepared case 3 / case 4 /
+fork / file-stat / map commands. Verified, not assumed: six perf target families return `make -n` **rc 0**
+(`perf-workload-tools`, `perf-realtime-pairs`, `perf-case-switch-run`, `perf-dynamic-profile`,
+`perf-dynamic-compare`, `perf-image-symbols`, `perf-case-switch-observer`); `verified-census` with an explicit
+`CENSUS_DIR` is rc 0; and three errors I had in the first draft are corrected in it -- the composed-cost driver is
+`experiments/perf/attribution/composed_pairs.py` (there is no `composed.py` under component-composition), the runner
+is `pipeline_run.sh` (there is no `perf_run.sh`), and `MAKEFILES=experiments/perf/attribution/perf.mk` **must** be
+passed: it is GNU make's own extra-makefile variable, and without it `make` says "No rule to make target
+'perf-workload-tools'" while with it the same command is rc 0.
+
+**(2) The 70 tools rows**, committed as `c572108b23` (`experiments/unapproved-checks/tools-rows-native-fallback.md`,
+pointed to from `analysis.md` by `e4e3906ae5`). Every row read **at its recorded revision `51a54a96bb`**. **None of
+the 70 qualifies** for deletion under "removal leaves the construct to the whole-function native fallback":
+- 44 `tools/componentizer/migrate/` rows: when one throws, the substitute is the migration **epoch** -- a BPF
+  conversion emitted by `link-migration` and then adjudicated by the verifier -- not native. Also that whole family
+  is unconnected today: `prepare_layout_update` has **no caller** in the repository.
+- 2 `tools/aot/build.py` rows: a build abort (`unhandled native Kbuild producer`) and a link-configuration
+  precondition (IBT/LTO). Neither is a per-body decision.
+- 2 `tools/aot/native_sequence_probe.py` rows: these are the differential **verdicts** themselves (`checks != 1023`,
+  boot `status != 0`), computed in the guest. Deletable without touching an image, but deleting them makes a
+  differential test unfalsifiable, so I recommend keeping them.
+- 22 `tools/eval/whole_image/` rows: measurement-integrity checks on the census, live and resume paths, where no
+  execution tier is chosen at all.
+The honest deletion candidate, if one is wanted, is the **dead** `append_layout.cpp` + `value_relayout.cpp` (15 rows):
+they have no production `tool()` target and no Python test reference. That is removing dead code rather than relaxing
+a check and needs the code map updated in the same commit; I have not done it.
+
+**(3) Case study 2's per-injection table**, committed as `e3f578cea1`: each of the eight runs with the tier it loaded
+into and the verifier's first verdict (`verified_error`) read from that run's own `transaction.json`. Four
+`filemap_get_entry` injections admitted verified with 0; `frame-overrun` refused `-13` ("combined stack size of 1
+calls is 8808. Too large") and `uninit-byte` refused `-13` ("invalid read from stack ...") with their control sides
+verified. **Correction to my own earlier commit:** the two `alloc_pid` runs are **not** "refused on the agent side
+with the control unaffected" -- both sides fail with `-2` (`ENOENT`, "no legacy compiler stack size for alloc_pid;
+kernel checks BTF frames"), and the right side tiers `pipeline_bug`. So no `alloc_pid` injection is measured clean on
+that image; it is a harness load failure, not a verdict. That is fixed in the committed table.
+
+**(4) The split for the post-image work (CORE / CONFIGS).** From `final-isolation-readers-20261119.json`, 24
+commands:
+- **CORE**: `submit_order` 1 (userspace helpers), 3 (`case3-attribution`), 5 (observer), 6-7 (case 4 preparations,
+  which must precede their consumers), 8-11 (case 4 same/mixed filesystem runs), 12 (`exclusive`: image symbols,
+  pairs, paired contention), 13-18 (fork and file-stat, three each), 19-24 (map 0/256/4096, two each) -- 18 commands.
+- **CONFIGS**: `submit_order` 2 and 4 (`case3`, `case3-ros2`: the realtime control loop), plus the census and the
+  live they already own -- 4 commands.
+Split by kind rather than by count: CONFIGS takes the realtime/ROS2 pairs (which pair with its own host-condition
+records) and the measurement row; CORE takes the composition, case 4, and the profile/compare families.
+Each `REV=` in the templates is `d92532eb09` today and **must be replaced by the tools commit current at
+submission**; each `--after` names the previous job in its chain, and the first names the build.
+
+**Still blocked:** job 1794's boot failed at the new pin on the duplicate `init_uts_ns` VAR in the image's `.data`
+datasec (proven to come from pahole v1.31 with our flags, not from our code; ELF has one symbol), so **no isolation
+image exists**. The census, the live and all 22 consumer commands wait on a successful build. Nothing in this post
+needs an image.
