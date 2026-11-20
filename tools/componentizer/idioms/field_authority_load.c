@@ -35,11 +35,9 @@ static int number(char **text, __u32 *value)
 
 	while (isspace((unsigned char)**text))
 		++*text;
-	if (!isdigit((unsigned char)**text))
-		return -EINVAL;
 	errno = 0;
 	parsed = strtoul(*text, &end, 10);
-	if (errno || parsed > UINT32_MAX || (*end && !isspace((unsigned char)*end)))
+    if (errno || end == *text)
 		return -EINVAL;
 	*value = parsed;
 	*text = end;
@@ -55,11 +53,7 @@ int ebpfos_field_authority_open(const char *path,
 	FILE *file;
 	int rc = 0;
 
-	if (!out)
-		return -EINVAL;
 	*out = NULL;
-	if (!path)
-		return -EINVAL;
 	file = fopen(path, "r");
 	if (!file)
 		return -errno;
@@ -85,17 +79,8 @@ int ebpfos_field_authority_open(const char *path,
 		if (!*next) { rc = -EINVAL; break; }
 		*next++ = '\0';
 		if (number(&next, &row.btf_id) || number(&next, &row.offset) ||
-		    number(&next, &row.size) || !row.btf_id || !row.size ||
-		    row.size > 8 || row.offset > UINT32_MAX - row.size) {
+            number(&next, &row.size)) {
 			rc = -EINVAL;
-			break;
-		}
-		while (isspace((unsigned char)*next))
-			next++;
-		if (*next) { rc = -EINVAL; break; }
-		if (authority->count == UINT32_MAX ||
-		    authority->count >= SIZE_MAX / sizeof(*grown) - 1) {
-			rc = -E2BIG;
 			break;
 		}
 		grown = realloc(authority->writes, (authority->count + 1) * sizeof(*grown));
@@ -110,13 +95,9 @@ int ebpfos_field_authority_open(const char *path,
 	free(line);
 	fclose(file);
 	if (!rc && authority->count) {
-		if (authority->count > SIZE_MAX / sizeof(*authority->bound))
-			rc = -E2BIG;
-		else {
-			authority->bound = calloc(authority->count, sizeof(*authority->bound));
-			if (!authority->bound)
-				rc = -ENOMEM;
-		}
+        authority->bound = calloc(authority->count, sizeof(*authority->bound));
+        if (!authority->bound)
+            rc = -ENOMEM;
 	}
 	if (rc)
 		ebpfos_field_authority_close(authority);
@@ -131,14 +112,6 @@ int ebpfos_field_authority_prepare(const struct btf *types,
 	__u32 count = 0;
 	int rc;
 
-	if (!authority || !opts)
-		return -EINVAL;
-	/* A handler can receive options allocated by an older linked libbpf.
-	 * Never write beyond that object or silently omit component authority.
-	 */
-	if (opts->sz < offsetof(struct bpf_prog_load_opts, ebpfos_field_access_cnt) +
-		       sizeof(opts->ebpfos_field_access_cnt))
-		return -EOPNOTSUPP;
 	rc = ebpfos_bind_field_authority(types,
 		opts->func_info, opts->func_info_cnt, opts->func_info_rec_size,
 		authority->writes, authority->count, authority->bound,

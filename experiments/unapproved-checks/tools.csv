@@ -348,3 +348,13 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/idioms/field_authority.c:63,Refuses field binding when another BTF record is not a function,none,deleted
 51a54a96bb,tools/componentizer/idioms/field_authority.c:71,Refuses field metadata with repeated function matches,none,deleted
 51a54a96bb,tools/componentizer/idioms/field_authority.c:75,Refuses compiler field metadata by an additional capacity or count gate,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:38,Refuses numeric metadata by a separate digit-only preflight,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:42,Refuses parsed field numbers by extra uint32 width and token-tail policies,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:58,Refuses metadata opening by an output-pointer precondition,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:61,Refuses metadata opening by a path-pointer precondition,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:87,Refuses parsed field rows by nonzero-ID size and offset-span policies,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:95,Refuses metadata rows carrying trailing fields,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:96,Refuses metadata growth by an additional row-count ceiling,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:113,Refuses bound metadata allocation by an additional count ceiling,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:134,Refuses metadata preparation by authority and options pointer preconditions,none,deleted
+51a54a96bb,tools/componentizer/idioms/field_authority_load.c:139,Refuses preparation by an additional options-ABI size gate,none,deleted

@@ -44,16 +44,24 @@ int main(int argc, char **argv)
 	assert(!ebpfos_field_authority_prepare(types, &opts, authority));
 	puts("other_final_btf_does_not_refuse,1");
 	ebpfos_field_authority_close(authority);
-	const char *bad[] = {"writer 12 8 8 ignored\n", "writer -1 8 8\n",
+	const char *forwarded[] = {"writer 12 8 8 ignored\n", "writer -1 8 8\n",
 		"writer 4294967296 8 8\n", "writer 12 4294967295 8\n",
-		"writer 12 8 9\n", "writer 12 8\n", "writer 0 8 8\n"};
-	for (unsigned i = 0; i < sizeof(bad)/sizeof(*bad); i++) {
-		table(argv[1], bad[i]);
-		authority = (void *)1;
-		assert(ebpfos_field_authority_open(argv[1], &authority) == -EINVAL);
-		assert(!authority);
-		printf("malformed_table_%u_rejects,1\n", i);
+		"writer 12 8 9\n", "writer 0 8 8\n"};
+	for (unsigned i = 0; i < sizeof(forwarded)/sizeof(*forwarded); i++) {
+		table(argv[1], forwarded[i]);
+		assert(!ebpfos_field_authority_open(argv[1], &authority));
+		/* opts is a complete allocated object despite its nominal size. */
+		opts.sz = 0;
+		assert(!ebpfos_field_authority_prepare(types, &opts, authority));
+		assert(opts.ebpfos_field_access_cnt == 1);
+		opts.sz = sizeof(opts);
+		ebpfos_field_authority_close(authority);
+		printf("table_metadata_%u_forwarded,1\n", i);
 	}
+	table(argv[1], "writer 12 8\n");
+	assert(ebpfos_field_authority_open(argv[1], &authority) == -EINVAL);
+	assert(!authority);
+	puts("actual_numeric_parse_failure,1");
 	info[1].type_id = other;
 	table(argv[1], "");
 	assert(!ebpfos_field_authority_open(argv[1], &authority));
