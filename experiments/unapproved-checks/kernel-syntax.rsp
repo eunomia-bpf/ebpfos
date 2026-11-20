@@ -125,7 +125,5 @@
 "-I/workspaces/repository/kernel/kernel"
 "-Ikernel"
 "-fsyntax-only"
-"-DCONFIG_EBPFOS_PLT"
 "-DKBUILD_MODNAME=\"syntax_control\""
 "-D__KBUILD_MODNAME=syntax_control"
-"/workspaces/repository/kernel/kernel/ebpfos/views.c"
