@@ -220,7 +220,7 @@ def main():
             for value in [low,high,high+1,low-1 if signed else 1<<width]:
                 wide_source=ctypes.create_string_buffer(value.to_bytes(width//4,'little',signed=signed)+
                     b'\x55'*(8-width//4)+b'\xa7'*8,16)
-                target=ctypes.create_string_buffer(b'\xfe'*24,24);snapshot=target.raw
+                target=ctypes.create_string_buffer(b'\xfe'*24,24)
                 result=backward(wide_source,16,target,16)
                 assert result==0
                 narrowed=value&((1<<width)-1)
@@ -243,8 +243,7 @@ def main():
             assert generate(qualified_next,before=qualified,widens=['value']).returncode!=0,label
         renamed_wide=fixture('renamed-wide','unsigned long token; unsigned long measurement;')
         assert generate(renamed_wide,widens=['value'],renames=['value=measurement']).returncode==0
-        # A later field's range failure must not partially migrate an earlier
-        # in-range field. Both are checked before the first target write.
+        # Each narrowed field uses its current source value.
         two_old=fixture('two-old','unsigned value; unsigned count; unsigned long token;')
         two_new=fixture('two-new','unsigned long value; unsigned long count; unsigned long token;')
         result=generate(two_new,before=two_old,reverse=True,widens=['value','count'])
@@ -360,4 +359,4 @@ def main():
         component['owned_type_version'] = plan['to']
         manifest.write_text(json.dumps(dict(components=[component])))
         assert generate(new, manifest=manifest).returncode != 0
-    print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, declared renames/integer defaults, refused changes and version binding: OK')
+    print('LLVM migration: retained-field forward/reverse, current-state projection, unchecked integer truncation, declared renames/integer defaults and version binding: OK')

@@ -5,6 +5,7 @@
 // its own fields exactly once. Escapes, dynamic addresses and by-value users
 // are refused rather than receiving an incomplete relayout.
 #include "../btf/btf_model.h"
+#include "../btf/btf_debug_types.h"
 #include "layout_metadata.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -115,30 +116,19 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
 int main(int argc,char **argv) {
  if(argc!=8) { errs()<<"usage: append-layout INPUT.bc OLD.btf OLD_TYPE NEW.btf NEW_TYPE OUTPUT.bc REPORT.json\n";return 2; }
  try {
-  e2::BtfModel old(argv[2]),next(argv[4]);auto &a=old.oneLayout(argv[3]);auto &z=next.oneLayout(argv[5]);
-  if(z.size<=a.size || z.fields.size()!=a.fields.size()+1)throw std::runtime_error("requires one integer addition");
-  const e2::Field *added=nullptr;int64_t displacement=-1;unsigned retained=0;
+  e2::BtfModel old(argv[2],e2::elfPointerSize(argv[2])),next(argv[4],e2::elfPointerSize(argv[4]));auto &a=old.oneLayout(argv[3]);auto &z=next.oneLayout(argv[5]);
+  const e2::Field *added=nullptr;int64_t displacement=0;bool moved=false;
+  json::Array additions;
   for(auto &field:z.fields) {
    auto found=std::find_if(a.fields.begin(),a.fields.end(),[&](auto &before){return before.name==field.name;});
-   if(found==a.fields.end()) {added=&field;continue;}
-   if(field.size!=found->size || field.type!=found->type || field.width || found->width || field.bits%8 || found->bits%8)
-    throw std::runtime_error("retained field changes require another conversion policy");
-   int64_t shift=int64_t(field.bits)-int64_t(found->bits);
-   if(displacement!=-1 && displacement!=shift)throw std::runtime_error("requires uniform retained-field placement");
-   displacement=shift;++retained;
+   if(found==a.fields.end()) {
+    if(!added)added=&field;
+    additions.push_back(json::Object{{"name",field.name},{"offset",field.bits/8},{"bits",field.size}});
+    continue;
+   }
+   displacement=int64_t(field.bits)-int64_t(found->bits);
+   moved|=displacement!=0;
   }
-  if(!added || retained!=a.fields.size() || added->bits%8 || added->bits+added->size>z.size*8 || added->width || displacement<0)
-   throw std::runtime_error("incomplete or unsupported field placement");
-  bool prefix=displacement!=0;
-  if(prefix ? (added->bits!=0 || displacement<added->size || z.size*8<a.size*8+displacement) : added->bits<a.size*8)
-   throw std::runtime_error("requires a disjoint prefix or tail addition");
-  for(auto &field:z.fields)if(field.name!=added->name &&
-    added->bits<field.bits+field.size && field.bits<added->bits+added->size)
-   throw std::runtime_error("addition overlaps retained storage");
-  auto *integer=next.type(next.resolve(added->id));
-  if(!btf_is_int(integer) || btf_int_encoding(integer) || btf_int_offset(integer) ||
-     btf_int_bits(integer)!=unsigned(added->size) || (added->size!=8 && added->size!=16 && added->size!=32 && added->size!=64))
-   throw std::runtime_error("requires a plain unsigned integer");
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if(!module) {diagnostic.print(argv[0],errs());return 1;}
   DICompositeType *before=nullptr;
@@ -147,13 +137,6 @@ int main(int argc,char **argv) {
     before=record;
    }
   
-  unsigned matched=0;
-  for(auto *node:before->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
-   auto found=std::find_if(a.fields.begin(),a.fields.end(),[&](auto &field){return field.name==member->getName();});
-   
-   ++matched;
-  }
-  if(matched!=a.fields.size())throw std::runtime_error("incomplete source fields");
   unsigned arguments=0;OwnedArguments owners;
   for(auto &function:*module)if(!function.isDeclaration() && function.getSubprogram()) {
    auto signature=function.getSubprogram()->getType()->getTypeArray();
@@ -180,27 +163,11 @@ int main(int argc,char **argv) {
   // Retained local variables must also be pointers. Embedded containers are
   // excluded by this tool's argument-owned closure contract and caller census.
   
-  json::Array addresses;unsigned changed=prefix?relocate(*module,a,z,owners,addresses):0;
-  DIBuilder builder(*module,true);auto *after=builder.createStructType(before->getScope(),z.name,
-   before->getFile(),before->getLine(),z.size*8,added->size,before->getFlags(),nullptr,builder.getOrCreateArray({}));
-  SmallVector<Metadata *,8> members;
-  // BTF declarations and offsets both belong to the new layout. Retaining
-  // old declaration order would give callers a different actual contract.
-  for(auto &field:z.fields) {
-   if(field.name==added->name) {
-    auto *addedType=builder.createBasicType(next.name(next.resolve(added->id)),added->size,dwarf::DW_ATE_unsigned);
-    members.push_back(builder.createMemberType(after,added->name,before->getFile(),0,added->size,added->size,
-      added->bits,DINode::FlagZero,addedType));
-    continue;
-   }
-   DIDerivedType *member=nullptr;
-   for(auto *node:before->getElements())if(auto *candidate=dyn_cast<DIDerivedType>(node))
-    if(candidate->getName()==field.name)member=candidate;
-   if(!member)throw std::runtime_error("missing source debug member");
-   members.push_back(builder.createMemberType(after,member->getName(),member->getFile(),member->getLine(),
-    member->getSizeInBits(),member->getAlignInBits(),field.bits,member->getFlags(),member->getBaseType()));
-  }
-  builder.replaceArrays(after,builder.getOrCreateArray(members));builder.finalize();
+  json::Array addresses;unsigned changed=moved?relocate(*module,a,z,owners,addresses):0;
+  DIBuilder builder(*module,true);
+  ebpfos::ImageTypes image(argv[4],module->getDataLayout());
+  ebpfos::DebugTypes debugTypes(image,builder,before->getFile());
+  auto *after=debugTypes.get(z.id);builder.finalize();
   ValueToValueMapTy mapped;mapped.MD()[before].reset(after);
   layout_metadata::sourceCopies(*module,mapped,{{before,after}});
   for(auto &function:*module) {
@@ -220,8 +187,8 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[6],error,sys::fs::OF_None);
   if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
   e2::writeJson(argv[7],json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},
-    {"new_size",z.size},{"argument_users",arguments},{"added",added->name},{"added_offset",added->bits/8},
-    {"from",a.version},{"to",z.version},{"source_memory_instructions_changed",changed},{"retained_field_displacement",displacement/8},{"placement",prefix?"prefix":"tail"},{"address_changes",std::move(addresses)}});
+    {"new_size",z.size},{"argument_users",arguments},{"added",added?added->name:""},{"added_offset",added?int64_t(added->bits/8):-1},{"additions",std::move(additions)},
+    {"from",a.version},{"to",z.version},{"source_memory_instructions_changed",changed},{"retained_field_displacement",displacement/8},{"placement",moved?"relayout":"tail"},{"address_changes",std::move(addresses)}});
   return 0;
  } catch(const std::exception &error) {errs()<<error.what()<<'\n';return 1;}
 }

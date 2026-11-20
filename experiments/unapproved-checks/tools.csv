@@ -364,3 +364,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/version_pass.cpp:232,Emits a source and destination overlap admission check,none,deleted
 51a54a96bb,tools/componentizer/migrate/version_pass.cpp:247,Emits representability checks before reverse integer truncation,none,deleted
 51a54a96bb,tools/componentizer/migrate/version_pass.cpp:256,Emits enumerator-membership admission checks before value conversion,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:119,Refuses source-layout changes except one positive-size integer addition,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:124,Refuses retained fields by type width bitfield and alignment policies,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:127,Refuses nonuniform retained-field placement,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:130,Refuses layout changes by retained cardinality and added-field geometry preconditions,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:133,Refuses additions except disjoint prefix or tail placement,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:135,Refuses new fields by a separate overlap policy,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:139,Refuses added field kinds except plain unsigned integers,none,deleted
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:156,Refuses source metadata by exact debug-member count,none,deleted
