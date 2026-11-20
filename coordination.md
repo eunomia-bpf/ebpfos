@@ -4447,3 +4447,41 @@ Measured, not asserted: with `inputs/native.vmlinux` touched so make sees a newe
 One limit worth knowing: `--type-btf`/`EBPFOS_TYPE_BTF` still open `native.vmlinux`, because the detached `.BTF` section parses through the same libbpf call but answers type id 0 for every reference (measured on unit 0_0: every `ebpfos.btf.pointee` came out `"0"`).
 
 Current state: job 1092 is re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`), then the census runs at the cut.
+
+## 2026-11-20 19:15Z: CORE -- the duplicate VAR is FIXED, proven, and the isolation build is resubmitted as job 1795
+
+The coordinator's pointer was decisive: job 1495 passed the same feature capture, so something between then and now
+stopped merging the duplicate. It is **not** the kernel sweep -- `gen-btf.sh` changed only its per-CPU flags and
+`btf.c` not at all -- and it is not our pahole wrapper. It is one pahole feature, and I isolated it by experiment:
+
+**Cause.** With the flags the build actually uses (from `build/.config`, `CONFIG_PAHOLE_VERSION=131`):
+`pahole --btf_features=global_var` emits **one VAR per DWARF DIE**, and `init/version.c` defines `init_uts_ns` and
+`linux_banner` `__weak` and then strong, so one address has two DIEs. Measured on the failing build's own
+`build/.tmp_vmlinux1`:
+- full flag set -> `init_uts_ns` appears 4 times (2 VARs + 2 members); **`global_var` alone -> still 4**;
+  **without `global_var` -> 0, and pahole emits no datasec at all** (the completer builds them).
+- `btf__dedup` does **not** merge them (85,925 types before and after, still 4) because they arrive as two separate
+  encodings -- so dedup was never the mechanism that stopped working.
+
+**Fix** (commit `35f60a0548`, tools only, **no kernel change**): where the completer already rebuilds a datasec's
+member list (`append_static_vars.cpp`), drop a later member whose name and offset are already placed. A *different*
+variable at a shared offset keeps its own name and therefore both entries. No new check, no relaxation.
+
+**Proof, on the failing build's own input, `--retained-storage` exactly as the tree runs it:**
+| measure | before | after |
+|---|---:|---:|
+| same-name-same-offset VAR pairs (`tools/aot/btf-duplicate-vars.py`) | **12** | **0** |
+| `.data` datasec ordering violations (the kernel's rule) | **1** | **0** |
+| `.rodata` violations | 14 | 0 |
+| VAR count | 67,478 | 67,463 (exactly the 15 dropped copies) |
+| VAR names lost / gained | -- | **0 / 0** |
+Focused test: `test_native_memory_contracts.py`, which builds this tool and runs it end to end -- **2 passed**.
+
+**Resubmitted: job 1795**, `REV=deb007bcbb` (the tools commit carrying the fix), kernel unchanged at
+`c6426300d8`, OUT `raw/steps-20261120-isolation-cut-3`, kvm, CORE, 40 GiB. 54 GiB was available. There is no pin
+move because the change is in the tree's tools, not the kernel -- the gitlink and the submodule are both already
+`c6426300d8`.
+
+**To verify the boot independently of the pipeline:** `python3 tools/aot/btf-duplicate-vars.py
+$T/build/.tmp_vmlinux1.btf.o` on the new build must read `same name at the same offset: 0`; if it does, the
+`BPF: Invalid offset` / feature-capture failure of job 1794 cannot recur.
