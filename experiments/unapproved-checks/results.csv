@@ -31,3 +31,4 @@ ed39318596,c5225f180,1058,Configured BPF/eBPFOS/x86 JIT and BTF-tool objects plu
 ff5f97bd9d,0c8dd75b9,1060,Configured BPF/eBPFOS/x86 JIT and BTF tools; 247 BTF metadata controls; existing AOT/trusted-frame host node passed,0,64.51,raw/steps-kernel-metadata-depth-controls-20261120,0
 6340deb21a,fa8559bb1,1061,Configured BTF/verifier/eBPFOS objects and controller syntax plus enabled ftrace and PLT syntax controls,0,11.48,raw/steps-kernel-retirement-gates-20261120,0
 b482e73ae6,a9df9abec,1062,Configured BPF/eBPFOS/x86 JIT objects and controller syntax plus enabled ftrace and PLT syntax controls,0,18.42,raw/steps-kernel-unused-emitter-removal-20261120,0
+fb050fee74,9639e9de4,1063,Configured x86 JIT objects after removal of the body replacement runtime skip branch,0,5.45,raw/steps-kernel-body-runtime-guard-20261120,0

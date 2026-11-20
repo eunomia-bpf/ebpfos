@@ -585,3 +585,10 @@ retain their guard; run-context setup/restore and statistics pairing stay.
 The CSV cites the added replacement call at original4279, rather than calling
 the pre-existing upstream emitter a project-added check. Current inventory is
 299 unique locations; the latest x86 change needs focused compilation.
+
+Job1063 passed in5.45 seconds on actual parentfb050fee74/kernel9639e9de4,
+confirming the changed x86 JIT objects. Kernel049112935 deletes the unused
+publication nullable-argument query and its extra module-namespace refusal;
+the verifier still acquires its actual BTF/module reference during argument
+preparation. The orphan publication-only unused-argument predicate is removed
+next. No pointer identity is invented to replace a failed real type lookup.
