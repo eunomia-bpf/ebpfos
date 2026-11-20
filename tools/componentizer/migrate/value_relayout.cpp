@@ -28,11 +28,12 @@ static DIType *strip(DIType *type) {
 }
 struct Root {Function *function;Value *value;unsigned oldId,newId;std::string kind;};
 struct Piece {uint64_t before,after,bytes;std::string path;};
-static Value *permute(IRBuilder<> &builder,Value *value,const std::vector<Piece> &pieces,uint64_t oldBase,uint64_t newBase,bool store) {
+static Value *permute(IRBuilder<> &builder,Value *value,const std::vector<Piece> &pieces,uint64_t oldBase,uint64_t newBase,bool store,bool littleEndian) {
  auto *type=cast<IntegerType>(value->getType());Value *result=ConstantInt::get(type,0);
  for(auto &piece:pieces) {
   uint64_t from=(store?piece.before-oldBase:piece.after-newBase)*8;
   uint64_t to=(store?piece.after-newBase:piece.before-oldBase)*8;
+  if(!littleEndian){from=type->getBitWidth()-from-piece.bytes*8;to=type->getBitWidth()-to-piece.bytes*8;}
   Value *part=from?builder.CreateLShr(value,from):value;
   if(piece.bytes*8<type->getBitWidth())part=builder.CreateAnd(part,ConstantInt::get(type,APInt::getLowBitsSet(type->getBitWidth(),piece.bytes*8)));
   if(to)part=builder.CreateShl(part,to);
@@ -47,7 +48,7 @@ int main(int argc,char **argv) {
   std::string addition=argv[8];auto plan=value_layout::make(old,a.id,next,z.id,addition);
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if(!module){diagnostic.print(argv[0],errs());return 1;}
-  const auto &dl=module->getDataLayout();if(!dl.isLittleEndian())throw std::runtime_error("packed source relayout requires little endian");
+  const auto &dl=module->getDataLayout();
   auto records=component_link::sourceRecords(*module);
   std::map<unsigned,DICompositeType *> source;std::map<DIType *,unsigned> ids;
   for(auto &[id,to]:plan.records) {
@@ -81,7 +82,6 @@ int main(int argc,char **argv) {
     roots.push_back({&function,allocation,found->second,plan.records.at(found->second),"local"});
    }
   }
-  if(roots.empty())throw std::runtime_error("no owned roots");
   // This tool's domain contains argument objects and the enumerated locals.
   // Globals require another allocation/reference census rather than guessing.
   for(auto &global:module->globals()) {
@@ -158,9 +158,9 @@ int main(int argc,char **argv) {
     if(load) {
      SmallVector<Use *,8> uses;for(auto &use:load->uses())uses.push_back(&use);
      load->setOperand(0,address);load->setAlignment(alignment);
-     if(representation){builder.SetInsertPoint(load->getNextNode());auto *logical=permute(builder,load,pieces,offset,newBase,false);for(auto *use:uses)use->set(logical);}
+     if(representation){builder.SetInsertPoint(load->getNextNode());auto *logical=permute(builder,load,pieces,offset,newBase,false,dl.isLittleEndian());for(auto *use:uses)use->set(logical);}
     } else {
-     if(representation)store->setOperand(0,permute(builder,store->getValueOperand(),pieces,offset,newBase,true));
+     if(representation)store->setOperand(0,permute(builder,store->getValueOperand(),pieces,offset,newBase,true,dl.isLittleEndian()));
      store->setOperand(1,address);store->setAlignment(alignment);
     }
     packed+=representation;

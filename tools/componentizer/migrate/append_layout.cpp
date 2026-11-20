@@ -150,7 +150,6 @@ int main(int argc,char **argv) {
      }
    }
   }
-  if(!arguments)throw std::runtime_error("no argument-owned users");
   for(auto &global:module->globals()) {
    SmallVector<DIGlobalVariableExpression *,2> variables;global.getDebugInfo(variables);
    for(auto *variable:variables)if(embeds(variable->getVariable()->getType(),before))

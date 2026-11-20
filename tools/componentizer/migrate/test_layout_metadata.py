@@ -192,6 +192,26 @@ def main():
    (w/(label+'-main.c')).write_text('#include "types.h"\nextern void body(struct '+target+' *);\nint main(void){struct '+target+' p={'+initializer+'};body(&p);return p.a!=18 || p.b!=11'+retained+';}\n')
    run(['clang-18','-O2',w/(label+'.bc'),w/(label+'-main.c'),'-o',w/(label+'-check')]);run([w/(label+'-check')])
    checks.append(dict(layout=label,native_host_value_check=True))
+  (w/'unused-body.c').write_text('#include "types.h"\nint unrelated(void){return 23;}\n')
+  run(['clang-18','-O0','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',w/'unused-body.c','-o',w/'unused-body.bc'])
+  (w/'unused-main.c').write_text('extern int unrelated(void);int main(void){return unrelated()!=23;}\n')
+  for label,tool,target,extra in [('empty-append',a.append,'tail',[]),('empty-value',a.value,'moved',['reserved'])]:
+   run([tool,w/'unused-body.bc',w/'schema.o','record',w/'schema.o',target,w/(label+'.bc'),w/(label+'.json'),*extra])
+   run(['clang-18',w/(label+'.bc'),w/'unused-main.c','-o',w/(label+'-check')]);run([w/(label+'-check')])
+   details=json.loads((w/(label+'.json')).read_text())
+   assert details.get('argument_users',details.get('roots'))==0
+  checks.append(dict(unused_record_metadata=True,zero_accessors=True,native_host_value_check=True))
+  (w/'packed-body.c').write_text('#include "types.h"\nvoid packed_body(struct record *p){unsigned long value;__builtin_memcpy(&value,p,8);value+=0x100000001UL;__builtin_memcpy(p,&value,8);}\n')
+  (w/'packed-main.c').write_text('#include "types.h"\nextern void packed_body(struct moved *);int main(void){struct moved p={.reserved=0,.b=11,.a=7};packed_body(&p);return p.a!=8 || p.b!=12 || p.reserved!=0;}\n')
+  for label,triple in [('little','x86_64-unknown-linux-gnu'),('big','powerpc64-unknown-linux-gnu')]:
+   run(['clang-18','-target',triple,'-O2','-g','-emit-llvm','-c',w/'packed-body.c','-o',w/(label+'-packed.bc')])
+   run([a.value,w/(label+'-packed.bc'),w/'schema.o','record',w/'schema.o','moved',w/(label+'-packed-layout.bc'),w/(label+'-packed.json'),'reserved'])
+   run(['clang-18','-target',triple,'-O0','-emit-llvm','-c',w/'packed-main.c','-o',w/(label+'-main.bc')])
+   run(['llvm-link-18',w/(label+'-packed-layout.bc'),w/(label+'-main.bc'),'-o',w/(label+'-packed-program.bc')])
+   run(['lli-18','--force-interpreter',w/(label+'-packed-program.bc')])
+   assert json.loads((w/(label+'-packed.json')).read_text())['packed_permutations']==2
+  checks.append(dict(packed_byte_orders=['little','big'],llvm_interpreter=True,
+                     scope='stock LLVM interpreter diagnostics; no big-endian hardware or KVM claim'))
   (w/'pointer-types.h').write_text('struct pointer_old {unsigned *pointer;unsigned value;};struct __attribute__((packed)) pointer_new {char added;unsigned value;unsigned *pointer;};\n')
   (w/'pointer-schema.c').write_text('#include "pointer-types.h"\nstruct pointer_old a;struct pointer_new b;\n')
   (w/'pointer-body.c').write_text('#include "pointer-types.h"\nvoid pointer_body(struct pointer_old *p,unsigned *replacement){*p->pointer+=p->value;p->pointer=replacement;}\n')

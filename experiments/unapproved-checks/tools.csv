@@ -542,13 +542,13 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:162,Remaining: by-value signature requires relayout,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:167,Remaining: unsupported owned return or argument signature,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:170,Remaining: embedded argument user requires relayout,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:174,Remaining: no argument-owned users,none,pending
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:174,no argument-owned users,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:178,Remaining: owned global/container requires allocation relayout,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:54,Remaining: packed source relayout requires little endian,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:54,packed source relayout requires little endian,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:77,Remaining: by-value signature requires allocation relayout,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:80,Remaining: owned return is unsupported,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:90,Remaining: local requires allocation relayout,none,pending
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:94,Remaining: no owned roots,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:94,no owned roots,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:99,Remaining: global producer requires another relayout policy,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:109,Remaining: unknown local lifetime extent,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:130,Remaining: dynamic or mixed pointer requires another relayout policy,none,pending
