@@ -183,3 +183,9 @@ The existing full-test interpreter has pytest/xdist; the retry selects that
 interpreter explicitly. This failure is infrastructure, not a kernel verdict.
 A subsequent source review also removed the last entry-preparation FUNC-kind
 admission predicate; that source change needs object confirmation as well.
+
+Retry 1039 compiled kernel `b47c02e95` and checked the controller successfully.
+The focused host test then reached its C fixture and failed because the fixture
+lacked the `u64` typedef used by the actual record implementation. The fixture
+now declares that kernel integer type. The next job retries only this host test;
+the already successful kernel object confirmation is not repeated.
