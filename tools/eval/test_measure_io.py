@@ -1377,6 +1377,34 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(argument['observed_argument_options'], 'B')
             self.assertEqual(argument['tier_after'], 'unrecorded')
             self.assertEqual(table(out/'results.csv')[0]['new_KVM_runs'], '0')
+            # Partial, renamed and differing scope observations remain visible.
+            packed(root/'rows.json.gz', {'2':historical,'3':dict(historical,id=3,function='g',admitted=False)})
+            context.update(D_candidate=False,D_context_sources=[])
+            lines(source/'scope/context-records.jsonl.gz',[context])
+            observation=dict(id=2,function='different-observation-name',scope_record_status='recorded',
+                verifier_scope_options=['D'],scope_argument_contracts=dict(options=['B'],status='observed'))
+            lines(root/'facts/cohort/z.jsonl.gz',[observation,dict(observation,id=99,function='outside')])
+            from tools.eval.whole_image import tiers
+            def project_observations(source,unused,destination,frozen):
+                destination.mkdir(parents=True,exist_ok=True)
+                (destination/'frozen-source.csv').write_text(destination.name+'\n')
+                return dict(groups=destination.name)
+            with patch.object(sys,'argv',['argument-report','--config',str(config),'--facts',str(root/'facts'),
+                    '--raw',str(root/'argument-raw'),'--out',str(out),'--apply']), \
+                    patch.object(tiers,'project',side_effect=project_observations),patch('sys.stdout',io.StringIO()):
+                scope_argument_records.main()
+            summary=table(out/'results.csv')[0]
+            self.assertEqual(summary['compiled'],'2');self.assertEqual(summary['unobserved_compiled'],'1')
+            self.assertEqual(summary['new_admissions'],'0')
+            saved=table(out/'cohort-functions-00.csv')
+            self.assertEqual(saved[0]['function'],'μ,f');self.assertEqual(saved[0]['observed_function'],'different-observation-name')
+            self.assertEqual(saved[1]['contract_status'],'not_recorded')
+            self.assertEqual(table(out/'cohort-unmatched-observations.csv')[0]['function'],'outside')
+            projection=table(out/'normal-projection.csv')[-1]
+            self.assertEqual(projection['complete_tier_groups_unchanged'],'False')
+            self.assertEqual(projection['frozen_source_counts_unchanged'],'False')
+            self.assertFalse((root/'argument-raw/reader.py.gz').exists())
+            self.assertFalse((root/'argument-raw/formatter.py.gz').exists())
 
     def _shared_packed_output_contracts(self):
         from tools.common import run_logged

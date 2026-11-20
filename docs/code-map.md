@@ -2059,7 +2059,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Join the complete current scheduler verdict cut to checked historical link names. | [scheduler_current_gap.py](../tools/eval/whole_image/scheduler_current_gap.py) |
 | Reporting categories for original scheduler functions, not verifier causes. | [scheduler_kinds.py](../tools/eval/whole_image/scheduler_kinds.py) |
 | Find changed load inputs from real ELF imports, retaining source closure. | [scope_affected.py](../tools/eval/whole_image/scope_affected.py) |
-| Report compiler-owned argument profiles over saved complete populations. | [scope_argument_records.py](../tools/eval/whole_image/scope_argument_records.py) |
+| Report available compiler-owned argument profiles, unmatched identities, unobserved source rows and actual tier projection differences. | [scope_argument_records.py](../tools/eval/whole_image/scope_argument_records.py) |
 | Read and summarize saved argument-contract observations; historical compiler scan archived. | [scope_arguments.py](../tools/eval/whole_image/scope_arguments.py), [retired builder](../archive/tools/eval/whole_image/scope_arguments.py) |
 | Read emitted-body scope facts over complete, saved compiled populations. | [scope_body_records.py](../tools/eval/whole_image/scope_body_records.py) |
 | Compare emitted BTF graphs, retaining every type, name and annotation. | [scope_btf_compare.py](../tools/eval/whole_image/scope_btf_compare.py) |

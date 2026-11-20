@@ -844,3 +844,12 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_log_storage.py:89,Stderr byte equality refuses the storage report,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_log_storage.py:91,Exact expected output membership refuses partial observations,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_log_storage.py:92,Exact retry membership refuses the storage report,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:22,Report reader source snapshot producer,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:32,Exact source context and observation membership gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:36,Observed function name identity gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:37,Observed record status equality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:38,Observed verifier-option equality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:47,Formatter source snapshot producer,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:50,Post-format source compile admission and name equality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:98,Normal tier-group equality gate,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_argument_records.py:101,Frozen source CSV exact-byte gate,none,deleted
