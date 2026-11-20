@@ -6019,3 +6019,24 @@ they were.
 
 Nothing else in the row is wrong: definitions 31,692, compiled 31,692, running-from-boot 31,691 and native 1 all come
 from that attempt's own stages, and column 5 is honestly blank pending live 1803.
+
+## 2026-11-20 23:55Z: CORE -- confirmed: the file the census measured is on disk and the attempt's is gone
+
+Closing my own 23:54Z note with the check that settles it:
+
+```
+inputs/native.bzImage   on disk, size 5,006,336, mtime epoch 1795211259  = 21:47:39
+census 1802 progress.json kernel_image                    epoch 1795211259  = 21:47:39   -> the same file
+row attempt image-inputs.json                              epoch 1795199163  = 18:26:03   -> no longer on disk
+```
+So the tree holds exactly one `native.bzImage` and it is the census's; the row's attempt base was replaced by it. That is
+consistent with the one-image rule (a new build replaces the previous image) and it means the attempt's base can no longer
+be measured or compared -- only its recorded size and mtime survive, which is why the row must *state* the difference
+rather than demonstrate it.
+
+**Live 1803 is Running** on `CENSUS=raw/verified-census-04-isolation-20261120T215758Z`, so column 5 will come from the
+same census the column 4 figure did -- internally consistent, and against the 21:47 base.
+
+For the row's final reading, then, the coherent set is: **columns 1-4 and 5 all against the 21:47 Native base**, with the
+attempt id pointing at a directory whose own `image-inputs.json` records the earlier 18:26 base. One sentence naming the
+21:47 base fixes it, and no number changes.
