@@ -393,3 +393,16 @@ load metadata: its copy/allocation failure could still reject a program even
 though no authority checker consumes the bytes. The auxiliary list and cleanup
 are removed; the UAPI fields remain accepted for existing producers. Empty
 trusted-load and native-attribute checking remnants are removed too.
+
+Job1049 PASS: actual parent7b94f3a719/kernel cceb99587,16.61 seconds,
+16 workers/12GiB. BPF/eBPFOS/x86 JIT objects and operations syntax confirm
+the annotation and public auxiliary-header changes without linking an image.
+
+Kernel06de098cb removes the remaining text-reservation policy plumbing from
+ftrace/kprobes, direct-entry publication, PLT preparation and task views.
+The policy's conflict checks were already absent at7538567c23; its unused
+records/address lists still allocated and could fail, and the no-dynamic-ftrace
+stub still refused nonempty reservations. All policy declarations, stubs,
+allocations, list bookkeeping and consumers are removed. Existing stock
+ftrace_text_reserved, tracing/probe registration, source-module ownership and
+actual text publication remain. Confirmation for this deletion follows.

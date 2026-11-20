@@ -220,3 +220,9 @@ kernel/bpf/verifier.c,3273,7538567c23,Verifier-side call-exception JIT metadata 
 kernel/bpf/check_btf.c,149,7538567c23,Inactive loop-contract error adapter; retains the non-refusing loop-assumption note,none,none,removed,fd662c107
 kernel/bpf/syscall.c,2940,7538567c23,Inactive field-authority metadata multiplication preflight whose result was discarded,none,none,removed,cceb99587
 kernel/bpf/syscall.c,3094,7538567c23,Additional load-time allocation and user-copy refusal for unused field-authority metadata,none,none,removed,cceb99587
+include/linux/ftrace.h,1060,7538567c23,Text reservation refused a nonempty input when dynamic ftrace is disabled,none,none,removed,06de098cb
+kernel/trace/ftrace.c,1672,7538567c23,Unused text-reservation policy record allocation could refuse publication,none,none,removed,06de098cb
+kernel/kprobes.c,91,7538567c23,Unused probe-reservation policy record allocation could refuse publication,none,none,removed,06de098cb
+kernel/ebpfos/function_entries.c,539,7538567c23,Entry publication allocated an address list only for the inert text-reservation policy,none,none,removed,06de098cb
+kernel/ebpfos/views.c,222,7538567c23,Task-view preparation allocated an address list only for the inert text-reservation policy,none,none,removed,06de098cb
+kernel/ebpfos/function_entry_plt.h,347,7538567c23,PLT entry preparation propagated inert text-reservation allocation/configuration failures,none,none,removed,06de098cb
