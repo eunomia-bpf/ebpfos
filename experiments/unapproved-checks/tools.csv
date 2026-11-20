@@ -335,3 +335,8 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/jit.py:108,Refuses jump-label targets outside a selected function extent,none,deleted
 51a54a96bb,tools/aot/jit.py:112,Refuses static-key metadata by an added flag mask,none,deleted
 51a54a96bb,tools/aot/jit.py:116,Refuses static-call metadata by a separate opcode and width predicate,none,deleted
+51a54a96bb,tools/aot/capture_sites.py:34,Refuses capture binding when optional original source is unavailable,none,deleted
+51a54a96bb,tools/aot/capture_sites.py:41,Requires explicit defect-isolation permission before recording capture gaps,none,deleted
+51a54a96bb,tools/aot/capture_sites.py:40,Omits compiled definitions whose optional runtime captures are incomplete,none,deleted
+51a54a96bb,tools/aot/replace.py:106,Refuses replacement by an exact compiler-capture binding precondition,none,deleted
+51a54a96bb,tools/aot/replace.py:111,Refuses native patch metadata by an exact record divisibility preflight,none,deleted

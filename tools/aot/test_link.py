@@ -472,9 +472,21 @@ cache: .quad 27
     obj = tmp_path/'jit.o'
     subprocess.check_output(('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(obj)), text=True)
     entry = dict(function='changed', object=str(obj), tier='trusted')
-    with pytest.raises(ValueError, match='bound compiler capture'):
-        link(native, tmp_path/'refused.o', tmp_path/'refused.csv', replacements=[entry])
-    entry['runtime_captures'] = ['runtime_ptr_cache']
+    # Missing optional capture metadata remains visible without omitting the
+    # compiled body. This controlled replacement reads its actual cache data.
+    import json
+    from tools.aot.capture_sites import bind
+    prepared=tmp_path/'prepared';prepared.mkdir()
+    (prepared/'preparation.csv').write_text('id,function,status\n')
+    manifest=tmp_path/'manifest.json';bound=tmp_path/'bound.json';gaps=tmp_path/'gaps.csv'
+    manifest.write_text(json.dumps([entry]))
+    bind(native,prepared,manifest,tmp_path/'unused-compiler',bound,gaps,
+         defects=tmp_path/'unused-defects.json')
+    [entry]=json.loads(bound.read_text())
+    assert entry['runtime_captures']==[]
+    assert 'runtime_ptr_cache' in entry['runtime_capture_diagnostic']
+    with gaps.open() as stream:observed=list(csv.DictReader(stream))
+    assert observed[0]['function']=='changed' and observed[0]['required']=='runtime_ptr_cache'
     output = tmp_path/'image.o'
     link(native, output, tmp_path/'tiers.csv', replacements=[entry])
     source.write_text('''

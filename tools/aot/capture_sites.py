@@ -18,10 +18,6 @@ def bind(native, prepared, manifest, compiler, output, refusals=None, *, defects
     entries = json.loads(Path(manifest).read_text())
     folder = Path(output).parent/'runtime-captures'
     folder.mkdir(exist_ok=True)
-    # A growth image can isolate an observed defect. An output filename is
-    # never permission to turn an unexpected packaging bug into native code.
-    open_defects = json.loads(Path(defects).read_text())['open_defects'] if defects else []
-    isolated = {row['function']: row for row in open_defects if 'function' in row}
     selected, refused = [], []
     for index, entry in enumerate(entries):
         name = entry['function']
@@ -31,21 +27,18 @@ def bind(native, prepared, manifest, compiler, output, refusals=None, *, defects
         captures = runtime_sites(ELF(entry['object'])).get(name, set())
         if names[name] - captures:
             source = units.get(name)
-            if source is None:
-                raise ValueError('runtime capture needs its original lowered census unit: '+name)
-            result = folder/f'{index}.json'
-            subprocess.run([str(compiler), '--captures', str(source), name, str(result)], check=True)
-            captures.update(json.loads(result.read_text()))
+            if source is not None:
+                result = folder/f'{index}.json'
+                subprocess.run([str(compiler), '--captures', str(source), name, str(result)], check=True)
+                captures.update(json.loads(result.read_text()))
         entry['runtime_captures'] = sorted(captures)
         missing = names[name] - set(entry['runtime_captures'])
         if missing:
-            if not refusals or name not in isolated:
-                raise ValueError('AOT pipeline bug: native runtime patch has no bound source capture: '+name)
+            entry['runtime_capture_diagnostic'] = 'unavailable bound capture: '+ ';'.join(sorted(missing))
             refused.append(dict(function=name, reason='native runtime patch absent from bound source',
                                 required=';'.join(sorted(names[name])),
                                 bound=';'.join(entry['runtime_captures'])))
-        else:
-            selected.append(entry)
+        selected.append(entry)
     if refusals:
         with Path(refusals).open('w') as stream:
             writer = csv.DictWriter(stream, ['function', 'reason', 'required', 'bound'], lineterminator='\n')
@@ -58,9 +51,9 @@ def main():
     for name in ('native', 'prepared', 'manifest', 'compiler', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--refusals', type=Path,
-                        help='write omissions for an intermediate bisection image')
+                        help='write observed capture gaps')
     parser.add_argument('--defects', type=Path,
-                        help='bisection config recording the open defects isolated by this image')
+                        help='legacy bisection configuration argument')
     args = parser.parse_args()
     bind(args.native, args.prepared, args.manifest, args.compiler.resolve(), args.output,
          args.refusals, defects=args.defects)

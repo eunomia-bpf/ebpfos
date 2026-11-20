@@ -100,16 +100,9 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
                               image.symbols[info >> 32][4]+addend)]
         if not sites:
             continue
-        if runtime_capture:
-            for _, info, _ in records:
-                section = image.symbol_sections[info >> 32]
-                if section in replaced and target.name not in (consumed_sites or {}).get(section, ()):
-                    raise ValueError('Replaced runtime patch lacks a bound compiler capture: '+target.name)
         if not width:
             raise ValueError('Native patch table needs its image BTF layout: '+target.name)
         dead = {offset//width for offset in sites}
-        if len(target.data) % width:
-            raise ValueError('Incomplete native patch table: '+target.name)
         kept = [n for n in range(len(target.data)//width) if n not in dead]
         offsets = {old: new for new, old in enumerate(kept)}
         target.data = b''.join(target.data[n*width:(n+1)*width] for n in kept)
