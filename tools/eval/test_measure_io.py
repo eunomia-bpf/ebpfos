@@ -654,7 +654,8 @@ class MeasurementIOAssertions:
             subprocess.run(['llc-18','-march=bpf','-filetype=obj',source,'-o',output],check=True)
             image=ELF(output,machine=None)
             symbol=next(symbol for symbol in image.symbols if image.symbol_name(symbol)=='root')
-            image.add_global('root',symbol[3],symbol[4],size=symbol[5],kind=2)
+            image.add_global('root',symbol[3],symbol[4],size=symbol[5])
+            image.symbols[-1][1]=0x12
             image.header[2]=62  # Header observation differs; payload remains BPF bytes.
             image.write(output)
             view=elf_root(output.read_bytes(),'root')
