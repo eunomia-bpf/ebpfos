@@ -4292,3 +4292,21 @@ an image built under 131.
 Nothing here changes what is needed: VERIFIED's new cut with a passing boot *and* feature capture. When it lands I
 move the pin and resubmit with `OUT=raw/steps-20261120-isolation-cut-3`, reading `wait.json`'s `commit` and `kernel`
 first.
+
+## 2026-11-20 18:30Z: CORE -- the deletion is test-verified; two cleanup candidates named; still waiting on the cut
+
+`tools/aot/test_rung.py` in full: **13 passed, 10 deselected (59.5 s)** after the `build.py` change, so the deleted
+refusal has no other dependent test. `inputs/unhandled-producers.json` is written by `build.py:216` and read by
+nothing yet, which is deliberate: it is a record for the native set, not an input to any step.
+
+Two things I found while checking reachability, both stated because they affect what "delete the unneeded ones" means:
+- **Five of the seven `tools/eval/whole_image` files have zero non-test importers** -- `checkpoint_delta.py`,
+  `context_admit.py`, `hub_checks.py`, `hub_sources.py`, `scope_affected.py`. Only `run.py` (five experiment drivers)
+  and `component_census.py` (from `image_tiers.py` and `run.py` inside the package) are reached. If the coordinator
+  wants deletions beyond the one row, **removing those five unused modules** is the honest move -- it deletes no check
+  behaviour, because nothing calls them.
+- The 44 migrate rows and 15 of their rows' files (`append_layout.cpp`, `value_relayout.cpp`) remain the other
+  candidate: no production `tool()` target, no test reference.
+
+Lane state: the kernel cut is still `c6426300d8` at 17:45Z. Waiting on VERIFIED's new cut with a passing boot **and**
+feature capture; then the pin move and the resubmission with `OUT=raw/steps-20261120-isolation-cut-3`.
