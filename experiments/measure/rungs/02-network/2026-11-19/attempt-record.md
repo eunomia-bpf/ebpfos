@@ -192,14 +192,18 @@ the gap is itemized from the tier rather than from one count.
 not always cover its parent: `batch-000-c00` holds 131 definitions and its six
 leaf parts together hold 87, so 44 exist in no leaf; `batch-000-c01` loses 10
 of 131; `batch-000-c01-part02` loses 6 of 17. Across the arm at 07:20Z, 2,286
-names appeared only in non-leaf pieces — 1,740 `pipeline_bug`, 397 verified and
-149 trusted with a real live verdict — and their parent batches ended `rc=0`, so
-these are not failed pieces whose evidence may be discarded. Reported to
-USECASE, who own the join; the numbers in the row are the leaves-only join
-until that is fixed, which under-reports live verdicts slightly (verified
-14,256 leaves-only against 14,278 leaves-and-parents when the parents were
-counted over the whole arm) and silently omits the answered definitions whose
-names no leaf carries.
+names appeared only in non-leaf pieces, and their parent batches all ended
+`rc=0` — not failed pieces whose evidence may be discarded.
+
+What that costs, measured rather than assumed: **nothing in columns 4 or 5.**
+Every one of the 653 non-leaf pieces carries `publication_attempted: False` and
+**not one** publication record, so a name only a parent holds is unanswered
+either way. Adding the parents and letting a leaf's answer win (a parent never
+publishes, so it must not overwrite one) changes verified 16,165 and trusted
+4,870 not at all; 1,666 names move from *absent* to *unknown*. So the defect is
+one of accounting, not of measurement: the row is not short any verdict, but a
+definition that did reach a load record is indistinguishable in the receipt from
+one the arm never visited. Reported to USECASE, who own the join.
 
 ### The census's no-verdict names are inside the live ceiling, and live fills them
 
