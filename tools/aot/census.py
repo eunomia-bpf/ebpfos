@@ -138,10 +138,23 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     # aside, and the next success writes them again.
     for artifact in ('manifest.json', 'entries.json'):
         set_aside(report/artifact)
-    image = ELF(native)
+    # The one fact this step reads out of the Native object is which section
+    # each function is in, and the tree writes it as its own table (make target
+    # `tree sections`). Reading the table when it is beside the object keeps the
+    # object's mtime out of the corpus's freshness: a verifier edit relinks the
+    # object, changes no section, and must recompile nothing (operator,
+    # 2026-11-18: "verifier 要确保不允许重新编译").
+    table = Path(native).parent/'native-sections.tsv'
     functions = {}
-    for _, name, section, _, _ in image.functions():
-        functions.setdefault(name, []).append(image.sections[section].name)
+    if table.is_file():
+        for line in table.read_text().splitlines():
+            if '\t' in line:
+                name, sections = line.split('\t', 1)
+                functions[name] = sections.split(';')
+    else:
+        image = ELF(native)
+        for _, name, section, _, _ in image.functions():
+            functions.setdefault(name, []).append(image.sections[section].name)
     # No-instrumentation bodies have no independent publication entry. They
     # remain compilation inputs, but their compiled definitions belong in each
     # caller/holder rather than at an ordinary native call boundary.
@@ -192,6 +205,16 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         type_btf = Path(native).parent/'native.btf'
     if not type_btf.is_file():
         type_btf = Path(native)
+    # The image itself is what the type walk opens, so `type_btf` must stay the
+    # ELF: a detached .BTF section parses through the same libbpf call but
+    # reports type id 0 for every reference (measured on 0_0, 17:22), because
+    # the walk asks the image for ids, not only for names. A package is
+    # therefore current against the type bytes the image carries, which
+    # `native.btf` holds and replaces only when they differ, so a relink that
+    # changes no type wakes no package (operator, 2026-11-18).
+    type_fact = Path(native).parent/'native.btf'
+    if not type_fact.is_file():
+        type_fact = None
 
     def native_entry(name):
         return (functions[name][0] if len(set(functions[name])) == 1 else '') if name in functions else None
@@ -367,7 +390,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         if compilation.is_file() and not reuse_lowered:
             code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
             inputs = Inputs(census, native_symbols, providers,
-                            (compiler, codegen, type_btf, *([object_arguments] if object_arguments else []),
+                            (compiler, codegen, type_fact or type_btf,
+                             *([object_arguments] if object_arguments else []),
                              *([layout] if layout.is_file() else []), *code))
     workers = memory_workers(jobs, root=output) if selected else 1
     print(f'census-unit workers: {workers} (requested {jobs}; recorded per-unit peaks, median for new units)', flush=True)

@@ -33,6 +33,13 @@ _unit_memory_dispatch:
 else
 C := $(T)/compiler
 NATIVE := $(T)/inputs/native.vmlinux
+# What a lowering stage actually reads out of the base image, as facts that
+# change only when the fact does. `native.btf` holds the image's .BTF bytes and
+# is replaced only when they differ; the sections table is write_if_changed; the
+# feature table and per-CPU layout are their own tables. A verifier edit
+# relinks the image and changes none of them, so it re-lowers no unit
+# (operator, 2026-11-18: "verifier 要确保不允许重新编译").
+BASE_FACTS := $(T)/inputs/native.btf $(T)/inputs/native-sections.tsv $(T)/inputs/percpu-layout.tsv
 MODULES := $(T)/inputs/source-modules.json
 # The assembler selects alternatives from the native image's captured features.
 FEATURES := $(wildcard $(T)/inputs/feature-bits.tsv)
@@ -63,7 +70,7 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 # install tools after a Native change. Actual unit goals still refresh it.
 ifneq ($(strip $(filter-out tools extract,$(or $(MAKECMDGOALS),all))),)
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
-     $(FEATURES) $(READERS) $(NATIVE) $(T)/src/index.json
+     $(FEATURES) $(READERS) $(BASE_FACTS) $(T)/src/index.json
 	# link.json is NOT a prerequisite: make-rules never reads it - each recipe
 	# carries the environment the stage runs with, which lower_stage derives from
 	# the base - and the link regenerates link.json, so naming it made the chain

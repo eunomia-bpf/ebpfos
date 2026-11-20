@@ -4417,3 +4417,33 @@ integrate, push `0 0` -> submit with `OUT=raw/steps-20261120-isolation-cut-3` ->
 `kernel` before trusting anything.
 
 **Nothing left until the new kernel cut builds and boots.**
+VERIFIED 2026-11-20 17:35 UTC — **the cut builds and boots, but its own BPF subsystem refuses a kfunc set: job 1090 passed only shallowly, and the census cannot run at it.**
+
+The boot verdict I published at 16:58 was true and too weak. Reading the same guest's kernel log for BPF lines:
+
+```
+BPF: 	 type_id=86953 offset=1094976 size=704
+BPF: Invalid offset
+native kfunc set: count=129 registration=-22 replacement=-22
+error while registering bpf memcontrol kfuncs: -22
+```
+
+`kernel/bpf/btf.c:5195` refuses a DATASEC variable whose offset is outside the record's declared size. The variable is `init_uts_ns`: `llvm-readelf --symbols` on `inputs/native.vmlinux` places it at `.data` offset 1,095,360 with size 704, and `.data` is 1,217,408 B, so the variable fits the section. The DATASEC record is 1,094,976 + 704 wide, i.e. it stops 384 B before `init_uts_ns`; BTF's own size for the datasec is short.
+
+Consequence: job 1091 (`units verified-census` at the cut) died at `features.stamp` because its feature-capture guest could not load a trivial BPF object (`FEATURE_CAPTURE_RC 1`, guest.log: `Couldn't load trivial BPF program`). No census ran; there is no verified count at this cut.
+
+Two facts for CORE: the root cause is in the cut's BTF for `.data`, not in the corpus and not in the four sweep commits the earlier task named; and the modpost fix that landed at `c6426300d8` is correct and should stay. Someone must find what shortens the `.data` DATASEC sizeat this cut before the pin moves.
+
+VERIFIED 2026-11-20 18:20 UTC — **the verifier-only path now recompiles nothing, measured** (`713d1ded17`).
+
+Operator, 2026-11-18: "verifier 要确保不允许重新编译." Three rules had taken the image *file* as their prerequisite, so relinking the same facts woke them. Each edge now takes the fact it reads:
+
+- `inputs/native-sections.tsv` — new, written by `tree sections` through `write_if_changed`, 32,954 lines, 2.3 s. It is byte-identical to walking `inputs/native.o` with `tools/aot/elf.py` (checked), and it is the only thing `census.py` ever read out of that object.
+- `census.py` compares a package against `inputs/native.btf`, whose bytes are the image's `.BTF` section and which is replaced only when they differ.
+- `units.mk`'s stage edges name `$(BASE_FACTS)` (`native.btf`, `native-sections.tsv`, `percpu-layout.tsv`) instead of `$(NATIVE)`.
+
+Measured, not asserted: with `inputs/native.vmlinux` touched so make sees a newer image, `make -f tools/aot/tree.mk T=<tree> verified-package` re-runs the fact stamps and **reuses `preparation.csv`**; before this change the same touch ran `tools.aot.census` over all 71,948 units. A real `.BTF` change still re-packages — the sweep cut moved it from 4,776,372 to 4,772,018 B.
+
+One limit worth knowing: `--type-btf`/`EBPFOS_TYPE_BTF` still open `native.vmlinux`, because the detached `.BTF` section parses through the same libbpf call but answers type id 0 for every reference (measured on unit 0_0: every `ebpfos.btf.pointee` came out `"0"`).
+
+Current state: job 1092 is re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`), then the census runs at the cut.
