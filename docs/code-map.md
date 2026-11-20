@@ -2043,7 +2043,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | One durable WK publication phase across all background publishers. | [publication.py](../tools/eval/whole_image/publication.py) |
 | Publish an explicit verified WK selection through the shared Git workflow. | [publish_step.py](../tools/eval/whole_image/publish_step.py) |
 | Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |
-| Replay closure claims from captured LLVM views, without cache or ELF parser. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
+| Report saved closure claims and LLVM metadata disagreements without an admission verdict. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
 | Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
 | Export queued and compiler snapshots through one implementation; collect snapshots and regenerable completed-stage intermediates. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py); historical compiler-command replay is retired under [archive/tools/rebuild_compiler.py](../archive/tools/rebuild_compiler.py). |
 | Qualify rung-unit identity across a tracked verifier edit through shared Native builds and the production extractor/cache recipes. | [incremental_source.py](../archive/experiments/pipeline/incremental_source.py), [incremental-config.json](../archive/experiments/pipeline/incremental-config.json). |

@@ -506,3 +506,15 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:96,Requires exact prepared and terminal union equality with loader metadata,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:98,Refuses an observed authority withdrawal before reporting its removed rows,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_terminal_authority.py:145,Refuses available load-object reports when a permission projection is unavailable,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:14,Requires a captured source body to have no source callees or other call kinds before readback,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:16,Requires closed zero-call source dependency metadata before readback,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:17,Requires a successful load stage before reading saved LLVM observations,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:18,Requires exact verifier global-name binding before reading captured observations,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:19,Requires an exact verifier success receipt marker before reading captured observations,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:20,Requires an exact LLVM root name and function type before readback,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:21,Refuses captured exception bytes and executable or function relocations,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:27,Adds an octet spelling preflight before the ordinary hex decoder,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:29,Refuses captured call instruction observations,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:30,Requires exact captured root size and byte equality before reporting,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:31,Refuses repeated captured proof names,none,deleted
+51a54a96bb,tools/eval/whole_image/read_call_free_closure.py:34,Requires exact agreement between captured proof names and published claim names,none,deleted

@@ -1143,6 +1143,21 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(table(integer_out/'preparation-order.csv')[0]['physical_signatures_observed'],'0')
             frozen_record=table(integer_out/'frozen.csv')[0]
             self.assertEqual(frozen_record['before_compiled'],'1');self.assertEqual(frozen_record['unobserved_after'],'2')
+            from tools.eval.whole_image.read_call_free_closure import readback as closure_observations
+            closure_raw=root/'closure-raw';closure_out=root/'closure-out';closure_raw.mkdir();closure_out.mkdir()
+            (closure_out/'functions.csv').write_text('function,closure_complete\nx,1\ny,1\n')
+            proof=dict(function='x',id=1,source_facts=dict(internal_callees=['callee'],donor_calls='1',indirect_calls='1',asm_sites='1'),
+                source_dependencies=dict(callees=['callee'],indirect='1',assembly='1'),load=dict(rc=1,stage='failed'),
+                verifier_global_name='other',verifier_global_line='',shape=dict(code_hex='90'),
+                LLVM=dict(root=dict(Name=dict(Name='x'),Type=dict(Value=2),Size=99),exception_bytes=1,
+                    root_relocations=[dict(function=True,executable=True)],disassembly=' 0:\tc3\tret'))
+            packed(closure_raw/'proofs.json.gz',[proof,proof,dict(function='y',id=2)])
+            observations=closure_observations(closure_raw,closure_out)
+            self.assertFalse(observations['independent_proof_performed']);self.assertEqual(observations['unobserved_claims'],['y'])
+            saved=table(closure_out/'independent-readback.csv')
+            self.assertEqual(saved[0]['load_rc'],'1');self.assertEqual(saved[0]['source_call_free'],'False')
+            self.assertEqual(saved[0]['size_matches'],'False');self.assertEqual(saved[0]['bytes_match'],'False')
+            self.assertEqual(saved[1]['duplicate_observation'],'True');self.assertEqual(saved[2]['llvm_available'],'False')
             # Saved argument reports keep false filtering and sorted-shard
             # overwrite order, without applying a compiler scope or a tier.
             historical = dict(id=2, function='μ,f', compiled=True, admitted=True,
