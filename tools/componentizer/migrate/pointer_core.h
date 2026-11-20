@@ -34,6 +34,8 @@ Value *relocatedFieldPointer(IRBuilder<> &builder,Module &module,Type *source,
   return builder.CreatePreserveStructAccessIndex(source,base,field.index,index,description);
  // Native code is compiled against the live record layout. This is a normal
  // field address, with no relocation intrinsic or accessor on the call path.
+ if(auto *global=dyn_cast<GlobalVariable>(base);global&&global->isThreadLocal())
+  base=builder.CreateThreadLocalAddress(base);
  return builder.CreateGEP(builder.getInt8Ty(),base,builder.getInt64(native.offset));
 }
 void clearFieldAliases(Instruction &instruction) {

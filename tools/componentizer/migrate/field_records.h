@@ -111,6 +111,11 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
   for(auto *user:value->users()) {
    if(retention(user))continue;
    if(boundCalls&&boundCalls->count(user))continue;
+   if(auto *intrinsic=dyn_cast<IntrinsicInst>(user);
+      intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address&&
+      intrinsic->getArgOperand(0)==value) {
+    pending.push_back(intrinsic);continue;
+   }
    // Preserve an original pointer NULL test; it neither escapes the object
    // nor depends on its member layout.
    if(auto *compare=dyn_cast<ICmpInst>(user);value==root&&compare&&compare->isEquality()&&
@@ -131,6 +136,9 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     throw std::runtime_error("escaping, pointer-store or aggregate object reference needs another policy");
    }
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
+   if(auto *intrinsic=dyn_cast<IntrinsicInst>(base);
+      intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)
+    base=intrinsic->getArgOperand(0);
    Field *field=nullptr;
    for(auto &[name,candidate]:fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
       type==candidate.type&&layout.getTypeStoreSize(type)==candidate.size)field=&candidate;
