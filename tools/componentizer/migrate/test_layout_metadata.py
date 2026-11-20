@@ -192,6 +192,13 @@ def main():
    (w/(label+'-main.c')).write_text('#include "types.h"\nextern void body(struct '+target+' *);\nint main(void){struct '+target+' p={'+initializer+'};body(&p);return p.a!=18 || p.b!=11'+retained+';}\n')
    run(['clang-18','-O2',w/(label+'.bc'),w/(label+'-main.c'),'-o',w/(label+'-check')]);run([w/(label+'-check')])
    checks.append(dict(layout=label,native_host_value_check=True))
+  (w/'indexed-body.c').write_text('#include "types.h"\nvoid indexed(struct record *p,long index){p[index].a+=p[index].b;}\n')
+  run(['clang-18','-O1','-g','-emit-llvm','-c',w/'indexed-body.c','-o',w/'indexed-body.bc'])
+  for label,tool,target,extra in [('indexed-append',a.append,'mixed',[]),('indexed-value',a.value,'moved',['reserved'])]:
+   run([tool,w/'indexed-body.bc',w/'schema.o','record',w/'schema.o',target,w/(label+'.bc'),w/(label+'.json'),*extra])
+   (w/(label+'-main.c')).write_text('#include "types.h"\nextern void indexed(struct '+target+' *,long);int main(void){struct '+target+' p[3]={{.a=7,.b=11},{.a=13,.b=17},{.a=19,.b=23}};indexed(p,1);indexed(p+2,-2);return p[0].a!=18 || p[1].a!=30 || p[2].a!=19 || p[1].b!=17;}\n')
+   run(['clang-18','-O2',w/(label+'.bc'),w/(label+'-main.c'),'-o',w/(label+'-check')]);run([w/(label+'-check')])
+  checks.append(dict(dynamic_record_indices=True,negative_index=True,native_host_value_check=True))
   (w/'unused-body.c').write_text('#include "types.h"\nint unrelated(void){return 23;}\n')
   run(['clang-18','-O0','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',w/'unused-body.c','-o',w/'unused-body.bc'])
   (w/'unused-main.c').write_text('extern int unrelated(void);int main(void){return unrelated()!=23;}\n')

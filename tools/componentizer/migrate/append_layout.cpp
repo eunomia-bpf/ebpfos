@@ -60,8 +60,6 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
    Value *pointer=pending.pop_back_val();if(!seen.insert(pointer).second)continue;
    for(User *user:pointer->users()) {
     if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
-     if(gep->getPointerOperand()!=pointer || !gep->hasAllConstantIndices())
-      throw std::runtime_error("dynamic or mixed pointer requires another relayout policy");
      pending.push_back(gep);continue;
     }
     if(auto *load=dyn_cast<LoadInst>(user)) {
@@ -85,7 +83,7 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
    Value *pointer;Type *type;Align alignment;
    if(auto *load=dyn_cast<LoadInst>(instruction)){pointer=load->getPointerOperand();type=load->getType();alignment=load->getAlign();}
    else {auto *store=cast<StoreInst>(instruction);pointer=store->getPointerOperand();type=store->getValueOperand()->getType();alignment=store->getAlign();}
-   int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
+   layout_metadata::RecordAddress source(pointer,layout);int64_t offset=source.within(old.size);Value *base=source.base;
    auto width=layout.getTypeStoreSize(type);
    if(base!=root || offset<0 || width.isScalable())throw std::runtime_error("unresolved source field address");
    const e2::Field *field=nullptr;
@@ -98,7 +96,8 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
    if(found==next.fields.end())throw std::runtime_error("missing retained field");
    int64_t destination=offset+(int64_t(found->bits)-int64_t(field->bits))/8;
    auto delta=destination-offset;alignment=commonAlignment(alignment,delta<0?-delta:delta);
-   IRBuilder<> builder(instruction);auto *address=builder.CreateGEP(builder.getInt8Ty(),root,builder.getInt64(destination),"layout.field");
+   IRBuilder<> builder(instruction);auto *address=source.lower(builder,destination,old.size,next.size);
+   if(!source.variables.empty())alignment=commonAlignment(alignment,uint64_t(next.size));
    if(auto *load=dyn_cast<LoadInst>(instruction)){load->setOperand(0,address);load->setAlignment(alignment);}
    else {auto *store=cast<StoreInst>(instruction);store->setOperand(1,address);store->setAlignment(alignment);}
    addresses.push_back(json::Object{{"function",function->getName()},{"argument",index},{"field",field->name},

@@ -534,7 +534,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/replace.py:416,Remaining: Native entry table has no count,none,pending
 51a54a96bb,tools/aot/replace.py:569,Remaining: Unsupported JIT symbol section,none,pending
 51a54a96bb,tools/aot/native_sequence.py:116,Remaining: native relocation refers to an unemitted section,none,pending
-51a54a96bb,tools/componentizer/migrate/append_layout.cpp:63,Remaining: dynamic or mixed pointer requires another relayout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/append_layout.cpp:63,dynamic or mixed pointer requires another relayout policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:83,Remaining: escaping or interpreted pointer requires another relayout policy,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:92,Remaining: unresolved source field address,none,pending
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:98,Remaining: source access crosses a field or object boundary,none,pending
@@ -551,7 +551,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:94,no owned roots,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:99,Remaining: global producer requires another relayout policy,none,pending
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:109,unknown local lifetime extent,none,deleted
-51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:130,Remaining: dynamic or mixed pointer requires another relayout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:130,dynamic or mixed pointer requires another relayout policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:134,pointer-valued field requires reference migration,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:138,pointer escape requires reference migration,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:143,unknown lifetime root,none,deleted

@@ -3,11 +3,43 @@
 #include "../component_link/unit_types.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Operator.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include <functional>
 #include <map>
 
 namespace layout_metadata {
+// Decompose source GEPs once. Dynamic whole-record strides evolve with the
+// allocation layout; indices within a retained field keep their byte stride.
+struct RecordAddress {
+ llvm::Value *base;
+ llvm::APInt constant;
+ llvm::MapVector<llvm::Value *,llvm::APInt> variables;
+ RecordAddress(llvm::Value *pointer,const llvm::DataLayout &layout):base(pointer),constant(64,0) {
+  while(auto *gep=llvm::dyn_cast<llvm::GEPOperator>(base)) {
+   llvm::MapVector<llvm::Value *,llvm::APInt> terms;llvm::APInt offset(64,0);
+   gep->collectOffset(layout,64,terms,offset);constant+=offset;
+   for(auto &[index,coefficient]:terms) {
+    auto found=variables.find(index);
+    if(found==variables.end())variables.insert({index,coefficient});else found->second+=coefficient;
+   }
+   base=gep->getPointerOperand();
+  }
+ }
+ int64_t within(int64_t bytes) const {auto offset=constant.getSExtValue();return (offset%bytes+bytes)%bytes;}
+ llvm::Value *lower(llvm::IRBuilder<> &builder,int64_t field,int64_t oldBytes,int64_t newBytes) const {
+  int64_t element=(constant.getSExtValue()-within(oldBytes))/oldBytes;
+  llvm::Value *offset=builder.getInt64(element*newBytes+field);
+  for(auto &[index,coefficient]:variables) {
+   int64_t stride=coefficient.getSExtValue();if(stride%oldBytes==0)stride=stride/oldBytes*newBytes;
+   auto *value=builder.CreateSExtOrTrunc(index,builder.getInt64Ty());
+   offset=builder.CreateAdd(offset,builder.CreateMul(value,builder.getInt64(stride)));
+  }
+  return builder.CreateGEP(builder.getInt8Ty(),base,offset,"layout.field");
+ }
+};
 // Unit extraction preserves a distinct copy of the original source signature.
 // Evolving the instruction debug scope alone leaves that callable contract at
 // the old layout. Reconcile only complete, structurally identical source types;

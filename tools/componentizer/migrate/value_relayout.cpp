@@ -120,7 +120,6 @@ int main(int argc,char **argv) {
     auto *pointer=pending.pop_back_val();if(!seen.insert(pointer).second)continue;
     for(auto *user:pointer->users()) {
      if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
-      if(gep->getPointerOperand()!=pointer || !gep->hasAllConstantIndices())throw std::runtime_error("dynamic or mixed pointer requires another relayout policy");
       pending.push_back(gep);continue;
      }
      if(auto *load=dyn_cast<LoadInst>(user)) {
@@ -145,7 +144,7 @@ int main(int argc,char **argv) {
    for(auto *instruction:memory) {
     auto *load=dyn_cast<LoadInst>(instruction);auto *store=dyn_cast<StoreInst>(instruction);
     Value *pointer=load?load->getPointerOperand():store->getPointerOperand();Type *type=load?load->getType():store->getValueOperand()->getType();
-    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,dl);auto bytes=dl.getTypeStoreSize(type).getFixedValue();
+    layout_metadata::RecordAddress sourceAddress(pointer,dl);int64_t offset=sourceAddress.within(old.size(root.oldId));auto *base=sourceAddress.base;auto bytes=dl.getTypeStoreSize(type).getFixedValue();
     if(base!=root.value || offset<0 || !bytes || bytes>8)throw std::runtime_error("unrepresentable source memory access");
     std::vector<Piece> pieces;uint64_t covered=0,newBase=~0ULL,newEnd=0;
     for(auto &leaf:values.leaves)if(leaf.before>=uint64_t(offset) && leaf.before+leaf.bytes<=uint64_t(offset)+bytes) {
@@ -155,7 +154,8 @@ int main(int argc,char **argv) {
     bool representation=false;for(auto &piece:pieces)representation|=piece.before-uint64_t(offset)!=piece.after-newBase;
     auto oldAlign=load?load->getAlign():store->getAlign();int64_t displacement=int64_t(newBase)-offset;
     auto alignment=commonAlignment(oldAlign,displacement<0?-displacement:displacement);
-    IRBuilder<> builder(instruction);auto *address=builder.CreateGEP(builder.getInt8Ty(),root.value,builder.getInt64(newBase),"layout.field");
+    IRBuilder<> builder(instruction);auto *address=sourceAddress.lower(builder,newBase,old.size(root.oldId),next.size(root.newId));
+    if(!sourceAddress.variables.empty())alignment=commonAlignment(alignment,uint64_t(next.size(root.newId)));
     if(load) {
      SmallVector<Use *,8> uses;for(auto &use:load->uses())uses.push_back(&use);
      load->setOperand(0,address);load->setAlignment(alignment);
