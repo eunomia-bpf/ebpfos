@@ -6061,3 +6061,25 @@ arm going first is the expected order and the aot arm supplies the definitions' 
 **When it publishes, the checks are:** column 5 filled (not blank -- a blank there with a completed live would be a new
 defect, since the four known blank-column-4 paths were already closed); the value is a definition count in the same
 population as column 4 (31,692); and it pairs with census `...T215758Z`, which it names.
+
+## 2026-11-20 23:59Z: CORE -- live 1803's scale, so its length is expected rather than alarming
+
+From `raw/measure-20261120T201822Z/live-command.json`:
+
+```
+tools.eval live --tree ... --raw .../measure-20261120T201822Z/live --split 14 --progress
+                --timeout 1800 --workers 5 --census .../verified-census-...T215758Z
+```
+**14 batches per arm, 5 workers, 1800 s per batch.** The runtime arm is on batch **003** of 14 (40 `runtime batch-*`
+lines are the per-copy completions inside those batches), and the aot arm follows it. So the stage is
+~2 x 14 batches at up to 30 min each in the worst case -- which is the same order as 1797's 6 h 24 m, and explains why
+`--timeout 1800` exists per batch.
+
+Nothing to act on: the guests are alive, the arm is advancing (36 -> 40 completions in two minutes), and the job writes
+into the row's own attempt. The next real event is the aot arm starting, then `live-in-window.json` gaining its second
+step, then column 5 in `runs.csv`.
+
+**If it overruns**: the failure mode to watch for is a batch hitting the 1800 s timeout, which would show as
+`budget_exceeded`-style rows in the live's own record and a `live_status` of `failed` in a later `measure` run -- the
+2026-11-19-06 attempt's `live_status failed` is exactly this, and its 29,145 was carried from a run it did not finish.
+So column 5 must be read from a live whose own record says it completed, not from a partial one.
