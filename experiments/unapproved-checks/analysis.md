@@ -507,3 +507,20 @@ replaces the fixed256-byte generated native prototype name with an allocated
 full name; names beyond the old cutoff can participate in optional BTF
 metadata generation. Allocation failure keeps the existing optional-metadata
 behavior. These last two source steps need focused compilation confirmation.
+
+Job1058 passed in16.30 seconds on actual parented39318596/kernelc5225f180,
+including the BTF tool and configured objects plus dormant feature syntax.
+Further review removed the libbpf entry-options zero-tail admission gate,
+expanded objtool noinstr validation, unused module export exclusion helper,
+and an extra same-named module section refusal. The init-subsection
+retpoline exemption is an existing relaxation and remains (98d5cd84a).
+
+Native padding remains an unavailable-byte fact for the approved KOperation
+instruction semantics. Ordinary direct/helper stack reads now have the same
+privileged uninitialized-stack permission as upstream, instead of rejecting
+solely because the new padding state bypassed that permission. The inactive
+ordinary input-width calculation and an unused input-derived result witness
+comparison are deleted. Other state comparisons model still-live register
+facts; a failed pruning comparison explores another state rather than directly
+refusing a definition. Focused compilation follows these changes. Definitions
+and census settings remain unchanged; no guest load or image build occurred.

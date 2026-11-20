@@ -259,3 +259,13 @@ kernel/bpf/native_rcu_requirements.h,15,7538567c23,Unused post-verification prop
 kernel/bpf/verifier.c,7964,7538567c23,Inactive component context-range validator and its direct/helper-access refusal adapters,none,none,removed,2decaef1f
 include/linux/bpf_verifier.h,713,7538567c23,Unused call-site bits and assignments for the deleted native RCU admission obligation pass,none,none,removed,ad53b40c8
 tools/bpf/resolve_btfids/native_set.h,297,7538567c23,Optional native prototype metadata silently omitted when the generated symbol name exceeded 255 bytes,none,none,removed,c5225f180
+tools/lib/bpf/bpf.c,775,7538567c23,Entry link creation refused nonzero fields beyond the entry options member before the kernel operation,none,none,removed,b0a4665b9
+tools/objtool/check.c,408,7538567c23,Expanded noinstr classification from exact upstream section names to suffixed section families,none,none,removed,1312ab3a6
+tools/objtool/check.c,4602,7538567c23,Expanded noinstr validation and unwind-hint checks to every suffixed section family,none,none,removed,1312ab3a6
+kernel/module/kallsyms.c,39,7538567c23,Unused native entry exported-symbol exclusion predicate and declaration,none,none,removed,4306d8535
+kernel/module/sysfs.c,67,7538567c23,Native module section lookup discarded an available address when a second same-named section appeared,none,none,removed,4306d8535
+kernel/bpf/verifier.c,6379,7538567c23,Inactive extra native input-width validator whose computed width already had no refusal consumer,none,none,removed,9edf1b2e2
+kernel/bpf/verifier.c,7150,7538567c23,Native padding state excluded from upstream privileged partial-spill stack reads,none,none,removed,9edf1b2e2
+kernel/bpf/verifier.c,7205,7538567c23,Native padding state excluded from upstream privileged ordinary fixed-offset stack reads,none,none,removed,9edf1b2e2
+kernel/bpf/verifier.c,10646,7538567c23,Native padding state excluded from upstream privileged helper and variable-offset stack reads,none,none,removed,9edf1b2e2
+kernel/bpf/states.c,944,7538567c23,Extra immutable native input witness comparison after its result-contract checker was removed,none,none,removed,0d345a1ad
