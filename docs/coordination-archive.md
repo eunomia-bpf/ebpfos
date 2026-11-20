@@ -94,6 +94,8 @@ Coordinator: one fast PoC per remaining scheduler class, on representative funct
 - V: the BTF size that cannot be determined.
 - U: unbounded per-CPU offsets and fixed-memory write authority.
 
+> 实在不行额外补充一些安全证明 annotation 也行  (operator, quoted inside this plan in the original file)
+
 Coordinator plan: use type- and field-level hints, not per-call checks, as the main lever. Annotations are checked, type- or field-level, and kept in one separate file.
 - A hint states an invariant once for a type or field: never NULL after initialization, index below nr_cpu_ids, points to a typed kernel object. It is inferred from the whole image where possible and written by hand where not.
 - Every write to that field is checked against the hint, and reads assume it. Hot read paths therefore pay nothing, and one hint unblocks every function that reads the field.
