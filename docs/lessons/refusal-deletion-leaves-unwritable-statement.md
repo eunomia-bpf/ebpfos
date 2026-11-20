@@ -21,13 +21,9 @@ KOperations object under every configuration in `configs/ebpfos.config`,
 `experiments/aot/section/kernel.config` and
 `archive/experiments/measure/ladder/06-full.config`.
 
-The rule: after deleting any check, the owning lane compiles every object it
-touched with that object's own configuration gate active before calling the
-change complete. A skipped Kbuild target is not a compile. The cheap generic
-sweep for the whole class is two text scans over the files a campaign touched —
-a control header followed only by `}`, and a malformed or unbalanced
-preprocessor directive — validated by running them against the committed bytes
-before the fix, where each must report exactly the known break. Forcing every
+Focused compiler or parser diagnostics can expose a syntax failure in the
+changed source without requiring a whole-image build. A skipped Kbuild target
+is not a compile. Forcing every
 config symbol on at once to compile everything manufactures false redefinition
 errors (`ebpfos_ptview_text_poke`, `ebpfos_prog_native_result2`), because a
 declaration may be gated in a header; gate one object at a time.
@@ -63,3 +59,12 @@ subprogram's existing depth, with native frame metadata taking precedence.
 No metadata failure or size is turned into a new load gate. The actual C
 assignment region is exercised by the existing export host-test node; a guest
 claim still needs the matching produced kernel.
+
+
+Recorded 2026-11-20T06:48:39Z: the same campaign produced a Python statement-boundary failure
+in 88d1928b95: removing a readback refusal joined a set update to the next
+assignment. Host job1732 stops at SyntaxError before any guest or compiler
+measurement;783f242a02 restores the newline and1733 passes. A literal shell
+fixture in66a3c2ec03 also failed host Python parsing before job submission;
+eb735e8326 quotes it as a multiline literal and1736 passes. These diagnostics
+are source syntax failures, not verifier outcomes.
