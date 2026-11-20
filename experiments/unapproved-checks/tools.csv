@@ -372,3 +372,8 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:135,Refuses new fields by a separate overlap policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:139,Refuses added field kinds except plain unsigned integers,none,deleted
 51a54a96bb,tools/componentizer/migrate/append_layout.cpp:156,Refuses source metadata by exact debug-member count,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:48,Refuses a retained or absent defaulted field by an addition precondition,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:50,Refuses added field metadata except plain unsigned integers,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:51,Refuses source record relayout except exactly one added field,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:65,Refuses source records by exact debug-member count,none,deleted
+51a54a96bb,tools/componentizer/migrate/value_relayout.cpp:67,Refuses source metadata by an extra debug-member eligibility walk,none,deleted

@@ -3,6 +3,7 @@
 // Packed loads/stores keep their widths; only their register representation
 // changes when retained fields move inside a machine word.
 #include "value_layout.h"
+#include "../btf/btf_debug_types.h"
 #include "layout_metadata.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -42,13 +43,8 @@ static Value *permute(IRBuilder<> &builder,Value *value,const std::vector<Piece>
 int main(int argc,char **argv) {
  if(argc!=9){errs()<<"usage: value-relayout INPUT.bc OLD.btf OLD_TYPE NEW.btf NEW_TYPE OUTPUT.bc REPORT.json ADDED_FIELD\n";return 2;}
  try {
-  e2::BtfModel old(argv[2]),next(argv[4]);auto &a=old.oneLayout(argv[3]);auto &z=next.oneLayout(argv[5]);
+  e2::BtfModel old(argv[2],e2::elfPointerSize(argv[2])),next(argv[4],e2::elfPointerSize(argv[4]));auto &a=old.oneLayout(argv[3]);auto &z=next.oneLayout(argv[5]);
   std::string addition=argv[8];auto plan=value_layout::make(old,a.id,next,z.id,addition);
-  const e2::Field *added=nullptr;for(auto &field:z.fields)if(field.name==addition)added=&field;
-  if(!added || std::any_of(a.fields.begin(),a.fields.end(),[&](auto &field){return field.name==addition;}))throw std::runtime_error("missing new addition");
-  auto *integer=next.type(next.resolve(added->id));
-  if(!btf_is_int(integer) || btf_int_encoding(integer) || btf_int_offset(integer) || btf_int_bits(integer)!=unsigned(added->size))throw std::runtime_error("addition requires a plain unsigned integer");
-  if(z.fields.size()!=a.fields.size()+1)throw std::runtime_error("requires one declared addition");
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if(!module){diagnostic.print(argv[0],errs());return 1;}
   const auto &dl=module->getDataLayout();if(!dl.isLittleEndian())throw std::runtime_error("packed source relayout requires little endian");
@@ -61,13 +57,7 @@ int main(int argc,char **argv) {
     }
    
    ids[source[id]]=id;
-   auto &layout=old.oneLayout(old.name(id));
-   if(source[id]->getElements().size()!=layout.fields.size())throw std::runtime_error("incomplete source record fields");
-   for(auto *node:source[id]->getElements()) {
-    auto *member=dyn_cast<DIDerivedType>(node);if(!member)throw std::runtime_error("unsupported debug member");
-    auto found=std::find_if(layout.fields.begin(),layout.fields.end(),[&](auto &f){return f.name==member->getName();});
-    
-   }
+
   }
   std::vector<Root> roots;std::map<Function *,std::map<unsigned,unsigned>> formals;
   for(auto &function:*module)if(!function.isDeclaration() && function.getSubprogram()) {
@@ -192,29 +182,11 @@ int main(int argc,char **argv) {
    elements[elements.size()-2]=leaf->after*8;debug->setExpression(DIExpression::get(context,elements));++fragments;
   }
   DIBuilder builder(*module,true);std::map<DIType *,DIType *> mappedTypes;
-  std::function<DIType *(DIType *,unsigned,unsigned)> build=[&](DIType *type,unsigned beforeId,unsigned afterId)->DIType * {
-   type=strip(type);beforeId=old.resolve(beforeId);afterId=next.resolve(afterId);
-   if(mappedTypes.count(type))return mappedTypes.at(type);
-   auto *at=old.type(beforeId),*zt=next.type(afterId);
-   if(btf_is_int(at) && btf_is_int(zt))return type;
-   auto *record=cast<DICompositeType>(type);
-   if(btf_is_array(at)) {
-    auto *element=build(record->getBaseType(),btf_array(at)->type,btf_array(zt)->type);
-    auto *after=builder.createArrayType(next.size(afterId)*8,record->getAlignInBits(),element,record->getElements());mappedTypes[type]=after;return after;
-   }
-   auto &al=old.oneLayout(old.name(beforeId));auto &zl=next.oneLayout(next.name(afterId));
-   auto *after=builder.createStructType(record->getScope(),zl.name,record->getFile(),record->getLine(),zl.size*8,record->getAlignInBits(),record->getFlags(),nullptr,builder.getOrCreateArray({}));
-   mappedTypes[type]=after;SmallVector<Metadata *,8> members;
-   for(auto &field:zl.fields) {
-    DIDerivedType *before=nullptr;const e2::Field *af=nullptr;
-    for(auto *node:record->getElements())if(auto *candidate=dyn_cast<DIDerivedType>(node))if(candidate->getName()==field.name)before=candidate;
-    for(auto &candidate:al.fields)if(candidate.name==field.name)af=&candidate;
-    DIType *memberType=before?build(before->getBaseType(),af->id,field.id):builder.createBasicType(next.name(next.resolve(field.id)),field.size,dwarf::DW_ATE_unsigned);
-    members.push_back(builder.createMemberType(after,field.name,record->getFile(),before?before->getLine():0,field.size,before?before->getAlignInBits():field.size,field.bits,DINode::FlagZero,memberType));
-   }
-   builder.replaceArrays(after,builder.getOrCreateArray(members));return after;
-  };
-  build(source.at(a.id),a.id,z.id);builder.finalize();ValueToValueMapTy mapped;
+  ebpfos::ImageTypes image(argv[4],module->getDataLayout());
+  ebpfos::DebugTypes debugTypes(image,builder,source.at(a.id)->getFile());
+  for(auto &[beforeId,afterId]:plan.records)
+   mappedTypes[source.at(beforeId)]=debugTypes.get(afterId);
+  builder.finalize();ValueToValueMapTy mapped;
   for(auto &[before,after]:mappedTypes)mapped.MD()[before].reset(after);
   layout_metadata::sourceCopies(*module,mapped,mappedTypes);
   for(auto &function:*module){mapped[&function]=&function;for(auto &argument:function.args())mapped[&argument]=&argument;
