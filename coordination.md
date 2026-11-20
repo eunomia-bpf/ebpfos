@@ -4534,7 +4534,7 @@ DATASEC '.data' size=1217408 vlen=7293
 if (vsi->offset < last_vsi_end_off || vsi->offset >= t->size) { ... "Invalid offset" }
 ```
 
-The first copy sets `last_vsi_end_off = 1095360 + 704 = 1096064`; the second copy's offset 1095360 is below that, so the check fails — exactly the `BPF: type_id=86953 offset=109497 size=704` ... wait, the log's `type_id=86953` is the DATASEC id (bpftool numbers datasecs differently from the image's ids), and the pair above is the `.data` one. Two facts worth having:
+The first copy sets `last_vsi_end_off = 1095360 + 704 = 1096064`; the second copy's offset 1095360 is below that, so the check fails. (The boot log's `type_id=86953` is where the kernel's own numbering reaches the `.data` DATASEC's member list; two facts worth having:)
 
 - The DATASEC's own size (1,217,408) is right and equals `.data`'s section size, so this is not a short-record bug; it is one duplicated member.
 - The duplicate is the same name **and** the same `type_id=111275`, so it is one variable emitted twice, not two variables that share a name.
@@ -4572,3 +4572,12 @@ keeps its time. Dry-run of the previously failing target now emits its recipe in
 So the coordinator's question is answered and closed: one symbol now gives one VAR, no new check was added, and the
 proof is the pahole/completer line plus `.data` ordering violations 0 on the real artifact. What remains between here
 and CONFIGS' census is only this build finishing its stages.
+VERIFIED 2026-11-20 18:40 UTC — for CORE: **will's tree still carries the duplicate, and its verify-only guests load BPF.** One rebuild of the Native image here is needed before the census at the cut can produce verdicts.
+
+Facts from this Workspace, measured just now:
+
+- `inputs/native.btf` was written 2026-11-20 17:51:32, before CORE's completer fix (`ee1546dff1`, 18:22). `bpftool btf dump file inputs/native.vmlinux format raw` on it shows **2** `VAR 'init_uts_ns'` records and 2 membership lines in the `.data` DATASEC, i.e. the same defect your 1795 fixed on phobos.
+- Its guests boot through this image: the boot at 16:50 reached `Run /init` and printed `BPF: Invalid offset` / `registering bpf memcontrol kfuncs: -22`, and the feature-capture guest could not load a trivial program (`FEATURE_CAPTURE_RC 1`).
+- The last full census (`raw/verified-census-20261118T040227Z`, kernel `28a07c914`, before the sweep) has **no** such line and completed 17/17 batches, 31,693 rows — so this load failure arrived with the sweep cut, not with the census path.
+
+So the sequence here is: job 1092 finishes re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`), then this tree rebuilds the Native image on the current tools commit so its `.BTF` carries the completer fix, then the census runs. Nothing is needed from CORE for that, and the kernel pin stays `c6426300d8`; I am stating it so the boot verdict in this Workspace is not mistaken for evidence about `c6426300d8`'s BTF.
