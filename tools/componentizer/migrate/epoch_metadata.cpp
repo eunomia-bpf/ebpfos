@@ -66,11 +66,12 @@ int main(int argc,char **argv)try {
  for(auto &item:*items) {
   auto name=item.getAsObject()->getString("symbol");auto *global=name?old->getGlobalVariable(*name,true):nullptr;
   if(!global)throw std::runtime_error("source object unavailable");
-  auto found=storage.find(*global,false,nullptr,true);if(!found)throw std::runtime_error("source native binding unavailable");
-  auto &native=image.symbol(*found,ELF::STT_OBJECT);auto size=old->getDataLayout().getTypeAllocSize(global->getValueType()).getFixedValue();
+  auto found=storage.find(*global,false,nullptr,true);
+  auto binding=found.value_or(global->getName().str());
+  auto &native=image.symbol(binding,ELF::STT_OBJECT);auto size=old->getDataLayout().getTypeAllocSize(global->getValueType()).getFixedValue();
   
   bytes=size;alignment=std::max<unsigned>(alignment,old->getDataLayout().getABITypeAlign(global->getValueType()).value());globals.push_back(global);
-  out<<"(void *)"<<hex(native.address)<<",\n";objects.push_back(json::Object{{"source",name->str()},{"symbol",*found},{"address",native.address},{"bytes",native.size}});
+  out<<"(void *)"<<hex(native.address)<<",\n";objects.push_back(json::Object{{"source",name->str()},{"symbol",binding},{"address",native.address},{"bytes",native.size}});
  }
  out<<"};\n#define EPOCH_BYTES "<<bytes<<"\n#define EPOCH_ALIGNMENT "<<alignment<<"\n";
  auto *original=globals.front();auto *candidate=next->getGlobalVariable(original->getName(),true);
