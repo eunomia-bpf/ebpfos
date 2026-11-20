@@ -105,9 +105,10 @@ def main():
     cohorts=json.loads(Path(config['frozen']).read_text()); frozen=[]
     for label,names in cohorts.items():
         measured=[n for n in names if n in after]
-        frozen.append(dict(cohort=label,names=len(names),replayed=len(measured),before_compiled=sum(before.get(n,{}).get('compiled') is True for n in measured),
+        frozen.append(dict(cohort=label,names=len(names),replayed=len(measured),before_compiled=sum(before.get(n,{}).get('compiled') is True for n in names),
             after_compiled=sum(after[n]['compiled'] for n in measured),losses=sum(before.get(n,{}).get('compiled') is True and after[n]['compiled'] is False for n in measured),
-            earlier_failures_not_replayed=len(names)-len(measured),entry_bindings_replayed=False))
+            earlier_failures_not_replayed=sum(before.get(n,{}).get('compiled') is False and n not in after for n in names),
+            unobserved_after=len(names)-len(measured),entry_bindings_replayed=False))
     write(out/'frozen.csv',frozen)
     write_table(out/'failure-classes.csv',[dict(rank=i+1,stage=s,functions=n)
         for i,(s,n) in enumerate(Counter(r['stage']for r in after.values()if not r['compiled']).most_common())],['rank','stage','functions'])

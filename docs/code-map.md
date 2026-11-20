@@ -2085,7 +2085,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Read finished scope intervals without changing workers, verdicts or tiers. | [scope_interval.py](../tools/eval/whole_image/scope_interval.py) |
 | Load scope variants with the existing census loader in a shared KVM guest. | [scope_load.py](../tools/eval/whole_image/scope_load.py) |
 | Check cold-loader record storage, without loading an eBPF program. | [scope_log_storage.py](../tools/eval/whole_image/scope_log_storage.py) |
-| Read whole-function native registration and compiler-class measurements. | [scope_native_report.py](../tools/eval/whole_image/scope_native_report.py) |
+| Read native registration and compiler-class observations; share partial-cohort formatting with the record-result report. | [scope_native_report.py](../tools/eval/whole_image/scope_native_report.py) |
 | Compare complete per-function compiler output; infer no verifier gain. | [scope_object_report.py](../tools/eval/whole_image/scope_object_report.py) |
 | Rank available A-D observations; unavailable outcomes remain unranked. | [scope_rank.py](../tools/eval/whole_image/scope_rank.py) |
 | Verify finished scope load objects while their preparation continues. | [scope_ready.py](../tools/eval/whole_image/scope_ready.py) |

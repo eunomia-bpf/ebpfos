@@ -1064,6 +1064,29 @@ class MeasurementIOAssertions:
             self.assertEqual(table(native_out/'registration.csv')[0]['count'],'999')
             self.assertEqual(table(native_out/'registration.csv')[0]['registration'],'-1')
             self.assertEqual(next(row['losses'] for row in table(native_out/'results.csv') if row['metric']=='compiled functions'),'0')
+            from tools.eval.whole_image import scope_integer_record_report
+            (native_raw/'all').mkdir();(native_raw/'family').mkdir()
+            (native_raw/'all/compilation.json').write_text(json.dumps(facts[:2]));(native_raw/'all/pairs.json').write_text('[]')
+            (native_raw/'family/compilation.json').write_text(json.dumps(facts[:1]))
+            (native_raw/'before-scopes.json').write_text(json.dumps([dict(native_symbol='before-only',physical_type='i32')]))
+            (native_raw/'after-scopes.json').write_text(json.dumps([dict(native_symbol='after-only',physical_type='i64')]))
+            (native_raw/'native-physical.json').write_text('[]')
+            for mode in ('before','after'):
+                folder=native_raw/'record-fixture'/mode/'records';folder.mkdir(parents=True)
+                for leaf,body in [('module.rc','3'),('probe.rc','4'),('results.csv','program,passed,mismatches\npartial,0,2\n')]:
+                    (folder/(leaf+'.gz')).write_bytes(gzip.compress(body.encode()))
+            integer_config=root/'integer-report.json';integer_config.write_text(json.dumps(dict(selection=str(native_raw/'selection.json'),
+                scope_reader='/usr/bin/false',frozen=str(root/'frozen.json'),fixture='record-fixture')))
+            integer_out=root/'integer-report'
+            with patch.object(sys,'argv',['integer-report','--config',str(integer_config),'--raw',str(native_raw),'--out',str(integer_out)]),patch('sys.stdout',io.StringIO()):
+                scope_integer_record_report.main()
+            self.assertEqual(next(row['losses'] for row in table(integer_out/'results.csv') if row['metric']=='compiled functions'),'0')
+            self.assertEqual(table(integer_out/'kvm.csv')[0]['module_rc'],'3')
+            self.assertEqual(table(integer_out/'kvm.csv')[0]['probe_rc'],'4')
+            self.assertEqual(table(integer_out/'kvm.csv')[0]['passed'],'0')
+            self.assertEqual(table(integer_out/'preparation-order.csv')[0]['physical_signatures_observed'],'0')
+            frozen_record=table(integer_out/'frozen.csv')[0]
+            self.assertEqual(frozen_record['before_compiled'],'1');self.assertEqual(frozen_record['unobserved_after'],'2')
             # Saved argument reports keep false filtering and sorted-shard
             # overwrite order, without applying a compiler scope or a tier.
             historical = dict(id=2, function='μ,f', compiled=True, admitted=True,

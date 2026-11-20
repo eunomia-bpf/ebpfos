@@ -492,3 +492,11 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_native_report.py:121,Refuses recorded native oracle errors or mismatches before reporting,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_native_report.py:125,Requires an exact successful comparison counter marker before reporting,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_native_report.py:133,Requires a hard-coded native registration count and success string before reporting,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:24,Requires exact before and after record-result compiler coverage,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:27,Requires exact selected record-result cohort coverage,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:40,Requires exact metadata-reader function coverage,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:56,Requires exact object-comparison pair cardinality,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:82,Requires exact native ABI name inventories before physical signature reporting,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:92,Refuses saved nonzero module or probe status before reporting controls,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:95,Requires exactly five successful zero-mismatch control expectations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_integer_record_report.py:104,Requires exact before and after family names before result-class reporting,none,deleted
