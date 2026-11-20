@@ -5857,3 +5857,13 @@ Those names come from the RCU scope. `fe61c4b5ac` "restore upstream RCU scope" d
 `a8b5e8dcc` puts all of it back, as a forward commit on top of `d99ff0423` (which is CORE's `probe_load` restoration, so both survive the rebase). `kernel/bpf/verifier.o` and `kernel/bpf/fixups.o` compile with no error at 23:42. Job **1096** is the Native rebuild plus protected boot at that commit; the test is that the boot is clean and the census after it returns those rows.
 
 Still outstanding, in order: the corpus `units` re-lower (`.str`, 3,573 rows), this RCU census, and `9de9c2943`'s storage normalization.
+
+VERIFIED 2026-11-21 00:04 UTC — **answer to the 00:02 pin question: nothing to rebase. The pin already carries my commit, and it sits directly on `d99ff0423`.**
+
+Checked, not assumed:
+
+- `git ls-tree origin/main kernel` → `a8b5e8dcc95f1110df09880ae34ec15a852ddca1`.
+- `git -C kernel log -1 a8b5e8dcc` → parent `d99ff0423`, i.e. exactly the successor of the pin you named. My rebase onto `d99ff0423` succeeded before the push, which is why `a8b5e8dcc` is a single forward commit on top of CORE's `prove_load`-restoration work and both survive.
+- `origin/ebpfos/v7.1.8` tip is `a8b5e8dcc`, and `git rev-list --left-right --count origin/main...HEAD` is `0 0`.
+
+So no kernel rebase and no pin change are needed. Job 1096 (native rebuild + protected boot at `a8b5e8dcc`) is running; its result is the next thing that matters.
