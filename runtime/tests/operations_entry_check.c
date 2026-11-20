@@ -107,14 +107,14 @@ static void helper_control(int map,int update,int private_table,int supported_me
  static char log[65536];memset(log,0,sizeof(log));
  LIBBPF_OPTS(bpf_prog_load_opts,opts,.log_buf=log,.log_size=sizeof(log),.log_level=2,.prog_flags=BPF_F_SLEEPABLE);
  int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,update?"map_write":"map_read","GPL",code,n,&opts);
- char path[64];snprintf(path,sizeof(path),"/output/helper-%s-%s.log",private_table?"private":"array",update==2?"delete":update?"update":"lookup");FILE *f=fopen(path,"w");if(f){fwrite(log,1,strnlen(log,sizeof(log)),f);fclose(f);}
+ char path[64];snprintf(path,sizeof(path),"/output/helper-%s-%s.log",private_table?"private":"array",update==2?"delete":update?"update":supported_methods==2?"lookup-absent":"lookup");FILE *f=fopen(path,"w");if(f){fwrite(log,1,strnlen(log,sizeof(log)),f);fclose(f);}
  if(supported_methods) check("helper_method_load",fd>=0,1);
  if(fd<0){check("helper_cold_refusal",private_table&&helper_baseline[update]&&errno==EINVAL,1);return;}
  LIBBPF_OPTS(bpf_test_run_opts,run);
  check("helper_test_run",result(bpf_prog_test_run_opts(fd,&run)),0);
- check(supported_methods?(update==2?"helper_delete":"helper_update"):
+ check(supported_methods?(update==2?"helper_delete":update?"helper_update":supported_methods==2?"helper_lookup_absent":"helper_lookup_present"):
        private_table?(update?"helper_update_refused":"helper_lookup_private"):(update?"helper_array_update":"helper_array_lookup"),
-       run.retval,supported_methods?0:private_table?(update?(uint32_t)-EOPNOTSUPP:0):(update?0:1));
+       run.retval,supported_methods?(update?0:supported_methods==1):private_table?(update?(uint32_t)-EOPNOTSUPP:0):(update?0:1));
  if(!private_table)helper_baseline[update]=1;
  close(fd);
 }
@@ -150,6 +150,7 @@ int main(int argc,char **argv)
   check("methods_initial_update",result(populate(maps[1],methods,programs[2],programs[3])),0);
   uint32_t retained=program_id(programs[2]),key=0;
   close(programs[2]);programs[2]=-1;
+  helper_control(maps[1],0,1,1);
   helper_control(maps[1],1,1,1);
   void *value=calloc(1,methods.size);uint64_t observed[2];
   check("helper_updated_value",result(bpf_map_lookup_elem(maps[1],&key,value)),0);
@@ -158,6 +159,7 @@ int main(int argc,char **argv)
   check("methods_replacement",result(populate(maps[1],methods,programs[6],programs[7])),0);
   map_ids(maps[1],methods,programs[6],programs[7]);
   helper_control(maps[1],2,1,1);
+  helper_control(maps[1],0,1,2);
   check("helper_deleted_value",result(bpf_map_lookup_elem(maps[1],&key,value)),-ENOENT);
   check("methods_reinsert",result(populate(maps[1],methods,programs[6],programs[7])),0);
   map_ids(maps[1],methods,programs[6],programs[7]);

@@ -212,3 +212,14 @@ The constant-pool lookup key is allocated at its actual length. A map without
 a BTF binding allows the existing address namespaces to try resolution. No
 function is relabeled by these export changes. The existing host control also
 covers name selection with and without BTF and with long BTF names.
+
+Job 1041 caught two immediate-binding resolver calls left at the prior signature
+in kernel `3caaa9ee6`; `6ad3fcf1a` updates both and carries their BTF symbol
+strings without a fixed intermediate copy. Fixed-width request fields retain
+all their bytes in a terminated local view. The failure is retained.
+
+`44c822150` removes the operations helper's unconditional NULL result by
+sharing the existing value lookup; the standard helper representation of an
+absent key remains NULL. The existing `--map-methods` control now checks lookup
+presence before deletion and absence afterward. Its real guest execution is
+still pending the completed-sweep kernel artifact.

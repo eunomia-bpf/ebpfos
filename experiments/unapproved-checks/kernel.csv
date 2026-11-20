@@ -165,3 +165,5 @@ arch/x86/net/bpf_jit_aot.h,83,7538567c23,AOT constant-pool key limited to a fixe
 arch/x86/net/bpf_jit_aot.h,88,7538567c23,AOT constant-pool binding name truncated to the fixed request symbol width,none,none,removed,3caaa9ee6
 arch/x86/net/bpf_jit_aot.h,116,7538567c23,AOT local program address binding required BTF function naming,none,none,removed,3caaa9ee6
 arch/x86/net/bpf_jit_comp.c,3530,7538567c23,AOT export required a BTF function name rather than the existing program name,none,none,removed,3caaa9ee6
+kernel/ebpfos/operations.c,315,7538567c23,BPF helper lookup of an operations map always returned NULL,none,none,removed,44c822150
+arch/x86/net/bpf_jit_comp.c,1231,7538567c23,AOT immediate binding names truncated to the project request-symbol width,none,none,removed,6ad3fcf1a

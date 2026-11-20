@@ -46,7 +46,8 @@ def test_operations_entry_transactions(request, tmp_path, *, supplied=None, meth
     rows = list(csv.DictReader(io.StringIO(read('operations-entry.csv'))))
     assert rows and all(row['passed'] == '1' for row in rows)
     if methods_only:
-        for name in ('helper_update', 'helper_cleared_method', 'old_map_program_retained',
+        for name in ('helper_lookup_present', 'helper_lookup_absent',
+                     'helper_update', 'helper_cleared_method', 'old_map_program_retained',
                      'helper_delete', 'helper_deleted_value', 'syscall_delete',
                      'syscall_deleted_value', 'deleted_map_retains_old_code'):
             assert any(row['check'] == name for row in rows), name

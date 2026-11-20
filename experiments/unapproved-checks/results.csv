@@ -9,3 +9,4 @@ bf6d73d34f,9b38a2924,1037,Parallel object compile and operations syntax and 44 r
 ebf688f4ab,b3974209c,1038,Object and entry controls passed; host-test stage could not import pytest,2,17.20,raw/steps-kernel-native-name-controls-20261120,0
 82bcd9789f,b47c02e95,1039,Objects and operations syntax passed; spliced AOT name fixture lacked u64 typedef,2,7.26,raw/steps-kernel-native-name-retry-20261120,0
 a087d55d0a,b47c02e95,1040,Existing focused export test with actual long-name record allocation and cleanup controls,0,43.42,raw/steps-kernel-native-name-fixture-retry-20261120,0
+0469a53144,3caaa9ee6,1041,Object confirmation caught two immediate-binding callers using the prior resolver signature,2,16.93,raw/steps-kernel-sweep-name-confirmation-20261120,0
