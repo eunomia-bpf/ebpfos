@@ -5842,3 +5842,18 @@ puts the biggest number for `incomplete` at the top.
 
 Also verified: `accepted.json` and `entries.csv` agree exactly on 1799 (11,492 both), so either may be cited for the
 definition count.
+VERIFIED 2026-11-20 23:45 UTC — **the 667 losses are one sweep commit, and it is now restored forward as kernel `a8b5e8dcc`.**
+
+Census 1095's row-by-row comparison with 950 (`census-1095-attribution-20261120.md`) gives 350 `rejected -> verified` (this session's relaxations) against 667 `verified -> rejected`, and grouping the 667 by their new refusal shows where they come from:
+
+- **268** `R<n> invalid mem access 'rcu_ptr_or_null_'`
+- **35** `R<n> invalid mem access 'rcu_untrusted_ptr_or_null_'`
+- **32** `math between percpu_ptr_or_null_ pointer and register with unbounded min value`
+- **13** `math between ptr_or_null_ pointer ...`
+- the rest spread over other sentences
+
+Those names come from the RCU scope. `fe61c4b5ac` "restore upstream RCU scope" deleted `kernel/bpf/native_rcu_requirements.h`, the `ebpfos_component` branch of `in_rcu_cs`, both `requires_rcu` fields and the two `insn_aux_data` bits. A source component is verified as its **bare native entry**, and its load-only tracing caller never executes and cannot supply a runner's implicit RCU section; without that branch `in_rcu_cs` answers true for a context the compiled body never runs in, and the pointer is downgraded on the way to the dereference.
+
+`a8b5e8dcc` puts all of it back, as a forward commit on top of `d99ff0423` (which is CORE's `probe_load` restoration, so both survive the rebase). `kernel/bpf/verifier.o` and `kernel/bpf/fixups.o` compile with no error at 23:42. Job **1096** is the Native rebuild plus protected boot at that commit; the test is that the boot is clean and the census after it returns those rows.
+
+Still outstanding, in order: the corpus `units` re-lower (`.str`, 3,573 rows), this RCU census, and `9de9c2943`'s storage normalization.
