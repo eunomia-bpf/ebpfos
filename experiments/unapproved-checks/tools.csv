@@ -227,6 +227,14 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/value_layout.h:66,Refuses other retained value kinds instead of emitting the existing C assignment,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_layout.h:41,Refuses value array emission by equal count and nonempty shape policy,none,deleted
 51a54a96bb,tools/componentizer/migrate/value_layout.h:43,Refuses array emission by element-stride preflight,none,deleted
-51a54a96bb,tools/jobs/__init__.py:153,Adds a daemon socket-readiness refusal before the ordinary group query,none,deleted
-51a54a96bb,tools/jobs/__main__.py:26,Requires an explicit group before using the existing heavy group default,none,deleted
-51a54a96bb,tools/jobs/__main__.py:29,Refuses submission without lane metadata,none,deleted
+51a54a96bb,tools/jobs/__init__.py:152,Adds a daemon socket-readiness refusal before the ordinary group query,none,deleted
+51a54a96bb,tools/jobs/__main__.py:21,Requires an explicit group before using the existing heavy group default,none,deleted
+51a54a96bb,tools/jobs/__main__.py:24,Refuses submission without lane metadata,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:173,Refuses BTF method resolution by allocated versus nominal extent,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:194,Refuses method arrays with a zero stride,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:197,Refuses method coordinates by declared element count or available extent,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:217,Refuses method member representations before resolving their prototype,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:221,Refuses intermediate member offsets outside the parent extent,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:225,Refuses resolved member size outside parent extent,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:229,Refuses each path step by current extent,none,deleted
+51a54a96bb,runtime/link/btf_slots.h:241,Refuses final pointer coordinates by host size or 32-bit range preflight,none,deleted

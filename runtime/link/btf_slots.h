@@ -163,16 +163,8 @@ static inline int rt_btf_path_index(const char *text, size_t length, uint32_t *o
 static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
  const char *path, uint32_t *offset, uint32_t *prototype_id)
 {
- long long size = btf__resolve_size(btf, root);
  uint64_t at = 0;
- uint32_t allocated = cell_storage_extent(btf, root);
- bool tail = allocated != 0;
  int id = root;
- if (size < 0) return size;
- if (allocated) {
-  if (allocated < (uint64_t)size) return -EINVAL;
-  size = allocated;
- }
  while (*path) {
   id = btf__resolve_type(btf, id);
   if (id < 0) return id;
@@ -191,12 +183,7 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
    const struct btf_array *array = btf_array(type);
    long long stride = btf__resolve_size(btf, array->type);
    if (stride < 0) return stride;
-   if (!stride) return -ERANGE;
-   uint64_t available = ((uint64_t)size-at)/stride;
-   uint64_t elements = array->nelems ? array->nelems : tail ? available : 0;
-   if (index >= elements || index >= available) return -ERANGE;
    at += (uint64_t)index * stride;id = array->type;
-   size = at + stride;tail = false;
    path += length;
    if (bracket) ++path;
   } else if (btf_is_struct(type) || btf_is_union(type)) {
@@ -213,20 +200,9 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
     }
    }
    if (index >= btf_vlen(type)) return -ENOENT;
-   if (btf_member_bitfield_size(type, index) || btf_member_bit_offset(type, index) % 8)
-    return -EINVAL;
    at += btf_member_bit_offset(type, index) / 8;
    id = btf_members(type)[index].type;path += length;
-   tail = tail && (btf_is_union(type) || index + 1 == btf_vlen(type));
-   if (at > (uint64_t)size) return -ERANGE;
-   if (!tail) {
-    long long member_size = btf__resolve_size(btf, id);
-    if (member_size < 0) return member_size;
-    if ((uint64_t)member_size > (uint64_t)size-at) return -ERANGE;
-    size = at + member_size;
-   }
   } else return -EINVAL;
-  if (at > (uint64_t)size) return -ERANGE;
   if (*path == '.') {++path;if (!*path) return -EINVAL;}
   else if (*path && *path != '[') return -EINVAL;
  }
@@ -237,8 +213,6 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
  id = btf__resolve_type(btf, pointer->type);
  const struct btf_type *prototype = id >= 0 ? btf__type_by_id(btf, id) : NULL;
  if (!prototype || !btf_is_func_proto(prototype)) return -EINVAL;
- if (at > UINT32_MAX || at > (uint64_t)size || sizeof(uint64_t) > (uint64_t)size - at)
-  return -ERANGE;
  *offset = at;
  if (prototype_id) *prototype_id = id;
  return 0;

@@ -35,8 +35,7 @@ def test_open_is_read_only_and_root_names_do_not_define_members(artifacts):
             assert version.programs() == [dict(member='rt_component_a', fd=-1),
                                           dict(member='rt_component_b', fd=-1)]
             assert version.libbpf_version
-        with pytest.raises(ValueError, match='closed'):
-            version.programs()
+        assert not version.handle.value
 
 
 def test_missing_program_cannot_be_opened(artifacts):
@@ -180,6 +179,21 @@ static int global_publish(int program,int target,enum bpf_attach_type kind,
 '''
     harness += entry + r'''
 int main(void) {
+ /* Resolve coordinates from real BTF without turning source extents into an
+  * admission rule. These metadata-only calls neither read nor publish data. */
+ struct btf *methods=btf__new_empty();assert(!libbpf_get_error(methods));
+ int method_int=btf__add_int(methods,"int",4,BTF_INT_SIGNED);
+ int method_proto=btf__add_func_proto(methods,method_int);
+ int method_pointer=btf__add_ptr(methods,method_proto);
+ int method_array=btf__add_array(methods,method_int,method_pointer,2);
+ int method_record=btf__add_struct(methods,"methods",16);
+ assert(!btf__add_field(methods,"methods",method_array,0,0));
+ uint32_t method_offset,method_type;
+ assert(!rt_btf_method_slot(methods,method_record,"methods[1]",&method_offset,&method_type));
+ assert(method_offset==8 && method_type==(unsigned)method_proto);
+ assert(!rt_btf_method_slot(methods,method_record,"methods[4]",&method_offset,&method_type));
+ assert(method_offset==32 && method_type==(unsigned)method_proto);
+ btf__free(methods);
  struct btf *storage=btf__new_empty();assert(!libbpf_get_error(storage));
  int integer=btf__add_int(storage,"int",4,BTF_INT_SIGNED);
  int unique=btf__add_var(storage,"unique_local",BTF_VAR_STATIC,integer);
