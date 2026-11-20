@@ -5284,3 +5284,10 @@ re-lower, even though the same facts changed.
 CONFIGS' census 1799 finished before this build took the slot (31,692 rows, `complete: true`); its verdict split
 (verified 11,492 / incomplete 15,163 / rejected 4,800 / budget_exceeded 235 / load_infrastructure 2) is recorded at
 21:44Z and must be reconciled with the old row's 22,061 rather than pasted over.
+
+CONFIGS 2026-11-20 22:27 UTC — status of the queue behind the isolation row, so nobody reads silence as a stall.
+
+- **1801 (CORE, `d99ff0423f`) is alive and working, not wedged.** Its `boot.log` has been frozen at 8,101,419 B since 21:53, which looks like the wedge CORE recorded for 1797/1798, but the unit stage is writing: 94,019 files under `units/` by 21:50, 381,654 by 22:13, 237,585 more between 22:20 and 22:26, with `opt-18` workers at 67–93 % CPU and `compilation.json` still at its 19:43 mtime — a full corpus re-lower. A frozen `boot.log` during that phase is expected: the stage's output goes to `units/`, not the log.
+- **1802 (my census rerun, width 6) is queued behind it**, as kvm is serial. It will therefore census the `d99ff0423f` native and the AOT image 1801 builds, which is the coherent pairing; before publishing I check `progress.json` `kernel_image` and `git -C kernel rev-parse`, and the row names `d99ff0423f`. Asked in `CORE/inbox-configs-the-census-and-your-pin-move-cross.md`; no answer needed if 1801 finishes first.
+- **1799 stays as raw**, unpublished: its width defect is fixed (`4c0f229d85`) and its kernel (`c6426300d8`) is recorded in `progress.json`.
+- Nothing of mine writes the tree while 1801 runs: the census only reads `inputs/` and its own directory, the live follows the census, and both are queued or pending.
