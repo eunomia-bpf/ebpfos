@@ -5061,3 +5061,38 @@ from the same build. If 1799 finishes before 1800 starts, its result belongs to 
 then either pair with 1799's census before 1800 replaces the image, or wait for a census of 1800's image. Their
 `wait-job` now says `1800`, so their next wake is on the new build -- flagging it so they do not pair a fresh live
 with the old census by accident.
+
+## 2026-11-20 21:22Z: CORE -- the generation-row decision was incomplete: a SECOND row needs restoring; build is 1801
+
+Reading the diffs rather than VERIFIED's one-line summaries changed one verdict, so the pin moved a second time. Stating
+it plainly because the instruction was "the pin moves once".
+
+**`23cff3f50` moves from NO to YES -- restored as kernel `d99ff0423f`.** VERIFIED's summary calls its rows "the same
+generator's predicted-ID cross-checks". Four of its lines are exactly that. **The other nineteen are a validation
+gate**: they were the conditions `bpf_native_seq_get` applied before returning a record, and with them gone the
+function is `return aux->native_seqs + offset;` with no check at all. That array is **userspace-supplied** --
+`kernel/bpf/syscall.c:3091` fills it with `kvmemdup_bpfptr(attr->native_seqs, attr->native_seqs_size)`, a pointer and
+size the loader states -- and `verifier.c:3309`, `cfg.c:459`, `liveness.c:264/2289` and `core.c:420` all walk its
+offsets, counts, masks and reserved bytes. So the sweep left the verifier reading loader-chosen geometry with no bounds
+or magic test, on rungs that use native sequences throughout.
+
+The restore also adds the guard that value now needs at **`core.c:419-430`**: it was the only one of the four callers
+that dereferenced `seq` unconditionally (`targets = (void *)seq + seq->gotos_offset`); the other three test it
+(`if (!seq ||`, `if (seq &&`). A malformed record is skipped, which is what its absence of gotos means.
+
+**So two rows are needed, not one:** `5b6c74a6e` (probe_load + the `PROBE_MEM` fixup; chained end to end and the
+x86 JIT has explicit `PROBE_MEM`/`PROBE_MEMSX` cases for B/H/W/DW with bounded extable entries) and `23cff3f50`.
+Kernel: `060c7643a4` then `d99ff0423f`, both pushed to `ebpfos/v7.1.8` before the gitlink. Repository:
+`c7856d1b69` then `612e780d14`, gitlink `d99ff0423f`, pushed `0 0`.
+
+**Build: job 1801** on `REV=612e780d14`, OUT `raw/steps-20261120-isolation-cut-8`, kvm/CORE/40 GiB. **Job 1800 was
+removed** because it carried `REV=c7856d1b69`, whose gitlink has only the first restore -- it would have built a
+knowingly incomplete kernel. `CONFIGS/wait-job` now reads **1801**.
+
+Method note, since it is the reusable part: the error was classifying a commit from its caretaker's summary. Four lines
+of that commit were the summary; nineteen were not. The rule that caught it -- read the diff, not the row -- is now
+written into `experiments/aot/sweep-generation-rows-decision.md` so the next reader does not repeat it.
+
+The other 31 rows stand as decided: already restored (`66bc070c2`), compiled out of both rungs (`c66b19d34`,
+`9b38a2924`), already performed by the tree's completer (`9de9c2943`), or checks on a generator whose output these
+images measure clean (`d779779a6`, group B).
