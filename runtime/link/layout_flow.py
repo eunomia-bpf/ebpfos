@@ -15,8 +15,6 @@ def derive(documents):
         flow = document.get('source_flow')
         if flow is None:
             continue  # Older selected-user documents retain their explicit scope.
-        if flow['schema'] != 1:
-            raise ValueError('unknown source layout flow schema')
         for row in flow['functions']:
             previous = functions.setdefault(row['id'], row)
         for row in flow['records']:

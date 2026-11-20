@@ -94,3 +94,18 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/tree.py:434,Refuses wait-and-build for omitted command parameters,none,deleted
 51a54a96bb,tools/aot/tree.py:440,Refuses live-in-window for an omitted rung,none,deleted
 51a54a96bb,tools/eval/cli.py:17,Refuses generating an evaluation command if its old script path is absent,none,deleted
+51a54a96bb,runtime/link/component_version.py:131,Adds an epoch-operation compatibility refusal before resolving the library symbol,none,deleted
+51a54a96bb,runtime/link/component_version.py:367,Refuses a component with private members on an older library,none,deleted
+51a54a96bb,runtime/link/component_version.py:376,Adds a native target-binding compatibility refusal,none,deleted
+51a54a96bb,runtime/link/component_version.py:395,Adds a BTF field binding compatibility refusal,none,deleted
+51a54a96bb,runtime/link/component_version.py:413,Refuses any API operation after the wrapper closes its handle,none,deleted
+51a54a96bb,runtime/link/component_version.py:425,Adds a side-field sharing compatibility refusal,none,deleted
+51a54a96bb,runtime/link/component_version.py:509,Refuses binding scopes outside the wrapper list,none,deleted
+51a54a96bb,runtime/link/component_epoch.h:9,Refuses a component version pointer before building the entry view,none,deleted
+51a54a96bb,runtime/link/component_epoch.h:11,Refuses entry totals above UINT_MAX before calling the linker,none,deleted
+51a54a96bb,runtime/link/component_epoch.h:19,Refuses a member file descriptor before calling the kernel,none,deleted
+51a54a96bb,runtime/link/component_epoch.h:46,Refuses journal BTF function records before matching the entry,none,deleted
+51a54a96bb,runtime/link/component_epoch.h:48,Refuses entry order when journal name is absent in the replacement view,none,deleted
+51a54a96bb,runtime/link/component_epoch.h:70,Refuses a nonzero expected count with a null expected view,none,deleted
+51a54a96bb,runtime/link/layout_users.py:35,Refuses operation-table components during layout source-user closure,none,deleted
+51a54a96bb,runtime/link/layout_flow.py:19,Refuses source-flow input by schema-number gate,none,deleted

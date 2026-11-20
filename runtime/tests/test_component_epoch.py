@@ -39,10 +39,9 @@ def test_existing_native_objects_and_member_lookup(prepared,name):
         assert len(version.programs())==2
 
 
-def test_old_library_explicit_epoch_refusal(prepared):
+def test_old_library_reports_missing_epoch_export(prepared):
     with ComponentVersion(component(),prepared/'first.o',library=prepared/'old-libcomponent.so')as version:
-        with pytest.raises(OSError)as failure:version.link(module='owned_epoch_fixture',epoch=True)
-        assert failure.value.errno==errno.EOPNOTSUPP
+        with pytest.raises(AttributeError):version.link(module='owned_epoch_fixture',epoch=True)
 
 
 def test_unsupported_scope_keeps_epoch_request(prepared):

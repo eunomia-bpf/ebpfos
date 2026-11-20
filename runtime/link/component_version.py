@@ -127,10 +127,7 @@ def _check(result):
 
 
 def _epoch_function(library, name):
-    function = getattr(library, name, None)
-    if function is None:
-        raise OSError(errno.EOPNOTSUPP, 'component library lacks epoch operations')
-    return function
+    return getattr(library, name)
 
 
 def _text(value):
@@ -364,17 +361,13 @@ class ComponentVersion:
         self.handle = C.c_void_p()
         entries = sorted(set(component['entry_points']))
         members = sorted(set(component['members']) | set(entries))
-        if members != entries and not hasattr(self.lib, 'rt_component_version_member_kind'):
-            raise OSError(errno.EOPNOTSUPP, 'component library lacks entry-only object support')
         names = (C.c_char_p * len(members))(*[m.encode() for m in members])
         roots = (C.c_char_p * len(entries))(*[m.encode() for m in entries])
         function = self.lib.rt_component_version_reopen if pinned else self.lib.rt_component_version_open
         _check(function(_text(path), names, len(members), roots, len(entries), C.byref(self.handle)))
         try:
             for binding in component.get('entry_bindings', []):
-                target = getattr(self.lib, 'rt_component_version_add_target', None)
-                if target is None:
-                    raise OSError(errno.EOPNOTSUPP, 'component library lacks native target bindings')
+                target = self.lib.rt_component_version_add_target
                 _check(target(self.handle, _text(binding['function']), _text(binding['target'])))
             if 'entry_bindings' in component:
                 bound_entries = {b['function'] for b in component['entry_bindings']}
@@ -391,9 +384,7 @@ class ComponentVersion:
                         _text(table['native_section']), table['native_offset'], slots, bound, len(bindings)))
                     continue
                 if any(not str(b['slot']).isdigit() for b in bindings):
-                    function = getattr(self.lib, 'rt_component_version_add_table_fields', None)
-                    if function is None:
-                        raise OSError(errno.EOPNOTSUPP, 'component library lacks BTF field-name binding')
+                    function = self.lib.rt_component_version_add_table_fields
                     slots = (C.c_char_p * len(bindings))(*[str(b['slot']).encode() for b in bindings])
                 else:
                     function = self.lib.rt_component_version_add_table
@@ -410,8 +401,6 @@ class ComponentVersion:
         self.close()
 
     def _open(self):
-        if not self.handle.value:
-            raise ValueError('component version is closed')
         return self.handle
 
     def close(self):
@@ -421,9 +410,7 @@ class ComponentVersion:
 
     def load(self, *, logs=None, module=None, previous=None):
         if previous is not None:
-            sharing = getattr(self.lib, 'rt_component_version_reuse_side_fields', None)
-            if sharing is None:
-                raise OSError(errno.EOPNOTSUPP, 'component library lacks side-field sharing')
+            sharing = self.lib.rt_component_version_reuse_side_fields
             _check(sharing(self._open(), previous._open()))
         _check(self.lib.rt_component_version_load(self._open(), _text(logs), _text(module)))
         return self
@@ -506,8 +493,6 @@ class ComponentVersion:
             return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)
         if scope == 'cgroup':
             return ComponentRuleLink(_check(self.lib.rt_component_version_bind_cgroup(self._open(), _text(cgroup))), self.lib)
-        if scope != 'global':
-            raise OSError(errno.EOPNOTSUPP, 'unsupported component binding scope: '+scope)
         return self.link(module=module, epoch=epoch)
 
     @property

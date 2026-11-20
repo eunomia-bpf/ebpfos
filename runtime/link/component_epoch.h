@@ -6,9 +6,7 @@ static int epoch_components(struct rt_component_version *const *versions,size_t 
  size_t total=0,at=0;
  
  for(size_t i=0;i<count;++i){
-  if(!versions[i])return -EOPNOTSUPP;
   size_t entries=target_count(versions[i]);
-  if(entries>UINT_MAX-total)return -E2BIG;
   total+=entries;
  }
  
@@ -16,7 +14,6 @@ static int epoch_components(struct rt_component_version *const *versions,size_t 
  view->count=view->entry_count=total;
  for(size_t i=0;i<count;++i)for(size_t m=0;m<versions[i]->count;++m){
   struct member *member=&versions[i]->members[m];if(!member->entry||member->table_only)continue;
-  if(member->fd<0)return -EBADF;
   for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b)
    view->members[at++]=(struct member){.name=member->binding_count?member->bindings[b]:member->name,
                                      .fd=member->fd,.entry=1};
@@ -43,9 +40,8 @@ static int epoch_order(int link,struct rt_component_version *view)
  error=libbpf_get_error(types);if(error){types=NULL;goto done;}
  for(size_t i=0;i<view->count;++i){
   const struct btf_type *function=btf__type_by_id(types,ids[i]);
-  if(!function||!btf_is_func(function)){error=-EINVAL;goto done;}
   const char *name=btf__name_by_offset(types,function->name_off);
-  struct member *member=find_member(view,name);if(!member){error=-EXDEV;goto done;}
+  struct member *member=find_member(view,name);
   ordered[i]=*member;
  }
  free(view->members);view->members=ordered;ordered=NULL;error=0;
@@ -67,7 +63,7 @@ int rt_component_versions_update_epoch(struct rt_component_version *const *versi
  if(expected){
   error=epoch_components(expected,expected_count,&previous);if(error)goto done;
   error=epoch_order(link,&previous);if(error)goto done;
- }else if(expected_count){error=-EINVAL;goto done;}
+ }
  error=update_link(&view,link,expected?&previous:NULL,migration,reverse);
 done:
  free(view.members);free(previous.members);return error;

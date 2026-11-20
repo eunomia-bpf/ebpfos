@@ -31,8 +31,6 @@ def _component_users(catalog, prepared, names, inventory):
                  if len(kinds)==1 and kinds[0]not in ['ftrace','reserved_instruction','call_sites']}
     selected={};pending=list(sorted(names));checked=set()
     def include(component):
-        if component.get('operations_tables'):
-            raise ValueError('operations-table layout epochs are not implemented')
         if component['id']not in selected:
             selected[component['id']]=component
             pending.extend(component['entry_points'])
