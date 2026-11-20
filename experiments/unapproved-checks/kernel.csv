@@ -371,3 +371,4 @@ kernel/bpf/verifier.c,10275,7538567c23,Verifier facts selected an added fault-ha
 kernel/bpf/fixups.c,970,7538567c23,Added fact-controlled ordinary load conversion emitted a probe address-range check and exception recovery absent from trusted loading,none,none,removed,5b6c74a6e
 kernel/bpf/verifier.c,5866,7538567c23,Added internal warning and zero clamp on relocated KOperation backedge metadata after the existing index shift,none,none,removed,ecf4b52e3
 kernel/bpf/verifier.c,5872,7538567c23,Added internal warning and zero clamp on relocated KOperation region metadata after the existing index shift,none,none,removed,ecf4b52e3
+kernel/ebpfos/operations.c,313,7538567c23,Added operations-map lookup refused its allocated key-zero value until the project readiness flag was published,none,none,removed,d7eaa641d

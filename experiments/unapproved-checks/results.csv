@@ -54,3 +54,5 @@ b37d04c8c0,d10eadd83,1082,Existing resolve_btfids tool compiled after removal of
 57d44e1360,ca635894e,1083,Existing resolve_btfids and libbpf rebuilt after deletion of added field-metadata setter admissions,0,6.37,raw/steps-kernel-field-setter-admissions-20261120,0
 2fac121708,b5151adef,1084,Configured syscall object after deletion of inactive entry binding load preflight,0,5.45,raw/steps-kernel-entry-load-preflight-20261120,0
 31e852ff93,5b6c74a6e,1085,Parallel BPF and eBPFOS and x86 JIT objects after deletion of verifier-added compiled address probes,0,9.38,raw/steps-kernel-compiled-address-probes-20261120,0
+0ec4bbd03b,ecf4b52e3,1086,Configured verifier object after deletion of extra proof relocation warning clamps,0,9.37,raw/steps-kernel-proof-relocation-clamps-20261120,0
+e03ab91425,d7eaa641d,1087,Configured operations object after removal of readiness lookup refusal with publication ordering retained,0,4.25,raw/steps-kernel-operations-lookup-readiness-20261120,0
