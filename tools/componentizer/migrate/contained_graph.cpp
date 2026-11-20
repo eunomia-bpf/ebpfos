@@ -10,10 +10,6 @@
 struct Node {std::string path;unsigned id;uint64_t offset;bool pointer;bool representation=false;bool readonly=false;bool addressable=true;unsigned width=0;};
 static bool emptyUnionPolicy=false,ownedReferences=false;
 static unsigned emptyUnions=0,emptyTails=0,emptyRecords=0;
-static bool identifier(const std::string &s) {
- return !s.empty() && (std::isalpha(s[0]) || s[0]=='_') &&
-  std::all_of(s.begin(),s.end(),[](unsigned char c){return std::isalnum(c)||c=='_';});
-}
 // An unchanged pointer-free union has one numeric storage representation.
 // Classify numeric storage for reporting; opaque retained unions use the same
 // representation copy without interpreting a pointer or active alternative.
@@ -85,7 +81,6 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
  if(!btf_is_struct(t))throw std::runtime_error("requires disjoint integer, pointer, array or struct members: "+path);
  // Named fields may themselves have anonymous struct types. Walk their
  // actual BTF IDs, rather than requiring a globally named layout for them.
- std::vector<e2::Field> fields;
  for(unsigned i=0;i<btf_vlen(t);++i) {
   const auto &member=btf_members(t)[i];
   auto bytes=m.size(member.type);auto width=btf_member_bitfield_size(t,i);
@@ -98,19 +93,10 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
   // migration targets; references retain their original values.
   if(emptyUnionPolicy && btf_is_struct(fieldType) && !fieldType->size && !btf_vlen(fieldType) && !f.width && f.bits<=t->size*8){++emptyRecords;continue;}
   if(f.width) {
-   if(!identifier(f.name) || !btf_is_int(fieldType) || f.width>fieldType->size*8 ||
-      f.bits+f.width>t->size*8)throw std::runtime_error("unsupported bitfield: "+path+"."+f.name);
-   for(auto &g:fields)if(f.bits<g.bits+g.size && g.bits<f.bits+f.size)throw std::runtime_error("overlapping bitfield");
-   fields.push_back(f);nodes.push_back({path+"."+f.name,f.id,offset+f.bits/8,false,false,readonly||hasConst(m,f.id),false,(unsigned)f.width});continue;
+   nodes.push_back({path+"."+f.name,f.id,offset+f.bits/8,false,false,readonly||hasConst(m,f.id),false,(unsigned)f.width});continue;
   }
   bool anonymousUnion=f.name.empty() && btf_is_union(fieldType);
   bool anonymousStruct=emptyUnionPolicy && f.name.empty() && btf_is_struct(fieldType);
-  if((!identifier(f.name) && !anonymousUnion && !anonymousStruct) || f.width || f.bits%8 || f.size<=0 ||
-     f.bits+f.size>t->size*8)throw std::runtime_error("unsupported member extent: "+path+"."+f.name+" size="+std::to_string(f.size)+" offset="+std::to_string(f.bits));
-  for(auto &g:fields) {
-   if(f.bits<g.bits+g.size && g.bits<f.bits+f.size)throw std::runtime_error("overlapping members");
-  }
-  fields.push_back(f);
   if(anonymousStruct)walk(m,f.id,path,offset+f.bits/8,nodes,seen,readonly,false);
   else if(anonymousUnion) {
    // The union itself has no C member spelling. Its BTF extent supplies the

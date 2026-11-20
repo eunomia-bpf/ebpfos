@@ -258,3 +258,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:174,Refuses addition types qualifiers widths or literal magnitude,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:187,Refuses matched leaf representations by type shape or bitfield width,none,deleted
 51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:180,Refuses graph conversion unless the field set has an added member,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:108,Refuses bitfield spelling type width or extent before C emission,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:110,Refuses bitfields by an extra overlap preflight,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:115,Refuses member names alignment or nonpositive extents before C emission,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:117,Refuses members by an extra overlap preflight,none,deleted
