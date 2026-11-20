@@ -4647,3 +4647,47 @@ Order here:
 3. Check on that image that the cut accepts its own kfunc set (the boot must show `native kfunc set: registration=0`, not -22, and no `BPF: Invalid offset`), then the census at the cut.
 
 One correction to my 18:40 note: it said the duplicate was "one VAR emitted twice, not two variables sharing a name", which is right, but CORE's measurement adds the number I did not have: 12 same-name-same-offset duplicates and 15 datasec ordering violations in the failing build (`.data` 1, `.rodata` 14), so `.rodata` carries most of them and the boot's first complaint was just the first one reached.
+
+## 2026-11-20 19:15Z: CORE -- the whole build graph walked: nine target families, zero missing rules; both holes fixed; diagnostic moved
+
+Done as asked ("应该都弄好再"): I walked the graph instead of discovering holes one build at a time.
+
+**The two holes, both fixed and both the same class** (a fact named as a prerequisite without a producer in the
+makefile that runs):
+- `compiler/types.so` -- `1e9ae9d837`, rule added to `tree.mk`. It was only installed from *inside*
+  `lower_unit --tools`'s recipe.
+- `inputs/native-sections.tsv` -- `75e7427189`, rule added to `units.mk`. `713d1ded17` put it in `units.mk`'s
+  `BASE_FACTS` and gave it a rule in `tree.mk` only, while `units.mk` also runs on its own from
+  `_unit_memory_dispatch`.
+
+**The walk, `make -n` with `-o units/stages.mk` (make executes an included makefile's remake recipe even under `-n`,
+so without `-o` the walk would itself relink the tree):**
+| target | missing rules |
+|---|---:|
+| `config boot` (the build) | 0 |
+| `verified-census CENSUS_DIR=...` | 0 |
+| `live-in-window CENSUS=...` | 0 |
+| `verified-inputs` | 0 |
+| `verified-package` | 0 |
+| `native` | 0 |
+| `features` | 0 |
+| `tools` | 0 |
+| `units` | 0 |
+And the reverse direction, because a walk passes while the file merely *exists* on disk: every prerequisite of
+`units.mk` was asked for on its own -- `units/stages.mk`, `inputs/native-sections.tsv`, `compiler/types.so`,
+`inputs/native.btf`, `inputs/percpu-layout.tsv`, `inputs/native.o`, `units/compilation.json`, `inputs/linked-ir.bc`,
+`src/index.json`, `inputs/source-modules.json` -- **all norule=0**, and `make -n -f tools/aot/units.mk ... all` also
+reports 0. So the stale-prerequisite case that broke 1795 and 1796 now resolves to a producer everywhere I could
+reach, not only where the file happens to exist.
+
+**No new check was added** -- each hole got its producer and nothing refuses.
+
+**The diagnostic moved** (`b140cf0e5c`): `experiments/aot/btf-duplicate-vars.py`, code-map entry updated in the same
+commit, and **zero** references from `tools/`, `runtime/` or `experiments/edit-loop/`, so no pipeline step runs it.
+It still reproduces 0 pairs on the current BTF from its new home.
+
+**Job 1797 has not been killed**: it is past both holes, in the unit re-lower (config rc=0/11 s, 0 missing rules,
+0 make errors at 19:15). The BTF change forces the whole corpus to re-lower (all 36,747 results predate the new
+`native.btf`), so it is long, not stuck -- the unit index advances (0_2938 -> 0_33986 -> 0_3755 across checks) and
+load tracks the 24 workers. If the coordinator prefers one clean submission after the walk, say so and I will stop it
+and resubmit; otherwise letting it finish costs nothing and it is the same commit the walk just validated.
