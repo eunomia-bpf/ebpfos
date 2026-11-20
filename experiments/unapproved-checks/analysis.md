@@ -111,6 +111,22 @@ validate the new verifier. The final verify-only confirmation must name a guest
 kernel actually built from the completed sweep; it must not substitute an old
 base's labels for that evidence. KOPS has requested no base or image build.
 
+Kernel `13fb13ae9` removes the operations map's unsupported update/delete
+methods. Helper updates and syscall updates use the same existing implementation.
+An empty update restores original callbacks, while deletion also removes the
+queryable entry. Replacement releases the old map references and retains previous
+code journals until the map's final release; cached older bindings can still name
+those programs. The existing code-retirement mechanism owns their eventual release.
+Kernel `47c7bab4c` admits the operations map to the existing sleepable map path.
+No additional context or permission gate is introduced.
+
+The existing operations fixture has a `--map-methods` mode for real helper
+update/delete effects, reinsertion and old-program retention after closing its
+original descriptor. The existing KVM test accepts `methods_only=True`; it does
+not run the historical publication-refusal matrix in that mode. The additional
+object target compiles the product objects and checks the controller's syntax;
+the real KVM run still requires the new guest kernel.
+
 KOperation descriptor null guards, the size-coercion early return, and compiled
 instruction preservation remain. The inventory quotes the operator's November13
 inline-assembly instruction for those protections. At the starting kernel,

@@ -12,7 +12,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_operations_entry_transactions(request, tmp_path, *, supplied=None):
+def test_operations_entry_transactions(request, tmp_path, *, supplied=None, methods_only=False):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if not supplied:
@@ -27,6 +27,8 @@ def test_operations_entry_transactions(request, tmp_path, *, supplied=None):
     (output / 'memory-kvm.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
     launch = '/bin/busybox ln -s busybox /bin/sh\n/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr\nmodule_rc=$?\necho "$module_rc" > /output/insmod.rc\nif [ "$module_rc" != 0 ]; then exit "$module_rc"; fi\n/controller > /output/controller.stdout 2> /output/controller.stderr\ncontroller_rc=$?\necho "$controller_rc" > /output/controller.rc\nif [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi\necho "attempt,rc" > /output/rmmod-attempts.csv\ni=0\nwhile [ "$i" -lt 100 ]; do\n /bin/busybox rmmod operations_entry_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr\n module_rc=$?\n echo "$i,$module_rc" >> /output/rmmod-attempts.csv\n if [ "$module_rc" = 0 ]; then exit 0; fi\n i=$((i+1))\n /bin/busybox sleep 0.1\ndone\nexit "$module_rc"\n'
+    if methods_only:
+        launch = launch.replace('/controller >', '/controller --map-methods >')
     (output / 'config.json').write_text(json.dumps(dict(
         image=str(image), files={k: str(v) for k, v in files.items()},
         launch=launch.splitlines(), memory_mib=2048, cpus=4,
@@ -43,6 +45,12 @@ def test_operations_entry_transactions(request, tmp_path, *, supplied=None):
     assert read('launch.rc').strip() == '0', read('rmmod.stderr')
     rows = list(csv.DictReader(io.StringIO(read('operations-entry.csv'))))
     assert rows and all(row['passed'] == '1' for row in rows)
+    if methods_only:
+        for name in ('helper_update', 'helper_cleared_method', 'old_map_program_retained',
+                     'helper_delete', 'helper_deleted_value', 'syscall_delete',
+                     'syscall_deleted_value', 'deleted_map_retains_old_code'):
+            assert any(row['check'] == name for row in rows), name
+        return
     for name in ('bad_final_member', 'failed_map_unpublished', 'non_method_data_refused',
                  'immutable_map', 'partial_update', 'stale_update', 'retarget_refused',
                  'global_update', 'global_rollback', 'map_reopen', 'link_reopen',

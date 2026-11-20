@@ -112,6 +112,10 @@ kops-proof-objects:
 	$(MAKE) -C $(T)/kernel O=$(T)/build LLVM=-18 -j$(JOBS) \
 	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
 	  $(KOPS_KERNEL_OBJECTS)
+.PHONY: kops-operations-methods-objects
+kops-operations-methods-objects: kops-proof-objects
+	clang-18 -fsyntax-only -I$(KERNEL)/include/uapi -I$(KERNEL)/tools/include \
+	  -I$(KERNEL)/tools/lib runtime/tests/operations_entry_check.c
 
 .PHONY: kops-rebind-prepared
 # Mechanism comparisons retain the completed source/package inputs. Refresh

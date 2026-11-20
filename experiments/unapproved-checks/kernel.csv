@@ -121,8 +121,8 @@ kernel/ebpfos/operations.c,113,7538567c23,Operations storage outside project mod
 kernel/ebpfos/operations.c,144,7538567c23,Operations storage rejected by additional DATASEC allocation extent preflight,none,none,removed,3a91bbd61
 kernel/ebpfos/operations.c,149,7538567c23,Module section-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
 kernel/ebpfos/operations.c,160,7538567c23,Anchor-derived operations storage rejected by project range eligibility,none,none,removed,3a91bbd61
-kernel/ebpfos/operations.c,316,7538567c23,BPF helper update of an operations map is unimplemented,none,none,pending review,
-kernel/ebpfos/operations.c,317,7538567c23,Deletion of an operations map entry is unimplemented,none,none,pending review,
+kernel/ebpfos/operations.c,316,7538567c23,BPF helper update of an operations map is unimplemented,none,none,removed,13fb13ae9
+kernel/ebpfos/operations.c,317,7538567c23,Deletion of an operations map entry is unimplemented,none,none,removed,13fb13ae9
 kernel/ebpfos/entry_slot_instruction.h,37,7538567c23,Entry relative branch representation outside a signed 32-bit displacement,none,none,pending review,
 kernel/ebpfos/entry_slot_instruction.h,52,7538567c23,Decoded caller displacement outside its original one-byte or four-byte representation,none,none,pending review,
 kernel/ebpfos/function_entry_plt.h,89,7538567c23,Generated PLT branch outside its signed 32-bit displacement representation,none,none,pending review,
