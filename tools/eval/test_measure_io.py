@@ -560,7 +560,7 @@ class MeasurementIOAssertions:
                 packed_rows(Path(options[option])/'outcomes.jsonl.gz',
                     [dict(base,admitted=False)] if option=='A' else [])
             equal=root/'D.csv';equal.write_text('id,function,same_verifier_input\n1,f,False\n')
-            frozen=root/'requested.json';frozen.write_text('{"cohort":["f","absent"]}')
+            frozen=root/'requested.json.gz';frozen.write_bytes(gzip.compress(b'{"cohort":["f","absent"]}'))
             config=dict(source=str(baseline),options=options,D_input_tables=[str(equal)],frozen=str(frozen))
             ranked,requested=scope_rank.measure(config)
             self.assertEqual(requested,dict(cohort=2))
