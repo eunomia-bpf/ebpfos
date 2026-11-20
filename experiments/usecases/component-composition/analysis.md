@@ -8844,7 +8844,7 @@ the files a run on that image left, and the image each run booted is its own
 | deferred work carried across switches | `deferred_events 1`, `deferred_timer_armed 1`, `deferred_timer_fired 1`, `deferred_crossed_switch True`, `deferred_completed True` **16 of 16** | **done** |
 | the witness fires in both scopes | `witness.json`: **16 entries, 16 of 16 phases**, each with a hardware hit; 8 left and 8 right; the observed processes are `busybox` 4+4, `tcp-inq` 2+2 and `loop-ctl64` 2+2, i.e. the network and driver paths are witnessed in both cgroups, not only the scheduler | **done** |
 | each injected variant, verified-only scope | the five `case2-v-*-20261118` runs, same `images.json` 6,562,816 B: `memerr`, `scalar`, `logic`, `uninit-slot` each `loaded ... verified` on the left and `linked/restored 1/1` (2 of 2 phases admitted); `frame-overrun` left **refused** — `loader_rc 1`, `linked 0`, `restored 0`, `refused 1`, `refusal_error -13` — against right `verified`, `linked/restored 1/1`. `case2-v-uninit-byte-20261119` adds the same shape for an uninitialised read: left refused `-13`, right `linked/restored 1/1` | **measured: four admitted, two refused** |
-| out-of-bounds `alloc_pid` variant | `case2-v-memerr-allocpid-20261118` and `case2-v-logic-allocpid-20261118` each read `linked 0`, `restored 0`, `refused 1` on the left with the right phase unaffected — the out-of-bounds variants are refused on this image, which is the outcome the 2026-11-17 run could not reach (it recorded `pipeline_bugs 1`, `BPF program load failed: -ENOENT`) | **measured on the isolation image** |
+| out-of-bounds `alloc_pid` variant | `case2-v-memerr-allocpid-20261118` and `case2-v-logic-allocpid-20261118`, from each side's own `transaction.json`: left `tier refused`, `verified_error -2`, `load_error -2` (`-ENOENT`, `image_link.c:276` "no legacy compiler stack size"; `scoped.csv` `linked 0`, `restored 0`, `refused 1`), and **right also fails** — `tier pipeline_bug`, the same `verified_error -2`, `linked 0`, `restored 0` — so this pair does **not** show "agent side refused, image side fine". `-2` is the load failure of the 2026-11-17 run too (`pipeline_bugs 1`, `BPF program load failed: -ENOENT`), not a verifier verdict: the variant is refused for want of a compiler stack-size entry, and the control side fails with it, so no `alloc_pid` injection is measured clean on this image. | **measured; the pair itself is a load failure on both sides** |
 | composed performance against Native, paired | `attribution/composed-native-pair-20261118` (job 1474), whose own `inputs.json` pins `aot.bzImage` **6,554,624 B / mtime_ns 1794958855916906664** — one build **before** the freeze the runs above booted, so this row is not the same file. `composition_cost_aot` (the claim's "nothing published" sentence): `file-write` 0.9976, `file-stat` 1.0029, `mmap` 1.0054, `getpid` 1.0060, `read` 1.0083, `write` 1.0167, `pipe` 1.0182, each `cv` no more than 0.025 — **seven of ten modes between 0.998 and 1.019**. `file-fault` 1.4744 (cv 0.255) and `kv` 1.0251 (cv 0.162) ran beside job 1466's live transaction on the same host and are not quotable; `socket` 1.2029 is a live-composition number, not this one | **done on the prior build; seven modes quotable, three not** |
 
 Two consequences worth carrying with the case study:
@@ -8867,3 +8867,44 @@ Two consequences worth carrying with the case study:
 The two-trusted-of-four split therefore holds on the isolation image and is
 reproduced from that image's own loader logs, and the case study's injections
 now read as measured rather than as one admitted and one load failure.
+
+### Each injection, its first verdict and the tier it loaded into (CORE, 2026-11-20)
+
+Read from each run's own `left-c0-0.transaction.json` / `right-c0-0.transaction.json` inside
+`guest-output.tar.gz`: `verified_error` is the verifier's first verdict for that copy, `load`'s `tier` is what the
+loader published it as, and `load_error` is the load result. All eight ran on the isolation freeze image
+(`images.json` `aot.bzImage` 6,562,816 B, 2026-11-18T17:15:35) under `--verified-only`.
+
+| run | side | function | tier | `verified_error` | `load_error` |
+|---|---|---|---:|---:|---:|
+| `case2-v-memerr-20261118` | left | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-memerr-20261118` | right | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-scalar-20261118` | left | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-scalar-20261118` | right | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-logic-20261118` | left | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-logic-20261118` | right | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-uninit-slot-20261118` | left | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-uninit-slot-20261118` | right | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-frame-overrun-20261118` | left | `filemap_get_entry` | **refused** | **-13** | -13 |
+| `case2-v-frame-overrun-20261118` | right | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-uninit-byte-20261119` | left | `filemap_get_entry` | **refused** | **-13** | -13 |
+| `case2-v-uninit-byte-20261119` | right | `filemap_get_entry` | **verified** | 0 | 0 |
+| `case2-v-memerr-allocpid-20261118` | left | `alloc_pid` | **refused** | **-2** | -2 |
+| `case2-v-memerr-allocpid-20261118` | right | `alloc_pid` | **pipeline_bug** | **-2** | -2 |
+| `case2-v-logic-allocpid-20261118` | left | `alloc_pid` | **refused** | **-2** | -2 |
+| `case2-v-logic-allocpid-20261118` | right | `alloc_pid` | **pipeline_bug** | **-2** | -2 |
+
+Reading it: four `filemap_get_entry` injections are **admitted as verified with `verified_error` 0**, two are
+**refused by the verifier with `-13`** while their own control side stays verified, and the two `alloc_pid`
+injections fail on **both** sides with `-2`. `-2` is `ENOENT` from the loader's own stack-size lookup
+(`runtime/link/image_link.c:276`, "no legacy compiler stack size for alloc_pid; kernel checks BTF frames"), so the
+`alloc_pid` rows are a **harness load failure**, not a verifier verdict and not a measured refusal: their left side
+carries `refused 1` only because the load never got as far as a tier. No `alloc_pid` injection is measured clean on
+this image, and the row above says so.
+
+`-13` is the verifier's own `-EACCES`, and each receipt carries the sentence in its own `rejection` field:
+`frame-overrun` reads **"combined stack size of 1 calls is 8808. Too large"** (`verification time 47689 usec, stack
+depth 8784, processed 6910 insns`), and `uninit-byte` reads **"invalid read from stack ..."** after naming the
+options it relies on (`func#0 relies on verifier option C; name='filemap_get_entry'`, then `option D`). Both are
+the verifier rejecting the variant on its first pass, which is what `--verified-only` shows as a refusal instead of
+the trusted retry job 1353 used.
