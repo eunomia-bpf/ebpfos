@@ -36,8 +36,9 @@ def bitcode_names(*paths):
 class ProviderLowering:
     """One make writer, batching imports discovered by concurrent packages."""
 
-    def __init__(self, census, jobs):
+    def __init__(self, census, jobs, *, build=True):
         self.census, self.jobs = Path(census), jobs
+        self.build = build
         self.ready, self.pending = set(), set()
         self.condition = threading.Condition()
         self.active, self.error = False, None
@@ -45,6 +46,9 @@ class ProviderLowering:
     def require(self, units):
         required = set(units)
         with self.condition:
+            if not self.build:
+                self.ready.update(required)
+                return
             self.pending.update(required - self.ready)
             self.condition.notify_all()
             while not required <= self.ready:
@@ -122,7 +126,8 @@ class Inputs:
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False,
             reuse_lowered=None, reuse_prepared=None, refresh_symbols=False, reemit_codegen=False,
             providers=None, native_symbols=None, selection=None, finalize_entry=None,
-            codegen_options=('--source-invariants',), report_output=None, object_arguments=None):
+            codegen_options=('--source-invariants',), report_output=None, object_arguments=None,
+            build_providers=True):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     # Focused class iterations update the same canonical unit products, while
@@ -191,7 +196,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     def native_entry(name):
         return (functions[name][0] if len(set(functions[name])) == 1 else '') if name in functions else None
 
-    provider_lowering = ProviderLowering(census, jobs)
+    provider_lowering = ProviderLowering(census, jobs, build=build_providers)
     ready_providers = provider_lowering.ready
     make_providers = (census/'stages.mk').is_file()
 
@@ -416,6 +421,8 @@ def main():
                         help='reuse a retained AOT preparation directory instead of copying its lowered units')
     parser.add_argument('--reuse-prepared', type=Path,
                         help='retain successful emitted inputs and retry every packaging/codegen refusal')
+    parser.add_argument('--reuse-providers', dest='build_providers', action='store_false',
+                        help='import retained provider lowered IR without invoking the Source unit producer')
     parser.add_argument('--refresh-symbols', action='store_true',
                         help='repair finite pointer result codecs and retain other prepared objects')
     parser.add_argument('--reemit-codegen', action='store_true',
@@ -432,6 +439,7 @@ def main():
     prepare(args.census, args.native, args.output, args.compiler.resolve(), args.codegen.resolve(),
             jobs=args.jobs, init_only=args.init_only,
             reuse_lowered=args.reuse_lowered, reuse_prepared=args.reuse_prepared,
+            build_providers=args.build_providers,
             refresh_symbols=args.refresh_symbols, reemit_codegen=args.reemit_codegen,
             providers=args.providers, native_symbols=args.native_symbols, object_arguments=args.object_arguments,
             selection=set(json.loads(args.selection.read_text())['functions']) if args.selection else None)

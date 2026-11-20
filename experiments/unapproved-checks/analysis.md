@@ -971,3 +971,17 @@ on the recorded cleanup kernels with their matching named-string AOT structures.
 That host evidence does not assert a pass at the old pin. CORE's post-boot
 cut-pin update resolves this temporary cross-checkout test/API mismatch; no
 second old-kernel implementation or second kernel tree is introduced here.
+
+Post-cut census preparation exposed a tool defect: RETAINED_ONLY suppressed
+the top-level Source target, while ProviderLowering.require could still invoke
+units.mk for imported providers. A changed Native can invalidate those stages,
+so earlier readiness notes overstated the no-Source guarantee. The existing
+packager now accepts --reuse-providers, selected by retained make readers. It
+imports the same retained lowered.bc through the existing dependency protocol
+without invoking its producer. Normal image production keeps its current
+provider builds. Actual file/compilation failures remain actual failures; no
+new admission check, pipeline, hash, unit copy or measurement definition is
+introduced. The existing provider-import fixture now keeps lowered x*17 beside
+a newer Source x*19 and must package x*17 without a make, preserving lowered
+bytes/mtime. The existing make-graph test covers retained and normal arguments.
+Focused queued host confirmation follows; no production unit or image ran.
