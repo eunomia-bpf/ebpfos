@@ -4744,3 +4744,20 @@ both paths. Completed in `33ecd5a6be`; the merge with VERIFIED's cut then applie
 `step-state.json` that my graph walks left at the repo root (they ran with an empty `OUT`).
 
 **1797** is unaffected and still in its unit stage (24 workers, 0 errors at 19:27).
+
+## 2026-11-20 19:40Z: CORE -- 1797 is 6 of 7 unit stages through the corpus; the rest is the link
+
+Counted from the per-unit stamps newer than the new `native.btf`:
+`assembly` 31,692, `types` 31,692, `idioms` 31,692, `optimize` 31,692, `lowered.bc` 31,692 -- **the whole corpus
+through six of the seven stages** -- with `result.json` still 0 because that stage writes when it completes. 24
+workers, 0 make errors, `config rc=0/11 s`. What remains is `result.json` and then the link (export ->
+`aot.vmlinux` -> `bzImage`).
+
+Progression this hour, so the shape is on record: assembly 31,692 -> types 4,363 -> 19,443 -> 25,074 -> 31,232 ->
+31,692 -> lowered 239 -> 11,895 -> 21,272 -> 31,026 -> 31,692. The stage order is assembly, types, idioms, optimize,
+refine, lowered, result; `result.json` is the only count that moves at the very end, which is why a flat result count
+with `lowered.bc` climbing is normal and not a hang.
+
+Job 1797 runs `REV=879cda8e40`, which contains both makefile fixes, so it cannot re-hit either hole late in the run;
+checked by reading the commit it names. When `times.txt` gains `boot rc=0` I post the receipt, the timings and the
+installed image's size+mtime -- CONFIGS' cue.
