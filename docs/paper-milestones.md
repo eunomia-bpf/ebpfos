@@ -833,12 +833,16 @@ redefines them. Every row below is read from
 the kernel column is the gitlink `git ls-tree <attempt commit> kernel`, and the image
 column is the attempt's recorded `definition_image` (or the `image_times` block where
 that block names a file and its size). The sweep-cut column names the point in the
-unapproved-check clean-up at which that configuration's image was built. Every one of the
-four current images was built before the clean-up started, so every cell reads "before"
-today; the column exists because the two configurations still to be built (04-isolation and
-03-filesystems) are built after the cut, and a verified share measured before the sweep is
-not directly comparable with one measured after it (coordinator, 2026-11-20 06:18; audit
-2026-11-20 06 finding 5).
+unapproved-check clean-up at which that configuration's image was built. The clean-up
+began with `51a54a96bb` at 2026-11-20T02:16:03Z, the commit that recorded the operator's
+2026-11-20 words "改成我没说的都禁止加, 去把所有我没批准的都删掉"; it deletes the first
+rows of `experiments/unapproved-checks/tools.csv`. Every image in the table predates that
+commit, which is why every cell reads "before" (02-network's at 2026-11-19T20:19:05Z,
+01-minimal's at 11-19 05:52, 04-isolation's at 11-19 before 05:52, 03-filesystems' on
+11-13). 04-isolation and 03-filesystems are rebuilt after the cut, so their new images
+will read "after" and a verified share measured on one side is not directly comparable
+with one measured on the other (coordinator, 2026-11-20 06:18; audit 2026-11-20 06
+finding 5).
 
 | Configuration | Attempt | Kernel (gitlink at the receipt commit) | Sweep cut | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
 |---|---|---:|---|---|---:|---:|---:|---:|---:|---:|
