@@ -75,18 +75,8 @@ int main(int argc, char **argv)
 		rc = libbpf_get_error(object);
 	}
 	if (!rc && strcmp(argv[5], "ordinary")) {
-		struct bpf_map *map;
 		if (argc == 7)
 			fields.types = bpf_object__btf(object);
-		/* Preserve initialization and rodata freeze without an optional
-		 * userspace alias that violates component-map ownership at load. */
-		bpf_object__for_each_map(map, object) {
-			if (!bpf_map__is_internal(map))
-				continue;
-			rc = bpf_map__set_map_flags(map, bpf_map__map_flags(map) & ~BPF_F_MMAPABLE);
-			if (rc)
-				break;
-		}
 	}
 	if (!rc) {
 		struct bpf_program *prog;

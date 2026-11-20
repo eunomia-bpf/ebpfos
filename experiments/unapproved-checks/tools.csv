@@ -304,3 +304,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/aot/batch_control.py:101,Turns recorded row loss OOM or verdict changes into an additional output gate,none,deleted
 51a54a96bb,tools/aot/replay_batch.py:44,Refuses an empty diagnostic selection before rendering its report,none,deleted
 51a54a96bb,tools/aot/replay_batch.py:71,Turns recorded verdict loss or missing rows into an additional report result gate,none,deleted
+51a54a96bb,runtime/link/component_version.c:167,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted
+51a54a96bb,runtime/link/image_link.c:624,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted
+51a54a96bb,tools/componentizer/whole_kernel/batch_load.cpp:71,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted
+51a54a96bb,tools/componentizer/native_set/protocol_load.c:86,Overrides upstream map flags to enforce additional exclusive-ownership policy,none,deleted

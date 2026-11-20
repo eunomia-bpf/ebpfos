@@ -597,14 +597,6 @@ static int load_object_attempt(struct object *object)
  /* Table markers use the same provider-BTF layout as component versions. */
  struct bpf_map *map;
  bpf_object__for_each_map(map, object->bpf) {
-  /* This loader exposes program/map descriptors, not skeleton data pointers.
-   * A persistent writable userspace mapping would prevent the first
-   * component from owning its private provider storage.
-   */
-  if (bpf_map__is_internal(map)) {
-   rc = bpf_map__set_map_flags(map, bpf_map__map_flags(map) & ~BPF_F_MMAPABLE);
-   if (rc) return rc;
-  }
   if (bpf_map__type(map) == BPF_MAP_TYPE_OPERATIONS) {
    rc = prepare_image_table(object, map);if (rc) return rc;
   }

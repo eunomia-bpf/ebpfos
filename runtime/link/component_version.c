@@ -164,14 +164,6 @@ int rt_component_version_open(const char *path, const char *const *members, size
  v->skeleton->sz = sizeof(*v->skeleton);v->skeleton->name = "component";
  v->skeleton->data = v->data;v->skeleton->data_sz = status.st_size;v->skeleton->obj = &v->object;
  error = bpf_object__open_skeleton(v->skeleton,NULL);if (error) goto fail;
- /* This library exposes program fds, not writable skeleton data pointers.
-  * Keep private component state exclusively program-owned: libbpf's default
-  * userspace mmap would otherwise prevent verifier ownership at load time. */
- struct bpf_map *data_map;
- bpf_object__for_each_map(data_map,v->object) if (bpf_map__is_internal(data_map)) {
-  error=bpf_map__set_map_flags(data_map,bpf_map__map_flags(data_map)&~BPF_F_MMAPABLE);
-  if(error)goto fail;
- }
  bpf_object__for_each_program(program,v->object) {
   const char *section = bpf_program__section_name(program);
   struct member *member;const char *target;int native = !strncmp(section,"component.native/",17);
