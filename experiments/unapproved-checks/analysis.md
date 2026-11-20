@@ -252,3 +252,18 @@ argument mapping: its argument list takes `--inputs <prepared-directory>` and
 `--methods-only`. The emitted run config records that mode. This makes the
 prepared method check runnable through the existing pytest command when its
 new-kernel inputs are available; it does not build those inputs or an image.
+
+The result table also includes the original runner-argument failure1031 before
+compilation. Its actual parent/kernel identities come from the worker log.
+Job1036 had two descriptions of the same observation; the summary now retains
+one row using its existing job/revision/raw-path identity. Both summaries'
+history and all raw remain available.
+
+The current inventory remains incremental. Its two explicit open entries are
+the fixed-size entry jump and original caller displacement encoders; a short
+conditional branch cannot be widened by overwriting its following instruction.
+The PLT path has allocated space for its absolute form and has already been
+fixed. Further review must distinguish actual upstream operation failures and
+positive ABI/type classification from extra project admission predicates; an
+observed safety property is not an approving operator sentence. No final
+upstream-diff-completeness claim or new-kernel census is made here.
