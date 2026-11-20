@@ -45,3 +45,4 @@ efdd7afa3d,3f628f8af,1073,Configured eBPFOS objects plus parallel enabled ftrace
 fcbf6f0610,1de2715d9,1074,Configured BTF and verifier objects after deletion of inactive argument and result admission queries,0,9.37,raw/steps-kernel-inactive-result-walks-20261120,0
 68e5f40798,1e2ffc4e2,1075,Configured verifier object after deletion of leftover optional field-metadata refusal,0,9.37,raw/steps-kernel-field-metadata-refusal-20261120,0
 05c2abd043,4509829e2,1076,Configured verifier object after deletion of redundant native hidden-result preflights,0,9.36,raw/steps-kernel-hidden-result-preflights-20261120,0
+2fd3e9b92d,60387e3a4,1077,Verifier compilation failed on an incorrect old register-offset field assumption before the host fixture ran,2,5.45,raw/steps-kernel-hidden-result-clobber-controls-20261120,0
