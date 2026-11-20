@@ -124,4 +124,12 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
   source.write_text('#include <assert.h>\n#include "generated.c"\nint main(void){struct old_record a={.reserved=9,.value=11};struct new_record z;assert(!rt_migrate_forward(&a,&z));assert(!z.reserved&&z.value==11);z.reserved=3;z.value=17;assert(!rt_migrate_reverse(&z,&a));assert(a.reserved==3&&a.value==17);return 0;}\n')
   subprocess.check_output(list(map(str,['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test'])),text=True,stderr=subprocess.STDOUT)
   subprocess.check_output([d/'test'],text=True,stderr=subprocess.STDOUT)
- print(json.dumps(dict(**counts,**const_counts,zero_population_tail_copies=2,const_pointer_copies=2,pointer_addition_copies=3,same_fieldset_copies=2,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))
+  # Tags remain in the C declaration; scalar copies use the C compiler's
+  # assignment semantics instead of a generator-side primitive whitelist.
+  header.write_text('typedef unsigned long tagged __attribute__((btf_type_tag("domain")));\nstruct old_record {tagged value;double scalar;};\nstruct new_record {unsigned long reserved;tagged value;double scalar;};\n')
+  subprocess.check_output(list(map(str,['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o'])),text=True,stderr=subprocess.STDOUT)
+  subprocess.check_output(list(map(str,argv)),text=True,stderr=subprocess.STDOUT)
+  source.write_text('#include <assert.h>\n#include "generated.c"\nint main(void){struct old_record a={.value=19,.scalar=1.25};struct new_record z;assert(!rt_migrate_forward(&a,&z));assert(z.value==19&&z.scalar==1.25&&!z.reserved);z.value=29;z.scalar=2.5;assert(!rt_migrate_reverse(&z,&a));assert(a.value==29&&a.scalar==2.5);return 0;}\n')
+  subprocess.check_output(list(map(str,['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test'])),text=True,stderr=subprocess.STDOUT)
+  subprocess.check_output([d/'test'],text=True,stderr=subprocess.STDOUT)
+ print(json.dumps(dict(**counts,**const_counts,zero_population_tail_copies=2,const_pointer_copies=2,pointer_addition_copies=3,same_fieldset_copies=2,tagged_scalar_copies=2,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_external_copies=16,scope='host generator diagnostics; no KVM admission claim')))

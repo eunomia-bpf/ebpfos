@@ -53,9 +53,8 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
  std::vector<Node> &nodes,std::set<unsigned> seen={},bool readonly=false,bool addressableContainer=true) {
  for(unsigned id=raw;id;) {
   auto *t=m.type(id);
-  if(btf_is_type_tag(t) || btf_is_decl_tag(t))throw std::runtime_error("qualified pointer domains require another migration policy");
   readonly|=btf_is_const(t);
-  if(!btf_is_mod(t) && !btf_is_typedef(t))break;
+  if(!btf_is_mod(t) && !btf_is_typedef(t) && !btf_is_type_tag(t))break;
   id=t->type;
  }
  unsigned id=m.resolve(raw);auto *t=m.type(id);
@@ -78,7 +77,7 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
   for(unsigned i=0;i<a->nelems;++i)walk(m,a->type,path+"["+std::to_string(i)+"]",offset+i*stride,nodes,seen,readonly);
   return;
  }
- if(!btf_is_struct(t))throw std::runtime_error("requires disjoint integer, pointer, array or struct members: "+path);
+ if(!btf_is_struct(t))return;
  // Named fields may themselves have anonymous struct types. Walk their
  // actual BTF IDs, rather than requiring a globally named layout for them.
  for(unsigned i=0;i<btf_vlen(t);++i) {
@@ -143,7 +142,7 @@ int main(int argc,char **argv) {
   std::vector<std::pair<Node,Node>> leaves;llvm::json::Array references;
   for(auto &n:before) {
    if(n.path.empty())continue;
-   auto *t=old.type(old.resolve(n.id));if(!btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t) && !n.pointer && !n.representation)continue;
+   auto *t=old.type(old.resolve(n.id));if((btf_is_array(t) || btf_is_struct(t)) && !n.representation)continue;
    auto match=std::find_if(after.begin(),after.end(),[&](const auto &m){return n.path==m.path;});
    if(match==after.end())throw std::runtime_error("missing retained leaf: "+n.path);
    leaves.push_back({n,*match});

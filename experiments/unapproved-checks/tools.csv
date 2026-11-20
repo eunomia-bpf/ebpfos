@@ -265,3 +265,5 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:19,Refuses recursive value metadata before C emission,none,deleted
 51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:46,Refuses retained value kinds by an alternate-emitter type whitelist,none,deleted
 51a54a96bb,tools/componentizer/migrate/typed_migration.cpp:83,Refuses additional or already retained defaulted fields by a cardinality precondition,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:60,Refuses tagged field domains before the actual C compiler,none,deleted
+51a54a96bb,tools/componentizer/migrate/contained_graph.cpp:92,Refuses terminal scalar kinds by a generator-side whitelist,none,deleted
