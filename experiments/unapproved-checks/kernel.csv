@@ -362,3 +362,5 @@ kernel/bpf/verifier.c,23207,7538567c23,Nullable argument-derived result retained
 kernel/bpf/verifier.c,23229,7538567c23,Nullable readonly BTF result retained a precision failure after its result contract check was removed,none,none,removed,2ea0b11ad
 kernel/bpf/verifier.c,23248,7538567c23,Declared null result retained a precision failure after its result contract check was removed,none,none,removed,2ea0b11ad
 kernel/bpf/verifier.c,23291,7538567c23,Boolean result retained an unused projection and precision failure after its value check was removed,none,none,removed,2ea0b11ad
+tools/bpf/resolve_btfids/native_set.h,106,7538567c23,Inactive native code-symbol eligibility preflight for duplicate symbols and section/type/size properties,none,none,removed,d10eadd83
+tools/bpf/resolve_btfids/native_set.h,132,7538567c23,Inactive optional prototype member duplicate and bitfield eligibility preflight,none,none,removed,d10eadd83
