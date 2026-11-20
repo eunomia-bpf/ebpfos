@@ -814,6 +814,16 @@ original sites:315 removed,27 retained KOperation semantic recognizers,
 encoder. No Native/base/image build, guest load or new definition verdict ran.
 Measurement definitions and census defaults remain unchanged.
 
+Kerneld4b63248f applies the same removal to the global-subprogram summary's
+hidden result. Its synthetic pointer/scalar write checks, unused bounds
+preflight and residual optional-metadata refusal propagation are removed.
+Both global summaries and native prototypes now use one stack-word state
+transfer after the existing clobber. The global result retains the declared
+read-only extent/stability facts in tracked pointer slots; missing metadata
+leaves the bytes unknown. No ordinary store opcode is manufactured or checked.
+The existing host node gains actual global-summary transfer controls, including
+an unavailable optional metadata result, reusing the same shims and stack model.
+
 Job1072 passed trampoline/entry object compilation and enabled PLT entry syntax
 on931bc20fe in6.36seconds. Kernel3f628f8af deletes uncalled pointer-view/task-view
 overlap predicates, the empty task/operations conflict callback and its repeated
