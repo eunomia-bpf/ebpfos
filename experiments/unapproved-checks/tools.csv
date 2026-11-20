@@ -455,3 +455,9 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/eval/whole_image/scope_report.py:25,Requires exact D compiled-name coverage before rendering source candidates,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_compiler_report.py:33,Refuses compiler comparisons containing names outside the baseline,none,deleted
 51a54a96bb,tools/eval/whole_image/scope_compiler_report.py:35,Refuses a compiler comparison whose before labels differ from baseline observations,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_records.py:21,Refuses an already written diagnostic CSV at an unapproved fixed byte threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_body_records.py:22,Refuses an already written diagnostic CSV at an unapproved fixed byte threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_native_report.py:16,Refuses an already written diagnostic CSV at an unapproved fixed byte threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/scope_callx_report.py:12,Refuses an already written diagnostic CSV at an unapproved fixed byte threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/module_readiness.py:56,Refuses an already written diagnostic CSV at an unapproved fixed byte threshold,none,deleted
+51a54a96bb,tools/eval/whole_image/hint_triage.py:32,Refuses an already written diagnostic CSV at an unapproved fixed byte threshold,none,deleted

@@ -13,8 +13,6 @@ from tools.common import json_lines
 
 def write(path, rows):
     write_table(path, rows)
-    if path.stat().st_size > 1024 * 1024:
-        raise ValueError('split oversized CSV: '+str(path))
 
 
 def parts(out, prefix, rows):

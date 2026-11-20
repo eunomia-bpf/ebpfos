@@ -53,7 +53,6 @@ def attempted(row): return row is not None and row.get('compilation_attempted') 
 def table(filename, rows, fields=None):
     if fields is None: fields=list(rows[0]) if rows else ['module']
     write_table(filename, rows, fields)
-    if filename.stat().st_size>1_000_000: raise ValueError('CSV exceeds 1 MB: '+str(filename))
 
 
 def table_parts(directory, prefix, records):

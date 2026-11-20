@@ -29,7 +29,6 @@ def csv_rows(p):
 def write(p,rows,fields=None):
  p.parent.mkdir(parents=True,exist_ok=True)
  write_table(p,rows,fields or None)
- assert p.stat().st_size<=1000000,p
 
 def decision(message,category=''):
  """A fact obligation is conditional; unsupported operations stay separate."""

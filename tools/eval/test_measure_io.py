@@ -101,20 +101,10 @@ class MeasurementIOAssertions:
             header = root/'header.csv'
             scope_failures.write(header, [], ['value', 'name'])
             self.assertEqual(header.read_text(), 'value,name\n')
-            for writer, error in [(scope_records.table, ValueError),
-                                  (scope_body_records.table, AssertionError),
-                                  (scope_native_report.write, ValueError),
-                                  (scope_callx_report.write_csv, ValueError),
-                                  (module_readiness.table, ValueError),
-                                  (hint_triage.write, AssertionError)]:
-                with self.assertRaises(error):
-                    writer(header, [dict(value='x'*1_048_577)])
-                self.assertGreater(header.stat().st_size, 1_000_000)
-            # The legacy reports use both decimal MB and binary MiB limits.
-            for writer in (scope_native_report.write, scope_callx_report.write_csv):
-                writer(header, [dict(value='x'*1_000_001)])
-            with self.assertRaises(ValueError):
-                module_readiness.table(header, [dict(value='x'*1_000_001)])
+            for writer in (scope_records.table,scope_body_records.table,scope_native_report.write,
+                           scope_callx_report.write_csv,module_readiness.table,hint_triage.write):
+                writer(header,[dict(value='x'*1_048_577)])
+                self.assertGreater(header.stat().st_size,1_000_000)
             for writer in (scope_snapshot.write, hint_triage.write):
                 writer(header, rows, [])
                 self.assertEqual(header.read_text(), expected)

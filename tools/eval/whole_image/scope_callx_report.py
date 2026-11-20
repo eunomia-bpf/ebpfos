@@ -9,8 +9,6 @@ from tools.common import json_lines
 
 def write_csv(path, rows):
     write_table(path, rows)
-    if path.stat().st_size > 1024 * 1024:
-        raise ValueError('split the CSV: ' + str(path))
 
 
 def tier(record):

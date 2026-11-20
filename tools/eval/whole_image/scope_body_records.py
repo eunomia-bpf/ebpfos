@@ -19,7 +19,6 @@ def packed(path,data):
 
 def table(path,rows):
     write(path, rows)
-    assert path.stat().st_size<=1000000,path
 
 
 def write_tiers(config, raw, out, tier_raw):

@@ -18,8 +18,6 @@ def packed(path, value):
 
 def table(path, records):
     write(path, records)
-    if path.stat().st_size > 1_000_000:
-        raise ValueError('CSV exceeds repository limit: '+str(path))
 
 
 def main():
