@@ -714,7 +714,7 @@ class MeasurementIOAssertions:
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,
             scope_results, scope_report, scope_compiler_report, scope_callx_report,
-            scope_failures, scope_argument_records, object_closure,scope_interval)
+            scope_failures, scope_argument_records, object_closure,scope_interval,scope_records,scope_source_arguments)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             def lines(path, values):
@@ -976,6 +976,30 @@ class MeasurementIOAssertions:
             self.assertEqual(whole['originals']['before_label_disagreements'],'1')
             self.assertEqual(whole['unclassified']['compiled'],'1')
             self.assertEqual(whole['unclassified']['compiler_gains'],'0')
+            # Metadata reports preserve partial/outside observations without
+            # declaring their source compilation or input bytes verified.
+            lines(raw/'A-source.jsonl.gz',[dict(function='outside',status='observed',A_candidates=1)])
+            with patch.object(sys,'argv',['source-arguments','--config',str(config),'--source',str(root/'unused.bc'),
+                    '--tool','/usr/bin/true','--work',str(root/'metadata-work'),'--raw',str(raw),'--report',str(out),'--mode','A','--read-saved']),patch('sys.stdout',io.StringIO()):
+                scope_source_arguments.main()
+            metadata=scope_interval.read(raw/'A-source-summary.json.gz')
+            self.assertEqual(metadata['originals'],0);self.assertEqual(metadata['unobserved_originals'],2)
+            self.assertEqual(metadata['unclassified_rows'],1);self.assertEqual(metadata['compiled_originals'],0)
+            unit_folder=root/'metadata-units';unit_folder.mkdir();(unit_folder/'1.bc.gz').write_bytes(gzip.compress(b'synthetic metadata input'))
+            empty_units=root/'empty-units';empty_units.mkdir()
+            from types import SimpleNamespace
+            observed_rows=[dict(id=99,function='outside',scope_record_status='absent')]
+            command=SimpleNamespace(stdout=(json.dumps(observed_rows[0])+'\n').encode(),stderr=b'',returncode=0,check_returncode=lambda:None)
+            empty_command=SimpleNamespace(stdout=b'',stderr=b'',returncode=0,check_returncode=lambda:None)
+            metadata_report=root/'metadata-report'
+            with patch.object(sys,'argv',['scope-records','--tool','/usr/bin/true','--source',str(source),
+                    '--frozen',str(root/'frozen.json.gz'),'--raw',str(root/'metadata-raw'),'--work',str(root/'metadata-work'),
+                    '--out',str(metadata_report),'--units','same='+str(unit_folder),'--units','same='+str(empty_units)]),                    patch.object(scope_records.subprocess,'run',side_effect=[command,empty_command]),patch('sys.stdout',io.StringIO()):
+                scope_records.main()
+            observed=table(metadata_report/'same-functions-00.csv')[0]
+            self.assertEqual(observed['function'],'outside');self.assertEqual(observed['input_bytes_unchanged'] if 'input_bytes_unchanged' in observed else '', '')
+            self.assertEqual(table(metadata_report/'results.csv')[0]['input_bytes_unchanged'],'')
+            self.assertTrue((root/'metadata-raw/same-1.jsonl.gz').exists())
             # The indirect-call report skips false records in both inventories.
             lines(source/'scope/context-records.jsonl.gz', [None, {},
                 dict(function='μ,f', D_candidate=True)])

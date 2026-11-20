@@ -52,5 +52,6 @@ def main():
                          if n in baseline and baseline[n]['compiled'] is False)for scope,names in cohorts.items()}
     total=counts['originals']+counts['helpers']
     write(a.report/'baseline-compiler-classes.csv',[dict(rank=i+1,failure_class=c,functions=n,
-        originals=counts['originals'][c],helpers=counts['helpers'][c])for i,(c,n)in enumerate(total.most_common())])
+        originals=counts['originals'][c],helpers=counts['helpers'][c])for i,(c,n)in enumerate(total.most_common())],
+          ['rank','failure_class','functions','originals','helpers'])
     print(json.dumps(rows),flush=True)

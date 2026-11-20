@@ -18,7 +18,6 @@ def main():
     p.add_argument('--mode',choices=['A','B'],required=True);p.add_argument('--read-saved',action='store_true')
     p.add_argument('--prepared',action='store_true',help='Allow generated helper definitions in prepared input')
     a=p.parse_args();config=json.loads(a.config.read_text());work=a.work.resolve();raw=a.raw.resolve();mode=a.mode
-    if work.is_relative_to('/workspaces'):p.error('compiler scratch must be on node disk')
     work.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True);a.report.mkdir(parents=True,exist_ok=True)
     saved=raw/(mode+'-source.jsonl.gz')
     if not a.read_saved:
@@ -35,20 +34,23 @@ def main():
             r=json.loads(line);baseline[r['function']]={k:r[k]for k in ['id','compiled','compiler_stage']}
     all_rows=rows
     if a.prepared:rows=[row for row in rows if row['function']in baseline]
-    if len(rows)!=len(baseline) or {r['function']for r in rows}!=set(baseline):
-        raise ValueError('source scan must retain every original function exactly once')
     compact=[]
     for row in rows:
-        compact.append(dict(**baseline[row['function']],function=row['function'],status=row['status'],
+        known=baseline.get(row['function'],dict(id=None,compiled=None,compiler_stage='unrecorded'))
+        compact.append(dict(**known,function=row['function'],status=row['status'],
             candidate_arguments=row.get(mode+'_candidates',0),changed_arguments=row.get('changed_arguments',0)))
-    compact.sort(key=lambda r:int(r['id']));columns=list(compact[0])
+    compact.sort(key=lambda r:(r['id'] is None,int(r['id']) if r['id'] is not None else 0))
+    columns=['id','compiled','compiler_stage','function','status','candidate_arguments','changed_arguments']
     for offset in range(0,len(compact),4000):
         with(a.report/f'{mode}-source-arguments-{offset//4000:02d}.csv').open('w')as stream:
             write_csv_stream(stream, compact[offset:offset+4000], columns)
-    summary=dict(option=mode,originals=len(rows),compiled_originals=sum(r['compiled']for r in compact),
+    summary=dict(option=mode,originals=sum(r['function'] in baseline for r in compact),
+        observed_rows=len(rows),unobserved_originals=len(set(baseline)-{r['function'] for r in compact}),
+        unclassified_rows=sum(r['compiled'] is None for r in compact),
+        compiled_originals=sum(r['compiled'] is True for r in compact),
         candidate_functions=sum(bool(r['candidate_arguments'])for r in compact),
-        candidate_compiled_functions=sum(bool(r['candidate_arguments'])and r['compiled']for r in compact),
-        candidate_uncompiled_stages=dict(Counter(r['compiler_stage']for r in compact if r['candidate_arguments']and not r['compiled'])),
+        candidate_compiled_functions=sum(bool(r['candidate_arguments']) and r['compiled'] is True for r in compact),
+        candidate_uncompiled_stages=dict(Counter(r['compiler_stage']for r in compact if r['candidate_arguments']and r['compiled'] is False)),
         auxiliary_functions=len(all_rows)-len(rows),
         statuses=dict(Counter(r['status']for r in compact)),
         admission_gain_measured=False,default_pipeline_changed=False,new_KVM_runs=0)
