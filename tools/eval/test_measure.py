@@ -558,7 +558,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             put('live/aot-view/run/transaction.json.gz',receipt)
             put('live/aot-view/run/during.stderr.gz',b'workload warning')
             measure.replacement_rows(*args)
-            self.assertIn('0', (p/'live/aot-view/measurement-comparison.csv').read_text())
+            self.assertIn('0', (raw/'live/aot-view/measurement-comparison.csv').read_text())
             put('live/aot-view/run-command.json.gz',dict(image='another-image'))
             measure.replacement_rows(*args)
             put('live/aot-view/run-command.json.gz',dict(image='aot'))
