@@ -784,3 +784,17 @@ def test_a_live_in_window_runs_in_the_boot_folder_it_was_published_to(tmp_path):
     measure = call.call_args.args[0]
     assert measure[2:5] == ['--function-events', str(journal), 'measure']
     assert '--resume' in measure
+    census = tmp_path/'saved-census'
+    with patch.object(aot_tree.subprocess,'call',return_value=0) as call:
+        assert aot_tree.live_in_window(tree,'02-network',out=out,census=census)==0
+    measure=call.call_args.args[0]
+    assert measure[measure.index('--verdicts')+1]==str(census)
+    assert measure[measure.index('--verdict-fallback')+1]==str(tree/'inputs/export/manifest.json')
+    workload=tmp_path/'workload.json';workload.write_text(json.dumps(dict(workloads={},extra_qemu_args=[])))
+    (tree/'raw').mkdir(exist_ok=True)
+    with patch.object(aot_tree,'modules',return_value=[]), patch.object(aot_tree.subprocess,'check_output',return_value='host-fixture\n'):
+        aot_tree.recipe(tree,'02-network',4,workload,census)
+    configuration=json.loads((tree/'inputs/measurement.json').read_text())
+    assert configuration['verdicts']==str(census)
+    assert configuration['verdict_fallback']==str(tree/'inputs/export/manifest.json')
+

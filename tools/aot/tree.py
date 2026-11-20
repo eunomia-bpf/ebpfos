@@ -126,7 +126,7 @@ def configuration_rung(tree):
     return json.loads(path.read_text()).get('measurement_rung') if path.is_file() else None
 
 
-def recipe(tree, rung, jobs, workload_path=None):
+def recipe(tree, rung, jobs, workload_path=None, census=None):
     """The B recipe consumed by tools.eval.measure after make links the image.
 
     A caller that states its rung wins over the tree's record, matching
@@ -171,8 +171,10 @@ def recipe(tree, rung, jobs, workload_path=None):
                   verification_records=records, export_records=records,
                   # The verifier's verdicts are a label the measurement joins to
                   # the image's placement by name (tools/eval/measure.py), never
-                  # a byte of the image: this manifest is where they come from.
-                  verdicts=str(exported/'manifest.json'),
+                  # a byte of the image. A named census supplies verifier
+                  # verdicts; the export manifest supplies remaining labels.
+                  verdicts=str(census if census is not None else exported/'manifest.json'),
+                  verdict_fallback=str(exported/'manifest.json'),
                   boot=boot, source_state=str(tree/'raw/source-state.json'), tree=str(tree),
                   input_scope='Persistent build tree '+str(tree)+', updated in place by tools/aot/tree.mk.')
     receipt = exported/'receipt.json'
@@ -353,6 +355,9 @@ def live_in_window(tree, rung, raw=None, census=None, verdicts=None, verdict_fal
     # manifest beside the batches is not, because the image-link path writes
     # it and labels every admitted body `trusted` (it cost the isolation row
     # its verified column). Offline, a census or manifest may be named.
+    if census is not None:
+        verdicts = verdicts or census
+        verdict_fallback = verdict_fallback or tree/'inputs/export/manifest.json'
     census = Path(census) if census else tree/'inputs/export'
     if step('live-config', [sys.executable, '-m', 'tools.aot.tree', 'live-config',
                             '--tree', str(tree), '--census', str(census)]):
@@ -394,7 +399,7 @@ def main():
     parser.add_argument('--workload', type=Path, help="the rung's workload; default experiments/aot/a3d/rungN/config.json")
     parser.add_argument('--jobs', type=int, default=16)
     parser.add_argument('--census', type=Path,
-                        help='the census whose verdicts a live plan names (live-config)')
+                        help='the census whose verdicts the recipe or live plan names')
     parser.add_argument('--wait-for', type=Path, help='marker a rung switch waits for (wait-and-build)')
     parser.add_argument('--timeout', type=int, default=0,
                         help='seconds to wait for the marker; 0 waits without limit')
@@ -422,7 +427,7 @@ def main():
         selected = args.rung or configuration_rung(tree)
         config(tree, args.kernel, selected, args.extra_fragment)
     elif args.step == 'recipe':
-        recipe(tree, args.rung, args.jobs, args.workload)
+        recipe(tree, args.rung, args.jobs, args.workload, args.census)
     elif args.step == 'live-config':
         live_config(tree, args.census)
     elif args.step == 'rung':
