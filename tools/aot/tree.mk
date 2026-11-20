@@ -172,6 +172,17 @@ $(RAW)/native.btf.stamp: $(IN)/native.vmlinux
 	touch $@
 $(IN)/native.btf: $(RAW)/native.btf.stamp ;
 
+# The source-layout plugin is a prerequisite of the stages below, so it needs a
+# rule of its own: `lower_unit --tools` installed it from inside a recipe, and
+# under -j make then reported "No rule to make target .../types.so, needed by
+# .../native-sections.tsv" whenever a Native relink made that fact stale before
+# the tools recipe had run (job 1795, 2026-11-20). The recipe writes through
+# write_if_changed semantics in the installer, so an unchanged tool keeps its
+# time and wakes nothing downstream.
+$(C)/types.so: tools/componentizer/btf/btf_model.cpp tools/toolchain/targets.cmake
+	mkdir -p $(C)
+	$(PYTHON) -m tools.toolchain types.so --output $@
+
 # The one fact packaging reads out of native.o: each function's section. It is
 # written through write_if_changed, so a relink that adds no section keeps the
 # file and its time and re-packages nothing, while a real section change still
