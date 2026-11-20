@@ -451,3 +451,10 @@ retained configuration nor an image/base. Job1053 stopped before parsing:
 KERNEL was relative to the repository, while the syntax recipe changes to
 the build directory. The recipe now expands the source path to an absolute
 path before changing directories. The1.24-second failure is retained.
+
+Job1054 stopped at the enabled x86 ftrace header: the retained disabled-tracer
+command omits Kbuild's -DCC_USING_FENTRY/-mfentry pair. The ftrace control now
+uses that actual compiler feature pair, as kernel/Makefile1044-1047 does.
+The grouped syntax target runs its three compilers with parallel make inside
+one pipeline step, preserving the pipeline's serial stage ordering. The
+1.24-second setup failure remains recorded; no product source was changed.

@@ -123,11 +123,15 @@ kops-entry-branch-controls: kops-operations-methods-objects
 
 # Compiler-only controls use the retained Kbuild flags without writing objects
 # or changing .config. Independent feature paths run through parallel make.
-.PHONY: kops-ftrace-syntax kops-plt-entry-syntax kops-plt-view-syntax
+.PHONY: kops-dormant-syntax kops-ftrace-syntax kops-plt-entry-syntax kops-plt-view-syntax
+kops-dormant-syntax:
+	$(MAKE) -j$(JOBS) -f tools/aot/tree.mk T=$(T) \
+	  kops-ftrace-syntax kops-plt-entry-syntax kops-plt-view-syntax
 # Compile the dormant branches without an object or a configuration update.
 kops-ftrace-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
-	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE $(abspath $(KERNEL))/kernel/trace/ftrace.c
+	  -DCONFIG_FUNCTION_TRACER -DCONFIG_DYNAMIC_FTRACE -DCC_USING_FENTRY -mfentry \
+	  $(abspath $(KERNEL))/kernel/trace/ftrace.c
 kops-plt-entry-syntax:
 	cd $(T)/build && clang-18 @$(CURDIR)/experiments/unapproved-checks/kernel-syntax.rsp \
 	  -DCONFIG_EBPFOS_PLT $(abspath $(KERNEL))/kernel/ebpfos/function_entries.c
