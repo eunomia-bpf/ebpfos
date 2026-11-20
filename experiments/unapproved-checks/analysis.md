@@ -303,3 +303,11 @@ stub and inactive origin/provenance comparisons whose two arms both returned
 success. Ordinary register-read checks, nullable precision propagation, upstream
 return handling and KOperation protections retain their current behavior.
 The CSV distinguishes the traversal's actual failure path from inactive code.
+
+`4a981ccab` removes additional native pointer-word layout refusals on unresolved
+or zero-stride array elements and unresolved embedded member extents. Such a
+query supplies no pointer-word descriptor for the unknown span; it grants no
+pointer capability and no fabricated memory extent. The enclosing ordinary
+BTF/ABI operations and verifier still report their own results. This is the
+same conservative descriptor treatment used for unknown native pointee sizes,
+not an extra ordinary-code admission rule. Focused object confirmation follows.
