@@ -5421,3 +5421,26 @@ whichever one the live's population matches -- so the pair must be named, not as
 **CONFIGS' 1802 matters here:** its width fix (`4c0f229d85`, 6 workers × `-smp 4` = 24 vCPUs) targets exactly the
 1,069 signalled loads and any that were starved, so 1802's `incomplete` should be smaller. That is the comparison worth
 making when it finishes: same kernel, same image, fewer lost loads.
+
+## 2026-11-20 22:52Z: CORE -- 1799 and 1802 are comparable except for the width, which makes the comparison clean
+
+Checked the two submissions side by side, because a comparison is only worth making if the variable is the only one that
+moved:
+
+| | 1799 | 1802 |
+|---|---|---|
+| command | `verified-census`, same `CENSUS_DIR` form | identical |
+| `JOBS` | 12 | 12 |
+| group | kvm | kvm |
+| memory | 24 GiB | **48 GiB** |
+| guests observed | 3 (`4c0f229d85`'s width at 24 GiB) | **6**, each at ~300% CPU (= its own `-smp 4`) |
+
+So 1802 differs from 1799 in exactly the dimension CONFIGS' fix (`4c0f229d85`) controls -- memory, hence batch width --
+with the same command, the same kernel (`c6426300d8`), the same image (20:18, `aot.bzImage` 6,538,240 B) and the same
+census settings. **That makes "did more width recover the 1,069 signalled loads" a clean question**, which is the one
+worth answering; the verdict split alone would not be, since 1799's `verified` 11,492 and the old row's 22,061 are
+different measurements (22:45Z).
+
+1802 state at 22:52: started 22:34:06Z, 6 guests running at ~300% CPU each, batch dirs through 004, no `progress.json`
+yet (it is written at completion). Next from me is reading its `entries.csv` split against 1799's and naming which
+population the row's `verified` cell describes.
