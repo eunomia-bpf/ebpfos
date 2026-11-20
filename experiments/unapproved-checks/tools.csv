@@ -742,7 +742,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,tools/componentizer/migrate/object_roots.h:199,Remaining: opaque field relocation needs matching source pointer ABIs,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:202,Remaining: opaque additions need a side-field initialization/lifetime policy,none,pending
 51a54a96bb,tools/componentizer/migrate/object_roots.h:207,Remaining: opaque field representation requires migration,none,pending
-51a54a96bb,tools/componentizer/migrate/object_roots.h:273,Remaining: unaccounted opaque state access needs another layout policy,none,pending
+51a54a96bb,tools/componentizer/migrate/object_roots.h:273,Whole-module closure precondition over independent opaque state accesses,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:20,object side fields require matching little-endian 64-bit pointer ABIs,none,deleted
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:41,Remaining: original owner function has no data-slot load,none,pending
 51a54a96bb,tools/componentizer/migrate/object_fields.cpp:48,Remaining: retained field representation changed,none,pending

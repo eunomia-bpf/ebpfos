@@ -93,7 +93,6 @@ int main(int argc,char **argv) {
     &plan.originalCalls.calls,&plan.originalCalls.arguments);
    source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
   }
-  completeFieldViews(*after,ownerViews);
   
   // Native fields already use the live offsets. BPF preserve-access intrinsics
   // need the normal pipeline, including those present in the original input.
@@ -103,7 +102,7 @@ int main(int argc,char **argv) {
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"relocations",std::move(rewritten)},
    {"mode",Triple(after->getTargetTriple()).isBPF()?"bpf-core":"native-layout"},
-   {"scope","scalar accesses and retained pointer loads of static records, record arguments and source-discovered opaque owner slots; BPF uses standard libbpf CO-RE, Native uses live field offsets; original pointer contracts retained; no side storage or epoch"}})<<'\n';
+   {"scope","scalar accesses and retained pointer loads of static records, record arguments and source-discovered opaque owner slots; BPF uses standard libbpf CO-RE, Native uses live field offsets; only discovered roots are relocated; independent source allocations retain their representation; no complete source or lifetime proof; no side storage or epoch"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
   if(io)return 2;

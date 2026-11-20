@@ -34,7 +34,7 @@ word unrelated(void){return untouched.pointer!=0;}
 
     # A conservative original alignment reaches the real Native backend.
     native_old=source('native-old','word value;word other;',triple='x86_64-unknown-linux-gnu')
-    native_new=source('native-new','word other;word value;',triple='x86_64-unknown-linux-gnu',record='renamed_object')
+    native_new=source('native-new','word other;word value;',triple='x86_64-unknown-linux-gnu',record='renamed_object',extra='word independent(struct renamed_object *p){struct renamed_object local={.value=13,.other=17};asm volatile("" : : "r"(&local) : "memory");return p->value+local.other;}')
     text=subprocess.check_output(['llvm-dis-18',native_old,'-o','-'],text=True)
     line=next(line for line in text.splitlines() if line.startswith('@state ='))
     lowered=re.sub(r'align \d+','align 1',line);assert lowered!=line
@@ -56,7 +56,7 @@ word unrelated(void){return untouched.pointer!=0;}
     emitted=subprocess.check_output(['llvm-dis-18',output,'-o','-'],text=True)
     assert any('atomicrmw' in line and 'align 1' in line for line in emitted.splitlines())
     main=tmp_path/'native-main.c'
-    main.write_text('typedef unsigned long word;struct object {word value,other;};struct object state={5,19};word update(word);int main(void){return update(7)!=69 || state.value!=12 || state.other!=19;}')
+    main.write_text('typedef unsigned long word;struct object {word value,other;};struct object state={5,19};word update(word);struct current {word other,value;};word independent(struct current*);int main(void){struct current value={29,23};return update(7)!=69 || state.value!=12 || state.other!=19 || independent(&value)!=40;}')
     executable=tmp_path/'native-check'
     subprocess.run(['clang-18',output,main,'-latomic','-o',executable],check=True)
     subprocess.run([executable],check=True)

@@ -5,17 +5,6 @@
 #include "../component_link/unit_types.h"
 
 namespace {
-bool containsState(DIType *type,DICompositeType *state,std::set<DIType *> &seen) {
- if(!type||!seen.insert(type).second)return false;
- if(type==state)return true;
- if(auto *derived=dyn_cast<DIDerivedType>(type))return containsState(derived->getBaseType(),state,seen);
- if(auto *record=dyn_cast<DICompositeType>(type)) {
-  if(containsState(record->getBaseType(),state,seen))return true;
-  for(auto *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
-   if(containsState(member->getBaseType(),state,seen))return true;
- }
- return false;
-}
 DICompositeType *description(Module &module,StringRef name) {
  DICompositeType *result=nullptr;
  for(auto *record:component_link::sourceRecords(module))
@@ -216,58 +205,5 @@ FieldViews relocateOwnerFields(Module &before,Module &after,json::Array &report)
    plan.newShape,plan.oldFields,plan.memory,report,plan.owner->getName(),plan.slot,plan.argument);
  }
  return views;
-}
-void completeFieldViews(Module &module,const FieldViews &views) {
- if(views.newStates.empty())return;
- const auto &layout=module.getDataLayout();
- auto oldRecord=[&](DIType *type) {
-  auto *record=dyn_cast_or_null<DICompositeType>(plain(type));if(!record)return false;
-  for(auto *old:views.oldStates) {
-   std::set<std::pair<DIType *,DIType *>> seen;
-   if(record->getName()==old->getName()&&component_link::sameSourceType(record,old,seen))return true;
-  }
-  return false;
- };
- auto accounted=[&](Value *value) {
-  if(isa<UndefValue>(value)||isa<PoisonValue>(value)||isa<ConstantPointerNull>(value))return true;
-  if(!value->getType()->isPointerTy())return false;
-  int64_t offset=0;value=GetPointerBaseWithConstantOffset(value,offset,layout);
-  if(views.roots.count(value))return true;
-  // Argument and global passes must already have completed their rebasing.
-  // An untouched new signature or allocation cannot borrow another root's
-  // successful type relocation.
-  if(auto *argument=dyn_cast<Argument>(value)) {
-   auto *scope=argument->getParent()->getSubprogram();if(!scope||!scope->getType())return false;
-   auto signature=scope->getType()->getTypeArray();unsigned index=argument->getArgNo()+1;
-   return index<signature.size()&&oldRecord(pointerRecord(signature[index]));
-  }
-  if(auto *global=dyn_cast<GlobalVariable>(value)) {
-   SmallVector<DIGlobalVariableExpression *,2> variables;global->getDebugInfo(variables);
-   return variables.size()==1&&oldRecord(variables.front()->getVariable()->getType());
-  }
-  return isa<UndefValue>(value)||isa<PoisonValue>(value)||isa<ConstantPointerNull>(value);
- };
- auto changed=[&](DIType *type) {
-  for(auto *state:views.newStates){std::set<DIType *> seen;if(containsState(type,state,seen))return true;}
-  return false;
- };
- for(auto &function:module)if(!function.isDeclaration()) {
-  auto *scope=function.getSubprogram();
-  if(scope&&scope->getType()) {
-   auto signature=scope->getType()->getTypeArray();
-   
-  }
-  auto checkVariable=[&](auto &variable) {
-   if(!changed(variable.getVariable()->getType()))return;
-   
-  };
-  for(auto &instruction:instructions(function)) {
-   if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction))
-    if(views.shapes.count(dyn_cast<StructType>(gep->getSourceElementType()))&&!accounted(gep->getPointerOperand()))
-     throw std::runtime_error("unaccounted opaque state access needs another layout policy");
-   if(auto *variable=dyn_cast<DbgVariableIntrinsic>(&instruction))checkVariable(*variable);
-   for(auto &variable:instruction.getDbgValueRange())checkVariable(variable);
-  }
- }
 }
 }
