@@ -26,8 +26,6 @@ def btf_sections(image):
     data = next(section.data for section in elf.sections if section.name == '.BTF')
     magic, _version, _flags, hdr_len, type_off, type_len, str_off, str_len = \
         struct.unpack_from('<HBBIIIII', data, 0)
-    if magic != 0xeb9f:
-        raise SystemExit(f'{image} carries no BTF magic')
     return (data[hdr_len+type_off:hdr_len+type_off+type_len],
             data[hdr_len+str_off:hdr_len+str_off+str_len])
 

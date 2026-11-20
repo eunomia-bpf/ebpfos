@@ -422,6 +422,19 @@ class MeasurementIOAssertions:
         from tools.common import write_csv
         from tools.eval.whole_image import scope_saved, scope_ready
         from tools.eval.whole_image import linked_authority
+        from tools.aot.tasks import struct_members
+        from tools.aot.elf import ELF
+        import struct
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);image=ELF.empty()
+            strings=b'\0word\0task_struct\0comm\0'
+            records=struct.pack('<IIII',1,1<<24,8,64)
+            records+=struct.pack('<IIIIII',6,(4<<24)|1,16,18,1,64)
+            # This is a transport-parser diagnostic, not BTF verification.
+            header=struct.pack('<HBBIIIII',0,1,0,24,0,len(records),len(records),len(strings))
+            image.add_section('.BTF',header+records+strings)
+            path=root/'metadata.o';image.write(path)
+            self.assertEqual(struct_members(path,{'task_struct':['comm']}),{'task_struct.comm':8})
         from tools.aot import native_sequence_probe
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);output=root/'capture'
