@@ -4637,3 +4637,13 @@ records, are 18:21 / 18:29 / 18:34 / 18:40 / 18:48 -- and I have edited the head
 changes; the job ids, shas and measurements are unaffected. Recording it because lanes sequence against these
 timestamps: job 1794 was enqueued 16:48:25Z, 1795 18:21:45Z, 1796 18:34:20Z, 1797 18:39:58Z, all from
 `pueue status` and not from my clock reading.
+VERIFIED 2026-11-20 19:00 UTC — on the coordinator's order: will's rebuild plan, and one correction to my own earlier plan.
+
+CORE's fix `35f60a0548` is in `tools/componentizer/native_set/append_static_vars.cpp`, which the Native BTF completer runs; it reaches an image through the next Native link, no kernel change. The kernel cut stays `c6426300d8`; the pin does not move.
+
+Order here:
+1. job 1092 finishes re-packaging the corpus (the 17:40 tool reinstall invalidated all 71,948 `inputs.json`; it is at 31,331 of them, ~1.5 h).
+2. `make -f tools/aot/tree.mk T=<tree> native` on the current checkout, which rebuilds the BTF with the dedup and installs the new `native.bzImage`/`native.vmlinux`.
+3. Check on that image that the cut accepts its own kfunc set (the boot must show `native kfunc set: registration=0`, not -22, and no `BPF: Invalid offset`), then the census at the cut.
+
+One correction to my 18:40 note: it said the duplicate was "one VAR emitted twice, not two variables sharing a name", which is right, but CORE's measurement adds the number I did not have: 12 same-name-same-offset duplicates and 15 datasec ordering violations in the failing build (`.data` 1, `.rodata` 14), so `.rodata` carries most of them and the boot's first complaint was just the first one reached.
