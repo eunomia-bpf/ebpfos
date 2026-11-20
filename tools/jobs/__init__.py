@@ -198,7 +198,7 @@ def task_request(task):
 
 
 def callback(identity, home=HOME):
-    task = task_states(home)[str(identity)]
+    task = json.loads(client(home,'log','--json','--lines','0',str(identity)))[str(identity)]['task']
     if not task.get('label') or 'Done' not in task['status']:
         return
     request = task_request(task)
