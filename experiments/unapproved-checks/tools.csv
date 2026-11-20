@@ -205,3 +205,7 @@ source_revision,location,refuses_or_guards,approving_operator_sentence,action
 51a54a96bb,runtime/link/object_side.h:88,Adds a size ceiling before the upstream side-state allocator,none,deleted
 51a54a96bb,runtime/link/object_side.h:94,Refuses reuse by side-state byte-size or version comparisons,none,deleted
 51a54a96bb,runtime/link/object_side.h:139,Refuses a null layout descriptor before preparing side requests,none,deleted
+51a54a96bb,tools/eval/measure.py:931,Rejects retained live collection unless the native arm directory exists,none,deleted
+51a54a96bb,tools/eval/measure.py:1244,Adds a configuration-label precondition before retained publication,none,deleted
+51a54a96bb,tools/eval/measure.py:1343,Refuses a configuration label by an identifier regex,none,deleted
+51a54a96bb,tools/eval/measure.py:1352,Refuses resume before running stages when no earlier attempt exists,none,deleted

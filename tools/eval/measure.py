@@ -926,10 +926,7 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
             # receipts, the oracle and the image are the ones it actually ran.
             retained = spec.get('retained_raw')
             live_root = Path(retained)/'live' if retained else None
-            if retained:
-                if not (live_root/'native').is_dir():
-                    raise ValueError('retained live transaction is absent: '+str(live_root))
-            else:
+            if not retained:
                 requested = [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']]
                 environment = spec.get('env', {})
                 child_env = dict(os.environ, **environment)
@@ -1240,8 +1237,6 @@ def republish_measurement(source, output, *, rung=None):
     # Today's tree may hold a different configuration. Retained publication
     # uses the saved label; an explicit correction names a known misfiling.
     rung = rung or config.get('measurement_rung')
-    if not rung:
-        raise ValueError('retained measurement has no recorded configuration: '+str(source))
     folder = Path(output)/'rungs'/rung
     folder.mkdir(parents=True, exist_ok=True)
     runs_path = folder/'runs.csv'
@@ -1339,8 +1334,6 @@ def measurement_main(argv=None):
     if recorded and args.rung and args.rung != recorded and not (args.resume and args.rung):
         print('measure: tree records '+recorded+'; ignoring --rung '+args.rung, file=sys.stderr)
     if rung:
-        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', rung):
-            parser.error('rung must be a simple configuration name')
         args.out = args.out/'rungs'/rung
         config = dict(config, measurement_rung=rung)
     completed = done_items(ROOT/'docs/implementation.md')
@@ -1348,8 +1341,6 @@ def measurement_main(argv=None):
     args.out.mkdir(parents=True, exist_ok=True)
     pattern = '????-??-??*/result.json' if args.resume else date+'*/result.json'
     previous = sorted(args.out.glob(pattern))
-    if args.resume and not previous:
-        parser.error('no existing measurement attempt to resume')
     if previous:
         last = max((json.loads(path.read_text()) for path in previous), key=lambda r: r['timestamp'])
         if args.resume:
