@@ -24,6 +24,18 @@ observation that every reachable row is verified. Old census1502 tables stay
 labelled with their original cohort. This preparation supplies no new verdict,
 runtime isolation or container-execution claim and requires no guest.
 
+The existing queued target is `kops-case5-summary` in the shared KOPS make
+include. Its `KOPS_CASE5_PUBLISHED` and `KOPS_CASE5_SOURCES` arguments select
+the common verification publication and compilation-stage table, including
+their numbered pages through the common reader. `KOPS_RUN` selects a new raw
+summary directory, preserving the census1502 outputs. The target reads the
+four existing path CSVs in parallel and produces the summary with its
+per-definition and subsystem rows. That invocation compares the historical
+reachable-name cohort with the new labels; it does not reconstruct a graph.
+The input publication paths will be filled from the actual new publication
+rather than guessed from the current mutable Native files. No new guest,
+compiler, kernel build or producer target is needed for this table step.
+
 Previous deliverable, November19 13:41 assignment: the
 [census1502 service-path/subsystem write-up](census1502-analysis.md), with
 [its inputs and image evidence](census1502-config.json). It uses the existing

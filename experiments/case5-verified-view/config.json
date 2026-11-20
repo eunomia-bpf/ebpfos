@@ -44,8 +44,8 @@
     "status": "cancelled before submission by coordinator 2026-11-19 06:39 reassignment; no job was created"
   },
   "execution_owner": "CORE on phobos-vt",
-  "kops_task": "Completed census1502 per-retained-path and subsystem table analysis, no guest",
-  "current_priority": "census1502 write-up with separate source and image evidence complete; then environment cleanup; no build or new guest",
+  "kops_task": "Census1502 retained-path analysis complete; prepare the existing path/subsystem reader for the next published isolation census, no case5 guest",
+  "current_priority": "During the cut Native build, prepare the next census table analysis; preserve the census1502 cohort and separate the checker, definition corpus, graph and compiled-image observations",
   "current_writeup": "experiments/case5-verified-view/census1502-analysis.md",
   "current_writeup_inputs": "experiments/case5-verified-view/census1502-config.json"
 }
