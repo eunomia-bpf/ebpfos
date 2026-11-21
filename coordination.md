@@ -9405,3 +9405,39 @@ formal/design.md unchanged; no kernel/image build, guest/native test or audit.
 
 Focused Core.TSORegions PASS. Full lake build --wfail1111/trial
 1795283315813626208 SUCCESSrc0 (144 targets), Lean4.19.0 on will, before push.
+
+## KOPS 2026-11-21: publication completion with active data work on one global memory
+
+Added23 theorems in Core.ConcurrentPublication, exported by Core. Coupled state
+holds ONE existing global TSO machine and the actual remaining code-write
+program. Publisher issues its head through a proved value codec/address lens;
+other CPUs can read, enqueue/exchange unrelated data, fence and flush. Every
+coupled step derives an existing global TSO step, preserving the entire trace.
+No CPU parking is assumed for these outside-region data actions.
+
+Code simulation is DERIVED per constructor as the existing TSOPublication
+step or unchanged code idle. Only nonleader CODE queues stay empty; global
+data queues can remain pending. The invariant identifies code flushes as the
+publisher's, preserves the remaining program and yields original publication
+execution after finite idle erasure. Other-region TSO execution comes from
+the SAME global run; joint_execution packages both plus the actual global run.
+
+completion reuses last-marker ordering to prove exact payload writes;
+completion_after_fence obtains reader code drain from an ACTUAL GLOBAL fence,
+never from local code emptiness alone. bindings_completion derives the requested
+applyPatch via existing X86Switch.apply_code. Codec injectivity is derived and
+a tagged Sum-value instance has a proved decode/encode law. Infinite traces
+retain idles/invariants without a fairness or completion-time claim.
+
+Current c642 text-poke-epoch.c21-59 still parks other CPUs and performs native
+update/undo/text_poke/release-acquire/sync_core. No source stop condition or
+runtime check changed. Native address/encoding/footprint, multi-byte instruction
+fetch, stop participants and callback failure/undo bridges remain open. The
+result is code publication integrity with a valid data trace, NOT atomic
+multi-word code+data migration or arbitrary-writer functional preservation.
+CALL/EXIT and captured-rule/native data bindings remain further joint bridges.
+Mapping has all23 source/test/premise rows; original core theorem files and
+formal/design.md unchanged. No guest/native test, image/kernel build or audit.
+
+Focused Core.ConcurrentPublication PASS. Full lake build --wfail1112/trial
+1795284043667570531 SUCCESSrc0 (145 targets), Lean4.19.0 on will, before push.

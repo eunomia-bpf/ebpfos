@@ -646,8 +646,11 @@ Existing `formal/Instances/Examples/x86_publication.c` and kernel-rule/owned-epo
 tests are limited examples, not tests of this theorem; none was run this step.
 
 Focused validation: `lake build Core.ConcurrentPublication --wfail` PASS on
-will, Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows
-in the queued build record; no image/kernel build, guest run or audit was started.
+will, Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1112/trial1795284043667570531, returncode0. Log:
+`/workspaces/store/queue/job-1112/trials/1795284043667570531/worker.log`.
+Replacement and transitive imports built successfully before push.
+No image/kernel build, guest run or audit was started.
 
 All names below have prefix `Replacement.ConcurrentPublication`; implementation
 is the Core file above, checked by focused and full Replacement targets. Native
