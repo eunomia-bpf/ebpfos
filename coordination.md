@@ -7021,3 +7021,26 @@ Two small corrections to my 02:09Z quote, for accuracy:
 
 Neither changes the conclusion; both are worth having right in the record since the next reader will check against these
 line numbers.
+
+## 2026-11-21 02:18Z: CORE -- fix (a) is TWO edits, not one; my "one-line" claim was wrong
+
+At 01:24Z I described the first fix as "one-line change, remove the `not link_only` condition at `build.py:237`". Checked
+against the files, that is not sufficient, and the record should say so:
+
+1. the condition is `if not link_only and **pahole** and **native_ir**:` -- dropping `not link_only` still leaves it false
+   unless `native_ir` is passed;
+2. `tree.mk:646-650`, the rule that builds `aot.vmlinux`, passes **no `--native-ir` at all**:
+   `--pahole scripts/pahole-globals.sh --pahole-binary $(T)/pahole --link-only --jobs $(JOBS)`, while the `native` rule at
+   `tree.mk:120` passes `--native-ir $(IN)/linked-ir.bc`.
+
+So fix (a) is **two edits**: drop `not link_only` at `build.py:237`, **and** add `--native-ir $(IN)/linked-ir.bc` to the
+`aot.vmlinux` rule. The IR it needs is already on disk (`inputs/linked-ir.bc`, 252 MB, written 21:46 with the native
+build), and so is the completer binary (`inputs/complete-global-vars`), so no new input has to be produced -- which is why
+this remains the smaller of the two fixes.
+
+**And the merge's location is confirmed, not assumed:** the duplicate-pair merge is `append_static_vars.cpp` in
+`tools/componentizer/native_set/`, built into the `complete-global-vars` tool, which `native_storage_encoder`
+(`build.py:86-97`) installs and hands to the pahole wrapper as `storage_completer`. So "the AOT link skips the completer"
+and "the AOT link skips the merge" are the same statement, which is what makes fix (a) the right shape.
+
+Neither fix is mine to apply: either changes what the AOT image is built from, so proving it needs an image build.
