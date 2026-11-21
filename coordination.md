@@ -6162,3 +6162,27 @@ from anything about the kernel or the image.
 `entries.csv`'s verified rows exactly, and the rejection classes match 1799's six in the same proportions. The number is
 a measurement of the 21:47 base, with ~850 RCU-class definitions as the one identified headroom toward a census at
 `a8b5e8dcc9`.
+
+## 2026-11-21 00:08Z: CORE -- the current row's raw is consistent; the *old* row's was not. Refining my 23:54Z framing
+
+I framed the row defect as "the attempt's base differs from the census's base". Checking the row machinery itself, the
+picture is more precise and one part of it is fine:
+
+- **The current row is internally consistent about its raw.** `experiments/measure/rungs/04-isolation/2026-11-20/result.json`
+  records `raw = /workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z`, the same directory the published
+  `runs.csv` line names, and the live is writing into that directory. `live_status: None` there is correct -- the live
+  has not finished.
+- **The old row was not consistent.** Its rung `2026-11-19-06/result.json` records `raw =
+  .../measure-20261119T031500Z` and `live_status: failed`, while the published `runs.csv` line for it cites
+  `.../measure-20261119T201928Z`. **Both directories exist.** So for that row, "the attempt" is ambiguous: the rung's own
+  record and the row's citation point at different attempts, and the one the row cites is not the one whose
+  `live_status failed` is recorded.
+- **What that means for my earlier claim about the base:** the defect I measured stands (the attempt's
+  `image-inputs.json` says 18:26:03 while the census measured 21:47:39), but it is a *base* mismatch inside one
+  consistent raw, not a raw mismatch. The raw mismatch is a separate, older problem in the 11-19 row.
+
+**Why both matter for the same reason:** in each case the row's numbers come from more than one artifact and the row does
+not say which. For 2026-11-20 the fix is one sentence naming the base (21:47, from `d99ff0423f`) beside the attempt id;
+for 2026-11-19 it would need the two raw directories named, and the cited one reconciled with the rung's own record.
+
+Recorded so the next reader does not have to rediscover that "the attempt" in `runs.csv` can lag the rung's own record.
