@@ -321,4 +321,155 @@ theorem locked_exchange (s : Machine) (cpu : Nat) (cell : Cell) (value : Word)
       X86Control.readWord (pack s.memory) (address cell) = s.memory cell := by
   exact ⟨.exchange s cpu cell value empty, by simp [read_pack, put], read_pack s.memory cell⟩
 
+/-! Nat-indexed logical cells for the EXISTING typed TSO model. A logical
+address is a word index, not a native byte pointer. Indices outside the finite
+space are explicitly scalar padding; no all-Nat native pointer lens is claimed. -/
+
+def indexRegion : TSORegions.Region Nat Cell where
+  embed := Fin.val
+  select := fun point => if inside : point < 2^61 then some ⟨point, inside⟩ else none
+  selected := by
+    intro point cell
+    split
+    · rename_i inside
+      constructor
+      · intro same
+        exact congrArg Fin.val (Option.some.inj same)
+      · intro same
+        subst point
+        rfl
+    · rename_i outside
+      constructor
+      · intro same; cases same
+      · intro same
+        subst point
+        exact False.elim (outside cell.isLt)
+
+def logical (s : Machine) : ConcurrentFields.Shared :=
+  TSORegions.extend indexRegion BitVec.toNat (fun _ => 0) s
+
+abbrev logicalEvent := TSORegions.extendEvent indexRegion (BitVec.toNat : Word → Nat)
+
+theorem logical_memory (s : Machine) (cell : Cell) :
+    (logical s).memory cell.val = (s.memory cell).toNat :=
+  TSORegions.extend_memory_at indexRegion BitVec.toNat (fun _ => 0) s.memory cell
+
+theorem logical_padding (s : Machine) (point : Nat) (outside : ¬point < 2^61) :
+    (logical s).memory point = 0 := by
+  simp [logical, TSORegions.extend, TSORegions.extendMemory, indexRegion, outside]
+
+theorem logical_read (s : Machine) (cpu : Nat) (cell : Cell) :
+    X86TSO.read (logical s) cpu cell.val = (X86TSO.read s cpu cell).toNat :=
+  TSORegions.extend_read indexRegion BitVec.toNat (fun _ => 0) s cpu cell
+
+theorem logical_enqueue (s : Machine) (cpu : Nat) (cell : Cell) (value : Word) :
+    logical (X86TSO.enqueue s cpu (cell, value)) =
+      X86TSO.enqueue (logical s) cpu (cell.val, value.toNat) :=
+  TSORegions.extend_enqueue indexRegion BitVec.toNat (fun _ => 0) s cpu (cell, value)
+
+theorem logical_step {s u : Machine} {event} (actual : X86TSO.Step s event u) :
+    X86TSO.Step (logical s) (event.map logicalEvent) (logical u) :=
+  TSORegions.extend_step indexRegion BitVec.toNat (fun _ => 0) actual
+
+theorem logical_execution {s u : Machine} {trace} (actual : Execution X86TSO.Step s trace u) :
+    Execution X86TSO.Step (logical s) (trace.map logicalEvent) (logical u) :=
+  TSORegions.extend_execution indexRegion BitVec.toNat (fun _ => 0) actual
+
+theorem logical_run (states : Nat → Machine) (labels : Nat → Option (X86TSO.Event Cell Word))
+    (actual : Run X86TSO.Step states labels) :
+    Run X86TSO.Step (fun turn => logical (states turn)) (fun turn => (labels turn).map logicalEvent) :=
+  TSORegions.extend_run indexRegion BitVec.toNat (fun _ => 0) states labels actual
+
+def indexedSchema (schema : TypedFields.Schema) : TypedFields.Schema := fun point =>
+  if point < 2^61 then schema (8 * point) else .scalar
+
+theorem indexed_schema_at (schema : TypedFields.Schema) (cell : Cell) :
+    indexedSchema schema cell.val = schema (address cell).toNat := by
+  simp [indexedSchema, cell.isLt, address_bits]
+
+/-- Initial committed cells AND every pending write have the fixed schema.
+The live relation is fixed throughout the theorem; reclamation needs a separate
+lifetime argument. This predicate executes no native validation. -/
+def Typed (schema : TypedFields.Schema) (live : Nat → Nat → Prop) (s : Machine) : Prop :=
+  (∀ cell, TypedFields.Accepts live (schema (address cell).toNat) (s.memory cell).toNat) ∧
+    ∀ cpu write, write ∈ s.buffers cpu →
+      TypedFields.Accepts live (schema (address write.1).toNat) write.2.toNat
+
+theorem logical_typed (schema : TypedFields.Schema) (live : Nat → Nat → Prop) (s : Machine)
+    (typed : Typed schema live s) :
+    ConcurrentFields.SharedTyped (indexedSchema schema) live (logical s) := by
+  constructor
+  · intro point
+    by_cases inside : point < 2^61
+    · let cell : Cell := ⟨point, inside⟩
+      change TypedFields.Accepts live (indexedSchema schema cell.val) ((logical s).memory cell.val)
+      rw [indexed_schema_at, logical_memory]
+      exact typed.1 cell
+    · simp [indexedSchema, inside, TypedFields.Accepts]
+  · intro cpu write member
+    obtain ⟨original, present, same⟩ := List.mem_map.mp member
+    subst write
+    change TypedFields.Accepts live (indexedSchema schema original.1.val) original.2.toNat
+    rw [indexed_schema_at]
+    exact typed.2 cpu original present
+
+theorem typed_of_logical (schema : TypedFields.Schema) (live : Nat → Nat → Prop) (s : Machine)
+    (typed : ConcurrentFields.SharedTyped (indexedSchema schema) live (logical s)) : Typed schema live s := by
+  constructor
+  · intro cell
+    have current := typed.1 cell.val
+    simpa only [indexed_schema_at, logical_memory] using current
+  · intro cpu write member
+    have present : TSORegions.extendWrite indexRegion (BitVec.toNat : Word → Nat) write ∈ (logical s).buffers cpu :=
+      List.mem_map.mpr ⟨write, member, rfl⟩
+    have current := typed.2 cpu _ present
+    change TypedFields.Accepts live (indexedSchema schema write.1.val) write.2.toNat at current
+    simpa only [indexed_schema_at] using current
+
+theorem typed_step {schema live s u event} (typed : Typed schema live s)
+    (actual : X86TSO.Step s event u)
+    (written : ConcurrentFields.Written (fun point => TypedFields.Accepts live (indexedSchema schema point))
+      (event.map logicalEvent)) : Typed schema live u :=
+  typed_of_logical schema live u (ConcurrentFields.typed_shared_step (indexedSchema schema) live
+    (logical_step actual) (logical_typed schema live s typed) written)
+
+theorem typed_run {schema live} (states : Nat → Machine) (labels : Nat → Option (X86TSO.Event Cell Word))
+    (initial : Typed schema live (states 0)) (actual : Run X86TSO.Step states labels)
+    (writers : ∀ turn, ConcurrentFields.Written (fun point => TypedFields.Accepts live (indexedSchema schema point))
+      ((labels turn).map logicalEvent)) : ∀ turn, Typed schema live (states turn) := by
+  intro turn
+  induction turn with
+  | zero => exact initial
+  | succ turn ih => exact typed_step ih (actual turn) (writers turn)
+
+theorem typed_execution {schema live s u trace} (initial : Typed schema live s)
+    (actual : Execution X86TSO.Step s trace u)
+    (writers : ∀ event ∈ trace,
+      ConcurrentFields.Written (fun point => TypedFields.Accepts live (indexedSchema schema point))
+        (some (logicalEvent event))) : Typed schema live u := by
+  induction actual with
+  | nil => exact initial
+  | @cons before middle after event trace first rest ih =>
+    have written : ConcurrentFields.Written
+        (fun point => TypedFields.Accepts live (indexedSchema schema point)) (event.map logicalEvent) := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    exact ih (typed_step initial first written)
+      (fun event member => writers event (by simp [member]))
+
+theorem typed_read (schema : TypedFields.Schema) (live : Nat → Nat → Prop) (s : Machine)
+    (cpu : Nat) (cell : Cell) (typed : Typed schema live s) :
+    TypedFields.Accepts live (schema (address cell).toNat) (X86TSO.read s cpu cell).toNat := by
+  have current := ConcurrentFields.read_typed (indexedSchema schema) live (logical s) cpu cell.val
+    (logical_typed schema live s typed)
+  simpa only [indexed_schema_at, logical_read] using current
+
+theorem typed_bytes (schema : TypedFields.Schema) (live : Nat → Nat → Prop) (s : Machine)
+    (cpu : Nat) (cell : Cell) (typed : Typed schema live s) :
+    TypedFields.Accepts live (schema (address cell).toNat)
+      (X86Control.readWord (cpuBytes s cpu) (address cell)).toNat := by
+  rw [forwarded_bytes]
+  exact typed_read schema live s cpu cell typed
+
 end Replacement.NativeCells

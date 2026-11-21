@@ -243,6 +243,130 @@ theorem drained_projects (region : Region G L) (decode : V → W) (s : Machine G
     (empty : s.buffers cpu = []) : (project region decode s).buffers cpu = [] := by
   simp [project, empty, projectWrites]
 
+/-! Embedding a local machine into a larger mathematical address domain.
+Outside cells have explicit fixed padding and no buffered local writes. This
+is an injection with padding, not a bijection or a native-address allocator. -/
+
+def extendMemory (region : Region G L) (decode : V → W) (padding : G → W)
+    (memory : L → V) : G → W := fun address =>
+  ((region.select address).map (fun localAddress => decode (memory localAddress))).getD (padding address)
+
+def extendWrite (region : Region G L) (decode : V → W) (write : Write L V) : Write G W :=
+  (region.embed write.1, decode write.2)
+
+def extend (region : Region G L) (decode : V → W) (padding : G → W)
+    (s : Machine L V) : Machine G W :=
+  ⟨extendMemory region decode padding s.memory,
+    fun cpu => (s.buffers cpu).map (extendWrite region decode)⟩
+
+theorem extend_memory_at (region : Region G L) (decode : V → W) (padding : G → W)
+    (memory : L → V) (address : L) :
+    extendMemory region decode padding memory (region.embed address) = decode (memory address) := by
+  simp [extendMemory, select_embed]
+
+theorem extend_memory_put [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (padding : G → W) (memory : L → V) (address : L) (value : V) :
+    extendMemory region decode padding (put memory address value) =
+      put (extendMemory region decode padding memory) (region.embed address) (decode value) := by
+  funext target
+  cases selected : region.select target with
+  | none =>
+    have different : target ≠ region.embed address := by
+      intro same
+      rw [same, select_embed] at selected
+      cases selected
+    simp [extendMemory, selected, put, different]
+  | some localAddress =>
+    have equal := (region.selected _ _).mp selected
+    subst target
+    by_cases same : localAddress = address <;> simp [extendMemory, select_embed, put, embed_eq, same]
+
+theorem extend_pending [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (writes : List (Write L V)) (address : L) :
+    pending (writes.map (extendWrite region decode)) (region.embed address) =
+      (pending writes address).map decode := by
+  induction writes with
+  | nil => rfl
+  | cons write rest ih =>
+    simp only [List.map_cons, pending, ih]
+    cases later : pending rest address with
+    | some value => rfl
+    | none =>
+      by_cases same : write.1 = address
+      · simp [extendWrite, same]
+      · simp [extendWrite, embed_eq, same]
+
+theorem extend_read [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (padding : G → W) (s : Machine L V) (cpu : Nat) (address : L) :
+    read (extend region decode padding s) cpu (region.embed address) = decode (read s cpu address) := by
+  unfold X86TSO.read
+  rw [show (extend region decode padding s).buffers cpu = (s.buffers cpu).map (extendWrite region decode) from rfl,
+    extend_pending]
+  cases pending (s.buffers cpu) address <;> simp [extend, extend_memory_at]
+
+theorem extend_enqueue [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (padding : G → W) (s : Machine L V) (cpu : Nat) (write : Write L V) :
+    extend region decode padding (enqueue s cpu write) =
+      enqueue (extend region decode padding s) cpu (extendWrite region decode write) := by
+  apply congrArg (Machine.mk (extendMemory region decode padding s.memory))
+  funext other
+  by_cases same : other = cpu <;> simp [extend, enqueue, put, same]
+
+def extendEvent (region : Region G L) (decode : V → W) : X86TSO.Event L V → X86TSO.Event G W
+  | .load cpu address value => .load cpu (region.embed address) (decode value)
+  | .store cpu address value => .store cpu (region.embed address) (decode value)
+  | .fence cpu => .fence cpu
+  | .exchange cpu address before after => .exchange cpu (region.embed address) (decode before) (decode after)
+
+theorem extend_step [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (padding : G → W) {s u : Machine L V} {event}
+    (actual : X86TSO.Step s event u) :
+    X86TSO.Step (extend region decode padding s) (event.map (extendEvent region decode))
+      (extend region decode padding u) := by
+  cases actual with
+  | load cpu address =>
+    simpa [extendEvent, extend_read] using (X86TSO.Step.load (extend region decode padding s) cpu (region.embed address))
+  | store cpu address value =>
+    rw [extend_enqueue]
+    exact .store _ cpu (region.embed address) (decode value)
+  | flush cpu write rest head =>
+    have nextBuffers : (fun other => (put s.buffers cpu rest other).map (extendWrite region decode)) =
+        put (fun other => (s.buffers other).map (extendWrite region decode)) cpu (rest.map (extendWrite region decode)) := by
+      funext other
+      by_cases same : other = cpu <;> simp [put, same]
+    change X86TSO.Step (extend region decode padding s) none
+      ⟨extendMemory region decode padding (put s.memory write.1 write.2), _⟩
+    rw [extend_memory_put, nextBuffers]
+    exact .flush _ cpu (extendWrite region decode write) (rest.map (extendWrite region decode))
+      (by simp [extend, head])
+  | fence cpu empty =>
+    exact .fence _ cpu (by simp [extend, empty])
+  | exchange cpu address value empty =>
+    change X86TSO.Step (extend region decode padding s)
+      (some (.exchange cpu (region.embed address) (decode (s.memory address)) (decode value)))
+      ⟨extendMemory region decode padding (put s.memory address value), _⟩
+    rw [extend_memory_put]
+    have actual := X86TSO.Step.exchange (extend region decode padding s) cpu (region.embed address)
+      (decode value) (by simp [extend, empty])
+    simpa only [extend, extend_memory_at] using actual
+
+theorem extend_execution [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (padding : G → W) {s u : Machine L V} {trace}
+    (actual : Execution X86TSO.Step s trace u) :
+    Execution X86TSO.Step (extend region decode padding s) (trace.map (extendEvent region decode))
+      (extend region decode padding u) := by
+  induction actual with
+  | nil => exact .nil _
+  | @cons before middle after event trace first rest ih =>
+    cases event <;> simpa using Execution.cons (extend_step region decode padding first) ih
+
+theorem extend_run [DecidableEq G] [DecidableEq L] (region : Region G L)
+    (decode : V → W) (padding : G → W) (states : Nat → Machine L V)
+    (labels : Nat → Option (X86TSO.Event L V)) (actual : Run X86TSO.Step states labels) :
+    Run X86TSO.Step (fun turn => extend region decode padding (states turn))
+      (fun turn => (labels turn).map (extendEvent region decode)) :=
+  fun turn => extend_step region decode padding (actual turn)
+
 def left (A B : Type) : Region (Sum A B) A :=
   ⟨Sum.inl, (fun address => match address with | .inl a => some a | .inr _ => none),
     by intro address target; cases address <;> simp⟩

@@ -1627,6 +1627,104 @@ are stated here; a proof's success is not a hardware execution receipt.
 | `EBPFOS.BufferedStores.native_store_address` | `Instances/EBPFOS/BufferedStores.lean` | Original raw STX certificate determines actual finite STORE address. | Nonnegative original certificate bounds unchanged. |
 | `EBPFOS.BufferedStores.certified_buffered_store` | same | Actual fetched STORE queues original typed source word and keeps committed memory. | Provided authority/register/live evidence, future/all-writer/lifetime proofs remain. |
 
+## Proof increment: finite native TSO into typed cells and selected STORE actions (2026-11-21)
+
+The finite physical domain now embeds into the EXISTING Nat-indexed
+ConcurrentFields.Shared machine. `TSORegions.extend` reuses the existing Region
+lens: local addresses embed injectively, local CPU FIFO entries map in their
+original order, values decode, and outside memory has explicit fixed padding.
+Exact pending/read/enqueue/update and ALL original TSO transitions are proved,
+including flushes, fences and exchanges. Finite and infinite executions retain
+every mapped event and silent step. This direction constructs a logical run
+from an actual local run; it does not claim a converse for arbitrary global
+writes or that all Nat addresses inject into native pointers.
+
+`NativeCells.indexRegion` embeds Fin(2^61) as its natural WORD INDEX. Native
+byte address remains8*index, proved earlier. `logical` uses zero padding;
+`indexedSchema` uses the original byte-address schema at8*index inside the
+finite domain and scalar types outside. Padded Nat cells are mathematical
+bookkeeping, not mapped RAM, allocation or new run-time validation. Existing
+all-Nat overlapping-byte nativeHeap statements remain unchanged.
+
+`NativeCells.Typed` quantifies actual finite committed cells AND EVERY pending
+word of EVERY CPU against the original byte-address schema and fixed live
+relation. It is proved equivalent to original ConcurrentFields.SharedTyped on
+the logical embedding. Thus original typed_shared_step/read_typed are reused
+without a duplicate preservation argument or a whole desired simulation premise.
+Finite/infinite type preservation states every writer's schema/live guarantee,
+including environment stores and exchanges. Existing queue contents must
+already be typed. Liveness of pointed-to objects remains a fixed supplied
+relation: reclamation or a changing layout/live relation needs its own argument.
+
+The existing source instance now proves raw7b-certified fetched STORE preserves
+the ENTIRE finite committed/buffered typed state. A raw79-certified fetched
+pointer LOAD reads the actual original TSO forwarding value and satisfies the
+supplied live relation. It needs finite shared typing, not the earlier typing
+assumption on overlapping eight-byte words at every Nat byte address. Source
+register mapping, displacement meaning, original range/alignment/authority,
+actual fetched bytes and source-use type/lifetime facts remain explicit.
+Source navigation is the same c642 JIT/common suffix/DW LOAD/STORE dispatch
+recorded in the preceding increment; no mechanized C/verifier/compiler proof
+or new hardware execution is inferred from those source locations.
+
+`store_issue_refinement` connects the native queued state to the shared state
+of ORIGINAL ConcurrentFields.issue. `store_model_step` derives its original
+instruction transition from actual abstract code head, physical register value
+and shared-state binding. `selected_store_action` then constructs the EXISTING
+provider/entry/offset-bound RuleTSO.fieldBody action, derives BOTH live and
+captured/fixed selector steps, selector well-formedness, model typing and native
+finite typing, all sharing that same native FIFO state. It reuses the proved
+field-body bridge and selector reference theorem; it does not assume an arbitrary
+BodyBridge for native code. Logical-thread/physical-CPU ownership, multi-instruction
+PC-to-code position, call/return/context saving and emitted-image/cache bindings
+still need correspondence. A single selected action is not an arbitrary native
+whole-kernel rule trace. The native fragment's finite/infinite results include
+all existing TSO environment events with explicitly quantified writer evidence.
+
+Focused check: Core.TSORegions, Core.NativeCells,
+Instances.EBPFOS.BufferedStores --wfail PASS, existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation is recorded before
+push. This increment adds30 theorem/lemma declarations:8 TSORegions,
+15 NativeCells,7 EBPFOS.BufferedStores; total157 Lean files/1290 declarations.
+No new module/library/project axiom/sorry, production check/gate/refusal,
+native/guest experiment, kernel/image compilation or paper/design change.
+
+Each theorem below uses those focused targets and the full Replacement build.
+Tests are Lean proof checks only; the preceding census is empirical context.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `TSORegions.extend_memory_at` | `Core/TSORegions.lean` | Embedded cell reads the original decoded committed value. | Existing exact Region lens; explicit padding. |
+| `TSORegions.extend_memory_put` | same | Local committed update equals embedded point update, preserving outside padding. | Injective lens, no native allocation claim. |
+| `TSORegions.extend_pending` | same | Newest pending FIFO value maps exactly. | Original finite queue, not mere write membership. |
+| `TSORegions.extend_read` | same | Original forwarded read equals decoded local read. | Same queue/committed memory, arbitrary value decoder. |
+| `TSORegions.extend_enqueue` | same | Original enqueue commutes with embedding. | No writes introduced at padded addresses. |
+| `TSORegions.extend_step` | same | Every actual local load/store/flush/fence/exchange maps to original TSO step. | One-way embedding; no arbitrary outside global writer converse. |
+| `TSORegions.extend_execution` | same | Full finite event trace maps with same order and silent effects. | Actual local execution. |
+| `TSORegions.extend_run` | same | Full infinite trace maps at every turn. | No idle erasure or fairness inference. |
+| `NativeCells.logical_memory` | `Core/NativeCells.lean` | Nat word index retains actual finite committed value. | Word index is not native byte address. |
+| `NativeCells.logical_padding` | same | Every outside logical cell has explicit zero value. | Mathematical padding, not RAM. |
+| `NativeCells.logical_read` | same | Nat-indexed read equals original physical forwarded word's bits. | Finite aligned normal-word TSO semantics. |
+| `NativeCells.logical_enqueue` | same | Finite physical enqueue equals existing Nat TSO enqueue. | Finite cell/index and original value. |
+| `NativeCells.logical_step` | same | Actual finite memory transition produces original Nat TSO transition. | Real ISA/CPU correspondence still separate. |
+| `NativeCells.logical_execution` | same | Same finite physical trace has exact Nat-indexed trace. | Mathematical embedding direction only. |
+| `NativeCells.logical_run` | same | Infinite physical trace has same-turn logical trace. | No scheduling/progress claim. |
+| `NativeCells.indexed_schema_at` | same | Logical schema equals original byte-address schema at each finite cell. | Explicit8*index scale, outside scalar padding. |
+| `NativeCells.logical_typed` | same | Finite committed/all-buffer typing implies original SharedTyped. | Initial typing, fixed schema/live relation. |
+| `NativeCells.typed_of_logical` | same | Original SharedTyped implies finite committed/all-buffer typing. | Proved embedding, no verifier-to-lifetime inference. |
+| `NativeCells.typed_step` | same | Every actual TSO step preserves finite typing. | Initial buffers typed and EVERY event's new written value typed. |
+| `NativeCells.typed_run` | same | All turns of an actual infinite interleaving remain typed. | Writer evidence at every turn; fixed live relation. |
+| `NativeCells.typed_execution` | same | Final finite state remains typed across arbitrary original TSO events. | Writer evidence for every event, including environment. |
+| `NativeCells.typed_read` | same | Original newest-pending-or-committed value has original cell type. | Entire finite committed/buffered state typed. |
+| `NativeCells.typed_bytes` | same | Actual derived forwarded8-byte data read has original cell type. | Data view, not instruction-cache proof. |
+| `EBPFOS.BufferedStores.certified_buffered_store_preserves` | `Instances/EBPFOS/BufferedStores.lean` | Raw7b/fetched89 STORE preserves entire finite shared typing. | Original static authority/register certificate, initial shared typing, fetched bytes. |
+| `EBPFOS.BufferedStores.certified_forwarded_pointer_load` | same | Raw79/fetched8b LOAD obtains live pointer from actual forwarding value. | Original address/read authority, finite shared typing, fixed live/field facts. |
+| `EBPFOS.BufferedStores.store_issue_refinement` | same | Native queued state equals original abstract instruction's shared state. | Explicit source-register and shared-state binding. |
+| `EBPFOS.BufferedStores.store_model_step` | same | Bound source STORE has actual original ConcurrentFields instruction transition. | Actual abstract code head/rest; control mapping still separate. |
+| `EBPFOS.BufferedStores.selected_store_action` | same | Actual fetched STORE has live/fixed selected actions with same FIFO and both typed states. | Well-formed selector, typed model program, provider/entry/offset/code/register/shared binding, fetch/address evidence. |
+| `EBPFOS.BufferedStores.typed_native_execution` | same | Actual finite native-fragment trace preserves typing and gives exact logical TSO trace. | All environment writers satisfy named fixed schema/live rely. |
+| `EBPFOS.BufferedStores.typed_native_run` | same | Same infinite fragment interleaving remains typed and maps at every turn. | Same all-writer rely; no multi-load snapshot/fairness claim. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
