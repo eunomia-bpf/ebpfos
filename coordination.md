@@ -6705,3 +6705,36 @@ file order (only `done` lines exist, no starts), and now guest count (oscillates
 
 Three corrected inferences and one corrected signal in under twenty minutes of watching this arm; the fault in each was
 reading a *structural* property as a *temporal* one.
+
+## 2026-11-21 01:07Z: CORE -- `live/exclusions.json` states the live's population for each arm; no inference needed
+
+The file I should have read first, and it answers what I had been estimating for twenty minutes:
+
+```
+live/exclusions.json
+  planned                31692     definitions the export planned
+  export_failed              0     none missing from the export
+  retired_init_text      1,967     init/exit text, not reachable for a live replacement
+  runtime_hang               6     definitions whose runtime arm hangs (excluded from THAT arm only)
+  aot_outside_core_text      21    definitions not resident in core text (excluded from the aot arm only)
+```
+And the code matches (`live_transaction.py:605-608`): the runtime arm drops its 6 hangs, the aot arm keeps only
+`resident()` definitions.
+
+**So the two arms' populations are:**
+| arm | definitions measured |
+|---|---:|
+| aot (the row's column 5 source) | 31,692 - 1,967 - 21 = **29,704** |
+| runtime | 31,692 - 1,967 - 6 = **29,719** |
+
+**That is the ceiling on column 5 as a hard, stated number -- 29,704**, tighter than the 42,236 known-tier bound I derived
+earlier (that one counted image packages, this one counts definitions the arm can reach). A column 5 above 29,704 would
+mean the join is wrong; a column 5 well below it means definitions went unnamed, and each such row's cause says whether the
+live did not reach it (`missing_same_image_transaction_receipt`) or the definition failed.
+
+**And it explains the piece count honestly**: 2,000+ pieces over 19 batches covering 29,704 definitions is ~14 definitions
+per piece at the first cut, sub-divided where a piece exceeded the guest ceiling -- consistent with ~70-90 pieces/minute
+across five workers.
+
+This also shows the exclusions file is the right place to start for `03-filesystems` and any later live: it is written
+before the arms run (`--exclusions-only` exists at `:454`), so the population is knowable in advance rather than from the log.
