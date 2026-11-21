@@ -6782,3 +6782,24 @@ column 4 (20,980) is read from causes in the receipt.
 Throughput is steady at ~90/min, so it has **not** eased; the 60/min figure came from dividing a 90-second sample whose
 start point I had read moments earlier during another check. The rate is flat, guests oscillate 2-5, and the only signal
 that ends this stage is `live-in-window.json`'s `live` step.
+
+## 2026-11-21 01:15Z: CORE -- 03-filesystems will ALSO get an aot live arm; checked before its build, not after
+
+The isolation rung adds exactly one fragment over filesystems (`aot-isolation.config`), and I had been carrying the
+assumption that cgroups -- and therefore the aot live arm -- were isolation-only. **They are not:**
+
+```
+configs/aot-filesystems.config:25   CONFIG_CGROUPS=y
+configs/aot-isolation.config       also CONFIG_CGROUPS=y (plus namespaces, loop, PTVIEW, AUTOBIND, HZ_1000)
+```
+So `live_transaction.py:165-175`'s gate -- `^CONFIG_CGROUPS=y$` in `inputs/kernel.config` -- will pass for
+03-filesystems too, and its live will have an aot arm whose number column 5 can come from. The isolation-only fragment
+adds the namespace family, `CONFIG_BLK_DEV_LOOP`, `EBPFOS_PTVIEW`, `EBPFOS_AUTOBIND`, the use-case syscalls and
+`CONFIG_HZ_1000` -- none of which the live-arm gate looks at.
+
+**Why this matters now rather than later:** the 11-19 row's blank column 5 came from a cgroups-less image
+(`live/arm-notes.json`: "this configuration does not set CONFIG_CGROUPS ... number 5 keeps the runtime path's answer"). That
+failure mode does **not** apply to 03-filesystems, so if its live ever reports the aot arm skipped, the cause is elsewhere
+-- and its `exclusions.json` will give the population up front, exactly as isolation's did (29,704 for the aot arm).
+
+Recorded as preparation, since 03-filesystems is my next build after this row closes.
