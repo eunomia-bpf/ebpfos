@@ -8690,3 +8690,28 @@ precise one: the transaction is permissive, the measurement is strict, and the j
 
 **This is the sixth prediction cell corrected**, and like the fifth it came from following the return value one level further
 out (`live_in_window` -> `step` -> `subprocess.call`) instead of stopping at the function I had already read.
+
+## 2026-11-21 06:21Z: CORE -- the last unchecked override: verified against the live's own config object, prediction intact
+
+`replacement_rows` is not called with the raw spec -- the caller rewrites it
+(`measure.py:975`): `evidence = dict(spec, outputs=spec.get(path+'_outputs', spec['outputs']))`. If a per-arm override
+existed for the aot arm, my whole comparison analysis would apply to the wrong file. Read out of
+`inputs/measurement-live.json` directly:
+
+```
+live block keys: arms, command, function_events_position, native_arm, outputs, runtime_outputs
+  native_arm       'native'
+  outputs          [{'file': 'during.txt'}]
+  runtime_outputs  [{'file': 'during.txt'}]
+```
+
+**There is a `runtime_outputs` and no `aot_outputs`** -- so for `path == 'aot'`, `spec.get('aot_outputs', spec['outputs'])`
+falls through to `outputs`, i.e. **`during.txt`**, exactly as analysed. For `path == 'runtime'` the override names the same
+file, so both arms sample `during.txt` and the only difference is whether the arm has it.
+
+**And `spec` is the live block itself** (`native_arm` lives there, not at the top level), which confirms the baseline lookup
+is `raw/'live'/'native'/run/during.txt.gz` -- matching the folder I verified at 05:09Z has an 82-byte file.
+
+**So every input to the prediction is now read from the config object rather than inferred from the code**: which file is
+sampled, which arm is the baseline, that only the aot arm lacks the file, that the inner handler catches it, that the
+runtime arm publishes `passed`, that column 5 is blank, that the row's status flips to `failed`, and that the job exits 1.
