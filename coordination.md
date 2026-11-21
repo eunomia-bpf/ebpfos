@@ -8450,3 +8450,34 @@ would have been indistinguishable from an oracle problem -- which was the risk w
 
 **Nothing left to infer about how this live will read.** Every link from the image's BTF defect to the published cell is now
 either measured or read out of the code or the live's own spec.
+
+## 2026-11-21 05:12Z: CORE -- CORRECTION: the outer except re-publishes BOTH arms as `failed`, so `runtime.csv` is NOT unaffected
+
+My five-outcome prediction has said since 02:09Z that "`stages/runtime.csv` unaffected -- that arm's 265 pieces all
+succeeded". Reading the exception handler exactly, that is wrong:
+
+```python
+except (OSError, ValueError, RuntimeError) as failure:          # measure.py:1002
+    for path in spec['arms']:                                   # BOTH arms
+        selected_definitions = native_definitions if path == 'runtime' else definitions
+        failed_live = {row['function']: dict(value='', cause=str(failure)) for row in selected_definitions}
+        if path != 'runtime':
+            live = failed_live
+        publish_measurement(dict(config, measurement_path=path),
+            report/'stages'/('runtime.csv' if path == 'runtime' else 'aot-live.csv'), raw, ...,
+            'failed', str(failure), 'live', definition_image, completed)
+```
+
+**So when the aot arm raises, the handler republishes BOTH `runtime.csv` and `aot-live.csv` with status `'failed'` and the
+same `str(failure)` cause** -- overwriting whatever the runtime arm had already published. Consequences:
+
+1. **`stages/runtime.csv` will read `failed`, not `passed`**, with `FileNotFoundError` on the aot arm's `during.txt.gz` as its
+   `live_cause`. The 265 runtime pieces did succeed; the *published stage file* will not say so.
+2. **column 5 is unaffected** -- `live = failed_live` is set only `if path != 'runtime'`, so the aot dict still supplies it.
+   A reader who takes `runtime.csv`'s failure as evidence *the runtime arm failed* would be wrong, and would also conclude
+   the fix is more urgent than it is.
+3. **`FileNotFoundError` is caught**: it subclasses `OSError`, which is in the tuple, so the handler does run (verified at
+   `measure.py:1002`).
+
+**Why this happened:** I read the inner per-arm except (996-1011) and generalised it to the outer one, which wraps the whole
+loop rather than one arm. The prediction's *shape* survived; one *cell's* description did not.
