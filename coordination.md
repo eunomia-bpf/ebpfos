@@ -8953,3 +8953,27 @@ holds them as **Linux BPF**. The dry run therefore selects its object from the c
 
 **Next (coordinator item 4):** submit the 04-isolation live with `CENSUS=` the 1802 census dir, then M10 and
 case studies 1, 2, 5 as the kvm slot allows.
+
+## 2026-11-21 07:42Z: CORE -- M10, case studies 1, 2 and 5 submitted beside live 1811
+
+Per the coordinator's 07:38Z instruction (kvm now runs two jobs; submit M10 beside the live, then the case studies as
+the slot frees). `free -g` read **45 GiB available** before submitting, above the 12 GiB rule; every job below is
+`--kvm --lane CORE --memory-gib 12` except case study 1 at 16.
+
+| family | job(s) | what |
+|---|---|---|
+| live (item 4) | **1811** | `live-in-window`, `CENSUS=` the 1802 census, 8 GiB |
+| M10 witness | **1812** | `scoped.py --pair pair-four-refresh-20261116 --rounds 2 --witness` |
+| M10 composed cost | **1813** | `composed_pairs.py --pairs 4 --hold poll`, chained after 1812 |
+| case study 2 | **1814-1818** | memerr, scalar, frame-overrun, uninit-slot, logic; `--rounds 1 --witness --verified-only`, chained |
+| case study 1 | **1819** | `perf-image-symbols perf-pairs perf-paired-contention`, `REV` at HEAD `8aefce0c3a` |
+| case study 5 | **1820-1831** | submit_order 13-24 of `final-isolation-readers-20261119.json`: fork, file-stat, map-0/256/4096 profiles and compares, chained from 1819 |
+
+**Two deviations from the doc's templates, both deliberate and recorded:**
+- the templates pin `REV=d92532eb09...`, the frozen measurement-reader revision; the doc itself says the `REV` "must be
+  the tools commit current at submission", so case study 1 and 5 run at **`8aefce0c3a`**;
+- the doc's own warning stands for case study 2's two `alloc_pid` variants: on the 2026-11-18 image they failed on both
+  sides with `-2` (`no legacy compiler stack size for alloc_pid`), so those two rows measure a harness load failure. Submitted
+  as the 12 pair files stand, without pre-judging; if the image fixes it, the rows will say so.
+
+**Waiting on: 1811** (the live). Its result decides the row; the M10 and case-study jobs report to their own analyses.
