@@ -4,10 +4,7 @@ namespace Replacement.Evolution
 
 theorem execution_append {S E : Type} {step : S → Option E → S → Prop} {s mid u first second}
     (left : Execution step s first mid) (right : Execution step mid second u) :
-    Execution step s (first ++ second) u := by
-  induction left with
-  | nil => simpa using right
-  | cons head tail ih => simpa [List.append_assoc] using Execution.cons head (ih right)
+    Execution step s (first ++ second) u := left.append right
 
 /-- Availability annotations are proved for a constructed history. They are
 not checks performed on an ordinary call or assumptions about a future heap. -/

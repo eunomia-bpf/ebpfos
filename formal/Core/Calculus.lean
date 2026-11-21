@@ -156,4 +156,11 @@ inductive Execution {S E : Type} (step : S → Option E → S → Prop) :
   | cons {s u v a tr} : step s a u → Execution step u tr v →
       Execution step s (a.toList ++ tr) v
 
+theorem Execution.append {S E : Type} {step : S → Option E → S → Prop} {s mid u first second}
+    (left : Execution step s first mid) (right : Execution step mid second u) :
+    Execution step s (first ++ second) u := by
+  induction left with
+  | nil => simpa using right
+  | cons head tail ih => simpa [List.append_assoc] using Execution.cons head (ih right)
+
 end Replacement

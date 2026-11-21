@@ -99,6 +99,66 @@ theorem bridge_execution {Machine Model Event : Type}
     have tail := ih (bridge.safeStep _ _ _ initial first)
     exact ⟨.cons (bridge.simulation _ _ _ first) tail.1, tail.2⟩
 
+/-- JIT instructions need not retire one model instruction each. A silent
+microstep may decode to an unchanged model state, while a retirement may take
+several silent model steps. The observable event and its value stay exact.
+This is an interface for supplied proofs, not a claim about any compiler. -/
+structure RetirementBridge {Machine Model Event : Type}
+    (machineStep : Machine → Option Event → Machine → Prop)
+    (modelStep : Model → Option Event → Model → Prop) where
+  decode : Machine → Model
+  simulation : ∀ s event u, machineStep s event u →
+    Execution modelStep (decode s) event.toList (decode u)
+  memorySafe : Machine → Prop
+  safeStep : ∀ s event u, memorySafe s → machineStep s event u → memorySafe u
+
+def ExecutionBridge.retirement {Machine Model Event : Type}
+    {machineStep : Machine → Option Event → Machine → Prop}
+    {modelStep : Model → Option Event → Model → Prop} (bridge : ExecutionBridge machineStep modelStep) :
+    RetirementBridge machineStep modelStep where
+  decode := bridge.decode
+  simulation := by
+    intro s event u actual
+    simpa using Execution.cons (bridge.simulation s event u actual) (Execution.nil _)
+  memorySafe := bridge.memorySafe
+  safeStep := bridge.safeStep
+
+theorem retirement_trace {Machine Model Event : Type}
+    {machineStep : Machine → Option Event → Machine → Prop}
+    {modelStep : Model → Option Event → Model → Prop}
+    (bridge : RetirementBridge machineStep modelStep) {s u trace}
+    (run : Execution machineStep s trace u) : Execution modelStep (bridge.decode s) trace (bridge.decode u) := by
+  induction run with
+  | nil => exact .nil _
+  | cons first _ ih => exact (bridge.simulation _ _ _ first).append ih
+
+theorem retirement_execution {Machine Model Event : Type}
+    {machineStep : Machine → Option Event → Machine → Prop}
+    {modelStep : Model → Option Event → Model → Prop}
+    (bridge : RetirementBridge machineStep modelStep) {s u trace}
+    (initial : bridge.memorySafe s) (run : Execution machineStep s trace u) :
+    Execution modelStep (bridge.decode s) trace (bridge.decode u) ∧ bridge.memorySafe u := by
+  refine ⟨retirement_trace bridge run, ?_⟩
+  induction run with
+  | nil => exact initial
+  | cons first _ ih => exact ih (bridge.safeStep _ _ _ initial first)
+
+/-- Reuse the same finite retirement witnesses across native -> eBPF -> model.
+Both safety contracts remain in the resulting initial/final condition. -/
+def RetirementBridge.compose {Native Compiled Model Event : Type}
+    {nativeStep : Native → Option Event → Native → Prop}
+    {compiledStep : Compiled → Option Event → Compiled → Prop}
+    {modelStep : Model → Option Event → Model → Prop}
+    (jit : RetirementBridge nativeStep compiledStep) (compiler : RetirementBridge compiledStep modelStep) :
+    RetirementBridge nativeStep modelStep where
+  decode := fun s => compiler.decode (jit.decode s)
+  simulation := fun _ _ _ actual => retirement_trace compiler (jit.simulation _ _ _ actual)
+  memorySafe := fun s => jit.memorySafe s ∧ compiler.memorySafe (jit.decode s)
+  safeStep := by
+    intro s event u safe actual
+    exact ⟨jit.safeStep _ _ _ safe.1 actual,
+      (retirement_execution compiler safe.2 (jit.simulation _ _ _ actual)).2⟩
+
 end Replacement
 
 namespace Replacement

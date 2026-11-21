@@ -1008,6 +1008,102 @@ source/test correspondence and remaining native premises are given above.
 | `invariant_execution` | Arbitrary finite queue/call/migration interleavings preserve common invariant. | Initial committed and buffered guarantees. |
 | `invariant_run` | Every infinite combined position preserves common invariant. | Same stability, not termination or race freedom. |
 
+## Proof increment: finite native/eBPF retirement and KOperation word effects (2026-11-21)
+
+`formal/Core/Transfer.lean` extends the EXISTING bridge module with
+`RetirementBridge`. A native step may correspond to a FINITE model execution
+whose observable trace is exactly `event.toList`. This accommodates x86
+instruction expansion and silent bookkeeping without requiring every x86
+microstep to execute a full eBPF instruction. Decode must still explain all
+intermediate memory/register states; the interface does not erase an observable
+load/store/CALL or give a stutter a false memory effect. A bridge may assume a
+restricted reachable/subtype domain, which must be supplied honestly.
+
+`ExecutionBridge.retirement` embeds the old one-step interface without changing
+it. `RetirementBridge.compose` composes native -> compiled -> source/model
+witnesses, retaining BOTH safety contracts at the endpoints. Finite trace
+transport is proved, not assumed as an entire-run hypothesis. No infinite-run
+progress follows: infinitely many silent microsteps need not retire anything.
+The existing generic append implementation is moved from EvolutionEpisodes into
+`Execution.append` in Calculus; the old `Evolution.execution_append` statement
+remains an alias, so there is one implementation and existing clients keep their
+original theorem. No existing theorem statement is weakened.
+
+`formal/Instances/EBPFOS/NativeRefinement.lean` gives a conditional native-to-
+ScheduledSelection endpoint with these separately named premises:
+
+- `jitRetirement`: actual native/x86 steps refine the actual emitted eBPF
+  program. This still needs fetched bytes/code residency, instruction boundaries,
+  PC/register correspondence, flags/clobbers, stack/ABI, memory/TSO ordering,
+  exceptions and any JIT temporary state. It is NOT supplied by load success.
+- `compilerRetirement`: actual compiled eBPF effects refine the source-bound
+  selector/scheduler instruction model. This still needs LLVM lowering/source
+  effects, raw instruction/target decoding, provider/entry table extraction,
+  saved-context/operation identity and retained metadata/refcount correspondence.
+- `nativeSafe` and `compiledSafe`: the supplied safety predicates initially
+  hold. Both predicates must actually describe the claimed concrete memory/
+  address/frame safety; the theorem does not give an arbitrary predicate native
+  meaning. Each supplied bridge proves preservation of its OWN predicate.
+- `certified`, `selector`, `typed`: the earlier component-body certificates,
+  coherent captured-operation metadata and saved/running context/physical-buffer
+  typing. Their strong root-authority, live/schema, external-writer, native stack
+  and scheduling limitations remain exactly those stated in the preceding row.
+- `run`: an actual FINITE execution of the supplied native relation. Neither its
+  existence nor a real machine/JIT instance is manufactured by this statement.
+
+The conditional result retains the SAME native observable trace in fixed-origin
+execution and derives actual scheduler and physical TSO projections, plus both
+preserved safety predicates. It is a precise refinement STATEMENT, not a proof
+that the actual LLVM/kernel/JIT satisfy its two still-uninstantiated contracts.
+
+For the existing bounded MOV32/MOV64+EXIT fragment, `native_scalar_execution`
+uses the ALREADY PROVED `Scalar.bridge` for the compiled-to-source half rather
+than assuming that half again. Its JIT retirement contract decodes into the
+existing invariant subtype; deriving this native reachable-state representation
+is still required. Scalar certificates/termination proofs remain unchanged.
+
+For the verifier/KOperation data fragment, `locked_rmw` proves that the existing
+finite `BitVec 64` atomic ADD/AND/OR/XOR/exchange specification's MEMORY effect
+and old-word result agree with one indivisible existing TSO exchange. Outside
+cells are unchanged. `locked_rmw_projection` derives an actual Nat-valued TSO
+step through the existing TSORegions projection, preserving finite word values
+and actual buffer contents. `locked_rmw_typed` reuses shared typing with an
+explicit result-type proof; arithmetic does not fabricate pointer liveness.
+This is a memory-effect refinement, NOT a whole RMW instruction/register/flags
+bridge. Empty local buffer is the existing locked-TSO semantic premise, never a
+new runtime check. Addresses remain mathematical cells; valid aligned normal
+coherent RAM, finite reachable addresses and native byte/word correspondence
+remain source obligations. There is no injection of all Nat IDs into64-bit
+machine addresses, no byte alias/overlap theorem and no MMIO/NT-store claim.
+
+Source navigation inspected through kernel `c6426300d8` Git objects:
+`arch/x86/net/bpf_jit_comp.c:1655-1687` emit_atomic_rmw and `:2868-2935` atomic
+dispatch (M14). In particular fetch AND/OR/XOR use a CMPXCHG LOOP; the memory-
+effect lemma does not claim this whole sequence is one native instruction or
+prove its retry/flags/register/linearization behavior. Ordinary raw scalar
+opcodes remain0xb4/0xb7/0x95 in Scalar. Existing native-sequence comparisons in
+`tools/componentizer/whole_kernel/native_sequence_kvm.py` and scalar/field tests
+listed above are limited empirical controls, NOT these bridge certificates;
+none was run here. KOperation descriptor/proof-verifier correspondence remains
+open, and disconnected verifier checks remain disconnected. No checker, gate,
+refusal, descriptor change, image/kernel build, native/guest execution or audit.
+
+Focused validation: `lake build Core.Transfer Core.EvolutionEpisodes
+Instances.EBPFOS.NativeRefinement --wfail` PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation is recorded after
+the end-of-step build and before publication.
+
+| Lean name | Code | Proved connection | Remaining premise/test |
+|---|---|---|---|
+| `Replacement.Execution.append` | `Core/Calculus.lean` | One generic implementation concatenates actual execution witnesses. | Both finite executions share their intermediate state; focused transitive build and full Replacement. |
+| `Replacement.retirement_trace` | `Core/Transfer.lean` | Local finite retirement witnesses transport the EXACT full finite trace. | Supplied per-native-step witnesses; focused Transfer/full Replacement. |
+| `Replacement.retirement_execution` | `Core/Transfer.lean` | Same transport also preserves the supplied concrete safety predicate. | Initial predicate and its real semantic meaning; focused Transfer/full Replacement. |
+| `Replacement.EBPFOS.NativeRefinement.locked_rmw` | `Instances/EBPFOS/NativeRefinement.lean` | Finite-word atomic result/memory/frame agrees with indivisible TSO effect. | Locked/empty-buffer/aligned coherent-cell semantics, not emitted bytes or registers; focused instance/full Replacement. |
+| `Replacement.EBPFOS.NativeRefinement.locked_rmw_projection` | same instance | Existing region lens gives an ACTUAL Nat-valued TSO step with exact word values. | Native address/byte-cell correspondence remains open; focused instance/full Replacement. |
+| `Replacement.EBPFOS.NativeRefinement.locked_rmw_typed` | same instance | Actual projected atomic effect preserves existing shared/buffer typing. | Explicit typed computed result; no pointer-liveness inference from arithmetic; focused instance/full Replacement. |
+| `Replacement.EBPFOS.NativeRefinement.native_scalar_execution` | same instance | Supplied native retirement plus PROVED compiled scalar bridge yields source trace and unchanged heap. | Real JIT/bytes/reachable-invariant contract supplied, MOV/EXIT bounds as existing certificate; focused instance/full Replacement. |
+| `Replacement.EBPFOS.NativeRefinement.native_scheduled_execution` | same instance | Two local bridge contracts derive identical captured trace, scheduler/TSO execution and both safety predicates. | Actual LLVM/JIT/native contracts remain uninstantiated as explicitly listed above; focused instance/full Replacement. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
