@@ -367,4 +367,19 @@ theorem preemption_retains_lease {Context} (s : RuleSelection.State Context Stat
   ⟨rfl, active, (wf.active thread task active).2 entry provider selected,
     RuleSelection.active_blocks_retirement active selected⟩
 
+/-- An actual silent physical-memory execution lifts through the original
+scheduler's flush constructor. Saved contexts and running owners stay fixed.
+The template supplies only those fixed fields, not a guessed final memory. -/
+theorem flush_execution {schema live components} (template : State)
+    {before after : ConcurrentFields.Shared} {trace}
+    (actual : Execution X86TSO.Step before trace after) (silent : trace = []) :
+    Execution (Step schema live components) {template with shared := before} []
+      {template with shared := after} := by
+  induction actual with
+  | nil => exact .nil _
+  | @cons before middle after event trace first rest ih =>
+    cases event with
+    | none => exact .cons (.flush {template with shared := before} middle first) (ih silent)
+    | some event => simp at silent
+
 end Replacement.ThreadScheduling

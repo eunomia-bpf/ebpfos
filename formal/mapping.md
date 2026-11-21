@@ -1810,6 +1810,94 @@ build. Code/tests and concrete gaps are recorded here; the checks are Lean proof
 | `EBPFOS.InterleavedCalls.scheduled_native_load` | same | Actual loaded registers save under unique thread owner and survive migration to any CPU; other contexts frame. | Original typed/certified components and scheduler ownership, code/register/shared/fetch/address binding; real context switch unproved. |
 | `EBPFOS.InterleavedCalls.captured_native_load` | same | Same LOAD/migration are live/fixed captured scheduler steps; active/queued/root/residency records stay identical. | Original selector/scheduler well-formedness and source-fragment bindings; native task record/queue representation still open. |
 
+## Proof increment: native STORE scheduling, migration and original-CPU FIFO flush (2026-11-21)
+
+The existing generic X86TSO FIFO now has constructive finite-execution results
+for flushing a prefix, an entire queue, and a newly enqueued word after ALL old
+pending writes. These use only the ORIGINAL silent flush constructor and
+applyWrites; no drain/fence instruction, fairness assumption or production test
+is added. Repeated addresses and any finite old queue are allowed. These results
+construct ONE legal schedule. They do not show that every arbitrary concurrent
+run eventually drains, nor remove the need for fairness/termination assumptions
+in a progress theorem. Other CPUs' queued writes remain untouched by this schedule.
+
+`NativeCells.flush_enqueued_word` uses that same finite physical execution and
+the existing byte packing inverse. At its end the original issuing CPU's queue
+is empty and the committed8-byte read equals the exact issued word. Earlier
+queued stores execute first, including earlier writes to the same cell. There
+is no initially-empty-buffer premise and no false immediate-commit assertion.
+No partial/unaligned/MMIO/NT writer or arbitrary intervening mutation is covered
+by the selected quiet flush schedule.
+
+Two general lifting results extend the EXISTING scheduler modules:
+ThreadScheduling.flush_execution lifts actual silent TSO executions while
+framing saved contexts/owners; ScheduledSelection.background_execution lifts
+ordinary scheduler traces while retaining captured metadata. The latter reuses
+the ORIGINAL Background predicate and introduces no classification or refusal.
+Native source instances then lift ACTUAL finite physical executions through the
+proved finite-to-Nat logical embedding, preserving both scheduler typing and
+finite committed/all-buffer typing. The final logical memory is derived from
+the actual physical final state, not supplied as an unrelated matching result.
+
+`EBPFOS.InterleavedCalls.native_store_transition` reuses the prior
+store_issue_refinement and R0..R10 register map to derive the original
+interleaved STORE step and full unchanged source-register view, with control-list
+advance. `scheduled_native_store` saves that context under the original unique
+logical owner and derives migration to any CPU without moving physical FIFO
+entries. It also derives finite physical typing from the original typed
+model program. Initial registers/shared state, source code head, typed component
+bodies and ACTUAL native fetched89/address binding remain named inputs. It does
+not infer write authority, lifetime or compiler correctness from a tier label.
+
+`captured_store_migration_flush` composes the actual fetched STORE, thread
+migration and original-CPU physical FIFO flush execution. Its original captured
+scheduler trace has exactly two visible events (STORE and migration); the
+remaining flushes are silent original transitions. BOTH live and fixed traces
+are proved. The committed native word is the ORIGINAL source register value,
+even though another logical thread may now occupy its issuing CPU. The saved
+register view follows the original thread to its destination, while physical
+queues do not. The final selector's active/queued/root/residency functions
+equal their initial functions; selector/scheduler typing and finite memory typing
+hold. No fresh task lookup, configuration lookup or register read supplies the
+delayed value at flush time.
+
+The scope remains conditional normal aligned-word semantics. Fixed schema/live
+and initially typed pending words, typed model bodies, source-register/shared/
+code-position/fetch/address bindings are explicit. Native CPU/context-switch
+implementation, arbitrary whole-kernel instruction traces, compiler/JIT emission,
+code/cache residency, native task record representation, changing layouts/live
+relations and arbitrary interfering writers remain open. Abstract PC+1 and
+native PC+encoded length stay distinct. This chosen finite trace proves safety
+and existence, not real hardware execution, benchmark results or unconditional
+drain progress. Source navigation remains the preceding c642 DW STORE/common
+address codec and established register map; no source emission theorem is added.
+
+Focused checks: Core.X86TSO, Core.NativeCells, Core.ThreadScheduling,
+Core.ScheduledSelection, Instances.EBPFOS.InterleavedCalls --wfail PASS using
+existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source validation
+follows before push. This increment adds11 theorems:3 X86TSO,1 NativeCells,
+1 ThreadScheduling,1 ScheduledSelection,5 EBPFOS.InterleavedCalls; total157 Lean
+files/1311 theorem/lemma declarations. No new module/library/project axiom/sorry,
+production check/gate/refusal, image/kernel build, native/guest run, census rerun,
+paper/design edit, audit or additional lane. No new case5 inputs were supplied.
+
+All rows use those focused targets and the full Replacement proof build.
+The source paths are navigation evidence; no KVM execution is claimed here.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86TSO.flush_prefix` | `Core/X86TSO.lean` | Actual original silent steps commit any finite FIFO prefix in order. | Exact current queue decomposition; one constructed schedule, no universal progress. |
+| `X86TSO.flush_all` | same | The whole original finite queue has a flush execution. | Existing normal-word TSO semantics; no fairness conclusion. |
+| `X86TSO.flush_after_enqueue` | same | Newly issued word commits after every older write, preserving other CPU queues. | Selected flush-only schedule; repeated addresses allowed. |
+| `NativeCells.flush_enqueued_word` | `Core/NativeCells.lean` | Actual finite physical flush yields exact committed8-byte word and empty original CPU queue. | Finite aligned byte packing; no initial-empty-buffer premise or hardware permission claim. |
+| `ThreadScheduling.flush_execution` | `Core/ThreadScheduling.lean` | Actual silent shared execution lifts through original scheduler flushes with fixed contexts/owners. | Actual original silent TSO execution, not guessed final memory. |
+| `ScheduledSelection.background_execution` | `Core/ScheduledSelection.lean` | Ordinary original scheduler traces lift with identical captured metadata. | Every visible event satisfies ORIGINAL Background; new dispatch CALLs excluded by its existing definition. |
+| `EBPFOS.InterleavedCalls.native_store_transition` | `Instances/EBPFOS/InterleavedCalls.lean` | Fetched source STORE has original interleaved field step, exact enqueued shared state and unchanged source registers. | Source code head, whole register/shared binding, fetched89 and finite resolved address. |
+| `EBPFOS.InterleavedCalls.scheduled_native_store` | same | Native STORE saves original owner context, preserves typing and supports migration without moving CPU FIFOs. | Typed/certified source bodies and unique scheduler owner; native hardware save/restore still open. |
+| `EBPFOS.InterleavedCalls.scheduled_physical_flushes` | same | Actual finite physical flushes give typed original scheduler execution and finite physical typing. | Initial typed scheduler/shared binding and actual physical execution. |
+| `EBPFOS.InterleavedCalls.captured_physical_flushes` | same | Same physical flushes have live/fixed captured executions, preserving saved contexts, owners and all capture metadata. | Initial selector/scheduler well-formedness; native task record correspondence remains open. |
+| `EBPFOS.InterleavedCalls.captured_store_migration_flush` | same | Fetched STORE, migration and arbitrary old FIFO prefix flush compose; exact old value commits with retained captures and typing. | Named source/model/physical bindings; selected quiet schedule, no unconditional eventual drain or arbitrary interfering-run conclusion. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

@@ -362,4 +362,27 @@ theorem invariant_run {Context schema live components address mode invariant} (s
   | zero => exact initial
   | succ turn ih => exact invariant_step ih (run turn)
 
+/-- Lift actual ordinary scheduler events without changing captured metadata.
+The already existing Background classification is an explicit model premise;
+this theorem adds no constructor, classifier or production refusal. -/
+theorem background_execution {Context schema live components address mode}
+    (template : State Context) {before after : ThreadScheduling.State} {trace}
+    (actual : Execution (ThreadScheduling.Step schema live components) before trace after)
+    (ordinary : ∀ event ∈ trace, Background (some event)) :
+    Execution (Step schema live components address mode)
+      (ThreadScheduling.withResource template before) (trace.map Observation.machine)
+      (ThreadScheduling.withResource template after) := by
+  induction actual with
+  | nil => exact .nil _
+  | @cons before middle after event trace first rest ih =>
+    have allowed : Background event := by
+      cases event with
+      | none => trivial
+      | some event => exact ordinary event (by simp)
+    have head : Step schema live components address mode (ThreadScheduling.withResource template before)
+        (event.map Observation.machine) (ThreadScheduling.withResource template middle) :=
+      .background (ThreadScheduling.withResource template before) event middle first allowed
+    have tail := ih (fun event member => ordinary event (by simp [member]))
+    cases event <;> simpa using Execution.cons head tail
+
 end Replacement.ScheduledSelection

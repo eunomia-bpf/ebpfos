@@ -472,4 +472,18 @@ theorem typed_bytes (schema : TypedFields.Schema) (live : Nat → Nat → Prop) 
   rw [forwarded_bytes]
   exact typed_read schema live s cpu cell typed
 
+/-- One possible original FIFO flush execution commits a newly issued word
+after ALL old pending words, without an empty-buffer premise. This is existence
+of a schedule, not eventual completion of every run. -/
+theorem flush_enqueued_word (s : Machine) (cpu : Nat) (cell : Cell) (value : Word) :
+    let final : Machine :=
+      ⟨put (X86TSO.applyWrites (s.buffers cpu) s.memory) cell value, put s.buffers cpu []⟩
+    Execution X86TSO.Step (X86TSO.enqueue s cpu (cell, value)) [] final ∧
+      X86Control.readWord (pack final.memory) (address cell) = value ∧
+      final.buffers cpu = [] ∧ ∀ other, other ≠ cpu → final.buffers other = s.buffers other := by
+  refine ⟨X86TSO.flush_after_enqueue s cpu (cell, value), ?_, ?_, ?_⟩
+  · simp [read_pack, put]
+  · simp [put]
+  · intro other different; simp [put, different]
+
 end Replacement.NativeCells

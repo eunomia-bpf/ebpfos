@@ -98,4 +98,39 @@ theorem store_buffering :
 theorem fence_drained {Address Value} [DecidableEq Address] {s u : Machine Address Value} {cpu}
     (actual : Step s (some (.fence cpu)) u) : s.buffers cpu = [] ∧ u = s := by cases actual; exact ⟨by assumption, rfl⟩
 
+/-- Any finite FIFO prefix has an execution of ORIGINAL silent flush steps.
+This constructs one possible schedule, not fairness or bounded completion of
+an arbitrary run, and introduces no new drain instruction. -/
+theorem flush_prefix {Address Value} [DecidableEq Address] (s : Machine Address Value)
+    (cpu : Nat) (earlier rest : List (Write Address Value)) (queue : s.buffers cpu = earlier ++ rest) :
+    Execution Step s [] ⟨applyWrites earlier s.memory, put s.buffers cpu rest⟩ := by
+  induction earlier generalizing s with
+  | nil =>
+    have unchanged := put_current s.buffers cpu rest (by simpa using queue)
+    simpa only [applyWrites, unchanged] using (Execution.nil (step := Step) s)
+  | cons write earlier ih =>
+    let next : Machine Address Value := ⟨put s.memory write.1 write.2, put s.buffers cpu (earlier ++ rest)⟩
+    have actual : Step s none next := .flush s cpu write (earlier ++ rest) queue
+    have tail := ih next (by simp [next, put])
+    have overwrite : put (put s.buffers cpu (earlier ++ rest)) cpu rest = put s.buffers cpu rest := by
+      funext other
+      by_cases same : other = cpu <;> simp [put, same]
+    simpa only [next, applyWrites, overwrite, Option.toList_none, List.nil_append] using Execution.cons actual tail
+
+theorem flush_all {Address Value} [DecidableEq Address] (s : Machine Address Value) (cpu : Nat) :
+    Execution Step s [] ⟨applyWrites (s.buffers cpu) s.memory, put s.buffers cpu []⟩ :=
+  flush_prefix s cpu (s.buffers cpu) [] (by simp)
+
+/-- A newly enqueued word follows every old pending word, including repeated
+addresses. Other CPU queues stay untouched by this chosen flush execution. -/
+theorem flush_after_enqueue {Address Value} [DecidableEq Address] (s : Machine Address Value)
+    (cpu : Nat) (write : Write Address Value) :
+    Execution Step (enqueue s cpu write) []
+      ⟨put (applyWrites (s.buffers cpu) s.memory) write.1 write.2, put s.buffers cpu []⟩ := by
+  have actual := flush_all (enqueue s cpu write) cpu
+  have overwrite : put (put s.buffers cpu (s.buffers cpu ++ [write])) cpu [] = put s.buffers cpu [] := by
+    funext other
+    by_cases same : other = cpu <;> simp [put, same]
+  simpa only [enqueue, put, if_pos rfl, ite_true, apply_append, applyWrites, overwrite] using actual
+
 end Replacement.X86TSO

@@ -203,4 +203,245 @@ theorem captured_native_load {Context : Type} (schema : Replacement.TypedFields.
   exact ⟨moved, actual, ScheduledSelection.reference_step formed actual, loaded, sharedMoved,
     ScheduledSelection.selection_preservation formed actual, typedMoved, rfl, rfl, rfl, rfl⟩
 
+/-- A fetched source-mapped STORE executes the original interleaved field
+instruction, retaining all source registers and the actual enqueued word. -/
+theorem native_store_transition (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (components : Components) (s : Replacement.InterleavedCalls.State) (cpu : Nat)
+    (physical : NativeCells.Machine) (context : X86Immediate.Machine) (source base : Fin 11)
+    (offset : X86Load.Displacement) (cell : NativeCells.Cell) (rest : List Instruction)
+    (head : (s.control cpu).code = .field (.store cell.val source.val) :: rest)
+    (shared : s.data.shared = NativeCells.logical physical)
+    (registers : s.data.registers cpu = TypedFields.nativeRegisters context)
+    (fetched : X86Store.Fetched (X86Store.view physical cpu context)
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩)
+    (resolved : X86Load.address context
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩ = NativeCells.address cell) :
+    let instruction : X86Store.Instruction :=
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩
+    let issued := X86Store.issue physical cpu context instruction cell
+    let next := fieldStep (NativeCells.indexedSchema schema) s cpu (.store cell.val source.val) rest
+    X86Store.Step cpu (physical, context)
+        (some (.store cpu cell (context.registers (ImmediateJIT.registerMap source)))) issued ∧
+      Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components s
+        (some (.data (.store cpu cell.val (context.registers (ImmediateJIT.registerMap source)).toNat))) next ∧
+      next.data.shared = NativeCells.logical issued.1 ∧
+      next.data.registers cpu = TypedFields.nativeRegisters issued.2 ∧
+      (next.control cpu).pc = (s.control cpu).pc + 1 ∧ (next.control cpu).code = rest := by
+  let instruction : X86Store.Instruction :=
+    ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩
+  have value : s.data.registers cpu source.val = (context.registers instruction.target).toNat := by
+    simpa [TypedFields.nativeRegisters, source.isLt, instruction] using congrFun registers source.val
+  have effects := BufferedStores.store_issue_refinement schema physical cpu context instruction cell
+    s.data source.val (fields rest) shared value
+  have action : Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components s
+      (some (.data (ConcurrentFields.observation s.data cpu (.store cell.val source.val))))
+      (fieldStep (NativeCells.indexedSchema schema) s cpu (.store cell.val source.val) rest) :=
+    .field s cpu (.store cell.val source.val) rest head
+  simp only [ConcurrentFields.observation, value] at action
+  exact ⟨.store physical context instruction cell fetched resolved, action, effects, registers,
+    by simp [fieldStep, Replacement.put], by simp [fieldStep, Replacement.put]⟩
+
+theorem scheduled_native_store (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (s : ThreadScheduling.State) (cpu : Nat) (physical : NativeCells.Machine)
+    (context : X86Immediate.Machine) (source base : Fin 11) (offset : X86Load.Displacement)
+    (cell : NativeCells.Cell) (rest : List Instruction)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components s)
+    (head : ((ThreadScheduling.view s).control cpu).code = .field (.store cell.val source.val) :: rest)
+    (shared : s.shared = NativeCells.logical physical)
+    (registers : (s.threads (s.running cpu)).registers = TypedFields.nativeRegisters context)
+    (fetched : X86Store.Fetched (X86Store.view physical cpu context)
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩)
+    (resolved : X86Load.address context
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩ = NativeCells.address cell) :
+    let instruction : X86Store.Instruction :=
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩
+    let issued := X86Store.issue physical cpu context instruction cell
+    ∃ next,
+      X86Store.Step cpu (physical, context)
+        (some (.store cpu cell (context.registers (ImmediateJIT.registerMap source)))) issued ∧
+      ThreadScheduling.Step (NativeCells.indexedSchema schema) live components s
+        (some (.program (s.running cpu)
+          (.data (.store cpu cell.val (context.registers (ImmediateJIT.registerMap source)).toNat)))) next ∧
+      next.shared = NativeCells.logical issued.1 ∧
+      (next.threads (s.running cpu)).registers = TypedFields.nativeRegisters issued.2 ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      NativeCells.Typed schema live issued.1 ∧ next.running = s.running ∧
+      (∀ thread, thread ≠ s.running cpu → next.threads thread = s.threads thread) ∧
+      ∀ destination, ∃ moved,
+        ThreadScheduling.Step (NativeCells.indexedSchema schema) live components next
+          (some (.migrated cpu destination (next.running cpu) (next.running destination))) moved ∧
+        (ThreadScheduling.view moved).data.registers destination = TypedFields.nativeRegisters issued.2 ∧
+        moved.shared = NativeCells.logical issued.1 ∧
+        ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components moved := by
+  let operation : Replacement.TypedFields.Instruction := .store cell.val source.val
+  let localNext := fieldStep (NativeCells.indexedSchema schema) (ThreadScheduling.view s) cpu operation rest
+  let next := ThreadScheduling.commit s cpu localNext
+  have effects := native_store_transition schema live components (ThreadScheduling.view s) cpu physical context
+    source base offset cell rest head shared registers fetched resolved
+  have action : ThreadScheduling.Step (NativeCells.indexedSchema schema) live components s
+      (some (.program (s.running cpu)
+        (.data (.store cpu cell.val (context.registers (ImmediateJIT.registerMap source)).toNat)))) next :=
+    .program s (.data (.store cpu cell.val (context.registers (ImmediateJIT.registerMap source)).toNat)) localNext effects.2.1
+  have formed := ThreadScheduling.preservation certified wf action
+  have physicalTyped : NativeCells.Typed schema live
+      (X86Store.issue physical cpu context
+        ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩ cell).1 := by
+    apply NativeCells.typed_of_logical schema live
+    rw [← effects.2.2.1]
+    exact formed.shared
+  have saved : (next.threads (s.running cpu)).registers = TypedFields.nativeRegisters
+      (X86Store.issue physical cpu context
+        ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩ cell).2 := by
+    simpa only [next, ThreadScheduling.commit, Replacement.put, if_pos rfl, ThreadScheduling.take] using effects.2.2.2.1
+  refine ⟨next, effects.1, action, effects.2.2.1, saved, formed, physicalTyped, rfl, ?_, ?_⟩
+  · intro thread different
+    simp [next, ThreadScheduling.commit, Replacement.put, different]
+  · intro destination
+    let moved := ThreadScheduling.migrate next cpu destination
+    refine ⟨moved, .migrate next cpu destination, ?_, effects.2.2.1,
+      ThreadScheduling.migrate_typed next cpu destination formed⟩
+    change (next.threads (moved.running destination)).registers = _
+    rw [(ThreadScheduling.migrate_owners next cpu destination).2]
+    exact saved
+
+/-- Lift an ACTUAL finite physical flush execution, preserving all saved
+contexts/running owners. No final logical heap or queue is guessed. -/
+theorem scheduled_physical_flushes (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (s : ThreadScheduling.State) (before after : NativeCells.Machine)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components s)
+    (shared : s.shared = NativeCells.logical before)
+    (actual : Execution X86TSO.Step before [] after) :
+    ∃ next, Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) s [] next ∧
+      next.shared = NativeCells.logical after ∧ next.threads = s.threads ∧ next.running = s.running ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      NativeCells.Typed schema live after := by
+  let next : ThreadScheduling.State := {s with shared := NativeCells.logical after}
+  have logical : Execution X86TSO.Step (NativeCells.logical before) [] (NativeCells.logical after) :=
+    NativeCells.logical_execution actual
+  have unchanged : {s with shared := NativeCells.logical before} = s := by rw [← shared]
+  have lifted : Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) s [] next := by
+    have run := ThreadScheduling.flush_execution (schema := NativeCells.indexedSchema schema)
+      (live := live) (components := components) s logical rfl
+    rw [unchanged] at run
+    exact run
+  have formed := ThreadScheduling.execution_typed certified wf lifted
+  exact ⟨next, lifted, rfl, rfl, rfl, formed, NativeCells.typed_of_logical schema live after formed.shared⟩
+
+theorem captured_physical_flushes {Context : Type} (schema : Replacement.TypedFields.Schema)
+    (live : Nat → Nat → Prop) (authority : Nat → Replacement.TypedFields.Authority)
+    (components : Components) (address : Provider → Entry → Nat)
+    (selector : ScheduledSelection.State Context) (before after : NativeCells.Machine)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (shared : selector.resource.shared = NativeCells.logical before)
+    (actual : Execution X86TSO.Step before [] after) :
+    ∃ next,
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector [] next ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) selector [] next ∧
+      next.resource.shared = NativeCells.logical after ∧
+      next.resource.threads = selector.resource.threads ∧ next.resource.running = selector.resource.running ∧
+      RuleSelection.WellFormed next ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next.resource ∧
+      NativeCells.Typed schema live after ∧ next.active = selector.active ∧ next.queued = selector.queued ∧
+      next.origins = selector.origins ∧ next.resident = selector.resident := by
+  obtain ⟨resource, run, sharedNext, threads, running, typedNext, physicalTyped⟩ :=
+    scheduled_physical_flushes schema live authority components selector.resource before after certified typed shared actual
+  let next := ThreadScheduling.withResource selector resource
+  have lifted : Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live)
+      selector [] next := by
+    have history := ScheduledSelection.background_execution (address := address) (mode := .live) selector run
+      (by intro event member; cases member)
+    exact history
+  have reference := ScheduledSelection.consistency wf lifted
+  exact ⟨next, lifted, reference.2, sharedNext, threads, running, reference.1, typedNext, physicalTyped,
+    rfl, rfl, rfl, rfl⟩
+
+/-- One fetched STORE, a migration, and an actual old-CPU FIFO flush execution
+compose in the existing captured scheduler. Any old finite queue is allowed;
+its writes flush before the newly issued word. This constructs a schedule and
+does not assert that arbitrary interfering runs eventually drain. -/
+theorem captured_store_migration_flush {Context : Type} (schema : Replacement.TypedFields.Schema)
+    (live : Nat → Nat → Prop) (authority : Nat → Replacement.TypedFields.Authority)
+    (components : Components) (address : Provider → Entry → Nat)
+    (selector : ScheduledSelection.State Context) (cpu destination : Nat) (physical : NativeCells.Machine)
+    (context : X86Immediate.Machine) (source base : Fin 11) (offset : X86Load.Displacement)
+    (cell : NativeCells.Cell) (rest : List Instruction)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (head : ((ThreadScheduling.view selector.resource).control cpu).code = .field (.store cell.val source.val) :: rest)
+    (shared : selector.resource.shared = NativeCells.logical physical)
+    (registers : (selector.resource.threads (selector.resource.running cpu)).registers = TypedFields.nativeRegisters context)
+    (fetched : X86Store.Fetched (X86Store.view physical cpu context)
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩)
+    (resolved : X86Load.address context
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩ = NativeCells.address cell) :
+    let instruction : X86Store.Instruction :=
+      ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩
+    let issued := X86Store.issue physical cpu context instruction cell
+    let value := context.registers (ImmediateJIT.registerMap source)
+    let finalPhysical : NativeCells.Machine :=
+      ⟨Replacement.put (X86TSO.applyWrites (physical.buffers cpu) physical.memory) cell value,
+        Replacement.put physical.buffers cpu []⟩
+    let trace : List ThreadScheduling.Observation :=
+      [.program (selector.resource.running cpu) (.data (.store cpu cell.val value.toNat)),
+        .migrated cpu destination (selector.resource.running cpu) (selector.resource.running destination)]
+    ∃ final,
+      X86Store.Step cpu (physical, context) (some (.store cpu cell value)) issued ∧
+      Execution X86TSO.Step issued.1 [] finalPhysical ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live)
+        selector (trace.map ScheduledSelection.Observation.machine) final ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed)
+        selector (trace.map ScheduledSelection.Observation.machine) final ∧
+      final.resource.shared = NativeCells.logical finalPhysical ∧
+      X86Control.readWord (NativeCells.pack finalPhysical.memory) (NativeCells.address cell) = value ∧
+      finalPhysical.buffers cpu = [] ∧
+      (∀ other, other ≠ cpu → finalPhysical.buffers other = physical.buffers other) ∧
+      (ThreadScheduling.view final.resource).data.registers destination = TypedFields.nativeRegisters issued.2 ∧
+      RuleSelection.WellFormed final ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components final.resource ∧
+      NativeCells.Typed schema live finalPhysical ∧
+      final.active = selector.active ∧ final.queued = selector.queued ∧
+      final.origins = selector.origins ∧ final.resident = selector.resident := by
+  let instruction : X86Store.Instruction :=
+    ⟨ImmediateJIT.registerMap source, ImmediateJIT.registerMap base, offset⟩
+  let issued := X86Store.issue physical cpu context instruction cell
+  let value := context.registers (ImmediateJIT.registerMap source)
+  let finalPhysical : NativeCells.Machine :=
+    ⟨Replacement.put (X86TSO.applyWrites (physical.buffers cpu) physical.memory) cell value,
+      Replacement.put physical.buffers cpu []⟩
+  let trace : List ThreadScheduling.Observation :=
+    [.program (selector.resource.running cpu) (.data (.store cpu cell.val value.toNat)),
+      .migrated cpu destination (selector.resource.running cpu) (selector.resource.running destination)]
+  obtain ⟨stored, nativeStep, program, _, _, _, _, running, _, migrations⟩ :=
+    scheduled_native_store schema live authority components selector.resource cpu physical context source base
+      offset cell rest certified typed head shared registers fetched resolved
+  obtain ⟨moved, migration, movedRegisters, movedShared, movedTyped⟩ := migrations destination
+  rw [running] at migration
+  have flushing := NativeCells.flush_enqueued_word physical cpu cell value
+  obtain ⟨resource, flushes, sharedFinal, threadsFinal, runningFinal, typedFinal, physicalTyped⟩ :=
+    scheduled_physical_flushes schema live authority components moved issued.1 finalPhysical
+      certified movedTyped movedShared flushing.1
+  have scheduler : Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components)
+      selector.resource trace resource := .cons program (.cons migration flushes)
+  let final := ThreadScheduling.withResource selector resource
+  have actual : Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live)
+      selector (trace.map ScheduledSelection.Observation.machine) final := by
+    apply ScheduledSelection.background_execution selector scheduler
+    intro event member
+    simp [trace] at member
+    rcases member with same | same <;> subst event <;> trivial
+  have reference := ScheduledSelection.consistency wf actual
+  have saved : (ThreadScheduling.view resource).data.registers destination = TypedFields.nativeRegisters issued.2 := by
+    change (resource.threads (resource.running destination)).registers = _
+    rw [threadsFinal, runningFinal]
+    exact movedRegisters
+  exact ⟨final, nativeStep, flushing.1, actual, reference.2, sharedFinal, flushing.2.1,
+    flushing.2.2.1, flushing.2.2.2, saved, reference.1, typedFinal, physicalTyped, rfl, rfl, rfl, rfl⟩
+
 end Replacement.EBPFOS.InterleavedCalls
