@@ -6566,3 +6566,23 @@ knowable only to the planner; the observable completion signal remains `live-in-
 
 Three inferences, three corrections, one conclusion: for this stage, watch the file and the failure markers, and stop
 deriving totals.
+
+## 2026-11-21 00:53Z: CORE -- what actually bounds column 5 for THIS run, from the two tier sources
+
+The two arms take their tiers from different places, and that decides what column 5 can reach:
+
+- **the aot arm (the row's column 5 source)**: `measure.py:910` sets `tiers = image_tiers(definition_image,
+  config['verdicts'], config['verdict_fallback'])` -- i.e. **the census's verdicts**, the same record that produced column
+  4. A definition the census did not tier stays `unknown` and cannot be live-replaceable (`measure.py:406-412`).
+- **the runtime arm**: `measure.py:588-597` takes each definition's tier from **the live's own receipt**
+  (`tier=row['tier'] if published else 'unknown'`), so that arm can legitimately differ from the census.
+
+**So for this row the bound is crisp:** column 5 can never exceed the census's verified+trusted population, because a
+definition the census left `rejected`/`incomplete` has no tier for the aot arm to publish against. On census `T215758Z`
+that population is 20,980 verified + the trusted count, and the checkable consequence is:
+
+  **column 5 <= (verified + trusted from census T215758Z)**, and any definition in column 4's verified set that the live
+  did not name contributes `missing_same_image_transaction_receipt` rather than counting.
+
+That replaces the vague "<= known-tier count" I wrote at 00:12Z with the specific quantity to compare against, taken from
+the same census the live was given.
