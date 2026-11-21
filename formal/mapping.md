@@ -2353,7 +2353,8 @@ five native correspondence gaps are closed.
 
 Focused Core.TypedFields and Instances.EBPFOS.FieldJIT --wfail PASS using
 existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source validation
-follows before push. This increment adds22 theorems:1 TypedFields,21 FieldJIT;
+job1130/trial1795296533924107162 on d09430c8cb PASS:162 targets, returncode0,
+before push. This increment adds22 theorems:1 TypedFields,21 FieldJIT;
 total160 Lean files/1428 theorem/lemma declarations. New source module is in
 existing root imports/code-map. No third-party library/project axiom/sorry,
 product check/gate/refusal, image/kernel build, native/guest run, census rerun,

@@ -9905,3 +9905,29 @@ image/kernel build, native/guest/censusrerun, paper/designedit,audit orlane.
 No case5inputs. Next: bindraw79/7b fieldcertificates andactualsourceJIT offset
 selection/bytes tothese globallyscheduled fragments, reducing namedaddress/
 imagepremises ratherthanassumingcompiler correctness oraddingruntimechecks.
+
+## KOPS: raw field certificates and JIT displacement correspondence, 2026-11-21
+
+Commit d09430c8cb adds22theorems (1TypedFields/21EBPFOS.FieldJIT),
+total160Leanfiles/1428theorem/lemma declarations. The existing register map and
+X86Load codec model c642's ordinary DW LOAD/STORE displacement selection and
+exact bytes, including signed16 offsets, disp8/disp32 and optional SIB. Original
+raw79/7b certificates retain their nonnegative offset<32768 scope. Their address
+facts derive native Resolved with the chosen displacement; STORE register typing
+derives the prior typed-writer fact. Certificate annotations erase to the SAME
+global scheduled machine, finite/infinite events and all writer evidence.
+Captured execution/run wrappers instantiate the existing all-CPU migration and
+live/fixed capture refinement without separate field-address/displacement or
+field-writer premises. Per-step source authority/type evidence remains explicit.
+Environment code/type relies and initial image/source/capture binding remain.
+Actual LLVM/JIT C semantics, ELF/raw instruction identity, CPU/I-cache effects,
+native context/task/capture records, CALL/return/publication and changing
+layout/lifetime correspondence remain open. The JIT C fragment was read through
+Git object c6426300d8; this is manual transcription, not compiler execution or
+the identity of will's running image. Focused --wfail PASS; full job1130/trial
+1795296533924107162 on committed d09430c8cb PASS162targets rc0 before push.
+Mapping22code/test/gap rows and code-map updated. No third-party library,
+project axiom/sorry, runtime check/gate/refusal, image/kernel build, native/guest
+or census rerun, paper/design edit, audit or additional lane. No case5 inputs.
+Next: connect raw instruction bytes and source operands to these certificate
+annotations, preserving the named compiler/image/source assumptions.
