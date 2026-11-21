@@ -19,6 +19,7 @@ than a second source of module ownership.
 |---|---|
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
+| Compare retained normal-verification censuses by exact function name; optionally read a Git-published baseline's verified membership, retaining its tier/cause without inventing raw statuses; reuse full diagnostic extraction and paginated output | [compare.py](../experiments/verified-share-1502-1802/compare.py); [will1101 comparison](../experiments/verified-share-1802-1101/analysis.md) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
 | Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
 | Locate shared CMake test tools, their adjacent UAPI headers and the host-test encoder fallback | [tests/toolchain.py](../tests/toolchain.py) |

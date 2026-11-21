@@ -1,0 +1,14 @@
+old_status,new_status,definitions
+absent,budget_exceeded,3
+absent,rejected,28
+absent,verified,164
+nonverified,absent,34
+nonverified,budget_exceeded,720
+nonverified,incomplete,1430
+nonverified,rejected,7242
+nonverified,verified,1286
+verified,absent,157
+verified,budget_exceeded,1
+verified,incomplete,121
+verified,rejected,52
+verified,verified,20649

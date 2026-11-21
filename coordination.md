@@ -9730,3 +9730,19 @@ Total157 Lean files/1260 declarations. Actual CPU/cache/partial writers and
 all-Nat selector typing remain explicit gaps; no production check or image build.
 Census1101 has completed17/17 batches on will's a8b Native; comparison with
 published phobos1802/c642 follows separately, with changed corpus/kernel named.
+
+## KOPS: completed census1101 and exact-name1802 comparison, 2026-11-21
+
+Census1101 rc0,17/17batches,31696entries:22099verified,7322rejected,
+1551incomplete,724budget,0load-infrastructure. Own will Nativea8b/1096,
+reloweredcorpus1100, NOTc642phobos. Retained raw directory and image metadata
+are in experiments/verified-share-1802-1101/config.json and analysis.md.
+Hostanalysis1121 rc0 reads publishedphobos1802 through Git and actual will full
+diagnostics, no new guest/build. Exact common31501names:1286verifiedgains,
+174losses; newonly164verified minus oldonly157 gives net+1119 overall.
+Publishedold20980/31692 -> current22099/31696; different kernel/corpus, no causal
+single-fix attribution. Old stage.status must NOT be used as per-function status;
+reader uses verifiedflag and retains nonverified tier/cause without inventing
+missing raw statuses/classes. Sourcegroup comparison unavailable, no deletion
+claim. No official measurement redefinition or paper/design/runtime change.
+Proofs continue finite aligned TSO/typed-state connection; no case5inputs arrived.

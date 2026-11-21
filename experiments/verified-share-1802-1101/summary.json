@@ -1,0 +1,36 @@
+{
+  "old_rows": 31692,
+  "new_rows": 31696,
+  "common_exact_names": 31501,
+  "old_only": 191,
+  "new_only": 195,
+  "rename_candidates": 0,
+  "old_statuses": {
+    "verified": 20980,
+    "nonverified": 10712
+  },
+  "new_statuses": {
+    "verified": 22099,
+    "rejected": 7322,
+    "incomplete": 1551,
+    "budget_exceeded": 724
+  },
+  "removed_statuses": {
+    "verified": 157,
+    "nonverified": 34
+  },
+  "added_statuses": {
+    "verified": 164,
+    "rejected": 28,
+    "budget_exceeded": 3
+  },
+  "source_group_removed_slots": 0,
+  "source_group_added_slots": 0,
+  "old_input": "experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv",
+  "new_input": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z",
+  "old_label": "1802",
+  "new_label": "1101",
+  "old_status_scope": "published verified membership; nonverified raw statuses unavailable",
+  "source_group_scope": "not compared: source table unavailable",
+  "history_range": "c6426300d8..a8b5e8dcc"
+}
