@@ -1971,3 +1971,11 @@ Recorded 2026-11-21 about 15:50 UTC, on the coordinator's line that the build ha
 > 整套构建只有一棵树 不是说每个构建都保留一个吗
 
 Answered: each configuration's built set is kept on um760 (01-minimal and 02-network already; 04-isolation after its remaining runs; 03-filesystems after its measurement). The Workspace holds one configuration's set at a time (operator 11-11 and 11-14: one image, "不能有多个编译产物"); a kept set comes back by copying, never by compiling.
+
+Recorded 2026-11-21 about 16:35 UTC, on the coordinator's list of the open gaps of the formal correspondence (the bridge from native execution, the compiler and the JIT to the model; allocator and root discovery; queued and in-flight work; full concurrency; certification beyond scalar fragments, with trusted and native code as premises):
+
+> 你让 assistant 去继续做.
+
+> 你负责别的部分, assistant 负责证明.
+
+Applied: the assistant lane of will (KOPS) takes the proofs of the five gaps as its main task, in formal/ with no sorry and no project axioms; the coordinator does the rest (builds, measurements, case studies through the phobos-vt assistant lane, the paper).
