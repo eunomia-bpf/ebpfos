@@ -9374,6 +9374,8 @@ then the native/compiler/JIT fragment bridge, keeping assumptions explicit.
 
 This republishes the Workspace-local completion signal for the cross-Workspace handover. The04-isolation retained marker is still absent at the latest read. The03-filesystems config boot, census and live make-n previews all return0; the actual config/build has not started. Only coordinator retention remains before that one build. No six-hour audit is running or scheduled.
 
+USECASE 2026-11-21T18:06:45Z: current read-only archive access from phobos Workspace returned255: `ssh -o BatchMode=yes -o ConnectTimeout=10 -o ConnectionAttempts=1 um760` failed with `connect to host um760 port 22: Connection timed out`. The04-isolation retained marker remains absent; no actual03 config/build has begun. This establishes failure of the Workspace-to-um760 SSH path, not global host unavailability. Coordinator retention through its existing transport is still needed before the image is replaced.
+
 ## KOPS 2026-11-21: projections of one global TSO machine, not independent regions
 
 Added22 theorems in Core.TSORegions, exported by Core. One global TSO machine
