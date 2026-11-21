@@ -1947,3 +1947,9 @@ Recorded 2026-11-21 about 09:30 UTC:
 > 所有的 assistant, 包括本地的都不能用了? 不行的话你自己来做, contributor 辅助
 
 Applied: the local Windows assistant answers (48 percent of its week used), so USECASE and KOPS run on it from 09:3x through the coordinator's transports (lc/ws-assistant-loop.sh; USECASE on phobos-vt, KOPS on will), with the isolation case studies 3 and 4, the ten pairs, the profile and case study 5. They move back into the Workspaces when the cluster login returns (yusen356, 18:17 UTC).
+
+Recorded 2026-11-21 about 09:30 UTC:
+
+> 所有的 assistant, 包括本地的都不能用了? 不行的话你自己来做, contributor 辅助
+
+Applied: the local Windows assistant answers (48 percent of its week used), so USECASE and KOPS run on it from 09:3x through the coordinator's transports (lc/ws-assistant-loop.sh; USECASE on phobos-vt, KOPS on will), with the isolation case studies 3 and 4, the ten pairs, the profile and case study 5. They move back into the Workspaces when the cluster login returns (yusen356, 18:17 UTC).
