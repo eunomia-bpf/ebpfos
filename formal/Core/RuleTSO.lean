@@ -301,4 +301,34 @@ theorem field_execution {Context schema live authority}
       Execution (WithIdle X86TSO.Step) s.resource.shared (dataTrace trace) u.resource.shared :=
   joint_execution (field_body_bridge schema live components) wf typed run
 
+/-- A provider/entry/offset-bound field instruction constructs the original
+selector action in both modes. LOAD and STORE share this proof; no native
+execution, scheduler ownership or source code-position correspondence is assumed. -/
+theorem selected_field_action {Context} (schema : TypedFields.Schema)
+    (components : Provider → Entry → List TypedFields.Instruction) (s : State Context)
+    (thread cpu : Nat) (task : RuleSelection.Task) (innerContext : Context)
+    (entry : Entry) (provider : Provider) (instruction : TypedFields.Instruction)
+    (rest : List TypedFields.Instruction) (wf : RuleSelection.WellFormed s)
+    (active : s.active thread = some task)
+    (selected : RuleSelection.resolve .live s task entry = some provider)
+    (head : (components provider entry).drop task.localState = instruction :: rest)
+    (code : s.resource.code cpu = (components provider entry).drop task.localState) :
+    let resource := ConcurrentFields.issue schema s.resource cpu instruction rest
+    let event := some (ConcurrentFields.observation s.resource cpu instruction)
+    let next : State Context := {s with
+      resource := resource
+      active := put s.active thread (some {task with localState := task.localState + 1})}
+    Step (fieldBody schema components) .live s
+        (some (.action thread task.origin task.choice.scope entry provider event)) next ∧
+      Step (fieldBody schema components) .fixed s
+        (some (.action thread task.origin task.choice.scope entry provider event)) next ∧
+      RuleSelection.WellFormed next := by
+  let resource := ConcurrentFields.issue schema s.resource cpu instruction rest
+  let event := some (ConcurrentFields.observation s.resource cpu instruction)
+  have body : fieldBody schema components provider entry task.localState s.resource event resource
+      (task.localState + 1) := ⟨cpu, instruction, rest, head, code, rfl, rfl, rfl⟩
+  have action := Step.selection (RuleSelection.Step.action s thread task innerContext entry provider
+    event resource (task.localState + 1) active selected body)
+  exact ⟨action, reference_step wf action, preservation wf action⟩
+
 end Replacement.RuleTSO

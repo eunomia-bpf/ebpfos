@@ -28,7 +28,7 @@ def issue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
   let next := X86TSO.enqueue s cpu (cell, context.registers instruction.target)
   (next, view next cpu {context with pc := context.pc + BitVec.ofNat 64 (encode instruction).length})
 
-/-- An aligned normal-word STORE fragment, not a production admission test.
+/-- An aligned normal-word LOAD/STORE fragment, not a production admission test.
 All other physical memory events reuse existing TSO directly. The local
 context is the issuing context only; native scheduler/context binding remains
 external, as do instruction fetch and all non-modeled unaligned/partial stores. -/
@@ -38,6 +38,11 @@ inductive Step (cpu : Nat) : (NativeCells.Machine × X86Immediate.Machine) →
       (fetched : Fetched (view s cpu context) instruction)
       (resolved : X86Load.address context instruction = NativeCells.address cell) :
       Step cpu (s, context) (some (.store cpu cell (context.registers instruction.target))) (issue s cpu context instruction cell)
+  | load (s : NativeCells.Machine) (context : X86Immediate.Machine) (instruction : X86Load.Instruction)
+      (cell : NativeCells.Cell) (fetched : X86Load.Fetched (view s cpu context) instruction)
+      (resolved : X86Load.address context instruction = NativeCells.address cell) :
+      Step cpu (s, context) (some (.load cpu cell (X86TSO.read s cpu cell)))
+        (s, X86Load.execute instruction (X86Load.encode instruction).length (view s cpu context))
   | environment (s next : NativeCells.Machine) (context : X86Immediate.Machine) (event)
       (actual : X86TSO.Step s event next) : Step cpu (s, context) event (next, view next cpu context)
 
@@ -62,6 +67,7 @@ theorem memory_step {cpu before after event} (actual : Step cpu before event aft
     X86TSO.Step before.1 event after.1 := by
   cases actual with
   | store s context instruction cell fetched resolved => exact .store s cpu cell _
+  | load s context instruction cell fetched resolved => exact .load s cpu cell
   | environment s next context event actual => exact actual
 
 theorem memory_execution {cpu before after trace} (actual : Execution (Step cpu) before trace after) :
@@ -97,5 +103,30 @@ theorem forwarded_native_load (s : NativeCells.Machine) (cpu : Nat) (context : X
   rw [addressSame] at localRead
   have result := localRead.trans (NativeCells.forwarded_bytes s cpu cell)
   exact ⟨localStep, result, by rw [result]; exact .load s cpu cell⟩
+
+theorem load_step (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (instruction : X86Load.Instruction) (cell : NativeCells.Cell)
+    (fetched : X86Load.Fetched (view s cpu context) instruction)
+    (resolved : X86Load.address context instruction = NativeCells.address cell) :
+    let next := X86Load.execute instruction (X86Load.encode instruction).length (view s cpu context)
+    Step cpu (s, context) (some (.load cpu cell (X86TSO.read s cpu cell))) (s, next) ∧
+      X86Load.tick (view s cpu context) = some next ∧
+      next.registers instruction.target = X86TSO.read s cpu cell := by
+  have actual := forwarded_native_load s cpu context instruction cell fetched resolved
+  exact ⟨.load s context instruction cell fetched resolved, actual.1, actual.2.1⟩
+
+/-- The entire physical shared state is unchanged by LOAD. Local PC, register
+and flag effects reuse the existing native interpreter and original FIFO read. -/
+theorem load_effects (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (instruction : X86Load.Instruction) (cell : NativeCells.Cell)
+    (resolved : X86Load.address context instruction = NativeCells.address cell) :
+    let next := X86Load.execute instruction (X86Load.encode instruction).length (view s cpu context)
+    next.pc = context.pc + BitVec.ofNat 64 (X86Load.encode instruction).length ∧
+      next.flags = context.flags ∧ next.memory = NativeCells.cpuBytes s cpu ∧
+      next.registers = put context.registers instruction.target (X86TSO.read s cpu cell) := by
+  refine ⟨rfl, rfl, rfl, ?_⟩
+  change put context.registers instruction.target
+    (X86Control.readWord (NativeCells.cpuBytes s cpu) (X86Load.address context instruction)) = _
+  rw [resolved, NativeCells.forwarded_bytes]
 
 end Replacement.X86Store

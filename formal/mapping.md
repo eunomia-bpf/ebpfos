@@ -1726,6 +1726,89 @@ Tests are Lean proof checks only; the preceding census is empirical context.
 | `EBPFOS.BufferedStores.typed_native_execution` | same | Actual finite native-fragment trace preserves typing and gives exact logical TSO trace. | All environment writers satisfy named fixed schema/live rely. |
 | `EBPFOS.BufferedStores.typed_native_run` | same | Same infinite fragment interleaving remains typed and maps at every turn. | Same all-writer rely; no multi-load snapshot/fairness claim. |
 
+## Proof increment: fetched LOAD registers, saved contexts and captured migration (2026-11-21)
+
+The EXISTING `X86Store.Step` physical fragment now includes a fetched LOAD
+constructor. It executes the SAME X86Load interpreter on the SAME derived
+per-CPU data bytes, preserves the entire physical memory/CPU FIFO state, and
+labels the original TSO forwarding read. The existing memory_step proof gains
+this case; its finite/infinite memory and typed_native trace results therefore
+cover mixed native LOAD/STORE instructions with all existing TSO environment
+events. No second byte interpreter, physical memory or buffer is introduced.
+`load_effects` retains exact native PC advance, flags, byte data view and all
+16 physical register effects, including a destination that aliases its base.
+
+`load_registers_refinement` REUSES the earlier native_load_step proof for the
+R0..R10 physical register map. The entire resulting source-register function
+is the original function updated at the destination with ACTUAL physical
+forwarded bits. Registers beyond that source map remain explicit mathematical
+padding. Heap correspondence uses finite logical_read, not typing overlapping
+eight-byte reads at every Nat byte address. Native byte pointer8*cell.val and
+logical cell index remain separate. `load_issue_refinement`/`load_model_step`
+connect that exact update/read to ORIGINAL ConcurrentFields.issue/Step, with
+source-register/shared-state/code-head bindings stated individually.
+
+A shared `RuleTSO.selected_field_action` now constructs original provider/entry/
+offset-bound actions for both LOAD and STORE. The existing selected_store_action
+proof reuses it with unchanged statement. `selected_load_action` derives the
+native step/tick, live/fixed selector steps, same logical shared state, exact
+full source-register function, selector well-formedness, model typing and native
+register typing under the ORIGINAL computed nextTypes. Source code position,
+fetched bytes/address, shared data, whole current source-register view and typed
+model program are named premises. It does not assume a native BodyBridge or an
+already matching desired final state.
+
+`EBPFOS.InterleavedCalls.native_load_transition` connects the same native LOAD
+to the ORIGINAL interleaved call machine's field step and control-list advance.
+`scheduled_native_load` saves the result in the original scheduler's unique
+logical owner, frames other saved threads, preserves typing and running owners,
+then derives a migration to any destination with that saved result intact.
+The SAME physical memory and CPU FIFO state remains bound throughout. In
+particular it does not forward the old CPU's pending writes on a new CPU or
+rename its queues. `captured_native_load` lifts these ACTUAL steps into existing
+ScheduledSelection background transitions in live AND fixed modes, retaining
+all active/queued tasks, root records and resident providers exactly. Thus any
+already present captured choices and queued/in-flight leases survive these
+steps; a native task/queue record representation is still an external obligation.
+
+These are conditional source-fragment correspondences. Native code/image/cache
+bindings, actual ISA faults/permissions/CET, running-context save/restore on real
+hardware, general PC-to-source-code positions, compiler/JIT C emission and whole
+kernel/all-writer/lifetime/layout correspondence remain open. The native source
+head/register bindings and typed component bodies are supplied facts. Abstract
+control PC advances by1; native PC advances by encoded length; no equality of
+these unrelated counters is claimed. Source navigation remains the preceding
+c642 JIT DW LOAD/shared suffix/register map; no new guest execution follows
+from symbol presence. Partial/unaligned/MMIO/NT writers and changing live/layout
+relations are not covered. Earlier raw79 certificates are not silently widened
+by the native signed displacement fragment.
+
+Focused checks: Core.RuleTSO, Core.X86Store, Instances.EBPFOS.BufferedStores,
+Instances.EBPFOS.InterleavedCalls --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+push. This increment adds10 theorems:1 RuleTSO,2 X86Store,4 BufferedStores,
+3 EBPFOS.InterleavedCalls; total157 Lean files/1300 theorem/lemma declarations.
+No new module, third-party library, project axiom or sorry. No production check,
+gate/refusal, image/kernel build, native/guest run, census rerun, paper/design
+change, six-hour audit or additional lane. Existing KVM results are empirical
+controls, not proofs of these new native-to-model premises.
+
+Each theorem below is checked by those focused targets and the full Replacement
+build. Code/tests and concrete gaps are recorded here; the checks are Lean proofs.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `RuleTSO.selected_field_action` | `Core/RuleTSO.lean` | One shared original field-body construction gives live/fixed actions and well-formed selector. | Active task/provider selection, actual provider/entry/offset code head and CPU code binding. |
+| `X86Store.load_step` | `Core/X86Store.lean` | Fetched8b LOAD executes in the same fragment, same tick and actual forwarded value. | Actual code fetch/image/cache and finite aligned effective address. |
+| `X86Store.load_effects` | same | Exact native PC/flags/data-memory and full physical register update. | Existing fault-free LOAD interpreter and original TSO data view. |
+| `EBPFOS.BufferedStores.load_registers_refinement` | `Instances/EBPFOS/BufferedStores.lean` | Entire R0..R10 source-register view equals point update with actual forwarded bits. | Proved register map, fetched bytes/address; beyond-map Nat padding only. |
+| `EBPFOS.BufferedStores.load_issue_refinement` | same | Original ConcurrentFields.issue has same shared state and exact native source-register view. | Explicit initial shared and whole CPU source-register binding. |
+| `EBPFOS.BufferedStores.load_model_step` | same | Original abstract instruction step reads exact physical forwarded value at finite index. | Original code head/rest and shared-state binding. |
+| `EBPFOS.BufferedStores.selected_load_action` | same | Native LOAD has live/fixed selected steps, exact post-registers and both model/native typing. | Well-formed selector, typed program, active/selected provider, code-position/register/shared/fetch/address bindings. |
+| `EBPFOS.InterleavedCalls.native_load_transition` | `Instances/EBPFOS/InterleavedCalls.lean` | Same native LOAD becomes original interleaved field step, exact source-registers and control-list advance. | Actual control head, whole CPU register/shared binding; native/abstract PC mapping separate. |
+| `EBPFOS.InterleavedCalls.scheduled_native_load` | same | Actual loaded registers save under unique thread owner and survive migration to any CPU; other contexts frame. | Original typed/certified components and scheduler ownership, code/register/shared/fetch/address binding; real context switch unproved. |
+| `EBPFOS.InterleavedCalls.captured_native_load` | same | Same LOAD/migration are live/fixed captured scheduler steps; active/queued/root/residency records stay identical. | Original selector/scheduler well-formedness and source-fragment bindings; native task record/queue representation still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

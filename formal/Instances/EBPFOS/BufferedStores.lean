@@ -189,13 +189,11 @@ theorem selected_store_action {Context : Type} (schema : Schema) (live : Nat →
     {selector with
       resource := resource
       active := put selector.active thread (some {task with localState := task.localState + 1})}
-  have body : RuleTSO.fieldBody (NativeCells.indexedSchema schema) components provider entry
-      task.localState selector.resource event resource (task.localState + 1) :=
-    ⟨cpu, operation, rest, bodyHead, code, rfl, rfl, rfl⟩
+  have selection := RuleTSO.selected_field_action (NativeCells.indexedSchema schema) components selector
+    thread cpu task innerContext entry provider operation rest wf active selected bodyHead code
   have action : RuleTSO.Step (RuleTSO.fieldBody (NativeCells.indexedSchema schema) components) .live selector
       (some (.action thread task.origin task.choice.scope entry provider event)) next :=
-    .selection (.action selector thread task innerContext entry provider event resource
-      (task.localState + 1) active selected body)
+    selection.1
   have effects := store_model_step schema live s cpu context instruction cell selector.resource source rest
     shared register (code.trans bodyHead)
   have nextTyped := ConcurrentFields.step_typed typed effects.1
@@ -237,5 +235,139 @@ theorem typed_native_run {schema live} (cpu : Nat)
         (fun turn => (labels turn).map NativeCells.logicalEvent) :=
   ⟨NativeCells.typed_run _ labels initial (X86Store.memory_run cpu states labels actual) writers,
     NativeCells.logical_run _ labels (X86Store.memory_run cpu states labels actual)⟩
+
+/-! LOAD register correspondence for the same physical queues and source map.
+The old snapshot LOAD proof supplies register effects only; heap correspondence
+uses the proved finite logical-cell embedding instead of overlapping byte cells. -/
+
+theorem load_registers_refinement (target base : Fin 11) (offset : X86Load.Displacement)
+    (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell)
+    (fetched : X86Load.Fetched (X86Store.view s cpu context)
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩)
+    (resolved : X86Load.address context
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩ = NativeCells.address cell) :
+    TypedFields.nativeRegisters
+        (X86Load.execute ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩
+          (X86Load.encode ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩).length
+          (X86Store.view s cpu context)) =
+      put (TypedFields.nativeRegisters context) target.val (X86TSO.read s cpu cell).toNat := by
+  let instruction : X86Load.Instruction :=
+    ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩
+  have original := TypedFields.native_load_step target base offset fetched
+    (X86Load.fetched_tick (X86Store.view s cpu context) instruction fetched)
+  have registers := congrArg Replacement.TypedFields.Machine.registers original
+  have value : TypedFields.nativeHeap (X86Store.view s cpu context).memory
+      (X86Load.address (X86Store.view s cpu context) instruction).toNat = (X86TSO.read s cpu cell).toNat := by
+    unfold TypedFields.nativeHeap
+    rw [BitVec.ofNat_toNat]
+    change (X86Control.readWord (NativeCells.cpuBytes s cpu) (X86Load.address context instruction)).toNat = _
+    rw [resolved, NativeCells.forwarded_bytes]
+  change TypedFields.nativeRegisters (X86Load.execute instruction (X86Load.encode instruction).length
+      (X86Store.view s cpu context)) =
+    put (TypedFields.nativeRegisters (X86Store.view s cpu context)) target.val
+      (TypedFields.nativeHeap (X86Store.view s cpu context).memory
+        (X86Load.address (X86Store.view s cpu context) instruction).toNat) at registers
+  rw [value] at registers
+  exact registers
+
+theorem load_issue_refinement (schema : Schema) (s : NativeCells.Machine) (cpu : Nat)
+    (context : X86Immediate.Machine) (target base : Fin 11) (offset : X86Load.Displacement)
+    (cell : NativeCells.Cell) (model : ConcurrentFields.Machine) (rest : List Instruction)
+    (shared : model.shared = NativeCells.logical s)
+    (registers : model.registers cpu = TypedFields.nativeRegisters context)
+    (fetched : X86Load.Fetched (X86Store.view s cpu context)
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩)
+    (resolved : X86Load.address context
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩ = NativeCells.address cell) :
+    let next := X86Load.execute ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩
+      (X86Load.encode ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩).length
+      (X86Store.view s cpu context)
+    let logical := ConcurrentFields.issue (NativeCells.indexedSchema schema) model cpu (.load target.val cell.val) rest
+    logical.shared = NativeCells.logical s ∧ logical.registers cpu = TypedFields.nativeRegisters next := by
+  refine ⟨shared, ?_⟩
+  rw [load_registers_refinement target base offset s cpu context cell fetched resolved]
+  simp only [ConcurrentFields.issue, put, if_pos rfl, shared, registers,
+    NativeCells.logical_read, ite_true]
+
+theorem load_model_step (schema : Schema) (live : Nat → Nat → Prop)
+    (s : NativeCells.Machine) (cpu : Nat) (target : Fin 11) (cell : NativeCells.Cell)
+    (model : ConcurrentFields.Machine) (rest : List Instruction)
+    (shared : model.shared = NativeCells.logical s)
+    (head : model.code cpu = Instruction.load target.val cell.val :: rest) :
+    ConcurrentFields.Step (NativeCells.indexedSchema schema) live model
+      (some (.load cpu cell.val (X86TSO.read s cpu cell).toNat))
+      (ConcurrentFields.issue (NativeCells.indexedSchema schema) model cpu (.load target.val cell.val) rest) := by
+  have actual : ConcurrentFields.Step (NativeCells.indexedSchema schema) live model
+      (some (ConcurrentFields.observation model cpu (.load target.val cell.val)))
+      (ConcurrentFields.issue (NativeCells.indexedSchema schema) model cpu (.load target.val cell.val) rest) :=
+    .instruction model cpu (.load target.val cell.val) rest head
+  simpa only [ConcurrentFields.observation, shared, NativeCells.logical_read] using actual
+
+/-- Fetched LOAD and the original field-program step have the same register
+update and selected configuration. All CPU registers of the source map, native
+fetch/address and provider/entry/code position bindings are explicit. -/
+theorem selected_load_action {Context : Type} (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Authority) (components : Provider → Entry → List Instruction)
+    (selector : RuleTSO.State Context) (thread cpu : Nat) (task : RuleSelection.Task)
+    (innerContext : Context) (entry : Entry) (provider : Provider)
+    (s : NativeCells.Machine) (context : X86Immediate.Machine) (target base : Fin 11)
+    (offset : X86Load.Displacement) (cell : NativeCells.Cell) (rest : List Instruction)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ConcurrentFields.WellTyped (NativeCells.indexedSchema schema) live authority selector.resource)
+    (active : selector.active thread = some task)
+    (selected : RuleSelection.resolve .live selector task entry = some provider)
+    (bodyHead : (components provider entry).drop task.localState = Instruction.load target.val cell.val :: rest)
+    (code : selector.resource.code cpu = (components provider entry).drop task.localState)
+    (shared : selector.resource.shared = NativeCells.logical s)
+    (registers : selector.resource.registers cpu = TypedFields.nativeRegisters context)
+    (fetched : X86Load.Fetched (X86Store.view s cpu context)
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩)
+    (resolved : X86Load.address context
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩ = NativeCells.address cell) :
+    let instruction : X86Load.Instruction :=
+      ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩
+    let native := X86Load.execute instruction (X86Load.encode instruction).length (X86Store.view s cpu context)
+    ∃ next,
+      X86Store.Step cpu (s, context) (some (.load cpu cell (X86TSO.read s cpu cell))) (s, native) ∧
+      X86Load.tick (X86Store.view s cpu context) = some native ∧
+      RuleTSO.Step (RuleTSO.fieldBody (NativeCells.indexedSchema schema) components) .live selector
+        (some (.action thread task.origin task.choice.scope entry provider
+          (some (.load cpu cell.val (X86TSO.read s cpu cell).toNat)))) next ∧
+      RuleTSO.Step (RuleTSO.fieldBody (NativeCells.indexedSchema schema) components) .fixed selector
+        (some (.action thread task.origin task.choice.scope entry provider
+          (some (.load cpu cell.val (X86TSO.read s cpu cell).toNat)))) next ∧
+      next.resource.shared = NativeCells.logical s ∧
+      next.resource.registers cpu = TypedFields.nativeRegisters native ∧
+      RuleSelection.WellFormed next ∧
+      ConcurrentFields.WellTyped (NativeCells.indexedSchema schema) live authority next.resource ∧
+      RegistersTyped (nextTypes (NativeCells.indexedSchema schema) (selector.resource.types cpu)
+        (.load target.val cell.val)) live (TypedFields.nativeRegisters native) := by
+  let instruction : X86Load.Instruction :=
+    ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩
+  let operation : Instruction := .load target.val cell.val
+  let resource := ConcurrentFields.issue (NativeCells.indexedSchema schema) selector.resource cpu operation rest
+  let event := some (ConcurrentFields.observation selector.resource cpu operation)
+  let next : RuleTSO.State Context := {selector with
+    resource := resource
+    active := put selector.active thread (some {task with localState := task.localState + 1})}
+  have selection := RuleTSO.selected_field_action (NativeCells.indexedSchema schema) components selector
+    thread cpu task innerContext entry provider operation rest wf active selected bodyHead code
+  have modelStep := load_model_step schema live s cpu target cell selector.resource rest shared (code.trans bodyHead)
+  have effects := load_issue_refinement schema s cpu context target base offset cell selector.resource rest
+    shared registers fetched resolved
+  have nextTyped := ConcurrentFields.step_typed typed modelStep
+  have nativeTyped : RegistersTyped (nextTypes (NativeCells.indexedSchema schema) (selector.resource.types cpu)
+      operation) live (TypedFields.nativeRegisters
+        (X86Load.execute instruction (X86Load.encode instruction).length (X86Store.view s cpu context))) := by
+    rw [← effects.2]
+    simpa only [ConcurrentFields.issue, put, if_pos rfl, ite_true] using nextTyped.2.1 cpu
+  have action : RuleTSO.Step (RuleTSO.fieldBody (NativeCells.indexedSchema schema) components) .live selector
+      (some (.action thread task.origin task.choice.scope entry provider event)) next := selection.1
+  have eventSame : event = some (.load cpu cell.val (X86TSO.read s cpu cell).toNat) := by
+    simp only [event, operation, ConcurrentFields.observation, shared, NativeCells.logical_read]
+  rw [eventSame] at action
+  have native := X86Store.load_step s cpu context instruction cell fetched resolved
+  exact ⟨next, native.1, native.2.1, action, RuleTSO.reference_step wf action, effects.1, effects.2,
+    RuleTSO.preservation wf action, nextTyped, nativeTyped⟩
 
 end Replacement.EBPFOS.BufferedStores
