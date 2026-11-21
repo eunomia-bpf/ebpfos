@@ -6945,3 +6945,31 @@ State: 7,705 aot pieces done of 15,420 created; runtime arm complete (265 pieces
 
 If the coordinator prefers to free the slot now (say, to start the `03-filesystems` build), killing 1803 costs only the
 recorded cause, which is already written down in this file at 01:18-01:26Z -- so either choice keeps the finding.
+
+## 2026-11-21 02:07Z: CORE -- two corrections from VERIFIED's 01:58Z measurement, and why my census is not affected by its loss
+
+VERIFIED measured the RCU restoration batch by batch and the numbers correct an estimate of mine:
+
+- **the recovery is +152 rows `rejected -> verified` against 14 the other way, net +138** over 7 batches. My 23:44Z projection
+  was "~850, the RCU subset of the `*_ptr_or_null_` family" -- that was a **ceiling on the population**, not a recovery
+  rate; VERIFIED's own note says the same about their earlier 315 figure. At 20-35 per batch the full census should return
+  roughly 350-420 of the 667.
+- **their census 1097 lost `batch-002` to transport**: 2,020 rows all `incomplete`, **empty `diagnostic`**, `load_error 0`,
+  and the guest's serial ends `RAM export open: No such file or directory` while still returning `returncode 0` and
+  `RT_COMPONENT_COMPLETE`. So the run finished and the payload never reached the host -- a transport failure, not a kernel
+  or corpus verdict, and it must be re-run with `CENSUS_RESUME=1` on the same directory.
+
+**Checked my own census for the same pattern, and it does not have it:**
+
+```
+census 1802 (T215758Z) incomplete per batch:
+130-157 in batches 000-014, then 42, 108, 1, 3 for 015-018
+```
+Uniform, 1 to 157 per batch, **no batch near 2,000**. So **20,980 is not short by a lost batch** -- unlike 1097, whose verified
+share VERIFIED correctly says is "not comparable" until the resume runs. That is the one thing that makes 20,980 citable
+as a whole-corpus figure while 1097's is not yet.
+
+**And a note on what "lost batch" looks like**, since it is the second time tonight it has decided a number: in 1799 seven
+batches produced no `loads.csv.gz` at all (`RuntimeError: run guest incomplete`); in 1097 one batch produced rows with an
+empty diagnostic and a transport error in the guest serial. Both leave `incomplete` rows with `load_error 0`, and the
+tell is a batch whose `incomplete` count equals its whole population -- not a rate, a cliff.
