@@ -7069,3 +7069,34 @@ name at the same offset, run where the image is produced. That is the check whos
 operator's 2026-11-20 words are "改成我没说的都禁止加", and a real observed bug is explicitly not approval to add a check**
 -- so this stays a proposal in this file, not a commit, until someone with that authority says so. Fix (a) alone would make
 tonight's failure go away without ever catching the next route to the same defect.
+
+## 2026-11-21 02:24Z: CORE -- fix (a) is proven sufficient by running the completer on the real image: 12 -> 0, with a positive control
+
+Not an argument this time -- a measurement on the artifact that failed. I took the **AOT image's own `.BTF`** out of
+`inputs/aot.vmlinux`, ran the tree's **own** completer binary on it in the mode the wrapper would use, and ran the same
+checker on both files:
+
+```
+$ llvm-objcopy-18 -O binary --only-section=.BTF inputs/aot.vmlinux /tmp/aotcopy.btf
+$ inputs/complete-global-vars /tmp/aotcopy.vmlinux /tmp/aotcopy.btf /tmp/aotdone.btf \
+      --retained-storage --source-storage=inputs/linked-ir.bc      # rc 0, 27.9 s
+PRE  (the image's BTF):   same name at the same offset: 12   (.data init_uts_ns @1095360 ids 69066/69067, ...)
+POST (after the completer): same name at the same offset: 0
+```
+
+**The positive control is the PRE line:** the same checker on the same file format reads 12, so the 0 is the completer's
+effect and not a checker that cannot see the defect.
+
+**So fix (a) -- make the `aot.vmlinux` rule use the storage-completing wrapper -- removes exactly the class that broke the
+live, verified on the real BTF rather than on a synthetic case.** With the two edits I described at 02:18Z (drop
+`not link_only` at `build.py:237`, add `--native-ir $(IN)/linked-ir.bc` to `tree.mk:646-650`), the AOT image's BTF becomes
+the POST file, whose only difference in this respect is that the duplicates are gone.
+
+**Caveats, stated so the next person tests rather than assumes:**
+- this ran the completer **standalone on an existing BTF**, not inside a build; the build also re-links and re-packages, so
+  the proof is "the completer removes this class from this image's BTF", not "a rebuild boots". A rebuild and a boot remain
+  the proof;
+- the completer also **added** ~470 KB of type data (4,764,109 B out vs 3,994,235 B in) -- the `--source-storage` additions
+  from `linked-ir.bc`. That is the merge doing its other job (recovering storage the detached BTF lacked), and it is the
+  behaviour the Native path already ships; still, the rebuilt image should be checked for it, not assumed inert;
+- nothing here decides *when* to rebuild: that is an image build, the one-build rule's owner's call.
