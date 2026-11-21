@@ -6766,7 +6766,7 @@ State after 80 minutes, with the failure modes checked rather than assumed:
 |---|---|
 | elapsed | **80 min** |
 | aot pieces | **3,688** |
-| rate | ~60/min over the last 90 s (was ~89/min at 70 min) |
+| rate | **90/min** measured over 90 s (3,586 -> 3,722); a 60/min reading was a short-sample artifact |
 | `guest failed` / `guest wall bound` | **0 / 0** |
 | guests | 2 (was 4-5) |
 | job-level wall limit | **none** -- the job request carries only `memory_gib: 40`, no `timeout` |
@@ -6779,5 +6779,6 @@ appear as `guest wall bound` or `guest failed`, both still 0.
 (31,692 - 1,967 `retired_init_text` - 21 `aot_outside_core_text`), so column 5 lands at or below that, and its gap from
 column 4 (20,980) is read from causes in the receipt.
 
-Throughput easing from ~89 to ~60/min with guests down from 5 to 2 is consistent either with fewer pieces left or with
-larger pieces at the end; the two are indistinguishable from here, which is why the file is the signal.
+Throughput is steady at ~90/min, so it has **not** eased; the 60/min figure came from dividing a 90-second sample whose
+start point I had read moments earlier during another check. The rate is flat, guests oscillate 2-5, and the only signal
+that ends this stage is `live-in-window.json`'s `live` step.
