@@ -8250,3 +8250,29 @@ so) while the live has failed completely**, and my "wc -l failed-batches.txt" ch
 **The one-line I keep having to relearn, stated plainly:** in this pipeline a `done` line, a zero exit status and an empty
 failure list are all compatible with total failure. The receipts per piece are the only ground truth, and `measure.py` is the
 only thing that turns them into a published verdict.
+
+## 2026-11-21 04:43Z: CORE -- verified: job 1803 itself republishes the row (it runs measure inside), and a tier-label trap noted
+
+My end-of-job plan assumed "1803 finishes -> the row republishes in place". Checked rather than assumed
+(`tools/aot/tree.py:357-420`), and it holds:
+
+- `step('live-config', ...)` runs first, then the transaction;
+- then `from tools.eval.cli import command` and a `measure = [*command(ROOT/'tools/eval/measure.py', ...)]` step runs
+  **inside the same job**, in the **boot's own raw folder**, so the six numbers come from one attempt and one image;
+- `step()` rewrites `raw/live-in-window.json` after each step, which is why that file still shows only `live-config`.
+
+**So no separate `measure.py` invocation is needed after 1803** -- the job's own second step publishes. What I must check when
+it lands is the **five predicted outcomes**, not whether publishing happened.
+
+**And the docstring carries a trap worth keeping, because it already cost this row once:**
+
+> the manifest beside the batches is not [the tier record], because the image-link path writes it and labels every admitted
+> body `trusted` (it cost the isolation row its verified column)
+
+That is the same defect family the lane closed at four entry points earlier (USECASE `df213be7f7`, CONFIGS `03a1a4ffda` /
+`0352d64050` / `443a1dd3aa`). The implication for reading the live: **`inputs/export/manifest.json` is not a tier source for
+this row**; the census is (`CENSUS=` is passed, and `tree.py:398-399` sets `verdicts = verdicts or census` with
+`verdict_fallback = inputs/export/manifest.json` only as a fallback). If the joined aot arm ever disagrees with the census's
+accepted set, the manifest is the suspect, not the verifier.
+
+**Cost:** none -- read-only inspection; the tree, the store and the image are untouched.
