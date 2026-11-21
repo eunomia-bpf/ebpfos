@@ -6109,3 +6109,30 @@ runtime path's and `live_notes` will carry the sentence above -- a reader can th
 
 Also from the same block: `live_status='failed'` is set whenever `live_error` is non-empty, and `runtime_live` is kept
 even then -- so a partially failed aot arm does not silently become the runtime number.
+
+## 2026-11-21 00:04Z: CORE -- measuring the `*_ptr_or_null_` family in THIS census: 2,173, of which 850 are RCU
+
+I had been quoting "~667 of the 8,165 rejected are the `rcu_ptr_or_null_` family" from VERIFIED's account. Measured on
+census 1802's own `diagnostics.json`, the family is larger and splits differently:
+
+| class named in the row | rejected definitions |
+|---|---:|
+| `ptr_or_null_` | **877** |
+| `rcu_ptr_or_null_` | **761** |
+| `percpu_ptr_or_null_` | **446** |
+| `rcu_untrusted_ptr_or_null_` | **89** |
+| **family total** | **2,173** |
+
+**Three different numbers were being conflated, and only one of them bounds what the RCU restoration buys:**
+- **667** was VERIFIED's count of definitions that *changed* verified -> rejected when `fe61c4b5ac` deleted the scope --
+  a delta between two builds, not a count in this census;
+- **2,173** is every rejected definition whose diagnostic names a `*_ptr_or_null_` class in *this* census;
+- **850** is the RCU subset here (`rcu_ptr_or_null_` 761 + `rcu_untrusted_ptr_or_null_` 89), which is the group
+  `in_rcu_cs`'s `ebpfos_component` branch can plausibly admit.
+
+So the ceiling on what a census at `a8b5e8dcc9` could add to column 4 is **~850 definitions** (to roughly 21,830), not
+~667 and certainly not 2,173. The other 1,323 (`ptr_or_null_`, `percpu_ptr_or_null_`) are different classes and the RCU
+branch does not address them.
+
+The distinction matters if anyone decides to re-run: an expectation of +850 is checkable, an expectation of +667 or
++2,173 is not. Measured, recorded, and no number in the published row changes.
