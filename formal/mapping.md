@@ -1090,8 +1090,11 @@ refusal, descriptor change, image/kernel build, native/guest execution or audit.
 
 Focused validation: `lake build Core.Transfer Core.EvolutionEpisodes
 Instances.EBPFOS.NativeRefinement --wfail` PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation is recorded after
-the end-of-step build and before publication.
+ELAN_HOME=/workspaces/elan. Full committed-source validation on `9dd5a84b16`:
+**PASS**, `lake build --wfail`, job1116/trial1795287675091095065, returncode0,
+150 targets. Log:
+`/workspaces/store/queue/job-1116/trials/1795287675091095065/worker.log`.
+Replacement and its transitive imports completed before push.
 
 | Lean name | Code | Proved connection | Remaining premise/test |
 |---|---|---|---|

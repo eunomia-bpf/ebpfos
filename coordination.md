@@ -9555,3 +9555,42 @@ before push. Census1101 still incomplete11/17,22083rows; same own will a8b
 Native, not phobos c642/1802. No new case5 guest inputs delivered.
 Next: the restricted native/compiler/JIT instruction refinement bridge, with
 every finite-word/address, instruction-fetch and source-effect assumption named.
+
+## KOPS 2026-11-21: finite native retirement endpoint and word-valued RMW effects
+
+Committed9dd5a84b16 adds8 theorems. Existing Core.Transfer now supports finite
+RetirementBridge simulation paths, embedding the old ExecutionBridge and
+composing native->compiled->model witnesses with BOTH safety predicates retained.
+Exact observations survive x86 instruction expansion/silent microsteps. Existing
+append implementation moved into generic Execution.append; old Evolution theorem
+is an unchanged-statement alias, no duplicate implementation or weakened claim.
+
+Instances.EBPFOS.NativeRefinement.native_scheduled_execution states the precise
+conditional endpoint: named jitRetirement/compilerRetirement/nativeSafe/
+compiledSafe plus existing certified/selector/typed premises derive SAME native
+observable trace in fixed captured-origin execution and actual scheduler/TSO
+projections. These are NOT discharged LLVM/JIT/Linux contracts. Native source
+bytes/fetch/residency/registers/stack/flags/order, emitted raw code/source binding,
+finite reachable addresses and context/refcount identity remain open. Safety
+predicates need real concrete meaning; no empty native relation is instantiated
+or any native execution claimed. Infinite silent microsteps imply no progress.
+
+native_scalar_execution reuses the already-PROVED bounded MOV32/MOV64+EXIT
+compiled-to-source bridge; only its native retirement/invariant-domain contract
+is supplied. locked_rmw/projection/typed connect existing BitVec64 KOperation
+atomic memory/result/frame to an actual projected TSO exchange and shared typing.
+This is MEMORY-effect correspondence only, not emitted opcode/register/flags
+proof. Empty buffer is existing locked-TSO semantics, no runtime drain added.
+Addresses remain mathematical cells, not all-Nat->64-bit encoding. Source c642
+emit_atomic_rmw1655-1687/dispatch2868-2935 inspected via Git: fetch AND/OR/XOR use
+CMPXCHG LOOP, which these theorems DO NOT prove as one instruction or linearize.
+
+All8 mapped with code/test/native premises. Total148 Lean files,1145 theorem/
+lemma declarations; this turn35 new (27 joint traces+8 retirement/RMW).
+Focused Transfer/EvolutionEpisodes/instance PASS. Full committed9dd5a84b16
+lake build --wfail1116/trial1795287675091095065 returncode0 (150 targets),
+Lean4.19.0 ELAN_HOME=/workspaces/elan, before push. No production gate/check,
+image/kernel build, guest/native execution, audit or formal/design.md change.
+Next: discharge actual emitted-instruction/register/fetch contracts for generic
+MOV/EXIT and locked-data instruction classes, then LDX/STX/CALL/EXIT composition;
+do not count a named uninstantiated retirement contract as a closed native gap.
