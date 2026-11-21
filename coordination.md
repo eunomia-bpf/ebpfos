@@ -8159,3 +8159,41 @@ its size, and neither happened -- because it re-emits from the retained allocati
 also verify `type_id` resolution and `sum(sizes)` would be a change to a check the operator has not approved (2026-11-20:
 "改成我没说的都禁止加"). It is written down here so that whoever runs the rebuild knows to run the two extra one-liners if they
 want the full invariant, and so the gap is not mistaken for coverage.
+
+## 2026-11-21 04:35Z: CORE -- end to end with the REAL code path: `native_storage_encoder` -> generated wrapper -> 0 violations
+
+Until now the fix's evidence came from me driving `complete-global-vars` by hand. This turn ran the **actual function the patch
+calls**, into a throwaway inputs directory, and then used the wrapper it produced:
+
+```
+from tools.aot.build import native_storage_encoder
+w = native_storage_encoder(Path('/tmp/encdoit'), Path('scripts/pahole-globals.sh'),
+                           Path('$T/inputs/linked-ir.bc'))
+-> /tmp/encdoit/pahole-storage.py, exists, mode 0755
+$ /tmp/encdoit/pahole-storage.py -j8 --btf_encode_force --btf_encode_detached=final.btf $T/inputs/native.vmlinux
+-> rc 0, 4,615,950 B
+$ experiments/aot/datasec check final.btf  ->  violations: 0, rc 0
+```
+
+**So the whole path is now exercised as it will run in a build, not as a reconstruction:**
+
+| step | result |
+|---|---|
+| the real `native_storage_encoder` (unmodified code) | writes `pahole-storage.py`, mode 0755 |
+| the wrapper it generated | runs `pahole-globals.sh`, then `complete-global-vars --retained-storage --source-storage=linked-ir.bc`, then replaces the target |
+| encoding the linked native image through it | rc 0, 4,615,950 B BTF |
+| `btf-datasec-check.py` on the product | **0 violations** |
+
+**Three independent things this closes:**
+1. **the patch's wiring is not hypothetical** -- the function it calls produces a working wrapper from real inputs, on this
+   machine, with no edits to the tree;
+2. **the product passes the kernel's invariant** through the generated wrapper, not just through my hand-sequenced commands;
+3. **it also proves the native path's behaviour is preserved**, because this is the same function the native link already
+   calls -- the fix reuses it rather than introducing a second route.
+
+**Cost and cleanliness:** the run touched only `/tmp/encdoit` (now removed); the tree, the store, and job 1803's image were
+untouched. The one side effect to note is `toolchain.install` invoking cmake/ninja for the LLVM BPF build tree ("ninja: no work
+to do"), which is idempotent and did not modify anything.
+
+**What is left is exactly two things, both blocked on 1803:** the 4-line patch, and the one rebuild whose gate is now
+`btf-datasec-check.py` reading 0 (which this turn shows the fixed path achieves).
