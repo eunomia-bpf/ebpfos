@@ -7902,3 +7902,41 @@ every one of those pieces is a piece that cannot publish.** Nothing is stuck: 0 
 5 blank with no recorded cause. The diagnosis itself has been written down since 01:18Z, so the coordinator can kill it at any
 time without losing the finding -- if someone wants the slot for the `03-filesystems` build, that is the trade, and it is the
 row owner's call, not mine.
+
+## 2026-11-21 04:12Z: CORE -- the patch is prepared, syntax-checked and behaviour-tested; it is not applied because 1803 is reading the image
+
+The exact change, verified against `tools/aot/build.py` at HEAD (`git diff --stat HEAD -- tools/aot/build.py` empty, so the
+context is current) and `json` already imported at line 3:
+
+```python
+    original_pahole = pahole
+    if pahole and (native_ir or link_only):
+        # The AOT image must pass through the same storage completion as Native:
+        # bare pahole keeps one VAR per DWARF DIE, and a __weak/strong pair
+        # gives two DIEs at one address (measured: 12 pairs from a linked
+        # image, 0 after completion). link.json carries the IR the native
+        # invocation captured, so the link-only path needs no new flag.
+        ir = native_ir or json.loads((inputs/'link.json').read_text())['native_ir']
+        pahole = native_storage_encoder(inputs, pahole, Path(ir).resolve())
+```
+
+**Tests run on the prepared copy in `/tmp/patchprep` (nothing in the tree modified):**
+- `ast.parse` on the patched file: **syntax OK**;
+- the resolution logic exercised against the tree's **real** `inputs/link.json`:
+
+| case | IR resolved | fires |
+|---|---|---|
+| native invocation (`link_only=False`, `native_ir` given) | `linked-ir.bc` | True |
+| **link-only (`native_ir=None`)** -- the broken path | `linked-ir.bc` | **True** |
+| native invocation with no IR (existing behaviour) | None | **False** (unchanged) |
+
+and the resolved file exists on disk. So the patch turns the link-only path on, leaves the native path byte-for-byte as it was,
+and does not start firing in a case that did not fire before.
+
+**Why still unapplied, restated once because it is the only reason it is not in the tree:** `tree.mk:639` puts
+`tools/aot/build.py` in `LINK_CODE`, which `$(IN)/aot.vmlinux` depends on -- a commit now marks the image stale, and the next
+build target to run would **relink while job 1803 reads `inputs/aot.vmlinux` by path**, mixing two images in one attempt.
+
+**Landing order when 1803 finishes:** apply this patch as one `CORE:` commit -> one image rebuild -> boot -> a live that can
+publish a real column 5. The commit message will cite the measurement (bare pahole 12 pairs from the linked native image, 0
+after completion) rather than the 11-14 puzzle.
