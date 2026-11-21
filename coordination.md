@@ -8794,3 +8794,27 @@ splitting exhausts itself, at 76.8 finished/min with 139.1 new folders/min, and 
 **The lesson, third occurrence of the same shape:** reason from *counts over time* (finished vs total, unfinished vs total),
 never from a snapshots' histogram shape. At 04:52Z the ratio being 50 % misled me toward "coincidence"; at 06:36Z the
 histogram's shape misled me toward "converging". Both were inferences; the measured rate says the opposite of the latter.
+
+## 2026-11-21 06:50Z: CORE -- DECISION (coordinator audit items 1-2): patch applied and pushed, one link-only relink running
+
+**Item 1 accepted.** Live 1803 is stopped; the 23:50 row stays as CONFIGS published it. The AOT arm failed every piece with
+`-22` on the 20:18 image, whose BTF carried 15 datasec violations (12 same-name-same-offset VAR pairs plus 3 overlaps,
+`kernel/bpf/btf.c:5194`).
+
+**Item 2 done.** The prepared patch is committed as **`9f3474274d`** and pushed (`0 0`):
+
+```python
+original_pahole = pahole
+if pahole and (native_ir or link_only):
+    ir = native_ir or json.loads((inputs/'link.json').read_text())['native_ir']
+    pahole = native_storage_encoder(inputs, pahole, Path(ir).resolve())
+```
+
+`tools/aot/build.py:236-244`; `json` was already imported; `ast.parse` clean. A **link-only relink** of `inputs/aot.vmlinux`
+is running -- the single `tools.aot.build ... --pahole scripts/pahole-globals.sh --link-only --jobs 16` command the rule
+reports, with **no config, no unit lowering, no census**; 55 GiB was free before starting.
+
+**The relink's acceptance test, decided now so the result is not read optimistically:** `btf-datasec-check.py` on the rebuilt
+image must report **0 violations**. That checker reproduces the kernel's own loop and reads 0 on the three kernels that boot
+(`native.vmlinux`, `build/vmlinux`, the 11-14 image) and 15 on the current image, so 0-vs-15 is a measured discrimination,
+not a hope. If it reports non-zero, the relink failed and no live is worth submitting.
