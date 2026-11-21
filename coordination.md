@@ -7155,3 +7155,39 @@ could not promise.
 
 Cleanup: the /tmp copies (`aotcopy.vmlinux`, `aotcopy.btf`, `aotdone.btf`, `bz/`) were scratch and are removed; nothing in
 the tree or the store was modified, and no image was rebuilt.
+
+## 2026-11-21 02:33Z: CORE -- the row published at 23:50 and it is internally consistent; my "31,750" was the 11-19 stage count
+
+Reading the published row rather than remembering it:
+
+```
+2026-11-20,passed,31692,31692,31691,20980,,1,22.10980935394764,<raw measure-20261120T201822Z>
+```
+
+**Definitions are 31,692, not the 31,750 I have been quoting.** Checked against the census's own records rather than
+against the stage files:
+
+| source | count |
+|---|---:|
+| `progress.json` `rows` (census 1802) | **31,692**, `complete: true` |
+| `accepted.json` (census 1802) | **20,980** |
+| the row's `compilation.csv` summary | 31,692 |
+| the row's `verification.csv` summary | 20,980 |
+
+So the row agrees with the census at every cell, and **31,750 is the count from the *11-19* attempt's stage files**, which
+I carried forward without re-deriving it for this image. The current image has 58 fewer definitions -- if that matters to
+anyone reading the 11-19 row beside this one, the difference is between two attempts, not between two measurements of one
+corpus.
+
+**What the row says, cell by cell:**
+- `definitions` 31,692, `compiled` 31,692 -- every definition compiled;
+- `running_ebpf_from_boot` 31,691 -- one native, which is the `native` cell's 1;
+- `verified` **20,980** -- the census's accepted set, 66.2 % of definitions;
+- `live_replaceable` **blank** -- published at 23:50 from the census stage, **before the live ran**, so it is the
+  pre-live publish;
+- `step_seconds` 22.1 -- the census step only.
+
+**And that makes the blank column 5 the *11-19-like* blank again, not the 0-with-cause I predicted:** the row was written
+before the live step existed. When job 1803 finishes, `measure.py` republishes **in place** (one row, same `raw`), and that
+publish is the one that carries `live_status failed` and the 0. So both readings are correct at their own time, and the
+row is currently in the earlier state.
