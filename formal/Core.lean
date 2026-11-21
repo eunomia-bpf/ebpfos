@@ -1,3 +1,4 @@
+import Core.ThreadScheduling
 import Core.InterleavedCalls
 import Core.ConcurrentPublication
 import Core.TSORegions

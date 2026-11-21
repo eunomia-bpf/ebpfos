@@ -789,6 +789,114 @@ Replacement targets; native code/test correspondence and premises are above.
 | `decoded_exit_transition` | Actual EXIT/saved frame matches new return and existing EXIT decoder. | Root/native/helper/tail-call correspondence open. |
 
 
+## Proof increment: logical threads migrate without moving CPU buffers (2026-11-21)
+
+`formal/Core/ThreadScheduling.lean` separates one canonical saved context per
+logical thread from the PHYSICAL CPU-indexed existing TSO machine. Running
+assignment is injective, so a context is not executed on two CPUs. Contexts own
+registers, types, mixed code, PC, private stack and saved call frames. Projection
+onto the running CPU reuses the existing InterleavedCalls model; root authority
+is indexed by logical thread and follows it to the new CPU. This is a fixed
+proof grant during the analyzed operation interval, not a permanent scope or
+version attached to an owner. Version choices remain in original RuleSelection
+operation records, not new fields of the thread context.
+
+An actual existing instruction transition determines its actor CPU. Locality
+is DERIVED from that transition. Commit changes only that CPU's logical owner
+context, and `commit_simulation` derives the EXACT original next projected state;
+no arbitrary scheduler/body simulation is assumed. Calls, returns and field
+steps therefore retain the previous typing/frame proofs. Switching to a saved
+non-running context or exchanging CPU assignments preserves all thread proofs,
+running uniqueness and logical-thread authority. The availability condition
+states non-duplicated scheduling, not a new native runtime test.
+
+Neither switch nor migration changes shared memory or ANY physical CPU FIFO.
+`pending_write_after_migration` derives an actual flush from the ORIGINAL CPU
+queue, committing its ORIGINAL value after its thread moved away. A new context
+does not supply or reinterpret it. All finite data traces are original TSO
+executions; infinite traces keep scheduling idles. Functional invariants retain
+the all-writer delayed-commit guarantees for old/new/native/trusted writes.
+
+Resource-only scheduling reuses original RuleSelection metadata. A selected
+operation's origin/scope/provider and residency follow its logical identity
+to the destination CPU. Preemption leaves its saved context AND active operation
+lease intact, so the original `Unreferenced` condition still excludes retiring
+that provider. This does NOT prove actual CALL-target/provider binding, native
+reference accounting or complete callback/queued-work hooks. No selector or
+retirement scan is reimplemented or restored.
+
+Native navigation at kernel `c6426300d8`: `kernel/sched/core.c:5337`
+context_switch; `arch/x86/entry/entry_64.S:177-217` __switch_to_asm;
+`arch/x86/include/asm/switch_to.h:9-51` saved-frame/assembly interface. These
+source paths exist; their native implementation correspondence is not proved
+here and no matching removal in the earlier kernel.csv index is asserted for
+them. Choice/task navigation remains kernel_rule.c298-305/345-352 and
+rule_tasks.c38/105 (M20/M22). Removed authority/stopped-frame adapters
+(kernel.csv215-216,288-293) stay absent; no new gate/check is added. Existing
+kernel-rule/owned-epoch tests are limited tests, not native migration proofs;
+none was run in this increment.
+
+Remaining premises: initially typed saved/running contexts and physical buffers;
+injective running assignment; stable schema/live relation/component table and
+per-logical-thread body certificates; typed external writes; coherent aligned
+TSO cells and all-writer stability for functional claims. The earlier Certified
+table assumption remains strong (every modeled target under each supplied root
+grant); it is NOT discharged for Linux or silently replaced by universal grants.
+Thread creation/destruction/root-grant changes, native registers/spills/stack
+partitions/lifetime, IRQ/NMI/per-CPU resources and preemption/context-save bytes
+are not derived. Modeled migration transfers complete contexts as a metadata
+step. Native finer-grained handoff/source extraction still needs refinement.
+
+Raw scheduling here permits pending old-CPU stores. It proves typing/common
+invariant safety and an actual GLOBAL TSO trace, NOT native per-thread migration
+ordering or read-your-writes across CPUs without the real handoff protocol.
+Actual scheduler release/acquire/locks/fences remain explicit source obligations.
+Buffers are never renamed to manufacture that ordering. No fairness, eventual
+resumption/drain, atomic code+data migration, CALL/provider binding or full Linux
+concurrency/native/compiler/JIT closure is claimed.
+
+Focused validation: `lake build Core.ThreadScheduling --wfail` PASS on will,
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows in
+the queued build record; no image/kernel build, guest run or audit was started.
+
+All names below have prefix `Replacement.ThreadScheduling`; implementation is
+the Core file above, checked by focused/full Replacement targets. Native code/
+test correspondence and all remaining premises are stated above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `take_view` | Running CPU projection reads its unique logical context. | Native logical identity/context representation. |
+| `view_typed` | Thread-indexed certificates imply the existing call-machine invariant. | Initial context/shared typing. |
+| `view_certified` | Root body certificates follow logical owner onto the CPU. | Supplied strong component-table evidence. |
+| `program_locality` | Existing actual instruction changes no other CPU context. | Existing modeled transition, not native save/restore. |
+| `context_commit` | Committing one actor updates the correct logical context only. | Injective running assignment and derived locality. |
+| `commit_simulation` | Reprojected committed state is EXACTLY the original instruction result. | Correct code-prefix/type invariant. |
+| `commit_typed` | Updating the owner preserves all saved/running thread proofs. | Typed actual next instruction state. |
+| `swap_twice` | CPU permutation is invertible and cannot clone a context. | Mathematical CPU indices. |
+| `switch_typed` | Switching to a saved available context preserves typing/uniqueness. | Context not running on another CPU. |
+| `migrate_typed` | Exchanging assignments preserves all logical-context invariants. | Complete-context abstract transfer. |
+| `preservation` | Program/switch/migration/background flush preserve state typing. | Body certificates and typed external rely. |
+| `execution_typed` | Finite migrating-thread interleavings remain well formed. | Same initial premises. |
+| `run_typed` | Every infinite-run position preserves typing/uniqueness. | No fairness or progress conclusion. |
+| `switch_storage` | Switching leaves all contexts and physical shared/buffer state intact. | Actual native save/restore bridge open. |
+| `migrate_storage` | Migration never moves buffers or rewrites saved contexts. | Physical CPU FIFO model. |
+| `migrate_owners` | Destination CPU receives the original logical thread identity. | Not a permanent version/owner assignment. |
+| `pending_write_after_migration` | Old queued value flushes from old physical CPU after relocation. | Existing FIFO head, no new-context lookup. |
+| `program_thread` | Each program event names its actual logical owner and changes no other context. | Native event/task binding still open. |
+| `memory_step` | Execution/flush is TSO; scheduling is an unchanged shared-state idle. | Native bookkeeping shared accesses require their own refinement. |
+| `trace_append` | Data projection retains values/order through concatenation. | Only scheduling/control labels erased. |
+| `memory_execution` | Finite scheduled execution projects to original TSO with idles. | No independent-machine assumption. |
+| `memory_execution_exact` | Removing finite idles gives actual original TSO execution. | Not per-thread migration-ordering proof. |
+| `memory_run` | Infinite shared stream keeps actual scheduling idle positions. | No invented local progress. |
+| `joint_execution` | Same execution has thread typing and exact physical TSO data trace. | Native/component/provider bridges remain. |
+| `invariant_step` | Delayed-write guarantees survive program/schedule/flush steps. | Every writer preserves the common invariant. |
+| `invariant_execution` | Finite migration interleavings preserve common invariant. | Initial pending-write guarantees. |
+| `invariant_run` | Every infinite position preserves common invariant. | Same stability, not serializability. |
+| `rule_resource_wellformed` | Scheduling resource changes preserve original choice metadata invariant. | Original selector WellFormed premise. |
+| `migration_captured_choice` | Existing selected scope/provider/origin survives logical-thread migration. | Selected original operation, native CALL-target binding open. |
+| `preemption_retains_lease` | Switched-out active operation retains provider/retirement exclusion. | Complete logical in-flight accounting; no native drain assertion. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
