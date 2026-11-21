@@ -8818,3 +8818,24 @@ reports, with **no config, no unit lowering, no census**; 55 GiB was free before
 image must report **0 violations**. That checker reproduces the kernel's own loop and reads 0 on the three kernels that boot
 (`native.vmlinux`, `build/vmlinux`, the 11-14 image) and 15 on the current image, so 0-vs-15 is a measured discrimination,
 not a hope. If it reports non-zero, the relink failed and no live is worth submitting.
+
+## 2026-11-21 06:52Z: CORE -- item (3) designed now: one AOT object loaded by hand in one guest, before any live
+
+The coordinator's item (3) is a dry run: load **one** AOT object from the relinked image in **one** guest by hand, and record
+the result -- my own discipline, nothing added to the system. Designed here so it is not improvised after the relink:
+
+- **the object**: `inputs/export/batch-000/objects/entry-2047-0.o` (1,608 B), the manifest's first entry,
+  `pgprot2cachemount`-family body `pgprot2cachemode` at tier `trusted`. It is the same object class the live feeds, taken
+  from the tree's own export rather than made up.
+- **the loader**: `/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link` (2,552,168 B), the same binary the live's guest
+  script invokes (`live_transaction.py:79`): `image-link --result /output/transaction.json /cand/image.tsv -- <workload>`.
+- **the guest**: the rung's own 8 GiB AOT boot, with `/cand` holding the relinked `aot.vmlinux` and a one-line `image.tsv`
+  naming that object, exactly as a piece folder does.
+- **what counts as success**, decided in advance: `run/link.rc` = **0** (the workload command's status), a `transaction.json`
+  whose `returncode` is 0, and **no** `probe_loading -EINVAL` in `controller.stderr`. The `-22` signature is what every
+  current piece shows, so its absence on one object is the smallest observable that the relink fixed the linker's output
+  rather than merely changing its bytes.
+
+**Why one object and one guest, rather than a small live:** a live re-plans and re-splits; one object is a single load with a
+single receipt, so a failure is unambiguous. If it loads, the live is worth 8 GiB; if it does not, the image is still wrong
+and the live would only re-measure that at hundreds of times the cost.
