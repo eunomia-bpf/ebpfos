@@ -7002,3 +7002,22 @@ accepted with a per-row cause**, and `summary_rows` counts `live_replaceable` fr
 **And a consequence worth stating for the row's reader:** a 0 in column 5 with a cause is a *different statement* from a
 blank cell. 0-with-cause says "the live ran and nothing could be published, for this reason"; blank says "no live
 measurement". The 11-19 row's blank was the latter (arm skipped); this will be the former.
+
+## 2026-11-21 02:11Z: CORE -- the fallback question answered in the code: `live is None`, and the aot except path sets `live`
+
+One line decides whether column 5 falls back to the runtime arm: `measure.py:1021` reads
+`if live is None and runtime_live is not None: live, live_path = runtime_live, 'runtime'`. So the runtime arm's answer is
+used **only when no aot arm ran at all**. And in this live the aot arm *does* run and *does* fail: the inner `except`
+(line 989-995) ends `if path != 'runtime': live = failed_live`, which sets `live` to a dict, not None.
+
+**Therefore column 5 = 0 from the aot arm, `live_path: aot`, and no fallback** -- which is what I predicted at 01:18Z and
+can now say from the code with the exact line numbers rather than from recollection.
+
+Two small corrections to my 02:09Z quote, for accuracy:
+- the `confirmed = {...}` in the inner `except` iterates `native_definitions if path == 'runtime' else definitions`, a
+  detail my quote dropped;
+- the `if live_error: live_status = 'failed'` line sits *above* the except, not inside it (it is the "receipt read but the
+  transaction failed" branch).
+
+Neither changes the conclusion; both are worth having right in the record since the next reader will check against these
+line numbers.
