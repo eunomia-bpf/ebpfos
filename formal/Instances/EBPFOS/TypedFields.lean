@@ -87,21 +87,27 @@ theorem native_load_step (target base : Fin 11) (offset : X86Load.Displacement)
       simp [nativeView, nativeRegisters, tick, X86Load.execute, valid, different, put, same]
     · simp [nativeView, nativeRegisters, tick, X86Load.execute, valid, put, same]
 
-theorem native_load_address (raw : Scalar.Instruction) (schema : Schema) (authority : Authority)
-    (types : RegisterTypes) (target base : Fin 11) (offset : X86Load.Displacement) (s : X86Immediate.Machine)
-    (displacement : Nat) (address : Nat)
-    (certificate : LoadCertificate raw schema authority types (nativeView s) target.val base.val displacement address)
+theorem native_effective_address (target : X86Immediate.Register) (base : Fin 11)
+    (offset : X86Load.Displacement) (s : X86Immediate.Machine) (displacement address : Nat)
+    (resolved : address = (nativeView s).registers base.val + displacement)
+    (small : displacement < 2^64) (bounded : address < 2^64)
     (meaning : offset.value = BitVec.ofNat 64 displacement) :
-    (X86Load.address s ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩).toNat = address := by
-  have resolved := certificate.2.1
-  have small : displacement < 2^64 := by have := certificate.2.2.1; omega
-  have bounded : address < 2^64 := by have := certificate.2.2.2.1; omega
+    (X86Load.address s ⟨target, ImmediateJIT.registerMap base, offset⟩).toNat = address := by
   have baseBits : (nativeView s).registers base.val = (s.registers (ImmediateJIT.registerMap base)).toNat := by
     simp [nativeView, nativeRegisters, base.isLt]
   rw [baseBits] at resolved
   simp only [X86Load.address, meaning, BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt small]
   rw [← resolved]
   exact Nat.mod_eq_of_lt bounded
+
+theorem native_load_address (raw : Scalar.Instruction) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (target base : Fin 11) (offset : X86Load.Displacement) (s : X86Immediate.Machine)
+    (displacement : Nat) (address : Nat)
+    (certificate : LoadCertificate raw schema authority types (nativeView s) target.val base.val displacement address)
+    (meaning : offset.value = BitVec.ofNat 64 displacement) :
+    (X86Load.address s ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩).toNat = address :=
+  native_effective_address (ImmediateJIT.registerMap target) base offset s displacement address certificate.2.1
+    (by have := certificate.2.2.1; omega) (by have := certificate.2.2.2.1; omega) meaning
 
 /-- The original aligned raw BPF pointer-load certificate now has a native
 fetched-byte/register-effect witness. Authority, typed/live snapshot memory,

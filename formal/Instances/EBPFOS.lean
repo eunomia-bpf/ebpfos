@@ -1,3 +1,4 @@
+import Instances.EBPFOS.BufferedStores
 import Instances.EBPFOS.NativeFrameJIT
 import Instances.EBPFOS.ExitJIT
 import Instances.EBPFOS.ImmediateJIT

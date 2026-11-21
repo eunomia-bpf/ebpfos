@@ -25,6 +25,36 @@ def applyWrites {Address Value} [DecidableEq Address] : List (Write Address Valu
   | [], memory => memory
   | (address, value) :: rest, memory => applyWrites rest (put memory address value)
 
+theorem pending_append {Address Value} [DecidableEq Address] (first second : List (Write Address Value)) (address : Address) :
+    pending (first ++ second) address = (pending second address).orElse (fun _ => pending first address) := by
+  induction first with
+  | nil => cases current : pending second address <;> simp [current, pending, Option.orElse]
+  | cons write rest ih =>
+    simp only [List.cons_append, pending, ih]
+    cases pending second address <;> rfl
+
+theorem read_enqueue_same {Address Value} [DecidableEq Address] (s : Machine Address Value)
+    (cpu : Nat) (address : Address) (value : Value) : read (enqueue s cpu (address, value)) cpu address = value := by
+  simp [read, enqueue, put, pending_append, pending, Option.orElse]
+
+theorem read_enqueue_other {Address Value} [DecidableEq Address] (s : Machine Address Value)
+    (cpu other : Nat) (write : Write Address Value) (address : Address) (different : other ≠ cpu) :
+    read (enqueue s cpu write) other address = read s other address := by simp [read, enqueue, put, different]
+
+theorem applyWrites_at {Address Value} [DecidableEq Address] (writes : List (Write Address Value))
+    (memory : Address → Value) (address : Address) :
+    applyWrites writes memory address = (pending writes address).getD (memory address) := by
+  induction writes generalizing memory with
+  | nil => rfl
+  | cons write rest ih =>
+    rw [applyWrites, ih]
+    cases later : pending rest address with
+    | some value => simp [pending, later]
+    | none =>
+      by_cases same : write.1 = address
+      · simp [pending, later, put, same]
+      · simp [pending, later, put, same, Ne.symm same]
+
 theorem apply_append {Address Value} [DecidableEq Address] (first second : List (Write Address Value)) (memory : Address → Value) :
     applyWrites (first ++ second) memory = applyWrites second (applyWrites first memory) := by
   induction first generalizing memory with

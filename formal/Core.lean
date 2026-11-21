@@ -1,3 +1,5 @@
+import Core.X86Store
+import Core.NativeCells
 import Core.X86Load
 import Core.X86Control
 import Core.X86Immediate

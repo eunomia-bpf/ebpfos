@@ -1486,6 +1486,145 @@ and full Replacement build; source/tests and native premises are stated above.
 | `native_load_address` | same field instance | Original BPF certificate/extent and native displacement meaning derive exact effective address. | Existing nonnegative offset and no-wrap range unchanged. |
 | `certified_native_pointer_load` | same field instance | Actual decoded physical pointer result has certified type/live tag and preserves typing. | Original authority, initially typed/live snapshot, real source/CPU/verifier/TSO correspondence remain explicit. |
 
+## Proof increment: finite aligned bytes, original TSO queues and fetched STORE (2026-11-21)
+
+`Core/NativeCells.lean` gives an ACTUALLY FINITE domain, Fin(2^61), for aligned
+eight-byte addresses in64-bit space. Address injection, alignment, extent,
+completeness for aligned64-bit pointers and nonwrapping within-word bytes are
+proved. This domain does not assert RAM/page permissions or canonicality.
+The existing `Bytes.byte` extractor is generalized over word width with the
+IDENTICAL arithmetic; old32-bit callers/theorems remain unchanged. No second
+byte extractor or native eight-byte reader is installed. The old32-bit complete
+packing inverse and X86Control.readWord are reused to prove BOTH64-bit directions:
+reading packed cells yields the word, and packing arbitrary native bytes read
+back into cells preserves EVERY byte below2^64. Infinite Nat padding is explicitly
+outside that inverse, so no all-Nat-to-machine bijection is invented.
+
+`pack_update` proves a COMMITTED word update changes exactly its eight-byte
+interval, and all other bytes frame. Thus disjoint aligned cells really are
+byte-disjoint. It does NOT assert a STORE has committed at issue. Physical state
+is the EXISTING generic X86TSO.Machine Cell Word, with its ORIGINAL CPU FIFOs;
+the code adds no queue, ordering rule or execution pipeline. Generic new lemmas
+in existing X86TSO derive newest pending-write composition, immediate own-CPU
+forwarding, other-CPU independence and equality of FIFO application with pending
+read. `cpuBytes` is a DERIVED per-CPU data view applying those same pending writes,
+not a second physical memory. `forwarded_bytes` proves its eight-byte read is
+exactly existing TSO.read. `store_pending`/`store_forwarding` distinguish own
+forwarded value, other CPU's view and still-unchanged committed bytes;
+`flush_commits` derives actual original FIFO flush and precise byte frame.
+`locked_exchange` reuses existing drained-local-buffer semantics, never a new
+runtime drain/check, and is not an emitted XCHG/register/flags correctness proof.
+
+Finite Window regions are instantiated through the EXISTING TSORegions lens.
+Actual finite physical traces project to actual finite window TSO traces with
+exact retained values. Infinite projections keep unrelated idle positions and
+give no progress/fairness. Only aligned whole-word modeled accesses are covered:
+arbitrary unaligned/partial/MMIO/non-temporal writers and overlapping hardware
+accesses still need correspondence. There is no physical instruction/CPU proof
+or automatic bridge into all Nat-indexed selector/typing states.
+
+`Core/X86Load.lean` factors its existing encoder/decoder over an opcode, keeping
+old LOAD definitions and theorem statements unchanged. `Core/X86Store.lean`
+reuses that SAME REX/ModR/M/SIB/signed-disp8/disp32 implementation for opcode89;
+there is no copied addressing parser. Its reg field is the STORE source.
+Fetched bytes derive the exact instruction. The STORE fragment issues the
+original source word to the original CPU FIFO, preserves registers/flags,
+advances PC and derives the post-store CPU data view, while committed memory
+remains unchanged. Existing TSO environment events permit arbitrary modeled
+CPU interleavings/flushes/loads/stores/fences/exchanges; same full memory trace
+and window projection are derived for finite/infinite runs. The local context
+is the issuing context only, not a proof of native migration/scheduler binding.
+`forwarded_native_load` connects the PREVIOUS fetched LOAD decoder to an actual
+physical aligned-cell TSO LOAD and its newest pending value.
+
+IMPORTANT: derived cpuBytes is a DATA view, NOT an instruction-cache model.
+Using its bytes as fetch evidence still needs the real immutable-code/residency/
+cache/publication correspondence. Pending code stores are not claimed to be
+forwarded by instruction fetch. Cell address equations in constructors are
+semantic proof premises for the modeled fragment, not production refusals.
+The prior overlapping every-byte-address native snapshot view is UNCHANGED;
+no false global TypedFields point-store theorem is asserted for that view.
+
+`Instances/EBPFOS/TypedFields.lean` extracts shared finite effective-address
+arithmetic into native_effective_address; old native_load_address statement is
+an unchanged wrapper. `Instances/EBPFOS/BufferedStores.lean` connects original
+aligned raw BPF0x7b StoreCertificate, finite source/base register map, native
+displacement meaning, ACTUAL fetched89 bytes and typed source registers to a
+physical STORE step and typed queued word. It derives finite cell/address,
+writable authority, opcode and exact source-value append, plus unchanged
+committed memory. It does not infer authority from verifier acceptance or
+pointer bits. Pointer lifetime, initially typed committed/buffered state and
+all other writers' guarantees remain explicit for later safety/retirement.
+No removed authority adapter or runtime permission test is restored.
+
+Source navigation through c642 Git objects: JIT1362-1375 common suffix/SIB;
+1419-1449 LOAD;1530-1563 DW STORE encoder;2660-2665 ordinary STX dispatch;
+1655-1687 locked/RMW encoder. Actual compiler/JIT emitted bytes and CPU behavior
+are still contracts. Real runtime thunk/alternatives/apply_returns bytes, LLVM
+source extraction, exceptions/page mappings/CET, ownership/layout/lifetime,
+native context/root/refcount binding, partial writes and full kernel concurrency
+remain open. No STORE byte instruction is connected to the product by this Lean
+development. Existing KVM tests remain empirical controls; no native/guest run,
+image/kernel build, production check/gate/refusal, audit or design/paper edit.
+
+Focused validation: Core.X86TSO/Core.NativeCells/Core.X86Store and
+Instances.EBPFOS.BufferedStores --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source build is recorded after the
+end-of-step validation and before push. Standard Lean bit-extensional proofs
+are used; no new third-party library, project axiom or sorry.
+
+Each exact Lean name below is checked by those focused targets and the full
+Replacement build. Code paths, source/tests and remaining concrete obligations
+are stated here; a proof's success is not a hardware execution receipt.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86TSO.pending_append` | `Core/X86TSO.lean` | Newest pending tail value wins over earlier queue writes. | Original FIFO semantics. |
+| `X86TSO.read_enqueue_same` | same | Newly issued word forwards on its CPU without committing. | Original aligned-cell TSO semantics. |
+| `X86TSO.read_enqueue_other` | same | Another CPU's read/queue view is unchanged by issue. | Distinct CPUs. |
+| `X86TSO.applyWrites_at` | same | Applying original FIFO equals newest-pending-or-memory read. | Finite original queue. |
+| `NativeCells.address_bits` | `Core/NativeCells.lean` | Exact64-bit address of a finite aligned cell. | Fin(2^61), not all Nat IDs. |
+| `NativeCells.address_aligned` | same | All cell pointers align and have full8-byte extent. | Mathematical address space, not mapped RAM. |
+| `NativeCells.address_injective` | same | Distinct finite cells cannot alias native pointer bits. | Aligned finite domain. |
+| `NativeCells.address_complete` | same | Every aligned64-bit pointer has a finite cell witness. | No permission/canonicality conclusion. |
+| `NativeCells.address_offset` | same | Every within-cell byte has exact nonwrapping address. | Offset<8. |
+| `NativeCells.pack_byte` | same | Each packed byte is the original word's byte. | Finite physical address domain. |
+| `NativeCells.low_high` | same | Two32-bit halves exactly reconstruct a64-bit word. | Existing finite bit semantics. |
+| `NativeCells.byte_read_low` | same | Existing reader recovers low32 bits. | Same little-endian byte extractor. |
+| `NativeCells.byte_read_high` | same | Existing reader recovers high32 bits. | Same little-endian byte extractor. |
+| `NativeCells.read_pack` | same | Existing native8-byte reader returns exact packed word. | Mathematical byte-word representation. |
+| `NativeCells.byte_as_shift` | same | One generic byte extractor agrees with finite bit extraction. | Arbitrary existing word width. |
+| `NativeCells.joined_byte` | same | Every reconstructed64-bit byte comes from correct half. | Index<8. |
+| `NativeCells.read32_byte` | same | Reuse old32-bit packing inverse at any four-byte window. | Original byte reader. |
+| `NativeCells.read_word_byte` | same | Every native8-byte read byte equals actual source byte. | Existing wrapped-address semantics, no fault proof. |
+| `NativeCells.unpack_pack` | same | Word-to-byte representation has exact word inverse. | Finite aligned cells. |
+| `NativeCells.pack_unpack` | same | Reverse preserves EVERY byte below2^64. | Outside Nat padding excluded explicitly. |
+| `NativeCells.pack_injective` | same | Whole finite word memory is identified by packed bytes. | No claim about real allocations. |
+| `NativeCells.pack_update` | same | Committed update changes precisely its8-byte interval. | Not STORE issue or arbitrary partial hardware write. |
+| `NativeCells.read_pack_update` | same | Exactly target aligned word changes; all other cells frame. | Disjoint finite cells. |
+| `NativeCells.project_read` | same | Window reads retain exact physical latest forwarded value. | Existing finite region selection. |
+| `NativeCells.project_execution` | same | Actual physical finite trace yields actual window TSO trace. | Finite idle erasure only. |
+| `NativeCells.project_run` | same | Infinite window trace retains physical steps and idle positions. | No fairness/local progress. |
+| `NativeCells.store_pending` | same | STORE is actual enqueue; committed byte heap unchanged. | Existing TSO store primitive. |
+| `NativeCells.flush_commits` | same | Actual FIFO head flush commits original word and frames other bytes. | Actual queue head, not later configuration lookup. |
+| `NativeCells.forwarded_load` | same | Existing pending value is read exactly. | Original newest-pending result. |
+| `NativeCells.forwarded_bytes` | same | Derived CPU byte read equals actual physical TSO forwarding. | Normal aligned whole-word stores. |
+| `NativeCells.store_forwarding` | same | Own/other CPU views and committed bytes remain distinguished. | Distinct CPUs and original queues. |
+| `NativeCells.locked_exchange` | same | Existing drained exchange changes exact word and retains old result. | Emitted atomic opcode/register/flags correspondence still open. |
+| `X86Load.opcode_length` | `Core/X86Load.lean` | Shared addressing encoding length is independent of opcode byte. | Same addressed64-bit instruction shape. |
+| `X86Load.decode_opcode_encoded` | same | One generic addressing roundtrip covers LOAD/STORE opcodes. | Explicit opcode byte, existing finite REX/ModR/M/SIB limits. |
+| `X86Store.decode_encoded` | `Core/X86Store.lean` | Fetched89 STORE uses that exact shared decoder. | Actual native byte/image binding. |
+| `X86Store.store_decoded` | same | Issuing context's fetched bytes identify exact source/base/offset. | Data/code fetch correspondence remains external. |
+| `X86Store.issue_effects` | same | STORE preserves regs/flags, advances PC, appends original word and forwards it. | Aligned word/native source binding. |
+| `X86Store.memory_step` | same | Every STORE/environment step is the actual original physical TSO step. | Other CPU instruction/context binding still external. |
+| `X86Store.memory_execution` | same | Full finite memory trace is identical original TSO execution. | Only modeled word memory effects. |
+| `X86Store.memory_run` | same | Same infinite physical trace without invented sequential consistency. | No scheduling/fairness conclusion. |
+| `X86Store.window_execution` | same | Same execution yields actual finite-window values/order. | Existing finite lens, unrelated effects projected. |
+| `X86Store.forwarded_native_load` | same | Old fetched LOAD agrees with original physical buffered LOAD value. | Derived data byte view, not instruction-cache forwarding. |
+| `EBPFOS.TypedFields.native_effective_address` | `Instances/EBPFOS/TypedFields.lean` | One shared finite address proof serves existing LOAD and new STORE certificate. | Explicit range/no-wrap/displacement facts. |
+| `EBPFOS.BufferedStores.native_store_address` | `Instances/EBPFOS/BufferedStores.lean` | Original raw STX certificate determines actual finite STORE address. | Nonnegative original certificate bounds unchanged. |
+| `EBPFOS.BufferedStores.certified_buffered_store` | same | Actual fetched STORE queues original typed source word and keeps committed memory. | Provided authority/register/live evidence, future/all-writer/lifetime proofs remain. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

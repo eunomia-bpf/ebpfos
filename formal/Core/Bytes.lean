@@ -8,7 +8,7 @@ abbrev Memory := Nat → Byte
 
 /-- Little-endian byte extraction and direct four-byte load. These are
 semantics of ordinary memory instructions, not runtime access wrappers. -/
-def byte (value : Word) (index : Nat) : Byte := BitVec.ofNat 8 (value.toNat / 256 ^ index)
+def byte (value : BitVec width) (index : Nat) : Byte := BitVec.ofNat 8 (value.toNat / 256 ^ index)
 def readNat (memory : Memory) (address : Nat) : Nat :=
   (memory address).toNat + 256 * ((memory (address + 1)).toNat +
     256 * ((memory (address + 2)).toNat + 256 * (memory (address + 3)).toNat))

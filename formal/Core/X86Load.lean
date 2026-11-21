@@ -34,14 +34,16 @@ def modrm (instruction : Instruction) : Nat :=
 
 /-- Base+disp addressing, including RSP/R12's no-index SIB. No RIP-relative,
 scaled index, segment override, address-size override or probe load is implied. -/
-def encode (instruction : Instruction) : List Bytes.Byte :=
-  [BitVec.ofNat 8 (rex instruction), 0x8b, BitVec.ofNat 8 (modrm instruction)] ++
+def encodeOpcode (opcode : Bytes.Byte) (instruction : Instruction) : List Bytes.Byte :=
+  [BitVec.ofNat 8 (rex instruction), opcode, BitVec.ofNat 8 (modrm instruction)] ++
     (if low instruction.base = 4 then [0x24] else []) ++ instruction.offset.bytes
 
-def decode (bytes : Nat → Bytes.Byte) : Option (Instruction × Nat) :=
+abbrev encode := encodeOpcode 0x8b
+
+def decodeOpcode (operation : Nat) (bytes : Nat → Bytes.Byte) : Option (Instruction × Nat) :=
   if header : (bytes 0).toNat = 0x48 ∨ (bytes 0).toNat = 0x49 ∨
       (bytes 0).toNat = 0x4c ∨ (bytes 0).toNat = 0x4d then
-    if opcode : (bytes 1).toNat = 0x8b ∧ 0x40 ≤ (bytes 2).toNat ∧ (bytes 2).toNat < 0xc0 then
+    if opcode : (bytes 1).toNat = operation ∧ 0x40 ≤ (bytes 2).toNat ∧ (bytes 2).toNat < 0xc0 then
       let baseBits := (bytes 2).toNat % 8
       let targetBits := ((bytes 2).toNat % 64) / 8
       let base := register (((bytes 0).toNat - 0x48) % 4) baseBits (by omega) (by omega)
@@ -53,6 +55,8 @@ def decode (bytes : Nat → Bytes.Byte) : Option (Instruction × Nat) :=
       else none
     else none
   else none
+
+abbrev decode := decodeOpcode 0x8b
 
 def address (s : Machine) (instruction : Instruction) : Word :=
   s.registers instruction.base + instruction.offset.value
@@ -76,7 +80,10 @@ theorem encoding_length (instruction : Instruction) :
     4 ≤ (encode instruction).length ∧ (encode instruction).length ≤ 8 := by
   cases instruction with
   | mk target base offset =>
-    cases offset <;> by_cases sib : low base = 4 <;> simp [encode, sib, Displacement.bytes, immediate]
+    cases offset <;> by_cases sib : low base = 4 <;> simp [encode, encodeOpcode, sib, Displacement.bytes, immediate]
+
+theorem opcode_length (opcode : Bytes.Byte) (instruction : Instruction) :
+    (encodeOpcode opcode instruction).length = (encode instruction).length := by simp [encode, encodeOpcode]
 
 theorem register_encoding (instruction : Instruction) :
     (rex instruction = 0x48 ∨ rex instruction = 0x49 ∨ rex instruction = 0x4c ∨ rex instruction = 0x4d) ∧
@@ -105,9 +112,9 @@ theorem modrm_encoding (instruction : Instruction) :
   | mk targetReg baseReg offset =>
     cases offset <;> simp only [modrm, Displacement.mode] <;> dsimp only at base target <;> omega
 
-theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
-    (fetched : ∀ index, index < (encode instruction).length → bytes index = (encode instruction)[index]!) :
-    decode bytes = some (instruction, (encode instruction).length) := by
+theorem decode_opcode_encoded (opcode : Bytes.Byte) (instruction : Instruction) (bytes : Nat → Bytes.Byte)
+    (fetched : ∀ index, index < (encodeOpcode opcode instruction).length → bytes index = (encodeOpcode opcode instruction)[index]!) :
+    decodeOpcode opcode.toNat bytes = some (instruction, (encodeOpcode opcode instruction).length) := by
   have reg := register_encoding instruction
   have mode := modrm_encoding instruction
   have rexBound : rex instruction < 256 := by rcases reg.1 with h | h | h | h <;> omega
@@ -115,10 +122,11 @@ theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
     simp [BitVec.toNat_ofNat, Nat.mod_eq_of_lt rexBound]
   have modVal : (BitVec.ofNat 8 (modrm instruction)).toNat = modrm instruction := by
     simp [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega : modrm instruction < 256)]
-  have f0 := fetched 0 (by have := (encoding_length instruction).1; omega)
-  have f1 := fetched 1 (by have := (encoding_length instruction).1; omega)
-  have f2 := fetched 2 (by have := (encoding_length instruction).1; omega)
-  simp only [encode, List.cons_append, List.nil_append,
+  have bound : 4 ≤ (encodeOpcode opcode instruction).length := by rw [opcode_length]; exact (encoding_length instruction).1
+  have f0 := fetched 0 (by omega)
+  have f1 := fetched 1 (by omega)
+  have f2 := fetched 2 (by omega)
+  simp only [encodeOpcode, List.cons_append, List.nil_append,
     List.getElem!_cons_zero, List.getElem!_cons_succ] at f0 f1 f2
   cases instruction with
   | mk target base offset =>
@@ -129,46 +137,50 @@ theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
         have two := (register_parts base).1
         simp only [modrm, Displacement.mode]; omega
       by_cases sib : low base = 4
-      · have f3 := fetched 3 (by simp [encode, sib, Displacement.bytes])
-        have f4 := fetched 4 (by simp [encode, sib, Displacement.bytes])
+      · have f3 := fetched 3 (by simp [encodeOpcode, sib, Displacement.bytes])
+        have f4 := fetched 4 (by simp [encodeOpcode, sib, Displacement.bytes])
         have baseSame := reg.2.2.2.1
         simp only [sib] at baseSame
-        simp only [encode, sib, ite_true, List.cons_append, List.nil_append, Displacement.bytes,
+        simp only [encodeOpcode, sib, ite_true, List.cons_append, List.nil_append, Displacement.bytes,
           List.getElem!_cons_zero, List.getElem!_cons_succ] at f3 f4
-        simp [decode, f0, f1, f2, f3, f4, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
+        simp [decodeOpcode, f0, f1, f2, f3, f4, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
           reg.2.2.2.1, reg.2.2.2.2, mode.1, mode.2.1, mode.2.2.1, mode.2.2.2, short,
-          sib, baseSame, encode, Displacement.bytes]
-      · have f3 := fetched 3 (by simp [encode, sib, Displacement.bytes])
-        simp only [encode, sib, ite_false, List.cons_append, List.nil_append, Displacement.bytes,
+          sib, baseSame, encodeOpcode, Displacement.bytes]
+      · have f3 := fetched 3 (by simp [encodeOpcode, sib, Displacement.bytes])
+        simp only [encodeOpcode, sib, ite_false, List.cons_append, List.nil_append, Displacement.bytes,
           List.getElem!_cons_zero, List.getElem!_cons_succ] at f3
-        simp [decode, f0, f1, f2, f3, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
+        simp [decodeOpcode, f0, f1, f2, f3, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
           reg.2.2.2.1, reg.2.2.2.2, mode.1, mode.2.1, mode.2.2.1, mode.2.2.2, short,
-          sib, encode, Displacement.bytes]
+          sib, encodeOpcode, Displacement.bytes]
     | word value =>
       have long : ¬modrm ⟨target, base, .word value⟩ < 0x80 := by
         simp only [modrm, Displacement.mode]; omega
       by_cases sib : low base = 4
-      · have f3 := fetched 3 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f4 := fetched 4 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f5 := fetched 5 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f6 := fetched 6 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f7 := fetched 7 (by simp [encode, sib, Displacement.bytes, immediate])
+      · have f3 := fetched 3 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f4 := fetched 4 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f5 := fetched 5 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f6 := fetched 6 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f7 := fetched 7 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
         have baseSame := reg.2.2.2.1
         simp only [sib] at baseSame
-        simp only [encode, sib, ite_true, List.cons_append, List.nil_append, Displacement.bytes,
+        simp only [encodeOpcode, sib, ite_true, List.cons_append, List.nil_append, Displacement.bytes,
           immediate, List.getElem!_cons_zero, List.getElem!_cons_succ] at f3 f4 f5 f6 f7
-        simp [decode, f0, f1, f2, f3, f4, f5, f6, f7, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
+        simp [decodeOpcode, f0, f1, f2, f3, f4, f5, f6, f7, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
           reg.2.2.2.1, reg.2.2.2.2, mode.1, mode.2.1, mode.2.2.1, mode.2.2.2, long, sib,
-          baseSame, Bytes.read, Bytes.readNat, immediate_read, encode, Displacement.bytes, immediate]
-      · have f3 := fetched 3 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f4 := fetched 4 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f5 := fetched 5 (by simp [encode, sib, Displacement.bytes, immediate])
-        have f6 := fetched 6 (by simp [encode, sib, Displacement.bytes, immediate])
-        simp only [encode, sib, ite_false, List.cons_append, List.nil_append, Displacement.bytes,
+          baseSame, Bytes.read, Bytes.readNat, immediate_read, encodeOpcode, Displacement.bytes, immediate]
+      · have f3 := fetched 3 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f4 := fetched 4 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f5 := fetched 5 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        have f6 := fetched 6 (by simp [encodeOpcode, sib, Displacement.bytes, immediate])
+        simp only [encodeOpcode, sib, ite_false, List.cons_append, List.nil_append, Displacement.bytes,
           immediate, List.getElem!_cons_zero, List.getElem!_cons_succ] at f3 f4 f5 f6
-        simp [decode, f0, f1, f2, f3, f4, f5, f6, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
+        simp [decodeOpcode, f0, f1, f2, f3, f4, f5, f6, rexVal, modVal, reg.1, reg.2.1, reg.2.2.1,
           reg.2.2.2.1, reg.2.2.2.2, mode.1, mode.2.1, mode.2.2.1, mode.2.2.2, long, sib,
-          Bytes.read, Bytes.readNat, immediate_read, encode, Displacement.bytes, immediate]
+          Bytes.read, Bytes.readNat, immediate_read, encodeOpcode, Displacement.bytes, immediate]
+
+theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
+    (fetched : ∀ index, index < (encode instruction).length → bytes index = (encode instruction)[index]!) :
+    decode bytes = some (instruction, (encode instruction).length) := decode_opcode_encoded 0x8b instruction bytes fetched
 
 theorem fetched_tick (s : Machine) (instruction : Instruction) (fetched : Fetched s instruction) :
     tick s = some (execute instruction (encode instruction).length s) := by
