@@ -7243,3 +7243,24 @@ retry tree of a total failure.
   non-zero" -- it removes ~3.8x of the live's wall time on this image too.
 - **the retry design is sound and needs nothing.** It did exactly what its comment says: shrank every level, never recursed
   on itself, and left the folders as raw evidence. Nothing here is a second defect -- and I should not propose changing it.
+
+## 2026-11-21 02:43Z: CORE -- revised ETA: about 3 more hours, not the 85 minutes I said at 01:44Z; and the option that opens
+
+Measured rate from the job's own log: **70.6 pieces/min** over 173 min of elapsed time, 12,222 of 24,454 folders done ->
+**~12,200 left, ~173 min, about 2.9 h more.** My 01:44Z figure of "~85 minutes" was computed from the *planned* piece
+count; the retry tree (02:41Z) keeps growing the denominator, so the honest number is "roughly three hours, and the
+denominator is still moving".
+
+**So the decision to let it finish costs ~3 h of the kvm slot, not 1.5.** Worth restating the trade with the truer number,
+since the coordinator may want that slot for the `03-filesystems` build -- which cannot start while 1803 holds it.
+
+**The option, and its real risk:** a live cut to a couple of batches would finish in minutes and still write
+`live_status failed` with the `-22` cause, which is the *recorded cause* the whole 3 h buys. The risk is that column 5
+would then be built from a **partial** plan: `definition_rows` publishes per definition, and definitions outside the cut
+would carry an empty/skipped live rather than the arm's 0. So a cut live records the **cause** faithfully but may not
+record **0 for every definition**, and the two are different statements about column 5.
+
+**Which is why I am not cutting it myself:** the row is CONFIGS' (`3defefb2c8`), and a partial live would change what
+column 5 means. If the slot is wanted, killing 1803 loses only the recorded cause, which is already written down at
+01:18-01:26Z; if a *recorded* failure is wanted without the 3 h, the right move is a cut live submitted on the row's
+behalf, by whoever owns that column -- not a kill followed by a hand-written row.
