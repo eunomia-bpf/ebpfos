@@ -8715,3 +8715,6 @@ is `raw/'live'/'native'/run/during.txt.gz` -- matching the folder I verified at 
 **So every input to the prediction is now read from the config object rather than inferred from the code**: which file is
 sampled, which arm is the baseline, that only the aot arm lacks the file, that the inner handler catches it, that the
 runtime arm publishes `passed`, that column 5 is blank, that the row's status flips to `failed`, and that the job exits 1.
+VERIFIED 2026-11-21 06:36 UTC — census 1097's own resume finished: **17,740 / 31,693 = 55.97 %**, 17/17 batches, no missing results. That replaces the 17,771 I published at 04:18, which was computed after I restored three `.previous` files by hand; the resume re-ran those batches itself and landed 31 rows lower. Both readings use the same 31,693 rows; the row-by-row attribution (+541 / −27 against 1095) is unaffected in kind.
+
+Now running: **job 1099, `make ... units`** — the real corpus re-lower. `units/stages.mk` is from 2026-11-14 and `src/index.json` from 2026-11-18, both older than the 23:52 image, so every unit re-lowers against the current image and the ~3,400 stale `.str` names should resolve. That is the one remaining infrastructure cause in the census; after it the census isolates the verifier again.
