@@ -40,6 +40,19 @@ theorem call_instruction_executes (encoded target framePointer : Nat) (freshStac
       some (Replacement.TypedCalls.enter target framePointer freshStack s) := by
   simp [callTick, decode_relative_call encoded s.pc target width resolved]
 
+theorem fetched_call_executes (memory : Bytes.Memory) (rawPC encoded target framePointer : Nat)
+    (freshStack : Nat → Nat) (s : Replacement.TypedCalls.Machine) (width : encoded < 2^32)
+    (fetched : Scalar.Fetched memory rawPC (callInstruction encoded))
+    (resolved : Int.ofNat (s.pc + 1) + signedImmediate encoded = Int.ofNat target) :
+    decodeCall (Scalar.instructionAt memory rawPC) s.pc = some target ∧
+      callTick (Scalar.instructionAt memory rawPC) framePointer freshStack s =
+        some (Replacement.TypedCalls.enter target framePointer freshStack s) := by
+  have raw := Scalar.fetched_instruction memory rawPC (callInstruction encoded)
+    (by simp [Scalar.Encodable, callInstruction, width]) fetched
+  rw [raw]
+  exact ⟨decode_relative_call encoded s.pc target width resolved,
+    call_instruction_executes encoded target framePointer freshStack s width resolved⟩
+
 theorem exit_instruction_executes (s : Replacement.TypedCalls.Machine) :
     exitTick Scalar.exit s = Replacement.TypedCalls.leave s := by
   simp [exitTick]

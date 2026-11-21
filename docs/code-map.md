@@ -107,6 +107,12 @@ instruction codec and whole-source-image split/fetch proofs. The existing
 them to the same native machine, and derives their relation to actual saved
 logical-thread PCs through original data steps, context migration and infinite
 captured executions. Initial LLVM/ELF/native image binding remains explicit.
+`Core/X86Control.lean` supplies direct e8rel32 bytes; the existing physical
+`Core/X86Store.lean` relation includes CALL's original FIFO store and RET's
+forwarded stack read. Its immediate and flushed return proofs preserve actual
+native registers. Existing EBPFOS call instances bind fetched source CALLs,
+typed saved frames, native target and pushed return word before the prologue;
+private-stack representation and the complete global call bridge remain open.
 
 ## Compiler
 

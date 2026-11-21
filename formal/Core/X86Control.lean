@@ -13,6 +13,30 @@ def readWord (memory : Bytes.Memory) (address : Word) : Word :=
   let bytes := fun offset => memory (address + BitVec.ofNat 64 offset).toNat
   (Bytes.read bytes 0).zeroExtend 64 ||| ((Bytes.read bytes 4).zeroExtend 64 <<< 32)
 
+/-- Direct near CALL shares the existing rel32 byte extractor. Its implicit
+stack STORE is modeled in the original physical X86Store.Step, rather than
+the memory-preserving snapshot control class below. -/
+def callBytes (offset : BitVec 32) : List Bytes.Byte := [0xe8] ++ immediate offset
+
+def decodeCall (bytes : Nat → Bytes.Byte) : Option (BitVec 32) :=
+  if (bytes 0).toNat = 0xe8 then some (Bytes.read bytes 1) else none
+
+def FetchedCall (s : Machine) (offset : BitVec 32) : Prop :=
+  ∀ index, index < 5 → X86Immediate.code s index = (callBytes offset)[index]!
+
+theorem call_length (offset : BitVec 32) : (callBytes offset).length = 5 := rfl
+
+theorem call_decoded (s : Machine) (offset : BitVec 32) (fetched : FetchedCall s offset) :
+    decodeCall (X86Immediate.code s) = some offset := by
+  have f0 := fetched 0 (by decide)
+  have f1 := fetched 1 (by decide)
+  have f2 := fetched 2 (by decide)
+  have f3 := fetched 3 (by decide)
+  have f4 := fetched 4 (by decide)
+  simp only [callBytes, immediate, List.cons_append, List.nil_append,
+    List.getElem!_cons_zero, List.getElem!_cons_succ] at f0 f1 f2 f3 f4
+  simp [decodeCall, f0, f1, f2, f3, f4, Bytes.read, Bytes.readNat, immediate_read]
+
 inductive Instruction where
   | pop (target : Register)
   | leave

@@ -2498,6 +2498,108 @@ the source line citation supports transcription only, not native execution.
 | `EBPFOS.FieldJIT.byte_captured_execution` | same | Fixed raw-image finite execution has old live/fixed captured traces, typing and unchanged metadata. | Named initial source/native image and environment relies. |
 | `EBPFOS.FieldJIT.byte_captured_run` | same | Constructs original live/fixed infinite stream and derives byte/logical-PC correspondence on that SAME stream. | Only initial cursor origins/binding added; real compiler/CPU/runtime bridges still open. |
 
+## Proof increment: decoded direct CALL/RET, original physical FIFO and saved source frames (2026-11-21)
+
+Core.X86Control.callBytes/decodeCall/FetchedCall reuse the original imm32
+extractor and byte reader for ordinary e8rel32. The existing memory-preserving
+snapshot control Instruction class and its statements are unchanged. The
+implicit CALL store belongs instead to the EXISTING X86Store.Step: callIssue
+uses original X86TSO.enqueue on the SAME physical memory/CPU FIFOs, enqueues
+oldPC+5, decrements actual RSP by8, and sets PC=oldPC+5+signExtend(offset).
+Its new ret case invokes OLD X86Control.execute .ret on the OLD physical CPU's
+forwarded byte view and emits the original physical load event. No parallel
+machine, FIFO, store/read implementation or runtime call path is added.
+memory_step handles these cases, so all existing finite/infinite physical
+projections now include them. This extends the proof ISA relation, not the
+product or an admission rule.
+
+call_stack_cell DERIVES the aligned finite return slot from sufficient aligned
+RSP; modular pointer arithmetic remains exact in callIssue. call_effects proves
+the real callee PC, stack update, flag preservation, unchanged committed memory,
+actual append after ALL old pending writes and newest-own-store forwarding.
+Other physical CPUs keep their buffers and prior reads. Return's PC is the
+actual stack word read, not an arbitrary supplied logical return target.
+call_return proves a fetched CALL followed by fetched RET returns to oldPC+5
+and restores ALL native registers, even with arbitrary old nonempty queues and
+the new return address still uncommitted. call_flushes/call_flushed_return
+add the chosen finite old-FIFO flush BEFORE return, with exact old write order,
+same visible store/load trace, committed return value and empty issuing FIFO.
+Existence of this flush execution asserts neither fairness nor eventual drain
+of every schedule. These are immediate-return fragments; they do not prove an
+arbitrary callee preserves the return slot or its register/stack conventions.
+
+The existing registerMap excludes RSP for EVERY R0..R10, so native CALL/RET
+preserve the entire original mapped BPF register snapshot before any prologue/
+epilogue body effects. TypedCalls.fetched_call_executes decodes the actual
+raw eight-byte source CALL and uses the PREVIOUS signed pseudo-call decoder.
+InterleavedCalls.native_call_frame pairs that actual source fetch and ORIGINAL
+typed source call/frame transition with the real fetched native CALL store.
+It derives source well-formedness from original certificates, proves native PC
+names the supplied source target, and derives the pushed/forwarded word equals
+codeAddress of the ACTUAL newly saved source return PC. The saved source
+registers equal the original native mapped snapshot, and old local stack is
+retained in that source frame. Source raw PC is origin+8*actual source PC;
+both signed BPF target and native rel32 target/return-site bindings are named.
+Native immediate and BPF immediate are NOT equated: variable-length JIT code
+requires the supplied codeAddress mapping.
+
+Source navigation through Git object c6426300d8: arch/x86/net/bpf_jit_comp.c
+emit_patch:573-585 (func-(ip+X86_PATCH_SIZE), signed32 branch, EMIT1_off32),
+emit_call:588-591 (opcode e8). This is manual source correspondence, not a
+mechanized C/LLVM/JIT execution proof. The proof models ordinary fault-free
+near CALL/RET with an aligned normal stack word. Real executable code bytes,
+target mapping, stack allocation/ownership, architectural mapping/fault and
+cache correspondence remain supplied; shadow-stack/alternate return thunks,
+native aliases, indirect calls and emitted prologue/epilogue variants are not
+asserted by this fragment. No product function is refused outside this scope.
+
+The source call frame lives in a separate modeled local stack, whereas
+the native return word is a real buffered memory write. call_private_window
+proves exact physical projection equality ONLY for a window excluding that
+private slot. The preceding full AllRelated includes ALL physical cells, so
+it has NOT been silently extended to CALL: a private-frame representation lens
+and its ownership/typing remain concrete obligations. native_call_frame is a
+paired pre-prologue boundary theorem, NOT a complete post-enter heap/register
+simulation. It does not claim direct CALL alone establishes the new BPF R10
+or fresh native frame; frame-pointer allocation/prologue and its typed source
+binding remain explicit. Arbitrary intervening body/environment writes, return
+slot protection, migration across physical CPU FIFOs, call/return integration
+with global FieldProgram/ByteStep captures and publication/retirement remain
+open. The prior field/global migration theorems retain their statements/scope.
+No new system check, gate, refusal, compiler pipeline or runtime test is added.
+
+Focused Core.X86Control/Core.X86Store/Instances.EBPFOS.ImmediateJIT/
+TypedCalls/InterleavedCalls --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+push. Adds18theorems:2X86Control/11X86Store/1ImmediateJIT/1TypedCalls/
+3InterleavedCalls; total160Leanfiles/1477theorem/lemma declarations. No new
+module/library/project axiom/sorry, image/kernel build, native/guest/census run,
+paper/design edit, audit or additional lane. No new case5 inputs supplied.
+
+All rows use those focused targets and full Replacement proof build; source
+citations support the transcription only, not a native execution claim.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Control.call_length` | `Core/X86Control.lean` | Ordinary e8rel32 encoding has five bytes. | Transcribed ISA/JIT fragment. |
+| `X86Control.call_decoded` | same | Actual fetched e8/immediate bytes decode to exact rel32 bits. | Original code byte fetch, actual image/CPU correspondence. |
+| `X86Store.call_stack_cell` | `Core/X86Store.lean` | Sufficient aligned RSP derives nonwrapping finite aligned return cell. | Stack mapping, lifetime/ownership and fault freedom remain external. |
+| `X86Store.call_effects` | same | CALL updates actual PC/RSP, preserves flags, appends PC+5 to SAME FIFO and forwards it. | Supplied displacement and resolved stack slot. |
+| `X86Store.call_other_cpu` | same | CALL leaves every other CPU's queue and prior read intact. | No false global publication or SC claim. |
+| `X86Store.call_private_window` | same | Excluding the private return slot gives exact unchanged source-window projection. | Explicit slot exclusion, not a full ALL-cell/source-heap bridge. |
+| `X86Store.call_instruction` | same | Fetched native CALL gives actual decoded rel32 and original physical-step store. | Aligned resolved slot and fetch/ISA assumptions. |
+| `X86Store.return_effects` | same | RET target equals actual physical FIFO-forwarded stack read, RSP advances8 and other effects match old execute. | Actual RSP points to supplied cell. |
+| `X86Store.return_instruction` | same | Fetched RET has old snapshot tick and the SAME physical read step. | Supplied RET byte image and aligned stack binding. |
+| `X86Store.call_return` | same | Fetched CALL/RET derives entire two-event execution, exact return PC and all registers restored before store commits. | Immediate return, same CPU, fetched target RET; arbitrary body excluded. |
+| `X86Store.environment_execution` | same | Lifts an original full physical TSO history with refreshed old CPU byte views. | Exact provided TSO history; no independent environment executor. |
+| `X86Store.call_flushes` | same | Actual finite old-FIFO flush commits CALL's word last and retains its read. | Chosen finite schedule, no liveness assertion. |
+| `X86Store.call_flushed_return` | same | Full fetched CALL/flush/RET execution has same store/load trace, exact return and committed slot. | Same CPU and fetched RET; no arbitrary callee preservation claim. |
+| `EBPFOS.ImmediateJIT.register_map_not_rsp` | `Instances/EBPFOS/ImmediateJIT.lean` | Every original R0..R10 mapping excludes native RSP. | Existing map scope, no native argument aliases. |
+| `EBPFOS.TypedCalls.fetched_call_executes` | `Instances/EBPFOS/TypedCalls.lean` | Actual bpfel CALL bytes decode/execute through OLD signed pseudo-call decoder and enter. | Source width/relative target, fresh modeled stack allocation. |
+| `EBPFOS.InterleavedCalls.native_call_registers` | `Instances/EBPFOS/InterleavedCalls.lean` | CALL's actual RSP update preserves entire old BPF mapped register snapshot. | Pre-prologue effect only; no new R10 frame inferred. |
+| `EBPFOS.InterleavedCalls.native_return_registers` | same | RET preserves that same full mapped BPF snapshot. | Callee restore/prologue effects outside this primitive. |
+| `EBPFOS.InterleavedCalls.native_call_frame` | same | Actual raw CALL, old typed source call/frame and fetched native push share target, saved snapshot and physical return word naming actual saved source return PC. | Named source/native codeAddress/return-site binding, live stack, source typing and pre-prologue scope; private-frame/full global simulation remains open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

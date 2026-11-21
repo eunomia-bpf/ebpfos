@@ -31,6 +31,76 @@ theorem decoded_exit_transition (schema : Replacement.TypedFields.Schema) (live 
   rw [TypedCalls.exit_instruction_executes]
   exact leave_native s cpu frame rest saved
 
+theorem native_call_registers (physical : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell) :
+    TypedFields.nativeRegisters (X86Store.callIssue physical cpu context offset cell).2 = TypedFields.nativeRegisters context := by
+  funext register
+  by_cases valid : register < 11
+  · simp [TypedFields.nativeRegisters, X86Store.callIssue, X86Store.view, put, valid,
+      ImmediateJIT.register_map_not_rsp]
+  · simp [TypedFields.nativeRegisters, valid]
+
+theorem native_return_registers (physical : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) :
+    TypedFields.nativeRegisters (X86Store.returnIssue physical cpu context).2 = TypedFields.nativeRegisters context := by
+  funext register
+  by_cases valid : register < 11
+  · simp [TypedFields.nativeRegisters, X86Store.returnIssue, X86Store.view, X86Control.execute, put, valid,
+      ImmediateJIT.register_map_not_rsp]
+  · simp [TypedFields.nativeRegisters, valid]
+
+/-- Pair the ORIGINAL typed source CALL/frame with actual decoded BPF bytes
+and the physical native CALL push. This is a pre-prologue frame boundary:
+callee RBP/stack allocation and a complete post-call heap/register relation
+are NOT asserted by this statement. Native target/return-site bindings and
+source stack allocation remain separately named supplied interfaces. -/
+theorem native_call_frame (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (s : Replacement.InterleavedCalls.State) (cpu : Nat) (physical : NativeCells.Machine)
+    (context : X86Immediate.Machine) (encoded target framePointer origin : Nat) (offset : BitVec 32)
+    (function : Function) (rest : List Instruction) (freshStack : Nat → Nat)
+    (sourceBytes : Bytes.Memory) (codeAddress : Nat → X86Immediate.Word) (cell : NativeCells.Cell)
+    (certified : Replacement.InterleavedCalls.Certified schema authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed schema live authority components s)
+    (head : (s.control cpu).code = .call target :: rest) (found : components target = some function)
+    (allocated : live framePointer function.stackTag) (width : encoded < 2^32)
+    (sourceFetched : Scalar.Fetched sourceBytes (origin + 8 * (s.control cpu).pc) (TypedCalls.callInstruction encoded))
+    (sourceTarget : Int.ofNat ((s.control cpu).pc + 1) + TypedCalls.signedImmediate encoded = Int.ofNat target)
+    (nativeFetched : X86Control.FetchedCall (X86Store.view physical cpu context) offset)
+    (stackSlot : context.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (registers : s.data.registers cpu = TypedFields.nativeRegisters context)
+    (returnSite : codeAddress ((s.control cpu).pc + 1) = context.pc + 5)
+    (targetSite : context.pc + 5 + offset.signExtend 64 = codeAddress target) :
+    let entered := enter s cpu target function rest framePointer freshStack
+    let called := X86Store.callIssue physical cpu context offset cell
+    Replacement.InterleavedCalls.Step schema live components s (some (.call cpu target)) entered ∧
+      Replacement.InterleavedCalls.WellFormed schema live authority components entered ∧
+      TypedCalls.callTick (Scalar.instructionAt sourceBytes (origin + 8 * (s.control cpu).pc)) framePointer freshStack (native s cpu) =
+        some (native entered cpu) ∧
+      X86Store.Step cpu (physical, context) (some (.store cpu cell (context.pc + 5))) called ∧
+      called.2.pc = codeAddress target ∧ TypedFields.nativeRegisters called.2 = TypedFields.nativeRegisters context ∧
+      ∃ frame : Frame, (entered.control cpu).frames = frame :: (s.control cpu).frames ∧
+        frame.native.returnPC = (s.control cpu).pc + 1 ∧
+        frame.native.registers = TypedFields.nativeRegisters context ∧ frame.native.stack = (s.control cpu).stack ∧
+        X86Control.readWord called.2.memory (NativeCells.address cell) = codeAddress frame.native.returnPC := by
+  have source := decoded_call_transition schema live components s cpu encoded target framePointer function rest freshStack
+    head found allocated width sourceTarget
+  have fetched := TypedCalls.fetched_call_executes sourceBytes (origin + 8 * (s.control cpu).pc) encoded target framePointer
+    freshStack (native s cpu) width sourceFetched sourceTarget
+  have rawExec : TypedCalls.callTick (Scalar.instructionAt sourceBytes (origin + 8 * (s.control cpu).pc)) framePointer freshStack (native s cpu) =
+      some (native (enter s cpu target function rest framePointer freshStack) cpu) := by
+    rw [enter_native]
+    exact fetched.2
+  have effects := X86Store.call_effects physical cpu context offset cell
+  refine ⟨source.1, Replacement.InterleavedCalls.preservation certified typed source.1, rawExec,
+    .call physical context offset cell nativeFetched stackSlot, targetSite, native_call_registers physical cpu context offset cell, ?_⟩
+  refine ⟨⟨⟨(s.control cpu).pc + 1, s.data.registers cpu, (s.control cpu).stack⟩,
+    s.data.types cpu, rest, (s.control cpu).output⟩, ?_, rfl, registers, rfl, ?_⟩
+  · simp [enter, put]
+  · change X86Control.readWord (X86Store.callIssue physical cpu context offset cell).2.memory (NativeCells.address cell) =
+      codeAddress ((s.control cpu).pc + 1)
+    rw [returnSite]
+    exact effects.2.2.2.2.2
+
 /-- The existing interleaved call machine executes one field LOAD with the
 same native register update and physical forwarded value. Control-code binding
 and the entire current source-register view are explicit input facts. -/

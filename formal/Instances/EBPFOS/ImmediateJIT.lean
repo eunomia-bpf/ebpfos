@@ -24,6 +24,8 @@ def emittedBytes (wide : Bool) (bpf : Fin 11) (word : BitVec 32) : List Bytes.By
 
 theorem register_map_injective : ∀ one two, registerMap one = registerMap two → one = two := by decide
 
+theorem register_map_not_rsp : ∀ bpf, registerMap bpf ≠ X86Control.rsp := by decide
+
 theorem emitted_destination (wide : Bool) (target : Register) (word : BitVec 32) :
     destination (emittedInstruction wide target word) = target := by
   by_cases signed : (wide && word.msb) = true
