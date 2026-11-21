@@ -50,13 +50,13 @@ python3 -m tools.jobs submit --kvm --lane CONFIGS --memory-gib 40 --cwd /workspa
        CENSUS=$T/raw/verified-census-04-isolation-<stamp>
 ```
 
-**STATUS 2026-11-21 02:12Z -- the image exists, the census ran, the live is failing, and column 5 will be 0 with a cause.**
+**STATUS 2026-11-21 06:24Z (supersedes the 02:12Z block) -- the image exists, the census ran, the live is failing, and column 5 will be BLANK with a per-row cause.**
 The three stages have now run on the current image, so this doc is no longer "queued work":
 
 | stage | job | outcome |
 |---|---|---|
 | build (`config boot`) | 1794 failed at 17:0x; rebuilt | `config` rc 0, `boot` rc 0 on the 21:47 image |
-| census | 1802 (`verified-census-04-isolation-20261120T215758Z`) | **20,980** verified of 31,750; no lost batch (incomplete 1-157 per batch) |
+| census | 1802 (`verified-census-04-isolation-20261120T215758Z`) | **20,980** verified of **31,692**; no lost batch (incomplete 1-157 per batch) |
 | live | 1803, in flight | **every aot piece fails `-22`**; the runtime arm succeeds 265 of 265 |
 
 **Why the live fails, so no consumer wastes a run on it:** the AOT image's BTF carries 12 duplicate VARs
@@ -66,9 +66,23 @@ skips the pahole storage-completing wrapper (`build.py:237`: `if not link_only a
 `bpf_object__probe_loading` with `-EINVAL`. **The runtime arm is unaffected**, because it links against the clean Native
 base.
 
-**Column 5 will therefore read 0, not blank**, with `live_status failed`, `live_path aot` and the `-22` cause on each row
-(`measure.py:989-995` sets `live = failed_live`; the fallback at `measure.py:1021` needs `live is None`, so it does not
-fire). Everything from section 2 onward that consumes the *aot live* sees 0 until the AOT image is rebuilt with the merge.
+**Column 5 will therefore read BLANK** (not 0), with `live_status failed` and `live_path aot`. Corrections measured after the
+02:12Z block was written:
+
+- **the cause is a `FileNotFoundError`, not the `-22`.** `replacement_rows` byte-compares
+  `read(root/<native_arm>/run/during.txt.gz)` against the arm's (`measure.py:586-591`) *before* it uses the per-definition
+  outcomes, and the live spec samples exactly `during.txt` (`outputs=[{'file': 'during.txt'}]`, no `aot_outputs` override).
+  Every aot piece lacks that file (the workload loads nothing), while runtime pieces have it at 82 B;
+- **the cell is blank, not 0**, because the failure path sets `value=''` for every definition and `summary_rows` returns
+  `''` unless some row is non-empty (`measure.py:431-436`);
+- **`runtime.csv` publishes `passed`** -- the inner `except` at `measure.py:982` handles the aot arm per-arm and the loop
+  continues;
+- **the row's own `status` becomes `failed`** (`measure.py:1203` writes the arm's status) and **`native` goes blank**
+  (`complete = status in ('passed','verified') ...`, `measure.py:453`), while **`verified` keeps 20,980**;
+- **the job exits 1**, not 0: `tree.py:427 return step('live', measure, ...)` and `measure.py:1290` returns 1 unless
+  `live_status` is not `failed`. Expect pueue to show the task failed.
+
+Everything from section 2 onward that consumes the *aot live* sees nothing until the AOT image is rebuilt with the merge.
 The census (20,980) and column 4 are unaffected: the census loads against the Native base.
 
 The row is then read from `experiments/measure/rungs/04-isolation/runs.csv`, **aot arm**:
