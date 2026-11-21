@@ -2570,8 +2570,9 @@ No new system check, gate, refusal, compiler pipeline or runtime test is added.
 
 Focused Core.X86Control/Core.X86Store/Instances.EBPFOS.ImmediateJIT/
 TypedCalls/InterleavedCalls --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
-push. Adds18theorems:2X86Control/11X86Store/1ImmediateJIT/1TypedCalls/
+ELAN_HOME=/workspaces/elan. Full committed-source job1132/trial
+1795298737829666618 on 4e689c5415 PASS162targets, returncode0 before push.
+Adds18theorems:2X86Control/11X86Store/1ImmediateJIT/1TypedCalls/
 3InterleavedCalls; total160Leanfiles/1477theorem/lemma declarations. No new
 module/library/project axiom/sorry, image/kernel build, native/guest/census run,
 paper/design edit, audit or additional lane. No new case5 inputs supplied.

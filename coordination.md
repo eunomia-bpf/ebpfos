@@ -9967,3 +9967,43 @@ census rerun, paper/design edit, audit or lane. No case5 inputs. The kernel
 gitlink checkout difference after incoming COORD39ba9fcfdd is left untouched
 and excluded from KOPS commits. Next: direct CALL/return-address stack effects
 on the existing physical FIFO machine and their original call/frame bridge.
+
+## KOPS: physical direct CALL/RET and saved source frames, 2026-11-21
+
+Commit4e689c5415 adds18theorems (2X86Control/11X86Store/1ImmediateJIT/
+1TypedCalls/3EBPFOS.InterleavedCalls), total160Leanfiles/1477theorem/lemma
+declarations. Original X86Control supplies e8rel32 fetched encoding/decoding;
+its memory-preserving snapshot Instruction statements are unchanged. Original
+X86Store.Step now includes CALL's actual implicit aligned stack STORE and RET's
+actual FIFO-forwarded stack LOAD. SAME physical memory/ALL CPU queues and old
+enqueue/read/ret execute; memory_step and existing finite/infinite projections
+include the new cases. CALL appends oldPC+5 after ALL old pending writes, moves
+actual RSP by-8, sets actual target PC and retains flags/other registers. RET
+reads the actual own forwarded stack word, increments RSP8 and retains flags.
+call_return proves a full fetched CALL/RET execution with all registers/PC
+restored BEFORE the queued word commits, no empty-buffer/SC premise. Chosen
+old-FIFO flush/return execution proves the same visible store/load trace and
+committed return slot; no fairness/eventual-drain assertion. Other CPU queues
+and prior reads are unchanged. Private-slot-excluding windows project exactly
+unchanged; full ALL-cell/source-heap correspondence is NOT inferred.
+Actual raw bpfel CALL bytes execute through the old signed pseudo-call decoder.
+Original typed source CALL/frame transition is paired with fetched native CALL:
+saved source registers equal the old native mapped snapshot, actual native PC
+names the source target, and the forwarded pushed word equals codeAddress of
+the ACTUAL saved source return PC. Native target/return-site, source origin,
+stack allocation/authority/type and byte-image bindings remain named premises.
+This is pre-prologue frame evidence, NOT a complete post-enter heap/R10/fresh
+native stack simulation. Arbitrary intervening callee/environment return-slot
+protection, cross-CPU stack migration, private-frame representation, prologue/
+epilogue/thunk variants and whole global captured CALL integration remain open.
+Git c642 JIT emit_patch573-585/emit_call588-591 supports transcription only;
+no C/LLVM/JIT execution or native guest run claimed. Focused five touched Lean
+modules --wfail PASS; full1132/trial1795298737829666618 on4e689c5415 PASS
+162targets rc0 before push, existing Lean4.19.0/ELAN_HOME=/workspaces/elan.
+Mapping18code/test/gap rows and code-map updated. No new module/library/project
+axiom/sorry, product parser/check/gate/refusal, image/kernel build, native/guest/
+census rerun, paper/design edit, audit or lane. No case5 inputs. Prior foreign
+kernel checkout/gitlink difference stays untouched/excluded. Next: preserve
+the actual return slot under arbitrary original TSO body/environment events,
+stating private-slot writer/other-CPU-buffer premises, then frame representation
+and migration/publication into the existing global captured execution proof.
