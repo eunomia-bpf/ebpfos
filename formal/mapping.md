@@ -137,6 +137,45 @@ The 64-bit field source map is a certificate over resolved model operations,
 not a claim that arbitrary emitted or JIT code already simulates them. Untrusted
 writers/native callers still have to preserve the declared preconditions.
 
+## Proof increment: decoded BPF CALL/EXIT and typed call frames (2026-11-21)
+
+The second increment supplies an executing finite call-frame model. enter saves
+PC+1, caller registers and caller-local stack, installs a fresh stack/FP, and
+body executes the certified typed-field instructions. leave returns R0, restores
+R6-R10 and caller stack/frame chain, and retains actual caller-clobbered bits
+without pointer-type claims for them. The model permits callee writes to saved
+registers; the return theorem derives restoration. No check runs in production.
+
+| New theorem | Code / statement | Check | Remaining correspondence gap |
+|---|---|---|---|
+| `Replacement.TypedCalls.entry_registers_typed` | `formal/Core/TypedCalls.lean`: Call entry preserves input register types and gives the allocated FP its live stack type. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.return_registers_typed` | `formal/Core/TypedCalls.lean`: Returned R0 and restored R6-R10 are typed; caller-clobbered registers claim scalar bits only. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.invoke_exists` | `formal/Core/TypedCalls.lean`: Executing enter/body/leave actually yields a returned state. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.return_program_counter` | `formal/Core/TypedCalls.lean`: An actual completed call returns to the saved caller PC+1. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.return_stack` | `formal/Core/TypedCalls.lean`: An actual completed call restores caller-local stack and the outer frame chain. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.return_callee_saved` | `formal/Core/TypedCalls.lean`: Each register R6-R10 equals the saved caller value after return. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.return_result` | `formal/Core/TypedCalls.lean`: R0 equals the value the callee body produced, not a recomputed caller value. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.invoke_typed` | `formal/Core/TypedCalls.lean`: Certified body execution plus a live allocated frame derives typed heap and return interface. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.TypedCalls.invoke_frame` | `formal/Core/TypedCalls.lean`: The call preserves every heap cell outside its body store footprint. | Focused Core.TypedCalls target; full Replacement build | Heap remains word-cell based; stack is separate modeled local storage. Fresh allocation/disjointness, stack-spill address mapping, liveness, nested execution and hardware ABI/JIT simulation remain open. |
+| `Replacement.EBPFOS.TypedCalls.decode_relative_call` | `formal/Instances/EBPFOS/TypedCalls.lean`: Decode signed 32-bit pseudo-call displacement relative to PC+1, including backward calls. | Focused Instances.EBPFOS.TypedCalls and Instances.EBPFOS export; full Replacement build | Function-table membership/body correspondence, instruction-address fetch, stack-spill byte semantics, rewritten call targets, native_frame/custom registers, exception/tail calls, LLVM and x86 simulation remain premises or later bridges. |
+| `Replacement.EBPFOS.TypedCalls.call_instruction_executes` | `formal/Instances/EBPFOS/TypedCalls.lean`: The matching0x85 pseudo-call produces the model enter transition. | Focused Instances.EBPFOS.TypedCalls and Instances.EBPFOS export; full Replacement build | Function-table membership/body correspondence, instruction-address fetch, stack-spill byte semantics, rewritten call targets, native_frame/custom registers, exception/tail calls, LLVM and x86 simulation remain premises or later bridges. |
+| `Replacement.EBPFOS.TypedCalls.exit_instruction_executes` | `formal/Instances/EBPFOS/TypedCalls.lean`: The0x95 instruction dispatches to the actual modeled leave operation. | Focused Instances.EBPFOS.TypedCalls and Instances.EBPFOS export; full Replacement build | Function-table membership/body correspondence, instruction-address fetch, stack-spill byte semantics, rewritten call targets, native_frame/custom registers, exception/tail calls, LLVM and x86 simulation remain premises or later bridges. |
+| `Replacement.EBPFOS.TypedCalls.encoded_call_returns_typed` | `formal/Instances/EBPFOS/TypedCalls.lean`: Decoded CALL, certified finite body, and EXIT return typed state, caller PC, stack and frames. | Focused Instances.EBPFOS.TypedCalls and Instances.EBPFOS export; full Replacement build | Function-table membership/body correspondence, instruction-address fetch, stack-spill byte semantics, rewritten call targets, native_frame/custom registers, exception/tail calls, LLVM and x86 simulation remain premises or later bridges. |
+| `Replacement.EBPFOS.TypedCalls.decoded_component_typed` | `formal/Instances/EBPFOS/TypedCalls.lean`: Execution fetches the body from the decoded target table before invoking it; an unrelated body certificate cannot certify another target. | Focused Instances.EBPFOS.TypedCalls and Instances.EBPFOS export; full Replacement build | Function-table membership/body correspondence, instruction-address fetch, stack-spill byte semantics, rewritten call targets, native_frame/custom registers, exception/tail calls, LLVM and x86 simulation remain premises or later bridges. |
+
+Native source navigation at kernelc6426300d8: kernel/bpf/core.c:2182 documents
+R1-R5 clobber/R6-R9 preservation/R0 return; JMP_CALL_ARGS:2191 uses
+insn+imm+1. arch/x86/net/bpf_jit_comp.c:2980 handles CALL and:3331 handles EXIT,
+including native_frame variants. These are existing implementation references,
+not discharged machine-code refinements. The source-map theorem explicitly
+executes body lookup (bodies target=some code); real ELF/linker metadata must
+instantiate that table. Initial heap/register typing and a live allocated FP
+remain explicit, and the body fragment is finite typed-field operations.
+
+Focused targets passed with --wfail. The full --wfail build for this step is
+required before publication; no sorry, project axiom or third-party library is
+introduced. formal/design.md is unchanged.
+
 <!-- SAFETY correspondence start -->
 ## Current correspondence (2026-11-21; model statements unchanged)
 
