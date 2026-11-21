@@ -2895,8 +2895,9 @@ synchronization operation is added.
 
 Focused Core.ThreadScheduling/Core.ScheduledSelection and
 Instances.EBPFOS.InterleavedCalls --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
-push. Adds8theorems:3ThreadScheduling/1ScheduledSelection/
+ELAN_HOME=/workspaces/elan. Full committed-source job1135/trial
+1795302482263122217 on f5e82cc7db PASS162targets, returncode0 before push.
+Adds8theorems:3ThreadScheduling/1ScheduledSelection/
 4EBPFOS.InterleavedCalls; total160Leanfiles/1521theorem/lemma declarations.
 No new module/library/project axiom/sorry, image/kernel build, native/guest/
 census rerun, paper/design edit, audit or additional lane. Incoming USECASE

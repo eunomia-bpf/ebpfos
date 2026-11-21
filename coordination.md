@@ -10087,3 +10087,39 @@ USECASE 2026-11-21 22:55 UTC, updated23:10-labelled brief read once; restored-se
 The actual historical request payloads correct the case labels in the new brief:1819/1837 are generic ten-pair fork/syscall cost commands, already completed on the final relinked image as1877.1838-1849 are generic fork/file-stat/map profiles (some originally omitted image/workload and used different run names for paired arms); corrected final-image executions1865/1866/1889,1868/1869/1890,1871-1876/1891-1893 are already published. Prepared repeats now supply image/workload/prepared-tools and shared cohort names, and are labelled as generic measurements. None of those argv binds case1's per-process configuration or runs case5's native/verified-view/trusted-service arms. The manifest separately records the real existing case1 runner and its Native-boot scope, plus the case5 plan's three semantic arms for KOPS; the legacy commands cannot establish those claims. No paper/story/design/benchmark change is made. Current order stays03 census/live/row ->filesystems done ->restored01 census/column4 ->minimal census done ->restored04 independent requested runs. wait-job remains1899.
 
 USECASE 2026-11-21 23:07 UTC, restored markers queued as requested. Existing image-wait now selects optional KERNEL_REVISION only after WAIT_FOR appears (d2530b32aa); focused1902 passes1 in1.20s, no real checkout/build in that host control.19 refreshed marker make-n expansions return0.01 retained census1903/trial1795302402962076330 is running only its wait for raw/01-minimal-restored.marker, TIMEOUT0; its wait.json shows found=false, kernelc642 unchanged. On the marker it selects7538567c23 then calls the existing exporter with -o verified-inputs, no config/Native/Source traversal.04 jobs1904-1919 are independently queued with raw/04-isolation-restored.marker/TIMEOUT0/kernelc642:1904 requested legacy generic pairs,1905-1909 five ordinary-verifier injection measurements,1910-1919 requested legacy profiles. Their generic-versus-case-study scope remains the preceding handoff's explicit distinction. Two host compares stay prepared until both new producer arms finish; they do not take light slots while awaiting restoration. Marker paths are under /workspaces/store/trees/edit-loop-native/raw/. No completion signal issued and no archive transition started by this lane.03 live1901 remains the current execution; wait-job1901. All actual request/trial paths are in the updated post-filesystems manifest. No loader/kernel policy, benchmark definition, paper/story/design change, extra lane or audit.
+
+## KOPS: saved-thread/captured frame dispatch and historical provider, 2026-11-21
+
+Commitf5e82cc7db adds8theorems (3ThreadScheduling/1ScheduledSelection/
+4EBPFOS.InterleavedCalls), total160Leanfiles/1521theorem/lemma declarations.
+Original commit_memory preserves all saved contexts for metadata-only refresh;
+lift_program derives actual scheduler action, exact committed view and typing
+from original source step/locality, and program_running derives owner-map
+preservation. Original background metadata then ORIGINAL selected CALL give
+same live/fixed capture histories, retained queue/root/residency maps and just
+one owner task.localState increment. Scheduled native header entry derives
+both real scheduler steps with ALL-cell FIFO/shared memory, entire owner-native
+register/new R10 relation, actual target/function code and saved source frame;
+other logical contexts and CPU owners stay exactly unchanged. Captured entry
+uses actual task/entry/provider and bodySite=codeAddress(address(provider,entry)).
+Historical entry reuses old stronger active_configuration/origin_history:
+arbitrary ORIGINAL combined modeled prefix (rule/queue/resume/migration) and
+recorded root derive current choice/provider residency, then actual native
+header enters that original provider and both full SOURCE histories have same
+endpoint. No duplicate configuration/history implementation remains. Prefix
+native/compiled execution is NOT proved by a supplied source history. Current
+physical binding, source component/address/image contracts, live frame/metadata
+type, full CALL/CFI prelude and local-stack/native-frame representation stay
+explicit. Global field-only native code lists and saved inactive caller image
+protection still need integration; no full concrete gap claimed closed.
+Focused three touched Lean modules --wfail PASS; full1135/trial
+1795302482263122217 onf5e82cc7db PASS162targets rc0 before push, existing
+Lean4.19.0/ELAN_HOME=/workspaces/elan. Mapping8code/test/gap rows/code-map
+updated. No new module/library/project axiom/sorry, product check/gate/refusal,
+image/kernel build, native/guest/census rerun, paper/design edit, audit or lane.
+Incoming USECASE40b1b89ea8 manifest/old case5 plan read: names only three semantic
+arms and explicitly no actual case5 argv; no new case5 guest inputs/run inferred
+from generic profiles. Prior foreign kernel checkout/gitlink difference remains
+untouched/excluded. Next: link concrete captured entry to original global field
+execution, retaining inactive caller/return code protection and real code-image
+binding; do not invent another native scheduler or assume whole prefix refinement.
