@@ -1352,6 +1352,137 @@ Replacement build, with source/tests and remaining native obligations above.
 | `return_thunk_handoff` | same instance | Actual linked E9 reaches thunk with empty return trace and unchanged frame. | Thunk body/mitigation/ultimate return still open. |
 | `scalar_program_returns` | same instance | Fetched MOV plus whole ordinary epilogue gives SAME native-model/Scalar `[value]` trace and restored caller frame. | Starts after original prologue; direct RET only, byte/stack/CPU/LLVM bindings remain. |
 
+## Proof increment: fetched signed LOAD, native-frame restore and pointer field bridge (2026-11-21)
+
+`formal/Core/X86Load.lean` adds the 64-bit base+signed-displacement LOAD class
+on the EXACT existing X86Immediate.Machine, flags, registers, finite PC and byte
+memory. It reuses X86Control.readWord (itself built from existing Bytes.read),
+not another memory implementation. Encoder and independent raw-byte decoder
+support EVERY16x16 physical target/base pair, both disp8/disp32 formats, all
+positive/negative displacement bits, and RSP/R12's0x24 no-index SIB. REX.R/B and
+ModR/M register bits are proved to reconstruct their finite register indices.
+Instruction length is4..8bytes; fetch requires only the selected form's bytes.
+
+`decode_encoded`, `fetched_tick` and `fetched_result` derive exact instruction
+and result from actual matching bytes. `execute_effects` derives the memory
+read, PC advance, ALL outside-register frames and unchanged byte memory/flags.
+`aliased_base` proves a destination equal to the base still reads the PRE-state
+base. This is fault-free SNAPSHOT byte-word ISA semantics; no proof of actual
+CPU, memory atomicity, physical TSO interleavings, permissions or page faults is
+inferred. Logical local LOAD steps carry no function-return event. Their private
+reads are not a global physical memory trace. The new Step union lifts existing
+immediate/control execution on the SAME state, with no product interpreter,
+production checker, gate or refusal.
+
+`restore_registers` derives generic fixed-frame LOAD restoration from INITIAL
+Saved byte-word relations. All loads share the actual stable base register;
+destinations do not overwrite that base. Values, unchanged base and all outside
+registers are derived, not given as a desired restored post-state. The finite
+register/offset slot list may include repeated targets when its supplied saved
+words agree; no extra uniqueness restriction is invented.
+
+`formal/Instances/EBPFOS/NativeFrameJIT.lean` transcribes c642's native-frame
+restore order R6..R9 -> RBX,R13,R14,R15, ascending and only when used. Slot offsets
+advance COMPACTLY for selected registers, rather than using the original BPF
+register number as the slot index. In the realigned path the incoming save-area
+parameter is8 and the extra R12 comes from RBP-8 AFTER the callee loads; otherwise
+the supplied native local-depth parameter is rounded to8. Both paths use the
+incoming physical RBP. The separate aligned local/outgoing R12 base is NOT
+silently treated as the incoming frame.
+
+Displacements are supplied on Fin(selected-count), with explicit equations to
+the mathematical negative source offsets. There is no impossible injection of
+all Nat offsets into machine words. Source rounding/width/no-overflow, correct
+native stack-depth input, selection of short/long encoding and actual image
+bytes remain concrete obligations. This is a source transcription and finite
+encoding/meaning contract, not a mechanized proof of the JIT C implementation.
+`slots_saved` converts actual original source-frame words into the generic
+Saved relation. `native_frame_execution` and `source_frame_execution` then derive
+actual LOAD-model execution followed by the PREVIOUSLY PROVED LEAVE/direct-RET
+cleanup, restored caller PC/RBP/RSP and callee words, retained RAX, flags and byte
+memory. The trace contains exactly the retained RAX logical return value.
+No prologue execution, stack allocation/lifetime/ownership or thunk body is
+assumed solved by these initial frame-word facts.
+
+The EXISTING `Instances/EBPFOS/TypedFields.lean` is extended with a finite BPF
+register and snapshot heap view; its earlier certificates/theorem statements
+are unchanged. R0..R10 use the existing proved injective physical register map;
+indices beyond11 are mathematical padding0, NOT invented values of real CPU
+registers. The heap view reads an eight-byte word at the64-bit image of a Nat
+address. This view is NOT injective on all Nat addresses and proves no address-
+space partition, nonaliasing or layout/lifetime property. All existing global
+HeapTyped/RegistersTyped premises remain explicit for THAT snapshot view.
+
+`native_load_step` proves EXACT equality of the actual native result's view
+with the existing resolved TypedFields LOAD step. `native_load_address` derives
+the actual finite address from the ORIGINAL aligned raw BPF0x79 certificate and
+the supplied native displacement meaning, using its existing extent/no-wrap
+facts. `certified_native_pointer_load` combines these with the existing pointer
+load safety proof: raw opcode, readable authority, heap/register typing and the
+ACTUAL loaded physical destination's live pointer tag follow. It does not assume
+an arbitrary entire machine simulation or infer liveness from pointer bits.
+The earlier certificate still covers nonnegative16-bit offsets (<32768); the
+generic native decoder's negative offsets do not extend that BPF certificate
+silently. Native byte-word snapshot correspondence is now supplied locally;
+physical TSO, trusted/native writers and general source/LLVM/verifier soundness
+remain the earlier separate obligations.
+
+Source navigation inspected through kernel `c6426300d8` Git objects:
+arch/x86/net/bpf_jit_comp.c73-76 is_imm8;251-274 REX bits;1362-1375 ModR/M and
+RSP/R12 SIB;1419-1449 ordinary DW LOAD;1567-1583 native-frame loop;
+2097-2158 native stack-depth/realignment/prologue saves;3344-3350 restore branch.
+M14/M16/M20/M22 and the previous source/tests index retain their limitations.
+Removed authority adapter kernel.csv215-216 is NOT reintroduced or proved by
+this conditional pointer certificate. Existing native-sequence/field controls
+are limited empirical tests, not these certificates; none was run here.
+
+Remaining premises: real fetched/emitted byte identity, source register/offset/
+context binding and original native frame, stable readable/executable code and
+data, actual addresses/canonicality/page permissions and fault-free x86 near
+semantics, initial saved/live/typed words and authority, ABI/prologue/stack
+extent/escape/free/ownership, all-writer/concurrency and physical ordering.
+Direct RET does NOT establish the configured rethunk path: apply_returns and
+alternatives still require real selected runtime-byte correspondence and thunk
+semantics. No general LLVM/JIT or arbitrary whole native-run refinement, full
+kernel concurrency, changed data/code migration or five-gap closure is claimed.
+No production change, image/kernel build, native/guest run, audit, extra lane,
+formal/design.md change or paper edit.
+
+Focused validation: `lake build Core.X86Load Instances.EBPFOS.NativeFrameJIT
+Instances.EBPFOS.TypedFields --wfail` PASS with existing Lean4.19.0 and
+ELAN_HOME=/workspaces/elan. Full committed-source validation is recorded after
+the end-of-step build, before publication.
+
+Core names below have prefix `Replacement.X86Load`, frame-instance names have
+prefix `Replacement.EBPFOS.NativeFrameJIT`, and field-instance names have prefix
+`Replacement.EBPFOS.TypedFields`. Each row is checked by the focused modules
+and full Replacement build; source/tests and native premises are stated above.
+
+| Theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `encoding_length` | `Core/X86Load.lean` | Every supported LOAD occupies4..8bytes. | This base+disp64-bit operand class. |
+| `register_encoding` | same Core | REX.B/R and low bits reconstruct all16physical registers. | Physical/source register interpretation. |
+| `modrm_encoding` | same Core | ModR/M mode/reg/base bits round trip for both displacement widths. | No scaled-index/RIP-relative/probe/address-override claim. |
+| `decode_encoded` | same Core | Actual matching bytes derive exact LOAD across all256register pairs, SIB forms and signed offsets. | Real executable-byte binding and CPU semantic correspondence. |
+| `fetched_tick` | same Core | Fetched opcode/displacement bytes produce actual modeled LOAD transition. | Fault-free stable snapshot memory. |
+| `fetched_result` | same Core | Any matching tick result is that exact LOAD next state. | Same byte evidence, no arbitrary post-state assumption. |
+| `execute_effects` | same Core | Exact read/PC and all other-register/memory/flag frames. | Snapshot eight-byte read, not physical TSO/permission proof. |
+| `aliased_base` | same Core | Destination/base alias reads the original base before writeback. | Same native semantic model. |
+| `previous_execution` | same Core | Existing immediate/control execution lifts to union with LOAD on same state. | Logical ABI labels, no physical whole-system trace claim. |
+| `fetched_execution` | same Core | Local fetch facts construct actual finite LOAD-model execution. | Snapshot/private-read projection; native environment effects open. |
+| `run_memory_flags` | same Core | Arbitrary finite LOAD sequence retains byte memory and all modeled flags. | No native fault/CET/CPU exception modeling. |
+| `restore_registers` | same Core | Initial saved words imply exact fixed-frame register restore and outside frames. | Non-overwritten base and actual initial saved-word relation. |
+| `callee_domain` | `Instances/EBPFOS/NativeFrameJIT.lean` | Native ascending callee list excludes RBP/RSP/RAX. | Source used-register selection binding. |
+| `callee_slot_targets` | same frame instance | Finite displacement slots retain exactly selected ascending targets. | Finite actual encoding inputs. |
+| `slot_domain` | same frame instance | Optional realignment R12 restore still excludes frame/stack/result registers. | Correct native-frame/realignment branch. |
+| `slots_saved` | same frame instance | Compact source offsets and actual frame reads supply generic Saved relation. | Signed displacement equations, rounded local-depth/width and stable frame. |
+| `restore_effects` | same frame instance | LOAD restore keeps incoming RBP/RSP/RAX and derives selected caller values/frames. | Initial actual saved memory and base authority/lifetime. |
+| `native_frame_execution` | same frame instance | Actual LOADs plus old LEAVE/RET proof return exact caller frame and RAX trace. | Direct RET, original prologue/frame/code facts. |
+| `source_frame_execution` | same frame instance | Realigned incoming area8/R12-8 or ordinary rounded depth connects source slots to actual return. | Source width/no-overflow and finite chosen displacement/image-byte evidence. |
+| `native_load_step` | `Instances/EBPFOS/TypedFields.lean` | Native LOAD next snapshot equals original resolved TypedFields LOAD next state EXACTLY. | Finite BPF register map and snapshot byte-word/alias limits. |
+| `native_load_address` | same field instance | Original BPF certificate/extent and native displacement meaning derive exact effective address. | Existing nonnegative offset and no-wrap range unchanged. |
+| `certified_native_pointer_load` | same field instance | Actual decoded physical pointer result has certified type/live tag and preserves typing. | Original authority, initially typed/live snapshot, real source/CPU/verifier/TSO correspondence remain explicit. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

@@ -1,5 +1,7 @@
 import Core.TypedFields
 import Instances.EBPFOS.Scalar
+import Core.X86Load
+import Instances.EBPFOS.ImmediateJIT
 
 namespace Replacement.EBPFOS.TypedFields
 
@@ -51,5 +53,82 @@ theorem certified_pointer_store (raw : Scalar.Instruction) (schema : Schema)
   refine ⟨by simp [shape], stored.1, memory, stored.2, ?_⟩
   intro other different
   simp [tick, put, different]
+
+/-- A finite-register snapshot view, not a bijection between unbounded model
+IDs and native addresses. Only R0..R10 use the proved source register map. -/
+def nativeRegisters (s : X86Immediate.Machine) (register : Nat) : Nat :=
+  if valid : register < 11 then (s.registers (ImmediateJIT.registerMap ⟨register, valid⟩)).toNat else 0
+
+def nativeHeap (memory : Bytes.Memory) (address : Nat) : Nat :=
+  (X86Control.readWord memory (BitVec.ofNat 64 address)).toNat
+
+def nativeView (s : X86Immediate.Machine) : Machine := ⟨nativeHeap s.memory, nativeRegisters s⟩
+
+/-- Actual decoded native LOAD corresponds to the resolved typed-field LOAD.
+This is a snapshot word/byte correspondence, not a physical TSO or alias proof. -/
+theorem native_load_step (target base : Fin 11) (offset : X86Load.Displacement)
+    {s u : X86Immediate.Machine}
+    (fetched : X86Load.Fetched s ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩)
+    (actual : X86Load.tick s = some u) :
+    nativeView u = tick (.load target.val
+      (X86Load.address s ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩).toNat) (nativeView s) := by
+  rw [X86Load.fetched_result fetched actual]
+  apply congrArg (Machine.mk (nativeHeap s.memory))
+  funext register
+  by_cases same : register = target.val
+  · subst register
+    simp [nativeView, nativeRegisters, nativeHeap, tick, X86Load.execute,
+      target.isLt, put, BitVec.ofNat_toNat]
+  · by_cases valid : register < 11
+    · have different : ImmediateJIT.registerMap ⟨register, valid⟩ ≠ ImmediateJIT.registerMap target := by
+        intro equal
+        have original := ImmediateJIT.register_map_injective _ _ equal
+        exact same (congrArg Fin.val original)
+      simp [nativeView, nativeRegisters, tick, X86Load.execute, valid, different, put, same]
+    · simp [nativeView, nativeRegisters, tick, X86Load.execute, valid, put, same]
+
+theorem native_load_address (raw : Scalar.Instruction) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (target base : Fin 11) (offset : X86Load.Displacement) (s : X86Immediate.Machine)
+    (displacement : Nat) (address : Nat)
+    (certificate : LoadCertificate raw schema authority types (nativeView s) target.val base.val displacement address)
+    (meaning : offset.value = BitVec.ofNat 64 displacement) :
+    (X86Load.address s ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩).toNat = address := by
+  have resolved := certificate.2.1
+  have small : displacement < 2^64 := by have := certificate.2.2.1; omega
+  have bounded : address < 2^64 := by have := certificate.2.2.2.1; omega
+  have baseBits : (nativeView s).registers base.val = (s.registers (ImmediateJIT.registerMap base)).toNat := by
+    simp [nativeView, nativeRegisters, base.isLt]
+  rw [baseBits] at resolved
+  simp only [X86Load.address, meaning, BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt small]
+  rw [← resolved]
+  exact Nat.mod_eq_of_lt bounded
+
+/-- The original aligned raw BPF pointer-load certificate now has a native
+fetched-byte/register-effect witness. Authority, typed/live snapshot memory,
+source register and displacement binding remain explicit, never runtime tests. -/
+theorem certified_native_pointer_load (raw : Scalar.Instruction) (schema : Schema)
+    (live : Nat → Nat → Prop) (authority : Authority) (types : RegisterTypes)
+    (target base : Fin 11) (offset : X86Load.Displacement) {s u : X86Immediate.Machine}
+    (displacement address tag : Nat)
+    (certificate : LoadCertificate raw schema authority types (nativeView s) target.val base.val displacement address)
+    (meaning : offset.value = BitVec.ofNat 64 displacement)
+    (heap : HeapTyped schema live (nativeView s).heap)
+    (registers : RegistersTyped types live (nativeView s).registers) (field : schema address = .pointer tag)
+    (fetched : X86Load.Fetched s ⟨ImmediateJIT.registerMap target, ImmediateJIT.registerMap base, offset⟩)
+    (actual : X86Load.tick s = some u) :
+    raw.opcode = 0x79 ∧ authority.readable address ∧ HeapTyped schema live (nativeView u).heap ∧
+      RegistersTyped (nextTypes schema types (.load target.val address)) live (nativeView u).registers ∧
+      live (u.registers (ImmediateJIT.registerMap target)).toNat tag := by
+  have resolved := native_load_address raw schema authority types target base offset s displacement address certificate meaning
+  have step := native_load_step target base offset fetched actual
+  rw [resolved] at step
+  have typed := certified_pointer_load raw schema live authority types (nativeView s)
+    target.val base.val displacement address tag certificate heap registers field
+  refine ⟨typed.1, typed.2.1, ?_, ?_, ?_⟩
+  · rw [step]; exact typed.2.2.1
+  · rw [step]; exact typed.2.2.2.1
+  · have result := typed.2.2.2.2
+    rw [← step] at result
+    simpa [nativeView, nativeRegisters, target.isLt] using result
 
 end Replacement.EBPFOS.TypedFields
