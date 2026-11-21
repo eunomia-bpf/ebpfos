@@ -8197,3 +8197,56 @@ to do"), which is idempotent and did not modify anything.
 
 **What is left is exactly two things, both blocked on 1803:** the 4-line patch, and the one rebuild whose gate is now
 `btf-datasec-check.py` reading 0 (which this turn shows the fixed path achieves).
+
+## 2026-11-21 04:38Z: CORE -- the failing live will exit 0: read the failure from the data, not the exit code
+
+Checked what job 1803 returns when every aot piece fails. `live_transaction.py:698-703`:
+
+```python
+    (raw/'failed-batches.txt').write_text('\n'.join(failed)+'\n')
+    tier_check(raw)
+    if args.only:
+        return
+    join_arms(raw, cut)
+    return 0
+```
+
+**So `live-in-window` returns 0 after a total failure.** It records the failures in `raw/failed-batches.txt`, joins the am
+folders for `measure.py` to read, and exits successfully. Consequences a reader must know:
+
+1. **the pueue task will show `Done`, not `Failed`**, so "the job succeeded" will be true and uninformative;
+2. **the recorded cause lives in `raw/failed-batches.txt`** (one line per failed batch, `arm label: function: transaction
+   failed`) plus each piece's own `run/controller.stderr.gz` -- not in an exit status;
+3. **`measure.py` then decides `live_status` from the receipts** (the `except` at 989-995 / the `live_error` branch at 981),
+   which is why my prediction is `live_status: failed` with the `-22` cause and column 5 = 0 even though the job exited 0.
+
+**Two checks this makes worth doing the moment 1803 ends**, in this order:
+- `wc -l raw/failed-batches.txt` -- if it is non-empty, the live failed by its own record;
+- then the five predicted outcomes against `runs.csv` and the attempt's `result.json`.
+
+**And one thing to avoid:** do not read the job's `Done` as "the live worked". This is the same trap as `aot batch-...
+done` in `live.log`, which I mis-read at 01:15Z as "pieces completing" when it meant "guests finished, and every guest
+failed". The pattern is consistent: **in this pipeline, per-piece and per-job success markers say nothing about whether the
+work succeeded; only the receipts do.**
+
+## 2026-11-21 04:40Z: CORE -- correction: `failed-batches.txt` may be EMPTY after a total failure, so it is not the signal
+
+My 04:38Z entry said the recorded cause "lives in `raw/failed-batches.txt` (one line per failed batch)". Reading the code
+that fills it, that is wrong in an important way -- `failed` receives entries from only two places:
+
+- **an exception** in the isolation drain (`live_transaction.py:688`): `failed.append('%s %s: %s' % (job[0], job[1], error))`;
+- **a piece reduced to a single line** (`:637`): `failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))`.
+
+A piece that runs, loses its evidence, and is **split into parts** is *not* appended to `failed` -- it goes into `pending` and
+recurse. That is exactly what all ~23,000 aot pieces are doing. **So `failed-batches.txt` can legitimately be empty (or nearly
+so) while the live has failed completely**, and my "wc -l failed-batches.txt" check was a bad gate.
+
+**The signals that actually carry the failure, in order of reliability:**
+1. **each piece's own `run/link.rc.gz`** -- non-zero = the workload command failed (this is how the `-22` was found at 01:15Z);
+2. **each piece's `run/controller.stderr.gz`** -- carries `probe_loading -EINVAL` and the object names;
+3. **the guest's `run/dmesg.gz`** -- carries `BPF: Invalid offset type_id=...`;
+4. **`measure.py`'s own verdict** -- `live_status` / column 5 / `stages/aot-live.csv` causes, which is what the row records.
+
+**The one-line I keep having to relearn, stated plainly:** in this pipeline a `done` line, a zero exit status and an empty
+failure list are all compatible with total failure. The receipts per piece are the only ground truth, and `measure.py` is the
+only thing that turns them into a published verdict.
