@@ -7044,3 +7044,28 @@ this remains the smaller of the two fixes.
 and "the AOT link skips the merge" are the same statement, which is what makes fix (a) the right shape.
 
 Neither fix is mine to apply: either changes what the AOT image is built from, so proving it needs an image build.
+
+## 2026-11-21 02:21Z: CORE -- why the defect survived a fix that had tests: nothing ever checked the *output image's* BTF
+
+Measured, not guessed. The merge is tested -- `append_static_vars.cpp` has `test_append_static_vars.cpp` beside it -- and
+the completer's own behaviour is covered by `test_named_alias_guest.py` and `test_storage_array_guest.py`. **What no test
+anywhere asserts is that the produced AOT image's `.BTF` is duplicate-free.** `grep` over `tools/aot/` and
+`tools/componentizer/native_set/` finds no such assertion, which is exactly why a correct completer and a defective image
+could coexist for a whole night: the tests exercise the step, nothing validates the artifact.
+
+**And the two BTF sections are genuinely different objects, not one re-encoded copy:**
+
+| file | `.BTF` type bytes | strings |
+|---|---:|---:|
+| `inputs/native.btf` (19:44, from the Native build) | 2,831,012 | 1,947,118 |
+| `aot.vmlinux`'s `.BTF` (02:20) | 2,324,912 | 1,669,291 |
+
+The AOT image's BTF is ~507 KB smaller in type data. So it is produced by its own pass over the AOT build -- which is why
+"native.btf is clean" never implied "the AOT image is clean", and why pointing the AOT link at `native.btf` is a different
+question from running the completer on the AOT pass.
+
+**The proposal, for whoever owns it (not mine to add):** one assertion that the AOT image's BTF has no two VARs of the same
+name at the same offset, run where the image is produced. That is the check whose absence cost tonight's live. **But the
+operator's 2026-11-20 words are "改成我没说的都禁止加", and a real observed bug is explicitly not approval to add a check**
+-- so this stays a proposal in this file, not a commit, until someone with that authority says so. Fix (a) alone would make
+tonight's failure go away without ever catching the next route to the same defect.
