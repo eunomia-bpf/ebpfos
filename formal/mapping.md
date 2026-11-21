@@ -900,6 +900,111 @@ test correspondence and all remaining premises are stated above.
 | `preemption_retains_lease` | Switched-out active operation retains provider/retirement exclusion. | Complete logical in-flight accounting; no native drain assertion. |
 
 
+## Proof increment: captured configuration and scheduled CALLs share one trace (2026-11-21)
+
+`formal/Core/ScheduledSelection.lean` composes the ORIGINAL RuleSelection state
+and transitions with the ORIGINAL ThreadScheduling resource. It introduces no
+second selector, memory semantics, call implementation or runtime mechanism.
+`dispatchBody` requires an actual scheduler CALL to `address provider entry`;
+`ActionOwner` states that the selector action and the running saved context name
+the SAME logical operation. These are formal correspondence premises, not new
+checks, gates or refusals in the system. `selected_call_step` constructs the
+combined step from an existing selected operation and that actual CALL.
+
+Fields, returns, native/trusted modeled memory events, preemption, migration and
+physical-buffer flushes remain INDIVIDUAL existing scheduler steps between
+dispatch actions. Queued/resumed/cancelled/finished operations, cache changes,
+rule updates and residency changes reuse existing selector constructors. All
+modeled CALLs in this fragment are provider/entry-indexed selected actions;
+background steps do not smuggle unbound CALLs into the correspondence. This is
+an explicitly restricted instruction/dispatch fragment, NOT a proof that every
+Linux direct/internal/helper/tail CALL already has that representation.
+
+Finite and infinite live runs have the EXACT SAME combined trace and states
+under fixed captured-origin dispatch. Data values, CALL targets, logical IDs,
+returns, switches and migrations are retained in that combined trace; they are
+not erased as selector stutters. Projecting metadata yields the actual existing
+scheduler trace, and then the actual physical-CPU TSO data trace with identical
+load/store values/order. Finite metadata idles erase; infinite runs retain idle
+positions and imply no fairness or progress. Shared functional invariants reuse
+the existing all-writer delayed-commit guarantees, including initial pending
+writes and native/trusted/environment effects.
+
+`dispatch_configuration` binds a selected CALL, after arbitrary history, to its
+original scope, provider, resident lease and running logical thread. Crucially,
+`call_component` and `dispatch_entered` additionally derive lookup of the ACTUAL
+target component and the ACTUAL resulting saved callee code/PC from the original
+instruction constructor; an unrelated callee body cannot satisfy that result.
+`queued_configuration` and `active_configuration` retain the same origin after
+arbitrary queue/resume, migration, preemption and rule-update history. Existing
+active leases exclude retirement even when the operation is not scheduled.
+
+Source navigation uses kernel `c6426300d8` as in the preceding increments:
+kernel_rule.c298-305/345-352 and rule_tasks.c38/105 (M20/M22) for selection and
+task lineage; kernel/bpf/core.c2170-2198 for CALL/EXIT and
+arch/x86/net/bpf_jit_comp.c2980/3331 (M14) for JIT navigation;
+kernel/sched/core.c5337 and arch/x86/entry/entry_64.S177-217 for context switches.
+Existing tests `runtime/tests/test_kernel_rule_kvm.py`,
+`runtime/tests/test_owned_epoch_kvm.py`, and
+`formal/Instances/EBPFOS/InterleavedCalls.lean` concern only their documented
+fragments; none is a native scheduler/dispatch/compiler equivalence proof and
+no guest test was run here. Removed scope-authority and stopped-frame adapters
+(kernel.csv215-216/288-293) remain absent. Source address-table extraction,
+cached native target binding, native boundary/callback lifetime coupling and
+complete queued-hook coverage are NOT derived by this composition.
+
+Remaining premises are explicit: actual scheduler/selector transitions and
+logical-operation identity correspondence; supplied provider/entry address
+table; initially coherent selector caches/tasks and typed saved/running
+contexts/physical buffers; injective CPU assignment; fixed schema/live relation,
+component interfaces/table and logical root grants during the interval;
+the prior strong all-modeled-target/per-root body certificates; typed external
+writes and all-writer stability for functional claims; coherent aligned TSO.
+No universal root grants are invented to satisfy distinct scopes. Native stack
+allocation/spills/partition/escape/free/lifetime, fine-grained handoff ordering,
+IRQ/NMI/per-CPU resources, thread creation/destruction, root initialization,
+native save/restore/fetch, compiler/JIT refinement and atomic code+data migration
+remain open. No full Linux concurrency correspondence is claimed.
+
+Focused `lake build Core.ScheduledSelection --wfail` passed on will using
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation is recorded below after
+the committed step's `lake build --wfail`; publication follows its success.
+No image/kernel build, production check, native execution, guest run or audit.
+
+All names below have prefix `Replacement.ScheduledSelection`; code is the Core
+file above. Each is checked by the focused module and full Replacement build;
+source/test correspondence and remaining native premises are given above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `selected_call_step` | Construct a joint selector action from an actual selected scheduler CALL. | Address table and logical operation identity match native dispatch. |
+| `selection_preservation` | Both selector and scheduler constructors preserve selector metadata. | Initial selector well-formedness. |
+| `reference_step` | Live joint step is the SAME fixed-origin step with SAME observation/state. | Captured-choice coherence. |
+| `consistency` | Entire finite joint trace equals fixed-origin execution. | Initial selector invariant and actual joint run. |
+| `infinite_consistency` | Every live infinite position retains the identical fixed-origin trace. | No fairness or eventual completion conclusion. |
+| `scheduler_step` | Selector action is actual scheduler CALL; bookkeeping preserves resource exactly. | Actual body transition, not arbitrary simulation law. |
+| `scheduler_trace_append` | Projection retains scheduling/control observation order. | Only selector bookkeeping erased from this projection. |
+| `scheduler_execution` | Finite projection is an actual existing scheduler execution. | Finite idle erasure only. |
+| `scheduler_run` | Infinite projection retains exact scheduler steps/idles at each position. | No conversion of idles into progress. |
+| `typed_step` | Joint step preserves saved/running contexts, buffers and assignment typing. | Prior strong body certificates and typed writers. |
+| `typed_execution` | Entire finite combined execution preserves scheduler invariant. | Initial typed state; fixed schema/live/interfaces/root grants. |
+| `typed_run` | Every infinite joint position preserves scheduler typing. | Same initial and body premises. |
+| `memory_step` | Combined step projects to actual physical TSO step or unchanged idle. | Modeled coherent TSO cells. |
+| `memory_execution` | Finite combined trace gives exact actual TSO values/order. | No native per-thread migration-order proof. |
+| `memory_run` | Infinite data projection keeps physical memory and idle positions. | No fairness or serializability. |
+| `joint_execution` | One run proves selector coherence, thread typing, fixed trace and scheduler/TSO executions. | All named joint/model premises; native/compiler bridges open. |
+| `joint_run` | Same guarantees at every infinite position with same full combined observations. | No progress assumption introduced. |
+| `origin_step` | Scheduler effects and selector steps cannot rewrite recorded origin. | Initial recorded origin. |
+| `origin_history` | Recorded capture survives arbitrary combined execution history. | Ghost history does not itself retain native code. |
+| `queued_configuration` | Any surviving queued descendant keeps original configuration/residency after history. | Complete source queue lineage/reference accounting still open. |
+| `active_configuration` | In-flight descendant keeps capture/residency and blocks retirement while descheduled. | Native logical-operation lease coupling still open. |
+| `call_component` | Actual CALL enters actual looked-up callee code and target PC in canonical context. | Existing abstract call/stack transition, not native bytes. |
+| `dispatch_configuration` | Actual dispatch belongs to running logical owner and original selected scope/provider. | Supplied provider/entry map and ActionOwner relation. |
+| `dispatch_entered` | Same selected CALL actually enters that address's component code/PC. | Native cached target/code-table extraction and JIT correspondence open. |
+| `invariant_step` | Joint step preserves common invariant plus delayed-write guarantees. | Every writer's declared guarantee, including old pending buffers. |
+| `invariant_execution` | Arbitrary finite queue/call/migration interleavings preserve common invariant. | Initial committed and buffered guarantees. |
+| `invariant_run` | Every infinite combined position preserves common invariant. | Same stability, not termination or race freedom. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

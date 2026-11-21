@@ -1,3 +1,4 @@
+import Core.ScheduledSelection
 import Core.ThreadScheduling
 import Core.InterleavedCalls
 import Core.ConcurrentPublication
