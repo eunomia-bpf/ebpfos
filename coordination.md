@@ -6216,3 +6216,30 @@ succeeded, and its tier is **not `unknown`**. `live_replaceable` is yielded per 
 
 That is the check I will run when 1803 publishes: compare column 5 against the known-tier count first, and only then
 against column 4. If column 5 came out above the known-tier count, something in the join is wrong.
+
+## 2026-11-21 00:14Z: CORE -- the row's columns 4 and 5 come from one census; the chain is complete and checkable
+
+Verified end to end, because the pair is only citable if these hold:
+
+1. **The census is passed to both live steps.** `tree.mk:672` runs `live-config --census $(CENSUS)` and `tree.mk:683`
+   puts `--census $(CENSUS)` into `LIVE_IN_WINDOW_ARGS`. Job 1803 was submitted with
+   `CENSUS=raw/verified-census-04-isolation-20261120T215758Z`, so the live's plan and its population are **the same
+   census** whose `accepted.json` gives column 4.
+2. **Both columns count definitions.** `definition_rows` yields one row per definition (`id=definition['id']`), so
+   `verified` (column 4) and `live_replaceable` (column 5) are the same 31,692-row population -- which is what makes them
+   comparable at all.
+3. **Column 5's gate is known-tier**, not the full population: `measure.py:406-412` sets `live_replaceable` only when
+   the live has an outcome for the definition, the boot passed, and the tier is not `unknown`. The precedent for that
+   ceiling is the 11-19 row: 31,750 - 2,404 unknown = **29,346**, which also equals 22,061 verified + 7,285 trusted, so
+   the two routes agree. On this census the ceiling is 31,692 minus whatever tier the measure run's own read leaves
+   unknown.
+
+**So when 1803 publishes, the checks are:**
+- column 5 filled, and `live_path` quoted (`aot` by default, `runtime` only with a note);
+- column 5 **<= the known-tier count**, and if it is above, the join is wrong;
+- the gap between column 4 and column 5 read from causes -- `missing_same_image_transaction_receipt` means the live did
+  not name the definition, which is a coverage fact, not a failure;
+- column 5 pairs with census `T215758Z`, the one named in its own command.
+
+That is as far as this can be checked before the numbers exist. Everything above is measured from the code and the job's
+own command line, not inferred from the earlier row.
