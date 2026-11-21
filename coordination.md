@@ -6289,3 +6289,34 @@ If it lists the aot arm as skipped, that contradicts the configuration and is th
 And if it runs, column 5 is the **aot** number by `measure.py:1017`, with the runtime arm's answer kept only as a
 fallback that the report names. That is the prediction; it is checkable in one file (`live/arm-notes.json`) as soon as the
 aot arm starts, which a watcher is already waiting for.
+
+## 2026-11-21 00:22Z: CORE -- the aot-arm gate, read from the code that implements it, and 1803 passes it
+
+I had inferred from `live/arm-notes.json`'s text that the aot arm needs `CONFIG_CGROUPS`. That is now confirmed at its
+implementation:
+
+```
+tools/eval/live_transaction.py:165-175
+  config = Path(tree)/'inputs/kernel.config'
+  if 'aot' not in wanted or not config.is_file():
+      return list(wanted), ''
+  if re.search(r'^CONFIG_CGROUPS=y$', config.read_text(), re.M):
+      return list(wanted), ''
+  return [arm for arm in wanted if arm != 'aot'], 'aot arm skipped: ... publishes through a cgroup ...'
+```
+So the gate reads **`inputs/kernel.config`** -- a file, not the built image's config -- and requires `CONFIG_CGROUPS=y` on
+its own line. Checked now:
+
+```
+inputs/kernel.config   grep -c '^CONFIG_CGROUPS=y$'  ->  1     (22:34, 56,927 B)
+```
+**So 1803's aot arm will not be skipped**, and column 5 should be the aot number. That is now a prediction resting on the
+gate's own code and the file that gate reads, rather than on the operator's earlier note.
+
+The comment above that function also records why the arm is skipped rather than attempted, and it is the 11-19 case
+exactly: "*on 2026-11-19 that was 5,138 guests of 01-minimal, every one of them at zero loads and every one naming the
+same cause. The arm is left out instead, and the reason is kept so the report says number 5 is unknown for that arm, not
+zero.*" So the 11-19 blank was the designed behaviour -- number 5 unknown for the aot arm, not zero and not a defect --
+and the row's `runtime` fallback answer is what it published.
+
+Nothing further to check until the aot arm starts; the watcher is on it.
