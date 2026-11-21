@@ -6803,3 +6803,47 @@ failure mode does **not** apply to 03-filesystems, so if its live ever reports t
 -- and its `exclusions.json` will give the population up front, exactly as isolation's did (29,704 for the aot arm).
 
 Recorded as preparation, since 03-filesystems is my next build after this row closes.
+
+## 2026-11-21 01:18Z: CORE -- CRITICAL: the isolation AOT image carries the duplicate-VAR defect; every live piece fails to load
+
+Reading a finished piece's own records rather than the log, this is what live 1803 is actually doing:
+
+```
+live/aot/batch-005-c02-rest-part01-part01/run/controller.stderr.gz
+  libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program.
+  pipeline bug: load object-0_10549.o: Invalid argument (-22)
+  ... the same two lines for every object in the piece
+run/during.txt.gz   EMPTY
+run/link.rc.gz      1        (the workload command's exit status -- it always exits 0 in the guest, so 1 = failure)
+```
+And the guest's own dmesg names the cause:
+
+```
+BPF:  type_id=69067 offset=1095360 size=704
+BPF:  Invalid offset
+```
+That is the **duplicate `init_uts_ns` VAR** defect again, at the same offset 1095360, in this image.
+
+**Measured on the two images the tree holds:**
+
+| image | duplicate pairs |
+|---|---:|
+| `inputs/native.vmlinux` (21:47, from `d99ff0423f`) | **0** |
+| `inputs/aot.vmlinux` (20:18, the live's AOT image) | **12** |
+
+So the Native base is clean and the **AOT image carries all 12 duplicate pairs** (`init_uts_ns` at ids 69066/69067,
+`__emulate_cc.cc_mask.3027`, `ext4_filetype_table.19288` x3, and the rest). The live boots `aot.bzImage`, so every piece's
+loads return `-22` and the workload produces nothing.
+
+**What this means for column 5: it will be 0 or blank, and the cause is this, not the harness.** The 20:18 AOT image was
+built *before* the duplicate-VAR merge (`35f60a0548`) reached the AOT link's BTF path -- my earlier "0 duplicates" check was
+on `build/.tmp_vmlinux1.btf.o`, which is the **Native** build's BTF, not the AOT image's. That was my error, and it is the
+one that matters tonight: the fix was verified on the wrong artifact for the image the live uses.
+
+**Consequences to state plainly:**
+1. The live's `runtime` arm ran on the same image, so its pieces fail identically; the whole stage is measuring an image
+   whose BPF loads all return -22.
+2. Column 4 (the census, 20,980) is unaffected -- `verified-census` loads against the **Native** base, which is clean.
+3. So this row will have a good column 4 and a zero column 5 *for a known reason*: the AOT image predates the merge.
+   Fixing it means rebuilding the AOT image with the merge in place -- which is an image build, so it needs whoever owns
+   the one-build rule to decide, not me.
