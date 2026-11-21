@@ -8856,3 +8856,27 @@ python3 -m tools.jobs submit --heavy --lane CORE --memory-gib 40 --cwd /workspac
 `tools.aot.build ... --link-only --jobs 16` recipe because `LINK_CODE` (which contains the patched `build.py`) is newer than
 the image; no `config`, no unit lowering, no census. Its acceptance test is fixed: `btf-datasec-check.py` on the rebuilt
 image must read **0** violations (15 today).
+
+## 2026-11-21 06:58Z: CORE -- three concurrent relinks briefly existed; two killed, job 1804 is the only one now
+
+Sequence, recorded because it briefly broke "one build output":
+
+1. 06:49 I launched `make ... inputs/aot.vmlinux` in the turn shell. That shell is **copied**, so the make survived as an
+   orphan (`bg_1`) after my command returned.
+2. 06:54, seeing no artifacts, I re-ran the same make (`bg_2`) -- a **second** concurrent make on the same target.
+3. 06:55 I submitted the same target through the queue as **job 1804**, a **third**.
+4. `ps` showed three `make -f tools/aot/tree.mk ... inputs/aot.vmlinux` chains, each also running
+   `make -f tools/aot/units.mk -j24 all`. Killed `bg_1`'s and `bg_2`'s trees (pids 2501013, 2546492); both logged
+   `Terminated` on `units/stages.mk` stamps.
+
+**And it exposed a wrong statement of mine: the relink DOES traverse units.** `tree.mk:156-157` makes
+`$(T)/units/compilation.json` depend on `native tools features.stamp native-readers.bc`, and `aot.vmlinux` depends on the
+prepared inputs built from it. The units themselves were **already current** (`compilation.json` 19:43 vs
+`native-readers.bc` 18:26 and `features.stamp` 11-14), so what the three makes did was *race on rewriting the same
+`compilation.json`* -- not lower units afresh. My "no unit lowering" sentence described the intent; the graph merely
+re-checked, and the race made it look like work.
+
+**Job 1804 is now the only live relink**; its acceptance test is unchanged (`btf-datasec-check.py` must read 0).
+
+**Decision recorded for next time:** never launch a long `make` from the turn shell -- it outlives the command as an orphan and
+can be duplicated by the next attempt. Submit through the queue first, then wait.
