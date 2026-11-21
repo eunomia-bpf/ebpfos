@@ -759,6 +759,8 @@ def retain_image_inputs(raw, observed, *, resume=False):
 
 def measure(config, output, raw, *, completed=None, resume=False, live_raw=None):
     if live_raw:
+        from tools.eval.live_transaction import join_arms
+        join_arms(Path(live_raw)/'live', [])
         # The transaction is joined from a raw folder that already holds it: the
         # live stage reruns nothing, and the boot stage still measures this image.
         config = dict(config, live=dict(config['live'], retained_raw=str(Path(live_raw).resolve())))
