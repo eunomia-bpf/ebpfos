@@ -270,8 +270,11 @@ and root publication correspondence. The theorem does not derive that Linux
 meets these premises. Concurrency and compiler/JIT bridges remain later steps.
 
 Focused validation: `lake build Core.RootDiscovery --wfail` PASS on will,
-Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation is recorded below after
-the queued Replacement build; no kernel/image build or audit was started.
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1108/trial1795281401242525022, returncode0.
+Log: `/workspaces/store/queue/job-1108/trials/1795281401242525022/worker.log`;
+Replacement and transitive imports built successfully before push.
+No kernel/image build or audit was started.
 
 All names below have prefix `Replacement.RootDiscovery`; implementation is
 `formal/Core/RootDiscovery.lean`. Each row is checked by the focused Lean target
