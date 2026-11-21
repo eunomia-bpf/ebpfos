@@ -10043,3 +10043,41 @@ edit, audit or lane. No case5 inputs. Prior foreign kernel checkout/gitlink
 difference remains untouched/excluded. Next: represent native private frame
 metadata with original source memory/call steps, connect actual frame setup/
 restore and integrate CALL/RET into the same global captured execution.
+
+## KOPS: fetched frame header and original typed metadata/CALL entry, 2026-11-21
+
+Commitfc7abe7d53 adds18theorems (3X86Control/11X86Store/
+4EBPFOS.InterleavedCalls), total160Leanfiles/1513theorem/lemma declarations.
+EXISTING control Instruction/decoder/execute gains generic64-bit register COPY;
+full16x16 register-domain inverse proof stays inside Lean. PUSH uses old register
+helpers, original physical FIFO and OLD source word (including PUSH RSP).
+X86Store.NativeStep composes original physical Step with existing fetched COPY;
+no parallel machine/decoder/FIFO. Original memory-bearing projection statements
+remain; finite projection erases only register idles, infinite keeps all idles.
+Ordinary PUSH RBP/COPY RBP,RSP header derives literal55/48/89/e5, PC+4, actual
+RBP=RSP=oldRSP-8 and real saved old RBP. ONE initial four-byte image plus static
+code/stack separation derives BOTH changing-PC fetches via OLD enqueue_bytes,
+without an assumed post-PUSH image. Gitc642 JIT558-559 supports this inner-header
+transcription only; CFI/NOP/RAX prelude, subsequent local-stack allocation,
+exception/native-argument/realignment variants and real JIT execution stay open.
+Actual physical metadata writes use ORIGINAL source environment stores with
+explicit original typed-value relies, preserving changed ALL-cell shared/FIFO
+relation and typing. Native CALL return-word metadata can precede the still
+pending source CALL. The fetched header pairs with ORIGINAL metadata-store then
+source CALL execution: ALL shared cells and ENTIRE current-CPU mapped register
+function/new R10 agree, source typing and actual target/body PC follow, saved
+source frame keeps original register snapshot/return PC and native old RBP is
+really queued/read. Native header has one memory event, source execution has
+store+CALL; no one-to-one observation assertion. Initial source/native prefix
+binding, metadata typing, live actual frame slot, source certificate/head/lookup,
+image/separation/resolved RSP and body codeAddress binding remain explicit.
+Fresh local-stack representation, whole entry prelude and global/captured
+CALL/RET integration remain open; no full concrete gap claimed closed.
+Focused three touched Lean modules --wfail PASS; full1134/trial
+1795301557889928725 onfc7abe7d53 PASS162targets rc0 before push, existing
+Lean4.19.0/ELAN_HOME=/workspaces/elan. Mapping18code/test/gap rows/code-map
+updated. No new module/library/project axiom/sorry, product check/gate/refusal,
+image/kernel build, native/guest/census rerun, paper/design edit, audit or lane.
+No case5 inputs. Prior foreign kernel checkout/gitlink difference stays
+untouched/excluded. Next: lift this concrete metadata/header entry into original
+thread scheduling and selected captured CALL actions, then full global calls.

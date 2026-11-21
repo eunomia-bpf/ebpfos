@@ -2790,7 +2790,8 @@ check/gate/refusal or source language/runtime behavior is added.
 
 Focused Core.X86Control/Core.X86Store and Instances.EBPFOS.InterleavedCalls
 --wfail PASS using existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full
-committed-source validation follows before push. Adds18theorems:3X86Control/
+committed-source job1134/trial1795301557889928725 on fc7abe7d53 PASS162targets,
+returncode0 before push. Adds18theorems:3X86Control/
 11X86Store/4EBPFOS.InterleavedCalls; total160Leanfiles/1513theorem/lemma
 declarations. No new module/library/project axiom/sorry, image/kernel build,
 native/guest/census rerun, paper/design edit, audit or additional lane. No new
