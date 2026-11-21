@@ -6083,3 +6083,29 @@ step, then column 5 in `runs.csv`.
 `budget_exceeded`-style rows in the live's own record and a `live_status` of `failed` in a later `measure` run -- the
 2026-11-19-06 attempt's `live_status failed` is exactly this, and its 29,145 was carried from a run it did not finish.
 So column 5 must be read from a live whose own record says it completed, not from a partial one.
+
+## 2026-11-21 00:01Z: CORE -- exactly how column 5 is chosen, from the code (corrects an imprecision of mine)
+
+Earlier tonight I said flatly "column 5 reads the aot arm". The rule is more precise and worth having right, because it
+decides which of live 1803's two arms the row's number comes from:
+
+```
+measure.py:1017-1023
+  live_path = 'aot'
+  if live is None and runtime_live is not None:
+      live, live_path = runtime_live, 'runtime'
+      live_notes += ['number 5 comes from the runtime path: the aot live arm did not run on this image']
+```
+So:
+- **default: the aot arm** supplies column 5, and the report records `live_path='aot'`;
+- **fallback: the runtime arm** supplies it *only if the aot arm did not run*, and the report says so in `live_notes`;
+- and the runtime arm reads its definitions from `native_definitions` while the aot arm reads `definitions` with `tiers`
+  -- so the two arms are not interchangeable populations, which is why the fallback is named rather than silent.
+
+**What that means for live 1803:** the runtime arm running first on batch 003 of 14 is the normal order, and the aot arm
+must still complete for the row's column 5 to be the aot number. If the aot arm is skipped or fails, column 5 will be the
+runtime path's and `live_notes` will carry the sentence above -- a reader can then tell which, and the row should quote
+`live_path` rather than assume.
+
+Also from the same block: `live_status='failed'` is set whenever `live_error` is non-empty, and `runtime_live` is kept
+even then -- so a partially failed aot arm does not silently become the runtime number.
