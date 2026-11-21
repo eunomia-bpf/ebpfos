@@ -1785,7 +1785,8 @@ by the native signed displacement fragment.
 
 Focused checks: Core.RuleTSO, Core.X86Store, Instances.EBPFOS.BufferedStores,
 Instances.EBPFOS.InterleavedCalls --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+ELAN_HOME=/workspaces/elan. Full committed-source validation on32a81868ef:
+job1124/trial1795292744206030550,159 targets,returncode0,--wfail PASS before
 push. This increment adds10 theorems:1 RuleTSO,2 X86Store,4 BufferedStores,
 3 EBPFOS.InterleavedCalls; total157 Lean files/1300 theorem/lemma declarations.
 No new module, third-party library, project axiom or sorry. No production check,

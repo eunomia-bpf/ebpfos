@@ -9769,3 +9769,24 @@ module/library/axiom/sorry, product check/gate/refusal, image/kernel compilation
 native/guest run, paper/design change or six-hour audit. No new case5 inputs.
 Next: LOAD register-effect refinement into existing instruction/selector steps,
 then connect actual saved CPU contexts and migration without moving CPU FIFOs.
+
+## KOPS: fetched LOAD registers, saved contexts and captured migration, 2026-11-21
+
+Commit32a81868ef adds10theorems (1RuleTSO/2X86Store/4BufferedStores/
+3EBPFOS.InterleavedCalls),total157Leanfiles/1300theorems. Existing physical
+fragment now has actual fetchedLOAD alongside STORE/environment, reusing same
+interpreter/data memory/original CPU FIFOs. Full source-register update equals
+original ConcurrentFields.issue; shared field-action proof serves LOAD/STORE.
+NativeLOAD derives live/fixed selected actions, model/native register typing,
+interleaved field step, actual saved unique logical owner, migration to anyCPU
+and captured scheduler background steps. Active/queued/root/residency functions
+stay identical throughout LOAD/migration. PC/sourcehead/register/shared/fetch/
+address/schema/live/typedcomponent inputs remain explicit; nativehardware CPU/
+contextswitch/cache/compiler and wholekernel trace correspondence remain open.
+Focused touched targets --wfail PASS; full1124/trial1795292744206030550 on
+committed32a81868ef PASS159targets rc0 before push. Mapping10code/test/gaprows
+and code-map updated. No new module/library/axiom/sorry, runtime check/gate,
+image/kernel build, guest/census rerun, paper/design change, audit or extra lane.
+No case5 inputs arrived. Next: source STORE through interleaved/saved/captured
+scheduler, including oldCPU delayed flush after thread migration; keep original
+value/schema/live facts and avoid moving physical buffers with logical threads.
