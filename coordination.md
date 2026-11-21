@@ -6543,3 +6543,26 @@ pieces exist.
 
 Two wrong inferences in ten minutes on the same question (max-partNN+1, then the depth histogram) is enough to stop inferring
 and simply watch the file.
+
+## 2026-11-21 00:50Z: CORE -- the log cannot answer "converging or expanding": it prints only `done`
+
+Correcting the correction. My 00:49Z claim ("still generating, because depth-2 pieces appear late in the log") leaned on
+where a line sits in a file, but the log has **only** completion lines:
+
+```
+prefix counts:  aot 1735 (all 'done') | runtime 265 (all 'done') | native 1 ('done')
+```
+There is **no start marker**. So a `done` line's position tells when a piece *finished*, never when it began -- a depth-2
+piece completing at line 1,914 could have started at line 10. Both of my inferences used ordering that the file does not
+carry:
+
+- "max partNN + 1" assumed contiguous parts (false: 597 computed against 819 done);
+- "deep pieces appear late, therefore tail" and its reversal "therefore still expanding" both assume file order maps to
+  start order (false: only completions are logged).
+
+**What the file does establish, and nothing more:** 1,735 aot pieces completed, every label unique, depth never above 2,
+zero `guest failed`, zero `guest wall bound`, and a rate of ~90/minute. Whether the planner is still cutting new pieces is
+knowable only to the planner; the observable completion signal remains `live-in-window.json`'s `live` step.
+
+Three inferences, three corrections, one conclusion: for this stage, watch the file and the failure markers, and stop
+deriving totals.
