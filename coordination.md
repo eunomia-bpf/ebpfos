@@ -9005,3 +9005,30 @@ folder makes every piece a first load from the image rebuilt at 07:14, which is 
 
 **And it is a trap for anyone resuming this rung later:** `RAW_FOLDER=` is the only way to avoid it, because `--resume` is
 passed unconditionally by the live step (`tree.mk:683` exposes `LIVE_IN_WINDOW_ARGS` for exactly this).
+
+## 2026-11-21 07:56Z: CORE -- RESULT: M10 passes on the repaired image, all 16 phases, four components
+
+Job **1812** (M10 witness, `scoped.py --rounds 2 --witness` against `pair-four-refresh-20261116`) completed **Success** on the
+image rebuilt at 07:14. Its own observations (`raw/components/four-scoped-20261121T074006/observations.json`) read:
+
+| check | result |
+|---|---|
+| phases | **16** (4 components x 2 cgroups x 2 rounds) |
+| `loader_rc == 0` | **all 16** |
+| `publication_attempted` | **true, all 16** |
+| `publication_error == 0`, `restoration_error == 0` | **all 16** |
+| `linked_entries == 1`, `restored_entries == 1` | **all 16** |
+| `refused == 0` | **all 16** |
+| `same_processes` | **true, all 16** |
+| `other_task_executions == 0` | **all 16** |
+| components | `alloc_pid`, `filemap_get_entry`, `inet_hash_connect`, `loop_add` -- 4 phases each |
+
+Both scopes advanced under load in every phase (`left` 10,396 -> 10,398 and `right` 10,697 -> 10,699 in the first), so this is
+a publish-and-restore in two cgroups, not a single-scenario boot. **`other_task_executions == 0` in all 16 phases is the
+clause that says nothing executed in the other cgroup**, which is the composition claim M10 exists to check.
+
+**Case study 2's first variant (job 1814, `memerr`) also completed Success.** The remaining variants (1815-1818) and the
+case study 5 chain will report as they run.
+
+**This is the first M10 result measured on an image whose BTF loads at all**: every earlier attempt ran on the defective
+image, where the first BPF load failed, so the clause values could only be carried forward. They are now re-read.
