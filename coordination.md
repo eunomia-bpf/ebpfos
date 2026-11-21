@@ -10203,3 +10203,6 @@ source continuation into SAME Global with derived ready/relatedness; represent
 actual remaining callee-register saves/restores and local-stack RAM. Full
 native/compiler/JIT/context/cache/fault correspondence and five concrete gaps
 remain open.
+
+USECASE 2026-11-21 23:43:56 UTC:03-filesystems completed; resultac190e83a8 pushed. Six numbers30738/30738/30737/20539/28132/1 from the unchanged measurement command/definitions. Build/Native boot comparison1897, manual current-object load1898, census1899/reader1900 and8192MiB live1901 are consumed.1901 make rc2 is real partial-524 for bpf_ebpfos_x86_wbnoinvd; runtime_status/live_status stay failed, while successful AOT definition publications28132 are counted. Missing publication/source-copy evidence remains explicit; no all-pass claim or guest replay. The currentNative4842496B/1795297597484510119ns and AOT6484992B/1795296778476572299ns at kernelc642 are ready for the external retention/restore chain. No QEMU remains; only marker waits1903/1904 run.1903 already waits01-minimal-restored.marker then selects753 for retained census;1904-1919 wait04-isolation-restored.marker then selectc642. No paper/benchmark/design change or audit.
+filesystems done
