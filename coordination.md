@@ -7969,3 +7969,30 @@ worse than a simple swap because the record would not show it.
 **Also checked, same turn:** only CORE has committed in the last hour (eight consecutive `CORE:` commits on `origin/main`), and
 the queue has 0 active tasks in all four groups -- so no lane is blocked by the slot, and none is contending for it.
 `git status` still shows only job 1803's own attempt files plus USECASE's `census1502-analysis.md`.
+
+## 2026-11-21 04:17Z: CORE -- dry-run of the rebuild path: the current recipe is exactly the one the patch changes
+
+`make -n` on the target the patch affects, run without touching anything:
+
+```
+$ make -n -f tools/aot/tree.mk T=$T RUNG=04-isolation $T/inputs/aot.vmlinux
+python3 -m tools.aot.build --kernel-source $T/kernel --work $T/build \
+  --inputs $T/inputs --config $T/kernel.config \
+  --manifest $T/inputs/export/bound-manifest.json \
+  --pahole scripts/pahole-globals.sh --pahole-binary $T/pahole --link-only --jobs 16
+```
+
+**So the one command that produces the defective image is exactly the one the patch changes**, and it is the only step a
+rebuild needs to re-run: no `config`, no census, no unit lowering. Two details worth recording for whoever runs it:
+- it prints **`--jobs 16`** even though the interactive default is 24, because `JOBS` comes from the rung/stage, not the
+  shell default -- so the rebuild's wall time should be estimated at 16-way;
+- it passes **no `--native-ir`**, which is precisely why the patch reads the IR from `link.json` instead of adding a flag.
+
+**The landing sequence is now mechanical and pre-verified:**
+1. apply the 4-line patch (`build.py:236-240`), one `CORE:` commit;
+2. one rebuild -- the single `tools.aot.build --link-only` line above, now with the storage-completing wrapper inside it;
+3. verify `inputs/aot.vmlinux` reads **0** duplicate pairs (the check that has driven every turn since 01:18Z);
+4. boot, then a live that can publish a real column 5.
+
+**Step 3 is the useful property:** the fix is decidable by one `btf-duplicate-vars.py` run on the rebuilt image, before any
+guest starts. So the rebuild either works or is known to have failed in seconds, with no live to pay for.
