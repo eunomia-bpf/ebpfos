@@ -106,8 +106,12 @@ output-register types, and its instruction certificate; they do not assume the
 call postcondition. call_exists proves the modeled call actually returns.
 
 Focused validation: `lake build Core.TypedFields Instances.EBPFOS.TypedFields --wfail`.
-Full validation for this step: `lake build --wfail` on will, Lean4.19.0,
-ELAN_HOME=/workspaces/elan, required green before push. This is proof checking,
+Full validation: **PASS**, `lake build --wfail` on will, Lean4.19.0,
+ELAN_HOME=/workspaces/elan, job1104/trial1795279804273924124, returncode0.
+Log: `/workspaces/store/queue/job-1104/trials/1795279804273924124/worker.log`.
+Earlier1103 failed on an import appended after declarations;87cb226083 moved
+the import to the file beginning, the export target passed, and1104 checked
+the entire Replacement target successfully before publication. This is proof checking,
 not a restarted six-hour audit or a kernel/image build.
 
 | New theorem | Implementing code / model correspondence | Check | Gap left |

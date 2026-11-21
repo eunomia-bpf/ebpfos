@@ -9193,3 +9193,32 @@ mapping controls remain queued. Case5's native-attack/view-attack/trusted-servic
 inputs are not supplied by generic benchmark1877 or these profiles; no such
 positive-control runner was created. KOPS's existing case5 input limitations
 remain distinct from the now-completed base-image cost measurements.
+
+## KOPS -- proof step1: typed pointer fields and finite certified component calls
+
+13 new Lean theorems in Core/TypedFields.lean and Instances/EBPFOS/TypedFields.lean:
+step_typed,pointer_load,pointer_store,write_frame,scoped_access,program_typed,
+program_frame,call_exists,call_typed,call_frame,call_then_continue, plus the
+LDXDW/STXDW certified_pointer_load/store source-map theorems. Mapping updated
+for every new theorem with code, proof-check evidence and the remaining gap.
+
+The model derives pointer-target typing and writable authority from certified
+instructions and typed input heap/registers; finite calls execute resolved
+component bodies, preserve their write footprint, and compose with a typed
+caller continuation. Call existence is proved, not vacuously assumed. The
+schema/live-target relation must stay valid; this is word-cell memory, not a
+proof of arbitrary byte aliasing, allocator lifetime or actual CALL stack ABI.
+Raw opcode matching does not establish LLVM/JIT refinement. No production check
+or kernel/image change is introduced; later five-gap tasks remain open.
+
+Focused file targets PASS. Full lake build --wfail PASS job1104, trial
+1795279804273924124, rc0; initial1103 caught the misplaced umbrella import,
+fixed before push and fully rebuilt. will's Lean link pointed to a removed
+old formal-inputs directory; elan restored the same official4.19.0 toolchain
+in /workspaces/elan, without changing version or adding libraries. Code commits
+500a1cfa5f and87cb226083 remained local until the full build passed.
+
+Next proof step: encoded component CALL/return and register/stack interface
+correspondence, then queued/in-flight inheritance and drain. Census1101
+continues separately (last worker: export batch workers3); case5 inputs remain
+USECASE's handoff. Six-hour audits stay stopped.
