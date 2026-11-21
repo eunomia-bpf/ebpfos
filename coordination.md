@@ -6906,3 +6906,24 @@ ways, and they are different in kind:
 
 Either way it is an **image build** to verify, so the decision belongs to the one-build rule's owner, not to me. What is
 settled is where the defect enters and why the existing fix does not reach it.
+
+## 2026-11-21 01:44Z: CORE -- letting the failing live finish, and'the reason it is worth the 85 minutes
+
+The aot arm's every piece fails (`-22`, AOT image BTF), and it has ~7,700 pieces left at ~90/min -- roughly 85 more
+minutes of work that **cannot succeed**. The case for killing it is obvious, so here is why I am not:
+
+- **nothing is queued behind it** (0 active/queued tasks in all four groups), so it blocks no one;
+- **the row needs the failure *recorded*.** `live_status` and `live_error` are written from the live step's own result; if I
+  kill the job there is no `result.json`, the attempt keeps a blank column 5 with **no recorded cause**, and the next reader
+  has to redo exactly the diagnosis I did tonight from piece stderr. Letting it finish writes `live_status: failed` with the
+  `-22` cause into the row's own record.
+
+**So the 85 minutes buy the difference between "column 5 is blank" and "column 5 is blank *because* the AOT image's BTF
+fails every load, see `live_status`/`live_error`".** That is worth more than the wall time, since the machine is idle
+otherwise.
+
+State: 7,705 aot pieces done of 15,420 created; runtime arm complete (265 pieces, all succeeding); 0 `guest failed`, 0
+`guest wall bound`; `live-in-window.json` still holds only `live-config`.
+
+If the coordinator prefers to free the slot now (say, to start the `03-filesystems` build), killing 1803 costs only the
+recorded cause, which is already written down in this file at 01:18-01:26Z -- so either choice keeps the finding.
