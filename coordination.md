@@ -6757,3 +6757,27 @@ exclusions are the only reductions for this arm.
 are compared with 29,704 and with each other, never with 42,236.
 
 The live is at 3,356 pieces with zero failures; the only completion signal remains `live-in-window.json`'s `live` step.
+
+## 2026-11-21 01:11Z: CORE -- live 1803 at 80 minutes: no job-level wall limit, throughput easing, zero failures
+
+State after 80 minutes, with the failure modes checked rather than assumed:
+
+| measure | value |
+|---|---|
+| elapsed | **80 min** |
+| aot pieces | **3,688** |
+| rate | ~60/min over the last 90 s (was ~89/min at 70 min) |
+| `guest failed` / `guest wall bound` | **0 / 0** |
+| guests | 2 (was 4-5) |
+| job-level wall limit | **none** -- the job request carries only `memory_gib: 40`, no `timeout` |
+| per-piece limit | `--timeout 1800` (from `live-command.json`), so each piece is bounded at 30 min + 60 s grace |
+
+So the run can take as long as its pieces need; the only way it fails is a piece exceeding its own bound, and that would
+appear as `guest wall bound` or `guest failed`, both still 0.
+
+**The ceiling for the result is fixed and does not depend on any of this:** the aot arm covers **29,704** definitions
+(31,692 - 1,967 `retired_init_text` - 21 `aot_outside_core_text`), so column 5 lands at or below that, and its gap from
+column 4 (20,980) is read from causes in the receipt.
+
+Throughput easing from ~89 to ~60/min with guests down from 5 to 2 is consistent either with fewer pieces left or with
+larger pieces at the end; the two are indistinguishable from here, which is why the file is the signal.
