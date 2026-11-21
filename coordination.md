@@ -6453,3 +6453,27 @@ depth -- is a lower bound. A watcher is blocked on that file.
 
 That is the honest state: the arm is progressing cleanly and fast (750 -> 819 in ~4 minutes) and there is nothing to
 conclude until the step writes its result.
+
+## 2026-11-21 00:41Z: CORE -- the piece label is RECURSIVE, which is why no closed-form total exists
+
+The aot log's newest lines show the label nesting:
+
+```
+aot batch-015-c12-part01-rest        done
+aot batch-018-c10-part01-part02      done
+aot batch-008-c04-part02-part01      done
+aot batch-002-c07-part02-part02      done
+aot batch-006-c01-rest-part02        done
+```
+So the subdivision is **recursive**: a `-cNN` piece that still exceeds the guest's ceiling is cut again into
+`-partNN`/`-rest`, and a part that still exceeds it is cut yet again (`-part02-part01`, `-part02-part02`). The depth
+follows the number of resident definitions in the batch, not a fixed fan-out -- which is exactly why my "max partNN + 1"
+computation under-counted (597 expected against 819 done): parts nest, so a sibling at depth 2 does not imply every
+sibling at depth 2 exists.
+
+**Consequences, all practical:**
+- A `done` count is a lower bound; there is no arithmetic on labels that yields the total.
+- The only completion signal is `live-in-window.json`'s `live` step, still `[{live-config, rc 0, 0.1 s}]`.
+- `guest failed` and `guest wall bound` are the failure markers, both **0** at 900 pieces.
+- `--timeout`'s default is **900 s per piece** (`live_transaction.py:443`), with `bound + 60` grace
+  (`:589-590`) -- so a stuck piece is bounded and reported, not silently absorbed.
