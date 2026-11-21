@@ -6973,3 +6973,32 @@ as a whole-corpus figure while 1097's is not yet.
 batches produced no `loads.csv.gz` at all (`RuntimeError: run guest incomplete`); in 1097 one batch produced rows with an
 empty diagnostic and a transport error in the guest serial. Both leave `incomplete` rows with `load_error 0`, and the
 tell is a batch whose `incomplete` count equals its whole population -- not a rate, a cliff.
+
+## 2026-11-21 02:09Z: CORE -- refining the prediction: column 5 will be 0 with a cause on every row, not blank
+
+Reading `measure.py:974-984` again for the failure path, the shape of a failed aot arm is exact:
+
+```
+try:
+    runtime_tiers, confirmed, live_error = replacement_rows(evidence, raw, arm, ...)
+    receipt_read = True
+    if live_error: live_status = 'failed'
+except (OSError, ValueError, RuntimeError, KeyError) as failure:
+    live_status, live_error = 'failed', str(failure)
+    if command_error: live_error += '; live command: ' + command_error
+    confirmed = {row['function']: dict(value='', cause=live_error) for row in definitions}
+```
+So when the aot arm's receipt is unreadable or its transaction reports failure, **every definition gets
+`value=''` and `cause=<the error>`**, and `live_status` is `failed`. That means column 5 is not "blank" -- it is **0
+accepted with a per-row cause**, and `summary_rows` counts `live_replaceable` from `value == 1`, so the cell reads **0**.
+
+**Corrected prediction, checkable when the step lands:**
+- `runs.csv` column 5: **0** (not blank);
+- the attempt's `result.json`: `live_status: failed`, `live_error` naming the `-22`/receipt cause;
+- `live_path`: **`aot`** (the fallback to runtime fires only when the arm "did not run", and it ran);
+- `stages/aot-live.csv`: every row with `/live_cause` carrying that error;
+- `stages/runtime.csv`: unaffected -- that arm's 265 pieces all succeeded.
+
+**And a consequence worth stating for the row's reader:** a 0 in column 5 with a cause is a *different statement* from a
+blank cell. 0-with-cause says "the live ran and nothing could be published, for this reason"; blank says "no live
+measurement". The 11-19 row's blank was the latter (arm skipped); this will be the former.
