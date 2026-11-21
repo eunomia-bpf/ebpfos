@@ -9836,3 +9836,27 @@ thirdpartylib/axiom/sorry, image/kernel/guest/censusrerun, paper/designedit,
 audit ornewlane. No case5inputs supplied. Next: protect initialcodewords and
 queuedwrites against allmodeledTSOenvironment events, then allow interleavings
 in actual multi-instruction native/source trace refinement.
+
+## KOPS: code stability and finite/infinite interleaved native fields, 2026-11-21
+
+Commitd453543513 adds26theorems (1X86TSO/2ConcurrentFields/7NativeCells/
+11X86Program/5FieldProgram),total159Leanfiles/1367theorems. Protected codecell
+bytes retain exact committed/DATAview values under EVERY original TSO event,
+reusing original Buffered/Written/shared_step/protected_cell_step. InitialALL
+queuedwrites andnewstores/exchanges avoidance are explicitsemanticfacts only.
+Indexedprogramannotation derives everyFetched and actualnativeStep frominitial
+Ready (Image/Fits/Separated/Protected), allowingarbitraryoriginalmemoryevents
+between instructions. SAMEfinite/infinite physical/source labels andsilentsteps
+retained; sourcecontinuation/register/sharedrelation and PC/remaininglength
+invariants derived. Infiniteproof constructs ONE coherentmodelstream bystandard
+choice of alreadyprovedsuccessors, not perturnsimulationassumptions. Original
+execution/run_typed givesmodel/finitephysicaltyping. OtherCPUregister/control,
+realCPU/cache/compiler/emittedimage/context/task bindings anddynamicaddress/
+fixedschema/live/code-writer/typed-writer assumptions remainexplicit; nofairness
+orcompletionclaim. Focused --wfail PASS; full1127/trial1795294555148170381 on
+committedd453543513 PASS161targets rc0 beforepush. Mapping26code/test/gaprows,
+code-mapupdated. No newmodule/library/projectaxiom/sorry, productioncheck/gate,
+image/kernel build, guest/censusrerun, paper/design edit, audit ornewlane.
+No case5inputs supplied. Next: actual multiCPU native context/register effects
+on the SAME physicalmachine, then bind captured scheduler/migration to that
+whole-machine source refinement; keep ISA/image/ownership assumptions named.

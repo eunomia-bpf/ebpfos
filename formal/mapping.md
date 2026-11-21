@@ -2068,7 +2068,8 @@ Existing c642 source navigation remains historical context, not C/JIT correctnes
 
 Focused Core.X86TSO, Core.ConcurrentFields, Core.NativeCells, Core.X86Program,
 Instances.EBPFOS.FieldProgram --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before push.
+ELAN_HOME=/workspaces/elan. Full committed-source validation on d453543513:
+job1127/trial1795294555148170381,161 targets,returncode0,--wfail PASS before push.
 This increment adds26 theorems:1 X86TSO,2 ConcurrentFields,7 NativeCells,
 11 X86Program,5 FieldProgram; total159 Lean files/1367 theorem/lemma declarations.
 No new module/library/project axiom/sorry, production check/gate/refusal,
