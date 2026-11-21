@@ -4,6 +4,7 @@ Run on phobos with python3 experiments/verified-share-1502-1802/compare.py.
 Exact names define the primary comparison. Source/name rename candidates are
 reported separately and never silently substituted in that comparison.
 """
+import argparse
 import collections
 import importlib.util
 import json
@@ -30,6 +31,21 @@ OUT = Path(__file__).resolve().parent
 
 def read(directory):
     return {r['function']: r for r in retained.load(directory).values()}
+
+
+def read_publication(path):
+    """Read exact published membership without inventing lost raw statuses."""
+    rows = {}
+    for row in read_tiers(path):
+        if row['record'] != 'function':
+            continue
+        verified = row['verified'] == '1'
+        rows[row['function']] = dict(
+            function=row['function'], object=row['id'],
+            status='verified' if verified else 'nonverified',
+            first_error_class='verified' if verified else 'publication_' + row['tier'],
+            first_diagnostic=row['cause'], publication_tier=row['tier'])
+    return rows
 
 
 def cause(row):
@@ -61,11 +77,24 @@ def base_name(name):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--old', type=Path, default=OLD)
+    parser.add_argument('--new', type=Path, default=NEW)
+    parser.add_argument('--published-old', action='store_true')
+    parser.add_argument('--old-label', default='1502')
+    parser.add_argument('--new-label', default='1802')
+    parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--old-sources', type=Path, default=ROOT/'experiments/measure/rungs/04-isolation/2026-11-18-06/stages/compilation.csv')
+    parser.add_argument('--new-sources', type=Path, default=RAW/'case5-retained-paths-census1802-20261121/publication/stages/compilation.csv')
+    parser.add_argument('--history-range', default='7538567c23..c6426300d8')
+    args = parser.parse_args()
     with ThreadPoolExecutor(max_workers=2) as pool:
-        a, b = list(pool.map(read, (OLD, NEW)))
-    source_paths = [ROOT/'experiments/measure/rungs/04-isolation/2026-11-18-06/stages/compilation.csv',
-                    RAW/'case5-retained-paths-census1802-20261121/publication/stages/compilation.csv']
-    sources = [{r['function']: r['source'] for r in read_tiers(p) if r['record'] == 'function'} for p in source_paths]
+        old_future = pool.submit(read_publication if args.published_old else read, args.old)
+        new_future = pool.submit(read, args.new)
+        a, b = old_future.result(), new_future.result()
+    source_paths = [args.old_sources, args.new_sources]
+    sources = [{r['function']: r['source'] for r in read_tiers(p) if r['record'] == 'function'}
+               if p.is_file() else {} for p in source_paths]
     groups = []
     for records, other, origins in [(a, b, sources[0]), (b, a, sources[1])]:
         g = collections.defaultdict(list)
@@ -89,13 +118,15 @@ def main():
         cx, cy = cause(x), cause(y)
         kx, ky = x.get('first_error_class', 'absent'), y.get('first_error_class', 'absent')
         transitions[sx, sy] += 1
-        for version, row, c in [('1502', x, cx), ('1802', y, cy)]:
+        for version, row, c in [(args.old_label, x, cx), (args.new_label, y, cy)]:
             if row:
                 classes[row['status'], row['first_error_class']][version] += 1
                 families[row['status'], row['first_error_class'], family(c)][version] += 1
         lost, gained = sx == 'verified' and sy != 'verified', sy == 'verified' and sx != 'verified'
         status, diagnostic = (sy, cy) if lost else (sx, cx)
         commit, basis = mapping(diagnostic, status)
+        if args.history_range != '7538567c23..c6426300d8':
+            commit, basis = '', 'changed kernel and corpus; no isolated commit attribution'
         if lost or gained:
             direction = 'loss' if lost else 'gain'
             key = (sy, ky) if lost else (sx, kx)
@@ -105,7 +136,8 @@ def main():
         row = dict(function=name, old_object=x.get('object', ''), new_object=y.get('object', ''),
                    old_source=sources[0].get(name, ''), new_source=sources[1].get(name, ''),
                    old_status=sx, new_status=sy, old_class=kx, new_class=ky,
-                   old_cause=cx, new_cause=cy, sweep_commit=commit if lost or gained else '',
+                   old_cause=cx, new_cause=cy, old_publication_tier=x.get('publication_tier', ''),
+                   sweep_commit=commit if lost or gained else '',
                    attribution=basis if lost or gained else '')
         if sx != sy or kx != ky:
             changes.append(row)
@@ -114,12 +146,14 @@ def main():
             denominator.append(row)
     def save(name, rows):
         if rows:
-            write_tiers(OUT/name, rows)
+            write_tiers(args.out/name, rows)
     save('status-transitions.csv', [dict(old_status=k[0], new_status=k[1], definitions=v) for k, v in sorted(transitions.items())])
     for name, counts in [('refusal-classes.csv', classes), ('diagnostic-families.csv', families)]:
         rows = []
-        for key, c in sorted(counts.items(), key=lambda item: -abs(item[1]['1802']-item[1]['1502'])):
-            r = dict(status=key[0], refusal_class=key[1], census1502=c['1502'], census1802=c['1802'], delta=c['1802']-c['1502'], verified_losses=c['loss'], verified_gains=c['gain'], verified_net=c['gain']-c['loss'])
+        for key, c in sorted(counts.items(), key=lambda item: -abs(item[1][args.new_label]-item[1][args.old_label])):
+            r = dict(status=key[0], refusal_class=key[1], **{
+                'census'+args.old_label: c[args.old_label], 'census'+args.new_label: c[args.new_label]},
+                delta=c[args.new_label]-c[args.old_label], verified_losses=c['loss'], verified_gains=c['gain'], verified_net=c['gain']-c['loss'])
             if len(key) == 3:
                 r['diagnostic_family'] = key[2]
             rows.append(r)
@@ -134,11 +168,12 @@ def main():
         for n in records:
             g[posixpath.normpath(origins.get(n, '')), base_name(n)].append(n)
         source_groups.append(g)
-    delta_keys = sorted(k for k in source_groups[0].keys() | source_groups[1].keys() if len(source_groups[0][k]) != len(source_groups[1][k]))
+    delta_keys = sorted(k for k in source_groups[0].keys() | source_groups[1].keys()
+                        if len(source_groups[0][k]) != len(source_groups[1][k])) if all(sources) else []
     def group_change(key):
         ns = [sorted(g[key]) for g in source_groups]
         path = key[0].removeprefix('/ebpfos/source/')
-        history = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'log', '--format=%h %s', '-S'+key[1]+'(', '7538567c23..c6426300d8', '--', path], text=True).strip()
+        history = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'log', '--format=%h %s', '-S'+key[1]+'(', args.history_range, '--', path], text=True).strip()
         return dict(source=key[0], normalized_name=key[1], old_count=len(ns[0]), new_count=len(ns[1]), delta=len(ns[1])-len(ns[0]),
                     old_functions=';'.join(ns[0]), new_functions=';'.join(ns[1]),
                     source_name_count_change_commits=history.replace('\n', '; '),
@@ -150,7 +185,12 @@ def main():
                    old_statuses=dict(collections.Counter(r['status'] for r in a.values())), new_statuses=dict(collections.Counter(r['status'] for r in b.values())),
                    removed_statuses=dict(collections.Counter(a[n]['status'] for n in a.keys()-b.keys())), added_statuses=dict(collections.Counter(b[n]['status'] for n in b.keys()-a.keys())),
                    source_group_removed_slots=sum(-r['delta'] for r in group_rows if r['delta']<0), source_group_added_slots=sum(r['delta'] for r in group_rows if r['delta']>0))
-    (OUT/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    summary.update(old_input=str(args.old), new_input=str(args.new),
+                   old_label=args.old_label, new_label=args.new_label,
+                   old_status_scope='published verified membership; nonverified raw statuses unavailable' if args.published_old else 'raw statuses',
+                   source_group_scope='both source tables' if all(sources) else 'not compared: source table unavailable',
+                   history_range=args.history_range)
+    (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary, indent=2))
 
 

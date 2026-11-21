@@ -1,0 +1,15 @@
+{
+  "question": "Compare completed will census1101 against Git-published phobos census1802 by exact function name",
+  "old_publication": "experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv",
+  "old_publication_commit": "3defefb2c8",
+  "old_kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "old_native_image": {"bytes": 5006336, "mtime_ns": 1795211259818360614},
+  "new_raw": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z",
+  "new_kernel": "a8b5e8dcc95f1110df09880ae34ec15a852ddca1",
+  "new_native_image": {"bytes": 5010432, "mtime_ns": 1795218738408465442, "producer_job": 1096},
+  "new_corpus_producer_job": 1100,
+  "new_census_job": 1101,
+  "settings": {"guest_mib": 6144, "parallel_loads": 4, "verifier_cpu_seconds": 60, "workers": 16},
+  "scope": "Retained normal-load observations; no new guest, build or official six-number measurement. Changed kernel and corpus prevent isolated causal attribution. Published old statuses are reduced to verified/nonverified; tier and cause remain recorded.",
+  "command": ["python3", "experiments/verified-share-1502-1802/compare.py", "--old", "experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv", "--published-old", "--new", "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z", "--old-label", "1802", "--new-label", "1101", "--old-sources", "experiments/measure/rungs/04-isolation/2026-11-20/stages/compilation.csv", "--out", "experiments/verified-share-1802-1101", "--history-range", "c6426300d8..a8b5e8dcc"]
+}

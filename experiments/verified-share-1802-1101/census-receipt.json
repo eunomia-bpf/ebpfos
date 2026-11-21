@@ -1,0 +1,2707 @@
+{
+  "verified_target_functions": 12,
+  "target_functions": 25,
+  "entry_programs": 31696,
+  "bodies": 42254,
+  "bodies_note": "includes private subprogram copies",
+  "source_invariant_metadata_entries": 22429,
+  "source_invariant_metadata_verified_entries": 13435,
+  "source_invariant_guarantee": "option B is conditional on declared source-use invariants; metadata presence is not a visited-use count",
+  "code_bytes": {
+    "including_private_copies": 12905706,
+    "entry_bodies": 8745311,
+    "verified_including_private_copies": 1660923,
+    "verified_entry_bodies": 1531919
+  },
+  "missing_exported_objects": [],
+  "code_definition": "retained AOT x86 ELF executable sections; entry bodies and all copies separately",
+  "verified_entry_programs": 22099,
+  "verified_bodies": 25183,
+  "caller_context_verified_entries": null,
+  "configuration_file": "kernel.config",
+  "target_function_report": "target-functions.csv",
+  "target_function_source": "docs/paper/experiments.md#target-functions",
+  "target_export_manifest": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "classes": [
+    {
+      "status": "verified",
+      "first_error_class": "verified",
+      "native_sequence": false,
+      "entry_programs": 18652,
+      "bodies": 20041
+    },
+    {
+      "status": "verified",
+      "first_error_class": "verified",
+      "native_sequence": true,
+      "entry_programs": 3447,
+      "bodies": 5142
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "pointer_provenance",
+      "native_sequence": false,
+      "entry_programs": 1959,
+      "bodies": 2572
+    },
+    {
+      "status": "incomplete",
+      "first_error_class": "incomplete",
+      "native_sequence": false,
+      "entry_programs": 1096,
+      "bodies": 1546
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "pointer_provenance",
+      "native_sequence": true,
+      "entry_programs": 1092,
+      "bodies": 2490
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_bounds",
+      "native_sequence": false,
+      "entry_programs": 921,
+      "bodies": 1168
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "other",
+      "native_sequence": true,
+      "entry_programs": 818,
+      "bodies": 1686
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "offset_bounds",
+      "native_sequence": false,
+      "entry_programs": 642,
+      "bodies": 824
+    },
+    {
+      "status": "budget_exceeded",
+      "first_error_class": "budget_exceeded",
+      "native_sequence": false,
+      "entry_programs": 591,
+      "bodies": 721
+    },
+    {
+      "status": "incomplete",
+      "first_error_class": "incomplete",
+      "native_sequence": true,
+      "entry_programs": 455,
+      "bodies": 1268
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "offset_bounds",
+      "native_sequence": true,
+      "entry_programs": 419,
+      "bodies": 899
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_bounds",
+      "native_sequence": true,
+      "entry_programs": 418,
+      "bodies": 923
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "program_context",
+      "native_sequence": false,
+      "entry_programs": 173,
+      "bodies": 361
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "program_context",
+      "native_sequence": true,
+      "entry_programs": 173,
+      "bodies": 555
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "other",
+      "native_sequence": false,
+      "entry_programs": 146,
+      "bodies": 188
+    },
+    {
+      "status": "budget_exceeded",
+      "first_error_class": "budget_exceeded",
+      "native_sequence": true,
+      "entry_programs": 133,
+      "bodies": 289
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "call_structure",
+      "native_sequence": true,
+      "entry_programs": 115,
+      "bodies": 801
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "call_structure",
+      "native_sequence": false,
+      "entry_programs": 92,
+      "bodies": 163
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "ownership",
+      "native_sequence": false,
+      "entry_programs": 60,
+      "bodies": 61
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "btf_prototype",
+      "native_sequence": false,
+      "entry_programs": 55,
+      "bodies": 61
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "stack",
+      "native_sequence": false,
+      "entry_programs": 53,
+      "bodies": 88
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "pointer_member_access",
+      "native_sequence": true,
+      "entry_programs": 41,
+      "bodies": 64
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "stack",
+      "native_sequence": true,
+      "entry_programs": 40,
+      "bodies": 144
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "ownership",
+      "native_sequence": true,
+      "entry_programs": 24,
+      "bodies": 40
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_alignment",
+      "native_sequence": true,
+      "entry_programs": 18,
+      "bodies": 43
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "pointer_member_access",
+      "native_sequence": false,
+      "entry_programs": 17,
+      "bodies": 17
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "btf_prototype",
+      "native_sequence": true,
+      "entry_programs": 11,
+      "bodies": 21
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "loop_bound",
+      "native_sequence": false,
+      "entry_programs": 9,
+      "bodies": 27
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_alignment",
+      "native_sequence": false,
+      "entry_programs": 8,
+      "bodies": 9
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "loop_bound",
+      "native_sequence": true,
+      "entry_programs": 5,
+      "bodies": 26
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "register_initialization",
+      "native_sequence": false,
+      "entry_programs": 5,
+      "bodies": 6
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "scalar_argument",
+      "native_sequence": false,
+      "entry_programs": 4,
+      "bodies": 5
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "return_abi",
+      "native_sequence": true,
+      "entry_programs": 2,
+      "bodies": 2
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "memory_write_authority",
+      "native_sequence": false,
+      "entry_programs": 1,
+      "bodies": 1
+    },
+    {
+      "status": "rejected",
+      "first_error_class": "register_initialization",
+      "native_sequence": true,
+      "entry_programs": 1,
+      "bodies": 2
+    }
+  ],
+  "previous_census": null,
+  "regressions": [],
+  "baseline_verified_entry_programs": 12040,
+  "baseline_manifest_regressions": [
+    {
+      "function": "__initstub__kmod_tracefs__431_809_tracefs_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "fpu_idle_fpregs",
+      "current_status": "rejected"
+    },
+    {
+      "function": "kvfree_atomic",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_vmalloc__638_5300_proc_vmalloc_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "vmalloc_huge_node_noprof",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__vmalloc_node_noprof",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_mm_init__464_245_mm_sysfs_init2",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_rqspinlock__476_762_rqspinlock_register_kfuncs7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_task_iter__558_1191_task_iter_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__bpf_map_area_alloc",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tracing_saved_tgids_open",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_syscall_common__457_42_trace_init_flags_sys_enterearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_epoll_wait",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_do_large_bitmap",
+      "current_status": "rejected"
+    },
+    {
+      "function": "ebpfos_core_match",
+      "current_status": "absent"
+    },
+    {
+      "function": "check_native_scalar_extension",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_panic__388_1179_register_warn_debugfs6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_epoll_ctl",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_panic__382_898_alloc_taint_buf2",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_fork__869_3390_init_fork_sysctl4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__flush_tlb_all",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__set_pte_vaddr",
+      "current_status": "rejected"
+    },
+    {
+      "function": "kprobe_emulate_jmp_indirect",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_microcode__361_932_microcode_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "ap_init_aperfmperf",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bp_init_aperfmperf",
+      "current_status": "rejected"
+    },
+    {
+      "function": "cet_disable",
+      "current_status": "rejected"
+    },
+    {
+      "function": "fpstate_init_user",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__switch_to_xtra",
+      "current_status": "rejected"
+    },
+    {
+      "function": "intel_pmu_lbr_enable_all",
+      "current_status": "rejected"
+    },
+    {
+      "function": "amd_pmu_lbr_enable_all",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_556",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_518",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_490",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_quirk_no_aersid_538",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_pci_sysfs__441_1706_pci_sysfs_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "arch_freq_get_on_cpu",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_aperfmperf__213_546_bp_init_aperfmperfearly",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_common__519_435_cpu_finalize_pre_userspace7",
+      "current_status": "absent"
+    },
+    {
+      "function": "validate_independent_components",
+      "current_status": "rejected"
+    },
+    {
+      "function": "speculation_ctrl_update",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_asus_disable_nvme_d3cold_570",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_early_fixup_cyrix_5530_506",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_441",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_530",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pcie_rootport_aspm_quirk_465",
+      "current_status": "absent"
+    },
+    {
+      "function": "device_remove_software_node",
+      "current_status": "rejected"
+    },
+    {
+      "function": "acpi_ps_push_scope",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_min_addr__417_62_mmap_min_addr_init0",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_mmap__529_1598_init_user_reserve4",
+      "current_status": "absent"
+    },
+    {
+      "function": "operations_storage_symbol",
+      "current_status": "absent"
+    },
+    {
+      "function": "__arch_hweight64",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_fd_htab_map_update_elem",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__tick_broadcast_oneshot_control",
+      "current_status": "rejected"
+    },
+    {
+      "function": "set_cpus_allowed_common",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_setitimer",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_signalfd4",
+      "current_status": "rejected"
+    },
+    {
+      "function": "kthread_unuse_mm",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_params__465_960_param_sysfs_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_sys__503_211_init_overflow_sysctl2",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_exec_domain__434_35_proc_execdomains_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "ap_starting",
+      "current_status": "rejected"
+    },
+    {
+      "function": "amd_set_dr_addr_mask",
+      "current_status": "rejected"
+    },
+    {
+      "function": "x86_virt_spec_ctrl",
+      "current_status": "rejected"
+    },
+    {
+      "function": "get_xsave_compacted_size",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_core__506_2280_init_hw_perf_eventsearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "arch_exit_to_user_mode_prepare",
+      "current_status": "rejected"
+    },
+    {
+      "function": "get_eff_addr_sib",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_554",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_nforce2_457",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_516",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_488",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_quirk_intel_th_dnv_540",
+      "current_status": "absent"
+    },
+    {
+      "function": "anon_transport_class_register",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "tty_buffer_lock_exclusive",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "tty_ldisc_setup",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "tty_ldisc_close",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_acpi__421_147_acpi_reserve_resources5s",
+      "current_status": "absent"
+    },
+    {
+      "function": "blk_mq_num_possible_queues",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_proc__332_37_proc_loadavg_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_early_ioremap__445_105_check_early_ioremap_leak7",
+      "current_status": "absent"
+    },
+    {
+      "function": "get_vm_area",
+      "current_status": "rejected"
+    },
+    {
+      "function": "workingset_age_nonresident",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_mm_init__462_233_mm_compute_batch_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "mem_dump_obj",
+      "current_status": "rejected"
+    },
+    {
+      "function": "vmalloc_user_noprof",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tlb_table_flush",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_vmscan__760_7700_kswapd_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_map_iter__551_200_bpf_map_iter_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_core__574_1144_bpf_jit_charge_init0",
+      "current_status": "absent"
+    },
+    {
+      "function": "proc_dointvec_ms_jiffies_minmax",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_update__582_1591_rcu_init_tasks_generic1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_fanotify_init",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_timerfd_settime",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_dostring",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_resource__457_2204_iomem_init_inode5",
+      "current_status": "absent"
+    },
+    {
+      "function": "amd_check_microcode",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tsx_clear_cpuid",
+      "current_status": "rejected"
+    },
+    {
+      "function": "paranoid_xstate_size_valid",
+      "current_status": "rejected"
+    },
+    {
+      "function": "fpu__get_fpstate_size",
+      "current_status": "rejected"
+    },
+    {
+      "function": "wrmsrq.1363",
+      "current_status": "absent"
+    },
+    {
+      "function": "e820__end_of_ram_pfn",
+      "current_status": "rejected"
+    },
+    {
+      "function": "handle_xfd_event",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_439",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_528",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pcie_rootport_aspm_quirk_463",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_core__537_729_devlink_class_init2",
+      "current_status": "absent"
+    },
+    {
+      "function": "anon_inode_make_secure_inode",
+      "current_status": "rejected"
+    },
+    {
+      "function": "get_vm_area_caller",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_workingset__519_845_workingset_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_core__594_615_init_events_core_sysctls1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_rule_context__421_58_rule_context_register7",
+      "current_status": "absent"
+    },
+    {
+      "function": "operations_storage_range",
+      "current_status": "absent"
+    },
+    {
+      "function": "__arch_hweight32",
+      "current_status": "rejected"
+    },
+    {
+      "function": "native_store_gdt",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_map_iter__555_235_init_subsystem7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_core__591_3509_bpf_global_ma_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_trace_printk__461_831_init_trace_printkearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_io_pgetevents",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_workqueue__635_7555_wq_sysfs_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "emit_spectre_bhb_barrier",
+      "current_status": "rejected"
+    },
+    {
+      "function": "mmap_address_hint_valid",
+      "current_status": "rejected"
+    },
+    {
+      "function": "memory_block_size_bytes",
+      "current_status": "rejected"
+    },
+    {
+      "function": "amd_get_dr_addr_mask",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tsx_dev_mode_disable",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_dointvec",
+      "current_status": "budget_exceeded"
+    },
+    {
+      "function": "__initstub__kmod_cpu__648_3046_cpuhp_sysfs_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "choose_new_asid",
+      "current_status": "rejected"
+    },
+    {
+      "function": "pfn_modify_allowed",
+      "current_status": "rejected"
+    },
+    {
+      "function": "arch_scale_freq_tick",
+      "current_status": "rejected"
+    },
+    {
+      "function": "arch_check_bp_in_kernelspace",
+      "current_status": "rejected"
+    },
+    {
+      "function": "arch_get_unmapped_area",
+      "current_status": "rejected"
+    },
+    {
+      "function": "release_lbr_buffers",
+      "current_status": "rejected"
+    },
+    {
+      "function": "x86_pmu_show_pmu_cap",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_560",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_transparent_bridge_455",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_524",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_492",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_sb600_hpet_quirk_512",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_blk_ioc__483_442_blk_ioc_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_proc__332_24_proc_cmdline_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "mminit_validate_memmodel_limits",
+      "current_status": "rejected"
+    },
+    {
+      "function": "is_vmalloc_or_module_addr",
+      "current_status": "rejected"
+    },
+    {
+      "function": "count_shadow_nodes",
+      "current_status": "rejected"
+    },
+    {
+      "function": "memunmap",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_timer_cancel",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_map_free_deferred",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_trace_printk__459_824_init_trace_printk_function_export5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_fanotify_mark",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_params__467_976_param_sysfs_builtin_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "proc_dointvec_minmax",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "mm_init",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_hw_nmi__373_60_register_nmi_cpu_backtrace_handlerearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_reboot__463_520_reboot_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_setup__500_1308_register_kernel_offset_dumper6",
+      "current_status": "absent"
+    },
+    {
+      "function": "load_gs_index",
+      "current_status": "rejected"
+    },
+    {
+      "function": "x86_perf_get_lbr",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_early_fixup_cyrix_5530_504",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_umc_ide_431",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_526",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pcie_rootport_aspm_quirk_461",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_twinhead_reserve_killing_zone_514",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_fops__502_978_blkdev_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_proc__332_27_proc_version_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "pidfs_init_fs_context",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_fs_writeback__776_2581_start_dirtytime_writeback6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_pipe__476_1552_init_pipe_fs5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_trace__613_9073_trace_eval_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "clock_was_set",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_syscall_common__459_66_trace_init_flags_sys_exitearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "proc_dobool",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_resource__419_167_ioresources_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "flush_tlb_all",
+      "current_status": "rejected"
+    },
+    {
+      "function": "arch_get_unmapped_area_topdown",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_setup__497_210_init_x86_sysctl3",
+      "current_status": "absent"
+    },
+    {
+      "function": "load_current_idt",
+      "current_status": "rejected"
+    },
+    {
+      "function": "reserve_lbr_buffers",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_piix4_acpi_437",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_522",
+      "current_status": "absent"
+    },
+    {
+      "function": "serial8250_get_mctrl",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "disk_check_media_change",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_genhd__474_1007_genhd_device_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_ramfs__440_329_init_ramfs_fs5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_proc__332_37_proc_softirqs_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "is_vmalloc_addr",
+      "current_status": "rejected"
+    },
+    {
+      "function": "pfn_valid",
+      "current_status": "rejected"
+    },
+    {
+      "function": "pgd_clear_bad",
+      "current_status": "rejected"
+    },
+    {
+      "function": "resolve_16",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_timekeeping__398_2245_timekeeping_init_ops6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_main__476_159_init_module_sysctl4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_signalfd",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_msgctl",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_timerfd_gettime",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__sigqueue_free",
+      "current_status": "rejected"
+    },
+    {
+      "function": "inode_owner_or_capable",
+      "current_status": "rejected"
+    },
+    {
+      "function": "kvfree",
+      "current_status": "rejected"
+    },
+    {
+      "function": "free_large_kmalloc",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_page_alloc__764_6511_init_per_zone_wmark_min2",
+      "current_status": "absent"
+    },
+    {
+      "function": "p4d_clear_bad",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__get_unmapped_area",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_vmstat__477_2231_vmstat_late_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_callchain__445_329_init_callchain_sysctls1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_reboot__480_1417_reboot_ksysfs_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_timer_create",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_lsm_set_self_attr",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_semctl",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_epoll_pwait2",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_panic__370_249_kernel_panic_sysfs_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "cpu_cache_invalidate_memregion",
+      "current_status": "rejected"
+    },
+    {
+      "function": "mm_free_global_asid",
+      "current_status": "rejected"
+    },
+    {
+      "function": "lapic_online",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_tsc_sync__261_121_start_sync_check_timer7",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_pid_arch_status",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__raw_xsave_addr",
+      "current_status": "rejected"
+    },
+    {
+      "function": "ptrace_report_syscall_exit.1362",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_ibs__460_2018_amd_ibs_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "perf_get_x86_pmu_capability",
+      "current_status": "rejected"
+    },
+    {
+      "function": "get_eff_addr_modrm",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_552",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_msi_k8t_onboard_sound_498",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_486",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_quirk_clear_strap_no_soft_reset_dev2_f0_564",
+      "current_status": "absent"
+    },
+    {
+      "function": "size_fifo",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "force_storage_d3",
+      "current_status": "rejected"
+    },
+    {
+      "function": "acpi_ex_write_with_update_rule",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_acpi__456_1534_acpi_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_genhd__476_1425_proc_genhd_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "blk_mq_num_online_queues",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__split_vma",
+      "current_status": "rejected"
+    },
+    {
+      "function": "vmalloc_32_user_noprof",
+      "current_status": "rejected"
+    },
+    {
+      "function": "workingset_eviction",
+      "current_status": "rejected"
+    },
+    {
+      "function": "list_lru_destroy",
+      "current_status": "rejected"
+    },
+    {
+      "function": "mm_compute_batch_init",
+      "current_status": "rejected"
+    },
+    {
+      "function": "store_idt",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_trace_dynevent__439_287_init_dynamic_event5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_trace__462_175_init_trace_sysctls4",
+      "current_status": "absent"
+    },
+    {
+      "function": "sd_degenerate",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_epoll_pwait",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_kthread__654_957_kthreads_initearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_exit__770_125_kernel_exit_sysfs_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_tlb__491_1815_create_tlb_single_page_flush_ceiling7",
+      "current_status": "absent"
+    },
+    {
+      "function": "native_play_dead",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_alternative__442_2475_free_smp_locks3",
+      "current_status": "absent"
+    },
+    {
+      "function": "intel_pmu_lbr_disable_all",
+      "current_status": "rejected"
+    },
+    {
+      "function": "amd_pmu_lbr_disable_all",
+      "current_status": "rejected"
+    },
+    {
+      "function": "get_eff_addr_reg",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_558",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_nforce2_459",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_invalid_bar_520",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_zero_prepare",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_anon_inodes__425_359_anon_inode_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_fcntl__470_1183_fcntl_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "zone_set_pageset_high_and_batch",
+      "current_status": "rejected"
+    },
+    {
+      "function": "workingset_refault",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_util__473_206_init_user_buckets4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_native_set__547_89_ebpfos_native_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "apply_range_set_cb",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_tree__755_159_check_cpu_stall_initearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_seccomp",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_lsm_list_modules",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__x64_sys_io_setup",
+      "current_status": "rejected"
+    },
+    {
+      "function": "cpu_cache_has_invalidate_memregion",
+      "current_status": "rejected"
+    },
+    {
+      "function": "hpet_is_pc10_damaged",
+      "current_status": "rejected"
+    },
+    {
+      "function": "start_sync_check_timer",
+      "current_status": "rejected"
+    },
+    {
+      "function": "ssb_apply_mitigation",
+      "current_status": "rejected"
+    },
+    {
+      "function": "init_xstate_size",
+      "current_status": "rejected"
+    },
+    {
+      "function": "amd_get_event_constraints_f15h",
+      "current_status": "rejected"
+    },
+    {
+      "function": "cmp_ex_sort",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_550",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_msi_k8t_onboard_sound_496",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_453",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_484",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_quirk_apple_mbp_poweroff_536",
+      "current_status": "absent"
+    },
+    {
+      "function": "driver_release",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "bus_create_file",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "device_match_type",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "device_create_file",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "device_show_bool",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "dev_show",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "queue_limits_commit_update_frozen",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_proc__427_188_proc_meminfo_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "simple_transaction_read",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_filesystems__436_259_proc_filesystems_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "free_slab",
+      "current_status": "rejected"
+    },
+    {
+      "function": "check_new_page_bad",
+      "current_status": "absent"
+    },
+    {
+      "function": "do_vmi_munmap",
+      "current_status": "rejected"
+    },
+    {
+      "function": "mm_compute_batch",
+      "current_status": "rejected"
+    },
+    {
+      "function": "shmem_get_unmapped_area",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_cpumask_weight",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_map_meta_equal",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_alarmtimer__480_895_alarmtimer_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_tree__856_1121_rcu_sysrq_initearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_tree__741_70_kernel_rcu_stall_sysfs_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_semop",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_inotify_rm_watch",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_io_submit",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_doulongvec_minmax_conv",
+      "current_status": "budget_exceeded"
+    },
+    {
+      "function": "refcount_inc.3802",
+      "current_status": "absent"
+    },
+    {
+      "function": "early_is_amd_nb",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_microcode__436_1221_save_microcode_in_initrdearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "static_key_enable.1762",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_nmi__496_113_nmi_warning_debugfs5",
+      "current_status": "absent"
+    },
+    {
+      "function": "idt_setup_early_handler",
+      "current_status": "rejected"
+    },
+    {
+      "function": "cmdline_find_option_bool",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_546",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_latency_433",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_451",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_480",
+      "current_status": "absent"
+    },
+    {
+      "function": "vring_notification_data",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "dma_flags",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "pnp_add_io_resource",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "acpi_update_interfaces",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_proc__304_216_proc_stat_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "nd_jump_root",
+      "current_status": "rejected"
+    },
+    {
+      "function": "kmem_cache_charge",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__free_slab",
+      "current_status": "rejected"
+    },
+    {
+      "function": "detach_task_ctx_data",
+      "current_status": "rejected"
+    },
+    {
+      "function": "rule_func_proto",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_cpumask__446_534_cpumask_kfunc_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_arena__590_1002_kfunc_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "trace_options_core_read",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_inotify_add_watch",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_io_destroy",
+      "current_status": "rejected"
+    },
+    {
+      "function": "flush_tlb_one_kernel",
+      "current_status": "rejected"
+    },
+    {
+      "function": "spurious_kernel_fault_check",
+      "current_status": "rejected"
+    },
+    {
+      "function": "text_poke_branch",
+      "current_status": "absent"
+    },
+    {
+      "function": "alternative_instructions",
+      "current_status": "rejected"
+    },
+    {
+      "function": "get_kernel_gp_address",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_548",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_latency_435",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_482",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pcie_rootport_aspm_quirk_471",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_mem__453_800_chr_dev_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "vp_modern_map_capability",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "iov_iter_bvec",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_proc__403_64_proc_devices_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_backing_dev__632_490_bdi_class_init2",
+      "current_status": "absent"
+    },
+    {
+      "function": "native_load_gs_index",
+      "current_status": "rejected"
+    },
+    {
+      "function": "btf_record_return_words",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_trace_events__766_4804_event_trace_enable_againearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "proc_dointvec_ms_jiffies",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__x64_sys_flock",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_io_cancel",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_dointvec_conv",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_softirq__519_1181_spawn_ksoftirqdearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "task_size_64bit",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_umwait__431_246_umwait_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "tsc_init",
+      "current_status": "rejected"
+    },
+    {
+      "function": "alt_reloc_selftest",
+      "current_status": "rejected"
+    },
+    {
+      "function": "idt_invalidate",
+      "current_status": "rejected"
+    },
+    {
+      "function": "intel_pmu_lbr_reset",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_544",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_i450nx_427",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_449",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_xeon_x2_bifurc_quirk_478",
+      "current_status": "absent"
+    },
+    {
+      "function": "execmem_vmap",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_percpu__580_3388_percpu_enable_async4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_backing_dev__634_500_default_bdi_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_oom_kill__583_734_oom_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "operations_program_update",
+      "current_status": "absent"
+    },
+    {
+      "function": "ebpfos_rule_task_operations_check",
+      "current_status": "absent"
+    },
+    {
+      "function": "native_load_idt",
+      "current_status": "rejected"
+    },
+    {
+      "function": "proc_dointvec_userhz_jiffies",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_kprobes__520_2823_init_kprobesearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "irq_calc_affinity_vectors",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_getitimer",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_shmctl",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_io_getevents",
+      "current_status": "rejected"
+    },
+    {
+      "function": "flush_tlb_multi",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_apic__643_2679_lapic_insert_resource7",
+      "current_status": "absent"
+    },
+    {
+      "function": "update_spec_ctrl_cond",
+      "current_status": "rejected"
+    },
+    {
+      "function": "cache_enable",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_irq__722_74_trace_init_perf_perm_irq_work_exitearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "arch_exit_to_user_mode_prepare.877",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_pt__466_1893_pt_init3",
+      "current_status": "absent"
+    },
+    {
+      "function": "intel_pmu_store_pebs_lbrs",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_bts__434_646_bts_initearly",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_amd_fch_xhci_pme_534",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_445",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_pre_fixup_toshiba_ohci1394_500",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pcie_rootport_aspm_quirk_469",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_acpi__443_184_acpi_event_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_pci_driver__460_1771_pci_driver_init2",
+      "current_status": "absent"
+    },
+    {
+      "function": "__bpf_trace_iomap_class",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "freeze_inc",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_mmap__536_1685_init_reserve_notifier4",
+      "current_status": "absent"
+    },
+    {
+      "function": "lru_note_cost_unlock_irq",
+      "current_status": "rejected"
+    },
+    {
+      "function": "native_load_gdt",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_inode__667_1106_bpf_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "check_btf_pointer_store",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_kallsyms__573_937_kallsyms_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "proc_dointvec_jiffies",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__initstub__kmod_tree__739_50_init_rcu_stall_sysctl4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_update__491_280_rcu_set_runtime_mode1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__x64_sys_clock_adjtime",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__x64_sys_process_madvise",
+      "current_status": "rejected"
+    },
+    {
+      "function": "fault_in_kernel_space",
+      "current_status": "rejected"
+    },
+    {
+      "function": "cache_disable",
+      "current_status": "rejected"
+    },
+    {
+      "function": "xfeature_get_offset",
+      "current_status": "rejected"
+    },
+    {
+      "function": "intel_pmu_setup_lbr_filter",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_msr__430_243_msr_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_amd_enable_64bit_bar_542",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_i450gx_429",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_447",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_siemens_interrupt_controller_508",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_core__549_1293_sync_state_resume_initcall7",
+      "current_status": "absent"
+    },
+    {
+      "function": "uart_flush_chars",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "uart_port_shutdown",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "bpf_iter_init_seq_net",
+      "current_status": "rejected"
+    },
+    {
+      "function": "fib_lookup_good_nhc",
+      "current_status": "rejected"
+    },
+    {
+      "function": "inet_csk_reqsk_queue_hash_add",
+      "current_status": "rejected"
+    },
+    {
+      "function": "mm_unaccount_pinned_pages",
+      "current_status": "rejected"
+    },
+    {
+      "function": "genl_notify",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__UNIQUE_ID_chromeos_fixup_apl_pci_l1ss_capability_568",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_amd_ehci_pme_532",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_fixup_via_northbridge_bug_443",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pci_post_fixup_toshiba_ohci1394_502",
+      "current_status": "absent"
+    },
+    {
+      "function": "__UNIQUE_ID_pcie_rootport_aspm_quirk_467",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_proc__332_49_proc_uptime_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_fserror__359_194_fserror_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_mmap__534_1619_init_admin_reserve4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_memory__574_144_init_mm_sysctl4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_mempool__402_38_mempool_faul_inject_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_core__847_15344_perf_event_sysfs_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "bpf_kernel_rule_cgroup_under",
+      "current_status": "rejected"
+    },
+    {
+      "function": "netlink_alloc_large_skb",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tcp_ecn_received_counters",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tcp_stream_memory_free",
+      "current_status": "rejected"
+    },
+    {
+      "function": "netdev_change_owner",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "dev_change_net_namespace",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "unregister_netdevice_queued",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "netif_change_proto_down",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "qdisc_run_end",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "dev_remove_pack",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "sendmsg_locked",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "net_dim_free_irq_moder",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "sk_dst_check",
+      "current_status": "rejected"
+    },
+    {
+      "function": "netns_bpf_link_create",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "netlink_trim",
+      "current_status": "rejected"
+    },
+    {
+      "function": "unregister_netdevice_queue",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "skb_flow_get_ports",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "bpf_sock_addr_skc_lookup_tcp",
+      "current_status": "rejected"
+    },
+    {
+      "function": "fib_nexthop_info",
+      "current_status": "rejected"
+    },
+    {
+      "function": "udp4_proc_exit",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "raw_v4_match",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__bpf_trace_net_dev_xmit",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "ipv4_default_advmss",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "ethtool_net_get_ts_info_by_phc",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "scm_recv",
+      "current_status": "rejected"
+    },
+    {
+      "function": "ip_fib_net_init",
+      "current_status": "absent"
+    },
+    {
+      "function": "udp_pernet_init",
+      "current_status": "budget_exceeded"
+    },
+    {
+      "function": "bpf_get_netns_cookie_sock_ops",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tcp_update_pacing_rate",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_get_netns_cookie_sock_addr",
+      "current_status": "rejected"
+    },
+    {
+      "function": "rtnl_dev_link_net_capable",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "unix_wait_for_peer",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "nexthop_net_init",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "skb_gro_incr_csum_unnecessary",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "sk_dst_get",
+      "current_status": "rejected"
+    },
+    {
+      "function": "ip_mc_validate_source",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_get_netns_cookie_sock",
+      "current_status": "rejected"
+    },
+    {
+      "function": "tso_build_data",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_get_netns_cookie",
+      "current_status": "rejected"
+    },
+    {
+      "function": "__initstub__kmod_states__557_683_unbound_reg_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "nla_put_uint.24970",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_virtio_net__949_7295_virtio_net_driver_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "modalias_show.23255",
+      "current_status": "absent"
+    },
+    {
+      "function": "s_show.8560",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_nexthop__886_4188_nexthop_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "static_key_enable.26451",
+      "current_status": "absent"
+    },
+    {
+      "function": "sock_gen_cookie.26289",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_af_netlink__850_2958_netlink_proto_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_loopback__710_292_blackhole_netdev_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "acpi_attr_is_visible.19392",
+      "current_status": "absent"
+    },
+    {
+      "function": "tick_nohz_user_enter_prepare.6960",
+      "current_status": "absent"
+    },
+    {
+      "function": "__migrate_enable.26288",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_page_pool_user__786_441_page_pool_user_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "flags_show.25008",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_xdp__834_997_xdp_metadata_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_dec_and_test.24302",
+      "current_status": "absent"
+    },
+    {
+      "function": "device_show.22281",
+      "current_status": "absent"
+    },
+    {
+      "function": "class_fd_prepare_destructor.15979",
+      "current_status": "absent"
+    },
+    {
+      "function": "event_function.12042",
+      "current_status": "absent"
+    },
+    {
+      "function": "btf_id_cmp_func.10904",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_vsprintf__763_784_vsprintf_init_hashval4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_af_inet__965_2022_inet_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__migrate_disable.26287",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_sock_diag__748_354_sock_diag_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.24620",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_flow_dissector__832_2106_init_default_flow_dissectors1",
+      "current_status": "absent"
+    },
+    {
+      "function": "kref_get.22993",
+      "current_status": "absent"
+    },
+    {
+      "function": "vendor_show.22278",
+      "current_status": "absent"
+    },
+    {
+      "function": "m_stop.15508",
+      "current_status": "absent"
+    },
+    {
+      "function": "type_show.12056",
+      "current_status": "absent"
+    },
+    {
+      "function": "btf_type_is_struct_ptr.10933",
+      "current_status": "absent"
+    },
+    {
+      "function": "bpf_enable_instrumentation.10227",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_bpf_tcp_ca__861_355_bpf_tcp_ca_kfunc_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "notsupp_get_next_key.26090",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_dev__1609_13326_net_dev_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.22992",
+      "current_status": "absent"
+    },
+    {
+      "function": "status_show.22922",
+      "current_status": "absent"
+    },
+    {
+      "function": "status_show.22275",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_helpers__861_4911_kfunc_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_tcp_cubic__888_546_cubictcp_register6",
+      "current_status": "absent"
+    },
+    {
+      "function": "static_key_slow_dec.26827",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_eth__782_477_eth_offload_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_sock__1173_4108_net_inuse_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "init_once.23922",
+      "current_status": "absent"
+    },
+    {
+      "function": "uevent_store.23123",
+      "current_status": "absent"
+    },
+    {
+      "function": "modalias_show.22272",
+      "current_status": "absent"
+    },
+    {
+      "function": "c_next.16725",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_offload__616_866_bpf_offload_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_devmap__695_1217_dev_map_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_pid__681_878_pid_namespace_sysctl_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_inet_fragment__897_219_inet_frag_wq_init0",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.26665",
+      "current_status": "absent"
+    },
+    {
+      "function": "id_show.23552",
+      "current_status": "absent"
+    },
+    {
+      "function": "get_file.22399",
+      "current_status": "absent"
+    },
+    {
+      "function": "c_stop.16724",
+      "current_status": "absent"
+    },
+    {
+      "function": "init_once.16405",
+      "current_status": "absent"
+    },
+    {
+      "function": "generic_setlease.15688",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_write_unlock.14361",
+      "current_status": "absent"
+    },
+    {
+      "function": "static_key_slow_dec.5561",
+      "current_status": "absent"
+    },
+    {
+      "function": "fib_lookup.27016",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_devinet__739_351_inet_blackhole_dev_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_read_unlock.26527",
+      "current_status": "absent"
+    },
+    {
+      "function": "type_show.25037",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_socket__936_3459_sock_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "type_show.23547",
+      "current_status": "absent"
+    },
+    {
+      "function": "modalias_show.19414",
+      "current_status": "absent"
+    },
+    {
+      "function": "cpumask_show.12053",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_trace_kprobe__679_2045_init_kprobe_trace_early1",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_bpf_trace__868_2281_bpf_event_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "type_show.4797",
+      "current_status": "absent"
+    },
+    {
+      "function": "native_read_msr.27798",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.27517",
+      "current_status": "absent"
+    },
+    {
+      "function": "dst_discard.26377",
+      "current_status": "absent"
+    },
+    {
+      "function": "init_once.17116",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_read_unlock.14069",
+      "current_status": "absent"
+    },
+    {
+      "function": "ebpfos_core_match.11883",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_bpf_trace__872_3402_bpf_trace_kfuncs_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_tcp_cong__984_316_tcp_congestion_default7",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.26562",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_read_unlock.16532",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.12139",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_net_namespace__563_565_netns_bpf_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_gre_offload__727_287_gre_offload_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.27044",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_af_inet__962_1879_ipv4_offload_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_inc.26212",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_sock__1180_4428_proto_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "irq_show.22640",
+      "current_status": "absent"
+    },
+    {
+      "function": "class_fd_prepare_destructor.15473",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_write_unlock.14048",
+      "current_status": "absent"
+    },
+    {
+      "function": "mmap_read_unlock.13958",
+      "current_status": "absent"
+    },
+    {
+      "function": "ebpfos_core_match.11901",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_ip6_offload__862_460_ipv6_offload_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_sub_and_test.26845",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_filter__1532_12613_bpf_kfunc_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__migrate_enable.24363",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_sock__1240_4582_sock_struct_check1",
+      "current_status": "absent"
+    },
+    {
+      "function": "name_show.22069",
+      "current_status": "absent"
+    },
+    {
+      "function": "ebpfos_core_match.11945",
+      "current_status": "absent"
+    },
+    {
+      "function": "task_rq_unlock.5134",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_bpf_dummy_struct_ops__550_324_bpf_dummy_struct_ops_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "nla_put_uint.25167",
+      "current_status": "absent"
+    },
+    {
+      "function": "device_create_release.23295",
+      "current_status": "absent"
+    },
+    {
+      "function": "t_next.16698",
+      "current_status": "absent"
+    },
+    {
+      "function": "btf_field_cmp.11175",
+      "current_status": "absent"
+    },
+    {
+      "function": "type_show.5902",
+      "current_status": "absent"
+    },
+    {
+      "function": "sk_stream_moderate_sndbuf.26505",
+      "current_status": "absent"
+    },
+    {
+      "function": "neigh_event_send.26367",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_fib_notifier__505_198_fib_notifier_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_filter__1535_12673_init_subsystem7",
+      "current_status": "absent"
+    },
+    {
+      "function": "bpf_dispatcher_nop_func.24698",
+      "current_status": "absent"
+    },
+    {
+      "function": "__migrate_disable.24362",
+      "current_status": "absent"
+    },
+    {
+      "function": "get_pid.24019",
+      "current_status": "absent"
+    },
+    {
+      "function": "virtio_device_ready.23743",
+      "current_status": "absent"
+    },
+    {
+      "function": "power_state_show.19398",
+      "current_status": "absent"
+    },
+    {
+      "function": "generic_setlease.14846",
+      "current_status": "absent"
+    },
+    {
+      "function": "vm_flags_set.14295",
+      "current_status": "absent"
+    },
+    {
+      "function": "t_show.8561",
+      "current_status": "absent"
+    },
+    {
+      "function": "p_start.8551",
+      "current_status": "absent"
+    },
+    {
+      "function": "arch_exit_to_user_mode_prepare.6961",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_kobject_uevent__630_830_kobject_uevent_init2",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_add.27518",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_1__779_3976_af_unix_init5",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_test_run__941_1831_bpf_prog_test_run_init7",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_genetlink__637_1928_genl_init1",
+      "current_status": "absent"
+    },
+    {
+      "function": "bpf_iter_detach_map.26081",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_failover__514_309_failover_init6",
+      "current_status": "absent"
+    },
+    {
+      "function": "refcount_dec_and_test.26823",
+      "current_status": "absent"
+    },
+    {
+      "function": "bpf_iter_attach_map.26080",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_netdev_genl__810_1446_netdev_genl_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "__initstub__kmod_neighbour__963_3968_neigh_init4",
+      "current_status": "absent"
+    },
+    {
+      "function": "type_show.22644",
+      "current_status": "absent"
+    },
+    {
+      "function": "get_file.16398",
+      "current_status": "absent"
+    },
+    {
+      "function": "inet_sk_get_local_port_range",
+      "current_status": "rejected"
+    },
+    {
+      "function": "udp_pernet_table_free",
+      "current_status": "absent"
+    },
+    {
+      "function": "udp_unicast_rcv_skb",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "udp_connect",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "raw_rcv_skb",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "__bpf_redirect",
+      "current_status": "incomplete"
+    },
+    {
+      "function": "netns_bpf_prog_query",
+      "current_status": "rejected"
+    },
+    {
+      "function": "scm_stat_add",
+      "current_status": "rejected"
+    },
+    {
+      "function": "bpf_get_netns_cookie_sk_msg",
+      "current_status": "rejected"
+    },
+    {
+      "function": "rtnl_net_dev_unlock",
+      "current_status": "absent"
+    }
+  ],
+  "body_definition": "libbpf func_info submitted to normal load; prepared ELF functions if load preparation failed",
+  "scope": "normal BPF_PROG_LOAD; JIT invoked by kernel; no trusted retry, JIT object export, AOT link or workload boot"
+}
