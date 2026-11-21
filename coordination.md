@@ -8839,3 +8839,20 @@ the result -- my own discipline, nothing added to the system. Designed here so i
 **Why one object and one guest, rather than a small live:** a live re-plans and re-splits; one object is a single load with a
 single receipt, so a failure is unambiguous. If it loads, the live is worth 8 GiB; if it does not, the image is still wrong
 and the live would only re-measure that at hundreds of times the cost.
+
+## 2026-11-21 06:55Z: CORE -- relink submitted as job 1804 (shell-level make did not survive; queued instead)
+
+The first attempt ran `make ... inputs/aot.vmlinux` directly from the turn shell and left no process and no artifacts -- the
+turn shell is copied, so a long foreground make does not persist there. Rather than repeat that, the relink is submitted
+through the tree's own queue, which is also what gives a job id to depend on:
+
+```
+python3 -m tools.jobs submit --heavy --lane CORE --memory-gib 40 --cwd /workspaces/repository \
+  make -f tools/aot/tree.mk T=<tree> RUNG=04-isolation JOBS=16 <tree>/inputs/aot.vmlinux
+-> {"job": "1804"}
+```
+
+**Job 1804 is the dependency:** it relinks `inputs/aot.vmlinux` only -- `make` re-runs the single
+`tools.aot.build ... --link-only --jobs 16` recipe because `LINK_CODE` (which contains the patched `build.py`) is newer than
+the image; no `config`, no unit lowering, no census. Its acceptance test is fixed: `btf-datasec-check.py` on the rebuilt
+image must read **0** violations (15 today).
