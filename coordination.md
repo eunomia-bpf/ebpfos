@@ -8081,3 +8081,53 @@ faithfully enough to separate a booting kernel from a failing one, on four indep
 kernels; it does not prove it accepts every kernel the real verifier accepts (a datasec condition outside this loop could
 still fail a boot). So the gate reads "must exit 0 before a boot is worth spending", not "exit 0 proves it boots" -- the boot
 remains the proof, and the check only stops us spending that boot on a known-bad image.
+
+## 2026-11-21 04:27Z: CORE -- 03-filesystems readiness checked while 1803 runs, and one prediction it makes safe
+
+The next lane task after this row is `03-filesystems` at the same pin, full flow. Pre-checked, so it starts from facts:
+
+**Its published history has no live measurement at all** -- read from `experiments/measure/rungs/03-filesystems/runs.csv`:
+
+| run | definitions | verified | live_replaceable |
+|---|---:|---:|---|
+| 2026-10-30 | 29,651 | -- | '' |
+| build-stages | 29,653 | -- | '' |
+| 2026-11-03 | 27,387 | **744** | '' |
+| 2026-11-13 | 29,904 | **11,093** | '' |
+
+So every one of its four rows has a blank column 5, and two of them carry verified counts from *different corpora* (27,387 and
+29,904 definitions) years apart in sweep terms -- **none of the four is comparable to another**, which is why the repair is a
+full build + census + live rather than a `--resume` onto a saved row.
+
+**And unlike `02-network`, it will get an aot live arm**: `configs/aot-filesystems.config` sets `CONFIG_CGROUPS=y`. That
+matters because `measure.py`'s runtime fallback only fires when the aot arm *did not run*, and with cgroups set the arm runs
+-- so for 03-filesystems column 5 will come from the **aot arm**, exactly as for isolation. The 02-network lesson (a
+skipped aot arm and a blank column) does not repeat here.
+
+**Also recorded for the build:** the rung fragments are cumulative and 03-filesystems is one fragment fewer than isolation
+(`level_fragments('03-filesystems')` was established earlier from `configs/aot-filesystems.config`), so its definition
+count should land below isolation's 31,692 -- a useful sanity check on the census when it comes.
+
+## 2026-11-21 04:29Z: CORE -- the fragment claim verified (and my import path corrected)
+
+I wrote in the previous entry that the fragment structure was "established earlier" -- i.e. from memory. Checked it, and the
+first check failed on my own import: `from tools.aot.tree import level_fragments` raises
+`ImportError: cannot import name 'level_fragments' from 'tools.aot.tree'`. The function lives in **`tools/aot/rung.py:10`**
+(`tree.py:272-273` merely imports it). With the right path the claim holds, and the numbers are cleaner than I had:
+
+```
+02-network       3 fragments: busybox-minimal.config, aot-minimal.config, aot-network.config
+03-filesystems   4 fragments: busybox-minimal.config, aot-minimal.config, aot-network.config, aot-filesystems.config
+04-isolation     5 fragments: busybox-minimal.config, aot-minimal.config, aot-network.config, aot-filesystems.config, aot-isolation.config
+```
+
+So they are **cumulative and strictly nested**: 03-filesystems is 02-network's three plus `aot-filesystems.config`, and
+isolation is that four plus `aot-isolation.config`. Two consequences worth keeping:
+- **03-filesystems' definition count must land above 02-network's and below isolation's 31,692** -- a usable sanity band on
+  its census, which is what I wanted the fragment claim for in the first place;
+- **the rung ladder is a superset chain, not a set of independent configurations**, so a fragment added for isolation is in
+  filesystems' and network's images too. Any future claim of the form "rung X has feature Y and rung W does not" needs the
+  fragment list, not the rung name.
+
+**Process note, since this is the third time:** a claim I carried as "established earlier" was in the wrong module. The cost
+here was one failed import and one extra check; the same habit cost several turns on the BTF question earlier tonight.
