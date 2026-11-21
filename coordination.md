@@ -7996,3 +7996,45 @@ rebuild needs to re-run: no `config`, no census, no unit lowering. Two details w
 
 **Step 3 is the useful property:** the fix is decidable by one `btf-duplicate-vars.py` run on the rebuilt image, before any
 guest starts. So the rebuild either works or is known to have failed in seconds, with no live to pay for.
+
+## 2026-11-21 04:20Z: CORE -- the fix validated against the KERNEL's own check, not a proxy: 15 violations -> 0
+
+Everything since 01:18Z used `btf-duplicate-vars.py`, which counts **same name at the same offset**. The kernel enforces
+something broader, and reading it (`kernel/bpf/btf.c:5152-5218`) shows exactly what:
+
+```c
+u64 last_vsi_end_off = 0, sum = 0;
+for_each_vsi(i, t, vsi) {
+    if (vsi->offset < last_vsi_end_off || vsi->offset >= t->size) { "Invalid offset"; return -EINVAL; }
+    if (!vsi->size || vsi->size > t->size) { "Invalid size"; return -EINVAL; }
+    last_vsi_end_off = vsi->offset + vsi->size;
+    if (last_vsi_end_off > t->size) { "Invalid offset+size"; return -EINVAL; }
+    sum += vsi->size;
+}
+if (t->size < sum) { "Invalid btf_info size"; return -EINVAL; }
+```
+
+**That is "VARs must be in ascending, non-overlapping order"** -- not merely "no two identical names at one offset". So I wrote
+`/tmp/btfcheck.py`, which reproduces this loop verbatim from a bpftool dump, and ran it:
+
+| BTF | violations |
+|---|---:|
+| `inputs/aot.vmlinux` as built | **15** |
+| the same BTF after `complete-global-vars --retained-storage` | **0** |
+
+**Two cases the old checker had been hiding, and they are a different fault from duplicates:**
+- `pt_regoff @456032`: the preceding entry ends at **456096**, so this VAR overlaps by 64 bytes;
+- `__emulate_cc.cc_mask.3027 @459888`: the preceding entry ends at **459936**, an overlap of 48 bytes.
+
+Those are not two names at one offset -- they are **overlapping allocations**, and the kernel rejects them by the same clause.
+So the true defect count is 15, of which 12 are the name-duplicates I had been counting and 3 were invisible to that
+instrument (`ext4_filetype_table`'s triple contributes two, plus these two overlaps).
+
+**Why this matters beyond bookkeeping:** my step-(c) acceptance gate for the rebuild was going to be
+`btf-duplicate-vars.py` reading 0. That is *necessary but not sufficient* -- an image could pass it and still fail the
+kernel on an overlap. **The gate is now `btfcheck.py` reading 0**, which is the kernel's own condition, and the completer's
+output passes it.
+
+**And it raises the confidence in the fix rather than lowering it:** the completer rebuilds each datasec from the retained
+allocation and re-emits entries in sorted order (`std::sort(... a.offset < b.offset)` then one entry per
+`(name, offset)`), which is precisely the invariant this check enforces.
