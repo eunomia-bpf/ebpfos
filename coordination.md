@@ -7400,3 +7400,39 @@ than merely cautious:
 **The ordering that follows, for whoever schedules it:** job 1803 finishes and publishes -> the patch lands (one commit) ->
 **one** image rebuild -> boot -> a live that can publish a real column 5. Applying the patch before 1803 finishes buys nothing
 and risks the attempt.
+
+## 2026-11-21 03:02Z: CORE -- a historical control that my explanation does NOT yet cover: the 11-14 isolation image has 0 duplicates
+
+I went looking for a control -- a *working* isolation image with a duplicate-free BTF -- and found one that argues against my
+explanation being complete:
+
+```
+$ extract-vmlinux raw/isolation-image-20261114T1502.bzImage   # 41,892,016 B, 11-14 15:02
+$ btf-duplicate-vars.py -> same name at the same offset: 0
+```
+
+So **an isolation AOT image built on 11-14 has no duplicate pairs at all**, while today's has 12. And the two obvious
+suspects do not distinguish them:
+
+| suspect | 11-14 image | today's image |
+|---|---|---|
+| `if not link_only and pahole and native_ir` in `build.py` | **present** (since `7301e569df`, 11-14 09:33) | present |
+| `--pahole scripts/pahole-globals.sh` in the aot rule | present (both rules have always passed the same) | present |
+| the completer's dedup source (`append_static_vars.cpp`) | **pre-fix** (last touched 11-12) | post-`35f60a0548` |
+
+**So "link-only skips the completer" is true but not sufficient**: it has been true since 11-14 09:33, and an image built
+after that has 0 duplicates. Something else changed between 11-14 15:02 and 11-20 20:17 that *creates* the duplicate --
+most likely in pahole's inputs (the DWARF: a `__weak`/strong pair compiled twice, an LTO/IBT change, or a config or
+toolchain difference) rather than in the completion step.
+
+**What this changes about the fix:** nothing about the *mechanism* -- running the completer on today's BTF takes 12 to 0,
+measured twice with a positive control. But my claim "the fix removes the cause" is too strong; the accurate claim is
+**"the completer is what removes this class whenever pahole emits it, and pahole only started emitting it after 11-14"**.
+**And that leaves a real, open question worth naming: what changed on the input side, and does it affect the Native image
+too?** Native measures 0 today, so the difference is aot-specific -- which is itself information, since both rules pass the
+same `--pahole`.
+
+**Next check when the tree is free (it is not now -- job 1803 holds it):** diff the 11-14 build's `kernel.config`, pahole
+binary and `linked-ir.bc` against today's, since those are the three inputs that could make pahole emit two DIEs for one
+address. I am recording this as an open question rather than closing it with a guess, because the previous three
+explanations I gave for this defect each needed correcting.
