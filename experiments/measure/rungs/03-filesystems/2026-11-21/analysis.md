@@ -24,7 +24,7 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | compiled | 30738 |
 | running_ebpf_from_boot | 30737 |
 | verified | 20539 |
-| live_replaceable | unknown |
+| live_replaceable | 28132 |
 | native | 1 |
 
 Each timed workload beside the output comparison it ran with. A mismatch is reported here and refuses nothing; the paper takes the `matched` rows:
@@ -39,6 +39,14 @@ Each timed workload beside the output comparison it ran with. A mismatch is repo
 | boot | aot | virtio | True | 1 |  |  |  |
 | boot | aot | network | True | 1 |  |  |  |
 | boot | aot | filesystems | True | 1 |  |  |  |
+| live | runtime | during.txt | 1 |  |  |  |  |
+
+Live-replaceable by body tier (a trusted body met no verifier):
+
+| Tier | Definitions | Live-replaceable | With a transaction |
+|---|---:|---:|---:|
+| verified | 20539 | 18664 | 18664 |
+| trusted | 10198 | 9468 | 9468 |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -65,17 +73,29 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 Recorded entries by tier: trusted 7722 unknown 2477 verified 20539.
 
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1943 |
+| aot_outside_core_text | 20 |
+| runtime_hang | 6 |
+
 Observed failures:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
 | loading | pipeline_bug_-524 | 1 | bpf_ebpfos_x86_wbnoinvd |
+| replacement | load_error:-524;missing_unique_source_copy_coverage;replacement transaction reported failures: returncode=-524, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/live/aot | 1 | bpf_ebpfos_x86_wbnoinvd |
 
 Unavailable per-definition evidence:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
+| replacement | missing_unique_source_copy_coverage | 28132 | IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf |
 | loading | missing_recorded_diagnostic | 10198 | IO_APIC_get_PCI_irq_vector; ____ip_mc_inc_group; ____sys_recvmsg |
+| replacement | missing_same_image_transaction_receipt | 1963 | __absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin |
+| replacement | missing_publication_record;missing_unique_source_copy_coverage;replacement transaction reported failures: returncode=-524, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/live/aot | 642 | BUG_func; ___gnet_stats_copy_basic; ___slab_alloc |
 
 Result: passed.
 
@@ -83,14 +103,37 @@ Limits: installed eBPF from boot is image placement, not a call witness for ever
 
 Conclusion: The workload comparison observations are retained; output equality is not a measurement precondition.
 
-Census1899 completed at22:56:13 UTC on kernelc6426300d8: all19 batches
-collected30738 entry rows, with20539 normal-verifier acceptances. Host reader
-1900 published column4 from that retained census and the export fallback,
-without rerunning boot or live. Incomplete, budget-exceeded and infrastructure
-outcomes remain separate from rejections and admissions. The census records
-Native4842496B/mtime_ns1795297597484510119; its incremental preparation
-updated the Native image after the earlier boot comparison. The AOT image
-remains6484992B/mtime_ns1795296778476572299. The original boot observations
-remain in the saved raw folder; this later Native timestamp is not substituted
-for their input record. Manual object load1898 is retained in manual-load.csv
-and is a trusted load/publication observation, not a normal-verifier result.
+Completed filesystems run, kernelc6426300d8, one persistent build:
+
+| Stage | Job | Outcome |
+| --- | --- | --- |
+| build and differential boot | 1894 then1897 | Source membership fix314bdbf292; continuation boot rc0; four workload outputs/stderr and console match Native |
+| one-object guest load | 1898 | trusted exit_rcu object; link/receipt0; published/restored1/1; no probe_loading or Invalid offset |
+| normal verifier census | 1899 | 19batches/30738entry rows;20539 accepted; incomplete/budget/infrastructure outcomes retained |
+| census publication | 1900 | retained reader rc0; no boot or guest replay |
+| 8192MiB live guests | 1901 | queued make rc2; both transaction aggregates retain returncode-524; successful per-definition outcomes still published |
+
+Live used split14 and5workers on the fixed workloads, without an image
+rebuild. Its own image-inputs.json records AOT6484992B/mtime_ns
+1795296778476572299 and Native4842496B/1795297597484510119. The Native
+timestamp changed in census preparation, after the earlier boot comparison;
+the original boot's input observations remain historical and are not replaced.
+
+The final AOT live-replaceable column is28132. Runtime/AOT aggregate entry
+publication/restoration counters are28146/28132 respectively, with matching
+restoration counters and publication/restoration errors0. Both aggregates
+also retain pipeline_bugs1 and returncode-524 for
+bpf_ebpfos_x86_wbnoinvd. The report's live_status/runtime_status remain
+failed even though image-tiers status is passed; this is not an all-pass
+transaction. The642 other definitions with missing publication records in
+the affected transaction remain explicit in failure-classes.csv. No whole
+live replay or extra image was made to hide the partial outcome.
+
+The verified/trusted split in the table above uses the normal census labels;
+it does not claim that each live load ran the verifier again. Successful
+receipts without unique source-copy coverage retain that limitation. The
+runtime during.txt comparison is recorded; the table supplies no matching
+AOT during.txt observation. Manual load evidence remains in manual-load.csv
+and its archived guest output. The conclusion is the six measured numbers
+and these execution limits, with the frozen settings and counting definitions
+unchanged.

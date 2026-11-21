@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "stage": "live",
+  "error": "replacement transaction reported failures: returncode=-524, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/live/runtime",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "step_seconds": 2566.9287013390567,
+  "completed_items": [],
+  "timestamp": "2026-11-21T23:42:14.107612+00:00",
+  "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/image-inputs.json",
+  "repository": {
+    "commit": "034352e007bb9f6d040c01ef657f8a77df9ae0f7",
+    "drafts": ""
+  },
+  "images": [],
+  "stage_use": "fresh+retained",
+  "image_identity": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 6484992,
+      "mtime_ns": 1795296778476572299,
+      "mtime": "2026-11-21T21:32:58+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 168526568,
+      "mtime_ns": 1795296767631586030,
+      "mtime": "2026-11-21T21:32:47+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 4842496,
+      "mtime_ns": 1795290648892223769,
+      "mtime": "2026-11-21T19:50:48+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 147080808,
+      "mtime_ns": 1795290642412236176,
+      "mtime": "2026-11-21T19:50:42+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    }
+  ],
+  "source_state_observation": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+    "record": {
+      "repository": {
+        "commit": "ce48b2079ab93a184ab75ee6bbc18d12d2ffb513",
+        "status": " M experiments/case5-verified-view/census1502-analysis.md\n M kernel\n"
+      },
+      "kernel": {
+        "commit": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "status": ""
+      }
+    },
+    "scope": "configuration-time source record; image producer unestablished"
+  },
+  "kernel_pin": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "input_use": "unrecorded",
+  "image_observations": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/image-observations.csv"
+}
