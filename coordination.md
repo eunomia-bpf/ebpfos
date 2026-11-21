@@ -8481,3 +8481,38 @@ same `str(failure)` cause** -- overwriting whatever the runtime arm had already 
 
 **Why this happened:** I read the inner per-arm except (996-1011) and generalised it to the outer one, which wraps the whole
 loop rather than one arm. The prediction's *shape* survived; one *cell's* description did not.
+
+## 2026-11-21 05:16Z: CORE -- CORRECTION 3: column 5 will be BLANK, not 0 -- `failed_live` sets `value=''`
+
+My prediction has said "column 5 = 0" since 02:09Z and repeated it every turn. Reading the two functions exactly, it is
+**blank**:
+
+```python
+# definition_rows (measure.py:404-411)
+outcome = live.get(name) if live is not None else None
+replaceable, live_cause = '', outcome['cause'] if outcome is not None else ''
+if live is not None and booted and tier != 'unknown':
+    if outcome is not None:
+        replaceable, live_cause = outcome['value'], outcome['cause']
+
+# summary_rows (measure.py:431-436)
+if key == 'live_replaceable':
+    return sum(r[key] or 0 for r in rows) if any(r[key] != '' for r in rows) else ''
+```
+
+The failure path fills `failed_live = {fn: dict(value='', cause=str(failure))}`, so **every** row's `live_replaceable` is
+`''`; `any(r[key] != '')` is therefore **False**, and the summary returns `''` -- a **blank cell**.
+
+**So the corrected, final set of outcomes is:**
+- **column 5 = blank** (not 0), with a per-row `live_cause` naming the `FileNotFoundError`;
+- `live_status` = `failed`; `live_path` = `aot`;
+- `stages/aot-live.csv` = `failed` with that cause;
+- `stages/runtime.csv` = `failed` as well (republished by the outer handler);
+- the 12 name-duplicates + 3 overlaps remain the image's defect, unchanged.
+
+**Why "blank" matters, and it is the lesson of the night inverted:** at 01:18Z I distinguished "0-with-cause" from "blank"
+and argued the failing live would give the *former* because the aot arm ran. It ran, but its per-definition values are
+empty, so the cell is the *latter* -- **the same visible blank as the 23:50 pre-live publish**, differing only in the
+per-row `live_cause` and in `live_status`. So **the summary cell alone cannot distinguish "no live ran" from "a live ran and
+published nothing"**; only `live_status`/`live_cause` can. That is worth stating in the row's own analysis, because the two
+are very different facts about the image.
