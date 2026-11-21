@@ -4520,3 +4520,25 @@ claim or causal attribution. Config/evidence are in
 `paired-profile-csv-cleanup-20261119.json` and
 `raw/paired-profile-csv-control-20261119/`. The frozen kernel/compiler,
 measurement definitions, benchmark settings, paper, story and design stay.
+
+
+## Relinked isolation performance scheduling, 2026-11-21
+
+Job1860 retained four completed alternating fork pairs, each300,000 forks,
+then was cancelled when CORE1861–1863 overlapped its CPU0–3 window. These
+rows are preserved in pairs-20261121-contended.csv with kernel c6426300d8,
+matched 04-isolation column/census1802 and each arm's actual image size/mtime.
+They are a contended diagnostic, not the requested ten idle-host pairs.
+Pueue kill left step_profile2991630 alive; only its proven descendant tree
+was terminated and recorded in the run's cancelled-processes.json. The
+case2 guest was preserved. No source, image or raw output was deleted.
+
+Independent job1877/trial1795274753512451222 now runs the original ten-pair
+fork/syscall cohort after other guests ended, with individual vCPU pinning,
+PERF_PREPARED_TOOLS=1 and image/host records. Dry-run returns0. No aggregate
+performance result is yet published for1877. Source/live record identities
+are distinct: coordinator reports1832's relinked-image live succeeded, while
+its report-only1859 returned1. No published live-column number is inferred.
+Malformed/duplicate coordinator jobs1864–1876 are stashed; proper fork and
+file-stat profiles have four successful make previews in the existing reader
+manifest and will be independently submitted after1877's idle window ends.

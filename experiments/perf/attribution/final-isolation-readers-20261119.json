@@ -1424,13 +1424,13 @@
       }
     ],
     "performance": {
-      "job": 1860,
-      "trial": "1795274349135707318",
-      "run": "20261121-relinked-isolation-exclusive",
+      "job": 1877,
+      "trial": "1795274753512451222",
+      "run": "20261121-relinked-isolation-idle",
       "dry_run_returncode": 0,
-      "state": "running; no completed pair result yet",
-      "matched_column": "04-isolation AOT from boot / own Native; relink1804; upstream-verifier census1802; live1832 failed, not a completed live column",
-      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-exclusive"
+      "state": "running after all other guests ended; keep CPU0-3 idle",
+      "matched_column": "04-isolation AOT from boot / own Native; relink1804; upstream-verifier census1802; live1832 success per coordinator, publication1859 failed separately",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-idle"
     },
     "pending_profiles": [
       {
@@ -1444,7 +1444,7 @@
           "PERF_PREPARED_TOOLS": "1"
         },
         "dry_run_returncode": 0,
-        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+        "state": "dry-run0; submit independently after idle1877; queued malformed CORE1865+ is stashed"
       },
       {
         "run": "20261121-relinked-isolation-fork",
@@ -1457,7 +1457,7 @@
           "PERF_PREPARED_TOOLS": "1"
         },
         "dry_run_returncode": 0,
-        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+        "state": "dry-run0; submit independently after idle1877; queued malformed CORE1865+ is stashed"
       },
       {
         "run": "20261121-relinked-isolation-file-stat",
@@ -1470,7 +1470,7 @@
           "PERF_PREPARED_TOOLS": "1"
         },
         "dry_run_returncode": 0,
-        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+        "state": "dry-run0; submit independently after idle1877; queued malformed CORE1865+ is stashed"
       },
       {
         "run": "20261121-relinked-isolation-file-stat",
@@ -1483,8 +1483,37 @@
           "PERF_PREPARED_TOOLS": "1"
         },
         "dry_run_returncode": 0,
-        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+        "state": "dry-run0; submit independently after idle1877; queued malformed CORE1865+ is stashed"
       }
-    ]
+    ],
+    "performance_history": [
+      {
+        "job": 1860,
+        "trial": "1795274349135707318",
+        "run": "20261121-relinked-isolation-exclusive",
+        "dry_run_returncode": 0,
+        "state": "cancelled as contended diagnostic after CORE1861-1863 overlapped; all raw retained",
+        "matched_column": "04-isolation AOT from boot / own Native; relink1804; upstream-verifier census1802; live1832 success per coordinator, publication1859 failed separately",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-exclusive"
+      }
+    ],
+    "coordinator_queued_duplicates": {
+      "stashed_jobs": [
+        1864,
+        1865,
+        1866,
+        1867,
+        1868,
+        1869,
+        1870,
+        1871,
+        1872,
+        1873,
+        1874,
+        1875,
+        1876
+      ],
+      "reason": "duplicate perf; missing profile image/workload/prepared-tools and nonmatching per-arm run names; replace with independent correct submissions after1877"
+    }
   }
 }

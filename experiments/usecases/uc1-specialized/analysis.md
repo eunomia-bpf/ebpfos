@@ -1339,5 +1339,6 @@ and make previews pass; these failures are the real KVM validation outcome.
 The next case4 run needs an already-compatible observer under the no-compilation
 instruction. Precise per-request selection and the full large-application case
 remain open. Raw failures are retained; there is no successful case4 number
-for this relinked image. Job1860 runs the independent idle-host performance
-cohort; profiles follow it without dependency chains.
+for this relinked image. Job1860 was cancelled as a contended diagnostic after overlapping CORE jobs.
+Independent job1877 now runs the idle-host performance cohort; profiles follow
+it without dependency chains.
