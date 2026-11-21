@@ -6136,3 +6136,29 @@ branch does not address them.
 
 The distinction matters if anyone decides to re-run: an expectation of +850 is checkable, an expectation of +667 or
 +2,173 is not. Measured, recorded, and no number in the published row changes.
+
+## 2026-11-21 00:06Z: CORE -- the residual incomplete is per-definition and uniform; 1799's was per-batch. That is the whole difference
+
+The comparison that settles what 1802 changed, measured on both censuses' own `incomplete.json`:
+
+| | 1799 (`T205516Z`) | 1802 (`T215758Z`) |
+|---|---:|---:|
+| `incomplete` | 15,163 | **2,193** |
+| batches affected | **7 of 19, each 100% incomplete** | **19 of 19, 1-157 each** |
+| worst batch | 2,007 of 2,007 | 157 |
+| `load_error -62` share | 1,304 of 15,163 | 2,039 of 2,193 |
+
+So in 1799 the loss was **structural**: seven batches produced no `loads.csv.gz` at all (`RuntimeError: run guest
+incomplete`, `RT_COMPONENT_COMPLETE` never seen) and every one of their ~13,900 definitions became `incomplete`. In 1802
+every batch classified, and what remains is a **per-definition** residue -- the load was still in flight when its worker
+was signalled -- spread evenly (min 1, max 157 across all 19 batches).
+
+**That is why the two censuses are not comparable casuistically:** 1799's number was depressed by a harness failure with a
+single cause and a single fix (batch width, CONFIGS' `4c0f229d85`); 1802's residual is the loader's own signal accounting
+and would need a different change (a longer `--timeout`, fewer workers, or a smaller batch), which is a separate decision
+from anything about the kernel or the image.
+
+**And it is why 20,980 is trustworthy as a floor:** not one batch is wholly missing, `accepted.json` equals
+`entries.csv`'s verified rows exactly, and the rejection classes match 1799's six in the same proportions. The number is
+a measurement of the 21:47 base, with ~850 RCU-class definitions as the one identified headroom toward a census at
+`a8b5e8dcc9`.
