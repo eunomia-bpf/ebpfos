@@ -856,8 +856,11 @@ resumption/drain, atomic code+data migration, CALL/provider binding or full Linu
 concurrency/native/compiler/JIT closure is claimed.
 
 Focused validation: `lake build Core.ThreadScheduling --wfail` PASS on will,
-Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows in
-the queued build record; no image/kernel build, guest run or audit was started.
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1114/trial1795286371993765302, returncode0. Log:
+`/workspaces/store/queue/job-1114/trials/1795286371993765302/worker.log`.
+Replacement and transitive imports built successfully before push.
+No image/kernel build, guest run or audit was started.
 
 All names below have prefix `Replacement.ThreadScheduling`; implementation is
 the Core file above, checked by focused/full Replacement targets. Native code/

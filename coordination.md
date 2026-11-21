@@ -9479,3 +9479,42 @@ Original core theorem files/formal design unchanged; no runtime gate/check,
 stack-depth rule, guest/native test, image/kernel build or audit added.
 Focused Core/Instances PASS. Full lake build --wfail1113/trial
 1795285065695555362 SUCCESSrc0 (147 targets), Lean4.19.0 on will, before push.
+
+## KOPS 2026-11-21: logical contexts migrate, physical store buffers stay put
+
+Added30 theorems in Core.ThreadScheduling, exported by Core. One canonical
+context per logical thread owns registers/types/code/PC/stack/frames; injective
+CPU assignment prevents cloned running contexts. Projection reuses existing
+InterleavedCalls. Locality follows from actual instructions, and commit_simulation
+derives the EXACT original next projection, not an assumed scheduler bridge.
+Root proof authority follows logical identity during the operation interval,
+not a permanent scope/version bound to a CPU or owner.
+
+Program/switch/migration/flush steps preserve all saved/running thread typing
+for finite/infinite interleavings. Switch/migration never move or clear physical
+CPU buffers. pending_write_after_migration derives old queued value committing
+from the ORIGINAL CPU after a different context occupies it. All-writer delayed-
+commit guarantees remain required for common functional invariants. Same run
+projects to actual physical TSO; infinite scheduling idles imply no progress.
+
+Resource-only migration reuses original RuleSelection metadata: selected origin,
+scope/provider and residency follow the logical operation to its destination CPU.
+Preemption keeps saved context AND active lease; original Unreferenced still
+excludes retiring that provider. This is not native reference/queued-hook
+accounting or a proof every machine CALL obeys the selected provider map.
+
+Native c642 context_switch core.c5337, __switch_to_asm entry_64.S177-217 and
+switch_to.h9-51 are source navigation, not proved register/save/restore bytes.
+Raw model scheduling permits pending stores; it does NOT prove native per-thread
+migration ordering without real lock/release-acquire/fence handoff. Schema/live,
+root body certificates, external typed/stable writers, native stacks/lifetime,
+IRQ/NMI/CPU-local resources, task creation/root boundaries and source/compiler/
+JIT/dispatch binding remain explicit. Strong all-root modeled body assumption
+is unchanged and NOT discharged for Linux. No full concurrency closure claimed.
+
+All30 source/test/premise rows mapped. No runtime gate, limit, checker, image/
+kernel build, native/guest test or audit; original theorem files and formal design
+unchanged. Focused Core.ThreadScheduling PASS. Full lake build --wfail1114/trial
+1795286371993765302 SUCCESSrc0 (148 targets), Lean4.19.0 on will, before push.
+Next: unify these scheduler/call transitions with captured-choice execution
+traces, then the native/JIT instruction fragment bridge, retaining named premises.
