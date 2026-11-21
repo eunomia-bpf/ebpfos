@@ -33,7 +33,12 @@
         "RUNG=01-minimal",
         "JOBS=12",
         "CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
-        "verified-census"
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-01-minimal-restored-census-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=7538567c23",
+        "IMAGE_TARGETS=verified-census",
+        "image"
       ],
       "dry_run_argv": [
         "make",
@@ -46,13 +51,18 @@
         "RUNG=01-minimal",
         "JOBS=12",
         "CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
-        "verified-census"
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-01-minimal-restored-census-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=7538567c23",
+        "IMAGE_TARGETS=verified-census",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-minimal-census-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-minimal-census-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "kernel_setup_argv": [
         "git",
@@ -62,8 +72,10 @@
         "--detach",
         "7538567c23"
       ],
-      "kernel_setup_when": "After coordinator writes 01-minimal restored, before this single census; do not run during1899 or03 live",
-      "publication_note": "Use retained01 boot raw measure-20261119T055228Z with its original identity and actual new verification_census; publish column4 through tools.eval measure, then minimal census done. No compile/boot replay."
+      "kernel_setup_when": "Handled inside image-wait after the restored marker, before the retained census; no checkout while03 live runs.",
+      "publication_note": "Use retained01 boot raw measure-20261119T055228Z with its original identity and actual new verification_census; publish column4 through tools.eval measure, then minimal census done. No compile/boot replay.",
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
+      "kernel_revision": "7538567c23"
     },
     {
       "id": "case1-legacy-pairs",
@@ -94,6 +106,9 @@
         "PERF_RUN=20261121-restored-case1-legacy-pairs",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PIN_VCPUS=1",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -106,23 +121,30 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case1-legacy-pairs",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261121-restored-case1-legacy-pairs",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PIN_VCPUS=1",
-        "perf-image-symbols",
-        "perf-pairs",
-        "perf-paired-contention"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-image-symbols perf-pairs perf-paired-contention",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case1-legacy-pairs-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case1-legacy-pairs-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-fork-native",
@@ -153,6 +175,9 @@
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_RUN=20261121-restored-fork",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -163,22 +188,31 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-fork-native",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_RUN=20261121-restored-fork",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-fork-native-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-fork-native-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-fork-aot",
@@ -209,6 +243,9 @@
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_RUN=20261121-restored-fork",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -219,22 +256,31 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-fork-aot",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_RUN=20261121-restored-fork",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-fork-aot-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-fork-aot-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-fork-compare",
@@ -263,6 +309,9 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_RUN=20261121-restored-fork",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -273,20 +322,29 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-fork-compare",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_RUN=20261121-restored-fork",
-        "perf-dynamic-compare"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-compare",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-fork-compare-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-fork-compare-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-file-stat-native",
@@ -317,6 +375,9 @@
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=file-stat",
         "PERF_RUN=20261121-restored-file-stat",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -327,22 +388,31 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-file-stat-native",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=file-stat",
         "PERF_RUN=20261121-restored-file-stat",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-file-stat-native-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-file-stat-native-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-file-stat-aot",
@@ -373,6 +443,9 @@
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=file-stat",
         "PERF_RUN=20261121-restored-file-stat",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -383,22 +456,31 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-file-stat-aot",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=file-stat",
         "PERF_RUN=20261121-restored-file-stat",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-file-stat-aot-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-file-stat-aot-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-file-stat-compare",
@@ -427,6 +509,9 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_RUN=20261121-restored-file-stat",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -437,20 +522,29 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-file-stat-compare",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_RUN=20261121-restored-file-stat",
-        "perf-dynamic-compare"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-compare",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-file-stat-compare-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-file-stat-compare-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-map-0-native",
@@ -483,6 +577,9 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=0",
         "PERF_RUN=20261121-restored-map-0",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -493,24 +590,33 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-0-native",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=0",
         "PERF_RUN=20261121-restored-map-0",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-map-0-native-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-map-0-native-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-map-0-aot",
@@ -543,6 +649,9 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=0",
         "PERF_RUN=20261121-restored-map-0",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -553,24 +662,33 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-0-aot",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=0",
         "PERF_RUN=20261121-restored-map-0",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-map-0-aot-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-map-0-aot-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-map-256-native",
@@ -603,6 +721,9 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=256",
         "PERF_RUN=20261121-restored-map-256",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -613,24 +734,33 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-256-native",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=256",
         "PERF_RUN=20261121-restored-map-256",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-map-256-native-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-map-256-native-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-map-256-aot",
@@ -663,6 +793,9 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=256",
         "PERF_RUN=20261121-restored-map-256",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -673,24 +806,33 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-256-aot",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=256",
         "PERF_RUN=20261121-restored-map-256",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-map-256-aot-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-map-256-aot-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-map-4096-native",
@@ -723,6 +865,9 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=4096",
         "PERF_RUN=20261121-restored-map-4096",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -733,24 +878,33 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-4096-native",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=native",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=4096",
         "PERF_RUN=20261121-restored-map-4096",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-map-4096-native-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-map-4096-native-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case5-legacy-map-4096-aot",
@@ -783,6 +937,9 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=4096",
         "PERF_RUN=20261121-restored-map-4096",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
         "sh",
         "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
@@ -793,24 +950,33 @@
         "make",
         "-n",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-4096-aot",
         "PYTHON=python3",
+        "RUNG=04-isolation",
         "JOBS=24",
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_PREPARED_TOOLS=1",
         "PERF_PROFILE_IMAGE=aot",
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PROFILE_SECONDS=300",
         "PERF_PROFILE_PAGES=4096",
         "PERF_RUN=20261121-restored-map-4096",
-        "perf-dynamic-profile"
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-dynamic-profile",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case5-legacy-map-4096-aot-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case5-legacy-map-4096-aot-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case2-memerr-normal",
@@ -828,8 +994,10 @@
         "24",
         "--",
         "make",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -840,13 +1008,22 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-memerr-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-memerr-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
       "dry_run_argv": [
         "make",
         "-n",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -857,14 +1034,23 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-memerr-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-memerr-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case2-memerr-normal-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case2-memerr-normal-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case2-scalar-normal",
@@ -882,8 +1068,10 @@
         "24",
         "--",
         "make",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -894,13 +1082,22 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-scalar-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-scalar-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
       "dry_run_argv": [
         "make",
         "-n",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -911,14 +1108,23 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-scalar-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-scalar-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case2-scalar-normal-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case2-scalar-normal-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case2-frame-overrun-normal",
@@ -936,8 +1142,10 @@
         "24",
         "--",
         "make",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -948,13 +1156,22 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-frame-overrun-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-frame-overrun-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
       "dry_run_argv": [
         "make",
         "-n",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -965,14 +1182,23 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-frame-overrun-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-frame-overrun-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case2-frame-overrun-normal-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case2-frame-overrun-normal-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case2-uninit-slot-normal",
@@ -990,8 +1216,10 @@
         "24",
         "--",
         "make",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -1002,13 +1230,22 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-uninit-slot-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-uninit-slot-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
       "dry_run_argv": [
         "make",
         "-n",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -1019,14 +1256,23 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-uninit-slot-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-uninit-slot-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case2-uninit-slot-normal-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case2-uninit-slot-normal-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     },
     {
       "id": "case2-logic-normal",
@@ -1044,8 +1290,10 @@
         "24",
         "--",
         "make",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -1056,13 +1304,22 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-logic-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-logic-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
       "dry_run_argv": [
         "make",
         "-n",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
         "-f",
-        "experiments/perf/attribution/perf.mk",
+        "tools/aot/tree.mk",
         "T=/workspaces/store/trees/edit-loop-native",
         "PYTHON=python3",
         "JOBS=12",
@@ -1073,14 +1330,23 @@
         "PERF_VERIFY_LOAD_JOBS=4",
         "PERF_VERIFY_TIMEOUT_SECONDS=600",
         "PERF_RUN=20261121-restored-case2-logic-normal",
-        "perf-m10-component-verify"
+        "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+        "RUNG=04-isolation",
+        "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-logic-normal-restored-20261121",
+        "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "TIMEOUT=0",
+        "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+        "IMAGE_TARGETS=perf-m10-component-verify",
+        "image"
       ],
-      "dry_run_log": "results/dry-restored-case2-logic-normal-20261121.log",
+      "dry_run_log": "results/dry-marker-restored-case2-logic-normal-20261121.log",
       "state": "prepared_not_submitted",
       "dry_run_result": {
         "returncode": 0,
-        "scope": "make -n command expansion on current filesystems tree; no guest, compiler or restoration executed"
-      }
+        "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
+      },
+      "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
     }
   ],
   "case1_configuration_runner": {
@@ -1134,5 +1400,26 @@
     "--detach",
     "c6426300d83284b1a41d6fc039ca20944912e017"
   ],
-  "case4_scope": "Frozen c642 operations-map dispatch is still the recorded unsupported map35/EPERM boundary. No rebuild or repeated known-failing guest is prepared."
+  "case4_scope": "Frozen c642 operations-map dispatch is still the recorded unsupported map35/EPERM boundary. No rebuild or repeated known-failing guest is prepared.",
+  "marker_update": "Coordinator23:05UTC: um760:~/rung-chain.sh writes raw/01-minimal-restored.marker after filesystems done and retention; raw/04-isolation-restored.marker after minimal census done. All jobs use existing image-wait with WAIT_FOR/TIMEOUT0; kernel selection occurs after the marker.",
+  "queue_order": [
+    "minimal-retained-census",
+    "case1-legacy-pairs",
+    "case2-memerr-normal",
+    "case2-scalar-normal",
+    "case2-frame-overrun-normal",
+    "case2-uninit-slot-normal",
+    "case2-logic-normal",
+    "case5-legacy-fork-native",
+    "case5-legacy-fork-aot",
+    "case5-legacy-file-stat-native",
+    "case5-legacy-file-stat-aot",
+    "case5-legacy-map-0-native",
+    "case5-legacy-map-0-aot",
+    "case5-legacy-map-256-native",
+    "case5-legacy-map-256-aot",
+    "case5-legacy-map-4096-native",
+    "case5-legacy-map-4096-aot"
+  ],
+  "host_compares": "Each compare remains prepared, to be submitted independently only after both new profile producers finish. Do not occupy light slots waiting for the restoration or run a compare before its inputs."
 }

@@ -5669,3 +5669,25 @@ no new public test item was added. This establishes the build-graph behavior,
 not a new kernel/AOT execution or a completed filesystems image. Raw build and
 both focused-test attempts remain at the paths in results.csv. The full
 filesystems build continues in place as the execution confirmation.
+
+## 2026-11-21: select the retained kernel after its restore marker
+
+Question: can queued retained-image jobs leave the current kernel alone
+until um760's restoration marker exists? The existing image-wait entry now
+passes optional KERNEL_REVISION to the same marker reader. After the marker,
+Git selects that revision in the sole kernel checkout; its actual revision
+replaces the existing wait record's kernel field. The normal Git return code
+propagates. The make timeout defaults to0 when omitted, matching the existing
+Python reader's no-timeout behavior. No new eligibility or loader check exists.
+
+| Job | Source | Result | Time |
+| --- | --- | --- | --- |
+| 1902 | d2530b32aa | existing marker/step-record control passes | 1.20s |
+
+The existing host control verifies that an absent marker makes no checkout
+or build call, and that a present marker invokes the requested checkout
+before wait-only returns. Git mutation and build calls are intercepted;
+this is no real kernel switch or KVM run.19 updated make-n previews also
+pass:01 census skips verified-inputs and reaches only the existing exporter,
+and04 readers retain their original commands behind the restored marker.
+Actual restoration and guest outcomes remain pending their queued jobs.

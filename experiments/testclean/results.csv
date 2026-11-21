@@ -466,3 +466,4 @@ census-cancel-preparation-host-20261119,queued and already-preparing batches can
 source-membership-filesystems-20261121,1894 config boot stops at retired Source prerequisite,failed_make_rc2,641,/workspaces/store/trees/edit-loop-native/raw/steps-usecase-filesystems-c642-20261121/boot.log,USECASE916cc0252c
 source-membership-second-expansion-20261121,1895 extraction and retained inputs control,failed_missing_added_result,10.04,/workspaces/store/queue/job-1895/trials/1795291124687092429/worker.log,USECASE27cb44ed65
 source-membership-generated-graph-20261121,1896 extraction additions retirements and retained inputs control,1_passed,11.81,/workspaces/store/queue/job-1896/trials/1795291211222320237/worker.log,USECASE314bdbf292
+restored-kernel-marker-20261121,1902 absent marker leaves checkout unchanged and present marker selects kernel before wait-only returns,1_passed,1.20,/workspaces/store/queue/job-1902/trials/1795302328338324804/worker.log,USECASEd2530b32aa
