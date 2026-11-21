@@ -130,7 +130,27 @@ def paired_tables(rows):
 
 
 def write_paired(raw, rows):
+    import gzip
     paired, summary = paired_tables(rows)
+    for row in paired:
+        results, exits = {}, {}
+        for image in ('native', 'aot'):
+            folder = raw/f"cycle{row['cycle']}"/image/image
+            names = ([f'kv-{repeat}.csv' for repeat in range(KV_REPEATS)]
+                     if row['mode'] == 'kv' else [row['mode']+'.csv'])
+            try:
+                results[image] = [gzip.decompress((folder/(name+'.gz')).read_bytes())
+                    .decode().strip().split(',')[:3 if row['mode'] in LOW_LEVEL else 2]
+                    for name in names]
+                exits[image] = int(gzip.decompress((folder/'launch.rc.gz').read_bytes()))
+            except OSError:
+                results[image], exits[image] = None, None
+            row[image+'_result'] = json.dumps(results[image])
+            row[image+'_launch_rc'] = exits[image]
+        row['matched'] = (int(results['native'] == results['aot'] and all(code == 0 for code in exits.values()))
+                          if all(value is not None for value in results.values()) else None)
+    for row in summary:
+        row['matched_pairs'] = sum(item['matched'] == 1 for item in paired if item['mode'] == row['mode'])
     for name, records in (('paired.csv', paired), ('paired-summary.csv', summary)):
         with (raw/name).open('w', newline='') as stream:
             write_csv_stream(stream, records, list(records[0]))
