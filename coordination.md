@@ -6206,8 +6206,10 @@ succeeded, and its tier is **not `unknown`**. `live_replaceable` is yielded per 
 
 **Two consequences worth stating before the number arrives:**
 1. **Column 5 is bounded above by the definitions with a known tier**, not by 31,692. Any definition the census left
-   `incomplete` has no tier, so it cannot be live-replaceable either -- in 1799 that ceiling was 27,061 (31,750 - 2,404
-   unknown), and on this census it is 31,692 minus whatever the measure run's own tier read leaves unknown.
+   `incomplete` has no tier, so it cannot be live-replaceable either -- in 1799 that ceiling was **29,346** (31,750 - 2,404
+   unknown, which is also 22,061 + 7,285 -- the two agree), and on this census it is 31,692 minus whatever the measure
+   run's own tier read leaves unknown. (I first wrote 27,061 here; that was arithmetic I had not checked, and
+   31,750 - 2,404 = 29,346 is the number.)
 2. **A definition the live does not name records `missing_same_image_transaction_receipt`** rather than counting as
    replaceable -- so a large gap between columns 4 and 5 with that cause means the live covered fewer definitions than
    the census, not that they failed to be replaceable.
