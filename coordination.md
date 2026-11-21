@@ -6272,3 +6272,20 @@ live/arm-notes.json:   {"skipped_arms": {"aot": "aot arm skipped: this configura
 `aot-isolation.config`), so its aot arm should run and column 5 should be the **aot** number. If 1803's
 `live/arm-notes.json` instead reports the aot arm skipped, something differs from the configuration and that is the thing
 to investigate -- not the number.
+
+## 2026-11-21 00:20Z: CORE -- what live 1803 MUST produce, stated before it does
+
+The 11-19 row's arm note gives a testable expectation for 1803, so it is worth writing down in advance:
+
+- the 11-19 image **did not set `CONFIG_CGROUPS`**, and its `live/arm-notes.json` says the aot arm was skipped for
+  exactly that reason ("the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image carries
+  no aot live arm");
+- **both** census outputs on disk for 11-20 record `CONFIG_CGROUPS=y` in their own `kernel.config`
+  (`verified-census-04-isolation-20261120T205516Z` and `...T215758Z`, each `CGROUPS=1`).
+
+**So 1803's aot arm should run**, and `live/arm-notes.json` should either be absent or not list `aot` in `skipped_arms`.
+If it lists the aot arm as skipped, that contradicts the configuration and is the thing to investigate -- not the number.
+
+And if it runs, column 5 is the **aot** number by `measure.py:1017`, with the runtime arm's answer kept only as a
+fallback that the report names. That is the prediction; it is checkable in one file (`live/arm-notes.json`) as soon as the
+aot arm starts, which a watcher is already waiting for.
