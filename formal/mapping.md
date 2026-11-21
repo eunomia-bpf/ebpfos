@@ -739,13 +739,18 @@ instruction fetch and native caller/root EXIT/helper/tail-call semantics remain
 open. Private stacks are mathematical local arrays, not proved partitions of
 actual native memory. The constant live relation is not a no-use-after-free
 proof for a popped real stack. No fairness, return or time bound is claimed.
+Execution streams are indexed by CPU; scheduler migration, IRQ/preemption and
+logical-thread/context-save correspondence are not derived.
 Version-choice/CPU/provider binding, publication and native/compiler/JIT coupling
 still need their joint bridge; RuleTSO.BodyBridge cannot simply be assumed for
 these local register/frame-changing control steps. No full Linux closure claimed.
 
 Focused validation: `lake build Core.InterleavedCalls Instances.EBPFOS.InterleavedCalls --wfail`
-PASS on will, Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation
-follows in the queued build record; no image/kernel build, guest run or audit.
+PASS on will, Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1113/trial1795285065695555362, returncode0. Log:
+`/workspaces/store/queue/job-1113/trials/1795285065695555362/worker.log`.
+Replacement and transitive imports built successfully before push.
+No image/kernel build, guest run or audit.
 
 Core rows have prefix `Replacement.InterleavedCalls` and implementation in the
 Core file above. The last two rows have prefix `Replacement.EBPFOS.InterleavedCalls`

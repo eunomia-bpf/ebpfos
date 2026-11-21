@@ -9443,3 +9443,39 @@ formal/design.md unchanged. No guest/native test, image/kernel build or audit.
 
 Focused Core.ConcurrentPublication PASS. Full lake build --wfail1112/trial
 1795284043667570531 SUCCESSrc0 (145 targets), Lean4.19.0 on will, before push.
+
+## KOPS 2026-11-21: interleaved recursive CALL/EXIT with saved typed continuations
+
+Added28 theorems:26 Core.InterleavedCalls plus2 Instances.EBPFOS.InterleavedCalls.
+CALL, every field instruction and EXIT are separate transitions with arbitrary
+other-CPU/flush interleavings. Reuses TypedCalls.enter/leave ABI and existing
+ConcurrentFields.issue/TSO semantics; never invokes an entire atomic callee.
+Actual CALL head/target lookup, declared interface and global modeled body
+certificates establish callee typing. Actual EXIT derives current output types,
+restores typed saved caller/code/PC/stack, R6-R10 bits, and actual current R0.
+Recursive safety assumes no return/termination; saved frames remain typed at
+every finite/infinite position. R1-R5 keep clobbered bits with scalar type.
+
+CALL/EXIT leave CURRENT shared memory and all buffers intact; no saved-heap
+rollback or implicit drain. Other CPUs' registers/types/code/control stay
+unchanged. Exact data projection yields existing TSO execution (finite idles
+erased; infinite idles retained). Common functional invariants keep explicit
+all-writer delayed-commit guarantees, including native/trusted environment.
+Source instances connect existing signed0x85 relative CALL/body lookup and0x95
+EXIT decoder to these transitions and existing ABI projection, not native x86.
+
+Certified body proofs are NOT supplied for Linux by this step. Fixed live/schema,
+root authority/interfaces, initially typed frames/buffers and typed external
+rely remain premises. Private stack arrays are not actual native stack geometry;
+allocation/disjointness/spills/escape/free, source extraction, native root EXIT,
+helper/tail calls, fetch/LLVM/JIT and captured version/CPU/provider coupling
+remain open. Current streams are CPU-indexed; logical scheduler migration,
+preemption/IRQ context transfer and operation identity are next. No full
+concurrency/native closure, progress bound or use-after-free proof is claimed.
+
+All28 mapped with code/tests/premises; c642 core.c2182-2195 and JIT2980/3331 are
+navigation, not proved source semantics. Removed authority adapter stays absent.
+Original core theorem files/formal design unchanged; no runtime gate/check,
+stack-depth rule, guest/native test, image/kernel build or audit added.
+Focused Core/Instances PASS. Full lake build --wfail1113/trial
+1795285065695555362 SUCCESSrc0 (147 targets), Lean4.19.0 on will, before push.
