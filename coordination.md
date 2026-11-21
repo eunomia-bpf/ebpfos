@@ -6677,3 +6677,31 @@ that survived every check are: unique labels, zero `guest failed`, zero `guest w
 
 Guests are down to **1**, which is the first structural sign of the end rather than a rate change: the pool drains as the
 last pieces finish, and 1 guest means at most a few pieces remain.
+
+## 2026-11-21 01:04Z: CORE -- the guest count is a noisy signal, not a completion indicator (so stop using it)
+
+Sampled every 20 s:
+
+```
+01:03:15  qemu=5   aot=2970
+01:03:35  qemu=4   aot=3002     (+32)
+01:03:55  qemu=4   aot=3033     (+31)
+```
+and moments earlier a single sample read **qemu=1**. So the pool oscillates between roughly 1 and 5 as pieces finish and new
+ones start; it is a **scheduling** signal, not a progress one. My "guests down to 1 is the first structural sign of the end"
+was another over-read.
+
+**The signals that have survived every check, and the ones I will use:**
+| signal | meaning |
+|---|---|
+| `grep -c 'guest failed'` | 0 -> no piece errored |
+| `grep -c 'guest wall bound'` | 0 -> no piece outlived `--timeout + 60` |
+| distinct labels vs `done` lines | equal -> every completion is a new transaction, nothing retried |
+| `live-in-window.json` length | 2 entries -> the live step finished (the only completion signal) |
+| pieces/minute | ~70-90 sustained -> the arm is working, not stalled |
+
+**Discarded as misleading:** total-piece estimates (labels nest), depth as a terminality signal (depth reaches 3 and grows),
+file order (only `done` lines exist, no starts), and now guest count (oscillates).
+
+Three corrected inferences and one corrected signal in under twenty minutes of watching this arm; the fault in each was
+reading a *structural* property as a *temporal* one.
