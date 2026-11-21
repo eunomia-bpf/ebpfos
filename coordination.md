@@ -6847,3 +6847,31 @@ one that matters tonight: the fix was verified on the wrong artifact for the ima
 3. So this row will have a good column 4 and a zero column 5 *for a known reason*: the AOT image predates the merge.
    Fixing it means rebuilding the AOT image with the merge in place -- which is an image build, so it needs whoever owns
    the one-build rule to decide, not me.
+
+## 2026-11-21 01:20Z: CORE -- the failure is AOT-ARM-ONLY; the runtime arm succeeds, which pins the cause
+
+Two samples, same image, opposite outcomes:
+
+| arm | sampled | failed with `-22` | piece verdict |
+|---|---:|---:|---|
+| **aot** | 20 | **20** | `link.rc 1`, `during.txt` empty |
+| **runtime** | 15 | **0** | `link.rc 0`, `during.txt` 62 B |
+
+So the aot arm's every piece fails and the runtime arm's every piece succeeds, on the same booted image. That is exactly what
+the mechanism predicts:
+
+- the **aot arm** publishes *into the AOT image's own link*, so its loads go through the image whose BTF has the 12 duplicate
+  `init_uts_ns`-style pairs (`aot.vmlinux`: 12 pairs; `native.vmlinux`: 0) -- every `BPF_PROG_LOAD` returns `-22`;
+- the **runtime arm** publishes through the entry-replacement link against the **Native** base, whose BTF is clean, so its
+  loads succeed.
+
+**This makes the diagnosis airtight and the blame precise:** the defect is in the AOT image's BTF only. Nothing in the
+harness, the live procedure, the census, or the Native base is implicated -- and the runtime arm proves the machinery works
+by contrast, in the same job, on the same boot.
+
+**What column 5 will therefore be:** the aot arm supplies it (`live_path='aot'`, no arm skipped), and every aot piece failed,
+so the aot number should be **0 or blank**. The `live_status` for that arm should read `failed` with the `-22` cause, and
+`measure.py`'s fallback to the runtime answer applies **only when the aot arm "did not run"** -- which it did run, so the
+fallback does not fire and the aot number (0/unknown) is what the row gets.
+
+That is the substantive answer this live has produced, and it was available from one piece's stderr an hour ago.
