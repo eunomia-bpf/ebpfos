@@ -6243,3 +6243,32 @@ Verified end to end, because the pair is only citable if these hold:
 
 That is as far as this can be checked before the numbers exist. Everything above is measured from the code and the job's
 own command line, not inferred from the earlier row.
+
+## 2026-11-21 00:19Z: CORE -- the 11-19 row's blank column 5 is fully explained, and it was not a blank-column-4 defect
+
+I had two facts about the 2026-11-19-06 row and had not put them together. Doing so now, from the directory the row
+actually cites (`raw/measure-20261119T201928Z`), which is **not** the one its rung `result.json` names
+(`...T031500Z`, which holds 0 live entries; the cited one holds all 7):
+
+```
+live-in-window.json:   [{"step":"live-config","rc":0,"seconds":0.1},
+                         {"step":"live","rc":1,"seconds":23102.0}]        <- 6 h 24 m, then rc 1
+live-interrupted-000/                                                    <- killed mid-run
+live/arm-notes.json:   {"skipped_arms": {"aot": "aot arm skipped: this configuration does not set CONFIG_CGROUPS,
+                        and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image
+                        carries no aot live arm; number 5 keeps the runtime path's answer and the aot path's number
+                        stays unknown for this c..."}}
+```
+
+**So two separate things were true of that row, and neither is a measurement defect:**
+1. **Its aot live arm was legitimately skipped** -- the image did not set `CONFIG_CGROUPS`, so the per-view rule could not
+   publish through a cgroup and there was no aot arm to run. By `measure.py:1017-1023` that is exactly the documented
+   fallback: column 5 keeps the **runtime** path's answer and the report says so in `live_notes`. The published row's
+   blank column 5 is therefore consistent with "the live step returned rc 1 after 6 h 24 m", not a blank-column-4-style
+   defect.
+2. **Its live itself failed** (`rc 1`, `live-interrupted-000`), which is why 29,145 in an earlier draft is not carryable.
+
+**And this is a live caution for the current row:** the 11-20 image *does* set `CONFIG_CGROUPS` (it is in
+`aot-isolation.config`), so its aot arm should run and column 5 should be the **aot** number. If 1803's
+`live/arm-notes.json` instead reports the aot arm skipped, something differs from the configuration and that is the thing
+to investigate -- not the number.
