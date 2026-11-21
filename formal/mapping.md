@@ -131,8 +131,8 @@ not a restarted six-hour audit or a kernel/image build.
 | `Replacement.EBPFOS.TypedFields.certified_pointer_store` | `formal/Instances/EBPFOS/TypedFields.lean`: matches Linux bpf_insn fields for LDXDW0x79 or STXDW0x7b, resolved nonnegative offset, alignment and nonwrapping address, then transports typed-word results. Existing native counterpart is `kernel/kernel/bpf/verifier.c` memory/BTF access analysis; standalone field certificates under `verifier/` are not production authority. | Focused Lean target above; full Replacement build | Opcode shape is not compiler/JIT refinement. Base-pointer provenance, 8-byte packing/overlap, live allocator-owned targets, instruction-PC execution and CALL/return ABI still need bridges. |
 
 The first gap is narrowed, not closed: direct finite component-call composition
-now carries authority, register types and write footprints in the model; recursive
-calls, encoded BPF CALL resolution and stack/register preservation are next.
+now carries authority, register types and write footprints in the model; decoded CALL resolution and modeled stack/register preservation are supplied
+by the next increment; recursive execution and the native bridge remain open.
 The 64-bit field source map is a certificate over resolved model operations,
 not a claim that arbitrary emitted or JIT code already simulates them. Untrusted
 writers/native callers still have to preserve the declared preconditions.
@@ -172,9 +172,10 @@ executes body lookup (bodies target=some code); real ELF/linker metadata must
 instantiate that table. Initial heap/register typing and a live allocated FP
 remain explicit, and the body fragment is finite typed-field operations.
 
-Focused targets passed with --wfail. The full --wfail build for this step is
-required before publication; no sorry, project axiom or third-party library is
-introduced. formal/design.md is unchanged.
+Focused targets passed with --wfail. Full `lake build --wfail`: **PASS**,
+job1105/trial1795280279878297342, returncode0, before push. Log:
+`/workspaces/store/queue/job-1105/trials/1795280279878297342/worker.log`.
+No sorry, project axiom or third-party library is introduced. formal/design.md is unchanged.
 
 <!-- SAFETY correspondence start -->
 ## Current correspondence (2026-11-21; model statements unchanged)

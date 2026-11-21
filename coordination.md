@@ -9222,3 +9222,27 @@ Next proof step: encoded component CALL/return and register/stack interface
 correspondence, then queued/in-flight inheritance and drain. Census1101
 continues separately (last worker: export batch workers3); case5 inputs remain
 USECASE's handoff. Six-hour audits stay stopped.
+
+## KOPS -- proof step2: decoded CALL/EXIT, typed register and stack interfaces
+
+14 theorems added in Core/TypedCalls.lean and Instances/EBPFOS/TypedCalls.lean.
+The executing model saves returnPC/caller registers/local stack, runs a finite
+certified typed-field body, returns calleeR0, restoresR6-R10/caller stack/frame
+chain, and preserves typed heap/register output and outside-write-footprint cells.
+R1-R5 actual clobbered bits are retained with no pointer-provenance claim.
+Relative pseudo-CALL uses signed32 immediate andPC+1 (including backwards calls);
+EXIT dispatches leave. invokeDecoded fetches code from bodies(decodedTarget),
+so an unrelated body certificate cannot justify another target. Positive return
+existence is proved along with type/control preservation.
+
+Mapping contains each new theorem, source navigation and remaining premises:
+kernelc642 core.c2182/2191, x86JIT2980/3331 are references, not proved native
+refinement. Fresh stack allocation/lifetime/disjointness, stack-spill byte
+mapping, real ELF function-table extraction, rewritten calls, custom/native_frame
+ABI, exceptions/tail calls and arbitrary nested/recursive bodies remain open.
+No production check, kernel edit or image build. Existing first-step proofs kept.
+Focused Core/source/export targets pass; full lakebuild--wfail job1105,
+trial1795280279878297342 SUCCESSrc0 beforepush. Initial source-target proof
+needed normalization of Nat-to-Int addition, fixed without weakening its premise.
+Next priority is queued/in-flight work inheriting decisions and draining before
+retirement. Census1101 remains a separate running task; six-hour audits stay off.
