@@ -7126,3 +7126,32 @@ storage types the stripped BTF lacked.
 **What remains unproven, and it needs a build + boot, not more reading:** that a rebuilt AOT image boots, that its
 `package_boot_image`/compression step carries the completed BTF through, and that the live's aot pieces then load. That is
 the one-build rule's owner's job to schedule; the evidence for *why* it will work is now on the table.
+
+## 2026-11-21 02:29Z: CORE -- the chain is closed end to end: the *packaged boot image* the live boots carries the 12 duplicates
+
+The one link I had left as inference is now measured. Unpacked the packaged `bzImage` the live actually boots and checked
+its kernel's BTF:
+
+```
+$ sh kernel/scripts/extract-vmlinux inputs/aot.bzImage > /tmp/bz/k.vmlinux     # 41,605,296 B
+$ btf-duplicate-vars.py /tmp/bz/k.vmlinux
+  same name at the same offset: 12
+    .data init_uts_ns @1095360: 2 copies (type ids 69066, 69067)
+    .rodata __emulate_cc.cc_mask.3027 @459888: 2 copies (type ids 36116, 36117)
+```
+
+**Same 12 pairs, same type ids** as `aot.vmlinux`'s section. So the sequence is measured at every step, not inferred:
+
+| step | measured |
+|---|---|
+| AOT image `.BTF` section | 12 pairs, `init_uts_ns` ids 69066/69067 |
+| **packaged `aot.bzImage` kernel** | **the same 12, same ids** -- packaging carries BTF faithfully |
+| the live's aot pieces | every one fails `bpf_object__probe_loading -EINVAL`, dmesg `BPF: Invalid offset type_id=69067` |
+| the completer run on that BTF | 12 -> 0, and to within 0.28 % of the clean native type count |
+
+**The `-22` and the duplicate are the same defect, named in the guest and in the bytes.** And because packaging carries BTF
+faithfully, a completed BTF reaches the guest by the same route -- which is the one step fix (a) needs that reading alone
+could not promise.
+
+Cleanup: the /tmp copies (`aotcopy.vmlinux`, `aotcopy.btf`, `aotdone.btf`, `bz/`) were scratch and are removed; nothing in
+the tree or the store was modified, and no image was rebuilt.
