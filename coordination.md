@@ -7996,3 +7996,21 @@ rebuild needs to re-run: no `config`, no census, no unit lowering. Two details w
 
 **Step 3 is the useful property:** the fix is decidable by one `btf-duplicate-vars.py` run on the rebuilt image, before any
 guest starts. So the rebuild either works or is known to have failed in seconds, with no live to pay for.
+VERIFIED 2026-11-21 04:18 UTC — **census 1097 with batch-002 re-run: 17,771 / 31,693 = 56.07 % verified, and `a8b5e8dcc` is worth +514 net rows.** All 17 batches, same 31,693 rows as 1095, so the comparison is row for row.
+
+| | 1097 (repaired) | 1095 | delta |
+|---|---:|---:|---:|
+| verified | **17,771 (56.07 %)** | 16,924 (53.40 %) | **+847** |
+| rejected | 6,501 | 7,238 | −737 |
+| load_infrastructure | 3,814 | 3,801 | +13 |
+| incomplete | 2,966 | 2,904 | +62 |
+| budget_exceeded | 641 | 826 | −185 |
+
+Row by row: **541 `rejected -> verified`** and **27 the other way**, **net +514**. That is the RCU-scope restoration measured: it returns 514 rows net and refuses only 27 that 1095 verified. Combined with 1095's own +350 net over 950, this session's relaxations are worth about **+864 verified rows** against the pre-sweep kernel, on the same corpus.
+
+Two things this run established about the harness, worth recording because they cost an hour each time:
+
+- `batch-002`'s 2,020 empty rows were transport, and re-running the batch fixed it (1,179 verified / 424 rejected / 202 load_infrastructure).
+- `CENSUS_RESUME=1` moves every completed batch's results aside but re-runs only the batches whose guest did not return, so on this tree it left `batch-003`/`004`/`005` with a `.previous` file and no result. Restoring those three names is what made the total 31,693 again. The numbers above are after that restore, and the `.previous` files held the untouched 1097 results (2,012 / 2,008 / 2,015 rows).
+
+Still open, unchanged: 3,814 `load_infrastructure` (~3,400 the stale `.str` names, which needs the corpus `units` re-lower), 1,179 worker-loss incompletes, and `9de9c2943`'s storage normalization.
