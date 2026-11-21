@@ -8754,3 +8754,43 @@ no new batches are arriving, so the front's growth is bounded and the floor will
 **What this means for the ETA:** the naive "remaining folders / finish rate" is invalid while creations run at 2x, because the
 denominator moves. The valid reading is **the floor population**: 332 pieces at depth 5 plus the depth-4 ones that can still
 halve once. That is thousands of pieces, not tens of thousands -- so the end is nearer than `66,348 - 33,103` suggests.
+
+## 2026-11-21 06:45Z: CORE -- CORRECTING last turn: the tree is DIVERGING, not converging (measured, not inferred)
+
+At 06:36Z I argued from the depth histogram that the live was "converging" -- front growing, population piling up at the
+floor, so the end was "nearer than `total - finished` suggests". **Measured properly, it is the opposite.**
+
+```
+06:34  total 66,348  finished 33,103  UNFINISHED 33,245
+06:43  total 67,600  finished 33,794  UNFINISHED 33,806
+delta over 9 min: unfinished +561  (62.3/min)  -> GROWING
+finished 76.8/min against new folders 139.1/min
+```
+
+**And counting the unfinished population closes the argument** -- 33,856 unfinished folders, distributed:
+
+| depth | unfinished |
+|---|---:|
+| 0 | 5,425 |
+| 1 | **11,236** |
+| 2 | **10,354** |
+| 3 | 5,239 |
+| 4 | 1,429 |
+| 5 | 173 |
+
+The unfinished work sits at **depths 1-2 (21,590 of 33,856)**, not at the floor (1,602 deep). So "the floor will drain"
+described a population that is 5 % of the outstanding work: new batches keep arriving at depth 0, keep failing, and keep
+producing depth-1 and depth-2 children faster than those children finish.
+
+**Why my histogram reading was wrong:** I compared *counts per depth across time* (578 -> 2,746 at depth 4) and read the
+growth as "piling up at the floor". But a pile-up that grows while the shallow depths also grow is a **splitting tree still
+expanding**; the floor only dominates once the incoming batches stop. The tail batches 017/018 being static showed no *new*
+batches, but batches 000-016 are still being re-split, which is what feeds depths 1-2.
+
+**Consequence for the ETA, corrected:** `unfinished = 33,806` and rising at ~62/min means the end is **not** near, and any
+projection must account for the fact that finished pieces *create* work. The honest statement: **the live will run until the
+splitting exhausts itself, at 76.8 finished/min with 139.1 new folders/min, and the current unfinished count is growing.**
+
+**The lesson, third occurrence of the same shape:** reason from *counts over time* (finished vs total, unfinished vs total),
+never from a snapshots' histogram shape. At 04:52Z the ratio being 50 % misled me toward "coincidence"; at 06:36Z the
+histogram's shape misled me toward "converging". Both were inferences; the measured rate says the opposite of the latter.
