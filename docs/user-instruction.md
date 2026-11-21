@@ -1959,3 +1959,15 @@ Recorded 2026-11-21 about 15:40 UTC:
 > 不需要 contributor 干活. 也不需要多个 lane? 是不是一个 workspace 里面 assistant 一直做就好? 总共两个 assistant?
 
 Applied: the contributor lanes CORE and CONFIGS (phobos-vt) and VERIFIED (will) are off; one assistant lane per Workspace does all of its work, two in all: USECASE on phobos-vt (builds, measurements, M10 and every case study) and KOPS on will (verify-only work, case study 5). Both run on the local Windows assistant until the cluster login returns.
+
+Recorded 2026-11-21 about 15:45 UTC, said in the kprog session and relayed to all experiments:
+
+> 暂停停掉所有 6小时的审计, 对所有工作都是, 去提醒其他 lane
+
+Applied: the eBPFOS six-hour audit loop on phobos-vt is stopped (AUDIT/STOP, loop ended between two runs); will runs none; USECASE and KOPS were told.
+
+Recorded 2026-11-21 about 15:50 UTC, on the coordinator's line that the build has only one tree:
+
+> 整套构建只有一棵树 不是说每个构建都保留一个吗
+
+Answered: each configuration's built set is kept on um760 (01-minimal and 02-network already; 04-isolation after its remaining runs; 03-filesystems after its measurement). The Workspace holds one configuration's set at a time (operator 11-11 and 11-14: one image, "不能有多个编译产物"); a kept set comes back by copying, never by compiling.
