@@ -7436,3 +7436,44 @@ same `--pahole`.
 binary and `linked-ir.bc` against today's, since those are the three inputs that could make pahole emit two DIEs for one
 address. I am recording this as an open question rather than closing it with a guess, because the previous three
 explanations I gave for this defect each needed correcting.
+
+## 2026-11-21 03:08Z: CORE -- the open question narrowed to ONE candidate: the isolation rung's kernel config gained HRT and HZ=1000 on 11-15
+
+Followed the 03:02Z control to its end. Every *tool* input is identical between the clean 11-14 image and today's defective
+one, so the difference has to be in what pahole is given:
+
+| input | 11-14 image (0 duplicates) | today (12 duplicates) | same? |
+|---|---|---|---|
+| `scripts/pahole-globals.sh` | `--btf_features=global_var`, last touched **11-07 08:57** | same file | **yes** |
+| `$(T)/pahole` binary | **v1.31**, `11-11 07:45` | same file | **yes** |
+| the wrapper on disk | `inputs/pahole-storage.py`, **11-12 10:22** | same | **yes** |
+| the aot rule | `--pahole scripts/pahole-globals.sh --link-only` (`7301e569df`) | same | **yes** |
+| the guard skipping the completer | `build.py:237`, present since **11-14 09:33** | same | **yes** |
+| **`configs/aot-isolation.config`** | **before 11-15 19:19** | **after** | **NO** |
+
+**The one input that changed between the two images is the rung's own kernel config.** `ec2a457962` (11-15 19:19):
+
+```
++# Case study 3's 1 kHz loop needs a 1 kHz tick and a oneshot clock event; ...
++CONFIG_HIGH_RES_TIMERS=y
++CONFIG_HZ_1000=y
+```
+
+So the leading explanation is now a **config-induced DWARF change**: with high-resolution timers and a 1 kHz tick, more
+timing code compiles in, and one of the TUs that used to emit a single DIE for a `__weak`/strong pair now emits two at one
+address -- which bare pahole turns into two BTF VARs, since nothing merges them on the link-only path.
+
+**Why this is the right shape of answer, and what it does to the fix:** it explains why an image from the same code and the
+same tools was clean, and it predicts the fix works regardless of which config produces the duplicates -- the completer
+removes the class on the finished BTF, measured twice with a positive control. **But it is still a hypothesis, not a
+measurement**, and the cheap way to settle it is one command when the tree frees: build the *current* config with the
+completer enabled and confirm 0 duplicates; if duplicates vanished, the class is pahole-side and the config only decides
+when it appears. A stronger check, if a clean 11-14 `linked-ir.bc` ever surfaces: diff which TUs emit the doubled DIEs.
+
+**Two process notes, because both nearly misled me:**
+- my first read of the historical control was that "the fix was in the tree and the image still had duplicates" -- which
+  implied the fix does not work. The `stat` check settled it: `Modify 2026-11-14 15:02`, `Birth 11-14 16:44`, bytes never
+  replaced since, and `docs/paper-milestones.md:89` independently calls it "an earlier build". **The label matches the bytes
+  here**, unlike the frozen 1495 image, whose bytes *were* replaced in place (`35399434eb`).
+- two timestamps I had read as "11-20" were really "11-07"/"11-12" (`--time-style=+%m-%d_%H:%M` drops the year on
+  `ls -l` output). Both are now quoted with the full year, from `git log` rather than `ls`.
