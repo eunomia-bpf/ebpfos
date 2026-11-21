@@ -7377,3 +7377,26 @@ it with `write_if_changed`, so it is idempotent and the patch regenerates the id
 
 **Net: the fix is 4 lines in one file, uses only what is already on disk, changes nothing for the native path, and its
 output wrapper is inspectable today.** Still an image rebuild to prove.
+
+## 2026-11-21 02:58Z: CORE -- why I am NOT applying the patch right now: `build.py` is in `LINK_CODE`, and job 1803 is reading that image
+
+Checked before editing, because it decides the timing: `tree.mk:639` sets
+`LINK_CODE := tools/aot/build.py tools/aot/ld.py tools/aot/link.py ...`, and `$(IN)/aot.vmlinux` depends on `$(LINK_CODE)`.
+So **editing `tools/aot/build.py` marks the AOT image stale**, and the next build target that runs would relink it -- while job
+1803 is still running the live against `inputs/aot.bzImage` / `inputs/aot.vmlinux`.
+
+That is the same class of hazard the one-image rule exists for: a lane changing the image underneath a running measurement. The
+live is at ~13,000 of ~26,000 pieces with roughly 2.5-3 h to go, and its whole point is to record what *this* image does.
+
+**So the patch is specified, exercised on real values, and deliberately unapplied.** Three facts make waiting correct rather
+than merely cautious:
+1. **the fix cannot help this live** -- the running guests already booted the defective image; a relinked image would only
+   affect submissions that start after it;
+2. **a relink mid-run would corrupt the comparison** -- the live reads `inputs/aot.vmlinux` by path, so a replaced image mid-run
+   would have pieces from two images in one attempt;
+3. **nothing is lost by waiting** -- the patch is 4 lines, its output wrapper already exists on disk, and the proof it needs is
+   an image rebuild that has to wait for this job anyway (the one-build rule).
+
+**The ordering that follows, for whoever schedules it:** job 1803 finishes and publishes -> the patch lands (one commit) ->
+**one** image rebuild -> boot -> a live that can publish a real column 5. Applying the patch before 1803 finishes buys nothing
+and risks the attempt.
