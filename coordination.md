@@ -8057,3 +8057,27 @@ output passes it.
 **And it raises the confidence in the fix rather than lowering it:** the completer rebuilds each datasec from the retained
 allocation and re-emits entries in sorted order (`std::sort(... a.offset < b.offset)` then one entry per
 `(name, offset)`), which is precisely the invariant this check enforces.
+
+## 2026-11-21 04:24Z: CORE -- the new check has controls: 0 on every kernel that boots, 15 on the one that does not
+
+A checker that reports 15 is worth nothing until it is shown not to cry wolf. Ran it on every kernel on this machine whose
+boot behaviour is known:
+
+| kernel | boots? | `btf-datasec-check.py` |
+|---|---|---|
+| `inputs/native.vmlinux` | **yes** -- the Native base every run uses | **0** |
+| `build/vmlinux` | yes -- Kbuild's own final link | **0** |
+| the 11-14 isolation image (extracted) | **yes** -- it produced a working live | **0** |
+| `inputs/aot.vmlinux` (the image under test) | **no** -- every aot piece `-22` | **15** |
+
+**So the 15 are not artifacts of my loop.** Three kernels that boot read clean; the one that fails reads dirty. That is the
+control pair, and it also independently re-confirms last turn's finding that the 11-14 image really is a good image rather
+than a mislabelled one -- `stat` said so, its BTF content says so, and now the kernel's own datasec invariant says so too.
+
+**The check is therefore usable as the rebuild gate**, with the semantics I claimed: it reproduces `btf_datasec_check_meta`
+faithfully enough to separate a booting kernel from a failing one, on four independent samples.
+
+**One honest limit, stated because it matters for how the gate is worded:** this shows the check *discriminates* on these four
+kernels; it does not prove it accepts every kernel the real verifier accepts (a datasec condition outside this loop could
+still fail a boot). So the gate reads "must exit 0 before a boot is worth spending", not "exit 0 proves it boots" -- the boot
+remains the proof, and the check only stops us spending that boot on a known-bad image.
