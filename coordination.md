@@ -8661,3 +8661,32 @@ grown together, so the ratio held. A 3-minute sample of both rates is running (`
 rule supplies `--pahole scripts/pahole-globals.sh` while omitting `--native-ir`. So in link-only, `pahole` is non-None and
 `native_ir` is `None` -- precisely the state `if pahole and (native_ir or link_only)` turns on, and the only path where the
 `link.json` fallback is consulted.
+
+## 2026-11-21 06:10Z: CORE -- SIXTH correction: the job will exit 1, not 0 (measure's rc propagates)
+
+I have said repeatedly that "the failing live will exit 0, so read the data not the exit code", based on
+`live_transaction.py:698-703` returning 0. That is true of the *transaction* but not of the *job*:
+
+```python
+# tools/aot/tree.py:427
+return step('live', measure, env=dict(os.environ, JOBS=str(jobs)))
+```
+`step()` returns `subprocess.call(...)`'s exit code, and
+
+```python
+# tools/eval/measure.py:1290
+return 0 if status == 'passed' and receipt.get('runtime_status') != 'failed' and receipt.get('live_status') != 'failed' else 1
+```
+
+**So `live-in-window` exits 1 whenever `live_status` is `failed` — which it will be.** Corrected statement:
+
+- **the transaction returns 0** (total piece failure does not stop it) -- still true and still why the *data* must be read;
+- **the job exits 1**, because measure's status propagates through `step()`.
+
+**Practical consequence:** pueue will show the task as **failed**, not done. That is the opposite of what I told the record at
+04:38Z, and it matters because a failed task in the queue is what a coordinator would act on: it looks like a harness
+failure rather than a recorded measurement outcome. **Both statements ("exits 0" and "exits 1") must be replaced by the
+precise one: the transaction is permissive, the measurement is strict, and the job's status is the measurement's.**
+
+**This is the sixth prediction cell corrected**, and like the fifth it came from following the return value one level further
+out (`live_in_window` -> `step` -> `subprocess.call`) instead of stopping at the function I had already read.
