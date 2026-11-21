@@ -4642,8 +4642,8 @@ long profile supplies a diagnostic, including terminal error and host exposure.
 
 ## Mapped-page fork diagnostics on relink1804, 2026-11-21
 
-Zero-page Native1871/AOT1872 and host comparison1891 complete;256/4096
-controls remain pending. Kernelc6426300d8, Native5006336B/
+Zero-page Native1871/AOT1872/comparison1891 and256-page
+Native1874/AOT1873/comparison1892 complete;4096-page controls remain pending. Kernelc6426300d8, Native5006336B/
 mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns. Each arm
 requests300s and uses the existing mapped-page helper, distinct from the
 long BusyBox-shell fork profile. Native retains11344 samples/2837 rounds,
@@ -4662,3 +4662,12 @@ Missing cells are not synthesized as zeros. The full RIP, caller, sampler,
 workload and input records remain in raw/attribution/
 20261121-relinked-isolation-map-{0,256,4096}. Equal-per-CPU paused sampling
 and unresolved-call limitations remain as in the long profiles.
+
+
+The256-page helper input retains Native11296 samples/2825 rounds and
+AOT11568/2893, with1948/2406 busy samples. Native ends with Broken pipe,
+AOT with Connection reset by peer; both errors are retained. Native3300000
+units/301.85s (91.47us instrumented), AOT3000000/308.55s (102.85us).
+Pause observations18.924/19.189s, host maxload1=6.05/5.95 and summed vCPU
+runqueue wait98089.630/95333.220ms. These are overlapping diagnostic arms,
+with the same sampling and page-residency limitations stated above.

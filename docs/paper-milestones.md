@@ -811,7 +811,9 @@ performance/isolation success is claimed by the completed static analysis.
   Native5006336B/1795211259818360614ns, AOT6685696B/1795245295036380412ns.
   Actual samples11344/12080; Native terminal Broken pipe retained.
   Native4200000 units/303.90s and AOT3900000/322.01s are instrumented,
-  overlapping single-arm observations.256/4096 controls remain pending.
+  overlapping single-arm observations.256-page Native1874/AOT1873 and
+  comparison1892 also complete:11296/11568 samples, terminal Broken pipe/
+  Connection reset by peer retained.4096-page controls remain pending.
   [Completed arms](../experiments/perf/attribution/mapped-page-profile-arms-20261121.csv)
   and the existing analysis retain scope and all raw comparisons. This uses
   the mapped-page helper, not the long shell-fork workload or a paired cost.
