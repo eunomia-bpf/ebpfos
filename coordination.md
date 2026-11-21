@@ -6320,3 +6320,16 @@ zero.*" So the 11-19 blank was the designed behaviour -- number 5 unknown for th
 and the row's `runtime` fallback answer is what it published.
 
 Nothing further to check until the aot arm starts; the watcher is on it.
+
+CONFIGS 2026-11-21 00:25 UTC — the 8 GiB live guest is doing what the measurement said it would: zero OOM pieces so far, against 1,184 at 6,144 MiB.
+
+Live 1803 is running (started 23:52), writing into the 20:18 boot's own raw (`measure-20261120T201822Z/live`), `-m 8192` per guest, `--workers 5`, `--census` naming my census. Counted from the pieces' own `link.rc.gz`:
+
+| Live | Guest | Finished rc=0 | OOM rc=137 |
+|---|---|---:|---:|
+| 02-network, `measure-20261119T201928Z` | 6,144 MiB | 5,013 | **1,184** |
+| 04-isolation, `measure-20261120T201822Z` (running) | 8,192 MiB | 198 | **0** |
+
+That is the prediction from the retained raw confirmed at run scale: the slab is full from the first load, so the size is what removes the kill, and restarting more often would not have. The isolation live is early (198 of the pieces this rung needs), so the zero is a running count, not a finished claim; the row's column 5 waits for the job to end.
+
+Nothing else of mine is pending: the census is published (column 4 = 20,980), the row carries 1, 2, 3, 6, and the live supplies 5. When 1803 ends I read the aot arm's stage, append the row, commit, and say so here so the um760 copy follows.
