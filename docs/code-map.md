@@ -121,6 +121,14 @@ uses those proofs for finite/infinite callee return-slot protection and RET on
 any CPU after actual publication and a protected suffix. The original EBPFOS
 typed EXIT/frame boundary uses the derived physical return word; source body,
 private frame and real context/synchronization bindings remain explicit.
+The existing control codec also covers64-bit register COPY and register PUSH.
+`X86Store.NativeStep` composes original physical effects with fetched COPY;
+one initial ordinary frame-header image derives PUSH RBP/COPY RBP,RSP fetches,
+the saved word and new frame pointer. Existing EBPFOS interleaved-call proofs
+represent actual frame metadata as original typed environment stores, then
+derive the original source CALL with matching ALL-cell shared memory, complete
+mapped registers/new R10 and saved frame. Full entry prelude, local-stack memory
+and global captured call/return integration remain explicit obligations.
 
 ## Compiler
 

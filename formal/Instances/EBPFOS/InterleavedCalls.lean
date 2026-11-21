@@ -141,6 +141,125 @@ theorem protected_native_exit (schema : Replacement.TypedFields.Schema) (live : 
   rw [raw]
   exact source.2
 
+def withMemory (s : Replacement.InterleavedCalls.State) (physical : NativeCells.Machine) : Replacement.InterleavedCalls.State :=
+  {s with data := {s.data with shared := NativeCells.logical physical}}
+
+/-- Native metadata is an ORIGINAL source environment store, with its actual
+typed-value rely. The ALL-cell source memory changes with the physical FIFO;
+it is neither hidden nor incorrectly declared unchanged. -/
+theorem metadata_store (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : Replacement.InterleavedCalls.State) (physical : NativeCells.Machine) (cpu : Nat)
+    (cell : NativeCells.Cell) (value : X86Immediate.Word)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (shared : model.data.shared = NativeCells.logical physical)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) value.toNat) :
+    let next := withMemory model (X86TSO.enqueue physical cpu (cell, value))
+    Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components model
+      (some (.data (.store cpu cell.val value.toNat))) next ∧
+      Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components next := by
+  have effect : X86TSO.Step model.data.shared (some (.store cpu cell.val value.toNat))
+      (NativeCells.logical (X86TSO.enqueue physical cpu (cell, value))) := by
+    rw [shared]
+    exact NativeCells.logical_step (.store physical cpu cell value)
+  have written : ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+      (some (.store cpu cell.val value.toNat)) := by
+    change Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema cell.val) value.toNat
+    rw [NativeCells.indexed_schema_at]
+    exact accepted
+  have action := Replacement.InterleavedCalls.Step.environment (components := components) model _ _ effect written
+  exact ⟨action, Replacement.InterleavedCalls.preservation certified typed action⟩
+
+theorem native_call_metadata (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : Replacement.InterleavedCalls.State) (physical : NativeCells.Machine) (cpu : Nat)
+    (context : X86Immediate.Machine) (offset : BitVec 32) (cell : NativeCells.Cell)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (shared : model.data.shared = NativeCells.logical physical)
+    (registers : model.data.registers cpu = TypedFields.nativeRegisters context)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) (context.pc + 5).toNat)
+    (fetched : X86Control.FetchedCall (X86Store.view physical cpu context) offset)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell) :
+    let called := X86Store.callIssue physical cpu context offset cell
+    let next := withMemory model called.1
+    X86Store.NativeStep cpu (physical, context) (some (.store cpu cell (context.pc + 5))) called ∧
+      Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components model
+        (some (.data (.store cpu cell.val (context.pc + 5).toNat))) next ∧
+      Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      next.data.shared = NativeCells.logical called.1 ∧ next.control = model.control ∧
+      next.data.registers cpu = TypedFields.nativeRegisters called.2 := by
+  have source := metadata_store schema live authority components model physical cpu cell (context.pc + 5) certified typed shared accepted
+  exact ⟨.physical (.call physical context offset cell fetched stack), source.1, source.2, rfl, rfl,
+    registers.trans (native_call_registers physical cpu context offset cell).symm⟩
+
+theorem frame_header_registers (physical : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (cell : NativeCells.Cell) :
+    TypedFields.nativeRegisters (X86Store.frameHeader physical cpu context cell).2 =
+      put (TypedFields.nativeRegisters context) 10 (context.registers X86Control.rsp - 8).toNat := by
+  have effects := (X86Store.frame_header_effects physical cpu context cell).2.1
+  have frameMap : ∀ bpf : Fin 11, ImmediateJIT.registerMap bpf = X86Control.rbp ↔ bpf.val = 10 := by decide
+  funext register
+  by_cases valid : register < 11
+  · by_cases same : register = 10
+    · subst register
+      simp [TypedFields.nativeRegisters, effects, put, ImmediateJIT.registerMap, X86Control.rsp, X86Control.rbp]
+    · simp [TypedFields.nativeRegisters, valid, effects, put, frameMap, ImmediateJIT.register_map_not_rsp, same]
+  · have different : register ≠ 10 := by omega
+    simp [TypedFields.nativeRegisters, valid, put, different]
+
+/-- c642's ordinary PUSH RBP; MOV RBP,RSP inner header establishes a real new
+BPF R10 and saved native RBP. The metadata store then ORIGINAL source CALL
+give a two-observation source execution with matching ALL-cell shared memory.
+Entry prelude/CFI, subsequent stack allocation and local-stack representation
+are explicitly outside this inner-header theorem. -/
+theorem frame_header_call (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : Replacement.InterleavedCalls.State) (physical : NativeCells.Machine) (cpu : Nat)
+    (context : X86Immediate.Machine) (cell : NativeCells.Cell) (target : Nat) (function : Function)
+    (rest : List Instruction) (freshStack : Nat → Nat) (codeAddress : Nat → X86Immediate.Word)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (shared : model.data.shared = NativeCells.logical physical)
+    (registers : model.data.registers cpu = TypedFields.nativeRegisters context)
+    (head : (model.control cpu).code = .call target :: rest) (found : components target = some function)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) (context.registers X86Control.rbp).toNat)
+    (allocated : live (NativeCells.address cell).toNat function.stackTag)
+    (image : X86Store.HeaderFetched (X86Store.view physical cpu context))
+    (separate : X86Store.HeaderSeparate context cell)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (bodySite : context.pc + 4 = codeAddress target) :
+    let header := X86Store.frameHeader physical cpu context cell
+    let stored := withMemory model header.1
+    let entered := enter stored cpu target function rest (NativeCells.address cell).toNat freshStack
+    Execution (X86Store.NativeStep cpu) (physical, context) [.store cpu cell (context.registers X86Control.rbp)] header ∧
+      Execution (Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components) model
+        [.data (.store cpu cell.val (context.registers X86Control.rbp).toNat), .call cpu target] entered ∧
+      Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components entered ∧
+      entered.data.shared = NativeCells.logical header.1 ∧ entered.data.registers cpu = TypedFields.nativeRegisters header.2 ∧
+      (entered.control cpu).pc = target ∧ header.2.pc = codeAddress target ∧
+      ∃ frame : Frame, (entered.control cpu).frames = frame :: (model.control cpu).frames ∧
+        frame.native.registers = TypedFields.nativeRegisters context ∧ frame.native.returnPC = (model.control cpu).pc + 1 ∧
+        X86Control.readWord header.2.memory (NativeCells.address cell) = context.registers X86Control.rbp := by
+  let stored := withMemory model (X86TSO.enqueue physical cpu (cell, context.registers X86Control.rbp))
+  have metadata := metadata_store schema live authority components model physical cpu cell (context.registers X86Control.rbp)
+    certified typed shared accepted
+  have action : Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components stored (some (.call cpu target))
+      (enter stored cpu target function rest (NativeCells.address cell).toNat freshStack) :=
+    .call stored cpu target function rest (NativeCells.address cell).toNat freshStack head found allocated
+  have effects := X86Store.frame_header_effects physical cpu context cell
+  refine ⟨X86Store.frame_header_image_execution physical cpu context cell image separate stack,
+    Execution.cons metadata.1 (Execution.cons action (Execution.nil _)),
+    Replacement.InterleavedCalls.preservation certified metadata.2 action, rfl, ?_, ?_, effects.1.trans bodySite, ?_⟩
+  · rw [frame_header_registers, stack]
+    simpa [enter, install, Replacement.TypedCalls.enter, native, withMemory, put] using
+      congrArg (fun regs => put regs 10 (NativeCells.address cell).toNat) registers
+  · simp [enter, Replacement.TypedCalls.enter, put]
+  · refine ⟨⟨⟨(model.control cpu).pc + 1, model.data.registers cpu, (model.control cpu).stack⟩,
+      model.data.types cpu, rest, (model.control cpu).output⟩, ?_, registers, rfl, effects.2.2.2.2⟩
+    simp [enter, stored, withMemory, put]
+
 /-- The existing interleaved call machine executes one field LOAD with the
 same native register update and physical forwarded value. Control-code binding
 and the entire current source-register view are explicit input facts. -/

@@ -42,13 +42,29 @@ inductive Instruction where
   | leave
   | ret
   | jump32 (displacement : BitVec 32)
+  | copy (destination source : Register)
   deriving DecidableEq
+
+def copyRex (destination source : Register) : Nat :=
+  0x48 + (if high source then 4 else 0) + (if high destination then 1 else 0)
 
 def encode : Instruction → List Bytes.Byte
   | .pop target => (if high target then [0x41] else []) ++ [BitVec.ofNat 8 (0x58 + low target)]
   | .leave => [0xc9]
   | .ret => [0xc3]
   | .jump32 offset => [0xe9] ++ immediate offset
+  | .copy destination source =>
+      [BitVec.ofNat 8 (copyRex destination source), 0x89,
+        BitVec.ofNat 8 (0xc0 + 8 * low source + low destination)]
+
+def decodeCopy (bytes : Nat → Bytes.Byte) : Option (Instruction × Nat) :=
+  if form : 0x48 ≤ (bytes 0).toNat ∧ (bytes 0).toNat < 0x50 ∧
+      (bytes 1).toNat = 0x89 ∧ 0xc0 ≤ (bytes 2).toNat then
+    some (.copy
+      (register (((bytes 0).toNat - 0x48) % 2) ((bytes 2).toNat % 8) (by omega) (by omega))
+      (register (((bytes 0).toNat - 0x48) / 4) (((bytes 2).toNat - 0xc0) / 8)
+        (by have := (bytes 2).isLt; omega) (by omega)), 3)
+  else none
 
 def decodePop (bytes : Nat → Bytes.Byte) (start extension : Nat) (extended : extension ≤ 1) :
     Option (Instruction × Nat) :=
@@ -61,6 +77,7 @@ def decode (bytes : Nat → Bytes.Byte) : Option (Instruction × Nat) :=
   else if (bytes 0).toNat = 0xc3 then some (.ret, 1)
   else if (bytes 0).toNat = 0xe9 then some (.jump32 (Bytes.read bytes 1), 5)
   else if (bytes 0).toNat = 0x41 then decodePop bytes 1 1 (by decide)
+  else if 0x48 ≤ (bytes 0).toNat ∧ (bytes 0).toNat < 0x50 then decodeCopy bytes
   else decodePop bytes 0 0 (by decide)
 
 /-- POP RSP writes the loaded word last, after the implicit stack increment.
@@ -81,6 +98,8 @@ def execute (instruction : Instruction) (length : Nat) (s : Machine) : Machine :
         pc := readWord s.memory (s.registers rsp)
         registers := put s.registers rsp (s.registers rsp + 8)}
   | .jump32 offset => {s with pc := s.pc + BitVec.ofNat 64 length + offset.signExtend 64}
+  | .copy destination source =>
+      {s with pc := s.pc + BitVec.ofNat 64 length, registers := put s.registers destination (s.registers source)}
 
 def tick (s : Machine) : Option Machine := do
   let (instruction, length) ← decode (X86Immediate.code s)
@@ -97,6 +116,7 @@ theorem encoding_length (instruction : Instruction) :
   | leave => decide
   | ret => decide
   | jump32 offset => simp [encode, immediate]
+  | copy destination source => simp [encode]
 
 theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
     (fetched : ∀ index, index < (encode instruction).length → bytes index = (encode instruction)[index]!) :
@@ -110,6 +130,7 @@ theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
     have subtract : 0x58 + low target - 0x58 = low target := by omega
     have ordinary : 0x58 + low target ≠ 0xc9 ∧ 0x58 + low target ≠ 0xc3 ∧
         0x58 + low target ≠ 0xe9 ∧ 0x58 + low target ≠ 0x41 := by omega
+    have notCopy : ¬(0x48 ≤ 0x58 + low target ∧ 0x58 + low target < 0x50) := by omega
     by_cases upper : 8 ≤ target.val
     · have f0 := fetched 0 (by simp [encode, high, upper])
       have f1 := fetched 1 (by simp [encode, high, upper])
@@ -124,7 +145,7 @@ theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
         List.getElem!_cons_zero] at f0
       have same : register 0 (low target) parts.1 (by decide) = target := by
         apply Fin.ext; simpa [register, high, upper] using parts.2
-      simp [decode, decodePop, f0, byteVal, subtract, same, ordinary,
+      simp [decode, decodePop, f0, byteVal, subtract, same, ordinary, notCopy,
         show 0x58 ≤ 0x58 + low target ∧ 0x58 + low target < 0x60 by omega, encode, high, upper]
   | leave =>
     have first := fetched 0 (by decide)
@@ -143,6 +164,23 @@ theorem decode_encoded (instruction : Instruction) (bytes : Nat → Bytes.Byte)
     simp only [encode, immediate, List.cons_append, List.nil_append,
       List.getElem!_cons_zero, List.getElem!_cons_succ] at f0 f1 f2 f3 f4
     simp [decode, f0, f1, f2, f3, f4, Bytes.read, Bytes.readNat, immediate_read, encode, immediate]
+  | copy destination source =>
+    have f0 := fetched 0 (by simp [encode])
+    have f1 := fetched 1 (by simp [encode])
+    have f2 := fetched 2 (by simp [encode])
+    simp only [encode, List.getElem!_cons_zero, List.getElem!_cons_succ] at f0 f1 f2
+    have bounded : ∀ destination source : Register,
+        0x48 ≤ (BitVec.ofNat 8 (copyRex destination source)).toNat ∧
+        (BitVec.ofNat 8 (copyRex destination source)).toNat < 0x50 := by decide
+    have range := bounded destination source
+    have c9 : (BitVec.ofNat 8 (copyRex destination source)).toNat ≠ 0xc9 := by omega
+    have c3 : (BitVec.ofNat 8 (copyRex destination source)).toNat ≠ 0xc3 := by omega
+    have e9 : (BitVec.ofNat 8 (copyRex destination source)).toNat ≠ 0xe9 := by omega
+    have rex41 : (BitVec.ofNat 8 (copyRex destination source)).toNat ≠ 0x41 := by omega
+    simp only [decode, f0, if_neg c9, if_neg c3, if_neg e9, if_neg rex41, if_pos range]
+    have all : ∀ destination source : Register,
+        decodeCopy (fun index => (encode (.copy destination source))[index]!) = some (.copy destination source, 3) := by decide
+    simpa only [decodeCopy, f0, f1, f2, encode, List.getElem!_cons_zero, List.getElem!_cons_succ] using all destination source
 
 theorem fetched_tick (s : Machine) (instruction : Instruction) (fetched : Fetched s instruction) :
     tick s = some (execute instruction (encode instruction).length s) := by
@@ -152,6 +190,51 @@ theorem fetched_result {s u : Machine} {instruction : Instruction}
     (fetched : Fetched s instruction) (actual : tick s = some u) :
     u = execute instruction (encode instruction).length s :=
   Option.some.inj (actual.symm.trans (fetched_tick s instruction fetched))
+
+theorem copy_effects (s : Machine) (destination source : Register) (length : Nat) :
+    let next := execute (.copy destination source) length s
+    next.pc = s.pc + BitVec.ofNat 64 length ∧
+      next.registers = put s.registers destination (s.registers source) ∧
+      next.memory = s.memory ∧ next.flags = s.flags := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- PUSH uses the same register numbering/high-prefix helpers as POP. Its
+physical implicit STORE is in the existing X86Store relation. -/
+def pushBytes (source : Register) : List Bytes.Byte :=
+  (if high source then [0x41] else []) ++ [BitVec.ofNat 8 (0x50 + low source)]
+
+def decodePushAt (bytes : Nat → Bytes.Byte) (start extension : Nat) (extended : extension ≤ 1) : Option Register :=
+  if form : 0x50 ≤ (bytes start).toNat ∧ (bytes start).toNat < 0x58 then
+    some (register extension ((bytes start).toNat - 0x50) (by omega) extended)
+  else none
+
+def decodePush (bytes : Nat → Bytes.Byte) : Option Register :=
+  if (bytes 0).toNat = 0x41 then decodePushAt bytes 1 1 (by decide) else decodePushAt bytes 0 0 (by decide)
+
+def FetchedPush (s : Machine) (source : Register) : Prop :=
+  ∀ index, index < (pushBytes source).length → X86Immediate.code s index = (pushBytes source)[index]!
+
+theorem push_length (source : Register) : (pushBytes source).length = if high source then 2 else 1 := by
+  cases upper : high source <;> simp [pushBytes, upper]
+
+theorem push_decoded (s : Machine) (source : Register) (fetched : FetchedPush s source) :
+    decodePush (X86Immediate.code s) = some source := by
+  have all : ∀ source : Register, decodePush (fun index => (pushBytes source)[index]!) = some source := by decide
+  cases upper : high source with
+  | true =>
+    have f0 := fetched 0 (by simp [push_length, upper])
+    have f1 := fetched 1 (by simp [push_length, upper])
+    simp only [pushBytes, upper, ite_true, List.cons_append, List.nil_append,
+      List.getElem!_cons_zero, List.getElem!_cons_succ] at f0 f1
+    simpa [decodePush, decodePushAt, pushBytes, upper, f0, f1] using all source
+  | false =>
+    have f0 := fetched 0 (by simp [push_length, upper])
+    simp only [pushBytes, upper, ite_false, List.nil_append, List.getElem!_cons_zero] at f0
+    have not41 : (BitVec.ofNat 8 (0x50 + low source)).toNat ≠ 0x41 := by
+      have bound := (register_parts source).1
+      simp [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega : 0x50 + low source < 256)]
+      omega
+    have not41n : (0x50 + low source) % 256 ≠ 0x41 := by simpa only [BitVec.toNat_ofNat] using not41
+    simpa [decodePush, decodePushAt, pushBytes, upper, f0, not41, not41n] using all source
 
 theorem memory_flags (s : Machine) (instruction : Instruction) (length : Nat) :
     (execute instruction length s).memory = s.memory ∧ (execute instruction length s).flags = s.flags := by

@@ -41,7 +41,14 @@ def returnIssue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Ma
     NativeCells.Machine × X86Immediate.Machine :=
   (s, X86Control.execute .ret 1 (view s cpu context))
 
-/-- An aligned normal-word LOAD/STORE and direct CALL/RET fragment, not a
+def pushIssue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (source : Register) (cell : NativeCells.Cell) : NativeCells.Machine × X86Immediate.Machine :=
+  let next := X86TSO.enqueue s cpu (cell, context.registers source)
+  (next, view next cpu {context with
+    pc := context.pc + BitVec.ofNat 64 (X86Control.pushBytes source).length
+    registers := put context.registers X86Control.rsp (context.registers X86Control.rsp - 8)})
+
+/-- An aligned normal-word LOAD/STORE, PUSH and direct CALL/RET fragment, not a
 production admission test. Other physical memory events reuse existing TSO. The local
 context is the issuing context only; native scheduler/context binding remains
 external, as do instruction fetch and all non-modeled unaligned/partial stores. -/
@@ -66,6 +73,10 @@ inductive Step (cpu : Nat) : (NativeCells.Machine × X86Immediate.Machine) →
       (fetched : X86Control.Fetched (view s cpu context) .ret)
       (stack : context.registers X86Control.rsp = NativeCells.address cell) :
       Step cpu (s, context) (some (.load cpu cell (X86TSO.read s cpu cell))) (returnIssue s cpu context)
+  | push (s : NativeCells.Machine) (context : X86Immediate.Machine) (source : Register) (cell : NativeCells.Cell)
+      (fetched : X86Control.FetchedPush (view s cpu context) source)
+      (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell) :
+      Step cpu (s, context) (some (.store cpu cell (context.registers source))) (pushIssue s cpu context source cell)
 
 theorem store_decoded (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (instruction : Instruction) (fetched : Fetched (view s cpu context) instruction) :
@@ -92,6 +103,7 @@ theorem memory_step {cpu before after event} (actual : Step cpu before event aft
   | environment s next context event actual => exact actual
   | call s context offset cell fetched stack => exact .store s cpu cell _
   | ret s context cell fetched stack => exact .load s cpu cell
+  | push s context source cell fetched stack => exact .store s cpu cell _
 
 theorem memory_execution {cpu before after trace} (actual : Execution (Step cpu) before trace after) :
     Execution X86TSO.Step before.1 trace after.1 := by
@@ -411,5 +423,139 @@ theorem call_body_published_return (s : NativeCells.Machine) (cpu : Nat) (contex
   refine ⟨stable.1, ?_, (return_effects final destination restored cell stack).2.1.trans available⟩
   rw [← available]
   exact .ret final restored cell fetched stack
+
+theorem push_effects (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (source : Register) (cell : NativeCells.Cell) :
+    let next := pushIssue s cpu context source cell
+    next.2.pc = context.pc + BitVec.ofNat 64 (X86Control.pushBytes source).length ∧
+      next.2.registers = put context.registers X86Control.rsp (context.registers X86Control.rsp - 8) ∧
+      next.2.flags = context.flags ∧ next.1.memory = s.memory ∧
+      next.1.buffers cpu = s.buffers cpu ++ [(cell, context.registers source)] ∧
+      X86Control.readWord next.2.memory (NativeCells.address cell) = context.registers source := by
+  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_⟩
+  · simp [pushIssue, X86TSO.enqueue, put]
+  · exact (NativeCells.forwarded_bytes _ cpu cell).trans (X86TSO.read_enqueue_same s cpu cell _)
+
+theorem push_instruction (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (source : Register) (cell : NativeCells.Cell)
+    (fetched : X86Control.FetchedPush (view s cpu context) source)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell) :
+    X86Control.decodePush (X86Immediate.code (view s cpu context)) = some source ∧
+      Step cpu (s, context) (some (.store cpu cell (context.registers source))) (pushIssue s cpu context source cell) :=
+  ⟨X86Control.push_decoded _ source fetched, .push s context source cell fetched stack⟩
+
+def copyNext (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (destination source : Register) : NativeCells.Machine × X86Immediate.Machine :=
+  (s, X86Control.execute (.copy destination source) 3 (view s cpu context))
+
+/-- Composition of the ORIGINAL physical memory relation with the existing
+fetched control COPY semantics. COPY has unchanged physical memory and emits
+no memory observation. No second machine, decoder or FIFO is introduced. -/
+inductive NativeStep (cpu : Nat) : (NativeCells.Machine × X86Immediate.Machine) →
+    Option (X86TSO.Event NativeCells.Cell Word) → (NativeCells.Machine × X86Immediate.Machine) → Prop where
+  | physical {s u event} (actual : Step cpu s event u) : NativeStep cpu s event u
+  | copy (s : NativeCells.Machine) (context : X86Immediate.Machine) (destination source : Register)
+      (fetched : X86Control.Fetched (view s cpu context) (.copy destination source)) :
+      NativeStep cpu (s, context) none (copyNext s cpu context destination source)
+
+theorem copy_instruction (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (destination source : Register)
+    (fetched : X86Control.Fetched (view s cpu context) (.copy destination source)) :
+    X86Control.tick (view s cpu context) = some (copyNext s cpu context destination source).2 ∧
+      NativeStep cpu (s, context) none (copyNext s cpu context destination source) :=
+  ⟨X86Control.fetched_tick _ (.copy destination source) fetched, .copy s context destination source fetched⟩
+
+theorem native_memory_step {cpu before after event} (actual : NativeStep cpu before event after) :
+    RuleTSO.WithIdle X86TSO.Step before.1 event after.1 := by
+  cases actual with
+  | physical actual => exact Or.inr (memory_step actual)
+  | copy => exact Or.inl ⟨rfl, rfl⟩
+
+theorem native_memory_execution {cpu before after trace} (actual : Execution (NativeStep cpu) before trace after) :
+    Execution X86TSO.Step before.1 trace after.1 := by
+  apply TSORegions.erase_idles
+  induction actual with
+  | nil => exact .nil _
+  | cons first rest ih => exact .cons (native_memory_step first) ih
+
+theorem native_memory_run (cpu : Nat) (states : Nat → NativeCells.Machine × X86Immediate.Machine)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word)) (actual : Run (NativeStep cpu) states labels) :
+    Run (RuleTSO.WithIdle X86TSO.Step) (fun turn => (states turn).1) labels := fun turn => native_memory_step (actual turn)
+
+def frameHeader (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell) :
+    NativeCells.Machine × X86Immediate.Machine :=
+  let pushed := pushIssue s cpu context X86Control.rbp cell
+  copyNext pushed.1 cpu pushed.2 X86Control.rbp X86Control.rsp
+
+theorem frame_header_effects (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell) :
+    let next := frameHeader s cpu context cell
+    next.2.pc = context.pc + 4 ∧
+      next.2.registers = put (put context.registers X86Control.rsp (context.registers X86Control.rsp - 8))
+        X86Control.rbp (context.registers X86Control.rsp - 8) ∧
+      next.2.flags = context.flags ∧ next.1 = X86TSO.enqueue s cpu (cell, context.registers X86Control.rbp) ∧
+      X86Control.readWord next.2.memory (NativeCells.address cell) = context.registers X86Control.rbp := by
+  refine ⟨?_, ?_, rfl, rfl, ?_⟩
+  · change context.pc + 1 + 3 = context.pc + 4
+    rw [BitVec.add_assoc]
+    rfl
+  · simp [frameHeader, pushIssue, copyNext, view, X86Control.execute, put, X86Control.rsp, X86Control.rbp]
+  · exact (NativeCells.forwarded_bytes _ cpu cell).trans (X86TSO.read_enqueue_same s cpu cell _)
+
+theorem frame_header_execution (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell)
+    (pushFetched : X86Control.FetchedPush (view s cpu context) X86Control.rbp)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (copyFetched : X86Control.Fetched (view (pushIssue s cpu context X86Control.rbp cell).1 cpu
+      (pushIssue s cpu context X86Control.rbp cell).2) (.copy X86Control.rbp X86Control.rsp)) :
+    Execution (NativeStep cpu) (s, context) [.store cpu cell (context.registers X86Control.rbp)] (frameHeader s cpu context cell) := by
+  refine Execution.cons (step := NativeStep cpu)
+    (NativeStep.physical (Step.push s context X86Control.rbp cell pushFetched stack)) ?_
+  exact Execution.cons (step := NativeStep cpu) (a := none) (NativeStep.copy _ _ _ _ copyFetched) (Execution.nil _)
+
+def headerBytes : List Bytes.Byte :=
+  X86Control.pushBytes X86Control.rbp ++ X86Control.encode (.copy X86Control.rbp X86Control.rsp)
+
+theorem frame_header_bytes : headerBytes = [0x55, 0x48, 0x89, 0xe5] := rfl
+
+def HeaderFetched (context : X86Immediate.Machine) : Prop :=
+  ∀ index, index < 4 → X86Immediate.code context index = headerBytes[index]!
+
+def HeaderSeparate (context : X86Immediate.Machine) (cell : NativeCells.Cell) : Prop :=
+  ∀ index, index < 4 → ¬(8 * cell.val ≤ (context.pc + BitVec.ofNat 64 index).toNat ∧
+    (context.pc + BitVec.ofNat 64 index).toNat < 8 * cell.val + 8)
+
+/-- One initial four-byte image and ordinary code/stack separation derive
+BOTH changing-PC fetches. PUSH's physical code-byte frame is proved using the
+original enqueue_bytes theorem, not assumed as a post-PUSH image. -/
+theorem frame_header_fetched (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell)
+    (image : HeaderFetched (view s cpu context)) (separate : HeaderSeparate context cell) :
+    X86Control.FetchedPush (view s cpu context) X86Control.rbp ∧
+      X86Control.Fetched (view (pushIssue s cpu context X86Control.rbp cell).1 cpu
+        (pushIssue s cpu context X86Control.rbp cell).2) (.copy X86Control.rbp X86Control.rsp) := by
+  constructor
+  · intro index small
+    have zero : index = 0 := by change index < 1 at small; omega
+    subst index
+    exact image 0 (by decide)
+  · intro index small
+    change index < 3 at small
+    have shifted : (context.pc + 1 + BitVec.ofNat 64 index).toNat =
+        (context.pc + BitVec.ofNat 64 (1 + index)).toNat := by
+      rw [BitVec.add_assoc, BitVec.ofNat_add]
+      rfl
+    change NativeCells.cpuBytes (X86TSO.enqueue s cpu (cell, context.registers X86Control.rbp)) cpu
+      (context.pc + 1 + BitVec.ofNat 64 index).toNat = _
+    rw [shifted, NativeCells.enqueue_bytes, if_neg (separate (1 + index) (by omega))]
+    have original := image (1 + index) (by omega)
+    have tail : headerBytes[1 + index]! = (X86Control.encode (.copy X86Control.rbp X86Control.rsp))[index]! := by
+      rw [Nat.add_comm 1 index]
+      rfl
+    exact original.trans tail
+
+theorem frame_header_image_execution (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell)
+    (image : HeaderFetched (view s cpu context)) (separate : HeaderSeparate context cell)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell) :
+    Execution (NativeStep cpu) (s, context) [.store cpu cell (context.registers X86Control.rbp)] (frameHeader s cpu context cell) := by
+  have fetched := frame_header_fetched s cpu context cell image separate
+  exact frame_header_execution s cpu context cell fetched.1 stack fetched.2
 
 end Replacement.X86Store

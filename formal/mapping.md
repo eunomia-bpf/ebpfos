@@ -2709,6 +2709,117 @@ implementation correspondence is inferred from these memory proofs.
 | `X86Store.call_body_published_return` | same | Actual fence and arbitrary protected suffix allow actual RET on ANY destination physical CPU to read original return PC. | Existing fence/event implementation, restored destination context and fetched code; real migration still open. |
 | `EBPFOS.InterleavedCalls.protected_native_exit` | `Instances/EBPFOS/InterleavedCalls.lean` | Actual raw source EXIT, original typed saved-frame leave and full native CALL/body/RET agree on derived mapped return PC. | Source frame/codeAddress invariant, source typing, body writer/slot ownership, actual RSP/RET; private-frame/body/global simulation still open. |
 
+## Proof increment: physical frame header and original source metadata/CALL entry (2026-11-21)
+
+The ordinary frame header now has a fetched physical execution and a typed
+source-entry correspondence. Core.X86Control adds register-to-register COPY
+to its EXISTING Instruction/encode/decode/execute. It is the ordinary64-bit
+REX.W/89/register-ModR/M form, with all sixteen destination/source registers,
+including aliases and self-copy. The existing decode_encoded theorem now
+covers this case and retains its statement; memory_flags and prior control
+results also retain their statements. Complete finite register-domain lemmas
+are proved inside Lean with decide, not by an external bounded test/axiom.
+PUSH uses the old high/low/register helpers and exact50..57/optional41 encoding;
+the original physical X86Store.Step pushes the ORIGINAL source-register word
+into the SAME CPU FIFO, then decrements RSP. In particular PUSH RSP stores OLD
+RSP, not its decremented value. Flags and committed memory remain unchanged.
+No second machine, FIFO, register map or product execution path is installed.
+
+X86Store.NativeStep composes that ORIGINAL physical memory Step with the
+EXISTING fetched COPY control effect. A register-only COPY emits no memory
+event and leaves physical memory/ALL CPU FIFOs identical. Finite memory
+projection uses original TSORegions.erase_idles to remove only unchanged
+register-effect idles; infinite projection retains every actual idle position.
+Original X86Store.memory_step/execution/run statements and semantics for
+memory-bearing effects remain intact. This is a proof relation composing the
+same instruction effects, not another native interpreter or scheduler.
+
+frameHeader is original PUSH RBP followed by original COPY RBP,RSP. Its derived
+bytes are55/48/89/e5, actual PC advances4, actual RBP=RSP=oldRSP-8, and the real
+old RBP is queued and forwarded from the resolved frame slot. frame_header_fetched
+derives BOTH changing-PC fetches from ONE initial four-byte image plus ordinary
+code/stack separation: OLD NativeCells.enqueue_bytes proves PUSH does not alter
+the following COPY bytes. No desired post-PUSH code image is supplied, and
+64-bit PC arithmetic stays modular rather than assuming an unstated no-wrap
+bound. frame_header_image_execution supplies the complete existing-effect trace.
+
+Source navigation: Git object c6426300d8, arch/x86/net/bpf_jit_comp.c:558-559,
+ordinary non-exception emit_prologue branch PUSH RBP/MOV RBP,RSP. This is the
+INNER four-byte header only. The preceding emit_cfi, patch NOPs and optional
+RAX initialization, following ENDBR/local-depth subtraction/tailcall setup,
+exception callback branch and native-argument/realignment entry variants are
+NOT claimed covered. Source extraction/ABI/real JIT output/CPU fetch and fault
+correspondence remain external. No image or compiler/guest execution is run.
+
+The previous ALL-cell memory gap is addressed without adding a source memory
+model or hiding physical writes. withMemory refreshes the original source
+InterleavedCalls.shared through OLD NativeCells.logical. metadata_store uses
+the ORIGINAL source environment store and original typed-writer evidence to
+derive the changed ALL-cell logical FIFO/shared state and its source typing.
+native_call_metadata pairs actual decoded native CALL's return-address store
+with that actual source environment write, retaining source control and the
+entire mapped source-register snapshot for the still-pending source CALL.
+The metadata's actual type/lifetime witness remains an explicit premise; no
+scalar typing is guessed from a stack address or from verifier acceptance.
+
+frame_header_call then pairs the fetched ordinary header with ORIGINAL source
+metadata store followed by ORIGINAL source CALL. It derives a two-observation
+source execution [actual metadata store, actual source CALL] and the real
+one-memory-event native header execution, rather than asserting one-to-one
+trace equality. The callee gets the actual native frame-slot address as new
+R10; frame_header_registers proves the ENTIRE current-CPU mapped register
+function, not just R10, agrees after entry. ALL-cell shared state agrees with
+the actual physical FIFO, source well-formedness follows from old certificates,
+source target/body PC matches the named codeAddress, and the new saved frame
+retains the exact original native mapped registers and source return PC.
+The physical saved old RBP is read from its actual forwarded stack word.
+
+This proves the inner-header entry relation under its named initial source/
+native shared/register binding, source CALL head/component lookup, old typed
+metadata-writer premise, supplied live frame slot, source certificates,
+initial byte image/separation, resolved RSP slot and body-site address mapping.
+It does NOT yet compose the entire native CALL/CFI/header/local-allocation
+sequence, prove the freshStack function is represented by actual native local
+stack memory, or maintain a native/source frame stack through arbitrary
+callee bodies. Global native code lists still contain the previous field
+fragment; global/captured CALL/RET integration, source/native trace erasure,
+real synchronization/context migration, code publication and actual compiler/
+LLVM/JIT/ABI/fault/cache correspondence remain open. No full concrete gap is
+claimed closed and no private heap lens is silently assumed. No product
+check/gate/refusal or source language/runtime behavior is added.
+
+Focused Core.X86Control/Core.X86Store and Instances.EBPFOS.InterleavedCalls
+--wfail PASS using existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full
+committed-source validation follows before push. Adds18theorems:3X86Control/
+11X86Store/4EBPFOS.InterleavedCalls; total160Leanfiles/1513theorem/lemma
+declarations. No new module/library/project axiom/sorry, image/kernel build,
+native/guest/census rerun, paper/design edit, audit or additional lane. No new
+case5 inputs supplied. Build checks are proofs, not a native execution claim.
+
+All rows use those focused targets and full Replacement proof build. The source
+line citation supports inner-header transcription only, not verified JIT C.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Control.copy_effects` | `Core/X86Control.lean` | Existing COPY execute updates only target/PC, preserving all memory/flags. | Actual fetched form follows extended old decode_encoded; same finite register domain. |
+| `X86Control.push_length` | same | Exact one/two-byte PUSH length including high-register prefix. | Ordinary64-bit PUSH register form. |
+| `X86Control.push_decoded` | same | Actual fetched PUSH bytes decode to the original source register. | Same code fetch/ISA contract as existing control forms. |
+| `X86Store.push_effects` | `Core/X86Store.lean` | Actual old source word is appended to original FIFO; RSP/PC/flags/forwarding follow original effects. | Resolved stack word supplied to its step; PUSH RSP uses old value. |
+| `X86Store.push_instruction` | same | Fetched PUSH has actual decoder result and original physical store step. | Aligned resolved stack slot and image binding. |
+| `X86Store.copy_instruction` | same | Existing fetched COPY tick supplies register-only native step. | Original code bytes; no memory action invented. |
+| `X86Store.native_memory_step` | same | Physical effect or unchanged COPY projects to original TSO WithIdle. | Actual composed instruction effect. |
+| `X86Store.native_memory_execution` | same | Full finite native execution erases only register idles to original TSO history. | Actual finite history; same memory trace. |
+| `X86Store.native_memory_run` | same | Infinite projection retains every original physical/idle position. | Same supplied run, no fairness/progress conclusion. |
+| `X86Store.frame_header_effects` | same | PUSH RBP/COPY derives PC+4, real RBP/RSP, original FIFO and saved old RBP word. | Physical slot annotation and actual instruction effects. |
+| `X86Store.frame_header_execution` | same | Two fetched actual instruction effects derive full native header trace. | Individual fetches/resolved slot, then discharged by initial-image theorem. |
+| `X86Store.frame_header_bytes` | same | Existing generic encoders derive literal55/48/89/e5 source header. | c642 ordinary inner-header transcription, not full JIT entry. |
+| `X86Store.frame_header_fetched` | same | ONE initial image/separation derives BOTH fetches despite real buffered stack write. | Static code/stack separation and original data-byte fetch/CPU correspondence. |
+| `X86Store.frame_header_image_execution` | same | Initial image and ordinary separation give whole native header execution. | Resolved RSP slot; no arbitrary post-PUSH image. |
+| `EBPFOS.InterleavedCalls.metadata_store` | `Instances/EBPFOS/InterleavedCalls.lean` | Actual original source environment store represents changed ALL-cell physical FIFO and retains source typing. | Initial shared relation and original typed metadata-value witness. |
+| `EBPFOS.InterleavedCalls.native_call_metadata` | same | Actual native CALL push pairs with old source metadata store while source CALL remains pending. | Actual CALL fetch/slot, source shared/register relation and typed return word. |
+| `EBPFOS.InterleavedCalls.frame_header_registers` | same | Actual header's ENTIRE mapped register function equals old registers with new real R10. | Original R0..R10 map; native aliases outside this instance. |
+| `EBPFOS.InterleavedCalls.frame_header_call` | same | Whole header pairs with original metadata-store/CALL source execution; ALL shared cells/registers, typed source entry and saved frame agree. | Explicit source/native prefix binding, metadata type/live slot, certificates, image/separation/body-site; full prelude/local stack/global capture still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
