@@ -8326,3 +8326,25 @@ window has not yet created.
 "one-line" fix that was two edits then one, and the ETA computed against a moving denominator. The pattern is consistent:
 I reason from the *shape* of the code and quote the number, and the shape is usually directionally right while the number is
 not. The rule I should have been following: **quote a count only after counting it.**
+
+## 2026-11-21 04:52Z: CORE -- measured, not inferred: the live is exactly half-through ITS CURRENT TREE, and still creating pieces
+
+Two counts, both by counting rather than deriving:
+
+- **23,812 of 47,595** aot folders hold `run/link.rc.gz` -- a completed piece -- i.e. **50.0 %** of the tree as it stands;
+- the newest folder's mtime is **04:50:14**, i.e. seconds before the count, so pieces are still being created as the window
+  advances (and 3,998 of a 4,000-folder sample had receipts, so completed folders are dense, not sparse).
+
+**What this does and does not say:**
+- **it is not stalled**: half the tree is finished and new work is arriving this second;
+- **it is not diverging**: the growth is the window opening batches, not failed pieces multiplying without a receipt;
+- **the 50 % is of the *current* tree**, which will still grow, so the completion fraction will dip before it rises -- which is
+  exactly why my ETAs kept slipping. The honest ETA remains the one from the rate (76.7 pieces/min, ~4.3-5.4 h more from
+  04:10Z), **with the caveat that the denominator itself grows until the window closes.**
+
+**The 50 % figure also bounds the benefit of the "let it finish" decision:** the remaining half is ~24,000 pieces at ~77/min,
+about 5 h. Nothing else is queued, so that is the whole cost, and it buys a recorded `live_status: failed` with the `-22`
+cause rather than a silent blank.
+
+**Method note:** the second count used `xargs -P 16 -n 200`, because a serial `ls | while read` over 47,595 folders is the
+kind of single-threaded pass the operator's parallel rule forbids; 25 s parallel against minutes serial.
