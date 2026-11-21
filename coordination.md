@@ -9675,3 +9675,47 @@ to incomplete13/17,25987rows, same own will a8b Native; no new case5 inputs.
 Next: generic native-frame LOAD restore/data instruction class and real patched
 return-target byte binding; never equate static return-thunk template with the
 running selected variant or count the ordinary fragment as full native closure.
+
+## KOPS 2026-11-21: signed LOAD class, native-frame returns and pointer-load bridge
+
+Committedb95dd2a3c1 adds22theorems:12Core.X86Load,7Instances.EBPFOS.NativeFrameJIT,
+3new in EXISTING Instances.EBPFOS.TypedFields (old statements unchanged).
+Reuse exact finite x86 Machine/byte memory/readWord/code/registers/flags. Generic
+64-bit LOAD decoder/encoder handles ALL16x16target/base pairs, REX/ModR/M, signed
+disp8/disp32 and RSP/R12 no-indexSIB,4..8bytes. Actual fetched bytes derive exact
+instruction/read/result and all outside-register/flag/memory frames. Base==target
+reads old base first. This is snapshot/private-read ISA semantics, NOT physical
+TSO, hardware atomicity, permission or a real CPU execution proof.
+
+Generic fixed-frame restore derives saved target values/base/outside frames
+from actual INITIAL byte-word relations. Source native-frame callee order is
+ascendingRBX/R13/R14/R15; compact selected slots advance only for used registers.
+Realigned input save area8 and R12 atRBP-8 are explicit, with finite selected-slot
+displacement equations, no all-Nat machine codec. LOAD restores reuse old
+LEAVE/directRET proof: caller PC/RBP/RSP, savedcallee/R12, RAX/flags/memory and
+logical return trace derived. Prologue/sourcewidth/stackdepth/lifetime and actual
+short/long/image encoding still need correspondence. Runtime thunks stay open.
+
+native_load_step derives EXACT snapshot TypedFields LOAD result from native
+fetched-byte/register effect. native_load_address uses original aligned rawBPF
+0x79 certificate and displacement meaning to derive actual finite address.
+certified_native_pointer_load supplies actual physical destination live/tag and
+typing from the EXISTING permission/HeapTyped/RegistersTyped/live premises.
+No arbitrary whole-machine bridge, verifier acceptance->authority inference or
+reintroduced removed adapter. Native snapshot heap wraps Nat addresses to64bit
+and is NOT an injective address partition/alias proof; register padding beyond
+R0..R10 is model0, not real CPU bits. Original certificate's nonnegativeoffset
+range stays as-is; negative native offsets do not silently extend it. All-writer,
+shared-TSO, ownership/lifetime, source/LLVM/JIT/CPU and real byte facts remain open.
+
+All22 code/test/premise rows mapped, code-map/imports updated. Focused X86Load/
+NativeFrameJIT/TypedFields --wfail PASS. Full committedb95dd2a3c1 lake build
+--wfail1119/trial1795290067815999892 returncode0,156targets, Lean4.19.0 existing
+ELAN_HOME=/workspaces/elan before push. Total154Lean files/1215theorem+lemma
+declarations. No production check/gate/refusal, image/kernel build, native/guest
+run, audit, extra lane or paper/formal/design.md change. Census1101 advanced to
+incomplete15/17,29462rows, same own will a8b Native; no new case5 input delivered.
+Next: generic STORE/locked-data classes using shared addressing and proper
+finite aligned-cell/TSO correspondence, plus real patched return-target bytes.
+Do not treat overlapping byte-address snapshot loads as a proven word-store
+frame, or static __x86_return_thunk template as running selected thunk code.

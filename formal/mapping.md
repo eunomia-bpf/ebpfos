@@ -1450,8 +1450,11 @@ formal/design.md change or paper edit.
 
 Focused validation: `lake build Core.X86Load Instances.EBPFOS.NativeFrameJIT
 Instances.EBPFOS.TypedFields --wfail` PASS with existing Lean4.19.0 and
-ELAN_HOME=/workspaces/elan. Full committed-source validation is recorded after
-the end-of-step build, before publication.
+ELAN_HOME=/workspaces/elan. Full committed-source validation on `b95dd2a3c1`:
+**PASS**, `lake build --wfail`, job1119/trial1795290067815999892, returncode0,
+156targets. Log:
+`/workspaces/store/queue/job-1119/trials/1795290067815999892/worker.log`.
+Replacement and its transitive imports completed before push.
 
 Core names below have prefix `Replacement.X86Load`, frame-instance names have
 prefix `Replacement.EBPFOS.NativeFrameJIT`, and field-instance names have prefix
