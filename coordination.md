@@ -8583,3 +8583,55 @@ call succeeds (its folder has both `launch.rc.gz` and `during.txt.gz`, verified 
 looked); at 05:12Z I "corrected" it to "republished as failed" by reading the **outer** handler as though it were the one that
 catches. Both times the error was reading one handler and assuming it was the relevant one. The lesson that sticks: **in
 nested try/except, check which handler is innermost around the raising call before describing the outcome.**
+
+## 2026-11-21 05:43Z: CORE -- executed the real `summary_rows` on the failure shape: TWO more cells differ from what I have been quoting
+
+Instead of reading another branch, I called the actual function with rows shaped exactly as the inner handler builds them:
+
+```python
+from tools.eval.measure import summary_rows
+defs = [dict(function=..., tier='verified', compiled=1, running_ebpf=1, verified=1,
+             verifier_evidence=True, live_replaceable='', live_cause='FileNotFoundError: ...') for _ in range(4)]
+summary_rows(defs, 'failed')
+```
+
+```
+definitions            value=4
+compiled               value=4
+running_ebpf_from_boot value=4
+verified               value=4
+live_replaceable       value=''      <- blank, as corrected at 05:16Z/05:31Z
+native                 value=''      <- BLANK, which I had been quoting as 1
+```
+
+**Two findings, both from execution rather than reading:**
+
+1. **`verified` survives** -- because each row carries `verifier_evidence=True`, the `verified` branch sums to 4 rather than
+   going blank. So the row keeps its **20,980**, and the live failure does **not** erase column 4. That is the important
+   good news, and it is the one cell that needed no correction.
+2. **`native` goes BLANK, not 1.** `summary_rows` ends with
+   `complete = status in ('passed', 'verified') and all(r['tier'] in (...))`, and the `native` cell is
+   `sum(...) if complete else ''`. With status `'failed'`, **`complete` is False**, so the native cell is blank.
+
+**So the republished row will read:**
+
+```
+2026-11-20,failed,31692,31692,31691,20980,,,
+```
+
+**Five of the row's cells change relative to the 23:50 publish, and four of them are blanks:**
+
+| cell | pre-live (23:50) | after the live |
+|---|---|---|
+| `status` | passed | **failed** |
+| `definitions` | 31692 | 31692 |
+| `compiled` | 31692 | 31692 |
+| `running_ebpf_from_boot` | 31691 | 31691 |
+| `verified` | 20980 | **20980** (survives) |
+| `live_replaceable` | (blank) | blank |
+| `native` | **1** | **blank** |
+| `step_seconds` | 22.1 | the live's own |
+
+**That is a materially different row from the one I have been describing for hours**, and the `native` blank is the kind of
+thing a reader would report as "the row lost its native count". It did not lose the fact -- the image still has one native
+body -- it lost the *cell*, because the summary only publishes `native` for a `passed`/`verified` status.
