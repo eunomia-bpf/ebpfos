@@ -5639,3 +5639,33 @@ byte-equivalence passes. Logs and unified diffs remain in
 edit make/build/pipeline files. USECASE owns graph equivalence and integrated
 engineering.md counts; its later `480a304f7b` entry change is not rerun here.
 No image or compiler was built by these dry runs.
+
+## 2026-11-21: changing the active Source set refreshes the make graph
+
+Question: can the persistent build continue when extraction adds or retires
+units while GNU make is reading its included stage graph? Filesystems job1894
+used repository916cc0252c, kernelc6426300d8 and24 workers in the shared tree.
+Native built and its guest feature capture completed; Source then failed on
+retired `src/0_10360.bc`. The extraction index changed, but byte-identical
+generic stage rules kept their old time and make kept the parsed old result
+set. AOT linking and the boot comparison were not reached.
+
+| Job | Source | Result | Time |
+| --- | --- | --- | --- |
+| 1894 | 916cc0252c | config0; boot2 at retired-source prerequisite | 11s +630s |
+| 1895 | 27cb44ed65 | second expansion still collected a new unit before its result existed | 10.04s |
+| 1896 | 314bdbf292 | existing extraction/retained-input control passed | 11.81s |
+
+The final generator writes the current Source list into `stages.mk`; the
+collection target derives its prerequisites from that list. A membership
+change changes the included graph and causes make to reparse it. Equal
+graphs and surviving unit results retain their timestamps. No output was
+deleted and no compiler/verifier refusal or measurement definition changed.
+
+The existing host control now runs the production graph generator and real
+LLVM extraction for addition and retirement, with small substitute stage
+products. It also retains its earlier incremental extraction/link controls;
+no new public test item was added. This establishes the build-graph behavior,
+not a new kernel/AOT execution or a completed filesystems image. Raw build and
+both focused-test attempts remain at the paths in results.csv. The full
+filesystems build continues in place as the execution confirmation.
