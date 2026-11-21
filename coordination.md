@@ -9032,3 +9032,27 @@ case study 5 chain will report as they run.
 
 **This is the first M10 result measured on an image whose BTF loads at all**: every earlier attempt ran on the defective
 image, where the first BPF load failed, so the clause values could only be carried forward. They are now re-read.
+
+## 2026-11-21 07:58Z: CORE -- case study 2's `scalar` guest died and took 9 chained jobs with it; chain resubmitted
+
+**What happened.** Job **1815** (`case2-v-scalar`) ended `{"incomplete": "guest guest incomplete"}` with **no launch at all**:
+`launch_rc`, `left_rc`, `cgroup_mount_rc` and `controller_stderr` all empty, 2 phases instead of the expected set. Its inputs
+are present (`raw/components/case2-scalar-filemap/{baseline,candidate}/mm/filemap.c/prepared` both exist), and the same
+pair shape ran to `Success` for `memerr` in job 1814, so this is a **transient guest failure**, not a missing input.
+
+**Its failure cascaded**, because I had chained everything in one line: 1816 (frame-overrun), 1817 (uninit-slot), 1818 (logic),
+1819 (case study 1) and 1820-1831 (case study 5's twelve) all returned **`DependencyFailed`** without running. That is the cost
+of a single linear chain: one guest's flake strands 13 jobs.
+
+**Resubmitted as two chains off the live's completion**, so a flake no longer strands the other family:
+
+| job(s) | what |
+|---|---|
+| **1833-1836** | case study 2: scalar, frame-overrun, uninit-slot, logic (chained) |
+| **1837** | case study 1: the exclusive arms, chained after 1836 |
+| **1838-1849** | case study 5, submit_order 13-24, chained from 1837 |
+
+All at `REV=<HEAD>` and the same `PERF_RUN` stamp with a `-b` suffix so they cannot collide with the failed set.
+
+**Decision recorded for future submissions:** chain a family to its own first job, not to every other family's last one -- the
+kvm group runs two at a time, so a linear chain across families buys nothing and multiplies one flake into thirteen.
