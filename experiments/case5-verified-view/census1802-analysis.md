@@ -104,6 +104,7 @@ case2 scalar1833 failed. Their commands are fork/file-stat sampling and mapped
 page controls from `final-isolation-readers-20261119.json` orders13-24, not
 these three arms. They also use a different `PERF_RUN` per profile/compare
 instead of one directory per paired comparison. They supply no case5 execution
-result and were not duplicated as an isolation proof. The current shared
-coordination assigns CORE the guest work; the card records the missing actual
-case5 inputs so that its owner can resolve them without rebuilding an image.
+result and were not duplicated as an isolation proof. The later15:45 coordinator assignment transfers continuation to KOPS, the
+sole will assistant lane, including VERIFIED work and these guest arms. The
+1502/1802 drop analysis is published separately; will post1100 census1101
+precedes further case5 guests. The missing actual case5 inputs remain explicit.
