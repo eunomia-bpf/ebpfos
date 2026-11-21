@@ -7727,3 +7727,39 @@ symbols, but possibly different `SHF_ALLOC` static-data sections, which pahole u
 `(name, offset)` -- `std::set<std::pair<std::string,unsigned>> placed` -- which is exactly the step that turns 2 members into
 1, measured as 12 -> 0. The defect is a datasec-membership doubling; the completer is a datasec rebuilder; the link-only path
 does not run it.
+
+## 2026-11-21 03:59Z: CORE -- controlled experiment in /tmp: bare pahole emits the duplicates deterministically (10), the completer removes them (0)
+
+This settles the mechanism question with a test that touches nothing in the tree. Encode BTF twice from the **same object**
+with the recipe's own wrapper, then run the completer on the result, checking each stage:
+
+```
+$ PAHOLE_BINARY=$T/pahole sh scripts/pahole-globals.sh -j4 --btf_encode_force \
+      --btf_encode_detached=/tmp/pst/tN.btf $T/build/vmlinux.o        # run 1, run 2
+  run1 rc=0 4,591,352 B        run2 rc=0 4,591,352 B                 <- byte-identical size: DETERMINISTIC
+$ btf-duplicate-vars.py /tmp/pst/t1.btf   -> same name at the same offset: 10
+$ btf-duplicate-vars.py /tmp/pst/t2.btf   -> same name at the same offset: 10
+$ T/inputs/complete-global-vars $T/build/vmlinux.o /tmp/pst/t1.btf /tmp/pst/done.btf \
+      --retained-storage --source-storage=$T/inputs/linked-ir.bc     # rc 0
+$ btf-duplicate-vars.py /tmp/pst/done.btf -> same name at the same offset: 0
+```
+
+**Three things follow, and they close the question I have spent several turns on:**
+1. **the duplication is pahole's own, not our link's** -- a bare encode of one object with the recipe's wrapper emits 10
+   same-offset pairs, with no `tools/aot` code in the path at all;
+2. **it is deterministic** -- two runs give the same count and the same byte size, so the 11-14 anomaly is not run-to-run
+   noise;
+3. **the completer is exactly the difference** -- same input, same object, 10 -> 0.
+
+**Why 10 here and 12 in the image:** this object is `build/vmlinux.o` under `--btf_encode_force`, while the image's BTF is
+built from the AOT link's object set; a different object population gives a slightly different pair count. The **class** is
+the same, and so is the cure. Two of the twelve are additionally explained by the forced
+`KBUILD_BUILD_TIMESTAMP`/`UTC_VERSION` pair (`init_uts_ns`, `linux_banner`).
+
+**So the 11-14 mystery is now bounded, not solved:** an image with 0 duplicates from the same tool must have had the
+completer (or an equivalent datasec rebuild) run on it somewhere, even though no `tree.mk` version named `pahole-storage.py`
+for the aot rule. What is *settled* is that bare pahole is sufficient to produce the defect, the completer is sufficient to
+remove it, and our link-only path runs the first without the second.
+
+**Not one image byte was touched:** every artifact above lives in `/tmp/pst` and `/tmp/k14`; the tree, the store and the
+running live are unaffected.
