@@ -177,6 +177,51 @@ job1105/trial1795280279878297342, returncode0, before push. Log:
 `/workspaces/store/queue/job-1105/trials/1795280279878297342/worker.log`.
 No sorry, project axiom or third-party library is introduced. formal/design.md is unchanged.
 
+## Proof increment: queued lineage, cancellation and retirement drain (2026-11-21)
+
+This increment extends the existing RuleSelection.Step, not a parallel queue
+calculus. Successful pending cancellation is modeled explicitly; it removes a
+queued token and never removes an active callback. Existing preservation,
+fixed-choice simulation, origin and memory-invariant proofs cover this new case.
+No scheduler or production admission check is added.
+
+| New theorem | Code / statement | Check | Remaining correspondence gap |
+|---|---|---|---|
+| `Replacement.RuleSelection.task_choice_from_record` | `formal/Core/RuleSelection.lean`: A coherent task selects exactly the recorded origin configuration. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.queued_history_configuration` | `formal/Core/RuleSelection.lean`: After arbitrary live histories, every queued descendant retains its root choice and every selected provider remains resident. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.active_history_configuration` | `formal/Core/RuleSelection.lean`: After arbitrary live histories, an in-flight/resumed descendant retains its root choice and selected resident providers. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.enqueue_preserves_lineage` | `formal/Core/RuleSelection.lean`: An actual queue event copies its actual active parent choice/origin and supplied work input. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.resume_preserves_lineage` | `formal/Core/RuleSelection.lean`: An actual resume moves the queued task unchanged to the active slot and removes only that queue token. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.action_history_configuration` | `formal/Core/RuleSelection.lean`: A later actual action uses the original root scope/provider despite arbitrary intervening rule/context updates. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.active_blocks_retirement` | `formal/Core/RuleSelection.lean`: A referenced in-flight provider cannot satisfy retirement Unreferenced. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.retirement_requires_drain` | `formal/Core/RuleSelection.lean`: Any actual step removing an already resident provider entails pre-step cache, active and queued drain. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.retired_state_has_no_references` | `formal/Core/RuleSelection.lean`: A nonresident provider after a well-formed actual step has no remaining cache/active/queue reference. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.finish_keeps_queued_lease` | `formal/Core/RuleSelection.lean`: Finishing a parent operation leaves pending descendants and their provider residency intact. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.cancel_preserves_other_work` | `formal/Core/RuleSelection.lean`: Successful cancellation removes just its pending token, preserving all active and other queued work. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+| `Replacement.RuleSelection.cancellation_keeps_active_lease` | `formal/Core/RuleSelection.lean`: Cancellation cannot discharge an already active callback lease or its selected provider residency. | Focused Core.RuleSelection --wfail; full Replacement build | Native queue capture/resume/cancel hooks, complete reference accounting, all callback kinds and scheduler progress still require a bridge. This proves safety, not eventual finite-time drain. |
+
+The retirement result is an inversion of actual allowed transitions, not a
+claim that Linux scheduling supplies Unreferenced. Outstanding callbacks can
+keep code alive forever. Cache references also matter; draining just the parent
+or just the queue is insufficient. Cancellation races are interleaved with resume:
+only pending work is removed, while executing work keeps its separate lease.
+
+Source navigation at kernelc6426300d8: kernel_rule.c298-305 gets an inherited
+cached decision;345-352 offers quiescent inheritance. rule_tasks.c38 releases a
+task decision, and105 handles task resume. function_entries.c268-318 retains
+quiescence/retirement mechanisms. However targeted source inspection found no
+eBPFOS capture/restore hook in include/linux/workqueue_types.h, timer_types.h,
+wait.h, kernel/workqueue.c or kernel/time/timer.c. Thus timers/work items/wait
+entries can instantiate the model only once their actual capture, lifetime and
+release transitions are connected; those native facts are NOT claimed here.
+The old model's retire constructor already required Unreferenced; this work
+makes the full history and cancellation consequences explicit instead of
+claiming that assumption was proved about kernel reclamation. Sweep removal of
+entry scan adapters (kernel.csv288-293) remains a correspondence gap.
+
+Focused target passed. Full lake build --wfail must pass before push; no sorry,
+project axiom or third-party library. formal/design.md remains unchanged.
+
 <!-- SAFETY correspondence start -->
 ## Current correspondence (2026-11-21; model statements unchanged)
 

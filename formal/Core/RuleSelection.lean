@@ -64,6 +64,7 @@ inductive Event (Observation : Type) where
   | action (thread root : Nat) (scope : Scope) (entry : Entry) (provider : Provider) (observation : Observation)
   | queued (root slot : Nat)
   | resumed (root slot thread : Nat)
+  | cancelled (root slot : Nat)
   | finish (thread root : Nat)
 
 def resolve {Context Resource} (mode : Mode) (s : State Context Resource) (task : Task) : Entry → Option Provider :=
@@ -109,6 +110,10 @@ inductive Step {Context Resource Observation} (body : Behavior Resource Observat
       (found : s.queued slot = some task) (idle : s.active thread = none) :
       Step body mode s (some (.resumed task.origin slot thread))
         {s with queued := put s.queued slot none, active := put s.active thread (some task)}
+  | cancel (s : State Context Resource) (slot : Nat) (task : Task)
+      (found : s.queued slot = some task) :
+      Step body mode s (some (.cancelled task.origin slot))
+        {s with queued := put s.queued slot none}
   | finish (s : State Context Resource) (thread : Nat) (task : Task) (active : s.active thread = some task) :
       Step body mode s (some (.finish thread task.origin)) {s with active := put s.active thread none}
   | load (s : State Context Resource) (provider : Provider) :
@@ -187,6 +192,12 @@ theorem preservation {Context Resource Observation} {body : Behavior Resource Ob
       by_cases same : other = slot
       · subst other; simp [put] at present
       · exact wf.queued other queued (by simpa [put, same] using present)
+  | cancel slot task found =>
+    refine ⟨wf.caches, wf.active, ?_⟩
+    intro other queued present
+    by_cases same : other = slot
+    · subst other; simp [put] at present
+    · exact wf.queued other queued (by simpa [put, same] using present)
   | finish thread task active =>
     refine ⟨wf.caches, ?_, wf.queued⟩
     intro other running present
@@ -236,6 +247,7 @@ theorem reference_step {Context Resource Observation} {body : Behavior Resource 
       ((captured_choice (wf.active thread task active).1 entry).symm.trans selected) actual
   | enqueue thread slot task input active empty => exact .enqueue s thread slot task input active empty
   | resume slot thread task found idle => exact .resume s slot thread task found idle
+  | cancel slot task found => exact .cancel s slot task found
   | finish thread task active => exact .finish s thread task active
   | load provider => exact .load s provider
   | retire provider safe => exact .retire s provider safe
@@ -281,7 +293,7 @@ theorem origin_step {Context Resource Observation} {body : Behavior Resource Obs
   | begin thread freshRoot point cache kind found current idle fresh =>
     have different : root ≠ freshRoot := by intro same; rw [same, fresh] at recorded; cases recorded
     simpa [put, different] using recorded
-  | resolve | invalidate | update | action | enqueue | resume | finish | load | retire => exact recorded
+  | resolve | invalidate | update | action | enqueue | resume | cancel | finish | load | retire => exact recorded
 
 theorem origin_history {Context Resource Observation} {body : Behavior Resource Observation} {mode s u trace}
     (run : Execution (@Step Context Resource Observation body mode) s trace u) {root origin}
@@ -347,7 +359,7 @@ theorem memory_invariant_step {Context} {body : Body} {env : Envelope} {s u : St
     rw [actual.2.1]
     exact covered provider (supported provider resident) entry task.localState observation.1 observation.2 next
       s.resource actual.1 valid
-  | resolve | invalidate | update | begin | enqueue | resume | finish | load | retire => exact valid
+  | resolve | invalidate | update | begin | enqueue | resume | cancel | finish | load | retire => exact valid
 
 /-- Original local/mixed-trust certificates remain data obligations under
 arbitrary operation-context rules. This is mathematical admission evidence. -/
@@ -368,5 +380,142 @@ theorem mixed_composition {Context} {body : Body} {env : Envelope} {s u : State 
         (memory_invariant_step (mixed_covered evidence) first.2.1 wf valid first.1)
   have admitted := execution_weaken (fun _ _ _ h => h.1) run
   exact ⟨(consistency wf admitted).1, final, (consistency wf admitted).2⟩
+
+
+/-! Queued/in-flight configuration lineage and retirement obligations.
+These results inspect the existing Step relation; no scheduler or admission
+test is added, and no finite-time drain premise is silently introduced. -/
+
+theorem task_choice_from_record {Context Resource} {s : State Context Resource}
+    {task : Task} {origin : Origin Context} (valid : TaskValid s task)
+    (recorded : s.origins task.origin = some origin) : task.choice = origin.choice := by
+  obtain ⟨captured, found, choice⟩ := valid.1
+  have same : captured = origin := Option.some.inj (found.symm.trans recorded)
+  simpa [same] using choice
+
+theorem queued_history_configuration {Context Resource Observation}
+    {body : Behavior Resource Observation} {s u : State Context Resource} {trace}
+    (wf : WellFormed s) (history : Execution (Step body .live) s trace u)
+    {root : Nat} {origin : Origin Context} (recorded : s.origins root = some origin)
+    {slot : Nat} {task : Task} (pending : u.queued slot = some task) (lineage : task.origin = root) :
+    task.choice = origin.choice ∧ Resident u.resident origin.choice := by
+  have formed := (consistency wf history).1
+  have retained := origin_history history recorded
+  have choice := task_choice_from_record (formed.queued slot task pending)
+    (by simpa [lineage] using retained)
+  exact ⟨choice, by simpa [choice] using (formed.queued slot task pending).2⟩
+
+theorem active_history_configuration {Context Resource Observation}
+    {body : Behavior Resource Observation} {s u : State Context Resource} {trace}
+    (wf : WellFormed s) (history : Execution (Step body .live) s trace u)
+    {root : Nat} {origin : Origin Context} (recorded : s.origins root = some origin)
+    {thread : Nat} {task : Task} (active : u.active thread = some task) (lineage : task.origin = root) :
+    task.choice = origin.choice ∧ Resident u.resident origin.choice := by
+  have formed := (consistency wf history).1
+  have retained := origin_history history recorded
+  have choice := task_choice_from_record (formed.active thread task active)
+    (by simpa [lineage] using retained)
+  exact ⟨choice, by simpa [choice] using (formed.active thread task active).2⟩
+
+theorem enqueue_preserves_lineage {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {root slot}
+    (actual : Step body mode s (some (.queued root slot)) u) :
+    ∃ thread parent input, s.active thread = some parent ∧ parent.origin = root ∧
+      u.queued slot = some { parent with localState := input } := by
+  cases actual with
+  | enqueue thread slot task input active empty =>
+    exact ⟨thread, task, input, active, rfl, by simp [put]⟩
+
+theorem resume_preserves_lineage {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {root slot thread}
+    (actual : Step body mode s (some (.resumed root slot thread)) u) :
+    ∃ task, s.queued slot = some task ∧ task.origin = root ∧
+      u.active thread = some task ∧ u.queued slot = none := by
+  cases actual with
+  | resume slot thread task found idle =>
+    exact ⟨task, found, rfl, by simp [put], by simp [put]⟩
+
+theorem action_history_configuration {Context Resource Observation}
+    {body : Behavior Resource Observation} {s u v : State Context Resource} {trace}
+    (wf : WellFormed s) (history : Execution (Step body .live) s trace u)
+    {root : Nat} {origin : Origin Context} (recorded : s.origins root = some origin)
+    {thread scope entry provider observation}
+    (actual : Step body .live u (some (.action thread root scope entry provider observation)) v) :
+    scope = origin.choice.scope ∧ origin.choice.entries entry = some provider ∧ u.resident provider := by
+  have formed := (consistency wf history).1
+  have retained := origin_history history recorded
+  cases actual with
+  | action thread task innerContext entry provider observation resource next active selected executed =>
+    obtain ⟨captured, found, scope, bound⟩ := inner_choice formed active selected
+    have same : captured = origin := Option.some.inj (found.symm.trans retained)
+    subst captured
+    exact ⟨scope, bound, (formed.active thread task active).2 entry provider selected⟩
+
+theorem active_blocks_retirement {Context Resource} {s : State Context Resource}
+    {thread task entry provider} (active : s.active thread = some task)
+    (selected : task.choice.entries entry = some provider) : ¬ Unreferenced s provider := by
+  intro drained
+  exact drained.2.1 thread task active entry selected
+
+/-- A disappearing resident provider can only come from the retire constructor.
+The full cache/active/queue drain is extracted from that actual transition. -/
+theorem retirement_requires_drain {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {event provider}
+    (actual : Step body mode s event u) (before : s.resident provider) (after : ¬ u.resident provider) :
+    Unreferenced s provider := by
+  cases actual with
+  | retire retired safe =>
+    by_cases same : provider = retired
+    · subst retired
+      exact safe
+    · exact False.elim (after ⟨before, same⟩)
+  | load loaded => exact False.elim (after (Or.inl before))
+  | resolve | invalidate | update | begin | action | enqueue | resume | cancel | finish =>
+    exact False.elim (after before)
+
+theorem retired_state_has_no_references {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {event provider}
+    (wf : WellFormed s) (actual : Step body mode s event u) (gone : ¬ u.resident provider) :
+    Unreferenced u provider := by
+  have formed := preservation wf actual
+  refine ⟨?_, ?_, ?_⟩
+  · intro point cache found entry selected
+    exact gone ((formed.caches point cache found).2.2 entry provider selected)
+  · intro thread task found entry selected
+    exact gone ((formed.active thread task found).2 entry provider selected)
+  · intro slot task found entry selected
+    exact gone ((formed.queued slot task found).2 entry provider selected)
+
+theorem finish_keeps_queued_lease {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {thread root}
+    (wf : WellFormed s) (actual : Step body mode s (some (.finish thread root)) u)
+    {slot child entry provider} (pending : s.queued slot = some child)
+    (selected : child.choice.entries entry = some provider) :
+    u.queued slot = some child ∧ u.resident provider := by
+  cases actual with
+  | finish thread task active =>
+    exact ⟨pending, queued_resident wf pending selected⟩
+
+
+/-- Successful cancellation removes only the pending token. It cannot discharge
+an already running callback's independent lease. -/
+theorem cancel_preserves_other_work {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {root slot}
+    (actual : Step body mode s (some (.cancelled root slot)) u) :
+    u.active = s.active ∧ u.queued slot = none ∧
+      ∀ other, other ≠ slot → u.queued other = s.queued other := by
+  cases actual with
+  | cancel slot task found =>
+    exact ⟨rfl, by simp [put], fun other different => by simp [put, different]⟩
+
+theorem cancellation_keeps_active_lease {Context Resource Observation}
+    {body : Behavior Resource Observation} {mode} {s u : State Context Resource} {root slot}
+    (wf : WellFormed s) (actual : Step body mode s (some (.cancelled root slot)) u)
+    {thread task entry provider} (active : s.active thread = some task)
+    (selected : task.choice.entries entry = some provider) :
+    u.active thread = some task ∧ u.resident provider := by
+  cases actual with
+  | cancel slot queued found =>
+    exact ⟨active, (wf.active thread task active).2 entry provider selected⟩
 
 end Replacement.RuleSelection
