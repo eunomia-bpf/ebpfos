@@ -136,5 +136,43 @@
   },
   "live_path": "aot",
   "live_notes": [],
-  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z"
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z",
+  "live": {
+    "function_events_position": 3,
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "tools.eval",
+      "live",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--raw",
+      "{raw}",
+      "--split",
+      "14",
+      "--progress",
+      "--timeout",
+      "1800",
+      "--workers",
+      "5",
+      "--census",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z"
+    ],
+    "native_arm": "native",
+    "arms": {
+      "runtime": "runtime",
+      "aot": "aot"
+    },
+    "outputs": [
+      {
+        "file": "during.txt"
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "file": "during.txt"
+      }
+    ]
+  },
+  "completed_items": []
 }

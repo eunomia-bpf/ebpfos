@@ -6,10 +6,10 @@
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
   "step_seconds": 20.717171986121684,
   "completed_items": [],
-  "timestamp": "2026-11-21T22:58:31.974420+00:00",
+  "timestamp": "2026-11-21T22:59:38.918812+00:00",
   "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/image-inputs.json",
   "repository": {
-    "commit": "38dac4460089cecca74f96516b321fa373c17342",
+    "commit": "034352e007bb9f6d040c01ef657f8a77df9ae0f7",
     "drafts": ""
   },
   "images": [],
