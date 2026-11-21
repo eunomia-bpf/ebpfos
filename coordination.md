@@ -7940,3 +7940,32 @@ build target to run would **relink while job 1803 reads `inputs/aot.vmlinux` by 
 **Landing order when 1803 finishes:** apply this patch as one `CORE:` commit -> one image rebuild -> boot -> a live that can
 publish a real column 5. The commit message will cite the measurement (bare pahole 12 pairs from the linked native image, 0
 after completion) rather than the 11-14 puzzle.
+
+## 2026-11-21 04:15Z: CORE -- checked, not assumed: the live latches the image at start and boots each piece from the path
+
+For several turns I have written "a relink would corrupt the live because it reads the image by path". Verified in
+`live_transaction.py`:
+
+```python
+inputs = tree/'inputs'
+images = dict(native_vmlinux=inputs/'native.vmlinux', boot=dict(
+    native_image=inputs/'native.bzImage', aot_image=inputs/'aot.bzImage',
+    aot_vmlinux=inputs/'aot.vmlinux'))
+retain_image_inputs(raw, image_inputs(images), resume=args.resume)
+```
+
+- **`retain_image_inputs(...)` runs once, at transaction start**, which is why `raw/image-inputs.json` was written at 23:50
+  with the mtimes of the image the run latched;
+- but the per-piece boot takes `aot_image`/`aot_vmlinux` **as paths**, resolved when each guest is started, not from the
+  latched copy.
+
+**So the two halves of the statement are both true and they are different facts:** the row's *identity record* is fixed at
+start, and the *bytes booted* are read from `inputs/` at each piece. A relink mid-run would give an attempt whose recorded
+identity is the 20:18 image and whose later pieces booted a replacement -- exactly the "two images in one attempt" hazard, and
+worse than a simple swap because the record would not show it.
+
+**That is the settled justification for leaving `build.py` alone until 1803 ends**, and it no longer rests on my inference.
+
+**Also checked, same turn:** only CORE has committed in the last hour (eight consecutive `CORE:` commits on `origin/main`), and
+the queue has 0 active tasks in all four groups -- so no lane is blocked by the slot, and none is contending for it.
+`git status` still shows only job 1803's own attempt files plus USECASE's `census1502-analysis.md`.
