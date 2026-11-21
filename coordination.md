@@ -7285,3 +7285,32 @@ existed, now read rather than assumed -- and it is why a partial live is not a s
 Worth noting the same branch is why the **full** failing live will publish 0 rather than blank for the aot definitions: the
 arm ran, `confirmed` carries an entry for every definition (the `except` fills `value=''` + cause), so `outcome is not
 None` and `replaceable` takes `outcome['value']`.
+
+## 2026-11-21 02:50Z: CORE -- fix (a) corrected AGAIN and now minimal: one edit at `build.py:237`, because `link.json` already carries `native_ir`
+
+Three times now I have described fix (a), each time wrong about its size. The third time is read off the files:
+
+- `build.py:280-281`, in the **native** invocation: `if native_ir: capture['native_ir'] = str(Path(native_ir).resolve())`
+  -> it is written into `inputs/link.json`;
+- that file **persists** (`inputs/link.json`, 544 KB, 22:34) and today holds
+  `native_ir: .../inputs/linked-ir.bc`, plus `native_object`, `lto_pass`, `capture_native`;
+- so a later `--link-only` run does **not** need a new `--native-ir` flag: the value it needs is already on disk.
+
+**So fix (a) is one edit, not two:** at `build.py:237`, when `link_only` is set, take `native_ir` from `link.json` and drop
+the `not link_only` guard --
+
+```
+if pahole:
+    ir = native_ir or (json.loads((inputs/'link.json').read_text()).get('native_ir') if link_only else None)
+    if ir: pahole = native_storage_encoder(inputs, pahole, Path(ir).resolve())
+```
+
+My 02:18Z claim ("two edits: the condition **and** `--native-ir` at `tree.mk:646-650`") was wrong in the direction of
+being *more* invasive than necessary. The `tree.mk` rule needs no change at all. That matters because the smaller a fix is,
+the cheaper the image rebuild that proves it -- and `tree.mk` is a file three lanes build through.
+
+**Also checked, and it removes a doubt about my whole explanation:** `build.py:399-406` can relink **a second time** when
+`counts['btf_ids']` fail to resolve against the new vmlinux, feeding the first pass's BTF back as `btf_image`. If that had
+happened here, the shipped BTF could come from a second pass and my "link-only skips the completer" story would need
+qualifying. **It did not happen on this image:** `inputs/btf-source.vmlinux` does not exist and `link.json` has no
+`btf_image` key, so there was exactly one link pass.
