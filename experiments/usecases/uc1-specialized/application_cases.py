@@ -478,11 +478,8 @@ def bind_policy_target(tree, image, raw, sync_only=False):
 
 
 def current_loader(raw, name='image-link'):
-    from contextlib import redirect_stderr
-    from tools.toolchain import path as tool_path
-    raw.mkdir(parents=True, exist_ok=True)
-    with (raw/'loader-build.log').open('w') as log, redirect_stderr(log):
-        return tool_path(name)
+    from tools.toolchain import HOME
+    return HOME/'llvm-bpf/bin'/name
 
 
 def redis_metrics(raw):
@@ -928,7 +925,7 @@ exit "$status"
         files['handle_binding_fixture.ko'] = a.switch_observer or observer_module(
             a.tree/'build', a.tree/'kernel', a.tree/'runtime-observer',
             pahole=ROOT/'scripts/pahole-globals.sh', fixture=ROOT/'runtime/tests/handle_binding_fixture.c')
-        files['file-choice-probe'] = toolchain.path('file-choice-probe')
+        files['file-choice-probe'] = toolchain.HOME/'llvm-bpf/bin/file-choice-probe'
         probe_load = '/bin/busybox insmod /handle_binding_fixture.ko\n'
         probe_command = (f'echo 0 > /sys/fs/cgroup/case4-{a.switch_application}/cgroup.procs; '
                          f'exec /file-choice-probe {shlex.quote(a.switch_probe_file)} /output/file-choices')
@@ -1092,7 +1089,7 @@ def file_switch_workload(a, execute=False):
     supplied = json.loads((a.switch_package/'files.json').read_text())
     files = {'switch/'+name: Path(source).resolve() for name, source in supplied.items()}
     files.update({'usr/local/bin/image-link': current_loader(out),
-                  'file-choice-probe': toolchain.path('file-choice-probe'),
+                  'file-choice-probe': toolchain.HOME/'llvm-bpf/bin/file-choice-probe',
                   'handle_binding_fixture.ko': a.switch_observer})
     hold = '''set -eu
 bb=/bin/busybox
