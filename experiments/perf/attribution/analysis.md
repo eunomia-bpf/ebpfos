@@ -4643,7 +4643,8 @@ long profile supplies a diagnostic, including terminal error and host exposure.
 ## Mapped-page fork diagnostics on relink1804, 2026-11-21
 
 Zero-page Native1871/AOT1872/comparison1891 and256-page
-Native1874/AOT1873/comparison1892 complete;4096-page controls remain pending. Kernelc6426300d8, Native5006336B/
+Native1874/AOT1873/comparison1892 and4096-page
+Native1875/AOT1876/comparison1893 complete. All three controls are published. Kernelc6426300d8, Native5006336B/
 mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns. Each arm
 requests300s and uses the existing mapped-page helper, distinct from the
 long BusyBox-shell fork profile. Native retains11344 samples/2837 rounds,
@@ -4671,3 +4672,14 @@ units/301.85s (91.47us instrumented), AOT3000000/308.55s (102.85us).
 Pause observations18.924/19.189s, host maxload1=6.05/5.95 and summed vCPU
 runqueue wait98089.630/95333.220ms. These are overlapping diagnostic arms,
 with the same sampling and page-residency limitations stated above.
+
+
+The4096-page input retains Native14112 samples/3528 rounds and
+AOT11512/2878, with3011/2485 busy samples and no recorded sampler error.
+Native1200000 units/377.25s (314.38us instrumented), AOT900000/307.20s
+(341.33us). The Native observation exceeds the requested300s; its actual
+elapsed value is retained. Pause observations23.844/19.277s, host maxload1
+7.16 in both and summed vCPU runqueue wait106045.963/89081.570ms. With
+all0/256/4096 controls complete, the six arms describe this helper under
+paused sampling and overlapping host exposure. They establish neither
+physical residency nor a causal fork/CoW or ordinary uninstrumented cost.

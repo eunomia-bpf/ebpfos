@@ -813,7 +813,9 @@ performance/isolation success is claimed by the completed static analysis.
   Native4200000 units/303.90s and AOT3900000/322.01s are instrumented,
   overlapping single-arm observations.256-page Native1874/AOT1873 and
   comparison1892 also complete:11296/11568 samples, terminal Broken pipe/
-  Connection reset by peer retained.4096-page controls remain pending.
+  Connection reset by peer retained.4096-page Native1875/AOT1876 and
+  comparison1893 complete:14112/11512 samples,3011/2485 busy, no recorded
+  sampler error. All three requested page-count controls are published.
   [Completed arms](../experiments/perf/attribution/mapped-page-profile-arms-20261121.csv)
   and the existing analysis retain scope and all raw comparisons. This uses
   the mapped-page helper, not the long shell-fork workload or a paired cost.
