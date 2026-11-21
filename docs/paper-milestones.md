@@ -502,6 +502,17 @@ For each milestone, when reached:
   final numbers for the 11-23 freeze are to be rerun from one clean commit by
   the measurement command.
 
+## Case study 1 card: per-process kernel configuration (USECASE, 2026-11-21)
+
+- **Current supporting evidence:** Base performance job1877 on kernel
+  `c6426300d8`, relink1804, Native5,006,336 B/1795211259818360614ns and
+  AOT6,685,696 B/1795245295036380412ns, completes the ten matched pairs
+  detailed in the M5 card below. This establishes the base image costs.
+- **Limit:** Those generic workload pairs change no per-process kernel
+  configuration. They do not establish the approved case1 configuration
+  semantics, selective lock debugging or a configuration-specific benefit.
+  No separate current case1 configuration run is recorded by these jobs.
+
 ## Case study 2 card: the agent changes its own kernel code (CORE, 2026-11-19)
 
 - **Current relinked-image outcomes, 2026-11-21:** All rows below use kernel
@@ -645,6 +656,13 @@ For each milestone, when reached:
 
 ## Case study 5 card: an untrusted container's verified view (KOPS, 2026-11-21)
 
+Phobos supporting-performance update: job1877 measures the base image costs
+listed in M5, at kernel c6426300d8, Native5006336B/1795211259818360614ns and
+AOT6685696B/1795245295036380412ns. Corrected fork/file-stat profiles1865/1866/
+1868/1869 are running or queued. These generic measurements are not the
+native-attack, verified-view-attack or matched trusted-service arms below.
+
+
 Question: the verified share of the container service paths, followed by the
 original plan's native attack, verified-view attack, and trusted-service arms.
 Kernel `c6426300d8`; image **04-isolation relink1804** (2026-11-21 07:14 UTC);
@@ -675,6 +693,20 @@ published; post1100 census1101 now precedes guest work. No new guest, rebuilt im
 performance/isolation success is claimed by the completed static analysis.
 
 ## Case study 3 card: real-time and general-purpose processes on one kernel (USECASE, 2026-11-19)
+
+- **Current relinked-image evidence:** Job1851, kernel `c6426300d8`, ten
+  alternating60s cyclictest pairs with PostgreSQL/stress-ng and per-vCPU
+  host0–3 pinning. Native5,006,336 B/1795211259818360614ns;
+  AOT6,685,696 B/1795245295036380412ns. Worst latency12,188/19,243us;
+  median paired maximum ratio1.09012663, median paired gap+455.5us,
+  PostgreSQL cost1.05746561. All20 arms retain host exposure: load1
+  4.63–7.39, four-vCPU summed runqueue wait4381–4585ms. Zero guest steal
+  is no exclusivity proof. No hard RT bound, scoped implementation benefit,
+  ROS2 confirmation or causal attribution follows from these observations.
+  [Current arms](../experiments/perf/realtime/arms-20261121.csv),
+  [pairs](../experiments/perf/realtime/pairs-20261121.csv) and
+  [analysis](../experiments/perf/realtime/analysis.md).
+
 
 - **Status:** Retained earlier-isolation-image comparisons are complete.
   Sustained deadlines, a scoped real-time improvement and causal attribution
@@ -712,6 +744,17 @@ performance/isolation success is claimed by the completed static analysis.
 
 ## Case study 4 card: large applications and file/process selection (USECASE, 2026-11-19)
 
+- **Current relinked-image attempts:** Jobs1853–1858 at kernel `c6426300d8`
+  all fail before publication: retained observer reads file.ebpfos_operations
+  at160 while the image places it at176. Native5,006,336 B/
+  1795211259818360614ns; AOT6,685,696 B/1795245295036380412ns.
+  Job1881 rebuilds only the existing external observer against this SDK;
+  pahole now reports176 and both kernel images retain their sizes/mtimes.
+  Six corrected attempts1883–1888 are independent queued jobs with separate
+  raw names. No completed current file/request selection, restoration or
+  integrity result is claimed yet. [Failure records and limits](../experiments/usecases/uc1-specialized/analysis.md).
+
+
 - **Status:** Earlier-image original-body publication, withdrawal and finite
   file-handle/application controls complete. Arbitrary per-file predicates,
   an application request-boundary selector and a beneficial specialization
@@ -748,6 +791,34 @@ performance/isolation success is claimed by the completed static analysis.
   predate the frozen kernel/image; the stopped restoration supplies no result.
 
 ## M5 card: retained performance pairs (USECASE/PERF, 2026-11-19)
+
+- **Current relinked-image cohort:** Job1877 finishes ten alternating fork
+  pairs and ten cycles of eleven syscall/KV/low-level modes at kernel
+  `c6426300d8`. Native5,006,336 B / mtime1795211259818360614ns;
+  AOT6,685,696 B /1795245295036380412ns (relink1804). Four vCPUs are
+  individually pinned to0–3; no other KVM guest runs in this window.
+
+  | Workload | Median within-pair AOT/Native cost | Matched pairs |
+  | --- | ---: | ---: |
+  | fork | 1.12563167 | 10/10 |
+  | exec | 1.17072613 | 10/10 |
+  | key-value | 1.04415640 | 10/10 |
+  | file-stat | 1.22256332 | 10/10 |
+  | socket | 1.16834006 | 10/10 |
+
+  All110 syscall-mode pairs and10 fork pairs preserve `matched` beside each
+  timing. Matched means equality of the reported non-time result/count fields
+  with both launch statuses0; it does not validate unrecorded side effects.
+  Record-only reader1882 on source8985f27923 reads saved data, with no guest.
+  All40 host arm records remain (load1 range2.90–5.51); background host work
+  and runqueue delay remain part of the observation. No outlier is removed.
+  [Fork pairs](../experiments/perf/attribution/pairs-20261121-idle-fork.csv),
+  [syscall pairs](../experiments/perf/attribution/pairs-20261121-idle-syscalls.csv),
+  [host exposure](../experiments/perf/attribution/host-exposure-20261121-idle.csv).
+  Current independent profiles are fork1865/1866, file-stat1868/1869 and
+  mapped-page controls1871–1876; results remain pending.1864 stays stashed as
+  a duplicate; original malformed requests are retained beside corrections.
+
 
 - **Status:** Earlier isolation configuration workloads have complete paired
   measurements. A broad close-to-Native result and frozen-commit confirmation

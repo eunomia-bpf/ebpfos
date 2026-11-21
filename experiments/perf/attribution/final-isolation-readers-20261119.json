@@ -1428,8 +1428,8 @@
       "trial": "1795274753512451222",
       "run": "20261121-relinked-isolation-idle",
       "dry_run_returncode": 0,
-      "state": "running after all other guests ended; keep CPU0-3 idle",
-      "matched_column": "04-isolation AOT from boot / own Native; relink1804; upstream-verifier census1802; live1832 success per coordinator, publication1859 failed separately",
+      "state": "completed10fork pairs +10cycles*11syscall modes; all120 reported-result comparisons matched; source8985f27923/reader1882",
+      "matched_column": "actual reported non-time result/count fields equal, both launch statuses0; source identities retained separately",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-idle"
     },
     "pending_profiles": [
@@ -1499,21 +1499,397 @@
     ],
     "coordinator_queued_duplicates": {
       "stashed_jobs": [
-        1864,
-        1865,
-        1866,
-        1867,
-        1868,
-        1869,
-        1870,
-        1871,
-        1872,
-        1873,
-        1874,
-        1875,
-        1876
+        1864
       ],
-      "reason": "duplicate perf; missing profile image/workload/prepared-tools and nonmatching per-arm run names; replace with independent correct submissions after1877"
-    }
+      "reason": "1864 duplicate replaced by completed1877;1865-1876 corrected from original templates; comparisons1867/1870 held until both arms finish"
+    },
+    "case4_observer_fix": {
+      "job": 1881,
+      "status": "passed",
+      "module_bytes": 210488,
+      "module_mtime_ns": 1795276001434661080,
+      "file_operations_offset": 176,
+      "scope": "external observer only; both kernel images unchanged"
+    },
+    "case4_retries": [
+      {
+        "run": "20261121-relinked-isolation-case4-native-same-filesystem-observer176",
+        "previous_job": "1853",
+        "observer_job": 1881,
+        "dry_run_returncode": 0,
+        "job": "1883",
+        "receipt": "/workspaces/store/queue/job-1883/trials/1795276177683056489/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-aot-same-filesystem-observer176",
+        "previous_job": "1854",
+        "observer_job": 1881,
+        "dry_run_returncode": 0,
+        "job": "1884",
+        "receipt": "/workspaces/store/queue/job-1884/trials/1795276178864615414/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-native-mixed-filesystems-observer176",
+        "previous_job": "1855",
+        "observer_job": 1881,
+        "dry_run_returncode": 0,
+        "job": "1885",
+        "receipt": "/workspaces/store/queue/job-1885/trials/1795276179940679509/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-aot-mixed-filesystems-observer176",
+        "previous_job": "1856",
+        "observer_job": 1881,
+        "dry_run_returncode": 0,
+        "job": "1886",
+        "receipt": "/workspaces/store/queue/job-1886/trials/1795276181024226587/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-file-mixed-observer176",
+        "previous_job": "1857",
+        "observer_job": 1881,
+        "dry_run_returncode": 0,
+        "job": "1887",
+        "receipt": "/workspaces/store/queue/job-1887/trials/1795276182177989614/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-file-same-observer176",
+        "previous_job": "1858",
+        "observer_job": 1881,
+        "dry_run_returncode": 0,
+        "job": "1888",
+        "receipt": "/workspaces/store/queue/job-1888/trials/1795276183250288750/receipt.json"
+      }
+    ],
+    "live_publication": {
+      "job": 1880,
+      "code_commit": "e68db7b855",
+      "live_replaceable": 29094,
+      "overall_returncode": 1,
+      "reason": "actual partial -524 remains; successful per-definition siblings counted",
+      "row": "experiments/measure/rungs/04-isolation/2026-11-20.csv"
+    },
+    "profiles": [
+      {
+        "job": 1865,
+        "state": {
+          "Running": {
+            "enqueued_at": "2026-11-21T15:44:49.997084454Z",
+            "start": "2026-11-21T15:44:50.189843673Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1865/trials/1795274366139881199/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-fork",
+          "PERF_PROFILE_IMAGE=native",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1865",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1865/trials/1795274366139881199/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1866,
+        "state": {
+          "Running": {
+            "enqueued_at": "2026-11-21T15:44:50.415543800Z",
+            "start": "2026-11-21T15:44:50.563881311Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1866/trials/1795274366933359170/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-fork",
+          "PERF_PROFILE_IMAGE=aot",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1866",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1866/trials/1795274366933359170/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1867,
+        "state": {
+          "Stashed": {
+            "enqueue_at": null
+          }
+        },
+        "request": "/workspaces/store/queue/job-1867/trials/1795274367707333894/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-fork",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1867",
+          "perf-dynamic-compare"
+        ],
+        "original_request": "/workspaces/store/queue/job-1867/trials/1795274367707333894/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1868,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:51.070087309Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1868/trials/1795274368511710692/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-file-stat",
+          "PERF_PROFILE_IMAGE=aot",
+          "PERF_PROFILE_WORKLOAD=file-stat",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1868",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1868/trials/1795274368511710692/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1869,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:51.529424846Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1869/trials/1795274369295570840/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-file-stat",
+          "PERF_PROFILE_IMAGE=native",
+          "PERF_PROFILE_WORKLOAD=file-stat",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1869",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1869/trials/1795274369295570840/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1870,
+        "state": {
+          "Stashed": {
+            "enqueue_at": null
+          }
+        },
+        "request": "/workspaces/store/queue/job-1870/trials/1795274370082087121/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-file-stat",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1870",
+          "perf-dynamic-compare"
+        ],
+        "original_request": "/workspaces/store/queue/job-1870/trials/1795274370082087121/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1871,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:52.244578305Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1871/trials/1795274370964676932/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-map-0",
+          "PERF_PROFILE_IMAGE=native",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PROFILE_PAGES=0",
+          "PERF_PROFILE_SECONDS=300",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1871",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1871/trials/1795274370964676932/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1872,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:52.683514778Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1872/trials/1795274371823470349/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-map-0",
+          "PERF_PROFILE_IMAGE=aot",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PROFILE_PAGES=0",
+          "PERF_PROFILE_SECONDS=300",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1872",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1872/trials/1795274371823470349/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1873,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:53.103576481Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1873/trials/1795274372651589055/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-map-256",
+          "PERF_PROFILE_IMAGE=aot",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PROFILE_PAGES=256",
+          "PERF_PROFILE_SECONDS=300",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1873",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1873/trials/1795274372651589055/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1874,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:53.574146731Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1874/trials/1795274373534829392/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-map-256",
+          "PERF_PROFILE_IMAGE=native",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PROFILE_PAGES=256",
+          "PERF_PROFILE_SECONDS=300",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1874",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1874/trials/1795274373534829392/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1875,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:54.127476315Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1875/trials/1795274374354316355/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-map-4096",
+          "PERF_PROFILE_IMAGE=native",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PROFILE_PAGES=4096",
+          "PERF_PROFILE_SECONDS=300",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1875",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1875/trials/1795274374354316355/request-before-usecase-correction.json"
+      },
+      {
+        "job": 1876,
+        "state": {
+          "Queued": {
+            "enqueued_at": "2026-11-21T15:44:54.679828137Z"
+          }
+        },
+        "request": "/workspaces/store/queue/job-1876/trials/1795274375147998959/request.json",
+        "command": [
+          "env",
+          "RUNG=04-isolation",
+          "REV=e68db7b85538ecf3158663a9d940c9e881037d37",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-map-4096",
+          "PERF_PROFILE_IMAGE=aot",
+          "PERF_PROFILE_WORKLOAD=fork",
+          "PERF_PROFILE_PAGES=4096",
+          "PERF_PROFILE_SECONDS=300",
+          "PERF_PREPARED_TOOLS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1876",
+          "perf-dynamic-profile"
+        ],
+        "original_request": "/workspaces/store/queue/job-1876/trials/1795274375147998959/request-before-usecase-correction.json"
+      }
+    ]
   }
 }

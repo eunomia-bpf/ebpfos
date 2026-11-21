@@ -4542,3 +4542,38 @@ its report-only1859 returned1. No published live-column number is inferred.
 Malformed/duplicate coordinator jobs1864–1876 are stashed; proper fork and
 file-stat profiles have four successful make previews in the existing reader
 manifest and will be independently submitted after1877's idle window ends.
+
+
+## Relink1804 idle-host cohort, job1877 (2026-11-21)
+
+Ten alternating fork pairs and ten alternating cycles of eleven fixed syscall/
+KV/low-level modes completed15:25:54–15:39:14 at kernel c6426300d8, with vCPUs
+individually pinned to0/1/2/3. Native5006336B/mtime1795211259818360614ns;
+AOT6685696B/mtime1795245295036380412ns. Pair CSVs record both actual arm inputs,
+job and kernel. No image or workload helper was rebuilt. No other KVM guest
+ran during this cohort; host exposure remains part of the observation.
+
+Median within-pair AOT/Native costs: fork1.1256316718 (range1.10589–1.15593),
+exec1.1707261292, KV1.0441563975, file-stat1.2225633159,
+socket1.1683400595. Every pair and outlier is retained; the separate
+ratio-of-arm-medians is not substituted for the paired statistic.
+
+Record-only source8985f27923 and host reader1882 add matched to saved syscall
+pairs: compare emitted non-time result/count fields (first3 CSV fields for
+low-level cases, first2 for ordinary modes and all five KV repetitions), with
+both launch return codes0. Fork compares the emitted operation count and both
+launch codes. All10 fork pairs and110 syscall-mode pairs match those observed
+fields. This is bounded output parity, not a proof of every operation or
+unrecorded side effect; mismatches would remain rows, with no admission gate.
+The old meaning of matched-column as only an image/rung label was insufficient;
+these files now include actual workload-result parity beside every timing.
+
+pairs-20261121-idle-fork.csv, pairs-20261121-idle-syscalls.csv and
+paired-summary-20261121-idle.csv contain the complete cohort;
+host-exposure-20261121-idle.csv retains all40 arm exposures and references the
+full raw input/pinning/scheduler observations. Raw root is TREE/raw/attribution/
+20261121-relinked-isolation-idle[-fork,-syscalls]. The earlier cancelled1860
+rows remain a separate contended diagnostic. Neither cohort measures a
+per-process configuration improvement, case5 exploit isolation or view-switch
+cost. Fork/file-stat profiles now use corrected independent1865/1866/1868/1869
+requests; paired comparisons follow both arms, with no dependency chains.
