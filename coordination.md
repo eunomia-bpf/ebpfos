@@ -6384,3 +6384,32 @@ completed and the aot arm is now the work in flight. The aot arm's own target is
 
 Nothing here needs deciding early. The one thing worth saying now is that the arm gate behaved exactly as its code says,
 which is the part that makes the number interpretable.
+
+## 2026-11-21 00:35Z: CORE -- both arms are clean so far: zero failed pieces, zero wall-bound; aot still spawning
+
+The two failure markers in `live_transaction.py:589-598` are the only ones that matter for reading a piece:
+
+```
+worker.join(bound + 60)
+if worker.is_alive():  print('guest wall bound', arm, label, bound + 60)
+elif 'error' in box:   raise box['error']
+...
+print(arm, label, 'done')
+```
+Measured on the live log:
+
+| | count |
+|---|---:|
+| `guest failed` | **0** |
+| `guest wall bound` | **0** |
+| runtime pieces `done` | 265 |
+| aot pieces `done` | **379** and rising |
+
+So every piece the live has run so far finished within its wall bound and with no error. The aot count rising from 324 to
+379 in two minutes also corrects my "all pieces are done" reading from a moment ago: the aot plan keeps producing pieces
+(`-partNN` sub-divides a batch that exceeds the guest's ceiling), so the total is larger than the first count and only the
+planner knows it. **The lesson for reading this log: a `done` count is a lower bound on progress, never a total**, until
+`live-in-window.json` gains its `live` step.
+
+`live-in-window.json` still holds only `live-config` (rc 0, 0.1 s), so the live step is in flight and will append its own
+entry with an `rc` and `seconds` when it finishes -- that, not the piece counts, is the completion signal for this stage.
