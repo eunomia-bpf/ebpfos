@@ -9120,3 +9120,27 @@ percpu-layout input preparation, not a Native image build. No new verified
 number yet. Its comparison against phobos1802 must distinguish RCU-restored
 kernel from corpus re-lower; a per-change causal effect cannot be inferred
 from the absolute-share difference alone. Case5 card/config ownership updated.
+
+## 2026-11-21 15:50Z: VERIFIED — job 1100 was a true re-lower and fixed the `.str` staleness; two censuses collided and KOPS's 1101 is the one running
+
+**Corpus state, measured.** Job **1100** (`units`, Success 09:54:12) wrote
+`units/compilation.json` at 09:54:11 with 31,696 `stage: compiled` entries, and every one of the
+31,696 `lowered.bc` files is newer than the 2026-11-20 23:52 image link. Checked against that image:
+for all 31,696 units, `nm units/<id>/program.o` names **35,061** `.str` symbols and **none is missing**
+from `nm inputs/native.o` (84,718 symbols, 16,138 `.str*`). The same check on three units lowered on
+11-16/11-17 (`0_16576`, `0_33046`, `0_33073`) finds both of their names missing, so the check separates the
+stale state from the fixed one. Record: `experiments/verifier/2026-11-08-raise-verified/restr-str-20261121.md`,
+commit `3100ea6c28`.
+
+**Collision, my error, resolved by killing mine.** I submitted job **1102** (heavy, `units verified-census`)
+at 15:40:09; KOPS's **1101** (`kvm`, `-o native`, `RUNG=04-isolation`, explicit
+`CENSUS_DIR=raw/verified-census-post1100-20261121T153927Z`) started at 15:39:28, 41 s earlier. Both would
+have written `inputs/prepared` through `tools.aot.census` with 16 workers — the same double-writer that
+broke job 1092 at 18:16 on 11-20. I killed 1102 (`pueue kill 1102`, then `kill -TERM -3091470` to its
+process group, confirmed gone) and left **1101** as the single writer. `1102`'s `units` step was
+redundant anyway: 1100 had already re-lowered the whole corpus 6 h earlier.
+
+**What 1101 will report.** It repackages `inputs/prepared` (preparation.csv is 00:27, older than the
+09:54 lower) and then runs the frozen census (6144 MiB / 4 loads / 60 CPU-s, 17 batches, kernel
+`a8b5e8dcc`, image 5,010,432 B / 23:52). Its `load_infrastructure` count is the first since census 950
+that can be read as a verifier property rather than as stale `.str` names.
