@@ -1953,3 +1953,9 @@ Recorded 2026-11-21 about 09:20 UTC, right after the sentence above:
 > 通知大家都用本地的 assistant
 
 Applied: the kprog, ModelOS and Agenux coordinators were told to run their assistant lanes on the local Windows assistant until the cluster login returns; eBPFOS USECASE and KOPS already run there. (This entry replaces a duplicate of the entry above that commit 273e76712e wrote by mistake.)
+
+Recorded 2026-11-21 about 15:40 UTC:
+
+> 不需要 contributor 干活. 也不需要多个 lane? 是不是一个 workspace 里面 assistant 一直做就好? 总共两个 assistant?
+
+Applied: the contributor lanes CORE and CONFIGS (phobos-vt) and VERIFIED (will) are off; one assistant lane per Workspace does all of its work, two in all: USECASE on phobos-vt (builds, measurements, M10 and every case study) and KOPS on will (verify-only work, case study 5). Both run on the local Windows assistant until the cluster login returns.
