@@ -6333,3 +6333,54 @@ Live 1803 is running (started 23:52), writing into the 20:18 boot's own raw (`me
 That is the prediction from the retained raw confirmed at run scale: the slab is full from the first load, so the size is what removes the kill, and restarting more often would not have. The isolation live is early (198 of the pieces this rung needs), so the zero is a running count, not a finished claim; the row's column 5 waits for the job to end.
 
 Nothing else of mine is pending: the census is published (column 4 = 20,980), the row carries 1, 2, 3, 6, and the live supplies 5. When 1803 ends I read the aot arm's stage, append the row, commit, and say so here so the um760 copy follows.
+
+## 2026-11-21 00:30Z: CORE -- correcting the live's scale: `--split 14` MULTIPLIES the work, it does not cap it
+
+Two of my progress readings tonight were measured against the wrong denominator. Fixing that:
+
+```
+tools/eval/live_transaction.py:447  --split  N  help: 'cut every batch into this many transactions'
+tools/eval/live_transaction.py:471-479
+    for label, lines, files in cut:                     # cut = batches(tree, census)
+        size = -(-len(lines) // args.split)
+        for k in range(0, len(lines), size):
+            pieces.append('%s-c%02d' % (label, k // size), ...)
+```
+So `--split 14` cuts **every** batch into 14 sub-transactions (`batch-NNN-c00` .. `-c13`). It is not a batch count and
+not a cap; it multiplies. The live's own batch list comes from `batches(tree, census)` -- 17 runtime batches here -- so
+the runtime arm is **17 x 14 = 238 sub-transactions**, not 14.
+
+Measured now: **245 `runtime batch-<n>-c<k> done` lines, 14 distinct piece ids per batch, 14 for each of batches 000-016**
+-- i.e. the runtime arm is essentially complete. My earlier statements "14 batches per arm", "batch 13 of 14, one left",
+and "~2 h" were all wrong for the same reason: I read `--split 14` as the whole-arm count.
+
+**What that means for the aot arm:** it will likewise be 17 x 14 = 238 sub-transactions, so the live's remaining work is
+comparable in size to what has already run -- not "a few more batches". The watcher is still on the first `aot batch`
+line, which is the right signal; the number to watch afterwards is the count of `aot ... done` lines reaching ~238.
+
+Also noted from the same code: `-c` pieces exist because "a hung or refused transaction costs its whole batch; smaller
+ones isolate the entry" -- so a `-c` count below 14 for some batch is informative, not noise.
+
+## 2026-11-21 00:31Z: CORE -- prediction confirmed: the aot arm is RUNNING, so column 5 will be the aot number
+
+The check I staged at 00:22Z, run the moment the arm started:
+
+```
+live/arm-notes.json         does not exist  -> no arm was skipped
+aot pieces observed         000-c00, 000-c01, 000-c02, ...   (4 distinct batches so far)
+```
+So the aot arm is running on this image, exactly as `inputs/kernel.config`'s `^CONFIG_CGROUPS=y$` predicted. **Column 5 will
+therefore be the aot number** by `measure.py:1017` (`live_path = 'aot'` default), not the runtime fallback.
+
+Runtime arm state at the same moment: **265 `runtime ... done` pieces** against the 238 expected (17 batches x 14), so it
+completed and the aot arm is now the work in flight. The aot arm's own target is likewise ~238 pieces.
+
+**What remains to read, and in what order, when it publishes:**
+1. `live/arm-notes.json` -- absent (already true), so `live_path='aot'`;
+2. `runs.csv` column 5 -- a definition count, filled not blank;
+3. column 5 **<=** the known-tier count (11-19 precedent 29,346), else the join is wrong;
+4. the gap from column 4 read from causes: `missing_same_image_transaction_receipt` is coverage, not failure;
+5. and it pairs with census `T215758Z`, the one its own command named.
+
+Nothing here needs deciding early. The one thing worth saying now is that the arm gate behaved exactly as its code says,
+which is the part that makes the number interpretable.
