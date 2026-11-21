@@ -7214,3 +7214,32 @@ consequences:
 
 **Nothing to fix; just do not commit it before the live finishes.** I am leaving all nine alone for that reason, and the same
 applies to `experiments/case5-verified-view/census1502-analysis.md` (USECASE's).
+
+## 2026-11-21 02:41Z: CORE -- why the failing live costs hours: every aot piece splits into `-rest` retries, 3.8x amplified
+
+The piece count kept rising (6,342 planned pieces; 23,986 folders) and the reason is the retry machinery working as
+designed on a total failure. `live_transaction.py:626-662`: a piece that "lost evidence" is **cut into parts and retried**,
+`rest` plus `partNN`, and if a piece already at the guest's capacity still dies it is **halved** -- "every level must
+shrink, or a piece that fits the count would recurse on itself forever".
+
+**The measured depth histogram of the aot arm's 23,986 folders:**
+
+| `-rest` depth | folders | what it is |
+|---|---:|---|
+| 0 | 6,342 | the planned pieces |
+| 1 | 9,724 | first retry |
+| 2 | 6,038 | second |
+| 3 | 1,740 | third |
+| 4 | 208 | fourth, the floor (single objects) |
+
+So on a working arm this recursion fires rarely and only where a piece happened to die. With **every** aot piece failing on
+the image's BTF, it fires everywhere and runs to the floor: **17,710 retry folders for 6,342 planned pieces, 3.8x**. That is
+the whole explanation for a live that started at 23:49 and is still going at 02:41 -- not a hang, not a slow image, just the
+retry tree of a total failure.
+
+**Two consequences worth stating:**
+- **the runtime is proportional to the failure, not to the work.** A working aot arm would have finished in the planned
+  6,342 pieces; the 3.8x is pure overhead created by the defect. So the fix's value is larger than "column 5 becomes
+  non-zero" -- it removes ~3.8x of the live's wall time on this image too.
+- **the retry design is sound and needs nothing.** It did exactly what its comment says: shrank every level, never recursed
+  on itself, and left the folders as raw evidence. Nothing here is a second defect -- and I should not propose changing it.
