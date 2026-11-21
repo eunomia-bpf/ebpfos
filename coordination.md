@@ -7559,3 +7559,43 @@ and any image with enough of them fails to load.** The completer is the only thi
 **So the fix's justification is now independent of the 11-14 puzzle:** it is not "restore what 11-14 had", it is "the
 link-only path ships pahole's raw per-DIE VARs, and the kernel's datasec check rejects a duplicate at one address". The fix is
 the 4-line change at `build.py:237`, and the 11-14 image is a *sample* that happened to fall on the safe side of the count.
+
+## 2026-11-21 03:42Z: CORE -- chain closed at source level: the kernel rejects a same-offset second VAR, and the AOT link's BTF is the only one that has them
+
+Four kernels, same measurement (bpftool `btf dump ... format raw`, counting VAR entries in DATASECs):
+
+| kernel | VARs | distinct names | dup names |
+|---|---:|---:|---:|
+| `build/vmlinux` (Kbuild's final link) | 33,473 | 33,473 | **0** |
+| `inputs/native.vmlinux` | 33,473 | 33,473 | **0** |
+| `inputs/aot.vmlinux` | 15,681 | 15,666 | **12** |
+| the 11-14 image's kernel | 15,648 | 15,648 | **0** |
+
+**Why a same-offset second VAR is fatal, read in the guest's own checker** (`kernel/kernel/bpf/btf.c:5194-5196`):
+
+```c
+if (vsi->offset < last_vsi_end_off || vsi->offset >= t->size) {
+    btf_verifier_log_vsi(env, t, vsi, "Invalid offset");
+    return -EINVAL;
+}
+```
+
+A second VAR at the *same* offset satisfies `offset < last_vsi_end_off` (the first copy's end), so the kernel returns
+`-EINVAL` -- which is exactly the guest's dmesg line `type id=69067 offset=1095360 / Invalid offset` and the loaders'
+`probe_loading -EINVAL`. **Not a benign duplicate: the first one on a datasec rejects the whole image's BTF.**
+
+**And the ELF is not at fault:** `readelf -sW` on both binaries lists **exactly one** symbol each for `init_uts_ns`,
+`linux_banner`, `ext4_type_by_mode` and `pt_regoff`, `OBJECT LOCAL` in both. So the AOT image's *symbol table* names one
+object per address while its *BTF* describes two -- the defect is in the BTF content alone, which is why every other part of
+the image (and the runtime arm, which links against Native's BTF) works.
+
+**Where the two shapes come from, measured rather than argued:** `build/vmlinux.o` carries **no BTF at all** (0 VARs), so
+BTF is produced at the final link in both cases, from the same `pahole-globals.sh` and the same v1.31 binary. The AOT link
+additionally runs `separate_function_sections` (`tools/aot/replace.py:181-201`), which gives selected bodies independent
+sections; the bound manifest has **42,236 entries**, each with `source_section: '.text'` and its own `.text.<name>` section.
+That split changes what pahole sees at link time, and it is the one structural difference between the two BTF-producing links.
+
+**Honest residual, stated so it is not over-read:** the section split explains a *different* pahole view, but I have not
+proven that it is what emits the 12 same-offset VARs -- the duplicated names are in `.data`/`.rodata`, not in the `.text.*`
+sections that get split. The measurement that would settle it is a relink with the completer enabled: if the 12 vanish, the
+class is pahole-side and the split only decides when it appears, which is all the fix needs.
