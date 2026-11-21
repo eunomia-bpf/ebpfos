@@ -24,7 +24,7 @@ theorem accepted_step {mode s u event}
   cases actual with
   | action thread task innerContext entry provider observation resource next active selected run =>
     exact protocol_preserves accepted run.2.1
-  | resolve | invalidate | update | begin | enqueue | resume | finish | load | retire => exact accepted
+  | resolve | invalidate | update | begin | enqueue | resume | cancel | finish | load | retire => exact accepted
 
 /-- Root-request versions, queued continuations and acknowledged durable state
 share one history. Resource transitions remain storage/messages, not RAM. -/
