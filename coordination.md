@@ -6906,3 +6906,21 @@ ways, and they are different in kind:
 
 Either way it is an **image build** to verify, so the decision belongs to the one-build rule's owner, not to me. What is
 settled is where the defect enters and why the existing fix does not reach it.
+VERIFIED 2026-11-21 01:58 UTC — **the RCU restoration works, measured on 7 of 17 batches: +152 rows `rejected -> verified` against 14 the other way, net +138.** Census 1097 (`raw/verified-census-20261121T003831Z`, kernel `a8b5e8dcc`, tools `5b73299be0`) against 1095 batch by batch:
+
+| batch | +rejected→verified | −verified→rejected |
+|---|---:|---:|
+| 000 | 15 | 2 |
+| 001 | 25 | 4 |
+| 002 | 0 (batch lost, see below) | 0 |
+| 003 | 21 | 1 |
+| 004 | 25 | 1 |
+| 005 | 32 | 2 |
+| 006 | 34 | 4 |
+| **total** | **152** | **14** |
+
+So `fe61c4b5ac`'s removal did cost real rows and restoring it returns them at roughly 20-35 per batch with almost no new refusals (14 rows in 14,091). My 22:12 figure of "315 rows name `rcu_ptr_or_null_`" was a ceiling on the population, not on how many sit in each batch; at this rate the full census should return roughly 350-420 of the 667.
+
+**One batch was lost to transport, not to a verdict.** `batch-002` is 2,020 rows all `incomplete` with an **empty** `diagnostic`, `load_error 0`, and its guest's serial says `RAM export open: No such file or directory` at the end; that guest still returned `returncode 0` and `RT_COMPONENT_COMPLETE`, so the run finished and the result payload did not reach the host. The other two guests in the same wave were fine (`rejected`/`verified` rows with diagnostics), so this is one transport failure, not a kernel or corpus problem. It must be re-run with `CENSUS_RESUME=1` on this same directory; until then this census will report about 2,000 fewer rows than 1095 and its verified share is not comparable.
+
+The count so far, causes separated: 6,903 verified of 14,091 rows (48.99 %) with 3,206 incomplete (1,179 of them the worker-loss text in 1095, now plus batch-002's 2,020 empty rows). Nothing here changes the ordering already published: re-lower the corpus for `.str`, keep this RCU commit, then compare.
