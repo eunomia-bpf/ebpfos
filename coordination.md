@@ -7763,3 +7763,43 @@ remove it, and our link-only path runs the first without the second.
 
 **Not one image byte was touched:** every artifact above lives in `/tmp/pst` and `/tmp/k14`; the tree, the store and the
 running live are unaffected.
+
+## 2026-11-21 04:04Z: CORE -- the AOT image's BTF derives from the NATIVE BTF (flat 12-datasec set minus `.modinfo`), not from a fresh encode
+
+Three encodes compared patiently, and the datasec sets separate them cleanly:
+
+| BTF | datasecs | shape |
+|---|---:|---|
+| `inputs/native.vmlinux` / `inputs/native.btf` | **12** | flat: `.data`, `.rodata`, `.bss`, `.brk`, `.init.data`, `.modinfo`, ... |
+| `inputs/aot.vmlinux` (the image) | **11** | the same set **minus `.modinfo`** |
+| my `/tmp` encode of `native.o`/`vmlinux.o` | dozens | **un-flattened**: `.rodata.cst8`, `.data.trace_event_fields_initcall_start`, ... |
+| my `/tmp` encode + completer | even more | `.bss.__log_buf`, `.bss.__lru_add_drain_all.lock`, ... |
+
+**So the image's BTF is not a fresh pahole encode of the AOT link.** It carries the *flat* datasec names that only
+`native.vmlinux` has, minus `.modinfo`. And `build.py:351` says why it is in the picture at all:
+
+```python
+settings.update(btf_ids_tool=str(tool), btf_image=str(inputs/'native.vmlinux'))
+```
+
+the AOT link resolves its BTF ids against `native.vmlinux`.
+
+**Two things this settles, and one it corrects:**
+1. **it corrects my 03:56Z framing**: I said "pahole emits the datasec in both cases and the two runs differ". In fact the
+   image's datasecs are the **native** file's set (flattened, minus `.modinfo`), so the image's BTF is *derived* from the
+   native BTF rather than independently encoded. The duplicate members appear **in that derivation**, where two VAR types
+   that pointed into distinct sub-sections (`native`'s flat `.rodata`) land on one flat offset;
+2. **it explains the 2 vs 12 gap** between my `/tmp` experiment (10) and the image (12): different section granularity
+   means a different number of collisions, not a different defect;
+3. **it leaves the 11-14 anomaly still bounded**: an image from this pipeline with 0 duplicates must have had a step that
+   de-duplicated during that derivation, and the only thing in the tree that does that is the completer.
+
+**The fix is unchanged and its proof is now stronger:** the completer dedups a datasec by `(name, offset)` and rebuilds it
+from the retained allocation, which is exactly the operation missing from a derivation that flattens sections. Measured:
+12 -> 0 on the image's own BTF, 10 -> 0 on a `/tmp` encode, and the runtime arm unaffected because it links against the
+native BTF directly.
+
+**What I will not claim:** that I have found the exact code that copies native's datasecs into the image's BTF. `link.py`,
+`image_link.c`, `elf.py` and `native_sections.py` all touch ELF sections for other reasons, and the grep for `datasec` in
+`tools/aot/link.py` and `runtime/link/image_link.c` finds nothing. The evidence is the datasec *names*, which are a
+fingerprint: flat 12 minus `.modinfo` cannot arise from an un-flattened encode.
