@@ -6738,3 +6738,22 @@ across five workers.
 
 This also shows the exclusions file is the right place to start for `03-filesystems` and any later live: it is written
 before the arms run (`--exclusions-only` exists at `:454`), so the population is knowable in advance rather than from the log.
+
+## 2026-11-21 01:08Z: CORE -- confirmed: the aot arm's population is exactly 29,704, by arithmetic on the exclusions
+
+Checking the number rather than asserting it: `exclusions.json` gives `planned` 31,692, `retired_init_text` 1,967 and
+`aot_outside_core_text` 21, so the aot arm's population is **31,692 - 1,967 - 21 = 29,704**. And the 19 export batches'
+`image.tsv` files total **31,692 lines**, matching `planned` exactly -- so the planned set is the whole corpus and the two
+exclusions are the only reductions for this arm.
+
+**Ceilings for the row, in the order they bind:**
+1. **29,704** -- definitions the aot arm can reach at all (hard, from `exclusions.json` + the arm's own filter);
+2. **42,236** -- the image's known-tier packages (20,980 verified + 21,256 trusted), which is a *package* count, not a
+   definition count, so it does not bound a definition count upward;
+3. so the operative ceiling on column 5 is **29,704**, and a value above it would mean the join is wrong.
+
+**A note on units that has now bitten twice:** `entries.csv` counts 31,692 *definitions*; the image's tier table counts
+43,499 *packages*; `classes.csv` counts entry programs and bodies. Column 4 (20,980) and column 5 are definitions, so they
+are compared with 29,704 and with each other, never with 42,236.
+
+The live is at 3,356 pieces with zero failures; the only completion signal remains `live-in-window.json`'s `live` step.
