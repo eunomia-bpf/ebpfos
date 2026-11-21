@@ -27,10 +27,17 @@ IMAGE_LINK = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
 
 
 def image_tsv(entry):
-    """One loader row, in the columns image-link reads from a piece's manifest."""
+    """One row in the columns the export batches use.
+
+    Read off `inputs/export/<batch>/image.tsv`: object, target function, the
+    function the entry replaces, tier, frames file. The object is first and the
+    function third; `live_transaction.py:203` takes `fields[2]` as the name, so
+    writing them the other way makes the loader look for a file named after the
+    function (it failed with `No such file or directory (-2)`).
+    """
     return '\t'.join([
-        entry['function'], entry['object'], entry.get('tier', 'trusted'),
-        entry.get('section', ''), entry.get('source_section', ''), '0',
+        Path(entry['object']).name, entry['function'], entry['function'],
+        entry.get('tier') or 'trusted', '',
     ]) + '\n'
 
 
@@ -41,11 +48,13 @@ def main(argv):
     manifest = json.loads((tree / 'inputs/export/bound-manifest.json').read_text())
     entry = next(e for e in manifest if Path(e['object']).resolve() == obj.resolve())
 
-    # The guest sees /cand: the image whose BTF this exercises, the loader, and a
-    # one-row manifest. Nothing else, so a failure names the load and not the plan.
+    # The guest sees /cand: the image whose BTF this exercises, the loader, and the
+    # one object the row names, beside its manifest. The tsv's object column is a bare
+    # filename resolved against the manifest's directory, so nothing else is staged.
     files = {
         'cand/vmlinux': tree / 'inputs/aot.vmlinux',
         'cand/image-link': IMAGE_LINK,
+        'cand' / Path(entry['object']).name: Path(entry['object']),
     }
     tsv = image_tsv(entry)
     (raw / 'image.tsv').write_text(tsv)
