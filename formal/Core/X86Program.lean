@@ -1,4 +1,5 @@
 import Core.X86Store
+import Core.ThreadScheduling
 
 namespace Replacement.X86Program
 open X86Immediate
@@ -528,5 +529,109 @@ theorem global_run_position {Source : Type} {lower : Source → Instruction} (cp
       ((states 0).contexts cpu).2.pc.toNat + (bytes (((states 0).contexts cpu).1.map lower)).length :=
   interleaved_run_position cpu (fun turn => cpuView (states turn) cpu) labels (initial cpu)
     (global_cpu_run cpu states labels initial actual)
+
+/-- Relocate an encoded image between CPU DATA views while all pending code
+writes are absent. This is not a claim about real instruction-cache coherence. -/
+theorem image_cpu (one two : Nat) (program : List Instruction) (s : State)
+    (image : Image one program s) (fits : Fits program s.2.pc)
+    (safe : NativeCells.Protected (codeCells s.2.pc program) s.1) : Image two program s := by
+  intro index small
+  have inside : s.2.pc.toNat + index < 2^64 := by unfold Fits at fits; omega
+  rw [NativeCells.protected_bytes_cpu _ s.1 two one _ inside safe ⟨index, small, rfl⟩]
+  exact image index small
+
+/-- Model context migration uses the EXISTING scheduler permutation. The
+physical memory and CPU FIFOs are unchanged. Actual native save/restore code
+and ownership representation remain separate refinement obligations. -/
+def migrate {Source : Type} (s : Global Source) (one two : Nat) : Global Source :=
+  {s with contexts := fun cpu => s.contexts (ThreadScheduling.swap one two cpu)}
+
+theorem migrate_storage {Source : Type} (s : Global Source) (one two : Nat) :
+    (migrate s one two).memory = s.memory ∧ (migrate s one two).memory.buffers = s.memory.buffers := ⟨rfl, rfl⟩
+
+theorem migrate_twice {Source : Type} (s : Global Source) (one two : Nat) :
+    migrate (migrate s one two) one two = s := by
+  cases s with
+  | mk memory contexts =>
+    simp only [migrate, ThreadScheduling.swap_twice]
+
+theorem migrate_code {Source : Type} (lower : Source → Instruction) (s : Global Source) (one two : Nat)
+    (address : NativeCells.Cell) : globalCode lower (migrate s one two) address ↔ globalCode lower s address := by
+  constructor
+  · rintro ⟨cpu, inside⟩
+    exact ⟨ThreadScheduling.swap one two cpu, inside⟩
+  · rintro ⟨cpu, inside⟩
+    exact ⟨ThreadScheduling.swap one two cpu, by simpa only [migrate, ThreadScheduling.swap_twice] using inside⟩
+
+theorem migrate_ready {Source : Type} (lower : Source → Instruction) (s : Global Source) (one two : Nat)
+    (ready : GlobalReady lower s) : GlobalReady lower (migrate s one two) := by
+  intro cpu
+  let previous := ThreadScheduling.swap one two cpu
+  have prior := ready previous
+  exact ⟨image_cpu previous cpu _ (s.memory, (s.contexts previous).2) prior.1 prior.2.1 prior.2.2.2,
+    prior.2.1, prior.2.2.1, prior.2.2.2⟩
+
+inductive ScheduledEvent where
+  | memory (event : X86TSO.Event NativeCells.Cell Word)
+  | migration (one two : Nat)
+
+/-- Composition of already proved global native instructions and the existing
+scheduler's context permutation, not a new scheduler or ISA implementation. -/
+inductive ScheduledStep {Source : Type} (lower : Source → Instruction) :
+    Global Source → Option ScheduledEvent → Global Source → Prop where
+  | data {s u event} (actual : GlobalStep lower s event u) : ScheduledStep lower s (event.map ScheduledEvent.memory) u
+  | migration (s : Global Source) (one two : Nat) :
+      ScheduledStep lower s (some (.migration one two)) (migrate s one two)
+
+def memoryLabel : Option ScheduledEvent → Option (X86TSO.Event NativeCells.Cell Word)
+  | some (.memory event) => some event
+  | _ => none
+
+theorem scheduled_step {Source : Type} {lower : Source → Instruction} {s u event}
+    (ready : GlobalReady lower s) (actual : ScheduledStep lower s event u) :
+    GlobalReady lower u ∧ RuleTSO.WithIdle X86TSO.Step s.memory (memoryLabel event) u.memory := by
+  cases actual with
+  | data actual =>
+    rename_i inner
+    have effect := global_step ready actual
+    exact ⟨effect.1, Or.inr (by cases inner <;> exact effect.2)⟩
+  | migration one two => exact ⟨migrate_ready lower s one two ready, Or.inl ⟨rfl, rfl⟩⟩
+
+def scheduledMemoryTrace (trace : List ScheduledEvent) : List (X86TSO.Event NativeCells.Cell Word) :=
+  trace.flatMap (fun event => (memoryLabel (some event)).toList)
+
+theorem scheduled_trace_append (event : Option ScheduledEvent) (trace : List ScheduledEvent) :
+    scheduledMemoryTrace (event.toList ++ trace) = (memoryLabel event).toList ++ scheduledMemoryTrace trace := by
+  cases event with
+  | none => rfl
+  | some event => cases event <;> simp [scheduledMemoryTrace, memoryLabel]
+
+theorem scheduled_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (ScheduledStep lower) s trace u) :
+    GlobalReady lower u ∧ Execution (RuleTSO.WithIdle X86TSO.Step) s.memory (scheduledMemoryTrace trace) u.memory := by
+  induction actual with
+  | nil => exact ⟨ready, .nil _⟩
+  | cons first rest ih =>
+    have head := scheduled_step ready first
+    have tail := ih head.1
+    rw [scheduled_trace_append]
+    exact ⟨tail.1, .cons head.2 tail.2⟩
+
+theorem scheduled_memory_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (ScheduledStep lower) s trace u) :
+    Execution X86TSO.Step s.memory (scheduledMemoryTrace trace) u.memory :=
+  TSORegions.erase_idles X86TSO.Step (scheduled_execution ready actual).2
+
+theorem scheduled_run {Source : Type} {lower : Source → Instruction} (states : Nat → Global Source)
+    (labels : Nat → Option ScheduledEvent) (initial : GlobalReady lower (states 0))
+    (actual : Run (ScheduledStep lower) states labels) :
+    (∀ turn, GlobalReady lower (states turn)) ∧
+      Run (RuleTSO.WithIdle X86TSO.Step) (fun turn => (states turn).memory) (fun turn => memoryLabel (labels turn)) := by
+  have ready : ∀ turn, GlobalReady lower (states turn) := by
+    intro turn
+    induction turn with
+    | zero => exact initial
+    | succ turn ih => exact (scheduled_step ih (actual turn)).1
+  exact ⟨ready, fun turn => (scheduled_step (ready turn) (actual turn)).2⟩
 
 end Replacement.X86Program

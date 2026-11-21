@@ -2194,6 +2194,98 @@ Each row uses those focused targets and full Replacement proof build.
 | `EBPFOS.FieldProgram.global_run_refinement` | same | Construct ONE infinite whole source-state stream matching actual ALL CPU register/control and shared-memory behavior. | Standard logical choice of proved successors; initial whole relation/GlobalReady and writer evidence. |
 | `EBPFOS.FieldProgram.typed_global_run` | same | EVERY turn of same global/source runs has source well-formedness and finite physical shared typing. | Fixed schema/live, original component certificates; migration/hardware/compiler bridges still open. |
 
+## Proof increment: all-CPU context migration and captured scheduler refinement (2026-11-21)
+
+The global native field context now composes with migration using the EXACT
+existing ThreadScheduling.swap permutation. Only CPU contexts move: the ONE
+physical memory and ALL original CPU FIFOs remain identical. migrate_twice
+restores the original context placement and migrate_code preserves the union
+of remaining code windows. protected_bytes_cpu/image_cpu prove code DATA bytes
+agree between old/new CPUs under original ALL-buffer code protection; hence
+migrate_ready derives all initial-code invariants after moving contexts. It
+does NOT forward the previous CPU's pending DATA stores on the new CPU or
+assert actual instruction-cache/context-switch assembly correctness.
+
+ScheduledStep composes preceding GlobalStep with that model permutation; it
+implements no new scheduler, native instruction or production check. Its
+physical projection is an original TSO step or an unchanged-memory migration
+idle. Finite executions retain the actual memory trace and erase only finite
+unchanged idles via the existing erase_idles theorem. Infinite projection keeps
+every migration idle at its actual turn; no infinite-idle erasure or eventual
+progress/fairness inference is made.
+
+Source continuations are now keyed by LOGICAL thread and composed with the
+ORIGINAL scheduler running-owner map. scheduler_migration_related derives the
+post-migration ALL-CPU relation from the pre-relation. Native data steps reuse
+the proved whole InterleavedCalls refinement and the existing program/commit /
+commit_simulation machinery, with original unique-owner/type/component facts.
+Silent physical flushes reuse original scheduler.flush. A thread-labelled
+source observation is derived from the actual current scheduler owner map;
+no new thread/configuration lookup supplies a delayed buffered value.
+
+Finite scheduled_refinement constructs an actual original scheduler execution
+and a TraceMatches proof relating every visible native memory/CPU-pair event
+to its thread-labelled source observation. Original Step fixes the logical
+thread identities; the relation does not guess them. Source/physical typing,
+the full logical-owner/register/continuation relation and GlobalReady hold at
+the end. Infinite scheduled_run_refinement constructs ONE coherent scheduler
+state stream using standard choice of proved successors and Nat recursion;
+all those invariants hold at EVERY turn, with the SAME physical TSO projection.
+
+captured_scheduled_refinement/run lift these actual scheduler executions through
+ORIGINAL ScheduledSelection.background, deriving BOTH live and fixed captured
+runs. Their admissible background shape is PROVED for every generated event,
+not assumed or implemented as a new refusal. All active/queued tasks, origin
+records and resident-provider predicates stay exactly equal to their initial
+values while arbitrary native field instructions, memory events and migrations
+interleave. Existing selector/scheduler well-formedness and finite physical
+typing are retained. The configuration proof concerns captures ALREADY present
+in the initial model; no new dispatch CALL or native task representation is
+proved by this result.
+
+Remaining assumptions: per-CPU initial code images/no-wrap/separation/protected
+buffers, all live-code-union writer guarantees, dynamic resolved field addresses,
+original certified/typed logical-thread contexts, fixed schema/live relation,
+and initial ALL-CPU source/context relation. Native context save/restore assembly,
+I-cache/CPU faults, compiler/JIT emission, CALL/branch/return, code publication /
+retirement/repatching, native capture/queue records and changing layouts/live
+relations remain open. Migration here is a proved MODEL context permutation,
+not evidence that the machine ran context-switch assembly. No five-gap closure.
+
+Focused Core.NativeCells, Core.X86Program, Instances.EBPFOS.FieldProgram --wfail
+PASS with existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source
+validation follows before push. This increment adds22 theorems:1 NativeCells,
+10 X86Program,11 FieldProgram; total159 Lean files/1406 theorem/lemma declarations.
+No new module/library/project axiom/sorry, product check/gate/refusal,
+image/kernel build, native/guest run, census rerun, paper/design edit, audit or
+additional lane. No new case5 inputs supplied. Tests below are Lean proof builds;
+prior c642 source navigation is not native execution or a C compiler proof.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `NativeCells.protected_bytes_cpu` | `Core/NativeCells.lean` | Protected code DATA byte agrees for ANY two CPU views. | Initial original queued-write protection; no I-cache claim. |
+| `X86Program.image_cpu` | `Core/X86Program.lean` | One protected encoded image transfers between CPU DATA views. | Fits and ALL-buffer code protection. |
+| `X86Program.migrate_storage` | same | Context migration leaves actual physical memory and CPU FIFOs identical. | Model permutation only; hardware switching external. |
+| `X86Program.migrate_twice` | same | Existing swap permutation is involutive on all stored contexts. | Same existing scheduler swap, no new policy. |
+| `X86Program.migrate_code` | same | Union of remaining code windows is unchanged by context migration. | Complete context permutation, not native code publication. |
+| `X86Program.migrate_ready` | same | EVERY CPU's derived code image/layout/protection survives migration. | Initial GlobalReady; no old-CPU DATA forwarding on destination. |
+| `X86Program.scheduled_step` | same | Native data/migration composition preserves Ready and gives original physical step or migration idle. | Actual preceding global step / model swap. |
+| `X86Program.scheduled_trace_append` | same | Memory erasure retains exact data labels through trace concatenation. | Migration metadata erases only from memory view. |
+| `X86Program.scheduled_execution` | same | Finite composed execution retains full physical data trace and actual unchanged migration idles. | Initial GlobalReady, no independently guessed trace. |
+| `X86Program.scheduled_memory_execution` | same | Finite unchanged idles erase to actual original TSO execution. | Finite-only erasure; not infinite progress. |
+| `X86Program.scheduled_run` | same | Infinite data/migration run preserves Ready with same-turn physical/idling projection. | No fairness or termination guarantee. |
+| `EBPFOS.FieldProgram.scheduler_migration_related` | `Instances/EBPFOS/FieldProgram.lean` | Thread-owned continuations and ALL-CPU native/source relation move with original running-owner map. | Initial relation, model context permutation. |
+| `EBPFOS.FieldProgram.scheduler_data_step` | same | Actual all-CPU native data step derives original saved-thread program/commit or flush step. | Original typed/certified unique-owner scheduler, GlobalReady/relation and typed-writer rely. |
+| `EBPFOS.FieldProgram.scheduled_step_refinement` | same | Data/migration step has original scheduler transition, derived relation/typing/Ready and finite physical typing. | Named initial source/image/address/writer facts; no desired post-simulation assumption. |
+| `EBPFOS.FieldProgram.observation_matches` | same | Current-owner-derived source observation matches native memory/CPU-pair event. | Logical thread identities supplied by actual source Step. |
+| `EBPFOS.FieldProgram.matches_background` | same | Matching field/migration observation has ORIGINAL ordinary-background shape. | No dispatch CALL claimed in this fragment. |
+| `EBPFOS.FieldProgram.trace_matches_background` | same | Every matched finite source event has that proven original shape. | TraceMatches proof, not a runtime classifier. |
+| `EBPFOS.FieldProgram.scheduled_refinement` | same | Finite native instruction/memory/migration execution has matching original scheduler trace and typed final states. | Initial scheduler/native relation/Ready, component certificates and all writers. |
+| `EBPFOS.FieldProgram.captured_scheduled_refinement` | same | Same finite execution yields live/fixed captured traces with unchanged active/queued/root/residency. | Initial selector well-formedness and all scheduled-refinement premises; native record representation still open. |
+| `EBPFOS.FieldProgram.scheduled_background` | same | Every current-model-derived optional observation has original background shape. | Field/memory/migration constructors only. |
+| `EBPFOS.FieldProgram.scheduled_run_refinement` | same | Construct ONE infinite original scheduler stream with exact current-owner labels and all relation/type/code invariants. | Standard choice of proved successors; named initial source/image/address/writer facts. |
+| `EBPFOS.FieldProgram.captured_scheduled_run` | same | EVERY turn has BOTH live/fixed captured steps, retained metadata, typed scheduler/native states and physical projection. | Initial captures/source typing and relies; actual hardware/compiler/task bindings remain open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

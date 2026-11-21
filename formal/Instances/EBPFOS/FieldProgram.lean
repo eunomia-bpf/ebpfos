@@ -542,4 +542,285 @@ theorem typed_global_run (schema : Replacement.TypedFields.Schema) (live : Nat �
     exact (formed turn).data.1
   exact ⟨models, root, history, same, formed, finite, physical⟩
 
+/-- Continuations belong to logical threads; the existing running-owner map
+binds their current CPU. No new owner lookup or runtime metadata is installed. -/
+def SchedulerRelated (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (model : ThreadScheduling.State) (physical : X86Program.Global Instruction) : Prop :=
+  AllRelated (fun cpu => continuations (model.running cpu)) (ThreadScheduling.view model) physical
+
+def scheduledObservation (model : ThreadScheduling.State) : X86Program.ScheduledEvent → ThreadScheduling.Observation
+  | .memory event => .program (model.running (ThreadScheduling.actor (label event))) (label event)
+  | .migration one two => .migrated one two (model.running one) (model.running two)
+
+def scheduledLabel (model : ThreadScheduling.State) (event : Option X86Program.ScheduledEvent) : Option ThreadScheduling.Observation :=
+  event.map (scheduledObservation model)
+
+theorem scheduler_migration_related (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (model : ThreadScheduling.State) (physical : X86Program.Global Instruction) (one two : Nat)
+    (related : SchedulerRelated continuations model physical) :
+    SchedulerRelated continuations (ThreadScheduling.migrate model one two) (X86Program.migrate physical one two) :=
+  ⟨related.1, fun cpu => related.2 (ThreadScheduling.swap one two cpu)⟩
+
+theorem scheduler_data_step (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    {before after event} (model : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (ready : X86Program.GlobalReady native before) (actual : X86Program.GlobalStep native before event after)
+    (related : SchedulerRelated continuations model before)
+    (written : ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+      (event.map NativeCells.logicalEvent)) :
+    ∃ next, ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model
+        (scheduledLabel model (event.map X86Program.ScheduledEvent.memory)) next ∧
+      SchedulerRelated continuations next after ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧ next.running = model.running := by
+  cases event with
+  | none =>
+    cases actual with
+    | environment memory inner effect writtenCode =>
+      let next : ThreadScheduling.State := {model with shared := NativeCells.logical memory}
+      have physical := NativeCells.logical_step effect
+      rw [← related.1] at physical
+      have action : ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model none next :=
+        .flush model _ physical
+      exact ⟨next, action, ⟨rfl, related.2⟩, ThreadScheduling.preservation certified typed action, rfl⟩
+  | some event =>
+    obtain ⟨source, sourceStep, same⟩ := global_step_refinement schema live components (ThreadScheduling.view model)
+      (fun cpu => continuations (model.running cpu)) ready actual related written
+    let next := ThreadScheduling.commit model (ThreadScheduling.actor (label event)) source
+    have action : ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model
+        (some (.program (model.running (ThreadScheduling.actor (label event))) (label event))) next :=
+      .program model (label event) source sourceStep
+    have sourceTyped := Replacement.InterleavedCalls.preservation (ThreadScheduling.view_certified model certified)
+      (ThreadScheduling.view_typed model typed) sourceStep
+    have projection := ThreadScheduling.commit_simulation model source (label event) typed sourceTyped sourceStep
+    have relatedNext : SchedulerRelated continuations next after := by
+      change AllRelated (fun cpu => continuations (model.running cpu)) (ThreadScheduling.view next) after
+      rw [projection]
+      exact same
+    exact ⟨next, action, relatedNext, ThreadScheduling.preservation certified typed action, rfl⟩
+
+def scheduledWritten (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (event : Option X86Program.ScheduledEvent) : Prop :=
+  ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+    ((X86Program.memoryLabel event).map NativeCells.logicalEvent)
+
+theorem scheduled_step_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    {before after event} (model : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (ready : X86Program.GlobalReady native before) (actual : X86Program.ScheduledStep native before event after)
+    (related : SchedulerRelated continuations model before) (written : scheduledWritten schema live event) :
+    ∃ next, ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model (scheduledLabel model event) next ∧
+      SchedulerRelated continuations next after ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      X86Program.GlobalReady native after ∧ NativeCells.Typed schema live after.memory := by
+  have physical := X86Program.scheduled_step ready actual
+  have transition : ∃ next, ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model
+      (scheduledLabel model event) next ∧ SchedulerRelated continuations next after ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next := by
+    cases actual with
+    | data actual =>
+      rename_i inner
+      have rely : ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+          (inner.map NativeCells.logicalEvent) := by cases inner <;> exact written
+      obtain ⟨next, action, same, formed, _⟩ :=
+        scheduler_data_step schema live authority components model continuations certified typed ready actual related rely
+      exact ⟨next, action, same, formed⟩
+    | migration one two =>
+      exact ⟨ThreadScheduling.migrate model one two, .migrate model one two,
+        scheduler_migration_related continuations model _ one two related, ThreadScheduling.migrate_typed model one two typed⟩
+  obtain ⟨next, action, same, formed⟩ := transition
+  have finite : NativeCells.Typed schema live after.memory := by
+    apply NativeCells.typed_of_logical schema live
+    rw [← same.1]
+    exact formed.shared
+  exact ⟨next, action, same, formed, physical.1, finite⟩
+
+/-- Match native memory/CPU-swap observations with the original scheduler's
+thread-labelled observations. Thread identities themselves are fixed by the
+actual scheduler Step, not guessed by this erasure relation. -/
+def EventMatches : X86Program.ScheduledEvent → ThreadScheduling.Observation → Prop
+  | .memory event, .program _ (.data source) => source = NativeCells.logicalEvent event
+  | .migration one two, .migrated first second _ _ => one = first ∧ two = second
+  | _, _ => False
+
+theorem observation_matches (model : ThreadScheduling.State) (event : X86Program.ScheduledEvent) :
+    EventMatches event (scheduledObservation model event) := by
+  cases event with
+  | memory => rfl
+  | migration => exact ⟨rfl, rfl⟩
+
+inductive TraceMatches : List X86Program.ScheduledEvent → List ThreadScheduling.Observation → Prop where
+  | nil : TraceMatches [] []
+  | cons {event source trace sourceTrace} (same : EventMatches event source) (rest : TraceMatches trace sourceTrace) :
+      TraceMatches (event :: trace) (source :: sourceTrace)
+
+theorem matches_background {event source} (same : EventMatches event source) :
+    ScheduledSelection.Background (some source) := by
+  cases event <;> cases source with
+  | program thread event => cases event <;> simp_all [EventMatches, ScheduledSelection.Background]
+  | switched | migrated => simp_all [EventMatches, ScheduledSelection.Background]
+
+theorem trace_matches_background {trace sourceTrace} (same : TraceMatches trace sourceTrace) :
+    ∀ event ∈ sourceTrace, ScheduledSelection.Background (some event) := by
+  induction same with
+  | nil => intro event member; cases member
+  | cons matchHead tail ih =>
+    intro event member
+    rcases List.mem_cons.mp member with equal | member
+    · subst event; exact matches_background matchHead
+    · exact ih event member
+
+theorem scheduled_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    {before after trace} (model : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (ready : X86Program.GlobalReady native before) (actual : Execution (X86Program.ScheduledStep native) before trace after)
+    (related : SchedulerRelated continuations model before)
+    (writers : ∀ event ∈ trace, scheduledWritten schema live (some event)) :
+    ∃ final sourceTrace, Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) model sourceTrace final ∧
+      TraceMatches trace sourceTrace ∧ SchedulerRelated continuations final after ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components final ∧
+      X86Program.GlobalReady native after ∧ NativeCells.Typed schema live after.memory := by
+  induction actual generalizing model with
+  | @nil initial =>
+    have finite : NativeCells.Typed schema live initial.memory := by
+      apply NativeCells.typed_of_logical schema live
+      rw [← related.1]
+      exact typed.shared
+    exact ⟨model, [], .nil _, .nil, related, typed, ready, finite⟩
+  | @cons before middle after event trace first rest ih =>
+    have written : scheduledWritten schema live event := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    obtain ⟨next, step, nextRelated, nextTyped, nextReady, _⟩ :=
+      scheduled_step_refinement schema live authority components model continuations certified typed ready first related written
+    obtain ⟨final, sourceTrace, history, same, finalRelated, finalTyped, finalReady, finite⟩ :=
+      ih next nextTyped nextReady nextRelated (fun event member => writers event (by simp [member]))
+    refine ⟨final, (scheduledLabel model event).toList ++ sourceTrace, .cons step history, ?_, finalRelated, finalTyped, finalReady, finite⟩
+    cases event with
+    | none => exact same
+    | some event => exact .cons (observation_matches model event) same
+
+theorem captured_scheduled_refinement {Context : Type} (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    (address : Provider → Entry → Nat) {before after trace} (selector : ScheduledSelection.State Context)
+    (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (ready : X86Program.GlobalReady native before) (actual : Execution (X86Program.ScheduledStep native) before trace after)
+    (related : SchedulerRelated continuations selector.resource before)
+    (writers : ∀ event ∈ trace, scheduledWritten schema live (some event)) :
+    ∃ final sourceTrace,
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector
+        (sourceTrace.map ScheduledSelection.Observation.machine) final ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) selector
+        (sourceTrace.map ScheduledSelection.Observation.machine) final ∧
+      TraceMatches trace sourceTrace ∧ SchedulerRelated continuations final.resource after ∧
+      RuleSelection.WellFormed final ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components final.resource ∧
+      X86Program.GlobalReady native after ∧ NativeCells.Typed schema live after.memory ∧
+      final.active = selector.active ∧ final.queued = selector.queued ∧
+      final.origins = selector.origins ∧ final.resident = selector.resident := by
+  obtain ⟨resource, sourceTrace, history, same, relatedFinal, typedFinal, readyFinal, finite⟩ :=
+    scheduled_refinement schema live authority components selector.resource continuations certified typed ready actual related writers
+  have ordinary := trace_matches_background same
+  let final := ThreadScheduling.withResource selector resource
+  have run : Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector
+      (sourceTrace.map ScheduledSelection.Observation.machine) final :=
+    ScheduledSelection.background_execution selector history ordinary
+  have reference := ScheduledSelection.consistency wf run
+  exact ⟨final, sourceTrace, run, reference.2, same, relatedFinal, reference.1, typedFinal,
+    readyFinal, finite, rfl, rfl, rfl, rfl⟩
+
+theorem scheduled_background (model : ThreadScheduling.State) (event : Option X86Program.ScheduledEvent) :
+    ScheduledSelection.Background (scheduledLabel model event) := by
+  cases event with
+  | none => trivial
+  | some event => exact matches_background (observation_matches model event)
+
+theorem scheduled_run_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    (states : Nat → X86Program.Global Instruction) (labels : Nat → Option X86Program.ScheduledEvent)
+    (model : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (initial : X86Program.GlobalReady native (states 0)) (actual : Run (X86Program.ScheduledStep native) states labels)
+    (related : SchedulerRelated continuations model (states 0))
+    (writers : ∀ turn, scheduledWritten schema live (labels turn)) :
+    ∃ models : Nat → ThreadScheduling.State, models 0 = model ∧
+      Run (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) models
+        (fun turn => scheduledLabel (models turn) (labels turn)) ∧
+      (∀ turn, SchedulerRelated continuations (models turn) (states turn)) ∧
+      (∀ turn, ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components (models turn)) ∧
+      (∀ turn, X86Program.GlobalReady native (states turn)) ∧
+      (∀ turn, NativeCells.Typed schema live (states turn).memory) ∧
+      Run (RuleTSO.WithIdle X86TSO.Step) (fun turn => (states turn).memory) (fun turn => X86Program.memoryLabel (labels turn)) := by
+  classical
+  have physical := X86Program.scheduled_run states labels initial actual
+  let Valid (turn : Nat) := { current : ThreadScheduling.State // SchedulerRelated continuations current (states turn) ∧
+    ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components current }
+  have existsNext (turn : Nat) (current : Valid turn) :=
+    scheduled_step_refinement schema live authority components current.val continuations certified current.property.2
+      (physical.1 turn) (actual turn) current.property.1 (writers turn)
+  let successor (turn : Nat) (current : Valid turn) : Valid (turn + 1) :=
+    ⟨Classical.choose (existsNext turn current), (Classical.choose_spec (existsNext turn current)).2.1,
+      (Classical.choose_spec (existsNext turn current)).2.2.1⟩
+  let lifted : (turn : Nat) → Valid turn := Nat.rec (motive := Valid) ⟨model, related, typed⟩ successor
+  have edges : Run (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components)
+      (fun turn => (lifted turn).val) (fun turn => scheduledLabel (lifted turn).val (labels turn)) := by
+    intro turn
+    dsimp only [lifted]
+    exact (Classical.choose_spec (existsNext turn (lifted turn))).1
+  have finite : ∀ turn, NativeCells.Typed schema live (states turn).memory := by
+    intro turn
+    apply NativeCells.typed_of_logical schema live
+    rw [← (lifted turn).property.1.1]
+    exact (lifted turn).property.2.shared
+  refine ⟨(fun turn => (lifted turn).val), ?_, edges, (fun turn => (lifted turn).property.1),
+    (fun turn => (lifted turn).property.2), physical.1, finite, physical.2⟩
+  dsimp only [lifted]
+  rfl
+
+theorem captured_scheduled_run {Context : Type} (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    (address : Provider → Entry → Nat) (states : Nat → X86Program.Global Instruction) (labels : Nat → Option X86Program.ScheduledEvent)
+    (selector : ScheduledSelection.State Context) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (initial : X86Program.GlobalReady native (states 0)) (actual : Run (X86Program.ScheduledStep native) states labels)
+    (related : SchedulerRelated continuations selector.resource (states 0))
+    (writers : ∀ turn, scheduledWritten schema live (labels turn)) :
+    ∃ models : Nat → ScheduledSelection.State Context, models 0 = selector ∧
+      Run (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) models
+        (fun turn => (scheduledLabel (models turn).resource (labels turn)).map ScheduledSelection.Observation.machine) ∧
+      Run (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) models
+        (fun turn => (scheduledLabel (models turn).resource (labels turn)).map ScheduledSelection.Observation.machine) ∧
+      (∀ turn, SchedulerRelated continuations (models turn).resource (states turn)) ∧
+      (∀ turn, RuleSelection.WellFormed (models turn)) ∧
+      (∀ turn, ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components (models turn).resource) ∧
+      (∀ turn, X86Program.GlobalReady native (states turn)) ∧ (∀ turn, NativeCells.Typed schema live (states turn).memory) ∧
+      (∀ turn, (models turn).active = selector.active ∧ (models turn).queued = selector.queued ∧
+        (models turn).origins = selector.origins ∧ (models turn).resident = selector.resident) ∧
+      Run (RuleTSO.WithIdle X86TSO.Step) (fun turn => (states turn).memory) (fun turn => X86Program.memoryLabel (labels turn)) := by
+  obtain ⟨resources, root, history, same, formed, ready, finite, physical⟩ :=
+    scheduled_run_refinement schema live authority components states labels selector.resource continuations
+      certified typed initial actual related writers
+  let models := fun turn => ThreadScheduling.withResource selector (resources turn)
+  have source : ∀ mode, Run (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address mode) models
+      (fun turn => (scheduledLabel (resources turn) (labels turn)).map ScheduledSelection.Observation.machine) := by
+    intro mode turn
+    exact .background (models turn) _ (resources (turn + 1)) (history turn) (scheduled_background _ _)
+  refine ⟨models, ?_, source .live, source .fixed, same,
+    (fun turn => ThreadScheduling.rule_resource_wellformed selector (resources turn) wf), formed, ready, finite,
+    (fun _ => ⟨rfl, rfl, rfl, rfl⟩), physical⟩
+  change ThreadScheduling.withResource selector (resources 0) = selector
+  rw [root]
+  rfl
+
 end Replacement.EBPFOS.FieldProgram

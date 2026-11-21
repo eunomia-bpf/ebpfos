@@ -564,4 +564,10 @@ theorem protected_byte_step (regionCells : Cell → Prop) {s u : Machine} {event
     protected_bytes regionCells s cpu point inside safe covered]
   simp only [pack, dif_pos inside, next.2 _ covered]
 
+theorem protected_bytes_cpu (regionCells : Cell → Prop) (s : Machine) (one two point : Nat)
+    (inside : point < 2^64) (safe : Protected regionCells s)
+    (covered : regionCells ⟨point / 8, by omega⟩) : cpuBytes s one point = cpuBytes s two point :=
+  (protected_bytes regionCells s one point inside safe covered).trans
+    (protected_bytes regionCells s two point inside safe covered).symm
+
 end Replacement.NativeCells
