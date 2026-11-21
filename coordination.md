@@ -8715,3 +8715,38 @@ is `raw/'live'/'native'/run/during.txt.gz` -- matching the folder I verified at 
 **So every input to the prediction is now read from the config object rather than inferred from the code**: which file is
 sampled, which arm is the baseline, that only the aot arm lacks the file, that the inner handler catches it, that the
 runtime arm publishes `passed`, that column 5 is blank, that the row's status flips to `failed`, and that the job exits 1.
+
+## 2026-11-21 06:36Z: CORE -- the ratio is pinned at 0.5 by construction, and the depth histogram shows it is still converging
+
+Four measurements, 102 minutes apart at the ends:
+
+| time | finished | total | ratio |
+|---|---:|---:|---:|
+| 04:52 | 23,812 | 47,595 | 0.5003 |
+| 05:52 | 30,613 | 61,337 | 0.4991 |
+| 06:34 | 33,103 | 66,348 | 0.4989 |
+
+**Rates over that span: 91.1 finished/min against 183.9 new folders/min** -- creations run at almost exactly **2x**
+completions, which is what pins the ratio at 0.5 while the absolute numbers grow. That is not a plateau by accident: when a
+piece fails it is halved into two, so each finished parent creates two new children and the tree's leaf count rises at twice
+the finishing rate.
+
+**The depth histogram says it is nevertheless converging, and is the right instrument:**
+
+| depth | 04:50Z | 06:36Z | change |
+|---|---:|---:|---:|
+| 0 | 8,912 | 10,770 | +1,858 (new batches arriving) |
+| 1 | 15,436 | 22,145 | +6,709 |
+| 2 | 11,176 | 20,272 | +9,096 |
+| 3 | 3,940 | 10,186 | +6,246 |
+| 4 | 578 | 2,746 | +2,168 |
+| 5 | **16** | 332 | +316 |
+
+The **front** (depths 0-3) grew with the incoming batches, but the population is now dense at depths 4-5 -- the levels where
+pieces are down to one or two objects and can no longer halve. **A splitting tree that is finishing has a growing front and a
+pile-up at the floor**; that is the shape here. The tail batches (017 = 111, 018 = 359 folders, unchanged for 30 min) confirm
+no new batches are arriving, so the front's growth is bounded and the floor will drain.
+
+**What this means for the ETA:** the naive "remaining folders / finish rate" is invalid while creations run at 2x, because the
+denominator moves. The valid reading is **the floor population**: 332 pieces at depth 5 plus the depth-4 ones that can still
+halve once. That is thousands of pieces, not tens of thousands -- so the end is nearer than `66,348 - 33,103` suggests.
