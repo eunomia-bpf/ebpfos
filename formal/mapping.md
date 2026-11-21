@@ -491,6 +491,97 @@ target; native source/test correspondence and remaining premises are above.
 | `field_execution` | Concrete finite component field code instantiates the joint theorem with a proved bridge. | Native/compiler/JIT and physical switch/call bridges. |
 
 
+## Proof increment: regions of one interleaved TSO machine (2026-11-21)
+
+`formal/Core/TSORegions.lean` supplies the shared-memory projection needed to
+combine cold publication with running data threads. It uses ONE existing
+global `X86TSO.Machine`; it does not assume independently running code/data
+machines. A mathematical `Region` embeds local addresses into global memory
+and selects exactly those addresses. Its address injectivity is derived.
+`project` decodes memory values and filters every CPU's write buffer in order.
+`pending_project` proves preservation of the NEWEST matching buffered value,
+not merely occurrence of a matching value. Arbitrary value decoding is allowed;
+native encoding fidelity is a separate premise, not inferred from decoding.
+
+Every global load/store/flush/fence/exchange projects to an existing TSO step
+or a silent unchanged state outside the region. Other-region writes and
+flushes do not modify the projected state. Finite projected idles can be
+erased, yielding an actual original TSO execution with exact decoded load
+results. Infinite runs retain those idles: an infinite other-region workload
+does not imply infinite local progress. Two Sum-address regions are constructed
+without assuming an address-partition axiom, and both projections are proved
+for the SAME global run. No converse reconstruction/merge theorem drops the
+cross-region FIFO order of that global run.
+
+Global buffer drain implies each projected buffer is empty. Both complementary
+Sum regions empty imply the global buffer is empty. Crucially, one region alone
+does NOT: `one_region_is_not_global_drain` gives a concrete pending other-region
+write with an empty left projection. Thus code-publication completion cannot
+be substituted for the globally drained fence/stop acknowledgment premise.
+Global fences/exchanges retain their ORIGINAL full-buffer-empty requirement.
+
+This increment is the region-projection foundation, not yet the complete
+publication/data coupled step proof. Existing `TSOPublication.Step` admits only
+the publisher's code writes/flushes/observations and parks other code writers.
+The next composition must show actual publication steps while unrelated data
+steps project to idles, preserve its remaining patch program, and carry native
+participant/synchronization and address/code/data separation premises explicitly.
+It must not simply remove `X86Switch.commit`'s old quiet premise. CALL/EXIT,
+allocation/free/reuse and native/compiler/JIT instruction refinement remain open.
+
+Native navigation at kernel `c6426300d8` remains
+`arch/x86/kernel/text-poke-epoch.c` (M13), `kernel/ebpfos/function_entries.c`
+(M18) and STX emission `arch/x86/net/bpf_jit_comp.c:2660-2665` (M14).
+These execute raw stores/publication; no runtime region selector/check is
+introduced or proposed. The Region selector is proof notation only. Removed
+text-publication preflights (kernel.csv33-36) and stopped-frame adapters
+(288-293) remain absent and do not discharge native premises. Existing
+`formal/Instances/Examples/x86_publication.c` is a limited publication example,
+not a native test of this arbitrary-region/interleaving theorem. No native or
+guest test was run; the counterexample and theorems are Lean-checked.
+
+Premises: normal coherent aligned atomic TSO locations and FIFO buffers;
+faithful stable native address embeddings/selectors and value decoding when
+instantiated on machine addresses; no tearing/wrap/MMIO/non-temporal effects.
+Sum-region partition correctness is derived for that model address type, not
+for Linux's actual code/data addresses. No fairness or eventual flush is assumed
+or proved. Native alias/lifetime/participant and instruction-fetch correspondence
+remain named obligations. Original X86TSO/RuleTSO/X86Switch theorems are unchanged.
+
+Focused validation: `lake build Core.TSORegions --wfail` PASS on will,
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows in
+the queued build record; no image/kernel build or audit was started.
+
+All names below have prefix `Replacement.TSORegions`; implementation is the
+Core file above, checked by the focused and full Replacement targets. Native
+code/test correspondence and remaining premises are described above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `select_embed` | Each embedded local address selects itself. | Exact mathematical region lens. |
+| `embed_injective` | Distinct local addresses cannot share the same global embedding. | Native embedding correspondence. |
+| `embed_eq` | Global embedded equality is precisely local address equality. | Same correspondence. |
+| `outside_address` | An unselected global address aliases no address of this region. | Exact selector, not a runtime lookup. |
+| `writes_append` | Projected write buffers preserve append/FIFO order. | Existing FIFO TSO semantics. |
+| `memory_inside` | An inside raw write projects to its exact decoded local write. | Value decoding fidelity for native claims. |
+| `memory_outside` | An outside raw write changes no local memory cell. | Native region disjointness. |
+| `pending_project` | Newest pending matching write commutes with projection. | Actual global buffer contents/order. |
+| `read_project` | Forwarded or committed global load gives the exact projected result. | Existing coherent atomic read semantics. |
+| `buffers_put` | Per-CPU queue update commutes with projection. | CPU index correspondence. |
+| `enqueue_inside` | Inside store enqueues the exact local write. | Actual global store. |
+| `enqueue_outside` | Outside store leaves the entire projected state unchanged. | Stable disjoint region. |
+| `project_step` | Each global TSO transition projects to TSO or an outside idle. | Original global fence/exchange drain retained. |
+| `trace_append` | Projected event traces preserve concatenation/decoded results. | Only outside-region events erased. |
+| `project_execution` | Finite global execution projects with explicit idles. | No independent-machine assumption. |
+| `erase_idles` | Finite unchanged silent steps can be removed. | Does not establish infinite progress. |
+| `project_execution_exact` | The projected finite trace is an actual original TSO execution. | Same global execution witness. |
+| `project_run` | Infinite global run projects with its real idle positions. | No fairness claim. |
+| `drained_projects` | Global CPU buffer empty implies local projected buffer empty. | Actual global drain. |
+| `simultaneous_regions` | Complementary region projections share one global interleaving. | Native partition/encoding bridge open. |
+| `both_regions_drained` | Both complementary Sum queues empty imply global queue empty. | Complete Sum partition; not one-region drain. |
+| `one_region_is_not_global_drain` | Concrete other-region pending-write counterexample. | Prevents replacing global acknowledgment with local emptiness. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

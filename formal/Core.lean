@@ -1,3 +1,4 @@
+import Core.TSORegions
 import Core.RuleTSO
 import Core.ConcurrentFields
 import Core.RootDiscovery
