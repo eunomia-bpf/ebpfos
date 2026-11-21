@@ -8635,3 +8635,29 @@ native                 value=''      <- BLANK, which I had been quoting as 1
 **That is a materially different row from the one I have been describing for hours**, and the `native` blank is the kind of
 thing a reader would report as "the row lost its native count". It did not lose the fact -- the image still has one native
 body -- it lost the *cell*, because the summary only publishes `native` for a `passed`/`verified` status.
+
+## 2026-11-21 06:06Z: CORE -- the live's window is nearly closed (tail batches have few folders), and the patch's guard is confirmed reachable
+
+**Evidence the live is in its last phase, not wandering:** per-batch folder counts,
+
+| batch | folders created | finished (sample <=400) |
+|---|---:|---:|
+| 000 | 1,517 | 400 of 400 |
+| 006 | 2,436 | 399 of 400 |
+| 012 | 1,778 | 400 of 400 |
+| **017** | **111** | 111 of 111 |
+| **018** | **359** | 359 of 359 |
+
+Batches 000-012 are effectively complete, and the two tail batches hold only 111 and 359 folders -- an order of magnitude
+fewer than the middle batches. So the window is at its last batches and the denominator will stop growing soon, which is
+the point at which the completion fraction starts rising.
+
+**Measured at the same time: 30,613 of 61,337 folders finished (49.9 %)** -- almost exactly the 50 % measured at 04:52Z. That
+stability is worth noting as a *coincidence to be explained rather than a plateau assumed*: folders and completions have
+grown together, so the ratio held. A 3-minute sample of both rates is running (`bg_1`) to separate them.
+
+**And the patch's guard is confirmed reachable in the link-only path** (`build.py:436-441`): argparse passes
+`pahole=args.pahole, pahole_binary=args.pahole_binary, native_ir=args.native_ir, ...` straight into `_build`, and the aot
+rule supplies `--pahole scripts/pahole-globals.sh` while omitting `--native-ir`. So in link-only, `pahole` is non-None and
+`native_ir` is `None` -- precisely the state `if pahole and (native_ir or link_only)` turns on, and the only path where the
+`link.json` fallback is consulted.
