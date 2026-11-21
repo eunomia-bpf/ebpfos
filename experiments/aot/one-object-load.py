@@ -50,8 +50,11 @@ def main(argv):
     tsv = image_tsv(entry)
     (raw / 'image.tsv').write_text(tsv)
     files['cand/image.tsv'] = raw / 'image.tsv'
+    # image-link reads `IMAGE.tsv -- COMMAND`; the live's guest passes the
+    # workload there, so a bare manifest is a usage error (exit 2).
     launch = ('mkdir -p /output\n'
               '/cand/image-link --result /output/transaction.json /cand/image.tsv '
+              '-- /bin/true '
               '> /output/link.out 2>/output/controller.stderr\n'
               'echo $? > /output/link.rc\n')
 
@@ -61,15 +64,21 @@ def main(argv):
           extra_qemu_args=spec['extra_qemu_args'],
           timeout_seconds=spec['timeout_seconds'],
           staging_root=raw / 'work')
-
-    import gzip
+    # guest() archives the guest's /output as <label>-output.tar.gz; read the
+    # receipts from there rather than from raw/, where only host-side files land.
+    import tarfile
+    receipts = {}
+    archive = raw / ('one-object-output.tar.gz')
+    if archive.is_file():
+        with tarfile.open(archive) as bundle:
+            for member in bundle.getmembers():
+                if member.isfile():
+                    handle = bundle.extractfile(member)
+                    if handle is not None:
+                        receipts[Path(member.name).name] = handle.read()
     def read(name, default=''):
-        for candidate in (raw / name, raw / 'output' / name):
-            if candidate.is_file():
-                data = candidate.read_bytes()
-                return (gzip.decompress(data) if candidate.suffix == '.gz' else data).decode(
-                    'utf-8', 'replace')
-        return default
+        data = receipts.get(name)
+        return data.decode('utf-8', 'replace') if data is not None else default
 
     rc = read('link.rc').strip()
     receipt = json.loads(read('transaction.json', '{}') or '{}')
