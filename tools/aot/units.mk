@@ -56,7 +56,6 @@ FEATURES := $(wildcard $(T)/inputs/feature-bits.tsv)
 # The types stage imports readonly readers from the reduced Native IR.
 READERS := $(wildcard $(T)/inputs/native-readers.bc)
 CONFIG := $(wildcard $(T)/kernel.config)
-SOURCES = $(wildcard $(T)/src/*.bc)
 RESULTS = $(patsubst $(T)/src/%.bc,$(T)/units/%/result.json,$(SOURCES))
 
 .PHONY: all tools extract
@@ -105,10 +104,9 @@ $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eva
 
 include $(T)/units/stages.mk
 
-# Extraction can add or retire sources while make remakes stages.mk. Its
-# generic rules may stay byte-identical, so make need not restart parsing.
-# Expand the active result set after that extraction, when updating this goal.
-$(T)/units/compilation.json: $$(RESULTS) $(T)/src/index.json
+# The included graph declares the sources extraction actually published.
+# Adding or retiring a source changes that graph, so make reparses this goal.
+$(T)/units/compilation.json: $(RESULTS) $(T)/src/index.json
 	$(PYTHON) -m tools.aot.lower_unit --collect $(T)/units --sources $(T)/src --native $(NATIVE)
 endif
 endif

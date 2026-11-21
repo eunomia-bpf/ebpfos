@@ -39,12 +39,15 @@ appeared in filesystems job1894 on November21: extraction retired sources while
 the parsed result list still requested their old files (`0_10360.bc` was the
 first missing prerequisite). `stages.mk` already depended on the extraction
 index, but its generic rules stayed byte-identical and retained their time, so
-GNU make did not restart parsing. Keep the source/result variables recursive
-and expand the collection prerequisites in make's second expansion, after
-remaking the include has extracted the current sources. The existing focused
-make control preserves identical stage-rule timestamps while real extraction
-adds and retires a definition in the same invocation; surviving results keep
-their times. No forced rule timestamp or deleted build product is needed.
+GNU make did not restart parsing. Second expansion alone did not repair this:
+focused job1895 still collected an added unit before its result existed. Put
+the active source list in the generated make graph itself and derive the
+collection's prerequisites from it. A source-set change then changes the
+include's bytes and makes GNU make restart; equal graphs retain their times.
+The existing focused make control uses the production graph generator while
+real extraction adds and retires a definition in the same invocation;
+surviving results keep their times. No forced timestamp or deleted build
+product is needed.
 
 The November15 retained-operation binding repair similarly needs the type
 graph's dependency, rather than every byte of the Native ELF. The existing

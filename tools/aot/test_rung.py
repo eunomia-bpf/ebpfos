@@ -458,16 +458,23 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     # tree's own rules do.
     for fact in ('native.btf','native-sections.tsv','percpu-layout.tsv'):
         (inputs/fact).write_text('fact\n')
-    stage_rules=('$(T)/units/%/result.json: $(T)/src/%.bc\n'
+    stage_rules=('$(patsubst $(T)/src/%.bc,$(T)/units/%/result.json,$(SOURCES)):'
+                 ' $(T)/units/%/result.json: $(T)/src/%.bc\n'
                  '\t@mkdir -p $(@D)\n'
                  '\t@printf \'{"stage":"compiled"}\\n\' > $@\n')
     wrapper=persistent/'stage-python'
     wrapper.write_text('#!'+sys.executable+'\nimport os,sys\nfrom pathlib import Path\n'
         'sys.path.insert(0,'+repr(str(rung.ROOT))+')\n'
-        'from tools.aot.outputs import write_if_changed\n'
+        'from tools.aot import lower_unit\n'
         'if sys.argv[1:3]==["-m","tools.aot.lower_unit"] and "--make-rules" in sys.argv:\n'
         ' tree=Path(sys.argv[sys.argv.index("--make-rules")+1]);(tree/"units").mkdir(exist_ok=True)\n'
-        ' write_if_changed(tree/"units/stages.mk",'+repr('.SECONDEXPANSION:\n'+stage_rules)+')\n'
+        ' publish=lower_unit.write_if_changed\n'
+        ' def fixture_rules(path,text):\n'
+        '  if path.name=="stages.mk": text+='+repr('\n'+stage_rules)+'\n'
+        '  return publish(path,text)\n'
+        ' lower_unit.write_if_changed=fixture_rules\n'
+        ' lower_unit.make_rules(tree,Path(sys.argv[sys.argv.index("--compiler")+1]),'
+        'Path(sys.argv[sys.argv.index("--native")+1]),planned=[])\n'
         'elif sys.argv[1:3]==["-m","tools.aot.lower_unit"] and "--tools" in sys.argv:\n'
         ' Path(sys.argv[sys.argv.index("--compiler")+1],"tools-installed").touch()\n'
         'else: os.execv(sys.executable,[sys.executable,*sys.argv[1:]])\n')
@@ -476,7 +483,6 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
              '-j2','JOBS=2','T='+str(persistent),'C='+str(extractor.parent),
              'NATIVE='+str(native),'PYTHON='+str(wrapper),'all']
     subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
-    stage_time=(persistent/'units/stages.mk').stat().st_mtime_ns
     source.write_text(SOURCE+'\nint first(void) { return 1; }\nint second(void) { return 3; }\nint added(void) { return 4; }\n')
     subprocess.run(['clang-18','-O1','-g','-S','-emit-llvm',source,'-o',ir],check=True)
     # Installing tools after a Source edit must not trigger extraction. The
@@ -492,16 +498,16 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
     rows=json.loads((persistent/'units/compilation.json').read_text())
     assert any(row['function']=='added' and row['stage']=='compiled' for row in rows),rows
-    assert (persistent/'units/stages.mk').stat().st_mtime_ns==stage_time
     stamps={p:p.stat().st_mtime_ns for p in (persistent/'units').glob('*/result.json')}
+    stage_time=(persistent/'units/stages.mk').stat().st_mtime_ns
     subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
     assert stamps=={p:p.stat().st_mtime_ns for p in (persistent/'units').glob('*/result.json')}
+    assert (persistent/'units/stages.mk').stat().st_mtime_ns==stage_time
     source.write_text(SOURCE+'\nint first(void) { return 1; }\nint second(void) { return 3; }\n')
     subprocess.run(['clang-18','-O1','-g','-S','-emit-llvm',source,'-o',ir],check=True)
     subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
     rows=json.loads((persistent/'units/compilation.json').read_text())
     assert not any(row['function']=='added' for row in rows),rows
-    assert (persistent/'units/stages.mk').stat().st_mtime_ns==stage_time
     assert stamps=={p:p.stat().st_mtime_ns for p in stamps}
     from tools.aot import build
     # The same retained cohort must link after regenerable archives are

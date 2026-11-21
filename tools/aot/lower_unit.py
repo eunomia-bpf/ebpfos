@@ -28,7 +28,9 @@ def make_rules(tree, compiler, native, planned=None):
     # 2026-11-20). The default is units.mk's set, so the two agree and the
     # file stands alone.
     lines = ['.SECONDARY:', '.SECONDEXPANSION:',
-             'BASE_FACTS ?= $(T)/inputs/native.btf $(T)/inputs/native-sections.tsv $(T)/inputs/percpu-layout.tsv']
+             'BASE_FACTS ?= $(T)/inputs/native.btf $(T)/inputs/native-sections.tsv $(T)/inputs/percpu-layout.tsv',
+             'SOURCES := $(addprefix $(T)/src/,'+
+             ' '.join(path.name for path in sorted((tree/'src').glob('*.bc')))+')']
     previous = None
     for name, plugins, passes in [*planned, ('codegen', [], None)]:
         recipe = units/(name+'.recipe.json')
