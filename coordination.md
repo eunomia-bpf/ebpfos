@@ -8880,3 +8880,31 @@ re-checked, and the race made it look like work.
 
 **Decision recorded for next time:** never launch a long `make` from the turn shell -- it outlives the command as an orphan and
 can be duplicated by the next attempt. Submit through the queue first, then wait.
+
+## 2026-11-21 07:16Z: CORE -- RESULT: the relink succeeded; acceptance test reads 0, and the image's BTF now matches Native
+
+Job **1804** (`Done`, 06:54:58 -> 07:14:55) rebuilt `inputs/aot.vmlinux` (176,860,424 B, 07:14) and `inputs/aot.bzImage`
+(6,685,696 B, 07:14) with the patch `9f3474274d` in place.
+
+**Acceptance test, fixed before the run:**
+
+```
+$ python3 experiments/aot/btf-datasec-check.py inputs/aot.vmlinux
+  violations: 0        (was 15)
+  rc=0
+```
+
+**And the image's BTF now matches the Native one, measured:**
+
+| | built 20:17 (defective) | rebuilt 07:14 | `native.btf` |
+|---|---:|---:|---:|
+| VAR entries | 15,681 | **33,473** | 33,473 |
+| `.BTF` section bytes | 3,994,235 | **4,778,162** | 4,778,162 |
+| datasec violations | 15 | **0** | 0 |
+
+So the link-only path now produces the same storage-complete BTF that Kbuild produces for Native -- which is the whole
+content of the patch. `inputs/pahole-storage.py` kept its 11-12 mtime because `write_if_changed` found identical bytes:
+the wrapper the native link already had *is* the one the AOT link now uses.
+
+**Next (coordinator item 3):** load one AOT object in one guest from this image and record the result -- `entry-2047-0.o`
+through `image-link`, expecting `link.rc` 0, transaction `returncode` 0, and no `probe_loading -EINVAL`.
