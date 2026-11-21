@@ -34,12 +34,17 @@ is a file with real inputs hides the dependency graph behind the recipe.
 
 The converse failed on 2026-11-12: extraction added units after `SOURCES` and
 `RESULTS` had already expanded. Collection then requested a new unit's
-`result.json` that the current make graph had never scheduled. Make the included
-`stages.mk` depend on the extraction index, and advance its timestamp when that
-prerequisite changes even if its generic rules remain byte-identical. GNU make
-then restarts parsing and expands the current source set. The existing focused
-make control exercises real extraction adding a definition, compilation and
-collection in that same invocation, and unchanged result times on the next call.
+`result.json` that the current make graph had never scheduled. The converse
+appeared in filesystems job1894 on November21: extraction retired sources while
+the parsed result list still requested their old files (`0_10360.bc` was the
+first missing prerequisite). `stages.mk` already depended on the extraction
+index, but its generic rules stayed byte-identical and retained their time, so
+GNU make did not restart parsing. Keep the source/result variables recursive
+and expand the collection prerequisites in make's second expansion, after
+remaking the include has extracted the current sources. The existing focused
+make control preserves identical stage-rule timestamps while real extraction
+adds and retires a definition in the same invocation; surviving results keep
+their times. No forced rule timestamp or deleted build product is needed.
 
 The November15 retained-operation binding repair similarly needs the type
 graph's dependency, rather than every byte of the Native ELF. The existing
