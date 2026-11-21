@@ -10209,7 +10209,7 @@ filesystems done
 
 ## KOPS: same-global caller continuation and captured return, 2026-11-21
 
-Sourcebc6f8d691f adds8theorems (3X86Store/1X86Program/4EBPFOS.FrameGlobal),
+Source8d309f74db (originalbc6f8d691f) adds8theorems (3X86Store/1X86Program/4EBPFOS.FrameGlobal),
 total161Leanfiles/1561theorem/lemma declarations. Original physical LEAVE/RET
 endpoint now installs actual saved-frame caller code and logical continuation
 into SAME Global. Original source EXIT/ThreadScheduling.commit derives whole
@@ -10244,3 +10244,10 @@ design/paper edit, audit or extra lane. Foreign kernel difference untouched.
 Pulled USECASE ac190e83a8 published filesystem measurement results; no new
 case5 semantic-arm argv supplied and no measurement was rerun. Five full
 concrete correspondence gaps remain open.
+
+Publication: pull--rebase retained both the concurrent USECASE filesystem handoff
+and this KOPS entry in coordination.md. Rebased Lean source is unchanged from
+testedbc6f8d691f. Full1140/trial1795305164611098768 on8f070a1c0d PASS rc0
+beforepush, same incremental tree. The attempted push of the pre-rebase hash
+was rejected as non-fast-forward while rebase was unresolved; remote unchanged.
+No foreign paper, kernel or raw measurement file was edited to resolve it.
