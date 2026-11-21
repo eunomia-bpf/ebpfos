@@ -8516,3 +8516,37 @@ empty, so the cell is the *latter* -- **the same visible blank as the 23:50 pre-
 per-row `live_cause` and in `live_status`. So **the summary cell alone cannot distinguish "no live ran" from "a live ran and
 published nothing"**; only `live_status`/`live_cause` can. That is worth stating in the row's own analysis, because the two
 are very different facts about the image.
+
+## 2026-11-21 05:18Z: CORE -- blanks proven algorithmically, and a FOURTH cell corrected: the row's own `status` becomes `failed`
+
+**1. The blank is now proven, not argued.** Replaying `summary_rows`' `live_replaceable` branch on the failure shape in
+isolation:
+
+```
+failure path (all value='')   -> ''    (blank; type str)
+one published, one blank      -> 1     (blanks then count as 0)
+```
+
+So "column 5 = blank" is a property of the code, reproduced outside it, and the contrast case shows why the guard exists:
+the cell only becomes a number once *something* published.
+
+**2. A fourth cell was wrong: `runs.csv`'s `status` column.** I have been quoting the row as
+`2026-11-20,passed,31692,...` throughout, which is the **23:50 census publish**. After the live, `measure.py:1203` writes
+`record = dict(run=output.stem, status=status, **counts, step_seconds=seconds, raw=str(raw))` -- the column is the **arm's
+status**, and the outer handler publishes `'failed'`. So the republished row will read:
+
+```
+2026-11-20,failed,31692,31692,31691,20980,,1,<secs>,<raw>
+```
+
+i.e. **`status` flips from `passed` to `failed` and `live_replaceable` becomes blank** (it is already blank, from the pre-live
+publish). Two visible consequences worth flagging to whoever reads the row:
+- **`failed` in the `status` column may look like the build or census failed**; it only means the *live stage* failed, and
+  `result.json`'s `live_status`/`live_error` carry which;
+- `measure.py:1290` and `:1478` both gate on `live_status != 'failed'`, so anything that treats a `failed` row as "re-run the
+  whole rung" will redo a build and census that were fine.
+
+**3. And `live_status` is read from the published stage receipt** (`measure.py:1193-1194`:
+`receipt['live_status'] = json.loads(live_receipt.read_text())['status']`, conditional on `live_receipt.exists()`), so the
+propagation path is: handler publishes `'failed'` -> `stages/aot-live/result.json` status `failed` -> `result.json`
+`live_status: failed`. Unconditional in effect, since the handler always publishes.
