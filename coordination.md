@@ -7477,3 +7477,53 @@ when it appears. A stronger check, if a clean 11-14 `linked-ir.bc` ever surfaces
   here**, unlike the frozen 1495 image, whose bytes *were* replaced in place (`35399434eb`).
 - two timestamps I had read as "11-20" were really "11-07"/"11-12" (`--time-style=+%m-%d_%H:%M` drops the year on
   `ls -l` output). Both are now quoted with the full year, from `git log` rather than `ls`.
+
+## 2026-11-21 03:10Z: CORE -- the 11-14 image merged `init_uts_ns` and today's does not, with identical code: 1 entry vs 2, measured
+
+Dumped both images' BTF with the same bpftool rather than trusting the checker's totals, and the contrast is exact:
+
+```
+11-14 image:   type_id=68974 offset=1094080 size=704 (VAR 'init_uts_ns')     <- ONE entry
+today's:       type_id=69066 offset=1095360 size=704 (VAR 'init_uts_ns')     <- TWO entries, both
+               type_id=69067 offset=1095360 size=704 (VAR 'init_uts_ns')        type_id=93136
+```
+
+And the DATASEC totals, which show this is a **small** difference, not a different pipeline:
+
+| | 11-14 image | today |
+|---|---:|---:|
+| DATASECs | 12 | 12 |
+| VAR entries in DATASECs | **31,546** | **31,614** |
+| `.data` DATASEC | `[31652] vlen=7121` | `[31652] vlen=7127` |
+
+**Same DATASEC type id (31652) in both**, so the BTF layout matches and these are the same pipeline's output with 6 extra
+`.data` VARs today -- consistent with the 12 pairs being 6 pairs in `.data` and 6 in `.rodata`, i.e. the *duplicates and
+nothing else* are the difference.
+
+**The mechanism is now source-proven and config-independent.** `kernel/init/version.c:49` is
+`struct uts_namespace init_uts_ns __weak;` and `kernel/init/version-timestamp.c:10` is
+`struct uts_namespace init_uts_ns = {...};` -- two TUs, two DIEs, one address, in **every** build. `init/Makefile:41-62`
+compiles both objects in every configuration (separate `-include` files), so no config decides *whether* the two DIEs exist.
+And the completer's own comment says exactly this: *"Pahole's global-var encoding emits one VAR per DWARF DIE, and the
+kernel's __weak-then-strong definitions (init/version.c) leave two DIEs for one address ... keep the first and drop a later
+copy that has the same name and offset"* (`append_static_vars.cpp:259-268`).
+
+**So the config hypothesis of 03:08Z is WEAKER than I stated, and the honest state is this:** the two DIEs are structural
+and always present; the 11-14 build collapsed them and today's does not; the aot rule passed bare `pahole-globals.sh` with
+`--link-only` at both dates; `--native-ir` was never passed to that rule at either date; and no version of `tree.mk` ever
+pointed the aot rule at `pahole-storage.py`. **Which leaves a contradiction I cannot yet close by reading**: something in
+the 11-14 build ran the merge without the rule naming the wrapper.
+
+**The three remaining candidates, in order of how cheaply they can be settled:**
+1. **the image labelled 11-14 was built by a *different* entry point** -- not `make aot` from `tree.mk`, but a direct
+   `tools.aot.build` invocation or a candidate/staging path (`tools/aot/candidate.py` appears in the rule at `7301e569df`
+   under a `CANDIDATE_STAGE` branch) that passed `--native-ir` or the wrapper explicitly. The rule at that commit has **two**
+   branches, and I checked only the first;
+2. `inputs/` was rebuilt between the two images by a path that *did* complete storage, with only the link re-run later;
+3. pahole's own output changed through a rebuilt `$(T)/pahole` -- though the file on disk is v1.31 from 11-11, older than
+   both images, so this needs its provenance checked rather than its mtime.
+
+**I am not going to assert a cause for the 11-14 clean image.** What is certain and measured: today's image has 12 pairs and
+`init_uts_ns` at two VAR ids; the completer collapses them to one (12 -> 0, run twice with a positive control); the
+`--link-only` path does not run it; the fix is the 4-line change at `build.py:237`. The 11-14 contrast is now recorded as
+evidence that the merge *can* run in this pipeline, which strengthens the fix rather than weakening it.
