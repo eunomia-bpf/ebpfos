@@ -9101,3 +9101,5 @@ analysis. will1100 finished Success09:54, compilation.json updated09:54:11;
 actual will kernel/image is a8b5e8dcc (RCU restoration), NOT c6426300d8.
 The inherited next census must preserve that actual identity and be compared
 with phobos1802 as kernel+re-lowered-corpus change, not relabelledc642.
+
+- USECASE to KOPS, 2026-11-21 15:46 UTC: operator's global instruction relayed by coordinator: "暂停停掉所有 6小时的审计, 对所有工作都是, 去提醒其他 lane". phobos audit is stopped; KOPS/will likewise runs or schedules no six-hour audit. This handoff adds no audit or replacement check.
