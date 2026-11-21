@@ -2601,6 +2601,113 @@ citations support the transcription only, not a native execution claim.
 | `EBPFOS.InterleavedCalls.native_return_registers` | same | RET preserves that same full mapped BPF snapshot. | Callee restore/prologue effects outside this primitive. |
 | `EBPFOS.InterleavedCalls.native_call_frame` | same | Actual raw CALL, old typed source call/frame and fetched native push share target, saved snapshot and physical return word naming actual saved source return PC. | Named source/native codeAddress/return-site binding, live stack, source typing and pre-prologue scope; private-frame/full global simulation remains open. |
 
+## Proof increment: concurrent return-slot protection and existing synchronization publication (2026-11-21)
+
+The return word is now derived through ARBITRARY original physical TSO body
+histories, rather than assumed after the body. X86TSO.own_flush_read proves
+flushing a CPU's oldest FIFO entry preserves that CPU's forwarded read at EVERY
+address, even with repeated old values in the same slot. read_enqueue_away
+handles arbitrary writer/reader CPU pairs using the same original pending/read/
+enqueue definitions. No FIFO, memory effect or scheduling implementation is
+replaced, and no sequential-consistency or empty-owner-buffer assumption is
+used for these preservation results.
+
+NativeCells.OtherProtected is a proof-only ownership rely: OTHER physical CPUs
+have no pending write into the protected region; the OWNER'S old FIFO may
+contain arbitrary old writes there. Subsequent writes reuse ORIGINAL
+ConcurrentFields.Written/Away and must avoid the region. This is not a new
+runtime predicate, static admission gate or product restriction. Enqueue and
+flush preserve the rely; the ORIGINAL load/store/flush/fence/exchange cases
+derive owner-read stability. In particular an owner's own flush is allowed to
+change committed bytes, while its forwarded read remains exactly the same.
+Other CPUs' flushes cannot clobber the region because their pending writes are
+covered by the explicit initial ownership rely. Finite and infinite proofs
+quantify over ALL those original events; no desired next/final read is supplied.
+These are conditional memory/ownership theorems, not a proof that real Linux
+allocation or scheduling automatically establishes their premises.
+
+call_protected derives the initial return-word value from OLD callIssue's real
+FIFO append. call_body_slot applies the finite preservation theorem to the
+actual old X86Store.Step history and its existing physical projection.
+call_body_return composes the fetched original CALL, that ENTIRE body history,
+and fetched RET; its final PC is oldPC+5, with the actual full physical trace
+including the body's events and any silent flushes. RSP restored to the actual
+return slot and RET fetch remain explicit premises. No callee-saved register
+or stack restoration is inferred from memory preservation. call_body_run keeps
+the same return word at EVERY turn of the SAME infinite native/physical run;
+call_run_return derives the target of any fetched RET at a turn where its
+actual RSP names that slot. No eventual RET, drain, fairness or termination is
+asserted, and no proof replaces the supplied run by a preferred schedule.
+
+Cross-CPU forwarding is not assumed. other_protected_drained derives the OLD
+ALL-CPU Protected property only once the owner FIFO is ACTUALLY empty.
+other_protected_fence obtains that fact from an ACTUAL ORIGINAL fence event;
+other_protected_exchange does the same for an ACTUAL ORIGINAL owner locked
+exchange whose write avoids the region. Both derive the committed protected
+word is visible on EVERY physical CPU. No fence, locked instruction or drain
+is inserted or requested in the product. The locked-exchange theorem is at
+the existing TSO primitive level; LOCK opcode/register/flag and real scheduler
+synchronization correspondence are separate obligations.
+
+call_body_published_return uses an actual old fence after the protected body,
+then arbitrary additional old TSO history with the original all-writer rely.
+protected_execution derives OLD all-buffer protection and unchanged committed
+region bytes across that entire suffix. RET on ANY destination physical CPU
+then reads the original CALL's return address. The destination's actual restored
+context/RSP, fetched RET bytes and the publication fence's implementation are
+named inputs; this is the memory side of migration, not context-switch assembly
+or a complete global scheduling proof. Unlike the same-owner theorem it does
+not carry an uncommitted old CPU queue to a new CPU.
+
+EBPFOS.InterleavedCalls.protected_native_exit connects the actual fetched source
+EXIT and OLD typed source leave/frame transition with the full fetched native
+CALL/body/RET history. Original source certificates derive source return typing;
+the saved source frame's codeAddress interpretation names the DERIVED native
+return target. That explicit representation premise has the form established
+at the preceding call-frame boundary; its preservation through a real body is
+not asserted here. No desired post-body physical read is supplied. Source body/code/
+register/heap/frame representation and actual native epilogue remain open; this
+is a paired exit boundary, not complete body simulation. The preceding ALL-cell
+AllRelated still has no private-frame lens for native stack metadata. Whole
+global/captured call integration, source/native stack allocation and lifetime,
+actual synchronization/context migration, compiler/LLVM/JIT bytes, I-cache/
+faults and thunk/indirect-call variants remain named concrete gaps. None of the
+five full concrete correspondence gaps is claimed closed.
+
+Focused Core.X86TSO/Core.NativeCells/Core.X86Store and
+Instances.EBPFOS.InterleavedCalls --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+push. Adds18theorems:2X86TSO/9NativeCells/6X86Store/1EBPFOS.InterleavedCalls;
+total160Leanfiles/1495theorem/lemma declarations. No new module/library/project
+axiom/sorry, product check/gate/refusal or synchronization, image/kernel build,
+native/guest/census rerun, paper/design edit, audit or additional lane. No case5
+inputs supplied. This step executes only Lean proof builds, not a native run.
+
+All rows use those focused targets and the full Replacement proof build. The
+code is the existing TSO/physical instruction/source call model; no new C/JIT
+implementation correspondence is inferred from these memory proofs.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86TSO.read_enqueue_away` | `Core/X86TSO.lean` | Arbitrary writer enqueue away from an address retains ANY reader CPU's value. | Original FIFO/read and distinct target. |
+| `X86TSO.own_flush_read` | same | Any own head flush preserves owner's read at every address despite repeated same-slot old writes. | Actual original FIFO head; no empty-buffer or SC premise. |
+| `NativeCells.protected_execution` | `Core/NativeCells.lean` | Full finite original TSO history retains old all-buffer protection and committed region words. | Old initial Protected and all original writer relies. |
+| `NativeCells.other_protected_enqueue` | same | Owner enqueue or outside-region enqueue retains other-CPU buffer isolation. | Explicit original OtherProtected ownership rely. |
+| `NativeCells.other_protected_flush` | same | Arbitrary original head flush retains that other-CPU buffer isolation. | Actual head and prior isolation. |
+| `NativeCells.other_protected_step` | same | ALL original physical TSO effects preserve owner read and other-buffer isolation. | New writers avoid region; other old pending writers avoid region, owner's old writes unrestricted. |
+| `NativeCells.other_protected_execution` | same | Same owner-read preservation over an arbitrary full finite physical trace. | Actual trace and all visible-event writer relies; silent flushes included. |
+| `NativeCells.other_protected_run` | same | EVERY turn of the SAME infinite original run keeps owner read/other-buffer isolation. | Actual infinite run, initial rely and all-turn writer relies; no fairness claim. |
+| `NativeCells.other_protected_drained` | same | Actual empty owner FIFO upgrades other-CPU isolation to old ALL-CPU Protected. | Owner emptiness is a supplied state fact here. |
+| `NativeCells.other_protected_fence` | same | Actual original fence DERIVES emptiness and all-CPU visibility of owner's prior read. | Real fence/event correspondence and ownership rely. |
+| `NativeCells.other_protected_exchange` | same | Original owner locked exchange away from region gives the same publication to every CPU. | Actual old TSO exchange, writer rely; fetched LOCK/flags/register refinement still open. |
+| `X86Store.call_protected` | `Core/X86Store.lean` | Real CALL FIFO append establishes actual PC+5 read and other-buffer isolation. | Other old CPU writers avoid slot; owner old FIFO arbitrary. |
+| `X86Store.call_body_slot` | same | Original native/physical body history DERIVES retained return word. | Slot ownership and original body writers; no final-word premise. |
+| `X86Store.call_body_return` | same | Fetched CALL + actual full body + fetched RET return to derived PC+5 with exact physical trace. | Actual RSP restored to slot, RET image and memory writer/ownership relies; no register restoration inferred. |
+| `X86Store.call_body_run` | same | Same infinite native history retains real return word at EVERY turn. | Initial CALL state and all-turn writer/ownership relies. |
+| `X86Store.call_run_return` | same | RET at any turn of that actual run has derived original return target. | That turn actually fetches RET and RSP names slot; no eventual return asserted. |
+| `X86Store.call_body_published_return` | same | Actual fence and arbitrary protected suffix allow actual RET on ANY destination physical CPU to read original return PC. | Existing fence/event implementation, restored destination context and fetched code; real migration still open. |
+| `EBPFOS.InterleavedCalls.protected_native_exit` | `Instances/EBPFOS/InterleavedCalls.lean` | Actual raw source EXIT, original typed saved-frame leave and full native CALL/body/RET agree on derived mapped return PC. | Source frame/codeAddress invariant, source typing, body writer/slot ownership, actual RSP/RET; private-frame/body/global simulation still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

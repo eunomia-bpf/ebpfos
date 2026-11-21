@@ -300,4 +300,116 @@ theorem call_flushed_return (s : NativeCells.Machine) (cpu : Nat) (context : X86
       simp [returnIssue, callIssue, view, X86Control.execute, put, same, BitVec.sub_add_cancel]
   · simp [returnIssue, callCommitted, put]
 
+theorem call_protected (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell)
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu s) :
+    NativeCells.OtherProtected (fun target => target = cell) cpu (callIssue s cpu context offset cell).1 ∧
+      X86TSO.read (callIssue s cpu context offset cell).1 cpu cell = context.pc + 5 :=
+  ⟨NativeCells.other_protected_enqueue _ cpu cpu s (cell, context.pc + 5) safe (Or.inl rfl),
+    X86TSO.read_enqueue_same s cpu cell _⟩
+
+/-- The actual callee history may contain arbitrary original TSO events and
+local instruction effects. No desired final return word is a premise. -/
+theorem call_body_slot (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell) {after trace}
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu s)
+    (body : Execution (Step cpu) (callIssue s cpu context offset cell) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) (some (NativeCells.logicalEvent event))) :
+    NativeCells.OtherProtected (fun target => target = cell) cpu after.1 ∧
+      X86Control.readWord (NativeCells.cpuBytes after.1 cpu) (NativeCells.address cell) = context.pc + 5 := by
+  have initial := call_protected s cpu context offset cell safe
+  have final := NativeCells.other_protected_execution (fun target => target = cell) cpu (memory_execution body) initial.1 writers
+  exact ⟨final.1, (NativeCells.forwarded_bytes after.1 cpu cell).trans ((final.2 cell rfl).trans initial.2)⟩
+
+theorem call_body_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell) {after trace}
+    (callFetched : X86Control.FetchedCall (view s cpu context) offset)
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu s)
+    (body : Execution (Step cpu) (callIssue s cpu context offset cell) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) (some (NativeCells.logicalEvent event)))
+    (retFetched : X86Control.Fetched (view after.1 cpu after.2) .ret)
+    (returnStack : after.2.registers X86Control.rsp = NativeCells.address cell) :
+    Execution (Step cpu) (s, context)
+      (.store cpu cell (context.pc + 5) :: (trace ++ [.load cpu cell (context.pc + 5)])) (returnIssue after.1 cpu after.2) ∧
+      (returnIssue after.1 cpu after.2).2.pc = context.pc + 5 ∧
+      (returnIssue after.1 cpu after.2).2.flags = after.2.flags ∧
+      (returnIssue after.1 cpu after.2).1 = after.1 := by
+  have slot := (call_body_slot s cpu context offset cell safe body writers).2
+  have read : X86TSO.read after.1 cpu cell = context.pc + 5 := by rwa [NativeCells.forwarded_bytes] at slot
+  have action : Step cpu after (some (.load cpu cell (context.pc + 5))) (returnIssue after.1 cpu after.2) := by
+    rw [← read]
+    exact .ret after.1 after.2 cell retFetched returnStack
+  have suffix := body.append (Execution.cons action (Execution.nil _))
+  have returned := return_effects after.1 cpu after.2 cell returnStack
+  exact ⟨Execution.cons (.call s context offset cell callFetched callStack) suffix, returned.2.1.trans read, rfl, rfl⟩
+
+theorem call_body_run (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell)
+    (states : Nat → NativeCells.Machine × X86Immediate.Machine)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
+    (start : states 0 = callIssue s cpu context offset cell) (actual : Run (Step cpu) states labels)
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu s)
+    (writers : ∀ turn, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) ((labels turn).map NativeCells.logicalEvent)) :
+    ∀ turn, NativeCells.OtherProtected (fun target => target = cell) cpu (states turn).1 ∧
+      X86Control.readWord (NativeCells.cpuBytes (states turn).1 cpu) (NativeCells.address cell) = context.pc + 5 := by
+  have initial := call_protected s cpu context offset cell safe
+  have formed : NativeCells.OtherProtected (fun target => target = cell) cpu (states 0).1 := by simpa [start] using initial.1
+  have history := NativeCells.other_protected_run (fun target => target = cell) cpu (fun turn => (states turn).1) labels
+    (memory_run cpu states labels actual) formed writers
+  intro turn
+  refine ⟨(history turn).1, ?_⟩
+  rw [NativeCells.forwarded_bytes, (history turn).2 cell rfl]
+  change X86TSO.read (states 0).1 cpu cell = context.pc + 5
+  rw [start]
+  exact initial.2
+
+theorem call_run_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell)
+    (states : Nat → NativeCells.Machine × X86Immediate.Machine)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
+    (start : states 0 = callIssue s cpu context offset cell) (actual : Run (Step cpu) states labels)
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu s)
+    (writers : ∀ turn, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) ((labels turn).map NativeCells.logicalEvent))
+    (turn : Nat) (fetched : X86Control.Fetched (view (states turn).1 cpu (states turn).2) .ret)
+    (stack : (states turn).2.registers X86Control.rsp = NativeCells.address cell) :
+    Step cpu (states turn) (some (.load cpu cell (context.pc + 5))) (returnIssue (states turn).1 cpu (states turn).2) ∧
+      (returnIssue (states turn).1 cpu (states turn).2).2.pc = context.pc + 5 := by
+  have slot := (call_body_run s cpu context offset cell states labels start actual safe writers turn).2
+  have read : X86TSO.read (states turn).1 cpu cell = context.pc + 5 := by rwa [NativeCells.forwarded_bytes] at slot
+  refine ⟨?_, (return_effects (states turn).1 cpu (states turn).2 cell stack).2.1.trans read⟩
+  rw [← read]
+  exact .ret _ _ cell fetched stack
+
+/-- An ACTUAL old fence, followed by arbitrary protected original TSO history,
+makes the return word available on ANY physical destination CPU. Task/context
+restore, real code fetch and the fence's implementation remain supplied. -/
+theorem call_body_published_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (cell : NativeCells.Cell) {after trace published final suffix}
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu s)
+    (body : Execution (Step cpu) (callIssue s cpu context offset cell) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) (some (NativeCells.logicalEvent event)))
+    (fence : X86TSO.Step after.1 (some (.fence cpu)) published)
+    (later : Execution X86TSO.Step published suffix final)
+    (laterWriters : ∀ event ∈ suffix, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) (some (NativeCells.logicalEvent event)))
+    (destination : Nat) (restored : X86Immediate.Machine)
+    (fetched : X86Control.Fetched (view final destination restored) .ret)
+    (stack : restored.registers X86Control.rsp = NativeCells.address cell) :
+    NativeCells.Protected (fun target => target = cell) final ∧
+      Step destination (final, restored) (some (.load destination cell (context.pc + 5))) (returnIssue final destination restored) ∧
+      (returnIssue final destination restored).2.pc = context.pc + 5 := by
+  have held := call_body_slot s cpu context offset cell safe body writers
+  have slot := held.2
+  have read : X86TSO.read after.1 cpu cell = context.pc + 5 := by rwa [NativeCells.forwarded_bytes] at slot
+  have publication := NativeCells.other_protected_fence (fun target => target = cell) cpu held.1 fence
+  have stable := NativeCells.protected_execution (fun target => target = cell) later publication.1 laterWriters
+  have committed : published.memory cell = context.pc + 5 := by
+    have available := (publication.2 cell rfl destination).trans read
+    rwa [NativeCells.protected_read _ published destination cell publication.1 rfl] at available
+  have available : X86TSO.read final destination cell = context.pc + 5 := by
+    rw [NativeCells.protected_read _ final destination cell stable.1 rfl, stable.2 cell rfl, committed]
+  refine ⟨stable.1, ?_, (return_effects final destination restored cell stack).2.1.trans available⟩
+  rw [← available]
+  exact .ret final restored cell fetched stack
+
 end Replacement.X86Store

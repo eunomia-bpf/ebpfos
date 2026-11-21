@@ -101,6 +101,46 @@ theorem native_call_frame (schema : Replacement.TypedFields.Schema) (live : Nat 
     rw [returnSite]
     exact effects.2.2.2.2.2
 
+/-- The real return word follows from the ORIGINAL physical body history and
+ownership/writer relies. The saved source frame supplies its code-address
+interpretation, not a desired physical read result. Full callee register/heap
+representation and real epilogue/context restoration remain separate. -/
+theorem protected_native_exit (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : Replacement.InterleavedCalls.State) (cpu : Nat) (frame : Frame) (frames : List Frame)
+    (unreachable : List Instruction) (sourceBytes : Bytes.Memory) (origin : Nat)
+    (physical : NativeCells.Machine) (caller : X86Immediate.Machine) (offset : BitVec 32) (cell : NativeCells.Cell)
+    {after trace} (codeAddress : Nat → X86Immediate.Word)
+    (certified : Replacement.InterleavedCalls.Certified schema authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed schema live authority components model)
+    (head : (model.control cpu).code = .exit :: unreachable) (saved : (model.control cpu).frames = frame :: frames)
+    (sourceFetched : Scalar.Fetched sourceBytes (origin + 8 * (model.control cpu).pc) Scalar.exit)
+    (callFetched : X86Control.FetchedCall (X86Store.view physical cpu caller) offset)
+    (callStack : caller.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (safe : NativeCells.OtherProtected (fun target => target = cell) cpu physical)
+    (body : Execution (X86Store.Step cpu) (X86Store.callIssue physical cpu caller offset cell) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (fun target => target = cell)) (some (NativeCells.logicalEvent event)))
+    (retFetched : X86Control.Fetched (X86Store.view after.1 cpu after.2) .ret)
+    (returnStack : after.2.registers X86Control.rsp = NativeCells.address cell)
+    (returnSite : codeAddress frame.native.returnPC = caller.pc + 5) :
+    let returned := leave model cpu frame frames
+    let nativeReturned := X86Store.returnIssue after.1 cpu after.2
+    Replacement.InterleavedCalls.Step schema live components model (some (.exit cpu frame.native.returnPC)) returned ∧
+      Replacement.InterleavedCalls.WellFormed schema live authority components returned ∧
+      TypedCalls.exitTick (Scalar.instructionAt sourceBytes (origin + 8 * (model.control cpu).pc)) (native model cpu) =
+        some (native returned cpu) ∧
+      Execution (X86Store.Step cpu) (physical, caller)
+        (.store cpu cell (caller.pc + 5) :: (trace ++ [.load cpu cell (caller.pc + 5)])) nativeReturned ∧
+      nativeReturned.2.pc = codeAddress frame.native.returnPC := by
+  have source := decoded_exit_transition schema live components model cpu frame frames unreachable head saved
+  have raw := Scalar.fetched_instruction sourceBytes (origin + 8 * (model.control cpu).pc) Scalar.exit
+    (by simp [Scalar.Encodable, Scalar.exit]) sourceFetched
+  have physicalReturn := X86Store.call_body_return physical cpu caller offset cell callFetched callStack safe body writers retFetched returnStack
+  refine ⟨source.1, Replacement.InterleavedCalls.preservation certified typed source.1,
+    ?_, physicalReturn.1, physicalReturn.2.1.trans returnSite.symm⟩
+  rw [raw]
+  exact source.2
+
 /-- The existing interleaved call machine executes one field LOAD with the
 same native register update and physical forwarded value. Control-code binding
 and the entire current source-register view are explicit input facts. -/

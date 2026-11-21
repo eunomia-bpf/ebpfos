@@ -113,6 +113,14 @@ forwarded stack read. Its immediate and flushed return proofs preserve actual
 native registers. Existing EBPFOS call instances bind fetched source CALLs,
 typed saved frames, native target and pushed return word before the prologue;
 private-stack representation and the complete global call bridge remain open.
+`Core/X86TSO.lean` proves own-head flush/read preservation on the original FIFO.
+`Core/NativeCells.lean` carries other-CPU pending-writer isolation through all
+original TSO events while permitting arbitrary old owner writes, then derives
+publication from actual existing fence/locked-exchange events. `X86Store.lean`
+uses those proofs for finite/infinite callee return-slot protection and RET on
+any CPU after actual publication and a protected suffix. The original EBPFOS
+typed EXIT/frame boundary uses the derived physical return word; source body,
+private frame and real context/synchronization bindings remain explicit.
 
 ## Compiler
 

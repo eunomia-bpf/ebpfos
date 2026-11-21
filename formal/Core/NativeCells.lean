@@ -570,4 +570,157 @@ theorem protected_bytes_cpu (regionCells : Cell → Prop) (s : Machine) (one two
   (protected_bytes regionCells s one point inside safe covered).trans
     (protected_bytes regionCells s two point inside safe covered).symm
 
+/-- Proof-only ownership rely: other physical CPUs have no pending writer
+into the region. The owner's FIFO may contain ANY old values there. -/
+def OtherProtected (regionCells : Cell → Prop) (owner : Nat) (s : Machine) : Prop :=
+  ∀ other, other ≠ owner → ∀ write, write ∈ s.buffers other → ¬regionCells write.1
+
+theorem protected_execution (regionCells : Cell → Prop) {s u : Machine} {trace}
+    (actual : Execution X86TSO.Step s trace u) (safe : Protected regionCells s)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (Away regionCells) (some (logicalEvent event))) :
+    Protected regionCells u ∧ ∀ cell, regionCells cell → u.memory cell = s.memory cell := by
+  induction actual with
+  | nil => exact ⟨safe, fun _ _ => rfl⟩
+  | @cons s middle u event trace first rest ih =>
+    have written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent) := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    have next := protected_step regionCells safe first written
+    have tail := ih next.1 (fun observed member => writers observed (by simp [member]))
+    exact ⟨tail.1, fun cell inside => (tail.2 cell inside).trans (next.2 cell inside)⟩
+
+theorem other_protected_enqueue (regionCells : Cell → Prop) (owner actor : Nat) (s : Machine)
+    (write : Cell × Word) (safe : OtherProtected regionCells owner s)
+    (allowed : actor = owner ∨ ¬regionCells write.1) :
+    OtherProtected regionCells owner (X86TSO.enqueue s actor write) := by
+  intro other different item member
+  by_cases same : other = actor
+  · subst other
+    have present : item ∈ s.buffers actor ++ [write] := by simpa [X86TSO.enqueue, put] using member
+    rcases List.mem_append.mp present with old | added
+    · exact safe actor different item old
+    · have equal := List.mem_singleton.mp added
+      subst item
+      rcases allowed with equal | outside
+      · exact False.elim (different equal)
+      · exact outside
+  · exact safe other different item (by simpa [X86TSO.enqueue, put, same] using member)
+
+theorem other_protected_flush (regionCells : Cell → Prop) (owner actor : Nat) (s : Machine)
+    (write : Cell × Word) (rest : List (Cell × Word)) (head : s.buffers actor = write :: rest)
+    (safe : OtherProtected regionCells owner s) :
+    OtherProtected regionCells owner ⟨put s.memory write.1 write.2, put s.buffers actor rest⟩ := by
+  intro other different item member
+  by_cases same : other = actor
+  · subst other
+    apply safe actor different item
+    rw [head]
+    exact List.mem_cons_of_mem _ (by simpa [put] using member)
+  · exact safe other different item (by simpa [put, same] using member)
+
+/-- The existing writer rely protects the OWNER'S forwarded read while its
+own old writes may still commit. Other CPUs and all original TSO events remain
+quantified; there is no added runtime ownership test or flush operation. -/
+theorem other_protected_step (regionCells : Cell → Prop) (owner : Nat) {s u : Machine} {event}
+    (actual : X86TSO.Step s event u) (safe : OtherProtected regionCells owner s)
+    (written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent)) :
+    OtherProtected regionCells owner u ∧
+      ∀ cell, regionCells cell → X86TSO.read u owner cell = X86TSO.read s owner cell := by
+  cases actual with
+  | load actor cell => exact ⟨safe, fun _ _ => rfl⟩
+  | store actor cell value =>
+    have outside : ¬regionCells cell := fun inside => written cell inside rfl
+    refine ⟨other_protected_enqueue regionCells owner actor s (cell, value) safe (Or.inr outside), ?_⟩
+    intro target inside
+    apply X86TSO.read_enqueue_away s actor owner (cell, value) target
+    intro equal
+    have same : cell = target := equal
+    exact outside (same.symm ▸ inside)
+  | flush actor write rest head =>
+    refine ⟨other_protected_flush regionCells owner actor s write rest head safe, ?_⟩
+    intro target inside
+    by_cases same : actor = owner
+    · subst actor
+      exact X86TSO.own_flush_read s owner write rest head target
+    · have away : write.1 ≠ target := by
+        intro equal
+        exact safe actor same write (by rw [head]; simp) (equal ▸ inside)
+      simp [X86TSO.read, put, Ne.symm same, Ne.symm away]
+  | fence actor empty => exact ⟨safe, fun _ _ => rfl⟩
+  | exchange actor cell value empty =>
+    have outside : ¬regionCells cell := fun inside => written cell inside rfl
+    refine ⟨safe, ?_⟩
+    intro target inside
+    have away : target ≠ cell := fun equal => outside (equal ▸ inside)
+    simp [X86TSO.read, put, away]
+
+theorem other_protected_execution (regionCells : Cell → Prop) (owner : Nat) {s u : Machine} {trace}
+    (actual : Execution X86TSO.Step s trace u) (safe : OtherProtected regionCells owner s)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (Away regionCells) (some (logicalEvent event))) :
+    OtherProtected regionCells owner u ∧
+      ∀ cell, regionCells cell → X86TSO.read u owner cell = X86TSO.read s owner cell := by
+  induction actual with
+  | nil => exact ⟨safe, fun _ _ => rfl⟩
+  | @cons s middle u event trace first rest ih =>
+    have written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent) := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    have next := other_protected_step regionCells owner first safe written
+    have tail := ih next.1 (fun observed member => writers observed (by simp [member]))
+    exact ⟨tail.1, fun cell inside => (tail.2 cell inside).trans (next.2 cell inside)⟩
+
+theorem other_protected_run (regionCells : Cell → Prop) (owner : Nat) (states : Nat → Machine)
+    (labels : Nat → Option (X86TSO.Event Cell Word)) (actual : Run X86TSO.Step states labels)
+    (initial : OtherProtected regionCells owner (states 0))
+    (writers : ∀ turn, ConcurrentFields.Written (Away regionCells) ((labels turn).map logicalEvent)) :
+    ∀ turn, OtherProtected regionCells owner (states turn) ∧
+      ∀ cell, regionCells cell → X86TSO.read (states turn) owner cell = X86TSO.read (states 0) owner cell := by
+  intro turn
+  induction turn with
+  | zero => exact ⟨initial, fun _ _ => rfl⟩
+  | succ turn ih =>
+    have next := other_protected_step regionCells owner (actual turn) ih.1 (writers turn)
+    exact ⟨next.1, fun cell inside => (next.2 cell inside).trans (ih.2 cell inside)⟩
+
+theorem other_protected_drained (regionCells : Cell → Prop) (owner : Nat) (s : Machine)
+    (safe : OtherProtected regionCells owner s) (empty : s.buffers owner = []) : Protected regionCells s := by
+  apply protected_of_buffers
+  intro cpu write member
+  by_cases same : cpu = owner
+  · subst cpu
+    rw [empty] at member
+    cases member
+  · exact safe cpu same write member
+
+/-- A completed ORIGINAL fence publishes the owner's protected read to every
+CPU, including a future migration destination. No new fence is requested. -/
+theorem other_protected_fence (regionCells : Cell → Prop) (owner : Nat) {s u : Machine}
+    (safe : OtherProtected regionCells owner s) (actual : X86TSO.Step s (some (.fence owner)) u) :
+    Protected regionCells u ∧ ∀ cell, regionCells cell → ∀ reader,
+      X86TSO.read u reader cell = X86TSO.read s owner cell := by
+  obtain ⟨empty, same⟩ := X86TSO.fence_drained actual
+  subst u
+  have all := other_protected_drained regionCells owner s safe empty
+  exact ⟨all, fun cell inside reader =>
+    (protected_read regionCells s reader cell all inside).trans (X86TSO.empty_read s owner cell empty).symm⟩
+
+/-- The existing locked exchange also requires an empty owner FIFO. When its
+actual write avoids the region, it publishes the same old protected read.
+Fetched LOCK opcode/register/flag correctness is a separate ISA obligation. -/
+theorem other_protected_exchange (regionCells : Cell → Prop) (owner : Nat) {s u : Machine}
+    (safe : OtherProtected regionCells owner s) (cell : Cell) (before value : Word)
+    (actual : X86TSO.Step s (some (.exchange owner cell before value)) u)
+    (written : ConcurrentFields.Written (Away regionCells) (some (logicalEvent (.exchange owner cell before value)))) :
+    Protected regionCells u ∧ ∀ target, regionCells target → ∀ reader,
+      X86TSO.read u reader target = X86TSO.read s owner target := by
+  have empty : s.buffers owner = [] := by cases actual; assumption
+  have all := other_protected_drained regionCells owner s safe empty
+  have next := protected_step regionCells all actual written
+  refine ⟨next.1, ?_⟩
+  intro target inside reader
+  rw [protected_read regionCells u reader target next.1 inside, next.2 target inside,
+    X86TSO.empty_read s owner target empty]
+
 end Replacement.NativeCells

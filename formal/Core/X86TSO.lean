@@ -41,6 +41,28 @@ theorem read_enqueue_other {Address Value} [DecidableEq Address] (s : Machine Ad
     (cpu other : Nat) (write : Write Address Value) (address : Address) (different : other ≠ cpu) :
     read (enqueue s cpu write) other address = read s other address := by simp [read, enqueue, put, different]
 
+theorem read_enqueue_away {Address Value} [DecidableEq Address] (s : Machine Address Value)
+    (writer reader : Nat) (write : Write Address Value) (address : Address) (away : write.1 ≠ address) :
+    read (enqueue s writer write) reader address = read s reader address := by
+  by_cases same : reader = writer
+  · subst reader
+    simp [read, enqueue, put, pending_append, pending, away, Option.orElse]
+  · exact read_enqueue_other s writer reader write address same
+
+/-- Flushing the oldest own write never changes the CPU's own forwarded read,
+even when its FIFO contains several different writes to the same address. -/
+theorem own_flush_read {Address Value} [DecidableEq Address] (s : Machine Address Value)
+    (cpu : Nat) (write : Write Address Value) (rest : List (Write Address Value))
+    (head : s.buffers cpu = write :: rest) (address : Address) :
+    read ⟨put s.memory write.1 write.2, put s.buffers cpu rest⟩ cpu address = read s cpu address := by
+  simp only [read, put, if_pos rfl, head, pending]
+  cases later : pending rest address with
+  | some value => simp [later]
+  | none =>
+    by_cases same : write.1 = address
+    · simp [later, same, put]
+    · simp [later, same, put, Ne.symm same]
+
 theorem applyWrites_at {Address Value} [DecidableEq Address] (writes : List (Write Address Value))
     (memory : Address → Value) (address : Address) :
     applyWrites writes memory address = (pending writes address).getD (memory address) := by
