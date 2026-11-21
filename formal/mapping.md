@@ -585,6 +585,101 @@ code/test correspondence and remaining premises are described above.
 | `one_region_is_not_global_drain` | Concrete other-region pending-write counterexample. | Prevents replacing global acknowledgment with local emptiness. |
 
 
+## Proof increment: publisher and data work on one TSO memory (2026-11-21)
+
+`formal/Core/ConcurrentPublication.lean` now instantiates the region projection
+with actual coupled steps. One global TSO memory carries the remaining local
+publication-write program. The publisher consumes its actual head, encoding
+the value and storing at the embedded code address. Other CPUs, including the
+publisher CPU between its code stores, may load anywhere, enqueue unrelated
+data writes, exchange unrelated data, fence, and naturally flush. Every coupled
+step is proved to be an EXISTING global `X86TSO.Step`, retaining the full trace.
+Outside-region evidence is a semantic footprint premise, not a runtime check.
+
+The code projection is derived constructor by constructor as the EXISTING
+`TSOPublication.Step` or a silent unchanged state. It is not assumed as a
+simulation premise. Projected code queues of non-publisher CPUs stay empty;
+that invariant identifies every code-selected FIFO flush as the publisher's.
+Their GLOBAL data queues can remain nonempty, and data CPUs need not be parked.
+Finite code idles erase to an actual original publication execution. A separate
+projection gives an actual TSO data-region execution of the SAME global run.
+Infinite runs preserve code invariants/idles without claiming eventual progress.
+
+`completion` reuses the unique-last-marker proof. An observed globally encoded
+marker, fresh private flag, initially drained CODE queues and drained reader
+CODE queue yield an empty remaining program/leader code queue and the exact
+decoded payload writes. `completion_after_fence` derives that reader premise
+from an ACTUAL GLOBAL TSO fence; it does not substitute code emptiness for full
+CPU acknowledgment. `bindings_completion` instantiates Option-Key/Provider
+code slots and reuses `X86Switch.apply_code`, deriving the requested `applyPatch`
+result rather than assuming it. Codec injectivity follows from decode/encode,
+and `sumCodec` supplies a proved code/data tagged-value instance.
+
+Native navigation at kernel `c6426300d8`:
+`arch/x86/kernel/text-poke-epoch.c:21-47` runs the update/undo, text_poke loop,
+release/acquire completion and sync_core; `:50-59` invokes stop_machine on
+online CPUs. That CURRENT native implementation still parks non-leaders.
+This stronger model interleaving result does not change the native algorithm
+or remove its stop condition. `function_entries.c:268-318` (M18) remains the
+publication/retirement navigation. Removed preflights/stopped-frame adapters
+(M13/M18, kernel.csv33-36,288-293) stay absent. No new runtime gate/selector,
+verifier path, stop rule or producer is added. The only implementing changes
+are Lean definitions/proofs; production loads/stores remain original primitives.
+
+Remaining premises: exact stable native code/data address lens and value codec;
+initial code queues drained; only the publisher writes the code region and
+other writers have disjoint footprints; fresh flag outside the payload; actual
+marker observation and reader drain; normal aligned coherent atomic TSO cells,
+FIFO and source/store-order correspondence. Sum lens/codec laws are proved for
+the model, not for actual Linux addresses/instruction bytes. Variable-length
+text_poke atomicity, instruction fetch/cache synchronization, native stop/CPU
+participants and callback failure/undo correspondence remain open. Existing
+stop_machine source is not weakened by this model's additional interleavings.
+
+The joint result gives code publication integrity and a valid data TSO trace;
+it does NOT make a multi-word code+data migration atomic to running observers,
+nor supply a shared functional invariant for arbitrary data writers. Those
+retain the earlier typed/all-writer/protocol premises. Captured configuration,
+actual CALL/EXIT frames and native/compiler/JIT correspondence still require
+their remaining joint bridges. No full Linux concurrency closure is claimed.
+Existing `formal/Instances/Examples/x86_publication.c` and kernel-rule/owned-epoch
+tests are limited examples, not tests of this theorem; none was run this step.
+
+Focused validation: `lake build Core.ConcurrentPublication --wfail` PASS on
+will, Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows
+in the queued build record; no image/kernel build, guest run or audit was started.
+
+All names below have prefix `Replacement.ConcurrentPublication`; implementation
+is the Core file above, checked by focused and full Replacement targets. Native
+source/test correspondence and all open premises are given above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `global_step` | Every coupled operation executes an original global TSO transition. | Native instruction/footprint correspondence. |
+| `view_issue` | Consumed code head enqueues the exact encoded/decoded local write. | Exact address/value lens. |
+| `view_data_store` | Unrelated data store leaves the entire code view unchanged. | Outside-code write footprint. |
+| `view_flush_inside` | Code-selected global FIFO head commits the exact code write. | Original global FIFO order. |
+| `view_flush_outside` | Data FIFO flush leaves the code view unchanged. | Exact selector/disjointness. |
+| `view_data_exchange` | Unrelated atomic exchange changes no code cell/queue. | Global atomic exchange/drain and disjoint target. |
+| `simulation` | Coupled step derives original publication step or code idle. | Nonleader CODE queues empty; global data queues unrestricted. |
+| `initial` | Initially drained code queues establish the original publication invariant. | Code drain, not inferred full global drain. |
+| `preservation` | Arbitrary coupled steps preserve code program/queue/memory invariant. | Actual coupled execution. |
+| `history` | Finite global interleavings preserve that invariant. | Same initial premise. |
+| `trace_append` | Code-event projection preserves concatenation and observations. | Only outside events/fences erased in publication view. |
+| `global_execution` | All original global events, including data and fences, are retained. | Native global trace bridge. |
+| `code_execution` | Finite code projection is original publication with explicit idles. | Code-writer ownership invariant. |
+| `code_execution_exact` | Erasing finite idles yields an actual original publication run. | No source parked-CPU condition is removed. |
+| `other_execution` | Any other-region projection is a real TSO execution of the same run. | Data typing/functional contracts separate. |
+| `completion` | Last marker yields exact payload writes and finished code program. | Fresh/private flag, code/reader drain, observed encoded marker. |
+| `codec_injective` | Decode-after-encode law entails injective code encoding. | Native codec implementation correspondence. |
+| `global_run` | Infinite coupled state/event stream is the same global TSO run. | No progress bound. |
+| `invariant_run` | Every infinite-run position preserves publication invariant. | Initial invariant, no fairness claim. |
+| `code_run` | Infinite code projection preserves actual idle positions. | Does not invent infinite local progress. |
+| `completion_after_fence` | Actual global fence discharges projected reader drain. | Global fence evidence, not local emptiness alone. |
+| `bindings_completion` | Completed code slots equal requested applyPatch. | Native binding/instruction-fetch interpretation still open. |
+| `joint_execution` | One run jointly has global TSO, original code publication, data TSO and final invariant. | Not atomic code+data migration or complete native refinement. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
