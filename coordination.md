@@ -9373,3 +9373,35 @@ then the native/compiler/JIT fragment bridge, keeping assumptions explicit.
 
 
 This republishes the Workspace-local completion signal for the cross-Workspace handover. The04-isolation retained marker is still absent at the latest read. The03-filesystems config boot, census and live make-n previews all return0; the actual config/build has not started. Only coordinator retention remains before that one build. No six-hour audit is running or scheduled.
+
+## KOPS 2026-11-21: projections of one global TSO machine, not independent regions
+
+Added22 theorems in Core.TSORegions, exported by Core. One global TSO machine
+projects through exact address-region lenses, filtering every CPU FIFO and
+decoding values. Newest matching buffered values and load results commute
+with projection. Each global load/store/flush/fence/exchange yields original
+local TSO or an outside-region idle. Finite idles can be erased to an actual
+TSO execution; infinite projections retain idles and claim no local progress.
+Complementary Sum regions are constructed and simultaneously project the SAME
+global interleaving. No converse merge discards cross-region FIFO ordering.
+
+Global CPU drain implies projected drain; both complementary queues empty
+imply global drain. A checked counterexample proves one-region emptiness does
+NOT imply global drain: an unrelated data write can remain pending. Thus code
+completion is not a substitute for full-buffer-empty fence/stop acknowledgments.
+Every original global fence/exchange requirement remains. Region selectors
+are proof notation, not native runtime checks, and native address/value lens
+fidelity remains explicit. No original memory/switch theorem was weakened.
+
+This is the foundation for publication concurrent with data work, NOT yet the
+coupled publication-step proof. Next: construct actual publisher + unrelated
+data transitions on that global state, preserve the remaining patch program,
+and derive existing TSOPublication execution/completion via this projection.
+Do not simply remove X86Switch.commit's quiet premise. Native participants,
+instruction synchronization, code/data aliases, CALL/EXIT, free/reuse and
+compiler/JIT bridges remain open. Mapping records all22 names, source/test
+navigation, deleted text-poke/stopped-scan sites and named limits.
+formal/design.md unchanged; no kernel/image build, guest/native test or audit.
+
+Focused Core.TSORegions PASS. Full lake build --wfail1111/trial
+1795283315813626208 SUCCESSrc0 (144 targets), Lean4.19.0 on will, before push.

@@ -549,8 +549,11 @@ or proved. Native alias/lifetime/participant and instruction-fetch correspondenc
 remain named obligations. Original X86TSO/RuleTSO/X86Switch theorems are unchanged.
 
 Focused validation: `lake build Core.TSORegions --wfail` PASS on will,
-Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows in
-the queued build record; no image/kernel build or audit was started.
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1111/trial1795283315813626208, returncode0.
+Log: `/workspaces/store/queue/job-1111/trials/1795283315813626208/worker.log`;
+Replacement and transitive imports built successfully before push.
+No image/kernel build or audit was started.
 
 All names below have prefix `Replacement.TSORegions`; implementation is the
 Core file above, checked by the focused and full Replacement targets. Native
