@@ -7335,3 +7335,45 @@ link-only path would run the completer with exactly the IR the Native link alrea
 **And the one thing I got wrong three times, for the record:** I described this fix as a one-line change (01:24Z), then as
 two edits (02:18Z), before reading `link.json` and finding it is genuinely one edit. The first version was right by accident
 and the second was wrong; both were written before checking where the IR could come from.
+
+## 2026-11-21 02:56Z: CORE -- the fix as a concrete patch, exercised on this build's real values; and the wrapper it needs already exists
+
+**The patch** (`tools/aot/build.py`, replacing line 236-238):
+
+```python
+original_pahole = pahole
+if pahole and (native_ir or link_only):
+    # The AOT image must pass through the same storage completion as Native:
+    # bare pahole keeps one VAR per DWARF DIE, and a __weak/strong pair gives
+    # two DIEs at one address. link.json carries the IR the native invocation
+    # captured, so the link-only path needs no new flag or input.
+    ir = native_ir or json.loads((inputs/'link.json').read_text())['native_ir']
+    pahole = native_storage_encoder(inputs, pahole, Path(ir).resolve())
+```
+
+**Exercised on this build's actual values, not a hypothetical:** with `link_only=True`, `pahole='scripts/pahole-globals.sh'`,
+`native_ir=None`, the expression resolves to `/workspaces/store/trees/edit-loop-native/inputs/linked-ir.bc` and the condition
+is **True**; with the native invocation's values (`link_only=False`, `native_ir` set) it is also True and yields the same
+IR, so **the native path's behaviour is unchanged**. The aot rule already passes `--pahole scripts/pahole-globals.sh` and
+`--pahole-binary $(T)/pahole`, so `pahole` is never None there; only `native_ir` was missing.
+
+**And the wrapper the patch produces is already on disk, generated 10:22 by the native link** -- `inputs/pahole-storage.py`,
+722 B, read verbatim:
+
+```
+result = subprocess.run(['/workspaces/repository/scripts/pahole-globals.sh'] + args)
+if result.returncode: raise SystemExit(result.returncode)
+target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)
+if target:
+    result = subprocess.run(['.../inputs/complete-global-vars'] + [args[-1], target, temporary, '--retained-storage']
+                            + ['--source-storage=/workspaces/store/trees/edit-loop-native/inputs/linked-ir.bc'])
+    Path(temporary).replace(target)
+```
+
+So the AOT link currently runs **bare `pahole-globals.sh`**, while the file one directory away does exactly what is missing --
+same script first, then the completer on the detached target, then replace. Both referenced paths are live
+(`scripts/pahole-globals.sh` 391 B 08:57, `inputs/complete-global-vars` 286,576 B 18:21). `native_storage_encoder` writes
+it with `write_if_changed`, so it is idempotent and the patch regenerates the identical bytes.
+
+**Net: the fix is 4 lines in one file, uses only what is already on disk, changes nothing for the native path, and its
+output wrapper is inspectable today.** Still an image rebuild to prove.
