@@ -9790,3 +9790,26 @@ image/kernel build, guest/census rerun, paper/design change, audit or extra lane
 No case5 inputs arrived. Next: source STORE through interleaved/saved/captured
 scheduler, including oldCPU delayed flush after thread migration; keep original
 value/schema/live facts and avoid moving physical buffers with logical threads.
+
+## KOPS: native STORE, migration and original-CPU delayed FIFO flush, 2026-11-21
+
+Commitd2f7865ffa adds11theorems (3X86TSO/1NativeCells/1ThreadScheduling/
+1ScheduledSelection/5EBPFOS.InterleavedCalls); total157Leanfiles/1311theorems.
+Constructive original silent flush execution handles ANY old finite FIFO prefix,
+including repeated addresses, without initialempty premise; this is existence
+of a legal schedule, NOT arbitrary-run eventual progress. FetchedSTORE binds
+original interleaved/scheduler source step and unchanged source regs. Unique
+logical owner may migrate to anyCPU; physical buffers stay in place. Actual
+finite physical flushes lift through original scheduler/captured steps with
+both typed states and captured metadata retained. Final composite theorem has
+same sourceSTORE+migration observed trace in live/fixed modes, exact original
+register word committed from oldCPUqueue, otherCPUqueues unchanged, savedregs
+atdestination, unchanged active/queued/root/residency. Fixedschema/live,
+sourcehead/regs/shared/fetch/address/typedcomponent inputs stay explicit.
+Focused touched targets --wfail PASS; full1125/trial1795293240423986835 on
+committedd2f7865ffa PASS159targets rc0 before push. Mapping11code/test/gaprows
+and code-map updated. No newmodule/library/axiom/sorry, productcheck/gate/refusal,
+image/kernel build, guest/censusrerun, paper/design edit, audit or new lane.
+No case5inputs supplied. Next: remove per-instruction source-position premises
+for a multi-instruction fragment by proving native PC/encoding offsets and
+source continuation together; real image/cache/context/ISA bindings remain open.

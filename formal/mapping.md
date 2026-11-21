@@ -1875,7 +1875,8 @@ address codec and established register map; no source emission theorem is added.
 Focused checks: Core.X86TSO, Core.NativeCells, Core.ThreadScheduling,
 Core.ScheduledSelection, Instances.EBPFOS.InterleavedCalls --wfail PASS using
 existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source validation
-follows before push. This increment adds11 theorems:3 X86TSO,1 NativeCells,
+on d2f7865ffa:job1125/trial1795293240423986835,159 targets,returncode0,
+--wfail PASS before push. This increment adds11 theorems:3 X86TSO,1 NativeCells,
 1 ThreadScheduling,1 ScheduledSelection,5 EBPFOS.InterleavedCalls; total157 Lean
 files/1311 theorem/lemma declarations. No new module/library/project axiom/sorry,
 production check/gate/refusal, image/kernel build, native/guest run, census rerun,
