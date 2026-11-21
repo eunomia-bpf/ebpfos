@@ -95,6 +95,44 @@ No proposed check is reintroduced by documenting a missing premise.
 | <a id="M70"></a>M70 | `verifier/runtime/link/state_admission.c` | standalone only at `verifier/runtime/link/state_admission.c` | No matching sweep row for this path; absence/move is not attributed to the sweep. | Disconnected from production admission; Lean does not prove this C++/C/Python checker sound. |
 | <a id="M71"></a>M71 | `verifier/tools/componentizer/effects/scalar_certificate.h` | standalone only at `verifier/tools/componentizer/effects/scalar_certificate.h` | No matching sweep row for this path; absence/move is not attributed to the sweep. | Disconnected from production admission; Lean does not prove this C++/C/Python checker sound. |
 
+## Proof increment: typed pointer fields and certified component calls (2026-11-21)
+
+This increment extends the former scalar/32-bit-field fragment with a general
+word-cell typing model. It adds no production check or admission path. A typed
+heap and register file, stable schema/live-target relation, and readable/writable
+authority are explicit premises. No permission predicate executes in tick/run.
+Call certificates carry an actual resolved finite component body, its derived
+output-register types, and its instruction certificate; they do not assume the
+call postcondition. call_exists proves the modeled call actually returns.
+
+Focused validation: `lake build Core.TypedFields Instances.EBPFOS.TypedFields --wfail`.
+Full validation for this step: `lake build --wfail` on will, Lean4.19.0,
+ELAN_HOME=/workspaces/elan, required green before push. This is proof checking,
+not a restarted six-hour audit or a kernel/image build.
+
+| New theorem | Implementing code / model correspondence | Check | Gap left |
+|---|---|---|---|
+| `Replacement.TypedFields.step_typed` | `formal/Core/TypedFields.lean`: Each load/store preserves heap typing and derives the next register typing. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.pointer_load` | `formal/Core/TypedFields.lean`: A load from a pointer-typed field yields a target with the declared live type. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.pointer_store` | `formal/Core/TypedFields.lean`: A certified pointer store has write authority and stores a live target of the field type. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.write_frame` | `formal/Core/TypedFields.lean`: A step preserves every cell outside its write address. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.scoped_access` | `formal/Core/TypedFields.lean`: Readable/writable authority within Visible derives the existing calculus Access premise. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.program_typed` | `formal/Core/TypedFields.lean`: Arbitrary finite certified instruction lists preserve typed heaps and output registers. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.program_frame` | `formal/Core/TypedFields.lean`: The entire component preserves every cell outside its syntactic store footprint. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.call_exists` | `formal/Core/TypedFields.lean`: A resolved certified component executes its finite body and returns a result. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.call_typed` | `formal/Core/TypedFields.lean`: An actual component call preserves heap typing and the certified output register interface. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.call_frame` | `formal/Core/TypedFields.lean`: An actual component call preserves cells outside its resolved body write footprint. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.TypedFields.call_then_continue` | `formal/Core/TypedFields.lean`: The returned typed interface composes with a certified caller continuation. | Focused Lean target above; full Replacement build | Word-cell model, not byte-addressed C memory. Allocation/lifetime stability, ABI/stack clobbers and native/compiler/JIT simulation remain explicit bridges. |
+| `Replacement.EBPFOS.TypedFields.certified_pointer_load` | `formal/Instances/EBPFOS/TypedFields.lean`: matches Linux bpf_insn fields for LDXDW0x79 or STXDW0x7b, resolved nonnegative offset, alignment and nonwrapping address, then transports typed-word results. Existing native counterpart is `kernel/kernel/bpf/verifier.c` memory/BTF access analysis; standalone field certificates under `verifier/` are not production authority. | Focused Lean target above; full Replacement build | Opcode shape is not compiler/JIT refinement. Base-pointer provenance, 8-byte packing/overlap, live allocator-owned targets, instruction-PC execution and CALL/return ABI still need bridges. |
+| `Replacement.EBPFOS.TypedFields.certified_pointer_store` | `formal/Instances/EBPFOS/TypedFields.lean`: matches Linux bpf_insn fields for LDXDW0x79 or STXDW0x7b, resolved nonnegative offset, alignment and nonwrapping address, then transports typed-word results. Existing native counterpart is `kernel/kernel/bpf/verifier.c` memory/BTF access analysis; standalone field certificates under `verifier/` are not production authority. | Focused Lean target above; full Replacement build | Opcode shape is not compiler/JIT refinement. Base-pointer provenance, 8-byte packing/overlap, live allocator-owned targets, instruction-PC execution and CALL/return ABI still need bridges. |
+
+The first gap is narrowed, not closed: direct finite component-call composition
+now carries authority, register types and write footprints in the model; recursive
+calls, encoded BPF CALL resolution and stack/register preservation are next.
+The 64-bit field source map is a certificate over resolved model operations,
+not a claim that arbitrary emitted or JIT code already simulates them. Untrusted
+writers/native callers still have to preserve the declared preconditions.
+
 <!-- SAFETY correspondence start -->
 ## Current correspondence (2026-11-21; model statements unchanged)
 

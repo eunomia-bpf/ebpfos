@@ -72,3 +72,5 @@ import Core.DerivedContext
 import Core.DerivedResources
 import Core.DataKOperations
 import Core.CallerContracts
+
+import Core.TypedFields
