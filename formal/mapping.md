@@ -3130,6 +3130,103 @@ or validation of real LLVM/JIT output.
 | `X86Store.call_frame_run_return` | same | At any supplied infinite-body exit turn, actual epilogue derives caller values. | Actual exit image/frame binding; no promise the run exits. |
 | `X86Store.call_frame_published_return` | same | Existing fence and protected suffix expose both words to actual epilogue on any destination CPU. | Actual publication event and restored destination context/image; real native switch remains open. |
 
+## Proof increment: same-global caller continuation and captured return (2026-11-21)
+
+The caller segment and continuation can now be installed in the ORIGINAL
+X86Program.Global at the actual physical LEAVE/RET endpoint. returnState reuses
+replaceContext with that exact endpoint; it adds no ISA step or controller.
+exit_boundary_empty derives the empty current field segment from the source
+EXIT head and old code relation. The saved source frame's actual code must
+equal the caller's field segment plus its continuation; that compiler binding
+chooses the resumed code, not an arbitrary post-return code oracle.
+
+X86Program.frame_return_ready derives all CPU Ready tuples from PRE-return
+caller bytes at the proved return site, fixed-region protection, initial
+readiness, coverage/Fits/Separated and the actual return word. Since the actual
+epilogue leaves the physical memory unchanged, original replace_ready handles
+every other CPU's image as well. The caller image is not required to be in the
+old active-code union; explicit coverage in the fixed region suffices.
+
+FrameGlobal.native_return_registers derives the whole mapped source return
+register function, with one precisely limited ABI interface left: the four
+native registers corresponding to R6..R9 must already contain their saved
+caller bits at epilogue entry. R10/RBP is derived from the actual saved-RBP
+read. R0..R5 retain the actual body's bits, as do the existing source return
+semantics; out-of-domain source registers remain the original nativeRegisters
+zero padding. The four-register premise is an explicit post-body ABI condition,
+NOT a proof of callee save/restore instructions, their stores, or their slots.
+It is not a desired full-register or whole-machine relatedness premise.
+
+scheduled_return uses the ORIGINAL source EXIT and ThreadScheduling.commit/
+lift_program. It derives the complete old SchedulerRelated relation, source
+typing and native global readiness after return, updating only the issuing
+logical thread's continuation. Actual source PC, caller code, popped frame
+stack, unchanged running map and other saved threads are returned. The two
+physical epilogue loads are separately explicit; a source EXIT is coarser than
+these loads and no one-native-instruction/one-source-observation claim is made.
+This boundary helper still accepts saved-word and pre-return-image facts.
+
+captured_memory_return DISCHARGES those saved-word and final-image facts from
+earlier evidence. call_frame_memory_slots generalizes the preceding physical
+slot proof to ANY actual original physical TSO execution after CALL/header;
+the old local NativeStep wrapper now delegates to it. This history can be
+obtained from the preceding all-CPU scheduled_memory_execution proof, with
+every context, environment and migration already represented there. The owner
+CPU here is the original physical CPU: arbitrary migration does not silently
+rename its FIFO or make unflushed words readable at another destination.
+
+The actual fetched CALL/header prefix establishes both words, including old
+pending owner writes. The original other-CPU/writer relies retain their owner
+forwarded values. call_frame_code derives fixed-code protection after those
+two stores when both saved cells lie outside the fixed region. The actual body
+and all fixed-region writer relies then derive final protection and equality
+with INITIAL committed code words. protected_return_image transfers the two
+initial epilogue bytes at the real modular PC to the current CPU DATA view.
+The caller field image likewise transfers from INITIAL memory. Neither final
+epilogue fetch nor final caller image is a premise of captured_memory_return.
+
+The result includes the fetched prefix, actual full physical store/store/body/
+load/load history, actual fetched epilogue, both live/fixed source background
+EXIT steps, derived whole relatedness/typing/readiness/code protection, caller
+PC/RBP/RSP, saved-frame code/pop and exact active/queued/origin/resident maps.
+There is no second captured action or task.localState increment at return.
+The source selector supplied to this theorem is the state AT EXIT, related
+to the actual body endpoint; the preceding body refinement supplies that
+state. This theorem alone does not join the original source CALL/dispatch and
+all intervening source events into a recursive global CALL/RET controller.
+
+Still explicit: actual source EXIT/frame/current relatedness and typing,
+component-to-caller code annotation, caller source/native return-site table,
+initial fixed code protection and both stack cells outside it, all slot/code
+writers, original physical body, exit RBP binding, initial caller and epilogue
+images/coverage/Fits/Separated, post-CALL header image/separation, and the FOUR
+R6..R9 ABI bits. Real CFI/NOP/RAX prelude, remaining saves/restores, local-stack
+RAM, compiler/JIT C correctness, actual context-switch/publication, fault and
+I-cache bindings remain open. The prior actual-publication return proof is
+still needed to transfer pending saved words to a different physical CPU.
+No full concrete gap closure or verified real compiler execution is claimed.
+
+Focused Core.X86Store/Core.X86Program/Instances.EBPFOS.FrameGlobal --wfail
+PASS on existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source
+confirmation is recorded after the queued build. Adds 8 theorems (3 X86Store,
+1 X86Program, 4 FrameGlobal), total 161 Lean files / 1561 theorem and lemma
+declarations. No project axioms, sorry or third-party libraries; no product
+check/gate/refusal, runtime policy/fence, native/guest/census/image/kernel run
+or build, paper/design edit, audit or additional lane.
+
+All rows use those focused targets and the full Replacement proof build.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Store.call_frame_memory_slots` | `Core/X86Store.lean` | Actual original physical body retains both prefix-established saved words on owner CPU. | Initial other-CPU pending-writer isolation, distinct slots and every body writer. |
+| `X86Store.call_frame_code` | same | Actual CALL/header buffered stores retain fixed-code protection and original committed memory. | Initial protection and both saved slots outside fixed code. |
+| `X86Store.protected_return_image` | same | Initial two-byte epilogue image survives into final DATA view at actual modular PC. | Initial/final buffer protection, covered bytes and committed code equality. |
+| `X86Program.frame_return_ready` | `Core/X86Program.lean` | Actual epilogue endpoint derives all CPU readiness with resumed caller annotation. | PRE-return caller image, return word, coverage/Fits/Separated and original Ready. |
+| `EBPFOS.FrameGlobal.exit_boundary_empty` | `Instances/EBPFOS/FrameGlobal.lean` | Source EXIT head and old code relation derive empty current native field segment. | Actual source head/relatedness; no EXIT added to field-only sum. |
+| `EBPFOS.FrameGlobal.native_return_registers` | same | Real saved-RBP read derives R10 and complete source return register function. | Explicit FOUR R6..R9 saved-bit conditions, still not proved by native save/restore code. |
+| `EBPFOS.FrameGlobal.scheduled_return` | same | Original saved-frame EXIT derives caller continuation, whole relatedness/typing/readiness and frame pop. | Named word/image/ABI interfaces plus original source frame and code/return-site binding. |
+| `EBPFOS.FrameGlobal.captured_memory_return` | same | Actual prefix/body derives both saved words and final images, then both captured return modes restore same-global caller with exact metadata. | Initial images and physical body/writer/frame/ABI interfaces; recursive controller and real compiler/switch remain open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

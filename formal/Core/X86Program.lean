@@ -480,6 +480,30 @@ theorem frame_header_ready {Source : Type} (lower : Source → Instruction) (s :
   exact ⟨replace_ready lower s cpu program actual regionCells ready safe kept.1 kept.2 oldCode code actualImage
     (by rw [pc]; exact fits) (by rw [pc]; exact separate), kept.1⟩
 
+/-- The real LEAVE/RET endpoint has the same physical memory. Its caller
+segment image is supplied in PRE-return memory at the proved return site;
+no desired post-return Ready or fetched caller instruction is assumed. -/
+theorem frame_return_ready {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (program : List Source) (saved ret : NativeCells.Cell) (target : Word) (regionCells : NativeCells.Cell → Prop)
+    (ready : GlobalReady lower s) (safe : NativeCells.Protected regionCells s.memory)
+    (frame : (s.contexts cpu).2.registers X86Control.rbp = NativeCells.address saved)
+    (adjacent : NativeCells.address saved + 8 = NativeCells.address ret)
+    (returnWord : X86TSO.read s.memory cpu ret = target)
+    (oldCode : ∀ cell, globalCode lower s cell → regionCells cell)
+    (newCode : ∀ cell, codeCells target (program.map lower) cell → regionCells cell)
+    (image : Image cpu (program.map lower) (s.memory, {(s.contexts cpu).2 with pc := target}))
+    (fits : Fits (program.map lower) target) (separate : Separated target (program.map lower)) :
+    GlobalReady lower (replaceContext s cpu program (X86Store.frameReturn s.memory cpu (s.contexts cpu).2)) := by
+  let actual := X86Store.frameReturn s.memory cpu (s.contexts cpu).2
+  have pc : actual.2.pc = target := (X86Store.frame_return_effects s.memory cpu (s.contexts cpu).2 saved ret frame adjacent).2.1.trans returnWord
+  have actualImage : Image cpu (program.map lower) (s.memory, actual.2) := by
+    intro index small
+    change NativeCells.cpuBytes s.memory cpu (actual.2.pc.toNat + index) = _
+    rw [pc]
+    exact image index small
+  exact replace_ready lower s cpu program actual regionCells ready safe safe (fun _ _ => rfl) oldCode
+    (by rw [pc]; exact newCode) actualImage (by rw [pc]; exact fits) (by rw [pc]; exact separate)
+
 theorem next_view (cpu : Nat) (instruction : Instruction) (s : State) :
     X86Store.view (next cpu instruction s).1 cpu (next cpu instruction s).2 = (next cpu instruction s).2 := by
   cases instruction <;> rfl

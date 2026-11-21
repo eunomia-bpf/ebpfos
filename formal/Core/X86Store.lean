@@ -714,6 +714,20 @@ theorem call_frame_protected (s : NativeCells.Machine) (cpu : Nat) (context : X8
     rw [X86TSO.read_enqueue_away _ cpu cpu _ ret (by exact different)]
     exact X86TSO.read_enqueue_same s cpu ret _
 
+theorem call_frame_memory_slots (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace}
+    (different : saved ≠ ret) (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (body : Execution X86TSO.Step (callFrame s cpu context offset saved ret).1 trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event))) :
+    NativeCells.OtherProtected (frameCells saved ret) cpu after ∧
+      X86TSO.read after cpu saved = context.registers X86Control.rbp ∧
+      X86TSO.read after cpu ret = context.pc + 5 := by
+  have initial := call_frame_protected s cpu context offset saved ret different safe
+  have history := NativeCells.other_protected_execution (frameCells saved ret) cpu body initial.1 writers
+  exact ⟨history.1, (history.2 saved (Or.inl rfl)).trans initial.2.1,
+    (history.2 ret (Or.inr rfl)).trans initial.2.2⟩
+
 theorem call_frame_body_slots (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace}
     (different : saved ≠ ret) (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
@@ -723,10 +737,41 @@ theorem call_frame_body_slots (s : NativeCells.Machine) (cpu : Nat) (context : X
     NativeCells.OtherProtected (frameCells saved ret) cpu after.1 ∧
       X86TSO.read after.1 cpu saved = context.registers X86Control.rbp ∧
       X86TSO.read after.1 cpu ret = context.pc + 5 := by
-  have initial := call_frame_protected s cpu context offset saved ret different safe
-  have history := NativeCells.other_protected_execution (frameCells saved ret) cpu (native_memory_execution body) initial.1 writers
-  exact ⟨history.1, (history.2 saved (Or.inl rfl)).trans initial.2.1,
-    (history.2 ret (Or.inr rfl)).trans initial.2.2⟩
+  exact call_frame_memory_slots s cpu context offset saved ret different safe (native_memory_execution body) writers
+
+/-- Initial fixed code protection survives the actual two buffered stores.
+The proof region can include inactive caller/epilogue images, independently
+of active field lists. This is no runtime readonly test or write refusal. -/
+theorem call_frame_code (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) (regionCells : NativeCells.Cell → Prop)
+    (safe : NativeCells.Protected regionCells s) (savedOutside : ¬regionCells saved) (retOutside : ¬regionCells ret) :
+    NativeCells.Protected regionCells (callFrame s cpu context offset saved ret).1 ∧
+      (callFrame s cpu context offset saved ret).1.memory = s.memory := by
+  have allowed (cell : NativeCells.Cell) (value : Word) (outside : ¬regionCells cell) :
+      ConcurrentFields.Written (NativeCells.Away regionCells) (some (NativeCells.logicalEvent (.store cpu cell value))) := by
+    intro point inside equal
+    have same : point = cell := Fin.ext equal.symm
+    exact outside (same ▸ inside)
+  have called := NativeCells.protected_step regionCells safe (.store s cpu ret (context.pc + 5))
+    (allowed ret _ retOutside)
+  have pushed := NativeCells.protected_step regionCells called.1
+    (.store (callIssue s cpu context offset ret).1 cpu saved ((callIssue s cpu context offset ret).2.registers X86Control.rbp))
+    (allowed saved _ savedOutside)
+  exact ⟨pushed.1, rfl⟩
+
+theorem protected_return_image (regionCells : NativeCells.Cell → Prop) (before after : NativeCells.Machine)
+    (cpu : Nat) (context : X86Immediate.Machine)
+    (image : ReturnFetched (view before cpu context))
+    (covered : ∀ index, index < 2 →
+      regionCells ⟨(context.pc + BitVec.ofNat 64 index).toNat / 8, by have bound := (context.pc + BitVec.ofNat 64 index).isLt; omega⟩)
+    (first : NativeCells.Protected regionCells before) (second : NativeCells.Protected regionCells after)
+    (same : ∀ cell, regionCells cell → after.memory cell = before.memory cell) :
+    ReturnFetched (view after cpu context) := by
+  intro index small
+  change NativeCells.cpuBytes after cpu (context.pc + BitVec.ofNat 64 index).toNat = _
+  rw [NativeCells.protected_byte_frame regionCells before after cpu cpu _
+    (context.pc + BitVec.ofNat 64 index).isLt (covered index small) first second same]
+  exact image index small
 
 theorem call_frame_body_run (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (offset : BitVec 32) (saved ret : NativeCells.Cell)
