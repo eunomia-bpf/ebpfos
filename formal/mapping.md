@@ -2676,8 +2676,9 @@ five full concrete correspondence gaps is claimed closed.
 
 Focused Core.X86TSO/Core.NativeCells/Core.X86Store and
 Instances.EBPFOS.InterleavedCalls --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
-push. Adds18theorems:2X86TSO/9NativeCells/6X86Store/1EBPFOS.InterleavedCalls;
+ELAN_HOME=/workspaces/elan. Full committed-source job1133/trial
+1795299332167328159 on 8e6a386ad6 PASS162targets, returncode0 before push.
+Adds18theorems:2X86TSO/9NativeCells/6X86Store/1EBPFOS.InterleavedCalls;
 total160Leanfiles/1495theorem/lemma declarations. No new module/library/project
 axiom/sorry, product check/gate/refusal or synchronization, image/kernel build,
 native/guest/census rerun, paper/design edit, audit or additional lane. No case5

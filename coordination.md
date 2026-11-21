@@ -10007,3 +10007,39 @@ kernel checkout/gitlink difference stays untouched/excluded. Next: preserve
 the actual return slot under arbitrary original TSO body/environment events,
 stating private-slot writer/other-CPU-buffer premises, then frame representation
 and migration/publication into the existing global captured execution proof.
+
+## KOPS: concurrent return-slot protection and original publication, 2026-11-21
+
+Commit8e6a386ad6 adds18theorems (2X86TSO/9NativeCells/6X86Store/
+1EBPFOS.InterleavedCalls), total160Leanfiles/1495theorem/lemma declarations.
+Original own-head FIFO flush preserves the owner's forwarded read even with
+arbitrary repeated old writes into the return slot. OtherProtected is proof
+ownership evidence about OTHER CPUs' pending writers only; the owner's old
+FIFO remains unrestricted. All NEW writers reuse original Written/Away relies.
+All original load/store/flush/fence/exchange cases preserve this isolation and
+owner read; arbitrary finite/infinite physical/native histories retain the
+return word actually established by CALL. Full fetched CALL/body/RET execution
+has exact trace and derived oldPC+5 target; actual restored RSP and RET fetch
+remain premises. Infinite proof retains same run at every turn; no fairness/
+eventual return/drain claim or assumed final stack word. Actual completed old
+fence or owner locked exchange derives empty owner FIFO/all-buffer protection
+and all-CPU visibility. No synchronization is added to the product. Original
+LOCK opcode/flags/register and actual scheduler publication remain external.
+After an actual fence and arbitrary further protected original TSO suffix, RET
+on ANY destination CPU has the original CALL target; destination context/RSP/
+fetch binding remains supplied. This is migration's memory side, not native
+context-switch assembly. Actual source EXIT bytes and old typed saved-frame
+leave pair with full native CALL/body/RET at the derived mapped return PC.
+Source frame/codeAddress interpretation is an explicit representation premise;
+its preservation through real source/native body execution remains open.
+Private-frame/full ALL-cell heap representation, prologue/epilogue and global
+captured call integration still open. No full concrete gap claimed closed.
+Focused four touched Lean modules --wfail PASS; full1133/trial
+1795299332167328159 on8e6a386ad6 PASS162targets rc0 before push, existing
+Lean4.19.0/ELAN_HOME=/workspaces/elan. Mapping18code/test/gap rows/code-map
+updated. No new module/library/project axiom/sorry, product check/gate/refusal,
+runtime fence/drain, image/kernel build, native/guest/census rerun, paper/design
+edit, audit or lane. No case5 inputs. Prior foreign kernel checkout/gitlink
+difference remains untouched/excluded. Next: represent native private frame
+metadata with original source memory/call steps, connect actual frame setup/
+restore and integrate CALL/RET into the same global captured execution.
