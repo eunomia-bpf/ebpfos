@@ -9594,3 +9594,42 @@ image/kernel build, guest/native execution, audit or formal/design.md change.
 Next: discharge actual emitted-instruction/register/fetch contracts for generic
 MOV/EXIT and locked-data instruction classes, then LDX/STX/CALL/EXIT composition;
 do not count a named uninstantiated retirement contract as a closed native gap.
+
+## KOPS 2026-11-21: fetched x86 immediate instruction class, register and flag effects
+
+Committedd720ad593d adds20 theorems:11Core.X86Immediate,9Instances.EBPFOS.ImmediateJIT.
+Core now has an INDEPENDENT fetched-byte decoder and finite64-bit register/PC
+semantics for MOV32-immediate, REX.W sign-extended immediate and XOR-self32.
+All16physical registers, high-register prefixes and exact instruction lengths
+are proved. Little-endian bytes reuse Bytes.read/word_bytes, no second memory
+implementation. Fetch covers only each actual instruction's bytes, no artificial
+seven-byte read for a two-byte XOR. Every instruction has a concrete model
+execution for arbitrary initial registers/flags, so the premises are not vacuous.
+
+The c642 ordinary JIT immediate branches and R0..R10 physical map are transcribed;
+map injection and all signed/unsigned32-bit input value effects are proved.
+Zero MOV is actually XOR and changes CF/OF/SF/ZF/PF, with AF arbitrary/undefined;
+nonzero MOV preserves modeled flags. All other physical registers and every byte
+of memory are retained. No ignored flags claim or output-only simulation. PC
+is real64-bit modular addition; strict forward progress needs explicit no-wrap.
+scalar_move_refines constructs actual native-model execution and original Scalar
+MOV step; scalar_move_actual covers ANY tick result under matching fetched bytes,
+without an assumed entire jitRetirement. No whole MOV+EXIT bridge yet.
+
+This is a small ISA SEMANTIC MODEL, not a proof about a physical CPU or a full
+x86 model. Matching actual image bytes, source-emitter/C correctness, executable
+pages/faults/residency, instruction boundaries and RFLAGS representation remain
+open. Sidecar/symbolic-AOT/blinding paths are outside this ordinary fragment.
+EXIT must restore real frames/callee registers, LEAVE and configured return thunk,
+not be silently identified with RET. Atomic/memory/CALL, native scheduling/TSO,
+LLVM source extraction and full five-gap closure remain. All20 mapping rows have
+source/test/premise context. User's continuation sentence recorded verbatim.
+
+Focused Core.X86Immediate/Instances.EBPFOS.ImmediateJIT PASS. Full committed
+d720ad593d lake build --wfail1117/trial1795288372804408954 returncode0,152targets,
+Lean4.19.0 ELAN_HOME=/workspaces/elan, before push. Total150Lean files/1165theorem+
+lemma declarations. No new production check/gate/refusal, image/kernel build,
+guest/native execution or audit; formal/design.md/paper unchanged. Census1101
+still Running, incomplete11/17,22083rows, own will a8b Native, no new case5 inputs.
+Next: actual EXIT save/restore/return-byte semantics and locked-data register/
+flag/fetch effects; retain real source/image contracts without assuming closure.

@@ -1184,8 +1184,11 @@ No new production decoder/check/gate/refusal, image/kernel build or audit, and
 formal/design.md is unchanged.
 
 Focused validation: `lake build Core.X86Immediate Instances.EBPFOS.ImmediateJIT
---wfail` with existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full committed-source
-validation is recorded after the end-of-step build, before publication.
+--wfail` **PASS** with existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full
+committed-source validation on `d720ad593d`: **PASS**, `lake build --wfail`,
+job1117/trial1795288372804408954, returncode0, 152targets. Log:
+`/workspaces/store/queue/job-1117/trials/1795288372804408954/worker.log`.
+Replacement and its transitive imports completed before push.
 
 All Core names below have prefix `Replacement.X86Immediate`; instance names
 have prefix `Replacement.EBPFOS.ImmediateJIT`. Every row is checked by the
