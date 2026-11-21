@@ -9931,3 +9931,39 @@ project axiom/sorry, runtime check/gate/refusal, image/kernel build, native/gues
 or census rerun, paper/design edit, audit or additional lane. No case5 inputs.
 Next: connect raw instruction bytes and source operands to these certificate
 annotations, preserving the named compiler/image/source assumptions.
+
+## KOPS: raw source bytes and migrating logical-thread PC binding, 2026-11-21
+
+Commit87ec48c9d7 adds31theorems (2Core/14Scalar/15FieldJIT), total160Leanfiles/
+1459theorem/lemma declarations. Existing Scalar.Instruction gains its bpfel
+eight-byte codec, exact total inverse on all byte patterns, representable-field
+round trip and source-image prefix/head/tail fetch proofs. Immediate retains
+the existing unsigned32 BIT PATTERN convention; signed16 offsets are exact.
+The source struct was read via Git object c6426300d8 bpf.h:84-90; ABI/ELF/LLVM
+extraction is still transcribed/supplied, not mechanized C correctness.
+FieldJIT.ByteStep attaches original raw79/7b certificates to the ACTUAL cursor
+read in ONE fixed source byte image. Cursor advancement uses old consume;
+cursor/context migration uses old swap/migrate; environment/physical memory/
+CPU FIFOs use the same original effects. Erasure retains old CertifiedStep
+finite/infinite states/events and derived field address/type guarantees.
+Original data steps preserve source PC+remaining code length per saved thread;
+native cursor+8*remaining field count follows the same owner permutation.
+Existing source/native continuation relation derives exact next cursor=
+origin(owner)+8*ACTUAL saved source PC, including original scheduler idles.
+Infinite live/fixed capture refinement constructs ONE coherent old source
+stream, then derives this PC relation on that SAME stream at EVERY turn.
+Only initial per-thread origins/position binding is added; no per-turn PC
+alignment or arbitrary successor simulation is assumed. Finite captured
+typing/context/metadata refinement is retained; paired-step PC preservation
+is proved separately. Full committed-source1131/trial1795298048395922081 on
+87ec48c9d7 PASS162targets rc0 before push; focused four touched modules --wfail
+PASS, existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Mapping31code/test/gap rows
+and code-map updated. Initial raw/native image/source-head/authority/live/type
+binding, environment code/type relies, real compiler/JIT/CPU/I-cache effects,
+context-save/task/capture records, CALL/return/code publication and changing
+layouts/lifetimes remain explicit/open. No new module/library/project axiom/
+sorry, product parser/check/gate/refusal, image/kernel build, native/guest or
+census rerun, paper/design edit, audit or lane. No case5 inputs. The kernel
+gitlink checkout difference after incoming COORD39ba9fcfdd is left untouched
+and excluded from KOPS commits. Next: direct CALL/return-address stack effects
+on the existing physical FIFO machine and their original call/frame bridge.

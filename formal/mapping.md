@@ -2454,8 +2454,9 @@ none of the five full concrete gaps is claimed closed.
 
 Focused Core.InterleavedCalls, Core.ThreadScheduling, Instances.EBPFOS.Scalar
 and Instances.EBPFOS.FieldJIT --wfail PASS on existing Lean4.19.0 with
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
-push. Adds31theorems:2Core,14Scalar,15FieldJIT; total160Leanfiles/1459theorem/
+ELAN_HOME=/workspaces/elan. Full committed-source job1131/trial
+1795298048395922081 on 87ec48c9d7 PASS162targets, returncode0 before push.
+Adds31theorems:2Core,14Scalar,15FieldJIT; total160Leanfiles/1459theorem/
 lemma declarations. No new module/library/project axiom/sorry, image/kernel
 build, native/guest/census rerun, paper/design edit, audit or additional lane.
 No case5 inputs were supplied in this step.
