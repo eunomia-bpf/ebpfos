@@ -2254,7 +2254,8 @@ not evidence that the machine ran context-switch assembly. No five-gap closure.
 
 Focused Core.NativeCells, Core.X86Program, Instances.EBPFOS.FieldProgram --wfail
 PASS with existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source
-validation follows before push. This increment adds22 theorems:1 NativeCells,
+validation on ee356efa74:job1129/trial1795295819390020534,161 targets,
+returncode0,--wfail PASS before push. This increment adds22 theorems:1 NativeCells,
 10 X86Program,11 FieldProgram; total159 Lean files/1406 theorem/lemma declarations.
 No new module/library/project axiom/sorry, product check/gate/refusal,
 image/kernel build, native/guest run, census rerun, paper/design edit, audit or

@@ -9881,3 +9881,27 @@ Mapping17code/test/gaprows/code-mapupdated. No newmodule/library/projectaxiom/
 sorry, productcheck/gate/refusal, image/kernel build, guest/censusrerun,
 paper/designedit, audit orlane. No case5inputs. Next: nativeCPUcontextswap with
 fixedphysicalqueues, thenexistingThreadScheduling andcapturedselection bridge.
+
+## KOPS: global context migration and captured scheduler refinement, 2026-11-21
+
+Commitee356efa74 adds22theorems (1NativeCells/10X86Program/11FieldProgram),
+total159Leanfiles/1406theorems. Globalmigration reusesoldThreadScheduling.swap,
+physicalmemory/ALLCPUqueuesidentical; protectedcodeDATAimages agreeacrossCPUs
+andGlobalReady survivesmigration. ScheduledStep composesexistingnativeglobal
+field/data steps andmodelcontextswap; no new scheduler/ISA implementation.
+Finitephysicalprojection erasesonlyfiniteunchangedmigrationidles; infiniterun
+keepsactualidlepositions,noprogress/fairnessclaim. Sourcecontinuations nowbind
+LOGICALthread viaoldrunningowner map. Originalprogram/commit/commit_simulation/
+flush/migrate derivesactualsaved-thread steps andallCPUrelations/typing. Finite
+TraceMatches retainsnativeevent/CPU-pair plusactualsourceownerlabels; infinite
+proof constructsONEcoherenttypedsourceSchedulerstream. Capturedfinite/infinite
+liveANDfixedruns derivefromoriginalbackground, withactive/queued/root/residency
+EXACTinitialmetadata. Actualnativecapture/queue/CPUcontextswitchassembly,
+compiler/JITimage/Icache/CALL/branch/return/codepublication/layout/life remain
+open. Focused --wfail PASS; full1129/trial1795295819390020534 oncommitted
+ ee356efa74 PASS161targets rc0 beforepush. Mapping22code/test/gaprows,
+code-mapupdated. No newmodule/library/projectaxiom/sorry, productcheck/gate,
+image/kernel build, native/guest/censusrerun, paper/designedit,audit orlane.
+No case5inputs. Next: bindraw79/7b fieldcertificates andactualsourceJIT offset
+selection/bytes tothese globallyscheduled fragments, reducing namedaddress/
+imagepremises ratherthanassumingcompiler correctness oraddingruntimechecks.
