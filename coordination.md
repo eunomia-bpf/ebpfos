@@ -6186,3 +6186,31 @@ not say which. For 2026-11-20 the fix is one sentence naming the base (21:47, fr
 for 2026-11-19 it would need the two raw directories named, and the cited one reconciled with the rung's own record.
 
 Recorded so the next reader does not have to rediscover that "the attempt" in `runs.csv` can lag the rung's own record.
+
+## 2026-11-21 00:12Z: CORE -- the exact gate on column 5, so columns 4 and 5 can be checked against each other
+
+Read from `measure.py:406-412`, because the two columns are counted in the same units and a reader will compare them:
+
+```
+outcome = live.get(name) if live is not None else None
+replaceable, live_cause = '', outcome['cause'] if outcome is not None else ''
+if live is not None and booted and tier != 'unknown':
+    if outcome is not None:
+        replaceable, live_cause = outcome['value'], outcome['cause']
+    else:
+        live_cause = 'missing_same_image_transaction_receipt'
+```
+So a definition counts toward column 5 only when **all three** hold: the live produced an outcome for it, the boot
+succeeded, and its tier is **not `unknown`**. `live_replaceable` is yielded per definition (`yield dict(id=definition['id'],
+...)`), so it is the same population as column 4 -- 31,692 -- which is what makes the pair citable together.
+
+**Two consequences worth stating before the number arrives:**
+1. **Column 5 is bounded above by the definitions with a known tier**, not by 31,692. Any definition the census left
+   `incomplete` has no tier, so it cannot be live-replaceable either -- in 1799 that ceiling was 27,061 (31,750 - 2,404
+   unknown), and on this census it is 31,692 minus whatever the measure run's own tier read leaves unknown.
+2. **A definition the live does not name records `missing_same_image_transaction_receipt`** rather than counting as
+   replaceable -- so a large gap between columns 4 and 5 with that cause means the live covered fewer definitions than
+   the census, not that they failed to be replaceable.
+
+That is the check I will run when 1803 publishes: compare column 5 against the known-tier count first, and only then
+against column 4. If column 5 came out above the known-tier count, something in the join is wrong.
