@@ -8348,3 +8348,42 @@ cause rather than a silent blank.
 
 **Method note:** the second count used `xargs -P 16 -n 200`, because a serial `ls | while read` over 47,595 folders is the
 kind of single-threaded pass the operator's parallel rule forbids; 25 s parallel against minutes serial.
+
+## 2026-11-21 04:58Z: CORE -- CORRECTION to the prediction: the aot arm has NO `during.txt.gz`, so column 5 will read 0 with a FileNotFoundError cause, not the -22
+
+Found by sampling the arm folders, then confirmed in the code:
+
+| arm | `run/during.txt.gz` in pieces | `run/transaction.json.gz` |
+|---|---|---|
+| runtime | **82 B, present** | 5,588-5,831 B |
+| aot | **MISSING** in every piece sampled, down the whole retry chain | 367-3,611 B (shrinking with the chain) |
+
+**Why aot has none:** the workload runs, fails to load, and writes `/output/during.txt` from an empty run -- an empty file compresses to nothing, so the gzip is absent. The runtime arm loads fine and its `during.txt` is 82 B.
+
+**What that does to the prediction (`measure.py:586-591`):**
+
+```python
+for sample in spec['outputs']:
+    name, offset = sample['file'], sample.get('offset', 0)
+    matched = (read(baseline/'run'/(name+'.gz'), binary=True)[offset:] ==
+               read(selected/'run'/(name+'.gz'), binary=True)[offset:])
+```
+
+`read()` is `path.read_bytes()` (`measure.py:29-33`), so a missing file raises `FileNotFoundError` -- which the arm loop
+catches (`measure.py:1002`) into `live_status='failed'` and `live_error=str(failure)`.
+
+**So the corrected prediction is:**
+- column 5 = **0** (unchanged -- each definition gets `value=''` + cause);
+- `live_status` = **`failed`** (unchanged);
+- but `live_error` will name **`FileNotFoundError` on the aot arm's `during.txt.gz`**, *not* the `-22` / receipt cause --
+  the workload comparison is reached **before** the per-definition outcomes are used, so it fails first;
+- `live_path` = `aot` (unchanged);
+- `stages/runtime.csv` unaffected (unchanged -- its folder has the file).
+
+**And `join_arms` is not at fault; the joined receipt is always written** (`live_transaction.py:764-766`):
+`(folder/'run/transaction.json.gz').write_bytes(...)` runs whenever `joined is not None`, from the summed leaves. Only the
+`launch.rc.gz`+`during.txt.gz` pair is conditional, which is why the receipt exists and the comparison input does not.
+
+**This is the second prediction of mine that measurement corrected**, and for the same reason as the first: I predicted
+from the *intended* data flow (receipts -> per-definition outcome) when the code's actual order is (workload comparison ->
+per-definition outcome). Reading order matters as much as reading the branch.
