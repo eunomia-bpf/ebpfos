@@ -1569,8 +1569,10 @@ image/kernel build, production check/gate/refusal, audit or design/paper edit.
 
 Focused validation: Core.X86TSO/Core.NativeCells/Core.X86Store and
 Instances.EBPFOS.BufferedStores --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source build is recorded after the
-end-of-step validation and before push. Standard Lean bit-extensional proofs
+ELAN_HOME=/workspaces/elan. Full committed-source build on 9d39c7c4d6:
+job1120/trial1795291222388625149, returncode0,159 targets, --wfail PASS.
+This increment adds45 theorem/lemma declarations; total157 Lean files and1260
+declarations. Standard Lean bit-extensional proofs
 are used; no new third-party library, project axiom or sorry.
 
 Each exact Lean name below is checked by those focused targets and the full

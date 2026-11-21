@@ -9719,3 +9719,14 @@ Next: generic STORE/locked-data classes using shared addressing and proper
 finite aligned-cell/TSO correspondence, plus real patched return-target bytes.
 Do not treat overlapping byte-address snapshot loads as a proven word-store
 frame, or static __x86_return_thunk template as running selected thunk code.
+
+## KOPS: finite byte cells and buffered native STORE, 2026-11-21
+
+Commit9d39c7c4d6 adds45 Lean theorems: finite aligned64-bit packing in both
+ directions, exact original TSO queues/forwarding/flush, shared LOAD/STORE
+address codec, fetched89 STORE and raw7b typed queued-word correspondence.
+Focused --wfail and full1120/trial1795291222388625149 PASS (159targets).
+Total157 Lean files/1260 declarations. Actual CPU/cache/partial writers and
+all-Nat selector typing remain explicit gaps; no production check or image build.
+Census1101 has completed17/17 batches on will's a8b Native; comparison with
+published phobos1802/c642 follows separately, with changed corpus/kernel named.
