@@ -8977,3 +8977,31 @@ the slot frees). `free -g` read **45 GiB available** before submitting, above th
   as the 12 pair files stand, without pre-judging; if the image fixes it, the rows will say so.
 
 **Waiting on: 1811** (the live). Its result decides the row; the M10 and case-study jobs report to their own analyses.
+
+## 2026-11-21 07:52Z: CORE -- live 1811 STOPPED and resubmitted as 1832: `--resume` was reusing the failed image's pieces
+
+**What I found, and why it matters more than the job itself:** live 1811 inherited the raw folder of the failed 23:49 live
+(`raw/measure-20261120T201822Z`, 67,872 aot folders fromjob the 20:18 image). `live_transaction.py:532` sets
+`retained = resumable_pieces(raw) if args.resume else set()`, and the live step always passes `--resume`
+(`tree.py:422`), so pieces with a `run/launch.rc.gz` are **reused instead of re-run** -- and 33,931 of those 67,872 stale
+folders have one, every one a failed piece from the defective image.
+
+**Measured, not assumed:** no folder in `live/aot` was created after 1811 started at 07:34, i.e. it was replaying the old
+plan's pieces rather than loading anything from the repaired image.
+
+**Decision (coordinator item 5, mine to make, recorded here):** `pueue kill 1811`, and resubmit with `RAW_FOLDER=` pointing at
+a fresh directory holding only a copy of the `boot.json` the live needs as its oracle:
+
+```
+python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 8 --cwd /workspaces/repository \
+  env RUNG=04-isolation JOBS=16 RAW_FOLDER=<tree>/raw/live-0427-20261121T075113 \
+  make -f tools/aot/tree.mk T=<tree> RUNG=04-isolation JOBS=16 live-in-window CENSUS=<1802 census>
+-> job **1832**
+```
+
+**Why this is the right repair rather than a workaround:** the stale pieces are evidence from the defective image, so reusing
+them would have measured the 20:18 image again and published its `-22` as if it were the repaired image's result. A fresh raw
+folder makes every piece a first load from the image rebuilt at 07:14, which is the thing under test. The stop cost 18 minutes.
+
+**And it is a trap for anyone resuming this rung later:** `RAW_FOLDER=` is the only way to avoid it, because `--resume` is
+passed unconditionally by the live step (`tree.mk:683` exposes `LIVE_IN_WINDOW_ARGS` for exactly this).
