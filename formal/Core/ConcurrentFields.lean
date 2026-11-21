@@ -323,4 +323,20 @@ theorem protected_cell_step {s u : Shared} {event : Option Observation} (address
     simpa [put, Ne.symm different] using valid
   exact (shared_step _ _ closed actual rfl buffered written).1
 
+theorem buffered_mono (accept allow : Address → Nat → Prop) (s : Shared)
+    (implies : ∀ address value, accept address value → allow address value)
+    (buffered : Buffered accept s) : Buffered allow s :=
+  fun cpu write member => implies write.1 write.2 (buffered cpu write member)
+
+theorem written_mono (accept allow : Address → Nat → Prop) (event : Option Observation)
+    (implies : ∀ address value, accept address value → allow address value)
+    (written : Written accept event) : Written allow event := by
+  cases event with
+  | none => trivial
+  | some event =>
+    cases event with
+    | store cpu address value => exact implies address value written
+    | exchange cpu address before after => exact implies address after written
+    | load | fence => trivial
+
 end Replacement.ConcurrentFields

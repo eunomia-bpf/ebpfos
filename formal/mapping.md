@@ -2006,6 +2006,107 @@ checks are Lean proofs rather than native KVM execution evidence.
 | `EBPFOS.FieldProgram.prefix_counters` | same | At EVERY source split, derived continuation/count correspond to actual native byte offset. | Initial whole source code binding and native Fits. |
 | `EBPFOS.FieldProgram.typed_program_refinement` | same | Same native/source traces and final relation yield model well-formedness and finite shared typing. | Original certified/typed model plus named fragment image/address/separation assumptions; real compiler/CPU still open. |
 
+## Proof increment: protected code bytes and finite/infinite interleaved native field refinement (2026-11-21)
+
+The preceding fixed-CPU field fragment now allows ALL original TSO environment
+events between instructions, retaining their actual labels and every silent
+step. `NativeCells.Protected` reuses ORIGINAL ConcurrentFields.Buffered on the
+proved logical finite-cell embedding; Away states that a pending/new write
+does not target a given code cell. It is proof evidence, not a production
+permission test or code-integrity gate. protected_step reuses the existing
+shared_step/protected_cell_step invariants rather than installing another memory
+model. protected_pending/read/bytes show the protected DATA view is exactly the
+committed word/bytes for every CPU; protected_byte_step preserves them under
+original loads/stores/flushes/fences/exchanges. All initial pending buffers and
+every new store/exchange must satisfy the stated avoidance premise.
+
+`X86Program.codeCells` includes each WHOLE finite word overlapping a code byte,
+including unaligned code-window edges. Existing static Outside proves every
+fragment STORE avoids these words. Remaining code cells form a subset after
+the proved native PC advance. Environment image preservation therefore derives
+from one initial image plus initial buffered-write avoidance and per-environment
+writer evidence; it does not assume per-step Fetched facts or desired code-byte
+equality. ready_of_buffers exposes all four initial premises: Image, Fits,
+Separated and initial buffers avoiding code. No initially empty-buffer premise.
+
+InterleavedStep is an annotation of the existing instruction/TSO composition
+with remaining source items. An instruction constructor consumes its source
+head and invokes the existing next function with an explicit resolved-address
+fact; it does NOT take Fetched or a matching abstract transition. An environment
+constructor invokes an original TSO step, retains source items and PC/registers,
+and refreshes only the derived DATA view. Its code-writer rely is explicitly
+stated. Ready preservation derives each actual X86Store.Step for both cases.
+Finite and infinite results retain SAME physical event stream, order and silent
+positions. Native PC plus remaining encoded-byte length is invariant at every
+step/finite prefix/infinite turn, without wrapping or identifying byte lengths
+with source instruction count. No progress/fairness/local-step assumption is added.
+
+The source instance derives ORIGINAL InterleavedCalls steps: source fields use
+the proved native transition; environment events use the exact logical TSO step
+and ORIGINAL typed-writer rely. A SINGLE initial source code/continuation binding
+and shared/register relation suffice; subsequent source heads, final relation,
+continuation and consumed-source position are derived. Finite typed refinement
+reuses existing execution_typed and finite SharedTyped equivalence. Infinite
+refinement constructs ONE coherent source-state stream, choosing already proved
+successor witnesses using standard Lean logical choice and Nat recursion. No
+new project axiom or per-turn simulation premise is supplied. Existing run_typed
+gives source/finite physical typing at EVERY turn. Source PC plus remaining
+instruction count and native PC plus remaining byte count are both preserved.
+
+Scope: one issuing native context with arbitrary original shared-memory TSO
+environment interleavings. Other CPUs' register/control execution, real hardware
+context switches, CALL/return/branch opcodes, code publication/repatching, real
+I-cache/image/LLVM/JIT emission, native task/queue representation and changing
+schema/live relations remain open. Dynamic effective-address resolution is still
+an explicit instruction premise. Environment stores/exchanges carry both code
+avoidance and fixed-schema/live value guarantees; these are semantic assumptions,
+not new runtime checks. This fragment forbids no product action and adds no tool
+refusal. After a fragment ends, no later continuation CALL is claimed executed
+by this LOAD/STORE result. An infinite annotated run can contain only environment
+events indefinitely; no termination, response or fairness conclusion follows.
+Existing c642 source navigation remains historical context, not C/JIT correctness.
+
+Focused Core.X86TSO, Core.ConcurrentFields, Core.NativeCells, Core.X86Program,
+Instances.EBPFOS.FieldProgram --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before push.
+This increment adds26 theorems:1 X86TSO,2 ConcurrentFields,7 NativeCells,
+11 X86Program,5 FieldProgram; total159 Lean files/1367 theorem/lemma declarations.
+No new module/library/project axiom/sorry, production check/gate/refusal,
+image/kernel build, native/guest run, census rerun, paper/design edit, audit or
+additional lane. No new case5 inputs supplied.
+
+All rows use those focused targets and full Replacement proof build. No real
+CPU/KVM execution is inferred from a Lean proof check or prior source locations.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86TSO.pending_avoids` | `Core/X86TSO.lean` | No queued write to a cell implies no pending forwarded value there. | Original finite FIFO membership. |
+| `ConcurrentFields.buffered_mono` | `Core/ConcurrentFields.lean` | Reuse buffered guarantees under implication. | Explicit logical implication, not new admission logic. |
+| `ConcurrentFields.written_mono` | same | Reuse original event-write guarantees under implication. | All stores/exchanges included. |
+| `NativeCells.protected_of_buffers` | `Core/NativeCells.lean` | Actual finite queued-write avoidance yields original Buffered guarantee. | ALL initial CPU queues avoid code cells. |
+| `NativeCells.protected_mono` | same | A smaller protected cell set retains avoidance. | Explicit subset proof. |
+| `NativeCells.protected_pending` | same | Protected finite cell has no pending write on any CPU. | Original Buffered avoidance, not an empty queue. |
+| `NativeCells.protected_read` | same | Protected cell forwarding read equals committed word. | Same finite-cell avoidance. |
+| `NativeCells.protected_step` | same | Every original TSO step preserves protected committed words and buffered avoidance. | Initial buffers and new event's code-writer rely. |
+| `NativeCells.protected_bytes` | same | Protected derived DATA byte equals committed packed byte. | Finite byte range and containing word protected. |
+| `NativeCells.protected_byte_step` | same | Actual TSO step preserves that DATA byte for every CPU. | Initial buffered/new write avoidance; no I-cache claim. |
+| `X86Program.outside_written` | `Core/X86Program.lean` | Static STORE/code separation supplies original code-writer guarantee. | Existing whole-word access and code-window extent. |
+| `X86Program.code_cells_tail` | same | Next-PC suffix code cells belong to original code window. | Proved nonwrapping native encoded-length advance. |
+| `X86Program.next_protected` | same | Actual fragment instruction retains suffix code protection. | Initial Ready components and effective-address binding. |
+| `X86Program.environment_image` | same | Actual environment step preserves the encoded image at unchanged PC. | Initial image/no-wrap, original buffered/new writer code avoidance. |
+| `X86Program.interleaved_step` | same | Ready is preserved and actual ORIGINAL native Step derived for either kind of annotated step. | Resolved instruction address or original environment TSO/code-writer evidence. |
+| `X86Program.interleaved_execution` | same | Arbitrary finite annotated interleaving has same actual native event trace. | Initial Ready; no per-instruction fetch premise. |
+| `X86Program.interleaved_run` | same | Infinite interleaving yields Ready at every turn and same actual native run. | No idle erasure/progress inference. |
+| `X86Program.ready_of_buffers` | same | Construct Ready from explicit single initial image/no-wrap/separation/buffer facts. | ALL four stated mathematical premises. |
+| `X86Program.interleaved_position_step` | same | Native PC plus remaining byte length is invariant through instructions/environment. | Ready no-wrap and source-item annotation. |
+| `X86Program.interleaved_position` | same | Same byte-position invariant holds over any finite interleaving. | Actual annotated execution, no all-Nat pointer bijection. |
+| `X86Program.interleaved_run_position` | same | Same byte-position invariant holds at EVERY infinite turn. | Initial Ready and actual run; no eventual completion. |
+| `EBPFOS.FieldProgram.interleaved_step_refinement` | `Instances/EBPFOS/FieldProgram.lean` | Actual annotated step yields original source step, derived next code/relation and source position. | Initial relation/code/Ready and ORIGINAL environment typed-writer guarantee. |
+| `EBPFOS.FieldProgram.interleaved_refinement` | same | Same finite interleaving has derived native/source traces, final relation/continuation and counters. | Single initial code/relation/Ready, all typed writers; dynamic addresses and code avoidance explicit. |
+| `EBPFOS.FieldProgram.typed_interleaved_refinement` | same | Finite same-trace correspondence preserves both model and finite physical typing and counters. | Original typed/certified source model, fixed schema/live, all named relies. |
+| `EBPFOS.FieldProgram.interleaved_run_refinement` | same | Construct ONE infinite source stream matching every actual native label with code/relation/source-position invariants. | Standard logical choice of proved successors; initial Ready/code/relation, all typed writers. |
+| `EBPFOS.FieldProgram.typed_interleaved_run` | same | EVERY infinite turn has original source/finite physical typing and both position invariants. | Original model certificates/fixed schema/live and stated memory/code-writer assumptions; real CPU/compiler still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

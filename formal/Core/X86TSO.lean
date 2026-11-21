@@ -133,4 +133,12 @@ theorem flush_after_enqueue {Address Value} [DecidableEq Address] (s : Machine A
     by_cases same : other = cpu <;> simp [put, same]
   simpa only [enqueue, put, if_pos rfl, ite_true, apply_append, applyWrites, overwrite] using actual
 
+theorem pending_avoids {Address Value} [DecidableEq Address] (writes : List (Write Address Value))
+    (address : Address) (avoid : ∀ write ∈ writes, write.1 ≠ address) : pending writes address = none := by
+  induction writes with
+  | nil => rfl
+  | cons write rest ih =>
+    rw [pending, ih (fun item member => avoid item (List.mem_cons_of_mem _ member))]
+    simp [avoid write (by simp)]
+
 end Replacement.X86TSO

@@ -238,4 +238,148 @@ theorem trace_append (cpu : Nat) (earlier later : List Instruction) (s : State) 
   | nil => rfl
   | cons instruction rest ih => simp only [List.cons_append, trace, run, ih]
 
+/-- Finite cells overlapping the encoded byte window. Even an unaligned code
+window protects the WHOLE word containing each byte. -/
+def codeCells (origin : Word) (program : List Instruction) (address : NativeCells.Cell) : Prop :=
+  ∃ index, index < (bytes program).length ∧ (origin.toNat + index) / 8 = address.val
+
+theorem outside_written (cpu : Nat) (instruction : Instruction) (rest : List Instruction) (s : State)
+    (outside : Outside s.2.pc (instruction :: rest) instruction) :
+    ConcurrentFields.Written (NativeCells.Away (codeCells s.2.pc (instruction :: rest)))
+      (some (NativeCells.logicalEvent (observation cpu instruction s))) := by
+  cases instruction with
+  | load => trivial
+  | store native address =>
+    intro target inside equal
+    obtain ⟨index, small, location⟩ := inside
+    change 8 * address.val + 8 ≤ s.2.pc.toNat ∨
+      s.2.pc.toNat + (bytes (.store native address :: rest)).length ≤ 8 * address.val at outside
+    change address.val = target.val at equal
+    omega
+
+theorem code_cells_tail (cpu : Nat) (instruction : Instruction) (rest : List Instruction) (s : State)
+    (fits : Fits (instruction :: rest) s.2.pc) (address : NativeCells.Cell)
+    (inside : codeCells (next cpu instruction s).2.pc rest address) :
+    codeCells s.2.pc (instruction :: rest) address := by
+  obtain ⟨index, small, location⟩ := inside
+  refine ⟨(encode instruction).length + index, ?_, ?_⟩
+  · simp only [bytes_cons, List.length_append]; omega
+  · rw [next_pc_bits cpu instruction rest s fits] at location
+    simpa only [Nat.add_assoc] using location
+
+theorem next_protected (cpu : Nat) (instruction : Instruction) (rest : List Instruction) (s : State)
+    (image : Image cpu (instruction :: rest) s) (fits : Fits (instruction :: rest) s.2.pc)
+    (outside : Outside s.2.pc (instruction :: rest) instruction)
+    (resolved : X86Load.address s.2 (operand instruction) = NativeCells.address (cell instruction))
+    (safe : NativeCells.Protected (codeCells s.2.pc (instruction :: rest)) s.1) :
+    NativeCells.Protected (codeCells (next cpu instruction s).2.pc rest) (next cpu instruction s).1 := by
+  have actual := X86Store.memory_step (instruction_step cpu instruction rest s image fits resolved)
+  have kept := NativeCells.protected_step _ safe actual (outside_written cpu instruction rest s outside)
+  exact NativeCells.protected_mono _ _ _ (code_cells_tail cpu instruction rest s fits) kept.1
+
+theorem environment_image (cpu : Nat) (program : List Instruction) (s : State) (memory : NativeCells.Machine) (event)
+    (image : Image cpu program s) (fits : Fits program s.2.pc)
+    (safe : NativeCells.Protected (codeCells s.2.pc program) s.1)
+    (actual : X86TSO.Step s.1 event memory)
+    (written : ConcurrentFields.Written (NativeCells.Away (codeCells s.2.pc program)) (event.map NativeCells.logicalEvent)) :
+    Image cpu program (memory, X86Store.view memory cpu s.2) := by
+  intro index small
+  have inside : s.2.pc.toNat + index < 2^64 := by unfold Fits at fits; omega
+  change NativeCells.cpuBytes memory cpu (s.2.pc.toNat + index) = _
+  rw [NativeCells.protected_byte_step _ safe actual written cpu _ inside ⟨index, small, rfl⟩]
+  exact image index small
+
+/-- A proof annotation of original native steps with remaining source items.
+Instruction fetch is derived from an invariant, not a constructor premise.
+Environment memory events retain every original TSO interleaving. Code-writing
+rely evidence is mathematical only; it adds no runtime test or instruction. -/
+inductive InterleavedStep {Source : Type} (lower : Source → Instruction) (cpu : Nat) :
+    (List Source × State) → Option (X86TSO.Event NativeCells.Cell Word) → (List Source × State) → Prop where
+  | instruction (instruction : Source) (rest : List Source) (s : State)
+      (resolved : X86Load.address s.2 (operand (lower instruction)) = NativeCells.address (cell (lower instruction))) :
+      InterleavedStep lower cpu (instruction :: rest, s) (some (observation cpu (lower instruction) s))
+        (rest, next cpu (lower instruction) s)
+  | environment (program : List Source) (s : State) (memory : NativeCells.Machine) (event)
+      (actual : X86TSO.Step s.1 event memory)
+      (written : ConcurrentFields.Written (NativeCells.Away (codeCells s.2.pc (program.map lower)))
+        (event.map NativeCells.logicalEvent)) :
+      InterleavedStep lower cpu (program, s) event (program, (memory, X86Store.view memory cpu s.2))
+
+def Ready {Source : Type} (lower : Source → Instruction) (cpu : Nat) (s : List Source × State) : Prop :=
+  Image cpu (s.1.map lower) s.2 ∧ Fits (s.1.map lower) s.2.2.pc ∧
+    Separated s.2.2.pc (s.1.map lower) ∧ NativeCells.Protected (codeCells s.2.2.pc (s.1.map lower)) s.2.1
+
+theorem interleaved_step {Source : Type} {lower : Source → Instruction} {cpu before after event}
+    (ready : Ready lower cpu before) (actual : InterleavedStep lower cpu before event after) :
+    Ready lower cpu after ∧ X86Store.Step cpu before.2 event after.2 := by
+  cases actual with
+  | instruction instruction rest s resolved =>
+    have outside := ready.2.2.1 (lower instruction) (by simp)
+    exact ⟨⟨tail_image cpu _ _ s ready.1 ready.2.1 outside,
+      tail_fits cpu _ _ s ready.2.1, tail_separated cpu _ _ s ready.2.1 ready.2.2.1,
+      next_protected cpu _ _ s ready.1 ready.2.1 outside resolved ready.2.2.2⟩,
+      instruction_step cpu _ _ s ready.1 ready.2.1 resolved⟩
+  | environment program s memory event actual written =>
+    exact ⟨⟨environment_image cpu _ s memory event ready.1 ready.2.1 ready.2.2.2 actual written,
+      ready.2.1, ready.2.2.1, (NativeCells.protected_step _ ready.2.2.2 actual written).1⟩,
+      .environment s.1 memory s.2 event actual⟩
+
+theorem interleaved_execution {Source : Type} {lower : Source → Instruction} {cpu before after trace}
+    (ready : Ready lower cpu before) (actual : Execution (InterleavedStep lower cpu) before trace after) :
+    Ready lower cpu after ∧ Execution (X86Store.Step cpu) before.2 trace after.2 := by
+  induction actual with
+  | nil => exact ⟨ready, .nil _⟩
+  | cons first rest ih =>
+    have head := interleaved_step ready first
+    have tail := ih head.1
+    exact ⟨tail.1, .cons head.2 tail.2⟩
+
+theorem interleaved_run {Source : Type} {lower : Source → Instruction} (cpu : Nat)
+    (states : Nat → List Source × State) (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
+    (initial : Ready lower cpu (states 0)) (actual : Run (InterleavedStep lower cpu) states labels) :
+    (∀ turn, Ready lower cpu (states turn)) ∧ Run (X86Store.Step cpu) (fun turn => (states turn).2) labels := by
+  have ready : ∀ turn, Ready lower cpu (states turn) := by
+    intro turn
+    induction turn with
+    | zero => exact initial
+    | succ turn ih => exact (interleaved_step ih (actual turn)).1
+  exact ⟨ready, fun turn => (interleaved_step (ready turn) (actual turn)).2⟩
+
+theorem ready_of_buffers {Source : Type} (lower : Source → Instruction) (cpu : Nat)
+    (program : List Source) (s : State) (image : Image cpu (program.map lower) s)
+    (fits : Fits (program.map lower) s.2.pc) (separate : Separated s.2.pc (program.map lower))
+    (buffers : ∀ owner write, write ∈ s.1.buffers owner → ¬codeCells s.2.pc (program.map lower) write.1) :
+    Ready lower cpu (program, s) :=
+  ⟨image, fits, separate, NativeCells.protected_of_buffers _ _ buffers⟩
+
+theorem interleaved_position_step {Source : Type} {lower : Source → Instruction} {cpu before after event}
+    (ready : Ready lower cpu before) (actual : InterleavedStep lower cpu before event after) :
+    after.2.2.pc.toNat + (bytes (after.1.map lower)).length =
+      before.2.2.pc.toNat + (bytes (before.1.map lower)).length := by
+  cases actual with
+  | instruction instruction rest s resolved =>
+    simp only [List.map_cons, bytes_cons, List.length_append]
+    rw [next_pc_bits cpu (lower instruction) (rest.map lower) s ready.2.1]
+    omega
+  | environment => rfl
+
+theorem interleaved_position {Source : Type} {lower : Source → Instruction} {cpu before after trace}
+    (ready : Ready lower cpu before) (actual : Execution (InterleavedStep lower cpu) before trace after) :
+    after.2.2.pc.toNat + (bytes (after.1.map lower)).length =
+      before.2.2.pc.toNat + (bytes (before.1.map lower)).length := by
+  induction actual with
+  | nil => rfl
+  | cons first rest ih => exact (ih (interleaved_step ready first).1).trans (interleaved_position_step ready first)
+
+theorem interleaved_run_position {Source : Type} {lower : Source → Instruction} (cpu : Nat)
+    (states : Nat → List Source × State) (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
+    (initial : Ready lower cpu (states 0)) (actual : Run (InterleavedStep lower cpu) states labels) :
+    ∀ turn, (states turn).2.2.pc.toNat + (bytes ((states turn).1.map lower)).length =
+      (states 0).2.2.pc.toNat + (bytes ((states 0).1.map lower)).length := by
+  have ready := (interleaved_run cpu states labels initial actual).1
+  intro turn
+  induction turn with
+  | zero => rfl
+  | succ turn ih => exact (interleaved_position_step (ready turn) (actual turn)).trans ih
+
 end Replacement.X86Program

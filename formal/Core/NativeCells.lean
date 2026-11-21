@@ -499,4 +499,69 @@ theorem enqueue_bytes (s : Machine) (cpu : Nat) (cell : Cell) (value : Word) (po
   rw [memory, pack_update]
   rfl
 
+/-- Proof-only reuse of the original buffered/written predicates for a finite
+set of cells that every pending and newly issued write must avoid. -/
+def Away (regionCells : Cell → Prop) : Nat → Nat → Prop :=
+  fun point _ => ∀ cell, regionCells cell → point ≠ cell.val
+
+def Protected (regionCells : Cell → Prop) (s : Machine) : Prop :=
+  ConcurrentFields.Buffered (Away regionCells) (logical s)
+
+theorem protected_of_buffers (regionCells : Cell → Prop) (s : Machine)
+    (avoid : ∀ cpu write, write ∈ s.buffers cpu → ¬regionCells write.1) : Protected regionCells s := by
+  intro cpu write member
+  obtain ⟨original, present, same⟩ := List.mem_map.mp member
+  subst write
+  intro cell inside equal
+  have same : original.1 = cell := Fin.ext equal
+  exact avoid cpu original present (same ▸ inside)
+
+theorem protected_mono (first second : Cell → Prop) (s : Machine)
+    (subset : ∀ cell, second cell → first cell) (safe : Protected first s) : Protected second s :=
+  ConcurrentFields.buffered_mono _ _ _ (fun _ _ prior cell inside => prior cell (subset cell inside)) safe
+
+theorem protected_pending (regionCells : Cell → Prop) (s : Machine) (cpu : Nat) (cell : Cell)
+    (safe : Protected regionCells s) (inside : regionCells cell) : X86TSO.pending (s.buffers cpu) cell = none := by
+  apply X86TSO.pending_avoids
+  intro write member same
+  have present : TSORegions.extendWrite indexRegion (BitVec.toNat : Word → Nat) write ∈ (logical s).buffers cpu :=
+    List.mem_map.mpr ⟨write, member, rfl⟩
+  have different := safe cpu _ present cell inside
+  exact different (congrArg Fin.val same)
+
+theorem protected_read (regionCells : Cell → Prop) (s : Machine) (cpu : Nat) (cell : Cell)
+    (safe : Protected regionCells s) (inside : regionCells cell) : X86TSO.read s cpu cell = s.memory cell := by
+  simp [X86TSO.read, protected_pending regionCells s cpu cell safe inside]
+
+theorem protected_step (regionCells : Cell → Prop) {s u : Machine} {event}
+    (safe : Protected regionCells s) (actual : X86TSO.Step s event u)
+    (written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent)) :
+    Protected regionCells u ∧ ∀ cell, regionCells cell → u.memory cell = s.memory cell := by
+  have memoryStep := logical_step actual
+  refine ⟨(ConcurrentFields.shared_step (fun _ => True) (Away regionCells)
+    (fun _ _ _ _ _ => True.intro) memoryStep True.intro safe written).2, ?_⟩
+  intro cell inside
+  apply BitVec.eq_of_toNat_eq
+  have frame := ConcurrentFields.protected_cell_step cell.val memoryStep
+    (ConcurrentFields.buffered_mono _ _ _ (fun _ _ prior => prior cell inside) safe)
+    (ConcurrentFields.written_mono _ _ _ (fun _ _ prior => prior cell inside) written)
+  simpa only [logical_memory] using frame
+
+theorem protected_bytes (regionCells : Cell → Prop) (s : Machine) (cpu point : Nat)
+    (inside : point < 2^64) (safe : Protected regionCells s)
+    (covered : regionCells ⟨point / 8, by omega⟩) : cpuBytes s cpu point = pack s.memory point := by
+  simp only [cpuBytes, pack, dif_pos inside, X86TSO.applyWrites_at]
+  change Bytes.byte (X86TSO.read s cpu ⟨point / 8, by omega⟩) (point % 8) = _
+  rw [protected_read regionCells s cpu _ safe covered]
+
+theorem protected_byte_step (regionCells : Cell → Prop) {s u : Machine} {event}
+    (safe : Protected regionCells s) (actual : X86TSO.Step s event u)
+    (written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent))
+    (cpu point : Nat) (inside : point < 2^64) (covered : regionCells ⟨point / 8, by omega⟩) :
+    cpuBytes u cpu point = cpuBytes s cpu point := by
+  have next := protected_step regionCells safe actual written
+  rw [protected_bytes regionCells u cpu point inside next.1 covered,
+    protected_bytes regionCells s cpu point inside safe covered]
+  simp only [pack, dif_pos inside, next.2 _ covered]
+
 end Replacement.NativeCells
