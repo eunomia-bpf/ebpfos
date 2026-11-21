@@ -1,0 +1,2 @@
+job,trial,kernel,object,function,object_bytes,tier,guest_memory_mib,link_rc,receipt_returncode,linked_entries,restored_entries,probe_loading_error,btf_invalid_offset,raw
+1898,1795297279356800246,c6426300d83284b1a41d6fc039ca20944912e017,object-0_4747.o,exit_rcu,9424,trusted,2048,0,0,1,1,false,false,/workspaces/store/trees/edit-loop-native/raw/one-object-filesystems-20261121T2141Z

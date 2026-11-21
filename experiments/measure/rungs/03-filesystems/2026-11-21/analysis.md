@@ -76,3 +76,13 @@ network, filesystems and chardev:rungconsole; all four workload stderr rows
 also match. No per-operation timing was recorded by this boot comparison.
 The same-image census and live columns remain unknown pending their own
 runs; this boot does not establish normal-verifier admission.
+
+Before census or live, job1898 loaded one current prepared BPF object in a
+2048MiB guest on this AOT image. The object was the smallest prepared ELF
+(`object-0_4747.o`, `exit_rcu`,9424B), selected for this loading diagnostic.
+The saved transaction reports trusted execution, link/receipt rc0,
+linked/restored entries1/1 and publication/restoration errors0. It has no
+probe_loading or Invalid offset error. Legacy-frame availability notices
+remain in stderr. This is a load/publication/restoration observation with
+`/bin/busybox true`, not a call witness or normal-verifier proof for exit_rcu.
+The result and raw path are in [manual-load.csv](manual-load.csv).
