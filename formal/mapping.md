@@ -219,8 +219,12 @@ makes the full history and cancellation consequences explicit instead of
 claiming that assumption was proved about kernel reclamation. Sweep removal of
 entry scan adapters (kernel.csv288-293) remains a correspondence gap.
 
-Focused target passed. Full lake build --wfail must pass before push; no sorry,
-project axiom or third-party library. formal/design.md remains unchanged.
+Focused Core.RuleSelection and Instances.RollingUpgrade.RuleSelection passed.
+Full `lake build --wfail`: **PASS**, job1107/trial1795280759799421199, rc0,
+before push. Log: `/workspaces/store/queue/job-1107/trials/1795280759799421199/worker.log`.
+Initial1106 exposed the missing cancel case in Rolling.Rules.accepted_step;
+that resource-preserving case was added, its focused target passed and the
+whole Replacement build then passed. No sorry, project axiom or third-party library. formal/design.md remains unchanged.
 
 <!-- SAFETY correspondence start -->
 ## Current correspondence (2026-11-21; model statements unchanged)

@@ -9246,3 +9246,30 @@ trial1795280279878297342 SUCCESSrc0 beforepush. Initial source-target proof
 needed normalization of Nat-to-Int addition, fixed without weakening its premise.
 Next priority is queued/in-flight work inheriting decisions and draining before
 retirement. Census1101 remains a separate running task; six-hour audits stay off.
+
+## KOPS -- proof step3: queued lineage, pending cancellation and retirement drain
+
+12 new theorems extend existing Core/RuleSelection.lean: task choice from origin;
+queued/active configuration across arbitrary histories; enqueue/resume lineage;
+actions bound to the original root choice; active retirement blocking; actual
+retirement requires full cache/active/queued drain; nonresident post-state has
+no references; parent finish retains queued leases; cancellation preserves other
+work and active leases. Pending cancel is a new case of the existing Step,
+with original preservation/reference/origin/memory and rolling resource proofs
+extended, not another queue model. Theorems make no finite-time drain claim.
+
+Crucial boundary: retire already requires Unreferenced in the model. The new
+inversion theorem derives that premise from an actual allowed retirement; it
+is not a proof that Linux reference accounting or scheduling discharges it.
+A pending cancellation cannot discard an in-flight callback. Currentc642 has
+cache-decision inheritance/task lifetime mechanisms, but no eBPFOS capture/
+restore hook was found in inspected workqueue/timer/wait type+execution paths.
+These native bridges remain explicit in mapping, not silently assumed closed.
+
+Every new theorem mapped with source/check/gap. Focused Core/rolling instance
+checks PASS. Initial full1106 caught missing rolling cancel case; fixed without
+changing its accepted resource invariant. Full lakebuild--wfail1107/trial
+1795280759799421199 SUCCESSrc0 beforepush. No project axioms/sorry/libraries,
+new production check, kernel/image change or audit. Next ordered proof topic:
+allocator-owned roots and root discovery feeding existing PointerTransfer.
+Census1101 incomplete2/17batches,4027rows atlastread; not a published total.
