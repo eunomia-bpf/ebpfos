@@ -8131,3 +8131,31 @@ isolation is that four plus `aot-isolation.config`. Two consequences worth keepi
 
 **Process note, since this is the third time:** a claim I carried as "established earlier" was in the wrong module. The cost
 here was one failed import and one extra check; the same habit cost several turns on the BTF question earlier tonight.
+
+## 2026-11-21 04:32Z: CORE -- the completer's output checked against every other btf_datasec clause, not just ordering
+
+The previous turn's gate checked offsets and sizes. `btf_datasec_check_meta` enforces four more things, and the completer
+**adds ~470 KB of types** from `linked-ir.bc`, so the risk was that a fix for one clause breaks another. Checked all of them
+on the image, before and after completion:
+
+| clause | `--btf_encode` output (as built) | after `complete-global-vars` |
+|---|---|---|
+| `offset < last_end` / `>= size` / `end > size` | **15 violations** | **0** |
+| `type_id` resolves (`!vsi->type \|\| !BTF_TYPE_ID_VALID`) | 15,681 refs, **0 missing** | 33,222 refs, **0 missing** |
+| `!vsi->size \|\| vsi->size > t->size` | 0 | 0 |
+| `sum(sizes) <= t->size` | 0 | 0 |
+| type records present | 94,955 | 112,822 (all referenced ids resolve) |
+
+**So the completion adds types without introducing a single dangling reference or an over-full datasec.** That was the
+non-obvious risk: a tool that rebuilds datasecs could easily emit a `type_id` into the appended region or push a section past
+its size, and neither happened -- because it re-emits from the retained allocation and maps every child id through
+`old.find(...)` (the anchored-record logic at `append_static_vars.cpp:146-170`).
+
+**The gate for the rebuild is therefore the whole of `btf_datasec_check_meta`, not one clause of it**, and the tool at
+`experiments/aot/btf-datasec-check.py` currently covers the first row of that table. The other three rows I have checked
+**by hand, twice** (here and at 04:20Z) rather than by the committed tool.
+
+**That is a known gap in the gate, and I am naming it rather than closing it by editing:** extending the committed tool to
+also verify `type_id` resolution and `sum(sizes)` would be a change to a check the operator has not approved (2026-11-20:
+"改成我没说的都禁止加"). It is written down here so that whoever runs the rebuild knows to run the two extra one-liners if they
+want the full invariant, and so the gap is not mistaken for coverage.
