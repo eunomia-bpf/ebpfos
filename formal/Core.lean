@@ -1,3 +1,4 @@
+import Core.RootDiscovery
 import Core.TypedCalls
 import Core.Calculus
 import Core.Conditions

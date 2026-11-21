@@ -227,6 +227,78 @@ that resource-preserving case was added, its focused target passed and the
 whole Replacement build then passed. No sorry, project axiom or third-party library. formal/design.md remains unchanged.
 
 <!-- SAFETY correspondence start -->
+## Proof increment: allocator roots and finite reachable transfer (2026-11-21)
+
+`Core/RootDiscovery.lean` extends the existing `NativeArena`/`NativePointer`/
+`PointerTransfer` development. It does not introduce another allocator or a
+production root scanner. Every modeled allocator root slot is enumerated by
+the existing finite `indices`; root pointers seed a graph of typed pointer
+fields. A scan removes one discovered object from the remaining finite
+inventory. The inventory size supplies enough fuel, even with cycles, aliases,
+duplicate roots, NULL, interior and one-past pointers. One-past references retain
+their object; they confer no dereference permission. Scalar bits never create
+an edge. `discovery_exact` derives both soundness and completeness, rather than
+assuming that the supplied discovered set is closed or complete.
+
+The resulting reachable plan is passed to the EXISTING `PointerTransfer.copy`.
+Its reachable fields have the new representation; destination fields outside
+the plan are unchanged by copying. `allocated_reachable_transfer` uses the
+EXISTING reserve/allocate/fill primitives and proves allocation validity,
+reachable-field transfer, and translation of the enumerated root word list.
+Root-list translation is not a proof of physical root-slot publication.
+
+Native/source navigation (not an execution refinement):
+`tools/componentizer/migrate/object_roots.h:63-82` finds owner-argument loads;
+`static_roots.cpp:96-167` binds configured static spans and explicitly leaves
+dynamic population completeness open; `contained_graph.cpp:118-123,151`
+requires owned stable roots/aliases and quiesced users. Kernel
+`c6426300d8:kernel/ebpfos/operations.c:181-195` allocates operation storage,
+not a complete inventory of Linux objects/roots. Related existing examples/tests
+are `formal/Instances/Examples/native_graph.c`, `native_graph_example.c`,
+`runtime/tests/test_static_roots_kvm.py` and
+`tools/componentizer/migrate/test_contained_graph.py`; none was run for this
+proof increment and none establishes arbitrary allocator completeness.
+Deleted `epoch_capture.h` preconditions are tools.csv rows61-66 (M25), and
+contained-graph admissions rows79-87,241-246,254-264,268-269 (M63). No deleted
+check is restored or treated as a discharged premise.
+
+Remaining premises: a complete, stable finite allocator slot/object inventory;
+faithful typed fields and root words; bounds/nonwrapping placements; disjoint
+fresh destination; no hidden roots outside the inventory unless separately
+accounted for; quiescent source/root contents; generated-code/native execution
+and root publication correspondence. The theorem does not derive that Linux
+meets these premises. Concurrency and compiler/JIT bridges remain later steps.
+
+Focused validation: `lake build Core.RootDiscovery --wfail` PASS on will,
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1108/trial1795281401242525022, returncode0.
+Log: `/workspaces/store/queue/job-1108/trials/1795281401242525022/worker.log`;
+Replacement and transitive imports built successfully before push.
+No kernel/image build or audit was started.
+
+All names below have prefix `Replacement.RootDiscovery`; implementation is
+`formal/Core/RootDiscovery.lean`. Each row is checked by the focused Lean target
+and full Replacement target, with native source/test/remaining premises as above.
+
+| Theorem | Proved connection | Native gap |
+|---|---|---|
+| `enabled_iff` | Scan readiness is a root or an edge from a visited object. | Faithful typed edge extraction. |
+| `walk_exact` | Inventory-length fuel yields exactly the inductively reachable nodes. | Complete finite inventory and initially sound visited set. |
+| `discovery_exact` | Fin enumeration discharges inventory coverage and derives exact reachability. | Fin inventory must correspond to native live objects. |
+| `discovered_root` | Every root object is visited. | Native root inventory. |
+| `discovered_successor` | All outgoing targets of visited objects are visited. | Stable native graph. |
+| `allocator_root_enumerated` | Every finite allocator-owned slot occurs in the root list. | Actual allocator slot enumeration. |
+| `allocator_root_discovered` | Every non-NULL owned root retains its target object. | Typed native root words. |
+| `pointer_field_edge` | A typed pointer field creates its target edge. | Native field typing/layout. |
+| `graph_edge_exact` | Every edge and only an actual typed pointer field creates a target. | Faithful graph-to-memory representation. |
+| `pointer_target_discovered` | Pointers out of a visited object retain their targets. | Native lifetime discipline. |
+| `owned_discovery_exact` | Owned-root traversal is exactly graph reachability. | External/hidden roots accounted for separately. |
+| `reachable_plan_exact` | Copy-plan membership is exactly discovered-object membership. | Native plan generation/refinement. |
+| `reachable_copy` | Every field reached from owned roots has its new encoded value. | Typed stable source, disjoint placements. |
+| `unreachable_field_unchanged` | Copying leaves destination fields outside the discovered plan unchanged. | Byte/native store correspondence; fill is a separate phase. |
+| `allocated_reachable_transfer` | Successful existing allocation plus derived plan preserves reachable fields and rewrites all enumerated root words. | Allocator/hidden-root completeness, quiescence and physical publication. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
@@ -242,7 +314,7 @@ Source locations are textual navigation evidence; symbol presence does not estab
 | Cross-scope non-interference | [local_noninterference](Core/Separation.lean#L56): A permitted command gives equal results and visible memory on equal visible input. PASS (lake build --wfail). | Access regions scope command; equal heapView. Declared shared state remains observable. | No production authority adapter; ordinary `kernel/kernel/bpf/verifier.c` remains | The authority adapter was deleted by65e0ecf34 (kernel.csv215-216); the old return-0-stub description is superseded. Type/authority alone proves neither peer invariants nor lifetime.  Code/test path status: [M16](#M16). Existing theorem premises and gap remain. |
 | Switch linearizability | [switch_linearizability](Core/X86Switch.lean#L181): Switch invocations/responses and calls refine an atomic specification. PASS (lake build --wfail). | WellFormed modeled Step; drained FIFO stores, complete stopped participants, instruction synchronization and operation boundaries. | `kernel/arch/x86/kernel/text-poke-epoch.c:62` | stop_machine publication exists. IRQ stopping alone does not discharge sleeping/in-flight frames. Native, compiler/JIT and participant bridges remain.  Code/test path status: [M13](#M13). Existing theorem premises and gap remain. |
 | Progress and rollback availability | [complete_return](Core/EvolvingByteReturn.lean#L111): A retained return takes inverse-patch length plus 4 scheduled model steps; it preserves current decoded data, objects and tiers. PASS (lake build --wfail). | Captured retained providers; fitting defaults/widths; global quiescence; released dependents; required entries runnable; fresh request. | `runtime/link/component_version.c:653` | No Linux wall-clock bound. Past I/O stays. Controller bounds need scheduling and boundary progress. Other results: Availability.controller_bound/rollback_available.  Code/test path status: [M23](#M23). Existing theorem premises and gap remain. |
-| State-transfer correctness | [transfer_preserves_state](Core/Transfer.lean#L16): new.decode(new.encode(old.decode(state))) equals old.decode(state). PASS (lake build --wfail). | Representation.preserves is a supplied left-inverse law. Future behavior needs a separate ForwardSimulation. | `tools/componentizer/migrate/value_relayout.cpp:30` | Finite/in-place/native-pointer extensions exist. Arbitrary allocators, roots, loops, aliasing and generated machine execution remain open.  Code/test path status: [M67](#M67). Existing theorem premises and gap remain. |
+| State-transfer correctness | [transfer_preserves_state](Core/Transfer.lean#L16): new.decode(new.encode(old.decode(state))) equals old.decode(state). PASS (lake build --wfail). | Representation.preserves is a supplied left-inverse law. Future behavior needs a separate ForwardSimulation. | `tools/componentizer/migrate/value_relayout.cpp:30` | Finite/in-place/native-pointer extensions exist. Finite allocator-slot root enumeration, cyclic graph discovery and reachable copy are now derived in RootDiscovery (increment above). Native allocator/hidden-root completeness, concurrent lifetimes and generated machine execution remain open.  Code/test path status: [M67](#M67). Existing theorem premises and gap remain. |
 | Compositionality | [two_version_composition](Core/TwoVersion.lean#L109): Local own/peer preservation yields a common invariant, version consistency and all scope projections. PASS (lake build --wfail). | Every co-running pair supplies LocalCertificates; initial accepted state, footprints and admissible publication. Effects requires identical bodies OR Independent commands, stronger than field-set inclusion. | `verifier/runtime/link/state_admission.c:5` | Restricted scalar admission moved to verifier and is disconnected. Trusted/native directed writer obligations remain assumptions (LocalTrust).  Code/test path status: [M70](#M70). Certificate/admission correspondence is standalone only; production does not enforce this premise. Existing theorem premises and gap remain. |
 | End to end for the verified tier | [verified_tier_end_to_end](Core/Verified.lean#L9): A supplied machine bridge transports safety, consistency, invariant and scope projections. PASS (lake build --wfail). | ExecutionBridge.simulation and safeStep; initial memory safety; mixed evidence; initial invariant and WellFormed state. | `verifier/tools/componentizer/effects/scalar_certificate.h:19` | Restricted scalar/field bridges exist. General Linux, KOperations, compiler/JIT, caller contracts and changed-source refinement remain open.  Code/test path status: [M71](#M71). Certificate/admission correspondence is standalone only; production does not enforce this premise. Existing theorem premises and gap remain. |
 

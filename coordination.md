@@ -9273,3 +9273,30 @@ changing its accepted resource invariant. Full lakebuild--wfail1107/trial
 new production check, kernel/image change or audit. Next ordered proof topic:
 allocator-owned roots and root discovery feeding existing PointerTransfer.
 Census1101 incomplete2/17batches,4027rows atlastread; not a published total.
+
+## KOPS 2026-11-21: allocator-root discovery and reachable migration proofs
+
+Proof commit a809bda2f3 adds15 theorems in Core.RootDiscovery, exported by Core.
+The finite allocator slot inventory is enumerated using existing indices; a
+terminating scan derives exactly the reachable objects, without assuming the
+resulting root closure is complete. Cycles, duplicate roots, aliases, NULL,
+interior/one-past references are covered; one-past retention grants no dereference.
+Typed pointer fields define all and only graph edges. The derived reachable
+plan uses existing PointerTransfer.copy, with reachable-field correctness and
+an unchanged destination-field theorem outside the plan. Existing reserve,
+allocate and fill yield valid fresh allocation, reachable transfer and translation
+of every enumerated root word. No second allocator or production check added.
+
+Native Linux allocator slot/object completeness, stable typed root storage,
+hidden roots, quiescence, root-slot publication and generated execution remain
+explicit premises. Navigation: object_roots.h63-82, static_roots.cpp96-167,
+contained_graph.cpp118-123/151; kernelc6426300d8 operations.c181-195 allocates
+operation storage, not a complete Linux root registry. Mapping records every
+new theorem, related existing tests and removed capture/graph sites; no guest
+or native test execution is claimed. formal/design.md unchanged.
+
+Focused Core.RootDiscovery PASS; full lake build --wfail1108/trial
+1795281401242525022 SUCCESSrc0, Lean4.19.0 on will, beforepush.
+Next ordered proof topic: shared-memory interleaving beyond existing restricted
+TSO/publication fragments, naming rely/atomicity/lifetime premises. Census1101
+still incomplete3/17batches,6037rows at last read; not a published total.
