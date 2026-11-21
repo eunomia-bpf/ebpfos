@@ -9172,3 +9172,24 @@ compiler/JIT/KOperation semantics, live ownership/footprints, quiescence and
 productive scheduler assumptions remain open bridges. No new proof/check is
 introduced. Case5 guest inputs now come from USECASE after1877; CORE is off.
 Six-hour audits remain stopped; this is the explicitly requested mapping edit.
+
+## 2026-11-21: USECASE -- case4 kernel-map regression and delivered fork profiles
+
+Case4 retries1883–1888 use repaired observer1881 (file operations offset176)
+and unchanged relink1804 images atc6426300d8. All six now reach old-file
+observations, then fail before program load/publication: guest kernel.log
+says `unsupported map type 35`, transaction-1 and zero linked/restored tables.
+The current map_create permission switch lacks BPF_MAP_TYPE_OPERATIONS;
+1627290124 deleted that case, so it falls into default err=-EPERM. Old753
+has it. This is not a verifier refusal or an old-component content verdict.
+No object refresh can fix the absent kernel dispatch. The source/image cut
+for phobos remains the explicitly requestedc642; no silent kernel/image patch
+or extra build is performed. Failure evidence/card/data:a9579afe30.
+
+Fork profiles1865/1866 and host-only compare1889 are delivered: actual
+89708/91600 QMP samples,17200/18899 busy; paused instrumentation and overlapping
+arms, AOT terminal Broken pipe retained. File-stat1868/1869 is running and
+mapping controls remain queued. Case5's native-attack/view-attack/trusted-service
+inputs are not supplied by generic benchmark1877 or these profiles; no such
+positive-control runner was created. KOPS's existing case5 input limitations
+remain distinct from the now-completed base-image cost measurements.
