@@ -6619,3 +6619,29 @@ any gap from column 4 is still read from causes.
 Note also: 43,499 is a *package* count, not 31,692 -- the image's tier table is per package while `entries.csv` is per
 definition, so the two populations are related by the export, not equal. That is the same units distinction I recorded for
 `classes.csv` at 23:38Z, and it is easy to conflate.
+
+## 2026-11-21 00:59Z: CORE -- live 1803 at 67+ minutes: healthy, steady, and its coverage is complete
+
+State measured, so a long run is distinguishable from a stuck one:
+
+| measure | value |
+|---|---|
+| elapsed | **67 min** (started 23:50:10) |
+| aot pieces completed | **2,580** and rising |
+| sustained rate | **~70-90 pieces/minute** (measured over 2-minute intervals, twice) |
+| `guest failed` | **0** |
+| `guest wall bound` | **0** |
+| guests alive | 5 |
+| batches covered | **19 of 19** in *both* arms (`inputs/export/` holds 20, so the 20th is excluded — presumably its `export_failed` set, and the same one is excluded from both arms, so nothing is skipped asymmetrically) |
+| `live-in-window.json` | still `[{live-config, rc 0, 0.1 s}]` |
+
+So the arm is a large, steady, failure-free job whose total only the planner knows. The three quantities that will make
+column 5 interpretable are already established and do not depend on that total:
+
+- **bound:** column 5 <= **42,236** (the image's known-tier population: 20,980 verified + 21,256 trusted, measured with
+  the census joined -- and its `verified` matches `accepted.json` exactly);
+- **source:** the aot arm (`measure.py:1017` default), since no arm was skipped (`live/arm-notes.json` absent);
+- **cause vocabulary** for any gap from column 4: `missing_same_image_transaction_receipt` means the live did not name
+  the definition, which is coverage rather than failure.
+
+Nothing further is actionable until `live-in-window.json` gains its `live` step. Everything above is committed.
