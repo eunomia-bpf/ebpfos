@@ -6645,3 +6645,35 @@ column 5 interpretable are already established and do not depend on that total:
   the definition, which is coverage rather than failure.
 
 Nothing further is actionable until `live-in-window.json` gains its `live` step. Everything above is committed.
+
+## 2026-11-21 01:03Z: CORE -- correcting "depth bounded at 2": it reaches 3, and `-rest` is a subdivision like `-part`
+
+My 00:47Z entry said the recursion was bounded at depth 2. It is not, and the error was counting only one of the two
+suffixes:
+
+```
+aot batch-018-c12-rest-rest-part01      done
+aot batch-005-c12-part01-part01-part01  done
+aot batch-004-c04-part01-rest-rest      done
+```
+`-rest` is the same kind of subdivision as `-partNN` -- the remainder of a cut piece -- so a depth count must include both.
+Recomputed over all labels counting `-part` **and** `-rest`:
+
+| subdivision depth | pieces |
+|---|---:|
+| 1 | 630 |
+| 2 | 1,661 |
+| 3 | 336 |
+
+So the recursion reaches **3**, and its depth follows how many times a piece still exceeded the guest's ceiling. The bound
+is whatever the definitions require, not a fixed 2 -- which is consistent with the piece count still climbing at ~89/min
+after 70 minutes.
+
+**This is the third inference I have had to correct about this arm** (after "17 x 14" and "max partNN + 1"), and the
+pattern in all three is the same: I treated a label or a count as if it carried information it does not. The measurements
+that survived every check are: unique labels, zero `guest failed`, zero `guest wall bound`, a sustained 70-90 pieces/minute,
+19 of 19 batches in both arms, and each piece bounded by `--timeout 900 + 60`. Completion is still only
+`live-in-window.json`'s `live` step.
+
+Guests are down to **1**, which is the first structural sign of the end rather than a rate change: the pool drains as the
+last pieces finish, and 1 guest means at most a few pieces remain.
