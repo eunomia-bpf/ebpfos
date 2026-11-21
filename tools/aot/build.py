@@ -234,8 +234,14 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
     producer = inputs/'lto-sections.so' if function_pass else plugin
     make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', f'-j{jobs}']
     original_pahole = pahole
-    if not link_only and pahole and native_ir:
-        pahole = native_storage_encoder(inputs, pahole, Path(native_ir).resolve())
+    if pahole and (native_ir or link_only):
+        # The AOT image must pass through the same storage completion as Native:
+        # bare pahole keeps one VAR per DWARF DIE, and a __weak/strong pair gives
+        # two DIEs at one address (measured: 12 pairs from a linked native image,
+        # 0 after completion). link.json carries the IR the native invocation
+        # captured, so the link-only path needs no new flag or input.
+        ir = native_ir or json.loads((inputs/'link.json').read_text())['native_ir']
+        pahole = native_storage_encoder(inputs, pahole, Path(ir).resolve())
     if pahole:
         make.append('PAHOLE='+str(Path(pahole).resolve()))
     if not link_only:
