@@ -9056,3 +9056,25 @@ All at `REV=<HEAD>` and the same `PERF_RUN` stamp with a `-b` suffix so they can
 
 **Decision recorded for future submissions:** chain a family to its own first job, not to every other family's last one -- the
 kvm group runs two at a time, so a linear chain across families buys nothing and multiplies one flake into thirteen.
+
+## 2026-11-21: KOPS -- census1802 case5 path/subsystem analysis completed; guest scope corrected
+
+Host reader1852 on phobos succeeded against the committed verification and
+compilation pages at3defefb2c8, preserving the live attempt's foreign dirty files.
+`experiments/case5-verified-view/census1802-analysis.md` and seven CSVs publish
+path totals, all path/subsystem groups, exact per-definition joins and1502 deltas.
+Union1368/2218=61.68%, trusted716, unknown134, absent206;1502 was1446/2226=64.96%
+(-3.28pp across different corpora). Kernelc6426300d8, census1802 Native guest,
+and relink1804 image are separately identified. The case5 card is in
+`docs/paper-milestones.md`; this changes no paper text or measurement definition.
+
+Actual guest gap:1838-1849 receipts all say DependencyFailed, with no case5
+execution. Their commands are the performance-profile matrix, not case5's native
+CVE/verified-view/trusted-service arms. Those profiles also need paired PERF_RUN
+paths; a different directory per native/aot/compare does not form a comparison.
+No case5 guest runner or retained0386/FUSE input was found in the case or staged
+workloads. Kernelc6426300d8 already has copy_up.c's unmapped-owner EOVERFLOW fix,
+so the planned vulnerable-native positive control remains unestablished. CORE's
+09:08 guest ownership remains recorded; do not interpret the completed path
+analysis, ordinary profile guests, or an absent exploit input as isolation proof.
+No duplicate profile jobs, new image, kernel change, compilation or check added.

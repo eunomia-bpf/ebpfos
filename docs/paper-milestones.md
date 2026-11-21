@@ -595,6 +595,36 @@ For each milestone, when reached:
   measured here — these runs establish the admission behaviour, not the
   agent's speed-up or the co-tenant's latency.
 
+## Case study 5 card: an untrusted container's verified view (KOPS, 2026-11-21)
+
+Question: the verified share of the container service paths, followed by the
+original plan's native attack, verified-view attack, and trusted-service arms.
+Kernel `c6426300d8`; image **04-isolation relink1804** (2026-11-21 07:14 UTC);
+verdicts **census1802**, committed publication `3defefb2c8`. The census ran on
+its own Native guest before the BTF-only relink; these identities are separate.
+
+Static result, from host table job1852: read/write/fsync/mmap **1217/2010
+(60.55%)**, copy-up **916/1519 (60.30%)**, lookup/permission **729/1218
+(59.85%)**, union **1368/2218 (61.68%)**. Union trusted716, unknown134,
+absent206, multiple0. The1502 union was1446/2226 (64.96%), a descriptive
+**-3.28pp** across different census corpora, not a causal verifier delta.
+Full path/subsystem counts, both vintages and per-definition evidence:
+[analysis](../experiments/case5-verified-view/census1802-analysis.md),
+[paths](../experiments/case5-verified-view/census1802-paths.csv),
+[subsystems](../experiments/case5-verified-view/census1802-subsystems.csv),
+[comparison](../experiments/case5-verified-view/census1802-vs1502.csv).
+The retained graph was not re-extracted from1804; dynamic closure is unmeasured.
+
+Guest status: **not executed**. CORE's1838-1849 all ended DependencyFailed;
+they are fork/file-stat profiles, not the three guest arms in case5/plan.md.
+The actual arms still require a retained copy-up reproducer, actual per-view
+execution evidence and a matched trusted-service run. No case5 guest runner or
+0386/FUSE input was found in the existing case or staged workloads. The pinned
+Native already rejects unmapped copy-up owners with EOVERFLOW; the plan's
+vulnerable positive control therefore remains unestablished. CORE owns guest
+execution in the current09:08 coordination. No new guest, rebuilt image or
+performance/isolation success is claimed by the completed static analysis.
+
 ## Case study 3 card: real-time and general-purpose processes on one kernel (USECASE, 2026-11-19)
 
 - **Status:** Retained earlier-isolation-image comparisons are complete.
