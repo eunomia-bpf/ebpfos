@@ -194,6 +194,17 @@ inductive Step (schema : TypedFields.Schema) (live : Nat → Nat → Prop) (comp
   | flush (s : State) (next : ConcurrentFields.Shared) (actual : X86TSO.Step s.shared none next) :
       Step schema live components s none {s with shared := next}
 
+theorem data_position {schema live components s u owner event}
+    (actual : Step schema live components s (some (.program owner (.data event))) u) (thread : Nat) :
+    (u.threads thread).control.pc + (u.threads thread).control.code.length =
+      (s.threads thread).control.pc + (s.threads thread).control.code.length := by
+  cases actual with
+  | program label next effect =>
+    by_cases same : thread = s.running (actor (.data event))
+    · subst thread
+      simpa [commit, put, take, view] using InterleavedCalls.data_position effect (actor (.data event))
+    · simp [commit, put, same]
+
 theorem preservation {schema live authority components s u event}
     (certified : InterleavedCalls.Certified schema authority components)
     (wf : WellFormed schema live authority components s) (actual : Step schema live components s event u) :

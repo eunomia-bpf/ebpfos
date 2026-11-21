@@ -2388,6 +2388,115 @@ locations below support the transcription only; no native execution is claimed.
 | `EBPFOS.FieldJIT.captured_execution` | same | Raw-certified finite global/migration run has original live/fixed captured traces and retained typing/metadata. | Initial source/selector/byte-image binding and explicit raw/environment evidence. |
 | `EBPFOS.FieldJIT.captured_run` | same | EVERY infinite turn has matching live/fixed captures, logical-owner contexts, typing and same physical projection. | Same named premises; real LLVM/JIT/CPU/task/context correspondence remains open. |
 
+## Proof increment: bpfel source bytes, migrating cursors and actual logical-thread PCs (2026-11-21)
+
+The EXISTING `EBPFOS.Scalar.Instruction` now has instructionBytes/instructionAt:
+the eight-byte bpfel layout, opcode byte, destination LOW nibble/source HIGH
+nibble, signed16 offset and unsigned32 immediate BIT PATTERN. The immediate's
+bits retain the existing Scalar convention; its signed meaning is instruction
+specific, not changed here. Bytes.byte and Bytes.read/word_bytes are reused;
+there is no second field representation or product parser. Encodable states
+the representation bounds for round-trip equality, not admission or a new
+runtime check. instructionAt is TOTAL on every byte string; its result always
+satisfies those bounds and re-encodes to the SAME eight fetched bytes, including
+negative offsets and all immediate bits. R0..R15 nibble representation does not
+expand FieldJIT's existing R0..R10 native register-map scope.
+
+Source navigation: Git object c6426300d8, include/uapi/linux/bpf.h:84-90,
+struct bpf_insn. The bpfel nibble/endian ABI interpretation is transcribed, not
+a mechanized C ABI or ELF parser proof. programBytes/Image additionally bind
+ONE immutable source byte image to an entire original raw instruction list.
+Length, head, tail and arbitrary source splits derive each instruction read at
+pc+8*prefix.length from that one image. Source instruction width is eight;
+native instruction widths remain the previous VARIABLE byte lengths. Actual
+LLVM/ELF extraction and association with a running native image remain inputs.
+
+FieldJIT.Located adds ONLY proof byte cursors beside the SAME previous Global
+machine. ByteStep field certificates read Scalar.instructionAt at that CPU's
+CURRENT cursor in ONE FIXED memory function; no unrelated raw instruction can
+be supplied per step. Actual raw79/7b bytes follow from the original certificate
+shape and the total codec inverse. Advance updates only the issuing cursor by8
+and invokes OLD consume; environment invokes OLD TSO effects; relocate invokes
+OLD migrate and moves cursors with its saved-context permutation. Physical
+memory and ALL physical CPU FIFOs are still those original effects. byte_step/
+execution/run erase instrumentation to the preceding CertifiedStep with SAME
+states' physical projections, events and derived field address/type evidence.
+
+The PC connection is DERIVED. Core.InterleavedCalls.data_position and
+ThreadScheduling.data_position preserve pc+remaining source code length for
+ordinary data effects and every saved logical thread. ByteStep similarly
+preserves byteCursor+8*remaining native FIELD INSTRUCTION COUNT, modulo the
+original context permutation. SchedulerRelated already fixes source field-code
+length plus the logical-thread continuation. scheduler_position includes both
+original scheduler steps and its existing unchanged idle case. Combining these
+identities derives Positioned: cursor(cpu)=origin(runningOwner)+8*ACTUAL saved
+source PC. Only its INITIAL binding and per-thread origins are supplied; no
+per-turn PC alignment or successor relation is assumed. byte_run_positions
+applies to the SAME supplied source stream, and byte_captured_run constructs
+the original live/fixed captured stream THEN derives this position relation at
+EVERY turn via its original scheduler projection, including idle positions.
+The finite captured theorem retains the prior final typing/context/metadata
+result; byte_position separately proves position preservation for each paired
+native/source transition. No finite test is promoted to an infinite proof.
+
+All existing authority/register/live/component/source-head evidence,
+initial per-CPU native code images/Fits/Separated/buffer protection and original
+environment code/type relies remain. Source image/cursor origins must actually
+name the relevant compiled component, and native canonical heads must come
+from the real JIT. Raw source bytes are an IMMUTABLE proof input; this does not
+prove native patching, dispatch, code publication or I-cache synchronization.
+Native context migration is still a model permutation, not context-switch
+assembly. LLVM/JIT C correctness, real verifier/source invariants, native task/
+capture/queue/allocator representation, CALL/return/branch/locked-register
+effects and changing layout/lifetime correspondence remain open. No new
+product parser/check/gate/refusal, ABI, ISA effect or scheduler is installed;
+none of the five full concrete gaps is claimed closed.
+
+Focused Core.InterleavedCalls, Core.ThreadScheduling, Instances.EBPFOS.Scalar
+and Instances.EBPFOS.FieldJIT --wfail PASS on existing Lean4.19.0 with
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+push. Adds31theorems:2Core,14Scalar,15FieldJIT; total160Leanfiles/1459theorem/
+lemma declarations. No new module/library/project axiom/sorry, image/kernel
+build, native/guest/census rerun, paper/design edit, audit or additional lane.
+No case5 inputs were supplied in this step.
+
+All rows below use those focused targets and the full Replacement proof build;
+the source line citation supports transcription only, not native execution.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `InterleavedCalls.data_position` | `Core/InterleavedCalls.lean` | Every ordinary data step preserves PC+remaining code length for every CPU context. | Original field/environment effects; no CALL/return claim. |
+| `ThreadScheduling.data_position` | `Core/ThreadScheduling.lean` | The same endpoint is preserved for EVERY saved logical thread. | Original commit/owner projection and data step. |
+| `EBPFOS.Scalar.instruction_bytes_length` | `Instances/EBPFOS/Scalar.lean` | Exactly eight bpfel bytes per original instruction. | Supplied source ABI interpretation. |
+| `EBPFOS.Scalar.half_bytes` | same | Two existing byte extractions reconstruct the entire unsigned16 value. | Bitvector arithmetic, independent of execution. |
+| `EBPFOS.Scalar.fetched_instruction` | same | Fetched encoded bytes decode to the SAME original fields, including signed offset. | Representation bounds; not verifier admission. |
+| `EBPFOS.Scalar.instruction_at_encodable` | same | Every total decoded byte string has representable fields. | Every byte pattern; no rejection/check added. |
+| `EBPFOS.Scalar.instruction_at_fetched` | same | Every decoded instruction re-encodes to exactly its eight original bytes. | Fixed source byte memory, all bit patterns. |
+| `EBPFOS.Scalar.fetched_iff` | same | Exact byte fetch and field equality are equivalent for representable raw instructions. | Bounds and same cursor/image. |
+| `EBPFOS.Scalar.fetched_unique` | same | One fetched byte window identifies only one representable original instruction. | No actual ELF/native-image identity inferred. |
+| `EBPFOS.Scalar.fetched_frame` | same | Retaining the eight bytes retains the instruction fetch. | Explicit byte equality, not code patching safety. |
+| `EBPFOS.Scalar.program_bytes_cons` | same | Existing list head encoding composes with its tail. | Source list/byte layout only. |
+| `EBPFOS.Scalar.program_bytes_length` | same | Full raw image length is8*instruction count. | Native length remains variable. |
+| `EBPFOS.Scalar.image_head` | same | One whole source image derives its head fetch. | Original supplied immutable Image. |
+| `EBPFOS.Scalar.image_tail` | same | Tail image follows at current source PC+8. | Same whole image, no re-parsing/external oracle. |
+| `EBPFOS.Scalar.image_suffix` | same | Every source split has image at pc+8*prefix length. | Original source list and image binding. |
+| `EBPFOS.Scalar.image_instruction` | same | Any representable instruction at any source split decodes from the initial image. | ELF extraction and native association remain external. |
+| `EBPFOS.FieldJIT.advance_position` | `Instances/EBPFOS/FieldJIT.lean` | Field issue advances its actual raw byte cursor by8. | Proof instrumentation invokes OLD consume. |
+| `EBPFOS.FieldJIT.advance_other` | same | Every other source cursor is retained by that issue. | CPU identities unchanged by issue. |
+| `EBPFOS.FieldJIT.relocate_twice` | same | Original context swap moves cursors involutively with saved contexts. | Model migration, not context-save assembly. |
+| `EBPFOS.FieldJIT.load_fetched` | same | Certificate on current decoded instruction derives its exact original79 bytes. | Same original authority/address/range certificate. |
+| `EBPFOS.FieldJIT.store_fetched` | same | Current decoded STORE certificate derives exact7b operand bytes. | Original certificate and unsigned immediate-bit convention. |
+| `EBPFOS.FieldJIT.byte_step` | same | Actual cursor-indexed field step erases to OLD CertifiedStep. | Fixed source image/current cursor, original source/environment evidence. |
+| `EBPFOS.FieldJIT.byte_execution` | same | Finite instrumentation erasure preserves the entire event trace and physical endpoints. | Actual byte-indexed execution. |
+| `EBPFOS.FieldJIT.byte_run` | same | Infinite erasure retains every physical state/event at every turn. | No fairness/termination inferred. |
+| `EBPFOS.FieldJIT.byte_extent` | same | Byte cursor+8*remaining FIELD count follows actual context permutation. | Native FIELD count, not native byte length. |
+| `EBPFOS.FieldJIT.scheduler_position` | same | Matching scheduler steps/idles derive owner permutation and per-thread source endpoint preservation. | Actual original scheduler step/unchanged idle. |
+| `EBPFOS.FieldJIT.scheduler_code_length` | same | Existing full relation fixes actual saved source length to native field count+logical continuation length. | SchedulerRelated and actual owner, no independent guessed PC. |
+| `EBPFOS.FieldJIT.byte_position` | same | Native/source transition and previous relations derive next raw cursor=origin+8*actual saved PC. | INITIAL position relation, same actual source transition and context relations. |
+| `EBPFOS.FieldJIT.byte_run_positions` | same | Same coherent source/native runs retain actual logical PC binding at EVERY turn. | Initial origins/position relation, actual related runs. |
+| `EBPFOS.FieldJIT.byte_captured_execution` | same | Fixed raw-image finite execution has old live/fixed captured traces, typing and unchanged metadata. | Named initial source/native image and environment relies. |
+| `EBPFOS.FieldJIT.byte_captured_run` | same | Constructs original live/fixed infinite stream and derives byte/logical-PC correspondence on that SAME stream. | Only initial cursor origins/binding added; real compiler/CPU/runtime bridges still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

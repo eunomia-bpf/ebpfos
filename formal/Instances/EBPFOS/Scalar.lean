@@ -15,6 +15,156 @@ structure Instruction where
 abbrev Program := List Instruction
 abbrev Word := BitVec 64
 
+/-- The bpfel eight-byte struct bpf_insn layout. Immediate is the unsigned
+32-bit bit pattern used by the existing instruction model; offset is signed.
+These are proof definitions, not a parser installed in the toolchain. -/
+def instructionBytes (raw : Instruction) : List Bytes.Byte :=
+  [BitVec.ofNat 8 raw.opcode, BitVec.ofNat 8 (raw.destination + 16 * raw.source),
+    Bytes.byte (BitVec.ofInt 16 raw.offset) 0, Bytes.byte (BitVec.ofInt 16 raw.offset) 1,
+    Bytes.byte (BitVec.ofNat 32 raw.immediate) 0, Bytes.byte (BitVec.ofNat 32 raw.immediate) 1,
+    Bytes.byte (BitVec.ofNat 32 raw.immediate) 2, Bytes.byte (BitVec.ofNat 32 raw.immediate) 3]
+
+def instructionAt (memory : Bytes.Memory) (pc : Nat) : Instruction :=
+  ⟨(memory pc).toNat, (memory (pc + 1)).toNat % 16, (memory (pc + 1)).toNat / 16,
+    (BitVec.ofNat 16 ((memory (pc + 2)).toNat + 256 * (memory (pc + 3)).toNat)).toInt,
+    (Bytes.read memory (pc + 4)).toNat⟩
+
+def Encodable (raw : Instruction) : Prop :=
+  raw.opcode < 256 ∧ raw.destination < 16 ∧ raw.source < 16 ∧
+    -32768 ≤ raw.offset ∧ raw.offset < 32768 ∧ raw.immediate < 2^32
+
+def Fetched (memory : Bytes.Memory) (pc : Nat) (raw : Instruction) : Prop :=
+  ∀ index, index < 8 → memory (pc + index) = (instructionBytes raw)[index]!
+
+theorem instruction_bytes_length (raw : Instruction) : (instructionBytes raw).length = 8 := rfl
+
+theorem half_bytes (value : BitVec 16) :
+    (Bytes.byte value 0).toNat + 256 * (Bytes.byte value 1).toNat = value.toNat := by
+  have bound := value.isLt
+  simp [Bytes.byte, BitVec.toNat_ofNat]
+  omega
+
+theorem fetched_instruction (memory : Bytes.Memory) (pc : Nat) (raw : Instruction)
+    (valid : Encodable raw) (fetched : Fetched memory pc raw) : instructionAt memory pc = raw := by
+  have h0 := fetched 0 (by decide)
+  have h1 := fetched 1 (by decide)
+  have h2 := fetched 2 (by decide)
+  have h3 := fetched 3 (by decide)
+  have h4 := fetched 4 (by decide)
+  have h5 := fetched 5 (by decide)
+  have h6 := fetched 6 (by decide)
+  have h7 := fetched 7 (by decide)
+  simp only [instructionBytes, List.getElem!_cons_zero, List.getElem!_cons_succ, Nat.add_zero] at h0 h1 h2 h3 h4 h5 h6 h7
+  have registerBound : raw.destination + 16 * raw.source < 256 := by
+    have := valid.2.1; have := valid.2.2.1; omega
+  have destination : (raw.destination + 16 * raw.source) % 16 = raw.destination := by
+    have := valid.2.1; omega
+  have source : (raw.destination + 16 * raw.source) / 16 = raw.source := by
+    have := valid.2.1; omega
+  have offset : (BitVec.ofInt 16 raw.offset).toInt = raw.offset :=
+    BitVec.toInt_ofInt_eq_self (by decide) (by have := valid.2.2.2.1; omega)
+      (by have := valid.2.2.2.2.1; omega)
+  have immediate := Bytes.word_bytes (BitVec.ofNat 32 raw.immediate)
+  simp only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt valid.2.2.2.2.2] at immediate
+  unfold instructionAt
+  simp only [h0, h1, h2, h3, Bytes.read_toNat, Bytes.readNat, Nat.add_assoc]
+  simp only [show 4 + 1 = 5 from rfl, show 4 + 2 = 6 from rfl, show 4 + 3 = 7 from rfl,
+    h4, h5, h6, h7, half_bytes, BitVec.ofNat_toNat, offset, immediate,
+    BitVec.toNat_ofNat, Nat.mod_eq_of_lt valid.1, Nat.mod_eq_of_lt registerBound, destination, source]
+  simp [offset]
+
+theorem instruction_at_encodable (memory : Bytes.Memory) (pc : Nat) : Encodable (instructionAt memory pc) := by
+  have opcode := (memory pc).isLt
+  have registers := (memory (pc + 1)).isLt
+  have offsetLower := BitVec.le_toInt (BitVec.ofNat 16 ((memory (pc + 2)).toNat + 256 * (memory (pc + 3)).toNat))
+  have offsetUpper := BitVec.toInt_lt (x := BitVec.ofNat 16 ((memory (pc + 2)).toNat + 256 * (memory (pc + 3)).toNat))
+  have immediate := (Bytes.read memory (pc + 4)).isLt
+  unfold Encodable instructionAt
+  simp only
+  omega
+
+theorem instruction_at_fetched (memory : Bytes.Memory) (pc : Nat) :
+    Fetched memory pc (instructionAt memory pc) := by
+  intro index small
+  have b1 := (memory (pc + 1)).isLt
+  have b2 := (memory (pc + 2)).isLt
+  have b3 := (memory (pc + 3)).isLt
+  have b4 := (memory (pc + 4)).isLt
+  have b5 := (memory (pc + 5)).isLt
+  have b6 := (memory (pc + 6)).isLt
+  have b7 := (memory (pc + 7)).isLt
+  have cases : index = 0 ∨ index = 1 ∨ index = 2 ∨ index = 3 ∨
+      index = 4 ∨ index = 5 ∨ index = 6 ∨ index = 7 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals simp only [instructionBytes, instructionAt, List.getElem!_cons_zero, List.getElem!_cons_succ,
+    BitVec.ofInt_toInt, BitVec.ofNat_toNat, BitVec.setWidth_eq, Nat.add_zero]
+  all_goals apply BitVec.eq_of_toNat_eq
+  all_goals simp [Bytes.byte, Bytes.read_toNat, Bytes.readNat, Nat.add_assoc, BitVec.toNat_ofNat]
+  all_goals omega
+
+theorem fetched_iff (memory : Bytes.Memory) (pc : Nat) (raw : Instruction) (valid : Encodable raw) :
+    Fetched memory pc raw ↔ instructionAt memory pc = raw := by
+  constructor
+  · exact fetched_instruction memory pc raw valid
+  · intro same
+    rw [← same]
+    exact instruction_at_fetched memory pc
+
+theorem fetched_unique {memory pc one two} (left : Fetched memory pc one) (right : Fetched memory pc two)
+    (first : Encodable one) (second : Encodable two) : one = two :=
+  (fetched_instruction memory pc one first left).symm.trans (fetched_instruction memory pc two second right)
+
+theorem fetched_frame (before after : Bytes.Memory) (pc : Nat) (raw : Instruction)
+    (fetched : Fetched before pc raw)
+    (same : ∀ index, index < 8 → after (pc + index) = before (pc + index)) : Fetched after pc raw :=
+  fun index small => (same index small).trans (fetched index small)
+
+def programBytes (program : Program) : List Bytes.Byte := program.flatMap instructionBytes
+
+/-- One immutable raw source image. ELF extraction and association with the
+compiled native image remain supplied interfaces, not inferred from this map. -/
+def Image (memory : Bytes.Memory) (pc : Nat) (program : Program) : Prop :=
+  ∀ index, index < (programBytes program).length → memory (pc + index) = (programBytes program)[index]!
+
+theorem program_bytes_cons (raw : Instruction) (rest : Program) :
+    programBytes (raw :: rest) = instructionBytes raw ++ programBytes rest := rfl
+
+theorem program_bytes_length (program : Program) : (programBytes program).length = 8 * program.length := by
+  induction program with
+  | nil => rfl
+  | cons raw rest ih => simp [program_bytes_cons, instruction_bytes_length, ih, Nat.mul_add, Nat.add_comm]
+
+theorem image_head (memory : Bytes.Memory) (pc : Nat) (raw : Instruction) (rest : Program)
+    (image : Image memory pc (raw :: rest)) : Fetched memory pc raw := by
+  intro index small
+  rw [image index (by rw [program_bytes_length]; simp; omega), program_bytes_cons]
+  simp only [List.getElem!_eq_getElem?_getD,
+    List.getElem?_append_left (l₂ := programBytes rest) (by simpa [instruction_bytes_length] using small : index < (instructionBytes raw).length)]
+
+theorem image_tail (memory : Bytes.Memory) (pc : Nat) (raw : Instruction) (rest : Program)
+    (image : Image memory pc (raw :: rest)) : Image memory (pc + 8) rest := by
+  intro index small
+  have total : 8 + index < (programBytes (raw :: rest)).length := by
+    rw [program_bytes_cons, List.length_append, instruction_bytes_length]; omega
+  rw [show pc + 8 + index = pc + (8 + index) by omega, image _ total, program_bytes_cons]
+  simp only [List.getElem!_eq_getElem?_getD,
+    List.getElem?_append_right (l₁ := instructionBytes raw) (l₂ := programBytes rest) (by simp [instruction_bytes_length] : (instructionBytes raw).length ≤ 8 + index),
+    instruction_bytes_length, Nat.add_sub_cancel_left]
+
+theorem image_suffix (memory : Bytes.Memory) (pc : Nat) (earlier later : Program)
+    (image : Image memory pc (earlier ++ later)) : Image memory (pc + 8 * earlier.length) later := by
+  induction earlier generalizing pc with
+  | nil => simpa using image
+  | cons raw rest ih =>
+    have tail := ih (pc + 8) (image_tail memory pc raw (rest ++ later) image)
+    simpa [List.length_cons, Nat.mul_add, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using tail
+
+theorem image_instruction (memory : Bytes.Memory) (pc : Nat) (earlier later : Program) (raw : Instruction)
+    (image : Image memory pc (earlier ++ raw :: later)) (valid : Encodable raw) :
+    instructionAt memory (pc + 8 * earlier.length) = raw :=
+  fetched_instruction memory _ raw valid
+    (image_head memory _ raw later (image_suffix memory pc earlier (raw :: later) image))
+
 def move (wide : Bool) (value : Nat) : Instruction :=
   ⟨if wide then 0xb7 else 0xb4, 0, 0, 0, value⟩
 def exit : Instruction := ⟨0x95, 0, 0, 0, 0⟩

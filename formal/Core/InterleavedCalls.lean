@@ -150,6 +150,23 @@ inductive Step (schema : Schema) (live : Nat → Nat → Prop) (components : Com
       (rely : ConcurrentFields.Written (fun address => Accepts live (schema address)) event) :
       Step schema live components s (event.map Observation.data) {s with data := {s.data with shared := next}}
 
+/-- Ordinary data effects preserve each continuation's endpoint. This is an
+instruction-position identity, independent of heap/register typing. -/
+theorem data_position {schema live components s u event}
+    (actual : Step schema live components s (some (.data event)) u) (cpu : Nat) :
+    (u.control cpu).pc + (u.control cpu).code.length =
+      (s.control cpu).pc + (s.control cpu).code.length := by
+  generalize observed : some (Observation.data event) = label at actual
+  cases actual with
+  | field actor instruction rest head =>
+    by_cases same : cpu = actor
+    · subst cpu
+      simp [fieldStep, put, head, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    · simp [fieldStep, put, same]
+  | environment => rfl
+  | call => cases observed
+  | exit => cases observed
+
 theorem field_preservation {schema live authority components} (s : State) (cpu : Nat)
     (instruction : TypedFields.Instruction) (rest : List Instruction)
     (wf : WellFormed schema live authority components s)

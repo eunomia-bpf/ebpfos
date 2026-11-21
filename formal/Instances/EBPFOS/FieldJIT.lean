@@ -274,4 +274,254 @@ theorem captured_run {Context : Type} (schema : Schema) (live : Nat → Nat → 
   exact FieldProgram.captured_scheduled_run schema live authority components address states labels selector continuations
     certified wf typed initial erased.1 related erased.2
 
+/-- Source byte cursors are proof instrumentation. The second projection is
+the SAME physical global machine. A cursor follows its saved context, whereas
+the original CPU FIFOs remain at their physical CPU. -/
+abbrev Located := (Nat → Nat) × Global
+
+def advance (s : Located) (cpu : Nat) (instruction : FieldProgram.Instruction)
+    (rest : List FieldProgram.Instruction) : Located :=
+  (put s.1 cpu (s.1 cpu + 8), X86Program.consume FieldProgram.native s.2 cpu instruction rest)
+
+def relocate (s : Located) (one two : Nat) : Located :=
+  (fun cpu => s.1 (ThreadScheduling.swap one two cpu), X86Program.migrate s.2 one two)
+
+theorem advance_position (s : Located) (cpu : Nat) (instruction : FieldProgram.Instruction)
+    (rest : List FieldProgram.Instruction) : (advance s cpu instruction rest).1 cpu = s.1 cpu + 8 := by
+  simp [advance, put]
+
+theorem advance_other (s : Located) (cpu other : Nat) (instruction : FieldProgram.Instruction)
+    (rest : List FieldProgram.Instruction) (different : other ≠ cpu) :
+    (advance s cpu instruction rest).1 other = s.1 other := by simp [advance, put, different]
+
+theorem relocate_twice (s : Located) (one two : Nat) : relocate (relocate s one two) one two = s := by
+  apply Prod.ext
+  · funext cpu
+    simp [relocate, ThreadScheduling.swap_twice]
+  · exact X86Program.migrate_twice s.2 one two
+
+theorem load_fetched (memory : Bytes.Memory) (pc : Nat) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (s : Replacement.TypedFields.Machine) (target base offset address : Nat)
+    (certificate : TypedFields.LoadCertificate (Scalar.instructionAt memory pc) schema authority types s
+      target base offset address) : Scalar.Fetched memory pc ⟨0x79, target, base, Int.ofNat offset, 0⟩ := by
+  rw [← certificate.1]
+  exact Scalar.instruction_at_fetched memory pc
+
+theorem store_fetched (memory : Bytes.Memory) (pc : Nat) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (s : Replacement.TypedFields.Machine) (base source offset address : Nat)
+    (certificate : TypedFields.StoreCertificate (Scalar.instructionAt memory pc) schema authority types s
+      base source offset address) : Scalar.Fetched memory pc ⟨0x7b, base, source, Int.ofNat offset, 0⟩ := by
+  rw [← certificate.1]
+  exact Scalar.instruction_at_fetched memory pc
+
+/-- Every field certificate is attached to the instruction read at the actual
+cursor in ONE immutable bpfel byte image. Source heads, initial image binding,
+authority/types and environment relies remain explicit. This relation adds
+proof cursors only; all effects use the original consume/environment/migrate. -/
+inductive ByteStep (memory : Bytes.Memory) (schema : Schema) (live : Nat → Nat → Prop) :
+    Located → Option X86Program.ScheduledEvent → Located → Prop where
+  | load (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
+      (target base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+      (head : (s.2.contexts cpu).1 = FieldJIT.load target base offset cell :: rest)
+      (certificate : TypedFields.LoadCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
+        (TypedFields.nativeView (X86Store.view s.2.memory cpu (s.2.contexts cpu).2))
+        target.val base.val offset (NativeCells.address cell).toNat) :
+      ByteStep memory schema live s (some (.memory (.load cpu cell (X86TSO.read s.2.memory cpu cell))))
+        (advance s cpu (FieldJIT.load target base offset cell) rest)
+  | store (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
+      (source base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+      (head : (s.2.contexts cpu).1 = FieldJIT.store source base offset cell :: rest)
+      (certificate : TypedFields.StoreCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
+        (TypedFields.nativeView (X86Store.view s.2.memory cpu (s.2.contexts cpu).2))
+        base.val source.val offset (NativeCells.address cell).toNat)
+      (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.2.contexts cpu).2))
+      (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s.2))
+        (some (.store cpu cell.val ((s.2.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
+      ByteStep memory schema live s
+        (some (.memory (.store cpu cell ((s.2.contexts cpu).2.registers (ImmediateJIT.registerMap source)))))
+        (advance s cpu (FieldJIT.store source base offset cell) rest)
+  | environment (s : Located) (physical : NativeCells.Machine) (event)
+      (actual : X86TSO.Step s.2.memory event physical)
+      (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s.2)) (event.map NativeCells.logicalEvent))
+      (written : ConcurrentFields.Written (fun point => Accepts live (NativeCells.indexedSchema schema point)) (event.map NativeCells.logicalEvent)) :
+      ByteStep memory schema live s (event.map X86Program.ScheduledEvent.memory) (s.1, {s.2 with memory := physical})
+  | migration (s : Located) (one two : Nat) :
+      ByteStep memory schema live s (some (.migration one two)) (relocate s one two)
+
+theorem byte_step {memory schema live before after event}
+    (actual : ByteStep memory schema live before event after) : CertifiedStep schema live before.2 event after.2 := by
+  cases actual with
+  | load cpu authority types target base offset cell rest head certificate =>
+    exact .load before.2 cpu _ authority types target base offset cell rest head certificate
+  | store cpu authority types source base offset cell rest head certificate registers code =>
+    exact .store before.2 cpu _ authority types source base offset cell rest head certificate registers code
+  | environment physical event actual code written => exact .environment before.2 physical event actual code written
+  | migration one two => exact .migration before.2 one two
+
+theorem byte_execution {memory schema live before after trace}
+    (actual : Execution (ByteStep memory schema live) before trace after) :
+    Execution (CertifiedStep schema live) before.2 trace after.2 := by
+  induction actual with
+  | nil => exact .nil _
+  | cons first rest ih => exact .cons (byte_step first) ih
+
+theorem byte_run {memory schema live} (states : Nat → Located) (labels : Nat → Option X86Program.ScheduledEvent)
+    (actual : Run (ByteStep memory schema live) states labels) :
+    Run (CertifiedStep schema live) (fun turn => (states turn).2) labels := fun turn => byte_step (actual turn)
+
+def positionCPU : Option X86Program.ScheduledEvent → Nat → Nat
+  | some (.migration one two), cpu => ThreadScheduling.swap one two cpu
+  | _, cpu => cpu
+
+theorem byte_extent {memory schema live before after event}
+    (actual : ByteStep memory schema live before event after) (other : Nat) :
+    after.1 other + 8 * (after.2.contexts other).1.length =
+      before.1 (positionCPU event other) + 8 * (before.2.contexts (positionCPU event other)).1.length := by
+  cases actual with
+  | load cpu authority types target base offset cell rest head certificate =>
+    by_cases same : other = cpu
+    · subst other
+      simp [advance, X86Program.consume, put, head, positionCPU, Nat.mul_add,
+        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    · simp [advance, X86Program.consume, put, same, positionCPU]
+  | store cpu authority types source base offset cell rest head certificate registers code =>
+    by_cases same : other = cpu
+    · subst other
+      simp [advance, X86Program.consume, put, head, positionCPU, Nat.mul_add,
+        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    · simp [advance, X86Program.consume, put, same, positionCPU]
+  | environment physical event actual code written => cases event <;> rfl
+  | migration one two => rfl
+
+theorem scheduler_position {schema live components before after event}
+    (actual : RuleTSO.WithIdle (ThreadScheduling.Step schema live components) before (FieldProgram.scheduledLabel before event) after)
+    (cpu thread : Nat) :
+    after.running cpu = before.running (positionCPU event cpu) ∧
+      (after.threads thread).control.pc + (after.threads thread).control.code.length =
+        (before.threads thread).control.pc + (before.threads thread).control.code.length := by
+  rcases actual with ⟨silent, same⟩ | actual
+  · subst after
+    cases event with
+    | none => exact ⟨rfl, rfl⟩
+    | some event => simp [FieldProgram.scheduledLabel] at silent
+  cases event with
+  | none => cases actual; exact ⟨rfl, rfl⟩
+  | some event =>
+    cases event with
+    | memory event =>
+      have extent := ThreadScheduling.data_position actual thread
+      have running : after.running = before.running := by
+        generalize observed : FieldProgram.scheduledLabel before (some (.memory event)) = label at actual
+        cases actual with
+        | program => rfl
+        | switch => cases observed
+        | migrate => cases observed
+        | flush => cases observed
+      exact ⟨congrFun running cpu, extent⟩
+    | migration one two => cases actual; exact ⟨rfl, rfl⟩
+
+theorem scheduler_code_length (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (model : ThreadScheduling.State) (physical : Global)
+    (related : FieldProgram.SchedulerRelated continuations model physical) (cpu : Nat) :
+    (model.threads (model.running cpu)).control.code.length =
+      (physical.contexts cpu).1.length + (continuations (model.running cpu)).length := by
+  have same := congrArg List.length (related.2 cpu).2
+  simpa [ThreadScheduling.view, FieldProgram.code] using same
+
+def Positioned (origins : Nat → Nat) (model : ThreadScheduling.State) (s : Located) : Prop :=
+  ∀ cpu, s.1 cpu = origins (model.running cpu) + 8 * (model.threads (model.running cpu)).control.pc
+
+/-- The byte cursor is related to the SAME source thread's actual PC, not to
+an independent guessed counter. Initial thread origins remain supplied. -/
+theorem byte_position {memory schema live components before after event}
+    (actual : ByteStep memory schema live before event after)
+    (model next : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (source : RuleTSO.WithIdle (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) model (FieldProgram.scheduledLabel model event) next)
+    (related : FieldProgram.SchedulerRelated continuations model before.2)
+    (nextRelated : FieldProgram.SchedulerRelated continuations next after.2)
+    (origins : Nat → Nat) (initial : Positioned origins model before) : Positioned origins next after := by
+  intro cpu
+  have extent := byte_extent actual cpu
+  have owner := (scheduler_position source cpu (model.running (positionCPU event cpu))).1
+  have sourceExtent := (scheduler_position source cpu (model.running (positionCPU event cpu))).2
+  have oldLength := scheduler_code_length continuations model before.2 related (positionCPU event cpu)
+  have newLength := scheduler_code_length continuations next after.2 nextRelated cpu
+  have start := initial (positionCPU event cpu)
+  rw [owner] at newLength ⊢
+  omega
+
+theorem byte_run_positions {memory schema live components} (states : Nat → Located)
+    (models : Nat → ThreadScheduling.State) (labels : Nat → Option X86Program.ScheduledEvent)
+    (actual : Run (ByteStep memory schema live) states labels)
+    (source : Run (RuleTSO.WithIdle (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components)) models
+      (fun turn => FieldProgram.scheduledLabel (models turn) (labels turn)))
+    (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (related : ∀ turn, FieldProgram.SchedulerRelated continuations (models turn) (states turn).2)
+    (origins : Nat → Nat) (initial : Positioned origins (models 0) (states 0)) :
+    ∀ turn, Positioned origins (models turn) (states turn) := by
+  intro turn
+  induction turn with
+  | zero => exact initial
+  | succ turn ih =>
+    exact byte_position (actual turn) (models turn) (models (turn + 1)) continuations
+      (source turn) (related turn) (related (turn + 1)) origins ih
+
+theorem byte_captured_execution {Context : Type} (memory : Bytes.Memory) (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)
+    {before after trace} (selector : ScheduledSelection.State Context)
+    (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (ready : X86Program.GlobalReady FieldProgram.native before.2) (actual : Execution (ByteStep memory schema live) before trace after)
+    (related : FieldProgram.SchedulerRelated continuations selector.resource before.2) :
+    ∃ final sourceTrace,
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector
+        (sourceTrace.map ScheduledSelection.Observation.machine) final ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) selector
+        (sourceTrace.map ScheduledSelection.Observation.machine) final ∧
+      FieldProgram.TraceMatches trace sourceTrace ∧ FieldProgram.SchedulerRelated continuations final.resource after.2 ∧
+      RuleSelection.WellFormed final ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components final.resource ∧
+      X86Program.GlobalReady FieldProgram.native after.2 ∧ NativeCells.Typed schema live after.2.memory ∧
+      final.active = selector.active ∧ final.queued = selector.queued ∧
+      final.origins = selector.origins ∧ final.resident = selector.resident :=
+  captured_execution schema live authority components address selector continuations certified wf typed ready (byte_execution actual) related
+
+theorem byte_captured_run {Context : Type} (memory : Bytes.Memory) (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)
+    (states : Nat → Located) (labels : Nat → Option X86Program.ScheduledEvent) (selector : ScheduledSelection.State Context)
+    (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (initial : X86Program.GlobalReady FieldProgram.native (states 0).2) (actual : Run (ByteStep memory schema live) states labels)
+    (related : FieldProgram.SchedulerRelated continuations selector.resource (states 0).2)
+    (origins : Nat → Nat) (positions : Positioned origins selector.resource (states 0)) :
+    ∃ models : Nat → ScheduledSelection.State Context, models 0 = selector ∧
+      Run (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) models
+        (fun turn => (FieldProgram.scheduledLabel (models turn).resource (labels turn)).map ScheduledSelection.Observation.machine) ∧
+      Run (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) models
+        (fun turn => (FieldProgram.scheduledLabel (models turn).resource (labels turn)).map ScheduledSelection.Observation.machine) ∧
+      (∀ turn, FieldProgram.SchedulerRelated continuations (models turn).resource (states turn).2) ∧
+      (∀ turn, Positioned origins (models turn).resource (states turn)) ∧
+      (∀ turn, RuleSelection.WellFormed (models turn)) ∧
+      (∀ turn, ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components (models turn).resource) ∧
+      (∀ turn, X86Program.GlobalReady FieldProgram.native (states turn).2) ∧ (∀ turn, NativeCells.Typed schema live (states turn).2.memory) ∧
+      (∀ turn, (models turn).active = selector.active ∧ (models turn).queued = selector.queued ∧
+        (models turn).origins = selector.origins ∧ (models turn).resident = selector.resident) ∧
+      Run (RuleTSO.WithIdle X86TSO.Step) (fun turn => (states turn).2.memory) (fun turn => X86Program.memoryLabel (labels turn)) := by
+  obtain ⟨models, start, liveRun, fixedRun, allRelated, formed, allTyped, allReady, physicalTyped, metadata, physicalRun⟩ :=
+    captured_run schema live authority components address (fun turn => (states turn).2) labels selector continuations
+      certified wf typed initial (byte_run states labels actual) related
+  have projected : Run (RuleTSO.WithIdle (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components))
+      (fun turn => (models turn).resource) (fun turn => FieldProgram.scheduledLabel (models turn).resource (labels turn)) := by
+    intro turn
+    have step := ScheduledSelection.scheduler_step (liveRun turn)
+    cases mapped : FieldProgram.scheduledLabel (models turn).resource (labels turn) <;>
+      simpa [ScheduledSelection.schedulerLabel, mapped] using step
+  have initialPosition : Positioned origins (models 0).resource (states 0) := by simpa [start] using positions
+  have allPositions := byte_run_positions states (fun turn => (models turn).resource) labels actual projected
+    continuations allRelated origins initialPosition
+  exact ⟨models, start, liveRun, fixedRun, allRelated, allPositions, formed, allTyped, allReady, physicalTyped, metadata, physicalRun⟩
+
 end Replacement.EBPFOS.FieldJIT
