@@ -72,7 +72,7 @@ def main(argv):
     # workload there, so a bare manifest is a usage error (exit 2).
     launch = ('mkdir -p /output\n'
               '/cand/image-link --result /output/transaction.json /cand/image.tsv '
-              '-- /bin/true '
+              '-- /bin/busybox true '
               '> /output/link.out 2>/output/controller.stderr\n'
               'echo $? > /output/link.rc\n')
 
