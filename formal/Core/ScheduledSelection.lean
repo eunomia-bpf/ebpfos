@@ -199,6 +199,57 @@ theorem joint_execution {Context schema live authority components address s u tr
   ⟨(consistency wf run).1, typed_execution certified typed run, (consistency wf run).2,
     scheduler_execution run, memory_execution run⟩
 
+/-- A real data/background step followed by the ORIGINAL selected CALL. Only
+the selected task's local state advances; captures and queued work are kept.
+The source resource changes are actual old scheduler steps, not a desired
+post-state bridge. -/
+theorem background_selected_call {Context schema live authority components address}
+    (s : State Context) (innerContext : Context) (cpu : Nat) (task : RuleSelection.Task)
+    (entry : Entry) (provider : Provider) (dataEvent : ConcurrentFields.Observation)
+    (middle final : ThreadScheduling.State)
+    (certified : InterleavedCalls.Certified schema authority components)
+    (wf : RuleSelection.WellFormed s) (typed : ThreadScheduling.WellFormed schema live authority components s.resource)
+    (active : s.active (s.resource.running cpu) = some task)
+    (selected : RuleSelection.resolve .live s task entry = some provider)
+    (metadata : ThreadScheduling.Step schema live components s.resource
+      (some (.program (s.resource.running cpu) (.data dataEvent))) middle)
+    (call : ThreadScheduling.Step schema live components middle
+      (some (.program (s.resource.running cpu) (.call cpu (address provider entry)))) final) :
+    let next := {s with
+      resource := final
+      active := put s.active (s.resource.running cpu) (some {task with localState := task.localState + 1})}
+    let trace := [Observation.machine (.program (s.resource.running cpu) (.data dataEvent)),
+      .selection (.action (s.resource.running cpu) task.origin task.choice.scope entry provider
+        (.program (s.resource.running cpu) (.call cpu (address provider entry))))]
+    Execution (Step schema live components address .live) s trace next ∧
+      Execution (Step schema live components address .fixed) s trace next ∧
+      RuleSelection.WellFormed next ∧ ThreadScheduling.WellFormed schema live authority components next.resource ∧
+      next.queued = s.queued ∧ next.origins = s.origins ∧ next.resident = s.resident ∧
+      next.active (s.resource.running cpu) = some {task with localState := task.localState + 1} ∧
+      ∀ other, other ≠ s.resource.running cpu → next.active other = s.active other := by
+  let stored := ThreadScheduling.withResource s middle
+  have first : Step schema live components address .live s
+      (some (.machine (.program (s.resource.running cpu) (.data dataEvent)))) stored :=
+    .background s _ middle metadata True.intro
+  have running := ThreadScheduling.program_running metadata
+  have second := selected_call_step (schema := schema) (live := live) (components := components)
+    (address := address) (mode := Mode.live) stored innerContext cpu task entry provider final
+    (by simpa [stored, ThreadScheduling.withResource, running] using active) selected
+    (by simpa [stored, ThreadScheduling.withResource, running] using call)
+  have history : Execution (Step schema live components address .live) s
+      [Observation.machine (.program (s.resource.running cpu) (.data dataEvent)),
+        .selection (.action (s.resource.running cpu) task.origin task.choice.scope entry provider
+          (.program (s.resource.running cpu) (.call cpu (address provider entry))))]
+      {s with
+        resource := final
+        active := put s.active (s.resource.running cpu) (some {task with localState := task.localState + 1})} := by
+    refine Execution.cons first ?_
+    simpa [stored, ThreadScheduling.withResource, running] using Execution.cons second (Execution.nil _)
+  have joint := joint_execution certified wf typed history
+  refine ⟨history, joint.2.2.1, joint.1, joint.2.1, rfl, rfl, rfl, ?_, ?_⟩
+  · simp [put]
+  · intro other different; simp [put, different]
+
 theorem joint_run {Context schema live authority components address} (states : Nat → State Context)
     (labels : Nat → Option Observation) (certified : InterleavedCalls.Certified schema authority components)
     (wf : RuleSelection.WellFormed (states 0))

@@ -124,6 +124,14 @@ theorem commit_simulation {schema live authority components} (s : State) (next :
     ConcurrentFields.Machine.mk next.data.shared next.data.registers next.data.types next.data.code
   rw [registers, types, code]
 
+theorem commit_memory (s : State) (cpu : Nat) (shared : ConcurrentFields.Shared) :
+    commit s cpu {(view s) with data := {(view s).data with shared := shared}} = {s with shared := shared} := by
+  change State.mk shared (put s.threads (s.running cpu) (take (view s) cpu)) s.running = _
+  rw [take_view]
+  apply congrArg (fun threads => State.mk shared threads s.running)
+  funext thread
+  by_cases same : thread = s.running cpu <;> simp [put, same]
+
 theorem commit_typed {schema live authority components} (s : State) (cpu : Nat) (next : InterleavedCalls.State)
     (wf : WellFormed schema live authority components s)
     (nextTyped : InterleavedCalls.WellFormed schema live (fun other => authority (s.running other)) components next) :
@@ -217,6 +225,22 @@ theorem preservation {schema live authority components s u event}
   | migrate one two => exact migrate_typed s one two wf
   | flush next actual =>
     exact ⟨ConcurrentFields.typed_shared_step schema live actual wf.shared True.intro, wf.threads, wf.unique⟩
+
+theorem lift_program {schema live authority components} (s : State) (next : InterleavedCalls.State)
+    (label : InterleavedCalls.Observation) (certified : InterleavedCalls.Certified schema authority components)
+    (wf : WellFormed schema live authority components s)
+    (actual : InterleavedCalls.Step schema live components (view s) (some label) next) :
+    Step schema live components s (some (.program (s.running (actor label)) label)) (commit s (actor label) next) ∧
+      view (commit s (actor label) next) = next ∧
+      WellFormed schema live authority components (commit s (actor label) next) := by
+  have action := Step.program s label next actual
+  have typed := InterleavedCalls.preservation (view_certified s certified) (view_typed s wf) actual
+  exact ⟨action, commit_simulation s next label wf typed actual, preservation certified wf action⟩
+
+theorem program_running {schema live components s u thread label}
+    (actual : Step schema live components s (some (.program thread label)) u) : u.running = s.running := by
+  cases actual
+  rfl
 
 theorem execution_typed {schema live authority components s u trace}
     (certified : InterleavedCalls.Certified schema authority components)

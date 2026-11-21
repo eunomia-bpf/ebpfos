@@ -2821,6 +2821,103 @@ line citation supports inner-header transcription only, not verified JIT C.
 | `EBPFOS.InterleavedCalls.frame_header_registers` | same | Actual header's ENTIRE mapped register function equals old registers with new real R10. | Original R0..R10 map; native aliases outside this instance. |
 | `EBPFOS.InterleavedCalls.frame_header_call` | same | Whole header pairs with original metadata-store/CALL source execution; ALL shared cells/registers, typed source entry and saved frame agree. | Explicit source/native prefix binding, metadata type/live slot, certificates, image/separation/body-site; full prelude/local stack/global capture still open. |
 
+## Proof increment: actual frame header, logical-thread dispatch and historical captured provider (2026-11-21)
+
+The preceding fetched ordinary frame header now enters through ORIGINAL
+ThreadScheduling and ScheduledSelection transitions. No native/source scheduler
+or capture model is added. ThreadScheduling.commit_memory proves the original
+commit of a pure shared-memory refresh leaves EVERY saved context unchanged.
+lift_program derives a scheduler step, complete view equality and typing from
+an actual ORIGINAL interleaved step using existing locality/commit_simulation;
+no desired committed view is a premise. program_running derives the unchanged
+CPU-owner map for any actual program observation.
+
+ScheduledSelection.background_selected_call composes an actual original data
+step with an actual original selected CALL. The data update is BACKGROUND;
+CALL is the existing RuleSelection action, using the actual task/entry/provider
+and scheduler resource transition. Original consistency/joint_execution derive
+IDENTICAL live and fixed histories, selector/resource well-formedness and exact
+retained queued/origin/residency maps. Only the logical owner's actual task
+localState increments once. Its origin and choice remain those of the supplied
+active task; other active tasks remain unchanged. No CALL is incorrectly put
+in background and no fixed-mode target is independently assumed.
+
+scheduled_metadata_store lifts the physical metadata's original source
+environment store to the scheduler: shared memory follows the real FIFO,
+while all threads/running owners stay unchanged. scheduled_frame_header_call
+then derives the real native header execution AND both original scheduler
+steps. Existing component certificates and actual call lookup derive typed
+saved-thread entry. The SAME logical owner gets all mapped native registers,
+new real R10, actual source target PC, the looked-up function's actual code and
+the new saved source frame. The source/native ALL-cell shared relation is kept;
+no scalar private heap or memory footprint is guessed. Other saved threads and
+running map remain exactly unchanged. Initial metadata typing/live slot,
+source/native register/shared binding, image/separation/RSP and codeAddress
+body-site premises remain the preceding explicit concrete interfaces.
+
+captured_frame_header_call instantiates the existing action with target=
+address(provider,entry), where provider is selected by the ORIGINAL captured
+task. It derives live/fixed two-observation source histories, complete final
+thread/frame typing and shared/register/body-code agreement with the physical
+header. The native memory trace contains its actual PUSH store; source history
+contains background metadata plus the logical selected CALL. Both traces are
+stated explicitly rather than asserted one-to-one. The original task receives
+localState+1, while queued tasks, root records, residency, other active tasks
+and other saved logical contexts retain their exact records.
+
+historical_frame_header_call goes further: it starts from an existing captured
+origin and an ARBITRARY ORIGINAL combined modeled history ending with that
+root's active descendant. Existing active_configuration/origin_history and
+joint_execution derive the current captured choice, live selection and provider
+residency; no fresh current-rule/cold-cache selection or desired live provider
+is supplied. Thus rules, queue/resume and logical migration steps in that
+history cannot redirect this root's actual subsequent header to a new provider.
+The actual native body PC and actual source function code are bound to that
+captured provider by the named address/component/image premises. Both complete
+SOURCE histories (prefix ++ header dispatch) share the SAME endpoint, root
+record, actual saved frame, new R10, queued map and incremented task. This
+reuses the existing stronger configuration theorem, not a duplicate history
+implementation or a new origin/identity check.
+
+Only this header's native execution is established. The historical prefix in
+the last theorem is an ORIGINAL MODELED source history, not an asserted actual
+compiled/native prefix; current physical shared/register/image binding still
+has to come from its real compiler/runtime correspondence. Native CALL/CFI/NOP/
+RAX prelude and local stack allocation are not proved by these scheduler lifts.
+FreshStack remains modeled storage, not a proved native stack-memory layout.
+Real source/native frame stacks through arbitrary bodies/epilogues, physical
+context switching/publication, LLVM/JIT/ABI/fault/cache correspondence and full
+global native CALL/RET traces remain open. Native global code lists still
+contain the preceding field fragment; inactive caller images and return-code
+protection are not silently inferred from its current-code union. No full
+concrete gap is claimed closed; no check, gate, refusal or runtime selection/
+synchronization operation is added.
+
+Focused Core.ThreadScheduling/Core.ScheduledSelection and
+Instances.EBPFOS.InterleavedCalls --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+push. Adds8theorems:3ThreadScheduling/1ScheduledSelection/
+4EBPFOS.InterleavedCalls; total160Leanfiles/1521theorem/lemma declarations.
+No new module/library/project axiom/sorry, image/kernel build, native/guest/
+census rerun, paper/design edit, audit or additional lane. Incoming USECASE
+40b1b89ea8's case5 manifest supplies semantic-arm names and an old plan, but
+explicitly no real case5 native/verified-view/trusted-service argv; no new
+case5 guest input/run is inferred from generic performance commands.
+
+All rows use those focused targets and full Replacement proof build; the
+native instruction evidence remains the preceding four-byte header theorem.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `ThreadScheduling.commit_memory` | `Core/ThreadScheduling.lean` | Original commit of shared-only refresh retains every saved thread and running owner. | Original view/commit definitions, no modeled context replacement oracle. |
+| `ThreadScheduling.lift_program` | same | Actual original interleaved step DERIVES scheduler program step, exact committed view and saved-thread typing. | Original source certificate/well-formedness and actual step/locality. |
+| `ThreadScheduling.program_running` | same | An actual original program step keeps the physical-CPU owner map. | Actual program observation; migration remains its separate old step. |
+| `ScheduledSelection.background_selected_call` | `Core/ScheduledSelection.lean` | Actual data step then selected CALL derive same live/fixed histories, exact retained captures/queues and localState+1 once. | Original active task/selection, actual scheduler steps and source typing; no native body premise inferred. |
+| `EBPFOS.InterleavedCalls.scheduled_metadata_store` | `Instances/EBPFOS/InterleavedCalls.lean` | Real original metadata store updates ALL-cell scheduler memory without altering any saved context. | Physical/shared binding and original typed metadata value. |
+| `EBPFOS.InterleavedCalls.scheduled_frame_header_call` | same | Fetched header derives actual metadata/CALL scheduler steps and same owner's typed native-register/body-code/saved-frame entry. | Preceding initial source/native/image/RSP/live/metadata/body-site interfaces and component lookup. |
+| `EBPFOS.InterleavedCalls.captured_frame_header_call` | same | Actual header enters the selected provider through original capture action, same live/fixed histories and exact queue/root/task records. | Original captured active choice plus actual address/component/image binding; full native prelude/global execution open. |
+| `EBPFOS.InterleavedCalls.historical_frame_header_call` | same | Arbitrary original modeled prefix derives frozen root selection; actual subsequent header and both full SOURCE histories agree on captured provider/body/frame/new R10. | Actual native prefix is NOT assumed proved; current physical binding, live frame and source/native code/address interfaces remain explicit. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

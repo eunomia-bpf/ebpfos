@@ -129,6 +129,13 @@ represent actual frame metadata as original typed environment stores, then
 derive the original source CALL with matching ALL-cell shared memory, complete
 mapped registers/new R10 and saved frame. Full entry prelude, local-stack memory
 and global captured call/return integration remain explicit obligations.
+Original scheduler commit/view proofs now lift this real header into its saved
+logical thread, then an existing background metadata step and selected capture
+CALL action. Both live/fixed histories retain exact queued/root/lease records;
+the owner's new R10, saved frame and actual component code agree. Existing
+capture-history proofs also bind native header entry after arbitrary modeled
+rule/queue/migration history to its immutable origin's provider. Native prefix,
+local-stack layout and full global CALL/RET correspondence remain separate.
 
 ## Compiler
 

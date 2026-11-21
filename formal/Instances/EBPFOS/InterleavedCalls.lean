@@ -260,6 +260,220 @@ theorem frame_header_call (schema : Replacement.TypedFields.Schema) (live : Nat 
       model.data.types cpu, rest, (model.control cpu).output⟩, ?_, registers, rfl, effects.2.2.2.2⟩
     simp [enter, stored, withMemory, put]
 
+theorem scheduled_metadata_store (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : ThreadScheduling.State) (physical : NativeCells.Machine) (cpu : Nat)
+    (cell : NativeCells.Cell) (value : X86Immediate.Word)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (shared : model.shared = NativeCells.logical physical)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) value.toNat) :
+    let next := {model with shared := NativeCells.logical (X86TSO.enqueue physical cpu (cell, value))}
+    ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model
+      (some (.program (model.running cpu) (.data (.store cpu cell.val value.toNat)))) next ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      next.threads = model.threads ∧ next.running = model.running := by
+  have source := metadata_store schema live (fun selected => authority (model.running selected)) components
+    (ThreadScheduling.view model) physical cpu cell value (ThreadScheduling.view_certified model certified)
+    (ThreadScheduling.view_typed model typed) shared accepted
+  have action := ThreadScheduling.Step.program model (.data (.store cpu cell.val value.toNat)) _ source.1
+  simp only [ThreadScheduling.actor, ThreadScheduling.eventCPU, withMemory, ThreadScheduling.commit_memory] at action
+  exact ⟨action, ThreadScheduling.preservation certified typed action, rfl, rfl⟩
+
+/-- Both native header effects update the original physical state. Source
+metadata and CALL commit to the SAME logical thread through the old scheduler;
+all other saved threads and the CPU-owner map remain intact. -/
+theorem scheduled_frame_header_call (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : ThreadScheduling.State) (physical : NativeCells.Machine) (cpu : Nat)
+    (context : X86Immediate.Machine) (cell : NativeCells.Cell) (target : Nat) (function : Function)
+    (rest : List Instruction) (freshStack : Nat → Nat) (codeAddress : Nat → X86Immediate.Word)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (shared : model.shared = NativeCells.logical physical)
+    (registers : (model.threads (model.running cpu)).registers = TypedFields.nativeRegisters context)
+    (head : ((ThreadScheduling.view model).control cpu).code = .call target :: rest)
+    (found : components target = some function)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) (context.registers X86Control.rbp).toNat)
+    (allocated : live (NativeCells.address cell).toNat function.stackTag)
+    (image : X86Store.HeaderFetched (X86Store.view physical cpu context)) (separate : X86Store.HeaderSeparate context cell)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell) (bodySite : context.pc + 4 = codeAddress target) :
+    let header := X86Store.frameHeader physical cpu context cell
+    ∃ middle next,
+      Execution (X86Store.NativeStep cpu) (physical, context) [.store cpu cell (context.registers X86Control.rbp)] header ∧
+      ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model
+        (some (.program (model.running cpu) (.data (.store cpu cell.val (context.registers X86Control.rbp).toNat)))) middle ∧
+      ThreadScheduling.Step (NativeCells.indexedSchema schema) live components middle
+        (some (.program (model.running cpu) (.call cpu target))) next ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      next.shared = NativeCells.logical header.1 ∧
+      (next.threads (model.running cpu)).registers = TypedFields.nativeRegisters header.2 ∧
+      (next.threads (model.running cpu)).control.pc = target ∧
+      (next.threads (model.running cpu)).control.code = function.code ∧ header.2.pc = codeAddress target ∧
+      middle.threads = model.threads ∧ next.running = model.running ∧
+      (∀ other, other ≠ model.running cpu → next.threads other = model.threads other) ∧
+      ∃ frame : Frame, (next.threads (model.running cpu)).control.frames = frame :: (model.threads (model.running cpu)).control.frames ∧
+        frame.native.registers = TypedFields.nativeRegisters context ∧ frame.native.returnPC = (model.threads (model.running cpu)).control.pc + 1 := by
+  let header := X86Store.frameHeader physical cpu context cell
+  let middle : ThreadScheduling.State := {model with shared := NativeCells.logical header.1}
+  let source := enter (withMemory (ThreadScheduling.view model) header.1) cpu target function rest (NativeCells.address cell).toNat freshStack
+  let next := ThreadScheduling.commit middle cpu source
+  have original := frame_header_call schema live (fun selected => authority (model.running selected)) components
+    (ThreadScheduling.view model) physical cpu context cell target function rest freshStack codeAddress
+    (ThreadScheduling.view_certified model certified) (ThreadScheduling.view_typed model typed) shared registers head found
+    accepted allocated image separate stack bodySite
+  obtain ⟨nativeRun, _, sourceTyped, sourceShared, sourceRegisters, sourcePC, nativePC, frame, saved, savedRegisters, returnPC, _⟩ := original
+  have metadata := scheduled_metadata_store schema live authority components model physical cpu cell (context.registers X86Control.rbp)
+    certified typed shared accepted
+  have sourceCall : Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components
+      (ThreadScheduling.view middle) (some (.call cpu target)) source :=
+    .call _ cpu target function rest (NativeCells.address cell).toNat freshStack head found allocated
+  have call := ThreadScheduling.lift_program middle source (.call cpu target) certified metadata.2.1 sourceCall
+  have projection : ThreadScheduling.view next = source := call.2.1
+  refine ⟨middle, next, nativeRun, metadata.1, call.1, call.2.2, sourceShared, ?_, ?_, ?_, nativePC,
+    rfl, rfl, ?_, frame, ?_, savedRegisters, returnPC⟩
+  · change ((ThreadScheduling.view next).data.registers cpu) = _
+    rw [projection]
+    exact sourceRegisters
+  · change ((ThreadScheduling.view next).control cpu).pc = _
+    rw [projection]
+    exact sourcePC
+  · change ((ThreadScheduling.view next).control cpu).code = _
+    rw [projection]
+    simp [source, enter, put]
+  · intro other different
+    simp [next, ThreadScheduling.commit, middle, put, different]
+  · change ((ThreadScheduling.view next).control cpu).frames = _
+    rw [projection]
+    exact saved
+
+/-- The ordinary native header enters the provider selected by the existing
+captured task. Metadata is background work; CALL is an actual selector action,
+with matching live/fixed histories and exact retained queue/root leases. -/
+theorem captured_frame_header_call {Context : Type} (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components) (address : Provider → Entry → Nat)
+    (selector : ScheduledSelection.State Context) (innerContext : Context) (cpu : Nat)
+    (task : RuleSelection.Task) (entry : Entry) (provider : Provider) (physical : NativeCells.Machine)
+    (context : X86Immediate.Machine) (cell : NativeCells.Cell) (function : Function)
+    (rest : List Instruction) (freshStack : Nat → Nat) (codeAddress : Nat → X86Immediate.Word)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (active : selector.active (selector.resource.running cpu) = some task)
+    (selected : RuleSelection.resolve .live selector task entry = some provider)
+    (shared : selector.resource.shared = NativeCells.logical physical)
+    (registers : (selector.resource.threads (selector.resource.running cpu)).registers = TypedFields.nativeRegisters context)
+    (head : ((ThreadScheduling.view selector.resource).control cpu).code = .call (address provider entry) :: rest)
+    (found : components (address provider entry) = some function)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) (context.registers X86Control.rbp).toNat)
+    (allocated : live (NativeCells.address cell).toNat function.stackTag)
+    (image : X86Store.HeaderFetched (X86Store.view physical cpu context)) (separate : X86Store.HeaderSeparate context cell)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (bodySite : context.pc + 4 = codeAddress (address provider entry)) :
+    let header := X86Store.frameHeader physical cpu context cell
+    ∃ next,
+      Execution (X86Store.NativeStep cpu) (physical, context) [.store cpu cell (context.registers X86Control.rbp)] header ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector
+        [.machine (.program (selector.resource.running cpu) (.data (.store cpu cell.val (context.registers X86Control.rbp).toNat))),
+          .selection (.action (selector.resource.running cpu) task.origin task.choice.scope entry provider
+            (.program (selector.resource.running cpu) (.call cpu (address provider entry))))] next ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) selector
+        [.machine (.program (selector.resource.running cpu) (.data (.store cpu cell.val (context.registers X86Control.rbp).toNat))),
+          .selection (.action (selector.resource.running cpu) task.origin task.choice.scope entry provider
+            (.program (selector.resource.running cpu) (.call cpu (address provider entry))))] next ∧
+      RuleSelection.WellFormed next ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next.resource ∧
+      next.resource.shared = NativeCells.logical header.1 ∧
+      (next.resource.threads (selector.resource.running cpu)).registers = TypedFields.nativeRegisters header.2 ∧
+      (next.resource.threads (selector.resource.running cpu)).control.pc = address provider entry ∧
+      (next.resource.threads (selector.resource.running cpu)).control.code = function.code ∧
+      header.2.pc = codeAddress (address provider entry) ∧
+      next.queued = selector.queued ∧ next.origins = selector.origins ∧ next.resident = selector.resident ∧
+      next.active = put selector.active (selector.resource.running cpu) (some {task with localState := task.localState + 1}) ∧
+      next.resource.running = selector.resource.running ∧
+      (∀ other, other ≠ selector.resource.running cpu → next.resource.threads other = selector.resource.threads other) ∧
+      ∃ frame : Frame, (next.resource.threads (selector.resource.running cpu)).control.frames =
+        frame :: (selector.resource.threads (selector.resource.running cpu)).control.frames ∧
+        frame.native.registers = TypedFields.nativeRegisters context ∧ frame.native.returnPC = (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 := by
+  obtain ⟨middle, resource, nativeRun, metadata, call, resourceTyped, sharedAfter, savedRegisters, sourcePC, sourceCode, nativePC,
+    _, running, otherThreads, frames⟩ := scheduled_frame_header_call schema live authority components selector.resource physical cpu
+      context cell (address provider entry) function rest freshStack codeAddress certified typed shared registers head found
+      accepted allocated image separate stack bodySite
+  have captured := ScheduledSelection.background_selected_call selector innerContext cpu task entry provider
+    (.store cpu cell.val (context.registers X86Control.rbp).toNat) middle resource certified wf typed active selected metadata call
+  let next := {selector with
+    resource := resource
+    active := put selector.active (selector.resource.running cpu) (some {task with localState := task.localState + 1})}
+  exact ⟨next, nativeRun, captured.1, captured.2.1, captured.2.2.1, captured.2.2.2.1, sharedAfter, savedRegisters,
+    sourcePC, sourceCode, nativePC, rfl, rfl, rfl, rfl, running, otherThreads, frames⟩
+
+/-- Native header entry after arbitrary ORIGINAL combined history uses the
+provider of the immutable captured origin, including queued/resumed work and
+rule/context migrations in that history. Only this header's native execution
+is claimed; native correspondence for the supplied prefix remains separate. -/
+theorem historical_frame_header_call {Context : Type} (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components) (address : Provider → Entry → Nat)
+    (initial selector : ScheduledSelection.State Context) (history : List ScheduledSelection.Observation)
+    (innerContext : Context) (cpu : Nat) (task : RuleSelection.Task) (root : Nat) (origin : RuleSelection.Origin Context)
+    (entry : Entry) (provider : Provider) (physical : NativeCells.Machine) (context : X86Immediate.Machine)
+    (cell : NativeCells.Cell) (function : Function) (rest : List Instruction) (freshStack : Nat → Nat)
+    (codeAddress : Nat → X86Immediate.Word)
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed initial)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components initial.resource)
+    (prior : Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) initial history selector)
+    (recorded : initial.origins root = some origin)
+    (active : selector.active (selector.resource.running cpu) = some task) (lineage : task.origin = root)
+    (chosen : origin.choice.entries entry = some provider)
+    (shared : selector.resource.shared = NativeCells.logical physical)
+    (registers : (selector.resource.threads (selector.resource.running cpu)).registers = TypedFields.nativeRegisters context)
+    (head : ((ThreadScheduling.view selector.resource).control cpu).code = .call (address provider entry) :: rest)
+    (found : components (address provider entry) = some function)
+    (accepted : Replacement.TypedFields.Accepts live (schema (NativeCells.address cell).toNat) (context.registers X86Control.rbp).toNat)
+    (allocated : live (NativeCells.address cell).toNat function.stackTag)
+    (image : X86Store.HeaderFetched (X86Store.view physical cpu context)) (separate : X86Store.HeaderSeparate context cell)
+    (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell)
+    (bodySite : context.pc + 4 = codeAddress (address provider entry)) :
+    let header := X86Store.frameHeader physical cpu context cell
+    let suffix := [ScheduledSelection.Observation.machine (.program (selector.resource.running cpu)
+        (.data (.store cpu cell.val (context.registers X86Control.rbp).toNat))),
+      .selection (.action (selector.resource.running cpu) task.origin task.choice.scope entry provider
+        (.program (selector.resource.running cpu) (.call cpu (address provider entry))))]
+    ∃ next,
+      Execution (X86Store.NativeStep cpu) (physical, context) [.store cpu cell (context.registers X86Control.rbp)] header ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) initial (history ++ suffix) next ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) initial (history ++ suffix) next ∧
+      RuleSelection.WellFormed next ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next.resource ∧
+      task.choice = origin.choice ∧ next.origins root = some origin ∧ next.resident provider ∧
+      next.queued = selector.queued ∧
+      next.active (selector.resource.running cpu) = some {task with localState := task.localState + 1} ∧
+      next.resource.shared = NativeCells.logical header.1 ∧
+      (next.resource.threads (selector.resource.running cpu)).registers = TypedFields.nativeRegisters header.2 ∧
+      (next.resource.threads (selector.resource.running cpu)).control.pc = address provider entry ∧
+      (next.resource.threads (selector.resource.running cpu)).control.code = function.code ∧
+      header.2.pc = codeAddress (address provider entry) ∧ next.resource.running = selector.resource.running ∧
+      ∃ frame : Frame, (next.resource.threads (selector.resource.running cpu)).control.frames =
+        frame :: (selector.resource.threads (selector.resource.running cpu)).control.frames ∧
+        frame.native.registers = TypedFields.nativeRegisters context ∧ frame.native.returnPC = (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 := by
+  have original := ScheduledSelection.joint_execution certified wf typed prior
+  have configuration := ScheduledSelection.active_configuration wf prior recorded active lineage
+  have selected : RuleSelection.resolve .live selector task entry = some provider := by
+    change task.choice.entries entry = some provider
+    rw [configuration.1]
+    exact chosen
+  obtain ⟨next, nativeRun, liveRun, fixedRun, formed, resourceTyped, sharedAfter, savedRegisters, sourcePC, sourceCode, nativePC,
+    queued, origins, resident, activeMap, running, _, frames⟩ :=
+      captured_frame_header_call schema live authority components address selector innerContext cpu task entry provider physical
+        context cell function rest freshStack codeAddress certified original.1 original.2.1 active selected shared registers head found
+        accepted allocated image separate stack bodySite
+  refine ⟨next, nativeRun, prior.append liveRun, original.2.2.1.append fixedRun, formed, resourceTyped,
+    configuration.1, ?_, ?_, queued, ?_, sharedAfter, savedRegisters, sourcePC, sourceCode, nativePC, running, frames⟩
+  · rw [origins]
+    exact ScheduledSelection.origin_history prior recorded
+  · rw [resident]
+    exact configuration.2.1 entry provider chosen
+  · rw [activeMap]
+    simp [put]
+
 /-- The existing interleaved call machine executes one field LOAD with the
 same native register update and physical forwarded value. Control-code binding
 and the entire current source-register view are explicit input facts. -/
