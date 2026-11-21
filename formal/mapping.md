@@ -3098,8 +3098,9 @@ explicit. RAX and all other non-RBP/RSP registers retain that destination
 context's values, not arbitrarily assumed caller values.
 
 Focused Core.NativeCells/Core.X86Store --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source confirmation is recorded
-below after the queued build. Adds 15 theorems (2 NativeCells, 13 X86Store),
+ELAN_HOME=/workspaces/elan. Full committed-source job1138 /
+trial1795304487160831804 on 12f28da32b PASS: 163 targets, returncode 0,
+before push. Adds 15 theorems (2 NativeCells, 13 X86Store),
 total 161 Lean files / 1553 theorem and lemma declarations. No third-party
 libraries, project axioms or sorry; no image/kernel/guest/census run, product
 checks/gates/refusals, design/paper changes, audits or extra lanes. Full concrete

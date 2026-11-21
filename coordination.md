@@ -10169,3 +10169,37 @@ image/kernel build, native/guest/census rerun, paper/design edit, audit or lane.
 No case5 guest inputs supplied. Prior foreign kernel checkout/gitlink difference
 remains untouched/excluded. Next: real physical LEAVE/RET and two saved-slot
 preservation, then caller code/context restoration in the SAME global machine.
+
+## KOPS: physical frame return and both saved words, 2026-11-21
+
+Source commit12f28da32b adds15theorems (2NativeCells/13X86Store), total
+161Leanfiles/1553theorem/lemma declarations. Existing X86Store.Step now reuses
+the original fetched LEAVE semantics and actual forwarded saved-RBP load;
+memory_step/execution/run/window projection remains the original physical TSO.
+One two-byte LEAVE/RET image derives both fetches and actual loads. CALL and
+PUSH/COPY header establish both saved values in the original owner FIFO, with
+slot adjacency/distinctness/callerRSP derived from actual stack decrements.
+No initial empty FIFO or no-wrap/admission/runtime gate is introduced.
+Finite/infinite NativeStep bodies preserve both words under initial other-CPU
+pending-writer isolation and every new writer avoiding the two slots. Owner
+old writes may flush; COPY idles retain exact infinite positions. Full finite
+CALL/header/body/LEAVE/RET and any supplied infinite exit turn derive original
+callerRBP/RSP/PC. Existing completed fence plus arbitrary protected physical
+suffix also gives both words to fetched epilogue on any destination CPU.
+Actual fence/context restore/exitRBP/image are supplied, never inserted or
+claimed as implementation proofs. All non-RBP/RSP registers, including RAX,
+retain actual body/restored-context values; other callee saves remain open.
+No post-body saved-word premise, sequential consistency, fairness or eventual
+return/drain claim. Post-CALL header image/separation, actual epilogue image,
+body writer/frame binding and source/native prefix contracts are explicit.
+Focused Core.NativeCells/Core.X86Store --wfail PASS; committed-source full
+job1138/trial1795304487160831804 on12f28da32b PASS163targets rc0 beforepush,
+existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Mapping has all15code/test/gap
+rows, code-map updated. Foreign kernel difference untouched/excluded. No
+third-party library/projectaxiom/sorry, productcheck/gate/refusal, image/kernel/
+native/guest/census run, paper/design edit, audit or extra lane. No case5 argv
+inputs supplied. Next: install actual returned caller field segment and saved
+source continuation into SAME Global with derived ready/relatedness; represent
+actual remaining callee-register saves/restores and local-stack RAM. Full
+native/compiler/JIT/context/cache/fault correspondence and five concrete gaps
+remain open.
