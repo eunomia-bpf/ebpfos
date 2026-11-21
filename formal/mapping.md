@@ -967,8 +967,11 @@ native save/restore/fetch, compiler/JIT refinement and atomic code+data migratio
 remain open. No full Linux concurrency correspondence is claimed.
 
 Focused `lake build Core.ScheduledSelection --wfail` passed on will using
-Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation is recorded below after
-the committed step's `lake build --wfail`; publication follows its success.
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation on committed source
+`e7c7fc19f1`: **PASS**, `lake build --wfail`, job1115/trial1795287299637890841,
+returncode0, 149 targets. Log:
+`/workspaces/store/queue/job-1115/trials/1795287299637890841/worker.log`.
+Replacement and its transitive imports completed before push.
 No image/kernel build, production check, native execution, guest run or audit.
 
 All names below have prefix `Replacement.ScheduledSelection`; code is the Core

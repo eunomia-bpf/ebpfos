@@ -9518,3 +9518,40 @@ unchanged. Focused Core.ThreadScheduling PASS. Full lake build --wfail1114/trial
 1795286371993765302 SUCCESSrc0 (148 targets), Lean4.19.0 on will, before push.
 Next: unify these scheduler/call transitions with captured-choice execution
 traces, then the native/JIT instruction fragment bridge, retaining named premises.
+
+## KOPS 2026-11-21: captured dispatch and scheduled CALLs share one execution
+
+Committed e7c7fc19f1:27 theorems in Core.ScheduledSelection, imported by Core.
+The original selector now carries the original scheduler state as resource;
+actual CALLs bind supplied provider/entry addresses to the SAME logical owner
+as the active captured operation. selected_call_step constructs the joint step
+from those actual inputs. Original queue/resume/rule/cache/lifetime transitions
+and individually interleaved callee fields/EXIT/preemption/migration/physical
+flushes are reused. All modeled CALLs in this fragment are indexed selected
+actions; arbitrary Linux direct/internal/helper/tail CALL correspondence remains
+open. ActionOwner/address correspondence are model premises, no production test.
+
+Finite/infinite live/fixed executions retain EXACT same joint trace and states,
+including data values, CALLs, returns and scheduling observations. Scheduler and
+physical TSO projections are derived from those SAME actual steps, not arbitrary
+body bridges. dispatch_configuration binds running logical owner and immutable
+origin scope/provider/residency after arbitrary queued/migrating history;
+call_component/dispatch_entered derive ACTUAL component lookup, entered code and
+PC from actual CALL, excluding an unrelated callee body. Queued/in-flight leases
+keep original choices and prevent retirement while descheduled. Common functional
+invariants retain all-writer delayed-commit guarantees, including old pending
+physical writes. No fairness, native per-thread migration-ordering or atomic
+code+data migration conclusion.
+
+All27 have mapping rows with code/test/premises. Native saved-context/task and
+reference accounting, source address-table/cached-target extraction, real stacks/
+lifetime, IRQ/NMI/per-CPU state, fixed root-grant/body evidence and LLVM/JIT/fetch
+remain explicit. The strong all-modeled-target/per-root certificate assumption
+is unchanged and NOT instantiated for Linux. No production checker/gate/refusal,
+image/kernel build, guest/native test or audit; formal/design.md unchanged.
+Focused module PASS. Full lake build --wfail on committed e7c7fc19f1:
+1115/trial1795287299637890841 returncode0 (149 targets), Lean4.19.0 on will,
+before push. Census1101 still incomplete11/17,22083rows; same own will a8b
+Native, not phobos c642/1802. No new case5 guest inputs delivered.
+Next: the restricted native/compiler/JIT instruction refinement bridge, with
+every finite-word/address, instruction-fetch and source-effect assumption named.
