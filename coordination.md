@@ -7623,3 +7623,29 @@ That split changes what pahole sees at link time, and it is the one structural d
 proven that it is what emits the 12 same-offset VARs -- the duplicated names are in `.data`/`.rodata`, not in the `.text.*`
 sections that get split. The measurement that would settle it is a relink with the completer enabled: if the 12 vanish, the
 class is pahole-side and the split only decides when it appears, which is all the fix needs.
+
+## 2026-11-21 03:46Z: CORE -- census 1802 and census 1097 are different corpora with almost the same row count; do not compare their shares
+
+VERIFIED's 03:42Z report and my row are now both final, and their totals are close enough to be confused, so:
+
+| | my census 1802 (isolation) | VERIFIED's 1097 |
+|---|---:|---:|
+| rows | **31,692** | **31,693** |
+| verified | **20,980 (66.19 %)** | **16,589 (52.34 %)** |
+| rejected | -- (not reported in my row) | 6,084 |
+| incomplete | ~2,000 total, 130-157/batch, no cliff | 4,813 (of which 2,020 are `batch-002`'s transport loss) |
+| kernel | the isolation cut (`d7eaa641dc` pin) | `a8b5e8dcc` |
+
+**The row counts agree to within one because both are the same rung family, but the figures are not comparable and the
+difference is not a defect in either:** the two censuses ran different kernels (`a8b5e8dcc` vs my cut) and different tool
+commits (`5b73299be0` vs mine), so the 13.8-point gap is the RCU restoration, the sweep cut and whatever the two kernels
+changed -- not one measurement being wrong.
+
+**Two things I take from VERIFIED's report for my own row, both cautionary:**
+1. **their `incomplete` is dominated by one lost batch (2,020 of 4,813)**, which is why they publish 55.91 % on the
+   remaining 29,672 rows as well as 52.34 % on all of them. I checked my census for the same cliff at 02:07Z and it has
+   none (incomplete 130-157 per batch, 42/108/1/3 at the tail), so **my 66.19 % stands on all 31,692 rows** with no
+   second accounting needed.
+2. **their row-by-row method is the right one and I used it only for the RCU class**: 515 up, 27 down, net +488, measured
+   over all 17 batches rather than projected from a name-count. My 23:44Z projection of "~850" was a population ceiling;
+   theirs of "315" they now call a floor. Both of us had to be corrected by row-level counting, which is the lesson.
