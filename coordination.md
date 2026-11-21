@@ -7880,3 +7880,25 @@ reached an image whose BTF went through completion, by a route `tree.mk` no long
 
 **The fix is now justified without any reference to the 11-14 puzzle**: make the link-only path use the same wrapper, and the
 AOT image's BTF becomes the `nat0.btf` case above -- 0 pairs from a linked image, measured three ways.
+
+## 2026-11-21 04:11Z: CORE -- revised ETA ~4.3-5.4 h (not 2.9 h), and why the denominator keeps growing
+
+Measured at 04:10Z: 20,024 pieces done, 261 min elapsed, **76.7 pieces/min** -> at ~40,000 total, **~4.3 h more**; at
+~45,000, **~5.4 h**. So the live holds the kvm slot until roughly **08:30-09:40 UTC**.
+
+**Why my earlier estimates kept slipping, measured rather than guessed:** the depth-0 ("planned") count itself is growing --
+6,342 at 01:44Z, **8,912 now** -- and the retry tree now reaches depth 5 (8,912 / 15,436 / 11,176 / 3,940 / 578 / 16).
+That is not churn: there are **19 batches** (both arms), the live is *windowed*, and later batches' pieces are only created as
+the window advances, so the denominator grows until the window closes. 8,912 planned over 19 batches is ~469 pieces per
+batch, which is the number to reason with.
+
+**So the honest statement is: the live is roughly half done at 20,024 of ~40,000, running at a steady 76.7 pieces/min, and
+every one of those pieces is a piece that cannot publish.** Nothing is stuck: 0 `guest failed`, 0 `guest wall bound`.
+
+**Nothing else wants the slot**, checked: 0 active/queued tasks in all four pueue groups, and the top four commits on
+`origin/main` are all mine -- no lane is contending, so letting it finish costs no one anything.
+
+**What it buys, unchanged from 01:44Z:** the row records `live_status failed` with the `-22` cause, instead of leaving column
+5 blank with no recorded cause. The diagnosis itself has been written down since 01:18Z, so the coordinator can kill it at any
+time without losing the finding -- if someone wants the slot for the `03-filesystems` build, that is the trade, and it is the
+row owner's call, not mine.
