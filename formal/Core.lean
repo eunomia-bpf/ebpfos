@@ -1,3 +1,4 @@
+import Core.RuleTSO
 import Core.ConcurrentFields
 import Core.RootDiscovery
 import Core.TypedCalls

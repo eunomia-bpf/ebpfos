@@ -394,6 +394,100 @@ target. Native code/test correspondence and its open premises are stated above.
 | `protected_cell_step` | A cell excluded from pending and issued writes is unchanged by any TSO step. | All writers and prior buffered writes included. |
 
 
+## Proof increment: captured configurations composed with TSO data (2026-11-21)
+
+`formal/Core/RuleTSO.lean` composes EXISTING `RuleSelection` states/steps with
+`ConcurrentFields.Machine` as their generic resource. No original theorem or
+selector/memory transition is replaced. Original selection, rule update,
+begin/action, enqueue/resume/cancel, finish and retirement steps remain intact.
+An additional composition transition delegates natural silent flushes to
+`X86TSO.Step`, including when no operation is active or after its finish.
+
+`BodyBridge` states the component-model action/data correspondence explicitly.
+For a concrete finite field-program body the bridge is PROVED, not assumed:
+`fieldBody` binds provider, entry and local program offset to the actual
+remaining CPU code, then uses the existing field issue primitive.
+`field_body_bridge` derives `ConcurrentFields.Step` from those equations.
+`field_execution` therefore needs no caller-supplied arbitrary model bridge.
+It still assumes that the component-code table and CPU/program binding model
+the intended execution; it does not decode native/BPF instructions.
+
+Finite and infinite live traces are the SAME captured-choice traces, with
+identical data observations, origins, queued/in-flight choices and providers.
+All-thread typing and shared-memory invariant results survive rule/queue
+metadata interleavings and late natural flushes. Data projection erases only
+outer bookkeeping. Its `WithIdle` closure permits an unchanged silent state
+for metadata; it never calls that idle an actual TSO flush. Actual natural
+flushes remain real existing TSO steps. They do not reread a new rule result.
+`finish_then_flush` explicitly admits the two-step finish/flush execution.
+
+Scope/provider consistency is a LOGICAL dispatch result, not an assertion that
+the selected native body has the proper authority. `StableBody` retains the
+all-writer delayed-commit guarantee from ConcurrentFields. Retirement still
+extracts the original cache/active/queued `Unreferenced` premise. This is not
+a theorem that all TSO buffers are empty at code retirement, or that native
+root/data lifetime accounting is complete. A late flush does not execute
+retired code. Changing layouts/freeing data needs its own drain/lifetime proof.
+
+Native navigation remains kernel `c6426300d8:kernel/ebpfos/kernel_rule.c:298-305,
+345-352` for inherited decisions, `rule_tasks.c:38,105` for task lifetime/resume,
+and `function_entries.c:268-318` for publication/retirement. STX emission is
+`arch/x86/net/bpf_jit_comp.c:2660-2665`. These are not native trace refinements.
+Deleted authority and stopped-frame scan adapters remain absent (M16/M18;
+kernel.csv215-216,288-293). Existing kernel-rule/owned-epoch tests (M40/M43)
+and x86_publication.c (M12) are limited mechanism tests; none was run here,
+and no native combined rule/TSO/typed-field concurrency test is claimed.
+
+Remaining premises: initial rule WellFormed state, all-CPU WellTyped state,
+fixed schema/live relation, typed external-write rely, normal coherent aligned
+atomic TSO cells and FIFO buffering, native code/CPU/task/scope binding and
+authority correspondence, all-writer stability for shared functional invariants.
+Concrete physical text publication/switch simulation, CALL/EXIT frames,
+allocation/free/reuse and byte/native/compiler/JIT correspondence remain open.
+RuleSelection.update is a logical rule update, not an assumed hardware text
+transaction. This increment does not claim full Linux concurrency or an
+unconditional no-gap result; it adds the joint model theorem with named premises.
+
+Focused validation: `lake build Core.RuleTSO --wfail` PASS on will, Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full Replacement validation follows in the queued
+build record; no kernel/image build, guest run or audit was started.
+
+All names below have prefix `Replacement.RuleTSO`; implementation is the Core
+file above. Every row is checked by the focused target and full Replacement
+target; native source/test correspondence and remaining premises are above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `field_body_bridge` | Provider/entry/offset-bound field body executes the existing field machine. | Native component-code and task/CPU binding. |
+| `flush_wellformed` | Updating only the TSO resource preserves all rule invariants. | Existing metadata WellFormed state. |
+| `preservation` | Rule and natural-flush transitions preserve rule invariants. | Original selection lifetime premises. |
+| `reference_step` | One live composite step is the identical fixed-choice step. | WellFormed origin/choice accounting. |
+| `consistency` | Every finite live trace is the same captured-choice trace. | Same initial rule premise. |
+| `infinite_consistency` | The same state/event stream satisfies fixed-choice execution. | No progress/fairness conclusion. |
+| `data_step` | Each composition step is an existing field step or a silent unchanged resource. | Named BodyBridge for generic bodies. |
+| `memory_step` | Each step projects to actual TSO or a metadata idle. | No idle is passed off as a TSO flush. |
+| `data_trace_append` | Data projection preserves concatenation and exact observations. | Only bookkeeping labels erased. |
+| `memory_execution` | Finite composite execution projects to the original TSO with metadata idles. | Existing TSO/platform premises. |
+| `memory_run` | Infinite state/event stream projects to the same TSO transitions/idles. | Same premises, no eventual flush. |
+| `typed_step` | Rule bookkeeping/field execution/late flush preserve all-CPU typing. | Initial typed state and model body bridge. |
+| `typed_execution` | Every finite composite interleaving remains typed. | Fixed schema/live relation and external rely. |
+| `typed_run` | Every position of an infinite composite run remains typed. | Same premises. |
+| `written_step` | Every projected write inherits the body's delayed-write guarantee. | StableBody for all actual writers. |
+| `invariant_step` | Composite step preserves committed invariant and buffered guarantees. | Initial committed/buffered guarantee. |
+| `invariant_execution` | Finite interleavings preserve the common functional invariant. | All-writer stability. |
+| `invariant_run` | Every infinite-run position preserves the common invariant. | Same stability, not serializability. |
+| `origin_step` | Metadata or natural flush never rewrites an existing operation origin. | Recorded origin. |
+| `origin_history` | A recorded origin survives arbitrary composite history. | Same recorded origin. |
+| `queued_configuration` | Pending work retains the initial origin choice and resident providers. | Complete logical queue accounting. |
+| `active_configuration` | In-flight work retains the initial origin choice and resident providers. | Complete logical active accounting. |
+| `retirement_requires_drain` | Disappearing code residency requires the original cache/active/queue drain. | Not native accounting or TSO/data-layout drain. |
+| `action_configuration` | Each action uses its recorded scope/provider through all updates/flushes. | Native dispatch/authority bridge remains. |
+| `finish_then_flush` | A previously issued write can flush after its operation finishes. | Actual FIFO TSO flush, stable data lifetime. |
+| `joint_execution` | Finite execution jointly has captured choice, typing and exact TSO projection. | Generic body correspondence named explicitly. |
+| `joint_run` | Infinite execution jointly has captured choice, typing and exact TSO stream. | Same initial/model premises. |
+| `field_execution` | Concrete finite component field code instantiates the joint theorem with a proved bridge. | Native/compiler/JIT and physical switch/call bridges. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
