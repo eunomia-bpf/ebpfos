@@ -7683,3 +7683,47 @@ that duplicates static-data DIEs -- it links `inputs/native.o` (the captured rel
 - **not settled**: why the 11-14 image merged them and today's does not, with identical rules and identical tool versions.
 - **the one test that ends it**: a relink with the completer enabled (which is the fix's own proof) -- if the 12 vanish,
   the question of which input emits them stops mattering for correctness, and only matters for knowing when it can recur.
+
+## 2026-11-21 03:56Z: CORE -- the mechanism is narrower than "one VAR per DIE": both BTFs carry the duplicate VAR TYPES; only the AOT link's DATASEC lists them twice
+
+This is the measurement that corrects my own framing of the whole defect. For `ext4_type_by_mode`:
+
+```
+build/vmlinux  (Kbuild's link):   type_id=83325 offset=1760 size=16 (VAR 'ext4_type_by_mode')
+                                   [83325] VAR ... / [83326] VAR ...        <- TWO VAR types exist here too
+                                   DATASEC membership: 1 entry
+inputs/aot.vmlinux (AOT link):     type_id=65358 offset=1760 ... and 65359 offset=1760 ...
+                                   [65358] VAR ... / [65359] VAR ...        <- TWO VAR types here too
+                                   DATASEC membership: 2 entries
+```
+
+**So pahole emits the duplicate VAR *types* in both links.** What differs is the **DATASEC vlen/membership**: Kbuild's link
+lists the name once, ours lists it twice. The kernel check (`btf.c:5194`) walks the datasec members, so only the doubling
+*there* is fatal.
+
+**And our code does not assemble datasecs at all:** `grep` for `datasec|DATASEC` finds nothing in `tools/aot/link.py` or
+`runtime/link/image_link.c`. So the datasec comes from pahole in both cases, which means the two datasecs differ because
+pahole was **invoked differently or given different input**, not because our code edited them.
+
+**Hypotheses eliminated by measurement in this turn, so they do not get re-tried:**
+- **object set** (`inputs/native.o` vs Kbuild's `build/vmlinux.o`): both carry **2 DWARF DIEs** for `init_uts_ns` and
+  `linux_banner` (counted with `readelf --debug-dump=info`), so the inputs agree;
+- **compile flags** (`compiler_flags`, `build.py:39-43`): the retained `inputs/native-kcflags.txt` does carry both
+  `-ffile-prefix-map` entries (`/workspaces/repository/kernel=/ebpfos/source`, `.../build=/ebpfos/build`), so the AOT link
+  keeps the same prefix mapping the native path writes;
+- **source path**: `$T/kernel` is a **symlink** to `/workspaces/repository/kernel`, one tree, and the retained map points at
+  exactly that path;
+- **pahole version/flags**: `CONFIG_PAHOLE_VERSION` drives `Makefile.btf`, our wrapper appends `--btf_features=global_var`
+  and pahole unions repeated `--btf_features`, so both links pass `var` + `global_var`; `pahole-version.sh` run on our wrapper
+  reports `v1.31` correctly.
+
+**What remains, and it is one thing:** the datasec membership differs while the inputs, flags, paths and pahole version agree
+-- so the difference must be in *which objects pahole was pointed at* or in run-to-run nondeterminism of datasec assembly.
+The cheap discriminator: run pahole twice on the same input and see whether the datasec vlen is stable; if it is, the
+difference is the input object list (the AOT link links `native.o`, the native link links Kbuild's `vmlinux.o` -- same
+symbols, but possibly different `SHF_ALLOC` static-data sections, which pahole uses to build the datasec).
+
+**This does not change the fix.** The completer `append_static_vars.cpp` rebuilds datasecs itself and dedups by
+`(name, offset)` -- `std::set<std::pair<std::string,unsigned>> placed` -- which is exactly the step that turns 2 members into
+1, measured as 12 -> 0. The defect is a datasec-membership doubling; the completer is a datasec rebuilder; the link-only path
+does not run it.
