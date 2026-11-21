@@ -9144,3 +9144,31 @@ redundant anyway: 1100 had already re-lowered the whole corpus 6 h earlier.
 09:54 lower) and then runs the frozen census (6144 MiB / 4 loads / 60 CPU-s, 17 batches, kernel
 `a8b5e8dcc`, image 5,010,432 B / 23:52). Its `load_infrastructure` count is the first since census 950
 that can be read as a verifier property rather than as stale `.str` names.
+
+## 2026-11-21: KOPS -- formal mapping refreshed after the sweep; proofs unchanged
+
+Updated formal/mapping.md in place against kernelc6426300d8 Git objects and
+origin/main88144b61bc. All349 guarantee records now carry current code/test
+correspondence references, backed by71 path records and named-symbol/test-entry
+inspection. Historical line numbers, PASS logs and tests are explicitly historical;
+no Lean theorem was changed, and no build/test/guest was run for this task.
+
+Main gaps: check_component_field_authority was deleted, not merely left as a
+success stub (kernel.csv215-216,65e0ecf34); entry_ownership is gone (295,
+fa8559bb1), as is rule_targets_overlap (95,5d8800e0b). Selection, stop_machine/
+sync_core, publication, program/map leases and migration copy loops survive,
+but removed admission cannot discharge their model assumptions. Stopped-scan
+adapters are kernel.csv288-293/e73cd13f5; expected-old update gates321-328/
+8952ff4ba. Snapshot/capture bounds/disjointness preflights are tools.csv51-66;
+generated migration checks361-366 and graph checks79-87,241-269 were removed.
+Restricted scalar/field certificates, state admission/contracts and differential
+effects are standalone under verifier/, not production enforcement. Many old
+host test paths were retired by TESTCUTd5724826bb (not a sweep CSV entry);
+others moved underverifier. Existing KVM test sources are not new run receipts.
+
+The coordinator's report of134Lean files/869theorems+lemmas/no sorry/clean build
+is kept separate from implementation correspondence. General native execution,
+compiler/JIT/KOperation semantics, live ownership/footprints, quiescence and
+productive scheduler assumptions remain open bridges. No new proof/check is
+introduced. Case5 guest inputs now come from USECASE after1877; CORE is off.
+Six-hour audits remain stopped; this is the explicitly requested mapping edit.
