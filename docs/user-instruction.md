@@ -1979,3 +1979,9 @@ Recorded 2026-11-21 about 16:35 UTC, on the coordinator's list of the open gaps 
 > 你负责别的部分, assistant 负责证明.
 
 Applied: the assistant lane of will (KOPS) takes the proofs of the five gaps as its main task, in formal/ with no sorry and no project axioms; the coordinator does the rest (builds, measurements, case studies through the phobos-vt assistant lane, the paper).
+
+Recorded 2026-11-21, directly in the KOPS session:
+
+> Continue your task. Read your notes file first.
+
+Applied: KOPS read its latest cont.md entries first and continued the existing formal correspondence proofs.

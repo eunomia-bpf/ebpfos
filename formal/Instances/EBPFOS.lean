@@ -1,3 +1,4 @@
+import Instances.EBPFOS.ImmediateJIT
 import Instances.EBPFOS.NativeRefinement
 import Instances.EBPFOS.InterleavedCalls
 import Instances.EBPFOS.TypedCalls

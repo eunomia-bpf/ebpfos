@@ -1107,6 +1107,114 @@ Replacement and its transitive imports completed before push.
 | `Replacement.EBPFOS.NativeRefinement.native_scalar_execution` | same instance | Supplied native retirement plus PROVED compiled scalar bridge yields source trace and unchanged heap. | Real JIT/bytes/reachable-invariant contract supplied, MOV/EXIT bounds as existing certificate; focused instance/full Replacement. |
 | `Replacement.EBPFOS.NativeRefinement.native_scheduled_execution` | same instance | Two local bridge contracts derive identical captured trace, scheduler/TSO execution and both safety predicates. | Actual LLVM/JIT/native contracts remain uninstantiated as explicitly listed above; focused instance/full Replacement. |
 
+## Proof increment: fetched x86 immediate bytes, registers and flags (2026-11-21)
+
+`formal/Core/X86Immediate.lean` supplies a small, INDEPENDENT fetched-byte x86
+semantic fragment for MOV r32,imm32; REX.W MOV r64,sign-extended imm32; and XOR
+r32,r32. All16 general registers are supported, including the distinct REX.B
+MOV and REX.R+B XOR prefixes. Decoder reads are selected by the fetched opcode;
+it does not require an artificial seven-byte prefetch for a two-byte XOR. The
+four-byte little-endian immediate uses EXISTING Bytes.read/byte/word_bytes.
+`decode_encoded` PROVES the emitted byte sequence decodes to its instruction
+and exact length. This is not a premise asserting the desired final state.
+
+Machine PC and register values are finite BitVec64. A 32-bit register write
+zero-extends, including on high registers; the REX.W/C7 form sign-extends.
+`execute_effects` retains EVERY other physical register and ALL bytes of memory.
+`execute_flags` preserves MOV flags and models XOR CF/OF/SF=0, PF/ZF=1, AF an
+arbitrary supplied bit, with other flag fields unchanged. AF is NOT assigned a
+false defined value. These are explicit fragment ISA semantics, not a proof
+that a physical CPU or a complete Intel/x86 model implements this definition.
+No concrete RFLAGS packing, exceptions or instruction-cache synchronization is
+derived. The byte memory is total; native readable/executable mappings and
+fault-free fetch/retirement remain obligations. PC addition wraps modulo2^64;
+strict forward progress is proved only under the named no-wrap premise.
+
+`Fetched` states equality with ACTUAL memory bytes at the current wrapped PC,
+for the instruction's own length only. It is proof evidence, not a runtime
+check. `fetched_tick` and `fetched_result` derive the instruction execution and
+unique result from those bytes. `encoded_execution` additionally constructs
+a concrete model byte memory for EVERY instruction and arbitrary registers/
+flags, so the semantics and fetch premise are not vacuous. It is not a hardware
+run, image byte extraction or executable-page ownership witness.
+
+`formal/Instances/EBPFOS/ImmediateJIT.lean` transcribes the ordinary
+emit_mov_imm32 branches at kernel `c6426300d8`:
+
+1. sign-propagating negative32 -> REX.W C7 /0 with signed immediate;
+2. zero -> XOR r32,r32 (changes flags);
+3. remaining values -> MOV r32,imm32 (zero-extends and preserves flags).
+
+The supplied actual-byte evidence is still needed to bind this transcription
+to a loaded image. The signed criterion uses finite-word msb (the pinned Lean
+BitVec.msb_eq_toInt connects it to toInt<0). The source JIT's ordinary R0..R10
+map is finite and proved injective: RAX,RDI,RSI,RDX,RCX,R8,RBX,R13,R14,R15,RBP.
+Native argument aliases and temporaries are outside that BPF map, while Core
+retains all16 physical registers. No universal unbounded-ID encoding is used.
+
+`emitted_effects` proves the intended value plus other BPF registers, byte
+memory and actual encoded PC advance for ANY tick with those fetched bytes.
+`emitted_flags` exposes the zero-optimization effect rather than assuming the
+JIT preserves flags. `bounded_immediate` links finite native values to the
+EXISTING Scalar certificate bounds (MOV64 nonnegative31, MOV32 unsigned32).
+`scalar_move_refines` constructs an ACTUAL model native tick and its compiled
+Scalar MOV step; `scalar_move_actual` covers ANY actual tick result. The heap
+projection can be arbitrary because no byte changes. This discharges a local
+MOV substep without assuming a whole jitRetirement record. It does NOT supply
+the whole Scalar MOV+EXIT JIT contract or native_scheduled_execution premises.
+
+Source navigation inspected through c642 Git objects:
+arch/x86/net/bpf_jit_comp.c189-208 register map,275-297 encoding helpers,
+1110-1148 emit_mov_imm32,2354-2374 ordinary MOV dispatch (M14). Sidecar MOVs,
+AOT symbolic-operand substitution, constant blinding and special emit_aot_imm64
+paths are NOT this ordinary fragment. This source transcription is not a
+mechanized C compiler/JIT-emitter correctness proof. Actual code bytes/bounds,
+instruction boundaries, residency/publication and executable permissions remain
+named image/source obligations. Ordinary raw BPF0xb4/0xb7 scalar semantics are
+the existing Scalar.tick; they are not a theorem about all LLVM emissions.
+
+EXIT is deliberately NOT identified with a raw RET: c6423331-3370 performs
+callee restoration, LEAVE and emit_return_ctx, with native-frame and return-
+thunk variants. Real stack memory, ABI, return code and exceptions are still
+open. So are memory/atomic/CALL instructions, IRQ/scheduler interleavings, native
+TSO execution, raw eBPF/LLVM source extraction and the full five-gap closure.
+Existing kernel/JIT/native-sequence tests named in prior increments remain
+empirical controls, not these certificates; no guest/native test was run here.
+No new production decoder/check/gate/refusal, image/kernel build or audit, and
+formal/design.md is unchanged.
+
+Focused validation: `lake build Core.X86Immediate Instances.EBPFOS.ImmediateJIT
+--wfail` with existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full committed-source
+validation is recorded after the end-of-step build, before publication.
+
+All Core names below have prefix `Replacement.X86Immediate`; instance names
+have prefix `Replacement.EBPFOS.ImmediateJIT`. Every row is checked by the
+focused module and full Replacement build. Native source/tests and remaining
+concrete obligations are listed above, rather than inferred from Lean success.
+
+| Theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `register_parts` | `Core/X86Immediate.lean` | Low register bits and high extension reconstruct every Fin16 index. | Source/physical register interpretation. |
+| `immediate_read` | same Core | Existing four little-endian bytes reconstruct exact32-bit immediate. | Actual executable-byte binding. |
+| `encoding_length` | same Core | Every modeled instruction occupies2..7bytes. | This finite fragment only. |
+| `decode_encoded` | same Core | ACTUAL matching bytes decode to exact instruction and length, across all16registers. | Fetched-byte equality and fragment ISA interpretation. |
+| `fetched_tick` | same Core | Fetched bytes produce the concrete register instruction transition. | Fault-free native fetch/retirement still open. |
+| `fetched_result` | same Core | Any tick result equals that decoded instruction's exact next state. | Same bytes and chosen undefined AF. |
+| `encoded_execution` | same Core | Each instruction has a concrete nonempty model execution for arbitrary initial registers/flags. | Not an execution of a physical image. |
+| `execute_effects` | same Core | Actual destination/PC effects; every other register and all memory retained. | Explicit register ISA semantic model. |
+| `execute_flags` | same Core | MOV preserves all flag fields; XOR exposes defined flags and arbitrary AF. | Native flag packing/CPU implementation remains external. |
+| `pc_no_wrap` | same Core | Finite PC addition equals mathematical byte advance under stated extent. | pc+length<2^64. |
+| `encoded_pc_forward` | same Core | Encoded instructions move PC strictly forward when no wrap occurs. | Same finite extent, no infinite-run progress claim. |
+| `register_map_injective` | `Instances/EBPFOS/ImmediateJIT.lean` | Ordinary BPF R0..R10 occupy distinct physical registers. | Source map transcription/image register conventions. |
+| `emitted_destination` | same instance | Every ordinary JIT immediate branch changes its intended destination. | Ordinary branch classification, no sidecar/symbolic path. |
+| `emitted_value` | same instance | All32-bit values preserve correct signed64/unsigned32 register meaning. | Finite word/JIT branch correspondence. |
+| `emitted_tick` | same instance | Existing fetched x86 decoder executes every ordinary emitted branch. | Actual bytes equal the transcribed source output. |
+| `emitted_effects` | same instance | Any native-fragment result has exact value, PC, memory and other-BPF-register frame. | Native executable/fault/CPU semantics and byte binding. |
+| `emitted_flags` | same instance | Zero MOV optimization changes exactly modeled XOR flags, including undefined AF. | Source code must not depend on erased/undefined flags. |
+| `bounded_immediate` | same instance | Existing Scalar bounds agree with finite native extension semantics. | Existing certificate bounds unchanged. |
+| `scalar_move_refines` | same instance | Actual fetched native model MOV realizes the original Scalar MOV substep. | Only MOV, arbitrary heap projection; EXIT still open. |
+| `scalar_move_actual` | same instance | Every actual tick under that fetch evidence refines the Scalar MOV step. | Same local fragment; not the whole retirement bridge. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
