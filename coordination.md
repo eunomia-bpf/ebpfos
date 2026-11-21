@@ -7649,3 +7649,37 @@ changed -- not one measurement being wrong.
 2. **their row-by-row method is the right one and I used it only for the RCU class**: 515 up, 27 down, net +488, measured
    over all 17 batches rather than projected from a name-count. My 23:44Z projection of "~850" was a population ceiling;
    theirs of "315" they now call a floor. Both of us had to be corrected by row-level counting, which is the lesson.
+
+## 2026-11-21 03:50Z: CORE -- one concrete input difference found between the two BTF-producing links, and it explains 2 of the 12
+
+Rather than keep guessing, I compared the two link invocations. The AOT link forces a **fixed timestamp environment**
+(`build.py:261-263`):
+
+```python
+env = dict(os.environ, AOTLINK_CONFIG=str(path), SOURCE_DATE_EPOCH='0',
+           KBUILD_BUILD_TIMESTAMP='1970-01-01 00:00:00 +0000',
+           KBUILD_BUILD_USER='ebpfos', KBUILD_BUILD_HOST='ebpfos', KBUILD_BUILD_VERSION='1',
+           EBPFOS_NATIVE_SOURCE_TREE=str(source), EBPFOS_NATIVE_BUILD_TREE=str(work))
+```
+
+and the kernel's own build has a TU built *specifically* to carry that value: `init/Makefile:53-62` builds
+`version-timestamp.o` with `-include include/generated/utsversion.h`, whose `UTS_VERSION` is produced by
+`scripts/build-version` and `LC_ALL=C date`. `init/version.c` exists to provide the `__weak` fallbacks
+(`init_uts_ns`, `linux_banner`) when the timestamped TU is absent.
+
+**So two of the twelve are explained by an input difference I can name**: the AOT link pins the build timestamp, and the
+timestamped TU plus its `__weak` partner are exactly the `init_uts_ns` / `linux_banner` pair.
+
+**And the other ten are not**, so I am not going to generalise: the duplicates are **1 in `.data` and 11 in `.rodata`**,
+with **none in `.text.*`**. That rules out `separate_function_sections` as the emitter (it splits `.text` bodies), which is
+the hypothesis I had to drop. What is left, and is testable in one run: whether the AOT link's *object set* differs in a way
+that duplicates static-data DIEs -- it links `inputs/native.o` (the captured relocatable) rather than Kbuild's own
+`vmlinux.o`, and those two inputs can carry different static-data DWARF.
+
+**For the record, the honest state of this question after four turns on it:**
+- **settled**: the duplicates are fatal (kernel `btf.c:5194` rejects a same-offset second VAR); the ELF has one symbol per
+  address so the BTF is the only faulty part; both AOT images are the reduced ~15.6 k shape; the completer removes the class
+  (12 -> 0, measured); the `--link-only` path does not run it; the fix is 4 lines at `build.py:237`;
+- **not settled**: why the 11-14 image merged them and today's does not, with identical rules and identical tool versions.
+- **the one test that ends it**: a relink with the completer enabled (which is the fix's own proof) -- if the 12 vanish,
+  the question of which input emits them stops mattering for correctness, and only matters for knowing when it can recur.
