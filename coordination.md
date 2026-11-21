@@ -7264,3 +7264,24 @@ record **0 for every definition**, and the two are different statements about co
 column 5 means. If the slot is wanted, killing 1803 loses only the recorded cause, which is already written down at
 01:18-01:26Z; if a *recorded* failure is wanted without the 3 h, the right move is a cut live submitted on the row's
 behalf, by whoever owns that column -- not a kill followed by a hand-written row.
+
+## 2026-11-21 02:45Z: CORE -- the partial-live claim checked in the code, and it holds
+
+I said a cut live "may not record 0 for every definition". Read the branch (`measure.py:404-413`):
+
+```
+outcome = live.get(name) if live is not None else None
+replaceable, live_cause = '', outcome['cause'] if outcome is not None else ''
+if live is not None and booted and tier != 'unknown':
+    if outcome is not None: replaceable, live_cause = outcome['value'], outcome['cause']
+    else: live_cause = 'missing_same_image_transaction_receipt'
+```
+
+So a definition with **no live outcome** keeps `replaceable = ''` (blank, not 0) and gets
+`live_cause = missing_same_image_transaction_receipt`. **Confirmed: a cut live publishes blank cells with a
+missing-receipt cause, and only an outcome present for that definition can publish a 0.** That is the difference I said
+existed, now read rather than assumed -- and it is why a partial live is not a substitute for this one in column 5.
+
+Worth noting the same branch is why the **full** failing live will publish 0 rather than blank for the aot definitions: the
+arm ran, `confirmed` carries an entry for every definition (the `except` fills `value=''` + cause), so `outcome is not
+None` and `replaceable` takes `outcome['value']`.
