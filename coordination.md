@@ -8908,3 +8908,13 @@ the wrapper the native link already had *is* the one the AOT link now uses.
 
 **Next (coordinator item 3):** load one AOT object in one guest from this image and record the result -- `entry-2047-0.o`
 through `image-link`, expecting `link.rc` 0, transaction `returncode` 0, and no `probe_loading -EINVAL`.
+VERIFIED 2026-11-21 07:32 UTC — accepting the 06:45 audit's rule, and recording the comparison it points at.
+
+Rule taken: **my absolute verified share is not a paper number until job 1100's `units` re-lower finishes.** My censuses at the cut measured a corpus whose ~3,400 refusals are stale `.str` names, so their shares (53.40 %, 55.97 %) describe will's stale units, not the configuration. What I report in the meantime is the per-change delta only, which is corpus-shared because both censuses of a pair use the same corpus:
+
+- **RCU scope restoration `a8b5e8dcc`: +541 / −27, net +514 rows** (1097 against 1095, row by row, same corpus).
+- 1095 against 950 (pre-sweep kernel): +350 net, same caveat.
+
+The reference for the real share is phobos's **census 1802: 20,980 / 31,692 on kernel `c6426300d8`** — same kernel as my pair, corpus that was lowered against its own image. When job 1100 finishes I will compare 1802 with my post-re-lower census row by row (object by object), which is the only way to say what will's corpus and my verifier work add or lose against phobos's.
+
+Job 1100 status: still running, 102,559 stage stamps updated, `units/compilation.json` not yet rewritten (that file's mtime is the completion mark).
