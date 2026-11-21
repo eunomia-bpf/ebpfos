@@ -1218,6 +1218,133 @@ concrete obligations are listed above, rather than inferred from Lean success.
 | `scalar_move_refines` | same instance | Actual fetched native model MOV realizes the original Scalar MOV substep. | Only MOV, arbitrary heap projection; EXIT still open. |
 | `scalar_move_actual` | same instance | Every actual tick under that fetch evidence refines the Scalar MOV step. | Same local fragment; not the whole retirement bridge. |
 
+## Proof increment: fetched stack restore, EXIT and ordinary scalar return (2026-11-21)
+
+`formal/Core/X86Control.lean` EXTENDS the previous x86 fragment by reusing its
+EXACT Machine, physical registers, flags, PC, code fetch and byte memory. The
+new instruction class covers all16 POP registers, LEAVE, near RET, and near
+relative32 JMP. It does not replace the previous immediate decoder or create a
+production interpreter. `NativeStep` is the union of those existing immediate
+and control transitions on the same state. It is a proof semantics only.
+
+Control encodings and raw-byte decoding are separate; `decode_encoded` derives
+the exact opcode/register/displacement and1..5byte length. Fetch covers only
+that instruction's bytes. `step_tick` connects every control transition to its
+actual fetched decoder tick; `step_deterministic` derives the unique next state
+AND logical observation from those bytes. Frame words use two EXISTING
+Bytes.read four-byte little-endian reads, zero-extension and high-half shift;
+addresses and register values remain finite BitVec64 with modular arithmetic.
+
+The stack effects are explicit. POP reads the original stack memory, advances
+RSP and writes the destination LAST; POP RSP therefore ends with the loaded
+word, not oldRSP+8. LEAVE reads the OLD RBP's memory, restores RBP and sets
+RSP=oldRBP+8. RET reads its actual return PC from memory at current RSP and
+advances RSP. All flags and every memory byte remain unchanged. The generic
+`restore_registers` theorem handles ANY list of non-RSP register destinations
+using `Saved`, an initial relation to ACTUAL stack-word reads. It derives
+restored values, exact finite stack advance and all outside-register frames;
+it does not assume the desired restored post-state or a stack of ghost frames.
+Duplicate destinations need no invented prohibition: their supplied saved words
+must satisfy the same expected-register relation. No runtime check is added.
+
+`ProgramFetched` requires actual instruction bytes at EACH evolving PC after
+the preceding decoded transition. `fetched_execution` derives a finite actual
+control-model execution from these local facts, rather than assuming an entire
+simulation law. Logical labels are function-return values. Physical private-
+stack reads are NOT represented as a global TSO data trace by this local ABI
+model; privacy, lifetime, source observation projection and physical ordering
+remain obligations. It must not substitute for the existing shared TSO proofs.
+
+`formal/Instances/EBPFOS/ExitJIT.lean` transcribes c642's ordinary first EXIT:
+optional R15,R14,R13,RBX pops, optional arena R12 pop, then LEAVE and direct RET.
+The finite used-register selection is generic; it excludes RAX/RSP/RBP by proof,
+not a new admission gate. From actual saved words, `epilogue_effects` derives
+caller PC, caller RBP, RSP=originalRBP+16, every selected saved register, the
+unchanged RAX result, all other outside registers, flags and byte memory.
+`epilogue_execution` retains the actual decoded instruction sequence and its
+one return-value observation. `scalar_exit_refines` realizes the EXISTING Scalar
+EXIT step, rather than treating EXIT as a single raw RET.
+
+`scalar_program_returns` composes the previous fetched MOV/XOR step with this
+whole epilogue, for ALL permitted MOV32/MOV64 immediate values and selections.
+It constructs a finite NativeStep execution and a finite original Scalar
+execution with the SAME `[value]` logical return trace, and derives the actual
+restored native frame and return target. The window starts AFTER the prologue:
+actual saved stack words/frame and code bytes are named inputs. This is a
+completed ORDINARY DIRECT-RETURN ISA-MODEL FRAGMENT, not a full Linux/JIT proof,
+an arbitrary whole native-run refinement, or a replacement for the still-
+uninstantiated general native_scheduled_execution contracts.
+
+The rethunk path stays distinct. `relative_target` and `return_thunk_handoff`
+derive a fetched E9+signed32 transfer to its LINKED target, preserving registers,
+RSP, memory and flags, with EMPTY logical return trace. They do NOT execute the
+thunk, pop a return address, fabricate a returned state or prove mitigation/
+speculation behavior. The actual configured image may use this path; a proof
+of the direct RET variant is no evidence that its rethunk image has returned.
+
+Source navigation read from kernel `c6426300d8` Git objects:
+`arch/x86/net/bpf_jit_comp.c:363-407` callee push/pop/R12 order;
+`:867-881` emit_return_ctx RET vs linked thunk (and post-RET INT3 padding);
+`:1567-1583` native-frame LOAD restores, which are NOT this pop fragment;
+`:3331-3363` first EXIT dispatch/LEAVE/return. Source transcription is not a
+mechanized C correctness proof. Later EXITs may jump to shared cleanup, including
+short jumps/padding; native-frame/realignment, exception protocols, classic BHB
+barriers, return-thunk bodies and relocation/publication are not derived here.
+Existing kernel-rule/native-sequence tests retain their earlier limited status;
+no guest/native execution test was run in this increment. The new code is Lean
+only, with no production decoder/check/gate/refusal or image/kernel build.
+
+Remaining concrete premises: correct actual byte/image binding and instruction
+boundaries, stable executable code and stable saved stack during this fragment,
+valid readable/executable and canonical native addresses, original prologue/
+callee-save/stack layout and lifetime, proper ownership/alias/escape properties,
+fault-free long-mode near POP/LEAVE/RET/JMP semantics, external CPU/CET/shadow-stack
+and exception semantics, source/LLVM/ABI register and observable-return binding.
+The byte memory is total and snapshot-like; it is NOT a proof of these native
+properties or a stack allocation/free/concurrency theorem. No full-x86/physical
+CPU semantics, full TSO instruction interleavings, arbitrary callback/context-
+switch correctness or five-gap closure follows. Formal design/paper unchanged;
+six-hour audits and the other will lane remain off.
+
+Focused validation: `lake build Core.X86Control Instances.EBPFOS.ExitJIT
+--wfail` on existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full committed-source
+validation is recorded after the end-of-step build, before publication.
+
+Core names have prefix `Replacement.X86Control`; instance names have prefix
+`Replacement.EBPFOS.ExitJIT`. Every row is checked by the focused module and full
+Replacement build, with source/tests and remaining native obligations above.
+
+| Theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `encoding_length` | `Core/X86Control.lean` | Every modeled POP/LEAVE/RET/JMP has1..5byte encoding. | This near long-mode fragment. |
+| `decode_encoded` | same Core | Exact fetched bytes derive opcode/register/relative displacement and length. | Real image/fetch/CPU interpretation. |
+| `fetched_tick` | same Core | Matching bytes execute the exact modeled control instruction. | Fault-free native retirement still external. |
+| `fetched_result` | same Core | Any tick under that byte evidence has the exact decoded next state. | Same native semantic model. |
+| `memory_flags` | same Core | Control instructions retain all byte memory and flag fields. | No faults/CET/privilege side effects modeled. |
+| `pop_effects` | same Core | Non-RSP POP loads original memory, advances RSP and frames other registers. | Valid stable original stack word. |
+| `pop_rsp` | same Core | POP RSP ends with loaded word, preserving special architectural update order. | Same near64-bit stack semantics. |
+| `leave_effects` | same Core | LEAVE restores saved RBP and advances from OLD RBP. | Actual original frame bytes/readability. |
+| `ret_effects` | same Core | RET target is the actual loaded stack word; RSP advances and others frame. | Valid caller/return target and native exceptions remain open. |
+| `leave_ret` | same Core | Combined LEAVE+RET yields exact old-frame/caller-PC/stack effects. | Initial frame memory, not whole EXIT implementation. |
+| `step_tick` | same Core | Every decoded control Step is an actual fetched tick. | Local ISA model, not physical execution receipt. |
+| `step_deterministic` | same Core | Same bytes imply same control next state and logical observation. | Fixed snapshot byte memory. |
+| `fetched_execution` | same Core | Local fetch evidence at each evolving PC constructs the actual finite execution. | Code/stack native binding, no unmodeled environment changes. |
+| `run_memory_flags` | same Core | Every finite control sequence preserves bytes and flag fields. | Snapshot/fault-free instruction model. |
+| `run_append` | same Core | Composed instruction lists have exact intermediate native state. | Finite program list. |
+| `trace_append` | same Core | Composition retains exact state-dependent logical return observations. | Logical-return projection, not global physical read trace. |
+| `restore_registers` | same Core | Actual saved words imply exact generic register restore, stack advance and outside frame. | Supplied Saved initial memory relation and non-RSP list. |
+| `restore_trace` | same Core | POP restoration has no logical function-return event. | Private-stack observation projection remains external. |
+| `relative_target` | same Core | Actual fetched rel32 JMP reaches linked target with machine frame intact. | Resolved target equation, no thunk-body semantics. |
+| `native_execution` | same Core | Existing control execution lifts to union with existing immediate class. | Same single state/memory, no new interpreter. |
+| `selected_domain` | `Instances/EBPFOS/ExitJIT.lean` | Source callee selection never overwrites RAX/RSP/RBP. | Ordinary c642 pop-branch source binding. |
+| `selected_preserves_frame` | same instance | Selected pops retain original RBP and RAX result. | Initial Saved words. |
+| `epilogue_effects` | same instance | Exact callee restore, caller PC/RBP/RSP, RAX, flags and memory after whole ordinary cleanup. | Actual code bytes, stable saved frame and direct RET path. |
+| `epilogue_trace` | same instance | Cleanup has exactly its retained RAX logical return event. | Source observation/ABI binding. |
+| `epilogue_execution` | same instance | Local fetch/stack facts give actual decoded ordinary EXIT execution. | No rethunk/native-frame/classic-barrier claim. |
+| `scalar_exit_refines` | same instance | Actual pop/LEAVE/RET realizes original Scalar EXIT and caller frame. | Direct RET ordinary epilogue only; original native facts explicit. |
+| `return_thunk_handoff` | same instance | Actual linked E9 reaches thunk with empty return trace and unchanged frame. | Thunk body/mitigation/ultimate return still open. |
+| `scalar_program_returns` | same instance | Fetched MOV plus whole ordinary epilogue gives SAME native-model/Scalar `[value]` trace and restored caller frame. | Starts after original prologue; direct RET only, byte/stack/CPU/LLVM bindings remain. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

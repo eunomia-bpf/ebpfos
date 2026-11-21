@@ -1,3 +1,4 @@
+import Core.X86Control
 import Core.X86Immediate
 import Core.ScheduledSelection
 import Core.ThreadScheduling
