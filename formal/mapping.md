@@ -331,7 +331,7 @@ protocols require their own protocol/atomicity argument; this theorem does not
 silently treat those writes as one atomic transaction. A buffered local view
 is not a snapshot spanning several interleaved loads.
 
-Native navigation at kernel `c6426300d8`: `arch/x86/net/bpf_jit_comp.c:2670-2676`
+Native navigation at kernel `c6426300d8`: `arch/x86/net/bpf_jit_comp.c:2660-2665`
 emits STX including DW; `kernel/bpf/core.c:2346-2379` contains atomic exchange/
 compare-exchange paths. These locations do NOT prove emitted-code semantics,
 alignment/atomicity or compiler correctness. The former authority adapter was
@@ -354,8 +354,11 @@ Composition of this TSO data trace with RuleSelection/switch/call traces remains
 open; this increment does not declare the whole concurrency gap closed.
 
 Focused validation: `lake build Core.ConcurrentFields --wfail` PASS on will,
-Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation follows in
-the queued build record; no image/kernel build or audit was started.
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1109/trial1795282021060535822, returncode0.
+Log: `/workspaces/store/queue/job-1109/trials/1795282021060535822/worker.log`;
+Replacement and transitive imports built successfully before push.
+No image/kernel build or audit was started.
 
 All names below have prefix `Replacement.ConcurrentFields`; their implementation
 is the Core file above, checked by that focused target and the full Replacement
