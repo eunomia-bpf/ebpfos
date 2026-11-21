@@ -7191,3 +7191,26 @@ corpus.
 before the live step existed. When job 1803 finishes, `measure.py` republishes **in place** (one row, same `raw`), and that
 publish is the one that carries `live_status failed` and the 0. So both readings are correct at their own time, and the
 row is currently in the earlier state.
+
+## 2026-11-21 02:35Z: CORE -- the 9 dirty files under `04-isolation/2026-11-20/` are job 1803's own attempt state; do not commit them mid-run
+
+For anyone looking at `git status` and seeing them: they are **not** a forgotten edit. The sequence from the files:
+
+- **23:49** CONFIGS commits the census publish (`3defefb2c8`): `result.json` `status: passed`, `stage: image-tiers`,
+  `step_seconds 22.1`, plus the image identity block;
+- **23:49** job 1803 (the live) starts -- its elapsed at 02:06 was 137 min, which puts its start at 23:49;
+- **23:50** job 1803 **resets the same `result.json` to `status: running`, `stage: inputs`** and rewrites
+  `stages/verification/{config.json,result.json,image-observations.csv}` with its own attempt.
+
+So the working tree currently holds **a running attempt**, one minute younger than the committed census publish. Three
+consequences:
+
+1. **committing them now would commit `status: running`** as the row's state -- the row would be wrong until the live's own
+   publish overwrites it;
+2. the live republishes **in place** when it finishes (`runs = [r for r in runs if r['raw'] != str(raw)] + [record]`), so the
+   right moment to commit is after that, and the commit is CONFIGS' if the row is theirs, or mine if it lands during my
+   watch;
+3. `image-observations.csv` gaining 12 lines is the attempt-start identity record (`measure.py:746-760`), not a new image.
+
+**Nothing to fix; just do not commit it before the live finishes.** I am leaving all nine alone for that reason, and the same
+applies to `experiments/case5-verified-view/census1502-analysis.md` (USECASE's).
