@@ -8550,3 +8550,36 @@ publish). Two visible consequences worth flagging to whoever reads the row:
 `receipt['live_status'] = json.loads(live_receipt.read_text())['status']`, conditional on `live_receipt.exists()`), so the
 propagation path is: handler publishes `'failed'` -> `stages/aot-live/result.json` status `failed` -> `result.json`
 `live_status: failed`. Unconditional in effect, since the handler always publishes.
+
+## 2026-11-21 05:31Z: CORE -- CORRECTING MY 05:12 CORRECTION: there are TWO except blocks, and the INNER one handles this
+
+At 05:12Z I "corrected" the prediction to say the outer handler republishes **both** CSVs as `failed`, so `runtime.csv` was
+"not unaffected". That correction was itself wrong. Mapped by line number:
+
+```
+ 958  try:                                           <- OUTER
+ 959      for path, arm in spec['arms'].items():
+ 974          try:                                   <- INNER
+ 976              runtime_tiers, confirmed, live_error = replacement_rows(...)
+ 980              if live_error: live_status = 'failed'
+ 982          except (OSError, ValueError, RuntimeError, KeyError) as failure:
+ 983              live_status, live_error = 'failed', str(failure)
+ 986              confirmed = {row['function']: dict(value='', cause=live_error) for row in ...}
+ 988          if path == 'runtime': runtime_live = confirmed ; live_rows = ...
+ 996          else: live = confirmed ; live_rows = ...
+1000          publish_measurement(... path's own CSV ..., live_status, live_error, ...)
+1002  except (OSError, ValueError, RuntimeError) as failure:     <- OUTER handler
+```
+
+**`FileNotFoundError` is raised inside the INNER `try` and is an `OSError`, so the INNER handler catches it** -- it sets
+`live_status`/`live_error` for that arm and the `for` loop **continues**. The outer handler at 1002 only runs if something
+escapes the per-arm handling entirely.
+
+**Corrected (final) answer for `runtime.csv`: it publishes normally, `passed`,** because runtime's own `replacement_rows`
+call succeeds (its folder has both `launch.rc.gz` and `during.txt.gz`, verified at 05:09Z against a 82-byte `during.txt`).
+**Only `aot-live.csv` reads `failed`**, carrying the `FileNotFoundError` cause.
+
+**Why I got this wrong twice in opposite directions:** at 02:09Z I said "runtime unaffected" (right, by luck — I had not
+looked); at 05:12Z I "corrected" it to "republished as failed" by reading the **outer** handler as though it were the one that
+catches. Both times the error was reading one handler and assuming it was the relevant one. The lesson that sticks: **in
+nested try/except, check which handler is innermost around the raising call before describing the outcome.**
