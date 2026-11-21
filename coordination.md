@@ -6477,3 +6477,24 @@ sibling at depth 2 exists.
 - `guest failed` and `guest wall bound` are the failure markers, both **0** at 900 pieces.
 - `--timeout`'s default is **900 s per piece** (`live_transaction.py:443`), with `bound + 60` grace
   (`:589-590`) -- so a stuck piece is bounded and reported, not silently absorbed.
+
+## 2026-11-21 00:43Z: CORE -- the aot arm is in its tail: recent pieces skew to the deepest subdivision
+
+A way to tell "still working through a big plan" from "converging on the remainder", using the label depth itself:
+
+| depth (count of `-part` after `-cNN`) | all 852 labels | last 200 |
+|---|---:|---:|
+| 0 (`-cNN` only) | 303 | 37 |
+| 1 (`-partNN`) | 469 | 91 |
+| 2 (`-partNN-partNN`) | 80 | **72** |
+
+So depth-2 pieces -- the ones produced only when a part *still* exceeded the guest ceiling -- are being completed at a much
+higher recent rate: **72 of the 80 total depth-2 pieces are in the last 200 completions**. That is the signature of a tail:
+the arm has finished the coarse pieces and is grinding through the residual fragments.
+
+Combined with the other measurements -- 1,082 `done`, **0 `guest failed`, 0 `guest wall bound`**, guests down from 6 to 3-4
+-- the aot arm is converging rather than looping. `live-in-window.json` still holds only `live-config`, so the step has not
+written its result; a watcher remains on it.
+
+This also gives a better progress indicator than the raw count for any future live: the *depth distribution of recent
+completions*, not the total, is what says whether the arm is finishing.
