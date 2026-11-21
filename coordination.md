@@ -6413,3 +6413,22 @@ planner knows it. **The lesson for reading this log: a `done` count is a lower b
 
 `live-in-window.json` still holds only `live-config` (rc 0, 0.1 s), so the live step is in flight and will append its own
 entry with an `rc` and `seconds` when it finishes -- that, not the piece counts, is the completion signal for this stage.
+
+## 2026-11-21 00:36Z: CORE -- the aot arm legitimately has MORE pieces than the runtime arm (484 vs 265); why
+
+Both arms cover 19 batches, but the aot arm is producing 484 pieces against the runtime arm's finished 265. That is not a
+retry loop, and the code says why:
+
+- `live_transaction.py:605-608` filters each arm's rows differently: the **runtime** arm drops the known hangs
+  (`if arm == 'runtime': lines = [line for line in lines if line.split('\t')[2] not in hangs]`), while the **aot** arm
+  keeps only the definitions resident in core text (`resident(line.split('\t')[2])`) and records the rest under
+  `left_out['aot_outside_core_text']`;
+- and `--split` sub-divides any batch whose piece would exceed the guest's ceiling, so a batch with more *resident*
+  definitions yields more pieces. The `-partNN` suffix on some labels is that second cut, on top of `-cNN`.
+
+So the aot arm's piece count is a function of how many definitions are resident, not of a fixed 14 per batch. My earlier
+"17 x 14 = 238 per arm" was the right arithmetic for the *runtime* arm's shape but the wrong assumption for aot.
+
+**Reading rule for the rest of this stage:** a rising `aot ... done` count is progress toward a total only the planner
+knows; `live-in-window.json` gaining a `live` step (with `rc` and `seconds`) is completion. Failures would appear as
+`guest failed` or `guest wall bound`, both still **0**.
