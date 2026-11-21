@@ -7527,3 +7527,35 @@ the 11-14 build ran the merge without the rule naming the wrapper.
 `init_uts_ns` at two VAR ids; the completer collapses them to one (12 -> 0, run twice with a positive control); the
 `--link-only` path does not run it; the fix is the 4-line change at `build.py:237`. The 11-14 contrast is now recorded as
 evidence that the merge *can* run in this pipeline, which strengthens the fix rather than weakening it.
+
+## 2026-11-21 03:28Z: CORE -- the 11-14 contradiction resolved: the duplicates are inherent to the kernel SOURCE, and one config bump made them visible
+
+The remaining candidate was the kernel gitlink, and it holds. `ec2a457962` (11-15 19:19) was not only a config change -- it
+moved the kernel submodule `c8d24aad17 -> 84983b1764`, and that single kernel commit is
+**`ebpfos: per-object publication compiles beside automatic binding`**, whose own message says it changed **which TUs compile**:
+`fs/inode.o`, `fs/dcache.o`, `fs/file_table.o`, `net/socket.o`, `kernel/ebpfos/operations.o` now build unconditionally, where
+before they built only with `CONFIG_EBPFOS_AUTOBIND` **off**. All five are present in today's build.
+
+**And the sources of the 12 duplicated names, read in the tree, are all one-address-two-DIEs by construction:**
+
+| name | definition | second DIE |
+|---|---|---|
+| `init_uts_ns` | `init/version-timestamp.c:10` | `init/version.c:49` `__weak` |
+| `linux_banner` | `init/version-timestamp.c:24` | `init/version.c:50` `__weak` |
+| `ext4_type_by_mode` | `fs/ext4/ext4.h:3745` `static const` **in a header** | one per including TU |
+| `pt_regoff` | `arch/x86/lib/insn-eval.c:414` `static const` | one per TU given a copy under LTO |
+
+So **none of these is a defect in our toolchain**: they are the kernel's own `__weak`-then-strong pairs and header-statics,
+which pahole's `global_var` faithfully reports as one VAR per DIE. **What changed on 11-15 is how many TUs compile**, and
+that is what made more of them land in the same image -- i.e. it raised the count of duplicable names from "few enough that
+the 11-14 image happened to have 0" to 12.
+
+**Honest limit of this explanation, stated so nobody over-reads it:** it explains *why the population changed* and proves the
+population is source-inherent, but it does not by itself prove the 11-14 image's dedup mechanism. What it does settle is the
+part that matters for the fix: **the duplicates are not going away on their own, they are a property of which TUs compile,
+and any image with enough of them fails to load.** The completer is the only thing in our tree that collapses them
+(`append_static_vars.cpp:259-268`, measured 12 -> 0 with a positive control), and the `--link-only` path does not run it.
+
+**So the fix's justification is now independent of the 11-14 puzzle:** it is not "restore what 11-14 had", it is "the
+link-only path ships pahole's raw per-DIE VARs, and the kernel's datasec check rejects a duplicate at one address". The fix is
+the 4-line change at `build.py:237`, and the 11-14 image is a *sample* that happened to fall on the safe side of the count.
