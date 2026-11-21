@@ -9746,3 +9746,5 @@ reader uses verifiedflag and retains nonverified tier/cause without inventing
 missing raw statuses/classes. Sourcegroup comparison unavailable, no deletion
 claim. No official measurement redefinition or paper/design/runtime change.
 Proofs continue finite aligned TSO/typed-state connection; no case5inputs arrived.
+Final committed-tree formal confirmation after census publication:
+1122/trial1795291641215605229, lake build --wfail rc0 before push.
