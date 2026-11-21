@@ -9332,3 +9332,36 @@ adapter kernel.csv215-216. formal/design.md unchanged.
 
 Focused Core.ConcurrentFields PASS; full lake build --wfail1109/trial
 1795282021060535822 SUCCESSrc0 before push, Lean4.19.0 on will.
+
+## KOPS 2026-11-21: captured-choice and TSO data joint model theorem
+
+Added28 theorems in Core.RuleTSO, exported by Core. It composes unchanged
+RuleSelection steps with ConcurrentFields as the existing generic resource.
+Background transitions delegate ONLY real silent X86TSO steps, so a pending
+write can flush after its operation finishes, independently of active tasks.
+Metadata stutters are explicitly unchanged states, not fictitious TSO flushes.
+No original selector/memory semantics or theorem was replaced.
+
+Joint finite/infinite results retain the SAME captured-choice trace and
+all-thread typing while projecting exact data events (including load results)
+to the original TSO with metadata idles. Queue/in-flight origins and provider
+residency survive updates/flushes; retirement still derives original cache/
+active/queue Unreferenced. Functional invariants retain explicit all-writer
+StableBody delayed-commit guarantees. That drain is NOT a proof that every TSO
+buffer is empty at code retirement, nor a data free/layout-publication proof.
+
+For concrete finite field components, fieldBody binds provider/entry/local
+program offset to the actual CPU remaining code; field_body_bridge is proved
+from the existing instruction transition. field_execution instantiates the
+joint theorem without assuming an arbitrary model bridge. Native program/CPU/
+task/scope binding, caller/callee frames, physical text publication and native/
+compiler/JIT correspondence remain open. RuleSelection.update is logical,
+not a physical patch transaction. Mapping lists all28 declarations, existing
+source/test navigation, deleted authority/stopped-scan sites and every premise.
+No runtime gate/check, guest/native test execution or audit is claimed;
+formal/design.md and the original RuleSelection/X86TSO files are unchanged.
+
+Focused Core.RuleTSO PASS. Full lake build --wfail1110/trial
+1795282591472968373 SUCCESSrc0 (143 targets), Lean4.19.0 on will, before push.
+Next: couple remaining physical switch/call control with running TSO data,
+then the native/compiler/JIT fragment bridge, keeping assumptions explicit.

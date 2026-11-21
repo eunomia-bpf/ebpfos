@@ -449,8 +449,11 @@ transaction. This increment does not claim full Linux concurrency or an
 unconditional no-gap result; it adds the joint model theorem with named premises.
 
 Focused validation: `lake build Core.RuleTSO --wfail` PASS on will, Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full Replacement validation follows in the queued
-build record; no kernel/image build, guest run or audit was started.
+ELAN_HOME=/workspaces/elan. Full validation: **PASS**, `lake build --wfail`,
+job1110/trial1795282591472968373, returncode0. Log:
+`/workspaces/store/queue/job-1110/trials/1795282591472968373/worker.log`.
+Replacement and transitive imports built successfully before push.
+No kernel/image build, guest run or audit was started.
 
 All names below have prefix `Replacement.RuleTSO`; implementation is the Core
 file above. Every row is checked by the focused target and full Replacement
