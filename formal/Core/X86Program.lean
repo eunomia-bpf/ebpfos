@@ -382,4 +382,151 @@ theorem interleaved_run_position {Source : Type} {lower : Source → Instruction
   | zero => rfl
   | succ turn ih => exact (interleaved_position_step (ready turn) (actual turn)).trans ih
 
+/-- One ORIGINAL physical memory/FIFO machine, with separate CPU control
+contexts. Context.memory is always refreshed by cpuView from that same machine;
+it is not another physical heap. No CPU count or scheduler policy is added. -/
+structure Global (Source : Type) where
+  memory : NativeCells.Machine
+  contexts : Nat → List Source × X86Immediate.Machine
+
+def cpuView {Source : Type} (s : Global Source) (cpu : Nat) : List Source × State :=
+  ((s.contexts cpu).1, (s.memory, X86Store.view s.memory cpu (s.contexts cpu).2))
+
+def consume {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (instruction : Source) (rest : List Source) : Global Source :=
+  let advanced := next cpu (lower instruction) (cpuView s cpu).2
+  ⟨advanced.1, put s.contexts cpu (rest, advanced.2)⟩
+
+def globalCode {Source : Type} (lower : Source → Instruction) (s : Global Source) (address : NativeCells.Cell) : Prop :=
+  ∃ cpu, codeCells (s.contexts cpu).2.pc ((s.contexts cpu).1.map lower) address
+
+def GlobalReady {Source : Type} (lower : Source → Instruction) (s : Global Source) : Prop :=
+  ∀ cpu, Ready lower cpu (cpuView s cpu)
+
+theorem next_view (cpu : Nat) (instruction : Instruction) (s : State) :
+    X86Store.view (next cpu instruction s).1 cpu (next cpu instruction s).2 = (next cpu instruction s).2 := by
+  cases instruction <;> rfl
+
+theorem consume_local {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (instruction : Source) (rest : List Source) :
+    cpuView (consume lower s cpu instruction rest) cpu = (rest, next cpu (lower instruction) (cpuView s cpu).2) := by
+  simp only [cpuView, consume, put, if_pos rfl, ite_true]
+  rw [next_view]
+
+theorem consume_other {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (instruction : Source) (rest : List Source) (other : Nat) (different : other ≠ cpu) :
+    (consume lower s cpu instruction rest).contexts other = s.contexts other := by
+  simp [consume, put, different]
+
+/-- Every participating CPU may issue a native field instruction. Code-writer
+evidence covers ALL remaining code windows, not only the issuing CPU's image.
+These are semantic proof inputs, not new runtime checks. -/
+inductive GlobalStep {Source : Type} (lower : Source → Instruction) :
+    Global Source → Option (X86TSO.Event NativeCells.Cell Word) → Global Source → Prop where
+  | instruction (s : Global Source) (cpu : Nat) (instruction : Source) (rest : List Source)
+      (head : (s.contexts cpu).1 = instruction :: rest)
+      (resolved : X86Load.address (s.contexts cpu).2 (operand (lower instruction)) = NativeCells.address (cell (lower instruction)))
+      (written : ConcurrentFields.Written (NativeCells.Away (globalCode lower s))
+        (some (NativeCells.logicalEvent (observation cpu (lower instruction) (cpuView s cpu).2)))) :
+      GlobalStep lower s (some (observation cpu (lower instruction) (cpuView s cpu).2)) (consume lower s cpu instruction rest)
+  | environment (s : Global Source) (memory : NativeCells.Machine) (event)
+      (actual : X86TSO.Step s.memory event memory)
+      (written : ConcurrentFields.Written (NativeCells.Away (globalCode lower s)) (event.map NativeCells.logicalEvent)) :
+      GlobalStep lower s event {s with memory := memory}
+
+theorem global_written_local {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (event : Option (X86TSO.Event NativeCells.Cell Word))
+    (written : ConcurrentFields.Written (NativeCells.Away (globalCode lower s)) (event.map NativeCells.logicalEvent)) :
+    ConcurrentFields.Written (NativeCells.Away (codeCells (cpuView s cpu).2.2.pc (((cpuView s cpu).1).map lower)))
+      (event.map NativeCells.logicalEvent) :=
+  ConcurrentFields.written_mono _ _ _ (fun _ _ prior address inside => prior address ⟨cpu, inside⟩) written
+
+theorem global_project_step {Source : Type} {lower : Source → Instruction} {s u event}
+    (ready : GlobalReady lower s) (actual : GlobalStep lower s event u) (cpu : Nat) :
+    InterleavedStep lower cpu (cpuView s cpu) event (cpuView u cpu) := by
+  cases actual with
+  | instruction selected instruction rest head resolved written =>
+    by_cases same : cpu = selected
+    · subst cpu
+      rw [consume_local]
+      have before : cpuView s selected = (instruction :: rest, (cpuView s selected).2) := by
+        apply Prod.ext
+        · exact head
+        · rfl
+      rw [before]
+      exact .instruction instruction rest _ resolved
+    · have chosen := ready selected
+      have image : Image selected (lower instruction :: rest.map lower) (cpuView s selected).2 := by
+        simpa only [cpuView, head, List.map_cons] using chosen.1
+      have fits : Fits (lower instruction :: rest.map lower) (cpuView s selected).2.2.pc := by
+        simpa only [cpuView, head, List.map_cons] using chosen.2.1
+      have physical := X86Store.memory_step (instruction_step selected (lower instruction) (rest.map lower)
+        (cpuView s selected).2 image fits resolved)
+      have projected := InterleavedStep.environment (lower := lower) (cpu := cpu) ((s.contexts cpu).1) (cpuView s cpu).2
+        (consume lower s selected instruction rest).memory _ physical (global_written_local lower s cpu _ written)
+      simpa only [cpuView, consume_other lower s selected instruction rest cpu same] using projected
+  | environment memory event actual written =>
+    exact .environment _ _ memory event actual (global_written_local lower s cpu event written)
+
+theorem global_step {Source : Type} {lower : Source → Instruction} {s u event}
+    (ready : GlobalReady lower s) (actual : GlobalStep lower s event u) :
+    GlobalReady lower u ∧ X86TSO.Step s.memory event u.memory := by
+  refine ⟨fun cpu => (interleaved_step (ready cpu) (global_project_step ready actual cpu)).1, ?_⟩
+  exact X86Store.memory_step (interleaved_step (ready 0) (global_project_step ready actual 0)).2
+
+theorem global_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (GlobalStep lower) s trace u) :
+    GlobalReady lower u ∧ Execution X86TSO.Step s.memory trace u.memory := by
+  induction actual with
+  | nil => exact ⟨ready, .nil _⟩
+  | cons first rest ih =>
+    have head := global_step ready first
+    have tail := ih head.1
+    exact ⟨tail.1, .cons head.2 tail.2⟩
+
+theorem global_run {Source : Type} {lower : Source → Instruction} (states : Nat → Global Source)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word)) (initial : GlobalReady lower (states 0))
+    (actual : Run (GlobalStep lower) states labels) :
+    (∀ turn, GlobalReady lower (states turn)) ∧ Run X86TSO.Step (fun turn => (states turn).memory) labels := by
+  have ready : ∀ turn, GlobalReady lower (states turn) := by
+    intro turn
+    induction turn with
+    | zero => exact initial
+    | succ turn ih => exact (global_step ih (actual turn)).1
+  exact ⟨ready, fun turn => (global_step (ready turn) (actual turn)).2⟩
+
+theorem global_cpu_run {Source : Type} {lower : Source → Instruction} (cpu : Nat) (states : Nat → Global Source)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word)) (initial : GlobalReady lower (states 0))
+    (actual : Run (GlobalStep lower) states labels) :
+    Run (InterleavedStep lower cpu) (fun turn => cpuView (states turn) cpu) labels := by
+  have ready := (global_run states labels initial actual).1
+  exact fun turn => global_project_step (ready turn) (actual turn) cpu
+
+theorem global_ready_of_buffers {Source : Type} (lower : Source → Instruction) (s : Global Source)
+    (images : ∀ cpu, Image cpu ((s.contexts cpu).1.map lower) (cpuView s cpu).2)
+    (fits : ∀ cpu, Fits ((s.contexts cpu).1.map lower) (s.contexts cpu).2.pc)
+    (separate : ∀ cpu, Separated (s.contexts cpu).2.pc ((s.contexts cpu).1.map lower))
+    (buffers : ∀ owner write, write ∈ s.memory.buffers owner → ¬globalCode lower s write.1) : GlobalReady lower s := by
+  intro cpu
+  exact ready_of_buffers lower cpu _ _ (images cpu) (fits cpu) (separate cpu)
+    (fun owner write member inside => buffers owner write member ⟨cpu, inside⟩)
+
+theorem global_position {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (GlobalStep lower) s trace u) (cpu : Nat) :
+    (u.contexts cpu).2.pc.toNat + (bytes ((u.contexts cpu).1.map lower)).length =
+      (s.contexts cpu).2.pc.toNat + (bytes ((s.contexts cpu).1.map lower)).length := by
+  induction actual with
+  | nil => rfl
+  | cons first rest ih =>
+    exact (ih (global_step ready first).1).trans
+      (interleaved_position_step (ready cpu) (global_project_step ready first cpu))
+
+theorem global_run_position {Source : Type} {lower : Source → Instruction} (cpu : Nat) (states : Nat → Global Source)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word)) (initial : GlobalReady lower (states 0))
+    (actual : Run (GlobalStep lower) states labels) :
+    ∀ turn, ((states turn).contexts cpu).2.pc.toNat + (bytes (((states turn).contexts cpu).1.map lower)).length =
+      ((states 0).contexts cpu).2.pc.toNat + (bytes (((states 0).contexts cpu).1.map lower)).length :=
+  interleaved_run_position cpu (fun turn => cpuView (states turn) cpu) labels (initial cpu)
+    (global_cpu_run cpu states labels initial actual)
+
 end Replacement.X86Program

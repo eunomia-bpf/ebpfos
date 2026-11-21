@@ -373,4 +373,173 @@ theorem typed_interleaved_run (schema : Replacement.TypedFields.Schema) (live : 
   exact ⟨models, root, history, same, positions, formed, finite, physical,
     X86Program.interleaved_run_position cpu states labels initial actual⟩
 
+/-- The SAME source call machine represents every CPU context, not merely
+one CPU with the others erased into memory-only events. -/
+def AllRelated (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (model : Replacement.InterleavedCalls.State) (physical : X86Program.Global Instruction) : Prop :=
+  model.data.shared = NativeCells.logical physical.memory ∧ ∀ cpu,
+    model.data.registers cpu = TypedFields.nativeRegisters (physical.contexts cpu).2 ∧
+      (model.control cpu).code = code (physical.contexts cpu).1 (continuations cpu)
+
+theorem global_step_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (components : Replacement.InterleavedCalls.Components) {before after event}
+    (model : Replacement.InterleavedCalls.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (ready : X86Program.GlobalReady native before) (actual : X86Program.GlobalStep native before event after)
+    (related : AllRelated continuations model before)
+    (written : ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+      (event.map NativeCells.logicalEvent)) :
+    ∃ next, Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components model (event.map label) next ∧
+      AllRelated continuations next after := by
+  cases actual with
+  | instruction selected instruction rest head resolved writtenCode =>
+    let next := Replacement.InterleavedCalls.fieldStep (NativeCells.indexedSchema schema) model selected
+      (field instruction) (code rest (continuations selected))
+    have chosen := ready selected
+    have sourceHead : (model.control selected).code = .field (field instruction) :: code rest (continuations selected) := by
+      simpa only [head, code, List.map_cons, List.cons_append] using (related.2 selected).2
+    have image : X86Program.Image selected (native instruction :: rest.map native) (X86Program.cpuView before selected).2 := by
+      simpa only [X86Program.cpuView, head, List.map_cons] using chosen.1
+    have fits : X86Program.Fits (native instruction :: rest.map native) (X86Program.cpuView before selected).2.2.pc := by
+      simpa only [X86Program.cpuView, head, List.map_cons] using chosen.2.1
+    have effects := instruction_refinement schema live components selected instruction (code rest (continuations selected))
+      model (X86Program.cpuView before selected).2 sourceHead ⟨related.1, (related.2 selected).1⟩
+      (X86Program.head_fetched selected _ _ _ image fits) resolved
+    refine ⟨next, effects.1, effects.2.1, ?_⟩
+    intro cpu
+    by_cases same : cpu = selected
+    · subst cpu
+      constructor
+      · simpa only [X86Program.consume, Replacement.put, if_pos rfl, ite_true] using effects.2.2
+      · simp [next, Replacement.InterleavedCalls.fieldStep, X86Program.consume, Replacement.put]
+    · have acts : (some (label (X86Program.observation selected (native instruction)
+          (X86Program.cpuView before selected).2))).map ThreadScheduling.actor = some selected := by
+        cases instruction <;> rfl
+      have frame := ThreadScheduling.program_locality effects.1 acts cpu same
+      have registers := congrArg ThreadScheduling.Context.registers frame
+      have control := congrArg (fun context : ThreadScheduling.Context => context.control.code) frame
+      constructor
+      · rw [X86Program.consume_other native before selected instruction rest cpu same]
+        exact registers.trans (related.2 cpu).1
+      · rw [X86Program.consume_other native before selected instruction rest cpu same]
+        exact control.trans (related.2 cpu).2
+  | environment memory event actual writtenCode =>
+    let next : Replacement.InterleavedCalls.State := {model with data := {model.data with shared := NativeCells.logical memory}}
+    have physical := NativeCells.logical_step actual
+    rw [← related.1] at physical
+    have action := Replacement.InterleavedCalls.Step.environment (schema := NativeCells.indexedSchema schema)
+      (live := live) (components := components) model (event.map NativeCells.logicalEvent) (NativeCells.logical memory) physical written
+    refine ⟨next, ?_, rfl, related.2⟩
+    simpa only [label, Option.map_map] using action
+
+theorem global_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (components : Replacement.InterleavedCalls.Components) {before after trace}
+    (model : Replacement.InterleavedCalls.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (ready : X86Program.GlobalReady native before) (actual : Execution (X86Program.GlobalStep native) before trace after)
+    (related : AllRelated continuations model before)
+    (writers : ∀ event ∈ trace,
+      ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+        (some (NativeCells.logicalEvent event))) :
+    ∃ final, Execution (Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components) model (trace.map label) final ∧
+      AllRelated continuations final after ∧ X86Program.GlobalReady native after ∧
+      Execution X86TSO.Step before.memory trace after.memory := by
+  induction actual generalizing model with
+  | nil => exact ⟨model, .nil _, related, ready, .nil _⟩
+  | @cons before middle after event trace first rest ih =>
+    have written : ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+        (event.map NativeCells.logicalEvent) := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    obtain ⟨next, sourceStep, nextRelated⟩ := global_step_refinement schema live components model continuations ready first related written
+    have nativeStep := X86Program.global_step ready first
+    obtain ⟨final, history, finalRelated, finalReady, physical⟩ :=
+      ih next nativeStep.1 nextRelated (fun event member => writers event (by simp [member]))
+    refine ⟨final, ?_, finalRelated, finalReady, .cons nativeStep.2 physical⟩
+    cases event <;> simpa using Execution.cons sourceStep history
+
+theorem typed_global_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    {before after trace} (model : Replacement.InterleavedCalls.State)
+    (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (ready : X86Program.GlobalReady native before) (actual : Execution (X86Program.GlobalStep native) before trace after)
+    (related : AllRelated continuations model before)
+    (writers : ∀ event ∈ trace,
+      ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+        (some (NativeCells.logicalEvent event))) :
+    ∃ final, Execution (Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components) model (trace.map label) final ∧
+      AllRelated continuations final after ∧ X86Program.GlobalReady native after ∧
+      Execution X86TSO.Step before.memory trace after.memory ∧
+      Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components final ∧
+      NativeCells.Typed schema live after.memory := by
+  obtain ⟨final, history, same, readyFinal, physical⟩ := global_refinement schema live components model continuations ready actual related writers
+  have formed := Replacement.InterleavedCalls.execution_typed certified typed history
+  have finite : NativeCells.Typed schema live after.memory := by
+    apply NativeCells.typed_of_logical schema live
+    rw [← same.1]
+    exact formed.data.1
+  exact ⟨final, history, same, readyFinal, physical, formed, finite⟩
+
+theorem global_run_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (components : Replacement.InterleavedCalls.Components) (states : Nat → X86Program.Global Instruction)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell X86Immediate.Word))
+    (model : Replacement.InterleavedCalls.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (initial : X86Program.GlobalReady native (states 0)) (actual : Run (X86Program.GlobalStep native) states labels)
+    (related : AllRelated continuations model (states 0))
+    (writers : ∀ turn,
+      ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+        ((labels turn).map NativeCells.logicalEvent)) :
+    ∃ models : Nat → Replacement.InterleavedCalls.State, models 0 = model ∧
+      Run (Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components) models
+        (fun turn => (labels turn).map label) ∧
+      (∀ turn, AllRelated continuations (models turn) (states turn)) ∧
+      (∀ turn, X86Program.GlobalReady native (states turn)) ∧
+      Run X86TSO.Step (fun turn => (states turn).memory) labels := by
+  classical
+  have physical := X86Program.global_run states labels initial actual
+  let Valid (turn : Nat) := { current : Replacement.InterleavedCalls.State // AllRelated continuations current (states turn) }
+  have existsNext (turn : Nat) (current : Valid turn) :=
+    global_step_refinement schema live components current.val continuations (physical.1 turn) (actual turn)
+      current.property (writers turn)
+  let successor (turn : Nat) (current : Valid turn) : Valid (turn + 1) :=
+    ⟨Classical.choose (existsNext turn current), (Classical.choose_spec (existsNext turn current)).2⟩
+  let lifted : (turn : Nat) → Valid turn := Nat.rec (motive := Valid) ⟨model, related⟩ successor
+  have edges : Run (Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components)
+      (fun turn => (lifted turn).val) (fun turn => (labels turn).map label) := by
+    intro turn
+    dsimp only [lifted]
+    exact (Classical.choose_spec (existsNext turn (lifted turn))).1
+  refine ⟨(fun turn => (lifted turn).val), ?_, edges, (fun turn => (lifted turn).property), physical.1, physical.2⟩
+  dsimp only [lifted]
+  rfl
+
+theorem typed_global_run (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
+    (states : Nat → X86Program.Global Instruction) (labels : Nat → Option (X86TSO.Event NativeCells.Cell X86Immediate.Word))
+    (model : Replacement.InterleavedCalls.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (initial : X86Program.GlobalReady native (states 0)) (actual : Run (X86Program.GlobalStep native) states labels)
+    (related : AllRelated continuations model (states 0))
+    (writers : ∀ turn,
+      ConcurrentFields.Written (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+        ((labels turn).map NativeCells.logicalEvent)) :
+    ∃ models : Nat → Replacement.InterleavedCalls.State, models 0 = model ∧
+      Run (Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components) models
+        (fun turn => (labels turn).map label) ∧
+      (∀ turn, AllRelated continuations (models turn) (states turn)) ∧
+      (∀ turn, Replacement.InterleavedCalls.WellFormed (NativeCells.indexedSchema schema) live authority components (models turn)) ∧
+      (∀ turn, NativeCells.Typed schema live (states turn).memory) ∧
+      Run X86TSO.Step (fun turn => (states turn).memory) labels := by
+  obtain ⟨models, root, history, same, _, physical⟩ :=
+    global_run_refinement schema live components states labels model continuations initial actual related writers
+  have formed := Replacement.InterleavedCalls.run_typed models _ certified (root ▸ typed) history
+  have finite : ∀ turn, NativeCells.Typed schema live (states turn).memory := by
+    intro turn
+    apply NativeCells.typed_of_logical schema live
+    rw [← (same turn).1]
+    exact (formed turn).data.1
+  exact ⟨models, root, history, same, formed, finite, physical⟩
+
 end Replacement.EBPFOS.FieldProgram

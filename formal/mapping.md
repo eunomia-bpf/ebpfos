@@ -2108,6 +2108,91 @@ CPU/KVM execution is inferred from a Lean proof check or prior source locations.
 | `EBPFOS.FieldProgram.interleaved_run_refinement` | same | Construct ONE infinite source stream matching every actual native label with code/relation/source-position invariants. | Standard logical choice of proved successors; initial Ready/code/relation, all typed writers. |
 | `EBPFOS.FieldProgram.typed_interleaved_run` | same | EVERY infinite turn has original source/finite physical typing and both position invariants. | Original model certificates/fixed schema/live and stated memory/code-writer assumptions; real CPU/compiler still open. |
 
+## Proof increment: all-CPU native contexts on one physical TSO machine (2026-11-21)
+
+`X86Program.Global` pairs ONE existing NativeCells.Machine with CPU-indexed
+remaining source lists and existing native contexts. No physical memory, FIFO,
+decoder or register operation is copied. cpuView refreshes the context's DATA
+memory field from that same physical machine and its original CPU queue; a
+stored context memory field is not interpreted as another physical heap.
+consume calls ONLY the preceding next composition and updates only its issuing
+CPU's source list/context, keeping other CPU contexts exactly unchanged.
+
+GlobalStep allows ANY CPU to execute its next native LOAD/STORE. Its head and
+effective-address facts are explicit, while Fetched is derived from initial
+GlobalReady preservation. Its code-write guarantee covers the UNION of ALL
+remaining code windows, including those on other CPUs. Additional original TSO
+environment events remain available. These are mathematical source/memory rely
+facts, not runtime permission checks, new scheduling policy or product refusals.
+global_ready_of_buffers exposes per-CPU Image/Fits/Separated and ALL initial
+queued writes avoiding that union; buffers need not be empty.
+
+global_project_step derives a preceding indexed one-CPU step for EVERY observer:
+the issuing CPU gets its real instruction/register/control update; other CPUs
+retain their contexts and observe that SAME physical memory event. This reuses
+the earlier code-byte stability and forwarding machinery. Consequently every
+CPU's image/no-wrap/code-separation/protection invariant is preserved, and one
+finite/infinite global event stream is an actual ORIGINAL TSO execution. All
+CPU projections retain identical labels and silent positions. Native PC plus
+remaining actual encoded bytes is invariant separately for EVERY CPU. This
+does not merge independently chosen local executions or discard cross-CPU FIFO
+ordering. No CPU count, fairness or eventual fragment-completion assertion.
+
+`FieldProgram.AllRelated` binds ALL CPU source-register functions and source
+control continuations to the SAME original InterleavedCalls.State, with ONE
+shared-state relation. global_step_refinement derives each original source field
+step for the selected CPU, reusing instruction_refinement; original
+ThreadScheduling.program_locality frames the other source contexts. Environment
+steps reuse original source environment/typed-writer semantics. Finite
+refinement derives the final all-CPU relation and identical source/physical
+event traces. Infinite refinement constructs ONE coherent whole source-state
+stream using standard choice of already proved successors and Nat recursion;
+it does not assume per-turn matching source states. Original execution_typed /
+run_typed and finite logical embedding give source well-formedness and finite
+physical committed/all-buffer typing at the end / EVERY infinite turn.
+
+Source program/continuation/register bindings, per-CPU initial images/no-wrap/
+separation/protection, effective-address resolution and every writer's union-code
+avoidance / fixed-schema-live guarantee remain named premises. The source map
+still covers resolved LOAD/STORE fragments; it proves neither raw BPF/LLVM/JIT
+C emission nor real CPU/cache behavior. GlobalStep has no context migration or
+saved-thread owner change yet: those must be connected to the EXISTING
+ThreadScheduling/ScheduledSelection models. CALL/branch/return, runtime code
+patching/retirement, native task/queue representation and changing layout/live
+relations remain open. Additional memory-only environment events do not assert
+unmodeled native register/control effects. No claim that the five gaps are closed.
+
+Focused Core.X86Program and Instances.EBPFOS.FieldProgram --wfail PASS with
+existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source validation
+follows before push. This increment adds17 theorems:12 X86Program,5 FieldProgram;
+total159 Lean files/1384 theorem/lemma declarations. No new module/library/
+project axiom/sorry, production check/gate/refusal, image/kernel build,
+native/guest run, census rerun, paper/design edit, audit or additional lane.
+No new case5 inputs supplied. Existing c642 navigation remains historical
+source context, not mechanized compiler correctness or native execution evidence.
+
+Each row uses those focused targets and full Replacement proof build.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Program.next_view` | `Core/X86Program.lean` | Existing next instruction's DATA view already agrees with its actual resulting physical state. | Existing LOAD/STORE primitives, not I-cache coherence. |
+| `X86Program.consume_local` | same | Issuing CPU's global projection equals actual existing instruction next state and source tail. | Same one physical machine and CPU-indexed context. |
+| `X86Program.consume_other` | same | Every other stored CPU context is unchanged. | Distinct CPU indices; shared memory effects remain global. |
+| `X86Program.global_written_local` | same | Global union-code writer evidence supplies each CPU's original code-writer guarantee. | Explicit union of ALL remaining code windows. |
+| `X86Program.global_project_step` | same | Every global instruction/environment event projects to an actual preceding indexed step for EVERY CPU. | Initial GlobalReady; source head/address and union-code writer rely. |
+| `X86Program.global_step` | same | ALL CPU invariants preserved and same original physical TSO step derived. | Initial GlobalReady, actual annotated global step. |
+| `X86Program.global_execution` | same | Actual finite all-CPU interleaving yields same original physical execution. | No independently merged local traces. |
+| `X86Program.global_run` | same | Infinite global run retains ALL CPU invariants and exact physical labels/none steps. | No fairness/progress conclusion. |
+| `X86Program.global_cpu_run` | same | EACH CPU projects the SAME infinite run, retaining other CPU memory effects. | Actual global run and initial per-CPU invariants. |
+| `X86Program.global_ready_of_buffers` | same | GlobalReady follows from explicit per-CPU images/layouts and all queued writes avoiding code union. | No initially-empty-buffer premise. |
+| `X86Program.global_position` | same | Per-CPU PC plus remaining encoded-byte length survives any finite global interleaving. | Per-CPU no-wrap, source-item annotations. |
+| `X86Program.global_run_position` | same | Same invariant holds for EVERY CPU at EVERY infinite turn. | No eventual execution of that CPU required. |
+| `EBPFOS.FieldProgram.global_step_refinement` | `Instances/EBPFOS/FieldProgram.lean` | Actual selected CPU updates original source field context; ALL other CPU contexts frame; all-CPU relation derived. | Initial all-CPU code/register/shared binding and GlobalReady, explicit source typed-writer rely. |
+| `EBPFOS.FieldProgram.global_refinement` | same | Finite all-CPU native interleaving has same original source/physical traces and derived final all-CPU state relation. | Single initial all-CPU relation, GlobalReady and all writers; no desired final simulation premise. |
+| `EBPFOS.FieldProgram.typed_global_refinement` | same | Same finite trace preserves whole original source typing and finite physical shared typing. | Original typed/certified source model and stated image/address/code/type relies. |
+| `EBPFOS.FieldProgram.global_run_refinement` | same | Construct ONE infinite whole source-state stream matching actual ALL CPU register/control and shared-memory behavior. | Standard logical choice of proved successors; initial whole relation/GlobalReady and writer evidence. |
+| `EBPFOS.FieldProgram.typed_global_run` | same | EVERY turn of same global/source runs has source well-formedness and finite physical shared typing. | Fixed schema/live, original component certificates; migration/hardware/compiler bridges still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
