@@ -2030,6 +2030,16 @@
     "superseded_file_stat_compare": {
       "job": 1870,
       "state": "stashed; replaced by host-only1890"
-    }
+    },
+    "mapped_controls": [
+      {
+        "requested_pages": 0,
+        "native_job": 1871,
+        "aot_job": 1872,
+        "comparison_job": 1891,
+        "state": "completed",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-map-0"
+      }
+    ]
   }
 }

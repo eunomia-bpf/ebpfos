@@ -806,6 +806,17 @@ performance/isolation success is claimed by the completed static analysis.
 
 ## M5 card: retained performance pairs (USECASE/PERF, 2026-11-19)
 
+- **Mapped-page diagnostic progress:** Zero-page Native1871/AOT1872 and
+  comparison1891 complete atc6426300d8 on the same relink1804 images:
+  Native5006336B/1795211259818360614ns, AOT6685696B/1795245295036380412ns.
+  Actual samples11344/12080; Native terminal Broken pipe retained.
+  Native4200000 units/303.90s and AOT3900000/322.01s are instrumented,
+  overlapping single-arm observations.256/4096 controls remain pending.
+  [Completed arms](../experiments/perf/attribution/mapped-page-profile-arms-20261121.csv)
+  and the existing analysis retain scope and all raw comparisons. This uses
+  the mapped-page helper, not the long shell-fork workload or a paired cost.
+
+
 - **File-stat profile delivered, 2026-11-21:** AOT1868 and Native1869
   complete; host-only comparison1890 succeeds. Kernel c6426300d8;
   Native5006336B/mtime1795211259818360614ns, AOT6685696B/

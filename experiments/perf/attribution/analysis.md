@@ -4638,3 +4638,27 @@ file-stat-profile-callers-20261121.csv retain every comparison row. Raw is
 TREE/raw/attribution/20261121-relinked-isolation-file-stat. The idle ten-pair
 file-stat cost1.22256332 remains the performance estimate from1877; this
 long profile supplies a diagnostic, including terminal error and host exposure.
+
+
+## Mapped-page fork diagnostics on relink1804, 2026-11-21
+
+Zero-page Native1871/AOT1872 and host comparison1891 complete;256/4096
+controls remain pending. Kernelc6426300d8, Native5006336B/
+mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns. Each arm
+requests300s and uses the existing mapped-page helper, distinct from the
+long BusyBox-shell fork profile. Native retains11344 samples/2837 rounds,
+AOT12080/3020. Native terminal sampler Broken pipe remains in the arm table.
+Native4200000 units/303.90s (72.36us instrumented), AOT3900000/322.01s
+(82.57us); pause observations19.754/19.587s. Host load1 max5.81 in both,
+summed vCPU runqueue wait110423.056/105761.968ms. These overlapping single
+arms are diagnostics, not ten-pair throughput estimates or a causal CoW
+attribution. Page counts are the requested helper input, not a measurement
+of physical page residency.
+
+mapped-page-profile-arms-20261121.csv records the completed arms and each
+actual image/job/exposure/error; paired/callers CSVs with the same prefix
+retain every raw-name comparison row with requested_pages and comparison job.
+Missing cells are not synthesized as zeros. The full RIP, caller, sampler,
+workload and input records remain in raw/attribution/
+20261121-relinked-isolation-map-{0,256,4096}. Equal-per-CPU paused sampling
+and unresolved-call limitations remain as in the long profiles.
