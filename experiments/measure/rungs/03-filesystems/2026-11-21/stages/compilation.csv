@@ -1,10 +1,10 @@
 path,record,metric,value,status,id,function,source,tier,cause,compiler_cause,compiled,running_ebpf,verified,live_replaceable,live_cause,step_seconds
-build,summary,definitions,30738,compiled,,,,,,,,,,,,2.4391144891269505
-build,summary,compiled,30738,compiled,,,,,,,,,,,,2.4391144891269505
-build,summary,running_ebpf_from_boot,,compiled,,,,,,,,,,,,2.4391144891269505
-build,summary,verified,,compiled,,,,,,,,,,,,2.4391144891269505
-build,summary,live_replaceable,,compiled,,,,,,,,,,,,2.4391144891269505
-build,summary,native,,compiled,,,,,,,,,,,,2.4391144891269505
+build,summary,definitions,30738,compiled,,,,,,,,,,,,20.717171986121684
+build,summary,compiled,30738,compiled,,,,,,,,,,,,20.717171986121684
+build,summary,running_ebpf_from_boot,,compiled,,,,,,,,,,,,20.717171986121684
+build,summary,verified,,compiled,,,,,,,,,,,,20.717171986121684
+build,summary,live_replaceable,,compiled,,,,,,,,,,,,20.717171986121684
+build,summary,native,,compiled,,,,,,,,,,,,20.717171986121684
 build,function,,,compiled,BUG_func,BUG_func,/ebpfos/source/arch/x86/kernel/alternative.c,unknown,image_not_measured,,1,,,,,
 build,function,,,compiled,IO_APIC_get_PCI_irq_vector,IO_APIC_get_PCI_irq_vector,/ebpfos/source/arch/x86/kernel/apic/io_apic.c,unknown,image_not_measured,,1,,,,,
 build,function,,,compiled,I_BDEV,I_BDEV,/ebpfos/source/block/bdev.c,unknown,image_not_measured,,1,,,,,

@@ -1,2 +1,17 @@
 class,definitions,top_cause,causes,examples
-other,30737,unrecorded verifier rejection,1,BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV
+pointer_provenance,3278,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,179,page_fault_oops; perf_trace_task_prctl_unknown; perf_trace_cpuhp_exit
+offset_bounds,1375,value -17179869184 makes rdonly_mem pointer be out of bounds,514,phys_pud_init; bpf_tail_call_direct_fixup; add_sysfs_param
+memory_bounds,1331,"invalid access to memory, mem_size=1 off=1 size=1",547,set_memory_x; process_scheduled_works; set_memory_uc
+other,910,program of this type cannot use helper bpf_unspec#0,118,phys_p4d_init; kernel_ident_mapping_free; flush_tlb_multi
+program_context,324,program must be sleepable to call sleepable kfunc _copy_from_user,44,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+call_structure,202,recursive call from __nla_validate_parse() to __nla_validate_parse(),109,check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id; btf_native_pointer_word
+stack,92,invalid size of register spill,33,__arg_track_join; proc_task_name; intel_pmu_drain_pebs_icl
+ownership,74,R1 must be referenced or trusted,3,do_syslog; prb_read_valid; lru_activate
+btf_prototype,66,arg#0 has unsupported set of tags,20,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+memory_alignment,25,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,6,uart_ioctl; folio_lock_anon_vma_read; __x64_sys_getdents
+pointer_member_access,21,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4,8,trace_event_dyn_try_get_ref; trace_event_dyn_put_ref; d_add
+loop_bound,14,infinite loop detected at insn 55,14,tracing_wait_pipe; update_tracer_options; acpi_power_get_inferred_state
+register_initialization,4,R4 !read_ok,3,hash_cands; verify_reserved_gdb; ext4_xattr_value_same
+scalar_argument,3,R2 is not a scalar,1,__apply_microcode_amd; __apply_microcode; perf_restore_debug_store
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
+memory_write_authority,1,R1 cannot write into rdonly_untrusted_mem,1,d_same_name

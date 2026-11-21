@@ -27,6 +27,19 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | live_replaceable | unknown |
 | native | unknown |
 
+Each timed workload beside the output comparison it ran with. A mismatch is reported here and refuses nothing; the paper takes the `matched` rows:
+
+| Stage | Arm | Workload | Matched | Stderr matched | Operations | Nanoseconds | ns/operation |
+|---|---|---|---:|---:|---:|---:|---:|
+| boot | native | busybox | True | 1 |  |  |  |
+| boot | native | virtio | True | 1 |  |  |  |
+| boot | native | network | True | 1 |  |  |  |
+| boot | native | filesystems | True | 1 |  |  |  |
+| boot | aot | busybox | True | 1 |  |  |  |
+| boot | aot | virtio | True | 1 |  |  |  |
+| boot | aot | network | True | 1 |  |  |  |
+| boot | aot | filesystems | True | 1 |  |  |  |
+
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
 Refused definitions by verifier class, over the whole image (every refused definition once, largest class first; the export's own terminating diagnostic and the shared classifier name each one; [full table](refusal-histogram.csv)). A fix starts from the largest class:
@@ -35,7 +48,7 @@ Refused definitions by verifier class, over the whole image (every refused defin
 |---|---:|---:|---|---|
 | — | None recorded | — | — | — |
 
-Recorded entries by tier: pipeline_bug 1 trusted_load_ok 30737.
+Recorded entries by tier: trusted 7722 unknown 2477 verified 20539.
 
 Observed failures:
 

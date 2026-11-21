@@ -52,7 +52,7 @@
     "/workspaces/store/trees/edit-loop-native/inputs/export/batch-017/objects/functions.csv",
     "/workspaces/store/trees/edit-loop-native/inputs/export/batch-018/objects/functions.csv"
   ],
-  "verdicts": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "verdicts": "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z",
   "verdict_fallback": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
   "boot": {
     "workloads": [
@@ -135,5 +135,6 @@
     "scope": "configuration-time source record; image producer unestablished"
   },
   "live_path": "aot",
-  "live_notes": []
+  "live_notes": [],
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z"
 }
