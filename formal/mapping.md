@@ -683,6 +683,107 @@ source/test correspondence and all open premises are given above.
 | `joint_execution` | One run jointly has global TSO, original code publication, data TSO and final invariant. | Not atomic code+data migration or complete native refinement. |
 
 
+## Proof increment: CALL/EXIT frames under interleaved field execution (2026-11-21)
+
+`formal/Core/InterleavedCalls.lean` composes the EXISTING TypedCalls ABI effects
+with EXISTING ConcurrentFields issue/TSO semantics. CALL and EXIT are separate
+steps; callee field instructions execute individually while other CPUs and
+natural flushes interleave. No atomic whole-callee `invoke` is used. Each CPU
+has actual remaining mixed field/CALL/EXIT code, PC, private modeled stack and
+saved continuations. Its ConcurrentFields code is proved to be precisely the
+current field prefix. A call consumes the actual CALL head and looks up its
+actual target body/interface; an EXIT consumes its head and pops an actual frame.
+
+CodeTyped checks field types/authority and call interfaces. Certified supplies
+body certificates for the modeled component table under each root CPU authority.
+Recursive calls use declared interfaces; one-step preservation proves safety
+for arbitrary finite stacks/interleavings without assuming that recursion or
+any call terminates. At actual EXIT, the CURRENT register typing is derived to
+equal the declared callee output. Saved caller register types and return-code
+certificates justify the resumed continuation; no callee postcondition is
+assumed as an execution-bridge axiom. Certified is NOT instantiated for Linux
+by this increment; native/trusted bodies require their own stated evidence.
+
+TypedCalls.enter/leave are reused for local ABI effects, with exact projection
+lemmas. R0 is the actual current callee result; R6-R10 restore saved bits/types,
+R1-R5 retain their actual clobbered bits with scalar type. PC, caller stack and
+continuation are restored. Other CPUs' registers/types/code/control are unchanged
+by this CPU's CALL/EXIT. Shared memory AND every pending TSO write remain intact;
+return never overwrites peer writes with a saved heap or drains buffers implicitly.
+The shared-memory trace projects to an actual existing finite TSO execution;
+infinite projections retain local-control idles without inventing progress.
+All-writer delayed-write guarantees still govern shared functional invariants.
+
+`formal/Instances/EBPFOS/InterleavedCalls.lean` connects actual signed 0x85
+pseudo-call decoding and 0x95 EXIT to those separate transitions using the
+existing TypedCalls decoder. Target/body lookup remains part of execution, so
+a certificate for an unrelated callee cannot establish that call transition.
+The `native` projection name refers to the EXISTING ABI MODEL, not executed x86
+code. No LLVM/JIT or source extraction correctness is silently assumed proved.
+
+Native source at kernel `c6426300d8`: `kernel/bpf/core.c:2182-2195` documents
+R1-R5 clobbers, R6-R9 preservation, R0 result and relative CALL_ARGS target;
+`arch/x86/net/bpf_jit_comp.c:2980,3331` emits CALL/EXIT. Existing limited field/
+entry tests and prior TypedCalls examples are not native tests of this arbitrary
+interleaving theorem; none was run this step. Removed verifier authority
+adapter (M16, kernel.csv215-216) remains absent. No runtime type/authority gate,
+decoder check, stack-depth limit, producer or native mechanism is added.
+
+Remaining premises: static schema/live relation and immutable modeled code/
+interfaces; initially typed all-thread registers/memory/buffers/frames and
+correct code-prefix bindings; Certified body proofs under the stated root
+authority; typed external writes; live callee FP and ordinary coherent aligned
+TSO cells. Calls must match declared entry register types. Real stack allocation,
+disjointness, spills, escape/deallocation/lifetime, byte-address/PC/ABI encoding,
+instruction fetch and native caller/root EXIT/helper/tail-call semantics remain
+open. Private stacks are mathematical local arrays, not proved partitions of
+actual native memory. The constant live relation is not a no-use-after-free
+proof for a popped real stack. No fairness, return or time bound is claimed.
+Version-choice/CPU/provider binding, publication and native/compiler/JIT coupling
+still need their joint bridge; RuleTSO.BodyBridge cannot simply be assumed for
+these local register/frame-changing control steps. No full Linux closure claimed.
+
+Focused validation: `lake build Core.InterleavedCalls Instances.EBPFOS.InterleavedCalls --wfail`
+PASS on will, Lean4.19.0, ELAN_HOME=/workspaces/elan. Full Replacement validation
+follows in the queued build record; no image/kernel build, guest run or audit.
+
+Core rows have prefix `Replacement.InterleavedCalls` and implementation in the
+Core file above. The last two rows have prefix `Replacement.EBPFOS.InterleavedCalls`
+and implementation in the Instances file. Each is checked by focused and full
+Replacement targets; native code/test correspondence and premises are above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `prefix_certificate` | Mixed-code certificate yields existing field-prefix certificate. | Static declared program/interface. |
+| `install_typed` | Installing typed local registers/code retains all-CPU typing. | Typed supplied registers and code, shared state unchanged. |
+| `field_preservation` | One actual field head preserves control/code/frame invariant. | Initial WellFormed state. |
+| `enter_preservation` | Actual target lookup/call interface saves typed caller and installs typed callee. | Certified body and live frame pointer. |
+| `leave_preservation` | Actual EXIT/output typing restores a certified caller continuation. | Saved typed frames and actual EXIT head. |
+| `preservation` | All interleaved field/CALL/EXIT/environment steps preserve typing. | Certified components and typed environment rely. |
+| `execution_typed` | Arbitrary finite recursive/interleaved execution remains well formed. | Same initial premises, no termination claim. |
+| `enter_native` | CALL local effects equal existing TypedCalls.enter. | ABI model, not native instruction fetch. |
+| `leave_native` | EXIT local effects equal existing TypedCalls.leave. | Actual saved frame, native stack correspondence open. |
+| `run_typed` | Every position of an infinite interleaving remains well formed. | No fairness/return conclusion. |
+| `enter_shared` | CALL leaves committed memory and all pending writes intact. | Private modeled local stack. |
+| `leave_shared` | EXIT leaves current shared memory/buffers intact. | No saved-heap rollback or implicit drain. |
+| `enter_other_cpu` | CALL changes no other CPU's registers/types/code/control. | Native private-stack/disjointness bridge open. |
+| `leave_other_cpu` | EXIT changes no other CPU's registers/types/code/control. | Same native gap. |
+| `leave_result` | Returned R0 is the actual current callee R0. | Source functional correctness separate. |
+| `leave_saved_register` | R6-R10 bits come from the actual saved frame. | Saved native frame correspondence. |
+| `leave_continuation` | Return PC/stack/code/output/remaining frames come from saved continuation. | Actual native root/helper/tail-call cases not modeled. |
+| `memory_step` | Control steps idle in shared memory; data steps retain original TSO effects. | Stack spills not hidden as proved native idles. |
+| `memory_trace_append` | Projection preserves exact data observations/concatenation. | Only local-control events erased. |
+| `memory_execution` | Finite interleaving projects to TSO with explicit control idles. | Existing TSO premises. |
+| `memory_execution_exact` | Erasing finite idles gives an actual original TSO execution. | No independent-machine assumption. |
+| `memory_run` | Infinite shared-state stream retains real idle positions. | No local progress conclusion. |
+| `joint_execution` | Same execution has typed frames/control and exact shared TSO trace. | Native/captured-configuration bridge still open. |
+| `invariant_step` | One stable-write/control step preserves common shared invariant. | Initial buffered guarantees and all-writer stability. |
+| `invariant_execution` | Finite recursive/interleaved execution preserves shared invariant. | Includes native/trusted/environment writers. |
+| `invariant_run` | Every infinite-run position preserves shared invariant. | Same all-writer premise, not serializability. |
+| `decoded_call_transition` | Signed pseudo-call plus actual target lookup matches new CALL and existing ABI step. | Native instruction/program extraction and interfaces. |
+| `decoded_exit_transition` | Actual EXIT/saved frame matches new return and existing EXIT decoder. | Root/native/helper/tail-call correspondence open. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
