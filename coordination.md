@@ -6518,3 +6518,28 @@ signal that it is finished remains `live-in-window.json` gaining its `live` step
 At 1,553 pieces the runtime arm's 265 looks small by comparison, which is consistent with the aot arm covering only
 *resident* core-text definitions (recorded in `left_out['aot_outside_core_text']` for the rest) and then subdividing the
 heavy batches twice.
+
+## 2026-11-21 00:49Z: CORE -- correcting my own "tail" call: the aot arm is still GENERATING pieces, not just consuming them
+
+At 00:43Z I inferred from the depth histogram that the arm was in its tail. That inference was wrong, and the check is
+simple:
+
+- **depth-2 pieces are still being created at the end of the log** -- the last ones appear on lines 1909, 1912 and 1914 of
+  1,915. If the arm were consuming a fixed plan, the deepest pieces would first appear *early* and finish last; instead
+  they are still starting now.
+- **every one of the last 60 lines is a distinct label** (60 distinct in 60 lines), i.e. each completion is a brand-new
+  transaction, not a repeat.
+
+So the plan is **still expanding** as pieces that overflow get cut further, and the arm is neither looping nor tailing: it is
+working through a set that grows as it goes. The depth bound of 2 is therefore a bound on *how* it splits, not on how many
+pieces exist.
+
+**What that means for reading the rest of this stage, stated plainly:**
+- the `done` count is not converging toward anything I can compute, and my depth-histogram tail inference was unsound
+  because I read "more deep pieces recently" as "finishing the remainder" when it equally means "creating more remainder";
+- the invariants that *are* solid are: zero `guest failed`, zero `guest wall bound`, every label unique, depth never above 2,
+  and each piece bounded by `--timeout 900 + 60`;
+- completion is still only `live-in-window.json`'s `live` step.
+
+Two wrong inferences in ten minutes on the same question (max-partNN+1, then the depth histogram) is enough to stop inferring
+and simply watch the file.
