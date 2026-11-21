@@ -88,7 +88,7 @@ image: image-wait $(BUILD_TARGETS)
 
 .PHONY: image-wait
 image-wait:
-	$(if $(WAIT_FOR),$(PYTHON) -m tools.aot.tree wait-and-build --tree '$(T)' --rung $(RUNG) --wait-for '$(WAIT_FOR)' --out '$(OUT)' --timeout $(TIMEOUT) --jobs $(JOBS) --measure-targets '$(BUILD_TARGETS)' --wait-only,:)
+	$(if $(WAIT_FOR),$(PYTHON) -m tools.aot.tree wait-and-build --tree '$(T)' --rung $(RUNG) --wait-for '$(WAIT_FOR)' --out '$(OUT)' --timeout $(or $(TIMEOUT),0) --jobs $(JOBS) --measure-targets '$(BUILD_TARGETS)' --wait-only $(if $(KERNEL_REVISION),--kernel-revision '$(KERNEL_REVISION)',),:)
 
 # The tree's rung: run once to switch it; a later native then rebuilds what
 # the configuration changed.

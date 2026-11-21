@@ -307,7 +307,8 @@ def wait_for_marker(marker, timeout, interval=30):
     return True, polls, round(time.monotonic()-started, 1)
 
 
-def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config', 'boot'), wait_only=False):
+def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config', 'boot'), wait_only=False,
+                   kernel_revision=None):
     """Build one rung once the measurements reading the current image are done.
 
     The tree holds one image and one base at a time (operator, 2026-11-11), so
@@ -337,6 +338,12 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
         print('marker did not appear: a rung switch now would take the image the measuring '
               'lane is still reading', flush=True)
         return 3
+    if kernel_revision:
+        code = subprocess.call(['git', '-C', str(ROOT/'kernel'), 'checkout', '--detach', kernel_revision], cwd=ROOT)
+        if code:
+            return code
+        state['kernel'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT/'kernel', text=True).strip()
+        write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
     if wait_only:
         return 0
     # The rung switch and the build through the tree's one image entry point,
@@ -443,6 +450,7 @@ def main():
     parser.add_argument('--timeout', type=int, default=0,
                         help='seconds to wait for the marker; 0 waits without limit')
     parser.add_argument('--wait-only', action='store_true', help='wait without creating a second make entry')
+    parser.add_argument('--kernel-revision', help='select the retained image kernel after its restore marker appears')
     parser.add_argument('--out', type=Path, help='record folder (wait-and-build) or measure root (live-in-window)')
     parser.add_argument('--measure-targets', default='config,boot',
                         help='wait-and-build steps, comma separated')
@@ -474,7 +482,7 @@ def main():
     elif args.step == 'wait-and-build':
         return wait_and_build(tree, args.rung, args.wait_for, args.out, timeout=args.timeout,
                               jobs=args.jobs, targets=tuple(args.measure_targets.replace(',', ' ').split()),
-                              wait_only=args.wait_only)
+                              wait_only=args.wait_only, kernel_revision=args.kernel_revision)
     elif args.step == 'live-in-window':
         return live_in_window(tree, args.rung, raw=args.raw, census=args.census, verdicts=args.verdicts,
                               verdict_fallback=args.verdict_fallback, out=args.out, jobs=args.jobs,

@@ -766,13 +766,19 @@ def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
     record = tmp_path/'records'
     marker = tmp_path/'marker'
     with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
-        assert aot_tree.wait_and_build(tmp_path/'tree', '02-network', marker, record, timeout=1) == 3
+        assert aot_tree.wait_and_build(tmp_path/'tree', '02-network', marker, record, timeout=1,
+                                      kernel_revision='7538567c23') == 3
         assert not call.called, 'an absent marker must not reach make'
     waiting = json.loads((record/'wait.json').read_text())['wait']
     assert waiting['found'] is False and waiting['polls'] >= 1
     # A present marker builds the rung through the one image entry point, and
     # each step's rc comes from the record tree_steps.sh writes.
     marker.write_text('')
+    with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
+        assert aot_tree.wait_and_build(tmp_path/'tree', '01-minimal', marker, record,
+                                      wait_only=True, kernel_revision='7538567c23') == 0
+        call.assert_called_once_with(['git', '-C', str(aot_tree.ROOT/'kernel'), 'checkout',
+                                      '--detach', '7538567c23'], cwd=aot_tree.ROOT)
     with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
         assert aot_tree.wait_and_build(tmp_path/'tree', '03-filesystems', marker,
                                       tmp_path/'wait-only', timeout=1, wait_only=True) == 0
