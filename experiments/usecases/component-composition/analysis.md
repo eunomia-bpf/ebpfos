@@ -8908,3 +8908,37 @@ depth 8784, processed 6910 insns`), and `uninit-byte` reads **"invalid read from
 options it relies on (`func#0 relies on verifier option C; name='filemap_get_entry'`, then `option D`). Both are
 the verifier rejecting the variant on its first pass, which is what `--verified-only` shows as a refusal instead of
 the trusted retry job 1353 used.
+
+
+## Relink1804 composition and injections, 2026-11-21
+
+Kernel c6426300d8, AOT6685696B/mtime1795245295036380412ns; Native5006336B/
+1795211259818360614ns. scoped-20261121.csv retains24 completed phases and
+runs-20261121.csv names all seven scoped jobs, including both crashed scalar
+attempts. Job1812 completes16/16 phases, with16 hardware hits inside JIT,
+matching in-flight body, publication/restoration1/1 and zero errors in each,
+unchanged process identities, zero other-task executions, cross-cgroup shared
+reads and deferred completion throughout. Four distinct subsystems run.
+
+Admission evidence is bounded: each of those16 transaction records labels
+its function verified but records execution_tier=trusted, flags3072, and
+verifier_log contains safety proof skipped/processed0 instructions. The
+same discrepancy occurs in all eight completed case2 phases. The runs prove
+trusted execution/composition, not static safety or ordinary-user authority.
+No extra verifier, refusal or admission gate is added to change this result.
+
+Case2 memerr1814, frame-overrun1861, uninit-slot1862 and logic1863 each admit,
+execute and restore in both phases with two hardware hits and zero refusals.
+The8-KiB frame has recorded stack depth8784 and skipped safety proof; it is
+not a current rejection result. Scalar1815 and1833 crash the guest with NULL
+pointer dereference in bpf_prog_filemap_get_entry+0xa9/0x16b; these are admitted
+memory-error outcomes, not completed safe-isolation trials. Keep the older
+7538567c23 injection table separate from this current kernel and loader.
+
+Job1813 completes four composed/own-Native pairs; composed-pairs-20261121.csv
+retains every mode and CV. Composed/Native: file-stat1.2013, file-write1.1586,
+getpid1.0188, mmap1.1216, pipe1.0660, read1.0387, socket1.4067, write1.1289,
+file-fault1.0357, kv1.6475. KV CV0.767 and file-fault CV0.206 are explicitly
+variable. This job overlapped1814/1815, unlike the later1877 idle cohort.
+Do not reuse old near-zero composition-cost claims for this image or treat
+its throughput as a confinement or verifier result.

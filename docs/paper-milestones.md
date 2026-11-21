@@ -60,6 +60,30 @@ For each milestone, when reached:
 
 ## M10 card (CORE, 2026-11-17; due 11-19)
 
+- **Current relinked-image result, 2026-11-21:** Job1812 on kernel
+  `c6426300d8`, relink1804 AOT6,685,696 B / mtime1795245295036380412ns,
+  completes16/16 phases with16 hardware hits inside JIT. Every phase publishes
+  and restores1/1 with zero errors, keeps process identities, records zero
+  other-task executions, reads the shared descriptor across cgroups, completes
+  deferred work and records the in-flight body matching that phase.
+- **Current tier limit:** All16 records carry a `verified` summary label but
+  their actual load says `execution_tier=trusted`, flags3072, `safety proof
+  skipped` and processed0 instructions. This run establishes trusted execution
+  and composition; it supplies no new normal-verifier or ordinary-user proof.
+  Historical verified/trusted splits below retain their older image scope.
+- **Current composed cost:** Job1813 has four matched own-Native/AOT pairs on
+  the same kernel. Native5,006,336 B /1795211259818360614ns; AOT as above.
+  Composed/Native costs are file-stat1.2013, file-write1.1586, getpid1.0188,
+  mmap1.1216, pipe1.0660, read1.0387, socket1.4067, write1.1289,
+  file-fault1.0357 and KV1.6475. KV CV0.767 and file-fault CV0.206 remain;
+  this job overlapped the injection jobs and is not the idle1877 cohort.
+  [Current phases](../experiments/usecases/component-composition/scoped-20261121.csv),
+  [composed costs](../experiments/usecases/component-composition/composed-pairs-20261121.csv),
+  [analysis](../experiments/usecases/component-composition/analysis.md).
+  Raw runs: `raw/components/four-scoped-20261121T074006` and
+  `raw/attribution/composed-native-pair-20261121T074006` in the shared tree.
+
+
 - **Claim:** One boot of the isolation image runs two unmodified, long-running
   BusyBox applications, each inside its own cgroup with its own composition of
   four components — the scheduler's `alloc_pid`, the file system's
@@ -479,6 +503,30 @@ For each milestone, when reached:
   the measurement command.
 
 ## Case study 2 card: the agent changes its own kernel code (CORE, 2026-11-19)
+
+- **Current relinked-image outcomes, 2026-11-21:** All rows below use kernel
+  `c6426300d8`, AOT6,685,696 B / mtime1795245295036380412ns (relink1804).
+
+  | Job | Injection | Current observed outcome |
+  | --- | --- | --- |
+  | 1814 | memerr | Two phases admit, execute and restore; two hardware hits |
+  | 1815,1833 | scalar value-entry dereference | Both guests die with NULL dereference in executed filemap_get_entry+0xa9/0x16b |
+  | 1861 | frame-overrun | Two phases admit and restore; recorded stack depth8784, zero refusals |
+  | 1862 | uninit-slot | Two phases admit, execute and restore; zero refusals |
+  | 1863 | logic | Two phases admit, execute and restore; zero refusals |
+
+  Completed rows keep process identities and have zero observed other-task
+  executions. The scalar crashes have no completed restoration/confinement
+  outcome. All eight completed phase receipts label the function verified,
+  but record execution_tier=trusted and explicitly skip the safety proof;
+  `--verified-only` in the submitted command is not evidence of a normal
+  verifier proof. No current pre-execution rejection or ordinary-user safety
+  claim follows. The older refused-frame result below is a different image.
+  [Per-job outcomes](../experiments/usecases/component-composition/runs-20261121.csv)
+  and [phases](../experiments/usecases/component-composition/scoped-20261121.csv)
+  retain job/kernel/image/raw identities; full limits are in the existing
+  [composition analysis](../experiments/usecases/component-composition/analysis.md).
+
 
 - **Claim:** On the isolation image a normal-user scope publishes a new body
   for a kernel function, the running system keeps its processes, and a body
