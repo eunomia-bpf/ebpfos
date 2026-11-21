@@ -404,6 +404,82 @@ def globalCode {Source : Type} (lower : Source → Instruction) (s : Global Sour
 def GlobalReady {Source : Type} (lower : Source → Instruction) (s : Global Source) : Prop :=
   ∀ cpu, Ready lower cpu (cpuView s cpu)
 
+/-- Representation update at an already executed native boundary. Physical
+state/context are the actual instruction endpoint; this is not a new ISA step. -/
+def replaceContext {Source : Type} (s : Global Source) (cpu : Nat) (program : List Source) (actual : State) : Global Source :=
+  ⟨actual.1, put s.contexts cpu (program, actual.2)⟩
+
+theorem replace_context {Source : Type} (s : Global Source) (cpu : Nat) (program : List Source) (actual : State) :
+    (replaceContext s cpu program actual).contexts cpu = (program, actual.2) := by simp [replaceContext, put]
+
+theorem replace_other {Source : Type} (s : Global Source) (cpu other : Nat) (program : List Source) (actual : State)
+    (different : other ≠ cpu) : (replaceContext s cpu program actual).contexts other = s.contexts other := by
+  simp [replaceContext, put, different]
+
+theorem protected_image (regionCells : NativeCells.Cell → Prop) (before after : NativeCells.Machine)
+    (one two : Nat) (program : List Instruction) (context : X86Immediate.Machine)
+    (image : Image one program (before, context)) (fits : Fits program context.pc)
+    (covered : ∀ cell, codeCells context.pc program cell → regionCells cell)
+    (first : NativeCells.Protected regionCells before) (second : NativeCells.Protected regionCells after)
+    (same : ∀ cell, regionCells cell → after.memory cell = before.memory cell) : Image two program (after, context) := by
+  intro index small
+  have inside : context.pc.toNat + index < 2^64 := by unfold Fits at fits; omega
+  rw [NativeCells.protected_byte_frame regionCells before after one two (context.pc.toNat + index) inside
+    (covered _ ⟨index, small, rfl⟩) first second same]
+  exact image index small
+
+theorem replace_ready {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (program : List Source) (actual : State) (regionCells : NativeCells.Cell → Prop)
+    (ready : GlobalReady lower s)
+    (first : NativeCells.Protected regionCells s.memory) (second : NativeCells.Protected regionCells actual.1)
+    (same : ∀ cell, regionCells cell → actual.1.memory cell = s.memory.memory cell)
+    (oldCode : ∀ cell, globalCode lower s cell → regionCells cell)
+    (newCode : ∀ cell, codeCells actual.2.pc (program.map lower) cell → regionCells cell)
+    (image : Image cpu (program.map lower) (s.memory, actual.2)) (fits : Fits (program.map lower) actual.2.pc)
+    (separate : Separated actual.2.pc (program.map lower)) : GlobalReady lower (replaceContext s cpu program actual) := by
+  intro other
+  by_cases equal : other = cpu
+  · subst other
+    simp only [cpuView, replaceContext, put, if_pos rfl]
+    refine ⟨?_, fits, separate, ?_⟩
+    · change Image cpu (program.map lower) (actual.1, X86Store.view actual.1 cpu actual.2)
+      exact protected_image regionCells s.memory actual.1 cpu cpu (program.map lower) actual.2 image fits newCode first second same
+    · exact NativeCells.protected_mono regionCells _ actual.1 newCode second
+  · have original := ready other
+    have covered : ∀ cell, codeCells (s.contexts other).2.pc ((s.contexts other).1.map lower) cell → regionCells cell :=
+      fun cell inside => oldCode cell ⟨other, inside⟩
+    simp only [cpuView, replaceContext, put, if_neg equal]
+    exact ⟨protected_image regionCells s.memory actual.1 other other _ (s.contexts other).2 original.1 original.2.1 covered first second same,
+      original.2.1, original.2.2.1, NativeCells.protected_mono regionCells _ actual.1 covered second⟩
+
+theorem frame_header_ready {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (program : List Source) (cell : NativeCells.Cell) (regionCells : NativeCells.Cell → Prop)
+    (ready : GlobalReady lower s) (safe : NativeCells.Protected regionCells s.memory)
+    (outside : ¬regionCells cell) (oldCode : ∀ point, globalCode lower s point → regionCells point)
+    (newCode : ∀ point, codeCells ((s.contexts cpu).2.pc + 4) (program.map lower) point → regionCells point)
+    (image : Image cpu (program.map lower) (s.memory, {(s.contexts cpu).2 with pc := (s.contexts cpu).2.pc + 4}))
+    (fits : Fits (program.map lower) ((s.contexts cpu).2.pc + 4))
+    (separate : Separated ((s.contexts cpu).2.pc + 4) (program.map lower)) :
+    let actual := X86Store.frameHeader s.memory cpu (s.contexts cpu).2 cell
+    GlobalReady lower (replaceContext s cpu program actual) ∧ NativeCells.Protected regionCells actual.1 := by
+  let actual := X86Store.frameHeader s.memory cpu (s.contexts cpu).2 cell
+  have written : ConcurrentFields.Written (NativeCells.Away regionCells)
+      (some (NativeCells.logicalEvent (.store cpu cell ((s.contexts cpu).2.registers X86Control.rbp)))) := by
+    intro point inside equal
+    have same : point = cell := Fin.ext equal.symm
+    subst point
+    exact outside inside
+  have kept := NativeCells.protected_step regionCells safe (X86TSO.Step.store s.memory cpu cell _) written
+  have pc : actual.2.pc = (s.contexts cpu).2.pc + 4 := (X86Store.frame_header_effects s.memory cpu (s.contexts cpu).2 cell).1
+  have code : ∀ point, codeCells actual.2.pc (program.map lower) point → regionCells point := by rw [pc]; exact newCode
+  have actualImage : Image cpu (program.map lower) (s.memory, actual.2) := by
+    intro index small
+    change NativeCells.cpuBytes s.memory cpu (actual.2.pc.toNat + index) = _
+    rw [pc]
+    exact image index small
+  exact ⟨replace_ready lower s cpu program actual regionCells ready safe kept.1 kept.2 oldCode code actualImage
+    (by rw [pc]; exact fits) (by rw [pc]; exact separate), kept.1⟩
+
 theorem next_view (cpu : Nat) (instruction : Instruction) (s : State) :
     X86Store.view (next cpu instruction s).1 cpu (next cpu instruction s).2 = (next cpu instruction s).2 := by
   cases instruction <;> rfl
@@ -633,5 +709,83 @@ theorem scheduled_run {Source : Type} {lower : Source → Instruction} (states :
     | zero => exact initial
     | succ turn ih => exact (scheduled_step ih (actual turn)).1
   exact ⟨ready, fun turn => (scheduled_step (ready turn) (actual turn)).2⟩
+
+theorem scheduled_protected_step {Source : Type} {lower : Source → Instruction} (regionCells : NativeCells.Cell → Prop)
+    {s u event} (ready : GlobalReady lower s) (safe : NativeCells.Protected regionCells s.memory)
+    (actual : ScheduledStep lower s event u)
+    (written : ConcurrentFields.Written (NativeCells.Away regionCells) ((memoryLabel event).map NativeCells.logicalEvent)) :
+    GlobalReady lower u ∧ NativeCells.Protected regionCells u.memory ∧
+      ∀ cell, regionCells cell → u.memory.memory cell = s.memory.memory cell := by
+  have next := scheduled_step ready actual
+  have kept := NativeCells.protected_idle_step regionCells safe next.2 written
+  exact ⟨next.1, kept.1, kept.2⟩
+
+/-- The protected region is FIXED and may include inactive caller/return code,
+not merely this state's active remaining-program union. -/
+theorem scheduled_protected_execution {Source : Type} {lower : Source → Instruction} (regionCells : NativeCells.Cell → Prop)
+    {s u trace} (ready : GlobalReady lower s) (safe : NativeCells.Protected regionCells s.memory)
+    (actual : Execution (ScheduledStep lower) s trace u)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away regionCells) ((memoryLabel (some event)).map NativeCells.logicalEvent)) :
+    GlobalReady lower u ∧ NativeCells.Protected regionCells u.memory ∧
+      ∀ cell, regionCells cell → u.memory.memory cell = s.memory.memory cell := by
+  induction actual with
+  | nil => exact ⟨ready, safe, fun _ _ => rfl⟩
+  | @cons s middle u event trace first rest ih =>
+    have written : ConcurrentFields.Written (NativeCells.Away regionCells) ((memoryLabel event).map NativeCells.logicalEvent) := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    have next := scheduled_protected_step regionCells ready safe first written
+    have tail := ih next.1 next.2.1 (fun observed member => writers observed (by simp [member]))
+    exact ⟨tail.1, tail.2.1, fun cell inside => (tail.2.2 cell inside).trans (next.2.2 cell inside)⟩
+
+theorem scheduled_protected_run {Source : Type} {lower : Source → Instruction} (regionCells : NativeCells.Cell → Prop)
+    (states : Nat → Global Source) (labels : Nat → Option ScheduledEvent)
+    (ready : GlobalReady lower (states 0)) (safe : NativeCells.Protected regionCells (states 0).memory)
+    (actual : Run (ScheduledStep lower) states labels)
+    (writers : ∀ turn, ConcurrentFields.Written (NativeCells.Away regionCells) ((memoryLabel (labels turn)).map NativeCells.logicalEvent)) :
+    ∀ turn, GlobalReady lower (states turn) ∧ NativeCells.Protected regionCells (states turn).memory ∧
+      ∀ cell, regionCells cell → (states turn).memory.memory cell = (states 0).memory.memory cell := by
+  intro turn
+  induction turn with
+  | zero => exact ⟨ready, safe, fun _ _ => rfl⟩
+  | succ turn ih =>
+    have next := scheduled_protected_step regionCells ih.1 ih.2.1 (actual turn) (writers turn)
+    exact ⟨next.1, next.2.1, fun cell inside => (next.2.2 cell inside).trans (ih.2.2 cell inside)⟩
+
+/-- Arbitrary raw code bytes, including a dormant caller's return/epilogue
+window, need not be expressible as the active field-only instruction list. -/
+theorem scheduled_saved_bytes {Source : Type} {lower : Source → Instruction} (regionCells : NativeCells.Cell → Prop)
+    {s u trace} (ready : GlobalReady lower s) (safe : NativeCells.Protected regionCells s.memory)
+    (actual : Execution (ScheduledStep lower) s trace u)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away regionCells) ((memoryLabel (some event)).map NativeCells.logicalEvent))
+    (encoded : List Bytes.Byte) (origin : Word) (one two : Nat)
+    (fits : origin.toNat + encoded.length ≤ 2^64)
+    (covered : ∀ index, index < encoded.length → ∀ cell : NativeCells.Cell, (origin.toNat + index) / 8 = cell.val → regionCells cell)
+    (image : ∀ index, index < encoded.length → NativeCells.cpuBytes s.memory one (origin.toNat + index) = encoded[index]!) :
+    ∀ index, index < encoded.length → NativeCells.cpuBytes u.memory two (origin.toNat + index) = encoded[index]! := by
+  have kept := scheduled_protected_execution regionCells ready safe actual writers
+  intro index small
+  have inside : origin.toNat + index < 2^64 := by omega
+  rw [NativeCells.protected_byte_frame regionCells s.memory u.memory one two (origin.toNat + index) inside
+    (covered index small _ rfl) safe kept.2.1 kept.2.2]
+  exact image index small
+
+theorem scheduled_saved_bytes_run {Source : Type} {lower : Source → Instruction} (regionCells : NativeCells.Cell → Prop)
+    (states : Nat → Global Source) (labels : Nat → Option ScheduledEvent)
+    (ready : GlobalReady lower (states 0)) (safe : NativeCells.Protected regionCells (states 0).memory)
+    (actual : Run (ScheduledStep lower) states labels)
+    (writers : ∀ turn, ConcurrentFields.Written (NativeCells.Away regionCells) ((memoryLabel (labels turn)).map NativeCells.logicalEvent))
+    (encoded : List Bytes.Byte) (origin : Word) (one : Nat) (fits : origin.toNat + encoded.length ≤ 2^64)
+    (covered : ∀ index, index < encoded.length → ∀ cell : NativeCells.Cell, (origin.toNat + index) / 8 = cell.val → regionCells cell)
+    (image : ∀ index, index < encoded.length → NativeCells.cpuBytes (states 0).memory one (origin.toNat + index) = encoded[index]!) :
+    ∀ turn reader index, index < encoded.length →
+      NativeCells.cpuBytes (states turn).memory reader (origin.toNat + index) = encoded[index]! := by
+  have kept := scheduled_protected_run regionCells states labels ready safe actual writers
+  intro turn reader index small
+  have inside : origin.toNat + index < 2^64 := by omega
+  rw [NativeCells.protected_byte_frame regionCells (states 0).memory (states turn).memory one reader
+    (origin.toNat + index) inside (covered index small _ rfl) safe (kept turn).2.1 (kept turn).2.2]
+  exact image index small
 
 end Replacement.X86Program

@@ -723,4 +723,25 @@ theorem other_protected_exchange (regionCells : Cell → Prop) (owner : Nat) {s 
   rw [protected_read regionCells u reader target next.1 inside, next.2 target inside,
     X86TSO.empty_read s owner target empty]
 
+theorem protected_idle_step (regionCells : Cell → Prop) {s u : Machine} {event}
+    (safe : Protected regionCells s) (actual : RuleTSO.WithIdle X86TSO.Step s event u)
+    (written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent)) :
+    Protected regionCells u ∧ ∀ cell, regionCells cell → u.memory cell = s.memory cell := by
+  rcases actual with ⟨_, rfl⟩ | actual
+  · exact ⟨safe, fun _ _ => rfl⟩
+  · exact protected_step regionCells safe actual written
+
+/-- A fixed code region also covers dormant caller/return images. This frame
+identity depends on BOTH actual buffer protections and committed-word equality,
+not on the region being present in any CPU's current instruction list. -/
+theorem protected_byte_frame (regionCells : Cell → Prop) (before after : Machine)
+    (one two point : Nat) (inside : point < 2^64)
+    (covered : regionCells ⟨point / 8, by omega⟩)
+    (first : Protected regionCells before) (second : Protected regionCells after)
+    (same : ∀ cell, regionCells cell → after.memory cell = before.memory cell) :
+    cpuBytes after two point = cpuBytes before one point := by
+  rw [protected_bytes regionCells after two point inside second covered,
+    protected_bytes regionCells before one point inside first covered]
+  simp only [pack, dif_pos inside, same _ covered]
+
 end Replacement.NativeCells

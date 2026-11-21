@@ -2923,6 +2923,131 @@ native instruction evidence remains the preceding four-byte header theorem.
 | `EBPFOS.InterleavedCalls.captured_frame_header_call` | same | Actual header enters the selected provider through original capture action, same live/fixed histories and exact queue/root/task records. | Original captured active choice plus actual address/component/image binding; full native prelude/global execution open. |
 | `EBPFOS.InterleavedCalls.historical_frame_header_call` | same | Arbitrary original modeled prefix derives frozen root selection; actual subsequent header and both full SOURCE histories agree on captured provider/body/frame/new R10. | Actual native prefix is NOT assumed proved; current physical binding, live frame and source/native code/address interfaces remain explicit. |
 
+## Proof increment: concrete global frame entry, arbitrary body interleavings and dormant code images (2026-11-21)
+
+The actual fetched frame header is now connected to the ORIGINAL all-CPU
+X86Program.Global and its finite/infinite field/TSO/migration executions.
+The new source instance FrameGlobal imports existing FieldProgram and reuses
+the already-proved InterleavedCalls captured header. It adds no machine, native
+interpreter, scheduler, memory model or product path. headerState installs the
+ACTUAL old frameHeader endpoint into the existing Global CPU context and sets
+that context's proved callee field-segment annotation. Physical memory/FIFOs
+are the SAME actual header endpoint; all other raw CPU contexts are retained.
+This is a representation update at a proved instruction boundary, not an
+invented ISA transition or a claim the field-only GlobalStep now executes CALL.
+
+boundary_empty derives an empty native field segment at the source CALL head
+from the old code relation itself. entry_related then DERIVES the complete
+old SchedulerRelated relation after concrete entry: initial owner uniqueness,
+actual saved-thread entry effects and unchanged other threads fix ALL CPU
+register/control/continuation relations and ALL-cell shared memory. The logical
+callee continuation replaces only the running logical thread's continuation.
+The source component's actual code must equal the annotated callee field code
+plus that continuation. This compiler/annotation binding is explicit, not an
+assumed post-entry simulation relation.
+
+GlobalReady at this join is also DERIVED. protected_image transfers an initial
+image between physical states/CPU DATA views using original buffer protection
+and committed code equality. replace_ready proves every CPU's image/Fits/
+Separated/Protected tuple from initial images and covered code cells.
+frame_header_ready uses the ORIGINAL physical PUSH store, stack slot outside
+the fixed code region and real PC+4/register effects. Its callee image is read
+from PRE-header memory at the predicted PC, not supplied after execution.
+No desired post-header GlobalReady, Fetched body head or context relation is
+passed into captured_header. Header byte fetch, pre-header code/data binding,
+typed live frame metadata and actual source/provider/codeAddress contracts
+remain the preceding named interfaces.
+
+The fixed protected code region is deliberately INDEPENDENT of the active
+remaining-program union. It can include inactive caller/return/epilogue windows.
+It initially contains all active code and the new callee; each additional
+dormant caller window still needs its explicit region-coverage/image contract.
+All subsequent writers must satisfy the ORIGINAL Written/Away rely for that
+FIXED region. scheduled_protected_step/execution/run derive original readiness,
+all-buffer protection and unchanged committed words through every original
+field/environment/migration step. NativeCells.protected_idle_step handles old
+unchanged migration idles; infinite proofs retain their actual positions.
+This does not impose a new product readonly rule or check: it is an explicit
+conditional code-ownership premise. Code patch/publication writing that region
+is outside this preservation interval, not silently claimed safe by the proof.
+
+protected_byte_frame derives identical code DATA bytes on ANY CPU, not merely
+the current issuing CPU. scheduled_saved_bytes/run additionally preserve ANY
+raw encoded byte list at any covered dormant code window. They do not require
+those bytes to be representable by field-only X86Program.Instruction: CALL,
+RET, epilogue and thunk bytes can be retained as raw windows. The window may
+end exactly at2^64; all actual byte addresses remain in range. Coverage of the
+whole word containing each byte and all writer/buffer relies remain explicit.
+These results preserve bytes; they do not prove real I-cache coherence, opcode
+semantics of unmodeled thunks or discovery of every saved return image.
+
+FrameGlobal.captured_header instantiates concrete captured entry, complete
+SchedulerRelated reconstruction and all-CPU readiness reconstruction together.
+It returns actual native header execution, identical live/fixed dispatch
+histories, typing, original GlobalReady/relatedness and fixed-code protection
+at the EXACT existing global endpoint. Queued/root/residency records retain
+their values and only the original owner's task.localState advances once.
+The callee field body can now use the preceding global proof directly.
+
+captured_body composes that fetched header with ANY actual original all-CPU
+ScheduledStep execution beginning at that endpoint. It derives the full physical
+TSO store/body trace, live AND fixed source dispatch/body histories, original
+TraceMatches for the body, whole-machine relatedness, source/native typing,
+readiness and fixed-region protection at the end. Active/queued/root/residency
+maps keep the dispatch result; no second logical operation is captured. The
+initial typed-writer rely and the additional FIXED-code writer rely are both
+stated for every actual body event. They are not inferred from compiler tiers.
+captured_body_run does the same for ONE coherent source stream over the SAME
+infinite native body run, joined to the concrete finite header. Every turn
+retains relatedness/typing/readiness/code words/leases and the original physical
+WithIdle projection. There is no fairness, eventual return/drain or preferred
+schedule assumption.
+
+Scope remains the fetched ordinary INNER header then an annotated field
+segment plus arbitrary old TSO/environment/migration interleavings. This is
+not yet a unified native CALL/CFI/header/stack-allocation/body/RET run. Initial
+source/native prefix binding, component-to-field annotation, ALL compiled byte
+images/coverage/Fits/Separated, codeAddress/return-site binding, live typed frame
+slots and real writer isolation remain compiler/runtime obligations. Abstract
+freshStack storage is still not represented as actual native local stack.
+Continuation recovery/RET context installation, actual saved-frame epilogues,
+LLVM/JIT C correctness, real native context switching/publication, I-cache/
+mapping/faults and whole-image native prefix correspondence remain open. No
+fixed region is asserted to automatically contain all real dormant callers.
+No full concrete gap is claimed closed and no runtime check/gate/refusal,
+extra synchronization or code-cache/provenance mechanism is added.
+
+Focused Core.NativeCells/Core.X86Program/Instances.EBPFOS.FrameGlobal --wfail
+PASS on existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source
+validation follows before push. Adds17theorems:2NativeCells/10X86Program/
+5FrameGlobal; total161Leanfiles/1538theorem/lemma declarations. New focused
+source module is in root imports/code-map; no third-party library/project
+axiom/sorry, image/kernel build, native/guest/census rerun, paper/design edit,
+audit or additional lane. No new case5 guest inputs supplied.
+
+All rows use those focused targets and full Replacement proof build. The native
+header is the preceding fetched opcode proof, not an executed compiler claim.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `NativeCells.protected_idle_step` | `Core/NativeCells.lean` | Old TSO effect or actual unchanged idle preserves fixed-region protection/committed words. | Original protection and writer rely; no new idle/fence primitive. |
+| `NativeCells.protected_byte_frame` | same | Fixed protected committed words give same covered code byte on ANY before/after CPU data view. | Both actual buffer protections, region equality and in-range covered byte. |
+| `X86Program.replace_context` | `Core/X86Program.lean` | Existing Global annotation receives exact actual instruction endpoint at issuing CPU. | Actual boundary endpoint supplied by fetched header theorem. |
+| `X86Program.replace_other` | same | That representation update retains every other raw CPU context. | No actual native context-switch claim. |
+| `X86Program.protected_image` | same | Initial covered program image transfers to another CPU/physical state with fixed code. | Initial image/Fits/coverage and both buffer protections/committed equality. |
+| `X86Program.replace_ready` | same | ALL CPU Ready tuples derive from initial images and actual endpoint. | Source code annotations and initial/new code coverage/Fits/Separated. |
+| `X86Program.frame_header_ready` | same | Actual PUSH/COPY endpoint has derived global readiness and fixed-code protection. | PRE-header callee image, initial protection/coverage and frame slot outside fixed code. |
+| `X86Program.scheduled_protected_step` | same | Every original all-CPU field/TSO/migration step preserves fixed dormant/active code. | Original actual step/Ready and fixed-region all-writer rely. |
+| `X86Program.scheduled_protected_execution` | same | Full arbitrary finite global body retains code region even when images become inactive. | Initial fixed-region buffer protection and every visible writer. |
+| `X86Program.scheduled_protected_run` | same | EVERY turn of same infinite global run retains fixed code/readiness. | Actual infinite run and all-turn writer rely; no liveness assertion. |
+| `X86Program.scheduled_saved_bytes` | same | Arbitrary covered dormant machine-code bytes survive finite body on any reader CPU. | Supplied raw byte image/coverage/range; no field-only encoding restriction. |
+| `X86Program.scheduled_saved_bytes_run` | same | Same arbitrary dormant raw window survives at EVERY infinite turn on EVERY CPU. | Same fixed region/initial image and writer/buffer relies. |
+| `EBPFOS.FrameGlobal.boundary_empty` | `Instances/EBPFOS/FrameGlobal.lean` | Original source CALL head plus code relation derives empty current native field segment. | Source/native code relation and actual CALL head. |
+| `EBPFOS.FrameGlobal.entry_related` | same | Actual entry effects DERIVE old ALL-CPU/source SchedulerRelated with only owner's continuation updated. | Initial relatedness, unique owners, actual shared/register/code effects and other-thread frame. |
+| `EBPFOS.FrameGlobal.captured_header` | same | Concrete fetched captured header joins ORIGINAL global with derived Ready/relatedness/code protection. | Explicit initial code/source/provider/type/live/image contracts, not post-join oracle. |
+| `EBPFOS.FrameGlobal.captured_body` | same | Same actual header/global finite body gives full physical trace, both captured source histories and retained type/code/leases. | Actual old body trace plus typed-writer and fixed-code writer relies. |
+| `EBPFOS.FrameGlobal.captured_body_run` | same | Concrete finite header joins ONE coherent live/fixed source stream over same infinite global body. | Actual same-start native run and all named initial/per-event contracts; full CALL/RET/native prefix still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

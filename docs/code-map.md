@@ -136,6 +136,13 @@ the owner's new R10, saved frame and actual component code agree. Existing
 capture-history proofs also bind native header entry after arbitrary modeled
 rule/queue/migration history to its immutable origin's provider. Native prefix,
 local-stack layout and full global CALL/RET correspondence remain separate.
+`formal/Instances/EBPFOS/FrameGlobal.lean` joins the actual captured header to
+the existing `X86Program.Global` and its finite/infinite all-CPU field/TSO/
+migration histories. It derives full relatedness and readiness from initial
+images and actual effects. Core fixed-region protection retains arbitrary raw
+dormant caller/return byte windows independently of active remaining lists;
+compiled-image coverage and every writer rely remain explicit. No additional
+native machine, interpreter, scheduler or runtime check is installed.
 
 ## Compiler
 
