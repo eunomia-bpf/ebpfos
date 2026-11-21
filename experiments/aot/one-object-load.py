@@ -54,7 +54,7 @@ def main(argv):
     files = {
         'cand/vmlinux': tree / 'inputs/aot.vmlinux',
         'cand/image-link': IMAGE_LINK,
-        'cand' / Path(entry['object']).name: Path(entry['object']),
+        'cand/' + Path(entry['object']).name: Path(entry['object']),
     }
     tsv = image_tsv(entry)
     (raw / 'image.tsv').write_text(tsv)
