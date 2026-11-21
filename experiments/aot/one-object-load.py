@@ -42,11 +42,20 @@ def image_tsv(entry):
 
 
 def main(argv):
-    tree, obj, raw = Path(argv[1]), Path(argv[2]), Path(argv[3])
+    tree, name, raw = Path(argv[1]), argv[2], Path(argv[3])
     raw.mkdir(parents=True, exist_ok=True)
     spec = json.loads((tree / 'inputs/measurement-live.json').read_text())['boot']
-    manifest = json.loads((tree / 'inputs/export/bound-manifest.json').read_text())
-    entry = next(e for e in manifest if Path(e['object']).resolve() == obj.resolve())
+    # A name from the census, not from export/bound-manifest.json: that manifest labels
+    # every admitted body `trusted` (it is written by the image-link path), and a trusted
+    # body's object is native x86-64 text, which libbpf rejects as "not a valid eBPF
+    # object file". inputs/prepared/ holds the BPF objects the plan names; the census's
+    # accepted list names which of them the verifier admitted.
+    census = json.loads((tree / 'raw/verified-census-04-isolation-20261120T215758Z/accepted.json')
+                        .read_text())
+    accepted = next(a for a in census if a['object'] == name)
+    entry = {'function': accepted['program'], 'object': name,
+             'tier': 'verified'}
+    source = tree / 'inputs/prepared' / name
 
     # The guest sees /cand: the image whose BTF this exercises, the loader, and the
     # one object the row names, beside its manifest. The tsv's object column is a bare
@@ -54,7 +63,7 @@ def main(argv):
     files = {
         'cand/vmlinux': tree / 'inputs/aot.vmlinux',
         'cand/image-link': IMAGE_LINK,
-        'cand/' + Path(entry['object']).name: Path(entry['object']),
+        'cand/' + name: source.resolve(),
     }
     tsv = image_tsv(entry)
     (raw / 'image.tsv').write_text(tsv)
