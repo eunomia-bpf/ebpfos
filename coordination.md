@@ -9860,3 +9860,24 @@ image/kernel build, guest/censusrerun, paper/design edit, audit ornewlane.
 No case5inputs supplied. Next: actual multiCPU native context/register effects
 on the SAME physicalmachine, then bind captured scheduler/migration to that
 whole-machine source refinement; keep ISA/image/ownership assumptions named.
+
+## KOPS: all-CPU native contexts and one shared source machine, 2026-11-21
+
+Commitb766587897 adds17theorems (12X86Program/5FieldProgram),total159Leanfiles/
+1384theorems. Global holdsONEoriginalNativeCells physicalmemory/FIFOs plus
+CPUindexed remainingprograms/contexts; cpuView refreshes DATAview fromsamephysical
+machine, nevera separateheap. ANYCPU executesexistingLOAD/STORE primitives;
+otherCPUstoredcontexts frame exactly. InitialperCPUcodeimage/no-wrap/separation/
+bufferprotection andALLlivecode-union writer rely deriveactualfetches andeachCPU
+projection. Samefinite/infiniteglobalphysicaleventstream withallCPUbytepositions.
+SourceAllRelated bindsALLCPUregister/codecontinuations toSAMEInterleavedCalls
+state andsharedmemory; finite/infiniteSourceStep relations andtypedsource/finite
+physicalstates proved, no arbitraryfinalsimulation. Infinitecoherentstream uses
+standardchoiceofprovedsuccessors only. Dynamicaddress,type-writer,fixedschema/
+live, actualcompiler/CPU/cache/context/taskrepresentation remainexplicit;
+contextswitch/migration notyetGlobalStep. Focused --wfail PASS; full1128/
+trial1795295124605205107 oncommittedb766587897 PASS161targets rc0 beforepush.
+Mapping17code/test/gaprows/code-mapupdated. No newmodule/library/projectaxiom/
+sorry, productcheck/gate/refusal, image/kernel build, guest/censusrerun,
+paper/designedit, audit orlane. No case5inputs. Next: nativeCPUcontextswap with
+fixedphysicalqueues, thenexistingThreadScheduling andcapturedselection bridge.

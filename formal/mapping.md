@@ -2164,7 +2164,8 @@ unmodeled native register/control effects. No claim that the five gaps are close
 
 Focused Core.X86Program and Instances.EBPFOS.FieldProgram --wfail PASS with
 existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source validation
-follows before push. This increment adds17 theorems:12 X86Program,5 FieldProgram;
+on b766587897:job1128/trial1795295124605205107,161 targets,returncode0,
+--wfail PASS before push. This increment adds17 theorems:12 X86Program,5 FieldProgram;
 total159 Lean files/1384 theorem/lemma declarations. No new module/library/
 project axiom/sorry, production check/gate/refusal, image/kernel build,
 native/guest run, census rerun, paper/design edit, audit or additional lane.
