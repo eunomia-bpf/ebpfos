@@ -7803,3 +7803,80 @@ native BTF directly.
 `image_link.c`, `elf.py` and `native_sections.py` all touch ELF sections for other reasons, and the grep for `datasec` in
 `tools/aot/link.py` and `runtime/link/image_link.c` finds nothing. The evidence is the datasec *names*, which are a
 fingerprint: flat 12 minus `.modinfo` cannot arise from an un-flattened encode.
+
+## 2026-11-21 04:07Z: CORE -- correction: the flat datasecs come from the LINKER SCRIPT, not from copying native's BTF
+
+Four minutes ago (04:04Z) I inferred that the image's BTF "derives from the native BTF" because its datasec names are
+native's flat twelve minus `.modinfo, while a fresh `/tmp` encode carries dozens of section-scoped ones. **That inference was
+wrong, and the linker script settles it:**
+
+```
+kernel/include/asm-generic/vmlinux.lds.h:480   .rodata : AT(ADDR(.rodata) - LOAD_OFFSET) { ... }
+kernel/include/asm-generic/vmlinux.lds.h:1137  .data : AT(ADDR(.data) - LOAD_OFFSET) { ... }
+kernel/include/asm-generic/vmlinux.lds.h:777   .bss : AT(ADDR(.bss) - LOAD_OFFSET) { ... }
+                                               ... and it does contain a .modinfo output section
+```
+
+The link's output sections are already **flat** `.rodata`/`.data`/`.bss`, so a pahole encode of the *linked* image sees
+flat names -- which is why the image's datasec set looks like native's. My `/tmp` encode showed dozens of section-scoped
+datasecs because I encoded an **unlinked relocatable** (`native.o` / `vmlinux.o`) whose input sections are still separate.
+
+**A second measurement, and it makes the pigeonhole tighter:** `readelf -SW` finds **no `.modinfo` section in either ELF**
+-- not in `inputs/aot.vmlinux` and not in `inputs/native.vmlinux` -- yet **native's BTF declares a `.modinfo` datasec**.
+So BTF datasecs and ELF sections already disagree in the native image, and the AOT image's set is native's minus that one
+phantom entry. That is consistent with "the BTF is encoded from a link state where `.modinfo` had content, and the final
+ELF's `.modinfo` was empty", not with a copy step.
+
+**So the honest state of the derivation question, corrected:**
+- **the flat datasec names are the linker's**, not evidence of copying;
+- **the AOT image's BTF is encoded from the AOT link's own ELF** (Kbuild's final encode step), whose output sections are
+  flat by the linker script;
+- **the duplicate members are therefore produced by pahole on the linked image**, which is exactly what the controlled
+  `/tmp` experiment showed in the aggregate (10 pairs fromone encode, 0 after the completer).
+- **still unexplained, and now the only open item**: why encoding the *linked* AOT image yields 12 pairs while encoding the
+  *linked* native image yields 0, when both come from the same linker script and the same pahole. The `/tmp` encode used an
+  unlinked object, so it cannot answer this -- a linked-image encode of `inputs/native.vmlinux` with the same wrapper would.
+
+**That is the next cheap test, and it needs no build:** encode BTF from `inputs/native.vmlinux` (already linked, already
+flat) with `scripts/pahole-globals.sh --btf_encode_force` and count pairs. If 0, the difference is in the AOT link's link
+state (what it removes or moves) rather than in pahole or the script.
+
+## 2026-11-21 04:09Z: CORE -- decisive: bare pahole produces the SAME 12 pairs from the linked NATIVE image; the completer clears them
+
+The test I named at 04:07Z, run. Encoding BTF from **`inputs/native.vmlinux`** -- already linked, already flat -- with the
+recipe's own wrapper reproduces the image's defect exactly:
+
+```
+$ PAHOLE_BINARY=$T/pahole sh scripts/pahole-globals.sh -j8 --btf_encode_force \
+      --btf_encode_detached=/tmp/js/nat.btf $T/inputs/native.vmlinux
+$ btf-duplicate-vars.py /tmp/js/nat.btf
+  same name at the same offset: 12
+    .data init_uts_ns @1095360: 2 copies (type ids 23270, 39125)
+    .rodata __emulate_cc.cc_mask.3027 @2173296: 2 copies (type ids 24336, 24934)
+    .rodata ext4_filetype_table.19288 @1646416: 3 copies (type ids 31606, 32105, 32114)
+$ T/inputs/complete-global-vars $T/inputs/native.vmlinux nat.btf nat0.btf \
+      --retained-storage --source-storage=$T/inputs/linked-ir.bc    # rc 0
+$ btf-duplicate-vars.py /tmp/js/nat0.btf  ->  0
+```
+
+**Same 12 names, same `init_uts_ns` offset 1095360, same three-copy `ext4_filetype_table`** -- from the native image.
+
+**The complete, symmetric table (all measured, nothing inferred):**
+
+| encoded from | bare pahole | after the completer |
+|---|---:|---:|
+| `inputs/native.vmlinux` (linked) | **12** | **0** |
+| `build/vmlinux.o` (unlinked) | 10 | 0 |
+| the image's own `.BTF` | 12 | 0 |
+
+**So the defect is not AOT-specific at all: it is what bare pahole does to a full kernel image.** `native.vmlinux` ships
+clean (0 duplicates) for one reason only -- Kbuild's own encode step for it runs the storage-completing wrapper, which the
+`--link-only` path to `aot.vmlinux` skips. That is precisely the asymmetry `build.py:237` creates.
+
+**This settles every open item except one, and changes how the 11-14 anomaly reads:** an 11-14 image with 0 duplicates is
+what you get when *anything* completes storage on that image. The pipeline has exactly one such thing (`complete-global-vars`,
+wired by `native_storage_encoder`), and the link-only rule is the only path that bypasses it -- so the 11-14 build must have
+reached an image whose BTF went through completion, by a route `tree.mk` no longer shows.
+
+**The fix is now justified without any reference to the 11-14 puzzle**: make the link-only path use the same wrapper, and the
+AOT image's BTF becomes the `nat0.btf` case above -- 0 pairs from a linked image, measured three ways.
