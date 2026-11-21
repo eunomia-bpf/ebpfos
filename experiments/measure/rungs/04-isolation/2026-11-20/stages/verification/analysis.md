@@ -41,6 +41,7 @@ Each timed workload beside the output comparison it ran with. A mismatch is repo
 | boot | aot | network | True | 1 |  |  |  |
 | boot | aot | filesystems | True | 1 |  |  |  |
 | boot | aot | isolation | True | 1 |  |  |  |
+| live | runtime | during.txt | 1 |  |  |  |  |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -66,6 +67,14 @@ Refused definitions by verifier class, over the whole image (every refused defin
 | memory_write_authority | 1 | 1 | R1 cannot write into rdonly_untrusted_mem | d_same_name |
 
 Recorded entries by tier: trusted 8165 unknown 2547 verified 20980.
+
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1967 |
+| aot_outside_core_text | 21 |
+| runtime_hang | 6 |
 
 Observed failures:
 

@@ -24,7 +24,7 @@ Image file observations recorded at attempt start (execution is separate evidenc
 | compiled | 31692 |
 | running_ebpf_from_boot | 31691 |
 | verified | 20980 |
-| live_replaceable | unknown |
+| live_replaceable | 29094 |
 | native | 1 |
 
 Each timed workload beside the output comparison it ran with. A mismatch is reported here and refuses nothing; the paper takes the `matched` rows:
@@ -41,6 +41,14 @@ Each timed workload beside the output comparison it ran with. A mismatch is repo
 | boot | aot | network | True | 1 |  |  |  |
 | boot | aot | filesystems | True | 1 |  |  |  |
 | boot | aot | isolation | True | 1 |  |  |  |
+| live | runtime | during.txt | 1 |  |  |  |  |
+
+Live-replaceable by body tier (a trusted body met no verifier):
+
+| Tier | Definitions | Live-replaceable | With a transaction |
+|---|---:|---:|---:|
+| verified | 20980 | 19094 | 19094 |
+| trusted | 10711 | 10000 | 10000 |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -67,20 +75,58 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 Recorded entries by tier: trusted 8165 unknown 2547 verified 20980.
 
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1967 |
+| aot_outside_core_text | 21 |
+| runtime_hang | 6 |
+
 Observed failures:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
 | loading | pipeline_bug_-524 | 1 | bpf_ebpfos_x86_wbnoinvd |
+| replacement | load_error:-524;missing_unique_source_copy_coverage;replacement transaction reported failures: returncode=-524, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/aot | 1 | bpf_ebpfos_x86_wbnoinvd |
 
 Unavailable per-definition evidence:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
+| replacement | missing_unique_source_copy_coverage | 29094 | HAS_UNMAPPED_ID; IO_APIC_get_PCI_irq_vector; I_BDEV |
 | loading | missing_recorded_diagnostic | 10711 | IO_APIC_get_PCI_irq_vector; ____ip_mc_inc_group; ____sys_recvmsg |
+| replacement | missing_same_image_transaction_receipt | 1988 | __absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin |
+| replacement | missing_publication_record;missing_unique_source_copy_coverage;replacement transaction reported failures: returncode=-524, publication_error=0, restoration_error=0; see /workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/aot | 609 | BUG_func; ___gnet_stats_copy_basic; ___slab_alloc |
 
 Result: passed.
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
 Conclusion: The workload comparison observations are retained; output equality is not a measurement precondition.
+
+
+## Relinked-image live publication, 2026-11-21
+
+Live job1832 completed its retained transaction; job1859 and reproduced1879
+returned1 because the reader used the old aggregate aot/run/transaction.json.gz
+(returncode-22) even after defective1803 leaves were archived. Fixe68db7b855
+makes the existing --live-raw path regenerate aggregates from the retained
+leaves, without running another guest. Old aggregate files remain under
+live-1803-defective-image/aggregates-before-rejoin-20261121/.
+
+Queued publication1880/trial1795275858367271954 now reports the six numbers
+31692 / 31692 / 31691 / 20980 / 29094 / 1. Number5 counts the measurement
+framework's per-definition publication/restoration outcomes, not the loader's
+entry counter. Its source is the relinked1832 AOT transaction:6685696-byte
+bzImage, mtime1795245295036380412ns, at kernel c6426300d8. The corresponding
+Native is5006336bytes, mtime1795211259818360614ns. The older attempt-start
+observations above remain historical observations, not relink execution IDs.
+
+The aggregate still returns-524 in both arms for an actual unavailable
+operation; successful siblings retain their positive per-definition evidence.
+Therefore1880 returns1 and live/runtime status remains failed: this is a
+partial measured live result, not all definitions successfully replaced.
+The column5 value29094 remains published rather than discarded by that
+aggregate failure. Raw command capture is steps-usecase-rejoin-live1832-20261121;
+all original leaves, the one failing batch and old1803 data are retained.

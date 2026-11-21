@@ -1,0 +1,17 @@
+class,definitions,top_cause,causes,examples
+pointer_provenance,3684,R1 invalid mem access 'rcu_ptr_or_null_',174,page_fault_oops; perf_trace_task_prctl_unknown; perf_trace_cpuhp_exit
+offset_bounds,1367,value -17179869184 makes rdonly_mem pointer be out of bounds,513,phys_pud_init; bpf_tail_call_direct_fixup; add_sysfs_param
+memory_bounds,1358,"invalid access to memory, mem_size=1 off=1 size=1",563,set_memory_x; process_scheduled_works; set_memory_uc
+other,907,program of this type cannot use helper bpf_unspec#0,123,phys_p4d_init; kernel_ident_mapping_free; flush_tlb_multi
+program_context,342,program must be sleepable to call sleepable kfunc _copy_from_user,46,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+call_structure,208,recursive call from __nla_validate_parse() to __nla_validate_parse(),118,check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id; btf_native_pointer_word
+stack,87,invalid size of register spill,32,__arg_track_join; intel_pmu_drain_pebs_icl; record_print_text
+ownership,75,R1 must be referenced or trusted,3,do_syslog; prb_read_valid; lru_activate
+btf_prototype,63,arg#0 has unsupported set of tags,20,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+memory_alignment,23,misaligned access off (0x0; 0xffffffffffffffff)+0 size 4,5,uart_ioctl; folio_lock_anon_vma_read; __x64_sys_getdents
+pointer_member_access,23,cannot access ptr member name with moff 0 in struct aa_policy with off 0 size 4,9,trace_event_dyn_try_get_ref; trace_event_dyn_put_ref; d_add
+loop_bound,17,infinite loop detected at insn 55,17,tracing_wait_pipe; update_tracer_options; acpi_power_get_inferred_state
+register_initialization,5,R2 !read_ok,3,hash_cands; verify_reserved_gdb; ext4_xattr_value_same
+scalar_argument,3,R2 is not a scalar,1,__apply_microcode_amd; __apply_microcode; perf_restore_debug_store
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
+memory_write_authority,1,R1 cannot write into rdonly_untrusted_mem,1,d_same_name

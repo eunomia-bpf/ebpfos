@@ -145,5 +145,44 @@
   },
   "live_path": "aot",
   "live_notes": [],
-  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z"
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+  "live": {
+    "function_events_position": 3,
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "tools.eval",
+      "live",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--raw",
+      "{raw}",
+      "--split",
+      "14",
+      "--progress",
+      "--timeout",
+      "1800",
+      "--workers",
+      "5",
+      "--census",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z"
+    ],
+    "native_arm": "native",
+    "arms": {
+      "runtime": "runtime",
+      "aot": "aot"
+    },
+    "outputs": [
+      {
+        "file": "during.txt"
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "file": "during.txt"
+      }
+    ],
+    "retained_raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z"
+  },
+  "completed_items": []
 }

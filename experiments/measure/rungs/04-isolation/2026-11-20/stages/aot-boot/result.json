@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z",
+  "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "step_seconds": 3508.0104802767746,
+  "completed_items": [],
+  "timestamp": "2026-11-21T15:44:34.728994+00:00",
+  "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/image-inputs.json",
+  "repository": {
+    "commit": "e68db7b85538ecf3158663a9d940c9e881037d37",
+    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20-001.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-002.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-003.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-004.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-005.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20/config.json\nexperiments/measure/rungs/04-isolation/2026-11-20/failure-classes.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/image-observations.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/result.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/config.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/image-observations.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/result.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/runs.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/config.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/image-observations.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/result.json\nexperiments/measure/rungs/04-isolation/runs.csv"
+  },
+  "images": [],
+  "stage_use": "retained",
+  "image_identity": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 6538240,
+      "mtime_ns": 1795205885174870351,
+      "mtime": "2026-11-20T20:18:05+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 176860424,
+      "mtime_ns": 1795205873814887252,
+      "mtime": "2026-11-20T20:17:53+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 5006336,
+      "mtime_ns": 1795199163685527623,
+      "mtime": "2026-11-20T18:26:03+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 153108960,
+      "mtime_ns": 1795199157246545801,
+      "mtime": "2026-11-20T18:25:57+00:00",
+      "state": "recorded at attempt start; execution unestablished"
+    }
+  ],
+  "source_state_observation": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
+    "record": {
+      "repository": {
+        "commit": "24a42f82829a04b05a0abe3f8d932cdb2959933b",
+        "status": " M experiments/case5-verified-view/census1502-analysis.md\n?? step-state.json\n"
+      },
+      "kernel": {
+        "commit": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "status": ""
+      }
+    },
+    "scope": "configuration-time source record; image producer unestablished"
+  },
+  "kernel_pin": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "input_use": "unrecorded",
+  "image_observations": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/image-observations.csv"
+}

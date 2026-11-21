@@ -1,0 +1,1 @@
+path,record,metric,value,status,id,function,source,tier,cause,compiler_cause,compiled,running_ebpf,verified,live_replaceable,live_cause,step_seconds

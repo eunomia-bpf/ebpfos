@@ -4,13 +4,13 @@
   "error": "",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z",
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
-  "step_seconds": 22.10980935394764,
+  "step_seconds": 3508.0104802767746,
   "completed_items": [],
-  "timestamp": "2026-11-20T23:49:00.396328+00:00",
+  "timestamp": "2026-11-21T15:44:26.979524+00:00",
   "image_inputs": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/image-inputs.json",
   "repository": {
-    "commit": "a4577640aef7602848be675f287edc5eb870e118",
-    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/04-isolation/runs.csv"
+    "commit": "e68db7b85538ecf3158663a9d940c9e881037d37",
+    "drafts": "experiments/case5-verified-view/census1502-analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20-001.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-002.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-003.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-004.csv\nexperiments/measure/rungs/04-isolation/2026-11-20-005.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20/config.json\nexperiments/measure/rungs/04-isolation/2026-11-20/failure-classes.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/image-observations.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/result.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/config.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/image-observations.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/compilation/result.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/runs.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/analysis.md\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/config.json\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/image-observations.csv\nexperiments/measure/rungs/04-isolation/2026-11-20/stages/verification/result.json\nexperiments/measure/rungs/04-isolation/runs.csv"
   },
   "images": [],
   "stage_use": "retained",
