@@ -8276,3 +8276,53 @@ this row**; the census is (`CENSUS=` is passed, and `tree.py:398-399` sets `verd
 accepted set, the manifest is the suspect, not the verifier.
 
 **Cost:** none -- read-only inspection; the tree, the store and the image are untouched.
+
+## 2026-11-21 04:49Z: CORE -- the live's own recorded command, and why "aot" is what column 5 will carry
+
+The live step's command is written to `inputs/measurement-live.json` before it runs, so it can be read without guessing:
+
+```
+python3 -m tools.eval live --tree $T --raw {raw} --split 14 --progress --timeout 1800 \
+    --workers 5 --census $T/raw/verified-census-04-isolation-20261120T215758Z
+```
+
+**Three facts this settles:**
+1. **no `--only`**, so both arms run -- the aot arm did run, which is exactly why `measure.py:1021`'s runtime fallback does
+   *not* fire and column 5 will be the aot arm's 0 rather than the runtime arm's 265;
+2. **`--split 14`** is why every batch is cut into 14 pieces before any retry, which is the first term in the 44,000-folder
+   count (19 batches x 14 = 266 planned pieces before recursion, and the retry tree multiplies from there);
+3. **`--timeout 1800` with `--workers 5`** is the per-piece bound -- so a piece that hangs costs 30 min, and the wall time is
+   governed by 5 concurrent guests, not by the 16-way `JOBS` in the tree rule. That is the real reason the live is slow.
+
+**And it confirms the arm order structurally** (`tree.py:251`: `arms=dict(runtime='runtime', aot='aot')`, dict insertion
+order): runtime is published first into `stages/runtime.csv`, aot second into `stages/aot-live.csv`, and `live_path = 'aot'`
+is the default because the aot branch is what sets `live` (`measure.py:996-1011`). A failed aot arm publishes
+`aot-live.csv` with status `'failed'` **and** sets `live = failed_live`, which is where the per-row causes come from.
+
+**Nothing here needed a measurement** -- the command and the two dict orders are the evidence, and they agree with the five
+outcomes predicted at 02:09Z/02:11Z.
+
+## 2026-11-21 04:51Z: CORE -- correcting my own arithmetic: split pieces are depth-0, so 19x14=266 is not the plan size
+
+In the 04:49Z entry I wrote "19 batches x 14 = 266 planned pieces before recursion". Measured against the folders, that is
+wrong:
+
+```
+depth-0 folders (no '-rest'): 9,446
+batches:                       19
+```
+
+`--split 14` names its pieces `...-part01`, `...-part02`, ..., and **only the retry suffix is `-rest`** -- so the split
+pieces are depth-0 too, and my "depth-0 = planned" reading conflated "the original batch" with "each of its 14 parts".
+9,446 over 19 batches is ~497 depth-0 pieces per batch, which is 14 parts x ~35 planned entries per part plus the parts the
+window has not yet created.
+
+**So the correct reading of the folder tree is:**
+- **depth-0 (9,446)** = the pieces the plan created, i.e. batch / 14, already subdivided -- not the batch count;
+- **`-rest` depths 1-5** = retries of pieces that lost evidence;
+- the **total** (46,992 and climbing) is these plus the retries still being created.
+
+**This is the fourth arithmetic/structural detail of mine that measurement corrected tonight** -- after 31,750 vs 31,692, the
+"one-line" fix that was two edits then one, and the ETA computed against a moving denominator. The pattern is consistent:
+I reason from the *shape* of the code and quote the number, and the shape is usually directionally right while the number is
+not. The rule I should have been following: **quote a count only after counting it.**
