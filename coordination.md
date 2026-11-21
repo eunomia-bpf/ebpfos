@@ -6432,3 +6432,24 @@ So the aot arm's piece count is a function of how many definitions are resident,
 **Reading rule for the rest of this stage:** a rising `aot ... done` count is progress toward a total only the planner
 knows; `live-in-window.json` gaining a `live` step (with `rc` and `seconds`) is completion. Failures would appear as
 `guest failed` or `guest wall bound`, both still **0**.
+
+## 2026-11-21 00:40Z: CORE -- I cannot compute the aot arm's total from the log; only the planner knows it
+
+I tried twice to derive the aot arm's expected piece count and both attempts were wrong, which is worth recording so nobody
+repeats them:
+
+- **first attempt** ("17 batches x 14"): wrong, because `--split` sub-divides per batch and a resident-heavy batch yields
+  more pieces;
+- **second attempt** ("max partNN + 1 per `-c`"): computed 597 expected, against **819 already done** -- so it is false
+  arithmetically. The `-partNN` numbers are not contiguous from 0 within a `-c`, so `max+1` is not a count.
+
+Measured instead, which is what can be said: **19 aot batches, 35-52 pieces each, 750 -> 819 `done` lines and rising, 0
+`guest failed`, 0 `guest wall bound`.** Pieces per batch are a function of how many of its definitions are resident in
+core text and how many pieces exceed the guest's ceiling; the planner computes it and prints no total.
+
+**So the only completion signal is `live-in-window.json` gaining its `live` step** (with `rc` and `seconds`), which still
+reads `[{"step": "live-config", "rc": 0, "seconds": 0.1}]`. Everything else -- batch counts, piece counts, `-partNN`
+depth -- is a lower bound. A watcher is blocked on that file.
+
+That is the honest state: the arm is progressing cleanly and fast (750 -> 819 in ~4 minutes) and there is nothing to
+conclude until the step writes its result.
