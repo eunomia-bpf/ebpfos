@@ -150,8 +150,8 @@ FIFO; finite/infinite `NativeStep` histories preserve them under explicit
 other-CPU isolation and writer relies, including COPY idles. The actual two-byte
 LEAVE/RET epilogue restores caller RBP/RSP/PC, also on another CPU after an
 existing completed fence and protected suffix. Exit frame-pointer binding,
-opcode images and real native context restoration remain explicit; restoring
-the global caller continuation and other callee-saved registers remains open.
+opcode images and real native context restoration remain explicit; physical
+save/restore of the other callee-saved registers remains open.
 `FrameGlobal` now reconstructs the caller segment and its logical continuation
 from the actual saved source frame at the physical LEAVE/RET endpoint. Initial
 fixed-code images and the original physical body derive caller readiness,

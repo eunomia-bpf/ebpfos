@@ -10206,3 +10206,41 @@ remain open.
 
 USECASE 2026-11-21 23:43:56 UTC:03-filesystems completed; resultac190e83a8 pushed. Six numbers30738/30738/30737/20539/28132/1 from the unchanged measurement command/definitions. Build/Native boot comparison1897, manual current-object load1898, census1899/reader1900 and8192MiB live1901 are consumed.1901 make rc2 is real partial-524 for bpf_ebpfos_x86_wbnoinvd; runtime_status/live_status stay failed, while successful AOT definition publications28132 are counted. Missing publication/source-copy evidence remains explicit; no all-pass claim or guest replay. The currentNative4842496B/1795297597484510119ns and AOT6484992B/1795296778476572299ns at kernelc642 are ready for the external retention/restore chain. No QEMU remains; only marker waits1903/1904 run.1903 already waits01-minimal-restored.marker then selects753 for retained census;1904-1919 wait04-isolation-restored.marker then selectc642. No paper/benchmark/design change or audit.
 filesystems done
+
+## KOPS: same-global caller continuation and captured return, 2026-11-21
+
+Sourcebc6f8d691f adds8theorems (3X86Store/1X86Program/4EBPFOS.FrameGlobal),
+total161Leanfiles/1561theorem/lemma declarations. Original physical LEAVE/RET
+endpoint now installs actual saved-frame caller code and logical continuation
+into SAME Global. Original source EXIT/ThreadScheduling.commit derives whole
+SchedulerRelated, source typing, popped frames, exact caller PC/code and all
+other saved threads. Caller readiness derives from PRE-return images and fixed
+code coverage/Fits/Separated. No post-return Ready/whole-relatedness oracle.
+Concrete captured_memory_return derives both saved words from actual fetched
+CALL/header and arbitrary original physical body. This may be the preceding
+all-CPU global body memory projection; physical CPU owner is kept explicit.
+Initial fixed-code protection, saved slots outside that region and all actual
+code writers derive committed-code equality; initial caller/epilogue images
+derive final caller bytes and both epilogue fetches. Full physical prefix/body/
+epilogue memory trace and both live/fixed source background EXIT steps follow.
+All active/queued/origin/resident maps remain exactly unchanged; no second
+dispatch or task.localState increment. Initial code/source/frame/return-site/
+writer/body/exit-RBP contracts remain explicit. The source selector starts AT
+EXIT and is supplied by preceding body refinement; this alone is not a unified
+recursive global CALL/RET controller or physical context-switch proof.
+R10/RBP restored from actual saved word; R0..R5 retain real body bits. FOUR
+R6..R9 saved-bit equalities are still a named post-body ABI interface, NOT a
+proved real save/restore path. No desired full-register/whole-simulation premise
+is substituted for them. Next: derive these four bits from actual generic
+prologue STORE/body/restore LOAD slots (existing NativeFrameJIT used-mask order),
+including preserved unused registers, then recursive/global call-boundary
+composition and real prefix/local-stack/compiler/JIT/synchronization binding.
+Focused Core.X86Store/Core.X86Program/Instances.EBPFOS.FrameGlobal --wfail
+PASS; full committed-source1139/trial1795305084888312004 onbc6f8d691f PASS
+163targets rc0 beforepush. Existing Lean4.19.0/ELAN_HOME=/workspaces/elan;
+mapping8code/test/gap rows andcode-map updated. No projectaxiom/sorry/thirdparty,
+product check/gate/refusal/fence, native/guest/census/image/kernel run/build,
+design/paper edit, audit or extra lane. Foreign kernel difference untouched.
+Pulled USECASE ac190e83a8 published filesystem measurement results; no new
+case5 semantic-arm argv supplied and no measurement was rerun. Five full
+concrete correspondence gaps remain open.
