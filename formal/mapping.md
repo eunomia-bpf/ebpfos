@@ -3049,6 +3049,86 @@ header is the preceding fetched opcode proof, not an executed compiler claim.
 | `EBPFOS.FrameGlobal.captured_body` | same | Same actual header/global finite body gives full physical trace, both captured source histories and retained type/code/leases. | Actual old body trace plus typed-writer and fixed-code writer relies. |
 | `EBPFOS.FrameGlobal.captured_body_run` | same | Concrete finite header joins ONE coherent live/fixed source stream over same infinite global body. | Actual same-start native run and all named initial/per-event contracts; full CALL/RET/native prefix still open. |
 
+## Proof increment: physical LEAVE/RET and two saved words (2026-11-21)
+
+The existing X86Store.Step now contains LEAVE's actual load at the old RBP,
+reusing X86Control.execute and the original physical CPU-forwarded byte view.
+It changes no physical memory, preserves flags and projects to the same old
+TSO load. The earlier Step memory/execution/run/window proofs therefore cover
+this instruction as well. No second machine, decoder or product path is added.
+
+One two-byte image `[0xc9, 0xc3]` derives both LEAVE and the changing-PC RET
+fetches. The two actual reads use the saved-RBP cell and its adjacent return-PC
+cell; their effects derive caller RBP/RSP/PC and retain every other body
+register, including RAX. This does not silently restore R6..R9: their values
+remain the actual body values until actual save/restore instructions are proved.
+
+CALL and the existing fetched PUSH RBP/COPY RBP,RSP header establish both saved
+values in the original owner FIFO. Resolved stack decrements derive cell
+adjacency, distinctness and the caller's original RSP. This arithmetic is modular
+and adds no no-wrap, admission or runtime check. The composed prefix takes the
+actual CALL fetch and post-CALL header image/separation explicitly; it does not
+prove the unmodeled CFI/NOP/RAX prelude or a real JIT chooses this whole prefix.
+
+The protection region is exactly the two saved cells. Other CPUs' initial
+pending writes avoid them, the owner's old FIFO may contain arbitrary values,
+and every newly issued body writer must avoid both. NativeStep permits every
+old physical environment event and fetched register COPY. Finite histories
+reuse native_memory_execution; infinite histories keep COPY idles in place via
+other_protected_idle_step/run. Own flushes can commit the just-issued saved
+values without changing the owner's forwarded reads. No empty initial/final
+FIFO, sequential-consistency, fairness or eventual exit premise is introduced.
+
+call_frame_body_return composes the actual fetched CALL/header, arbitrary
+protected finite NativeStep body and fetched LEAVE/RET into one execution with
+the two real stores, actual body trace and two real loads. call_frame_run_return
+derives the same epilogue result at any supplied turn of an infinite body; it
+does not force an exit turn. Both saved values are derived from the prefix and
+body, not passed as desired post-body saved words. The exit RBP must still name
+this frame and the actual epilogue image must be supplied. Initial fixed-code
+preservation from the preceding increment can support that image; this step
+does not claim it automatically discovers every caller or epilogue window.
+
+call_frame_published_return reuses an ACTUAL old completed owner fence, then
+arbitrary original protected physical history, to make both words available
+on any destination CPU. It derives actual fetched LEAVE/RET reads and caller
+RBP/RSP/PC there. It inserts no fence and proves no context-switch or fence
+implementation: the actual event and restored destination RBP/image remain
+explicit. RAX and all other non-RBP/RSP registers retain that destination
+context's values, not arbitrarily assumed caller values.
+
+Focused Core.NativeCells/Core.X86Store --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source confirmation is recorded
+below after the queued build. Adds 15 theorems (2 NativeCells, 13 X86Store),
+total 161 Lean files / 1553 theorem and lemma declarations. No third-party
+libraries, project axioms or sorry; no image/kernel/guest/census run, product
+checks/gates/refusals, design/paper changes, audits or extra lanes. Full concrete
+native correspondence remains open: global caller code/continuation installation,
+actual remaining callee saves/restores, local-stack representation, compiler/JIT
+C correctness, real synchronization/context switch, faults and I-cache bindings.
+
+All rows use the focused targets above and the full Replacement proof build.
+These are mathematical executions of the stated fragment, not guest execution
+or validation of real LLVM/JIT output.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `NativeCells.other_protected_idle_step` | `Core/NativeCells.lean` | Original physical step or unchanged idle retains owner-forwarded saved words. | Initial other-CPU pending-writer isolation and actual writer rely. |
+| `NativeCells.other_protected_idle_run` | same | Every turn of the same infinite physical run retains owner-forwarded region values. | Actual WithIdle run, initial isolation and all-turn writer rely; no liveness. |
+| `X86Store.leave_effects` | `Core/X86Store.lean` | Actual LEAVE reads saved RBP through original FIFO and sets RSP from old RBP. | Resolved aligned saved cell; fault-free original fragment semantics. |
+| `X86Store.leave_instruction` | same | Existing opcode decoder/tick and physical TSO load agree for fetched LEAVE. | Actual LEAVE image and RBP address binding. |
+| `X86Store.frame_return_effects` | same | LEAVE/RET read both real words, restore frame/stack/PC, preserve flags and other body registers. | Actual adjacent resolved cells, not desired saved values. |
+| `X86Store.frame_return_fetched` | same | One initial two-byte image derives both changing-PC epilogue fetches. | Actual initial DATA-view opcode image; real I-cache remains external. |
+| `X86Store.frame_return_execution` | same | Both fetched physical loads form one original NativeStep execution. | Epilogue image, frame pointer binding and adjacent cells. |
+| `X86Store.call_frame_slots` | same | Resolved CALL/header decrements derive distinct adjacent slots and original caller RSP. | Actual stack address equations; arithmetic is modular. |
+| `X86Store.call_frame_execution` | same | Fetched CALL/PUSH/COPY produce two actual FIFO stores in one execution. | CALL image/address and post-CALL header image/separation/address. |
+| `X86Store.call_frame_protected` | same | Prefix establishes both protected original saved words, even with old owner writes. | Distinct slots and initial other-CPU isolation; no empty queue. |
+| `X86Store.call_frame_body_slots` | same | Arbitrary finite actual body retains both prefix-derived saved values. | NativeStep body and every actual writer avoiding the two cells. |
+| `X86Store.call_frame_body_run` | same | Every infinite NativeStep turn retains both saved values and owner protection, including COPY idles. | Same-start actual run, distinct slots and all-turn writer rely. |
+| `X86Store.call_frame_body_return` | same | Full actual finite CALL/header/body/LEAVE/RET trace restores caller RBP/RSP/PC. | Explicit prefix/body contracts, actual exit RBP and epilogue image; other saves remain open. |
+| `X86Store.call_frame_run_return` | same | At any supplied infinite-body exit turn, actual epilogue derives caller values. | Actual exit image/frame binding; no promise the run exits. |
+| `X86Store.call_frame_published_return` | same | Existing fence and protected suffix expose both words to actual epilogue on any destination CPU. | Actual publication event and restored destination context/image; real native switch remains open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

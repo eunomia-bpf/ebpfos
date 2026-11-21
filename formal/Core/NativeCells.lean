@@ -723,6 +723,28 @@ theorem other_protected_exchange (regionCells : Cell → Prop) (owner : Nat) {s 
   rw [protected_read regionCells u reader target next.1 inside, next.2 target inside,
     X86TSO.empty_read s owner target empty]
 
+theorem other_protected_idle_step (regionCells : Cell → Prop) (owner : Nat) {s u : Machine} {event}
+    (actual : RuleTSO.WithIdle X86TSO.Step s event u) (safe : OtherProtected regionCells owner s)
+    (written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent)) :
+    OtherProtected regionCells owner u ∧
+      ∀ cell, regionCells cell → X86TSO.read u owner cell = X86TSO.read s owner cell := by
+  rcases actual with ⟨_, rfl⟩ | actual
+  · exact ⟨safe, fun _ _ => rfl⟩
+  · exact other_protected_step regionCells owner actual safe written
+
+theorem other_protected_idle_run (regionCells : Cell → Prop) (owner : Nat) (states : Nat → Machine)
+    (labels : Nat → Option (X86TSO.Event Cell Word)) (actual : Run (RuleTSO.WithIdle X86TSO.Step) states labels)
+    (initial : OtherProtected regionCells owner (states 0))
+    (writers : ∀ turn, ConcurrentFields.Written (Away regionCells) ((labels turn).map logicalEvent)) :
+    ∀ turn, OtherProtected regionCells owner (states turn) ∧
+      ∀ cell, regionCells cell → X86TSO.read (states turn) owner cell = X86TSO.read (states 0) owner cell := by
+  intro turn
+  induction turn with
+  | zero => exact ⟨initial, fun _ _ => rfl⟩
+  | succ turn ih =>
+    have next := other_protected_idle_step regionCells owner (actual turn) ih.1 (writers turn)
+    exact ⟨next.1, fun cell inside => (next.2 cell inside).trans (ih.2 cell inside)⟩
+
 theorem protected_idle_step (regionCells : Cell → Prop) {s u : Machine} {event}
     (safe : Protected regionCells s) (actual : RuleTSO.WithIdle X86TSO.Step s event u)
     (written : ConcurrentFields.Written (Away regionCells) (event.map logicalEvent)) :

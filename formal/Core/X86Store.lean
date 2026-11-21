@@ -41,6 +41,10 @@ def returnIssue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Ma
     NativeCells.Machine × X86Immediate.Machine :=
   (s, X86Control.execute .ret 1 (view s cpu context))
 
+def leaveIssue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) :
+    NativeCells.Machine × X86Immediate.Machine :=
+  (s, X86Control.execute .leave 1 (view s cpu context))
+
 def pushIssue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (source : Register) (cell : NativeCells.Cell) : NativeCells.Machine × X86Immediate.Machine :=
   let next := X86TSO.enqueue s cpu (cell, context.registers source)
@@ -48,7 +52,7 @@ def pushIssue (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Mach
     pc := context.pc + BitVec.ofNat 64 (X86Control.pushBytes source).length
     registers := put context.registers X86Control.rsp (context.registers X86Control.rsp - 8)})
 
-/-- An aligned normal-word LOAD/STORE, PUSH and direct CALL/RET fragment, not a
+/-- An aligned normal-word LOAD/STORE, PUSH and direct CALL/LEAVE/RET fragment, not a
 production admission test. Other physical memory events reuse existing TSO. The local
 context is the issuing context only; native scheduler/context binding remains
 external, as do instruction fetch and all non-modeled unaligned/partial stores. -/
@@ -77,6 +81,10 @@ inductive Step (cpu : Nat) : (NativeCells.Machine × X86Immediate.Machine) →
       (fetched : X86Control.FetchedPush (view s cpu context) source)
       (stack : context.registers X86Control.rsp - 8 = NativeCells.address cell) :
       Step cpu (s, context) (some (.store cpu cell (context.registers source))) (pushIssue s cpu context source cell)
+  | leave (s : NativeCells.Machine) (context : X86Immediate.Machine) (cell : NativeCells.Cell)
+      (fetched : X86Control.Fetched (view s cpu context) .leave)
+      (stack : context.registers X86Control.rbp = NativeCells.address cell) :
+      Step cpu (s, context) (some (.load cpu cell (X86TSO.read s cpu cell))) (leaveIssue s cpu context)
 
 theorem store_decoded (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (instruction : Instruction) (fetched : Fetched (view s cpu context) instruction) :
@@ -104,6 +112,7 @@ theorem memory_step {cpu before after event} (actual : Step cpu before event aft
   | call s context offset cell fetched stack => exact .store s cpu cell _
   | ret s context cell fetched stack => exact .load s cpu cell
   | push s context source cell fetched stack => exact .store s cpu cell _
+  | leave s context cell fetched stack => exact .load s cpu cell
 
 theorem memory_execution {cpu before after trace} (actual : Execution (Step cpu) before trace after) :
     Execution X86TSO.Step before.1 trace after.1 := by
@@ -557,5 +566,302 @@ theorem frame_header_image_execution (s : NativeCells.Machine) (cpu : Nat) (cont
     Execution (NativeStep cpu) (s, context) [.store cpu cell (context.registers X86Control.rbp)] (frameHeader s cpu context cell) := by
   have fetched := frame_header_fetched s cpu context cell image separate
   exact frame_header_execution s cpu context cell fetched.1 stack fetched.2
+
+theorem leave_effects (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (cell : NativeCells.Cell) (stack : context.registers X86Control.rbp = NativeCells.address cell) :
+    let next := leaveIssue s cpu context
+    next.1 = s ∧ next.2.pc = context.pc + 1 ∧
+      next.2.registers = put (put context.registers X86Control.rsp (context.registers X86Control.rbp + 8))
+        X86Control.rbp (X86TSO.read s cpu cell) ∧
+      next.2.flags = context.flags ∧ next.2.memory = NativeCells.cpuBytes s cpu := by
+  refine ⟨rfl, rfl, ?_, rfl, rfl⟩
+  change put (put context.registers X86Control.rsp (context.registers X86Control.rbp + 8))
+    X86Control.rbp (X86Control.readWord (NativeCells.cpuBytes s cpu) (context.registers X86Control.rbp)) = _
+  rw [stack, NativeCells.forwarded_bytes]
+
+theorem leave_instruction (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (cell : NativeCells.Cell) (fetched : X86Control.Fetched (view s cpu context) .leave)
+    (stack : context.registers X86Control.rbp = NativeCells.address cell) :
+    X86Control.tick (view s cpu context) = some (leaveIssue s cpu context).2 ∧
+      Step cpu (s, context) (some (.load cpu cell (X86TSO.read s cpu cell))) (leaveIssue s cpu context) :=
+  ⟨X86Control.fetched_tick _ .leave fetched, .leave s context cell fetched stack⟩
+
+def frameReturn (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) :
+    NativeCells.Machine × X86Immediate.Machine :=
+  let left := leaveIssue s cpu context
+  returnIssue left.1 cpu left.2
+
+/-- The two actual memory reads are the saved RBP word and the adjacent
+return-PC word. All other registers, including RAX, retain their body values. -/
+theorem frame_return_effects (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (saved ret : NativeCells.Cell)
+    (stack : context.registers X86Control.rbp = NativeCells.address saved)
+    (adjacent : NativeCells.address saved + 8 = NativeCells.address ret) :
+    let next := frameReturn s cpu context
+    next.1 = s ∧ next.2.pc = X86TSO.read s cpu ret ∧
+      next.2.registers X86Control.rbp = X86TSO.read s cpu saved ∧
+      next.2.registers X86Control.rsp = NativeCells.address ret + 8 ∧
+      next.2.flags = context.flags ∧ next.2.memory = NativeCells.cpuBytes s cpu ∧
+      ∀ other, other ≠ X86Control.rbp → other ≠ X86Control.rsp →
+        next.2.registers other = context.registers other := by
+  have effects := X86Control.leave_ret (view s cpu context)
+  have frame : (view s cpu context).registers X86Control.rbp = NativeCells.address saved := stack
+  refine ⟨rfl, ?_, ?_, ?_, rfl, rfl, ?_⟩
+  · change (X86Control.execute .ret 1 (X86Control.execute .leave 1 (view s cpu context))).pc = _
+    rw [effects.1, frame, adjacent]
+    exact NativeCells.forwarded_bytes s cpu ret
+  · exact effects.2.2.1.trans (by rw [frame]; exact NativeCells.forwarded_bytes s cpu saved)
+  · change (X86Control.execute .ret 1 (X86Control.execute .leave 1 (view s cpu context))).registers X86Control.rsp = _
+    rw [effects.2.1, frame]
+    rw [← adjacent, BitVec.add_assoc]
+    rfl
+  · intro other notFrame notStack
+    exact effects.2.2.2.2.2 other notStack notFrame
+
+/-- Both opcode fetches follow from one two-byte image. LEAVE changes no
+physical memory, so no post-LEAVE image or post-LEAVE stack value is assumed. -/
+def ReturnFetched (context : X86Immediate.Machine) : Prop :=
+  ∀ index, index < 2 → X86Immediate.code context index = ([0xc9, 0xc3] : List Bytes.Byte)[index]!
+
+theorem frame_return_fetched (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (image : ReturnFetched (view s cpu context)) :
+    X86Control.Fetched (view s cpu context) .leave ∧
+      X86Control.Fetched (view (leaveIssue s cpu context).1 cpu (leaveIssue s cpu context).2) .ret := by
+  constructor
+  · intro index small
+    have zero : index = 0 := by change index < 1 at small; omega
+    subst index
+    exact image 0 (by decide)
+  · intro index small
+    have zero : index = 0 := by change index < 1 at small; omega
+    subst index
+    simpa [X86Immediate.code, view, leaveIssue, X86Control.execute, X86Control.encode] using image 1 (by decide)
+
+theorem frame_return_execution (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (saved ret : NativeCells.Cell) (image : ReturnFetched (view s cpu context))
+    (stack : context.registers X86Control.rbp = NativeCells.address saved)
+    (adjacent : NativeCells.address saved + 8 = NativeCells.address ret) :
+    Execution (NativeStep cpu) (s, context)
+      [.load cpu saved (X86TSO.read s cpu saved), .load cpu ret (X86TSO.read s cpu ret)]
+      (frameReturn s cpu context) := by
+  have fetched := frame_return_fetched s cpu context image
+  have retStack : (leaveIssue s cpu context).2.registers X86Control.rsp = NativeCells.address ret := by
+    simp only [leaveIssue, view, X86Control.execute, put, X86Control.rsp, X86Control.rbp, ↓reduceIte]
+    exact (congrArg (fun word => word + 8) stack).trans adjacent
+  exact Execution.cons (step := NativeStep cpu) (NativeStep.physical (.leave s context saved fetched.1 stack))
+    (Execution.cons (step := NativeStep cpu) (NativeStep.physical (.ret _ _ ret fetched.2 retStack)) (Execution.nil _))
+
+def frameCells (saved ret : NativeCells.Cell) : NativeCells.Cell → Prop :=
+  fun cell => cell = saved ∨ cell = ret
+
+def callFrame (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) : NativeCells.Machine × X86Immediate.Machine :=
+  let called := callIssue s cpu context offset ret
+  frameHeader called.1 cpu called.2 saved
+
+/-- Address adjacency and distinctness are consequences of the two resolved
+stack decrements. Modular arithmetic is allowed; no extra no-wrap gate is added. -/
+theorem call_frame_slots (context : X86Immediate.Machine) (saved ret : NativeCells.Cell)
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : context.registers X86Control.rsp - 8 - 8 = NativeCells.address saved) :
+    NativeCells.address saved + 8 = NativeCells.address ret ∧ saved ≠ ret ∧
+      NativeCells.address ret + 8 = context.registers X86Control.rsp := by
+  have adjacent : NativeCells.address saved + 8 = NativeCells.address ret := by
+    rw [← headerStack, BitVec.sub_add_cancel, callStack]
+  refine ⟨adjacent, ?_, ?_⟩
+  · intro equal
+    rw [equal] at adjacent
+    have bad : (8 : Word) = 0 := BitVec.add_right_eq_self.mp adjacent
+    contradiction
+  · rw [← callStack, BitVec.sub_add_cancel]
+
+theorem call_frame_execution (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (callFetched : X86Control.FetchedCall (view s cpu context) offset)
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : context.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (headerImage : HeaderFetched (view (callIssue s cpu context offset ret).1 cpu (callIssue s cpu context offset ret).2))
+    (headerSeparate : HeaderSeparate (callIssue s cpu context offset ret).2 saved) :
+    Execution (NativeStep cpu) (s, context)
+      [.store cpu ret (context.pc + 5), .store cpu saved (context.registers X86Control.rbp)]
+      (callFrame s cpu context offset saved ret) := by
+  have stack : (callIssue s cpu context offset ret).2.registers X86Control.rsp - 8 = NativeCells.address saved := by
+    simpa [callIssue, view, put] using headerStack
+  have header := frame_header_image_execution (callIssue s cpu context offset ret).1 cpu
+    (callIssue s cpu context offset ret).2 saved headerImage headerSeparate stack
+  have rbp : (callIssue s cpu context offset ret).2.registers X86Control.rbp = context.registers X86Control.rbp := by
+    simp [callIssue, view, put, X86Control.rbp, X86Control.rsp]
+  rw [rbp] at header
+  exact Execution.cons (.physical (.call s context offset ret callFetched callStack)) header
+
+/-- CALL and PUSH establish BOTH protected values in the original owner FIFO.
+No initial empty queue or already committed saved word is required. -/
+theorem call_frame_protected (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) (different : saved ≠ ret)
+    (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s) :
+    NativeCells.OtherProtected (frameCells saved ret) cpu (callFrame s cpu context offset saved ret).1 ∧
+      X86TSO.read (callFrame s cpu context offset saved ret).1 cpu saved = context.registers X86Control.rbp ∧
+      X86TSO.read (callFrame s cpu context offset saved ret).1 cpu ret = context.pc + 5 := by
+  have called := NativeCells.other_protected_enqueue (frameCells saved ret) cpu cpu s (ret, context.pc + 5) safe (Or.inl rfl)
+  have pushed := NativeCells.other_protected_enqueue (frameCells saved ret) cpu cpu
+    (callIssue s cpu context offset ret).1 (saved, (callIssue s cpu context offset ret).2.registers X86Control.rbp) called (Or.inl rfl)
+  have rbp : (callIssue s cpu context offset ret).2.registers X86Control.rbp = context.registers X86Control.rbp := by
+    simp [callIssue, view, put, X86Control.rbp, X86Control.rsp]
+  refine ⟨pushed, ?_, ?_⟩
+  · exact (X86TSO.read_enqueue_same _ cpu saved _).trans rbp
+  · change X86TSO.read (X86TSO.enqueue (callIssue s cpu context offset ret).1 cpu
+      (saved, (callIssue s cpu context offset ret).2.registers X86Control.rbp)) cpu ret = _
+    rw [X86TSO.read_enqueue_away _ cpu cpu _ ret (by exact different)]
+    exact X86TSO.read_enqueue_same s cpu ret _
+
+theorem call_frame_body_slots (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace}
+    (different : saved ≠ ret) (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (body : Execution (NativeStep cpu) (callFrame s cpu context offset saved ret) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event))) :
+    NativeCells.OtherProtected (frameCells saved ret) cpu after.1 ∧
+      X86TSO.read after.1 cpu saved = context.registers X86Control.rbp ∧
+      X86TSO.read after.1 cpu ret = context.pc + 5 := by
+  have initial := call_frame_protected s cpu context offset saved ret different safe
+  have history := NativeCells.other_protected_execution (frameCells saved ret) cpu (native_memory_execution body) initial.1 writers
+  exact ⟨history.1, (history.2 saved (Or.inl rfl)).trans initial.2.1,
+    (history.2 ret (Or.inr rfl)).trans initial.2.2⟩
+
+theorem call_frame_body_run (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (states : Nat → NativeCells.Machine × X86Immediate.Machine)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
+    (start : states 0 = callFrame s cpu context offset saved ret)
+    (actual : Run (NativeStep cpu) states labels) (different : saved ≠ ret)
+    (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (writers : ∀ turn, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      ((labels turn).map NativeCells.logicalEvent)) :
+    ∀ turn, NativeCells.OtherProtected (frameCells saved ret) cpu (states turn).1 ∧
+      X86TSO.read (states turn).1 cpu saved = context.registers X86Control.rbp ∧
+      X86TSO.read (states turn).1 cpu ret = context.pc + 5 := by
+  have initial := call_frame_protected s cpu context offset saved ret different safe
+  have formed : NativeCells.OtherProtected (frameCells saved ret) cpu (states 0).1 := by simpa [start] using initial.1
+  have history := NativeCells.other_protected_idle_run (frameCells saved ret) cpu (fun turn => (states turn).1) labels
+    (native_memory_run cpu states labels actual) formed writers
+  intro turn
+  refine ⟨(history turn).1, ?_, ?_⟩
+  · exact ((history turn).2 saved (Or.inl rfl)).trans (by simpa only [start] using initial.2.1)
+  · exact ((history turn).2 ret (Or.inr rfl)).trans (by simpa only [start] using initial.2.2)
+
+/-- A finite actual CALL/header/body/LEAVE/RET history restores the saved
+RBP, caller RSP and pushed return PC. Values are derived from the issuing
+stores and protected body, never assumed as a post-body saved-word oracle. -/
+theorem call_frame_body_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace}
+    (callFetched : X86Control.FetchedCall (view s cpu context) offset)
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : context.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (headerImage : HeaderFetched (view (callIssue s cpu context offset ret).1 cpu (callIssue s cpu context offset ret).2))
+    (headerSeparate : HeaderSeparate (callIssue s cpu context offset ret).2 saved)
+    (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (body : Execution (NativeStep cpu) (callFrame s cpu context offset saved ret) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event)))
+    (returnImage : ReturnFetched (view after.1 cpu after.2))
+    (frame : after.2.registers X86Control.rbp = NativeCells.address saved) :
+    Execution (NativeStep cpu) (s, context)
+      ([.store cpu ret (context.pc + 5), .store cpu saved (context.registers X86Control.rbp)] ++
+        trace ++ [.load cpu saved (context.registers X86Control.rbp), .load cpu ret (context.pc + 5)])
+      (frameReturn after.1 cpu after.2) ∧
+      (frameReturn after.1 cpu after.2).2.pc = context.pc + 5 ∧
+      (frameReturn after.1 cpu after.2).2.registers X86Control.rbp = context.registers X86Control.rbp ∧
+      (frameReturn after.1 cpu after.2).2.registers X86Control.rsp = context.registers X86Control.rsp ∧
+      (frameReturn after.1 cpu after.2).1 = after.1 ∧
+      (frameReturn after.1 cpu after.2).2.flags = after.2.flags ∧
+      ∀ other, other ≠ X86Control.rbp → other ≠ X86Control.rsp →
+        (frameReturn after.1 cpu after.2).2.registers other = after.2.registers other := by
+  have slots := call_frame_slots context saved ret callStack headerStack
+  have held := call_frame_body_slots s cpu context offset saved ret slots.2.1 safe body writers
+  have entryExec := call_frame_execution s cpu context offset saved ret callFetched callStack headerStack headerImage headerSeparate
+  have suffix := frame_return_execution after.1 cpu after.2 saved ret returnImage frame slots.1
+  rw [held.2.1, held.2.2] at suffix
+  have returned := frame_return_effects after.1 cpu after.2 saved ret frame slots.1
+  exact ⟨(entryExec.append body).append suffix, returned.2.1.trans held.2.2,
+    returned.2.2.1.trans held.2.1, returned.2.2.2.1.trans slots.2.2,
+    rfl, rfl, returned.2.2.2.2.2.2⟩
+
+/-- An arbitrary infinite native run keeps COPY idles and every original
+physical environment event. At ANY turn where the actual epilogue is fetched
+and RBP still names this frame, its two reads give the original caller values.
+No assumption or conclusion forces that turn to occur. -/
+theorem call_frame_run_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : context.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (states : Nat → NativeCells.Machine × X86Immediate.Machine)
+    (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
+    (start : states 0 = callFrame s cpu context offset saved ret)
+    (actual : Run (NativeStep cpu) states labels)
+    (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (writers : ∀ turn, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      ((labels turn).map NativeCells.logicalEvent))
+    (turn : Nat) (image : ReturnFetched (view (states turn).1 cpu (states turn).2))
+    (frame : (states turn).2.registers X86Control.rbp = NativeCells.address saved) :
+    Execution (NativeStep cpu) (states turn)
+      [.load cpu saved (context.registers X86Control.rbp), .load cpu ret (context.pc + 5)]
+      (frameReturn (states turn).1 cpu (states turn).2) ∧
+      (frameReturn (states turn).1 cpu (states turn).2).2.pc = context.pc + 5 ∧
+      (frameReturn (states turn).1 cpu (states turn).2).2.registers X86Control.rbp = context.registers X86Control.rbp ∧
+      (frameReturn (states turn).1 cpu (states turn).2).2.registers X86Control.rsp = context.registers X86Control.rsp := by
+  have slots := call_frame_slots context saved ret callStack headerStack
+  have held := call_frame_body_run s cpu context offset saved ret states labels start actual slots.2.1 safe writers turn
+  have suffix := frame_return_execution (states turn).1 cpu (states turn).2 saved ret image frame slots.1
+  rw [held.2.1, held.2.2] at suffix
+  have returned := frame_return_effects (states turn).1 cpu (states turn).2 saved ret frame slots.1
+  exact ⟨suffix, returned.2.1.trans held.2.2, returned.2.2.1.trans held.2.1,
+    returned.2.2.2.1.trans slots.2.2⟩
+
+/-- The ORIGINAL completed owner fence publishes both established stack
+words. An arbitrary protected physical suffix can run on every CPU before
+the real restored destination context executes the same fetched epilogue.
+This proves no native context-switch implementation and inserts no fence. -/
+theorem call_frame_published_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace published final suffix}
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : context.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (body : Execution (NativeStep cpu) (callFrame s cpu context offset saved ret) trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event)))
+    (fence : X86TSO.Step after.1 (some (.fence cpu)) published)
+    (later : Execution X86TSO.Step published suffix final)
+    (laterWriters : ∀ event ∈ suffix, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event)))
+    (destination : Nat) (restored : X86Immediate.Machine)
+    (image : ReturnFetched (view final destination restored))
+    (frame : restored.registers X86Control.rbp = NativeCells.address saved) :
+    NativeCells.Protected (frameCells saved ret) final ∧
+      Execution (NativeStep destination) (final, restored)
+        [.load destination saved (context.registers X86Control.rbp), .load destination ret (context.pc + 5)]
+        (frameReturn final destination restored) ∧
+      (frameReturn final destination restored).2.pc = context.pc + 5 ∧
+      (frameReturn final destination restored).2.registers X86Control.rbp = context.registers X86Control.rbp ∧
+      (frameReturn final destination restored).2.registers X86Control.rsp = context.registers X86Control.rsp ∧
+      (frameReturn final destination restored).1 = final ∧
+      (frameReturn final destination restored).2.flags = restored.flags ∧
+      ∀ other, other ≠ X86Control.rbp → other ≠ X86Control.rsp →
+        (frameReturn final destination restored).2.registers other = restored.registers other := by
+  have slots := call_frame_slots context saved ret callStack headerStack
+  have held := call_frame_body_slots s cpu context offset saved ret slots.2.1 safe body writers
+  have publication := NativeCells.other_protected_fence (frameCells saved ret) cpu held.1 fence
+  have stable := NativeCells.protected_execution (frameCells saved ret) later publication.1 laterWriters
+  have available (cell : NativeCells.Cell) (inside : frameCells saved ret cell) :
+      X86TSO.read final destination cell = X86TSO.read after.1 cpu cell := by
+    rw [NativeCells.protected_read _ final destination cell stable.1 inside, stable.2 cell inside]
+    have exposed := publication.2 cell inside destination
+    rwa [NativeCells.protected_read _ published destination cell publication.1 inside] at exposed
+  have savedRead := (available saved (Or.inl rfl)).trans held.2.1
+  have retRead := (available ret (Or.inr rfl)).trans held.2.2
+  have epilogue := frame_return_execution final destination restored saved ret image frame slots.1
+  rw [savedRead, retRead] at epilogue
+  have returned := frame_return_effects final destination restored saved ret frame slots.1
+  exact ⟨stable.1, epilogue, returned.2.1.trans retRead, returned.2.2.1.trans savedRead,
+    returned.2.2.2.1.trans slots.2.2, rfl, rfl, returned.2.2.2.2.2.2⟩
 
 end Replacement.X86Store

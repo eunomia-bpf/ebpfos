@@ -143,6 +143,15 @@ images and actual effects. Core fixed-region protection retains arbitrary raw
 dormant caller/return byte windows independently of active remaining lists;
 compiled-image coverage and every writer rely remain explicit. No additional
 native machine, interpreter, scheduler or runtime check is installed.
+The existing physical `X86Store.Step` now includes fetched LEAVE, using the
+original control semantics and the actual CPU-forwarded saved-RBP read.
+CALL/header stores establish both saved-RBP and return-PC values in the same
+FIFO; finite/infinite `NativeStep` histories preserve them under explicit
+other-CPU isolation and writer relies, including COPY idles. The actual two-byte
+LEAVE/RET epilogue restores caller RBP/RSP/PC, also on another CPU after an
+existing completed fence and protected suffix. Exit frame-pointer binding,
+opcode images and real native context restoration remain explicit; restoring
+the global caller continuation and other callee-saved registers remains open.
 
 ## Compiler
 
