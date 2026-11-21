@@ -9813,3 +9813,26 @@ image/kernel build, guest/censusrerun, paper/design edit, audit or new lane.
 No case5inputs supplied. Next: remove per-instruction source-position premises
 for a multi-instruction fragment by proving native PC/encoding offsets and
 source continuation together; real image/cache/context/ISA bindings remain open.
+
+## KOPS: contiguous native fields and source continuations, 2026-11-21
+
+Commit76fe449a8d adds30theorems (1NativeCells/20X86Program/9FieldProgram),
+total159Leanfiles/1341theorems. NewCore.X86Program composes ONLYexisting
+LOAD/STORE codecs/interpreters/physicalStep, finitecell annotations notemitted.
+ONE initialcontiguous CPUdataimage +no-wrap +staticcode/data separation +
+dynamiceffectiveaddressResolution derives everyFetched/nativePC and whole
+mixednativeexecution. FinalPC, prefixoffsets, flags andappendtrace laws proved.
+NewEBPFOS.FieldProgram reuses sourceR0..10map and originalInterleaved.fieldStep;
+ONE initialsourcecontrol-list +register/shared binding derives allsourceheads,
+matchedtrace/finalrelation, actualcontinuation/callframe preservation, exact
+sourcecount vsnativebyteoffset atEVERYsplit andtypedmodel/finitephysicalfinal.
+No arbitraryBodyBridge ordesiredfinalsimulation assumed. FixedCPUstraightline
+ONLY: arbitraryenvironmentinterleavingcodeimage stability is next, not claimed.
+RealCPU/Icache/compiler/JIT/image/task/contextmapping andfixedschema/live/source
+address assumptions remainexplicit. Bothmodules inrootimports/code-map, mapping
+all30 code/test/gaprows. Focused --wfail PASS; full1126/trial1795293846749654681
+on committed76fe449a8d PASS161targets rc0 beforepush. No productcheck/gate/refusal,
+thirdpartylib/axiom/sorry, image/kernel/guest/censusrerun, paper/designedit,
+audit ornewlane. No case5inputs supplied. Next: protect initialcodewords and
+queuedwrites against allmodeledTSOenvironment events, then allow interleavings
+in actual multi-instruction native/source trace refinement.

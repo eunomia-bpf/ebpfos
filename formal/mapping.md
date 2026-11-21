@@ -1962,7 +1962,8 @@ asserting mechanized C/JIT correctness. No actual native execution is claimed.
 
 Focused checks Core.NativeCells, Core.X86Program,
 Instances.EBPFOS.FieldProgram --wfail PASS with existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+ELAN_HOME=/workspaces/elan. Full committed-source validation on76fe449a8d:
+job1126/trial1795293846749654681,161 targets,returncode0,--wfail PASS before
 push. This increment adds30 theorems:1 NativeCells,20 X86Program,9 FieldProgram;
 total159 Lean files/1341 theorem/lemma declarations. Both new modules are in
 the existing root imports and code map. No third-party library/project axiom/
