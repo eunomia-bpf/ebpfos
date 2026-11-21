@@ -1,0 +1,35 @@
+{
+  "old_rows": 31750,
+  "new_rows": 31692,
+  "common_exact_names": 31425,
+  "old_only": 325,
+  "new_only": 267,
+  "rename_candidates": 161,
+  "old_statuses": {
+    "verified": 22061,
+    "rejected": 7285,
+    "incomplete": 2101,
+    "budget_exceeded": 302,
+    "load_infrastructure": 1
+  },
+  "new_statuses": {
+    "verified": 20980,
+    "rejected": 8165,
+    "budget_exceeded": 354,
+    "incomplete": 2193
+  },
+  "removed_statuses": {
+    "verified": 257,
+    "incomplete": 17,
+    "rejected": 48,
+    "budget_exceeded": 3
+  },
+  "added_statuses": {
+    "verified": 224,
+    "budget_exceeded": 3,
+    "rejected": 37,
+    "incomplete": 3
+  },
+  "source_group_removed_slots": 61,
+  "source_group_added_slots": 3
+}

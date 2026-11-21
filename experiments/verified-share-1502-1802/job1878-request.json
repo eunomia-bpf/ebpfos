@@ -1,0 +1,1 @@
+{"command": ["python3", "experiments/verified-share-1502-1802/compare.py"], "cwd": "/workspaces/repository", "lane": "KOPS", "group": "light", "priority": 0, "memory_gib": 4.0, "task": "1878", "key": "job-1878", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1878"}

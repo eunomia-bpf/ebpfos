@@ -9078,3 +9078,26 @@ so the planned vulnerable-native positive control remains unestablished. CORE's
 09:08 guest ownership remains recorded; do not interpret the completed path
 analysis, ordinary profile guests, or an absent exploit input as isolation proof.
 No duplicate profile jobs, new image, kernel change, compilation or check added.
+
+## 2026-11-21: KOPS -- 1502/1802 drop reconciled from raw per-definition records
+
+`experiments/verified-share-1502-1802/analysis.md` and its CSVs:22061/31750 to
+20980/31692, -1081 verified / -3.2838pp. Common31425 exact names:770 verified
+become rejected,410 incomplete,73 budget;55 rejected and150 incomplete become
+verified. Membership verified224in-257out=-33. Sum-715-260-73-33=-1081.
+Direct RCU-type signatures373+57=430 losses map to sweepfe61c4b5ac (kernel.csv
+verifier7644 + actualdiff);68nullable-math losses are separately candidate-only.
+Other common-name rejected transitions net-217, incomplete/budget net-333.
+No attribution of resource/transport outcomes to a kernel commit.
+
+The denominator's58 is NET, not58 uniquely deleted names:325old-only/267new-only;
+source+base-name multiplicity61fewer/3new emitted slots. All raw names and
+changed source groups, source-name-count git histories, exact status matrix,
+refusal classes and full extracted diagnostic families are committed.161unique
+rename candidates are explicit, never silently joined.267 object ordinals name
+a different function, so object-only pairing is wrong for this pair.
+Host job1878 succeeded; no guest/build/check. Full method and limitations in
+analysis. will1100 finished Success09:54, compilation.json updated09:54:11;
+actual will kernel/image is a8b5e8dcc (RCU restoration), NOT c6426300d8.
+The inherited next census must preserve that actual identity and be compared
+with phobos1802 as kernel+re-lowered-corpus change, not relabelledc642.

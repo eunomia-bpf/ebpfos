@@ -1,0 +1,5 @@
+kernel_commit,basis,verified_losses,verified_gains,verified_net
+,execution/transport/resource result; no kernel sweep attribution,483,150,-333
+,no unique sweep commit established,529,279,-250
+fe61c4b5ac,candidate implicit-RCU effect; nullable arithmetic is not unique to this commit,68,0,-68
+fe61c4b5ac,"direct RCU nullable-type signature; source mapping, not isolated-run causality",430,0,-430
