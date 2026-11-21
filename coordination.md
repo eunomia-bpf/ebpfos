@@ -8908,3 +8908,37 @@ the wrapper the native link already had *is* the one the AOT link now uses.
 
 **Next (coordinator item 3):** load one AOT object in one guest from this image and record the result -- `entry-2047-0.o`
 through `image-link`, expecting `link.rc` 0, transaction `returncode` 0, and no `probe_loading -EINVAL`.
+
+## 2026-11-21 07:33Z: CORE -- RESULT (coordinator item 3): one AOT object loads, publishes and restores in one guest
+
+**Pass.** Job **1810** loaded `object-0_0.o` (the census's first accepted body,
+`trace_raw_output_initcall_start`) from the relinked image in one 2 GiB guest:
+
+```
+link.out: loading  object-0_0.o
+          loaded   trace_raw_output_initcall_start  trusted  6  238
+          functions  verified 1  trusted 0  native 0  pipeline_bugs 0  refused 0
+          linked 1
+          restored 1
+verdict.json: {"link_rc":"0","receipt_returncode":0,"probe_loading_error":false,
+               "btf_invalid_offset":false,"passed":true}
+transaction.json: returncode 0, linked_entries 1, restored_entries 1,
+                  loaded_programs {verified 0, trusted 1}, publication_attempted true
+```
+
+`controller.stderr` carries only libbpf's benign `skipping unrecognized data section` notices -- **no
+`probe_loading -EINVAL`, no `Invalid offset`**, which is the pair every piece of live 1803 showed.
+
+**Three faults found by doing it, all in my own harness and all fixed:**
+1. receipts must be read from the guest's exported archive (`<label>-output.tar.gz`), not from the host raw
+   directory, where only `image.tsv` and the staging folder land;
+2. `image-link` takes `IMAGE.tsv -- COMMAND`; a bare manifest exits 2 with a usage line;
+3. the trailing command must exist in the initramfs -- `/bin/true` gave 127, `/bin/busybox true` works.
+
+**And one fact about the tree worth carrying:** `export/bound-manifest.json` labels **all 42,236** entries
+`trusted`, and its object paths are native **x86-64** ELF, so `libbpf` rejects them as "not a valid eBPF object
+file". The objects the verifier admitted are the census's `accepted.json` names, and `inputs/prepared/<name>`
+holds them as **Linux BPF**. The dry run therefore selects its object from the census, not the manifest.
+
+**Next (coordinator item 4):** submit the 04-isolation live with `CENSUS=` the 1802 census dir, then M10 and
+case studies 1, 2, 5 as the kvm slot allows.
