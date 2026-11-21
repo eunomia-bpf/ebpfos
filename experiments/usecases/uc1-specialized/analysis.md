@@ -1308,3 +1308,36 @@ wall durations; this correction changes the observer record to its column's
 existing meaning. Queue receipts and original logs stay intact. These setup
 seconds are not workload timings or paper numbers. The separate fork pilot's
 target field is likewise corrected from queue wall eight to target seven.
+
+
+## Relinked isolation case4 attempts, 2026-11-21 (1853–1858)
+
+Six independent KVM jobs ran at kernel `c6426300d8` on relink1804's image:
+1853/1854 Native/AOT same-filesystem application runs, 1855/1856 mixed-filesystem
+application runs, 1857/1858 AOT file-only mixed/same-filesystem splice diagnostics.
+All six return 2 from the pipeline, with the guest incomplete. Native is
+5,006,336 B / mtime1795211259818360614ns; AOT6,685,696 B /
+mtime1795245295036380412ns. Each run's configuration.json records its actual
+selected image. Raw prefix: `/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261121-relinked-isolation-case4-`.
+
+The retained observer loads, then its first file snapshot faults inside
+`ebpfos_operations_bound`. Native/AOT application arms pass pointer -1;
+file-only AOT arms pass0x26. This precedes publication and supplies no completed
+selection, restoration, splice or application-integrity result. Read-only
+pahole inspection reports file.ebpfos_operations at offset160 in the Nov19
+observer module and176 in the actual AOT ELF; module disassembly at0xbd loads
+0xa0(%r14) before calling the kernel helper at0xc9. The old observer is
+incompatible with this image's file layout. Other fields and the retained
+component's compatibility have not been established by these failed runs.
+
+No source, helper, observer, component or image was compiled. The four app
+attempts use the retained Nov17 shmem operations package; the two file-only
+attempts use the retained Nov19 ramfs package, not newly compiled objects.
+Source119db4d107 (4 additions/7 deletions) makes the application reader consume
+installed image-link/file-choice-probe without an implicit SDK build. Syntax
+and make previews pass; these failures are the real KVM validation outcome.
+The next case4 run needs an already-compatible observer under the no-compilation
+instruction. Precise per-request selection and the full large-application case
+remain open. Raw failures are retained; there is no successful case4 number
+for this relinked image. Job1860 runs the independent idle-host performance
+cohort; profiles follow it without dependency chains.

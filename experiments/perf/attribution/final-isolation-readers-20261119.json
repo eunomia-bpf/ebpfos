@@ -1155,7 +1155,15 @@
           "perf-case-switch-run"
         ],
         "job": "1853",
-        "receipt": "/workspaces/store/queue/job-1853/trials/1795274164839496212/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1853/trials/1795274164839496212/receipt.json",
+        "outcome": "failed_guest_page_fault_before_publication",
+        "image_observation": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "bytes": 5006336,
+          "mtime_ns": 1795211259818360614
+        },
+        "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "fault": "ebpfos_operations_bound reads invalid pointer; retained observer uses file offset160, actual image uses176"
       },
       {
         "run": "20261121-relinked-isolation-case4-aot-same-filesystem",
@@ -1202,7 +1210,15 @@
           "perf-case-switch-run"
         ],
         "job": "1854",
-        "receipt": "/workspaces/store/queue/job-1854/trials/1795274165812427024/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1854/trials/1795274165812427024/receipt.json",
+        "outcome": "failed_guest_page_fault_before_publication",
+        "image_observation": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "fault": "ebpfos_operations_bound reads invalid pointer; retained observer uses file offset160, actual image uses176"
       },
       {
         "run": "20261121-relinked-isolation-case4-native-mixed-filesystems",
@@ -1247,7 +1263,15 @@
           "perf-case-switch-run"
         ],
         "job": "1855",
-        "receipt": "/workspaces/store/queue/job-1855/trials/1795274166789165469/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1855/trials/1795274166789165469/receipt.json",
+        "outcome": "failed_guest_page_fault_before_publication",
+        "image_observation": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "bytes": 5006336,
+          "mtime_ns": 1795211259818360614
+        },
+        "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "fault": "ebpfos_operations_bound reads invalid pointer; retained observer uses file offset160, actual image uses176"
       },
       {
         "run": "20261121-relinked-isolation-case4-aot-mixed-filesystems",
@@ -1292,7 +1316,15 @@
           "perf-case-switch-run"
         ],
         "job": "1856",
-        "receipt": "/workspaces/store/queue/job-1856/trials/1795274167755554622/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1856/trials/1795274167755554622/receipt.json",
+        "outcome": "failed_guest_page_fault_before_publication",
+        "image_observation": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "fault": "ebpfos_operations_bound reads invalid pointer; retained observer uses file offset160, actual image uses176"
       },
       {
         "run": "20261121-relinked-isolation-case4-file-mixed",
@@ -1331,7 +1363,15 @@
           "perf-case-file-switch-run"
         ],
         "job": "1857",
-        "receipt": "/workspaces/store/queue/job-1857/trials/1795274168731252859/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1857/trials/1795274168731252859/receipt.json",
+        "outcome": "failed_guest_page_fault_before_publication",
+        "image_observation": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "fault": "ebpfos_operations_bound reads invalid pointer; retained observer uses file offset160, actual image uses176"
       },
       {
         "run": "20261121-relinked-isolation-case4-file-same",
@@ -1372,9 +1412,79 @@
           "perf-case-file-switch-run"
         ],
         "job": "1858",
-        "receipt": "/workspaces/store/queue/job-1858/trials/1795274169722307420/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1858/trials/1795274169722307420/receipt.json",
+        "outcome": "failed_guest_page_fault_before_publication",
+        "image_observation": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "fault": "ebpfos_operations_bound reads invalid pointer; retained observer uses file offset160, actual image uses176"
       }
     ],
-    "performance": "submit independently in idle CPU0-3 window after guest jobs finish; profiles remain pending"
+    "performance": {
+      "job": 1860,
+      "trial": "1795274349135707318",
+      "run": "20261121-relinked-isolation-exclusive",
+      "dry_run_returncode": 0,
+      "state": "running; no completed pair result yet",
+      "matched_column": "04-isolation AOT from boot / own Native; relink1804; upstream-verifier census1802; live1832 failed, not a completed live column",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-exclusive"
+    },
+    "pending_profiles": [
+      {
+        "run": "20261121-relinked-isolation-fork",
+        "targets": [
+          "perf-dynamic-profile"
+        ],
+        "variables": {
+          "PERF_PROFILE_IMAGE": "native",
+          "PERF_PROFILE_WORKLOAD": "fork",
+          "PERF_PREPARED_TOOLS": "1"
+        },
+        "dry_run_returncode": 0,
+        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+      },
+      {
+        "run": "20261121-relinked-isolation-fork",
+        "targets": [
+          "perf-dynamic-profile"
+        ],
+        "variables": {
+          "PERF_PROFILE_IMAGE": "aot",
+          "PERF_PROFILE_WORKLOAD": "fork",
+          "PERF_PREPARED_TOOLS": "1"
+        },
+        "dry_run_returncode": 0,
+        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+      },
+      {
+        "run": "20261121-relinked-isolation-file-stat",
+        "targets": [
+          "perf-dynamic-profile"
+        ],
+        "variables": {
+          "PERF_PROFILE_IMAGE": "aot",
+          "PERF_PROFILE_WORKLOAD": "file-stat",
+          "PERF_PREPARED_TOOLS": "1"
+        },
+        "dry_run_returncode": 0,
+        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+      },
+      {
+        "run": "20261121-relinked-isolation-file-stat",
+        "targets": [
+          "perf-dynamic-profile"
+        ],
+        "variables": {
+          "PERF_PROFILE_IMAGE": "native",
+          "PERF_PROFILE_WORKLOAD": "file-stat",
+          "PERF_PREPARED_TOOLS": "1"
+        },
+        "dry_run_returncode": 0,
+        "state": "not submitted; preserve idle performance1860 window; submit independently after it ends"
+      }
+    ]
   }
 }

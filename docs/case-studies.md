@@ -77,6 +77,8 @@ eBPFOS 的做法。同一份 Linux 源码按对象的不变量特化出函数体
 
 风险。依赖按对象发布机制；收益可能小于编译代码自身的代价。
 
+实测更新（2026-11-21，jobs 1853–1858）。kernel `c6426300d8`、relink 1804 的 Native 5,006,336 B（mtime1795211259818360614ns）与 AOT 6,685,696 B（1795245295036380412ns）上，四个大应用切换与两个文件 splice 诊断均失败。旧 observer 读取的 file.ebpfos_operations 偏移为160，当前镜像为176，首次观察即在 ebpfos_operations_bound 页故障，发生在发布之前；没有取得文件/请求选择、撤回或数据完整性结果。遵守不编译约束，后续需要兼容的现成 observer；组件亦未验证。失败原始记录与 job 对应见 [应用实验报告](../experiments/usecases/uc1-specialized/analysis.md#relinked-isolation-case4-attempts-2026-11-21-18531858)。
+
 ## 5. 不可信容器的已验证内核视图
 
 需求。容器逃逸大多利用内核内存安全漏洞：攻击者从容器能用的系统调用走进有缺陷的内核代码。Google 曾公布其内核漏洞奖励计划里大部分利用走 io_uring，并因此整机关闭 io_uring，而数据库等应用需要它（具体统计待核实）。
