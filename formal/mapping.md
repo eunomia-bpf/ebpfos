@@ -1290,6 +1290,10 @@ Source navigation read from kernel `c6426300d8` Git objects:
 mechanized C correctness proof. Later EXITs may jump to shared cleanup, including
 short jumps/padding; native-frame/realignment, exception protocols, classic BHB
 barriers, return-thunk bodies and relocation/publication are not derived here.
+`arch/x86/lib/retpoline.S:443-471` additionally states that return sites are
+rewritten by apply_returns(), and its __x86_return_thunk template can be changed
+by ALTERNATIVE to a warning thunk. A source RET in this template is NOT evidence
+of the actual boot-patched/runtime-selected thunk bytes or its return behavior.
 Existing kernel-rule/native-sequence tests retain their earlier limited status;
 no guest/native execution test was run in this increment. The new code is Lean
 only, with no production decoder/check/gate/refusal or image/kernel build.
@@ -1307,8 +1311,11 @@ switch correctness or five-gap closure follows. Formal design/paper unchanged;
 six-hour audits and the other will lane remain off.
 
 Focused validation: `lake build Core.X86Control Instances.EBPFOS.ExitJIT
---wfail` on existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full committed-source
-validation is recorded after the end-of-step build, before publication.
+--wfail` **PASS** on existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full
+committed-source validation on `1295ee7048`: **PASS**, `lake build --wfail`,
+job1118/trial1795289218800971923, returncode0, 154targets. Log:
+`/workspaces/store/queue/job-1118/trials/1795289218800971923/worker.log`.
+Replacement and its transitive imports completed before push.
 
 Core names have prefix `Replacement.X86Control`; instance names have prefix
 `Replacement.EBPFOS.ExitJIT`. Every row is checked by the focused module and full

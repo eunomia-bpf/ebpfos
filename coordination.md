@@ -9633,3 +9633,45 @@ guest/native execution or audit; formal/design.md/paper unchanged. Census1101
 still Running, incomplete11/17,22083rows, own will a8b Native, no new case5 inputs.
 Next: actual EXIT save/restore/return-byte semantics and locked-data register/
 flag/fetch effects; retain real source/image contracts without assuming closure.
+
+## KOPS 2026-11-21: fetched stack restore and ordinary MOV+EXIT return fragment
+
+Committed1295ee7048 adds28 theorems:20Core.X86Control+8Instances.EBPFOS.ExitJIT.
+Reuse EXACT existing x86 Machine/registers/flags/finitePC/byte memory and existing
+Bytes.read, no copied memory semantics or production interpreter. All16POP
+registers (including correct POP RSP write-last), LEAVE, near RET and E9rel32
+decode from fetched bytes with exact lengths. Step-to-tick and determinism are
+derived. Generic saved-register restoration reads actual initial stack words,
+derives stack advance/register values/outside frames, and retains flags/memory;
+does not assume an already-restored frame or add runtime gates.
+
+c642 ordinary first EXIT selection R15/R14/R13/RBX plus optionalR12, then LEAVE+
+directRET, has exact callerPC/callerRBP/RSP and retainedRAX proofs. epilogue_execution
+constructs the actual decoded model instruction sequence. scalar_exit_refines
+connects to original Scalar EXIT. scalar_program_returns composes prior actual
+MOV/XOR with entire epilogue: SAME [value] native-model/Scalar return trace and
+actual restored caller frame, all permitted immediates/register selections.
+It starts AFTER prologue with saved-stack/frame/byte evidence. This completes
+the ordinary DIRECT-RET ISA-MODEL FRAGMENT, not full physical CPU/JIT/Linux or an
+arbitrary native-run refinement. Original image bytes/LLVM/prologue/ownership/
+lifetime/fault/CET/context/TSO/source-observation contracts remain explicit.
+
+The return_thunk_handoff proof transfers actual fetched linkedE9 to its target
+with EMPTY return trace and no RSP pop, NOT thunk execution or mitigation proof.
+Important source trap: c642 retpoline.S443-471 says apply_returns rewrites sites,
+and __x86_return_thunk's ALTERNATIVE can jump to warning thunk. A static source
+RET is NOT evidence for selected runtime thunk bytes. Native-frame LOAD restores,
+realignment, later EXIT shared-cleanup short jumps, exception/BHB paths, actual
+patched thunks and full physical stack/TSO observations remain open. Local ABI
+trace labels are logical returns, not physical private-stack reads.
+
+All28 source/test/premise rows mapped, code-map/imports updated. Focused
+Core.X86Control/Instances.EBPFOS.ExitJIT --wfail PASS. Full committed1295ee7048
+lake build --wfail1118/trial1795289218800971923 returncode0,154targets,
+Lean4.19.0 ELAN_HOME=/workspaces/elan before push. Total152Lean files/1193theorem+
+lemma declarations. No production check/gate/refusal, image/kernel compile,
+guest/native run or audit; formal/design.md/paper unchanged. Census1101 advanced
+to incomplete13/17,25987rows, same own will a8b Native; no new case5 inputs.
+Next: generic native-frame LOAD restore/data instruction class and real patched
+return-target byte binding; never equate static return-thunk template with the
+running selected variant or count the ordinary fragment as full native closure.
