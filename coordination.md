@@ -9748,3 +9748,24 @@ claim. No official measurement redefinition or paper/design/runtime change.
 Proofs continue finite aligned TSO/typed-state connection; no case5inputs arrived.
 Final committed-tree formal confirmation after census publication:
 1122/trial1795291641215605229, lake build --wfail rc0 before push.
+
+## KOPS: finite native TSO, typed buffers and selected STORE, 2026-11-21
+
+Commitcc8fdb98b8 adds30 Lean theorems (8TSORegions/15NativeCells/7BufferedStores),
+total157files/1290theorems. Existing Region lens embeds finite addresses and
+original CPU FIFOs into original Nat-indexed TSO with explicit scalar padding;
+all load/store/flush/fence/exchange steps and finite/infinite traces proved.
+Finite committed+all-buffer typing is equivalent to existing SharedTyped.
+Raw7b/fetched89STORE preserves entire finite typing; raw79/fetched8b pointerLOAD
+uses actual forwarding value/live relation. A provider/entry/code-position-bound
+STORE constructs original RuleTSO.fieldBody live and fixed actions, same FIFO,
+selector wellformedness and both model/native typing. No arbitrary native
+BodyBridge assumed. Initial buffers/schema/live/all-writer rely, register/code/
+fetch/address bindings remain explicit; physical ISA/cache/scheduler ownership,
+changing layout/lifetime and whole native rule-trace refinement remain open.
+Focused --wfail PASS; full1123/trial1795292150543837994 on committedcc8fdb98b8
+PASS159targets rc0 before push. Mapping has all30 code/test/gap rows. No new
+module/library/axiom/sorry, product check/gate/refusal, image/kernel compilation,
+native/guest run, paper/design change or six-hour audit. No new case5 inputs.
+Next: LOAD register-effect refinement into existing instruction/selector steps,
+then connect actual saved CPU contexts and migration without moving CPU FIFOs.

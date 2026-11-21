@@ -1683,7 +1683,8 @@ all existing TSO environment events with explicitly quantified writer evidence.
 
 Focused check: Core.TSORegions, Core.NativeCells,
 Instances.EBPFOS.BufferedStores --wfail PASS, existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source validation is recorded before
+ELAN_HOME=/workspaces/elan. Full committed-source validation on cc8fdb98b8:
+job1123/trial1795292150543837994,159 targets,returncode0,--wfail PASS before
 push. This increment adds30 theorem/lemma declarations:8 TSORegions,
 15 NativeCells,7 EBPFOS.BufferedStores; total157 Lean files/1290 declarations.
 No new module/library/project axiom/sorry, production check/gate/refusal,
