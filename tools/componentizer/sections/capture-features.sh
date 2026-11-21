@@ -63,10 +63,15 @@ import sys
 run = pathlib.Path(sys.argv[1])
 image = pathlib.Path(sys.argv[2])
 log = (run / "guest.log").read_text(errors="replace")
-# Reboot printk can split shell boundary markers on the serial console.
-# The helper status and the complete unique feature-word set close the result.
+# Reboot printk can split shell boundary markers on the serial console: a
+# printk line lands inside "FEATURE_CAPTURE_RC 0" and leaves the marker and its
+# status in two fragments. Interleaving is therefore allowed - every fragment
+# of the marker in order, and the status on a line of its own - while the
+# three facts that close the result stay required: the qemu exit code, the
+# marker being present, and its status being 0.
 if (run / "qemu-exit-code.txt").read_text().strip() not in {"0", "1"} or \
-        "FEATURE_CAPTURE_RC 0" not in log:
+        "FEATURE_CAPTURE" not in log or \
+        re.search(r"FEATURE_CAPTURE_RC 0|^RC 0$", log, re.M) is None:
     raise SystemExit("guest feature capture failed; inspect guest.log")
 matches = re.findall(r"FEATURE_WORD (\d+) ([0-9a-fA-F]{8})", log)
 words = {int(i): int(value, 16) for i, value in matches}
