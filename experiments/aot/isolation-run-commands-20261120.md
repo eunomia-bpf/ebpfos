@@ -17,7 +17,7 @@ isolation image and nothing else, so all of them queue behind the build. Substit
 
 ---
 
-## 0. The build (CORE) -- already ran, failed, see the note below
+## 0. The build (CORE) -- ran, failed, then succeeded on the 21:47 image
 
 ```
 python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 40 --cwd /workspaces/repository \
@@ -49,6 +49,27 @@ python3 -m tools.jobs submit --kvm --lane CONFIGS --memory-gib 40 --cwd /workspa
   make -f tools/aot/tree.mk T=$T RUNG=04-isolation JOBS=16 live-in-window \
        CENSUS=$T/raw/verified-census-04-isolation-<stamp>
 ```
+
+**STATUS 2026-11-21 02:12Z -- the image exists, the census ran, the live is failing, and column 5 will be 0 with a cause.**
+The three stages have now run on the current image, so this doc is no longer "queued work":
+
+| stage | job | outcome |
+|---|---|---|
+| build (`config boot`) | 1794 failed at 17:0x; rebuilt | `config` rc 0, `boot` rc 0 on the 21:47 image |
+| census | 1802 (`verified-census-04-isolation-20261120T215758Z`) | **20,980** verified of 31,750; no lost batch (incomplete 1-157 per batch) |
+| live | 1803, in flight | **every aot piece fails `-22`**; the runtime arm succeeds 265 of 265 |
+
+**Why the live fails, so no consumer wastes a run on it:** the AOT image's BTF carries 12 duplicate VARs
+(`init_uts_ns`, ids 69066/69067, offset 1095360) while `native.vmlinux` has 0, because `tools.aot.build --link-only`
+skips the pahole storage-completing wrapper (`build.py:237`: `if not link_only and pahole and native_ir`), so the merge in
+`35f60a0548` never runs on the AOT image. Every aot piece loads from that image and dies in
+`bpf_object__probe_loading` with `-EINVAL`. **The runtime arm is unaffected**, because it links against the clean Native
+base.
+
+**Column 5 will therefore read 0, not blank**, with `live_status failed`, `live_path aot` and the `-22` cause on each row
+(`measure.py:989-995` sets `live = failed_live`; the fallback at `measure.py:1021` needs `live is None`, so it does not
+fire). Everything from section 2 onward that consumes the *aot live* sees 0 until the AOT image is rebuilt with the merge.
+The census (20,980) and column 4 are unaffected: the census loads against the Native base.
 
 The row is then read from `experiments/measure/rungs/04-isolation/runs.csv`, **aot arm**:
 
