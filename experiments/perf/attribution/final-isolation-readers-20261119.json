@@ -1094,5 +1094,287 @@
     "scope": "make -n only; no pipeline image wrapper, compiler, guest, submission or persistent-tree write"
   },
   "submission_templates_recorded_at_utc": "2026-11-20T08:58:19Z",
-  "tools_cut_observed_at_utc": "2026-11-20T09:00:30Z"
+  "tools_cut_observed_at_utc": "2026-11-20T09:00:30Z",
+  "relinked_isolation_20261121": {
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_relink_job": 1804,
+    "realtime_job": 1851,
+    "realtime_summary": {
+      "pairs": 10,
+      "instrumented": false,
+      "host_scheduler_instrumented": false,
+      "median_paired_max_ratio": 1.0901266323703998,
+      "median_paired_gap_us": 455.5,
+      "median_postgres_cost_ratio": 1.057465612271209,
+      "native_worst_us": 12188,
+      "aot_worst_us": 19243
+    },
+    "case4": [
+      {
+        "run": "20261121-relinked-isolation-case4-native-same-filesystem",
+        "targets": [
+          "perf-case-switch-run"
+        ],
+        "variables": {
+          "PERF_SWITCH_IMAGE": "native",
+          "PERF_SWITCH_OBJECTS": "1",
+          "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+          "PERF_SWITCH_PEER_SAMEFS": "1",
+          "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+        },
+        "component_origin": "20261117-case4-operations-only; retained object, not rebuilt",
+        "dry_run_returncode": 0,
+        "submit_argv": [
+          "python3",
+          "-m",
+          "tools.jobs",
+          "submit",
+          "--kvm",
+          "--lane",
+          "USECASE",
+          "--",
+          "env",
+          "RUNG=04-isolation",
+          "REV=49a10b098e7112f59d1033d30cea48cbbe901894",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-case4-native-same-filesystem",
+          "PERF_SWITCH_IMAGE=native",
+          "PERF_SWITCH_OBJECTS=1",
+          "PERF_SWITCH_PROBE_FILE=/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE=/tmp/nginx/html/same-filesystem-peer.txt",
+          "PERF_SWITCH_PEER_SAMEFS=1",
+          "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-native-same-filesystem",
+          "perf-case-switch-run"
+        ],
+        "job": "1853",
+        "receipt": "/workspaces/store/queue/job-1853/trials/1795274164839496212/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-aot-same-filesystem",
+        "targets": [
+          "perf-case-switch-run"
+        ],
+        "variables": {
+          "PERF_SWITCH_IMAGE": "aot",
+          "PERF_SWITCH_OBJECTS": "1",
+          "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE": "/tmp/nginx/html/same-filesystem-peer.txt",
+          "PERF_SWITCH_PEER_SAMEFS": "1",
+          "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+        },
+        "component_origin": "20261117-case4-operations-only; retained object, not rebuilt",
+        "dry_run_returncode": 0,
+        "submit_argv": [
+          "python3",
+          "-m",
+          "tools.jobs",
+          "submit",
+          "--kvm",
+          "--lane",
+          "USECASE",
+          "--",
+          "env",
+          "RUNG=04-isolation",
+          "REV=49a10b098e7112f59d1033d30cea48cbbe901894",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-case4-aot-same-filesystem",
+          "PERF_SWITCH_IMAGE=aot",
+          "PERF_SWITCH_OBJECTS=1",
+          "PERF_SWITCH_PROBE_FILE=/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE=/tmp/nginx/html/same-filesystem-peer.txt",
+          "PERF_SWITCH_PEER_SAMEFS=1",
+          "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-aot-same-filesystem",
+          "perf-case-switch-run"
+        ],
+        "job": "1854",
+        "receipt": "/workspaces/store/queue/job-1854/trials/1795274165812427024/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-native-mixed-filesystems",
+        "targets": [
+          "perf-case-switch-run"
+        ],
+        "variables": {
+          "PERF_SWITCH_IMAGE": "native",
+          "PERF_SWITCH_OBJECTS": "1",
+          "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
+          "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+        },
+        "component_origin": "20261117-case4-operations-only; retained object, not rebuilt",
+        "dry_run_returncode": 0,
+        "submit_argv": [
+          "python3",
+          "-m",
+          "tools.jobs",
+          "submit",
+          "--kvm",
+          "--lane",
+          "USECASE",
+          "--",
+          "env",
+          "RUNG=04-isolation",
+          "REV=49a10b098e7112f59d1033d30cea48cbbe901894",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-case4-native-mixed-filesystems",
+          "PERF_SWITCH_IMAGE=native",
+          "PERF_SWITCH_OBJECTS=1",
+          "PERF_SWITCH_PROBE_FILE=/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE=/case4-independent-peer.txt",
+          "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-native-mixed-filesystems",
+          "perf-case-switch-run"
+        ],
+        "job": "1855",
+        "receipt": "/workspaces/store/queue/job-1855/trials/1795274166789165469/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-aot-mixed-filesystems",
+        "targets": [
+          "perf-case-switch-run"
+        ],
+        "variables": {
+          "PERF_SWITCH_IMAGE": "aot",
+          "PERF_SWITCH_OBJECTS": "1",
+          "PERF_SWITCH_PROBE_FILE": "/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE": "/case4-independent-peer.txt",
+          "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+        },
+        "component_origin": "20261117-case4-operations-only; retained object, not rebuilt",
+        "dry_run_returncode": 0,
+        "submit_argv": [
+          "python3",
+          "-m",
+          "tools.jobs",
+          "submit",
+          "--kvm",
+          "--lane",
+          "USECASE",
+          "--",
+          "env",
+          "RUNG=04-isolation",
+          "REV=49a10b098e7112f59d1033d30cea48cbbe901894",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-case4-aot-mixed-filesystems",
+          "PERF_SWITCH_IMAGE=aot",
+          "PERF_SWITCH_OBJECTS=1",
+          "PERF_SWITCH_PROBE_FILE=/tmp/nginx/html/index.html",
+          "PERF_SWITCH_PEER_FILE=/case4-independent-peer.txt",
+          "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
+          "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-aot-mixed-filesystems",
+          "perf-case-switch-run"
+        ],
+        "job": "1856",
+        "receipt": "/workspaces/store/queue/job-1856/trials/1795274167755554622/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-file-mixed",
+        "targets": [
+          "perf-case-file-switch-run"
+        ],
+        "variables": {
+          "PERF_SWITCH_IMAGE": "aot",
+          "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-minimal-ramfs-file-choice-operations/operations",
+          "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko"
+        },
+        "component_origin": "20261119-minimal-ramfs-file-choice-operations; retained object, not rebuilt",
+        "dry_run_returncode": 0,
+        "submit_argv": [
+          "python3",
+          "-m",
+          "tools.jobs",
+          "submit",
+          "--kvm",
+          "--lane",
+          "USECASE",
+          "--",
+          "env",
+          "RUNG=04-isolation",
+          "REV=49a10b098e7112f59d1033d30cea48cbbe901894",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-case4-file-mixed",
+          "PERF_SWITCH_IMAGE=aot",
+          "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-minimal-ramfs-file-choice-operations/operations",
+          "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-file-mixed",
+          "perf-case-file-switch-run"
+        ],
+        "job": "1857",
+        "receipt": "/workspaces/store/queue/job-1857/trials/1795274168731252859/receipt.json"
+      },
+      {
+        "run": "20261121-relinked-isolation-case4-file-same",
+        "targets": [
+          "perf-case-file-switch-run"
+        ],
+        "variables": {
+          "PERF_SWITCH_IMAGE": "aot",
+          "PERF_SWITCH_PACKAGE": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-minimal-ramfs-file-choice-operations/operations",
+          "PERF_SWITCH_OBSERVER": "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "PERF_SWITCH_PEER_SAMEFS": "1"
+        },
+        "component_origin": "20261119-minimal-ramfs-file-choice-operations; retained object, not rebuilt",
+        "dry_run_returncode": 0,
+        "submit_argv": [
+          "python3",
+          "-m",
+          "tools.jobs",
+          "submit",
+          "--kvm",
+          "--lane",
+          "USECASE",
+          "--",
+          "env",
+          "RUNG=04-isolation",
+          "REV=49a10b098e7112f59d1033d30cea48cbbe901894",
+          "JOBS=24",
+          "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+          "PERF_RUN=20261121-relinked-isolation-case4-file-same",
+          "PERF_SWITCH_IMAGE=aot",
+          "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-minimal-ramfs-file-choice-operations/operations",
+          "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+          "PERF_SWITCH_PEER_SAMEFS=1",
+          "sh",
+          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/store/trees/edit-loop-native",
+          "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-file-same",
+          "perf-case-file-switch-run"
+        ],
+        "job": "1858",
+        "receipt": "/workspaces/store/queue/job-1858/trials/1795274169722307420/receipt.json"
+      }
+    ],
+    "performance": "submit independently in idle CPU0-3 window after guest jobs finish; profiles remain pending"
+  }
 }

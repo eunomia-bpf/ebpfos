@@ -1666,3 +1666,36 @@ limitations are in `observer-receipt-20261119.json` and shared-tree
 `raw/realtime-observer-receipt-20261119/control.json`. The next real ROS2 run
 can retain the exit code; its rate and timing observations still stand on
 their own. These host controls supply no execution result on the final image.
+
+
+## Relinked 04-isolation, 2026-11-21 (job 1851)
+
+Ten alternating Native/AOT pairs completed in real KVM at kernel
+`c6426300d83284b1a41d6fc039ca20944912e017`, using relink job 1804's image.
+Native is 5,006,336 B, mtime 1795211259818360614 ns; AOT is 6,685,696 B,
+mtime 1795245295036380412 ns. All ten arms of each image retain those facts.
+Reader started at efaa6c53aa; job 1851/trial 1795252300554599159 returned 0.
+Raw: `/workspaces/store/trees/edit-loop-native/raw/realtime/20261121-relinked-isolation-case3`.
+
+| Metric | Observed value |
+| --- | ---: |
+| Completed pairs / arms | 10 / 20 |
+| Worst Native / AOT latency | 12,188 / 19,243 us |
+| Median paired maximum-latency ratio | 1.0901266324 |
+| Median paired maximum gap | +455.5 us |
+| Median PostgreSQL throughput cost ratio (Native/AOT) | 1.0574656123 |
+| Host one-minute load range over arms | 4.63–7.39 |
+| Sum of pinned-vCPU runqueue wait per arm | 4,381.085–4,584.927 ms |
+
+The existing workload is four 1-kHz cyclictest threads, priority 80, beside
+stress-ng and PostgreSQL, 60 s per arm with 5-s application warmup, four
+vCPUs individually pinned to host CPUs 0/1/2/3. HZ=1000, high-resolution
+timers and PREEMPT_LAZY are recorded. Every arm's guest steal fraction is 0;
+that does not establish exclusive host CPU access. Minimum per-thread cycle
+counts are 58,686–59,147 Native and 58,987–59,235 AOT. Keep every tail:
+cohort maxima differ by +7,055 us, not a matched-pair causal attribution.
+Host runqueue waits sum across four vCPUs and cannot be subtracted from a
+latency maximum. No hard real-time bound, PREEMPT_RT comparison, changed
+real-time implementation or ROS2 result follows from this cohort.
+`arms-20261121.csv` preserves all twenty image/pinning/host-exposure rows;
+`pairs-20261121.csv` preserves all ten matched pairs and both image identities.

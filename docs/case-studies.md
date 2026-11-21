@@ -59,6 +59,8 @@ eBPFOS 的做法。分两步。第一步，在 phobos-vt 的 KVM 客体里交替
 
 风险。最大：如果差距主要来自共享锁，就需要第三层证明或缩小范围；论文数字需要专用机器，eBPFOS 镜像要能在那台机器上启动。
 
+实测更新（2026-11-21，job 1851）。在重链接 job 1804 的 04-isolation 镜像、kernel `c6426300d8` 上完成十对交替 cyclictest/stress-ng/PostgreSQL 测量。Native 5,006,336 B（mtime 1795211259818360614 ns），AOT 6,685,696 B（1795245295036380412 ns）；四个 vCPU 分别绑定宿主 CPU 0–3。最坏延迟 Native 12,188 µs、AOT 19,243 µs，配对最大延迟比中位数 1.09013，PostgreSQL 吞吐代价比中位数 1.05747。每臂保留 host exposure：load1 4.63–7.39，四 vCPU 排队等待合计 4,381–4,585 ms；guest steal=0 不代表独占宿主。这是共享 KVM 的方向测量，尚无实时实现收益或硬界限。完整十对、二十臂及原始路径见 [实时实验报告](../experiments/perf/realtime/analysis.md#relinked-04-isolation-2026-11-21-job-1851)。
+
 ## 4. 大型应用跑到一半时按文件、按请求切换内核实现
 
 需求。运营者的用例："对每个 request / 每个文件和进程的组合定义特定的内核 function"，以及"大型应用也跑一下, nginx redis 数据库 ... 跑一半的时候换"。
