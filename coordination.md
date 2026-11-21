@@ -6907,7 +6907,7 @@ ways, and they are different in kind:
 Either way it is an **image build** to verify, so the decision belongs to the one-build rule's owner, not to me. What is
 settled is where the defect enters and why the existing fix does not reach it.
 
-## 2026-11-21 01:44Z: CORE -- letting the failing live finish, and'the reason it is worth the 85 minutes
+## 2026-11-21 01:44Z: CORE -- letting the failing live finish, and the reason it is worth the 85 minutes
 
 The aot arm's every piece fails (`-22`, AOT image BTF), and it has ~7,700 pieces left at ~90/min -- roughly 85 more
 minutes of work that **cannot succeed**. The case for killing it is obvious, so here is why I am not:
