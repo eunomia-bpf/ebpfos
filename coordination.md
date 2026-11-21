@@ -6586,3 +6586,36 @@ that population is 20,980 verified + the trusted count, and the checkable conseq
 
 That replaces the vague "<= known-tier count" I wrote at 00:12Z with the specific quantity to compare against, taken from
 the same census the live was given.
+
+## 2026-11-21 00:56Z: CORE -- the real tier population for this image, and a path trap worth recording
+
+Two `image_tiers` calls, one wrong and one right, and the difference is a whole category of error:
+
+| call | result |
+|---|---|
+| `image_tiers('inputs/aot.vmlinux', '<census>/entries.csv', '<manifest>')` | native 1,263, **trusted 42,236, verified 0** |
+| `image_tiers('inputs/aot.vmlinux', '<census dir>', '<manifest>')` | native 1,263, **verified 20,980, trusted 21,256** |
+
+**The trap:** `verdict_labels` (`measure.py:233-248`) only applies the census mapping when its argument is a
+**directory** containing `entries.csv` (`source.is_dir() and (source/'entries.csv').is_file()`). Given the file path
+instead, it falls into the `else` branch and reads the CSV as a verdict table with no `tier` column, so every definition
+falls through to the export manifest -- which labels an admitted body without a verifier verdict `trusted`. That is exactly
+the failure the docstring warns about: "*the export manifest labels a body admitted without a verifier verdict `trusted`, so
+a row built from it alone shows no `verified` number even when the census verified 22,061 definitions of this image.*"
+
+**The correct population, from the directory form:**
+```
+verified 20,980 | trusted 21,256 | native 1,263 | total 43,499 packages
+```
+and `verified` equals the census's `accepted.json` exactly (20,980), which is the cross-check that the mapping is right.
+The rule it applies is `{'verified':'verified', 'rejected':'trusted', 'budget_exceeded':'trusted'}` with `incomplete`
+excluded -- so the 21,256 trusted are the 8,165 rejected + 354 budget_exceeded plus the bodies the manifest already
+labelled trusted, and the 2,193 `incomplete` keep whatever the image's own placement gives them.
+
+**What this does to the column-5 bound I wrote at 00:53Z:** the bound is **42,236** definitions with a known tier
+(20,980 verified + 21,256 trusted), not "verified + a trusted count I had not measured". Column 5 must not exceed that, and
+any gap from column 4 is still read from causes.
+
+Note also: 43,499 is a *package* count, not 31,692 -- the image's tier table is per package while `entries.csv` is per
+definition, so the two populations are related by the export, not equal. That is the same units distinction I recorded for
+`classes.csv` at 23:38Z, and it is easy to conflate.
