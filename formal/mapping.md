@@ -3019,7 +3019,8 @@ extra synchronization or code-cache/provenance mechanism is added.
 
 Focused Core.NativeCells/Core.X86Program/Instances.EBPFOS.FrameGlobal --wfail
 PASS on existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source
-validation follows before push. Adds17theorems:2NativeCells/10X86Program/
+job1137/trial1795303781032583157 on 04e7150bfc PASS163targets, returncode0,
+before push. Adds17theorems:2NativeCells/10X86Program/
 5FrameGlobal; total161Leanfiles/1538theorem/lemma declarations. New focused
 source module is in root imports/code-map; no third-party library/project
 axiom/sorry, image/kernel build, native/guest/census rerun, paper/design edit,

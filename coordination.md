@@ -10129,3 +10129,43 @@ coordination records; source9f894c0d42 has identical formal files to the tested
 originalf5e82cc7db. Post-rebase full-root --wfail1136/trial1795302668303764132
 on83060bc207 PASS rc0 using the same incremental tree before push. No image,
 guest or measurement was rerun for this documentation publication conflict.
+
+## KOPS: concrete global frame entry/body and dormant code protection, 2026-11-21
+
+Commit04e7150bfc adds17theorems (2NativeCells/10X86Program/5EBPFOS.FrameGlobal),
+total161Leanfiles/1538theorem/lemma declarations. New focused FrameGlobal source
+instance reuses ORIGINAL Global/FieldProgram/captured-header proofs; no new
+machine, interpreter, scheduler or product path. Actual fetched header endpoint
+updates only original CPU context/program annotation and SAME physical FIFO.
+Whole all-CPU source relatedness and GlobalReady are DERIVED from initial
+source/native binding, original unique owners/entry effects, PRE-header callee
+image/Fits/Separated and fixed code protection. No assumed post-header ready,
+image or simulation oracle. Code relation derives empty field segment at CALL.
+Compiled source function.code=callee field segment+logical continuation is
+explicit; only actual logical owner's continuation changes at entry.
+Fixed readonly region is independent of active remaining-code union and MAY
+include inactive caller/return images when their coverage is explicitly given.
+Original all-CPU field/TSO/migration histories preserve protection/committed
+words under original FIXED-region writer relies, finite AND infinite. Raw byte
+windows need not be field encodings: covered dormant CALL/RET/epilogue/thunk
+bytes stay identical on ANY CPU at EVERY infinite turn. No fixed region is
+claimed to discover/contain every real caller automatically, no product code
+write check or readonly policy is added, and real I-cache/ABI effects stay open.
+Concrete captured header composes with arbitrary same-endpoint all-CPU global
+body: full physical TSO trace, both source live/fixed dispatch/body histories,
+typing/relatedness/readiness and code/lease invariants follow. Infinite version
+constructs ONE coherent source stream over SAME actual native body, preserving
+all actual idle/migration positions; no fairness/return/drain claim. Typed body
+writer and FIXED-code writer relies both explicit. Metadata/task.localState
+advances once at dispatch; body preserves captured active/queued/root/residency.
+Initial compiler/annotation/codeAddress/all-image contracts, live frame typing,
+CFI/native CALL prelude, actual local stack layout, RET/continuation recovery,
+native switch/publication/LLVM/JIT/fault/cache remain open; no full gap closed.
+Focused three Lean targets --wfail PASS; full1137/trial1795303781032583157 on
+committed04e7150bfc PASS163targets rc0 before push, existing Lean4.19.0 and
+ELAN_HOME=/workspaces/elan. Mapping17code/test/gap rows/rootimport/code-map
+updated. No third-party library/project axiom/sorry, product check/gate/refusal,
+image/kernel build, native/guest/census rerun, paper/design edit, audit or lane.
+No case5 guest inputs supplied. Prior foreign kernel checkout/gitlink difference
+remains untouched/excluded. Next: real physical LEAVE/RET and two saved-slot
+preservation, then caller code/context restoration in the SAME global machine.
