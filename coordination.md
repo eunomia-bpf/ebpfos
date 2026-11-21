@@ -7559,6 +7559,30 @@ and any image with enough of them fails to load.** The completer is the only thi
 **So the fix's justification is now independent of the 11-14 puzzle:** it is not "restore what 11-14 had", it is "the
 link-only path ships pahole's raw per-DIE VARs, and the kernel's datasec check rejects a duplicate at one address". The fix is
 the 4-line change at `build.py:237`, and the 11-14 image is a *sample* that happened to fall on the safe side of the count.
+VERIFIED 2026-11-21 03:42 UTC — **census 1097 COMPLETE: 16,589 / 31,693 = 52.34 %, and the RCU restoration is worth +488 net rows measured row by row.** `raw/verified-census-20261121T003831Z`, job 1097, kernel `a8b5e8dcc`, tools `5b73299be0`, 17/17 batches.
+
+| | 1097 | 1095 | delta |
+|---|---:|---:|---:|
+| verified | **16,589 (52.34 %)** | 16,924 (53.40 %) | **−335** |
+| rejected | 6,084 | 7,238 | −1,154 |
+| load_infrastructure | 3,608 | 3,801 | −193 |
+| incomplete | **4,813** | 2,904 | **+1,909** |
+| budget_exceeded | 599 | 826 | −227 |
+
+Row by row against 1095, over all 17 batches: **515 rows `rejected -> verified`** and **27 the other way**, **net +488**. That is the `a8b5e8dcc` RCU restoration measured, not inferred: 488 net rows returned, with 27 new refusals. My 22:12 ceiling of "315 rows name `rcu_ptr_or_null_`" was a floor on the effect, not a ceiling; the restored branch also changes `rcu_untrusted_ptr_or_null_` and the two `ptr_or_null_` math sentences.
+
+**The headline may look like a drop, and the cause is one lost batch.** `batch-002` returned 2,020 rows whose `diagnostic` is empty (`load_error 0`) because that guest's RAM export was missing; the guest itself exited 0 with `RT_COMPONENT_COMPLETE`. Counting those as `incomplete` is what turns +488 verifier rows into a −335 total:
+
+| accounting | verified / rows | share |
+|---|---:|---:|
+| as reported (all 31,693 rows) | 16,589 / 31,693 | **52.34 %** |
+| batch-002's lost rows removed | 16,589 / 29,672 | **55.91 %** |
+| 1095's own figure for comparison | 16,924 / 31,693 | 53.40 % |
+
+Next, in the order the record already states: re-run `batch-002` with `CENSUS_RESUME=1` so the two censuses carry the same row population, then the corpus `units` re-lower for the `.str` names, then `9de9c2943`.
+
+Also still true and not fixed by this census: 3,608 `load_infrastructure`, of which ~3,400 are the stale `.str` names, and 1,179 worker-loss `incomplete` rows outside batch-002.
+
 
 ## 2026-11-21 03:42Z: CORE -- chain closed at source level: the kernel rejects a same-offset second VAR, and the AOT link's BTF is the only one that has them
 
