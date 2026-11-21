@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from tools.kvm_guest import guest  # noqa: E402
+from tools.aot.sections import read_entry_program  # noqa: E402
 
 IMAGE_LINK = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
 
@@ -44,18 +45,15 @@ def image_tsv(entry):
 def main(argv):
     tree, name, raw = Path(argv[1]), argv[2], Path(argv[3])
     raw.mkdir(parents=True, exist_ok=True)
-    spec = json.loads((tree / 'inputs/measurement-live.json').read_text())['boot']
-    # A name from the census, not from export/bound-manifest.json: that manifest labels
-    # every admitted body `trusted` (it is written by the image-link path), and a trusted
-    # body's object is native x86-64 text, which libbpf rejects as "not a valid eBPF
-    # object file". inputs/prepared/ holds the BPF objects the plan names; the census's
-    # accepted list names which of them the verifier admitted.
-    census = json.loads((tree / 'raw/verified-census-04-isolation-20261120T215758Z/accepted.json')
-                        .read_text())
-    accepted = next(a for a in census if a['object'] == name)
-    entry = {'function': accepted['program'], 'object': name,
-             'tier': 'verified'}
-    source = tree / 'inputs/prepared' / name
+    spec = json.loads((tree / 'inputs/measurement.json').read_text())['boot']
+    # The current preparation maps guest filenames to emitted BPF objects.
+    # The linked-image manifest can instead name native x86-64 text, and a
+    # previous rung's census says nothing about this newly built image.
+    # This load precedes the current census, so record it as trusted.
+    prepared = json.loads((tree / 'inputs/prepared/export/files.json').read_text())
+    source = Path(prepared[name])
+    entry = {'function': read_entry_program(source), 'object': name,
+             'tier': 'trusted'}
 
     # The guest sees /cand: the image whose BTF this exercises, the loader, and the
     # one object the row names, beside its manifest. The tsv's object column is a bare
@@ -103,6 +101,8 @@ def main(argv):
     stderr = read('controller.stderr')
     verdict = {
         'object': entry['function'],
+        'object_path': str(source.resolve()),
+        'tier': entry['tier'],
         'link_rc': rc,
         'receipt_returncode': receipt.get('returncode'),
         'probe_loading_error': 'probe_loading' in stderr,
