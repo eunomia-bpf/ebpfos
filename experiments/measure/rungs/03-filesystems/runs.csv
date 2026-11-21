@@ -3,3 +3,4 @@ run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable
 build-stages,passed,29653,,,,,,5.730619693174958,/workspaces/repository/results/measure-staged-ladder-20261030/03-filesystems-measurement
 2026-11-03,passed,27387,27387,27387,744,,0,125.72486684657633,results/measure-rung3-native36-aot50
 2026-11-13,passed,29904,29904,29900,11093,,4,26.44686795771122,/workspaces/store/trees/edit-loop-native/raw/measure-20261113T062008Z
+2026-11-21,passed,30738,30738,30737,,,1,20.717171986121684,/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z

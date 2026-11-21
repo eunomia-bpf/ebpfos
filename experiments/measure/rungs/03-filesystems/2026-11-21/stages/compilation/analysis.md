@@ -1,0 +1,56 @@
+# Kernel measurement
+
+Path: build. Stage: compilation.
+
+Scope: Persistent build tree /workspaces/store/trees/edit-loop-native, updated in place by tools/aot/tree.mk.
+
+Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?
+
+Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z`.
+
+Definition image: `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
+Kernel: `c6426300d83284b1a41d6fc039ca20944912e017`, the commit the attempt's configuration-time record names. What the image paths hold at each publish is in [image-observations.csv](image-observations.csv); it is a record, and no pass was refused on it.
+
+Image file observations recorded at attempt start (execution is separate evidence):
+
+- `/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage` — 6484992 B, 2026-11-21T21:32:58+00:00; recorded at attempt start; execution unestablished
+- `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux` — 168526568 B, 2026-11-21T21:32:47+00:00; recorded at attempt start; execution unestablished
+- `/workspaces/store/trees/edit-loop-native/inputs/native.bzImage` — 4842496 B, 2026-11-21T19:50:48+00:00; recorded at attempt start; execution unestablished
+- `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux` — 147080808 B, 2026-11-21T19:50:42+00:00; recorded at attempt start; execution unestablished
+
+| Measure | Definitions |
+|---|---:|
+| definitions | 30738 |
+| compiled | 30738 |
+| running_ebpf_from_boot | unknown |
+| verified | unknown |
+| live_replaceable | unknown |
+| native | unknown |
+
+Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
+
+Refused definitions by verifier class, over the whole image (every refused definition once, largest class first; the export's own terminating diagnostic and the shared classifier name each one; [full table](refusal-histogram.csv)). A fix starts from the largest class:
+
+| Class | Refused definitions | Distinct causes | Most frequent cause | Examples |
+|---|---:|---:|---|---|
+| — | None recorded | — | — | — |
+
+Recorded entries by tier: pipeline_bug 1 trusted_load_ok 30737.
+
+Observed failures:
+
+| Phase | Class | Definitions | Examples |
+|---|---|---:|---|
+| — | None recorded at this stage | — | — |
+
+Unavailable per-definition evidence:
+
+| Phase | Class | Definitions | Examples |
+|---|---|---:|---|
+| — | None recorded at this stage | — | — |
+
+Result: compiled.
+
+Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
+
+Conclusion: The completed stages are published; unavailable later stages remain unknown.
