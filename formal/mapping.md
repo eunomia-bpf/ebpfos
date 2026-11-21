@@ -2287,6 +2287,106 @@ prior c642 source navigation is not native execution or a C compiler proof.
 | `EBPFOS.FieldProgram.scheduled_run_refinement` | same | Construct ONE infinite original scheduler stream with exact current-owner labels and all relation/type/code invariants. | Standard choice of proved successors; named initial source/image/address/writer facts. |
 | `EBPFOS.FieldProgram.captured_scheduled_run` | same | EVERY turn has BOTH live/fixed captured steps, retained metadata, typed scheduler/native states and physical projection. | Initial captures/source typing and relies; actual hardware/compiler/task bindings remain open. |
 
+## Proof increment: raw field certificates, JIT displacement selection and global captured executions (2026-11-21)
+
+`Instances/EBPFOS/FieldJIT.lean` models c642's ordinary DW LOAD/STORE emission
+using the EXISTING R0..R10 map and shared X86Load.encodeOpcode. No REX/ModR/M/SIB
+parser/emitter or execution primitive is copied. is_imm8's signed -128..127
+selection chooses disp8, otherwise signed disp32; even offset0 emits disp8.
+Displacement meaning is proved for EVERY signed16-bit offset. Bytes, exact
+length (including optional RSP/R12 SIB), and fetched decoding reuse existing
+codec theorems. Ordinary raw79/7b certificate scope remains NONNEGATIVE
+offset<32768: its signed16 representation/value and short-form threshold are
+derived without silently widening the old certificates to negative offsets.
+
+Source read via Git object c6426300d8, arch/x86/net/bpf_jit_comp.c:
+is_imm8:73-76; emit_insn_suffix:1362-1375; DW emit_ldx:1419-1449;
+DW emit_stx:1530-1563; ordinary STX dispatch:2660-2665. The short/long branch
+matches that source transcription. This is source navigation/manual extraction
+evidence, NOT mechanized C correctness, a compiler execution, or an assertion
+that the currently running will image is c642. Real emitted-image binding and
+LLVM/JIT C semantics remain explicit obligations.
+
+certified_load_resolved/store_resolved reuse ORIGINAL LoadCertificate /
+StoreCertificate address/range/alignment/source facts and existing native
+address arithmetic. The chosen displacement's meaning is derived, so no
+separate displacement-meaning or desired effective-address premise is given.
+load_global_step/store_global_step then construct the existing all-CPU global
+native step from the canonical source head and raw certificate. Actual Fetched
+facts still derive from initial code image/GlobalReady by the preceding proof.
+Core.TypedFields.store_value_typed factors the original source-value argument;
+the existing pointer_store statement is unchanged and reuses that helper.
+store_written_typed derives the original indexed-schema writer guarantee from
+the raw STORE certificate and source register typing, with no heap-typing or
+verifier-acceptance-to-lifetime claim.
+
+CertifiedStep is proof annotation of that SAME global machine with original
+raw certificates and chosen field encoding, plus existing environment/migration
+effects. Field constructors take neither Resolved, Fetched nor displacement
+meaning. Authority/types/register evidence are supplied source facts for EACH
+step; no artificial fixed CPU metadata map is required across migration.
+Environment stores/exchanges still supply the original code/type relies.
+erase_step/execution/run remove certificate annotations and derive the prior
+ScheduledStep plus all typed-writer evidence with IDENTICAL labels and states.
+This adds no validator, pipeline, runtime code check, admission gate or refusal.
+
+captured_execution/run instantiate the PRECEDING global migration/captured
+theorems directly. They derive original live AND fixed captured histories,
+whole logical-owner/context/continuation relation, source/native typing and
+unchanged active/queued/root/residency metadata. The infinite result constructs
+the same coherent source state stream as before; no new per-turn simulation or
+writer-type premise is given for certified field instructions. Native migration
+remains a model permutation with fixed physical CPU FIFOs, not verified
+context-switch assembly. The safety of queued pointers still uses a FIXED
+supplied live relation and original typed source/component assumptions.
+
+Remaining concrete obligations include actual ELF/raw-program instruction
+identity, canonical native field-code heads, initial per-CPU emitted code images,
+code/data separation and all-code-union write avoidance, source component /
+context/authority binding, real verifier/source-use invariants, LLVM/JIT emission,
+I-cache/CPU faults, native task/capture/queue representation, CALL/return/branch /
+runtime code publication and changing layouts/lifetimes. Ordinary DW R0..R10
+mapping excludes native-argument aliases and probe/indexed forms. This result
+does not claim negative offsets satisfy the earlier nonnegative certificates,
+that product functions are rejected outside the proof fragment, or that all
+five native correspondence gaps are closed.
+
+Focused Core.TypedFields and Instances.EBPFOS.FieldJIT --wfail PASS using
+existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full committed-source validation
+follows before push. This increment adds22 theorems:1 TypedFields,21 FieldJIT;
+total160 Lean files/1428 theorem/lemma declarations. New source module is in
+existing root imports/code-map. No third-party library/project axiom/sorry,
+product check/gate/refusal, image/kernel build, native/guest run, census rerun,
+paper/design edit, audit or additional lane. No new case5 inputs supplied.
+
+All rows use the focused targets and full Replacement proof build. Source
+locations below support the transcription only; no native execution is claimed.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `TypedFields.store_value_typed` | `Core/TypedFields.lean` | Original STORE certificate/register typing imply actual source value has field type. | Supplied source authority/types/live relation; no verifier inference. |
+| `EBPFOS.FieldJIT.short_form` | `Instances/EBPFOS/FieldJIT.lean` | Signed16 offset in is_imm8 range selects disp8. | Transcribed C branch; actual emitted image still unbound. |
+| `EBPFOS.FieldJIT.long_form` | same | Outside that range selects signed disp32. | Same ordinary suffix source fragment. |
+| `EBPFOS.FieldJIT.displacement_value` | same | Chosen displacement equals full signed16 value at64 bits. | ALL signed16 offsets, independent of old nonnegative certificates. |
+| `EBPFOS.FieldJIT.nonnegative_offset` | same | Old certificate's offset has exact signed16 representation. | Original offset<32768 unchanged. |
+| `EBPFOS.FieldJIT.nonnegative_value` | same | Chosen native displacement equals original nonnegative source offset. | Original certificate bound. |
+| `EBPFOS.FieldJIT.nonnegative_short` | same | On that source subset disp8 is selected exactly below128. | No widening of raw negative-offset certificate scope. |
+| `EBPFOS.FieldJIT.displacement_bytes` | same | Chosen suffix has exact existing low byte or signed32 bytes. | Shared byte extractor/emitter, not a second codec. |
+| `EBPFOS.FieldJIT.emitted_length` | same | Exact REX/opcode/ModR/M/SIB/disp8-or32 length. | Ordinary DW base/displacement addressing only. |
+| `EBPFOS.FieldJIT.emitted_decode` | same | Actual fetched selected bytes decode to exact mapped operand and length. | Fetched/image binding; real C/JIT emission still open. |
+| `EBPFOS.FieldJIT.load_bytes` | same | Canonical field program LOAD bytes equal selected emitter model. | Established R0..R10 map; no native aliases/probe form. |
+| `EBPFOS.FieldJIT.store_bytes` | same | Canonical field program STORE bytes equal selected emitter model. | Source/base order preserved; same register map/codec. |
+| `EBPFOS.FieldJIT.certified_load_resolved` | same | Raw79 certificate derives finite native effective address with chosen displacement. | Original provided source address/authority/bounds evidence. |
+| `EBPFOS.FieldJIT.certified_store_resolved` | same | Raw7b certificate derives finite native effective address with chosen displacement. | Same original certificate premises; no standalone meaning/Resolved input. |
+| `EBPFOS.FieldJIT.load_global_step` | same | Canonical raw-certified LOAD constructs prior all-CPU native global step. | Canonical source head/raw certificate; initial byte-image facts supplied elsewhere. |
+| `EBPFOS.FieldJIT.store_global_step` | same | Canonical raw-certified STORE constructs that exact global step. | Original source head/certificate plus ALL-code-union write avoidance. |
+| `EBPFOS.FieldJIT.store_written_typed` | same | Raw STORE/register evidence derives prior typed-writer guarantee. | Fixed live relation and source register typing, not verifier tier. |
+| `EBPFOS.FieldJIT.erase_step` | same | Raw certificate annotation erases to ORIGINAL ScheduledStep and derived writer fact. | Environment code/type relies explicit; migration original model swap. |
+| `EBPFOS.FieldJIT.erase_execution` | same | Full finite annotated run erases with same states/labels and all writer facts. | Actual certificate-carrying execution, no guessed post-state. |
+| `EBPFOS.FieldJIT.erase_run` | same | Same infinite run erases at EVERY turn. | No progress/fairness conclusion. |
+| `EBPFOS.FieldJIT.captured_execution` | same | Raw-certified finite global/migration run has original live/fixed captured traces and retained typing/metadata. | Initial source/selector/byte-image binding and explicit raw/environment evidence. |
+| `EBPFOS.FieldJIT.captured_run` | same | EVERY infinite turn has matching live/fixed captures, logical-owner contexts, typing and same physical projection. | Same named premises; real LLVM/JIT/CPU/task/context correspondence remains open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

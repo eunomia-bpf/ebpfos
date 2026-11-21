@@ -84,13 +84,20 @@ theorem pointer_load (schema : Schema) (live : Nat → Nat → Prop)
     live ((tick (.load destination address) s).registers destination) tag := by
   simpa [tick, put, field, Accepts] using heap address
 
+theorem store_value_typed (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Authority) (types : RegisterTypes) (s : Machine) (address source : Nat)
+    (certificate : Certificate schema authority types (.store address source))
+    (registers : RegistersTyped types live s.registers) : Accepts live (schema address) (s.registers source) := by
+  rw [← certificate.2]
+  exact registers source
+
 theorem pointer_store (schema : Schema) (live : Nat → Nat → Prop)
     (authority : Authority) (types : RegisterTypes) (s : Machine) (address source tag : Nat)
     (certificate : Certificate schema authority types (.store address source))
     (registers : RegistersTyped types live s.registers) (field : schema address = .pointer tag) :
     authority.writable address ∧ live ((tick (.store address source) s).heap address) tag := by
   refine ⟨certificate.1, ?_⟩
-  simpa [tick, put, certificate.2, field, Accepts] using registers source
+  simpa [tick, put, field, Accepts] using store_value_typed schema live authority types s address source certificate registers
 
 theorem write_frame (instruction : Instruction) (s : Machine) (address : Address)
     (outside : ∀ target source, instruction = .store target source → address ≠ target) :

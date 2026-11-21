@@ -1,3 +1,4 @@
+import Instances.EBPFOS.FieldJIT
 import Instances.EBPFOS.FieldProgram
 import Instances.EBPFOS.BufferedStores
 import Instances.EBPFOS.NativeFrameJIT
