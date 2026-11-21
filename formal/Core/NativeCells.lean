@@ -486,4 +486,17 @@ theorem flush_enqueued_word (s : Machine) (cpu : Nat) (cell : Cell) (value : Wor
   · simp [put]
   · intro other different; simp [put, different]
 
+/-- Own-CPU enqueue changes the derived byte view only in the addressed word.
+The committed memory remains unchanged; this is the original FIFO forwarding. -/
+theorem enqueue_bytes (s : Machine) (cpu : Nat) (cell : Cell) (value : Word) (point : Nat) :
+    cpuBytes (X86TSO.enqueue s cpu (cell, value)) cpu point =
+      if 8 * cell.val ≤ point ∧ point < 8 * cell.val + 8
+      then Bytes.byte value (point - 8 * cell.val) else cpuBytes s cpu point := by
+  have memory : X86TSO.applyWrites ((X86TSO.enqueue s cpu (cell, value)).buffers cpu) s.memory =
+      put (X86TSO.applyWrites (s.buffers cpu) s.memory) cell value := by
+    simp [X86TSO.enqueue, put, X86TSO.apply_append, X86TSO.applyWrites]
+  change pack (X86TSO.applyWrites ((X86TSO.enqueue s cpu (cell, value)).buffers cpu) s.memory) point = _
+  rw [memory, pack_update]
+  rfl
+
 end Replacement.NativeCells

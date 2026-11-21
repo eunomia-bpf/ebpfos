@@ -1899,6 +1899,112 @@ The source paths are navigation evidence; no KVM execution is claimed here.
 | `EBPFOS.InterleavedCalls.captured_physical_flushes` | same | Same physical flushes have live/fixed captured executions, preserving saved contexts, owners and all capture metadata. | Initial selector/scheduler well-formedness; native task record correspondence remains open. |
 | `EBPFOS.InterleavedCalls.captured_store_migration_flush` | same | Fetched STORE, migration and arbitrary old FIFO prefix flush compose; exact old value commits with retained captures and typing. | Named source/model/physical bindings; selected quiet schedule, no unconditional eventual drain or arbitrary interfering-run conclusion. |
 
+## Proof increment: contiguous field programs, native byte offsets and source continuations (2026-11-21)
+
+`Core/X86Program.lean` composes the EXISTING X86Load/X86Store interpreters and
+X86Store.Step over straight-line mixed LOAD/STORE lists on one CPU. Each element
+has an existing native instruction and a finite resolved-cell annotation. The
+annotation is not emitted in the bytes. Existing codecs supply all bytes; no
+decoder, register/memory primitive, FIFO or production compiler is duplicated.
+The only new per-instruction composition is selecting the existing operation.
+
+ONE initial contiguous byte image, whole-fragment no-wrap, static STORE/code
+separation and dynamic effective-address resolution suffice to construct the
+entire fetched native execution. Individual Fetched premises and successive
+native PC positions are derived. The initial Image concerns the existing CPU
+DATA view; real instruction-cache/image correspondence remains external. The
+new NativeCells.enqueue_bytes theorem derives the exact own-CPU byte interval
+affected by original FIFO enqueue/forwarding. Thus separated STOREs preserve
+remaining encoded bytes, while LOADs preserve physical memory. Initial pending
+buffers need not be empty: the initial Image already describes their actual
+forwarded data view. No new address/permission/code-integrity check runs.
+
+Fits requires both instruction bytes AND final one-past PC to fit below2^64.
+Every actual encoding has4..8 bytes (REX/ModR/M, optional SIB, signed disp8/32),
+so abstract instruction count is not substituted for native length. Final
+native PC is proved equal to initial PC plus total encoded bytes, including an
+exact nonwrapping Nat version. Prefix offsets, flag frames and append laws
+are proved on the same program execution/trace. No all-Nat native address
+bijection, branch layout, trampoline or runtime patch correspondence is assumed.
+
+`Instances/EBPFOS/FieldProgram.lean` supplies the R0..R10 source map and resolved
+logical cell index for this fragment. Native byte address remains8*index.
+Its source fold invokes ONLY ORIGINAL InterleavedCalls.fieldStep; a supplied
+continuation (including later calls/returns) and existing frames remain in that
+machine. instruction_refinement reuses the already proved native LOAD/STORE
+transitions. program_refinement derives every successive source code head and
+every native fetch from a SINGLE initial source control-list binding and Image,
+with initial register/shared relation. It does not take a desired final relation
+or an arbitrary BodyBridge as a premise. The final whole register/shared relation
+and mapped field-event execution are proved together by induction.
+
+Source PC advances by the number of source instructions; native PC advances by
+the exact concatenated byte lengths. source_continuation derives the final
+control list, source_position preserves existing call frames, and prefix_counters
+relates every source split to the actual encoded-prefix byte offset. Append laws
+compose both programs and native observations. Typed refinement reuses ORIGINAL
+InterleavedCalls.execution_typed and the proved finite logical embedding, giving
+source-model well-formedness and finite committed/all-buffer typing at the end.
+
+This result constructs a fixed-CPU straight-line execution. It does NOT cover
+arbitrary intervening environment/scheduler steps between these instructions.
+Existing concurrent models remain unchanged; stability of the code image under
+such interleavings must still be connected. Dynamic address resolution is an
+explicit recursive predicate on the computed PRE-states, and static code/data
+separation is supplied. These are mathematical assumptions, not production
+filters. Typed source bodies/initial model, fixed schema/live relation and real
+LLVM/JIT emitted-image/CPU/cache/task/context representation remain obligations.
+The source map is a resolved field fragment, not a proof that raw BPF decoding
+or the actual C compiler generated this whole program. Earlier raw79/7b
+certificates are not silently generalized to arbitrary signed source offsets.
+The preceding c642 DW LOAD/STORE/register-map navigation still applies, without
+asserting mechanized C/JIT correctness. No actual native execution is claimed.
+
+Focused checks Core.NativeCells, Core.X86Program,
+Instances.EBPFOS.FieldProgram --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source validation follows before
+push. This increment adds30 theorems:1 NativeCells,20 X86Program,9 FieldProgram;
+total159 Lean files/1341 theorem/lemma declarations. Both new modules are in
+the existing root imports and code map. No third-party library/project axiom/
+sorry, production check/gate/refusal, image/kernel build, native/guest run,
+census rerun, paper/design edit, audit or additional lane. No new case5 inputs.
+
+Each row uses the focused targets and full Replacement proof build; these
+checks are Lean proofs rather than native KVM execution evidence.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `NativeCells.enqueue_bytes` | `Core/NativeCells.lean` | Own-CPU FIFO issue changes derived bytes precisely in its8-byte word interval. | Existing finite aligned words; DATA forwarding, not committed write or I-cache. |
+| `X86Program.bytes_cons` | `Core/X86Program.lean` | Concatenated bytes begin with the actual existing first-instruction encoding. | Only existing LOAD/STORE codecs. |
+| `X86Program.bytes_append` | same | Fragment byte layouts concatenate exactly. | Straight-line lists, no branches/patches. |
+| `X86Program.encoding_length` | same | Every selected encoding has4..8 actual bytes. | Existing disp8/disp32/base/SIB fragment. |
+| `X86Program.byte_length` | same | Whole byte size lies between4 and8 times source element count. | Does not substitute count for exact byte offset. |
+| `X86Program.next_pc` | same | One reused native operation advances PC by its actual encoded length. | Existing interpreters, wrapped Word64 equality. |
+| `X86Program.next_flags` | same | Both native field operations preserve flags. | LOAD/STORE fragment only. |
+| `X86Program.next_pc_bits` | same | One PC advance has exact nonwrapping natural value. | Whole remaining fragment Fits. |
+| `X86Program.head_fetched` | same | First actual Fetched fact follows from one contiguous Image. | Initial derived DATA byte image and no-wrap; I-cache correspondence separate. |
+| `X86Program.instruction_step` | same | That fetched instruction has ORIGINAL native physical Step. | Resolved finite effective address. |
+| `X86Program.image_frame` | same | Issued STORE/LOAD preserves all remaining code-window bytes. | Static whole-word STORE/code separation. |
+| `X86Program.tail_image` | same | Same code image yields next instruction suffix at derived next PC. | Separated STORE and whole no-wrap. |
+| `X86Program.tail_fits` | same | Remaining suffix still fits at derived next PC. | Initial whole fragment Fits. |
+| `X86Program.tail_separated` | same | Static code/data separation descends to suffix. | Initial separation for all fragment stores. |
+| `X86Program.program_execution` | same | SINGLE initial image constructs full mixed fetched native execution/trace. | Fits, separation, dynamic Resolved; fixed CPU, no inserted environment steps. |
+| `X86Program.program_pc` | same | Final native PC equals initial plus exact total byte length. | Bit-vector equality, possibly wrapped without Fits. |
+| `X86Program.program_pc_bits` | same | Final natural PC equals nonwrapping actual byte offset. | Explicit Fits including one-past end. |
+| `X86Program.earlier_pc` | same | Every program split has actual encoded earlier-fragment offset. | Whole concatenation Fits. |
+| `X86Program.program_flags` | same | Entire native field fragment preserves flags. | Original LOAD/STORE effects. |
+| `X86Program.run_append` | same | Program execution composes at its actual intermediate state. | Same reused physical instruction fold. |
+| `X86Program.trace_append` | same | Observations concatenate with later trace evaluated at actual intermediate state. | No separately guessed observations. |
+| `EBPFOS.FieldProgram.code_append` | `Instances/EBPFOS/FieldProgram.lean` | Source fragments retain exact later code/continuation. | Resolved source-field list. |
+| `EBPFOS.FieldProgram.instruction_refinement` | same | Existing native/source transitions have same event, shared state and whole source registers. | Initial relation, source head, fetched bytes and finite address binding. |
+| `EBPFOS.FieldProgram.program_refinement` | same | Derives full source execution/final relation without per-step source-head/Fetched premises. | ONE initial source code/image/relation plus no-wrap/separation/Resolved. |
+| `EBPFOS.FieldProgram.source_position` | same | Original source PC advances by list length and call frames remain identical. | Original interleaved fieldStep, not native PC equality. |
+| `EBPFOS.FieldProgram.source_continuation` | same | Source execution ends at the given continuation. | Initial full source control-list binding. |
+| `EBPFOS.FieldProgram.program_counters` | same | Source and native counters have their respective exact increments. | No-wrap for native byte offsets; no equality of unrelated counters. |
+| `EBPFOS.FieldProgram.run_append` | same | Source folds compose while retaining the actual later continuation. | Same source interpreter and resolved program. |
+| `EBPFOS.FieldProgram.prefix_counters` | same | At EVERY source split, derived continuation/count correspond to actual native byte offset. | Initial whole source code binding and native Fits. |
+| `EBPFOS.FieldProgram.typed_program_refinement` | same | Same native/source traces and final relation yield model well-formedness and finite shared typing. | Original certified/typed model plus named fragment image/address/separation assumptions; real compiler/CPU still open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
