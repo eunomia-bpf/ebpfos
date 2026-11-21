@@ -7100,3 +7100,29 @@ the POST file, whose only difference in this respect is that the duplicates are 
   from `linked-ir.bc`. That is the merge doing its other job (recovering storage the detached BTF lacked), and it is the
   behaviour the Native path already ships; still, the rebuilt image should be checked for it, not assumed inert;
 - nothing here decides *when* to rebuild: that is an image build, the one-build rule's owner's call.
+
+## 2026-11-21 02:26Z: CORE -- corroboration: after the completer the AOT BTF matches the clean Native BTF to 0.28 %
+
+A second, independent way to see that the completer restores the image rather than perturbing it -- the three type
+populations, same header field:
+
+| BTF | type bytes | strings | vs clean native |
+|---|---:|---:|---:|
+| the AOT image as built (DEFECTIVE) | 2,324,912 | 1,669,291 | **-17.9 %** |
+| after the completer (POST) | 2,823,060 | 1,939,025 | -0.28 % |
+| `native.btf`, the clean one | 2,831,012 | 1,947,118 | -- |
+
+So the defective image is **~506 KB short of the native type population**, and the completer brings it back to within 8 KB
+of it. That is the shape of a missing pass, not of a different BTF design: the link-only path was emitting a **stripped-down**
+BTF (3,994,235 B total vs 4,778,162 B), and the storage completion both removes the duplicate pairs and restores the
+storage types the stripped BTF lacked.
+
+**Three measurements now agree that fix (a) is the right one and is sufficient for this class:**
+1. running the completer on the real image's BTF takes 12 duplicate pairs to 0, same checker reading 12 first;
+2. the completer's output lands 0.28 % from the clean native BTF's type count, against 17.9 % below it before;
+3. the class it removes is the whole of the 12 (all same-name-same-offset; this image has 0 of the legitimate
+   different-offset kind).
+
+**What remains unproven, and it needs a build + boot, not more reading:** that a rebuilt AOT image boots, that its
+`package_boot_image`/compression step carries the completed BTF through, and that the live's aot pieces then load. That is
+the one-build rule's owner's job to schedule; the evidence for *why* it will work is now on the table.
