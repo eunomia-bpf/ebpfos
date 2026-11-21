@@ -10090,7 +10090,7 @@ USECASE 2026-11-21 23:07 UTC, restored markers queued as requested. Existing ima
 
 ## KOPS: saved-thread/captured frame dispatch and historical provider, 2026-11-21
 
-Commitf5e82cc7db adds8theorems (3ThreadScheduling/1ScheduledSelection/
+Commit9f894c0d42 (publication rebase of f5e82cc7db) adds8theorems (3ThreadScheduling/1ScheduledSelection/
 4EBPFOS.InterleavedCalls), total160Leanfiles/1521theorem/lemma declarations.
 Original commit_memory preserves all saved contexts for metadata-only refresh;
 lift_program derives actual scheduler action, exact committed view and typing
@@ -10123,3 +10123,9 @@ from generic profiles. Prior foreign kernel checkout/gitlink difference remains
 untouched/excluded. Next: link concrete captured entry to original global field
 execution, retaining inactive caller/return code protection and real code-image
 binding; do not invent another native scheduler or assume whole prefix refinement.
+
+Publication rebase over incoming USECASEa2fb14a694 preserved both appended
+coordination records; source9f894c0d42 has identical formal files to the tested
+originalf5e82cc7db. Post-rebase full-root --wfail1136/trial1795302668303764132
+on83060bc207 PASS rc0 using the same incremental tree before push. No image,
+guest or measurement was rerun for this documentation publication conflict.
