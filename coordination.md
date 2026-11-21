@@ -8420,3 +8420,33 @@ could not be compared" and "the oracle is missing", and they read almost identic
 
 **Nothing here is a new defect and nothing needs changing**: an aot arm that loads nothing legitimately writes no workload
 output, so the comparison has nothing to compare -- which is exactly what `live_status: failed` is for.
+
+## 2026-11-21 05:09Z: CORE -- the oracle survives: the native baseline qualifies and is copied BEFORE the native skip
+
+The corrected prediction depends on the **native baseline** having a `during.txt.gz` in its joined folder, since
+`replacement_rows` reads `root/<native_arm>/run/during.txt.gz` as the oracle. Two things had to be checked, and both hold:
+
+1. **a native folder qualifies.** `live/native/` holds two folders per batch: `batch-000-c00` (`launch=22 B`,
+   `during=82 B` -- qualifies) and `work-batch-000-c00` (neither file -- does not). `present` is built from `cut` first, so
+   the plan label `batch-000-c00` is chosen.
+2. **the copy happens before the native skip.** `live_transaction.py:719-733`, in order:
+   ```python
+   if present:
+       label = present[0]
+       shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
+       (folder/'run').mkdir(exist_ok=True)
+       for name in ('launch.rc.gz', 'during.txt.gz'):
+           shutil.copyfile(folder/label/'run'/name, folder/'run'/name)
+   if arm == 'native':
+       continue
+   ```
+   So the native arm gets its `run/during.txt.gz` and *then* skips the receipt join -- which is why native pieces carry no
+   `transaction.json.gz` at all (confirmed: `batch-000-c00` has `launch` and `during`, `trans=-`).
+
+**Consequence for the prediction, now fully bounded:** the oracle exists, the runtime arm has its own output, and **only the
+aot arm** lacks `during.txt.gz`. So the failure will be reported against the **aot arm**, with `tags["live_path"] = aot`, and
+`stages/runtime.csv` will stay clean. If the native baseline had not qualified, both arms would have raised and the error
+would have been indistinguishable from an oracle problem -- which was the risk worth checking.
+
+**Nothing left to infer about how this live will read.** Every link from the image's BTF defect to the published cell is now
+either measured or read out of the code or the live's own spec.
