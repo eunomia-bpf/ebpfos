@@ -7314,3 +7314,24 @@ the cheaper the image rebuild that proves it -- and `tree.mk` is a file three la
 happened here, the shipped BTF could come from a second pass and my "link-only skips the completer" story would need
 qualifying. **It did not happen on this image:** `inputs/btf-source.vmlinux` does not exist and `link.json` has no
 `btf_image` key, so there was exactly one link pass.
+
+## 2026-11-21 02:51Z: CORE -- the one-edit fix uses the *same* IR file the native path uses, so it introduces no new input
+
+Checked rather than assumed: `link.json`'s `native_ir` resolves to `inputs/linked-ir.bc` (252,455,604 B, 21:46), which is
+**byte-identical in path** to what `tree.mk:120` passes for the native build (`--native-ir $(IN)/linked-ir.bc`). So the
+link-only path would run the completer with exactly the IR the Native link already runs it with -- same file, same
+`complete-global-vars` binary (`inputs/complete-global-vars`, 18:21), same wrapper generator
+(`native_storage_encoder`, `build.py:86-97`).
+
+**The net of the last three entries, stated once, correctly:**
+- **the fault**: `tools.aot.build --link-only` builds `aot.vmlinux` without the storage-completing pahole wrapper, so pahole
+  1.31's `global_var` output keeps 12 same-name-same-offset VARs and ships a BTF 17.9 % smaller than native's;
+- **the fix**: one edit at `build.py:237` -- in link-only, take `native_ir` from `link.json` and drop the `not link_only`
+  guard. `tree.mk` unchanged. No new input, no new flag, no new tool;
+- **the proof it works**: run on this image's own BTF, the completer takes 12 pairs to 0 and lands within 0.28 % of the
+  clean native type count; and packaging carries BTF faithfully, measured, so the completed BTF reaches the guest;
+- **what remains**: an image rebuild and a boot -- the one-build rule's owner's call, not mine.
+
+**And the one thing I got wrong three times, for the record:** I described this fix as a one-line change (01:24Z), then as
+two edits (02:18Z), before reading `link.json` and finding it is genuinely one edit. The first version was right by accident
+and the second was wrong; both were written before checking where the IR could come from.
