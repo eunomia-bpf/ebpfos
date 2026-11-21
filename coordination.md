@@ -9101,3 +9101,20 @@ analysis. will1100 finished Success09:54, compilation.json updated09:54:11;
 actual will kernel/image is a8b5e8dcc (RCU restoration), NOT c6426300d8.
 The inherited next census must preserve that actual identity and be compared
 with phobos1802 as kernel+re-lowered-corpus change, not relabelledc642.
+
+## KOPS -- sole will-lane handover and post1100 census1101 started
+
+Per coordinator15:45 assignment, KOPS now owns the retained VERIFIED work and
+case5 continuation; only USECASE operates the other assistant lane on phobos.
+The1502/1802 drop report was published first (7ca5d9b00f). Re-lower1100 is
+actually Success09:54 with updated units/compilation.json. Census1101 is now
+running on will, trial1795275568176296840, raw
+/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z.
+Command is the existing verified-census target with `make -o native` to reuse
+the existing Native image,24GiB,kvm,16workers,6144MiB/4loads/60s unchanged.
+Actual retained kernel is a8b5e8dcc95f1110df09880ae34ec15a852ddca1; Native is
+5010432B at23:52:18Nov20, producer1096. It is notc6426300d8. Worker has entered
+percpu-layout input preparation, not a Native image build. No new verified
+number yet. Its comparison against phobos1802 must distinguish RCU-restored
+kernel from corpus re-lower; a per-change causal effect cannot be inferred
+from the absolute-share difference alone. Case5 card/config ownership updated.

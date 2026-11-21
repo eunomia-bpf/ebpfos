@@ -621,8 +621,9 @@ The actual arms still require a retained copy-up reproducer, actual per-view
 execution evidence and a matched trusted-service run. No case5 guest runner or
 0386/FUSE input was found in the existing case or staged workloads. The pinned
 Native already rejects unmapped copy-up owners with EOVERFLOW; the plan's
-vulnerable positive control therefore remains unestablished. CORE owns guest
-execution in the current09:08 coordination. No new guest, rebuilt image or
+vulnerable positive control therefore remains unestablished. The15:45 coordinator assignment makes KOPS the sole will lane and owner of
+VERIFIED continuation and these guest arms. The1502/1802 drop report is
+published; post1100 census1101 now precedes guest work. No new guest, rebuilt image or
 performance/isolation success is claimed by the completed static analysis.
 
 ## Case study 3 card: real-time and general-purpose processes on one kernel (USECASE, 2026-11-19)
