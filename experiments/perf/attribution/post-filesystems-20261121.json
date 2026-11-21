@@ -59,7 +59,7 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-minimal-census-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
@@ -75,7 +75,11 @@
       "kernel_setup_when": "Handled inside image-wait after the restored marker, before the retained census; no checkout while03 live runs.",
       "publication_note": "Use retained01 boot raw measure-20261119T055228Z with its original identity and actual new verification_census; publish column4 through tools.eval measure, then minimal census done. No compile/boot replay.",
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
-      "kernel_revision": "7538567c23"
+      "kernel_revision": "7538567c23",
+      "queue": {
+        "job": "1903",
+        "receipt": "/workspaces/store/queue/job-1903/trials/1795302402962076330/receipt.json"
+      }
     },
     {
       "id": "case1-legacy-pairs",
@@ -138,13 +142,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case1-legacy-pairs-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1904",
+        "receipt": "/workspaces/store/queue/job-1904/trials/1795302403766466689/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-fork-native",
@@ -206,13 +214,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-fork-native-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1910",
+        "receipt": "/workspaces/store/queue/job-1910/trials/1795302408427266443/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-fork-aot",
@@ -274,13 +286,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-fork-aot-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1911",
+        "receipt": "/workspaces/store/queue/job-1911/trials/1795302409204532288/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-fork-compare",
@@ -338,7 +354,7 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-fork-compare-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "prepared; submit after both profile producers finish",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
@@ -406,13 +422,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-file-stat-native-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1912",
+        "receipt": "/workspaces/store/queue/job-1912/trials/1795302410004377012/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-file-stat-aot",
@@ -474,13 +494,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-file-stat-aot-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1913",
+        "receipt": "/workspaces/store/queue/job-1913/trials/1795302410807606289/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-file-stat-compare",
@@ -538,7 +562,7 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-file-stat-compare-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "prepared; submit after both profile producers finish",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
@@ -610,13 +634,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-map-0-native-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1914",
+        "receipt": "/workspaces/store/queue/job-1914/trials/1795302411596849047/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-map-0-aot",
@@ -682,13 +710,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-map-0-aot-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1915",
+        "receipt": "/workspaces/store/queue/job-1915/trials/1795302412391087402/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-map-256-native",
@@ -754,13 +786,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-map-256-native-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1916",
+        "receipt": "/workspaces/store/queue/job-1916/trials/1795302413179937727/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-map-256-aot",
@@ -826,13 +862,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-map-256-aot-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1917",
+        "receipt": "/workspaces/store/queue/job-1917/trials/1795302413976532462/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-map-4096-native",
@@ -898,13 +938,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-map-4096-native-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1918",
+        "receipt": "/workspaces/store/queue/job-1918/trials/1795302414775851980/receipt.json"
+      }
     },
     {
       "id": "case5-legacy-map-4096-aot",
@@ -970,13 +1014,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case5-legacy-map-4096-aot-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1919",
+        "receipt": "/workspaces/store/queue/job-1919/trials/1795302415556796021/receipt.json"
+      }
     },
     {
       "id": "case2-memerr-normal",
@@ -1044,13 +1092,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case2-memerr-normal-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1905",
+        "receipt": "/workspaces/store/queue/job-1905/trials/1795302404541232290/receipt.json"
+      }
     },
     {
       "id": "case2-scalar-normal",
@@ -1118,13 +1170,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case2-scalar-normal-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1906",
+        "receipt": "/workspaces/store/queue/job-1906/trials/1795302405316916008/receipt.json"
+      }
     },
     {
       "id": "case2-frame-overrun-normal",
@@ -1192,13 +1248,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case2-frame-overrun-normal-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1907",
+        "receipt": "/workspaces/store/queue/job-1907/trials/1795302406081625966/receipt.json"
+      }
     },
     {
       "id": "case2-uninit-slot-normal",
@@ -1266,13 +1326,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case2-uninit-slot-normal-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1908",
+        "receipt": "/workspaces/store/queue/job-1908/trials/1795302406861484871/receipt.json"
+      }
     },
     {
       "id": "case2-logic-normal",
@@ -1340,13 +1404,17 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case2-logic-normal-20261121.log",
-      "state": "prepared_not_submitted",
+      "state": "queued",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
       },
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017"
+      "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+      "queue": {
+        "job": "1909",
+        "receipt": "/workspaces/store/queue/job-1909/trials/1795302407644328040/receipt.json"
+      }
     }
   ],
   "case1_configuration_runner": {
@@ -1421,5 +1489,8 @@
     "case5-legacy-map-4096-native",
     "case5-legacy-map-4096-aot"
   ],
-  "host_compares": "Each compare remains prepared, to be submitted independently only after both new profile producers finish. Do not occupy light slots waiting for the restoration or run a compare before its inputs."
+  "host_compares": "Each compare remains prepared, to be submitted independently only after both new profile producers finish. Do not occupy light slots waiting for the restoration or run a compare before its inputs.",
+  "queued_at": "2026-11-21T23:06:43Z through23:06:56Z",
+  "marker_observation": "Both restored markers absent at submission;1903's actual wait.json records found=false and kernelc642. No kernel checkout/config/image action has run for a restored job.",
+  "performance_exposure": "Requested duplicate generic pair job1904 shares the kvm queue with the independent normal-verifier jobs; retain actual host overlap/exposure and do not silently label a future cohort idle. Existing idle final-image cohort1877 remains separately published."
 }
