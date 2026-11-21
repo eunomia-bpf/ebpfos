@@ -9300,3 +9300,35 @@ Focused Core.RootDiscovery PASS; full lake build --wfail1108/trial
 Next ordered proof topic: shared-memory interleaving beyond existing restricted
 TSO/publication fragments, naming rely/atomicity/lifetime premises. Census1101
 still incomplete3/17batches,6037rows at last read; not a published total.
+
+## KOPS 2026-11-21: typed shared fields under arbitrary TSO interleavings
+
+Added26 theorems in Core.ConcurrentFields and exported them through Core.
+Each CPU runs its actual remaining TypedFields program with separate typed
+registers; all share existing X86TSO memory/FIFO buffers. Loads include own
+buffer forwarding; program stores enqueue, flushes commit later, and external
+writers/exchanges have an explicit typed-write rely. No disjoint CPU heaps
+or sequential consistency is assumed. Typing covers all pending writes, all
+register files and all remaining program certificates, for arbitrary finite
+interleavings and every position of infinite runs. Trace projection preserves
+the exact existing TSO events. Instruction access and other-thread local-state
+frames are proved; shared pointer reads satisfy the fixed live relation.
+
+For functional invariants, delayed writes must preserve the common invariant
+for any invariant-satisfying memory they later encounter. StableStep names
+that all-writer semantic guarantee; Covered/Respects from the existing component
+envelope can discharge it for actual declared writes. Type/authority alone
+cannot. Buffered-view preservation and a protected-cell frame theorem are also
+proved. Native/trusted writers remain in the quantified obligation. There is
+no runtime check, native test/guest claim, new memory implementation or audit.
+
+Remaining: fixed schema/live-target relation, typed external rely, native
+normal coherent aligned atomic cells, byte/word/address correspondence,
+allocation/free/reuse, actual synchronization and compiler/JIT refinement.
+Composition of RuleSelection/version/switch/call traces with this TSO data
+trace remains next; the whole concurrency gap is NOT declared closed.
+Mapping names all26 theorems, native source/test sites and deleted authority
+adapter kernel.csv215-216. formal/design.md unchanged.
+
+Focused Core.ConcurrentFields PASS; full lake build --wfail1109/trial
+1795282021060535822 SUCCESSrc0 before push, Lean4.19.0 on will.

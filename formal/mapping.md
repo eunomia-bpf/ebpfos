@@ -299,6 +299,101 @@ and full Replacement target, with native source/test/remaining premises as above
 | `allocated_reachable_transfer` | Successful existing allocation plus derived plan preserves reachable fields and rewrites all enumerated root words. | Allocator/hidden-root completeness, quiescence and physical publication. |
 
 
+## Proof increment: typed fields under shared-memory TSO interleavings (2026-11-21)
+
+`formal/Core/ConcurrentFields.lean` lifts the existing `TypedFields` programs
+over the EXISTING `X86TSO` memory machine. Each CPU has its own registers,
+derived register types and remaining instruction list; all CPUs share memory
+and FIFO write buffers. A program step consumes its actual head instruction.
+Loads forward the latest local buffered value, stores enqueue, and environment
+steps reuse `X86TSO.Step` for flush/fence/exchange and external writers. This is
+not a second memory semantics. `execution_memory` and `run_memory` preserve
+the entire original TSO event trace. The existing `X86TSO.store_buffering`
+counterexample still rules out assuming sequential consistency.
+
+The type invariant includes committed memory, EVERY pending buffered write,
+EVERY CPU register file, and each remaining program certificate. Arbitrarily
+many interleaving CPUs and finite prefixes/infinite-run positions preserve it.
+Other threads may write the same field; disjoint thread heaps are not assumed.
+Read results, including forwarded pointer values, satisfy the fixed live-target
+relation. Authority remains proof evidence derived from the consumed program
+certificate, never an instruction-time permission test.
+
+For a common functional invariant, `Preserves I address value` requires a write
+to preserve I for any I-satisfying memory encountered at its eventual commit.
+`StableStep` supplies this semantic rely/guarantee for EVERY store/exchange,
+including native/trusted/environment writers, and initially buffered writes
+carry it too. This is stronger than preservation only at issue time. The
+existing component `Covered`/`Respects` envelope discharges it when the actual
+declared source write is known (`covered_write_stable`). Type and write
+authority alone do not discharge it. Invariants needing multi-write lock
+protocols require their own protocol/atomicity argument; this theorem does not
+silently treat those writes as one atomic transaction. A buffered local view
+is not a snapshot spanning several interleaved loads.
+
+Native navigation at kernel `c6426300d8`: `arch/x86/net/bpf_jit_comp.c:2660-2665`
+emits STX including DW; `kernel/bpf/core.c:2346-2379` contains atomic exchange/
+compare-exchange paths. These locations do NOT prove emitted-code semantics,
+alignment/atomicity or compiler correctness. The former authority adapter was
+deleted (M16, kernel.csv215-216,65e0ecf34); nothing restores it here. Existing
+`runtime/tests/test_core_fields.py` and
+`formal/Instances/Examples/x86_publication.c` are limited field/publication
+examples, not tests of arbitrary typed-field concurrency. No native/guest
+test execution or complete native concurrency test is claimed for this step.
+
+Remaining premises: fixed schema and live-target relation throughout the run;
+initial typed memory/registers/buffers and per-CPU certificates; typed external
+writes (the explicit environment rely); normal coherent aligned atomic cells,
+FIFO store buffers and the existing TSO fence/exchange rules; all-writer
+functional preservation when claiming a shared invariant. Addresses/values
+are model Nats: byte overlap, wraparound, tearing, MMIO/non-temporal accesses,
+allocation/free/reuse, actual caller/callee execution, native/compiler/JIT
+refinement and source synchronization are not derived. No fairness or eventual
+flush is needed for these safety results, and no progress bound is claimed.
+Composition of this TSO data trace with RuleSelection/switch/call traces remains
+open; this increment does not declare the whole concurrency gap closed.
+
+Focused validation: `lake build Core.ConcurrentFields --wfail` PASS on will,
+Lean4.19.0, ELAN_HOME=/workspaces/elan. Full validation: **PASS**,
+`lake build --wfail`, job1109/trial1795282021060535822, returncode0.
+Log: `/workspaces/store/queue/job-1109/trials/1795282021060535822/worker.log`;
+Replacement and transitive imports built successfully before push.
+No image/kernel build or audit was started.
+
+All names below have prefix `Replacement.ConcurrentFields`; their implementation
+is the Core file above, checked by that focused target and the full Replacement
+target. Native code/test correspondence and its open premises are stated above.
+
+| Theorem | Proved connection | Remaining premise |
+|---|---|---|
+| `enqueue_buffered` | Enqueue retains all old write evidence and adds the new write. | New write satisfies its declared predicate. |
+| `flush_buffered` | FIFO-head commit retains every remaining buffered obligation. | Actual existing TSO flush. |
+| `covered_write_stable` | Existing component envelope yields delayed-write preservation. | Actual declared source command and all-member envelope. |
+| `shared_step` | Shared invariant and buffered obligations survive every TSO transition. | All issued writes satisfy a predicate implying preservation. |
+| `typed_write` | A field-compatible value preserves heap typing. | Fixed schema/live-target relation. |
+| `typed_shared_step` | Typed memory and buffers survive TSO steps. | Typed writes from every writer. |
+| `pending_typed` | Latest matching buffered value has its field type. | All buffered entries typed. |
+| `read_typed` | Both forwarded and committed reads are typed. | Initially typed shared state. |
+| `issue_memory_step` | A field instruction delegates exactly to an existing TSO step. | Resolved model instruction/address. |
+| `step_memory` | Every lifted transition has the same TSO memory event. | Native trace bridge still open. |
+| `issued_write_typed` | A certified instruction issues a field-compatible write. | Typed source registers. |
+| `issue_typed` | Executing the actual program head preserves all CPU certificates and types. | Initial WellTyped state. |
+| `step_typed` | Arbitrary instruction/environment interleavings preserve typing. | Explicit typed environment rely. |
+| `execution_typed` | Every finite interleaved execution preserves typing. | Same initial premises. |
+| `run_typed` | Every position of an infinite run preserves typing. | Same initial premises; no liveness claim. |
+| `execution_memory` | Finite execution projects to the identical TSO trace. | Not an SC or native refinement. |
+| `run_memory` | Infinite execution projects to the identical TSO state/event stream. | Same native correspondence gap. |
+| `instruction_access` | Actual certified head gives visible read/write authority. | Authority-to-scope visibility and native authority correspondence. |
+| `issue_other_thread` | Issuing one CPU instruction leaves other CPU registers/types/code unchanged. | Shared memory may still change. |
+| `shared_pointer_read` | Shared/forwarded pointer values satisfy the live-target relation. | Stable live relation, no free/reuse proof. |
+| `invariant_step` | A stable-write step preserves committed invariant and pending guarantees. | Every issued write is stable at delayed commit. |
+| `invariant_execution` | Every finite stable-write interleaving preserves the common invariant. | All writers, including trusted/native. |
+| `invariant_run` | Every position of a stable-write run preserves the common invariant. | Same all-writer evidence. |
+| `apply_buffer_invariant` | Applying a CPU's entire pending buffer preserves the invariant. | Each buffered write is stable. |
+| `buffered_view_invariant` | Each individual buffered view satisfies the common invariant. | Not a multi-load snapshot. |
+| `protected_cell_step` | A cell excluded from pending and issued writes is unchanged by any TSO step. | All writers and prior buffered writes included. |
+
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
