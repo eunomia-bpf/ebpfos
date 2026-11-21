@@ -6875,3 +6875,34 @@ so the aot number should be **0 or blank**. The `live_status` for that arm shoul
 fallback does not fire and the aot number (0/unknown) is what the row gets.
 
 That is the substantive answer this live has produced, and it was available from one piece's stderr an hour ago.
+
+## 2026-11-21 01:24Z: CORE -- the mechanism, exactly: `--link-only` skips the BTF completer, so the merge never runs on the AOT image
+
+Chaining it from the files, each check eliminating one candidate:
+
+1. **The AOT link does not touch BTF** -- `tools/aot/link.py` edits sections and symbols only; no `btf__add_*`, no datasec
+   work. So the duplicate is not created there.
+2. **The AOT link's BTF *input* is clean.** `inputs/native.btf`, extracted from `native.vmlinux`, measures
+   **0 duplicate pairs**; `inputs/aot.vmlinux` measures **12**. So the duplication happens in the step that re-encodes BTF
+   for the AOT image, not in what it is handed.
+3. **That step is `tools.aot.build --link-only`** (`tree.mk:646-650`), and in it
+   `build.py:237` reads: `if not link_only and pahole and native_ir: pahole = native_storage_encoder(...)`.
+   **With `--link-only` the storage-completing wrapper is skipped**, so `PAHOLE=` is the bare
+   `scripts/pahole-globals.sh` and the final BTF comes from pahole alone.
+
+**So the chain is:** pahole 1.31 with `--btf_features=global_var` emits one VAR per DWARF DIE; the kernel's
+`__weak`-then-strong pair gives two DIEs for one address; my merge lives in the completer (`append_static_vars.cpp`, commit
+`35f60a0548`, landed 18:21); and the AOT image's BTF is produced **without** that completer, so the merge never runs on it.
+The image is dated 20:17 -- after the fix -- which is why "the fix is in the tree" was true and still did not help this
+artifact.
+
+**The fix, stated precisely for whoever owns the one-build rule:** the AOT link's BTF must pass through the same merge. Two
+ways, and they are different in kind:
+- **run the completer in the link-only path too** -- removing the `not link_only` condition at `build.py:237` would give the
+  AOT link the same `pahole-storage.py` wrapper the Native link uses, and its merge would then apply. One-line change, but it
+  changes the AOT link's inputs, so it needs a rebuild to prove;
+- **or merge in the AOT link itself**, which puts BTF editing into `link.py`, a place that currently has none -- a bigger
+  change for the same effect.
+
+Either way it is an **image build** to verify, so the decision belongs to the one-build rule's owner, not to me. What is
+settled is where the defect enters and why the existing fix does not reach it.
