@@ -4609,3 +4609,32 @@ status; fork-profile-paired-20261121.csv and fork-profile-callers-20261121.csv
 retain every comparison row. Original RIPs, registers and full source input
 observations remain under raw/attribution/20261121-relinked-isolation-fork.
 File-stat and mapped-page profiles remain separate pending experiments.
+
+
+## Relink1804 file-stat profile, jobs1868/1869 and comparison1890
+
+Both2400-second diagnostic arms complete at kernel c6426300d8, Native
+5006336B/mtime1795211259818360614ns and AOT6685696B/1795245295036380412ns.
+Native1869 retains89400 all-CPU samples/22351 rounds,22412 busy; AOT1868
+89448/22362,22520 busy. Native records terminal Broken pipe. Actual sampler
+observations are163.242s Native and162.264s AOT; requested30000 rounds are
+an upper bound, not an observed completed count. Native reports3754950656
+work units/2400.33s (0.64us instrumented), AOT3073376256/2400.17s (0.78us).
+These arms overlap; their instrumented units are not a new paired benchmark.
+
+Comparison1890 reads retained observations only. Native cp_new_stat has8.78%
+of busy samples; its separately named AOT native-sequence symbol has1.59%.
+Native new_slab4.74% and AOT native-sequence new_slab4.72% are raw symbol
+occupancies, not per-call time. get_page_from_freelist1.82/3.38% is another
+observed location difference.87 AOT-only observed names/30.58% busy samples
+mean histogram-name absence only, not added functions or compiler overhead.
+Ordinary ORC CALL frames85858/86572, not-call2188/1768, outside-image1354/1108
+are retained separately. Equal-per-CPU QMP sampling includes halted CPUs,
+so no scheduler-runtime weighting or decomposition of the latency gap follows.
+
+file-stat-profile-arms-20261121.csv records jobs/kernel/images/sampler/host
+state; file-stat-profile-paired-20261121.csv and
+file-stat-profile-callers-20261121.csv retain every comparison row. Raw is
+TREE/raw/attribution/20261121-relinked-isolation-file-stat. The idle ten-pair
+file-stat cost1.22256332 remains the performance estimate from1877; this
+long profile supplies a diagnostic, including terminal error and host exposure.

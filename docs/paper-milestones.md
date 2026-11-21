@@ -658,8 +658,8 @@ For each milestone, when reached:
 
 Phobos supporting-performance update: job1877 measures the base image costs
 listed in M5, at kernel c6426300d8, Native5006336B/1795211259818360614ns and
-AOT6685696B/1795245295036380412ns. Corrected fork/file-stat profiles1865/1866/
-1868/1869 are running or queued. These generic measurements are not the
+AOT6685696B/1795245295036380412ns. Fork/file-stat profiles1865/1866/1868/1869
+and host-only comparisons1889/1890 are complete; mapped controls remain pending. These generic measurements are not the
 native-attack, verified-view-attack or matched trusted-service arms below.
 
 
@@ -805,6 +805,24 @@ performance/isolation success is claimed by the completed static analysis.
   predate the frozen kernel/image; the stopped restoration supplies no result.
 
 ## M5 card: retained performance pairs (USECASE/PERF, 2026-11-19)
+
+- **File-stat profile delivered, 2026-11-21:** AOT1868 and Native1869
+  complete; host-only comparison1890 succeeds. Kernel c6426300d8;
+  Native5006336B/mtime1795211259818360614ns, AOT6685696B/
+  1795245295036380412ns. Actual samples89400/89448, busy22412/22520;
+  rounds22351/22362. Native terminal sampler Broken pipe is retained.
+  Paused sampling observes163.242/162.264s. Native reports3754950656
+  units/2400.33s (0.64us instrumented), AOT3073376256/2400.17s (0.78us).
+  Host load1 maxima5.84/5.93 and summed runqueue waits793588/790352ms
+  remain part of these overlapping diagnostic arms. These elapsed values
+  do not replace the idle ten-pair file-stat cost1.22256332.
+  [Arm/status records](../experiments/perf/attribution/file-stat-profile-arms-20261121.csv),
+  [all symbols](../experiments/perf/attribution/file-stat-profile-paired-20261121.csv),
+  [callers](../experiments/perf/attribution/file-stat-profile-callers-20261121.csv).
+  Name-only sample differences are not per-call time or compiler overhead.
+  Old compare1870 stays stashed, superseded by1890. Mapped-page controls
+  remain pending; the two requested long profiles are now delivered.
+
 
 - **Fork profile delivered, 2026-11-21:** Native1865 and AOT1866 complete,
   comparison1889 reads saved data. Kernel c6426300d8; Native5006336B/

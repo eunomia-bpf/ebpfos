@@ -2014,6 +2014,22 @@
     "superseded_compare": {
       "job": 1867,
       "state": "stashed; replaced by host-only1889 to avoid waiting behind KVM profiles"
+    },
+    "file_stat_profile": {
+      "native_job": 1869,
+      "aot_job": 1868,
+      "comparison_job": 1890,
+      "state": "completed",
+      "native_samples": 89400,
+      "aot_samples": 89448,
+      "native_busy_samples": 22412,
+      "aot_busy_samples": 22520,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-file-stat",
+      "scope": "paused equal-per-CPU diagnostic; Native terminal Broken pipe retained"
+    },
+    "superseded_file_stat_compare": {
+      "job": 1870,
+      "state": "stashed; replaced by host-only1890"
     }
   }
 }
