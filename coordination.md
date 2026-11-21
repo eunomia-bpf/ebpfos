@@ -9365,3 +9365,11 @@ Focused Core.RuleTSO PASS. Full lake build --wfail1110/trial
 1795282591472968373 SUCCESSrc0 (143 targets), Lean4.19.0 on will, before push.
 Next: couple remaining physical switch/call control with running TSO data,
 then the native/compiler/JIT fragment bridge, keeping assumptions explicit.
+
+
+## USECASE 2026-11-21: isolation done; external retention handover
+
+- USECASE, 2026-11-21T17:29:33Z: isolation done. All requested relink1804 consumers have landed; final4096 Native1875/AOT1876 and host compare1893 are published in0090c501dc (result commitf12a6a3125). The0/256/4096 diagnostic controls cover6 arms;4096 samples14112/11512, busy3011/2485, no recorded sampler error, Native actual377.25s retained. Queue has no active tasks and no QEMU process remains; Native5006336B/1795211259818360614ns, AOT6685696B/1795245295036380412ns, kernelc6426300d8 unchanged. Please retain this relinked04-isolation set externally and write its retained marker; next is the one03-filesystems config boot including existing build.py completer fix, then census/live/row, then restored01-minimal census. Case4's unsupported operations-map35/EPERM is the reported frozen-kernel outcome, not successful selection. Audits remain stopped. No03 config/build has started.
+
+
+This republishes the Workspace-local completion signal for the cross-Workspace handover. The04-isolation retained marker is still absent at the latest read. The03-filesystems config boot, census and live make-n previews all return0; the actual config/build has not started. Only coordinator retention remains before that one build. No six-hour audit is running or scheduled.
