@@ -8387,3 +8387,36 @@ catches (`measure.py:1002`) into `live_status='failed'` and `live_error=str(fail
 **This is the second prediction of mine that measurement corrected**, and for the same reason as the first: I predicted
 from the *intended* data flow (receipts -> per-definition outcome) when the code's actual order is (workload comparison ->
 per-definition outcome). Reading order matters as much as reading the branch.
+
+## 2026-11-21 05:06Z: CORE -- the corrected prediction pinned to the live's own config: `outputs` samples exactly `during.txt`
+
+Last turn I inferred that the byte comparison in `replacement_rows` reads `during.txt` -- from the code shape. Read it out of
+the live's own recorded spec instead (`inputs/measurement-live.json`):
+
+```
+outputs = [{'file': 'during.txt'}]
+```
+
+**So the single file the comparison samples is precisely the one the aot arm does not produce.** That closes the chain with
+no inference left:
+
+| link | evidence |
+|---|---|
+| the comparison samples `during.txt` | `inputs/measurement-live.json` `outputs` |
+| the aot arm has no `during.txt.gz` | sampled 6 pieces down the retry chain, all missing |
+| the native baseline has it | `native/batch-000-c00/run/during.txt.gz` = 82 B |
+| the runtime arm has it | `runtime/batch-000-c0{0,1,2}/run/during.txt.gz` = 82 B |
+| `read()` raises on a missing file | `measure.py:29-33` = `path.read_bytes()` |
+| the raise becomes `live_status`/`live_error` | `measure.py:1002` `except (OSError, ValueError, RuntimeError)` |
+
+**One consistency check that also passed** (with my reasoning corrected by reading `live_transaction.py:719-729`): the native
+baseline also holds a `work-batch-000-c00` folder with **no** `during.txt.gz`. `join_arms` builds `present` from **`cut`**
+-- the plan's labels in plan order -- and only then appends globbed folders, so `label = present[0]` is the first *plan*
+label that has both files, which is `batch-000-c00` (82 B), not the `work-` folder. So the baseline the comparison reads is
+the one with the file. **My first phrasing said "the first label that does have both files" as though the list were sorted by
+name; it is plan order first, glob second.** If it had picked `work-batch-000-c00`, both arms would have failed and the
+`FileNotFoundError` would have named the baseline instead. Worth knowing, because that is the difference between "the aot arm
+could not be compared" and "the oracle is missing", and they read almost identically in a log.
+
+**Nothing here is a new defect and nothing needs changing**: an aot arm that loads nothing legitimately writes no workload
+output, so the comparison has nothing to compare -- which is exactly what `live_status: failed` is for.
