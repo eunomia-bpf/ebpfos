@@ -1342,3 +1342,33 @@ remain open. Raw failures are retained; there is no successful case4 number
 for this relinked image. Job1860 was cancelled as a contended diagnostic after overlapping CORE jobs.
 Independent job1877 now runs the idle-host performance cohort; profiles follow
 it without dependency chains.
+
+
+## Correct observer, unsupported operations map: jobs1883–1888
+
+Observer1881 now reads the current file layout at offset176, so all six
+new guests pass the old-handle observations without the former page fault.
+The four Native/AOT application runs and two AOT file-only runs then fail
+before publication: publication.rc1, transaction.returncode-1, zero linked/
+restored operations and no program-load context or verifier log. Guest
+kernel.log says unsupported map type35 and names map_create in Native or
+its AOT native-sequence form. This is not a verifier refusal or a completed
+splice/file-selection/integrity result.
+
+The exact current source explains it: runtime/link/btf_slots.h's operations
+prepare calls rt_operations_map_create, and kernel/kernel/bpf/syscall.c's
+map_create permission switch has no BPF_MAP_TYPE_OPERATIONS case. Its
+default warns and retains err=-EPERM before ops->map_alloc. Kernel commit
+1627290124 removed that case with the capability gate; old7538567c23 has
+it. An object/package refresh cannot repair this missing kernel dispatch.
+No new admission gate is introduced, and no frozen image is rebuilt or
+silently patched. A kernel dispatch fix requires a separately changed
+kernel/image cut; current03-filesystems is explicitly requested atc642.
+
+All six attempts used the same retained relink1804 images: Native5006336B/
+mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns. The new
+observer is210488B/1795276001434661080ns. Every failure is appended to the
+existing switch-controls.csv and the reader manifest, with its kernel,
+selected image, job and raw path. Raw run suffix is -observer176. Original
+1853–1858 faulting attempts remain intact. Precise per-file/request selection
+and the large-application case are not established by this image.

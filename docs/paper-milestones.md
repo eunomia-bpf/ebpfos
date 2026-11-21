@@ -744,15 +744,29 @@ performance/isolation success is claimed by the completed static analysis.
 
 ## Case study 4 card: large applications and file/process selection (USECASE, 2026-11-19)
 
+- **Correct-observer result, jobs1883–1888:** All six guests reach old-file
+  observations after observer1881's offset176 fix, then fail operations-map
+  creation with EPERM before program load or publication. Guest kernel.log
+  says unsupported map type35. On kernel c6426300d8, commit1627290124 has
+  removed BPF_MAP_TYPE_OPERATIONS from map_create's permission switch;
+  its default returns EPERM. This is a kernel dispatch regression, not a
+  verifier refusal or a component-content verdict. No operations table is
+  linked/restored, and no current file/request-selection or integrity success
+  follows. Both frozen images stay unchanged: Native5006336B/
+  1795211259818360614ns, AOT6685696B/1795245295036380412ns. A source fix
+  requires a changed kernel/image cut; no silent image patch is applied.
+  [Failure evidence and source cause](../experiments/usecases/uc1-specialized/analysis.md).
+
+
 - **Current relinked-image attempts:** Jobs1853–1858 at kernel `c6426300d8`
   all fail before publication: retained observer reads file.ebpfos_operations
   at160 while the image places it at176. Native5,006,336 B/
   1795211259818360614ns; AOT6,685,696 B/1795245295036380412ns.
   Job1881 rebuilds only the existing external observer against this SDK;
   pahole now reports176 and both kernel images retain their sizes/mtimes.
-  Six corrected attempts1883–1888 are independent queued jobs with separate
-  raw names. No completed current file/request selection, restoration or
-  integrity result is claimed yet. [Failure records and limits](../experiments/usecases/uc1-specialized/analysis.md).
+  Six corrected attempts1883–1888 ran independently with separate raw
+  names; their kernel-dispatch failure is recorded above. No completed current
+  file/request selection, restoration or integrity result is claimed. [Failure records and limits](../experiments/usecases/uc1-specialized/analysis.md).
 
 
 - **Status:** Earlier-image original-body publication, withdrawal and finite
@@ -791,6 +805,21 @@ performance/isolation success is claimed by the completed static analysis.
   predate the frozen kernel/image; the stopped restoration supplies no result.
 
 ## M5 card: retained performance pairs (USECASE/PERF, 2026-11-19)
+
+- **Fork profile delivered, 2026-11-21:** Native1865 and AOT1866 complete,
+  comparison1889 reads saved data. Kernel c6426300d8; Native5006336B/
+  1795211259818360614ns, AOT6685696B/1795245295036380412ns. Actual QMP
+  samples89708/91600, busy17200/18899; rounds22427/22901 of requested30000.
+  AOT records terminal Broken pipe. Native17100000 units/2407.96s and
+  AOT15900000/2460.00s include paused instrumentation and overlapping arms.
+  Host runqueue waits805030/792091ms, maximum load1=9.28; these are not
+  another throughput pair. Histogram name differences do not isolate compiler
+  overhead. [Arm/status records](../experiments/perf/attribution/fork-profile-arms-20261121.csv),
+  [all symbols](../experiments/perf/attribution/fork-profile-paired-20261121.csv)
+  and [callers](../experiments/perf/attribution/fork-profile-callers-20261121.csv).
+  File-stat1868/1869 and mapping controls remain pending; old compare1867
+  stays stashed and is superseded by host-only1889.
+
 
 - **Current relinked-image cohort:** Job1877 finishes ten alternating fork
   pairs and ten cycles of eleven syscall/KV/low-level modes at kernel

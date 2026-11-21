@@ -1518,7 +1518,25 @@
         "observer_job": 1881,
         "dry_run_returncode": 0,
         "job": "1883",
-        "receipt": "/workspaces/store/queue/job-1883/trials/1795276177683056489/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1883/trials/1795276177683056489/receipt.json",
+        "state": {
+          "Done": {
+            "enqueued_at": "2026-11-21T15:49:38.219567277Z",
+            "start": "2026-11-21T16:25:06.646418727Z",
+            "end": "2026-11-21T16:26:24.013066279Z",
+            "result": {
+              "Failed": 2
+            }
+          }
+        },
+        "outcome": "failed_before_program_load_operations_map35_unsupported",
+        "selected_image": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "bytes": 5006336,
+          "mtime_ns": 1795211259818360614
+        },
+        "kernel": "c6426300d8",
+        "kernel_source_cause": "1627290124 removed BPF_MAP_TYPE_OPERATIONS case from map_create permission switch; default EPERM"
       },
       {
         "run": "20261121-relinked-isolation-case4-aot-same-filesystem-observer176",
@@ -1526,7 +1544,25 @@
         "observer_job": 1881,
         "dry_run_returncode": 0,
         "job": "1884",
-        "receipt": "/workspaces/store/queue/job-1884/trials/1795276178864615414/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1884/trials/1795276178864615414/receipt.json",
+        "state": {
+          "Done": {
+            "enqueued_at": "2026-11-21T15:49:39.370575227Z",
+            "start": "2026-11-21T16:26:01.867787900Z",
+            "end": "2026-11-21T16:27:32.332696455Z",
+            "result": {
+              "Failed": 2
+            }
+          }
+        },
+        "outcome": "failed_before_program_load_operations_map35_unsupported",
+        "selected_image": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d8",
+        "kernel_source_cause": "1627290124 removed BPF_MAP_TYPE_OPERATIONS case from map_create permission switch; default EPERM"
       },
       {
         "run": "20261121-relinked-isolation-case4-native-mixed-filesystems-observer176",
@@ -1534,7 +1570,25 @@
         "observer_job": 1881,
         "dry_run_returncode": 0,
         "job": "1885",
-        "receipt": "/workspaces/store/queue/job-1885/trials/1795276179940679509/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1885/trials/1795276179940679509/receipt.json",
+        "state": {
+          "Done": {
+            "enqueued_at": "2026-11-21T15:49:40.428961363Z",
+            "start": "2026-11-21T16:26:24.092911225Z",
+            "end": "2026-11-21T16:27:54.527243699Z",
+            "result": {
+              "Failed": 2
+            }
+          }
+        },
+        "outcome": "failed_before_program_load_operations_map35_unsupported",
+        "selected_image": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "bytes": 5006336,
+          "mtime_ns": 1795211259818360614
+        },
+        "kernel": "c6426300d8",
+        "kernel_source_cause": "1627290124 removed BPF_MAP_TYPE_OPERATIONS case from map_create permission switch; default EPERM"
       },
       {
         "run": "20261121-relinked-isolation-case4-aot-mixed-filesystems-observer176",
@@ -1542,7 +1596,25 @@
         "observer_job": 1881,
         "dry_run_returncode": 0,
         "job": "1886",
-        "receipt": "/workspaces/store/queue/job-1886/trials/1795276181024226587/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1886/trials/1795276181024226587/receipt.json",
+        "state": {
+          "Done": {
+            "enqueued_at": "2026-11-21T15:49:41.544983903Z",
+            "start": "2026-11-21T16:27:32.420630954Z",
+            "end": "2026-11-21T16:28:56.931677013Z",
+            "result": {
+              "Failed": 2
+            }
+          }
+        },
+        "outcome": "failed_before_program_load_operations_map35_unsupported",
+        "selected_image": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d8",
+        "kernel_source_cause": "1627290124 removed BPF_MAP_TYPE_OPERATIONS case from map_create permission switch; default EPERM"
       },
       {
         "run": "20261121-relinked-isolation-case4-file-mixed-observer176",
@@ -1550,7 +1622,25 @@
         "observer_job": 1881,
         "dry_run_returncode": 0,
         "job": "1887",
-        "receipt": "/workspaces/store/queue/job-1887/trials/1795276182177989614/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1887/trials/1795276182177989614/receipt.json",
+        "state": {
+          "Done": {
+            "enqueued_at": "2026-11-21T15:49:42.665986447Z",
+            "start": "2026-11-21T16:27:54.599850980Z",
+            "end": "2026-11-21T16:29:00.095294916Z",
+            "result": {
+              "Failed": 2
+            }
+          }
+        },
+        "outcome": "failed_before_program_load_operations_map35_unsupported",
+        "selected_image": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d8",
+        "kernel_source_cause": "1627290124 removed BPF_MAP_TYPE_OPERATIONS case from map_create permission switch; default EPERM"
       },
       {
         "run": "20261121-relinked-isolation-case4-file-same-observer176",
@@ -1558,7 +1648,25 @@
         "observer_job": 1881,
         "dry_run_returncode": 0,
         "job": "1888",
-        "receipt": "/workspaces/store/queue/job-1888/trials/1795276183250288750/receipt.json"
+        "receipt": "/workspaces/store/queue/job-1888/trials/1795276183250288750/receipt.json",
+        "state": {
+          "Done": {
+            "enqueued_at": "2026-11-21T15:49:43.778363417Z",
+            "start": "2026-11-21T16:28:57.012280406Z",
+            "end": "2026-11-21T16:30:02.419903448Z",
+            "result": {
+              "Failed": 2
+            }
+          }
+        },
+        "outcome": "failed_before_program_load_operations_map35_unsupported",
+        "selected_image": {
+          "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "bytes": 6685696,
+          "mtime_ns": 1795245295036380412
+        },
+        "kernel": "c6426300d8",
+        "kernel_source_cause": "1627290124 removed BPF_MAP_TYPE_OPERATIONS case from map_create permission switch; default EPERM"
       }
     ],
     "live_publication": {
@@ -1890,6 +1998,22 @@
         ],
         "original_request": "/workspaces/store/queue/job-1876/trials/1795274375147998959/request-before-usecase-correction.json"
       }
-    ]
+    ],
+    "fork_profile": {
+      "native_job": 1865,
+      "aot_job": 1866,
+      "comparison_job": 1889,
+      "state": "completed",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-fork",
+      "native_samples": 89708,
+      "aot_samples": 91600,
+      "native_busy_samples": 17200,
+      "aot_busy_samples": 18899,
+      "sampler_limit": "AOT terminal Broken pipe; paused equal-per-CPU sampling, not throughput attribution"
+    },
+    "superseded_compare": {
+      "job": 1867,
+      "state": "stashed; replaced by host-only1889 to avoid waiting behind KVM profiles"
+    }
   }
 }

@@ -4577,3 +4577,35 @@ rows remain a separate contended diagnostic. Neither cohort measures a
 per-process configuration improvement, case5 exploit isolation or view-switch
 cost. Fork/file-stat profiles now use corrected independent1865/1866/1868/1869
 requests; paired comparisons follow both arms, with no dependency chains.
+
+
+## Relink1804 fork profile, jobs1865/1866 and comparison1889
+
+Both2400-second diagnostic arms complete on kernel c6426300d8; Native image
+5006336B/mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns.
+The retained Native arm records17100000 work units/2407.96s and89708 samples
+across22427 rounds (17200 non-idle); AOT15900000/2460.00s and91600 samples
+across22901 rounds (18899 non-idle). AOT records terminal Broken pipe in the
+sampler; all reported counts are actual retained observations, not30000
+completed requested rounds. Paused sampling observes162.953s Native and
+168.101s AOT. Host summed vCPU runqueue wait is805029.757/792090.977ms,
+load1 maximum9.28 in both arms. The arms overlap each other and the end of
+case4, so these elapsed/unit values are instrumented diagnostics, not another
+paired throughput ratio or an exclusive-host estimate.
+
+Comparison1889 is a host-only read with --callers. Native
+__default_send_IPI_dest_field receives11.21% of busy samples; the AOT
+.__bpf_native___default_send_IPI_dest_field_1_1 name receives11.31%.
+Native queued_spin_lock_slowpath2.63% and its AOT native-sequence name4.26%
+are raw separately named observations. The571 symbols seen only in one
+histogram (37.56% AOT busy samples) are not571 added functions or isolated
+compiler overhead. Caller resolution reports86143/88232 ordinary ORC CALL
+frames,1883/1776 not-call frames and1682/1592 outside-image observations.
+Equal-per-CPU QMP shares include halted CPUs and are not scheduler runtime
+weights; no per-call time or decomposition of the benchmark gap follows.
+
+fork-profile-arms-20261121.csv retains job/kernel/image/exposure/sampler
+status; fork-profile-paired-20261121.csv and fork-profile-callers-20261121.csv
+retain every comparison row. Original RIPs, registers and full source input
+observations remain under raw/attribution/20261121-relinked-isolation-fork.
+File-stat and mapped-page profiles remain separate pending experiments.
