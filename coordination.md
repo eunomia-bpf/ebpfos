@@ -6498,3 +6498,23 @@ written its result; a watcher remains on it.
 
 This also gives a better progress indicator than the raw count for any future live: the *depth distribution of recent
 completions*, not the total, is what says whether the arm is finishing.
+
+## 2026-11-21 00:47Z: CORE -- the aot arm's measured shape: depth bounded at 2, 1,553 unique pieces, ~90/minute
+
+Three measurements that together describe the arm properly, replacing every estimate I had tried:
+
+1. **The recursion is bounded at depth 2** -- across all labels, `-part` occurs 0 times for 343, once for 610, twice for
+   203, and **never three times**. So a `-cNN` piece is cut at most once more, and a part of that at most once again;
+   there is no unbounded descent.
+2. **Every label is unique** -- 1,553 distinct `aot batch-...` labels against 1,553 `done` lines, with **no repeated
+   label**. So the count is real transactions, not retries being recounted: nothing has been attempted twice.
+3. **Rate: +90 pieces in 60 s** (1,421 -> 1,511). Zero `guest failed`, zero `guest wall bound` over the whole arm.
+
+**What that implies honestly:** the aot arm is a large but finite set of independent transactions, each bounded by
+`--timeout 900` with `bound + 60` grace, and the run is progressing at ~90/minute with no failures. Because the depth is
+bounded at 2 and each label is unique, the total is knowable to the planner even though I cannot derive it from the log; the
+signal that it is finished remains `live-in-window.json` gaining its `live` step, and a watcher is on that file.
+
+At 1,553 pieces the runtime arm's 265 looks small by comparison, which is consistent with the aot arm covering only
+*resident* core-text definitions (recorded in `left_out['aot_outside_core_text']` for the rest) and then subdividing the
+heavy batches twice.
