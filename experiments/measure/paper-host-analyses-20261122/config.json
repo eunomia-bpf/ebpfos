@@ -47,7 +47,10 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-live-failures-20261122.log",
-      "status": "prepared; no execution result"
+      "status": "completed; retained live rows/leaves only",
+      "job": 1957,
+      "trial": "1795343645079807803",
+      "returncode": 0
     },
     {
       "mode": "disassembly",
@@ -59,12 +62,14 @@
         "experiments/measure/paper-host-analyses-20261122/disassembly"
       ],
       "group": "light",
-      "priority": -1,
+      "priority": 0,
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-disassembly-20261122.log",
-      "status": "prepared; no execution result"
+      "status": "prepared; no execution result",
+      "submission_note": "negative priority -1 was rejected by pueue before a task/request was created; use0"
     }
   ],
-  "scope": "No guest or build. Git diff/show without checkout. Disassembly waits for04 restored marker; real-application/isolation jobs keep priority."
+  "scope": "No guest or build. Git diff/show without checkout. Disassembly waits for04 restored marker; real-application/isolation jobs keep priority.",
+  "correction": "1955/1956 outputs retained in raw/paper-host-before-initializer-correction-20261122: shared C-span scanner included an alignment-decorated data initializer; exclude assignment heads and keep identical-body rename candidates apart. Rerun only these two readers, no guest/build."
 }

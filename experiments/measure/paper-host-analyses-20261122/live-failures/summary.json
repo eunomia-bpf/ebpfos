@@ -1,0 +1,20 @@
+{
+  "configurations": [
+    {
+      "rung": "02-network",
+      "denominator": 26867,
+      "published_and_restored": 24327,
+      "observed_error": 0,
+      "missing_evidence": 2540
+    },
+    {
+      "rung": "04-isolation",
+      "denominator": 31692,
+      "published_and_restored": 29094,
+      "observed_error": 1,
+      "missing_evidence": 2597
+    }
+  ],
+  "leaf_entries_without_success": 1809,
+  "method": "Reuse measure.failure_classes on published rows and publication_outcome on saved leaves, with live_summary.folders selecting retained leaf halves. Same failure-class schema for network and isolation. Missing coverage notes on positive publications are not failed publications. Entry/arm counts are separate from unique denominator definitions."
+}

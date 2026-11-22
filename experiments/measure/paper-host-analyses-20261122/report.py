@@ -43,10 +43,15 @@ def bodies(text):
                   if not m.group().startswith(('/*', '//'))]
         if '{' not in tokens:
             continue
+        brace = tokens.index('{')
+        # A function-like alignment attribute can precede a global struct
+        # initializer. That initializer is data, not a C function body.
+        if '=' in tokens[:brace]:
+            continue
         # BPF_CALL_N's first argument is the function's logical C name.
         if name.startswith('BPF_CALL_') and '(' in tokens:
             name = tokens[tokens.index('(')+1]
-        found[name].append(tuple(tokens[tokens.index('{'):]))
+        found[name].append(tuple(tokens[brace:]))
     return found
 
 
@@ -57,9 +62,13 @@ def changed_file(item):
     before, after = bodies(old), bodies(new)
     changed = sorted(name for name in before.keys() & after.keys()
                      if before[name] != after[name])
+    added = after.keys()-before.keys()
+    removed = before.keys()-after.keys()
+    renames = {new_name: [old_name for old_name in removed if before[old_name] == after[new_name]]
+               for new_name in added}
     return dict(status=status, file=path, old_functions=len(before), new_functions=len(after),
-        changed_existing=changed, added=sorted(after.keys()-before.keys()),
-        removed=sorted(before.keys()-after.keys()),
+        changed_existing=changed, added=sorted(added), removed=sorted(removed),
+        identical_body_rename_candidates={name: old for name, old in renames.items() if old},
         new_identifiers=sorted(set(re.findall(r'\b[A-Za-z_]\w*\b', new))-
                                set(re.findall(r'\b[A-Za-z_]\w*\b', old))))
 
@@ -120,6 +129,9 @@ def added_definitions(out, jobs):
                 evidence = 'kernel/ebpfos/rule_tasks.c __SYSCALL macro resolve_##nr'
             elif source.startswith('/ebpfos/source/') and file not in upstream:
                 category = 'project_added_source_file'
+            elif names.intersection(changes.get('identical_body_rename_candidates', {})):
+                category = 'linux_identical_body_rename_candidate'
+                evidence = json.dumps(changes['identical_body_rename_candidates'])
             elif names.intersection(changes.get('added', [])):
                 category = 'project_added_function_in_upstream_file'
             elif names.intersection(changes.get('new_identifiers', [])):
@@ -128,7 +140,7 @@ def added_definitions(out, jobs):
                 category = 'linux_source_origin'
             elif source == '/ebpfos/build/arch/x86/entry/vdso/vdso64/vdso64-image.c':
                 category = 'linux_generated_vdso'
-                evidence = 'arch/x86/entry/vdso/vdso2c.h generator in upstream'
+                evidence = 'arch/x86/tools/vdso2c.h generator in upstream'
             else:
                 category = 'unresolved_source_origin'
             counts[category] += 1
@@ -139,7 +151,8 @@ def added_definitions(out, jobs):
             syscall_resolvers=counts['project_syscall_resolver'],
             added_source_definitions=counts['project_added_source_file'],
             added_functions_in_upstream_files=counts['project_added_function_in_upstream_file'],
-            linux_origin=counts['linux_source_origin']+counts['linux_generated_vdso'],
+            linux_origin=sum(n for k, n in counts.items() if k.startswith('linux_')),
+            identical_body_rename_candidates=counts['linux_identical_body_rename_candidate'],
             unresolved=sum(n for k, n in counts.items() if k.startswith('unresolved_'))))
     write_csv(out/'results.csv', totals)
     write_tiers(out/'definitions.csv', origins)
