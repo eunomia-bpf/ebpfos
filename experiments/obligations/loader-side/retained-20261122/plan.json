@@ -16,7 +16,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1988",
+        "receipt": "/workspaces/store/queue/job-1988/trials/1795351797075343778/receipt.json"
+      }
     },
     {
       "id": "case2-memerr-normal-aot",
@@ -33,7 +37,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1989",
+        "receipt": "/workspaces/store/queue/job-1989/trials/1795351797874184383/receipt.json"
+      }
     },
     {
       "id": "case2-scalar-normal-native",
@@ -50,7 +58,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1990",
+        "receipt": "/workspaces/store/queue/job-1990/trials/1795351798679656410/receipt.json"
+      }
     },
     {
       "id": "case2-scalar-normal-aot",
@@ -67,7 +79,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1991",
+        "receipt": "/workspaces/store/queue/job-1991/trials/1795351799459077053/receipt.json"
+      }
     },
     {
       "id": "case2-frame-overrun-normal-native",
@@ -84,7 +100,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1992",
+        "receipt": "/workspaces/store/queue/job-1992/trials/1795351800297120869/receipt.json"
+      }
     },
     {
       "id": "case2-frame-overrun-normal-aot",
@@ -101,7 +121,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1993",
+        "receipt": "/workspaces/store/queue/job-1993/trials/1795351801051889220/receipt.json"
+      }
     },
     {
       "id": "case2-uninit-slot-normal-native",
@@ -118,7 +142,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1994",
+        "receipt": "/workspaces/store/queue/job-1994/trials/1795351801844841711/receipt.json"
+      }
     },
     {
       "id": "case2-uninit-slot-normal-aot",
@@ -135,7 +163,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1995",
+        "receipt": "/workspaces/store/queue/job-1995/trials/1795351802659423152/receipt.json"
+      }
     },
     {
       "id": "case2-logic-normal-native",
@@ -152,7 +184,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1996",
+        "receipt": "/workspaces/store/queue/job-1996/trials/1795351803526818878/receipt.json"
+      }
     },
     {
       "id": "case2-logic-normal-aot",
@@ -169,7 +205,11 @@
       ],
       "dry_run_returncode": 0,
       "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
-      "status": "prepared"
+      "status": "queued standalone report; no guest or build",
+      "queue": {
+        "job": "1997",
+        "receipt": "/workspaces/store/queue/job-1997/trials/1795351804310052845/receipt.json"
+      }
     }
   ]
 }
