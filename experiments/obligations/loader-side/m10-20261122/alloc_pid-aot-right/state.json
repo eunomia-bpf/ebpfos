@@ -1,0 +1,8 @@
+{
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+  "observation_sources": {
+    "pair": "/workspaces/store/trees/edit-loop-native/raw/components/pair-four-refresh-20261116/pair.json",
+    "historical_aot_scope_observations": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006/observations.json"
+  },
+  "observation_limit": "Producer pair names this scope and package. Historical AOT publication/witness receipts are separate from a current coherent binding-state snapshot. Native mechanism state, full dependencies/layout/effects, decisions, deferred work and retirement inventories remain unrecorded. No completeness or policy is inferred."
+}

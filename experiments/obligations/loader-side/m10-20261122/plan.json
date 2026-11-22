@@ -1,0 +1,261 @@
+{
+  "scope": "Actual retained M10 candidate maps on both image arms and symbolic left/right scopes; only historical AOT observations exist, current complete binding inventories remain unknown. Manual report only.",
+  "jobs": [
+    {
+      "id": "alloc_pid-native-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "alloc_pid-native-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "alloc_pid-aot-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "alloc_pid-aot-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "filemap_get_entry-native-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "filemap_get_entry-native-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "filemap_get_entry-aot-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "filemap_get_entry-aot-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "inet_hash_connect-native-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "inet_hash_connect-native-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "inet_hash_connect-aot-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "inet_hash_connect-aot-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "loop_add-native-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-native-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-native-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-native-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "loop_add-native-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-native-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-native-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-native-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "loop_add-aot-left",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-aot-left/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-aot-left/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-aot-left/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "id": "loop_add-aot-right",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-aot-right/package.json",
+        "--state",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-aot-right/state.json",
+        "--out",
+        "experiments/obligations/loader-side/m10-20261122/loop_add-aot-right/report"
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    }
+  ]
+}
