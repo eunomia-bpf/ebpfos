@@ -7,6 +7,7 @@ import http.client
 import json
 import math
 import os
+import shlex
 from pathlib import Path
 import socket
 import statistics
@@ -259,12 +260,17 @@ grep -qx PONG /output/redis-ready
 snapshot before
 $bb stty -F /dev/ttyS0 -echo
 echo CS2_NETWORK_READY > /dev/console
-read command < /dev/ttyS0
-while [ "$command" != CS2_NETWORK_FINISH ]; do
- [ "$command" != CS2_WORKLOAD_START ] || $bb touch /output/host-load-active
+while :; do
  read command < /dev/ttyS0
+ set -- $command
+ case "$1" in
+ CS2_WORKLOAD_START) $bb touch /output/host-load-active ;;
+ CS2_NETWORK_FINISH) $bb touch /output/host-finished ;;
+ CS2_WITNESS_GO) $bb touch /output/witness-go-$2-$3 ;;
+ CS2_WITNESS_RELEASE) $bb touch /output/witness-release-$2-$3 ;;
+ esac
+ [ ! -f /output/host-finished ] || [ ! -f /output/upgrade-done ] || break
 done
-$bb touch /output/host-finished
 snapshot after
 redis-cli info replication > /output/master-final-replication
 nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
@@ -273,12 +279,12 @@ echo baseline-complete > /output/complete
 '''
 
 
-def publication_script(rounds, rules, hold, wait, scoped, peer):
+def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function=''):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     return f'''
 (
  while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
- [ -f /output/host-load-active ] || exit 0
+ [ -f /output/host-load-active ] || {{ $bb touch /output/upgrade-done; echo CS2_UPGRADE_DONE > /dev/console; exit 0; }}
  for round in $($bb seq 1 {rounds}); do
   $bb sleep {wait}
   pids=''
@@ -311,12 +317,30 @@ def publication_script(rounds, rules, hold, wait, scoped, peer):
   echo "$live" > /output/live-rules-$round
   snapshot live-$round
   echo "CS2_SWITCH live $round $live" > /dev/console
+  if [ {int(witness)} -eq 1 ]; then
+   for rule in $($bb seq 1 {rules}); do
+    while IFS="$($bb printf '\\t')" read -r kind program id address length identity rc; do
+     [ "$kind" = jit ] || continue
+     [ "$rc" = 0 ] || continue
+     [ "$identity" = btf_function ] || continue
+     [ -z {shlex.quote(witness_function)} ] || [ "$program" = {shlex.quote(witness_function)} ] || continue
+     $bb printf 'CS2_WITNESS_BEGIN %s %s %s %s %s %s %s\n' "$round" "$rule" "$id" "$address" "$length" "$identity" "$$" > /dev/console
+     while [ ! -f /output/witness-go-$round-$rule ]; do $bb sleep .05; done
+     $bb sleep 1
+     echo "CS2_WITNESS_DONE $round $rule" > /dev/console
+     while [ ! -f /output/witness-release-$round-$rule ]; do $bb sleep .05; done
+     break
+    done < /output/link-$round-$rule.log
+   done
+  fi
   $bb sleep {hold}
   $bb touch /output/release-$round
   for pid in $pids; do wait "$pid"; echo $? >> /output/rule-rc-$round; done
   snapshot rollback-$round
   echo "CS2_SWITCH rollback $round" > /dev/console
  done
+ $bb touch /output/upgrade-done
+ echo CS2_UPGRADE_DONE > /dev/console
 ) &
 upgrade_pid=$!
 '''
@@ -344,8 +368,11 @@ done
             'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
     if a.package:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package)))
+            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function))
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
+    else:
+        script=script.replace('echo CS2_NETWORK_READY > /dev/console',
+                              '$bb touch /output/upgrade-done\necho CS2_NETWORK_READY > /dev/console')
     return observed_launch(script)
 
 
@@ -366,6 +393,9 @@ def main():
     parser.add_argument('--switch-rounds', type=int, default=3)
     parser.add_argument('--switch-hold', type=int, default=5)
     parser.add_argument('--switch-wait', type=int, default=5)
+    parser.add_argument('--witness', action='store_true', help='separate untimed hardware-body observations under application load')
+    parser.add_argument('--witness-function', default='')
+    parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--dry-run', action='store_true')
     a=parser.parse_args()
     if a.dry_run:
@@ -407,6 +437,17 @@ def main():
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'
         options+=['-netdev',f'user,id={side},net=10.{network}.0.0/24,{forward}',
                   '-device',f'virtio-net-pci,netdev={side},mac={mac}']
+    observer_jit=None
+    if a.witness:
+        from tools.kvm_guest.observation import JitObservation
+        from tools.aot.tasks import struct_members
+        from importlib import import_module
+        current_task_offset=import_module('experiments.usecases.component-composition.scoped').current_task_offset
+        observer_jit=JitObservation(str(out/'gdb.sock'),out)
+        offsets=struct_members(a.tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
+        observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
+            **{field+'_offset':offsets['task_struct.'+field] for field in ('comm','pid','tgid')})
+        options+=['-gdb',f'unix:{observer_jit.path},server=on,wait=off']
     processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
         nonlocal thread
@@ -418,6 +459,18 @@ def main():
                 fields=line.decode(errors='replace').split()
                 phase_events.append(dict(host_monotonic=time.monotonic(),phase=fields[1],guest_message=line.decode(errors='replace')))
                 (out/'upgrade-markers.json').write_text(json.dumps(phase_events,indent=2)+'\n')
+            if observer_jit and line.startswith(b'CS2_WITNESS_BEGIN '):
+                fields=line.decode().split()[1:]
+                observer_jit.begin(fields)
+                process.stdin.write(('CS2_WITNESS_GO '+fields[0]+' '+fields[1]+'\n').encode());process.stdin.flush()
+            elif observer_jit and line.startswith(b'CS2_WITNESS_DONE '):
+                fields=line.decode().split()[1:]
+                observer_jit.end()
+                process.stdin.write(('CS2_WITNESS_RELEASE '+' '.join(fields)+'\n').encode());process.stdin.flush()
+            elif line.startswith(b'CS2_UPGRADE_DONE'):
+                if observer_jit:
+                    observer_jit.close()
+                process.stdin.write(b'CS2_UPGRADE_COMPLETE\n');process.stdin.flush()
         if thread is None and b'CS2_NETWORK_READY' in seen:
             started.set()
             def run():
@@ -435,11 +488,13 @@ def main():
     observer.start()
     try:
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
-              memory_mib=2048,cpus=4,timeout_seconds=max(180,a.seconds+120),on_serial=callback,
+              memory_mib=a.memory_mib,cpus=4,timeout_seconds=max(180,a.seconds+120),on_serial=callback,
               extra_qemu_args=options,retire_staging=True)
     finally:
         stop.set()
         observer.join()
+        if observer_jit:
+            observer_jit.save()
         (out/'contention.json').write_text(json.dumps(contention_metrics(out,run=out/'guest'),indent=2)+'\n')
         if thread: thread.join(timeout=60)
         for process,log in processes:
@@ -475,6 +530,7 @@ def main():
                 upgrade_executed=bool(executed),transactions=transactions,phase_events=phase_events,
                 phase_scope='host-received serial notifications; transition bins retained; not exact guest switch instants',
                 rule_count_requested=a.rules if a.package else 0,
+                untimed_body_observer=a.witness,
                 passed=True,raw=str(out),devices=devices,
                 host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')

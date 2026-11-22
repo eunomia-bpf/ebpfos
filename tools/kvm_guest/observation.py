@@ -151,6 +151,10 @@ class JitObservation:
    row['comm_reply']=self.request(f'm{task+context["comm_offset"]:x},16')
    raw=bytes.fromhex(row['comm_reply'])
    row['task_comm']=raw.split(b'\0',1)[0].decode(errors='replace')
+  for field in ('pid','tgid'):
+   if field+'_offset' in context:
+    reply=self.request(f'm{task+context[field+"_offset"]:x},4')
+    row['task_'+field]=int.from_bytes(bytes.fromhex(reply),'little')
  def save(self):
   (self.out/'witness.json').write_text(json.dumps(self.rows,indent=2))
  def begin(self,fields):
