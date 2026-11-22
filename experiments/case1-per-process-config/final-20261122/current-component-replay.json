@@ -1,0 +1,59 @@
+{
+  "component_job": 1980,
+  "component_trial": "1795351405113263338",
+  "jobs": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/case1-per-process-config/throughput.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--raw",
+        "/workspaces/store/trees/edit-loop-native/raw/case1/20261122-current-throughput-native-process",
+        "--image",
+        "native",
+        "--arms",
+        "process",
+        "--boots",
+        "3",
+        "--warm",
+        "10",
+        "--duration",
+        "30",
+        "run"
+      ],
+      "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case1-current-throughput-native.log",
+      "status": "prepared; submit separately when component is ready; failed attempts remain untouched"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/case1-per-process-config/throughput.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--raw",
+        "/workspaces/store/trees/edit-loop-native/raw/case1/20261122-current-throughput-aot-process",
+        "--image",
+        "aot",
+        "--arms",
+        "process",
+        "--boots",
+        "3",
+        "--warm",
+        "10",
+        "--duration",
+        "30",
+        "run"
+      ],
+      "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case1-current-throughput-aot.log",
+      "status": "prepared; submit separately when component is ready; failed attempts remain untouched"
+    }
+  ],
+  "scope": "Rerun only bound arms affected by the import failure, same3boots/10swarmup/30swindow/6144MiB configuration. Previous machine controls retain their own run times; any cost comparison reports that limitation."
+}
