@@ -10336,3 +10336,48 @@ mapping5code/test/gap rows andcode-map updated. Foreign kernel diff untouched.
 No thirdparty/projectaxiom/sorry/runtimecheck/gate/refusal/fence/image/kernel/
 native/guest/census build/run, paper/design edit, audit or extra lane. No new
 case5 semantic-arm argv or measurement rerun. Five full concrete gaps OPEN.
+
+## KOPS: captured prologue and constructed concurrent source body, 2026-11-22
+
+Source9e212ebbb4 adds10theorems (5Core/5instances), total162Leanfiles/
+1594theorem/lemma declarations. Generic old source environment lifting now
+covers an entire actual physical metadata history, preserving all saved
+contexts/owners and mapping each event to its real CPU's logical owner. Existing
+finite-cell logical embedding and actual writer/type relies derive source
+typing and native typing; both captured modes preserve exact metadata maps.
+No runtime metadata implementation/check or second physical executor added.
+FrameGlobal.captured_prologue constructs source histories from BEFORE actual
+CALL, through CALL/header/callee-save STORE metadata, then original captured
+source CALL. Actual prefix effects derive mapped entry registers, saved caller
+frame/code/returnPC, whole relatedness and ALLCPUReady. CALL entryAddress and
+field bodyAddress are SEPARATE tables: nonempty header/save bytes do not force
+two different native PCs equal. Initial images, frame allocation/slot meanings,
+typed writers/fixed code writers/coverage/Fits/Separated remain explicit.
+The SAME theorem quantifies over ANY original all-CPU field/TSO/migration body
+from that exact derived endpoint. It constructs both full source histories,
+physical prefix/body trace, actual body sourceTraceMatches, final source/native
+relatedness/typing/readiness, fixed protection/committed words and retained
+metadata. No completed source body endpoint is an input. Actual source data/
+environment/migration/flush histories retain EVERY logical saved frame; the
+original caller frame survives on its logical thread regardless of current
+CPU. When that thread reaches an empty native field segment, the actual source
+continuation is derived; an EXIT continuation yields the original EXIT head.
+Only captured CALL advances task.localState once; queue/origin/residency/active
+body maps remain exact. Source frame/post-body head/whole-join Ready are not
+desired postcondition premises. Prefix is supplied straight-line fetched
+CALL/PUSH/COPY/STORE; arbitrary body concurrency includes all original CPU data
+steps, memory environment and migrations. Prefix instruction-level interleavings
+and full native migration/publication/recursive-call control are not proved.
+Next align global body projection with ordinary local native body/refresh its
+derived view, then instantiate complete captured_saved_return using DERIVED
+source endpoint/frame/EXIT head, and append the source history to complete
+ordinary roundtrip. Real stack allocation/realignment, CFI/NOP/RAX clobber,
+raw source EXIT bytes, local-stack RAM, actual LLVM/JIT/fault/I-cache remain open.
+Focused Core.InterleavedCalls/Core.ThreadScheduling/EBPFOS.InterleavedCalls/
+FieldProgram/FrameGlobal --wfail PASS. Full committed-source1143/trial
+1795307534684606894 on9e212ebbb4 PASS164targets rc0 beforepush, existing
+Lean4.19.0/ELAN_HOME=/workspaces/elan. Mapping10code/test/gap rows/code-map
+updated. Foreign kernel diff untouched/excluded. No projectaxiom/sorry/3rdparty,
+runtimecheck/gate/refusal/fence/image/kernel/native/guest/census build/run,
+paper/design edit, audit or extra lane. No newcase5argv/measurement rerun.
+Five complete concrete correspondence gaps remain OPEN.

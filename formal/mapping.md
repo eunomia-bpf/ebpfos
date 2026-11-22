@@ -3532,7 +3532,8 @@ faults and I-cache remain open. No complete concrete correspondence gap closes.
 Focused Core.InterleavedCalls/Core.ThreadScheduling/Instances.EBPFOS.
 InterleavedCalls/Instances.EBPFOS.FieldProgram/Instances.EBPFOS.FrameGlobal
 --wfail PASS on existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full
-committed-source confirmation is recorded after the queued build. Adds 10
+committed-source job1143 / trial1795307534684606894 on 9e212ebbb4 PASS:
+164 targets, returncode 0, before push. Adds 10
 theorems (5 Core, 5 instances), total 162 Lean files / 1594 theorem and lemma
 declarations. No project axioms, sorry or third-party libraries; no image/
 kernel/native/guest/census build or run, paper/design edit, audit or extra lane.
