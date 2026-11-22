@@ -2032,3 +2032,15 @@ Recorded 2026-11-22 about 03:25 UTC, after the coordinator's account of the safe
 > 你可以实现, 但不要急着接入 pipeline
 
 Applied: for a changed version, the obligations the four theorems take as premises and the stock verifier leaves open (effects on shared data identical, commuting or confined to the scope's own data; synchronization kept; shared states acceptable to the old version for rollback; a verified verdict where the scope asks for verified code) are implemented as one standalone checker by KOPS after the four theorems, reusing the differential effects check removed on 11-04. It reports per obligation, refuses nothing, and is called by no pipeline: image-link, tree.mk, perf.mk and the queue stay as they are, and nothing is added to the verifier, the loader or the kernel.
+
+Recorded 2026-11-22 about 03:30-03:45 UTC, on the coordinator's reviewer reading of the paper's experiments (twelve items: the abstract's main claim, the five case studies, the performance baseline, the stale verify section, correctness, executed counts, the cost of binding, switch pauses, size and memory, options A-F, the guarantees under load, the verifier on real fixes):
+
+> 这个要去做. 整个文件系统方案改进或者 driver 替换的 usecase 也需要有
+
+> 要对比真实应用.
+
+> 不要重新编译.
+
+> (goal) ... 继续做. 要做到真实的应用, 不要跑 micro 了.
+
+Applied: all twelve items continue; every result on real applications, no micro-benchmarks; no image, kernel or Native is rebuilt, so the stock-Linux baseline is out and the baseline stays the native build of the same source and configuration. A new use case replaces a whole file system and a whole driver with a different implementation while real applications keep running; the new version of that one component is compiled by the existing generic producer against the restored image's own inputs, as the M10 and case-study versions were, and nothing else is compiled. USECASE's brief was rewritten at 03:40 UTC; the verify section of the paper was rewritten on the final images (d2cb5d815c); restore-rung.sh resumes instead of recopying after a transient kubectl failure.
