@@ -323,6 +323,23 @@ class MeasurementIOAssertions:
             self.assertEqual(Path(copied['object.o']).read_bytes(),obj.read_bytes())
             self.assertEqual(json.loads((package/'files.json').read_text()),original)
             self.assertFalse((archive_root/'real-fixes/abc/source.c').exists())
+            from tools.aot.prepare import combine_load_files
+            archived_map=archive_root/'real-fixes/abc/current-admission/old-0/prepared/export/files.json'
+            requests=[dict(pair='1',version=version,functions=['root'],files=str(archived_map)) for version in ('old','new')]
+            merged=combine_load_files(requests,archive_root/'loads',dry_run=True)
+            self.assertEqual(merged[0]['entries'],2)
+            self.assertFalse((archive_root/'loads').exists())
+            merged=combine_load_files(requests,archive_root/'loads')
+            mapped=json.loads(Path(merged[0]['files']).read_text())
+            lines=Path(mapped['image.tsv']).read_text().splitlines()
+            self.assertEqual([line.split('\t')[0] for line in lines],['part-0000/object.o','part-0001/object.o'])
+            self.assertEqual([line.split('\t')[1:4] for line in lines],[['entry','root','auto']]*2)
+            origins=json.loads(Path(merged[0]['origins']).read_text())
+            self.assertEqual([row['version'] for row in origins],['old','new'])
+            self.assertEqual(Path(mapped['part-0000/object.o']).read_bytes(),obj.read_bytes())
+            half=dict(pair='1',commit='abc',function='root',version='old',files=[str(archived_map),str(package/'files.json')])
+            chosen=retainer.retained_load_requests(dict(inputs=str(archive_root/'real-fixes'),halves=[dict(half,files=[str(archived_map)])]))
+            self.assertEqual(len(chosen),1)
             import gzip
             kselftest = import_module('experiments.correctness.kselftest.run')
             (root/'kst').mkdir()

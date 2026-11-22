@@ -102,6 +102,49 @@ def combine(sources, output):
     return prepare(package,output)
 
 
+def combine_load_files(requests, output, *, dry_run=False):
+    """Join retained loader maps as data; never re-emit an object or its BTF.
+
+    A request selects target functions from one existing map and carries its
+    experiment labels. Different field-authority files keep separate plans,
+    because the unchanged loader reads one such sidecar per invocation.
+    """
+    groups = {}
+    for request in requests:
+        files = json.loads(Path(request['files']).read_text())
+        groups.setdefault(files.get('field-authority.tsv'),[]).append((request,files))
+    plans = []
+    output = Path(output).resolve()
+    for number,(authority,sources) in enumerate(groups.items()):
+        folder = output/('plan-%03d' % number)
+        files = {'field-authority.tsv':authority} if authority else {}
+        lines,origins = [],[]
+        for part,(request,mapping) in enumerate(sources):
+            for source_entry,line in enumerate(Path(mapping['image.tsv']).read_text().splitlines()):
+                row = line.split('\t')
+                if row[2] not in request['functions']:
+                    continue
+                original = row.copy()
+                for column in (0,4):
+                    if row[column] != '-':
+                        key = 'part-%04d/' % part + row[column]
+                        files[key] = mapping[row[column]]
+                        row[column] = key
+                origins.append(dict({key:value for key,value in request.items() if key != 'functions'},
+                    entry=len(lines),object=row[0],program=row[1],function=row[2],
+                    source_object=original[0],source_entry=source_entry))
+                lines.append('\t'.join(row))
+        files['image.tsv'] = str(folder/'image.tsv')
+        if not dry_run:
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/'image.tsv').write_text(''.join(line+'\n' for line in lines))
+            (folder/'files.json').write_text(json.dumps(files,indent=2)+'\n')
+            (folder/'origins.json').write_text(json.dumps(origins,indent=2)+'\n')
+        plans.append(dict(files=str(folder/'files.json'),origins=str(folder/'origins.json'),
+                          entries=len(lines),source_maps=len(sources),compile=False))
+    return plans
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, action='append', required=True)

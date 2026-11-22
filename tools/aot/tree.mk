@@ -413,7 +413,7 @@ verified-census: verified-inputs
 	  $(if $(CENSUS_ACCEPTED),--accepted-census $(CENSUS_ACCEPTED) --sample-interval $(or $(CENSUS_SAMPLE_INTERVAL),1)) \
 	  $(if $(CENSUS_BATCH_SIZE),--batch-size $(CENSUS_BATCH_SIZE)) \
 	  $(if $(CENSUS_RESUME),--resume) \
-	  --files $(IN)/prepared/export/files.json --constant-pools $(IN)/prepared/pools.json \
+	  --files $(or $(CENSUS_FILES),$(IN)/prepared/export/files.json) $(if $(CENSUS_FILES),,--constant-pools $(IN)/prepared/pools.json) \
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
 	  --run $$census/guests --output $$census \
 	  --jobs $(JOBS) --memory-mib $(CENSUS_MEMORY_MIB) --load-jobs $(CENSUS_LOAD_JOBS) \

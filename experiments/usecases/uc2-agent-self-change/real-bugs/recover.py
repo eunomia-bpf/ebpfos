@@ -102,6 +102,28 @@ def retain_inputs(tree, destination, *, dry_run=False):
     return summary
 
 
+def retained_load_requests(plan):
+    """One producer map per old/new translation-unit variant, for all pairs."""
+    requests = []
+    for half in plan['halves']:
+        groups = {}
+        for name in half['files']:
+            path = Path(name)
+            parts = path.relative_to(plan['inputs']).parts
+            version = next(index for index,part in enumerate(parts)
+                           if part == half['version'] or part.startswith(half['version']+'-'))
+            variant = '/'.join(parts[:version+1])
+            groups.setdefault(variant,[]).append(path)
+        for variant,paths in sorted(groups.items()):
+            # The producer's export map is its normal-load input. Package and
+            # prepared maps are retained alternatives when export is absent.
+            path = min(paths,key=lambda p:(0 if p.parent.name == 'export' else
+                                          1 if p.parent.name == 'package' else 2,str(p)))
+            requests.append(dict(pair=half['pair'],commit=half['commit'],version=half['version'],
+                variant=variant,functions=[half['function']],files=str(path)))
+    return requests
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -109,6 +131,7 @@ def main():
     parser.add_argument('--plan-out', type=Path)
     parser.add_argument('--retained-root', type=Path, help='inventory a previously copied raw/real-fixes directory')
     parser.add_argument('--retain-to', type=Path, help='copy compiled objects and loader inputs here before the image restore')
+    parser.add_argument('--loads-out', type=Path, help='join retained old/new load plans as data without compiling or loading')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--summarize-only', action='store_true', help='extract current load causes without compiling or loading again')
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
@@ -124,6 +147,11 @@ def main():
         plan = retained_plan(args.tree,root)
         if retention:
             plan['retention'] = retention
+        if args.loads_out:
+            from tools.aot.prepare import combine_load_files
+            requests = retained_load_requests(plan)
+            plan['load_plans'] = combine_load_files(requests,args.loads_out,dry_run=args.dry_run)
+            plan['load_requests'] = requests
         if args.plan_out and not args.dry_run:
             args.plan_out.parent.mkdir(parents=True, exist_ok=True)
             args.plan_out.write_text(json.dumps(plan, indent=2)+'\n')
