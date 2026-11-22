@@ -532,6 +532,9 @@ int main(int argc, char **argv)
 	if (argc > 1 && !strcmp(argv[1], "--verify-only")) {
 		verification_only = true;rejection_log_level = 5;--argc;++argv;
 	}
+	if (argc > 2 && !strcmp(argv[1], "--verifier-log-level")) {
+		verification_log_level = strtoul(argv[2], NULL, 0);argc -= 2;argv += 2;
+	}
 	if (argc > 1 && !strcmp(argv[1], "--dump-jited")) {
 		verification_only = true;dump_jited = true;--argc;++argv;
 	}

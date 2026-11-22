@@ -116,8 +116,21 @@ Completed filesystems run, kernelc6426300d8, one persistent build:
 Live used split14 and5workers on the fixed workloads, without an image
 rebuild. Its own image-inputs.json records AOT6484992B/mtime_ns
 1795296778476572299 and Native4842496B/1795297597484510119. The Native
-timestamp changed in census preparation, after the earlier boot comparison;
-the original boot's input observations remain historical and are not replaced.
+timestamp changed because census1899 rebuilt/relinked Native, after the earlier
+boot comparison. Its worker.log has 2 CC, 8 LD and 0 AR lines (first tokens),
+including `CC arch/x86/boot/compressed/misc.o`, `LD vmlinux.o` and compressed
+kernel/setup links, followed by `BUILD arch/x86/boot/bzImage`; the coordinator
+places the relink at 2026-11-21 21:46 UTC. The raw evidence is
+`/workspaces/store/queue/job-1899/trials/1795297331204181211/worker.log`
+(CC/LD lines242–17476, bzImage BUILD at17478). The PHONY `verified-inputs:
+native ...` dependency reached the Native producer during what was intended
+as a retained census. This was a rebuild contrary to the operator's
+no-rebuilding instruction, not merely an observation timestamp refresh.
+The archived03 set therefore contains the relinked Native. The original
+boot's input observations remain historical and are not replaced; unchanged
+file sizes do not establish full-image byte equality. No rebuild or measurement
+replay was made to correct this record. The six measured cells above retain
+their actual evidence and do not imply an unchanged Native across these stages.
 
 The final AOT live-replaceable column is28132. Runtime/AOT aggregate entry
 publication/restoration counters are28146/28132 respectively, with matching

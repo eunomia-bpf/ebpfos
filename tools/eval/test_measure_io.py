@@ -316,6 +316,15 @@ class MeasurementIOAssertions:
             destination.mkdir()
             kselftest.retained_archive(archive, destination)
             self.assertEqual((destination/'kst/retained').read_bytes(), b'retained binary input')
+            from tools.aot import export
+            plan = root/'image.tsv'; plan.write_text('object.o\troot\troot\tauto\t-\n')
+            args = SimpleNamespace(run=root/'export-run', driver=root/'retained-exporter',
+                kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=21,
+                load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600)
+            with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport:
+                with self.assertRaisesRegex(RuntimeError, 'preview only'):
+                    export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
+            self.assertIn('--verify-only --verifier-log-level 21 --load-cpu-seconds 60', transport.call_args.args[4])
             for image in ('native', 'aot'):
                 args = SimpleNamespace(tree=root, run='discovery', image=image,
                     witness_function='function:fixture', switch_source='/fs/ramfs/file-mmu.c')
@@ -929,6 +938,16 @@ printf 'libbpf raw bytes\n'
                 '--census', 'retained='+str(census), '--out', str(root/'cli-scope')],
                 check=True, capture_output=True, text=True)
             self.assertEqual(json.loads(invoked.stdout)[0]['verified_entries'], 2)
+            (census/'diagnostics.json').write_text(json.dumps([
+                dict(object='none.o',function='none',status='verified',log_level=21,
+                     diagnostic='processed 1 insns\n',log_truncated=False),
+                dict(object='used.o',function='used',status='verified',log_level=21,
+                     diagnostic="func#0 relies on verifier option C; name='used'\n"
+                                'relies on verifier option A: probe-safe scalar read\n',log_truncated=False)]))
+            complete = tiers.project_census_scopes('verbose', census, root/'scope')
+            self.assertEqual(complete['zero_option_entries'], 1)
+            self.assertEqual(complete['complete_option_records'], 2)
+            self.assertEqual(complete['exact_reliance_counts'], dict(A=1,B=0,C=1,D=0,E=0,F=0))
 
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,

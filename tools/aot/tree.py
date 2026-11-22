@@ -308,7 +308,7 @@ def wait_for_marker(marker, timeout, interval=30):
 
 
 def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config', 'boot'), wait_only=False,
-                   kernel_revision=None):
+                   kernel_revision=None, retained_census=False, census=None):
     """Build one rung once the measurements reading the current image are done.
 
     The tree holds one image and one base at a time (operator, 2026-11-11), so
@@ -346,6 +346,24 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
         write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
     if wait_only:
         return 0
+    if retained_census:
+        command = ['make', '-f', 'tools/aot/tree.mk', '-o', 'native', '-o', 'verified-inputs',
+                   '-o', 'aot', '-o', 'boot', 'T='+str(tree), 'RUNG='+rung, 'JOBS='+str(jobs),
+                   'CENSUS_DIR='+str(census or out/'census'), 'verified-census']
+        # This preview happens after the retained kernel checkout. Omitting the
+        # aggregate input target leaves its entire build graph untouched.
+        with (out/'make-n.log').open('w') as stream:
+            preview = subprocess.call([command[0], '-n', *command[1:]], cwd=ROOT,
+                                      stdout=stream, stderr=subprocess.STDOUT)
+        words = [line.split() for line in (out/'make-n.log').read_text().splitlines()]
+        state['make_preview'] = dict(command=[command[0], '-n', *command[1:]], returncode=preview,
+            build_lines={word: sum(bool(row) and row[0] == word for row in words)
+                         for word in ('CC', 'LD', 'AR')})
+        write_if_changed(out/'wait.json', json.dumps(state, indent=2)+'\n')
+        print('retained make preview '+json.dumps(state['make_preview']), flush=True)
+        if preview:
+            return preview
+        return subprocess.call(command, cwd=ROOT)
     # The rung switch and the build through the tree's one image entry point,
     # so no lane carries a second copy of the target loop. The steps' rc and
     # wall time are read back from the record tree_steps.sh writes.
@@ -451,6 +469,8 @@ def main():
                         help='seconds to wait for the marker; 0 waits without limit')
     parser.add_argument('--wait-only', action='store_true', help='wait without creating a second make entry')
     parser.add_argument('--kernel-revision', help='select the retained image kernel after its restore marker appears')
+    parser.add_argument('--retained-census', action='store_true',
+                        help='after restore/checkout, preview then run census with native/input/image build targets omitted')
     parser.add_argument('--out', type=Path, help='record folder (wait-and-build) or measure root (live-in-window)')
     parser.add_argument('--measure-targets', default='config,boot',
                         help='wait-and-build steps, comma separated')
@@ -482,7 +502,8 @@ def main():
     elif args.step == 'wait-and-build':
         return wait_and_build(tree, args.rung, args.wait_for, args.out, timeout=args.timeout,
                               jobs=args.jobs, targets=tuple(args.measure_targets.replace(',', ' ').split()),
-                              wait_only=args.wait_only, kernel_revision=args.kernel_revision)
+                              wait_only=args.wait_only, kernel_revision=args.kernel_revision,
+                              retained_census=args.retained_census, census=args.census)
     elif args.step == 'live-in-window':
         return live_in_window(tree, args.rung, raw=args.raw, census=args.census, verdicts=args.verdicts,
                               verdict_fallback=args.verdict_fallback, out=args.out, jobs=args.jobs,

@@ -1700,6 +1700,14 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     """A transport failure costs its own batch, not the whole census."""
     from types import SimpleNamespace
     from tools.aot import census_export
+    accepted = tmp_path/'accepted'; accepted.mkdir()
+    (accepted/'diagnostics.json').write_text(json.dumps([
+        dict(object=f'object-{i}.o', function=f'f{i}', program=f'p{i}',
+             status='rejected' if i == 2 else 'verified') for i in range(5)]))
+    selected, selection = census_export.accepted_selection(accepted, 2)
+    assert [row['object'] for row in selected] == ['object-0.o', 'object-3.o']
+    assert selection == dict(accepted_entries=4, sample_interval=2, sample_offset=0,
+                             selected_entries=2, order='object,function,program')
     objects = []
     rows = []
     for unit in range(4):
@@ -1716,6 +1724,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     def export_batch(command, **kwargs):
         batch = Path(command[command.index('--files')+1]).parent
         submitted.append(batch.name)
+        assert command[command.index('--verifier-log-level')+1] == '21'
         attempts[batch.name] = attempts.get(batch.name, 0)+1
         destination = Path(command[command.index('--output')+1])
         destination.mkdir(parents=True, exist_ok=True)
@@ -1744,7 +1753,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         patch.setattr(census_export, 'guest_capacity', lambda *_a, **_k: 2)
         options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
                        constant_pools=None, batch_size=1, collect_only=False, resume=False,
-                       memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True,
+                       memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True, verifier_log_level=21,
                        native=tmp_path/'native', driver=tmp_path/'driver', objtool=tmp_path/'objtool',
                        config=tmp_path/'config', source_config=tmp_path/'source_config',
                        kernel_image=guest)

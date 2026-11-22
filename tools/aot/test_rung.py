@@ -783,6 +783,21 @@ def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
         assert aot_tree.wait_and_build(tmp_path/'tree', '03-filesystems', marker,
                                       tmp_path/'wait-only', timeout=1, wait_only=True) == 0
         assert not call.called
+    order = []
+    def retained_call(command, **kwargs):
+        order.append(command)
+        if '-n' in command:
+            kwargs['stdout'].write('python3 -m tools.aot.census_export --verify-only\n')
+        return 0
+    with patch.object(aot_tree.subprocess, 'call', side_effect=retained_call):
+        assert aot_tree.wait_and_build(tmp_path/'tree', '01-minimal', marker,
+            tmp_path/'retained', kernel_revision='7538567c23', retained_census=True) == 0
+    assert order[0][:4] == ['git', '-C', str(aot_tree.ROOT/'kernel'), 'checkout']
+    assert '-n' in order[1] and '-n' not in order[2]
+    assert order[1][2:] == order[2][1:]
+    assert order[2][order[2].index('-o')+1] == 'native'
+    assert '-o' in order[2] and 'verified-inputs' in order[2]
+    assert json.loads((tmp_path/'retained/wait.json').read_text())['make_preview']['build_lines'] == dict(CC=0, LD=0, AR=0)
     (record/'times.txt').write_text('target=config rc=0 seconds=12.0 start=1\n'
                                      'target=boot rc=0 seconds=3700.0 start=13\n')
     with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:

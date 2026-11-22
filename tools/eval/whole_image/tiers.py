@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import gzip
 import json
+import re
 from pathlib import Path
 from tools.common import csv_batches, json_lines, thread_map, write_csv, write_csv_stream
 
@@ -166,13 +167,15 @@ def project_census_scopes(label, census, out):
         scope = dict(function=row['function'])
         record_runtime_scopes(scope, row.get('diagnostic') or '')
         own = scope['scope_own_runtime_options']
-        observed = sorted(set().union(*map(set, scope['function_verifier_scope_options'].values())))
-        combination = '+'.join(observed) or 'unrecorded'
+        observed = sorted(set(re.findall(r'relies on verifier option ([A-F])', row.get('diagnostic') or '')))
+        level = int(row.get('log_level') or 0)
+        complete = row['status'] == 'verified' and bool(level & 3 and level & 16) and not row.get('log_truncated')
+        combination = '+'.join(observed) or ('none' if complete else 'unrecorded')
         combinations[row['status'], combination] += 1
         if row['status'] == 'verified':
             records.append(dict(diagnostic_row=index, object=row['object'], function=row['function'],
                 observed_entry_options='+'.join(own), observed_program_options='+'.join(observed),
-                option_record='partial' if observed else 'unrecorded', log_level=row.get('log_level'),
+                option_record='complete' if complete else 'partial' if observed else 'unrecorded', log_level=row.get('log_level'),
                 log_truncated=row.get('log_truncated'),
                 source_invariant_metadata=int(bool(row.get('source_invariant_metadata')))))
     fields = list(records[0]) if records else []
@@ -181,20 +184,25 @@ def project_census_scopes(label, census, out):
     options = [dict(option=option, verified_entries=len(records),
         observed_entry_uses=sum(option in r['observed_entry_options'].split('+') for r in records),
         observed_program_uses=sum(option in r['observed_program_options'].split('+') for r in records),
-        exact_reliance_count=None, complete_option_records=0,
+        exact_reliance_count=(sum(option in r['observed_program_options'].split('+') for r in records)
+                              if records and all(r['option_record'] == 'complete' for r in records) else None),
+        complete_option_records=sum(r['option_record'] == 'complete' for r in records),
         metadata_present_entries=(sum(r['source_invariant_metadata'] for r in records) if option == 'B' else None))
         for option in sorted(OPTIONS)]
     write_csv(out/'options.csv', options)
     write_csv(out/'combinations.csv', [dict(status=status, observed_options=options, entries=count,
-        record_scope='named log notes only; absent notes are unknown')
+        record_scope='explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown')
         for (status, options), count in sorted(combinations.items())])
     summary = dict(census=str(census), entries=len(rows), verified_entries=len(records),
         verified_with_named_notes=sum(bool(r['observed_program_options']) for r in records),
         verified_without_named_notes=sum(not r['observed_program_options'] for r in records),
         verified_truncated_logs=sum(bool(r['log_truncated']) for r in records),
         verified_log_levels=dict(Counter(str(r['log_level']) for r in records)),
-        exact_reliance_counts=None,
-        limitation='No complete A-F record in these census rows. Missing notes do not mean no reliance; source-invariant metadata is not a visited option-B use.')
+        zero_option_entries=sum(r['option_record'] == 'complete' and not r['observed_program_options'] for r in records),
+        complete_option_records=sum(r['option_record'] == 'complete' for r in records),
+        exact_reliance_counts=({r['option']: r['exact_reliance_count'] for r in options}
+                              if records and all(r['option_record'] == 'complete' for r in records) else None),
+        limitation='Counts describe explicit verifier option-use notes on successful fixed verbose logs. Other missing notes remain unknown; source-invariant metadata is not a visited option-B use. Sample counts are not population totals.')
     (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     return dict(cohort=label, **summary)
 

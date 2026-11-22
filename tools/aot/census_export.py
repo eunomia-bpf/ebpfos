@@ -28,6 +28,15 @@ from tools.common import write_csv_stream
 GUEST_CPUS = 4
 
 
+def accepted_selection(census, interval=1):
+    rows = json.loads((Path(census)/'diagnostics.json').read_text())
+    accepted = sorted((row for row in rows if row['status'] == 'verified'),
+                      key=lambda row: (row['object'], row['function'], row['program']))
+    selected = accepted[::interval]
+    return selected, dict(accepted_entries=len(accepted), sample_interval=interval,
+        sample_offset=0, selected_entries=len(selected), order='object,function,program')
+
+
 def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None, cpus=None):
     if available_bytes is None:
         available_bytes = available_memory_gib() << 30
@@ -97,6 +106,18 @@ def _run(args):
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
     pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
+    if getattr(args, 'accepted_census', None):
+        selected, selection = accepted_selection(args.accepted_census, args.sample_interval)
+        wanted = {(row['object'], row['function']) for row in selected}
+        indices = [index for index, line in enumerate(plan)
+                   if (line.split('\t')[0], line.split('\t')[2]) in wanted]
+        selection['matched_plan_entries'] = len(indices)
+        selection['missing_selected_entries'] = [dict(object=obj, function=function)
+            for obj, function in sorted(wanted - {
+                (plan[index].split('\t')[0], plan[index].split('\t')[2]) for index in indices})]
+        pools = pool_labels(pools, indices)
+        plan = [plan[index] for index in indices]
+        write_if_changed(args.output/'selection.json', json.dumps(selection, indent=2)+'\n')
     verify_only = getattr(args, 'verify_only', False)
     kernel = args.kernel_image.stat()
     kernel_input = dict(path=str(args.kernel_image), mtime_ns=kernel.st_mtime_ns, size=kernel.st_size)
@@ -140,6 +161,8 @@ def _run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         if verify_only:
             command.append('--verify-only')
+            if getattr(args, 'verifier_log_level', None) is not None:
+                command.extend(['--verifier-log-level', str(args.verifier_log_level)])
             command.extend(['--load-cpu-seconds', str(getattr(args, 'load_cpu_seconds', 60))])
             if getattr(args, 'private_prototypes', False):
                 command.append('--private-prototypes')
@@ -537,6 +560,12 @@ def main():
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')
     parser.add_argument('--verify-only', action='store_true', help='fresh normal-verifier census of every prepared entry')
+    parser.add_argument('--verifier-log-level', type=int,
+                        help='pass normal-load log level to an exporter that supports it; never builds that exporter')
+    parser.add_argument('--accepted-census', type=Path, help='reload accepted object/function pairs from this census')
+    parser.add_argument('--sample-interval', type=int, default=1,
+                        help='select every Nth accepted entry in object/function/program order, offset zero')
+    parser.add_argument('--dry-run', action='store_true', help='preview selection/inputs without building or booting')
     parser.add_argument('--private-prototypes', action='store_true', help='diagnostic private BTF prototype arm, never publishes verified admissions')
     parser.add_argument('--baseline-manifest', type=Path, help='retained exports for the first census regression comparison')
     parser.add_argument('--previous-census', type=Path, help='prior census directory for regression reporting')
@@ -548,6 +577,13 @@ def main():
     parser.add_argument('--verifier-inputs', type=Path, nargs='*',
                         help='persistent tree: verifier changes retry every entry tier')
     args = parser.parse_args()
+    if args.dry_run:
+        selection = accepted_selection(args.accepted_census, args.sample_interval)[1] if args.accepted_census else None
+        print(json.dumps(dict(files=str(args.files), files_present=args.files.exists(),
+            kernel_image=str(args.kernel_image), driver=str(args.driver), output=str(args.output),
+            verifier_log_level=args.verifier_log_level, selection=selection,
+            build=False, guest=False, driver_support='not exercised by dry-run')))
+        return
     if args.private_prototypes:
         args.verify_only = True
     run(args)
