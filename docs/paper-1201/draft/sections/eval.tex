@@ -178,49 +178,29 @@ Table~\ref{tab:classes} groups the remaining third by the verifier's first refus
 
 \subsection{Performance}
 \label{sec:eval-perf}
-% Sources: experiments/perf/2026-11-02-rung1/applications/analysis.md and extended-results.csv;
-% experiments/perf/2026-11-03-rung2/analysis.md; experiments/perf/2026-11-02-rung1/analysis.md;
-% experiments/usecases/uc1-specialized/codegen/analysis.md.
+% Sources: experiments/final-real-applications/{nginx-1950,postgres-1951,redis-1952}.
+% Producer jobs 1950--1952; host readers 1964--1966; restored isolation image c6426300d8.
+
+We compare the complete isolation AOT image with its own Native build using the retained nginx, PostgreSQL and Redis applications. Each workload has \RealAppPairs{} alternating boot pairs, with \RealAppVcpus{} vCPUs pinned to the same host CPUs. nginx uses wrk, PostgreSQL uses pgbench, and Redis uses its benchmark client. The service intervals use the frozen \RealAppWarmup{}-second warmup and \RealAppDuration{}-second measurement settings; Redis uses \RealAppRedisRequests{} requests. All pairs are retained, and the clients report \RealAppRequestErrors{} request-error pairs.
 
 \begin{table}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Workload & Native (s) & AOT (s) & Ratio & Paired\\
+Application & Throughput cost & p99 cost\\
 \midrule
-\multicolumn{5}{@{}l}{\emph{Process-heavy, minimal configuration, 256 jobs}}\\
-BusyBox batch & 0.89 & 0.99 & 1.11 & 1.11\\
-virtio batch & 1.30 & 1.47 & 1.13 & 1.17\\
-external \texttt{true} & 0.28 & 0.38 & 1.36 & 1.26\\
-nested shell & 0.29 & 0.41 & 1.41 & 1.08\\
-sort pipeline & 0.54 & 0.70 & 1.30 & 1.20\\
-block read & 0.37 & 0.44 & 1.19 & 1.19\\
-\multicolumn{5}{@{}l}{\emph{Applications, minimal configuration}}\\
-gzip round trip & 2.11 & 1.84 & 0.87 & 0.98\\
-tar tree & 0.71 & 0.75 & 1.06 & 0.98\\
-sort and uniq & 3.29 & 3.10 & 0.94 & 0.99\\
-log query & 0.61 & 0.65 & 1.07 & 1.02\\
-OpenSSL file cycle & 3.67 & 3.38 & 0.92 & 1.06\\
-Git no-index diff & 1.52 & 1.41 & 0.93 & 0.97\\
-bzip2 round trip & 11.79 & 11.58 & 0.98 & 1.02\\
-\multicolumn{5}{@{}l}{\emph{Network configuration, loopback}}\\
-HTTP 64 MiB bulk & 3.05 & 2.69 & 0.88 & 1.11\\
-HTTP small batch & 1.87 & 2.33 & 1.25 & 0.86\\
+nginx & \RealNginxCost{} & \RealNginxTail{}\\
+PostgreSQL & \RealPgCost{} & \RealPgTail{}\\
+Redis GET & \RealRedisGetCost{} & \RealRedisGetTail{}\\
+Redis SET & \RealRedisSetCost{} & \RealRedisSetTail{}\\
 \bottomrule
 \end{tabular}
-\caption{Median wall time over five boot pairs. ``Ratio'' divides the medians; ``Paired'' is the median of per-pair ratios. Where the two disagree in sign the difference is noise. Separate cohorts for each group on a shared host; the ratios describe these workloads only.}
+\caption{Medians of paired cost ratios on the final isolation image. Throughput cost is Native/AOT; tail cost is AOT/Native. Larger values mean higher AOT cost. Every row uses \RealAppPairs{} pairs.}
 \label{tab:perf}
 \end{table}
 
-\paragraph{The complete isolation image.} On the final isolation image (kernel c6426300d8) and its own native build, ten alternating pairs on an idle host give these medians of per-pair compiled/native time, each with outputs matching native in 10 of 10 pairs: fork 1.126, exec 1.171, key-value 1.044, file stat 1.223 and socket 1.168. The real-time pairs of case study~3 give a median paired maximum-latency ratio of 1.090 (\S\ref{sec:eval-usecases}).
+Table~\ref{tab:perf} reports these finite workloads under shared-host contention. Every arm records host load and sampled vCPU runqueue wait. Per-arm maximum one-minute host load spans \RealHostLoadMin{}--\RealHostLoadMax{}; sampled cumulative runqueue wait spans \RealHostWaitMin{}--\RealHostWaitMax{}~s summed over the \RealAppVcpus{} vCPUs. The cohorts overlap other queued work. Pair variation is substantial: nginx p99 cost spans \RealNginxTailMin{}--\RealNginxTailMax{}, and Redis SET p99 spans \RealRedisSetTailMin{}--\RealRedisSetTailMax{}. These observations bound the performance comparison to the measured workloads and scheduling conditions.
 
-Table~\ref{tab:perf} compares earlier images of the smaller configurations. Both carry our kernel changes, so this table measures eBPF code generation against the same kernel built natively. Applications whose time goes to user space run within noise of native; ratios of medians below one reflect noise, since their paired ratios straddle one. Process-heavy work is slower, by 8--41\% depending on the workload and statistic. First-prompt boot takes 2.45~s against 2.25~s (1.09x). These images are almost entirely trusted eBPF with inline native sequences, so they measure code quality alone; run time carries zero checks.
-
-We also saw much larger ratios once: 2.6x and 3.1x on the same batches, in a cohort run under host load 45. On the same frozen images, with a quieter host and a changed guest helper, these fell to 1.11x and 1.13x. This is consistent with sensitivity to host contention, and a full attribution needs per-task runnable delay, which this cohort lacks. We therefore claim only these measured ratios, and a clean representative comparison remains to be run \todo{final controlled performance run}.
-
-\paragraph{Where the cost goes.} Sampling points at process creation, page setup, allocation and copying. Static comparison of the same functions shows code growth with the same calls: \texttt{vfs\_read} has 116 native and 183 AOT instructions with the same 3 call sites, \texttt{vfs\_write} 165 and 249 with 7, and \texttt{copy\_process} 833 and 994 with 62 and 61. Three generic causes are visible: forced aligned frames, 64-bit address materialization (\texttt{copy\_process} uses \texttt{movabs} 6 times natively and 31 times in AOT), and lost memory-operation lowering (\texttt{filename\_lookup} replaces a 224-byte \texttt{memset} with 28 eight-byte stores). Which of them is largest remains open in these profiles. We have started on frames: the JIT now honors the alignment the kernel's compiler contract declares, which shrinks one tested body from 72 to 47 bytes compared with the earlier forced 16-byte alignment, with the verifier's budget computed the same way \todo{five paired boots, before and after, on the same inputs}.
-
-\paragraph{Switching views.} On a separate prototype kernel, one iteration that goes selected, global and back, with two function calls and two table loads, takes a median 768~ns with PTI on and 1,736~ns with PTI off, against 10.7 and 11.9~ns when the view is already current and 6.1~ns natively. The difference between PTI settings comes from two different boots under shared load. These guests lack PCID, so every switch flushes untagged translations, and a composite iteration includes more than an isolated switch \todo{matched run on a PCID-capable host}.
-
+Each arm also records guest meminfo after boot and after the workload, giving \RealMemSnapshots{} endpoint snapshots. MemTotal is \RealNativeMemTotal{}~KiB for Native and \RealAotMemTotal{}~KiB for AOT, a gap of \RealMemTotalGap{}~KiB. The per-arm MemAvailable and Slab records retain each workload's memory trajectory alongside its host observations. Registered BPF program statistics were enabled in every arm; the total number of executed statically linked AOT definitions remains an open measurement. \todo{the real compilation workload, using its retained application inputs.}
