@@ -821,6 +821,20 @@ theorem scheduled_position_step {Source : Type} {lower : Source → Instruction}
     cases event <;> exact same
   | migration one two => simp only [contextCPU, migrate, ThreadScheduling.swap_twice]
 
+theorem scheduled_code_step {Source : Type} {lower : Source → Instruction} {s u event}
+    (ready : GlobalReady lower s) (actual : ScheduledStep lower s event u) (cell : NativeCells.Cell)
+    (inside : globalCode lower u cell) : globalCode lower s cell := by
+  cases actual with
+  | data first => exact global_code_step ready first cell inside
+  | migration one two => exact (migrate_code lower s one two cell).mp inside
+
+theorem scheduled_code_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (ScheduledStep lower) s trace u) (cell : NativeCells.Cell)
+    (inside : globalCode lower u cell) : globalCode lower s cell := by
+  induction actual with
+  | nil => exact inside
+  | cons first rest ih => exact scheduled_code_step ready first cell (ih (scheduled_step ready first).1 inside)
+
 theorem scheduled_position {Source : Type} {lower : Source → Instruction} {s u trace}
     (ready : GlobalReady lower s) (actual : Execution (ScheduledStep lower) s trace u) (cpu : Nat) :
     (u.contexts (destination trace cpu)).2.pc.toNat + (bytes ((u.contexts (destination trace cpu)).1.map lower)).length =

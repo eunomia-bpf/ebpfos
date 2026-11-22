@@ -3816,6 +3816,93 @@ before publication.
 | `EBPFOS.NativeFrameJIT.scheduled_callee_execution` | `Instances/EBPFOS/NativeFrameJIT.lean` | Actual migrating body/publication/suffix derives all four callee values and frame at the fetched destination restore. | Named initial slot/image/type-independent destination/writer contracts; full captured migrated EXIT composition open. |
 | `EBPFOS.FrameGlobal.captured_prologue` (extended) | `Instances/EBPFOS/FrameGlobal.lean` | Existing captured body now exposes the original owner's route and unique destination, with no new premise. | Original captured prologue/body contracts; real native migration remains external. |
 
+## Complete captured migrating roundtrip fragment (2026-11-22)
+
+FrameRoundTrip.captured_migrating_roundtrip now constructs both captured-mode
+source histories from the original pre-CALL selector. The actual issuing CPU
+executes fetched CALL/header/callee-save instructions. Two actual all-CPU
+ScheduledStep histories, with arbitrary model migrations in either, surround
+one ACTUAL original issuing-CPU fence. The trace destination binds the reader
+to the transported context; the constructed source body derives its original
+logical owner, saved source frame and EXIT head. The destination CPU executes
+actual fetched restore LOAD/LEAVE/RET. Physical FIFOs stay with their CPUs.
+The theorem does not insert a fence or invent one fixed-CPU native history
+across migration.
+
+Both header words and every selected callee word use that SAME actual owner
+publication. New Core.X86Store.call_frame_memory_published_slots factors the
+existing publication proof into the original CALL/header stores, arbitrary
+physical prefix, actual fence and protected suffix. It derives saved RBP and
+return-PC values for EVERY reader. call_frame_memory_published_return now
+reuses this result without changing its interface. No desired saved values or
+post-body callee register values are supplied. The existing scheduled callee
+proof derives RBP and unused callee values from initial instruction targets;
+selected values derive from original stores/publication. Caller-clobbered
+R0–R5, including the actual R0 result, retain the actual body values.
+
+FrameGlobal.captured_migrating_return joins those native effects to one
+original source EXIT from whole relatedness BEFORE restoration. It constructs
+the returned source state/typing, whole source/native relation and ALL-CPU
+readiness at the exact returned global endpoint, and preserves active/queued/
+origin/resident records and owners. It takes an explicit body-end source model
+as a reusable boundary theorem. The full FrameRoundTrip theorem supplies that
+model, original saved frame/code/registers/PC, EXIT head and continuation from
+captured_prologue and its actual universal body clause; these are not endpoint
+oracles in the full roundtrip.
+
+New X86Program.scheduled_code_step/execution derive remaining active-code
+coverage from the initial code union through fields, environment events and
+context migration. Existing scheduled_completed_pc derives the actual restore
+start from original body PC plus original encoded length at the transported
+CPU. Fixed-code committed equality/protection then transfers the initial
+restore/caller images to the destination CPU and the two initial epilogue
+bytes to the actual return boundary. The full roundtrip takes NO body-end
+restore, epilogue or caller image, supplied end PC or final active-code cover.
+Initial body/restore/caller windows, the two modular epilogue bytes and their
+static coverage/Fits/Separated contracts remain explicit. The initial epilogue
+image is stated in the reader's initial DATA view; initial code protection
+excludes pending code writers on every CPU.
+
+The full result includes identical live/fixed source histories; the exact
+issuing-CPU native prefix and destination-CPU native suffix; one physical TSO
+history containing that prefix, the SAME projected scheduled bodies, the SAME
+owner fence, and the suffix; whole returned typing/relatedness/ALL-CPU Ready/
+code protection; native original caller PC+5, RBP and RSP; source original
+caller PC+1, frames, code and continuation; exact capture records with only
+CALL advancing task.localState once; and the original logical thread at the
+derived destination CPU. Other CPUs retain their actual body contexts.
+
+Remaining premises are individually named: initial source/native relation,
+typing/Ready/selector invariants; capture/provider/component/source-code and
+entry/body/return-address bindings; live resolved frame/callee slots,
+initial other-CPU pending writers and alias-value consistency; fetched
+CALL/header/save images, static initial body/restore/caller/epilogue images
+and code coverage/Fits/Separated; typed/code/slot writers; actual completed
+scheduled histories and actual original owner fence; static frame/unused
+instruction destinations; and the trace-derived reader binding. Prefix and
+suffix are the ordinary straight-line fetched frame fragments. Native context
+migration still uses the existing abstract context permutation, not a proved
+real context-switch routine. No recursive native call controller, rule-update
+steps inside this field body, raw source CALL/EXIT binding, full CFI/NOP/RAX/
+allocation/realignment prefix, local-stack RAM, actual LLVM/JIT emission,
+fault or I-cache correctness is claimed. The five full concrete gaps remain
+open. No runtime check/gate/refusal or publication event was added.
+
+Focused Core.X86Store/Core.X86Program/Instances.EBPFOS.FrameGlobal/
+FrameRoundTrip --wfail PASS with existing Lean4.19.0, ELAN_HOME=/workspaces/elan.
+Adds five theorems (three Core, two instances), total 163 Lean files /
+1631 theorem+lemma declarations. Full committed-source proof validation is
+recorded below before publication. All rows use these focused targets and the
+complete Replacement build.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `X86Store.call_frame_memory_published_slots` | `Core/X86Store.lean` | Actual CALL/header writes and the same original owner publication derive both saved header values for every CPU after the protected suffix. | Actual physical histories/fence, initial pending/writer relies and distinct resolved slots; no native migration routine proved. |
+| `X86Program.scheduled_code_step` | `Core/X86Program.lean` | One actual field/environment/migration step retains only original active code. | Existing Ready/Fits and actual ScheduledStep. |
+| `X86Program.scheduled_code_execution` | same | Final active code coverage follows from initial coverage through the same migrating history. | Actual original all-CPU scheduled history; no endpoint coverage oracle. |
+| `EBPFOS.FrameGlobal.captured_migrating_return` | `Instances/EBPFOS/FrameGlobal.lean` | Actual cross-CPU save/body/publication/restore/LEAVE/RET effects refine one captured source EXIT from pre-LOAD relatedness. | Explicit body-end source boundary, fetched images, slot/type/writer/trace contracts; actual native context-switch implementation external. |
+| `EBPFOS.FrameRoundTrip.captured_migrating_roundtrip` | `Instances/EBPFOS/FrameRoundTrip.lean` | From original pre-CALL selector, constructs both whole source histories and exact native prefix/physical history/destination suffix, returned global relation/readiness and captures. | Individually named initial images/coverage/slot/type/writer/address/compiler and actual body/fence contracts; ordinary completed fragment, not full five-gap closure. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

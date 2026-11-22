@@ -871,6 +871,32 @@ theorem call_frame_run_return (s : NativeCells.Machine) (cpu : Nat) (context : X
   exact ⟨suffix, returned.2.1.trans held.2.2, returned.2.2.1.trans held.2.1,
     returned.2.2.2.1.trans slots.2.2⟩
 
+/-- Both actual CALL/header words become available to every reader after
+the original owner publication and an arbitrary protected physical suffix. -/
+theorem call_frame_memory_published_slots (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace published final suffix}
+    (different : saved ≠ ret) (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (body : Execution X86TSO.Step (callFrame s cpu context offset saved ret).1 trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event)))
+    (fence : X86TSO.Step after (some (.fence cpu)) published)
+    (later : Execution X86TSO.Step published suffix final)
+    (laterWriters : ∀ event ∈ suffix, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event))) :
+    NativeCells.Protected (frameCells saved ret) final ∧ ∀ reader,
+      X86TSO.read final reader saved = context.registers X86Control.rbp ∧
+      X86TSO.read final reader ret = context.pc + 5 := by
+  have held := call_frame_memory_slots s cpu context offset saved ret different safe body writers
+  have publication := NativeCells.other_protected_fence (frameCells saved ret) cpu held.1 fence
+  have stable := NativeCells.protected_execution (frameCells saved ret) later publication.1 laterWriters
+  have available (cell : NativeCells.Cell) (inside : frameCells saved ret cell) (reader : Nat) :
+      X86TSO.read final reader cell = X86TSO.read after cpu cell := by
+    rw [NativeCells.protected_read _ final reader cell stable.1 inside, stable.2 cell inside]
+    have exposed := publication.2 cell inside reader
+    rwa [NativeCells.protected_read _ published reader cell publication.1 inside] at exposed
+  exact ⟨stable.1, fun reader => ⟨(available saved (Or.inl rfl) reader).trans held.2.1,
+    (available ret (Or.inr rfl) reader).trans held.2.2⟩⟩
+
 /-- The ORIGINAL completed owner fence publishes both established stack
 words. An arbitrary protected physical suffix can run on every CPU before
 the real restored destination context executes the same fetched epilogue.
@@ -902,20 +928,13 @@ theorem call_frame_memory_published_return (s : NativeCells.Machine) (cpu : Nat)
       ∀ other, other ≠ X86Control.rbp → other ≠ X86Control.rsp →
         (frameReturn final destination restored).2.registers other = restored.registers other := by
   have slots := call_frame_slots context saved ret callStack headerStack
-  have held := call_frame_memory_slots s cpu context offset saved ret slots.2.1 safe body writers
-  have publication := NativeCells.other_protected_fence (frameCells saved ret) cpu held.1 fence
-  have stable := NativeCells.protected_execution (frameCells saved ret) later publication.1 laterWriters
-  have available (cell : NativeCells.Cell) (inside : frameCells saved ret cell) :
-      X86TSO.read final destination cell = X86TSO.read after cpu cell := by
-    rw [NativeCells.protected_read _ final destination cell stable.1 inside, stable.2 cell inside]
-    have exposed := publication.2 cell inside destination
-    rwa [NativeCells.protected_read _ published destination cell publication.1 inside] at exposed
-  have savedRead := (available saved (Or.inl rfl)).trans held.2.1
-  have retRead := (available ret (Or.inr rfl)).trans held.2.2
+  have held := call_frame_memory_published_slots s cpu context offset saved ret slots.2.1 safe body writers fence later laterWriters
+  have savedRead := (held.2 destination).1
+  have retRead := (held.2 destination).2
   have epilogue := frame_return_execution final destination restored saved ret image frame slots.1
   rw [savedRead, retRead] at epilogue
   have returned := frame_return_effects final destination restored saved ret frame slots.1
-  exact ⟨stable.1, epilogue, returned.2.1.trans retRead, returned.2.2.1.trans savedRead,
+  exact ⟨held.1, epilogue, returned.2.1.trans retRead, returned.2.2.1.trans savedRead,
     returned.2.2.2.1.trans slots.2.2, rfl, rfl, returned.2.2.2.2.2.2⟩
 
 /-- The same physical publication result specializes to the original local

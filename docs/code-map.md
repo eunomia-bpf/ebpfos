@@ -189,9 +189,9 @@ all CPU field/TSO interleavings while the called context stays on its CPU.
 Projection, instruction-annotation erasure and observer-preserving DATA-view
 refresh connect the same global body to the local physical proof. Source/native
 return PCs, caller continuation/frames, whole relatedness/readiness and exact
-capture metadata follow without post-body source/register oracles. Native
-migration/publication, real prologue extensions and full compiler binding remain
-explicitly open.
+capture metadata follow without post-body source/register oracles. Real native
+context-switch implementation, real prologue extensions and full compiler
+binding remain explicitly open.
 The restore LOAD, LEAVE/RET and caller-continuation fetches now derive from
 pre-CALL physical byte images and fixed-code preservation. The generic
 `Core.X86Program.global_completed_pc` determines the restore start from the
@@ -209,7 +209,17 @@ and `matched_destination` bind the same route to the source logical owner;
 `FrameGlobal.captured_prologue` exposes it for captured calls. General
 `X86Store.call_frame_memory_published_return` accepts the same projected
 physical history for both saved header words. The original local native
-corollary reuses it. Full migrated captured EXIT composition remains open.
+corollary reuses it. `X86Store.call_frame_memory_published_slots` exposes both
+derived words for all readers and owns that publication proof.
+`FrameGlobal.captured_migrating_return` now joins those header words and the
+callee restore to source EXIT from pre-LOAD relatedness.
+`FrameRoundTrip.captured_migrating_roundtrip` constructs the complete source
+history from before CALL, through actual all-CPU/migration bodies and the
+original owner fence, to destination-CPU return. Initial images and derived
+code/PC preservation supply return fetches. Actual native prefix and suffix
+remain separate, with one identical projected physical TSO history between
+them. Concrete context-switch code, emitted compiler/JIT images and extended
+prologue/private-stack/hardware correspondence remain explicit obligations.
 
 ## Compiler
 

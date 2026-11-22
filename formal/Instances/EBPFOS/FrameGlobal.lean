@@ -1021,4 +1021,189 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     · intro destination owner
       exact FieldProgram.matched_destination scheduler traceMatch cpu destination finalTyped.unique owner
 
+/-- Join the actual migrating body and original owner publication to captured
+source EXIT from BEFORE native restoration. The original owner executes the
+CALL/header/save prefix; the transported CPU executes LOAD/LEAVE/RET. Both
+header words and all callee registers derive from that same history/fence.
+Actual native context-switch implementation and emitted images stay named
+external interfaces; no single fixed-CPU execution is invented. -/
+theorem captured_migrating_return {Context : Type} (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)
+    (selector : ScheduledSelection.State Context) (physical background : Global) (owner reader : Nat)
+    (before : NativeCells.Machine) (caller : X86Immediate.Machine) (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (sourceFrame : Replacement.InterleavedCalls.Frame) (frames : List Replacement.InterleavedCalls.Frame)
+    (unreachable : List Replacement.InterleavedCalls.Instruction) (codeAddress : Nat → X86Immediate.Word)
+    (program bodyProgram : List FieldProgram.Instruction) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (callerContinuation : List Replacement.InterleavedCalls.Instruction) (regionCells : NativeCells.Cell → Prop)
+    (used : Fin 4 → Bool) (displacements : Fin (NativeFrameJIT.callees used).length → X86Load.Displacement)
+    (cells : X86Load.Slot → NativeCells.Cell) {middle published trace suffix}
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (related : FieldProgram.SchedulerRelated continuations selector.resource physical)
+    (ready : X86Program.GlobalReady FieldProgram.native physical)
+    (head : ((ThreadScheduling.view selector.resource).control reader).code = .exit :: unreachable)
+    (stackFrames : ((ThreadScheduling.view selector.resource).control reader).frames = sourceFrame :: frames)
+    (savedRegisters : sourceFrame.native.registers = TypedFields.nativeRegisters caller)
+    (compiled : sourceFrame.code = FieldProgram.code program callerContinuation)
+    (returnSite : codeAddress sourceFrame.native.returnPC = caller.pc + 5)
+    (callFetched : X86Control.FetchedCall (X86Store.view before owner caller) offset)
+    (callStack : caller.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : caller.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (headerImage : X86Store.HeaderFetched (X86Store.view (X86Store.callIssue before owner caller offset ret).1 owner
+      (X86Store.callIssue before owner caller offset ret).2))
+    (headerSeparate : X86Store.HeaderSeparate (X86Store.callIssue before owner caller offset ret).2 saved)
+    (slotSafe : NativeCells.OtherProtected (X86Store.frameCells saved ret) owner before)
+    (consistent : ∀ one ∈ NativeFrameJIT.calleeSlots used displacements, ∀ two ∈ NativeFrameJIT.calleeSlots used displacements,
+      cells one = cells two → (X86Store.callFrame before owner caller offset saved ret).2.registers one.1 =
+        (X86Store.callFrame before owner caller offset saved ret).2.registers two.1)
+    (resolved : ∀ slot ∈ NativeFrameJIT.calleeSlots used displacements,
+      (X86Store.callFrame before owner caller offset saved ret).2.registers X86Control.rbp + slot.2.value = NativeCells.address (cells slot))
+    (calleeSafe : NativeCells.OtherProtected (X86Saved.region (NativeFrameJIT.calleeSlots used displacements) cells) owner
+      (X86Store.callFrame before owner caller offset saved ret).1)
+    (saveImage : X86Program.Image owner (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (X86Store.callFrame before owner caller offset saved ret))
+    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (X86Store.callFrame before owner caller offset saved ret).2.pc)
+    (saveSeparate : X86Program.Separated (X86Store.callFrame before owner caller offset saved ret).2.pc
+      (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (bodyReady : X86Program.GlobalReady FieldProgram.native (X86Program.replaceContext background owner bodyProgram
+      (X86Program.run owner (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+        (X86Store.callFrame before owner caller offset saved ret))))
+    (body : Execution (X86Program.ScheduledStep FieldProgram.native) (X86Program.replaceContext background owner bodyProgram
+      (X86Program.run owner (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+        (X86Store.callFrame before owner caller offset saved ret))) trace middle)
+    (fence : X86TSO.Step middle.memory (some (.fence owner)) published)
+    (later : Execution (X86Program.ScheduledStep FieldProgram.native) {middle with memory := published} suffix physical)
+    (arrived : reader = X86Program.destination suffix (X86Program.destination trace owner))
+    (calleeWriters : ∀ event ∈ X86Program.scheduledMemoryTrace trace ++ X86Program.scheduledMemoryTrace suffix,
+      ConcurrentFields.Written (NativeCells.Away (X86Saved.region (NativeFrameJIT.calleeSlots used displacements) cells))
+        (some (NativeCells.logicalEvent event)))
+    (slotWriters : ∀ event ∈ X86Program.trace owner
+      (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (X86Store.callFrame before owner caller offset saved ret) ++ X86Program.scheduledMemoryTrace trace ++
+        X86Program.scheduledMemoryTrace suffix,
+      ConcurrentFields.Written (NativeCells.Away (X86Store.frameCells saved ret)) (some (NativeCells.logicalEvent event)))
+    (frameUntouched : ∀ instruction ∈ bodyProgram, X86Saved.Unwritten X86Control.rbp (FieldProgram.native instruction))
+    (unusedUntouched : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+      ImmediateJIT.registerMap register ∉ NativeFrameJIT.callees used →
+      ∀ instruction ∈ bodyProgram, X86Saved.Unwritten (ImmediateJIT.registerMap register) (FieldProgram.native instruction))
+    (restoreImage : X86Program.Image reader (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (physical.memory, (physical.contexts reader).2))
+    (restoreFits : X86Program.Fits (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) (physical.contexts reader).2.pc)
+    (restoreSeparate : X86Program.Separated (physical.contexts reader).2.pc
+      (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (epilogueImage : X86Store.ReturnFetched (X86Store.view physical.memory reader
+      {(physical.contexts reader).2 with pc := ((physical.contexts reader).2.pc + BitVec.ofNat 64
+        (X86Program.bytes (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)).length)}))
+    (codeSafe : NativeCells.Protected regionCells physical.memory)
+    (oldCode : ∀ cell, X86Program.globalCode FieldProgram.native physical cell → regionCells cell)
+    (newCode : ∀ cell, X86Program.codeCells (caller.pc + 5) (program.map FieldProgram.native) cell → regionCells cell)
+    (callerImage : X86Program.Image reader (program.map FieldProgram.native) (physical.memory, {(physical.contexts reader).2 with pc := caller.pc + 5}))
+    (callerFits : X86Program.Fits (program.map FieldProgram.native) (caller.pc + 5))
+    (callerSeparate : X86Program.Separated (caller.pc + 5) (program.map FieldProgram.native)) :
+    let initial := X86Store.callFrame before owner caller offset saved ret
+    let saves := X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
+    let restores := X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
+    let prefixTrace := [.store owner ret (caller.pc + 5), .store owner saved (caller.registers X86Control.rbp)] ++
+      X86Program.trace owner saves initial
+    let suffixTrace := X86Program.trace reader restores (physical.memory, (physical.contexts reader).2) ++
+      [.load reader saved (caller.registers X86Control.rbp), .load reader ret (caller.pc + 5)]
+    let restored := restoreNative physical reader used displacements cells
+    let actual := X86Store.frameReturn restored.1 reader restored.2
+    let returned := restoredReturnState physical reader program used displacements cells
+    ∃ next,
+      Execution (X86Store.NativeStep owner) (before, caller) prefixTrace (X86Program.run owner saves initial) ∧
+      Execution X86TSO.Step before
+        (prefixTrace ++ X86Program.scheduledMemoryTrace trace ++ [.fence owner] ++
+          X86Program.scheduledMemoryTrace suffix ++ suffixTrace) returned.memory ∧
+      Execution (X86Store.NativeStep reader) (physical.memory, (physical.contexts reader).2) suffixTrace actual ∧
+      ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live selector
+        (some (.machine (.program (selector.resource.running reader) (.exit reader sourceFrame.native.returnPC)))) next ∧
+      ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed selector
+        (some (.machine (.program (selector.resource.running reader) (.exit reader sourceFrame.native.returnPC)))) next ∧
+      RuleSelection.WellFormed next ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next.resource ∧
+      FieldProgram.SchedulerRelated (put continuations (selector.resource.running reader) callerContinuation) next.resource returned ∧
+      X86Program.GlobalReady FieldProgram.native returned ∧ NativeCells.Protected regionCells returned.memory ∧
+      (returned.contexts reader).2.pc = codeAddress sourceFrame.native.returnPC ∧
+      (returned.contexts reader).2.registers X86Control.rbp = caller.registers X86Control.rbp ∧
+      (returned.contexts reader).2.registers X86Control.rsp = caller.registers X86Control.rsp ∧
+      (next.resource.threads (selector.resource.running reader)).control.frames = frames ∧
+      (next.resource.threads (selector.resource.running reader)).control.code = sourceFrame.code ∧
+      next.active = selector.active ∧ next.queued = selector.queued ∧ next.origins = selector.origins ∧ next.resident = selector.resident ∧
+      (next.resource.threads (selector.resource.running reader)).control.pc = sourceFrame.native.returnPC ∧
+      next.resource.running = selector.resource.running := by
+  let initial := X86Store.callFrame before owner caller offset saved ret
+  let slots := NativeFrameJIT.calleeSlots used displacements
+  let saves := X86Saved.stores X86Control.rbp slots cells
+  let restored := restoreNative physical reader used displacements cells
+  obtain ⟨_, saveExec, restoreExec, memory, frameSame, fourSaved, others, _, advance⟩ :=
+    NativeFrameJIT.scheduled_callee_execution FieldProgram.native used displacements cells owner reader initial background bodyProgram
+      arrived consistent resolved calleeSafe saveImage saveFits saveSeparate bodyReady body fence later calleeWriters
+      frameUntouched unusedUntouched restoreImage restoreFits restoreSeparate
+  change restored.1 = physical.memory at memory
+  change restored.2.pc = (physical.contexts reader).2.pc + BitVec.ofNat 64
+    (X86Program.bytes (X86Saved.loads X86Control.rbp slots cells)).length at advance
+  have prefixExec := X86Store.call_frame_execution before owner caller offset saved ret callFetched callStack headerStack headerImage headerSeparate
+  have nativePrefix := prefixExec.append (X86Store.physical_execution saveExec)
+  have middleReady := (X86Program.scheduled_execution bodyReady body).1
+  have fenceStep : X86Program.ScheduledStep FieldProgram.native middle (some (.memory (.fence owner))) {middle with memory := published} :=
+    .data (.environment middle published _ fence (by trivial))
+  have laterReady := (X86Program.scheduled_step middleReady fenceStep).1
+  have beforeFence := (X86Store.memory_execution saveExec).append (X86Program.scheduled_memory_execution bodyReady body)
+  have afterFence := X86Program.scheduled_memory_execution laterReady later
+  have slotsShape := X86Store.call_frame_slots caller saved ret callStack headerStack
+  have words := X86Store.call_frame_memory_published_slots before owner caller offset saved ret slotsShape.2.1 slotSafe beforeFence
+    (fun event member => slotWriters event (List.mem_append_left _ member)) fence afterFence
+    (fun event member => slotWriters event (List.mem_append_right _ member))
+  have initialPointer : initial.2.registers X86Control.rbp = NativeCells.address saved := by
+    simpa [initial, X86Store.callFrame, X86Store.frameHeader, X86Store.callIssue, X86Store.pushIssue, X86Store.copyNext,
+      X86Store.view, X86Control.execute, put, X86Control.rbp, X86Control.rsp] using headerStack
+  have pointer : restored.2.registers X86Control.rbp = NativeCells.address saved := frameSame.trans initialPointer
+  have four : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+      restored.2.registers (ImmediateJIT.registerMap register) = caller.registers (ImmediateJIT.registerMap register) := by
+    intro register lower upper
+    exact (fourSaved register lower upper).trans
+      (NativeFrameJIT.call_frame_callee_registers before owner caller offset saved ret register lower upper)
+  have callers : ∀ register : Fin 11, register.val < 6 →
+      restored.2.registers (ImmediateJIT.registerMap register) = (physical.contexts reader).2.registers (ImmediateJIT.registerMap register) := by
+    intro register small
+    exact others _ (fun member => by have domain := NativeFrameJIT.callee_source_domain used register member; omega)
+  have savedRead : X86TSO.read restored.1 reader saved = caller.registers X86Control.rbp := by rw [memory]; exact (words.2 reader).1
+  have retRead : X86TSO.read restored.1 reader ret = caller.pc + 5 := by rw [memory]; exact (words.2 reader).2
+  have registers := (native_return_registers restored.1 reader restored.2 caller saved ret pointer slotsShape.1 savedRead four).trans
+    (return_registers_callers caller (physical.contexts reader).2 restored.2 callers)
+  have fetched : X86Store.ReturnFetched (X86Store.view restored.1 reader restored.2) := by
+    intro index small
+    change NativeCells.cpuBytes restored.1 reader (restored.2.pc + BitVec.ofNat 64 index).toNat = _
+    rw [memory, advance]
+    exact epilogueImage index small
+  have nativeExit := X86Store.frame_return_execution restored.1 reader restored.2 saved ret fetched pointer slotsShape.1
+  rw [savedRead, retRead] at nativeExit
+  have effects := X86Store.frame_return_effects restored.1 reader restored.2 saved ret pointer slotsShape.1
+  have finalPC := effects.2.1.trans retRead
+  obtain ⟨resource, action, nextTyped, nextRelated, nextReady, pc, popped, code, sourcePC⟩ :=
+    return_endpoint schema live authority components selector.resource physical reader caller (X86Store.frameReturn restored.1 reader restored.2)
+      sourceFrame frames unreachable codeAddress program continuations callerContinuation regionCells certified typed related ready head
+      stackFrames savedRegisters compiled returnSite registers memory finalPC codeSafe oldCode newCode callerImage callerFits callerSeparate
+  let next := ThreadScheduling.withResource selector resource
+  have nativeSuffix := (X86Store.physical_execution restoreExec).append nativeExit
+  have physicalRun := (X86Store.native_memory_execution nativePrefix).append
+    ((X86Program.scheduled_memory_execution bodyReady body).append
+      (Execution.cons fence (afterFence.append (X86Store.native_memory_execution nativeSuffix))))
+  refine ⟨next, nativePrefix, ?_, nativeSuffix,
+    .background selector _ resource action True.intro, .background selector _ resource action True.intro,
+    ThreadScheduling.rule_resource_wellformed selector resource wf, nextTyped, nextRelated, nextReady, ?_, pc, ?_, ?_, popped, code,
+    rfl, rfl, rfl, rfl, sourcePC, ThreadScheduling.program_running action⟩
+  · simpa only [restoredReturnState, X86Program.replaceContext, List.append_assoc] using physicalRun
+  · change NativeCells.Protected regionCells restored.1
+    rw [memory]
+    exact codeSafe
+  · unfold restoredReturnState
+    rw [X86Program.replace_context]
+    exact effects.2.2.1.trans savedRead
+  · unfold restoredReturnState
+    rw [X86Program.replace_context]
+    exact effects.2.2.2.1.trans slotsShape.2.2
+
 end Replacement.EBPFOS.FrameGlobal

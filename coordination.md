@@ -10501,3 +10501,33 @@ edit, audit, extra lane, invented case5 argv or foreign kernel edit.
 Full committed-source job1148 / trial1795310140089624197 ona5a56b4a55
 PASS165targets rc0,01:15:40–01:15:47UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before publication.
+
+## KOPS: complete captured migrating frame roundtrip, 2026-11-22
+
+Added five theorems (three Core, two instances), 163 Lean files /1631
+theorem+lemma. FrameGlobal.captured_migrating_return joins actual cross-CPU
+callee restoration and BOTH published header words to captured source EXIT
+from PRE-LOAD relatedness. FrameRoundTrip.captured_migrating_roundtrip now
+constructs source entry/body/frame/EXIT from BEFORE CALL. Arbitrary old all-CPU
+field/TSO/migration histories run on BOTH sides of the SAME actual original
+issuing-CPU fence; destination follows the actual context trace and retains
+the original source owner. FIFOs stay physical CPU-owned; no fence or native
+context-switch instruction is invented.
+Result: exact issuing-CPU native prefix, same projected physical history with
+original owner publication, destination native suffix; identical live/fixed
+whole source histories; actual global returned relation/typing/ALLCPUReady/
+code protection; native callerPC+5/RBP/RSP, source callerPC+1/frames/code/
+continuation, exact captures with only CALL advancing localState once.
+All four callee registers and both header words are DERIVED. Same initial
+code images plus derived scheduled PC/code preservation supply restore/
+epilogue/caller fetches; no post-body image/source state/frame/register/EXIT/
+code-coverage oracle in the full roundtrip. Named actual image/slot/writer/
+type/trace/fence and compiler bindings remain explicit proof premises.
+Focused Core.X86Store/X86Program and EBPFOS.FrameGlobal/FrameRoundTrip
+--wfail PASS; mapping code/test/gap rows and code-map updated. Full committed
+source proof validation follows before push. Real native context-switch
+implementation, raw source bytes, actual compiler/JIT emission, extended
+prologue/privateRAM/fault/I-cache remain open; this conditional ordinary
+frame fragment does not close all five concrete gaps. No image/kernel/
+native/guest/census build/run, runtime check/gate/refusal, design/paper edit,
+audit, extra lane or invented case5 input; foreign kernel diff untouched.
