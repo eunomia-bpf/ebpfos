@@ -1030,6 +1030,10 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(complete['zero_option_entries'], 1)
             self.assertEqual(complete['complete_option_records'], 2)
             self.assertEqual(complete['exact_reliance_counts'], dict(A=1,B=0,C=1,D=0,E=0,F=0))
+            partial = tiers.project_census_scopes('logged-five', census, root/'scope', 'ABCDE')
+            self.assertEqual(partial['exact_reliance_counts'], dict(A=1,B=0,C=1,D=0,E=0,F=None))
+            self.assertEqual(partial['zero_logged_option_entries'], 1)
+            self.assertIsNone(partial['zero_option_entries'])
             # LEVEL1 is a valid proof request, but success pops its history.
             # Its statistics cannot establish zero option reliance.
             (census/'diagnostics.json').write_text(json.dumps([

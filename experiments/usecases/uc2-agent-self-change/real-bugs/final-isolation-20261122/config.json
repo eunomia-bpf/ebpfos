@@ -4,5 +4,17 @@
   "census": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
   "out": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122",
   "producer_job": 1942,
-  "producer_trial": "1795333635984954429"
+  "producer_trial": "1795333635984954429",
+  "reader_job": 1972,
+  "reader_trial": "1795350927939134207",
+  "producer_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "reader_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
 }

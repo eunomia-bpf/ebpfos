@@ -156,10 +156,11 @@ def project(source, entries, out, frozen=None):
         fully_proven='not inferred from option metadata; retains the original proof definition')
 
 
-def project_census_scopes(label, census, out):
+def project_census_scopes(label, census, out, logged_options=OPTIONS):
     """Read named option-use notes; missing success traces remain unknown."""
     from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
     census, out = Path(census), Path(out)/label
+    logged_options = set(logged_options)
     out.mkdir(parents=True, exist_ok=True)
     rows = json.loads((census/'diagnostics.json').read_text())
     records, combinations = [], Counter()
@@ -171,7 +172,8 @@ def project_census_scopes(label, census, out):
         level = int(row.get('log_level') or 0)
         complete = (row['status'] == 'verified' and bool(level & 2 and level & 8)
                     and row.get('log_truncated') is False and bool((row.get('diagnostic') or '').strip()))
-        combination = '+'.join(observed) or ('none' if complete else 'unrecorded')
+        combination = '+'.join(observed) or ('none' if complete and logged_options == OPTIONS
+                                            else 'no_logged_options' if complete else 'unrecorded')
         combinations[row['status'], combination] += 1
         if row['status'] == 'verified':
             records.append(dict(diagnostic_row=index, object=row['object'], function=row['function'],
@@ -186,7 +188,8 @@ def project_census_scopes(label, census, out):
         observed_entry_uses=sum(option in r['observed_entry_options'].split('+') for r in records),
         observed_program_uses=sum(option in r['observed_program_options'].split('+') for r in records),
         exact_reliance_count=(sum(option in r['observed_program_options'].split('+') for r in records)
-                              if records and all(r['option_record'] == 'complete' for r in records) else None),
+                              if option in logged_options and records and
+                              all(r['option_record'] == 'complete' for r in records) else None),
         complete_option_records=sum(r['option_record'] == 'complete' for r in records),
         metadata_present_entries=(sum(r['source_invariant_metadata'] for r in records) if option == 'B' else None))
         for option in sorted(OPTIONS)]
@@ -200,7 +203,9 @@ def project_census_scopes(label, census, out):
         verified_truncated_logs=sum(bool(r['log_truncated']) for r in records),
         verified_log_levels=dict(Counter(str(r['log_level']) for r in records)),
         zero_option_entries=(sum(r['option_record'] == 'complete' and not r['observed_program_options'] for r in records)
-                             if any(r['option_record'] == 'complete' for r in records) else None),
+                             if logged_options == OPTIONS and any(r['option_record'] == 'complete' for r in records) else None),
+        zero_logged_option_entries=sum(r['option_record'] == 'complete' and not r['observed_program_options'] for r in records),
+        logged_options=sorted(logged_options), unrecorded_options=sorted(OPTIONS-logged_options),
         complete_option_records=sum(r['option_record'] == 'complete' for r in records),
         exact_reliance_counts=({r['option']: r['exact_reliance_count'] for r in options}
                               if records and all(r['option_record'] == 'complete' for r in records) else None),
@@ -278,6 +283,8 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--trusted-remainder', action='store_true',
                         help='account for retained census non-verdicts beside classified refusals')
+    parser.add_argument('--logged-options', default='ABCDEF',
+                        help='options whose use notes this retained kernel emits; others remain unknown')
     args = parser.parse_args()
     if args.dry_run:
         print(json.dumps(dict(source=str(args.source) if args.source else None,
@@ -287,8 +294,9 @@ def main():
     if args.census:
         def one(spec):
             label, path = spec.split('=', 1)
-            reader = project_census_remainder if args.trusted_remainder else project_census_scopes
-            return reader(label, path, args.out)
+            if args.trusted_remainder:
+                return project_census_remainder(label, path, args.out)
+            return project_census_scopes(label, path, args.out, args.logged_options)
         with thread_map(one, args.census) as results:
             print(json.dumps(list(results), sort_keys=True))
         return

@@ -1,0 +1,120 @@
+{
+  "requested_pairs": 103,
+  "version_slots": 206,
+  "retained_slots": 162,
+  "entry_variants": 168,
+  "census_rows": 168,
+  "unmatched_diagnostics": 0,
+  "counts": [
+    {
+      "unit": "entry_variant",
+      "version": "old",
+      "status": "incomplete",
+      "count": 6
+    },
+    {
+      "unit": "entry_variant",
+      "version": "old",
+      "status": "load_infrastructure",
+      "count": 29
+    },
+    {
+      "unit": "entry_variant",
+      "version": "old",
+      "status": "rejected",
+      "count": 38
+    },
+    {
+      "unit": "entry_variant",
+      "version": "old",
+      "status": "verified",
+      "count": 11
+    },
+    {
+      "unit": "entry_variant",
+      "version": "new",
+      "status": "incomplete",
+      "count": 5
+    },
+    {
+      "unit": "entry_variant",
+      "version": "new",
+      "status": "load_infrastructure",
+      "count": 40
+    },
+    {
+      "unit": "entry_variant",
+      "version": "new",
+      "status": "rejected",
+      "count": 28
+    },
+    {
+      "unit": "entry_variant",
+      "version": "new",
+      "status": "verified",
+      "count": 11
+    },
+    {
+      "unit": "version_slot",
+      "version": "old",
+      "status": "incomplete",
+      "count": 6
+    },
+    {
+      "unit": "version_slot",
+      "version": "old",
+      "status": "load_infrastructure",
+      "count": 29
+    },
+    {
+      "unit": "version_slot",
+      "version": "old",
+      "status": "rejected",
+      "count": 35
+    },
+    {
+      "unit": "version_slot",
+      "version": "old",
+      "status": "unrecorded",
+      "count": 22
+    },
+    {
+      "unit": "version_slot",
+      "version": "old",
+      "status": "verified",
+      "count": 11
+    },
+    {
+      "unit": "version_slot",
+      "version": "new",
+      "status": "incomplete",
+      "count": 5
+    },
+    {
+      "unit": "version_slot",
+      "version": "new",
+      "status": "load_infrastructure",
+      "count": 37
+    },
+    {
+      "unit": "version_slot",
+      "version": "new",
+      "status": "rejected",
+      "count": 28
+    },
+    {
+      "unit": "version_slot",
+      "version": "new",
+      "status": "unrecorded",
+      "count": 22
+    },
+    {
+      "unit": "version_slot",
+      "version": "new",
+      "status": "verified",
+      "count": 11
+    }
+  ],
+  "census": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
+  "scope": "Saved normal loads only; infrastructure, incomplete and unrecorded remain unknown. Entry variants and requested version slots have separate denominators; different old/new failure counts do not establish defect-selective rejection."
+}
