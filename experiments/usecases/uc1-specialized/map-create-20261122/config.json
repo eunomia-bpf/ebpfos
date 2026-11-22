@@ -24,7 +24,7 @@
   "component_memory_gib": 12,
   "component_scope": "Only one map_create source compilation; baseline facts from retained inputs; target binding separately for Native/AOT. No tool/kernel/Native/image/observer rebuild.",
   "planned_packages": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/{native,aot}",
-  "guest_status": "not executed; actual global link and case4 after producer",
+  "guest_status": "four actual case4 jobs queued; component preparation is not publication evidence",
   "evidence_reader": {
     "job": 1962,
     "trial": "1795347673350733269",
@@ -93,7 +93,7 @@
       "dry_run_log": "results/dry-20261122-case4-map-create-native-same-filesystem.log",
       "dry_run_returncode": 0,
       "requires": "1963 package ready; same-guest global map_create entry link held through case4 child; existing observer and operations package",
-      "status": "prepared; not yet queued; no guest result",
+      "status": "queued after1963 successful component preparation; actual global publication and workload pending",
       "submit_command": [
         "python3",
         "-m",
@@ -128,7 +128,11 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
         "--switch-probe-peer-same-filesystem",
         "switch-run"
-      ]
+      ],
+      "queue": {
+        "job": "2018",
+        "receipt": "/workspaces/store/queue/job-2018/trials/1795389588226426960/receipt.json"
+      }
     },
     {
       "run": "20261122-case4-map-create-native-mixed-filesystems",
@@ -180,7 +184,7 @@
       "dry_run_log": "results/dry-20261122-case4-map-create-native-mixed-filesystems.log",
       "dry_run_returncode": 0,
       "requires": "1963 package ready; same-guest global map_create entry link held through case4 child; existing observer and operations package",
-      "status": "prepared; not yet queued; no guest result",
+      "status": "queued after1963 successful component preparation; actual global publication and workload pending",
       "submit_command": [
         "python3",
         "-m",
@@ -214,7 +218,11 @@
         "--map-create-package",
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
         "switch-run"
-      ]
+      ],
+      "queue": {
+        "job": "2019",
+        "receipt": "/workspaces/store/queue/job-2019/trials/1795389588982886732/receipt.json"
+      }
     },
     {
       "run": "20261122-case4-map-create-aot-same-filesystem",
@@ -268,7 +276,7 @@
       "dry_run_log": "results/dry-20261122-case4-map-create-aot-same-filesystem.log",
       "dry_run_returncode": 0,
       "requires": "1963 package ready; same-guest global map_create entry link held through case4 child; existing observer and operations package",
-      "status": "prepared; not yet queued; no guest result",
+      "status": "queued after1963 successful component preparation; actual global publication and workload pending",
       "submit_command": [
         "python3",
         "-m",
@@ -303,7 +311,11 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/aot",
         "--switch-probe-peer-same-filesystem",
         "switch-run"
-      ]
+      ],
+      "queue": {
+        "job": "2020",
+        "receipt": "/workspaces/store/queue/job-2020/trials/1795389589815239187/receipt.json"
+      }
     },
     {
       "run": "20261122-case4-map-create-aot-mixed-filesystems",
@@ -355,7 +367,7 @@
       "dry_run_log": "results/dry-20261122-case4-map-create-aot-mixed-filesystems.log",
       "dry_run_returncode": 0,
       "requires": "1963 package ready; same-guest global map_create entry link held through case4 child; existing observer and operations package",
-      "status": "prepared; not yet queued; no guest result",
+      "status": "queued after1963 successful component preparation; actual global publication and workload pending",
       "submit_command": [
         "python3",
         "-m",
@@ -389,7 +401,11 @@
         "--map-create-package",
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/aot",
         "switch-run"
-      ]
+      ],
+      "queue": {
+        "job": "2021",
+        "receipt": "/workspaces/store/queue/job-2021/trials/1795389590592586750/receipt.json"
+      }
     }
   ]
 }
