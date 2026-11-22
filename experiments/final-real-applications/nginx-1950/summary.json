@@ -1,0 +1,26 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-nginx",
+  "summary": [
+    {
+      "mode": "nginx.p99",
+      "pairs": 10,
+      "unit": "ms",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 0.8765810209226238,
+      "cost_ratio_min": 0.4361932227829849,
+      "cost_ratio_max": 2.443742824339839
+    },
+    {
+      "mode": "nginx.requests",
+      "pairs": 10,
+      "unit": "requests/s",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.1424121275458832,
+      "cost_ratio_min": 1.0311718608045297,
+      "cost_ratio_max": 1.2113442039077569
+    }
+  ],
+  "arms": 20,
+  "memory_records": 40,
+  "scope": "Read completed producer summary/pairs; preserve every arm and host load, no guest or build. Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies."
+}

@@ -13,7 +13,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 30,
-   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
+   "status": "completed10pairs; published retained results; host contention recorded",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -125,7 +125,14 @@
    },
    "queue_job": 1950,
    "queue_trial": "1795335715809015311",
-   "request": "/workspaces/store/queue/job-1950/trials/1795335715809015311/request.json"
+   "request": "/workspaces/store/queue/job-1950/trials/1795335715809015311/request.json",
+   "returncode": 0,
+   "report": "experiments/final-real-applications/nginx-1950",
+   "worker_log_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
   },
   {
    "id": "applications-database",
@@ -133,7 +140,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 30,
-   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
+   "status": "completed10pairs; published retained results; host contention recorded",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -245,7 +252,14 @@
    },
    "queue_job": 1951,
    "queue_trial": "1795335716576483591",
-   "request": "/workspaces/store/queue/job-1951/trials/1795335716576483591/request.json"
+   "request": "/workspaces/store/queue/job-1951/trials/1795335716576483591/request.json",
+   "returncode": 0,
+   "report": "experiments/final-real-applications/postgres-1951",
+   "worker_log_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
   },
   {
    "id": "applications-redis",

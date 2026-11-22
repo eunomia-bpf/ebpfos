@@ -1,0 +1,35 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-database",
+  "summary": [
+    {
+      "mode": "postgres.latency",
+      "pairs": 10,
+      "unit": "ms",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.058199667212978,
+      "cost_ratio_min": 0.8845243729294842,
+      "cost_ratio_max": 1.2327913279132792
+    },
+    {
+      "mode": "postgres.p99",
+      "pairs": 10,
+      "unit": "ms",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.0162960165952888,
+      "cost_ratio_min": 0.8547137578959915,
+      "cost_ratio_max": 1.1287423585349288
+    },
+    {
+      "mode": "postgres.transactions",
+      "pairs": 10,
+      "unit": "transactions/s",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.0582012058017904,
+      "cost_ratio_min": 0.8845357123746033,
+      "cost_ratio_max": 1.232845905314566
+    }
+  ],
+  "arms": 20,
+  "memory_records": 40,
+  "scope": "Read completed producer summary/pairs; preserve every arm and host load, no guest or build. Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies."
+}

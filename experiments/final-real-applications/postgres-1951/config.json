@@ -1,0 +1,50 @@
+{
+  "producer_job": 1951,
+  "producer_trial": "1795335716576483591",
+  "producer_returncode": 0,
+  "producer_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "reader_job": 1965,
+  "reader_trial": "1795348500972343949",
+  "reader_returncode": 0,
+  "reader_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-database",
+  "command": [
+    "python3",
+    "experiments/perf/attribution/applications.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--run",
+    "20261122-final-real-database",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--apps",
+    "database",
+    "--database",
+    "postgres",
+    "--pairs",
+    "10",
+    "--warmup",
+    "5",
+    "--duration",
+    "30",
+    "--redis-requests",
+    "1000000",
+    "--cpus",
+    "0-3",
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
+  ],
+  "stats_enable_returncodes": {
+    "0": 20
+  },
+  "scope": "10 alternating pairs; all arms retained; existing workload and pair cost definitions; frozen04 images, no build. Host reader does not replay any arm."
+}
