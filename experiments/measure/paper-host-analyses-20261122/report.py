@@ -1,0 +1,250 @@
+"""Read saved definitions, git history, live outcomes and installed x86 code."""
+import argparse
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import csv
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT/'experiments/usecases/component-composition'))
+from alternate import scan
+from tools.aot.link import read_tiers, write_tiers
+from tools.eval.measure import failure_classes, publication_outcome
+from tools.common import thread_map, write_csv
+
+BASE = 'v7.1.8'
+VERSION = 'c6426300d8'
+RUNS = [('01-minimal', '2026-11-19', '7538567c23'),
+        ('02-network', '2026-11-19', VERSION),
+        ('03-filesystems', '2026-11-21', VERSION),
+        ('04-isolation', '2026-11-20', VERSION)]
+TOKENS = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_]\w*|[^\s]', re.S)
+
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', str(ROOT/'kernel'), *args], text=True)
+
+
+def text_at(revision, path):
+    return git('show', revision+':'+path)
+
+
+def bodies(text):
+    found = defaultdict(list)
+    for name, start, end in scan(text):
+        tokens = [m.group() for m in TOKENS.finditer(text[start:end])
+                  if not m.group().startswith(('/*', '//'))]
+        if '{' not in tokens:
+            continue
+        # BPF_CALL_N's first argument is the function's logical C name.
+        if name.startswith('BPF_CALL_') and '(' in tokens:
+            name = tokens[tokens.index('(')+1]
+        found[name].append(tuple(tokens[tokens.index('{'):]))
+    return found
+
+
+def changed_file(item):
+    status, path, version = item
+    old = text_at(BASE, path) if status != 'A' else ''
+    new = text_at(version, path) if status != 'D' else ''
+    before, after = bodies(old), bodies(new)
+    changed = sorted(name for name in before.keys() & after.keys()
+                     if before[name] != after[name])
+    return dict(status=status, file=path, old_functions=len(before), new_functions=len(after),
+        changed_existing=changed, added=sorted(after.keys()-before.keys()),
+        removed=sorted(before.keys()-after.keys()),
+        new_identifiers=sorted(set(re.findall(r'\b[A-Za-z_]\w*\b', new))-
+                               set(re.findall(r'\b[A-Za-z_]\w*\b', old))))
+
+
+def history(version, jobs):
+    changes = [line.split('\t') for line in git('diff', '--no-renames', '--name-status', BASE, version).splitlines()]
+    sources = [(status, path, version) for status, path in changes if path.endswith(('.c', '.h'))]
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        details = list(pool.map(changed_file, sources))
+    return changes, details
+
+
+def kernel_changes(out, jobs):
+    changes, details = history(VERSION, jobs)
+    indexed = {r['file']: r for r in details}
+    write_csv(out/'files.csv', [dict(status=status, file=path,
+        c_function_body_changes=len(indexed.get(path, {}).get('changed_existing', [])),
+        added_c_functions=len(indexed.get(path, {}).get('added', [])),
+        removed_c_functions=len(indexed.get(path, {}).get('removed', []))) for status, path in changes])
+    functions = [dict(file=r['file'], function=name, change=kind)
+        for r in details for key, kind in [('changed_existing', 'existing_body_changed'),
+            ('added', 'added'), ('removed', 'removed')] for name in r[key]]
+    write_tiers(out/'functions.csv', functions)
+    (out/'function-inventory.json').write_text(json.dumps(details, indent=2)+'\n')
+    summary = dict(base=BASE, version=VERSION, changed_files=len(changes),
+        file_statuses=dict(Counter(s for s, _ in changes)),
+        c_and_header_files=len(details),
+        files_changing_existing_c_bodies=sum(bool(r['changed_existing']) for r in details),
+        c_translation_units_changing_existing_bodies=sum(bool(r['changed_existing']) and r['file'].endswith('.c') for r in details),
+        header_files_changing_existing_bodies=sum(bool(r['changed_existing']) and r['file'].endswith('.h') for r in details),
+        changed_existing_file_function_pairs=sum(len(r['changed_existing']) for r in details),
+        added_file_function_pairs=sum(len(r['added']) for r in details),
+        removed_file_function_pairs=sum(len(r['removed']) for r in details),
+        method='Shared alternate.scan C definition spans; compare comment/whitespace-free body tokens for same file/name, preserving strings. Includes inline header bodies; does not preprocess macros/configurations or claim semantic equivalence. git show/diff only; no checkout.')
+    write_csv(out/'results.csv', [dict(metric=k, value=v) for k, v in summary.items() if isinstance(v, int)])
+    return summary
+
+
+def added_definitions(out, jobs):
+    upstream = set(git('ls-tree', '-r', '--name-only', BASE).splitlines())
+    histories = {}
+    for version in sorted({r[2] for r in RUNS}):
+        _, changes = history(version, jobs)
+        histories[version] = {r['file']: r for r in changes}
+    totals, origins = [], []
+    for rung, run, version in RUNS:
+        path = ROOT/'experiments/measure/rungs'/rung/(run+'.csv')
+        rows = [r for r in read_tiers(path) if r['record'] == 'function']
+        counts = Counter()
+        for row in rows:
+            source, name = row['source'], row['function']
+            file = source.removeprefix('/ebpfos/source/')
+            changes = histories[version].get(file, {})
+            names = {name, name.split('.')[0]}
+            evidence = file
+            if source == '/ebpfos/build/./arch/x86/include/generated/asm/syscalls_64.h' and re.fullmatch(r'resolve_\d+', name):
+                category = 'project_syscall_resolver'
+                evidence = 'kernel/ebpfos/rule_tasks.c __SYSCALL macro resolve_##nr'
+            elif source.startswith('/ebpfos/source/') and file not in upstream:
+                category = 'project_added_source_file'
+            elif names.intersection(changes.get('added', [])):
+                category = 'project_added_function_in_upstream_file'
+            elif names.intersection(changes.get('new_identifiers', [])):
+                category = 'unresolved_new_identifier_in_upstream_file'
+            elif file in upstream:
+                category = 'linux_source_origin'
+            elif source == '/ebpfos/build/arch/x86/entry/vdso/vdso64/vdso64-image.c':
+                category = 'linux_generated_vdso'
+                evidence = 'arch/x86/entry/vdso/vdso2c.h generator in upstream'
+            else:
+                category = 'unresolved_source_origin'
+            counts[category] += 1
+            origins.append(dict(rung=rung, kernel=version, function=name, source=source,
+                                origin=category, evidence=evidence))
+        totals.append(dict(rung=rung, kernel=version, denominator=len(rows),
+            project_added=sum(n for k, n in counts.items() if k.startswith('project_')),
+            syscall_resolvers=counts['project_syscall_resolver'],
+            added_source_definitions=counts['project_added_source_file'],
+            added_functions_in_upstream_files=counts['project_added_function_in_upstream_file'],
+            linux_origin=counts['linux_source_origin']+counts['linux_generated_vdso'],
+            unresolved=sum(n for k, n in counts.items() if k.startswith('unresolved_'))))
+    write_csv(out/'results.csv', totals)
+    write_tiers(out/'definitions.csv', origins)
+    return dict(base=BASE, configurations=totals,
+        method='Join published denominator function/source rows to version-specific git file additions and named C function additions. Generated syscall resolver provenance is the rule_tasks.c macro. Linux-origin includes changed existing bodies; unresolved new identifiers are reported separately. Official denominator unchanged.')
+
+
+def live_failures(out, jobs):
+    from tools.eval.live_summary import folders, read
+    totals, failures, actual = [], [], []
+    for rung, run, _ in [RUNS[1], RUNS[3]]:
+        report = ROOT/'experiments/measure/rungs'/rung/run
+        source = report.with_suffix('.csv')
+        rows = [r for r in read_tiers(source) if r['record'] == 'function']
+        raw = Path(json.loads((report/'result.json').read_text())['raw'])
+        for group in failure_classes(rows, include_live=True):
+            failures.append(dict(rung=rung, **group, raw=str(raw)))
+        counts = Counter('published_and_restored' if r.get('live_replaceable') == '1' else
+            'observed_error' if r.get('live_cause', '').startswith(('load_error:', 'native_load_error:')) else
+            'missing_evidence' for r in rows)
+        totals.append(dict(rung=rung, denominator=len(rows),
+            **{key: counts[key] for key in ('published_and_restored', 'observed_error', 'missing_evidence')}))
+        for arm in ('runtime', 'aot'):
+            def one(folder):
+                receipt = folder/'run/transaction.json.gz'
+                if not receipt.is_file():
+                    return []
+                data = json.loads(read(receipt))
+                found = []
+                for function in data.get('functions', []):
+                    _, outcome = publication_outcome(function)
+                    if outcome['value'] != 1:
+                        found.append(dict(rung=rung, arm=arm, batch=folder.name,
+                            function=function['function'], tier=function['tier'], cause=outcome['cause'],
+                            transaction_returncode=data.get('returncode'), raw=str(receipt)))
+                return found
+            with thread_map(one, folders(raw/'live', arm, []), jobs=jobs) as mapped:
+                actual.extend(row for group in mapped for row in group)
+    write_csv(out/'results.csv', totals)
+    write_csv(out/'failure-classes.csv', failures)
+    write_tiers(out/'leaf-outcomes.csv', actual, fieldnames=['rung', 'arm', 'batch', 'function', 'tier', 'cause', 'transaction_returncode', 'raw'])
+    groups = Counter((r['rung'], r['arm'], r['cause']) for r in actual)
+    write_csv(out/'leaf-classes.csv', [dict(rung=r, arm=a, cause=c, entries=n) for (r, a, c), n in sorted(groups.items())])
+    return dict(configurations=totals, leaf_entries_without_success=len(actual),
+        method='Reuse measure.failure_classes on published rows and publication_outcome on saved leaves, with live_summary.folders selecting retained leaf halves. Same failure-class schema for network and isolation. Missing coverage notes on positive publications are not failed publications. Entry/arm counts are separate from unique denominator definitions.')
+
+
+def disassembly(out, jobs, tree):
+    from tools.aot.tree import wait_and_build
+    marker = tree/'raw/04-isolation-restored.marker'
+    wait_and_build(tree, '04-isolation', marker, out/'restore-wait', wait_only=True)
+    image = tree/'inputs/aot.vmlinux'
+    counts, functions, samples = Counter(), defaultdict(Counter), []
+    current = ''
+    command = ['llvm-objdump-18', '-d', '--no-show-raw-insn', str(image)]
+    with gzip.open(out/'disassembly.txt.gz', 'wt') as raw:
+        with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+            for line in proc.stdout:
+                raw.write(line)
+                header = re.match(r'^[0-9a-f]+ <(.+)>:', line.strip())
+                if header:
+                    current = header[1]
+                insn = re.match(r'^\s*([0-9a-f]+):\s+(call\w*)\s+(.+)', line)
+                if not insn:
+                    continue
+                operand = insn[3]
+                kind = 'indirect' if operand.startswith('*') else 'direct'
+                counts[kind] += 1
+                functions[current][kind] += 1
+                if len(samples) < 80 or current in ('do_syscall_64', 'x64_sys_call'):
+                    samples.append(dict(function=current, address=insn[1], kind=kind, instruction=insn[2]+' '+operand))
+            diagnostic = proc.stderr.read()
+            code = proc.wait()
+            (out/'objdump.stderr').write_text(diagnostic)
+            if code:
+                raise subprocess.CalledProcessError(code, command)
+    write_csv(out/'results.csv', [dict(kind=k, calls=counts[k]) for k in ('direct', 'indirect')])
+    write_tiers(out/'functions.csv', [dict(function=f, direct=c['direct'], indirect=c['indirect']) for f, c in sorted(functions.items())])
+    write_csv(out/'samples.csv', samples)
+    stat = image.stat()
+    return dict(image=str(image), size=stat.st_size, mtime_ns=stat.st_mtime_ns, command=command,
+        calls=dict(counts), functions_with_calls=len(functions),
+        limitation='Static x86 call-site inventory only, not dynamic counts. Native Linux callbacks and compiler indirect boundaries may also be indirect; inspect their callers before attributing all indirect calls to syscall task-table dispatch. No claim of execution or absence of other indirection from a selected sample.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly'])
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
+    parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(mode=args.mode, out=str(args.out), guest=False, build=False,
+            inputs='retained published rows, git history and raw transactions; disassembly waits04 marker', jobs=args.jobs)))
+        return
+    args.out.mkdir(parents=True, exist_ok=True)
+    if args.mode == 'disassembly':
+        summary = disassembly(args.out, args.jobs, args.tree)
+    else:
+        summary = globals()[args.mode.replace('-', '_')](args.out, args.jobs)
+    (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()

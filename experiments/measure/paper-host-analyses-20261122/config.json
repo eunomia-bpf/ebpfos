@@ -1,0 +1,70 @@
+{
+  "question": "Prompt item9 host-only analyses; census2547 report already published05812a534f",
+  "jobs": [
+    {
+      "mode": "kernel-changes",
+      "command": [
+        "python3",
+        "experiments/measure/paper-host-analyses-20261122/report.py",
+        "kernel-changes",
+        "--out",
+        "experiments/measure/paper-host-analyses-20261122/kernel-changes"
+      ],
+      "group": "light",
+      "priority": 5,
+      "memory_gib": 4,
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-paper-host-kernel-changes-20261122.log",
+      "status": "prepared; no execution result"
+    },
+    {
+      "mode": "added-definitions",
+      "command": [
+        "python3",
+        "experiments/measure/paper-host-analyses-20261122/report.py",
+        "added-definitions",
+        "--out",
+        "experiments/measure/paper-host-analyses-20261122/added-definitions"
+      ],
+      "group": "light",
+      "priority": 5,
+      "memory_gib": 4,
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-paper-host-added-definitions-20261122.log",
+      "status": "prepared; no execution result"
+    },
+    {
+      "mode": "live-failures",
+      "command": [
+        "python3",
+        "experiments/measure/paper-host-analyses-20261122/report.py",
+        "live-failures",
+        "--out",
+        "experiments/measure/paper-host-analyses-20261122/live-failures"
+      ],
+      "group": "light",
+      "priority": 5,
+      "memory_gib": 4,
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-paper-host-live-failures-20261122.log",
+      "status": "prepared; no execution result"
+    },
+    {
+      "mode": "disassembly",
+      "command": [
+        "python3",
+        "experiments/measure/paper-host-analyses-20261122/report.py",
+        "disassembly",
+        "--out",
+        "experiments/measure/paper-host-analyses-20261122/disassembly"
+      ],
+      "group": "light",
+      "priority": -1,
+      "memory_gib": 4,
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-paper-host-disassembly-20261122.log",
+      "status": "prepared; no execution result"
+    }
+  ],
+  "scope": "No guest or build. Git diff/show without checkout. Disassembly waits for04 restored marker; real-application/isolation jobs keep priority."
+}
