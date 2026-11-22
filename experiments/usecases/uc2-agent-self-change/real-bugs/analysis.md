@@ -640,3 +640,40 @@ can recover the finished observations without another compile or guest run.
 Jobs 147/148 prepared E4/E7 through the updated shared extraction path, and
 149/150 completed their normal-load runs. Scope execution and measured gains
 remain separate from those admission results.
+
+## Restored01 compiled-input retention, 2026-11-22
+
+Question: which already-compiled versions in the103-pair manifest can be loaded
+on the final kernel without compiling again, after01 inputs are replaced?
+The01 set was restored at07:27;1931 runs its own7538567c23 census. Retention
+job1938/trial1795332998405757706 completed07:36:43 with rc0. It copied compiled
+objects, loader maps and referenced data to
+`/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/`,
+rebased every map reference and inventoried the copy in
+`raw/real-fixes-retained-plan-20261122.json`. Sources/IR were not copied;
+no compiler, kernel/image build, guest load or bug-version execution ran.
+
+| Retention observation | Count |
+| --- | ---: |
+| Requested function pairs / old-new slots | 103 /206 |
+| Slots with retained normal-load inputs | 162 |
+| Slots without an observed loadable package | 44 |
+| Source loader-map paths visited | 479 |
+| Distinct compiled object files retained, including controls | 350 |
+| Data files retained before rewritten maps | 2060 |
+| Source bytes copied before rewritten maps | 21456778 |
+
+Input aliases are resolved before copying;756 `.o` paths in the real-fix input
+tree plus an external control reference do not denote757 distinct objects.
+The162/44 split is input availability, not verifier verdicts. Missing versions
+are preserved in [retained-20261122.csv](retained-20261122.csv), with no rebuild
+or source-recovery substitute. Original historical outcome tables above are
+not relabelled as final-kernel measurements. Host1939 passes the existing
+measurement-I/O node in3.72s, including copy/rebase/source-preservation checks.
+Both1938 and1939 have zero CC/LD/AR worker lines.
+
+The only restore handoff is now `raw/01-minimal-work-done.marker`, written
+after all01 consumers, including1931 and its row publication, have ended.
+It has not been created. Job1937 uses the04 restored marker and requires
+no01 inputs. Later real-fix verdict jobs will use the raw copy and the final
+04 kernel; retention alone establishes no old/new admission outcome.

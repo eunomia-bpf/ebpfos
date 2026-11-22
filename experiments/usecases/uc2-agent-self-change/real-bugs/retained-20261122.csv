@@ -1,0 +1,207 @@
+pair,commit,function,version,status,loader_maps
+0,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,old,normal-load inputs present,3
+0,b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,new,normal-load inputs present,3
+1,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,old,normal-load inputs present,3
+1,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,new,normal-load inputs present,3
+2,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,old,normal-load inputs present,3
+2,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,new,normal-load inputs present,3
+3,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,old,normal-load inputs present,3
+3,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,new,normal-load inputs present,3
+4,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,old,normal-load inputs present,3
+4,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,new,normal-load inputs present,3
+5,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,old,retained objects not yet observed,0
+5,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,new,retained objects not yet observed,0
+6,d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,old,normal-load inputs present,3
+6,d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,new,normal-load inputs present,3
+7,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,old,retained objects not yet observed,0
+7,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,new,retained objects not yet observed,0
+8,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,old,retained objects not yet observed,0
+8,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,new,retained objects not yet observed,0
+9,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,old,retained objects not yet observed,0
+9,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,new,retained objects not yet observed,0
+10,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,old,retained objects not yet observed,0
+10,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,new,retained objects not yet observed,0
+11,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,old,retained objects not yet observed,0
+11,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,new,retained objects not yet observed,0
+12,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,old,normal-load inputs present,3
+12,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,new,normal-load inputs present,3
+13,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,old,normal-load inputs present,3
+13,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,new,normal-load inputs present,3
+14,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,old,normal-load inputs present,3
+14,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,new,normal-load inputs present,3
+15,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir,old,normal-load inputs present,3
+15,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir,new,normal-load inputs present,3
+16,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_events_dir,old,normal-load inputs present,3
+16,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_events_dir,new,normal-load inputs present,3
+17,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_iterate,old,normal-load inputs present,3
+17,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_iterate,new,normal-load inputs present,3
+18,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_remove_rec,old,normal-load inputs present,3
+18,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_remove_rec,new,normal-load inputs present,3
+19,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,old,normal-load inputs present,3
+19,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,new,normal-load inputs present,3
+20,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,old,normal-load inputs present,3
+20,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,new,normal-load inputs present,3
+21,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,old,normal-load inputs present,3
+21,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,new,normal-load inputs present,3
+22,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable,old,normal-load inputs present,3
+22,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable,new,normal-load inputs present,3
+23,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_remove_from_context,old,normal-load inputs present,3
+23,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_remove_from_context,new,normal-load inputs present,3
+24,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug,old,normal-load inputs present,3
+24,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug,new,normal-load inputs present,3
+25,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,vmap_range_noflush,old,normal-load inputs present,3
+25,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,vmap_range_noflush,new,normal-load inputs present,3
+26,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals,old,retained objects not yet observed,0
+26,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals,new,retained objects not yet observed,0
+27,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_reg_min_max_vals,old,retained objects not yet observed,0
+27,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_reg_min_max_vals,new,retained objects not yet observed,0
+28,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,old,normal-load inputs present,3
+28,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,new,normal-load inputs present,3
+29,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,old,retained objects not yet observed,0
+29,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,new,retained objects not yet observed,0
+30,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,old,normal-load inputs present,3
+30,882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,new,normal-load inputs present,3
+31,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,old,normal-load inputs present,3
+31,cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,new,normal-load inputs present,3
+32,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,old,retained objects not yet observed,0
+32,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,new,retained objects not yet observed,0
+33,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,old,retained objects not yet observed,0
+33,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,new,retained objects not yet observed,0
+34,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,old,normal-load inputs present,3
+34,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,new,normal-load inputs present,3
+35,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,old,retained objects not yet observed,0
+35,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,new,retained objects not yet observed,0
+36,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches,old,normal-load inputs present,3
+36,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches,new,normal-load inputs present,3
+37,ebefca49e4c69df24ba9307bfe0806230301d5c6,new_kmalloc_cache,old,normal-load inputs present,3
+37,ebefca49e4c69df24ba9307bfe0806230301d5c6,new_kmalloc_cache,new,normal-load inputs present,3
+38,ebefca49e4c69df24ba9307bfe0806230301d5c6,do_kmem_cache_create,old,normal-load inputs present,3
+38,ebefca49e4c69df24ba9307bfe0806230301d5c6,do_kmem_cache_create,new,normal-load inputs present,3
+39,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,old,normal-load inputs present,3
+39,4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,new,normal-load inputs present,3
+40,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback,old,normal-load inputs present,3
+40,4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback,new,normal-load inputs present,3
+41,4c483644d1a7709efe7d1be7dbf88cf4008a7864,filesystems_freeze_callback,old,normal-load inputs present,3
+41,4c483644d1a7709efe7d1be7dbf88cf4008a7864,filesystems_freeze_callback,new,normal-load inputs present,3
+42,4c483644d1a7709efe7d1be7dbf88cf4008a7864,filesystems_thaw_callback,old,normal-load inputs present,3
+42,4c483644d1a7709efe7d1be7dbf88cf4008a7864,filesystems_thaw_callback,new,normal-load inputs present,3
+43,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link,old,normal-load inputs present,3
+43,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link,new,normal-load inputs present,3
+44,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_readlink,old,normal-load inputs present,3
+44,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_readlink,new,normal-load inputs present,3
+45,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release,old,retained objects not yet observed,0
+45,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release,new,retained objects not yet observed,0
+46,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_write,old,retained objects not yet observed,0
+46,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_write,new,retained objects not yet observed,0
+47,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_regex_release,old,retained objects not yet observed,0
+47,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_regex_release,new,retained objects not yet observed,0
+48,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_regex_write,old,retained objects not yet observed,0
+48,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_regex_write,new,retained objects not yet observed,0
+49,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,old,normal-load inputs present,3
+49,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,new,normal-load inputs present,3
+50,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,old,normal-load inputs present,3
+50,02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,new,normal-load inputs present,3
+51,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,old,normal-load inputs present,3
+51,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,new,normal-load inputs present,3
+52,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,old,retained objects not yet observed,0
+52,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,new,retained objects not yet observed,0
+53,43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,old,normal-load inputs present,3
+53,43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,new,normal-load inputs present,3
+54,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,old,normal-load inputs present,3
+54,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,new,normal-load inputs present,3
+55,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free,old,normal-load inputs present,3
+55,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free,new,normal-load inputs present,3
+56,159fdc3e01dca5fdbc412fcd8b239895733a270d,event_enable_trigger_free,old,normal-load inputs present,3
+56,159fdc3e01dca5fdbc412fcd8b239895733a270d,event_enable_trigger_free,new,normal-load inputs present,3
+57,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,old,normal-load inputs present,3
+57,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,new,normal-load inputs present,3
+58,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task,old,normal-load inputs present,3
+58,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task,new,normal-load inputs present,3
+59,ad1cafa1bdaa71da85d71cac053838bbe97852b6,lock_task_sighand,old,normal-load inputs present,3
+59,ad1cafa1bdaa71da85d71cac053838bbe97852b6,lock_task_sighand,new,normal-load inputs present,3
+60,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access,old,normal-load inputs present,4
+60,314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access,new,normal-load inputs present,4
+61,314bd592085c0720ef519f6edbc5f41440ff78d4,check_buffer_access,old,normal-load inputs present,4
+61,314bd592085c0720ef519f6edbc5f41440ff78d4,check_buffer_access,new,normal-load inputs present,4
+62,314bd592085c0720ef519f6edbc5f41440ff78d4,check_tp_buffer_access,old,normal-load inputs present,4
+62,314bd592085c0720ef519f6edbc5f41440ff78d4,check_tp_buffer_access,new,normal-load inputs present,4
+63,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,old,normal-load inputs present,3
+63,aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,new,normal-load inputs present,3
+64,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,old,retained objects not yet observed,0
+64,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,new,retained objects not yet observed,0
+65,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,old,normal-load inputs present,3
+65,fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,new,normal-load inputs present,3
+66,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init,old,normal-load inputs present,3
+66,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init,new,normal-load inputs present,3
+67,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_device_create_with_groups,old,normal-load inputs present,3
+67,a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_device_create_with_groups,new,normal-load inputs present,3
+68,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio,old,normal-load inputs present,3
+68,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio,new,normal-load inputs present,3
+69,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigurg,old,normal-load inputs present,3
+69,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigurg,new,normal-load inputs present,3
+70,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,old,normal-load inputs present,3
+70,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,new,normal-load inputs present,3
+71,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,old,normal-load inputs present,3
+71,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,new,normal-load inputs present,3
+72,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,old,normal-load inputs present,3
+72,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,new,normal-load inputs present,3
+73,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,old,normal-load inputs present,3
+73,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,new,normal-load inputs present,3
+74,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,old,normal-load inputs present,3
+74,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,new,normal-load inputs present,3
+75,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,old,normal-load inputs present,3
+75,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,new,normal-load inputs present,3
+76,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,old,normal-load inputs present,3
+76,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,new,normal-load inputs present,3
+77,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu,old,normal-load inputs present,3
+77,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu,new,normal-load inputs present,3
+78,a4153538fcd2361c4e0039eb103265492d26044e,srcu_gp_start_if_needed,old,normal-load inputs present,3
+78,a4153538fcd2361c4e0039eb103265492d26044e,srcu_gp_start_if_needed,new,normal-load inputs present,3
+79,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,old,normal-load inputs present,3
+79,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,new,normal-load inputs present,3
+80,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,old,normal-load inputs present,3
+80,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,new,normal-load inputs present,3
+81,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,old,normal-load inputs present,3
+81,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,new,normal-load inputs present,3
+82,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,old,normal-load inputs present,3
+82,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,new,normal-load inputs present,3
+83,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,old,retained objects not yet observed,0
+83,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,new,retained objects not yet observed,0
+84,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,old,normal-load inputs present,3
+84,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,new,normal-load inputs present,3
+85,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset,old,normal-load inputs present,3
+85,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset,new,normal-load inputs present,3
+86,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_advance,old,normal-load inputs present,3
+86,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_advance,new,normal-load inputs present,3
+87,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_dropped,old,normal-load inputs present,3
+87,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_dropped,new,normal-load inputs present,3
+88,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook,old,normal-load inputs present,3
+88,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook,new,normal-load inputs present,3
+89,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,prep_new_page,old,normal-load inputs present,3
+89,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,prep_new_page,new,normal-load inputs present,3
+90,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,old,normal-load inputs present,3
+90,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,new,normal-load inputs present,3
+91,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,old,normal-load inputs present,3
+91,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,new,normal-load inputs present,3
+92,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,old,normal-load inputs present,3
+92,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,new,normal-load inputs present,3
+93,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,old,normal-load inputs present,3
+93,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,new,normal-load inputs present,3
+94,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,old,retained objects not yet observed,0
+94,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,new,retained objects not yet observed,0
+95,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,old,normal-load inputs present,3
+95,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,new,normal-load inputs present,3
+96,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,old,normal-load inputs present,3
+96,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,new,normal-load inputs present,3
+97,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,old,retained objects not yet observed,0
+97,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,new,retained objects not yet observed,0
+98,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,old,normal-load inputs present,3
+98,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,new,normal-load inputs present,3
+99,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,old,normal-load inputs present,3
+99,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,new,normal-load inputs present,3
+100,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,old,retained objects not yet observed,0
+100,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,new,retained objects not yet observed,0
+101,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,old,normal-load inputs present,3
+101,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,new,normal-load inputs present,3
+102,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,old,normal-load inputs present,3
+102,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,new,normal-load inputs present,3
