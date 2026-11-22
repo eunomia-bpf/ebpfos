@@ -87,15 +87,19 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-disassembly-20261122.log",
-      "status": "1960 waiting job will be replaced before marker; retain full disassembly in raw rather than tracked report path",
+      "status": "queued marker-aware static reader; no isolation image read until04 restored",
       "submission_note": "negative priority -1 was rejected by pueue before a task/request was created; use0",
       "queue_history": [
         {
           "job": 1960,
           "trial": "1795343844185210447",
-          "status": "marker wait only; no image read yet"
+          "status": "Killed before marker; orphanPGID644881 TERM confirmed absent; wait metadata moved to raw/paper-host-disassembly1960-before-path-correction-20261122; no disassembly executed"
         }
-      ]
+      ],
+      "job": 1961,
+      "trial": "1795344004645204640",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/paper-host-disassembly-20261122",
+      "returncode": null
     }
   ],
   "scope": "No guest or build. Git diff/show without checkout. Disassembly waits for04 restored marker; real-application/isolation jobs keep priority.",
