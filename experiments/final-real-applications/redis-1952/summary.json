@@ -1,0 +1,44 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-redis",
+  "summary": [
+    {
+      "mode": "redis.get",
+      "pairs": 10,
+      "unit": "requests/s",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.013542691843634,
+      "cost_ratio_min": 0.49203311121344945,
+      "cost_ratio_max": 1.1114440878592677
+    },
+    {
+      "mode": "redis.get.p99",
+      "pairs": 10,
+      "unit": "ms",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 0.9498481190936282,
+      "cost_ratio_min": 0.4816808114262057,
+      "cost_ratio_max": 1.1306789178152117
+    },
+    {
+      "mode": "redis.set",
+      "pairs": 10,
+      "unit": "requests/s",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.0671458283451352,
+      "cost_ratio_min": 0.7208609622075894,
+      "cost_ratio_max": 1.2244422478045827
+    },
+    {
+      "mode": "redis.set.p99",
+      "pairs": 10,
+      "unit": "ms",
+      "request_error_pairs": 0,
+      "cost_ratio_median": 1.219431662564575,
+      "cost_ratio_min": 0.8049067136770971,
+      "cost_ratio_max": 2.5499495459132193
+    }
+  ],
+  "arms": 20,
+  "memory_records": 40,
+  "scope": "Read completed producer summary/pairs; preserve every arm and host load, no guest or build. Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies."
+}

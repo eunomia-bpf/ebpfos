@@ -267,7 +267,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 30,
-   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
+   "status": "completed10pairs; published retained results; host contention recorded",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -379,7 +379,8 @@
    },
    "queue_job": 1952,
    "queue_trial": "1795335717327249645",
-   "request": "/workspaces/store/queue/job-1952/trials/1795335717327249645/request.json"
+   "request": "/workspaces/store/queue/job-1952/trials/1795335717327249645/request.json",
+   "report": "experiments/final-real-applications/redis-1952"
   },
   {
    "id": "prepare-ext4",

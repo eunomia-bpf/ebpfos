@@ -50,9 +50,14 @@
       ],
       "dry_run_log": "results/dry-option-use-log15-sample-20261122.log",
       "dry_run_returncode": 0,
-      "status": "prepared; not yet submitted",
+      "status": "queued after1970 focused tests passed",
       "priority": 6,
-      "memory_gib": 40
+      "memory_gib": 40,
+      "queue": {
+        "job": "1971",
+        "receipt": "/workspaces/store/queue/job-1971/trials/1795350717103280470/receipt.json"
+      },
+      "source_fix": "8ba78caa89"
     }
   ]
 }
