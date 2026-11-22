@@ -143,7 +143,7 @@ def release_text(kernel, release, path):
     return result.stdout
 
 
-def splice(image_text, release_source, names, whole=False):
+def splice(image_text, release_source, names, whole=False, preserve_lines=False):
     """Replace the image's definitions of these names with the release's own.
 
     Only definitions that actually differ are replaced, unless `whole` asks
@@ -173,6 +173,10 @@ def splice(image_text, release_source, names, whole=False):
                 edits.append((start, end, release_source[begin:close]))
                 replaced.append(name)
     for start, end, text in sorted(edits, reverse=True):
+        if preserve_lines and text.count('\n') != image_text[start:end].count('\n'):
+            # Kernel initcall names include __LINE__. A changed body must not
+            # rename an unchanged macro-generated entry later in this file.
+            text += '\n#line '+str(image_text.count('\n', 0, end)+1)+'\n'
         image_text = image_text[:start]+text+image_text[end:]
     return image_text, sorted(set(replaced)), sorted(set(missing))
 

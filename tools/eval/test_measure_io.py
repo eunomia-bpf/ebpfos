@@ -282,6 +282,19 @@ class MeasurementIOAssertions:
         from runtime.link.components import Components
         controller = import_module('experiments.usecases.uc1-specialized.application_cases')
         producer = import_module('experiments.usecases.component-composition.prepare')
+        alternate = import_module('experiments.usecases.component-composition.alternate')
+        # Keep line-dependent generated entry names stable after shorter and
+        # longer replacement bodies. Preprocessing emits no object/image.
+        original = ('#define STUB(name) int name(void) { return __LINE__; }\n'
+                    'int shorter(void) {\n return 1;\n}\nSTUB(first)\n'
+                    'int longer(void) { return 2; }\nSTUB(second)\n')
+        changed = 'int shorter(void) { return 3; }\nint longer(void) {\n\n return 4;\n}\n'
+        spliced, _, _ = alternate.splice(original, changed, ['shorter','longer'],
+                                           whole=True, preserve_lines=True)
+        preprocessed = subprocess.run(['clang-18','-E','-P','-x','c','-'], input=spliced,
+            text=True, check=True, capture_output=True).stdout
+        self.assertIn('int first(void) { return 5; }', preprocessed)
+        self.assertIn('int second(void) { return 7; }', preprocessed)
         # A whole subsystem includes every matching root/holder, including an
         # unbound root. Selection is not the former largest-holder heuristic.
         catalog = dict(components=[

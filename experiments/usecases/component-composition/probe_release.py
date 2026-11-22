@@ -47,7 +47,7 @@ def source_versions(kernel, image_release, path, releases):
         except SystemExit as error:
             yield release, original, None, [], names, str(error)
             continue
-        updated, replaced, missing = splice(original, other, names, whole=True)
+        updated, replaced, missing = splice(original, other, names, whole=True, preserve_lines=True)
         yield release, original, updated, replaced, missing, ''
 
 

@@ -1,5 +1,6 @@
 """Prepare a filesystem component after make updates this tree's Source units."""
 import argparse
+from contextlib import ExitStack
 import csv
 import json
 import os
@@ -25,7 +26,7 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
-def subsystem_catalog(tree, prefixes, out):
+def subsystem_catalog(tree, prefixes, out, discovery_input=None):
     """Select all compiler-discovered roots in a source subsystem, not one holder."""
     from tools.aot.tree import modules
     from tools.common import thread_map
@@ -43,18 +44,32 @@ def subsystem_catalog(tree, prefixes, out):
         str(tree/'inputs/native.vmlinux'), '--components', '--after-initmem',
         '--inline-inputs', str(tree/'inputs/link.json'),
         *[arg for module in listed[1:] for arg in ('--source-module', str(module))]]
+    if discovery_input:
+        command = (['gzip', '-dc'] if str(discovery_input).endswith('.gz') else ['cat'])+[str(discovery_input)]
     # Stream one discovered component at a time. This avoids loading the full,
     # heavily overlapping catalog into Python just to select a subsystem.
     components = []
     with (out/'discovery.log').open('w') as log:
-        with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=log) as reader:
+        with ExitStack() as processes:
+            reader = processes.enter_context(subprocess.Popen(command, stdout=subprocess.PIPE, stderr=log))
+            stream = reader.stdout
+            capture = None
+            if not discovery_input:
+                # Keep the compiler's complete raw discovery, before selecting
+                # a subsystem; later subsystem jobs can read this same result.
+                capture = processes.enter_context(subprocess.Popen(
+                    ['tee', str(out/'full-catalog.json')], stdin=stream, stdout=subprocess.PIPE, stderr=log))
+                stream.close()
+                stream = capture.stdout
             with subprocess.Popen(['jq', '-nc', '--stream', '--slurpfile', 'wanted', str(selected), SUBSYSTEM_QUERY],
-                                  stdin=reader.stdout, stdout=subprocess.PIPE, text=True) as selector:
-                reader.stdout.close()
+                                  stdin=stream, stdout=subprocess.PIPE, text=True) as selector:
+                stream.close()
                 for line in selector.stdout:
                     components.append(json.loads(line))
                 if selector.wait():
                     raise subprocess.CalledProcessError(selector.returncode, selector.args)
+            if capture is not None and capture.wait():
+                raise subprocess.CalledProcessError(capture.returncode, capture.args)
             if reader.wait():
                 raise subprocess.CalledProcessError(reader.returncode, reader.args)
     catalog = Components(dict(components=components))
@@ -102,7 +117,7 @@ def release_units(tree, prefixes, releases, out, *, jobs):
     return path
 
 
-def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None):
+def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False):
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
@@ -139,6 +154,17 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     original_entries = None
     for phase, commands in [('baseline', []), ('candidate', transforms)]:
         folder = out/('compiler-'+phase if releases else phase)
+        if phase == 'baseline' and reuse_baseline:
+            entries = json.loads((out/'baseline/entries.json').read_text())
+            native = json.loads((out/'baseline/native.json').read_text())
+            original_entries = json.loads((folder/'entries.json').read_text())
+            facts = out/'original-facts/option-b-facts.json'
+            scopes['candidate'] = ['--source-invariants-from='+str(facts)]
+            texts[phase] = executable_sections(entries)
+            results[phase] = dict(entries=len(entries), objects=len(texts[phase]), native=native,
+                code_bytes=sum(len(code) for obj in texts[phase] for code in obj.values()),
+                package=str(out/phase/'files.json'), reused=True)
+            continue
         entries, native = compile_components(selected, None, folder, codegen_options=scopes[phase],
             units=proposed if releases and phase == 'candidate' else tree/'units/compilation.json',
             linker=compiler/'linker', jobs=jobs,
@@ -181,6 +207,9 @@ def main():
     parser.add_argument('--config', type=Path, default=Path(__file__).with_name('config.json'))
     parser.add_argument('--source-prefix', action='append', help='all roots of these subsystems from the restored Source inventory')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
+    parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
+    parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
     parser.add_argument('--releases', nargs='+', help='ordered upstream pool; image declarations and data remain in place')
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
@@ -189,6 +218,9 @@ def main():
         print(json.dumps(dict(tree=str(args.tree), source_prefix=args.source_prefix,
             out=str(args.out), compiler='existing component producer only',
             releases=args.releases, implementation='upstream' if args.releases else 'code-generation control',
+            catalog=str(args.catalog) if args.catalog else None,
+            discovery_input=str(args.discovery_input) if args.discovery_input else None,
+            reuse_baseline=args.reuse_baseline,
             image_build=False, selection='all subsystem roots, not the largest holder')))
         return
     if args.wait_for:
@@ -197,9 +229,11 @@ def main():
                               wait_only=True, kernel_revision='c6426300d8')
         if code:
             return code
-    catalog = subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery') if args.source_prefix else None
+    catalog = (Components.open(args.catalog) if args.catalog else
+               subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery', args.discovery_input)
+               if args.source_prefix else None)
     prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out,
-            releases=args.releases, prefixes=args.source_prefix)
+            releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline)
 
 
 if __name__ == '__main__':
