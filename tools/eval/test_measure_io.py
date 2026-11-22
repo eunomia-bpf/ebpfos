@@ -328,7 +328,8 @@ class MeasurementIOAssertions:
             self.assertIn('--level 21 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
             self.assertNotIn('--verifier-log-level',transport.call_args.args[4])
             self.assertIn('census-load.py',transport.call_args.args[3])
-            from runtime.measure.census_load import Load, copy_load
+            subprocess.run(['sh','-n'],input=transport.call_args.args[4],text=True,check=True)
+            from runtime.measure.census_load import Load, copy_load, trace_loads
             import ctypes as C
             import struct
             insns = (struct.pack('<BBhi',0x18,0x10,0,7)+bytes(8)+
@@ -350,6 +351,8 @@ class MeasurementIOAssertions:
             self.assertEqual(C.string_at(copied.func_info,8),bytes(range(8)))
             self.assertEqual(C.string_at(copied.fd_array,12),struct.pack('<3i',109,110,111))
             self.assertEqual(C.string_at(copied.ebpfos_field_accesses,16),bytes(range(16)))
+            self.assertEqual(trace_loads(['/bin/true'],plan,root/'trace-control'),0)
+            self.assertEqual(json.loads((root/'trace-control/summary.json').read_text())['captured_loads'],0)
             from tools.aot.elf import ELF
             image=ELF.empty(); image.header[2]=247; image.write(root/'object.o')
             captured=root/'export-run/run'
