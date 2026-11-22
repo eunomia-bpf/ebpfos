@@ -1,5 +1,49 @@
 # verifier/
 
+## Manual changed-version obligations
+
+`tools/componentizer/effects/obligations.py` reuses the retained LLVM source
+reader, `SourceBatches` and differential C++ comparator. It reports four
+independent `discharged`/`open` obligations for each version and every listed
+replaced/co-running predecessor. It has no admission result; open rows return
+exit 0. No product build, image, loader, verifier, kernel or queue calls it.
+
+    make -C verifier -j$(nproc) obligation-tools
+    python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/config.json --reader .build/verifier/source-effects --checker .build/verifier/contract/contract --out results/obligations/inventory
+    python3 verifier/tools/componentizer/effects/test_obligations.py --reader .build/verifier/source-effects --checker .build/verifier/contract/contract --work .build/verifier/obligation-tests --out results/obligations/controls-01
+
+The config has `versions`, each with `id`, `scope`, `require_verified`,
+`members` and optional `verdict`. Each member has `function`, `old` (all
+predecessors), `new`, and optional `owned_addresses`. A source is
+`{"ir":"relative/module.bc","function":"entry"}` or
+`{"git":{"ref":"HEAD","path":"committed/module.ll"},"function":"entry"}`.
+The verdict selects published CSV records with `csv`, exact `where` fields
+and a verdict `field`. Paths are relative to the config. Missing source pairs
+stay open; `unavailable` supplies their explanation. Versions run in parallel.
+The CLI creates a fresh numbered report directory and retains captured IR,
+reader/comparator diagnostics, JSON and CSV. It does not compile inputs.
+
+Discharged means only the supported source abstraction under the report's
+explicit extraction, binding, lifetime and input assumptions. Equal complete
+graphs discharge shared-effect equality and protocol preservation. Disjoint
+ordinary integer global footprints discharge commutation (argument roots
+are never assumed disjoint). Declared private writes discharge ownership and
+unchanged shared state, conditionally on that ownership. A missing call body,
+changed protocol or unsupported alias stays open. Write containment and a
+legacy comparator's `allowed` result do not prove equality, synchronization
+preservation or old-state acceptance. Shared writes leave rollback-state
+acceptance open: no old accepted-state predicate is inferred from old write
+ranges. These checks are sufficient cases, not complete decision procedures.
+
+Verifier evidence must belong to the changed version selected by the caller.
+A receipt tier cannot override `execution_tier=trusted` or `proof_skipped=1`;
+a baseline census does not establish a changed candidate's verdict.
+The manifest's completeness and correspondence to actual co-running versions
+remain supplied. There is no native/compiler/JIT or concurrent trace proof.
+`formal/mapping.md` associates the rows with the named model boundaries;
+neither old-state acceptance nor verifier correctness is the `retained`
+rollback-residency premise.
+
 A separate verifier, not connected to anything.
 
 Operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额外的 check 是不是有一个单独的顶层 verifier 文件夹? 有多少顶层文件夹? verifier 文件夹里面可以用 POC, 测试, 可以加上我们 design 需要的 check, 但是不能接入我们现在的链路. 以及任何 check 都必须放在这个新的文件夹里面"

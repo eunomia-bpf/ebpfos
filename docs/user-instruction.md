@@ -2052,3 +2052,7 @@ Recorded 2026-11-22, operator words relayed by the coordinator's 03:40 UTC USECA
 > 不要重新编译.
 
 Applied: prepare final-image real-application and component/case-study jobs from the retained sets; replace the paper's idle micro-pair comparison with real applications when measured, without editing the paper here. No image, kernel or Native is rebuilt. The coordinator's accompanying task explicitly permits the existing generic producer to compile a use case's changed component version against the restored image's own inputs. Other workload executables are reused. Missing application inputs and unsupported binding routes remain recorded limits, not reasons to silently change the workload or rebuild.
+
+Coordinator, 2026-11-22 03:30 UTC (direct KOPS instruction):
+
+> Coordinator 2026-11-22 03:30 UTC: prompt.md gained task 3 (operator: "你可以实现, 但不要急着接入 pipeline"): after the four theorems and the table, a standalone obligation checker for changed versions, outside every pipeline. Read prompt.md once when your current step is pushed.

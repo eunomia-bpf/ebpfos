@@ -1,0 +1,391 @@
+{
+  "purpose": "Manual changed-version reports; no admission or pipeline integration",
+  "records_read_at": "2f9b0c7986",
+  "input_boundary": "Published Git records only; do not read retired inputs or substitute baseline census verdicts for candidates.",
+  "versions": [
+    {
+      "id": "M10/alloc_pid",
+      "scope": "published left/right scoped component",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/component-composition/scoped-20261121.csv",
+        "where": {
+          "job": "1812",
+          "component": "function:alloc_pid"
+        },
+        "field": "execution_tier"
+      },
+      "members": [
+        {
+          "function": "alloc_pid",
+          "old": [],
+          "unavailable": "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+        }
+      ],
+      "source_record": "experiments/usecases/component-composition/agent-variants/alloc_pid.c"
+    },
+    {
+      "id": "M10/filemap_get_entry",
+      "scope": "published left/right scoped component",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/component-composition/scoped-20261121.csv",
+        "where": {
+          "job": "1812",
+          "component": "function:filemap_get_entry"
+        },
+        "field": "execution_tier"
+      },
+      "members": [
+        {
+          "function": "filemap_get_entry",
+          "old": [],
+          "unavailable": "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+        }
+      ],
+      "source_record": "experiments/usecases/component-composition/agent-variants/filemap_get_entry.c"
+    },
+    {
+      "id": "M10/inet_hash_connect",
+      "scope": "published left/right scoped component",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/component-composition/scoped-20261121.csv",
+        "where": {
+          "job": "1812",
+          "component": "function:inet_hash_connect"
+        },
+        "field": "execution_tier"
+      },
+      "members": [
+        {
+          "function": "inet_hash_connect",
+          "old": [],
+          "unavailable": "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+        }
+      ],
+      "source_record": "experiments/usecases/component-composition/agent-variants/inet_hash_connect.c"
+    },
+    {
+      "id": "M10/loop_add",
+      "scope": "published left/right scoped component",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/component-composition/scoped-20261121.csv",
+        "where": {
+          "job": "1812",
+          "component": "function:loop_add"
+        },
+        "field": "execution_tier"
+      },
+      "members": [
+        {
+          "function": "loop_add",
+          "old": [],
+          "unavailable": "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+        }
+      ],
+      "source_record": "experiments/usecases/component-composition/agent-variants/loop_add.c"
+    },
+    {
+      "id": "UC2/2/__x64_sys_getuid",
+      "scope": "published self-change version",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc2-agent-self-change/admission.csv",
+        "where": {
+          "id": "2",
+          "target": "__x64_sys_getuid"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "__x64_sys_getuid",
+          "old": [],
+          "unavailable": "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+        }
+      ]
+    },
+    {
+      "id": "UC2/3/__x64_sys_geteuid",
+      "scope": "published self-change version",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc2-agent-self-change/admission.csv",
+        "where": {
+          "id": "3",
+          "target": "__x64_sys_geteuid"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "__x64_sys_geteuid",
+          "old": [],
+          "unavailable": "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+        }
+      ]
+    },
+    {
+      "id": "UC2/4/__x64_sys_getgid",
+      "scope": "published self-change version",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc2-agent-self-change/admission.csv",
+        "where": {
+          "id": "4",
+          "target": "__x64_sys_getgid"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "__x64_sys_getgid",
+          "old": [],
+          "unavailable": "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+        }
+      ]
+    },
+    {
+      "id": "UC2/8/__x64_sys_getegid",
+      "scope": "published self-change version",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc2-agent-self-change/admission.csv",
+        "where": {
+          "id": "8",
+          "target": "__x64_sys_getegid"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "__x64_sys_getegid",
+          "old": [],
+          "unavailable": "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+        }
+      ]
+    },
+    {
+      "id": "UC2/9/__x64_sys_sched_get_priority_max",
+      "scope": "published self-change version",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc2-agent-self-change/admission.csv",
+        "where": {
+          "id": "9",
+          "target": "__x64_sys_sched_get_priority_max"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "__x64_sys_sched_get_priority_max",
+          "old": [],
+          "unavailable": "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+        }
+      ]
+    },
+    {
+      "id": "UC1/read/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "vfs_read",
+          "mode": "generic"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "vfs_read",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/read/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "vfs_read",
+          "mode": "specialized"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "vfs_read",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/write/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "vfs_write",
+          "mode": "generic"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "vfs_write",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/write/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "vfs_write",
+          "mode": "specialized"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "vfs_write",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/rpc/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "unix_stream_sendmsg",
+          "mode": "generic"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "unix_stream_sendmsg",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/rpc/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "unix_stream_sendmsg",
+          "mode": "specialized"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "unix_stream_sendmsg",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/stat/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "vfs_fstatat",
+          "mode": "generic"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "vfs_fstatat",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/stat/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "vfs_fstatat",
+          "mode": "specialized"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "vfs_fstatat",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/sync/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "ovl_fsync",
+          "mode": "generic"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "ovl_fsync",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    },
+    {
+      "id": "UC1/sync/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "require_verified": true,
+      "verdict": {
+        "csv": "../usecases/uc1-specialized/admission-retry.csv",
+        "where": {
+          "function": "ovl_fsync",
+          "mode": "specialized"
+        },
+        "field": "tier"
+      },
+      "members": [
+        {
+          "function": "ovl_fsync",
+          "old": [],
+          "unavailable": "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+        }
+      ]
+    }
+  ]
+}

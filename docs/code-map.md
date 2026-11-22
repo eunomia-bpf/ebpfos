@@ -167,6 +167,13 @@ X86Program STORE/LOAD lists, run/trace and fetched-step theorem. It derives
 FIFO saved values, finite/infinite retention and physical restoration, and
 frames unused registers from actual field instruction destinations.
 The paper-facing concurrent composition is `formal/Core/PaperClaims.lean`.
+The manually invoked `verifier/tools/componentizer/effects/obligations.py`
+reports changed-version shared effects, synchronization, old-state acceptance
+and requested verifier policy. It reuses the existing LLVM reader,
+`verifier.runtime.link.compatibility_batch.SourceBatches` captures and C++
+effect comparator; no product pipeline calls it. Its standalone source-pair
+controls are `test_obligations.py` in the same directory. Published input
+inventory and reports are in `experiments/obligations/`.
 Its one state contains the existing ScheduledSelection tasks/resource and
 SwitchMachine controller. Work retains the original scheduler/TSO effects;
 prepared publication updates the same bindings and subsequent selector rule

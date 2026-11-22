@@ -28,6 +28,16 @@ $(BUILD)/enum-types: enum_types.cpp ../tools/componentizer/component_link/unit_t
 
 PYTHON ?= python3
 OUT ?= $(VERIFIER_ROOT)/../results
+# Explicit manual obligation-report dependencies; no product target includes them.
+.PHONY: obligation-tools
+obligation-tools: $(BUILD)/source-effects $(BUILD)/contract/contract
+$(BUILD)/source-effects: tools/componentizer/effects/source_effects.cpp tools/componentizer/effects/build.sh $(wildcard tools/componentizer/effects/*.h)
+	mkdir -p $(BUILD)
+	sh -c '. "$$0"; compiler_command "$$@"' "$(CURDIR)/tools/componentizer/effects/build.sh" "$@"
+$(BUILD)/contract/contract: tools/componentizer/effects/contract.cpp $(wildcard tools/componentizer/effects/*.h)
+	mkdir -p $(BUILD)/contract
+	$(CXX) -O2 $(CPPFLAGS) -std=c++17 $< $(LDLIBS) -o $@
+
 .PHONY: effects-config-controls
 effects-config-controls:
 	$(PYTHON) $(VERIFIER_ROOT)tools/componentizer/effects/test_contracts.py --reader record-only \
