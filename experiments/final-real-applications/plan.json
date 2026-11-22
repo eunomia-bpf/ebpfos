@@ -1307,7 +1307,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; actual transactions and per-second phase metrics published",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -1397,7 +1397,8 @@
    "queue": {
     "job": "1981",
     "receipt": "/workspaces/store/queue/job-1981/trials/1795351586433828008/receipt.json"
-   }
+   },
+   "report": "experiments/final-real-applications/rule-cost-20261122"
   },
   {
    "id": "rules-1-native",
@@ -1405,7 +1406,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; actual transactions and per-second phase metrics published",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -1501,7 +1502,8 @@
    "queue": {
     "job": "1982",
     "receipt": "/workspaces/store/queue/job-1982/trials/1795351587232810361/receipt.json"
-   }
+   },
+   "report": "experiments/final-real-applications/rule-cost-20261122"
   },
   {
    "id": "rules-16-native",
@@ -1509,7 +1511,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; actual transactions and per-second phase metrics published",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -1605,7 +1607,8 @@
    "queue": {
     "job": "1983",
     "receipt": "/workspaces/store/queue/job-1983/trials/1795351588078308542/receipt.json"
-   }
+   },
+   "report": "experiments/final-real-applications/rule-cost-20261122"
   },
   {
    "id": "ext4-control-aot",
@@ -2236,7 +2239,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; actual transactions and per-second phase metrics published",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2326,7 +2329,8 @@
    "queue": {
     "job": "1984",
     "receipt": "/workspaces/store/queue/job-1984/trials/1795351588868788589/receipt.json"
-   }
+   },
+   "report": "experiments/final-real-applications/rule-cost-20261122"
   },
   {
    "id": "rules-1-aot",
@@ -2334,7 +2338,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; actual transactions and per-second phase metrics published",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2430,7 +2434,8 @@
    "queue": {
     "job": "1985",
     "receipt": "/workspaces/store/queue/job-1985/trials/1795351589686851841/receipt.json"
-   }
+   },
+   "report": "experiments/final-real-applications/rule-cost-20261122"
   },
   {
    "id": "rules-16-aot",
@@ -2438,7 +2443,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; actual transactions and per-second phase metrics published",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2534,7 +2539,8 @@
    "queue": {
     "job": "1986",
     "receipt": "/workspaces/store/queue/job-1986/trials/1795351590489216471/receipt.json"
-   }
+   },
+   "report": "experiments/final-real-applications/rule-cost-20261122"
   },
   {
    "id": "loop-pairs-shared",

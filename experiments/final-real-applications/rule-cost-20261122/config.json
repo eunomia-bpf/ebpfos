@@ -1,0 +1,81 @@
+{
+  "reader_job": 1999,
+  "reader_trial": "1795352066140205779",
+  "kernel": "c6426300d8",
+  "rung": "04-isolation",
+  "manifest": "experiments/final-real-applications/plan.json",
+  "workload": "retained nginx/Redis, persistent host client connections, replication;60s,4vCPUs shared host affinity0-3;3switch rounds,5s wait/hold, existing parameters",
+  "producers": [
+    {
+      "id": "rules-0-native",
+      "job": "1981",
+      "receipt": "/workspaces/store/queue/job-1981/trials/1795351586433828008/receipt.json",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
+    },
+    {
+      "id": "rules-1-native",
+      "job": "1982",
+      "receipt": "/workspaces/store/queue/job-1982/trials/1795351587232810361/receipt.json",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
+    },
+    {
+      "id": "rules-16-native",
+      "job": "1983",
+      "receipt": "/workspaces/store/queue/job-1983/trials/1795351588078308542/receipt.json",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
+    },
+    {
+      "id": "rules-0-aot",
+      "job": "1984",
+      "receipt": "/workspaces/store/queue/job-1984/trials/1795351588868788589/receipt.json",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
+    },
+    {
+      "id": "rules-1-aot",
+      "job": "1985",
+      "receipt": "/workspaces/store/queue/job-1985/trials/1795351589686851841/receipt.json",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
+    },
+    {
+      "id": "rules-16-aot",
+      "job": "1986",
+      "receipt": "/workspaces/store/queue/job-1986/trials/1795351590489216471/receipt.json",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
+    }
+  ],
+  "reader_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

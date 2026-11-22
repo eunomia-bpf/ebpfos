@@ -1,0 +1,79 @@
+{
+  "arms": 6,
+  "transactions": 102,
+  "rows": [
+    {
+      "image": "native",
+      "requested_rules": 0,
+      "passed": true,
+      "transactions": 0,
+      "errors": 0,
+      "mismatched_keys": 0,
+      "keys_checked": 4000,
+      "host_load1_max": 9.03,
+      "vcpu_runqueue_wait_ms": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/real-rules-0-native"
+    },
+    {
+      "image": "native",
+      "requested_rules": 1,
+      "passed": true,
+      "transactions": 3,
+      "errors": 0,
+      "mismatched_keys": 0,
+      "keys_checked": 4000,
+      "host_load1_max": 8.25,
+      "vcpu_runqueue_wait_ms": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/real-rules-1-native"
+    },
+    {
+      "image": "native",
+      "requested_rules": 16,
+      "passed": true,
+      "transactions": 48,
+      "errors": 0,
+      "mismatched_keys": 0,
+      "keys_checked": 4000,
+      "host_load1_max": 9.81,
+      "vcpu_runqueue_wait_ms": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/real-rules-16-native"
+    },
+    {
+      "image": "aot",
+      "requested_rules": 0,
+      "passed": true,
+      "transactions": 0,
+      "errors": 0,
+      "mismatched_keys": 0,
+      "keys_checked": 4000,
+      "host_load1_max": 11.01,
+      "vcpu_runqueue_wait_ms": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/real-rules-0-aot"
+    },
+    {
+      "image": "aot",
+      "requested_rules": 1,
+      "passed": true,
+      "transactions": 3,
+      "errors": 0,
+      "mismatched_keys": 0,
+      "keys_checked": 4000,
+      "host_load1_max": 10.17,
+      "vcpu_runqueue_wait_ms": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/real-rules-1-aot"
+    },
+    {
+      "image": "aot",
+      "requested_rules": 16,
+      "passed": true,
+      "transactions": 48,
+      "errors": 0,
+      "mismatched_keys": 0,
+      "keys_checked": 4000,
+      "host_load1_max": 10.55,
+      "vcpu_runqueue_wait_ms": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/real-rules-16-aot"
+    }
+  ],
+  "scope": "Single fixed run per image/rule count. Phase bins follow host-received events; transition/drain bins are retained separately. Median bin p99 is not whole-window p99; shared-host observations do not isolate a causal rule cost."
+}
