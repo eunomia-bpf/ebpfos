@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 
@@ -364,9 +365,53 @@ def correctness_results(out, raw):
               'Registered counters leave the complete static-AOT execution total unknown.')
 
 
+def rule_results(out, tree, manifest):
+    """Read real-application timing bins and actual rule publication receipts."""
+    rows, phases, transactions = [], [], []
+    plan = json.loads(manifest.read_text())
+    for job in plan['jobs']:
+        if not job['id'].startswith('rules-'):
+            continue
+        argv=job['command']; run=argv[argv.index('--run')+1]
+        image=argv[argv.index('--image')+1]; rules=int(argv[argv.index('--rules')+1])
+        raw=tree/'raw/driver-upgrade'/run
+        result=json.loads((raw/'result.json').read_text())
+        host=json.loads((raw/'host-results.json').read_text())
+        contention=json.loads((raw/'contention.json').read_text())
+        rows.append(dict(image=image, requested_rules=rules, passed=result['passed'],
+            transactions=len(result['transactions']), errors=len(host['errors']),
+            mismatched_keys=len(host['mismatched_keys']), keys_checked=host['keys_checked'],
+            host_load1_max=contention.get('host_load1_max'),
+            vcpu_runqueue_wait_ms=contention.get('host_vcpu_runqueue_wait_ms'),raw=str(raw)))
+        for tx in result['transactions']:
+            receipt=tx['receipt']
+            transactions.append(dict(image=image, requested_rules=rules, file=tx['file'],
+                **{key:receipt.get(key) for key in ('returncode','linked_entries','restored_entries',
+                                                   'publication_error','restoration_error')},
+                loaded_verified=receipt.get('loaded_programs',{}).get('verified'),
+                loaded_trusted=receipt.get('loaded_programs',{}).get('trusted')))
+        grouped=defaultdict(list)
+        for row in csv.DictReader((raw/'timeline.csv').open()):
+            grouped[(row['application'],row['device'],row['phase'])].append(row)
+        for (application,device,phase),bins in grouped.items():
+            tails=[float(r['p99_ms']) for r in bins if r['p99_ms']]
+            phases.append(dict(image=image, requested_rules=rules, application=application,
+                device=device, phase=phase, one_second_bins=len(bins),
+                completed=sum(int(r['completed']) for r in bins),
+                completions_per_bin=sum(int(r['completed']) for r in bins)/len(bins),
+                median_bin_p99_ms=statistics.median(tails) if tails else None,
+                maximum_bin_p99_ms=max(tails) if tails else None))
+    write_csv(out/'results.csv',rows);write_csv(out/'phases.csv',phases)
+    write_csv(out/'transactions.csv',transactions)
+    return dict(arms=len(rows),transactions=len(transactions),rows=rows,
+        scope='Single fixed run per image/rule count. Phase bins follow host-received events; '
+              'transition/drain bins are retained separately. Median bin p99 is not whole-window p99; '
+              'shared-host observations do not isolate a causal rule cost.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results', 'correctness-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -387,6 +432,8 @@ def main():
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'correctness-results':
         summary = correctness_results(args.out, args.tree/'raw'/args.run)
+    elif args.mode == 'rule-results':
+        summary = rule_results(args.out, args.tree, args.manifest)
     else:
         summary = globals()[args.mode.replace('-', '_')](args.out, args.jobs)
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
