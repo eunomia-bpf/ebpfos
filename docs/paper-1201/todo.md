@@ -1,0 +1,56 @@
+# 论文 12-01 投稿前待办（唯一的一份）
+
+两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
+
+## 规则（operator 2026-11-22："不允许改动的不让改, 也不要调优, 只要确保实现正确加上功能一致"）
+
+不允许改动：
+- 镜像、内核、Native 一律不重编（"不要重新编译."）。唯一例外：某个组件的新版本，由现有生成器只编这一个组件，和 M10、上游 ext4 版本的做法一样。
+- 普查、live、基准测试的设置（预算、并行数、内存、负载参数）。
+- 论文的故事：摘要、引言里的主张，case study 列表。要改，先等 operator 一句话。
+- docs/design.md、formal/design.md，以及已经发布的各配置六个数。
+- 准入路径：加载器检查只报告、不接入 pipeline，等 operator 的话。
+
+不调优：不做性能优化，不为了更好的数去改编译器、verifier、JIT 或工具。只确保实现正确、和 Native 功能一致；结果不对时，按原因修实验工具，冻结的部分不动。
+
+每个作业：make -n 和 worker.log 里的 CC、LD、AR 行数都是 0，并把这个数写进结果。
+
+改论文：
+- 只改条目指定的那一段、那一个 \todo，其他措辞不动；
+- 数字写进 numbers.tex 的宏；
+- 用正面表述，不写 not、no、never、without、none、cannot、nothing、rather than、instead of；
+- Workspace 里没有 LaTeX，改动只用简单句子和已有的宏，由 coordinator 编译检查。
+
+## USECASE（phobos-vt，隔离镜像，11-22 11:30 起作业在跑）
+
+1. 整个 ext4、整个 virtio-net 换成另一个上游版本的代码（1949、1953 准备，1950–1952 应用），应用一直在跑；测吞吐、延迟、切换停顿，再回滚；两个进程用不同组合。→ eval.tex 组件替换段。
+2. 真实应用 AOT 对 Native：nginx、PostgreSQL、Redis、编译；交替成对，每组记录主机负载和启动后内存。→ eval.tex 性能一节改写成真实应用（微基准表和帧对齐、PCID 两个 todo 去掉）；eval.tex 和 limits.tex 里"主机负载"那两处 todo。
+3. case study 1：mmap_min_addr 各组，加 init_on_alloc 吞吐（1910–1921）。→ case study 1 段。
+4. case study 2：五个版本的 verdict（1905、1906 已成功；1907–1909），加编译类负载和服务尾延迟（用 guest 里已有的程序）。→ case study 2 段、safety.tex 里的 verdict todo。
+5. case study 3：按作用域那组。→ case study 3 段。
+6. case study 4：先查清 live 1832 替换 map_create 时为何返回 -524；再把修好的 map_create（`case BPF_MAP_TYPE_OPERATIONS:` 加回权限 switch）全局发布到冻结镜像上，然后跑 case study 4。→ case study 4 段。
+7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。
+8. 负载下反复发布和回滚，检查四条保证：没有操作混用两个版本，另一作用域零次执行，延迟工作都完成。→ M10 段。
+9. 规则 0、1、16 条的代价（真实应用）。→ M10 段的"代价"todo。
+10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。
+11. 103 对真实修复前后的函数在最终 verifier 上的判定。→ 恢复 eval.tex 里被注释掉的那段，填入最终计数。
+12. 反汇编核对（1961 已成功）：普通调用仍是直接调用，系统调用分派走 per-task 表。→ scope.tex"代价"段的 todo。
+13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。
+
+## VERIFY（will，11-22 10:35 起）
+
+14. 加载器里的组合与加载卸载检查，做成独立的检查步骤，只报告：
+    - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
+    - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
+
+    全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。
+15. 把运行命令交给 USECASE，在真实版本上跑：整个 ext4/virtio-net 上游版本、M10 四个组件、case study 2 五个版本、修好的 map_create。→ safety.tex 里"改动版本"那段，写每个版本满足哪几条。
+
+## coordinator
+
+16. 摘要、引言的措辞，有三处要 operator 一句话：
+    - 用例那句提到按文件、按请求切换（看第 6 项结果）；
+    - "未修改的 Linux C"：补丁改了 329 个 Linux 已有函数的函数体（194 个 BPF、35 个 x86、39 个用户态工具、61 个在别处）；
+    - verified 是普查预算下的下界：2,393 个函数在预算内没跑完。
+17. 结论按最终结果改写。
+18. 最终检查：0 个 \todo、页数、参考文献、图表、编译干净，推送。
