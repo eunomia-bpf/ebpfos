@@ -42,3 +42,4 @@ make-preview,option-use-python-syscall-queue,0,CC0 LD0 AR0 pending04 marker,resu
 host-test,1934,0,2 passed in6.74s,/workspaces/store/queue/job-1934/trials/1795323339613793741/worker.log
 host-test,1935,0,1 passed in2.62s,/workspaces/store/queue/job-1935/trials/1795323435142455358/worker.log
 host-test,1936,0,1 passed in2.61s,/workspaces/store/queue/job-1936/trials/1795323584565861478/worker.log
+dry-run,python-syscall-implies-normal,0,verify_only true without separate flag no build,results/dry-option-use-python-normal-mode-20261122.log
