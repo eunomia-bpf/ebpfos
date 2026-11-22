@@ -22,7 +22,7 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
-def subsystem_catalog(tree, prefix, out):
+def subsystem_catalog(tree, prefixes, out):
     """Select all compiler-discovered roots in a source subsystem, not one holder."""
     from tools.aot.tree import modules
     from tools.common import thread_map
@@ -30,7 +30,7 @@ def subsystem_catalog(tree, prefix, out):
     def names(path):
         with path.open() as stream:
             return [r['function'] for r in csv.DictReader(stream, delimiter='\t')
-                    if prefix in r.get('source', '')]
+                    if any(prefix in r.get('source', '') for prefix in prefixes)]
     with thread_map(names, sorted((tree/'inputs/inventory').glob('*/functions.tsv'))) as results:
         wanted = {name: True for group in results for name in group}
     selected = out/'source-functions.json'
@@ -56,7 +56,7 @@ def subsystem_catalog(tree, prefix, out):
                 raise subprocess.CalledProcessError(reader.returncode, reader.args)
     catalog = Components(dict(components=components))
     catalog.write(out/'catalog.json')
-    (out/'selection.json').write_text(json.dumps(dict(source_prefix=prefix,
+    (out/'selection.json').write_text(json.dumps(dict(source_prefixes=prefixes,
         source_functions=len(wanted), components=len(components),
         selection='all matching source roots and holders; no replaceability filter',
         scope='compiler-discovered subsystem closures; actual native exceptions and publication remain measured'))+'\n')
@@ -117,7 +117,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--config', type=Path, default=Path(__file__).with_name('config.json'))
-    parser.add_argument('--source-prefix', help='all roots of this subsystem from the restored Source inventory')
+    parser.add_argument('--source-prefix', action='append', help='all roots of these subsystems from the restored Source inventory')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()

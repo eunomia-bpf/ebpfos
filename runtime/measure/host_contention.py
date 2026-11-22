@@ -65,24 +65,29 @@ def guest_program_snapshot():
                 scope='upstream registered BPF program counters; static AOT bodies or direct calls can be absent or uncounted')
 
 
-def sample_guest_programs(definitions, stop_file, interval):
-    """Keep positive named definitions as observations, never total AOT coverage."""
-    import sys
-    names = json.loads(definitions.read_text())
+def positive_program_definitions(programs, names):
     by_name = {}
     for row in names:
         by_name.setdefault(row['program'][:15],set()).add(row['function'])
+    observed, ambiguous = set(), []
+    for program in programs:
+        if program['run_cnt']:
+            candidates = by_name.get(program['name'],set())
+            if len(candidates) == 1:
+                observed.update(candidates)
+            else:
+                ambiguous.append(dict(id=program['id'],name=program['name'],candidates=sorted(candidates)))
+    return observed, ambiguous
+
+
+def sample_guest_programs(definitions, stop_file, interval):
+    """Keep positive named definitions as observations, never total AOT coverage."""
+    names = json.loads(definitions.read_text())
     observed = set()
     while True:
         sample = guest_program_snapshot()
-        ambiguous = []
-        for program in sample['programs']:
-            if program['run_cnt']:
-                candidates = by_name.get(program['name'],set())
-                if len(candidates) == 1:
-                    observed.update(candidates)
-                else:
-                    ambiguous.append(dict(id=program['id'],name=program['name'],candidates=sorted(candidates)))
+        current, ambiguous = positive_program_definitions(sample['programs'],names)
+        observed.update(current)
         sample.update(positive_named_definitions_observed=sorted(observed),
                       ambiguous_positive_programs=ambiguous,total_executed_definitions=None)
         print(json.dumps(sample),flush=True)

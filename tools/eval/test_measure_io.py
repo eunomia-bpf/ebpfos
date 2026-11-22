@@ -292,6 +292,15 @@ class MeasurementIOAssertions:
             '[{"fs_root":true}]', producer.SUBSYSTEM_QUERY], input=json.dumps(catalog),
             text=True, check=True, capture_output=True)
         self.assertEqual({json.loads(line)['id'] for line in selected.stdout.splitlines()}, {'small', 'holder'})
+        from runtime.measure.host_contention import positive_program_definitions
+        names = [dict(program='one',function='one'),dict(program='zero',function='zero'),
+                 dict(program='long_definition_a',function='a'),dict(program='long_definition_b',function='b')]
+        programs = [dict(id=1,name='one',run_cnt=2),dict(id=2,name='zero',run_cnt=0),
+                    dict(id=3,name='long_definition',run_cnt=3),dict(id=4,name='unknown',run_cnt=1)]
+        positive, ambiguous = positive_program_definitions(programs,names)
+        self.assertEqual(positive, {'one'})
+        self.assertEqual([r['id'] for r in ambiguous], [3,4])
+        self.assertEqual(ambiguous[0]['candidates'], ['a','b'])
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for image in ('native', 'aot'):
