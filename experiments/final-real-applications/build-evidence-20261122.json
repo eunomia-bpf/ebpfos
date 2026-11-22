@@ -941,8 +941,37 @@
    "--census",
    "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121"
   ],
-  "post_checkout_preview": "pending actual01 restore; not claimed performed",
-  "worker_log_counts": null
+  "post_checkout_preview": {
+   "log": "/workspaces/store/trees/edit-loop-native/raw/steps-01-minimal-restored-census-20261121/make-n.log",
+   "kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
+   "command": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "-o",
+    "native",
+    "-o",
+    "verified-inputs",
+    "-o",
+    "aot",
+    "-o",
+    "boot",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "RUNG=01-minimal",
+    "JOBS=12",
+    "CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
+    "verified-census"
+   ],
+   "returncode": 0,
+   "build_lines": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  },
+  "worker_log_counts": null,
+  "state": "1931 census Running; final worker counts and publication pending"
  },
  "option_reload": {
   "id": "option-use-isolation",
@@ -1368,6 +1397,68 @@
    "CC": 0,
    "LD": 0,
    "AR": 0
+  },
+  {
+   "job": "1939",
+   "trial": "1795332999716119214",
+   "returncode": 0,
+   "passed": 1,
+   "seconds": 3.72,
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "job": "1941",
+   "trial": "1795333429850833818",
+   "returncode": 0,
+   "passed": 1,
+   "seconds": 3.85,
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
   }
- ]
+ ],
+ "restore_handoff": {
+  "marker": "/workspaces/store/trees/edit-loop-native/raw/01-minimal-work-done.marker",
+  "created": false,
+  "reason": "1931 and its01 row publication still need the set",
+  "retention_job": "1938 Success",
+  "raw_only_jobs": [
+   "1940 Success",
+   "1942 queued"
+  ],
+  "isolation_only_job": "1937 queued"
+ },
+ "retention_01": {
+  "job": "1938",
+  "trial": "1795332998405757706",
+  "returncode": 0,
+  "objects": 350,
+  "loader_maps": 479,
+  "data_files": 2060,
+  "source_bytes": 21456778,
+  "available_version_slots": 162,
+  "missing_version_slots": 44,
+  "missing_map_inputs": 0,
+  "outside_archive_references": 0,
+  "source_c_bc_h_files": 0,
+  "CC": 0,
+  "LD": 0,
+  "AR": 0
+ },
+ "raw_matrix": {
+  "preparation_job": "1940",
+  "preparation_trial": "1795333428721852884",
+  "entries": 168,
+  "available_slots": 162,
+  "normal_load_job": "1942",
+  "normal_load_trial": "1795333635984954429",
+  "uses_01": false,
+  "preview": "results/dry-real-fixes-final-isolation-queue-20261122.log",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "worker_log_counts": null
+ }
 }
