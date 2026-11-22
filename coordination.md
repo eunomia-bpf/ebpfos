@@ -10566,3 +10566,30 @@ checkout untouched.
 Full committed-source job1150 / trial1795311517260730373 onb77b040cd6
 PASS165targets rc0,01:38:37–01:38:44UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: same-image field bytes in the captured migrating body, 2026-11-22
+
+Added four theorems (two Core, two instances), 163 Lean files /1642
+theorem+lemma. Existing FieldJIT.ByteStep now supplies BOTH actual all-CPU/
+migration bodies around the SAME original owner fence in the roundtrip.
+CALL, body and EXIT use one sourceMemory artifact; no new interpreter,
+decoder, verifier or pipeline. Field address/type writers derive from the
+old current-byte certificates; independent bodyWriters premise removed.
+Original environment/code/header/callee-slot and native image contracts stay
+explicit. Source initial cursors are bound to the prologue's DERIVED per-CPU
+source entry PCs, without a source endpoint oracle.
+Finite byte-context extent plus exact inverse trace route and same matched
+source position/owner invariants now derive all-CPU final Positioned. Target
+cursor equals the SAME derived source EXIT byte address. Native/source whole
+traces, pre-LOAD source relation, returned global properties, captures and
+decoded CALL/EXIT effects are retained. positionCPU aliases the existing
+generic route instead of duplicating it.
+Focused Core.X86Program and EBPFOS.FieldJIT/FrameGlobal/FrameRoundTrip
+--wfail PASS; mapping code/test/gap rows and code-map updated; full committed
+source validation follows. Concrete field-byte scope is old aligned64 LDX/STX,
+NONNEGATIVE offset<32768; generic signed16 JIT encoding does not prove raw
+negative-offset certificates. Actual compiler/verifier/JIT/native switch,
+extended frames/privateRAM/fault/I-cache and the five full concrete gaps
+remain open. No image/kernel/native/guest/census build/run, runtime check/
+gate/refusal, paper/design edit, audit, extra lane or invented case5 input;
+foreign kernel checkout untouched.

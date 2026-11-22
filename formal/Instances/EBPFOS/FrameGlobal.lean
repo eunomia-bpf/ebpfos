@@ -905,6 +905,8 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
             (Replacement.InterleavedCalls.native (ThreadScheduling.view
               {selector.resource with shared := NativeCells.logical actual.1}) cpu) =
             some (Replacement.InterleavedCalls.native (ThreadScheduling.view next.resource) cpu)) ∧
+        (∀ other, (next.resource.threads (next.resource.running other)).control.pc =
+          if other = cpu then address provider entry else (selector.resource.threads (selector.resource.running other)).control.pc) ∧
         ∀ (after : Global) (trace : List X86Program.ScheduledEvent),
           Execution (X86Program.ScheduledStep FieldProgram.native) installed trace after →
           (∀ event ∈ trace, FieldProgram.scheduledWritten schema live (some event)) →
@@ -1007,7 +1009,7 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
   refine ⟨⟨⟨(selector.resource.threads (selector.resource.running cpu)).control.pc + 1,
     (selector.resource.threads (selector.resource.running cpu)).registers, (selector.resource.threads (selector.resource.running cpu)).control.stack⟩,
     (selector.resource.threads (selector.resource.running cpu)).types, rest, (selector.resource.threads (selector.resource.running cpu)).control.output⟩,
-    ?_, (related.2 cpu).1, rfl, rfl, ?_, ?_⟩
+    ?_, (related.2 cpu).1, rfl, rfl, ?_, ?_, ?_⟩
   · simp [next, resource, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.enter, put,
       middle, ThreadScheduling.withResource, ThreadScheduling.view]
   · intro sourceMemory sourceBase encoded width fetched resolved
@@ -1017,6 +1019,14 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     exact (InterleavedCalls.fetched_call_transition (NativeCells.indexedSchema schema) live components
       (ThreadScheduling.view middle.resource) cpu encoded (address provider entry) (NativeCells.address saved).toNat
       function rest freshStack sourceMemory sourceBase head found allocated width fetched resolved).2
+  · intro other
+    change (resource.threads (selector.resource.running other)).control.pc = _
+    by_cases same : other = cpu
+    · subst other
+      simp [resource, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.enter,
+        Replacement.TypedCalls.enter, middle, ThreadScheduling.withResource, put]
+    · have different : selector.resource.running other ≠ selector.resource.running cpu := fun equal => same (typed.unique other cpu equal)
+      rw [otherThreads _ different, if_neg same]
   · intro after trace actualBody bodyWriters bodyCodeWriters
     obtain ⟨final, sourceTrace, bodyLive, bodyFixed, traceMatch, finalRelated, finalFormed, finalTyped, finalReady, nativeTyped,
       finalActive, finalQueued, finalOrigins, finalResident⟩ :=

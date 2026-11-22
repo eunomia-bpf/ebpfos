@@ -3986,6 +3986,80 @@ Full committed-source job1150 / trial1795311517260730373 on b77b040cd6
 PASS: 165 targets, returncode 0, 2026-11-22 01:38:37–01:38:44 UTC,
 same incremental tree. Exact own request/receipt/worker confirmed before push.
 
+## Byte-bound field body in the captured migrating roundtrip (2026-11-22)
+
+The repository already had FieldJIT.ByteStep: a proof annotation over the
+original physical field/TSO/migration model, using Scalar.instructionAt at a
+byte cursor in ONE immutable source artifact. The roundtrip now REUSES this
+relation for both actual bodies surrounding the original owner fence. No new
+executor, parser, verifier or alternate pipeline was introduced. The same
+sourceMemory supplies the CALL, body instructions and EXIT. Explicit initial
+cursors are sourceBase + 8 * each source entry PC; the called CPU starts at
+the selected function's source target and every other CPU retains its source
+PC. The prologue now derives that entry-PC map without new premises.
+
+ByteStep's original load/store certificates name the instruction actually
+read at the current cursor, the source register operands and displacement,
+resolved aligned word address, authority/types, and the original field
+certificate. Existing FieldJIT erasure derives the same ScheduledStep, native
+effective address and typed store writer. The old standalone bodyWriters
+premise was removed from captured_migrating_roundtrip: it follows from the
+supplied byte-bound histories and their original environment relies. Fixed
+code/header/callee-slot writer conditions and original native image contracts
+remain explicit. The SAME actual original owner fence is embedded as the
+existing ByteStep environment step; it does not write a field or move a cursor.
+
+New generic X86Program.contextCPU_twice/destination_reverse establish the
+inverse of the actual context route. FieldJIT.byte_context_extent lifts the
+old byte_extent over a finite history for the original transported context:
+cursor + 8 * remaining field count equals its original value. The new
+byte_execution_positions combines that exact history, the SAME matched source
+execution, original/final whole relatedness and INITIAL cursor binding. It
+derives final Positioned for EVERY CPU using source owner/position invariants
+and related code lengths. No final cursor/PC equality is assumed. This lemma
+applies to any such finite prefix too; it does not postulate independently
+chosen source states or an unrelated schedule. The prior positionCPU name
+now aliases the generic context route, removing the duplicate definition.
+
+captured_migrating_roundtrip instantiates those lemmas on its ACTUAL complete
+byte-bound body and its already-constructed source body segment. In addition
+to the old exact native/source traces, returned global relation/readiness,
+capture records and fetched CALL/EXIT effects, it returns all-CPU final
+Positioned and target-reader cursor = sourceBase + 8 * (source target + callee
+field count). Thus the body's final cursor is the SAME derived source EXIT
+location used by the boundary proof. Initial source entry positions and the
+byte-indexed field certificates are explicit inputs; no post-body source PC,
+frame, register, image or cursor oracle is introduced.
+
+The concrete byte certificate fragment remains the EXISTING one: aligned
+64-bit LDX/STX with nonnegative Nat displacement <32768, canonical raw 0x79/
+0x7b fields and the old no-wrap extent/type/authority evidence. The generic
+JIT displacement encoder still proves all signed-16-bit encodings, but that
+fact does not widen these positive-only raw field certificates. Negative
+offsets and other raw instruction forms are outside this roundtrip's new
+byte-bound body interface; the general native/scheduled models and generic
+captured_migrating_return remain available unchanged. No production rule or
+admission was tightened. Raw artifact/annotation/initial-image premises are
+not a proof of actual verifier acceptance, LLVM/JIT emission or relocation.
+Real context-switch implementation, extended frame prefixes/private stack
+RAM, faults and I-cache remain open. The five full concrete gaps remain open.
+
+Focused Core.X86Program and Instances.EBPFOS.FieldJIT/FrameGlobal/
+FrameRoundTrip --wfail PASS with existing Lean4.19.0, ELAN_HOME=/workspaces/elan.
+Adds four theorems (two Core, two instances), total 163 Lean files /
+1642 theorem+lemma declarations. Full committed-source validation follows
+before publication. All rows use these focused targets and the complete
+Replacement build.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `X86Program.contextCPU_twice` | `Core/X86Program.lean` | Each original event's context permutation is involutive. | Trace math only; physical CPU FIFOs stay fixed. |
+| `X86Program.destination_reverse` | same | Reversing the same event list inverts the original context route. | Actual trace permutation, not real context-switch assembly. |
+| `EBPFOS.FieldJIT.byte_context_extent` | `Instances/EBPFOS/FieldJIT.lean` | Actual finite byte-bound body retains cursor + eight times remaining fields on the transported original context. | Existing ByteStep certificates and actual same history. |
+| `EBPFOS.FieldJIT.byte_execution_positions` | same | Same matched source and byte histories derive all-CPU terminal cursor = origin + eight times actual logical source PC. | Initial Positioned and original/final whole relatedness; actual source trace matches. |
+| `EBPFOS.FrameGlobal.captured_prologue` (extended) | `Instances/EBPFOS/FrameGlobal.lean` | Derives the called source entry PC and every other CPU's retained source PC. | No new premises; existing unique source owners and actual captured CALL. |
+| `EBPFOS.FrameRoundTrip.captured_migrating_roundtrip` (extended) | `Instances/EBPFOS/FrameRoundTrip.lean` | Reuses byte-bound field bodies in the same raw image as CALL/EXIT, derives store writers and final all-CPU positions, and ties the final cursor to the actual derived EXIT. | Explicit initial cursor/image/certificate/address/type/code/slot/fence interfaces; positive aligned-64 field fragment, concrete compiler/native/hardware bridge open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

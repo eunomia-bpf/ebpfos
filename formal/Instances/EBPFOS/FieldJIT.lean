@@ -369,9 +369,8 @@ theorem byte_run {memory schema live} (states : Nat → Located) (labels : Nat �
     (actual : Run (ByteStep memory schema live) states labels) :
     Run (CertifiedStep schema live) (fun turn => (states turn).2) labels := fun turn => byte_step (actual turn)
 
-def positionCPU : Option X86Program.ScheduledEvent → Nat → Nat
-  | some (.migration one two), cpu => ThreadScheduling.swap one two cpu
-  | _, cpu => cpu
+/-- Compatibility name for the original global context route. -/
+abbrev positionCPU := X86Program.contextCPU
 
 theorem byte_extent {memory schema live before after event}
     (actual : ByteStep memory schema live before event after) (other : Nat) :
@@ -381,17 +380,32 @@ theorem byte_extent {memory schema live before after event}
   | load cpu authority types target base offset cell rest head certificate =>
     by_cases same : other = cpu
     · subst other
-      simp [advance, X86Program.consume, put, head, positionCPU, Nat.mul_add,
+      simp [advance, X86Program.consume, put, head, positionCPU, X86Program.contextCPU, Nat.mul_add,
         Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
-    · simp [advance, X86Program.consume, put, same, positionCPU]
+    · simp [advance, X86Program.consume, put, same, positionCPU, X86Program.contextCPU]
   | store cpu authority types source base offset cell rest head certificate registers code =>
     by_cases same : other = cpu
     · subst other
-      simp [advance, X86Program.consume, put, head, positionCPU, Nat.mul_add,
+      simp [advance, X86Program.consume, put, head, positionCPU, X86Program.contextCPU, Nat.mul_add,
         Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
-    · simp [advance, X86Program.consume, put, same, positionCPU]
+    · simp [advance, X86Program.consume, put, same, positionCPU, X86Program.contextCPU]
   | environment physical event actual code written => cases event <;> rfl
   | migration one two => rfl
+
+/-- The same original context's byte cursor advances by exactly eight bytes
+per retired field instruction over an entire finite migrating history. -/
+theorem byte_context_extent {memory schema live before after trace}
+    (actual : Execution (ByteStep memory schema live) before trace after) (cpu : Nat) :
+    after.1 (X86Program.destination trace cpu) + 8 * (after.2.contexts (X86Program.destination trace cpu)).1.length =
+      before.1 cpu + 8 * (before.2.contexts cpu).1.length := by
+  induction actual generalizing cpu with
+  | nil => rfl
+  | @cons before middle after event trace first rest ih =>
+    have kept := byte_extent first (X86Program.contextCPU event cpu)
+    have back : positionCPU event (X86Program.contextCPU event cpu) = cpu := X86Program.contextCPU_twice event cpu
+    rw [back] at kept
+    rw [X86Program.destination_label]
+    exact (ih (X86Program.contextCPU event cpu)).trans kept
 
 theorem scheduler_position {schema live components before after event}
     (actual : RuleTSO.WithIdle (ThreadScheduling.Step schema live components) before (FieldProgram.scheduledLabel before event) after)
@@ -430,6 +444,31 @@ theorem scheduler_code_length (continuations : Nat → List Replacement.Interlea
 
 def Positioned (origins : Nat → Nat) (model : ThreadScheduling.State) (s : Located) : Prop :=
   ∀ cpu, s.1 cpu = origins (model.running cpu) + 8 * (model.threads (model.running cpu)).control.pc
+
+/-- Finite raw-image and source histories share the actual thread PC at every
+endpoint. Both histories and their exact matching trace are supplied; the
+post-cursor/PC correspondence is derived, not a new endpoint assumption. -/
+theorem byte_execution_positions {memory schema live components before after trace sourceTrace}
+    (actual : Execution (ByteStep memory schema live) before trace after)
+    (model next : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (source : Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) model sourceTrace next)
+    (same : FieldProgram.TraceMatches trace sourceTrace)
+    (related : FieldProgram.SchedulerRelated continuations model before.2)
+    (nextRelated : FieldProgram.SchedulerRelated continuations next after.2)
+    (origins : Nat → Nat) (initial : Positioned origins model before) : Positioned origins next after := by
+  intro reader
+  let cpu := X86Program.destination trace.reverse reader
+  have arrived : X86Program.destination trace cpu = reader := by
+    simpa only [List.reverse_reverse] using X86Program.destination_reverse trace.reverse reader
+  have extent := byte_context_extent actual cpu
+  have owner := FieldProgram.matched_context_execution source same cpu
+  rw [arrived] at extent owner
+  have position := FieldProgram.matched_position_execution source same (model.running cpu)
+  have oldLength := scheduler_code_length continuations model before.2 related cpu
+  have newLength := scheduler_code_length continuations next after.2 nextRelated reader
+  have start := initial cpu
+  rw [owner] at newLength ⊢
+  omega
 
 /-- The byte cursor is related to the SAME source thread's actual PC, not to
 an independent guessed counter. Initial thread origins remain supplied. -/

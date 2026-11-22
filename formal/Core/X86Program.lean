@@ -779,6 +779,24 @@ theorem destination_append (first second : List ScheduledEvent) (cpu : Nat) :
     destination (first ++ second) cpu = destination second (destination first cpu) := by
   simp only [destination, List.foldl_append]
 
+theorem contextCPU_twice (event : Option ScheduledEvent) (cpu : Nat) :
+    contextCPU event (contextCPU event cpu) = cpu := by
+  cases event with
+  | none => rfl
+  | some event => cases event with
+    | memory => rfl
+    | migration one two => exact ThreadScheduling.swap_twice one two cpu
+
+theorem destination_reverse (trace : List ScheduledEvent) (cpu : Nat) :
+    destination trace.reverse (destination trace cpu) = cpu := by
+  induction trace generalizing cpu with
+  | nil => rfl
+  | cons event rest ih =>
+    rw [List.reverse_cons, destination_append]
+    change contextCPU (some event) (destination rest.reverse (destination rest (contextCPU (some event) cpu))) = cpu
+    rw [ih]
+    exact contextCPU_twice (some event) cpu
+
 /-- Composition of already proved global native instructions and the existing
 scheduler's context permutation, not a new scheduler or ISA implementation. -/
 inductive ScheduledStep {Source : Type} (lower : Source → Instruction) :

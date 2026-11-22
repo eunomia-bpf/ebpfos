@@ -229,8 +229,16 @@ events. `FrameGlobal.captured_prologue` exposes source body segments and that
 position invariant. `captured_migrating_roundtrip` now takes actual raw source
 CALL/EXIT images at base plus eight times the instruction index, derives the
 EXIT location, and returns exact matched source segments and decoded boundary
-effects. Raw field-body byte binding and concrete compiler/JIT output remain
-separate obligations.
+effects. The migrating body now reuses `FieldJIT.ByteStep` on that SAME source
+image. `FieldJIT.byte_context_extent` and `byte_execution_positions` derive
+finite-history cursor/source-PC correspondence for every CPU, using the
+generic context-route inverse. The old `positionCPU` name aliases that route.
+Initial cursor positions derive from the captured prologue's source entry
+PCs. Field address/type-writer facts derive from existing byte-indexed field
+certificates; all environment/code/slot relies remain explicit. This concrete
+field fragment covers aligned 64-bit accesses with nonnegative offsets below
+32768. Signed-negative and other instruction forms, actual verifier/JIT/
+compiler output and real context-switch code remain separate obligations.
 
 ## Compiler
 
