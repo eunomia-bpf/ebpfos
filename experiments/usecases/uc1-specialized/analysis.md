@@ -1360,10 +1360,7 @@ prepare calls rt_operations_map_create, and kernel/kernel/bpf/syscall.c's
 map_create permission switch has no BPF_MAP_TYPE_OPERATIONS case. Its
 default warns and retains err=-EPERM before ops->map_alloc. Kernel commit
 1627290124 removed that case with the capability gate; old7538567c23 has
-it. An object/package refresh cannot repair this missing kernel dispatch.
-No new admission gate is introduced, and no frozen image is rebuilt or
-silently patched. A kernel dispatch fix requires a separately changed
-kernel/image cut; current03-filesystems is explicitly requested atc642.
+it. The November22 operator instruction now requests a map_create component version with that one case restored, published through the existing global live entry mechanism while the image stays frozen. No new admission gate or image/Native rebuild is needed for that experiment. Its host evidence and pending preparation are in [map-create-20261122/analysis.md](map-create-20261122/analysis.md); actual publication remains to be measured. The older failed operations-map runs above remain unchanged.
 
 All six attempts used the same retained relink1804 images: Native5006336B/
 mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns. The new

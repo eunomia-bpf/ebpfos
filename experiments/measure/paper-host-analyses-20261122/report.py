@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -246,12 +247,48 @@ def disassembly(out, jobs, tree):
         limitation='Static x86 call-site inventory only, not dynamic counts. Native Linux callbacks and compiler indirect boundaries may also be indirect; inspect their callers before attributing all indirect calls to syscall task-table dispatch. No claim of execution or absence of other indirection from a selected sample.')
 
 
+def application_results(out, tree, run):
+    """Publish the existing application's saved pair summary and observations."""
+    raw = tree/'raw/attribution'/run
+    summary = json.loads((raw/'summary.json').read_text())
+    write_csv(out/'results.csv', summary)
+    shutil.copyfile(raw/'pairs.csv', out/'pairs.csv')
+    memory, host, programs = [], [], []
+    for cycle in sorted(raw.glob('cycle*'), key=lambda p: int(p.name[5:])):
+        for arm in ('native', 'aot'):
+            folder = cycle/arm
+            where = dict(pair=int(cycle.name[5:]), arm=arm)
+            for phase in ('before', 'after'):
+                path = folder/arm/('meminfo-'+phase+'-apps.gz')
+                values = dict(line.split(':', 1) for line in gzip.decompress(path.read_bytes()).decode().splitlines())
+                memory.append(dict(**where, phase=phase,
+                    **{key+'_KiB': int(values[key].split()[0]) for key in ('MemTotal', 'MemAvailable', 'Slab')}))
+            c = json.loads((folder/'contention.json').read_text())
+            host.append(dict(**where, host_samples=c.get('host_samples'), host_load1_max=c.get('host_load1_max'),
+                window_seconds=c.get('host_window_seconds'), vcpu_runqueue_wait_ms=c.get('host_vcpu_runqueue_wait_ms'),
+                guest_steal_fraction=c.get('guest_cpu_counters', {}).get('cpu', {}).get('steal_fraction')))
+            path = folder/arm/'program-counts.jsonl.gz'
+            samples = [json.loads(line) for line in gzip.decompress(path.read_bytes()).decode().splitlines()]
+            last = samples[-1] if samples else {}
+            programs.append(dict(**where, samples=len(samples),
+                positive_named_definitions_observed=len(last.get('positive_named_definitions_observed', [])),
+                total_executed_definitions=last.get('total_executed_definitions'),
+                observation_errors=sum(len(s.get('errors', [])) for s in samples)))
+    write_csv(out/'meminfo.csv', memory)
+    write_csv(out/'host-load.csv', host)
+    write_csv(out/'executed-counts.csv', programs)
+    return dict(raw=str(raw), summary=summary, arms=len(host), memory_records=len(memory),
+        scope='Read completed producer summary/pairs; preserve every arm and host load, no guest or build. '
+              'Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
+    parser.add_argument('--run', help='completed application producer raw/attribution run')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     if args.dry_run:
@@ -261,6 +298,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     if args.mode == 'disassembly':
         summary = disassembly(args.out, args.jobs, args.tree)
+    elif args.mode == 'application-results':
+        summary = application_results(args.out, args.tree, args.run)
     else:
         summary = globals()[args.mode.replace('-', '_')](args.out, args.jobs)
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')

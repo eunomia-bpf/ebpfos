@@ -2084,3 +2084,9 @@ Recorded 2026-11-22 about 11:35 UTC:
 > 你去写好 todo, 让 contributor 或者 assistant 在 workspace 里面继续实现, 也需要 lane 把它拉起来? 这样电脑关机还是可以产出. todo 要整理好. 不允许改动的不让改, 也不要调优, 只要确保实现正确加上功能一致.
 
 Applied: the one pre-submission todo of paper 12-01 is docs/paper-1201/todo.md (aabaf7b5d9), with the rules at its top (frozen: images, kernel, Native, measurement settings, the story, the design files, the published rows; no tuning; only correct implementation and functional consistency; paper edits limited to the slot an item names). USECASE (phobos-vt) works items 1-13, VERIFY (will) items 14-15; both briefs point to it, and the cluster CronJobs ebpfos-phobos-supervisor and ebpfos-supervisor restart a stopped lane every 10 minutes, so output continues while the coordinator machine is off. The coordinator keeps items 16-18 (abstract and introduction wording on the operator's word, the conclusion, the final build check).
+
+Recorded2026-11-22, relayed in the coordinator11:05 UTC prompt update:
+
+> 把这一行加回 switch 为啥不能用我们动态的 load 机制?
+
+This refers to restoring case BPF_MAP_TYPE_OPERATIONS in map_create through a component version published globally on the frozen image. Only that component is compiled by the existing producer; the kernel, Native and image are not rebuilt.
