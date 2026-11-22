@@ -47,6 +47,12 @@ current-cohort result.
 
 ## Code ownership (2026-11-14)
 
+2026-11-22 current will assignment: VERIFY is the one continuing lane for
+standalone composition and load/unload obligation reporting under `verifier/`.
+KOPS is stopped; USECASE on phobos-vt runs the real packages and measurements.
+The [manual interface and handoff](../verifier/tools/componentizer/effects/loader.md)
+does not change the image pipeline or the formal design.
+
 The operator, 2026-11-14 (through the kprog coordinator, for all research projects): "明确记录, 以后建议每个 lane 负责一部分代码. 所有 research 都生效". Each lane owns one part of the code, so its work rarely touches another lane's part and the lanes do not wait for each other. A change in another lane's part goes to that lane as an exact patch or sentence in its resume-msg.md, or is agreed in the Workspace's coordination.md first. Two lanes that keep changing the same part are merged into one.
 
 | Lane | Workspace | Owns |

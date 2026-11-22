@@ -1,0 +1,37 @@
+{
+  "question": "Which composition/publication/unlink obligations can be discharged by the existing package facts and current binding-state observations?",
+  "date": "2026-11-22",
+  "mode": "Standalone report only; no product pipeline invokes this tool; no image compilation",
+  "operator_words_relayed_in_VERIFY_brief": [
+    "usecase 和 verify 继续做",
+    "kops 不需要做, verify 应该是 verify 别的吧",
+    "我说 componet 的组合安全性和加载卸载安全性, 应该需要一些 loader 里面的额外的 verify 来保证, 而不是形式化验证就可以解决的吧?",
+    "你可以实现, 但不要急着接入 pipeline",
+    "不要重新编译."
+  ],
+  "host_controls": [
+    "python3 verifier/tools/componentizer/effects/test_loader.py --out results/loader-obligations/controls-01",
+    "python3 verifier/tools/componentizer/effects/test_obligations.py --reader .build/verifier/source-effects --checker .build/verifier/contract/contract --work .build/verifier/obligation-tests --out results/loader-obligations/source-controls-01"
+  ],
+  "real_version_sets": [
+    {"id": "ext4/candidate", "producer_package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"},
+    {"id": "virtio-net/candidate", "producer_package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate"},
+    {"id": "M10/alloc_pid", "producer_package": null},
+    {"id": "M10/filemap_get_entry", "producer_package": null},
+    {"id": "M10/inet_hash_connect", "producer_package": null},
+    {"id": "M10/loop_add", "producer_package": null},
+    {"id": "UC2/2/__x64_sys_getuid", "producer_package": null},
+    {"id": "UC2/3/__x64_sys_geteuid", "producer_package": null},
+    {"id": "UC2/4/__x64_sys_getgid", "producer_package": null},
+    {"id": "UC2/8/__x64_sys_getegid", "producer_package": null},
+    {"id": "UC2/9/__x64_sys_sched_get_priority_max", "producer_package": null}
+  ],
+  "real_package_paths_boundary": "USECASE selects the actual retained M10 and case-study-2 producer maps. Null is unknown here, not an absent or refused version. Job/version order must be checked against each real request, not inferred from this list.",
+  "manual_command": [
+    "python3", "-m", "verifier.tools.componentizer.effects.obligations",
+    "--package", "VERSION_DESCRIPTION.json", "--state", "CURRENT_BINDING_STATE.json",
+    "--out", "results/loader-obligations/VERSION"
+  ],
+  "return_to_VERIFY": "Commit report.json, obligations.csv and the observed package/state metadata through Git per version, for safety-section counts. Preserve raw mechanism observations; keep incomplete inventories open. No paper edit.",
+  "format_and_limits": "verifier/tools/componentizer/effects/loader.md"
+}

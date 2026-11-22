@@ -1,0 +1,58 @@
+# Loader composition and lifecycle report
+
+Question: which obligations left as model/component premises can a standalone
+reader discharge from the real version package and current binding state?
+
+Setup: will's single checkout, existing standalone source-effects reader and
+C++ differential comparator; small package/state fixtures. Jobs 1165 and 1166
+ran committed code corresponding to `6ad8c19f60` before its publication rebase.
+No kernel, Native or AOT image was compiled or run. There is no guest or KVM
+result in this report. The existing source controls compile host C fixtures
+to LLVM IR; they do not build an image or component for publication.
+
+| Run | Result | Evidence |
+|---|---|---|
+| 1165 / small packages and real CLI | 35/35 host controls pass, rc0 | `results/loader-obligations/controls-01/results.csv`; queue trial `1795344279010559414` |
+| 1166 / existing source effects | 18/18 host controls pass, rc0 | `results/loader-obligations/source-controls-01/results.csv`; queue trial `1795344279743799270` |
+
+The complete fixture has ten conditional discharged rows. A bare producer
+map without scope/current-state facts has ten open rows and exits zero.
+Controls exercise distinct missing/mismatching premises: stale snapshot,
+callee/type/scope, changed or missing source effects, authority and field
+contracts, layouts, verified policy, captured decisions, suspended frames,
+provider dependency order, saved inverse, retained providers and entry holes.
+These numbers count host controls, not real component obligations or kernel
+coverage. The six measurement definitions are unchanged.
+
+The implementation extends the existing `obligations.py` entry point with
+`--package` and `--state`. Additional evidence evaluation lives beside it in
+`loader.py`; the format and sufficient cases are in `loader.md`. It reuses
+the existing source-pair analysis rather than interpreting LLVM IR in Python.
+The original config mode remains available. Neither mode is connected to
+image-link, tree.mk, perf.mk, the queue, the kernel or loader admission.
+
+Limits: the tool does not obtain a locked live snapshot, prove extraction
+faithfulness or instantiate all four model histories. Complete inventories,
+field/value summaries, ownership, alias freedom and contracts are supplied
+inputs. It reports their consequences conditionally. Equal snapshot numbers
+cannot prevent a later race. Unknown suspended/deferred references stay open.
+Independent finite field-value contracts are supported; correlated/unbounded
+state invariants and correctness of changed-layout migrations remain open.
+Saved inverse residency is distinguished from old-state acceptance. Merely
+naming a mechanism or reverse function discharges neither lifecycle safety
+nor migration correctness.
+
+The requested real-version table has not been measured. No current package
+and coherent binding-state pair for these versions has arrived in will through
+Git. The handoff is the command and eleven version identities in `config.json`,
+with full input schema in `loader.md`. USECASE runs the tool manually on the
+whole ext4/virtio-net upstream candidates, M10's four components and case
+study 2's five versions, then commits per-version reports. Unknown inventory
+rows remain open; historical verdict-only reports are not substituted for
+these current-image reports. The paper and frozen design are unchanged.
+
+Initial conclusion: the host control step passes and the report interface is
+available. Real per-version discharged/open totals require USECASE's actual
+package/state reports. Follow-up source inspection added transitive provider
+closure and producer-entry correspondence controls; their focused run follows
+the next committed step and is recorded separately when it exists.

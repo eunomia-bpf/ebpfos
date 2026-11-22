@@ -64,6 +64,9 @@ def controls(out):
         ("wrong-type-version", "dependency_closure", lambda p, s, e: s["providers"][0].update(types=["state:v2"])),
         ("wrong-scope", "dependency_closure", lambda p, s, e: s["providers"][0].update(scopes=["right"])),
         ("unknown-unit-closure", "dependency_closure", lambda p, s, e: p["units"][0].pop("requires")),
+        ("missing-transitive-provider", "dependency_closure", lambda p, s, e: s["providers"][0].update(depends_on=["absent"])),
+        ("unknown-transitive-edges", "dependency_closure", lambda p, s, e: s["providers"][0].pop("depends_on")),
+        ("ambiguous-provider", "dependency_closure", lambda p, s, e: s["providers"].append(s["providers"][0])),
         ("missing-peer", "shared_effects", lambda p, s, e: s["co_running"].append(dict(id="other"))),
         ("unlabelled-source-pair", "shared_effects", lambda p, s, e: e["members"][0]["comparisons"][0].update(old={})),
         ("changed-effects", "shared_effects", lambda p, s, e: e["obligations"]["shared_effects"].update(status="open", reason="changed graph")),
@@ -82,6 +85,8 @@ def controls(out):
         ("wrong-inverse", "rollback", lambda p, s, e: s["journals"][0]["inverse"][0].update(after="new")),
         ("old-provider-gone", "rollback", lambda p, s, e: s["providers"][0].update(resident=False)),
         ("inverse-request-not-ready", "rollback", lambda p, s, e: s["journals"][0].update(remaining=["entry"])),
+        ("inverse-provider-retiring", "rollback", lambda p, s, e: s["operation"].update(unlink_order=["base"])),
+        ("foreign-journal-unknown", "rollback", lambda p, s, e: s["journals"].append(dict(version="foreign"))),
         ("foreign-journal-overlap", "rollback", lambda p, s, e: s["journals"].append(dict(version="foreign", patch=s["journals"][0]["patch"]))),
         ("entry-hole", "availability", lambda p, s, e: s["bindings"].pop()),
         ("duplicate-binding", "availability", lambda p, s, e: s["bindings"].append(s["bindings"][0])),
@@ -158,6 +163,12 @@ def controls(out):
     parsed, _ = load_package(out / "description.json")
     assert parsed["units"] == package["units"] and len(parsed["producer_entries"]) == 1
     rows.append(dict(case="producer-map-with-unit-description", result="pass", detail="existing map and unit metadata consumed in place"))
+    wrong = dict(package, files="files.json", entries=[])
+    (out / "wrong-description.json").write_text(json.dumps(wrong))
+    parsed, _ = load_package(out / "wrong-description.json")
+    report = evaluate(parsed, state, base=out, source=source)
+    assert all(v["status"] == "open" for v in report["obligations"].values())
+    rows.append(dict(case="description-cannot-drop-producer-entry", result="pass", detail="mismatched entry inventory stays open"))
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()

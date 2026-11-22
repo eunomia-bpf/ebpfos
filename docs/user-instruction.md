@@ -2066,3 +2066,15 @@ The coordinator restarted KOPS for obligation reports on the changed versions. T
 > kops 不需要做, verify 应该是 verify 别的吧
 
 Applied: KOPS stopped again within minutes (its turn ended by exact pid, STOP restored, its previous brief back, nothing pushed). The verify work that runs on the frozen images without rebuilding is the verifier and correctness side of the operator's goal, on the restored isolation set through USECASE: LTP and kselftest against Native, case study 2's verdicts (1905-1909), options A-F (1937), the 103 real-fix pairs, and the four guarantees under load.
+
+Recorded 2026-11-22, operator words relayed in the VERIFY lane brief, clarifying
+the composition and loading/unloading task:
+
+> 我说 componet 的组合安全性和加载卸载安全性, 应该需要一些 loader 里面的额外的 verify 来保证, 而不是形式化验证就可以解决的吧?
+
+The accompanying assignment is an implementation of a standalone reporting
+tool under `verifier/`, using a version package and current image binding state,
+before publication or unlink. It continues the earlier words "你可以实现, 但不要急着接入 pipeline";
+it makes no production admission decision and is called by no pipeline.
+USECASE supplies the real-version runs through Git. This records the question
+as a question, not a new blanket permission to add production checks.

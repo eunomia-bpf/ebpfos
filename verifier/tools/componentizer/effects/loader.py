@@ -85,6 +85,11 @@ def load_package(path):
                 diagnostics.append(str(error))
     package.setdefault("id", str(path.parent))
     package["producer_entries"] = rows
+    if rows and "entries" in package:
+        produced = {(r["program"], r["entry"]) for r in rows}
+        described = {(r.get("program", r.get("function")), r.get("entry", r.get("target"))) for r in package["entries"]}
+        if produced != described:
+            diagnostics.append("described entry map differs from producer image.tsv entries")
     package["package_diagnostics"] = diagnostics
     return package, base
 
@@ -98,6 +103,8 @@ def fresh(package, state):
     gaps = []
     if not package.get("scope"):
         gaps.append("target scope unavailable")
+    if state.get("operation", {}).get("kind") not in ("publish", "unlink"):
+        gaps.append("publication/unlink operation unavailable")
     if not state.get("snapshot") or state.get("snapshot") != state.get("commit_snapshot"):
         gaps.append("binding snapshot is absent or differs from commit snapshot")
     if package.get("snapshot") != state.get("snapshot"):
@@ -119,11 +126,15 @@ def dependencies(package, state):
         gaps.append("complete per-unit entry/type dependency inventory unavailable")
     else:
         by_id = {p["id"]: p for p in state.get("providers", [])}
+        if len(by_id) != len(state.get("providers", [])):
+            gaps.append("ambiguous duplicate provider ID")
+        roots = set()
         for unit in units:
             if "requires" not in unit:
                 gaps.append(f"{unit.get('function')}: dependency list unavailable")
             for requirement in unit.get("requires", []):
                 provider = by_id.get(requirement.get("provider"), {})
+                roots.add(requirement.get("provider"))
                 kind, value = requirement["kind"], requirement["name"]
                 supplied = value in provider.get("entries" if kind == "entry" else "types", [])
                 in_scope = package.get("scope") in provider.get("scopes", [])
@@ -131,6 +142,18 @@ def dependencies(package, state):
                          and b.get("scope") == package.get("scope") for b in state.get("bindings", [])))
                 if kind not in ("entry", "type") or not (supplied and in_scope and bound and resident(state, provider.get("id"))):
                     gaps.append(f"{unit.get('function')}: unresolved {kind} {value} in target scope")
+        seen = set()
+        while roots:
+            identity = roots.pop()
+            if identity in seen:
+                continue
+            seen.add(identity)
+            provider = by_id.get(identity, {})
+            if not resident(state, identity) or package.get("scope") not in provider.get("scopes", []):
+                gaps.append(f"{identity}: transitive provider absent or outside target scope")
+            if "depends_on" not in provider:
+                gaps.append(f"{identity}: transitive dependency edges unavailable")
+            roots.update(set(provider.get("depends_on", [])) - seen)
     return result("dependency_closure", gaps, "all declared unit entry/type dependencies resolve in current target scope")
 
 
@@ -314,7 +337,11 @@ def rollback(package, state):
             gaps.append(f"{edit['entry']}: saved before binding differs from current")
         if not resident(state, edit["before"]) or not resident(state, edit["after"]):
             gaps.append(f"{edit['entry']}: forward/inverse provider not resident and runnable")
+        if edit["before"] in state.get("operation", {}).get("unlink_order", []):
+            gaps.append(f"{edit['entry']}: inverse provider scheduled for retirement")
     for foreign in state.get("journals", []):
+        if "patch" not in foreign:
+            gaps.append("foreign journal patch inventory unavailable")
         if foreign is not journal and any((e["scope"], e["entry"]) in keys for e in foreign.get("patch", [])):
             gaps.append("foreign inverse journal overlaps this patch")
     for write in writes:
@@ -347,7 +374,8 @@ def availability(package, state):
             provider = view.get(key)
             if not resident(state, provider) or phase == "after operation" and provider in retired:
                 gaps.append(f"{key}: no runnable provider {phase}")
-            elif not any(p.get("id") == provider and key[1] in p.get("entries", []) for p in state.get("providers", [])):
+            elif not any(p.get("id") == provider and key[1] in p.get("entries", []) and key[0] in p.get("scopes", [])
+                         for p in state.get("providers", [])):
                 gaps.append(f"{key}: binding provider does not supply this entry {phase}")
     entries = package.get("entries", package.get("producer_entries", []))
     for entry in entries:
