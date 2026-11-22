@@ -460,6 +460,7 @@ def main():
     parser.add_argument('--summarize-only',action='store_true')
     parser.add_argument('--resume',action='store_true',help='reuse complete exports and collect only missing arms')
     parser.add_argument('--dry-run', action='store_true', help='map existing application files and print launch; no guest or build')
+    parser.add_argument('--wait-for', type=Path, help='start on the restored image marker')
     args=parser.parse_args()
     if args.dry_run:
         files = application_files(args.applications.resolve(), args.apps, args.database) if args.applications else {}
@@ -472,6 +473,13 @@ def main():
             files={name:str(path) for name,path in files.items()}, launch=script,
             host_observation='shared per-arm load, vCPU scheduling and guest CPU counters')))
         return
+    if args.wait_for:
+        from tools.aot.tree import wait_and_build
+        code = wait_and_build(args.tree, '04-isolation', args.wait_for,
+            args.tree/'raw/restore-dispatch'/args.run, wait_only=True,
+            kernel_revision='c6426300d8')
+        if code:
+            raise SystemExit(code)
     if len(args.apps)!=len(set(args.apps)):
         parser.error('each application may be selected only once')
     if min(args.pairs,args.duration,args.warmup,args.redis_requests)<=0:

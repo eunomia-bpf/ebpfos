@@ -254,7 +254,10 @@
         "fs/ext4/xattr_user.c",
         "mm/filemap.c"
       ],
-      "status": "source preparation; no header acceptance or live claim"
+      "status": "source diffs completed; header verdict unobserved until04 restored",
+      "queue_job": 1946,
+      "queue_trial": "1795335507610544035",
+      "returncode": 0
     },
     {
       "component": "virtio-net",
@@ -299,8 +302,19 @@
       "source_files": [
         "drivers/net/virtio_net.c"
       ],
-      "status": "source preparation; no header acceptance or live claim"
+      "status": "source diffs completed; header verdict unobserved until04 restored",
+      "queue_job": 1947,
+      "queue_trial": "1795335508410943843",
+      "returncode": 0
     }
   ],
-  "limits": "Missing/ifdef-unmatched definitions retained and reported; source change is not emitted code, execution, atomicity or performance proof. Header acceptance measured only on restored04. No image rebuild."
+  "limits": "Missing/ifdef-unmatched definitions retained and reported; source change is not emitted code, execution, atomicity or performance proof. Header acceptance measured only on restored04. No image rebuild.",
+  "preparation_test": {
+    "job": 1945,
+    "trial": "1795335487877306028",
+    "passed": 1,
+    "seconds": 0.1,
+    "test": "changed private providers replace old providers before composition; no compilation"
+  },
+  "source_inventory": "upstream-diffs/inventory.csv"
 }

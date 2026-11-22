@@ -1,0 +1,142 @@
+--- c6426300d8/fs/ext4/file.c
++++ v6.16/fs/ext4/file.c
+@@ -270,8 +270,6 @@
+ 
+ static ssize_t ext4_write_checks(struct kiocb *iocb, struct iov_iter *from)
+ {
+-	struct inode *inode = file_inode(iocb->ki_filp);
+-	loff_t old_size = i_size_read(inode);
+ 	ssize_t ret, count;
+ 
+ 	count = ext4_generic_write_checks(iocb, from);
+@@ -281,21 +279,6 @@
+ 	ret = file_modified(iocb->ki_filp);
+ 	if (ret)
+ 		return ret;
+-
+-	/*
+-	 * If the position is beyond the EOF, it is necessary to zero out the
+-	 * partial block that beyond the existing EOF, as it may contains
+-	 * stale data written through mmap.
+-	 */
+-	if (iocb->ki_pos > old_size && !ext4_verity_in_progress(inode)) {
+-		if (iocb->ki_flags & IOCB_NOWAIT)
+-			return -EAGAIN;
+-
+-		ret = ext4_block_zero_eof(inode, old_size, iocb->ki_pos);
+-		if (ret)
+-			return ret;
+-	}
+-
+ 	return count;
+ }
+ 
+@@ -371,7 +354,7 @@
+ 	 * to cleanup the orphan list in ext4_handle_inode_extension(). Do it
+ 	 * now.
+ 	 */
+-	if (ext4_inode_orphan_tracked(inode) && inode->i_nlink) {
++	if (!list_empty(&EXT4_I(inode)->i_orphan) && inode->i_nlink) {
+ 		handle_t *handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+ 
+ 		if (IS_ERR(handle)) {
+@@ -435,20 +418,22 @@
+  *   updating inode i_disksize and/or orphan handling with exclusive lock.
+  *
+  * - shared locking will only be true mostly with overwrites, including
+- *   initialized blocks and unwritten blocks.
++ *   initialized blocks and unwritten blocks. For overwrite unwritten blocks
++ *   we protect splitting extents by i_data_sem in ext4_inode_info, so we can
++ *   also release exclusive i_rwsem lock.
+  *
+  * - Otherwise we will switch to exclusive i_rwsem lock.
+  */
+ static ssize_t ext4_dio_write_checks(struct kiocb *iocb, struct iov_iter *from,
+ 				     bool *ilock_shared, bool *extend,
+-				     int *dio_flags)
++				     bool *unwritten, int *dio_flags)
+ {
+ 	struct file *file = iocb->ki_filp;
+ 	struct inode *inode = file_inode(file);
+ 	loff_t offset;
+ 	size_t count;
+ 	ssize_t ret;
+-	bool overwrite, unaligned_io, unwritten;
++	bool overwrite, unaligned_io;
+ 
+ restart:
+ 	ret = ext4_generic_write_checks(iocb, from);
+@@ -460,7 +445,7 @@
+ 
+ 	unaligned_io = ext4_unaligned_io(inode, from, offset);
+ 	*extend = ext4_extending_io(inode, offset, count);
+-	overwrite = ext4_overwrite_io(inode, offset, count, &unwritten);
++	overwrite = ext4_overwrite_io(inode, offset, count, unwritten);
+ 
+ 	/*
+ 	 * Determine whether we need to upgrade to an exclusive lock. This is
+@@ -475,7 +460,7 @@
+ 	 */
+ 	if (*ilock_shared &&
+ 	    ((!IS_NOSEC(inode) || *extend || !overwrite ||
+-	     (unaligned_io && unwritten)))) {
++	     (unaligned_io && *unwritten)))) {
+ 		if (iocb->ki_flags & IOCB_NOWAIT) {
+ 			ret = -EAGAIN;
+ 			goto out;
+@@ -498,7 +483,7 @@
+ 			ret = -EAGAIN;
+ 			goto out;
+ 		}
+-		if (unaligned_io && (!overwrite || unwritten))
++		if (unaligned_io && (!overwrite || *unwritten))
+ 			inode_dio_wait(inode);
+ 		*dio_flags = IOMAP_DIO_FORCE_WAIT;
+ 	}
+@@ -523,7 +508,8 @@
+ 	struct inode *inode = file_inode(iocb->ki_filp);
+ 	loff_t offset = iocb->ki_pos;
+ 	size_t count = iov_iter_count(from);
+-	bool extend = false;
++	const struct iomap_ops *iomap_ops = &ext4_iomap_ops;
++	bool extend = false, unwritten = false;
+ 	bool ilock_shared = true;
+ 	int dio_flags = 0;
+ 
+@@ -569,7 +555,7 @@
+ 	ext4_clear_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA);
+ 
+ 	ret = ext4_dio_write_checks(iocb, from, &ilock_shared, &extend,
+-				    &dio_flags);
++				    &unwritten, &dio_flags);
+ 	if (ret <= 0)
+ 		return ret;
+ 
+@@ -589,7 +575,9 @@
+ 			goto out;
+ 	}
+ 
+-	ret = iomap_dio_rw(iocb, from, &ext4_iomap_ops, &ext4_dio_write_ops,
++	if (ilock_shared && !unwritten)
++		iomap_ops = &ext4_iomap_overwrite_ops;
++	ret = iomap_dio_rw(iocb, from, iomap_ops, &ext4_dio_write_ops,
+ 			   dio_flags, NULL, 0);
+ 	if (ret == -ENOTBLK)
+ 		ret = 0;
+@@ -759,7 +747,7 @@
+ 	bool write = (vmf->flags & FAULT_FLAG_WRITE) &&
+ 		(vmf->vma->vm_flags & VM_SHARED);
+ 	struct address_space *mapping = vmf->vma->vm_file->f_mapping;
+-	unsigned long pfn;
++	pfn_t pfn;
+ 
+ 	if (write) {
+ 		sb_start_pagefault(sb);
+@@ -870,6 +858,7 @@
+ 	 * when trying to sort through large numbers of block
+ 	 * devices or filesystem images.
+ 	 */
++	memset(buf, 0, sizeof(buf));
+ 	path.mnt = mnt;
+ 	path.dentry = mnt->mnt_root;
+ 	cp = d_path(&path, buf, sizeof(buf));

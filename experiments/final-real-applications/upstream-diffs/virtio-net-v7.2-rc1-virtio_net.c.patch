@@ -1,0 +1,12 @@
+--- c6426300d8/drivers/net/virtio_net.c
++++ v7.2-rc1/drivers/net/virtio_net.c
+@@ -3010,9 +3010,6 @@
+ 	unsigned int received;
+ 	unsigned int xdp_xmit = 0;
+ 	bool napi_complete;
+-
+-	if (budget)
+-		virtqueue_disable_cb(rq->vq);
+ 
+ 	virtnet_poll_cleantx(rq, budget);
+ 

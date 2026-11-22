@@ -40,7 +40,9 @@
     "1000000",
     "--cpus",
     "0-3",
-    "--pin-vcpus"
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_argv": [
     "python3",
@@ -66,6 +68,8 @@
     "--cpus",
     "0-3",
     "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
     "--dry-run"
    ],
    "dry_run_log": "results/dry-applications-nginx-20261122.log",
@@ -104,7 +108,9 @@
     "1000000",
     "--cpus",
     "0-3",
-    "--pin-vcpus"
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_returncode": 0,
    "build_evidence": {
@@ -151,7 +157,9 @@
     "1000000",
     "--cpus",
     "0-3",
-    "--pin-vcpus"
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_argv": [
     "python3",
@@ -177,6 +185,8 @@
     "--cpus",
     "0-3",
     "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
     "--dry-run"
    ],
    "dry_run_log": "results/dry-applications-database-20261122.log",
@@ -215,7 +225,9 @@
     "1000000",
     "--cpus",
     "0-3",
-    "--pin-vcpus"
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_returncode": 0,
    "build_evidence": {
@@ -262,7 +274,9 @@
     "1000000",
     "--cpus",
     "0-3",
-    "--pin-vcpus"
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_argv": [
     "python3",
@@ -288,6 +302,8 @@
     "--cpus",
     "0-3",
     "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
     "--dry-run"
    ],
    "dry_run_log": "results/dry-applications-redis-20261122.log",
@@ -326,7 +342,9 @@
     "1000000",
     "--cpus",
     "0-3",
-    "--pin-vcpus"
+    "--pin-vcpus",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_returncode": 0,
    "build_evidence": {
@@ -346,7 +364,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "upstream implementation prepared; header/codegen/live verdicts pending04",
+   "status": "independent queued marker-aware upstream component preparation; no header/live result yet",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -446,7 +464,10 @@
     "v7.2-rc1",
     "v7.1.4"
    ],
-   "application_path": "Redis SET append-only buffered writes on ext4 plus HTTP reads"
+   "application_path": "Redis SET append-only buffered writes on ext4 plus HTTP reads",
+   "queue_job": 1948,
+   "queue_trial": "1795335582466195030",
+   "request": "/workspaces/store/queue/job-1948/trials/1795335582466195030/request.json"
   },
   {
    "id": "prepare-virtio-net",
@@ -454,7 +475,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "upstream implementation prepared; header/codegen/live verdicts pending04",
+   "status": "independent queued marker-aware upstream component preparation; no header/live result yet",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -536,7 +557,10 @@
    "upstream_releases": [
     "v7.2-rc1"
    ],
-   "application_path": "HTTP/Redis virtio-net RX NAPI virtnet_poll callback suppression difference"
+   "application_path": "HTTP/Redis virtio-net RX NAPI virtnet_poll callback suppression difference",
+   "queue_job": 1949,
+   "queue_trial": "1795335583212613253",
+   "request": "/workspaces/store/queue/job-1949/trials/1795335583212613253/request.json"
   },
   {
    "id": "prepare-loop",
