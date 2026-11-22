@@ -25,8 +25,8 @@
 
 1. 整个 ext4、整个 virtio-net 换成另一个上游版本的代码（1949、1953 准备，1950–1952 应用），应用一直在跑；测吞吐、延迟、切换停顿，再回滚；两个进程用不同组合。→ eval.tex 组件替换段。
 2. 真实应用 AOT 对 Native：nginx、PostgreSQL、Redis、编译；交替成对，每组记录主机负载和启动后内存。→ eval.tex 性能一节改写成真实应用（微基准表和帧对齐、PCID 两个 todo 去掉）；eval.tex 和 limits.tex 里"主机负载"那两处 todo。进度 f66439a2ea：1950–1952 各10对已填，逐臂主机/内存表已发布；真实编译负载的保留输入仍缺，条目保持未完成。
-3. case study 1：mmap_min_addr 各组，加 init_on_alloc 吞吐（1910–1921）。→ case study 1 段。
-4. case study 2：五个版本的 verdict（1905、1906 已成功；1907–1909），加编译类负载和服务尾延迟（用 guest 里已有的程序）。→ case study 2 段、safety.tex 里的 verdict todo。
+3. case study 1：mmap_min_addr 各组，加 init_on_alloc 吞吐（1910–1921）。→ case study 1 段。进度15503c0456：56个配置boot发布/作用域结果已报（实际trusted load）；吞吐6个绑定窗口因旧组件导入失败，1980只准备当前组件后重跑，条目未完成。
+4. case study 2：五个版本的 verdict（1905、1906 已成功；1907–1909），加编译类负载和服务尾延迟（用 guest 里已有的程序）。→ case study 2 段、safety.tex 里的 verdict todo。进度15503c0456：五版正常verdict全发表，四版accepted/一版stack拒绝，含scalar accepted与另次trusted crash的限制；编译工作负载及并行服务尾延迟仍缺，条目未完成。
 5. case study 3：按作用域那组。→ case study 3 段。
 6. case study 4：先查清 live 1832 替换 map_create 时为何返回 -524；再把修好的 map_create（`case BPF_MAP_TYPE_OPERATIONS:` 加回权限 switch）全局发布到冻结镜像上，然后跑 case study 4。→ case study 4 段。
 7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。
