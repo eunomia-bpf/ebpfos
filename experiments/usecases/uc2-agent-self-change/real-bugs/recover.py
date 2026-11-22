@@ -10,9 +10,12 @@ import csv
 import gzip
 import json
 import io
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
@@ -21,10 +24,10 @@ sys.path.insert(0, str(ROOT))
 csv.field_size_limit(sys.maxsize)
 
 
-def retained_plan(tree):
+def retained_plan(tree, inputs=None):
     """Plan normal loads from saved objects; never enter recovery/compilation."""
     tree = tree.resolve()
-    inputs = tree/'inputs/real-fixes'
+    inputs = Path(inputs).resolve() if inputs else tree/'inputs/real-fixes'
     pairs = list(csv.DictReader((HERE/'pairs.csv').open()))
     packages = []
     for path in sorted(inputs.rglob('files.json')) if inputs.exists() else []:
@@ -49,11 +52,63 @@ def retained_plan(tree):
         compile=False, scope='Load existing objects on final kernel; missing objects/verdicts stay unknown. No git recovery, projection, producer or source compilation.')
 
 
+def retention_inputs(tree, destination):
+    """Keep compiled objects, loader maps and their data, without copying sources."""
+    tree, destination = tree.resolve(), destination.resolve()
+    source = tree/'inputs/real-fixes'
+    paths = sorted(path for path in source.rglob('*') if path.is_file())
+    maps = {path:json.loads(path.read_text()) for path in paths if path.name == 'files.json'}
+    files = {path.resolve() for path in paths if path.suffix == '.o'}
+    for path, mapping in maps.items():
+        files.update(Path(value).resolve() for value in mapping.values())
+        files.update(p.resolve() for p in (path.parent/'pools.json',) if p.is_file())
+    # These are the recorded outcomes behind missing old/new halves, not
+    # another source tree or another compilation input.
+    files.update(path.resolve() for path in paths if path.name == 'result.json')
+    files.update(source/name for name in ('current-replay.json','current-pairs.csv',
+                 'projections.json','recovery.json') if (source/name).is_file())
+    def target(path):
+        path = path.resolve()
+        if path.is_relative_to(source):
+            return destination/'real-fixes'/path.relative_to(source)
+        if path.is_relative_to(tree):
+            return destination/'dependencies'/path.relative_to(tree)
+        return destination/'dependencies/external'/str(path).lstrip('/')
+    return source,maps,files,target
+
+
+def retain_inputs(tree, destination, *, dry_run=False):
+    source,maps,files,target = retention_inputs(tree,destination)
+    summary = dict(source=str(source),destination=str(destination.resolve()),
+        loader_maps=len(maps),compiled_objects=sum(path.suffix == '.o' for path in files),
+        data_files=len(files),source_bytes=sum(path.stat().st_size for path in files),
+        compile=False,copy=not dry_run)
+    if dry_run:
+        return summary
+    def copy(path):
+        output = target(path)
+        output.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(path,output)
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as workers:
+        list(workers.map(copy,sorted(files)))
+    # Rebase every loader reference; the archive remains usable after the
+    # image restore replaces inputs/. Original source maps stay untouched.
+    for path,mapping in maps.items():
+        output = target(path)
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps({key:str(target(Path(value))) for key,value in mapping.items()},indent=2)+'\n')
+    destination.mkdir(parents=True,exist_ok=True)
+    (destination/'retention.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--retained-plan', action='store_true', help='inventory old/new saved object plans without recovery or compilation')
     parser.add_argument('--plan-out', type=Path)
+    parser.add_argument('--retained-root', type=Path, help='inventory a previously copied raw/real-fixes directory')
+    parser.add_argument('--retain-to', type=Path, help='copy compiled objects and loader inputs here before the image restore')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--summarize-only', action='store_true', help='extract current load causes without compiling or loading again')
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
@@ -64,7 +119,11 @@ def main():
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
     if args.retained_plan:
-        plan = retained_plan(args.tree)
+        retention = retain_inputs(args.tree,args.retain_to,dry_run=args.dry_run) if args.retain_to else None
+        root = args.retained_root or (args.retain_to/'real-fixes' if args.retain_to and not args.dry_run else None)
+        plan = retained_plan(args.tree,root)
+        if retention:
+            plan['retention'] = retention
         if args.plan_out and not args.dry_run:
             args.plan_out.parent.mkdir(parents=True, exist_ok=True)
             args.plan_out.write_text(json.dumps(plan, indent=2)+'\n')

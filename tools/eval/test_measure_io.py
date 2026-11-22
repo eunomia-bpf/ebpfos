@@ -303,6 +303,26 @@ class MeasurementIOAssertions:
         self.assertEqual(ambiguous[0]['candidates'], ['a','b'])
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            retainer=import_module('experiments.usecases.uc2-agent-self-change.real-bugs.recover')
+            fix_tree=root/'fix-tree'; source=fix_tree/'inputs/real-fixes'
+            package=source/'abc/current-admission/old-0/prepared/export'
+            package.mkdir(parents=True)
+            obj=package.parent/'program.o'; obj.write_bytes(b'retained compiled object')
+            frames=package.parent/'frames.tsv'; frames.write_text('root\t32\n')
+            image_plan=package/'image.tsv'; image_plan.write_text('object.o\tentry\troot\tauto\tframes.tsv\n')
+            original={'object.o':str(obj),'frames.tsv':str(frames),'image.tsv':str(image_plan)}
+            (package/'files.json').write_text(json.dumps(original))
+            (source/'abc/source.c').write_text('historical source is not copied')
+            archive_root=fix_tree/'raw/retained'
+            preview=retainer.retain_inputs(fix_tree,archive_root,dry_run=True)
+            self.assertEqual((preview['compiled_objects'],preview['loader_maps']),(1,1))
+            self.assertFalse(archive_root.exists())
+            retainer.retain_inputs(fix_tree,archive_root)
+            copied=json.loads((archive_root/'real-fixes/abc/current-admission/old-0/prepared/export/files.json').read_text())
+            self.assertTrue(all(Path(value).is_relative_to(archive_root) and Path(value).is_file() for value in copied.values()))
+            self.assertEqual(Path(copied['object.o']).read_bytes(),obj.read_bytes())
+            self.assertEqual(json.loads((package/'files.json').read_text()),original)
+            self.assertFalse((archive_root/'real-fixes/abc/source.c').exists())
             import gzip
             kselftest = import_module('experiments.correctness.kselftest.run')
             (root/'kst').mkdir()
