@@ -181,7 +181,7 @@ def direct_load(lib, pid, raw, record, destination, level, log_bytes, cpu_second
         _,status = os.waitpid(child,0)
         if not destination.exists():
             record.update(status='budget_exceeded' if os.WIFSIGNALED(status) and os.WTERMSIG(status) == signal.SIGXCPU
-                          else 'load_infrastructure',load_error=None,child_status=status)
+                          else 'load_infrastructure',load_error=None,child_status=status,syscall_executed=None)
             destination.write_text(json.dumps(record)+'\n')
     except (OSError,ValueError) as error:
         record.update(status='load_infrastructure',load_error=None,error=str(error),syscall_executed=False)

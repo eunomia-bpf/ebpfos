@@ -353,7 +353,7 @@ def collect_verification(raw, output, files, *, syscall_loader=False):
                          log_truncated=error == -errno.ENOSPC or load.get('log_truncated') == '1', diagnostic=log))
         if syscall_loader:
             rows[-1].update(load_error=replay.get('load_error'),verified_error=replay.get('load_error'),
-                syscall_executed=bool(replay.get('syscall_executed')),control_status=control.get('tier'),
+                syscall_executed=replay.get('syscall_executed'),control_status=control.get('tier'),
                 control_load_error=control.get('load_error'),direct_load_scope=replay.get('scope'),
                 direct_load_ambiguous=bool(replay.get('ambiguous')))
     (output/'verifications.json').write_text(json.dumps(rows, indent=2)+'\n')
