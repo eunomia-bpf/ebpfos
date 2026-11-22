@@ -384,7 +384,8 @@ theorem return_endpoint (schema : Schema) (live : Nat → Nat → Prop) (authori
       X86Program.GlobalReady FieldProgram.native (X86Program.replaceContext physical cpu program actual) ∧
       ((X86Program.replaceContext physical cpu program actual).contexts cpu).2.pc = codeAddress sourceFrame.native.returnPC ∧
       (next.threads (model.running cpu)).control.frames = frames ∧
-      (next.threads (model.running cpu)).control.code = sourceFrame.code := by
+      (next.threads (model.running cpu)).control.code = sourceFrame.code ∧
+      (next.threads (model.running cpu)).control.pc = sourceFrame.native.returnPC := by
   let source := Replacement.InterleavedCalls.leave (ThreadScheduling.view model) cpu sourceFrame frames
   let next := ThreadScheduling.commit model cpu source
   have step : Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components
@@ -412,9 +413,10 @@ theorem return_endpoint (schema : Schema) (live : Nat → Nat → Prop) (authori
   have finalReady := X86Program.replace_ready FieldProgram.native physical cpu program actual regionCells ready safe
     (by rw [memory]; exact safe) (by intro cell inside; rw [memory]) oldCode (by rw [pc]; exact newCode)
     actualImage (by rw [pc]; exact fits) (by rw [pc]; exact separate)
-  refine ⟨next, lifted.1, lifted.2.2, restored, finalReady, ?_, ?_, sourceCode⟩
+  refine ⟨next, lifted.1, lifted.2.2, restored, finalReady, ?_, ?_, sourceCode, ?_⟩
   · rw [X86Program.replace_context]
     exact pc.trans returnSite.symm
+  · simp [next, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.leave, put]
   · simp [next, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.leave, put]
 
 /-- Reconstruct the original ALL-CPU relation and caller readiness at the
@@ -727,7 +729,8 @@ theorem captured_saved_return {Context : Type} (schema : Schema) (live : Nat →
       (returned.contexts cpu).2.registers X86Control.rsp = caller.registers X86Control.rsp ∧
       (next.resource.threads (selector.resource.running cpu)).control.frames = frames ∧
       (next.resource.threads (selector.resource.running cpu)).control.code = sourceFrame.code ∧
-      next.active = selector.active ∧ next.queued = selector.queued ∧ next.origins = selector.origins ∧ next.resident = selector.resident := by
+      next.active = selector.active ∧ next.queued = selector.queued ∧ next.origins = selector.origins ∧ next.resident = selector.resident ∧
+      (next.resource.threads (selector.resource.running cpu)).control.pc = sourceFrame.native.returnPC := by
   let initial := X86Store.callFrame before cpu caller offset saved ret
   let restores := X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
   let restored := restoreNative physical cpu used displacements cells
@@ -767,7 +770,7 @@ theorem captured_saved_return {Context : Type} (schema : Schema) (live : Nat →
   rw [savedRead, retRead] at nativeExit
   have effects := X86Store.frame_return_effects restored.1 cpu restored.2 saved ret pointer slots.1
   have finalPC := effects.2.1.trans retRead
-  obtain ⟨resource, action, nextTyped, nextRelated, nextReady, pc, popped, code⟩ :=
+  obtain ⟨resource, action, nextTyped, nextRelated, nextReady, pc, popped, code, sourcePC⟩ :=
     return_endpoint schema live authority components selector.resource physical cpu caller (X86Store.frameReturn restored.1 cpu restored.2)
       sourceFrame frames unreachable codeAddress program continuations callerContinuation regionCells certified typed related ready head
       stackFrames savedRegisters compiled returnSite registers memory finalPC codeSafe oldCode newCode callerImage callerFits callerSeparate
@@ -785,7 +788,7 @@ theorem captured_saved_return {Context : Type} (schema : Schema) (live : Nat →
   refine ⟨next, (prefixExec.append (X86Store.physical_execution callee.1)).append nativeExit, restoreExec.append nativeExit,
     .background selector _ resource action True.intro, .background selector _ resource action True.intro,
     ThreadScheduling.rule_resource_wellformed selector resource wf, nextTyped, nextRelated, nextReady, ?_, pc, ?_, ?_, popped, code,
-    rfl, rfl, rfl, rfl⟩
+    rfl, rfl, rfl, rfl, sourcePC⟩
   · change NativeCells.Protected regionCells restored.1
     rw [memory]
     exact codeSafe
@@ -915,7 +918,9 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
             final.active = put selector.active (selector.resource.running cpu) (some {task with localState := task.localState + 1}) ∧
             final.queued = selector.queued ∧ final.origins = selector.origins ∧ final.resident = selector.resident ∧
             (∀ destination, final.resource.running destination = selector.resource.running cpu → (after.contexts destination).1 = [] →
-              (final.resource.threads (selector.resource.running cpu)).control.code = calleeContinuation) := by
+              (final.resource.threads (selector.resource.running cpu)).control.code = calleeContinuation) ∧
+            (∀ memoryTrace : List (X86TSO.Event NativeCells.Cell X86Immediate.Word),
+              trace = memoryTrace.map X86Program.ScheduledEvent.memory → final.resource.running = selector.resource.running) := by
   let actual := prologueNative physical cpu offset saved ret slots cells
   let header := X86Store.callFrame physical.memory cpu (physical.contexts cpu).2 offset saved ret
   have prefixExec := X86Store.call_frame_execution physical.memory cpu (physical.contexts cpu).2 offset saved ret callFetched callStack headerStack headerImage headerSeparate
@@ -994,7 +999,7 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     have kept := X86Program.scheduled_protected_execution regionCells nativeReady codeProtection.1 actualBody bodyCodeWriters
     refine ⟨final, sourceTrace, history.append bodyLive, reference.2.append bodyFixed,
       memory.append (X86Program.scheduled_memory_execution nativeReady actualBody), traceMatch, finalRelated,
-      finalFormed, finalTyped, finalReady, nativeTyped, kept.2.1, ?_, ?_, finalActive, finalQueued, finalOrigins, finalResident, ?_⟩
+      finalFormed, finalTyped, finalReady, nativeTyped, kept.2.1, ?_, ?_, finalActive, finalQueued, finalOrigins, finalResident, ?_, ?_⟩
     · intro cell inside
       exact (kept.2.2 cell inside).trans (codeProtection.2 cell inside)
     · exact frames.trans (by
@@ -1005,5 +1010,8 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
       change (final.resource.threads (final.resource.running destination)).control.code = _ at code
       rw [owner, done] at code
       simpa only [FieldProgram.code, List.map_nil, List.nil_append, put, owner, if_pos rfl] using code
+    · intro memoryTrace onlyMemory
+      have sameOwners := FieldProgram.matched_running_execution scheduler (by rw [← onlyMemory]; exact traceMatch)
+      exact sameOwners
 
 end Replacement.EBPFOS.FrameGlobal

@@ -3554,6 +3554,124 @@ All rows use those focused targets and the full Replacement proof build.
 | `EBPFOS.FieldProgram.matched_frames_execution` | same | Arbitrary matching finite body, including migrations/flushes, retains every logical saved frame. | Actual scheduler history and original TraceMatches. |
 | `EBPFOS.FrameGlobal.captured_prologue` | `Instances/EBPFOS/FrameGlobal.lean` | Actual CALL/header/save prefix constructs captured entry; every actual global concurrent body then constructs both full source histories, final relatedness/typing/readiness, preserved frame and derived continuation head. | Named initial/image/slot/typed-writer/code-writer/address contracts; own-prefix interleavings and final native return composition remain open. |
 
+## Proof increment: constructed ordinary captured call roundtrip (2026-11-22)
+
+The new focused FrameRoundTrip.captured_ordinary_roundtrip composes the
+preceding captured prologue, constructed concurrent source body and actual
+restore/LEAVE/RET into one ordinary call roundtrip starting BEFORE CALL.
+It requires no supplied source body endpoint, saved-frame/EXIT-head
+postcondition, four callee-register post-values, post-LOAD source relation or
+desired returned whole-machine simulation/readiness. The native body endpoint
+comes from its actual execution and an empty remaining segment at the called
+CPU; this is a finite completed-fragment statement, not a termination claim.
+
+Every CPU may execute original field instructions and TSO environment events
+in that body. This corollary uses GlobalStep rather than ScheduledStep, so the
+called context does not migrate during the body. It imposes no runtime
+scheduling restriction and inserts no fence. The earlier prologue theorem
+continues to cover source bodies with arbitrary modeled migrations; the new
+memory-only running-map lemmas derive unchanged owners for this ordinary
+corollary from its actual source/native matching history.
+
+Core.X86Program.global_project_execution projects that SAME all-CPU body to
+the called CPU's existing InterleavedStep: another CPU's field effect becomes
+its actual physical environment event in the projection. All other CPUs'
+register/control changes are still retained by the global body and its whole
+source relation. interleaved_lower_step/execution erase only instruction
+annotations, yielding the old native instruction list with identical physical
+states and labels. scheduled_global_execution embeds the same GlobalStep
+history in the old scheduled relation for captured source construction.
+No preferred second execution, native interpreter or context switch is created.
+
+The raw cached context.memory in a Global may be stale after another CPU's
+memory event; cpuView refreshes it from the SAME current physical FIFO.
+frame_header_view and stores_view prove the actual prologue endpoint is already
+current. The new proof-only refresh reuses replaceContext with the same
+instructions, registers, PC, flags, physical machine and refreshed DATA view.
+refresh_cpuView proves EVERY CPU observation is identical. refresh_context/
+ready/code and FieldProgram.refresh_related preserve the actual context view,
+all readiness, active code coverage and the whole source relation. This is a
+representation update at an existing boundary, not an ISA instruction, memory
+operation or publication event. No equality of stale and current raw byte
+functions is assumed.
+
+Remaining active-code coverage is also derived. interleaved_code_step proves
+retiring a real field instruction leaves only bytes in the original code
+window, under the original Fits premise. global_code_step/execution lift that
+fact over all CPUs and the entire actual body. Thus initial fixed coverage of
+the old contexts and installed callee code implies final active-code coverage;
+no desired post-body coverage oracle is passed into the roundtrip theorem.
+
+FieldProgram.matched_running_step/execution derive that a body containing only
+actual memory/data events retains the source running map. captured_prologue's
+universal body clause now returns this conditional owner fact too. Together
+with the previously derived saved frame and continuation, this yields the real
+source EXIT head, saved caller registers/code and original source return PC at
+the constructed body endpoint. The raw/native local projection then
+instantiates captured_saved_return, whose actual STORE/body/LOAD proofs
+derive R6..R9 and both header words. R0..R5 retain actual body values.
+
+The result has one identical live/fixed source history from original selector
+through typed native metadata, captured CALL, actual all-CPU body and source
+EXIT; an actual full NativeStep prefix/body/restore/LEAVE/RET execution ending
+at the same returned global context; source/native typing and whole
+SchedulerRelated; ALLCPU GlobalReady and fixed-code protection; native caller
+PC+5 and original RBP/RSP; source caller PC+1, original saved frame stack and
+caller field code/continuation; and exact captured records. Only CALL advances
+task.localState once. return_endpoint/captured_saved_return were strengthened
+to expose the already-derived source return PC, without adding premises.
+
+All compiler/runtime interfaces remain named in the theorem: initial selector
+WF and source/native typing/relation/readiness; active task/provider, component
+lookup/source-code annotation and allocated frame; actual CALL/header/save
+images, resolved stack/slot addresses, alias-value consistency and slot
+pending-writer isolation; typed prefix/body writers and fixed-code writers/
+coverage; actual global body completion and frame/unused-register destination
+facts; pre-restore LOAD/epilogue/caller images/Fits/Separated; all actual
+header/callee slot writers; and separate native entry, field-body and return
+address tables. Actual images and writers are proof premises, not installed
+product checks, refusal rules or readonly policies.
+
+Scope is a straight-line fetched ordinary CALL/header/save prefix, the completed
+field/TSO body with all CPU interleavings and fixed called-context CPU, and
+ordinary restore/LEAVE/RET. It does not prove arbitrary instruction-level
+prefix interleavings, native migration/publication of pending stack words,
+recursive native CALL control, CFI/NOP/RAX/stack-allocation/realignment prefixes,
+raw source EXIT-byte binding, private local-stack RAM or correctness of actual
+LLVM/JIT C/emitted whole images, faults or I-cache. The full five concrete gaps
+remain open; this is a composed conditional instruction-fragment refinement.
+
+Focused Core.X86Store/Core.X86Program/Core.X86Saved/Instances.EBPFOS.
+FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS on existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Full committed-source confirmation is recorded
+after the queued build. Adds 17 theorems (13 Core, 4 instances), total
+163 Lean files / 1611 theorem and lemma declarations. New source module is
+root-imported and in code-map. No project axioms, sorry or third-party library;
+no runtime check/gate/refusal/fence, native/guest/census/image/kernel build or
+run, paper/design edit, audit or extra lane. No new case5 semantic-arm argv.
+
+All rows use those focused targets and the full Replacement proof build.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Store.frame_header_view` | `Core/X86Store.lean` | Actual PUSH/COPY endpoint already has the current physical FIFO byte view. | Existing header semantics; no extra refresh instruction. |
+| `X86Saved.stores_view` | `Core/X86Saved.lean` | Actual save STORE list retains a current physical view. | Current initial header view; same actual FIFO. |
+| `X86Program.interleaved_lower_step` | `Core/X86Program.lean` | Instruction annotation erasure retains the identical native step/state/event. | Existing InterleavedStep, including its original writer evidence. |
+| `X86Program.interleaved_lower_execution` | same | Entire same physical body erases only annotations. | Actual old body execution; no alternative schedule chosen. |
+| `X86Program.interleaved_code_step` | same | Retired instruction leaves remaining code in its original byte window. | Original actual step/Ready/Fits; no code-range gate is installed. |
+| `X86Program.refresh_cpuView` | same | Every CPU observer is unchanged by refreshing redundant raw context bytes. | Existing physical machine/view semantics. |
+| `X86Program.refresh_context` | same | Refreshed context has exact original program/register/PC/flag state and current physical bytes. | Representation update only; not native execution. |
+| `X86Program.refresh_ready` | same | All CPU readiness survives observer-preserving refresh. | Actual initial global Ready. |
+| `X86Program.refresh_code` | same | Active native code region is unchanged by that refresh. | Same programs/PCs; actual code images remain separately required. |
+| `X86Program.global_code_step` | same | Any CPU field step or physical environment step only shrinks active code. | Original Ready and actual GlobalStep. |
+| `X86Program.global_code_execution` | same | Final active code coverage derives from original coverage over the entire body. | Actual same body and original Ready. |
+| `X86Program.global_project_execution` | same | Same all-CPU body projects to one CPU with real other-CPU memory effects. | Actual GlobalStep history and initial readiness; no context migration. |
+| `X86Program.scheduled_global_execution` | same | Same global history embeds in the old scheduled relation with mapped memory labels. | No new migration or native event introduced. |
+| `EBPFOS.FieldProgram.refresh_related` | `Instances/EBPFOS/FieldProgram.lean` | Whole source/native relation survives redundant DATA-view refresh. | Original actual body relation; no post-refresh relation oracle. |
+| `EBPFOS.FieldProgram.matched_running_step` | same | Actual matched memory/data step preserves logical CPU owners. | Actual source step and old EventMatches. |
+| `EBPFOS.FieldProgram.matched_running_execution` | same | Entire matched memory-only body preserves owner map, including silent flushes. | Same actual scheduler/body trace; migrations are outside this corollary. |
+| `EBPFOS.FrameRoundTrip.captured_ordinary_roundtrip` | `Instances/EBPFOS/FrameRoundTrip.lean` | From original pre-CALL state, construct both source histories and actual whole native roundtrip, with returned PC/frames/code/registers and whole relatedness/readiness. | Every named image/slot/type/writer/address/compiler contract; fixed called CPU, ordinary completed fragment; full migration/compiler/hardware bridge remains open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

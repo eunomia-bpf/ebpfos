@@ -23,6 +23,15 @@ theorem stores_registers (cpu : Nat) (frame : Register) (slots : List X86Load.Sl
   | nil => rfl
   | cons slot rest ih => exact ih (X86Program.next cpu (.store ⟨slot.1, frame, slot.2⟩ (cells slot)) s)
 
+theorem stores_view (cpu : Nat) (frame : Register) (slots : List X86Load.Slot)
+    (cells : X86Load.Slot → NativeCells.Cell) (s : X86Program.State)
+    (current : X86Store.view s.1 cpu s.2 = s.2) :
+    X86Store.view (X86Program.run cpu (stores frame slots cells) s).1 cpu
+      (X86Program.run cpu (stores frame slots cells) s).2 = (X86Program.run cpu (stores frame slots cells) s).2 := by
+  induction slots generalizing s with
+  | nil => exact current
+  | cons slot rest ih => exact ih _ (X86Program.next_view cpu (.store ⟨slot.1, frame, slot.2⟩ (cells slot)) s)
+
 theorem stores_resolved (cpu : Nat) (frame : Register) (slots : List X86Load.Slot)
     (cells : X86Load.Slot → NativeCells.Cell) (s : X86Program.State)
     (resolved : ∀ slot ∈ slots, s.2.registers frame + slot.2.value = NativeCells.address (cells slot)) :

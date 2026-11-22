@@ -182,8 +182,16 @@ ANY original all-CPU field/TSO/migration body. Logical saved frames and exact
 capture metadata persist; reaching an empty field segment derives the source
 continuation. Native CALL entry and field-body addresses are separate named
 bindings. Prefix instructions form the supplied straight-line fetched sequence;
-arbitrary concurrency is covered in the subsequent body. Joining that derived
-body endpoint to the full restore/return remains the next composition step.
+arbitrary concurrency is covered in the subsequent body.
+`formal/Instances/EBPFOS/FrameRoundTrip.lean` now composes that constructed
+source history with actual restore/LEAVE/RET. Its ordinary roundtrip permits
+all CPU field/TSO interleavings while the called context stays on its CPU.
+Projection, instruction-annotation erasure and observer-preserving DATA-view
+refresh connect the same global body to the local physical proof. Source/native
+return PCs, caller continuation/frames, whole relatedness/readiness and exact
+capture metadata follow without post-body source/register oracles. Native
+migration/publication, real prologue extensions and full compiler binding remain
+explicitly open.
 
 ## Compiler
 

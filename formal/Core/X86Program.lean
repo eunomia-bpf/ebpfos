@@ -335,6 +335,37 @@ theorem interleaved_execution {Source : Type} {lower : Source → Instruction} {
     have tail := ih head.1
     exact ⟨tail.1, .cons head.2 tail.2⟩
 
+theorem interleaved_lower_step {Source : Type} (lower : Source → Instruction) {cpu before after event}
+    (actual : InterleavedStep lower cpu before event after) :
+    InterleavedStep id cpu (before.1.map lower, before.2) event (after.1.map lower, after.2) := by
+  cases actual with
+  | instruction instruction rest s resolved => exact .instruction (lower instruction) (rest.map lower) s resolved
+  | environment program s memory event actual written =>
+    exact .environment (program.map lower) s memory event actual (by simpa only [List.map_id] using written)
+
+theorem interleaved_lower_execution {Source : Type} (lower : Source → Instruction) {cpu before after trace}
+    (actual : Execution (InterleavedStep lower cpu) before trace after) :
+    Execution (InterleavedStep id cpu) (before.1.map lower, before.2) trace (after.1.map lower, after.2) := by
+  induction actual with
+  | nil => exact .nil _
+  | cons first rest ih => exact .cons (interleaved_lower_step lower first) ih
+
+theorem interleaved_code_step {Source : Type} {lower : Source → Instruction} {cpu before after event}
+    (ready : Ready lower cpu before) (actual : InterleavedStep lower cpu before event after) (cell : NativeCells.Cell)
+    (inside : codeCells after.2.2.pc (after.1.map lower) cell) : codeCells before.2.2.pc (before.1.map lower) cell := by
+  cases actual with
+  | instruction instruction rest s resolved =>
+    obtain ⟨index, small, same⟩ := inside
+    change index < (bytes (rest.map lower)).length at small
+    change ((next cpu (lower instruction) s).2.pc.toNat + index) / 8 = cell.val at same
+    refine ⟨(encode (lower instruction)).length + index, ?_, ?_⟩
+    · change (encode (lower instruction)).length + index < (bytes (lower instruction :: rest.map lower)).length
+      simp only [bytes_cons, List.length_append]
+      omega
+    · rw [next_pc_bits cpu (lower instruction) (rest.map lower) s ready.2.1] at same
+      simpa only [Nat.add_assoc] using same
+  | environment => exact inside
+
 theorem interleaved_run {Source : Type} {lower : Source → Instruction} (cpu : Nat)
     (states : Nat → List Source × State) (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word))
     (initial : Ready lower cpu (states 0)) (actual : Run (InterleavedStep lower cpu) states labels) :
@@ -415,6 +446,31 @@ theorem replace_context {Source : Type} (s : Global Source) (cpu : Nat) (program
 theorem replace_other {Source : Type} (s : Global Source) (cpu other : Nat) (program : List Source) (actual : State)
     (different : other ≠ cpu) : (replaceContext s cpu program actual).contexts other = s.contexts other := by
   simp [replaceContext, put, different]
+
+/-- Refresh only the redundant local DATA view at an existing boundary.
+Every cpuView is identical; this is not an ISA instruction or memory event. -/
+def refresh {Source : Type} (s : Global Source) (cpu : Nat) : Global Source :=
+  replaceContext s cpu (s.contexts cpu).1 (cpuView s cpu).2
+
+theorem refresh_cpuView {Source : Type} (s : Global Source) (cpu other : Nat) :
+    cpuView (refresh s cpu) other = cpuView s other := by
+  by_cases same : other = cpu <;> simp [refresh, cpuView, replaceContext, put, X86Store.view, same]
+
+theorem refresh_context {Source : Type} (s : Global Source) (cpu : Nat) :
+    (refresh s cpu).contexts cpu = ((s.contexts cpu).1, X86Store.view s.memory cpu (s.contexts cpu).2) :=
+  replace_context s cpu _ _
+
+theorem refresh_ready {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat)
+    (ready : GlobalReady lower s) : GlobalReady lower (refresh s cpu) := by
+  intro other
+  rw [refresh_cpuView]
+  exact ready other
+
+theorem refresh_code {Source : Type} (lower : Source → Instruction) (s : Global Source) (cpu : Nat) (cell : NativeCells.Cell) :
+    globalCode lower (refresh s cpu) cell ↔ globalCode lower s cell := by
+  apply exists_congr
+  intro other
+  by_cases same : other = cpu <;> simp [refresh, replaceContext, cpuView, X86Store.view, put, same]
 
 theorem protected_image (regionCells : NativeCells.Cell → Prop) (before after : NativeCells.Machine)
     (one two : Nat) (program : List Instruction) (context : X86Immediate.Machine)
@@ -585,6 +641,26 @@ theorem global_execution {Source : Type} {lower : Source → Instruction} {s u t
     have tail := ih head.1
     exact ⟨tail.1, .cons head.2 tail.2⟩
 
+theorem global_code_step {Source : Type} {lower : Source → Instruction} {s u event}
+    (ready : GlobalReady lower s) (actual : GlobalStep lower s event u) (cell : NativeCells.Cell)
+    (inside : globalCode lower u cell) : globalCode lower s cell := by
+  obtain ⟨cpu, inside⟩ := inside
+  exact ⟨cpu, interleaved_code_step (ready cpu) (global_project_step ready actual cpu) cell inside⟩
+
+theorem global_code_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (GlobalStep lower) s trace u) (cell : NativeCells.Cell)
+    (inside : globalCode lower u cell) : globalCode lower s cell := by
+  induction actual with
+  | nil => exact inside
+  | cons first rest ih => exact global_code_step ready first cell (ih (global_step ready first).1 inside)
+
+theorem global_project_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (GlobalStep lower) s trace u) (cpu : Nat) :
+    Execution (InterleavedStep lower cpu) (cpuView s cpu) trace (cpuView u cpu) := by
+  induction actual with
+  | nil => exact .nil _
+  | cons first rest ih => exact .cons (global_project_step ready first cpu) (ih (global_step ready first).1)
+
 theorem global_run {Source : Type} {lower : Source → Instruction} (states : Nat → Global Source)
     (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word)) (initial : GlobalReady lower (states 0))
     (actual : Run (GlobalStep lower) states labels) :
@@ -682,6 +758,15 @@ inductive ScheduledStep {Source : Type} (lower : Source → Instruction) :
   | data {s u event} (actual : GlobalStep lower s event u) : ScheduledStep lower s (event.map ScheduledEvent.memory) u
   | migration (s : Global Source) (one two : Nat) :
       ScheduledStep lower s (some (.migration one two)) (migrate s one two)
+
+theorem scheduled_global_execution {Source : Type} {lower : Source → Instruction} {s u trace}
+    (actual : Execution (GlobalStep lower) s trace u) :
+    Execution (ScheduledStep lower) s (trace.map ScheduledEvent.memory) u := by
+  induction actual with
+  | nil => exact .nil _
+  | @cons before middle after event trace first rest ih =>
+    cases event <;> simpa only [List.map_cons, List.map_nil, List.nil_append, List.cons_append] using
+      Execution.cons (ScheduledStep.data first) ih
 
 def memoryLabel : Option ScheduledEvent → Option (X86TSO.Event NativeCells.Cell Word)
   | some (.memory event) => some event

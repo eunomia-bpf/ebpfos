@@ -548,6 +548,16 @@ def SchedulerRelated (continuations : Nat → List Replacement.InterleavedCalls.
     (model : ThreadScheduling.State) (physical : X86Program.Global Instruction) : Prop :=
   AllRelated (fun cpu => continuations (model.running cpu)) (ThreadScheduling.view model) physical
 
+theorem refresh_related (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (model : ThreadScheduling.State) (physical : X86Program.Global Instruction) (cpu : Nat)
+    (related : SchedulerRelated continuations model physical) :
+    SchedulerRelated continuations model (X86Program.refresh physical cpu) := by
+  refine ⟨related.1, ?_⟩
+  intro other
+  by_cases same : other = cpu <;>
+    simpa [X86Program.refresh, X86Program.replaceContext, X86Program.cpuView, X86Store.view, put, same, TypedFields.nativeRegisters]
+      using related.2 other
+
 def scheduledObservation (model : ThreadScheduling.State) : X86Program.ScheduledEvent → ThreadScheduling.Observation
   | .memory event => .program (model.running (ThreadScheduling.actor (label event))) (label event)
   | .migration one two => .migrated one two (model.running one) (model.running two)
@@ -707,6 +717,32 @@ theorem matched_frames_execution {schema live components before after trace sour
     | some event =>
       cases same with
       | cons head tail => exact (ih tail).trans (matched_frames_step first head thread)
+
+theorem matched_running_step {schema live components before after event sourceEvent}
+    (actual : ThreadScheduling.Step schema live components before (some sourceEvent) after)
+    (same : EventMatches (.memory event) sourceEvent) : after.running = before.running := by
+  cases sourceEvent with
+  | program owner label => exact ThreadScheduling.program_running actual
+  | switched => cases same
+  | migrated => cases same
+
+theorem matched_running_execution {schema live components before after sourceTrace}
+    {trace : List (X86TSO.Event NativeCells.Cell X86Immediate.Word)}
+    (actual : Execution (ThreadScheduling.Step schema live components) before sourceTrace after)
+    (same : TraceMatches (trace.map X86Program.ScheduledEvent.memory) sourceTrace) : after.running = before.running := by
+  induction actual generalizing trace with
+  | nil => rfl
+  | @cons before middle after event sourceTrace first rest ih =>
+    cases event with
+    | none =>
+      have unchanged : middle.running = before.running := by cases first; rfl
+      exact (ih same).trans unchanged
+    | some event =>
+      cases trace with
+      | nil => cases same
+      | cons native tail =>
+        cases same with
+        | cons head remaining => exact (ih remaining).trans (matched_running_step first head)
 
 theorem scheduled_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
     (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)

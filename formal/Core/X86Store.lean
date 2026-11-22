@@ -502,6 +502,9 @@ def frameHeader (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Ma
   let pushed := pushIssue s cpu context X86Control.rbp cell
   copyNext pushed.1 cpu pushed.2 X86Control.rbp X86Control.rsp
 
+theorem frame_header_view (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell) :
+    view (frameHeader s cpu context cell).1 cpu (frameHeader s cpu context cell).2 = (frameHeader s cpu context cell).2 := rfl
+
 theorem frame_header_effects (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine) (cell : NativeCells.Cell) :
     let next := frameHeader s cpu context cell
     next.2.pc = context.pc + 4 ∧
