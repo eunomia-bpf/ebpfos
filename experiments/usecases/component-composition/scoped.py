@@ -25,6 +25,7 @@ import csv
 import gzip
 import json
 import re
+import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
@@ -33,7 +34,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
-from tools.common import file_lock  # noqa: E402
+from tools.common import file_lock, write_csv  # noqa: E402
 from tools.kvm_guest.observation import JitObservation  # noqa: E402
 from tools.toolchain import path as tool_path  # noqa: E402
 
@@ -829,6 +830,56 @@ def analyze(out, rounds, pair, components, combined=False):
     return result
 
 
+def report_retained(raw, out):
+    """Publish the saved control durations, application gaps and reclamation."""
+    result = json.loads((raw/'observations.json').read_text())
+    out.mkdir(parents=True, exist_ok=True)
+    phases, reclaims, baselines = [], [], {}
+    for phase in result['phases']:
+        name = phase['phase']
+        state = result['state'][name]
+        switch = state['switch']
+        def duration(start, end):
+            return int(switch[end])-int(switch[start]) if switch.get(start) is not None and switch.get(end) is not None else None
+        baseline_key = name.rsplit('-', 1)[-1]
+        baselines[baseline_key] = state['pause_baseline']
+        phases.append(dict(phase=name, component=phase['component'], cgroup=phase['cgroup'],
+            publish_ns=duration('published', 'published_end'),
+            detach_ns=duration('detached', 'detached_end'),
+            **{'pause_'+k: v for k, v in state['pause'].items()},
+            baseline_key=baseline_key,
+            **{'baseline_'+k: v for k, v in state['pause_baseline'].items()}))
+        lookups = result['post_detach_lookups'][name]
+        memory = next((r for r in lookups if 'vmalloc_before' in r), {})
+        immediate = {r['program_id']: r['query_rc'] for r in lookups if 'query_rc' in r}
+        for record in lookups:
+            if 'present' in record:
+                reclaims.append(dict(phase=name, component=phase['component'],
+                    immediate_query_rc=immediate.get(record['program_id']),
+                    **record, vmalloc_before=memory.get('vmalloc_before'),
+                    vmalloc_after=memory.get('vmalloc_after'),
+                    vmalloc_returned=memory.get('vmalloc_returned')))
+    write_csv(out/'pauses.csv', phases)
+    write_csv(out/'reclamation.csv', reclaims)
+    def distribution(values):
+        values = [int(v) for v in values if v is not None]
+        return dict(n=len(values), minimum=min(values) if values else None,
+                    median=statistics.median(values) if values else None,
+                    maximum=max(values) if values else None)
+    summary = dict(raw=str(raw), phases=len(phases),
+        publish_ns=distribution(r['publish_ns'] for r in phases),
+        detach_ns=distribution(r['detach_ns'] for r in phases),
+        application_max_gap_ns=distribution(r['pause_max_ns'] for r in phases),
+        baseline_max_gap_ns=distribution(r.get('max_ns') for r in baselines.values()),
+        immediate_id_present=sum(r['immediate_query_rc'] == 0 for r in reclaims),
+        delayed_id_present=sum(r['present'] for r in reclaims),
+        delayed_id_absent=sum(not r['present'] and r['errno'] == 2 for r in reclaims),
+        vmalloc_returned_bytes=distribution(r['vmalloc_returned'] for r in reclaims),
+        scope='Control-operation durations are not global stop times. Application maxima include host scheduling and a four-second observation. Delayed ID query is after3s; vmalloc is read after another3s. vmalloc samples match the existing probe caller strings, not per-program physical pages.')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -837,6 +888,9 @@ def main():
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--hold', type=int, default=20)
     parser.add_argument('--seconds', type=int, default=0)
+    parser.add_argument('--report-only', action='store_true', help='read saved observations; no build or guest')
+    parser.add_argument('--report-out', type=Path)
+    parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--combined', action='store_true',
                         help='one transaction per side covering every component. '
                              'A load failure still aborts the side: --keep-native '
@@ -848,6 +902,13 @@ def main():
                              "only verified versions, so a body the verifier refuses "
                              "is refused for that scope (no trusted retry)")
     args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(raw=str(args.tree/'raw/components'/args.run),
+                              report_out=str(args.report_out), report_only=args.report_only)))
+        return 0
+    if args.report_only:
+        print(json.dumps(report_retained(args.tree/'raw/components'/args.run, args.report_out)))
+        return 0
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
     out.mkdir(parents=True, exist_ok=True)

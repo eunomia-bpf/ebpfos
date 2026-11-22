@@ -22,6 +22,7 @@ usage:
 import argparse
 import gzip
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -30,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.common import thread_map, write_csv  # noqa: E402
 
 MEMINFO = ('/bin/busybox grep -E "^(MemFree|MemAvailable|Slab|SUnreclaim|SReclaimable|'
            'VmallocUsed|VmallocTotal|KernelStack|PageTables):" /proc/meminfo')
@@ -134,10 +136,68 @@ def launch(rounds, kept, many=0, idle=0, hold=0):
     return '\n'.join(body) + '\n'
 
 
+def boot_memory_record(path):
+    """Linux's early boot accounting is separate from post-boot meminfo."""
+    raw = path.read_bytes()
+    text = (gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw).decode(errors='replace')
+    match = re.search(r'Memory: (\d+)K/(\d+)K available \(([^\n]+)\)', text)
+    result = dict(kernel_log=str(path), boot_available_kib=None, boot_total_kib=None,
+                  boot_reserved_kib=None, post_boot_memfree_kib=None,
+                  post_boot_memavailable_kib=None, post_boot_status='unrecorded: no post-boot meminfo snapshot')
+    if match:
+        result.update(boot_available_kib=int(match[1]), boot_total_kib=int(match[2]))
+        reserved = re.search(r'(\d+)K reserved', match[3])
+        result['boot_reserved_kib'] = int(reserved[1]) if reserved else None
+    return result
+
+
+def report_boot_records(config, out):
+    """Read retained image observations and boot logs, never mutable images."""
+    spec = json.loads(config.read_text())
+    out.mkdir(parents=True, exist_ok=True)
+    def one(cohort):
+        observed = json.loads(Path(cohort['image_observations']).read_text()) if cohort.get('image_observations') else {}
+        if 'artifacts' in observed:
+            observed = {r['path']: r for r in observed['artifacts']}
+        if cohort.get('later_observations'):
+            observed = cohort['later_observations']
+        sizes, boots = [], []
+        for arm in ('native', 'aot'):
+            for artifact in ('bzImage', 'vmlinux'):
+                named = cohort['tree']+'/inputs/'+arm+'.'+artifact
+                fact = observed.get(named, {})
+                sizes.append(dict(rung=cohort['rung'], arm=arm, artifact=artifact,
+                    bytes=fact.get('bytes'), mtime_ns=fact.get('mtime_ns'),
+                    observation_scope=cohort['observation_scope']))
+            boots.append(dict(rung=cohort['rung'], arm=arm,
+                              **boot_memory_record(Path(cohort['kernel_logs'][arm]))))
+        comparisons = []
+        for artifact in ('bzImage', 'vmlinux'):
+            pair = {r['arm']: r['bytes'] for r in sizes if r['artifact'] == artifact}
+            comparable = cohort.get('paired_observations', False) and all(pair.values())
+            comparisons.append(dict(rung=cohort['rung'], artifact=artifact,
+                native_bytes=pair['native'], aot_bytes=pair['aot'],
+                aot_over_native=(pair['aot']/pair['native'] if comparable else None),
+                paired_observations=bool(comparable), observation_scope=cohort['observation_scope']))
+        return sizes, boots, comparisons
+    with thread_map(one, spec['cohorts']) as results:
+        results = list(results)
+    for name, index in (('image-sizes', 0), ('boot-memory', 1), ('image-comparison', 2)):
+        write_csv(out/(name+'.csv'), [r for result in results for r in result[index]])
+    summary = dict(config=str(config), cohorts=len(results),
+        post_boot_memory='unrecorded in supplied boot records',
+        early_boot_memory='Linux Memory: line; not a post-boot footprint',
+        host_qemu_memory='not used as guest kernel memory')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
+    parser.add_argument('--boot-records', type=Path, help='host-only report from retained boot records')
+    parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--objects', type=int, default=8,
                         help='plans taken from the batch (0 takes all of it)')
     parser.add_argument('--kept', type=int, default=8, help='plans loaded by one loader afterwards (0 skips)')
@@ -162,6 +222,12 @@ def main():
     parser.add_argument('--image-link', type=Path,
                         default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
     args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(boot_records=str(args.boot_records), out=str(args.raw))))
+        return
+    if args.boot_records:
+        print(json.dumps(report_boot_records(args.boot_records, args.raw)))
+        return
     tree, raw = args.tree.resolve(), args.raw.resolve()
     raw.mkdir(parents=True, exist_ok=True)
     loads = None

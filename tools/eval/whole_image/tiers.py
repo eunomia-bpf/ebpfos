@@ -5,7 +5,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
-from tools.common import json_lines, write_csv_stream
+from tools.common import csv_batches, json_lines, thread_map, write_csv, write_csv_stream
 
 OPTIONS = frozenset('ABCDEF')
 FIELDS = ['tier', 'functions', 'compiled', 'own_body_admitted', 'closure_complete', 'verified_linked']
@@ -155,11 +155,70 @@ def project(source, entries, out, frozen=None):
         fully_proven='not inferred from option metadata; retains the original proof definition')
 
 
+def project_census_scopes(label, census, out):
+    """Read named option-use notes; missing success traces remain unknown."""
+    from .runtime_scopes import record_runtime_scopes
+    census, out = Path(census), Path(out)/label
+    out.mkdir(parents=True, exist_ok=True)
+    rows = json.loads((census/'diagnostics.json').read_text())
+    records, combinations = [], Counter()
+    for index, row in enumerate(rows):
+        scope = dict(function=row['function'])
+        record_runtime_scopes(scope, row.get('diagnostic') or '')
+        own = scope['scope_own_runtime_options']
+        observed = sorted(set().union(*map(set, scope['function_verifier_scope_options'].values())))
+        combination = '+'.join(observed) or 'unrecorded'
+        combinations[row['status'], combination] += 1
+        if row['status'] == 'verified':
+            records.append(dict(diagnostic_row=index, object=row['object'], function=row['function'],
+                observed_entry_options='+'.join(own), observed_program_options='+'.join(observed),
+                option_record='partial' if observed else 'unrecorded', log_level=row.get('log_level'),
+                log_truncated=row.get('log_truncated'),
+                source_invariant_metadata=int(bool(row.get('source_invariant_metadata')))))
+    fields = list(records[0]) if records else []
+    for index, page in enumerate(csv_batches(records, fields, limit=900000), 1):
+        write_csv(out/f'verified-{index:02d}.csv', page, fields)
+    options = [dict(option=option, verified_entries=len(records),
+        observed_entry_uses=sum(option in r['observed_entry_options'].split('+') for r in records),
+        observed_program_uses=sum(option in r['observed_program_options'].split('+') for r in records),
+        exact_reliance_count=None, complete_option_records=0,
+        metadata_present_entries=(sum(r['source_invariant_metadata'] for r in records) if option == 'B' else None))
+        for option in sorted(OPTIONS)]
+    write_csv(out/'options.csv', options)
+    write_csv(out/'combinations.csv', [dict(status=status, observed_options=options, entries=count,
+        record_scope='named log notes only; absent notes are unknown')
+        for (status, options), count in sorted(combinations.items())])
+    summary = dict(census=str(census), entries=len(rows), verified_entries=len(records),
+        verified_with_named_notes=sum(bool(r['observed_program_options']) for r in records),
+        verified_without_named_notes=sum(not r['observed_program_options'] for r in records),
+        verified_truncated_logs=sum(bool(r['log_truncated']) for r in records),
+        verified_log_levels=dict(Counter(str(r['log_level']) for r in records)),
+        exact_reliance_counts=None,
+        limitation='No complete A-F record in these census rows. Missing notes do not mean no reliance; source-invariant metadata is not a visited option-B use.')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    return dict(cohort=label, **summary)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--source', type=Path)
+    inputs.add_argument('--census', action='append', metavar='LABEL=PATH',
+                        help='read retained census diagnostics; missing option notes stay unknown')
     parser.add_argument('--entries', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--frozen',type=Path,help='saved JSON old/new name lists; report both without changing the cohort')
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(source=str(args.source) if args.source else None,
+                              census=args.census, out=str(args.out))))
+        return
+    if args.census:
+        def one(spec):
+            label, path = spec.split('=', 1)
+            return project_census_scopes(label, path, args.out)
+        with thread_map(one, args.census) as results:
+            print(json.dumps(list(results), sort_keys=True))
+        return
     print(json.dumps(project(args.source, args.entries, args.out,args.frozen), sort_keys=True))

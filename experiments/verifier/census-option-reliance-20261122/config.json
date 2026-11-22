@@ -1,0 +1,25 @@
+{
+  "question": "Which options A-F and combinations are recorded for verified entries in retained census1802 and1899 logs?",
+  "censuses": [
+    {
+      "label": "04-isolation-1802",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z"
+    },
+    {
+      "label": "03-filesystems-1899",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z"
+    }
+  ],
+  "command": [
+    "python3",
+    "-m",
+    "tools.eval.whole_image.tiers",
+    "--census",
+    "04-isolation-1802=/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+    "--census",
+    "03-filesystems-1899=/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z",
+    "--out",
+    "experiments/verifier/census-option-reliance-20261122"
+  ],
+  "scope": "Read-only reanalysis; no new verification, compiler or kernel operation; missing named-use notes remain unknown."
+}

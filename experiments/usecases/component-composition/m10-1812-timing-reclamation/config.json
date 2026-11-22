@@ -1,0 +1,20 @@
+{
+  "question": "What switching-operation durations, application gaps and reclamation observations did M10 job1812 record?",
+  "job": "1812",
+  "trial": "1795246806688829237",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/scoped.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--pair",
+    "/workspaces/store/trees/edit-loop-native/raw/components/pair-four-refresh-20261116/pair.json",
+    "--run",
+    "four-scoped-20261121T074006",
+    "--report-only",
+    "--report-out",
+    "experiments/usecases/component-composition/m10-1812-timing-reclamation"
+  ],
+  "scope": "Read saved observations and raw guest logs; no guest, compilation or new measurement."
+}

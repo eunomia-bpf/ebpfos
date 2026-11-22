@@ -2305,7 +2305,9 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Execute real compiler outputs made through the cancellable compilation queue. | [test_compile_queue_guest.py](../tools/eval/whole_image/test_compile_queue_guest.py) |
 | Component failures, private copies and tier attribution use real products. | [test_component_census.py](../tools/eval/whole_image/test_component_census.py) |
 | Real local-Git controls for the observed concurrent shared-row trap. | [test_owned_rows.py](../tools/eval/whole_image/test_owned_rows.py) |
-| Project saved census outcomes by explicitly recorded verifier options A-F. | [tiers.py](../tools/eval/whole_image/tiers.py) |
+| Project saved census outcomes by explicitly recorded verifier options A-F; read retained census diagnostic notes per entry and combination without turning missing success traces or source-invariant metadata into observed reliance. | [tiers.py](../tools/eval/whole_image/tiers.py) |
+| Publish saved M10 control durations, application-gap distributions and delayed program-ID/vmalloc reclamation observations without another guest. | [scoped.py](../experiments/usecases/component-composition/scoped.py) `--report-only` |
+| Compare retained final image sizes and guest boot accounting; keep missing post-boot meminfo separate from Linux's early Memory line and host QEMU usage. | [live_memory.py](../experiments/measure/live_memory.py) `--boot-records` |
 | Prepare trusted bytecode and compare optional LLVM frame metadata. | [trusted.py](../tools/eval/whole_image/trusted.py) |
 | Scope offline verdict receipts to authority rows named by the loaded ELF. | [verdict_protocol.py](../tools/eval/whole_image/verdict_protocol.py) |
 | Classify retained verifier diagnostics and trace producers in parallel; join observed field-load bases to BTF field types and retain unresolved groups, without changing load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |

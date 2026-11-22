@@ -874,6 +874,24 @@ printf 'libbpf raw bytes\n'
             result = tiers.project(source, None, root/'pages')
             self.assertEqual(result['functions'], 4001)
             self.assertEqual([len(table(path)) for path in sorted((root/'pages').glob('functions-*.csv'))], [4000, 1])
+            census = root/'census'; census.mkdir()
+            (census/'diagnostics.json').write_text(json.dumps([
+                dict(object='quiet.o', function='quiet', status='verified', log_level=0,
+                     diagnostic='verification time 1 usec\nprocessed 2 insns\n',
+                     source_invariant_metadata=True),
+                dict(object='named.o', function='named', status='verified', log_level=2,
+                     diagnostic="func#0 relies on verifier option C; name='named'\n"),
+                dict(object='failed.o', function='failed', status='rejected', log_level=2,
+                     diagnostic="func#0 relies on verifier option B; name='failed'\n")]))
+            summary = tiers.project_census_scopes('retained', census, root/'scope')
+            self.assertEqual(summary['verified_entries'], 2)
+            self.assertEqual(summary['verified_without_named_notes'], 1)
+            self.assertIsNone(summary['exact_reliance_counts'])
+            options = {r['option']: r for r in table(root/'scope/retained/options.csv')}
+            self.assertEqual(options['C']['observed_entry_uses'], '1')
+            self.assertEqual(options['B']['observed_entry_uses'], '0')
+            self.assertEqual(options['B']['metadata_present_entries'], '1')
+            self.assertEqual(options['B']['exact_reliance_count'], '')
 
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,

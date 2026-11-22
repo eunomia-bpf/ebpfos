@@ -1,0 +1,73 @@
+{
+  "question": "How do final image file sizes and recorded guest boot memory compare with Native?",
+  "cohorts": [
+    {
+      "rung": "01-minimal",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "paired_observations": false,
+      "observation_scope": "Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.",
+      "later_observations": {
+        "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage": {
+          "bytes": 4404224
+        },
+        "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux": {
+          "bytes": 110579552
+        },
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage": {
+          "bytes": 4146176
+        },
+        "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux": {
+          "bytes": 124870864
+        }
+      },
+      "kernel_logs": {
+        "native": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/boot/00-native/kernel.log.gz",
+        "aot": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/boot/00-aot/kernel.log.gz"
+      }
+    },
+    {
+      "rung": "02-network",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "paired_observations": true,
+      "observation_scope": "Saved attempt-start image-inputs; own differential boot logs",
+      "image_observations": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/image-inputs.json",
+      "kernel_logs": {
+        "native": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/boot/00-native/kernel.log.gz",
+        "aot": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/boot/00-aot/kernel.log.gz"
+      }
+    },
+    {
+      "rung": "03-filesystems",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "paired_observations": true,
+      "observation_scope": "Saved attempt-start image-inputs; own differential boot logs",
+      "image_observations": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/image-inputs.json",
+      "kernel_logs": {
+        "native": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/boot/00-native/kernel.log.gz",
+        "aot": "/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/boot/00-aot/kernel.log.gz"
+      }
+    },
+    {
+      "rung": "04-isolation",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "paired_observations": true,
+      "observation_scope": "Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.",
+      "image_observations": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-idle-fork/00-native/inputs.json",
+      "kernel_logs": {
+        "native": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-idle-fork/00-native/run/kernel.log.gz",
+        "aot": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-idle-fork/00-aot/run/kernel.log.gz"
+      }
+    }
+  ],
+  "command": [
+    "python3",
+    "experiments/measure/live_memory.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--raw",
+    "experiments/measure/final-image-footprint",
+    "--boot-records",
+    "experiments/measure/final-image-footprint/config.json"
+  ],
+  "scope": "File size and Linux early boot Memory line only; existing records have no post-boot /proc/meminfo snapshot. Host QEMU memory is not a kernel footprint."
+}
