@@ -24,7 +24,7 @@
 ## USECASE（phobos-vt，隔离镜像，11-22 11:30 起作业在跑）
 
 1. 整个 ext4、整个 virtio-net 换成另一个上游版本的代码（1949、1953 准备，1950–1952 应用），应用一直在跑；测吞吐、延迟、切换停顿，再回滚；两个进程用不同组合。→ eval.tex 组件替换段。
-2. 真实应用 AOT 对 Native：nginx、PostgreSQL、Redis、编译；交替成对，每组记录主机负载和启动后内存。→ eval.tex 性能一节改写成真实应用（微基准表和帧对齐、PCID 两个 todo 去掉）；eval.tex 和 limits.tex 里"主机负载"那两处 todo。
+2. 真实应用 AOT 对 Native：nginx、PostgreSQL、Redis、编译；交替成对，每组记录主机负载和启动后内存。→ eval.tex 性能一节改写成真实应用（微基准表和帧对齐、PCID 两个 todo 去掉）；eval.tex 和 limits.tex 里"主机负载"那两处 todo。进度 f66439a2ea：1950–1952 各10对已填，逐臂主机/内存表已发布；真实编译负载的保留输入仍缺，条目保持未完成。
 3. case study 1：mmap_min_addr 各组，加 init_on_alloc 吞吐（1910–1921）。→ case study 1 段。
 4. case study 2：五个版本的 verdict（1905、1906 已成功；1907–1909），加编译类负载和服务尾延迟（用 guest 里已有的程序）。→ case study 2 段、safety.tex 里的 verdict todo。
 5. case study 3：按作用域那组。→ case study 3 段。
@@ -34,7 +34,7 @@
 9. 规则 0、1、16 条的代价（真实应用）。→ M10 段的"代价"todo。
 10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。
 11. 103 对真实修复前后的函数在最终 verifier 上的判定。→ 恢复 eval.tex 里被注释掉的那段，填入最终计数。
-12. 反汇编核对（1961 已成功）：普通调用仍是直接调用，系统调用分派走 per-task 表。→ scope.tex"代价"段的 todo。
+12. 反汇编核对（1961 已成功）：普通调用仍是直接调用，系统调用分派走 per-task 表。→ scope.tex"代价"段的 todo。完成 f66439a2ea（1961 静态反汇编；范围为列出的普通路径与实际 per-task 分派指令）。
 13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。
 
 ## VERIFY（will，11-22 10:35 起）

@@ -124,6 +124,71 @@ def retained_load_requests(plan):
     return requests
 
 
+def report_retained(config):
+    """Join saved census rows to every requested pair and producer variant."""
+    from collections import Counter, defaultdict
+    from tools.common import write_csv
+    spec = json.loads(config.read_text())
+    plan = json.loads(Path(spec['retained_plan']).read_text())
+    origins = json.loads(Path(spec['origins']).read_text())
+    census = Path(spec['census'])
+    diagnostics = json.loads((census/'diagnostics.json').read_text())
+    indexed = defaultdict(list)
+    for row in diagnostics:
+        indexed[(row['object'], row['program'], row['function'])].append(row)
+    entries, grouped = [], defaultdict(list)
+    for origin in origins:
+        key = origin['object'], origin['program'], origin['function']
+        for row in indexed.get(key) or [dict(status='unrecorded')]:
+            item = {name: origin[name] for name in
+                    ('pair', 'commit', 'function', 'version', 'variant', 'object', 'program')}
+            item.update(status=row['status'], load_error=row.get('load_error'),
+                        first_error_class=row.get('first_error_class'),
+                        first_diagnostic=(row.get('first_diagnostic') or '')[:500],
+                        log_truncated=row.get('log_truncated'), census=str(census))
+            entries.append(item)
+            grouped[(str(origin['pair']), origin['version'])].append(item)
+    slots = []
+    for half in plan['halves']:
+        rows = grouped[(str(half['pair']), half['version'])]
+        statuses = sorted({row['status'] for row in rows})
+        slots.append(dict(pair=half['pair'], function=half['function'], commit=half['commit'],
+                          version=half['version'], entry_variants=len(rows),
+                          status=statuses[0] if len(statuses)==1 else 'mixed' if statuses else 'unrecorded',
+                          recorded_statuses=';'.join(statuses), retained_inputs=int(bool(half['files']))))
+    paired = defaultdict(dict)
+    for slot in slots:
+        paired[str(slot['pair'])][slot['version']] = slot
+    pairs = []
+    for pair, versions in paired.items():
+        row = dict(pair=pair, function=versions['old']['function'], commit=versions['old']['commit'])
+        for version in ('old', 'new'):
+            row[version+'_status'] = versions[version]['status']
+            row[version+'_recorded_statuses'] = versions[version]['recorded_statuses']
+            row[version+'_entry_variants'] = versions[version]['entry_variants']
+        row['defect_attribution'] = 'unestablished'
+        pairs.append(row)
+    counts = []
+    for unit, rows in (('entry_variant', entries), ('version_slot', slots)):
+        for version in ('old', 'new'):
+            for status, count in sorted(Counter(r['status'] for r in rows if r['version']==version).items()):
+                counts.append(dict(unit=unit, version=version, status=status, count=count))
+    out = Path(spec['out']); out.mkdir(parents=True, exist_ok=True)
+    for name, rows in (('entries', entries), ('slots', slots), ('pairs', pairs), ('results', counts)):
+        write_csv(out/(name+'.csv'), rows)
+    summary = dict(requested_pairs=plan['requested_pairs'], version_slots=len(slots),
+                   retained_slots=sum(row['retained_inputs'] for row in slots),
+                   entry_variants=len(entries), census_rows=len(diagnostics),
+                   unmatched_diagnostics=sum(key not in {(r['object'], r['program'], r['function'])
+                                                          for r in origins} for key in indexed),
+                   counts=counts, census=str(census),
+                   scope='Saved normal loads only; infrastructure, incomplete and unrecorded remain unknown. '
+                         'Entry variants and requested version slots have separate denominators; '
+                         'different old/new failure counts do not establish defect-selective rejection.')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -132,6 +197,7 @@ def main():
     parser.add_argument('--retained-root', type=Path, help='inventory a previously copied raw/real-fixes directory')
     parser.add_argument('--retain-to', type=Path, help='copy compiled objects and loader inputs here before the image restore')
     parser.add_argument('--loads-out', type=Path, help='join retained old/new load plans as data without compiling or loading')
+    parser.add_argument('--report-retained', type=Path, help='join retained census outcomes using this report configuration')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--summarize-only', action='store_true', help='extract current load causes without compiling or loading again')
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
@@ -141,6 +207,12 @@ def main():
     parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
+    if args.report_retained:
+        if args.dry_run:
+            print(json.dumps(dict(report=str(args.report_retained), build=False, guest=False)))
+        else:
+            report_retained(args.report_retained)
+        return
     if args.retained_plan:
         retention = retain_inputs(args.tree,args.retain_to,dry_run=args.dry_run) if args.retain_to else None
         root = args.retained_root or (args.retain_to/'real-fixes' if args.retain_to and not args.dry_run else None)

@@ -1,0 +1,8 @@
+{
+  "retained_plan": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-plan-20261122.json",
+  "origins": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/origins.json",
+  "census": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
+  "out": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122",
+  "producer_job": 1942,
+  "producer_trial": "1795333635984954429"
+}
