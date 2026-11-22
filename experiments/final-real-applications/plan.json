@@ -388,7 +388,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "1953 cancelled before component compilation to load corrected splice; replacement prepared; full discovery output retained for other subsystems",
+   "status": "corrected-source replacement queued; discovery full stdout retained",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -498,7 +498,11 @@
      "trial": "1795335582466195030",
      "status": "Killed before marker; already imported old toolchain.path route; orphan PGID608881 terminated; raw preserved"
     }
-   ]
+   ],
+   "queue": {
+    "job": "2025",
+    "receipt": "/workspaces/store/queue/job-2025/trials/1795389724919867485/receipt.json"
+   }
   },
   {
    "id": "prepare-virtio-net",
