@@ -209,6 +209,63 @@ def project_census_scopes(label, census, out):
     return dict(cohort=label, **summary)
 
 
+def project_census_remainder(label, census, out):
+    """Account for recorded non-verdicts without reclassifying them as refusals."""
+    census, out = Path(census), Path(out)/label
+    out.mkdir(parents=True, exist_ok=True)
+    rows = json.loads((census/'diagnostics.json').read_text())
+    counts = Counter(row.get('status', 'unrecorded') for row in rows)
+    remainder = [row for row in rows if row.get('status') not in ('verified', 'rejected')]
+    details = []
+    for row in remainder:
+        status = row.get('status')
+        diagnostic = row.get('first_diagnostic') or ''
+        if status in ('budget_exceeded', 'timeout'):
+            category = 'budget_or_timeout'
+        elif status == 'incomplete' and diagnostic.startswith('load worker ended during this load'):
+            category = 'incomplete_batch_or_worker'
+        elif row.get('log_truncated') or not diagnostic:
+            category = 'missing_or_truncated_diagnostic'
+        elif row.get('load_error'):
+            category = 'load_error_without_classified_refusal'
+        elif diagnostic.startswith('no terminating verifier diagnostic'):
+            category = 'missing_or_truncated_diagnostic'
+        else:
+            category = 'other'
+        details.append(dict(category=category, **{key: row.get(key) for key in
+            ('object', 'program', 'function', 'batch', 'status', 'first_error_class',
+             'load_error', 'verified_error', 'log_level', 'log_truncated', 'first_diagnostic')}))
+    categories = {
+        'load_error_without_classified_refusal': 'Returned error, no complete classified refusal; log not marked truncated',
+        'budget_or_timeout': 'Explicit saved budget_exceeded or timeout status; signal alone is not attributed to a budget',
+        'incomplete_batch_or_worker': 'Saved incomplete status with worker-ended diagnostic; not an entirely absent batch',
+        'missing_or_truncated_diagnostic': 'Saved truncated log or missing diagnostic; fragments are not promoted to a refusal',
+        'other': 'Other recorded non-verdicts'}
+    distribution = Counter(row['category'] for row in details)
+    write_csv(out/'results.csv', [dict(category=category, entries=distribution[category], evidence=evidence)
+                                  for category, evidence in categories.items()])
+    with (out/'entries.csv').open('w') as stream:
+        write_csv_stream(stream, details, ['category', 'object', 'program', 'function', 'batch',
+            'status', 'first_error_class', 'load_error', 'verified_error', 'log_level',
+            'log_truncated', 'first_diagnostic'])
+    errors = Counter((row['category'], row['load_error'], row['log_truncated']) for row in details)
+    write_csv(out/'errors.csv', [dict(category=c, load_error=e, log_truncated=t, entries=n)
+        for (c, e, t), n in sorted(errors.items(), key=lambda item: str(item[0]))])
+    progress = json.loads((census/'progress.json').read_text())
+    summary = dict(census=str(census), entries=len(rows), distinct_functions=len({r['function'] for r in rows}),
+        recorded_status_counts=dict(counts), nonverified_entries=len(rows)-counts['verified'],
+        classified_refusals=counts['rejected'], remaining_entries=len(remainder),
+        categories={category: distribution[category] for category in categories},
+        batches=dict(complete=progress.get('complete'), planned=progress.get('planned_batches'),
+                     collected=len(progress.get('completed_batches', []))),
+        classification='Budget status first, then worker-ended incomplete, truncated/missing diagnostic, returned error, other. '
+                       'Categories are exclusive. All error returns also retain their diagnostic fields; '
+                       'a load_error category is not a new verifier-refusal class.',
+        scope='Host-only retained census read; no guest, load, compilation, or coverage-definition change')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    return dict(cohort=label, **summary)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
@@ -219,15 +276,19 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--frozen',type=Path,help='saved JSON old/new name lists; report both without changing the cohort')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--trusted-remainder', action='store_true',
+                        help='account for retained census non-verdicts beside classified refusals')
     args = parser.parse_args()
     if args.dry_run:
         print(json.dumps(dict(source=str(args.source) if args.source else None,
-                              census=args.census, out=str(args.out))))
+                              census=args.census, out=str(args.out),
+                              trusted_remainder=args.trusted_remainder)))
         return
     if args.census:
         def one(spec):
             label, path = spec.split('=', 1)
-            return project_census_scopes(label, path, args.out)
+            reader = project_census_remainder if args.trusted_remainder else project_census_scopes
+            return reader(label, path, args.out)
         with thread_map(one, args.census) as results:
             print(json.dumps(list(results), sort_keys=True))
         return
