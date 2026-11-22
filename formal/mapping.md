@@ -3647,7 +3647,8 @@ FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS on existing Lean4.19.0,
 ELAN_HOME=/workspaces/elan. Initial full committed-source job1144 /
 trial1795308566018480910 on 1a0fd5a92d PASS: 165 targets, returncode 0.
 The explicit returned-owner conclusion was then added and focused tests passed;
-final committed-source confirmation is recorded after the queued build.
+final committed-source job1145 / trial1795308697488251555 on 50f9abf7c8
+also PASS: 165 targets, returncode 0, before push.
 Adds 17 theorems (13 Core, 4 instances), total
 163 Lean files / 1611 theorem and lemma declarations. New source module is
 root-imported and in code-map. No project axioms, sorry or third-party library;

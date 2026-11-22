@@ -10387,3 +10387,52 @@ USECASE 2026-11-22 00:47 UTC: actual case1 preparation is committed in3efe6b2c45
 Case5 execution boundary remains the one KOPS recorded in census1802-analysis.md: no retained0386/FUSE reproducer or actual guest runner exists; pinned c642 fs/overlayfs/copy_up.c1152-1154 already returns-EOVERFLOW for unmapped uid/gid. Source inspection is not a guest positive-control verdict. Current publication loads trusted bodies (runtime/link/image_link.c); --verified-only stays the withdrawn gate's compatibility spelling and cgroup selection does not establish a complete verified-only execution boundary. The native/verified-view/trusted-service arms have no executable unchanged plan yet. No replacement exploit, benchmark/design change, loader/kernel gate or fictitious case5 command was added; KOPS owns its analysis. Case4 remains the published frozen operations-map35/EPERM result; no recompilation/replay.
 
 03 six numbers stay30738/30738/30737/20539/28132/1 with real partial-524. At00:47UTC03-retained/01-restored/04-restored markers remain absent, actual checkoutc642;1903 and1905 run only marker waits.01 publication argv is now saved in the existing post-filesystems manifest: after1903, --resume original raw measure-20261119T055228Z with explicit census/verdicts/exportfallback, no boot/live replay, then minimal census done. Existing filesystems done signal is not duplicated. wait-job1903; nothing left until restored01/census1903. No audit or extra lane.
+
+## KOPS: complete ordinary captured native call roundtrip, 2026-11-22
+
+Source1a0fd5a92d plus ownership-strengthening50f9abf7c8 adds17theorems
+(13Core/4instances), total163Leanfiles/1611theorem/lemma declarations. New
+root-imported FrameRoundTrip.captured_ordinary_roundtrip constructs BOTH full
+source live/fixed histories from BEFORE native CALL through metadata/header/
+callee saves/captured CALL/body/restore/LEAVE/RET and source EXIT. The SAME
+actual all-CPU global field/TSO body is projected/annotation-erased to the local
+physical body; every other CPU's actual field/register/control effects remain
+in the global execution and whole source relation. The called context stays
+on its CPU in this corollary (GlobalStep, no context migrations); no runtime
+scheduler restriction or fence is installed. Original captured_prologue still
+covers modeled migrations, with conditional memory-only owner preservation
+now derived from actual matching source traces.
+No source body-end state, saved-frame/EXIT-head postcondition, FOURcallee saved
+register post-values, post-LOAD relatedness or desired returned whole Ready/
+simulation is supplied. All follow from prior captured prologue/body and real
+save/restore proofs. Result explicitly includes native callerPC+5, source
+callerPC+1, original RBP/RSP, saved frame pop, actual caller code/continuation,
+whole source/native relatedness/typing/ALLCPUReady/fixed-code protection,
+unchanged logical owners and exact capture records. CALL advances localState
+once. Source return PC/running fields were exposed without stronger premises.
+New refresh only updates redundant raw cached DATA bytes via OLDreplaceContext;
+EVERYcpuView, program/register/PC/flag/physical memory, Ready/code and source
+relation remain observationally identical. No native refresh instruction or
+event. Header/save endpoint already current; after-other-CPU stale byte views
+are never assumed equal. Actual code-window shrinkage across every global
+field step derives final code coverage from original coverage, not an endpoint
+coverage oracle. All instruction/projection/embedding proofs reuse old steps.
+Named contracts remain initial source/selector typing/relatedness/readiness,
+component/entry/body/return bindings, fetched CALL/header/save/restore/body/
+caller/epilogue images with Fits/Separated, resolved live frame/callee cells,
+alias/value consistency, all pending/typed/code/slot writers, actual completed
+body and static frame/unused destinations. Ordinary straight-line prologue/
+epilogue; actual native context migration/publication of pending stack words,
+recursive calls, CFI/NOP/RAX/stack-allocation/realignment prefixes, raw BPF EXIT
+bytes, local-stack RAM and real LLVM/JIT/fault/I-cache remain open. This is a
+composed conditional instruction-fragment refinement, not full five-gap closure.
+Focused Core.X86Store/X86Program/X86Saved andEBPFOS.FieldProgram/FrameGlobal/
+FrameRoundTrip --wfail PASS. Full1144/trial1795308566018480910 on1a0fd5a92d
+PASS165targets rc0. After explicit returned-owner field, full1145/trial
+1795308697488251555 on50f9abf7c8 PASS165targets rc0 beforepush. Existing
+Lean4.19.0/ELAN_HOME=/workspaces/elan; mapping17code/test/gap rows/code-map/
+rootimport updated. Foreign kernel diff untouched/excluded. No3rdparty/
+projectaxiom/sorry/runtimecheck/gate/refusal/fence/image/kernel/native/guest/
+census build/run, paper/design edit, audit or extra lane. No newcase5argv or
+measurement rerun. Next: migrate/publish saved words under actual old events,
+and bind remaining native prefix/raw-source/compiler interfaces explicitly.
