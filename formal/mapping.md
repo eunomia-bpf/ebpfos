@@ -4582,6 +4582,10 @@ maps are also supplied):
 - Raw source artifact/boundaries: sourceImage, sourceValid, sourceCallAt,
   sourceCallTarget, sourceExitAt.
 
+The publisher and selector/scheduler results in the concurrency row are
+separate partial results: this increment does not prove one combined native
+execution with code publication, selection and every retained return context.
+
 All five full concrete gaps therefore remain open. This ledger deliberately
 keeps the larger theorem's unchanged assumptions visible next to the focused
 meaning reduction. No image/kernel/native/guest/census build/run, runtime
@@ -4605,6 +4609,10 @@ above, not this inventory, are the progress claim.
 | private slots_saved_of_meaning (renamed former slots_saved) | same | Retains the old generic proof solely as an internal helper. | Focused/full Lean; internal meaning comes from callee_displacement_value, no public meaning input. |
 | NativeFrameJIT.slots_saved (changed interface) | same | Emitted slots satisfy Saved without supplied meaning/displacements. | Focused/full Lean; bounded, saved, savedR12. |
 | NativeFrameJIT.source_frame_execution (strengthened) | same | The emitted-slot LOAD/return execution derives restored native state. | Focused/full Lean; bounded, saved, savedR12, frame, returnAddress, loadFetched, exitFetched. |
+
+Full committed-source job1159 / trial1795316095010964622 on 832e8f7b61
+PASS: 165 targets, returncode 0, 2026-11-22 02:54:55–02:54:56 UTC,
+same incremental tree. Exact own request/receipt/worker confirmed before push.
 
 ## Current correspondence (2026-11-21; model statements unchanged)
 

@@ -10819,3 +10819,9 @@ theorem+lemma is bookkeeping, not the progress claim. Existing code-map
 updated. No runtime check/gate/refusal,new executor/fence,image/kernel/native/
 guest/census build/run,paper/design edit,audit,extra lane or invented case5
 input. Foreign kernel untouched.
+
+Full committed-source job1159 / trial1795316095010964622 on 832e8f7b61
+PASS165targets rc0,02:54:55–02:54:56UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push. Publisher and selector/
+scheduler results in the five-gap ledger are separate partial results, not
+one proved native publication/selection/all-retained-return execution.
