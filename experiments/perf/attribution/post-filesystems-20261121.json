@@ -1,4 +1,5 @@
 {
+  "coordinator_update_20261121T2355Z": "Duplicate generic jobs 1904 and 1910-1919 were removed from the queue by the coordinator; their stored payloads below are historical preparation records. Only minimal census 1903 and ordinary-verifier jobs 1905-1909 remain. Actual case1 arms are prepared in experiments/case1-per-process-config/restored-20261122.json.",
   "created_from": "Coordinator updated prompt 2026-11-21 23:10 UTC; read once this turn",
   "tree": "/workspaces/store/trees/edit-loop-native",
   "order": [
