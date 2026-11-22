@@ -2,7 +2,7 @@
  "created_utc": "2026-11-22",
  "operator_goal": "Real applications; no micro-benchmarks; no image/kernel/Native rebuild. Only a needed component version is compiled by the existing generic producer.",
  "order": [
-  "01 census1903: publish column4 and minimal census done",
+  "01 census1931 (replacement for stopped1903): publish column4 and minimal census done",
   "while waiting: prepare2a-2g and retain existing step4 evidence",
   "after04 restored: applications, whole-component replacement, case studies, guarantees/rule costs, LTP/kselftest"
  ],
