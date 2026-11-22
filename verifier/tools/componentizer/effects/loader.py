@@ -412,8 +412,16 @@ def run(package_path, state_path, *, out, reader=None, checker=None, workers=Non
     from verifier.tools.componentizer.effects.obligations import version_report
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    package, base = load_package(package_path)
-    state = read(state_path)
+    try:
+        package, base = load_package(package_path)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError) as error:
+        package = dict(id=str(package_path), package_diagnostics=[f"package evidence unavailable: {error}"])
+        base = Path(package_path).resolve().parent
+    try:
+        state = read(state_path)
+    except (OSError, ValueError) as error:
+        state = dict(input_error=str(error))
+        package.setdefault("package_diagnostics", []).append(f"binding-state evidence unavailable: {error}")
     # Keep the metadata actually consumed; never capture a second source tree.
     (out / "package.json").write_text(json.dumps(package, indent=2) + "\n")
     (out / "binding-state.json").write_text(json.dumps(state, indent=2) + "\n")

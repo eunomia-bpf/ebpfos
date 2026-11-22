@@ -14,6 +14,7 @@ to LLVM IR; they do not build an image or component for publication.
 |---|---|---|
 | 1165 / small packages and real CLI | 35/35 host controls pass, rc0 | `results/loader-obligations/controls-01/results.csv`; queue trial `1795344279010559414` |
 | 1166 / existing source effects | 18/18 host controls pass, rc0 | `results/loader-obligations/source-controls-01/results.csv`; queue trial `1795344279743799270` |
+| 1167 / recursive providers and producer-entry correspondence | 41/41 host controls pass, rc0 | `results/loader-obligations/controls-02/results.csv`; queue trial `1795344477129670717`, on `fbafa9bf22` |
 
 The complete fixture has ten conditional discharged rows. A bare producer
 map without scope/current-state facts has ten open rows and exits zero.
@@ -51,8 +52,9 @@ study 2's five versions, then commits per-version reports. Unknown inventory
 rows remain open; historical verdict-only reports are not substituted for
 these current-image reports. The paper and frozen design are unchanged.
 
-Initial conclusion: the host control step passes and the report interface is
+Conclusion: the host control step passes and the report interface is
 available. Real per-version discharged/open totals require USECASE's actual
 package/state reports. Follow-up source inspection added transitive provider
-closure and producer-entry correspondence controls; their focused run follows
-the next committed step and is recorded separately when it exists.
+closure and producer-entry correspondence controls, passed in job 1167.
+The next focused run also exercises missing-state reporting and the new
+binding-mode CLI's route through the existing real reader/comparator.

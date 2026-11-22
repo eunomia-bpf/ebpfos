@@ -47,7 +47,7 @@ def fixture():
     return package, state, source
 
 
-def controls(out):
+def controls(out, *, reader=None, checker=None):
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     package, state, source = fixture()
@@ -169,6 +169,37 @@ def controls(out):
     report = evaluate(parsed, state, base=out, source=source)
     assert all(v["status"] == "open" for v in report["obligations"].values())
     rows.append(dict(case="description-cannot-drop-producer-entry", result="pass", detail="mismatched entry inventory stays open"))
+    missing_command = list(command)
+    missing_command[missing_command.index("--state") + 1] = str(out / "unavailable-state.json")
+    execution = subprocess.run(missing_command, cwd=ROOT, capture_output=True, text=True)
+    assert execution.returncode == 0, execution.stderr
+    report = json.loads((out / "cli/run-1/report.json").read_text())
+    assert all(v["status"] == "open" and "evidence unavailable" in v["reason"] for v in report["versions"][0]["obligations"].values())
+    rows.append(dict(case="unavailable-state-report-only", result="pass", detail="unreadable input reports ten open rows and exits zero"))
+    if reader and checker:
+        # Exercise the new CLI's route into the actual existing source reader
+        # and differential comparator, using committed read-only LLVM IR.
+        p = deepcopy(package)
+        p["units"][0]["function"] = "selected_read"
+        p["entries"][0]["program"] = "selected_read"
+        origin = dict(function="selected_read", git=dict(ref="HEAD", path="experiments/usecases/uc1-specialized/codegen/e2-whole-chain/chain.ll"))
+        p["members"] = [dict(function="selected_read", old=[dict(origin, version="old")], new=origin)]
+        (out / "source-image.tsv").write_text("object-0.o\tselected_read\tentry\tauto\t-\n")
+        p["files"] = {"image.tsv": "source-image.tsv"}
+        (out / "source-description.json").write_text(json.dumps(p))
+        source_command = list(command)
+        source_command[source_command.index("--package") + 1] = str(out / "source-description.json")
+        source_command.extend(["--reader", str(Path(reader).resolve()), "--checker", str(Path(checker).resolve())])
+        execution = subprocess.run(source_command, cwd=ROOT, capture_output=True, text=True)
+        (out / "source-cli-execution.json").write_text(json.dumps(dict(argv=source_command, rc=execution.returncode,
+                 stdout=execution.stdout, stderr=execution.stderr), indent=2) + "\n")
+        assert execution.returncode == 0, execution.stderr
+        report = json.loads((out / "cli/run-2/report.json").read_text())
+        effect = report["versions"][0]["obligations"]["shared_effects"]
+        comparisons = effect["source"]["members"][0]["comparisons"]
+        assert comparisons and comparisons[0]["old"]["version"] == "old", report
+        assert Path(comparisons[0]["evidence"]).is_file()
+        rows.append(dict(case="binding-cli-existing-differential-source-path", result="pass", detail="real reader/comparator diagnostics retained, no compilation"))
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()
@@ -183,10 +214,12 @@ def test_small_packages(tmp_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--reader", type=Path)
+    parser.add_argument("--checker", type=Path)
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    rows = controls(out)
+    rows = controls(out, reader=args.reader, checker=args.checker)
     print(json.dumps(dict(host_controls=len(rows), result="pass", output=str(out))))
 
 
