@@ -1,0 +1,47 @@
+{
+  "scope": "Needed operations component version from retained current Source units, existing compiler/packager only, target-specific KOperation and constant-pool binding. Frozen image/kernel/Native/tools/applications untouched.",
+  "jobs": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261122-case4-current-operations-native",
+        "--image",
+        "native",
+        "--switch-catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operation-component/component/catalog.json",
+        "--switch-bind-image",
+        "switch-component"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-current-operations-native.log",
+      "status": "prepared",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261122-case4-current-operations-native/operations"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261122-case4-current-operations-aot",
+        "--image",
+        "aot",
+        "--switch-catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operation-component/component/catalog.json",
+        "--switch-bind-image",
+        "switch-component"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-current-operations-aot.log",
+      "status": "prepared",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261122-case4-current-operations-aot/operations"
+    }
+  ]
+}

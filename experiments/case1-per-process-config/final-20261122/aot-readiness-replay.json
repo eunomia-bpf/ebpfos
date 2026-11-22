@@ -1,0 +1,31 @@
+{
+  "jobs": [
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/case1-per-process-config/throughput.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--raw",
+        "/workspaces/store/trees/edit-loop-native/raw/case1/20261122-ready-throughput-aot-process",
+        "--image",
+        "aot",
+        "--arms",
+        "process",
+        "--boots",
+        "3",
+        "--warm",
+        "10",
+        "--duration",
+        "30",
+        "run"
+      ],
+      "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case1-aot-server-readiness.log",
+      "status": "prepared after removing startup poll-count cutoff; same600s guest timeout,3boots,warm10,duration30,6144MiB"
+    }
+  ],
+  "scope": "Actual loader is still preparing at prior90s readiness cutoff; wait on existing socket/process readiness. Workload parameters, verification and guest budgets unchanged."
+}
