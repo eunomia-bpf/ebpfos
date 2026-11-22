@@ -1,0 +1,19 @@
+case,result,detail
+identity,pass,discharged/discharged/open
+changed-shared-value,pass,open/discharged/open
+commuting-globals,pass,discharged/discharged/open
+cross-read-conflict,pass,open/discharged/open
+contained-range-is-not-equality,pass,open/discharged/open
+declared-owned,pass,discharged/discharged/discharged
+unknown-self,pass,open/open/open
+invalid-primitive-self,pass,open/open/open
+unchanged-sync,pass,discharged/discharged/open
+removed-rcu,pass,open/open/open
+changed-lock-object,pass,open/open/open
+removed-reference,pass,open/open/open
+real-comparator-and-all-predecessors,pass,independent open/discharged rows
+legacy-range-allowed-remains-open,pass,real C++ containment is not effect equality or rollback acceptance
+verdict-verified,pass,published_changed_version_verified_results
+verdict-receipt-only,pass,selected_record_is_not_an_executed_verified_verdict
+verdict-missing,pass,no_matching_changed_version_verifier_record
+report-only-cli-and-committed-fixture,pass,exit0 with open; Git IR analyzed

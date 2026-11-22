@@ -10891,6 +10891,23 @@ No code changed during this run. Same persistent incremental proof tree.
 
 formal claims done
 
+KOPS task3 (2026-11-22): standalone changed-version obligation reporting is
+implemented in verifier/tools/componentizer/effects/obligations.py, reusing
+the retained LLVM reader, SourceBatches and C++ differential comparator.
+Manual invocation only; no product pipeline or kernel/loader/verifier change.
+18 host source-pair controls PASS. Reports for M10 four components, UC2 five
+beneficial candidates, and UC1 ten generic/specialized variants are committed
+under experiments/obligations. The real old/new compiled kernel IR pairs are
+not published here: all 57 source obligations remain open. Five historical
+UC2 candidate verifier records discharge that policy row; M10's actual
+trusted/proof_skipped records and UC1's trusted normal verdict stay open.
+This is no native/compiler/JIT proof and supplies no runtime admission.
+Full Lean --wfail job1163/trial1795318759774837828 rc0. No new theorem or
+discharged full model premise; 164 Lean files / 1704 declarations unchanged.
+The checker does not infer old-state acceptance from writer ranges or
+retained-provider residency. Coordinator owns any pending-list design edit.
+Formal claims done remains the final proof scope; no old five-gap work resumes.
+
 Tasks1/2 pushed successfully in ca27b2b89b/b017015ff4 before this marker.
 Four public theorems in Core/PaperClaims.lean, listed in formal/README.md:
 claim_1_configuration, claim_2_scope_system, claim_3_shared_only,

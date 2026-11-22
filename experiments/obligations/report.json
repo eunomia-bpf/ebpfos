@@ -1,0 +1,3006 @@
+{
+  "report_only": true,
+  "versions": [
+    {
+      "id": "M10/alloc_pid",
+      "scope": "published left/right scoped component",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/component-composition/scoped-20261121.csv",
+          "field": "execution_tier",
+          "records": [
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c0-0",
+              "cgroup": "left",
+              "component": "function:alloc_pid",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 10396, 'after': 10398}",
+              "right_rounds": "{'before': 10697, 'after': 10699}",
+              "held": "{'seconds': 20, 'left': {'start': 5219, 'end': 10394}, 'right': {'start': 5214, 'end': 10695}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "32645905145",
+              "switch_after_ns": "63746932322",
+              "deferred_queued_ns": "32645814067",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "32645855799",
+              "in_flight_returned_ns": "35645937136",
+              "publication_ns": "32725847229",
+              "publication_end_ns": "32736846193",
+              "detach_ns": "63745881318",
+              "bodies_recorded": "1",
+              "in_flight_body": "5",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c0-0",
+              "cgroup": "right",
+              "component": "function:alloc_pid",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 16021, 'after': 16022}",
+              "right_rounds": "{'before': 15994, 'after': 15995}",
+              "held": "{'seconds': 20, 'left': {'start': 11242, 'end': 16018}, 'right': {'start': 11544, 'end': 15992}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "69785478574",
+              "switch_after_ns": "100845240924",
+              "deferred_queued_ns": "69784971532",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "69785035692",
+              "in_flight_returned_ns": "72785560651",
+              "publication_ns": "69830611891",
+              "publication_end_ns": "69846474406",
+              "detach_ns": "100843649191",
+              "bodies_recorded": "1",
+              "in_flight_body": "11",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c0-1",
+              "cgroup": "left",
+              "component": "function:alloc_pid",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 62687, 'after': 62689}",
+              "right_rounds": "{'before': 62644, 'after': 62646}",
+              "held": "{'seconds': 20, 'left': {'start': 58237, 'end': 62685}, 'right': {'start': 57919, 'end': 62642}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "358599867841",
+              "switch_after_ns": "389685664886",
+              "deferred_queued_ns": "358599582783",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "358599597490",
+              "in_flight_returned_ns": "361599688492",
+              "publication_ns": "358624268209",
+              "publication_end_ns": "358633951488",
+              "detach_ns": "389684571479",
+              "bodies_recorded": "1",
+              "in_flight_body": "61",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c0-1",
+              "cgroup": "right",
+              "component": "function:alloc_pid",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 68435, 'after': 68437}",
+              "right_rounds": "{'before': 68085, 'after': 68087}",
+              "held": "{'seconds': 20, 'left': {'start': 63525, 'end': 68433}, 'right': {'start': 63484, 'end': 68083}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "395722891016",
+              "switch_after_ns": "426776622594",
+              "deferred_queued_ns": "395722400162",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "395722434680",
+              "in_flight_returned_ns": "398722522617",
+              "publication_ns": "395758073168",
+              "publication_end_ns": "395772331634",
+              "detach_ns": "426775666329",
+              "bodies_recorded": "1",
+              "in_flight_body": "67",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "False",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "alloc_pid",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "M10/filemap_get_entry",
+      "scope": "published left/right scoped component",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/component-composition/scoped-20261121.csv",
+          "field": "execution_tier",
+          "records": [
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c1-0",
+              "cgroup": "left",
+              "component": "function:filemap_get_entry",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 21410, 'after': 21412}",
+              "right_rounds": "{'before': 21589, 'after': 21591}",
+              "held": "{'seconds': 20, 'left': {'start': 16865, 'end': 21408}, 'right': {'start': 16835, 'end': 21587}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "106881279571",
+              "switch_after_ns": "137920074157",
+              "deferred_queued_ns": "106880909366",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "106880935810",
+              "in_flight_returned_ns": "109881047660",
+              "publication_ns": "106993406523",
+              "publication_end_ns": "107006631711",
+              "detach_ns": "137919094193",
+              "bodies_recorded": "1",
+              "in_flight_body": "17",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c1-0",
+              "cgroup": "right",
+              "component": "function:filemap_get_entry",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 27144, 'after': 27146}",
+              "right_rounds": "{'before': 26970, 'after': 26972}",
+              "held": "{'seconds': 20, 'left': {'start': 22255, 'end': 27142}, 'right': {'start': 22425, 'end': 26968}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "143956432847",
+              "switch_after_ns": "175011285960",
+              "deferred_queued_ns": "143956339779",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "143956374785",
+              "in_flight_returned_ns": "146956666165",
+              "publication_ns": "144000060767",
+              "publication_end_ns": "144012741506",
+              "detach_ns": "175010188378",
+              "bodies_recorded": "1",
+              "in_flight_body": "23",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c1-1",
+              "cgroup": "left",
+              "component": "function:filemap_get_entry",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 73574, 'after': 73576}",
+              "right_rounds": "{'before': 73438, 'after': 73440}",
+              "held": "{'seconds': 20, 'left': {'start': 69257, 'end': 73572}, 'right': {'start': 68906, 'end': 73436}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "432812525216",
+              "switch_after_ns": "463858830740",
+              "deferred_queued_ns": "432811917891",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "432811955094",
+              "in_flight_returned_ns": "435841526076",
+              "publication_ns": "432852383223",
+              "publication_end_ns": "432867835672",
+              "detach_ns": "463857723415",
+              "bodies_recorded": "1",
+              "in_flight_body": "73",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c1-1",
+              "cgroup": "right",
+              "component": "function:filemap_get_entry",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 78547, 'after': 78549}",
+              "right_rounds": "{'before': 78185, 'after': 78187}",
+              "held": "{'seconds': 20, 'left': {'start': 74411, 'end': 78544}, 'right': {'start': 74262, 'end': 78183}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "469885613621",
+              "switch_after_ns": "500973273943",
+              "deferred_queued_ns": "469885562756",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "469885583540",
+              "in_flight_returned_ns": "472885668319",
+              "publication_ns": "469928168192",
+              "publication_end_ns": "469943629264",
+              "detach_ns": "500971769719",
+              "bodies_recorded": "1",
+              "in_flight_body": "79",
+              "in_flight_body_task": "busybox",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "False",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "filemap_get_entry",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "M10/inet_hash_connect",
+      "scope": "published left/right scoped component",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/component-composition/scoped-20261121.csv",
+          "field": "execution_tier",
+          "records": [
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c2-0",
+              "cgroup": "left",
+              "component": "function:inet_hash_connect",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 32554, 'after': 32556}",
+              "right_rounds": "{'before': 32547, 'after': 32549}",
+              "held": "{'seconds': 20, 'left': {'start': 27993, 'end': 32552}, 'right': {'start': 27803, 'end': 32545}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "181046257806",
+              "switch_after_ns": "212095987142",
+              "deferred_queued_ns": "181045841591",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "181045867815",
+              "in_flight_returned_ns": "184045951736",
+              "publication_ns": "181091138011",
+              "publication_end_ns": "181104151363",
+              "detach_ns": "212095098907",
+              "bodies_recorded": "1",
+              "in_flight_body": "30",
+              "in_flight_body_task": "tcp-inq",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c2-0",
+              "cgroup": "right",
+              "component": "function:inet_hash_connect",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 39676, 'after': 39678}",
+              "right_rounds": "{'before': 39307, 'after': 39310}",
+              "held": "{'seconds': 20, 'left': {'start': 33775, 'end': 39674}, 'right': {'start': 33742, 'end': 39305}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "218120748960",
+              "switch_after_ns": "249178412714",
+              "deferred_queued_ns": "218120503992",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "218120521499",
+              "in_flight_returned_ns": "221120597007",
+              "publication_ns": "218349616758",
+              "publication_end_ns": "218358516781",
+              "detach_ns": "249177779373",
+              "bodies_recorded": "1",
+              "in_flight_body": "37",
+              "in_flight_body_task": "tcp-inq",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c2-1",
+              "cgroup": "left",
+              "component": "function:inet_hash_connect",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 83694, 'after': 83696}",
+              "right_rounds": "{'before': 83553, 'after': 83555}",
+              "held": "{'seconds': 20, 'left': {'start': 79441, 'end': 83692}, 'right': {'start': 79083, 'end': 83551}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "507015577806",
+              "switch_after_ns": "538054931205",
+              "deferred_queued_ns": "507015594331",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "507015612106",
+              "in_flight_returned_ns": "510015910232",
+              "publication_ns": "507052296723",
+              "publication_end_ns": "507066512397",
+              "detach_ns": "538053993550",
+              "bodies_recorded": "1",
+              "in_flight_body": "86",
+              "in_flight_body_task": "tcp-inq",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c2-1",
+              "cgroup": "right",
+              "component": "function:inet_hash_connect",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 89475, 'after': 89477}",
+              "right_rounds": "{'before': 89096, 'after': 89098}",
+              "held": "{'seconds': 20, 'left': {'start': 84804, 'end': 89472}, 'right': {'start': 84666, 'end': 89093}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "False",
+              "loop32_result": "",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "544090175505",
+              "switch_after_ns": "575154812161",
+              "deferred_queued_ns": "544089518349",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "544089533964",
+              "in_flight_returned_ns": "547090666904",
+              "publication_ns": "544130092281",
+              "publication_end_ns": "544144170056",
+              "detach_ns": "575152893009",
+              "bodies_recorded": "1",
+              "in_flight_body": "93",
+              "in_flight_body_task": "tcp-inq",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "False",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "inet_hash_connect",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "M10/loop_add",
+      "scope": "published left/right scoped component",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/component-composition/scoped-20261121.csv",
+          "field": "execution_tier",
+          "records": [
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c3-0",
+              "cgroup": "left",
+              "component": "function:loop_add",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 46116, 'after': 46117}",
+              "right_rounds": "{'before': 46132, 'after': 46134}",
+              "held": "{'seconds': 20, 'left': {'start': 40771, 'end': 46114}, 'right': {'start': 40411, 'end': 46130}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "True",
+              "loop32_result": "loop-ctl added index 70 rc=0",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "255204606642",
+              "switch_after_ns": "286341523083",
+              "deferred_queued_ns": "255204331435",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "255204345977",
+              "in_flight_returned_ns": "258204579562",
+              "publication_ns": "255231199831",
+              "publication_end_ns": "255239936814",
+              "detach_ns": "286340432081",
+              "bodies_recorded": "1",
+              "in_flight_body": "45",
+              "in_flight_body_task": "loop-ctl64",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c3-0",
+              "cgroup": "right",
+              "component": "function:loop_add",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 52828, 'after': 52830}",
+              "right_rounds": "{'before': 52522, 'after': 52524}",
+              "held": "{'seconds': 20, 'left': {'start': 47477, 'end': 52826}, 'right': {'start': 47494, 'end': 52520}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "True",
+              "loop32_result": "loop-ctl added index 71 rc=0",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "292367131172",
+              "switch_after_ns": "323531707531",
+              "deferred_queued_ns": "292367171296",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "292367190145",
+              "in_flight_returned_ns": "295367272752",
+              "publication_ns": "292393700672",
+              "publication_end_ns": "292402993291",
+              "detach_ns": "323530597704",
+              "bodies_recorded": "1",
+              "in_flight_body": "54",
+              "in_flight_body_task": "loop-ctl64",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "left-c3-1",
+              "cgroup": "left",
+              "component": "function:loop_add",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 94778, 'after': 94780}",
+              "right_rounds": "{'before': 94614, 'after': 94615}",
+              "held": "{'seconds': 20, 'left': {'start': 90314, 'end': 94777}, 'right': {'start': 89932, 'end': 94612}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "True",
+              "loop32_result": "loop-ctl added index 78 rc=0",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "581191223364",
+              "switch_after_ns": "612235314296",
+              "deferred_queued_ns": "581191176645",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "581191194966",
+              "in_flight_returned_ns": "584191518597",
+              "publication_ns": "581225748389",
+              "publication_end_ns": "581239129590",
+              "detach_ns": "612234336799",
+              "bodies_recorded": "1",
+              "in_flight_body": "101",
+              "in_flight_body_task": "loop-ctl64",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "True",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            },
+            {
+              "job": "1812",
+              "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+              "image_bytes": "6685696",
+              "image_mtime_ns": "1795245295036380412",
+              "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+              "phase": "right-c3-1",
+              "cgroup": "right",
+              "component": "function:loop_add",
+              "loader_rc": "0",
+              "publication_attempted": "True",
+              "publication_error": "0",
+              "restoration_error": "0",
+              "linked_entries": "1",
+              "restored_entries": "1",
+              "refused": "0",
+              "refusal_error": "",
+              "same_processes": "True",
+              "left_rounds": "{'before': 101181, 'after': 101184}",
+              "right_rounds": "{'before': 100702, 'after': 100704}",
+              "held": "{'seconds': 20, 'left': {'start': 95824, 'end': 101179}, 'right': {'start': 95665, 'end': 100700}}",
+              "methods_observed": "1",
+              "methods_executed": "1",
+              "other_task_executions": "0",
+              "execution_observed": "True",
+              "loop32_ran": "True",
+              "loop32_result": "loop-ctl added index 79 rc=0",
+              "shared_object_child_joined": "True",
+              "shared_object_descriptor_received": "True",
+              "shared_object_read_across_cgroups": "True",
+              "shared_object_parent_reads": "2",
+              "shared_object_receiver_status": "0",
+              "deferred_events": "1",
+              "deferred_result": "1",
+              "deferred_timer_armed": "1",
+              "deferred_timer_fired": "1",
+              "switch_before_ns": "618256548692",
+              "switch_after_ns": "649336493287",
+              "deferred_queued_ns": "618256731583",
+              "deferred_crossed_switch": "True",
+              "deferred_completed": "True",
+              "operations_stamped": "3",
+              "in_flight_at_publication": "True",
+              "in_flight_operation": "deferred-timer",
+              "in_flight_entered_ns": "618256751150",
+              "in_flight_returned_ns": "621256892244",
+              "publication_ns": "618295500420",
+              "publication_end_ns": "618309668210",
+              "detach_ns": "649335726860",
+              "bodies_recorded": "1",
+              "in_flight_body": "110",
+              "in_flight_body_task": "loop-ctl64",
+              "in_flight_body_matches_phase": "True",
+              "in_flight_body_changed": "False",
+              "receipt_tier": "verified",
+              "execution_tier": "trusted",
+              "proof_skipped": "1"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "loop_add",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published component C and job1812 records exist; replaced/co-running kernel IR and compiled candidate IR are not committed here."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC2/2/__x64_sys_getuid",
+      "scope": "published self-change version",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "verified_policy": {
+          "status": "discharged",
+          "reason": "published_changed_version_verified_results",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc2-agent-self-change/admission.csv",
+          "field": "tier",
+          "records": [
+            {
+              "id": "2",
+              "target": "__x64_sys_getuid",
+              "verify_rc": "0",
+              "effects_allowed": "1",
+              "published": "1",
+              "proposal_active_ns": "5424608217",
+              "attach_ns": "60278546",
+              "rollback_ns": "1076833",
+              "observed": "0",
+              "semantic_counterexample": "0",
+              "compiler": "compiled",
+              "effects_reason": "differential_effects_within_contract",
+              "tier": "verified",
+              "raw": "results/uc2/paired-02/uc2"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "__x64_sys_getuid",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC2/3/__x64_sys_geteuid",
+      "scope": "published self-change version",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "verified_policy": {
+          "status": "discharged",
+          "reason": "published_changed_version_verified_results",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc2-agent-self-change/admission.csv",
+          "field": "tier",
+          "records": [
+            {
+              "id": "3",
+              "target": "__x64_sys_geteuid",
+              "verify_rc": "0",
+              "effects_allowed": "1",
+              "published": "1",
+              "proposal_active_ns": "5532207453",
+              "attach_ns": "60115743",
+              "rollback_ns": "902499",
+              "observed": "0",
+              "semantic_counterexample": "0",
+              "compiler": "compiled",
+              "effects_reason": "differential_effects_within_contract",
+              "tier": "verified",
+              "raw": "results/uc2/paired-02/uc2"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "__x64_sys_geteuid",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC2/4/__x64_sys_getgid",
+      "scope": "published self-change version",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "verified_policy": {
+          "status": "discharged",
+          "reason": "published_changed_version_verified_results",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc2-agent-self-change/admission.csv",
+          "field": "tier",
+          "records": [
+            {
+              "id": "4",
+              "target": "__x64_sys_getgid",
+              "verify_rc": "0",
+              "effects_allowed": "1",
+              "published": "1",
+              "proposal_active_ns": "5347448302",
+              "attach_ns": "64715701",
+              "rollback_ns": "1094823",
+              "observed": "0",
+              "semantic_counterexample": "0",
+              "compiler": "compiled",
+              "effects_reason": "differential_effects_within_contract",
+              "tier": "verified",
+              "raw": "results/uc2/paired-02/uc2"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "__x64_sys_getgid",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC2/8/__x64_sys_getegid",
+      "scope": "published self-change version",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "verified_policy": {
+          "status": "discharged",
+          "reason": "published_changed_version_verified_results",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc2-agent-self-change/admission.csv",
+          "field": "tier",
+          "records": [
+            {
+              "id": "8",
+              "target": "__x64_sys_getegid",
+              "verify_rc": "0",
+              "effects_allowed": "1",
+              "published": "1",
+              "proposal_active_ns": "4264202197",
+              "attach_ns": "71906144",
+              "rollback_ns": "923970",
+              "observed": "0",
+              "semantic_counterexample": "0",
+              "compiler": "compiled",
+              "effects_reason": "differential_effects_within_contract",
+              "tier": "verified",
+              "raw": "results/uc2/paired-02/uc2"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "__x64_sys_getegid",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC2/9/__x64_sys_sched_get_priority_max",
+      "scope": "published self-change version",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        },
+        "verified_policy": {
+          "status": "discharged",
+          "reason": "published_changed_version_verified_results",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc2-agent-self-change/admission.csv",
+          "field": "tier",
+          "records": [
+            {
+              "id": "9",
+              "target": "__x64_sys_sched_get_priority_max",
+              "verify_rc": "0",
+              "effects_allowed": "1",
+              "published": "1",
+              "proposal_active_ns": "4074805566",
+              "attach_ns": "57780123",
+              "rollback_ns": "683735",
+              "observed": "99",
+              "semantic_counterexample": "0",
+              "compiler": "compiled",
+              "effects_reason": "differential_effects_within_contract",
+              "tier": "verified",
+              "raw": "results/uc2/paired-02/uc2"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "__x64_sys_sched_get_priority_max",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Published admission.csv identifies this candidate, but original/candidate compiled kernel IR was not published in Git."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/read/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "vfs_read",
+              "mode": "generic",
+              "compile_seconds": "29.22448415402323",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/read-generic-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "vfs_read",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/read/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "vfs_read",
+              "mode": "specialized",
+              "compile_seconds": "26.96248796954751",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/read-specialized-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "vfs_read",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/write/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "vfs_write",
+              "mode": "generic",
+              "compile_seconds": "31.434899614192545",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/write-generic-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "vfs_write",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/write/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "vfs_write",
+              "mode": "specialized",
+              "compile_seconds": "27.781569813378155",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/write-specialized-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "vfs_write",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/rpc/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "unix_stream_sendmsg",
+              "mode": "generic",
+              "compile_seconds": "33.045030396431684",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native function put_pid requires a complete memory contract",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/rpc-generic-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "unix_stream_sendmsg",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/rpc/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "unix_stream_sendmsg",
+              "mode": "specialized",
+              "compile_seconds": "35.027117126621306",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native function put_pid requires a complete memory contract",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/rpc-specialized-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "unix_stream_sendmsg",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/stat/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "vfs_fstatat",
+              "mode": "generic",
+              "compile_seconds": "5.594201734289527",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native function do_getname requires a complete memory contract",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/stat-generic-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "vfs_fstatat",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/stat/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "vfs_fstatat",
+              "mode": "specialized",
+              "compile_seconds": "5.4523736806586385",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native function do_getname requires a complete memory contract",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/stat-specialized-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "vfs_fstatat",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/sync/generic",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "ovl_fsync",
+              "mode": "generic",
+              "compile_seconds": "26.427176661789417",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native function ovl_path_type requires a complete memory contract",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/sync-generic-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "ovl_fsync",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    },
+    {
+      "id": "UC1/sync/specialized",
+      "scope": "published controlled process; immutable-argument assumptions are external",
+      "obligations": {
+        "shared_effects": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "synchronization": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "rollback_state": {
+          "status": "open",
+          "reason": "source_pair_or_analysis_unavailable",
+          "premises": [
+            "component/environment old-state acceptance contract (trusted boundary)"
+          ],
+          "detail": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "selected_record_is_not_an_executed_verified_verdict",
+          "premises": [
+            "component/verifier contract (trusted boundary)"
+          ],
+          "evidence": "/workspaces/repository/experiments/obligations/../usecases/uc1-specialized/admission-retry.csv",
+          "field": "tier",
+          "records": [
+            {
+              "function": "ovl_fsync",
+              "mode": "specialized",
+              "compile_seconds": "27.38689237460494",
+              "compiled": "compiled",
+              "packaged": "prepared",
+              "workload_rc": "0",
+              "normal_errno": "-13",
+              "tier": "trusted",
+              "first_rejection": "native function ovl_path_type requires a complete memory contract",
+              "restoration_pass": "1",
+              "raw": "results/uc1-specialized/admission-20261103/checks/sync-specialized-transaction-a.json.gz"
+            }
+          ]
+        }
+      },
+      "members": [
+        {
+          "function": "ovl_fsync",
+          "obligations": {
+            "shared_effects": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_2_scope_system.footprint",
+                "PaperClaims.claim_3_shared_only.footprint"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "synchronization": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "PaperClaims.claim_1_configuration.history",
+                "PaperClaims.claim_4_atomic_rollback.history"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            },
+            "rollback_state": {
+              "status": "open",
+              "reason": "source_pair_or_analysis_unavailable",
+              "premises": [
+                "component/environment old-state acceptance contract (trusted boundary)"
+              ],
+              "detail": [
+                "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+              ]
+            }
+          },
+          "comparisons": [],
+          "failures": [
+            "Original and generic/specialized kernel LLVM modules were not committed. The separately committed E2 chain.ll is a behavioral compiler fixture, not this workload."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Source/debug extraction and stable source-to-object bindings are faithful.",
+        "Inputs, aliases, lifetimes and stock Linux primitive contracts hold.",
+        "Entry return changes are private results in the reader's shared-state mode, not functional refinement.",
+        "The manifest lists every changed function and every co-running predecessor."
+      ]
+    }
+  ],
+  "boundary": "Source-effect abstractions and published verdict records, not a C/JIT/concurrency proof or admission."
+}
