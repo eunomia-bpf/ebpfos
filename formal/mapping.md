@@ -3793,6 +3793,11 @@ ELAN_HOME=/workspaces/elan. Adds 14 theorems (10 Core, 4 instances), total
 validation follows before publication. All rows use the focused targets above
 and the complete Replacement build.
 
+Full committed-source job1148 / trial1795310140089624197 on a5a56b4a55
+PASS: 165 targets, returncode 0, 2026-11-22 01:15:40–01:15:47 UTC,
+using the same incremental tree. Exact request/receipt/worker confirmed
+before publication.
+
 | Theorem | Code | Proved connection | Remaining gap or premise |
 |---|---|---|---|
 | `X86Program.destination_label` | `Core/X86Program.lean` | Optional event prefix transports the same control context. | Trace function only; FIFO owners unchanged. |

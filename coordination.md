@@ -10497,3 +10497,7 @@ whole captured migrated EXIT composition and actual native context switch/
 LLVM/JIT/privateRAM/I-cache/fault binding remain open. The five full concrete
 gaps remain open. No image/kernel/native/guest/census build/run, design/paper
 edit, audit, extra lane, invented case5 argv or foreign kernel edit.
+
+Full committed-source job1148 / trial1795310140089624197 ona5a56b4a55
+PASS165targets rc0,01:15:40–01:15:47UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before publication.
