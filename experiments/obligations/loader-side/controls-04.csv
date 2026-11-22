@@ -1,0 +1,50 @@
+case,result,detail
+complete-small-package,pass,10 conditional discharged rows
+stale-commit,pass,binding snapshot is absent or differs from commit snapshot
+stale-package,pass,package link snapshot differs from current binding snapshot
+missing-callee,pass,entry: unresolved entry helper in target scope
+wrong-type-version,pass,entry: unresolved type state:v1 in target scope
+wrong-scope,pass,entry: unresolved entry helper in target scope; entry: unresolved type state:v1 in target scope; base: transitive provider absent or outside target scope
+unknown-unit-closure,pass,entry: dependency list unavailable
+missing-transitive-provider,pass,absent: transitive provider absent or outside target scope; absent: transitive dependency edges unavailable
+unknown-transitive-edges,pass,base: transitive dependency edges unavailable
+ambiguous-provider,pass,ambiguous duplicate provider ID
+missing-peer,pass,source comparisons do not cover every co-running predecessor; entry: source pairs do not identify every co-running predecessor
+unlabelled-source-pair,pass,entry: source pairs do not identify every co-running predecessor
+changed-effects,pass,changed graph
+missing-authority,pass,count: no image field-write authority; count: old invariant preservation unresolved
+unknown-alias,pass,unclassified or unsupported field write
+unknown-layout,pass,state: layout changed or unknown; forward/inverse migration correctness unproved
+missing-policy,pass,target scope verified policy unavailable
+quiescence-only,pass,quiescent operation-boundary publication state unavailable
+queued-reresolve,pass,work: captured decision not retained; work: decision provider not runnable; work: work provider references differ from captured decision
+queued-no-lease,pass,op: captured decision not retained; work: captured decision not retained
+suspended-old-frame,pass,threads/thread: old provider still referenced; active/op: old provider still referenced; queued/work: old provider still referenced; bindings/None: old provider still referenced; bindings/None: old provider still referenced; rules/rule: old provider still referenced; journals/inverse: old provider still referenced; decisions/d1: old provider still referenced
+incomplete-callbacks,pass,complete callbacks inventory unavailable
+provider-before-dependent,pass,base: provider would precede dependent new
+live-dependent,pass,base: provider would precede dependent new
+inverse-too-late,pass,inverse journal saved before publication unavailable
+wrong-inverse,pass,saved inverse is not exact forward-patch inverse
+old-provider-gone,pass,entry: forward/inverse provider not resident and runnable
+inverse-request-not-ready,pass,prepared pending inverse request unavailable
+inverse-provider-retiring,pass,entry: inverse provider scheduled for retirement
+foreign-journal-unknown,pass,foreign journal patch inventory unavailable
+foreign-journal-overlap,pass,foreign inverse journal overlaps this patch
+entry-hole,pass,"('left', 'helper'): no runnable provider current; ('left', 'helper'): no runnable provider after operation"
+duplicate-binding,pass,ambiguous duplicate current binding
+wrong-entry-provider,pass,"('left', 'entry'): binding provider does not supply this entry after operation"
+new-component-image-contract,pass,"declared image contract supplies the reference, independently of predecessors"
+new-component-missing-image-contract,pass,missing or foreign-scope image declaration stays open
+new-component-incomplete-contract-inventory,pass,known reference does not complete an unknown image contract inventory
+new-component-missing-peer-comparison,pass,image declaration does not replace an actual co-running source comparison
+new-component-image-invariant-values,pass,image contract must accept every shared write even with zero predecessors
+finite-contract-and-old-acceptance,pass,"every proposed value, not just authorized field"
+layout-and-named-migration,pass,full layout equality; inverse name leaves changed layout open
+dependent-first-order,pass,order discharges independently of live-reference retirement
+per-entry-verdict-without-trusted-skip,pass,all entries required; trusted skipped record stays open
+producer-map-report-only-cli,pass,"10 open rows, exit 0, no source reader required"
+producer-map-with-unit-description,pass,existing map and unit metadata consumed in place
+description-cannot-drop-producer-entry,pass,mismatched entry inventory stays open
+unavailable-state-report-only,pass,unreadable input reports ten open rows and exits zero
+binding-cli-existing-differential-source-path,pass,"real reader/comparator diagnostics retained, no compilation"
+new-component-differential-image-contract-cli,pass,"real source reference comes from image state, with an empty replaced-version list"

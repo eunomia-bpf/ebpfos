@@ -1,0 +1,19 @@
+{
+  "job": "1169",
+  "trial": "1795348027835438856",
+  "revision": "1bd5de0a1e",
+  "make_n": {
+    "command": ["make", "-n", "-C", "verifier", "loader-obligation-controls", "LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/controls-04"],
+    "returncode": 0,
+    "log": "results/loader-obligations/controls-04-make-n.log",
+    "CC": 0, "LD": 0, "AR": 0
+  },
+  "worker": {
+    "log": "/workspaces/store/queue/job-1169/trials/1795348027835438856/worker.log",
+    "returncode": 0,
+    "CC": 0, "LD": 0, "AR": 0
+  },
+  "host_controls": 49,
+  "passed": 49,
+  "evidence_boundary": "Host small packages and committed LLVM source references; no KVM execution, image or component compilation. Existing reader and comparator binaries reused."
+}

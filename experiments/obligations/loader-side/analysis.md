@@ -16,6 +16,7 @@ to LLVM IR; they do not build an image or component for publication.
 | 1166 / existing source effects | 18/18 host controls pass, rc0 | `results/loader-obligations/source-controls-01/results.csv`; queue trial `1795344279743799270` |
 | 1167 / recursive providers and producer-entry correspondence | 41/41 host controls pass, rc0 | `results/loader-obligations/controls-02/results.csv`; queue trial `1795344477129670717`, on `fbafa9bf22` |
 | 1168 / final small packages including differential-source CLI | 43/43 host controls pass, rc0 | `results/loader-obligations/controls-03/results.csv`; queue trial `1795344553644964906`, on `ce5a0e0f89` |
+| 1169 / declared image contracts for new components | 49/49 host controls pass, rc0 | `results/loader-obligations/controls-04/results.csv`; queue trial `1795348027835438856`, on `1bd5de0a1e`; make preview and worker CC/LD/AR each 0/0/0 |
 
 The complete fixture has ten conditional discharged rows. A bare producer
 map without scope/current-state facts has ten open rows and exits zero.
@@ -46,7 +47,7 @@ nor migration correctness.
 
 The requested real-version table has not been measured. No current package
 and coherent binding-state pair for these versions has arrived in will through
-Git. The handoff is the command and eleven version identities in `config.json`,
+Git. The handoff is the command and requested version identities in `config.json`,
 with full input schema in `loader.md`. USECASE runs the tool manually on the
 whole ext4/virtio-net upstream candidates, M10's four components and case
 study 2's five versions, then commits per-version reports. Unknown inventory
@@ -59,7 +60,25 @@ package/state reports. Follow-up source inspection added transitive provider
 closure and producer-entry correspondence controls, passed in job 1167.
 Job 1168 also passed missing-state reporting and the new binding-mode CLI's
 route through the existing real reader/comparator, using committed read-only
-LLVM IR without compilation. Final control populations are 43 small-package
+LLVM IR without compilation. Job 1169 extends those controls for the new
+component's declared image effect and invariant contracts. The same source
+reader/comparator runs with the image contract as its reference and the
+candidate as the proposal; each actual predecessor remains an independent
+comparison. Missing/foreign-scope/incomplete contracts, omitted peers and
+shared values beyond the image invariant stay open. Ownership comes from the
+image contract, independently of the candidate's proposed address list.
+Final control populations are 49 small-package
 controls and the 18 existing source controls; repeated intermediate controls
 are not extra independent behaviors. The real-version handoff is recorded in
 `coordination.md`; the remaining input is USECASE's real package/state reports.
+The updated paper todo item 14 is complete at `1bd5de0a1e`. Item 15 adds the
+fixed map_create packages to the handoff and remains open for actual per-version
+results. Its authorized Changed versions paragraph records tool scope and host
+evidence using numbers.tex macros, with a focused todo for the real-version
+rows. Other paper paragraphs and frozen artifacts/settings stay as published.
+The current handoff also corrects the case-study-2 population: the five
+injected filemap versions are memerr, scalar, frame-overrun, uninit-slot and
+logic, with exact jobs/trials/producer maps read from the retained requests in
+experiments/perf/attribution/post-filesystems-20261121.json. The historical
+beneficial syscall candidates in the original task-3 report are separate
+evidence; their old verified verdicts do not stand for these five versions.

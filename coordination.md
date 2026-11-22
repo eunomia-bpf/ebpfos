@@ -10891,6 +10891,46 @@ No code changed during this run. Same persistent incremental proof tree.
 
 formal claims done
 
+VERIFY 2026-11-22 11:50 UTC, paper todo14/15 update: read the new prompt once.
+Item14 is complete at 1bd5de0a1e: new_component mode compares the actual new
+source with effect references declared in the image's component_contracts,
+using the same reader/differential comparator. All old/co-running sources
+remain independent comparisons. Shared writes additionally satisfy the image's
+declared field invariants, even with an empty predecessor set; candidate
+addresses do not grant field ownership. Missing image declarations stay open.
+Nothing is connected to admission or a product pipeline.
+
+Focused host job1169/trial1795348027835438856 PASS49/49, rc0; make -n and
+worker.log each CC/LD/AR0/0/0. The final package control population is49,
+plus the unchanged18 existing source controls from1166. Per-case CSV, raw
+locations, and build-evidence-1169.json are in experiments/obligations/loader-side/.
+No image/Native/kernel/component compile or KVM run. All frozen settings,
+published six-number rows, story/design and other paper slots stay as they are.
+
+The authorized Changed versions paragraph of
+docs/paper-1201/draft/sections/safety.tex now states the tool's ten obligations,
+declared-contract/new-old comparison, conditional per-premise reports and
+host evidence. Counts use three added numbers.tex macros. The paragraph uses
+simple positive sentences; coordinator owns the LaTeX build. Todo14 has its
+completion commit. Todo15 retains a specific real-version-result todo because
+the current package/binding-state reports have not arrived through Git.
+
+USECASE item15 handoff extends the same manual command to repaired map_create,
+planned raw/case4-map-create-20261122/{native,aot}; use completed producer paths.
+The current five case2 IDs are case2-{memerr,scalar,frame-overrun,uninit-slot,logic}-normal.
+Config now records each actual1905–1909 trial and prepared/export/files.json
+from post-filesystems-20261121.json. This corrects the older beneficial-syscall
+population in the initial loader handoff; historical task3 reports stay intact.
+Those historical verified verdicts are not substituted for these injected
+versions. Full input schema: verifier/tools/componentizer/effects/loader.md.
+
+python3 -m verifier.tools.componentizer.effects.obligations --package VERSION_DESCRIPTION.json --state CURRENT_BINDING_STATE.json --out results/loader-obligations/VERSION
+
+Commit actual per-version/per-scope/per-image reports with consumed metadata
+and raw observation locations through Git. VERIFY fills item15's per-version
+discharged/open paper text and marks completion when that evidence exists.
+nothing left until USECASE real package and binding-state reports for item15
+
 VERIFY 2026-11-22 10:50 UTC: standalone package/current-binding-state mode is
 implemented and host-tested in the existing
 `verifier.tools.componentizer.effects.obligations` command. Ten independent
