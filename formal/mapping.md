@@ -4447,6 +4447,67 @@ Full committed-source job1157 / trial1795315067637195091 on 3dbbe83c4d
 PASS: 165 targets, returncode 0, 2026-11-22 02:37:48–02:37:54 UTC,
 same incremental tree. Exact own request/receipt/worker confirmed before push.
 
+### Computed compact frame displacements (2026-11-22)
+
+The pinned kernel c6426300d83284b1a41d6fc039ca20944912e017 routine
+`arch/x86/net/bpf_jit_comp.c:1567`, emit_native_frame_regs, initializes offset
+to negative round_up(local,8), scans R6–R9 in order, skips unused registers,
+and subtracts eight only before emitting a selected register's LOAD or STORE.
+Its mathematical compact-slot recurrence now has an indexed Lean proof for
+arbitrary register lists, then specializes to the existing callee selection
+for every used mask. This read-only source association is not a C-semantics
+or production-code execution theorem.
+
+X86Load.Displacement.ofInt supplies the common signed imm8/imm32 choice in
+the EXISTING displacement codec. ofInt_value proves its exact sign-extended
+64-bit value for every mathematical offset in [-2^31,2^31). FieldJIT's signed16
+displacement function now delegates to this shared function; its previous
+short/long/value/byte/decoder and byte-step interfaces remain proved with
+the same source field encodings. No parallel encoder or decoder was added.
+
+NativeFrameJIT.compactSlots starts at the aligned local size and increments
+the consumed-byte distance by eight for each selected native register.
+compact_slots_indexed derives alignedLocal + 8*(compactIndex+1), so skipped
+registers consume no slot. calleeDisplacements computes the original byte/
+word displacement from that formula, and compact_callee_slots proves the
+whole recurrence equals the existing calleeSlots API with these computed
+displacements. callee_displacement_form derives disp8 exactly when the
+nonnegative distance is at most 128; otherwise it is disp32, with the same
+negative signed offset. aligned_bounds proves the original alignment's
+range and divisibility properties.
+
+Under the explicitly named bound alignedLocal + 8*selectedCount <= 2^31,
+callee_displacement_value derives each old displacement-meaning equation.
+computed_slots_saved then reuses slots_saved to establish the original Saved
+relation for these computed slots WITHOUT its former independent meaning
+premise. Realigned R12's separate saved word is still supplied to that
+compatibility theorem; this does not add realignment execution to frameBytes.
+The range bound is mathematical proof evidence and adds no production check.
+
+Actual C integer/round_up execution, emitter call/byte correspondence,
+LLVM/JIT C correctness, loader/relocation identity, saved physical memory,
+stack/field resolution, verifier certificates, context-switch/private-stack/
+fault/I-cache and extended frame instructions remain explicit obligations.
+All five full concrete gaps remain open. No native/kernel/image/guest/census
+build/run, runtime check/gate/refusal, new executor, inserted fence,
+paper/design edit or audit is part of this increment.
+
+Seven new theorems (one Core, six instance): 163 Lean files / 1686
+theorem+lemma declarations. The rows below use focused Core.X86Load and
+EBPFOS.FieldJIT/NativeFrameJIT/FrameRoundTrip --wfail PASS (103 targets),
+same Lean4.19 tree and ELAN_HOME=/workspaces/elan, plus the complete
+Replacement build. Committed-source full validation follows before push.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `X86Load.Displacement.ofInt_value` | `Core/X86Load.lean` | Shared disp8/disp32 encoding has the exact original signed offset as its 64-bit value. | Mathematical signed32 lower/upper bounds; actual C emission separate. |
+| `EBPFOS.NativeFrameJIT.aligned_bounds` | `Instances/EBPFOS/NativeFrameJIT.lean` | The existing local-size roundup is aligned and differs by fewer than eight bytes. | Natural-number arithmetic; C integer/round_up bridge separate. |
+| `EBPFOS.NativeFrameJIT.compact_slots_indexed` | same | The selected-register decrement recurrence equals the compact indexed offset formula. | Existing register list and mathematical byte distance; no C executor claim. |
+| `EBPFOS.NativeFrameJIT.callee_displacement_form` | same | Computed negative save offsets choose disp8 through distance 128, otherwise disp32. | Exact selected index and aligned local size. |
+| `EBPFOS.NativeFrameJIT.compact_callee_slots` | same | The whole selected-register recurrence produces the original calleeSlots with computed displacements. | Original used-mask register map and codec. |
+| `EBPFOS.NativeFrameJIT.callee_displacement_value` | same | Each computed displacement satisfies the old negative slot-distance meaning equation. | Explicit whole selected-frame signed32 bound. |
+| `EBPFOS.NativeFrameJIT.computed_slots_saved` | same | Actual word premises give the original Saved relation for computed slots without a supplied meaning oracle. | Whole-frame signed32 bound, actual saved words and optional realigned R12 word; hardware/C bridges open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

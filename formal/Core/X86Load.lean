@@ -20,6 +20,27 @@ def Displacement.mode : Displacement → Nat
   | .byte _ => 0x40
   | .word _ => 0x80
 
+/-- The existing x86 displacement encoding chooses imm8 when signed-fit
+holds, otherwise imm32. This is an encoder choice, not an admission check. -/
+def Displacement.ofInt (offset : Int) : Displacement :=
+  if -128 ≤ offset ∧ offset ≤ 127 then .byte (BitVec.ofInt 8 offset) else .word (BitVec.ofInt 32 offset)
+
+theorem Displacement.ofInt_value (offset : Int) (lower : -(2^31) ≤ offset) (upper : offset < 2^31) :
+    (Displacement.ofInt offset).value = BitVec.ofInt 64 offset := by
+  unfold Displacement.ofInt
+  split
+  · rename_i short
+    apply BitVec.eq_of_toInt_eq
+    change ((BitVec.ofInt 8 offset).signExtend 64).toInt = (BitVec.ofInt 64 offset).toInt
+    rw [BitVec.toInt_signExtend_of_le (by decide),
+      BitVec.toInt_ofInt_eq_self (w := 8) (by decide) (by omega) (by omega),
+      BitVec.toInt_ofInt_eq_self (w := 64) (by decide) (by omega) (by omega)]
+  · apply BitVec.eq_of_toInt_eq
+    change ((BitVec.ofInt 32 offset).signExtend 64).toInt = (BitVec.ofInt 64 offset).toInt
+    rw [BitVec.toInt_signExtend_of_le (by decide),
+      BitVec.toInt_ofInt_eq_self (w := 32) (by decide) (by omega) (by omega),
+      BitVec.toInt_ofInt_eq_self (w := 64) (by decide) (by omega) (by omega)]
+
 structure Instruction where
   target : Register
   base : Register

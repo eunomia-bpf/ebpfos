@@ -10,7 +10,7 @@ def short (offset : BitVec 16) : Prop := -128 ≤ offset.toInt ∧ offset.toInt 
 instance (offset : BitVec 16) : Decidable (short offset) := by unfold short; infer_instance
 
 def displacement (offset : BitVec 16) : X86Load.Displacement :=
-  if short offset then .byte (BitVec.ofInt 8 offset.toInt) else .word (offset.signExtend 32)
+  X86Load.Displacement.ofInt offset.toInt
 
 def operand (value base : Fin 11) (offset : BitVec 16) : X86Load.Instruction :=
   ⟨ImmediateJIT.registerMap value, ImmediateJIT.registerMap base, displacement offset⟩
@@ -19,23 +19,18 @@ def emittedBytes (write : Bool) (value base : Fin 11) (offset : BitVec 16) : Lis
   X86Load.encodeOpcode (if write then 0x89 else 0x8b) (operand value base offset)
 
 theorem short_form (offset : BitVec 16) (fits : short offset) :
-    displacement offset = .byte (BitVec.ofInt 8 offset.toInt) := by simp [displacement, fits]
+    displacement offset = .byte (BitVec.ofInt 8 offset.toInt) := by
+  change (if short offset then X86Load.Displacement.byte (BitVec.ofInt 8 offset.toInt) else X86Load.Displacement.word (offset.signExtend 32)) = _
+  rw [if_pos fits]
 
 theorem long_form (offset : BitVec 16) (wide : ¬short offset) :
-    displacement offset = .word (offset.signExtend 32) := by simp [displacement, wide]
+    displacement offset = .word (offset.signExtend 32) := by
+  change (if short offset then X86Load.Displacement.byte (BitVec.ofInt 8 offset.toInt) else X86Load.Displacement.word (offset.signExtend 32)) = _
+  rw [if_neg wide]
 
 theorem displacement_value (offset : BitVec 16) : (displacement offset).value = offset.signExtend 64 := by
-  unfold displacement
-  split
-  · rename_i fits
-    apply BitVec.eq_of_toInt_eq
-    change ((BitVec.ofInt 8 offset.toInt).signExtend 64).toInt = (offset.signExtend 64).toInt
-    rw [BitVec.toInt_signExtend_of_le (by decide), BitVec.toInt_signExtend_of_le (by decide)]
-    exact BitVec.toInt_ofInt_eq_self (by decide) (by have := fits.1; omega) (by have := fits.2; omega)
-  · apply BitVec.eq_of_toInt_eq
-    change ((offset.signExtend 32).signExtend 64).toInt = (offset.signExtend 64).toInt
-    rw [BitVec.toInt_signExtend_of_le (by decide), BitVec.toInt_signExtend_of_le (by decide),
-      BitVec.toInt_signExtend_of_le (by decide)]
+  exact X86Load.Displacement.ofInt_value offset.toInt
+    (by have bound := BitVec.le_toInt offset; omega) (by have bound := BitVec.toInt_lt (x := offset); omega)
 
 theorem nonnegative_offset (offset : Nat) (bounded : offset < 32768) :
     (BitVec.ofNat 16 offset).toInt = Int.ofNat offset := by
@@ -59,8 +54,9 @@ theorem nonnegative_short (offset : Nat) (bounded : offset < 32768) :
 theorem displacement_bytes (offset : BitVec 16) :
     (displacement offset).bytes =
       if short offset then [BitVec.ofInt 8 offset.toInt] else X86Immediate.immediate (offset.signExtend 32) := by
-  unfold displacement
-  split <;> rfl
+  by_cases fits : short offset
+  · rw [short_form offset fits, if_pos fits]; rfl
+  · rw [long_form offset fits, if_neg fits]; rfl
 
 theorem emitted_length (write : Bool) (value base : Fin 11) (offset : BitVec 16) :
     (emittedBytes write value base offset).length =

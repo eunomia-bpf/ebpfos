@@ -14,10 +14,67 @@ def callees (used : Fin 4 → Bool) : List Register :=
 
 def aligned (localBytes : Nat) : Nat := 8 * ((localBytes + 7) / 8)
 
+theorem aligned_bounds (localBytes : Nat) :
+    localBytes ≤ aligned localBytes ∧ aligned localBytes < localBytes + 8 ∧ aligned localBytes % 8 = 0 := by
+  unfold aligned
+  omega
+
+/-- The frame emitter decrements its displacement only for selected registers.
+This is its mathematical compact-slot recurrence, using the original codec. -/
+def compactSlots (localBytes : Nat) : List Register → List Slot
+  | [] => []
+  | register :: rest =>
+      (register, Displacement.ofInt (-(Int.ofNat (localBytes + 8)))) :: compactSlots (localBytes + 8) rest
+
+theorem compact_slots_indexed (localBytes : Nat) (registers : List Register) :
+    compactSlots localBytes registers = List.ofFn (fun index : Fin registers.length =>
+      (registers[index.val], Displacement.ofInt (-(Int.ofNat (localBytes + 8 * (index.val + 1)))))) := by
+  induction registers generalizing localBytes with
+  | nil => simp only [compactSlots, List.ofFn_zero]
+  | cons register rest ih =>
+    rw [List.ofFn_succ]
+    simp only [compactSlots, List.getElem_cons_zero, Fin.val_zero, Nat.zero_add, Nat.mul_one]
+    rw [ih]
+    apply congrArg (fun tail : List Slot => (register, Displacement.ofInt (-(Int.ofNat (localBytes + 8)))) :: tail)
+    apply congrArg (fun values : Fin rest.length → Slot => List.ofFn values)
+    funext index
+    have offset : localBytes + 8 + 8 * (index.val + 1) = localBytes + 8 * (index.val + 1 + 1) := by omega
+    change (rest[index.val], Displacement.ofInt (-(Int.ofNat (localBytes + 8 + 8 * (index.val + 1))))) =
+      (rest[index.val], Displacement.ofInt (-(Int.ofNat (localBytes + 8 * (index.val + 1 + 1)))))
+    rw [offset]
+
+def calleeDisplacements (used : Fin 4 → Bool) (localBytes : Nat) (index : Fin (callees used).length) : Displacement :=
+  Displacement.ofInt (-(Int.ofNat (aligned localBytes + 8 * (index.val + 1))))
+
+theorem callee_displacement_form (used : Fin 4 → Bool) (localBytes : Nat) (index : Fin (callees used).length) :
+    calleeDisplacements used localBytes index =
+      if aligned localBytes + 8 * (index.val + 1) ≤ 128 then
+        .byte (BitVec.ofInt 8 (-(Int.ofNat (aligned localBytes + 8 * (index.val + 1)))))
+      else .word (BitVec.ofInt 32 (-(Int.ofNat (aligned localBytes + 8 * (index.val + 1))))) := by
+  have short : (-128 ≤ -(Int.ofNat (aligned localBytes + 8 * (index.val + 1))) ∧
+      -(Int.ofNat (aligned localBytes + 8 * (index.val + 1))) ≤ 127) ↔
+      aligned localBytes + 8 * (index.val + 1) ≤ 128 := by
+    simp only [Int.ofNat_eq_coe]
+    omega
+  simp only [calleeDisplacements, Displacement.ofInt, short]
+
 /-- Displacements are supplied only on the finite selected-slot domain. Their
 meaning and actual emitted byte format remain explicit source/image evidence. -/
 def calleeSlots (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement) : List Slot :=
   List.ofFn (fun index => ((callees used)[index.val], displacements index))
+
+theorem compact_callee_slots (used : Fin 4 → Bool) (localBytes : Nat) :
+    compactSlots (aligned localBytes) (callees used) = calleeSlots used (calleeDisplacements used localBytes) :=
+  compact_slots_indexed (aligned localBytes) (callees used)
+
+theorem callee_displacement_value (used : Fin 4 → Bool) (localBytes : Nat)
+    (bounded : aligned localBytes + 8 * (callees used).length ≤ 2^31) (index : Fin (callees used).length) :
+    (calleeDisplacements used localBytes index).value =
+      -(BitVec.ofNat 64 (aligned localBytes + 8 * (index.val + 1))) := by
+  have small : aligned localBytes + 8 * (index.val + 1) ≤ 2^31 := by have bound := index.isLt; omega
+  have value := Displacement.ofInt_value (-(Int.ofNat (aligned localBytes + 8 * (index.val + 1))))
+    (by rw [Int.ofNat_eq_coe]; omega) (by rw [Int.ofNat_eq_coe]; omega)
+  simpa only [calleeDisplacements, BitVec.ofInt_neg] using value
 
 def slots (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
     (realigned : Bool) : List Slot :=
@@ -115,6 +172,17 @@ theorem slots_saved (used : Fin 4 → Bool) (displacements : Fin (callees used).
       change X86Control.readWord memory (frame + Displacement.value (.byte 0xf8)) = expected ⟨12, by decide⟩
       rw [minusEight, BitVec.add_neg_eq_sub]
       exact savedR12 rfl
+
+theorem computed_slots_saved (used : Fin 4 → Bool) (realigned : Bool) (localBytes : Nat)
+    (memory : Bytes.Memory) (frame : Word) (expected : Register → Word)
+    (bounded : aligned localBytes + 8 * (callees used).length ≤ 2^31)
+    (saved : ∀ index : Fin (callees used).length,
+      X86Control.readWord memory (frame - BitVec.ofNat 64 (aligned localBytes + 8 * (index.val + 1))) =
+        expected (callees used)[index.val])
+    (savedR12 : realigned = true → X86Control.readWord memory (frame - 8) = expected ⟨12, by decide⟩) :
+    X86Load.Saved memory frame expected (slots used (calleeDisplacements used localBytes) realigned) :=
+  slots_saved used (calleeDisplacements used localBytes) realigned localBytes memory frame expected
+    (callee_displacement_value used localBytes bounded) saved savedR12
 
 theorem restore_effects (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
     (realigned : Bool) (s : Machine) (expected : Register → Word)

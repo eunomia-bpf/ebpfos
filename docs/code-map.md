@@ -164,6 +164,16 @@ RAM and full real compiler/context-switch binding remain open.
 X86Program STORE/LOAD lists, run/trace and fetched-step theorem. It derives
 FIFO saved values, finite/infinite retention and physical restoration, and
 frames unused registers from actual field instruction destinations.
+`X86Load.Displacement.ofInt/ofInt_value` share the original disp8/disp32
+encoder choice between signed source fields and native frame saves.
+`NativeFrameJIT.compactSlots/compact_slots_indexed` derive the selected-slot
+decrement recurrence's rank formula. `calleeDisplacements`, its form/value
+lemmas and `compact_callee_slots` bind computed displacements to the old slot
+API. `computed_slots_saved` derives the old Saved relation without a supplied
+displacement-meaning premise, under an explicit signed32 frame-range bound.
+This transcribes the pinned `emit_native_frame_regs` arithmetic; the actual
+C execution/emission, extraction, byte images and frame memory remain separate
+contracts.
 `NativeFrameJIT.physical_callee_execution` instantiates every used-mask in the
 existing compact slot order, deriving R6..R9 from actual STORE/body/LOAD
 execution. The caller prefix supplies their initial bits. Ordinary incoming-RBP

@@ -10763,3 +10763,28 @@ edit, audit, extra lane or invented case5 input. Foreign kernel untouched.
 Full committed-source job1157 / trial1795315067637195091 on 3dbbe83c4d
 PASS165targets rc0,02:37:48–02:37:54UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: computed compact native-frame offsets, 2026-11-22
+
+Seven new theorems (1Core,6instance),163 Lean files /1686 theorem+lemma.
+X86Load.Displacement.ofInt shares the original signed disp8/disp32 choice
+between source fields and native saves; FieldJIT delegates to it with old
+interfaces/bytes proved unchanged. Its value theorem covers signed32 offsets.
+NativeFrameJIT's compact selected-register decrement recurrence equals the
+indexed alignedLocal+8*(selectedIndex+1) formula. calleeDisplacements and its
+form/value lemmas select disp8 through negative distance128, otherwise disp32.
+compact_callee_slots identifies this recurrence with the original slot API;
+computed_slots_saved derives original Saved without an independent meaning
+premise, under an explicit whole selected-frame signed32 bound and actual
+saved-word premises. Alignment range/divisibility also proved. Source read
+through Git at pinned c6426300d83284b1a41d6fc039ca20944912e017
+arch/x86/net/bpf_jit_comp.c:1567 matches the mathematical selected-only
+decrement recurrence. No actual C execution/emission or integer/round_up
+bridge is claimed; optional realigned R12 saved word remains supplied.
+Focused Core.X86Load/EBPFOS.FieldJIT/NativeFrameJIT/FrameRoundTrip --wfail
+PASS103targets; full committed-source validation follows. Mapping code/test/
+gap and existing code-map updated. All five full concrete gaps and C/LLVM/
+JIT/ELF-loading/relocation/context-switch/private-stack/fault/I-cache/extended
+frame bridges remain open. No runtime check/gate/refusal/new executor/fence,
+image/kernel/native/guest/census build/run, paper/design edit, audit, extra
+lane or invented case5 input. Foreign kernel untouched.
