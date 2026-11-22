@@ -10593,3 +10593,7 @@ extended frames/privateRAM/fault/I-cache and the five full concrete gaps
 remain open. No image/kernel/native/guest/census build/run, runtime check/
 gate/refusal, paper/design edit, audit, extra lane or invented case5 input;
 foreign kernel checkout untouched.
+
+Full committed-source job1151 / trial1795312144644542117 on6116837fad
+PASS165targets rc0,01:49:05–01:49:11UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
