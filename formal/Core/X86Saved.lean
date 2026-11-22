@@ -219,6 +219,37 @@ theorem interleaved_unwritten_run {Source : Type} (lower : Source → X86Program
     have next := interleaved_unwritten_step lower cpu (actual turn) register ih.1
     exact ⟨next.1, next.2.trans ih.2⟩
 
+/-- The register follows its actual control context through migrations; the
+physical save-slot FIFO stays attached to its original issuing CPU. -/
+theorem scheduled_unwritten_step {Source : Type} (lower : Source → X86Program.Instruction) (cpu : Nat)
+    {before after event} (ready : X86Program.GlobalReady lower before)
+    (actual : X86Program.ScheduledStep lower before event after) (register : Register)
+    (untouched : ∀ instruction ∈ (before.contexts cpu).1, Unwritten register (lower instruction)) :
+    (∀ instruction ∈ (after.contexts (X86Program.contextCPU event cpu)).1, Unwritten register (lower instruction)) ∧
+      (after.contexts (X86Program.contextCPU event cpu)).2.registers register = (before.contexts cpu).2.registers register := by
+  cases actual with
+  | data first =>
+    rename_i event
+    have kept := interleaved_unwritten_step lower cpu (X86Program.global_project_step ready first cpu) register untouched
+    cases event <;> exact kept
+  | migration one two =>
+    simp only [X86Program.contextCPU, X86Program.migrate, ThreadScheduling.swap_twice]
+    exact ⟨untouched, trivial⟩
+
+theorem scheduled_unwritten_execution {Source : Type} (lower : Source → X86Program.Instruction) (cpu : Nat)
+    {before after trace} (ready : X86Program.GlobalReady lower before)
+    (actual : Execution (X86Program.ScheduledStep lower) before trace after) (register : Register)
+    (untouched : ∀ instruction ∈ (before.contexts cpu).1, Unwritten register (lower instruction)) :
+    (∀ instruction ∈ (after.contexts (X86Program.destination trace cpu)).1, Unwritten register (lower instruction)) ∧
+      (after.contexts (X86Program.destination trace cpu)).2.registers register = (before.contexts cpu).2.registers register := by
+  induction actual generalizing cpu with
+  | nil => exact ⟨untouched, rfl⟩
+  | cons first rest ih =>
+    have kept := scheduled_unwritten_step lower cpu ready first register untouched
+    have tail := ih (X86Program.contextCPU _ cpu) (X86Program.scheduled_step ready first).1 kept.1
+    rw [X86Program.destination_label]
+    exact ⟨tail.1, tail.2.trans kept.2⟩
+
 /-- Both instruction lists are actual fetched original physical steps. Saved
 values at restore entry are DERIVED from stores/body, not a Saved-word oracle.
 Images and actual aligned slot meaning remain named compiler/frame evidence. -/
@@ -253,5 +284,71 @@ theorem physical_restore (cpu : Nat) (frame : Register) (slots : List X86Load.Sl
   exact ⟨X86Program.program_execution cpu _ s saveImage saveFits saveSeparate (stores_resolved cpu frame slots cells s resolved),
     X86Program.program_execution cpu _ after restoreImage restoreFits restoreSeparate (loads_resolved cpu frame slots cells after notFrame actualSlots),
     (loads_view cpu frame slots cells after).1, registers.1.trans frameSame, registers.2.1, registers.2.2⟩
+
+/-- Actual owner publication exposes every established save slot to every
+reader, even after migrations in the projected physical history. The fence
+is supplied as an original event, never inserted by this theorem. -/
+theorem published_saved (owner : Nat) (frame : Register) (slots : List X86Load.Slot)
+    (cells : X86Load.Slot → NativeCells.Cell) (s : X86Program.State) {after trace published final suffix}
+    (consistent : ∀ one ∈ slots, ∀ two ∈ slots, cells one = cells two → s.2.registers one.1 = s.2.registers two.1)
+    (safe : NativeCells.OtherProtected (region slots cells) owner s.1)
+    (body : Execution X86TSO.Step (X86Program.run owner (stores frame slots cells) s).1 trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (region slots cells)) (some (NativeCells.logicalEvent event)))
+    (fence : X86TSO.Step after (some (.fence owner)) published)
+    (later : Execution X86TSO.Step published suffix final)
+    (laterWriters : ∀ event ∈ suffix, ConcurrentFields.Written (NativeCells.Away (region slots cells)) (some (NativeCells.logicalEvent event))) :
+    NativeCells.Protected (region slots cells) final ∧
+      ∀ slot ∈ slots, ∀ reader, X86TSO.read final reader (cells slot) = s.2.registers slot.1 := by
+  have held := body_saved owner frame slots cells s consistent safe body writers
+  have exposed := NativeCells.other_protected_fence (region slots cells) owner held.1 fence
+  have stable := NativeCells.protected_execution (region slots cells) later exposed.1 laterWriters
+  refine ⟨stable.1, ?_⟩
+  intro slot member reader
+  have inside : region slots cells (cells slot) := ⟨slot, member, rfl⟩
+  rw [NativeCells.protected_read _ final reader _ stable.1 inside, stable.2 _ inside]
+  have visible := exposed.2 _ inside reader
+  rw [NativeCells.protected_read _ published reader _ exposed.1 inside] at visible
+  exact visible.trans (held.2 slot member)
+
+/-- Same actual owner STORE prefix and original physical body/publication,
+followed by fetched LOADs on an arbitrary destination CPU. Only initial slot
+meanings, actual histories and the destination frame binding are supplied. -/
+theorem published_restore (owner destination : Nat) (frame : Register) (slots : List X86Load.Slot)
+    (cells : X86Load.Slot → NativeCells.Cell) (s restored : X86Program.State) {after trace published suffix}
+    (notFrame : frame ∉ slots.map Prod.fst)
+    (consistent : ∀ one ∈ slots, ∀ two ∈ slots, cells one = cells two → s.2.registers one.1 = s.2.registers two.1)
+    (resolved : ∀ slot ∈ slots, s.2.registers frame + slot.2.value = NativeCells.address (cells slot))
+    (safe : NativeCells.OtherProtected (region slots cells) owner s.1)
+    (body : Execution X86TSO.Step (X86Program.run owner (stores frame slots cells) s).1 trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (region slots cells)) (some (NativeCells.logicalEvent event)))
+    (fence : X86TSO.Step after (some (.fence owner)) published)
+    (later : Execution X86TSO.Step published suffix restored.1)
+    (laterWriters : ∀ event ∈ suffix, ConcurrentFields.Written (NativeCells.Away (region slots cells)) (some (NativeCells.logicalEvent event)))
+    (frameSame : restored.2.registers frame = s.2.registers frame)
+    (saveImage : X86Program.Image owner (stores frame slots cells) s)
+    (saveFits : X86Program.Fits (stores frame slots cells) s.2.pc)
+    (saveSeparate : X86Program.Separated s.2.pc (stores frame slots cells))
+    (restoreImage : X86Program.Image destination (loads frame slots cells) restored)
+    (restoreFits : X86Program.Fits (loads frame slots cells) restored.2.pc)
+    (restoreSeparate : X86Program.Separated restored.2.pc (loads frame slots cells)) :
+    let final := X86Program.run destination (loads frame slots cells) restored
+    NativeCells.Protected (region slots cells) restored.1 ∧
+      Execution (X86Store.Step owner) s (X86Program.trace owner (stores frame slots cells) s)
+        (X86Program.run owner (stores frame slots cells) s) ∧
+      Execution (X86Store.Step destination) restored (X86Program.trace destination (loads frame slots cells) restored) final ∧
+      final.1 = restored.1 ∧ final.2.registers frame = s.2.registers frame ∧
+      (∀ target, target ∈ slots.map Prod.fst → final.2.registers target = s.2.registers target) ∧
+      (∀ other, other ∉ slots.map Prod.fst → final.2.registers other = restored.2.registers other) := by
+  have held := published_saved owner frame slots cells s consistent safe body writers fence later laterWriters
+  have actualSlots : ∀ slot ∈ slots, restored.2.registers frame + slot.2.value = NativeCells.address (cells slot) := by
+    intro slot member
+    rw [frameSame]
+    exact resolved slot member
+  have registers := loads_registers destination frame slots cells restored s.2.registers notFrame actualSlots
+    (fun slot member => held.2 slot member destination)
+  exact ⟨held.1, X86Program.program_execution owner _ s saveImage saveFits saveSeparate (stores_resolved owner frame slots cells s resolved),
+    X86Program.program_execution destination _ restored restoreImage restoreFits restoreSeparate
+      (loads_resolved destination frame slots cells restored notFrame actualSlots),
+    (loads_view destination frame slots cells restored).1, registers.1.trans frameSame, registers.2.1, registers.2.2⟩
 
 end Replacement.X86Saved

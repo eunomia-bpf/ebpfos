@@ -921,7 +921,10 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
             (∀ destination, final.resource.running destination = selector.resource.running cpu → (after.contexts destination).1 = [] →
               (final.resource.threads (selector.resource.running cpu)).control.code = calleeContinuation) ∧
             (∀ memoryTrace : List (X86TSO.Event NativeCells.Cell X86Immediate.Word),
-              trace = memoryTrace.map X86Program.ScheduledEvent.memory → final.resource.running = selector.resource.running) := by
+              trace = memoryTrace.map X86Program.ScheduledEvent.memory → final.resource.running = selector.resource.running) ∧
+            final.resource.running (X86Program.destination trace cpu) = selector.resource.running cpu ∧
+            (∀ destination, final.resource.running destination = selector.resource.running cpu →
+              destination = X86Program.destination trace cpu) := by
   let actual := prologueNative physical cpu offset saved ret slots cells
   let header := X86Store.callFrame physical.memory cpu (physical.contexts cpu).2 offset saved ret
   have prefixExec := X86Store.call_frame_execution physical.memory cpu (physical.contexts cpu).2 offset saved ret callFetched callStack headerStack headerImage headerSeparate
@@ -1000,7 +1003,7 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     have kept := X86Program.scheduled_protected_execution regionCells nativeReady codeProtection.1 actualBody bodyCodeWriters
     refine ⟨final, sourceTrace, history.append bodyLive, reference.2.append bodyFixed,
       memory.append (X86Program.scheduled_memory_execution nativeReady actualBody), traceMatch, finalRelated,
-      finalFormed, finalTyped, finalReady, nativeTyped, kept.2.1, ?_, ?_, finalActive, finalQueued, finalOrigins, finalResident, ?_, ?_⟩
+      finalFormed, finalTyped, finalReady, nativeTyped, kept.2.1, ?_, ?_, finalActive, finalQueued, finalOrigins, finalResident, ?_, ?_, ?_, ?_⟩
     · intro cell inside
       exact (kept.2.2 cell inside).trans (codeProtection.2 cell inside)
     · exact frames.trans (by
@@ -1014,5 +1017,8 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     · intro memoryTrace onlyMemory
       have sameOwners := FieldProgram.matched_running_execution scheduler (by rw [← onlyMemory]; exact traceMatch)
       exact sameOwners
+    · exact FieldProgram.matched_context_execution scheduler traceMatch cpu
+    · intro destination owner
+      exact FieldProgram.matched_destination scheduler traceMatch cpu destination finalTyped.unique owner
 
 end Replacement.EBPFOS.FrameGlobal

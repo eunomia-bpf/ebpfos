@@ -197,6 +197,19 @@ pre-CALL physical byte images and fixed-code preservation. The generic
 `Core.X86Program.global_completed_pc` determines the restore start from the
 same completed all-CPU body; no body-end code image or supplied end PC is used.
 Inactive restore/epilogue byte coverage remains an explicit static premise.
+Migration traces now identify the destination of each existing control context
+through `X86Program.contextCPU/destination`; physical FIFO owners stay fixed.
+`X86Saved.scheduled_unwritten_execution` frames registers on that transported
+context. Its `published_saved/restore` compose actual save stores, original
+owner publication and arbitrary physical suffixes with fetched destination
+loads. `NativeFrameJIT.scheduled_callee_execution` derives all four R6–R9
+values over actual all-CPU/migration bodies, framing unused registers from
+initial instruction destinations. `FieldProgram.matched_context_execution`
+and `matched_destination` bind the same route to the source logical owner;
+`FrameGlobal.captured_prologue` exposes it for captured calls. General
+`X86Store.call_frame_memory_published_return` accepts the same projected
+physical history for both saved header words. The original local native
+corollary reuses it. Full migrated captured EXIT composition remains open.
 
 ## Compiler
 

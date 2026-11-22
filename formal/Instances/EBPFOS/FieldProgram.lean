@@ -744,6 +744,52 @@ theorem matched_running_execution {schema live components before after sourceTra
         cases same with
         | cons head remaining => exact (ih remaining).trans (matched_running_step first head)
 
+/-- The actual migration trace transports a CPU context together with its
+original logical thread. Physical CPU buffers are not part of this transport. -/
+theorem matched_context_step {schema live components before after nativeEvent sourceEvent}
+    (actual : ThreadScheduling.Step schema live components before (some sourceEvent) after)
+    (same : EventMatches nativeEvent sourceEvent) (cpu : Nat) :
+    after.running (X86Program.contextCPU (some nativeEvent) cpu) = before.running cpu := by
+  cases nativeEvent with
+  | memory event =>
+    cases sourceEvent with
+    | program owner label =>
+      have kept := ThreadScheduling.program_running actual
+      exact congrFun kept cpu
+    | switched => cases same
+    | migrated => cases same
+  | migration one two =>
+    cases sourceEvent with
+    | program => cases same
+    | switched => cases same
+    | migrated first second firstOwner secondOwner =>
+      rcases same with ⟨rfl, rfl⟩
+      cases actual
+      simp only [X86Program.contextCPU, ThreadScheduling.migrate, ThreadScheduling.swap_twice]
+
+theorem matched_context_execution {schema live components before after trace sourceTrace}
+    (actual : Execution (ThreadScheduling.Step schema live components) before sourceTrace after)
+    (same : TraceMatches trace sourceTrace) (cpu : Nat) :
+    after.running (X86Program.destination trace cpu) = before.running cpu := by
+  induction actual generalizing trace cpu with
+  | nil => cases same; rfl
+  | @cons before middle after event sourceTrace first rest ih =>
+    cases event with
+    | none =>
+      have unchanged : middle.running = before.running := by cases first; rfl
+      exact (ih same cpu).trans (congrFun unchanged cpu)
+    | some event =>
+      cases same with
+      | @cons native source nativeTrace sourceTrace head tail =>
+        exact (ih tail (X86Program.contextCPU (some native) cpu)).trans (matched_context_step first head cpu)
+
+theorem matched_destination {schema live components before after trace sourceTrace}
+    (actual : Execution (ThreadScheduling.Step schema live components) before sourceTrace after)
+    (same : TraceMatches trace sourceTrace) (cpu reader : Nat)
+    (unique : ∀ one two, after.running one = after.running two → one = two)
+    (owner : after.running reader = before.running cpu) : reader = X86Program.destination trace cpu :=
+  unique reader _ (owner.trans (matched_context_execution actual same cpu).symm)
+
 theorem scheduled_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
     (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
     {before after trace} (model : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)

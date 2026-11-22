@@ -255,4 +255,89 @@ theorem physical_callee_execution (used : Fin 4 → Bool)
   · intro other outside
     exact restore.2.2.2.2.2 other (by rw [callee_slot_targets]; exact outside)
 
+/-- Callee saves and restores across the SAME scheduled all-CPU body, including
+context migrations. The actual original issuing-CPU fence publishes the save
+words; the destination follows the context trace, never the issuing FIFO.
+RBP and unselected callee registers derive from initial instruction targets. -/
+theorem scheduled_callee_execution {Source : Type} (lower : Source → X86Program.Instruction)
+    (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
+    (cells : Slot → NativeCells.Cell) (owner reader : Nat) (initial : X86Program.State)
+    (background : X86Program.Global Source) (program : List Source) {middle published after trace suffix}
+    (arrived : reader = X86Program.destination suffix (X86Program.destination trace owner))
+    (consistent : ∀ one ∈ calleeSlots used displacements, ∀ two ∈ calleeSlots used displacements,
+      cells one = cells two → initial.2.registers one.1 = initial.2.registers two.1)
+    (resolved : ∀ slot ∈ calleeSlots used displacements,
+      initial.2.registers X86Control.rbp + slot.2.value = NativeCells.address (cells slot))
+    (safe : NativeCells.OtherProtected (X86Saved.region (calleeSlots used displacements) cells) owner initial.1)
+    (saveImage : X86Program.Image owner (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial)
+    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial.2.pc)
+    (saveSeparate : X86Program.Separated initial.2.pc (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells))
+    (bodyReady : X86Program.GlobalReady lower (X86Program.replaceContext background owner program
+      (X86Program.run owner (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial)))
+    (body : Execution (X86Program.ScheduledStep lower) (X86Program.replaceContext background owner program
+      (X86Program.run owner (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial)) trace middle)
+    (fence : X86TSO.Step middle.memory (some (.fence owner)) published)
+    (later : Execution (X86Program.ScheduledStep lower) {middle with memory := published} suffix after)
+    (writers : ∀ event ∈ X86Program.scheduledMemoryTrace trace ++ X86Program.scheduledMemoryTrace suffix,
+      ConcurrentFields.Written (NativeCells.Away (X86Saved.region (calleeSlots used displacements) cells))
+        (some (NativeCells.logicalEvent event)))
+    (frameUntouched : ∀ instruction ∈ program, X86Saved.Unwritten X86Control.rbp (lower instruction))
+    (unusedUntouched : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+      ImmediateJIT.registerMap register ∉ callees used →
+      ∀ instruction ∈ program, X86Saved.Unwritten (ImmediateJIT.registerMap register) (lower instruction))
+    (restoreImage : X86Program.Image reader (X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells)
+      (after.memory, (after.contexts reader).2))
+    (restoreFits : X86Program.Fits (X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells) (after.contexts reader).2.pc)
+    (restoreSeparate : X86Program.Separated (after.contexts reader).2.pc (X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells)) :
+    let saves := X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells
+    let restores := X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells
+    let final := X86Program.run reader restores (after.memory, (after.contexts reader).2)
+    NativeCells.Protected (X86Saved.region (calleeSlots used displacements) cells) after.memory ∧
+      Execution (X86Store.Step owner) initial (X86Program.trace owner saves initial) (X86Program.run owner saves initial) ∧
+      Execution (X86Store.Step reader) (after.memory, (after.contexts reader).2)
+        (X86Program.trace reader restores (after.memory, (after.contexts reader).2)) final ∧
+      final.1 = after.memory ∧ final.2.registers X86Control.rbp = initial.2.registers X86Control.rbp ∧
+      (∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+        final.2.registers (ImmediateJIT.registerMap register) = initial.2.registers (ImmediateJIT.registerMap register)) ∧
+      (∀ other, other ∉ callees used → final.2.registers other = (after.contexts reader).2.registers other) ∧
+      final.2.flags = (after.contexts reader).2.flags ∧
+      final.2.pc = (after.contexts reader).2.pc + BitVec.ofNat 64 (X86Program.bytes restores).length := by
+  let slots := calleeSlots used displacements
+  let saves := X86Saved.stores X86Control.rbp slots cells
+  let entered := X86Program.replaceContext background owner program (X86Program.run owner saves initial)
+  have bodyFinalReady := (X86Program.scheduled_execution bodyReady body).1
+  have fenceStep : X86Program.ScheduledStep lower middle (some (.memory (.fence owner))) {middle with memory := published} :=
+    .data (.environment middle published _ fence (by trivial))
+  have laterReady := (X86Program.scheduled_step bodyFinalReady fenceStep).1
+  have transported (register : Register) (untouched : ∀ instruction ∈ program, X86Saved.Unwritten register (lower instruction)) :
+      (after.contexts reader).2.registers register = initial.2.registers register := by
+    have entryUntouched : ∀ instruction ∈ (entered.contexts owner).1, X86Saved.Unwritten register (lower instruction) := by
+      simpa only [entered, X86Program.replace_context] using untouched
+    have first := X86Saved.scheduled_unwritten_execution lower owner bodyReady body register entryUntouched
+    have last := X86Saved.scheduled_unwritten_execution lower (X86Program.destination trace owner) laterReady later register first.1
+    rw [arrived]
+    exact last.2.trans (first.2.trans
+      (by simpa only [entered, X86Program.replace_context] using
+        congrArg (fun registers => registers register) (X86Saved.stores_registers owner X86Control.rbp slots cells initial)))
+  have notFrame : X86Control.rbp ∉ slots.map Prod.fst := by
+    rw [callee_slot_targets]
+    intro member
+    exact (callee_domain used X86Control.rbp member).1 rfl
+  have restore := X86Saved.published_restore owner reader X86Control.rbp slots cells initial
+    (after.memory, (after.contexts reader).2) notFrame consistent resolved safe
+    (X86Program.scheduled_memory_execution bodyReady body)
+    (fun event member => writers event (List.mem_append_left _ member)) fence
+    (X86Program.scheduled_memory_execution laterReady later)
+    (fun event member => writers event (List.mem_append_right _ member))
+    (transported X86Control.rbp frameUntouched) saveImage saveFits saveSeparate restoreImage restoreFits restoreSeparate
+  refine ⟨restore.1, restore.2.1, restore.2.2.1, restore.2.2.2.1, restore.2.2.2.2.1, ?_, ?_,
+    X86Program.program_flags reader _ _, X86Program.program_pc reader _ _⟩
+  · intro register lowerBound upperBound
+    by_cases selected : ImmediateJIT.registerMap register ∈ callees used
+    · exact restore.2.2.2.2.2.1 _ (by rw [callee_slot_targets]; exact selected)
+    · exact (restore.2.2.2.2.2.2 _ (by rw [callee_slot_targets]; exact selected)).trans
+        (transported (ImmediateJIT.registerMap register) (unusedUntouched register lowerBound upperBound selected))
+  · intro other outside
+    exact restore.2.2.2.2.2.2 other (by rw [callee_slot_targets]; exact outside)
+
 end Replacement.EBPFOS.NativeFrameJIT

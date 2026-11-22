@@ -875,6 +875,51 @@ theorem call_frame_run_return (s : NativeCells.Machine) (cpu : Nat) (context : X
 words. An arbitrary protected physical suffix can run on every CPU before
 the real restored destination context executes the same fetched epilogue.
 This proves no native context-switch implementation and inserts no fence. -/
+theorem call_frame_memory_published_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace published final suffix}
+    (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : context.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (safe : NativeCells.OtherProtected (frameCells saved ret) cpu s)
+    (body : Execution X86TSO.Step (callFrame s cpu context offset saved ret).1 trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event)))
+    (fence : X86TSO.Step after (some (.fence cpu)) published)
+    (later : Execution X86TSO.Step published suffix final)
+    (laterWriters : ∀ event ∈ suffix, ConcurrentFields.Written (NativeCells.Away (frameCells saved ret))
+      (some (NativeCells.logicalEvent event)))
+    (destination : Nat) (restored : X86Immediate.Machine)
+    (image : ReturnFetched (view final destination restored))
+    (frame : restored.registers X86Control.rbp = NativeCells.address saved) :
+    NativeCells.Protected (frameCells saved ret) final ∧
+      Execution (NativeStep destination) (final, restored)
+        [.load destination saved (context.registers X86Control.rbp), .load destination ret (context.pc + 5)]
+        (frameReturn final destination restored) ∧
+      (frameReturn final destination restored).2.pc = context.pc + 5 ∧
+      (frameReturn final destination restored).2.registers X86Control.rbp = context.registers X86Control.rbp ∧
+      (frameReturn final destination restored).2.registers X86Control.rsp = context.registers X86Control.rsp ∧
+      (frameReturn final destination restored).1 = final ∧
+      (frameReturn final destination restored).2.flags = restored.flags ∧
+      ∀ other, other ≠ X86Control.rbp → other ≠ X86Control.rsp →
+        (frameReturn final destination restored).2.registers other = restored.registers other := by
+  have slots := call_frame_slots context saved ret callStack headerStack
+  have held := call_frame_memory_slots s cpu context offset saved ret slots.2.1 safe body writers
+  have publication := NativeCells.other_protected_fence (frameCells saved ret) cpu held.1 fence
+  have stable := NativeCells.protected_execution (frameCells saved ret) later publication.1 laterWriters
+  have available (cell : NativeCells.Cell) (inside : frameCells saved ret cell) :
+      X86TSO.read final destination cell = X86TSO.read after cpu cell := by
+    rw [NativeCells.protected_read _ final destination cell stable.1 inside, stable.2 cell inside]
+    have exposed := publication.2 cell inside destination
+    rwa [NativeCells.protected_read _ published destination cell publication.1 inside] at exposed
+  have savedRead := (available saved (Or.inl rfl)).trans held.2.1
+  have retRead := (available ret (Or.inr rfl)).trans held.2.2
+  have epilogue := frame_return_execution final destination restored saved ret image frame slots.1
+  rw [savedRead, retRead] at epilogue
+  have returned := frame_return_effects final destination restored saved ret frame slots.1
+  exact ⟨stable.1, epilogue, returned.2.1.trans retRead, returned.2.2.1.trans savedRead,
+    returned.2.2.2.1.trans slots.2.2, rfl, rfl, returned.2.2.2.2.2.2⟩
+
+/-- The same physical publication result specializes to the original local
+native body. The general theorem also accepts migrating global projections. -/
 theorem call_frame_published_return (s : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (offset : BitVec 32) (saved ret : NativeCells.Cell) {after trace published final suffix}
     (callStack : context.registers X86Control.rsp - 8 = NativeCells.address ret)
@@ -900,22 +945,8 @@ theorem call_frame_published_return (s : NativeCells.Machine) (cpu : Nat) (conte
       (frameReturn final destination restored).1 = final ∧
       (frameReturn final destination restored).2.flags = restored.flags ∧
       ∀ other, other ≠ X86Control.rbp → other ≠ X86Control.rsp →
-        (frameReturn final destination restored).2.registers other = restored.registers other := by
-  have slots := call_frame_slots context saved ret callStack headerStack
-  have held := call_frame_body_slots s cpu context offset saved ret slots.2.1 safe body writers
-  have publication := NativeCells.other_protected_fence (frameCells saved ret) cpu held.1 fence
-  have stable := NativeCells.protected_execution (frameCells saved ret) later publication.1 laterWriters
-  have available (cell : NativeCells.Cell) (inside : frameCells saved ret cell) :
-      X86TSO.read final destination cell = X86TSO.read after.1 cpu cell := by
-    rw [NativeCells.protected_read _ final destination cell stable.1 inside, stable.2 cell inside]
-    have exposed := publication.2 cell inside destination
-    rwa [NativeCells.protected_read _ published destination cell publication.1 inside] at exposed
-  have savedRead := (available saved (Or.inl rfl)).trans held.2.1
-  have retRead := (available ret (Or.inr rfl)).trans held.2.2
-  have epilogue := frame_return_execution final destination restored saved ret image frame slots.1
-  rw [savedRead, retRead] at epilogue
-  have returned := frame_return_effects final destination restored saved ret frame slots.1
-  exact ⟨stable.1, epilogue, returned.2.1.trans retRead, returned.2.2.1.trans savedRead,
-    returned.2.2.2.1.trans slots.2.2, rfl, rfl, returned.2.2.2.2.2.2⟩
+        (frameReturn final destination restored).2.registers other = restored.registers other :=
+  call_frame_memory_published_return s cpu context offset saved ret callStack headerStack safe
+    (native_memory_execution body) writers fence later laterWriters destination restored image frame
 
 end Replacement.X86Store

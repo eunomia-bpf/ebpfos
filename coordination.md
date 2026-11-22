@@ -10469,3 +10469,31 @@ concrete gaps are not closed by this conditional fragment theorem.
 Full committed-source proof job1147 / trial1795309590123567211 on1f13715b31
 PASS165targets rc0, 01:06:30–01:06:37 UTC in the same incremental tree,
 before push. Actual request/receipt/worker log confirmed for this exact trial.
+
+## KOPS: migrating context registers and published callee saves, 2026-11-22
+
+Added14theorems (10Core,4instances),163Leanfiles/1626theorem+lemma.
+X86Program contextCPU/destination follows the ACTUAL scheduled context route;
+physical FIFO ownership stays fixed. Exact code-position/completed-PC and
+X86Saved Unwritten register frames now follow arbitrary all-CPU field/TSO/
+migration bodies. Published saved values derive from actual owner STOREs,
+actual physical history and ACTUAL original owner fence, then every CPU reads
+the same saved words through protected suffixes. No fence or runtime gate is
+inserted; no empty queue at entry or renamed buffer is assumed.
+NativeFrameJIT.scheduled_callee_execution composes save prefix, actual
+scheduled body, original issuing-CPU fence, actual scheduled suffix and
+fetched destination LOADs for ALLcallee masks. RBP/unused R6..R9 derive from
+initial instruction targets; used R6..R9 derive from published save slots.
+Source matched_context execution/destination proofs bind that route to the
+original logical owner. captured_prologue now exposes owner and unique
+destination for its already-supported arbitrary migrating body without new
+premises. Generalized header publication/LEAVE/RET proof accepts projected
+physical bodies; original local native theorem reuses it.
+Focused Core.X86Store/X86Program/X86Saved and EBPFOS.NativeFrameJIT/
+FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS. Mapping code/test/gap
+rows and code-map updated; full committed-source proof build follows.
+New migrated callee restore still names endpoint byte image/Fits/Separated;
+whole captured migrated EXIT composition and actual native context switch/
+LLVM/JIT/privateRAM/I-cache/fault binding remain open. The five full concrete
+gaps remain open. No image/kernel/native/guest/census build/run, design/paper
+edit, audit, extra lane, invented case5 argv or foreign kernel edit.

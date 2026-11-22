@@ -762,6 +762,23 @@ inductive ScheduledEvent where
   | memory (event : X86TSO.Event NativeCells.Cell Word)
   | migration (one two : Nat)
 
+/-- Trace-level location of an existing control context. Physical FIFO owners
+are unchanged; this is not a native context-switch implementation. -/
+def contextCPU : Option ScheduledEvent → Nat → Nat
+  | some (.migration one two), cpu => ThreadScheduling.swap one two cpu
+  | _, cpu => cpu
+
+def destination (trace : List ScheduledEvent) (cpu : Nat) : Nat :=
+  trace.foldl (fun current event => contextCPU (some event) current) cpu
+
+theorem destination_label (event : Option ScheduledEvent) (trace : List ScheduledEvent) (cpu : Nat) :
+    destination (event.toList ++ trace) cpu = destination trace (contextCPU event cpu) := by
+  cases event <;> rfl
+
+theorem destination_append (first second : List ScheduledEvent) (cpu : Nat) :
+    destination (first ++ second) cpu = destination second (destination first cpu) := by
+  simp only [destination, List.foldl_append]
+
 /-- Composition of already proved global native instructions and the existing
 scheduler's context permutation, not a new scheduler or ISA implementation. -/
 inductive ScheduledStep {Source : Type} (lower : Source → Instruction) :
@@ -792,6 +809,37 @@ theorem scheduled_step {Source : Type} {lower : Source → Instruction} {s u eve
     have effect := global_step ready actual
     exact ⟨effect.1, Or.inr (by cases inner <;> exact effect.2)⟩
   | migration one two => exact ⟨migrate_ready lower s one two ready, Or.inl ⟨rfl, rfl⟩⟩
+
+theorem scheduled_position_step {Source : Type} {lower : Source → Instruction} {s u event}
+    (ready : GlobalReady lower s) (actual : ScheduledStep lower s event u) (cpu : Nat) :
+    (u.contexts (contextCPU event cpu)).2.pc.toNat + (bytes ((u.contexts (contextCPU event cpu)).1.map lower)).length =
+      (s.contexts cpu).2.pc.toNat + (bytes ((s.contexts cpu).1.map lower)).length := by
+  cases actual with
+  | data first =>
+    rename_i event
+    have same := interleaved_position_step (ready cpu) (global_project_step ready first cpu)
+    cases event <;> exact same
+  | migration one two => simp only [contextCPU, migrate, ThreadScheduling.swap_twice]
+
+theorem scheduled_position {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (ScheduledStep lower) s trace u) (cpu : Nat) :
+    (u.contexts (destination trace cpu)).2.pc.toNat + (bytes ((u.contexts (destination trace cpu)).1.map lower)).length =
+      (s.contexts cpu).2.pc.toNat + (bytes ((s.contexts cpu).1.map lower)).length := by
+  induction actual generalizing cpu with
+  | nil => rfl
+  | cons first rest ih =>
+    rw [destination_label]
+    exact (ih (scheduled_step ready first).1 (contextCPU _ cpu)).trans (scheduled_position_step ready first cpu)
+
+theorem scheduled_completed_pc {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (ScheduledStep lower) s trace u) (cpu : Nat)
+    (done : (u.contexts (destination trace cpu)).1 = []) :
+    (u.contexts (destination trace cpu)).2.pc =
+      (s.contexts cpu).2.pc + BitVec.ofNat 64 (bytes ((s.contexts cpu).1.map lower)).length := by
+  have position := scheduled_position ready actual cpu
+  simp only [done, List.map_nil, bytes, List.flatMap_nil, List.length_nil, Nat.add_zero] at position
+  have bits := congrArg (BitVec.ofNat 64) position
+  simpa only [BitVec.ofNat_toNat, BitVec.ofNat_add] using bits
 
 def scheduledMemoryTrace (trace : List ScheduledEvent) : List (X86TSO.Event NativeCells.Cell Word) :=
   trace.flatMap (fun event => (memoryLabel (some event)).toList)

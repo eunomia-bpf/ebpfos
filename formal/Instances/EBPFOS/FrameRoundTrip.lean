@@ -139,7 +139,7 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
       certified wf typed active selected related ready head found compiled allocated callFetched callStack headerStack headerImage headerSeparate
       saveResolved saveImage saveFits saveSeparate prefixWriters callSite bodySite codeSafe prefixCodeWriters oldCode calleeCode bodyImage bodyFits bodySeparate
   obtain ⟨bodyState, bodySourceTrace, bodyLive, bodyFixed, _, _, bodyRelated, bodyWF, bodyTyped, bodyReady, _, bodySafe, bodyMemory, frames,
-    bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, bodyOwners⟩ :=
+    bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, bodyOwners, _, _⟩ :=
     bodies after (trace.map X86Program.ScheduledEvent.memory) (X86Program.scheduled_global_execution body)
       (by intro event member; obtain ⟨native, present, rfl⟩ := List.mem_map.mp member; exact bodyWriters native present)
       (by intro event member; obtain ⟨native, present, rfl⟩ := List.mem_map.mp member; exact bodyCodeWriters native present)

@@ -3723,6 +3723,94 @@ trial1795309590123567211 on 1f13715b31 PASS: 165 targets, returncode 0,
 | `X86Program.global_completed_pc` | `Core/X86Program.lean` | Actual completed CPU PC equals its original PC plus original encoded length through the same global interleavings. | Focused Core.X86Program --wfail PASS; original Ready/Fits and actual completion; no native migration in GlobalStep. |
 | `EBPFOS.FrameRoundTrip.captured_ordinary_roundtrip` | `Instances/EBPFOS/FrameRoundTrip.lean` | Restore/LEAVE/RET/caller fetches derive from initial physical images, preserved fixed code, and the derived restore PC. All previous whole-roundtrip conclusions retained. | Focused FrameRoundTrip --wfail PASS; initial images, static inactive-window coverage, writer/slot/type/compiler contracts remain explicit; full compiler/native/hardware bridge open. |
 
+## Migrating contexts and published callee saves (2026-11-22)
+
+The actual old ScheduledStep migration permutes control contexts and leaves
+physical memory and CPU FIFOs in place. X86Program.contextCPU/destination now
+describe where one original context goes along that same event trace. They
+are mathematical trace functions, not another scheduler or runtime lookup.
+The initial instruction-destination predicate Unwritten and the exact
+remaining-code/PC-length invariant both follow that context through arbitrary
+field/environment/migration interleavings. Completion derives the final PC
+at the transported CPU without a supplied endpoint address.
+
+X86Saved.published_saved/restore derive save words from actual owner stores,
+retain the issuing CPU's forwarded values through an arbitrary original
+physical body, and use an ACTUAL original owner fence to expose them to every
+CPU. The original fence transition entails that the owner FIFO has drained;
+the theorem does not add a fence, assume sequential consistency, rename a
+FIFO or demand empty queues at entry. All initial other-CPU pending writers
+and new region writers remain explicit. Aliased slots are permitted when
+their initial saved values agree. Arbitrary protected physical suffixes retain
+the published values; real fetched LOADs at the destination restore them.
+
+NativeFrameJIT.scheduled_callee_execution joins those facts for all selected
+R6–R9 masks. It starts from actual save instructions installed as the initial
+body context, runs the supplied all-CPU scheduled body, the actual original
+issuing-CPU fence, and another supplied all-CPU scheduled suffix. Migrations
+are permitted in BOTH histories. Its reader is bound to that context's
+trace-derived location. RBP and every unused callee register derive from the
+initial body destinations, not from desired post-body register values. Saved
+register values derive from original slots/publication. The result contains
+the actual issuing-CPU STORE execution and destination-CPU LOAD execution,
+unchanged final physical memory, the original frame register, all four callee
+register values, exact other body register values, flags and restore-end PC.
+It does not invent one fixed-CPU native execution across migration.
+
+FieldProgram.matched_context_step/execution identify the same transported
+context with its original source logical thread on the actual matched source
+history. matched_destination derives the unique physical CPU for that owner.
+The existing captured_prologue universal body clause now exposes BOTH the
+transported owner's identity and the inverse destination fact for arbitrary
+migration bodies. All prior source histories, frame/code, metadata, typing,
+readiness and code-protection conclusions remain; no premises were added.
+The ordinary roundtrip simply ignores these extra conclusions.
+
+X86Store.call_frame_memory_published_return generalizes the existing header
+publication/LEAVE/RET proof to an arbitrary actual physical TSO body. Such a
+body can be the scheduled_memory_execution projection, with migrations erased
+only because they leave physical memory unchanged. Both saved RBP and return
+PC still derive from original CALL/header stores and the SAME actual owner
+publication. The original call_frame_published_return keeps its interface as
+a corollary through native_memory_execution, rather than retaining a second
+implementation.
+
+These are conditional fragment results. The new migrating callee theorem
+still names the actual save/restore byte images/Fits/Separated, resolved slot
+addresses, initial pending writers, all slot writers, actual original fence,
+actual body histories and static instruction destinations. Its restore image
+is at the actual pre-LOAD endpoint. It has not yet been composed with the
+published header theorem and captured source EXIT to prove a full migrated
+roundtrip. Real native context-switch code/ownership representation, concrete
+LLVM/JIT emission, realignment/extended prologue, local-stack RAM and hardware
+I-cache/fault behavior remain open. The five full concrete gaps remain open.
+No runtime check/gate/refusal/publication operation was introduced.
+
+Focused Core.X86Store/X86Program/X86Saved and Instances.EBPFOS.NativeFrameJIT/
+FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS with existing Lean4.19.0,
+ELAN_HOME=/workspaces/elan. Adds 14 theorems (10 Core, 4 instances), total
+163 Lean files / 1626 theorem+lemma declarations. Full committed-source
+validation follows before publication. All rows use the focused targets above
+and the complete Replacement build.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `X86Program.destination_label` | `Core/X86Program.lean` | Optional event prefix transports the same control context. | Trace function only; FIFO owners unchanged. |
+| `X86Program.destination_append` | same | Context destinations compose over the same concatenated histories. | Actual migration trace; no scheduler implementation claim. |
+| `X86Program.scheduled_position_step` | same | Exact remaining-byte/PC invariant follows one actual migrated context step. | Existing Ready/Fits and actual ScheduledStep. |
+| `X86Program.scheduled_position` | same | That invariant follows the complete all-CPU migrating history. | Same actual finite history and initial Ready. |
+| `X86Program.scheduled_completed_pc` | same | Actual completion at the transported CPU determines its PC from the initial encoded window. | Actual remaining program empty; native context-switch implementation open. |
+| `X86Saved.scheduled_unwritten_step` | `Core/X86Saved.lean` | Actual unwritten register follows one context migration or global data/environment step. | Initial instruction-destination predicate and Ready. |
+| `X86Saved.scheduled_unwritten_execution` | same | Register and remaining static destination facts persist along the entire same migrating context. | Actual ScheduledStep history; no post-register oracle. |
+| `X86Saved.published_saved` | same | Original save stores and actual owner publication expose every saved value to every CPU through the protected suffix. | Named pending/writer relies, actual fence, alias-value consistency. |
+| `X86Saved.published_restore` | same | Fetched issuing-CPU saves and arbitrary-destination restores use those derived words. | Actual images/address meanings/frame binding and physical histories. |
+| `X86Store.call_frame_memory_published_return` | `Core/X86Store.lean` | Projected migrating physical body and actual publication derive header words for fetched destination LEAVE/RET. | Actual CALL/header slot meanings, writers, fence, destination frame/image. |
+| `EBPFOS.FieldProgram.matched_context_step` | `Instances/EBPFOS/FieldProgram.lean` | Matched memory/migration event transports the original source owner. | Actual matching source step. |
+| `EBPFOS.FieldProgram.matched_context_execution` | same | The same trace destination holds the original logical thread after all matched steps. | Actual source history and TraceMatches, including silent flushes. |
+| `EBPFOS.FieldProgram.matched_destination` | same | The source owner's unique destination equals the native trace destination. | Existing source unique-running invariant and actual matched history. |
+| `EBPFOS.NativeFrameJIT.scheduled_callee_execution` | `Instances/EBPFOS/NativeFrameJIT.lean` | Actual migrating body/publication/suffix derives all four callee values and frame at the fetched destination restore. | Named initial slot/image/type-independent destination/writer contracts; full captured migrated EXIT composition open. |
+| `EBPFOS.FrameGlobal.captured_prologue` (extended) | `Instances/EBPFOS/FrameGlobal.lean` | Existing captured body now exposes the original owner's route and unique destination, with no new premise. | Original captured prologue/body contracts; real native migration remains external. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
