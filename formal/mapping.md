@@ -3339,6 +3339,104 @@ All rows use those focused targets and the full Replacement proof build.
 | `EBPFOS.NativeFrameJIT.call_frame_callee_registers` | `Instances/EBPFOS/NativeFrameJIT.lean` | Actual CALL/header supply original caller R6..R9 bits at save entry. | Ordinary header endpoint; later real stack-allocation prefix remains separate. |
 | `EBPFOS.NativeFrameJIT.physical_callee_execution` | same | Every compact used-mask yields one actual save/body/restore execution and all four initial callee-register bits. | Resolved slot meanings/images, actual body Ready/writers and static unused-destination evidence; source EXIT glue remains open. |
 
+## Proof increment: restore LOADs and LEAVE/RET joined to captured source EXIT (2026-11-22)
+
+The ordinary physical save/body/restore proof now joins the original captured
+source EXIT and same-global caller continuation. The new concrete theorem
+FrameGlobal.captured_saved_return takes source/native relatedness at the BODY
+END, BEFORE restore LOADs. It does not assume relatedness at the intermediate
+native state after those LOADs. Source EXIT restores saved registers atomically;
+the native LOADs and LEAVE/RET together implement that single source boundary.
+
+NativeFrameJIT.callee_source_domain proves every selected native callee register
+maps to source R6..R9 for every used-mask. Thus the preceding physical restore
+proof frames the actual body R0..R5 values. FrameGlobal.return_registers_callers
+proves source returnRegisters is unchanged by intermediate callee-register
+restoration when those real R0..R5 bits are retained. Return R0 is the actual
+body result, R1..R5 retain their actual caller-clobbered bits, R6..R10 take saved
+caller values, and out-of-domain source registers keep old zero padding.
+
+Core.X86Store.physical_execution lifts an actual old physical Step execution
+into NativeStep.physical without changing any state, event or instruction.
+It is a relation embedding, not a second executor. return_endpoint reconstructs
+the original source EXIT/scheduler commit and all-CPU source/native caller
+relation from an actually calculated endpoint. It also derives caller Ready
+from pre-return images and original fixed code coverage. Its low-level endpoint
+register/memory/PC equalities are discharged by captured_saved_return, not
+passed as desired post-return simulation or Ready premises in that theorem.
+
+captured_saved_return starts the actual ordinary callee-save sequence at the
+old fetched CALL/PUSH/COPY endpoint. The preceding all-mask physical callee
+proof derives real fetched save STOREs, the same actual field/TSO body, restore
+LOADs, all R6..R9 save-entry bits, frame preservation and nonselected body bits.
+call_frame_callee_registers binds those initial four bits to the caller directly
+from the real CALL/header effects. The concrete theorem has NO four expected
+post-body register equalities as premises. Unused registers are framed from
+actual body destinations, not inferred merely from a compiler used-mask.
+
+The complete original physical save/body/restore execution also derives both
+header words through call_frame_memory_slots. The actual CALL return word and
+PUSH saved-RBP word survive under original pending/writer isolation, including
+arbitrary old owner FIFO entries and own flushes. Resolved stack decrements
+derive the initial frame pointer, slot adjacency, distinctness and original
+caller RSP. No saved-word postcondition, post-restore frame pointer or desired
+RSP restoration is supplied. LOADs leave physical memory unchanged.
+
+The two epilogue fetches derive from bytes in PRE-RESTORE physical memory at
+the predicted PC (body PC plus actual restore byte length). Actual restore
+PC and unchanged physical memory derive the image at its executed endpoint.
+No post-restore ReturnFetched premise is used. Caller field images likewise
+refer to pre-restore memory at the proved return site; the actual entire
+restore/return endpoint feeds old replace_ready. Fixed-region coverage may
+include dormant caller bytes independently of current active field lists.
+
+The result includes one fetched native CALL/header/save/body/restore/LEAVE/RET
+execution and the actual restore/LEAVE/RET suffix beginning at the related
+body state. It derives identical live/fixed source background EXIT steps,
+typing, all-CPU SchedulerRelated and GlobalReady, unchanged fixed-code
+protection, caller PC/RBP/RSP, saved frame pop/code and exact active/queued/
+origin/resident maps. Only the issuing logical thread's continuation is
+replaced from the actual saved frame code. No new dispatch, task.localState
+increment or one-native-instruction/one-source-observation claim is introduced.
+
+Still explicit: the actual source selector at body end and its original
+relatedness/typing/readiness; actual source EXIT head and saved frame/code/
+register/return-site binding; original CALL/header images and resolved stack
+addresses; save/restore byte images/Fits/Separated and aligned slot meanings;
+alias/value consistency, initial callee/header other-CPU pending-writer
+isolation, all actual saved-region writers; actual body Ready/history and
+initial destination properties for frame/unused registers; pre-restore
+epilogue/caller images and fixed code protection/coverage. These are formal
+compiler/frame/runtime interfaces, not product checks or newly enforced gates.
+
+Scope is the ordinary incoming-RBP save area and local context with arbitrary
+original physical memory concurrency. Real logical migration/native context
+switching/publication to a different physical CPU, stack-allocation prefix,
+realigned R12 order/base, CFI/NOP/RAX prelude, raw source EXIT-byte binding,
+private local-stack RAM, real LLVM/JIT emission/fault/I-cache and a recursive
+global CALL/RET controller remain open. The source selector begins at body end;
+this theorem alone does not construct the earlier source dispatch/body history.
+No complete concrete gap or actual compiler execution is claimed proved.
+
+Focused Core.X86Store/Instances.EBPFOS.NativeFrameJIT/
+Instances.EBPFOS.FrameGlobal --wfail PASS on existing Lean4.19.0 with
+ELAN_HOME=/workspaces/elan. Full committed-source confirmation is recorded
+after the queued build. Adds 5 theorems (1 X86Store, 1 NativeFrameJIT,
+3 FrameGlobal), total 162 Lean files / 1584 theorem and lemma declarations.
+No project axioms, sorry or third-party libraries; no runtime check/gate/refusal/
+fence, native/guest/census/image/kernel build or run, paper/design edit, audit
+or extra lane. No new case5 semantic-arm argv supplied.
+
+All rows use those focused targets and the full Replacement proof build.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Store.physical_execution` | `Core/X86Store.lean` | Same original physical execution embeds in NativeStep with exact states/events. | Actual old physical Step history; no executor is added. |
+| `EBPFOS.NativeFrameJIT.callee_source_domain` | `Instances/EBPFOS/NativeFrameJIT.lean` | Every selected callee target maps to source R6..R9 for every used-mask. | Existing finite register map and callee order; actual emitted-mask binding remains external. |
+| `EBPFOS.FrameGlobal.return_registers_callers` | `Instances/EBPFOS/FrameGlobal.lean` | Source return function retains actual body R0..R5 despite intermediate callee restoration. | Real caller-register frame, discharged by ordinary LOAD effects. |
+| `EBPFOS.FrameGlobal.return_endpoint` | same | Actual endpoint reconstructs original source EXIT, whole caller relatedness/typing/readiness and saved code/pop. | Low-level endpoint effects, discharged by concrete captured_saved_return. |
+| `EBPFOS.FrameGlobal.captured_saved_return` | same | Actual ordinary CALL/header/save/body/restore/LEAVE/RET joins both captured source EXIT modes and same-global caller, without four-register/post-LOAD-relatedness premises. | Named initial/source/slot/image/writer/body/compiler contracts; realignment, migration, recursive controller and full compiler/hardware binding remain open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

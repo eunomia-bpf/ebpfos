@@ -36,6 +36,16 @@ theorem callee_slot_targets (used : Fin 4 → Bool) (displacements : Fin (callee
   · intro index one two
     simp [calleeSlots]
 
+theorem callee_source_domain (used : Fin 4 → Bool) (register : Fin 11)
+    (member : ImmediateJIT.registerMap register ∈ callees used) : 6 ≤ register.val ∧ register.val < 10 := by
+  have domain : ∀ r : Fin 11, (6 ≤ r.val ∧ r.val < 10) ∨
+      (ImmediateJIT.registerMap r ≠ 3 ∧ ImmediateJIT.registerMap r ≠ 13 ∧
+        ImmediateJIT.registerMap r ≠ 14 ∧ ImmediateJIT.registerMap r ≠ 15) := by decide
+  rcases domain register with inside | outside
+  · exact inside
+  · cases u0 : used 0 <;> cases u1 : used 1 <;> cases u2 : used 2 <;> cases u3 : used 3 <;>
+      simp [callees, u0, u1, u2, u3, outside.1, outside.2.1, outside.2.2.1, outside.2.2.2] at member
+
 theorem slot_domain (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
     (realigned : Bool) (target : Register) (member : target ∈ (slots used displacements realigned).map Prod.fst) :
     target ≠ X86Control.rbp ∧ target ≠ X86Control.rsp ∧ target ≠ X86Control.rax := by

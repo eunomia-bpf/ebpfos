@@ -480,6 +480,12 @@ theorem native_memory_step {cpu before after event} (actual : NativeStep cpu bef
   | physical actual => exact Or.inr (memory_step actual)
   | copy => exact Or.inl ⟨rfl, rfl⟩
 
+theorem physical_execution {cpu before after trace} (actual : Execution (Step cpu) before trace after) :
+    Execution (NativeStep cpu) before trace after := by
+  induction actual with
+  | nil => exact .nil _
+  | cons first rest ih => exact .cons (.physical first) ih
+
 theorem native_memory_execution {cpu before after trace} (actual : Execution (NativeStep cpu) before trace after) :
     Execution X86TSO.Step before.1 trace after.1 := by
   apply TSORegions.erase_idles

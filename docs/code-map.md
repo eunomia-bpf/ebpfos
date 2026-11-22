@@ -150,15 +150,15 @@ FIFO; finite/infinite `NativeStep` histories preserve them under explicit
 other-CPU isolation and writer relies, including COPY idles. The actual two-byte
 LEAVE/RET epilogue restores caller RBP/RSP/PC, also on another CPU after an
 existing completed fence and protected suffix. Exit frame-pointer binding,
-opcode images and real native context restoration remain explicit; physical
-save/restore of the other callee-saved registers remains open.
+opcode images and real native context restoration remain explicit.
 `FrameGlobal` now reconstructs the caller segment and its logical continuation
 from the actual saved source frame at the physical LEAVE/RET endpoint. Initial
 fixed-code images and the original physical body derive caller readiness,
 epilogue fetches and both saved words; the original scheduler commit gives the
 whole source relation. Both captured modes retain exact task/queue/root/lease
-records. R6..R9 bit preservation is a separately named, still undischarged ABI
-condition; real save/restore instructions and local-stack RAM remain open.
+records. The older conditional return theorem names the R6..R9 ABI condition;
+the ordinary physical save/restore composition below discharges it. Local-stack
+RAM and full real compiler/context-switch binding remain open.
 `formal/Core/X86Saved.lean` adds generic saved-slot proofs over the EXISTING
 X86Program STORE/LOAD lists, run/trace and fetched-step theorem. It derives
 FIFO saved values, finite/infinite retention and physical restoration, and
@@ -167,9 +167,12 @@ frames unused registers from actual field instruction destinations.
 existing compact slot order, deriving R6..R9 from actual STORE/body/LOAD
 execution. The caller prefix supplies their initial bits. Ordinary incoming-RBP
 slots, images, alias/value consistency and writer/unused-destination evidence
-remain explicit. This proof has not yet joined restoration to the captured
-source EXIT: source relatedness must refer to the body state BEFORE native
-restoration. Realignment, actual JIT emission and local-stack RAM remain open.
+remain explicit. `FrameGlobal.captured_saved_return` now joins the entire actual
+restore LOAD/LEAVE/RET fragment to source EXIT from relatedness BEFORE native
+restoration. Its same-global caller relation/readiness and both captured modes
+follow from derived saved words/registers; no expected R6..R9 post-values or
+post-LOAD source relation is supplied. Realignment, actual JIT emission and
+local-stack RAM remain open.
 
 ## Compiler
 

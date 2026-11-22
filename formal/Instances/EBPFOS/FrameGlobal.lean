@@ -1,4 +1,5 @@
 import Instances.EBPFOS.FieldProgram
+import Instances.EBPFOS.NativeFrameJIT
 
 namespace Replacement.EBPFOS.FrameGlobal
 open Replacement.TypedFields
@@ -325,6 +326,97 @@ theorem native_return_registers (physical : NativeCells.Machine) (cpu : Nat) (co
   · have outside : ¬Replacement.TypedCalls.CalleeSaved register := by unfold Replacement.TypedCalls.CalleeSaved; omega
     simp [TypedFields.nativeRegisters, Replacement.TypedCalls.returnRegisters, valid, outside, show register ≠ 0 by omega]
 
+/-- Source EXIT ignores intermediate changes of callee-saved registers. The
+real body R0..R5 bits, including its returned R0, must instead be retained. -/
+theorem return_registers_callers (saved before after : X86Immediate.Machine)
+    (callers : ∀ register : Fin 11, register.val < 6 →
+      after.registers (ImmediateJIT.registerMap register) = before.registers (ImmediateJIT.registerMap register)) :
+    Replacement.TypedCalls.returnRegisters (TypedFields.nativeRegisters saved) (TypedFields.nativeRegisters after) =
+      Replacement.TypedCalls.returnRegisters (TypedFields.nativeRegisters saved) (TypedFields.nativeRegisters before) := by
+  funext register
+  by_cases valid : register < 11
+  · by_cases callee : Replacement.TypedCalls.CalleeSaved register
+    · have nonzero : register ≠ 0 := by unfold Replacement.TypedCalls.CalleeSaved at callee; omega
+      simp [Replacement.TypedCalls.returnRegisters, nonzero, callee]
+    · have small : register < 6 := by unfold Replacement.TypedCalls.CalleeSaved at callee; omega
+      have same := congrArg BitVec.toNat (callers ⟨register, valid⟩ small)
+      by_cases zero : register = 0
+      · subst register
+        simpa [Replacement.TypedCalls.returnRegisters, TypedFields.nativeRegisters] using same
+      · simpa [Replacement.TypedCalls.returnRegisters, TypedFields.nativeRegisters, valid, callee, zero] using same
+  · have outside : ¬Replacement.TypedCalls.CalleeSaved register := by unfold Replacement.TypedCalls.CalleeSaved; omega
+    simp [Replacement.TypedCalls.returnRegisters, TypedFields.nativeRegisters, valid, outside, show register ≠ 0 by omega]
+
+/-- A reconstruction lemma for an actually calculated return endpoint. The
+concrete save/body/restore theorem below discharges the register/memory/PC
+equalities; no post-return whole-machine relatedness or Ready is assumed. -/
+theorem return_endpoint (schema : Schema) (live : Nat → Nat → Prop) (authority : Nat → Authority)
+    (components : Replacement.InterleavedCalls.Components) (model : ThreadScheduling.State)
+    (physical : Global) (cpu : Nat) (caller : X86Immediate.Machine) (actual : X86Program.State)
+    (sourceFrame : Replacement.InterleavedCalls.Frame) (frames : List Replacement.InterleavedCalls.Frame)
+    (unreachable : List Replacement.InterleavedCalls.Instruction) (codeAddress : Nat → X86Immediate.Word)
+    (program : List FieldProgram.Instruction) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (callerContinuation : List Replacement.InterleavedCalls.Instruction) (regionCells : NativeCells.Cell → Prop)
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (related : FieldProgram.SchedulerRelated continuations model physical)
+    (ready : X86Program.GlobalReady FieldProgram.native physical)
+    (head : ((ThreadScheduling.view model).control cpu).code = .exit :: unreachable)
+    (stackFrames : ((ThreadScheduling.view model).control cpu).frames = sourceFrame :: frames)
+    (savedRegisters : sourceFrame.native.registers = TypedFields.nativeRegisters caller)
+    (compiled : sourceFrame.code = FieldProgram.code program callerContinuation)
+    (returnSite : codeAddress sourceFrame.native.returnPC = caller.pc + 5)
+    (registers : TypedFields.nativeRegisters actual.2 = Replacement.TypedCalls.returnRegisters
+      (TypedFields.nativeRegisters caller) (TypedFields.nativeRegisters (physical.contexts cpu).2))
+    (memory : actual.1 = physical.memory) (pc : actual.2.pc = caller.pc + 5)
+    (safe : NativeCells.Protected regionCells physical.memory)
+    (oldCode : ∀ cell, X86Program.globalCode FieldProgram.native physical cell → regionCells cell)
+    (newCode : ∀ cell, X86Program.codeCells (caller.pc + 5) (program.map FieldProgram.native) cell → regionCells cell)
+    (image : X86Program.Image cpu (program.map FieldProgram.native) (physical.memory, {(physical.contexts cpu).2 with pc := caller.pc + 5}))
+    (fits : X86Program.Fits (program.map FieldProgram.native) (caller.pc + 5))
+    (separate : X86Program.Separated (caller.pc + 5) (program.map FieldProgram.native)) :
+    ∃ next,
+      ThreadScheduling.Step (NativeCells.indexedSchema schema) live components model
+        (some (.program (model.running cpu) (.exit cpu sourceFrame.native.returnPC))) next ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      FieldProgram.SchedulerRelated (put continuations (model.running cpu) callerContinuation) next
+        (X86Program.replaceContext physical cpu program actual) ∧
+      X86Program.GlobalReady FieldProgram.native (X86Program.replaceContext physical cpu program actual) ∧
+      ((X86Program.replaceContext physical cpu program actual).contexts cpu).2.pc = codeAddress sourceFrame.native.returnPC ∧
+      (next.threads (model.running cpu)).control.frames = frames ∧
+      (next.threads (model.running cpu)).control.code = sourceFrame.code := by
+  let source := Replacement.InterleavedCalls.leave (ThreadScheduling.view model) cpu sourceFrame frames
+  let next := ThreadScheduling.commit model cpu source
+  have step : Replacement.InterleavedCalls.Step (NativeCells.indexedSchema schema) live components
+      (ThreadScheduling.view model) (some (.exit cpu sourceFrame.native.returnPC)) source :=
+    .exit _ cpu sourceFrame frames unreachable head stackFrames
+  have lifted := ThreadScheduling.lift_program model source (.exit cpu sourceFrame.native.returnPC) certified typed step
+  have otherThreads : ∀ other, other ≠ model.running cpu → next.threads other = model.threads other := by
+    intro other different
+    simp [next, ThreadScheduling.commit, put, different]
+  have shared : next.shared = NativeCells.logical actual.1 := by rw [memory]; exact related.1
+  have mapped : (next.threads (model.running cpu)).registers = TypedFields.nativeRegisters actual.2 := by
+    change (put model.threads (model.running cpu) (ThreadScheduling.take source cpu) (model.running cpu)).registers = _
+    simp only [put, if_pos rfl, ThreadScheduling.take, source, Replacement.InterleavedCalls.leave, Replacement.InterleavedCalls.install]
+    rw [savedRegisters, (related.2 cpu).1]
+    exact registers.symm
+  have sourceCode : (next.threads (model.running cpu)).control.code = sourceFrame.code := by
+    simp [next, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.leave, put]
+  have restored := entry_related continuations callerContinuation model next physical cpu program actual related typed.unique
+    rfl otherThreads shared mapped (sourceCode.trans compiled)
+  have actualImage : X86Program.Image cpu (program.map FieldProgram.native) (physical.memory, actual.2) := by
+    intro index small
+    change NativeCells.cpuBytes physical.memory cpu (actual.2.pc.toNat + index) = _
+    rw [pc]
+    exact image index small
+  have finalReady := X86Program.replace_ready FieldProgram.native physical cpu program actual regionCells ready safe
+    (by rw [memory]; exact safe) (by intro cell inside; rw [memory]) oldCode (by rw [pc]; exact newCode)
+    actualImage (by rw [pc]; exact fits) (by rw [pc]; exact separate)
+  refine ⟨next, lifted.1, lifted.2.2, restored, finalReady, ?_, ?_, sourceCode⟩
+  · rw [X86Program.replace_context]
+    exact pc.trans returnSite.symm
+  · simp [next, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.leave, put]
+
 /-- Reconstruct the original ALL-CPU relation and caller readiness at the
 actual epilogue endpoint. Saved source frame code chooses the caller segment;
 only the issuing logical thread's continuation changes. R6..R9, images and
@@ -516,6 +608,191 @@ theorem captured_memory_return {Context : Type} (schema : Schema) (live : Nat �
     rw [X86Program.replace_context]
     exact effects.2.2.1.trans held.2.1
   · unfold returnState
+    rw [X86Program.replace_context]
+    exact effects.2.2.2.1.trans slots.2.2
+
+def restoreNative (physical : Global) (cpu : Nat) (used : Fin 4 → Bool)
+    (displacements : Fin (NativeFrameJIT.callees used).length → X86Load.Displacement)
+    (cells : X86Load.Slot → NativeCells.Cell) : X86Program.State :=
+  X86Program.run cpu (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+    (physical.memory, (physical.contexts cpu).2)
+
+def restoredReturnState (physical : Global) (cpu : Nat) (program : List FieldProgram.Instruction) (used : Fin 4 → Bool)
+    (displacements : Fin (NativeFrameJIT.callees used).length → X86Load.Displacement)
+    (cells : X86Load.Slot → NativeCells.Cell) : Global :=
+  let restored := restoreNative physical cpu used displacements cells
+  X86Program.replaceContext physical cpu program (X86Store.frameReturn restored.1 cpu restored.2)
+
+/-- Ordinary actual CALL/header/save/body/restore/LEAVE/RET joined to ONE
+original source EXIT from the PRE-restore body relation. All R6..R9 bits and
+both header words are derived from actual stores and physical histories.
+No four-register post-body premise or post-LOAD source relation is supplied.
+Images, slot meaning, unused destinations and original writer relies remain
+named compiler/frame contracts; the full realignment prefix is outside scope. -/
+theorem captured_saved_return {Context : Type} (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)
+    (selector : ScheduledSelection.State Context) (physical : Global) (cpu : Nat)
+    (before : NativeCells.Machine) (caller : X86Immediate.Machine) (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (sourceFrame : Replacement.InterleavedCalls.Frame) (frames : List Replacement.InterleavedCalls.Frame)
+    (unreachable : List Replacement.InterleavedCalls.Instruction) (codeAddress : Nat → X86Immediate.Word)
+    (program : List FieldProgram.Instruction) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)
+    (callerContinuation : List Replacement.InterleavedCalls.Instruction) (regionCells : NativeCells.Cell → Prop)
+    (used : Fin 4 → Bool) (displacements : Fin (NativeFrameJIT.callees used).length → X86Load.Displacement)
+    (cells : X86Load.Slot → NativeCells.Cell) (bodyProgram remaining : List X86Program.Instruction) {trace}
+    (certified : Replacement.InterleavedCalls.Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (related : FieldProgram.SchedulerRelated continuations selector.resource physical)
+    (ready : X86Program.GlobalReady FieldProgram.native physical)
+    (head : ((ThreadScheduling.view selector.resource).control cpu).code = .exit :: unreachable)
+    (stackFrames : ((ThreadScheduling.view selector.resource).control cpu).frames = sourceFrame :: frames)
+    (savedRegisters : sourceFrame.native.registers = TypedFields.nativeRegisters caller)
+    (compiled : sourceFrame.code = FieldProgram.code program callerContinuation)
+    (returnSite : codeAddress sourceFrame.native.returnPC = caller.pc + 5)
+    (callFetched : X86Control.FetchedCall (X86Store.view before cpu caller) offset)
+    (callStack : caller.registers X86Control.rsp - 8 = NativeCells.address ret)
+    (headerStack : caller.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
+    (headerImage : X86Store.HeaderFetched (X86Store.view (X86Store.callIssue before cpu caller offset ret).1 cpu
+      (X86Store.callIssue before cpu caller offset ret).2))
+    (headerSeparate : X86Store.HeaderSeparate (X86Store.callIssue before cpu caller offset ret).2 saved)
+    (slotSafe : NativeCells.OtherProtected (X86Store.frameCells saved ret) cpu before)
+    (consistent : ∀ one ∈ NativeFrameJIT.calleeSlots used displacements, ∀ two ∈ NativeFrameJIT.calleeSlots used displacements,
+      cells one = cells two → (X86Store.callFrame before cpu caller offset saved ret).2.registers one.1 =
+        (X86Store.callFrame before cpu caller offset saved ret).2.registers two.1)
+    (resolved : ∀ slot ∈ NativeFrameJIT.calleeSlots used displacements,
+      (X86Store.callFrame before cpu caller offset saved ret).2.registers X86Control.rbp + slot.2.value = NativeCells.address (cells slot))
+    (calleeSafe : NativeCells.OtherProtected (X86Saved.region (NativeFrameJIT.calleeSlots used displacements) cells) cpu
+      (X86Store.callFrame before cpu caller offset saved ret).1)
+    (saveImage : X86Program.Image cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (X86Store.callFrame before cpu caller offset saved ret))
+    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (X86Store.callFrame before cpu caller offset saved ret).2.pc)
+    (saveSeparate : X86Program.Separated (X86Store.callFrame before cpu caller offset saved ret).2.pc
+      (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (bodyReady : X86Program.Ready id cpu (bodyProgram,
+      X86Program.run cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+        (X86Store.callFrame before cpu caller offset saved ret)))
+    (body : Execution (X86Program.InterleavedStep id cpu) (bodyProgram,
+      X86Program.run cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+        (X86Store.callFrame before cpu caller offset saved ret)) trace (remaining, (physical.memory, (physical.contexts cpu).2)))
+    (calleeWriters : ∀ event ∈ trace, ConcurrentFields.Written
+      (NativeCells.Away (X86Saved.region (NativeFrameJIT.calleeSlots used displacements) cells)) (some (NativeCells.logicalEvent event)))
+    (frameUntouched : ∀ instruction ∈ bodyProgram, X86Saved.Unwritten X86Control.rbp instruction)
+    (unusedUntouched : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+      ImmediateJIT.registerMap register ∉ NativeFrameJIT.callees used →
+      ∀ instruction ∈ bodyProgram, X86Saved.Unwritten (ImmediateJIT.registerMap register) instruction)
+    (restoreImage : X86Program.Image cpu (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (physical.memory, (physical.contexts cpu).2))
+    (restoreFits : X86Program.Fits (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) (physical.contexts cpu).2.pc)
+    (restoreSeparate : X86Program.Separated (physical.contexts cpu).2.pc
+      (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (slotWriters : ∀ event ∈
+      (X86Program.trace cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+        (X86Store.callFrame before cpu caller offset saved ret) ++ trace ++
+        X86Program.trace cpu (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+          (physical.memory, (physical.contexts cpu).2)),
+      ConcurrentFields.Written (NativeCells.Away (X86Store.frameCells saved ret)) (some (NativeCells.logicalEvent event)))
+    (epilogueImage : X86Store.ReturnFetched (X86Store.view physical.memory cpu
+      {(physical.contexts cpu).2 with pc := ((physical.contexts cpu).2.pc + BitVec.ofNat 64
+        (X86Program.bytes (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)).length)}))
+    (codeSafe : NativeCells.Protected regionCells physical.memory)
+    (oldCode : ∀ cell, X86Program.globalCode FieldProgram.native physical cell → regionCells cell)
+    (newCode : ∀ cell, X86Program.codeCells (caller.pc + 5) (program.map FieldProgram.native) cell → regionCells cell)
+    (callerImage : X86Program.Image cpu (program.map FieldProgram.native) (physical.memory, {(physical.contexts cpu).2 with pc := caller.pc + 5}))
+    (callerFits : X86Program.Fits (program.map FieldProgram.native) (caller.pc + 5))
+    (callerSeparate : X86Program.Separated (caller.pc + 5) (program.map FieldProgram.native)) :
+    let initial := X86Store.callFrame before cpu caller offset saved ret
+    let saves := X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
+    let restores := X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
+    let calleeTrace := X86Program.trace cpu saves initial ++ trace ++ X86Program.trace cpu restores (physical.memory, (physical.contexts cpu).2)
+    let restored := restoreNative physical cpu used displacements cells
+    let actual := X86Store.frameReturn restored.1 cpu restored.2
+    let returned := restoredReturnState physical cpu program used displacements cells
+    ∃ next,
+      Execution (X86Store.NativeStep cpu) (before, caller)
+        ([.store cpu ret (caller.pc + 5), .store cpu saved (caller.registers X86Control.rbp)] ++ calleeTrace ++
+          [.load cpu saved (caller.registers X86Control.rbp), .load cpu ret (caller.pc + 5)]) actual ∧
+      Execution (X86Store.NativeStep cpu) (physical.memory, (physical.contexts cpu).2)
+        (X86Program.trace cpu restores (physical.memory, (physical.contexts cpu).2) ++
+          [.load cpu saved (caller.registers X86Control.rbp), .load cpu ret (caller.pc + 5)]) actual ∧
+      ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live selector
+        (some (.machine (.program (selector.resource.running cpu) (.exit cpu sourceFrame.native.returnPC)))) next ∧
+      ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed selector
+        (some (.machine (.program (selector.resource.running cpu) (.exit cpu sourceFrame.native.returnPC)))) next ∧
+      RuleSelection.WellFormed next ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next.resource ∧
+      FieldProgram.SchedulerRelated (put continuations (selector.resource.running cpu) callerContinuation) next.resource returned ∧
+      X86Program.GlobalReady FieldProgram.native returned ∧ NativeCells.Protected regionCells returned.memory ∧
+      (returned.contexts cpu).2.pc = codeAddress sourceFrame.native.returnPC ∧
+      (returned.contexts cpu).2.registers X86Control.rbp = caller.registers X86Control.rbp ∧
+      (returned.contexts cpu).2.registers X86Control.rsp = caller.registers X86Control.rsp ∧
+      (next.resource.threads (selector.resource.running cpu)).control.frames = frames ∧
+      (next.resource.threads (selector.resource.running cpu)).control.code = sourceFrame.code ∧
+      next.active = selector.active ∧ next.queued = selector.queued ∧ next.origins = selector.origins ∧ next.resident = selector.resident := by
+  let initial := X86Store.callFrame before cpu caller offset saved ret
+  let restores := X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
+  let restored := restoreNative physical cpu used displacements cells
+  have callee := NativeFrameJIT.physical_callee_execution used displacements cells cpu initial
+    (physical.memory, (physical.contexts cpu).2) bodyProgram remaining consistent resolved calleeSafe saveImage saveFits saveSeparate
+    bodyReady body calleeWriters frameUntouched unusedUntouched restoreImage restoreFits restoreSeparate
+  have memory : restored.1 = physical.memory := callee.2.1
+  have physicalBody := X86Store.memory_execution callee.1
+  change Execution X86TSO.Step initial.1 _ restored.1 at physicalBody
+  rw [memory] at physicalBody
+  have slots := X86Store.call_frame_slots caller saved ret callStack headerStack
+  have held := X86Store.call_frame_memory_slots before cpu caller offset saved ret slots.2.1 slotSafe physicalBody slotWriters
+  have initialPointer : initial.2.registers X86Control.rbp = NativeCells.address saved := by
+    simpa [initial, X86Store.callFrame, X86Store.frameHeader, X86Store.callIssue, X86Store.pushIssue, X86Store.copyNext,
+      X86Store.view, X86Control.execute, put, X86Control.rbp, X86Control.rsp] using headerStack
+  have pointer : restored.2.registers X86Control.rbp = NativeCells.address saved := callee.2.2.1.trans initialPointer
+  have four : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+      restored.2.registers (ImmediateJIT.registerMap register) = caller.registers (ImmediateJIT.registerMap register) := by
+    intro register lower upper
+    exact (callee.2.2.2.1 register lower upper).trans
+      (NativeFrameJIT.call_frame_callee_registers before cpu caller offset saved ret register lower upper)
+  have callers : ∀ register : Fin 11, register.val < 6 →
+      restored.2.registers (ImmediateJIT.registerMap register) = (physical.contexts cpu).2.registers (ImmediateJIT.registerMap register) := by
+    intro register small
+    exact callee.2.2.2.2.1 _ (fun member => by have domain := NativeFrameJIT.callee_source_domain used register member; omega)
+  have savedRead : X86TSO.read restored.1 cpu saved = caller.registers X86Control.rbp := by rw [memory]; exact held.2.1
+  have retRead : X86TSO.read restored.1 cpu ret = caller.pc + 5 := by rw [memory]; exact held.2.2
+  have registers := (native_return_registers restored.1 cpu restored.2 caller saved ret pointer slots.1 savedRead four).trans
+    (return_registers_callers caller (physical.contexts cpu).2 restored.2 callers)
+  have advance : restored.2.pc = (physical.contexts cpu).2.pc + BitVec.ofNat 64 (X86Program.bytes restores).length := callee.2.2.2.2.2.2
+  have fetched : X86Store.ReturnFetched (X86Store.view restored.1 cpu restored.2) := by
+    intro index small
+    change NativeCells.cpuBytes restored.1 cpu (restored.2.pc + BitVec.ofNat 64 index).toNat = _
+    rw [memory, advance]
+    exact epilogueImage index small
+  have nativeExit := X86Store.frame_return_execution restored.1 cpu restored.2 saved ret fetched pointer slots.1
+  rw [savedRead, retRead] at nativeExit
+  have effects := X86Store.frame_return_effects restored.1 cpu restored.2 saved ret pointer slots.1
+  have finalPC := effects.2.1.trans retRead
+  obtain ⟨resource, action, nextTyped, nextRelated, nextReady, pc, popped, code⟩ :=
+    return_endpoint schema live authority components selector.resource physical cpu caller (X86Store.frameReturn restored.1 cpu restored.2)
+      sourceFrame frames unreachable codeAddress program continuations callerContinuation regionCells certified typed related ready head
+      stackFrames savedRegisters compiled returnSite registers memory finalPC codeSafe oldCode newCode callerImage callerFits callerSeparate
+  let next := ThreadScheduling.withResource selector resource
+  have prefixExec := X86Store.call_frame_execution before cpu caller offset saved ret callFetched callStack headerStack headerImage headerSeparate
+  have frameSame := (X86Saved.interleaved_unwritten_execution id cpu body X86Control.rbp frameUntouched).2.trans
+    (congrArg (fun registers => registers X86Control.rbp) (X86Saved.stores_registers cpu X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells initial))
+  have notFrame : X86Control.rbp ∉ (NativeFrameJIT.calleeSlots used displacements).map Prod.fst := by
+    rw [NativeFrameJIT.callee_slot_targets]
+    exact fun member => (NativeFrameJIT.callee_domain used X86Control.rbp member).1 rfl
+  have restoreResolved := X86Saved.loads_resolved cpu X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
+    (physical.memory, (physical.contexts cpu).2) notFrame (by intro slot member; rw [frameSame]; exact resolved slot member)
+  have restoreExec := X86Store.physical_execution
+    (X86Program.program_execution cpu restores (physical.memory, (physical.contexts cpu).2) restoreImage restoreFits restoreSeparate restoreResolved)
+  refine ⟨next, (prefixExec.append (X86Store.physical_execution callee.1)).append nativeExit, restoreExec.append nativeExit,
+    .background selector _ resource action True.intro, .background selector _ resource action True.intro,
+    ThreadScheduling.rule_resource_wellformed selector resource wf, nextTyped, nextRelated, nextReady, ?_, pc, ?_, ?_, popped, code,
+    rfl, rfl, rfl, rfl⟩
+  · change NativeCells.Protected regionCells restored.1
+    rw [memory]
+    exact codeSafe
+  · unfold restoredReturnState
+    rw [X86Program.replace_context]
+    exact effects.2.2.1.trans savedRead
+  · unfold restoredReturnState
     rw [X86Program.replace_context]
     exact effects.2.2.2.1.trans slots.2.2
 
