@@ -10652,3 +10652,7 @@ build/run, paper/design edit, audit, extra lane or invented case5 input.
 Native header/save images still phase-specific; concrete verifier/LLVM/JIT/
 relocation/context-switch/privateRAM/fault/I-cache and all five full concrete
 gaps remain open. Foreign kernel checkout untouched.
+
+Full committed-source job1153 / trial1795313472027397112 onc900791b5a
+PASS165targets rc0,02:11:12–02:11:17UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
