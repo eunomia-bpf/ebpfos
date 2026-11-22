@@ -189,9 +189,8 @@ def launch_text(bound, warm, duration):
         # and the WAL are up, so the socket's existence is the readiness
         # signal and costs no failed connection attempt.
         'ready=0',
-        'for attempt in $(/bin/busybox seq 1 900); do',
+        'while /bin/busybox kill -0 "$loader" 2>/dev/null; do',
         '  if [ -S /tmp/pg/socket/.s.PGSQL.5432 ]; then ready=1; break; fi',
-        '  if ! /bin/busybox kill -0 "$loader" 2>/dev/null; then break; fi',
         '  /bin/busybox sleep 0.1',
         'done',
         'echo "$ready" > /output/database-ready',

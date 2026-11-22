@@ -1284,17 +1284,29 @@ def prepare_switch_component(a):
     """Compile discovered operations closures with the existing packager."""
     from runtime.link.components import Components
     from runtime.link.image_source import compile_components
-    from tools import toolchain
     catalog = Components.open(a.switch_catalog)
     out = a.tree/'raw/usecase-applications'/a.run/'component'
     compiler = a.tree/'compiler'
     image = a.tree/'inputs'/(a.image+'.vmlinux')
-    compile_components(catalog, None, out, units=a.tree/'units/compilation.json',
+    entries, native = compile_components(catalog, None, out, units=a.tree/'units/compilation.json',
                        jobs=int(os.environ.get('JOBS', os.cpu_count() or 1)),
                        linker=compiler/'linker', driver=compiler/'driver',
                        codegen=compiler/'bpf-codegen',
-                       packager=toolchain.path('test-component_link-native_component'),
+                       packager=compiler/'native-component',
                        native_image=image, environment={'EBPFOS_TYPE_BTF': str(image)})
+    if a.switch_bind_image:
+        from tools.aot.bind_koperations import TargetBindings, prepare as bind
+        from runtime.link.image import prepare
+        resolver = TargetBindings(image, census=compiler/'census-unit', ids=compiler/'koperation-ids')
+        bound = out/'bound'
+        bind(entries, resolver, bound, codegen=compiler/'bpf-codegen',
+             source_invariants=True, bind_pools=True)
+        entries = json.loads((bound/'entries.json').read_text())
+        operations = out.parent/'operations'
+        prepare([dict(entry, text_target=False) for entry in entries], operations, pack_objects=True)
+        print(json.dumps(dict(package=str(operations/'files.json'), native=native,
+                              image=str(image), publication='pending')))
+        return
     print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
 
 
@@ -1355,6 +1367,8 @@ def main():
                    help='host evidence output or approved component-version directory')
     p.add_argument('--map-create-package', type=Path,
                    help='prepared native/aot package held globally while case4 runs')
+    p.add_argument('--switch-bind-image', action='store_true',
+                   help='bind a newly prepared component to this image and emit its operations-only package')
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
