@@ -1,0 +1,13 @@
+{
+  "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z",
+  "entries": 30738,
+  "verified_entries": 20539,
+  "verified_with_named_notes": 0,
+  "verified_without_named_notes": 20539,
+  "verified_truncated_logs": 0,
+  "verified_log_levels": {
+    "0": 20539
+  },
+  "exact_reliance_counts": null,
+  "limitation": "No complete A-F record in these census rows. Missing notes do not mean no reliance; source-invariant metadata is not a visited option-B use."
+}

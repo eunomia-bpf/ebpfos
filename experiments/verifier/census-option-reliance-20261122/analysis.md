@@ -1,0 +1,78 @@
+# Retained census option reliance
+
+Question: how many verified definitions rely on options A–F, individually and
+in combination, in04-isolation census1802 and03-filesystems census1899?
+
+Setup: kernel c6426300d8. Both normal BPF_PROG_LOAD censuses used the frozen
+6144MiB/4-load-worker/60CPU-second settings.1802 has31,692 entry rows and
+20,980 accepted entries;1899 has30,738 rows and20,539 accepted entries.
+[config.json](config.json) names their raw diagnostics. The shared `tiers`
+reader reuses `runtime_scopes.record_runtime_scopes` and source-name decoding;
+it counts named notes on the entry separately from notes anywhere in its
+loaded program. It does not infer reliance from function names, compiler
+metadata, a rejection class or another function's diagnostic.
+
+Host-only job1926/trial1795317729614249501 returned0. Initial1922 failed at
+the evaluation dispatcher's top-level module import, before reading inputs;
+5752d5a450 fixes the import. The existing measurement-I/O node1927 passed1
+in2.59s, including an actual CLI invocation on a fixture where missing notes,
+verified named notes and notes on a rejected body must stay distinct. No new
+unit-test node, verifier load, guest or build was added to this measurement.
+
+| Option |04 accepted entries with an explicit entry-use note|03 accepted entries with an explicit entry-use note|Actual reliance counts|
+|---|---:|---:|---|
+|A|0|0|unknown|
+|B|0|0|unknown|
+|C|0|0|unknown|
+|D|0|0|unknown|
+|E|0|0|unknown|
+|F|0|0|unknown|
+
+| Accepted-entry combination record |04-isolation|03-filesystems|
+|---|---:|---:|
+|Unrecorded|20,980|20,539|
+|Complete empty combination established|unknown|unknown|
+|Any complete named combination established|unknown|unknown|
+
+These zeros count **observed notes**, not functions that use the options.
+Every accepted entry has a retained diagnostic, stored log_level0 and no
+truncation flag, but its log contains verification statistics rather than the
+named verbose option-use trace. The loader/exporter's statistics-level
+success path does not record that trace; the existing failed-load diagnostic
+retry does. Absence of a note at this verbosity establishes neither an empty
+combination nor independence from an option. All exact-reliance cells therefore
+remain blank in each `options.csv`, rather than reporting zero or assigning all
+accepted functions to the empty set. No complete option record exists in these
+retained census rows.
+
+The parser does find named notes in non-accepted logs. For example:
+
+| Observed combination on rejected load |04-isolation|03-filesystems|
+|---|---:|---:|
+|A|195|167|
+|B|1,474|1,394|
+|C+D|1,003|954|
+|A+B|319|301|
+|A+C+D|185|162|
+|B+C+D|1,288|1,203|
+|A+B+C+D|774|731|
+|No named note recorded|2,927|2,810|
+
+The full `combinations.csv` files retain rejected, incomplete, budget and
+infrastructure rows separately. These notes describe visited parts of failed
+loads, possibly including private subprogram copies; they are not accepted
+definition counts and are never transferred to the successful population.
+
+Option B's source-invariant metadata is present on12,318 accepted04 entries
+and12,007 accepted03 entries, matching each census receipt. This is a
+compiler-metadata presence count. The receipt explicitly states that presence
+is not a visited-use count, so it does not fill the B reliance cell.
+The `verified-*.csv` pages preserve every accepted object's name, diagnostic
+row, stored log level, known notes and metadata flag; each page is below1MB.
+
+Conclusion: the requested successful-definition A–F reliance counts and
+combinations are **not recoverable from these saved logs**. The recorded-note
+counts, complete missing population and metadata-only B counts are published
+without upgrading them into reliance or an unconditional safety proof. No
+kernel instrumentation, gate, replay or paper/design/benchmark change was
+made; the six official coverage definitions and rows are unchanged.

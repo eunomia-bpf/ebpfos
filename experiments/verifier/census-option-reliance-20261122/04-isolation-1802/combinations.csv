@@ -1,0 +1,19 @@
+status,observed_options,entries,record_scope
+budget_exceeded,unrecorded,354,named log notes only; absent notes are unknown
+incomplete,A,3,named log notes only; absent notes are unknown
+incomplete,A+B,2,named log notes only; absent notes are unknown
+incomplete,A+B+C+D,28,named log notes only; absent notes are unknown
+incomplete,A+C+D,1,named log notes only; absent notes are unknown
+incomplete,B,12,named log notes only; absent notes are unknown
+incomplete,B+C+D,9,named log notes only; absent notes are unknown
+incomplete,C+D,16,named log notes only; absent notes are unknown
+incomplete,unrecorded,2122,named log notes only; absent notes are unknown
+rejected,A,195,named log notes only; absent notes are unknown
+rejected,A+B,319,named log notes only; absent notes are unknown
+rejected,A+B+C+D,774,named log notes only; absent notes are unknown
+rejected,A+C+D,185,named log notes only; absent notes are unknown
+rejected,B,1474,named log notes only; absent notes are unknown
+rejected,B+C+D,1288,named log notes only; absent notes are unknown
+rejected,C+D,1003,named log notes only; absent notes are unknown
+rejected,unrecorded,2927,named log notes only; absent notes are unknown
+verified,unrecorded,20980,named log notes only; absent notes are unknown
