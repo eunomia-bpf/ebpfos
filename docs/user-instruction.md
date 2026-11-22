@@ -1985,3 +1985,9 @@ Recorded 2026-11-21, directly in the KOPS session:
 > Continue your task. Read your notes file first.
 
 Applied: KOPS read its latest cont.md entries first and continued the existing formal correspondence proofs.
+
+Recorded 2026-11-22 about 02:55 UTC, on the coordinator's report that the remaining bridges (the JIT C code emitting the modelled bytes, the compiler, ELF loading, the verifier C code, context switch, instruction caches) were still named premises:
+
+> 还缺：真实的 JIT C 代码（bpf_jit_comp.c）确实发出了这些字节。... 编译器、ELF 加载、verifier 的 C 代码、真实上下文切换、icache 也都还是有名字的前提??? 到底哪些是必要的??? 说说?
+
+Applied: formal/design.md decides what is necessary. Guarantees 1-7 on the calculus with the composition theorem for the eBPFOS instance, the code mapping, mixed trust with the trusted and native components as named assumptions, and guarantee 8 as worded (memory safety from the verifier, source refinement by translation validation and differential effects). The JIT byte emission, LLVM, ELF loading, the verifier C code, context switch and caches are the trusted base, named once in mapping.md, and stop being proof targets. KOPS's brief changed accordingly (one top-level theorem for guarantees 1-7 on the concurrent machine, the trusted-base table, then 8(b)). Of the coordinator's five gaps of 2026-11-21, the fifth (trusted and native code only as premises) is the design's mixed trust and was wrongly listed as a gap.
