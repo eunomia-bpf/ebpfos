@@ -226,11 +226,15 @@ decoder and fetched-byte proofs in `TypedCalls`/`InterleavedCalls`.
 `FieldProgram.matched_position_execution` retains each logical thread's source
 PC plus remaining code length through the same matched migrations and data
 events. `FrameGlobal.captured_prologue` exposes source body segments and that
-position invariant. `captured_migrating_roundtrip` now takes actual raw source
-CALL/EXIT images at base plus eight times the instruction index, derives the
-EXIT location, and returns exact matched source segments and decoded boundary
-effects. The migrating body now reuses `FieldJIT.ByteStep` on that SAME source
-image. `FieldJIT.byte_context_extent` and `byte_execution_positions` derive
+position invariant. `captured_migrating_roundtrip` takes one whole source
+`Scalar.Image`, valid instruction records and indexed CALL/EXIT layout facts.
+`image_fetched_index/image_decoded_index` derive actual indexed source bytes
+and decoder results. Initial all-CPU field windows remain explicit static
+coverage. `FieldJIT.ImageWindow` and its preservation lemmas prove every
+reachable remaining field head stays inside the finite image. The roundtrip
+returns those prefix fetches, the derived EXIT location, exact matched source
+segments and decoded boundary effects. Its body reuses `FieldJIT.ByteStep` on
+that same source image. `FieldJIT.byte_context_extent` and `byte_execution_positions` derive
 finite-history cursor/source-PC correspondence for every CPU, using the
 generic context-route inverse. The old `positionCPU` name aliases that route.
 Initial cursor positions derive from the captured prologue's source entry

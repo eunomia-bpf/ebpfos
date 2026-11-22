@@ -165,6 +165,29 @@ theorem image_instruction (memory : Bytes.Memory) (pc : Nat) (earlier later : Pr
   fetched_instruction memory _ raw valid
     (image_head memory _ raw later (image_suffix memory pc earlier (raw :: later) image))
 
+/-- Indexed source records in the SAME initial program image supply their
+actual eight bytes. Instruction indices and byte addresses stay distinct. -/
+theorem image_fetched_index (memory : Bytes.Memory) (pc : Nat) (program : Program) (index : Nat) (raw : Instruction)
+    (image : Image memory pc program) (found : program[index]? = some raw) :
+    Fetched memory (pc + 8 * index) raw := by
+  induction program generalizing pc index with
+  | nil => simp at found
+  | cons first rest ih =>
+    cases index with
+    | zero =>
+      have same : first = raw := by simpa using found
+      subst first
+      simpa using image_head memory pc raw rest image
+    | succ index =>
+      have later : rest[index]? = some raw := by simpa using found
+      have fetched := ih (pc + 8) index (image_tail memory pc first rest image) later
+      simpa only [Nat.mul_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using fetched
+
+theorem image_decoded_index (memory : Bytes.Memory) (pc : Nat) (program : Program) (index : Nat) (raw : Instruction)
+    (image : Image memory pc program) (found : program[index]? = some raw) (valid : Encodable raw) :
+    instructionAt memory (pc + 8 * index) = raw :=
+  fetched_instruction memory _ raw valid (image_fetched_index memory pc program index raw image found)
+
 def move (wide : Bool) (value : Nat) : Instruction :=
   ⟨if wide then 0xb7 else 0xb4, 0, 0, 0, value⟩
 def exit : Instruction := ⟨0x95, 0, 0, 0, 0⟩

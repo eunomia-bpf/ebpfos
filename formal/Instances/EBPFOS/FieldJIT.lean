@@ -402,6 +402,27 @@ theorem advance_other (s : Located) (cpu other : Nat) (instruction : FieldProgra
     (rest : List FieldProgram.Instruction) (different : other ≠ cpu) :
     (advance s cpu instruction rest).1 other = s.1 other := by simp [advance, put, different]
 
+/-- Initial finite artifact coverage, carried only by proof cursors. No
+range test is inserted into the original field/environment/migration steps. -/
+def ImageWindow (base count : Nat) (s : Located) : Prop :=
+  ∀ cpu, ∃ index, s.1 cpu = base + 8 * index ∧ index + (s.2.contexts cpu).1.length ≤ count
+
+theorem advance_image_window (s : Located) (cpu : Nat) (instruction : FieldProgram.Instruction)
+    (rest : List FieldProgram.Instruction) (base count : Nat)
+    (head : (s.2.contexts cpu).1 = instruction :: rest) (initial : ImageWindow base count s) :
+    ImageWindow base count (advance s cpu instruction rest) := by
+  intro other
+  by_cases same : other = cpu
+  · subst other
+    obtain ⟨index, cursor, room⟩ := initial cpu
+    refine ⟨index + 1, ?_, ?_⟩
+    · simp [advance, put, cursor, Nat.mul_add, Nat.add_assoc]
+    · change index + 1 + (put s.2.contexts cpu _ cpu).1.length ≤ count
+      simp only [put, if_pos rfl, ite_true]
+      simp only [head, List.length_cons] at room
+      omega
+  · simpa [advance, X86Program.consume, put, same] using initial other
+
 theorem relocate_twice (s : Located) (one two : Nat) : relocate (relocate s one two) one two = s := by
   apply Prod.ext
   · funext cpu
@@ -513,6 +534,43 @@ theorem byte_execution {memory schema live before after trace}
 theorem byte_run {memory schema live} (states : Nat → Located) (labels : Nat → Option X86Program.ScheduledEvent)
     (actual : Run (ByteStep memory schema live) states labels) :
     Run (CertifiedStep schema live) (fun turn => (states turn).2) labels := fun turn => byte_step (actual turn)
+
+theorem image_window_step {memory schema live before after event} (base count : Nat)
+    (actual : ByteStep memory schema live before event after) (initial : ImageWindow base count before) :
+    ImageWindow base count after := by
+  cases actual with
+  | load16 cpu authority types target register offset cell rest head certificate =>
+    exact advance_image_window before cpu _ rest base count head initial
+  | store16 cpu authority types source register offset cell rest head certificate registers code =>
+    exact advance_image_window before cpu _ rest base count head initial
+  | environment => exact initial
+  | migration one two => exact fun cpu => initial (ThreadScheduling.swap one two cpu)
+
+theorem image_window_execution {memory schema live before after trace} (base count : Nat)
+    (actual : Execution (ByteStep memory schema live) before trace after) (initial : ImageWindow base count before) :
+    ImageWindow base count after := by
+  induction actual with
+  | nil => exact initial
+  | cons first rest ih => exact ih (image_window_step base count first initial)
+
+/-- Any remaining field head lies inside the SAME finite program image and
+decodes to its actual indexed source record. ELF/image association remains
+an input, as do the existing per-field typed/address certificates. -/
+theorem image_window_instruction (memory : Bytes.Memory) (base : Nat) (program : Scalar.Program)
+    (image : Scalar.Image memory base program) (valid : ∀ raw ∈ program, Scalar.Encodable raw)
+    (s : Located) (window : ImageWindow base program.length s) (cpu : Nat) (remaining : (s.2.contexts cpu).1 ≠ []) :
+    ∃ index raw, index < program.length ∧ s.1 cpu = base + 8 * index ∧ program[index]? = some raw ∧
+      Scalar.Fetched memory (s.1 cpu) raw ∧ Scalar.instructionAt memory (s.1 cpu) = raw := by
+  obtain ⟨index, cursor, room⟩ := window cpu
+  have positive := List.length_pos_iff.mpr remaining
+  have small : index < program.length := by omega
+  have found : program[index]? = some program[index] := by simp [small]
+  have member : program[index] ∈ program := List.getElem_mem small
+  refine ⟨index, program[index], small, cursor, found, ?_, ?_⟩
+  · rw [cursor]
+    exact Scalar.image_fetched_index memory base program index _ image found
+  · rw [cursor]
+    exact Scalar.image_decoded_index memory base program index _ image found (valid _ member)
 
 /-- Compatibility name for the original global context route. -/
 abbrev positionCPU := X86Program.contextCPU

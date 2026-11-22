@@ -4150,6 +4150,79 @@ Full committed-source job1152 / trial1795312851301798730 on 0eaa4d7597
 PASS: 165 targets, returncode 0, 2026-11-22 02:00:51–02:00:52 UTC,
 same incremental tree. Exact own request/receipt/worker confirmed before push.
 
+## One finite initial source image and bounded field fetches (2026-11-22)
+
+captured_migrating_roundtrip now takes ONE Scalar.Program and initial
+Scalar.Image sourceMemory sourceBase sourceProgram, instead of independent
+CALL/EXIT Fetched premises. The actual CALL/EXIT source records are named by
+getElem? layout facts at the original caller instruction index and the already
+derived source target + callee field count. Scalar.image_fetched_index derives
+their exact eight bytes from the original image codec; image_decoded_index
+also derives the actual instructionAt result for encodable records. Existing
+source boundary effects are instantiated with those derived fetches. The
+separate CALL immediate-width premise was removed too: it follows from the
+valid program records and the actual indexed CALL record.
+
+The finite source program/image, record validity, source-relative CALL target
+and indexed boundary layout are explicit artifact interfaces. They do not
+establish LLVM/JIT C correctness or ELF extraction/loading identity. No hash,
+identity gate, parser, validator or runtime check was introduced. The original
+sourceMemory is still the ONE immutable artifact used by every ByteStep body
+instruction, the actual CALL and the actual EXIT.
+
+Initial all-CPU field-window coverage is now explicit: each initial source
+entry instruction index plus that CPU's installed remaining field count lies
+inside sourceProgram.length. The called CPU uses the selected callee target
+and field count; other CPUs use their original source PCs and native remaining
+field counts. FieldJIT.ImageWindow records a byte cursor = base + 8 * index
+and index + remaining count ≤ finite program length. It is proof-only range
+evidence, with no test inserted into a step. advance_image_window,
+image_window_step and image_window_execution derive its preservation under
+the OLD consume/advance, environment and context migration effects. No terminal
+or per-step cursor-range predicate is assumed.
+
+image_window_instruction then proves that any remaining field head in such a
+state has an IN-BOUNDS program index, the actual indexed record, its original
+eight-byte fetch, and instructionAt equal to that record. The record validity
+premise matters: Scalar.Instruction uses Nat/Int fields, while the encoded
+image uses fixed-width fields. Source code annotation/certificate evidence is
+still supplied by the original byte-bound relation; opcode layout alone does
+not prove types, lifetime, authority or execution of an actual compiler.
+
+The full roundtrip preserves all previous native/source/capture/owner/position
+results and now returns final body ImageWindow plus indexed fetch evidence
+for EVERY reachable finite field prefix from the same initial installed body.
+This property uses the same actual byte-step relation and source artifact,
+not a separately selected execution. It applies only when a field head remains;
+no fetch past the image is inferred from a one-past end cursor. The source EXIT
+is separately present by its indexed layout fact. The final caller field
+continuation's future raw execution and other instruction forms are not added
+to the theorem by this body-window result.
+
+All signed16 aligned64 field certificates, native images/code coverage, source
+annotations, live/type/authority facts, code/header/callee-slot writer relies,
+actual scheduled body histories and SAME original owner publication remain
+explicit. Native header/save fetch images are still phase-specific. Real
+verifier/LLVM/JIT/relocation/context-switch/private-stack/fault/I-cache bridges
+remain open, as do the five full concrete gaps. No image/kernel/native/guest/
+census build/run, product check/gate/refusal, paper/design edit or audit.
+
+Focused Instances.EBPFOS.Scalar/FieldJIT/FrameRoundTrip --wfail PASS with
+existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Adds six instance theorems,
+total 163 Lean files / 1665 theorem+lemma declarations. Full committed-source
+validation follows before publication. All rows use these focused targets and
+the complete Replacement build.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `EBPFOS.Scalar.image_fetched_index` | `Instances/EBPFOS/Scalar.lean` | The original finite program image supplies the actual eight bytes at any indexed record. | Initial actual image and record lookup; no extraction/compiler proof. |
+| `EBPFOS.Scalar.image_decoded_index` | same | The original decoder returns that exact source record. | The same image/lookup and Encodable record. |
+| `EBPFOS.FieldJIT.advance_image_window` | `Instances/EBPFOS/FieldJIT.lean` | One original field retirement preserves initial finite source-image coverage. | Actual initial head/window; proof-only cursor bookkeeping. |
+| `EBPFOS.FieldJIT.image_window_step` | same | Field/environment/migration steps preserve that window on every CPU. | The existing ByteStep and initial coverage; no new step premise. |
+| `EBPFOS.FieldJIT.image_window_execution` | same | The same finite history retains image coverage at its endpoint and any reachable prefix. | Actual byte-bound history and initial window only. |
+| `EBPFOS.FieldJIT.image_window_instruction` | same | Remaining field head has an in-image indexed record, real fetch and exact decoder result. | Initial image, valid records, derived window and nonempty remaining fields. |
+| `EBPFOS.FrameRoundTrip.captured_migrating_roundtrip` (extended) | `Instances/EBPFOS/FrameRoundTrip.lean` | One source image derives CALL/EXIT fetches and immediate width; every reachable body prefix has bounded indexed source fetches, with all prior roundtrip results retained. | Named finite image/record/layout/initial field-window interfaces and old certificate/native/TSO/fence assumptions; concrete compiler/hardware bridges open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

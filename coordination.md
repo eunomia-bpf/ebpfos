@@ -10627,3 +10627,28 @@ case5 input; foreign kernel checkout untouched.
 Full committed-source job1152 / trial1795312851301798730 on0eaa4d7597
 PASS165targets rc0,02:00:51–02:00:52UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+
+## KOPS: one initial finite source image for the migrating roundtrip, 2026-11-22
+
+Added six instance theorems, 163 Lean files /1665 theorem+lemma. The same
+whole Scalar.Image plus valid records and CALL/EXIT index layout now derive
+both boundary fetches; independent sourceCallImage/sourceExitImage and CALL
+immediate-width inputs removed. The width follows from the actual valid CALL
+record. CALL, field body and EXIT still use ONE immutable sourceMemory.
+Initial per-CPU field-window coverage is explicit. Proof-only ImageWindow and
+old consume/advance/environment/migration effects derive coverage through any
+finite prefix. Every reachable remaining field head now has a bounded image
+index, exact source record, real eight-byte fetch and original decoder result.
+No per-step/end cursor bound or second schedule is supplied. Full roundtrip
+returns those prefix fetches/final body window and retains all previous exact
+source/native/physical/capture/owner/position properties.
+Focused EBPFOS.Scalar/FieldJIT/FrameRoundTrip --wfail PASS; mapping code/test/
+gap rows and code-map updated. Full committed-source validation follows.
+Artifact/record/layout/initial-window and old source/native certificate/image/
+slot/type/writer/fence interfaces remain named. No product validator/check/
+gate/refusal/parser/identity binding; no image/kernel/native/guest/census
+build/run, paper/design edit, audit, extra lane or invented case5 input.
+Native header/save images still phase-specific; concrete verifier/LLVM/JIT/
+relocation/context-switch/privateRAM/fault/I-cache and all five full concrete
+gaps remain open. Foreign kernel checkout untouched.
