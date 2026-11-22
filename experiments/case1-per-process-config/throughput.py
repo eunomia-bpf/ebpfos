@@ -227,7 +227,7 @@ def files_for(tree, raw, folder, bound):
     return files
 
 
-def run_arm(tree, raw, arm, boots, warm, duration):
+def run_arm(tree, raw, arm, boots, warm, duration, image='native'):
     from tools.kvm_guest import guest
     rows = []
     for index in range(boots):
@@ -236,11 +236,11 @@ def run_arm(tree, raw, arm, boots, warm, duration):
         bound = ARMS[arm]['bind']
         (folder/'launch.sh').write_text(launch_text(bound, warm, duration))
         files = files_for(tree, raw, folder, bound)
-        guest(folder, folder/'run', tree/'inputs/native.bzImage', files,
+        guest(folder, folder/'run', tree/('inputs/'+image+'.bzImage'), files,
               (folder/'launch.sh').read_text(), SCOPE, memory_mib=GUEST_MIB,
               kernel_args='pti=off',
               retire_staging=True,
-              staging_root=Path('/var/tmp/case1-throughput-staging')/arm/('boot-%02d' % index))
+              staging_root=Path('/var/tmp/case1-throughput-staging')/image/arm/('boot-%02d' % index))
         publication = folder/'run'/SCOPE/'publication.json.gz'
         measured = window(folder, 'database')
         row = dict(arm=arm, boot=index, warm_rate=read_rate(folder, 'database-warm'),
@@ -319,6 +319,7 @@ def main():
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--arms', default='machine,process')
     parser.add_argument('--boots', type=int, default=3)
+    parser.add_argument('--image', choices=('native', 'aot'), default='native')
     parser.add_argument('--warm', type=int, default=10)
     parser.add_argument('--duration', type=int, default=30)
     parser.add_argument('phase', nargs='?', default='run',
@@ -338,7 +339,8 @@ def main():
     kept = [row for row in csv.DictReader(path.open()) if row['arm'] not in set(arms)] \
         if path.is_file() else []
     rows = kept + [row for arm in arms
-                   for row in run_arm(tree, raw, arm, args.boots, args.warm, args.duration)]
+                   for row in run_arm(tree, raw, arm, args.boots, args.warm, args.duration,
+                                      args.image)]
     write_csv(path, rows)
     for row in summarize(raw):
         print(json.dumps(row), flush=True)

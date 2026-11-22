@@ -292,7 +292,7 @@ def launch(arm):
     else:
         selected = ('/image-link --result /output/publication.json '
                     '--cgroup /sys/fs/cgroup/selected /candidate/image.tsv '
-                    '-- /workload selected > /output/selected.csv '
+                    '-- ' + worker + ' selected > /output/selected.csv '
                     '2> /output/selected.stderr\necho $? > /output/selected.rc\n')
     return SETUP + peer + selected + '/bin/busybox dmesg > /output/dmesg\nexit 0\n'
 
@@ -361,11 +361,11 @@ def staged_files(tree, config, usecase=None):
             for name, source in json.loads((export/'files.json').read_text()).items()}
 
 
-def run_arm(tree, raw, arm, boots):
+def run_arm(tree, raw, arm, boots, image='native', workload_binary=None):
     from tools.kvm_guest import guest
     config = json.loads((HERE/'config.json').read_text())
     kind = ARMS[arm].get('workload', 'maps')
-    binary = workload(raw, kind)
+    binary = workload_binary if workload_binary is not None else workload(raw, kind)
     script = launch(arm)
     rows = []
     for index in range(boots):
@@ -380,9 +380,9 @@ def run_arm(tree, raw, arm, boots):
         # console_loglevel` (kernel/printk/printk.c:1289), so the console has
         # to be above 4 for that line to appear at all.
         kernel_args = 'pti=off' + (' loglevel=7' if ARMS[arm].get('loglevel') else '')
-        guest(folder, folder/'run', tree/'inputs/native.bzImage', files, script,
+        guest(folder, folder/'run', tree/('inputs/'+image+'.bzImage'), files, script,
               'case1', kernel_args=kernel_args, retire_staging=True,
-              staging_root=Path('/var/tmp/case1-staging')/arm/('boot-%02d' % index))
+              staging_root=Path('/var/tmp/case1-staging')/image/arm/('boot-%02d' % index))
         rows.append(read_boot(folder))
     return rows
 
@@ -558,6 +558,9 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--boots', type=int, default=1)
+    parser.add_argument('--image', choices=('native', 'aot'), default='native')
+    parser.add_argument('--workload-binary', type=Path,
+                        help='reuse the retained userspace workload without compiling')
     parser.add_argument('--arms', default='machine-off,process-on')
     parser.add_argument('--label', help='the run folder; default is the UTC time')
     parser.add_argument('phase', nargs='?', default='run',
@@ -580,7 +583,8 @@ def main():
         for arm in summarize(raw):
             print(json.dumps(arm), flush=True)
         return
-    rows = [row for arm in arms for row in run_arm(tree, raw, arm, args.boots)]
+    rows = [row for arm in arms for row in run_arm(
+        tree, raw, arm, args.boots, args.image, args.workload_binary)]
     for row in rows:
         print(json.dumps(row), flush=True)
     # Arms are run in batches (a boot takes minutes), so a batch replaces its

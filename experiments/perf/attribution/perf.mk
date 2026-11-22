@@ -1,6 +1,17 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-case1-config perf-case1-throughput
+# Retained components and userspace binary; these targets perform no codegen.
+perf-case1-config:
+	$(PYTHON) experiments/case1-per-process-config/runner.py --tree $(T) \
+	 --raw $(T)/raw/case1/$(PERF_RUN) --image $(or $(PERF_CASE1_IMAGE),native) \
+	 --arms $(PERF_CASE1_ARM) --boots 7 \
+	 --workload-binary $(T)/raw/case1/20261117/workload-maps.bin run
+perf-case1-throughput:
+	$(PYTHON) experiments/case1-per-process-config/throughput.py --tree $(T) \
+	 --raw $(T)/raw/case1/$(PERF_RUN) --image $(or $(PERF_CASE1_IMAGE),native) \
+	 --arms $(PERF_CASE1_ARM) --boots 3 --warm 10 --duration 30 run
 .PHONY: perf-workload-tools perf-workload-products
 perf-workload-tools:
 	+$(MAKE) MAKEFILES= -j$(or $(JOBS),$(shell nproc)) -f $(CURDIR)/experiments/perf/attribution/perf.mk T=$(T) perf-workload-products
