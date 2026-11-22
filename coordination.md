@@ -10825,3 +10825,16 @@ PASS165targets rc0,02:54:55–02:54:56UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push. Publisher and selector/
 scheduler results in the five-gap ledger are separate partial results, not
 one proved native publication/selection/all-retained-return execution.
+
+During final integration, remote a9cba5da72/5083c36565 supplied the later
+operator scope corrections (recorded about02:55/03:05UTC). Both remote entries
+and the earlier02:45 request were preserved in user-instruction.md, in dated
+order, resolving only their append conflict. The latest scope is FOUR paper
+abstract claims on the concurrent/deferred-work MODEL, with named premises
+and one paper mapping table. Allocator/root discovery, translation validation,
+JIT/compiler/loader/verifier-C/context-switch/cache implementation proofs are
+outside this task; trusted/native contracts are mixed trust, not a fifth
+proof defect. This turn's already proved requested frame results remain;
+no further bridge expansion follows. Mapping records the scope distinction
+and one trusted-dependency table; paper/design untouched. Canonical rebased
+source will be validated before publication.
