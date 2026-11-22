@@ -3231,6 +3231,113 @@ All rows use those focused targets and the full Replacement proof build.
 | `EBPFOS.FrameGlobal.scheduled_return` | same | Original saved-frame EXIT derives caller continuation, whole relatedness/typing/readiness and frame pop. | Named word/image/ABI interfaces plus original source frame and code/return-site binding. |
 | `EBPFOS.FrameGlobal.captured_memory_return` | same | Actual prefix/body derives both saved words and final images, then both captured return modes restore same-global caller with exact metadata. | Initial images and physical body/writer/frame/ABI interfaces; recursive controller and real compiler/switch remain open. |
 
+## Proof increment: physical callee saves, body retention and restore LOADs (2026-11-22)
+
+The new general Core.X86Saved module reuses X86Load.Slot, the existing
+X86Program instruction sum, run/trace, physical memory and fetched-step proof.
+stores/loads only build annotated old STORE/LOAD lists; they introduce no new
+interpreter, memory machine, scheduler or product code path. Core root imports
+the module, and the existing NativeFrameJIT instance imports it directly.
+
+stores_registers/resolved/read_away/saved prove the actual save-list effects.
+Every saved word is established in the original owner's FIFO. Existing pending
+owner writes may be arbitrary; only other CPUs initially avoid the save region.
+Aliasing save slots are allowed when the saved values agree; the explicit
+address/value consistency premise is proof evidence, not a new uniqueness or
+admission test. stores_other_protected then retains original other-CPU isolation.
+body_saved and body_saved_run retain every established word across arbitrary
+original physical TSO finite histories and infinite WithIdle runs. Owner
+flushes, all other physical CPU events and real idles are allowed. Every new
+writer avoids the saved region. No empty queue, sequential consistency,
+fairness, eventual body completion or drain premise is introduced.
+
+loads_view equates the restored DATA view with the OLD X86Load.restore
+snapshot interpreter and proves the physical memory machine is unchanged.
+The snapshot reader is refreshed from that same physical CPU FIFO; it is not a
+second memory or writer. loads_saved derives the old Saved relation from real
+forwarded slot reads and resolved base/displacement addresses. loads_resolved
+uses actual frame-register preservation; loads_registers reuses the existing
+restore_registers theorem for selected and nonselected register effects.
+physical_restore combines actual fetched save instructions, arbitrary physical
+body and actual fetched restore instructions. Saved values at restore entry
+are DERIVED from the saves/body, not a post-body Saved-word premise. Initial
+save and pre-restore code images/Fits/Separated and actual slot meaning remain
+explicit compiler/frame interfaces. It does not yet derive all those images
+from one complete prologue/body/epilogue image.
+
+Unwritten is a predicate on actual field instruction DESTINATIONS: STORE
+changes no register, and LOAD may overwrite its real destination. It is not a
+desired before/after register equality. next_unwritten and the finite/infinite
+interleaved proofs derive register retention from this initial code property.
+Remaining code retains the property as instructions retire. Original physical
+environment events may interleave individually; these change no local register.
+This describes a local context with arbitrary shared-memory concurrency, not
+the implementation of a physical context switch or a logical migration.
+
+NativeFrameJIT.call_frame_callee_registers derives the initial R6..R9 bits
+from actual CALL and ordinary PUSH/COPY header effects. The new
+physical_callee_execution then covers EVERY used-mask using the EXISTING
+compact calleeSlots order. Selected registers restore their actual prefix
+values from real saved words. For nonselected registers, the actual body
+instruction list must avoid those destinations; interleaved_unwritten_execution
+derives unchanged bits. A used-mask alone is never promoted to that fact.
+The frame register is likewise preserved from actual body destinations.
+Original Ready and the same actual body history derive every body fetch and
+physical step. The resulting single physical execution contains the fetched
+save STORE list, arbitrary field/TSO body trace and fetched restore LOAD list.
+ALL four R6..R9 equal their save-entry bits; physical memory is the actual body
+endpoint, flags retain body values, the restore PC advances by real byte length,
+and nonselected registers retain their body bits. No four desired post-body
+register equalities are supplied to this theorem.
+
+Scope is the ordinary incoming-RBP save area. Exact encoded displacements,
+aligned cell annotations, alias/value consistency, code images, initial body
+Ready, original pending/writer isolation and unused-register destination facts
+remain explicit. Real stack allocation and RSP alignment, realigned R12 save
+order/base, compiler used-mask discovery/emission, native faults/I-cache and
+local-stack RAM representation remain unproved. The generic module supports
+other slot lists but this theorem does not claim the full realignment prefix.
+
+The preceding FrameGlobal captured-return wrapper still names its four-register
+ABI interface. This increment proves ordinary physical save/body/restore facts
+that can discharge it, but has NOT yet connected that restoration to source
+EXIT. The source/native body relation must be taken BEFORE native callee LOADs:
+source EXIT restores R6..R10 atomically, whereas native LOADs change those bits
+before LEAVE/RET. Assuming the old body relation at that native intermediate
+state would hide this mismatch. Next join the whole restore/LEAVE/RET fragment
+to the original source EXIT and same-global caller continuation, preserving the
+actual body's R0..R5 values. No full concrete correspondence gap is closed.
+
+Focused Core.X86Saved/Instances.EBPFOS.NativeFrameJIT --wfail PASS on existing
+Lean4.19.0 with ELAN_HOME=/workspaces/elan. Full committed-source confirmation
+is recorded after the queued build. Adds 18 theorems (16 X86Saved, 2 NativeFrameJIT),
+total 162 Lean files / 1579 theorem and lemma declarations. No third-party
+libraries, project axioms or sorry; no runtime check/gate/refusal/fence, image/
+kernel/native/guest/census build or run, paper/design edit, audit or extra lane.
+
+All rows use those focused targets and the full Replacement proof build.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `X86Saved.stores_registers` | `Core/X86Saved.lean` | Actual old STORE-list semantics preserve every source register. | Register source reads are architectural old STORE effects. |
+| `X86Saved.stores_resolved` | same | Initial slot address meanings derive every save instruction's resolved cell. | Actual frame/base/displacement and aligned cell annotation. |
+| `X86Saved.stores_read_away` | same | Owner STORE list leaves any other forwarded word unchanged. | Every save cell differs from that word. |
+| `X86Saved.stores_saved` | same | Save list establishes every prefix register value in the actual owner FIFO. | Aliasing cells must save equal bits; no empty owner FIFO. |
+| `X86Saved.stores_other_protected` | same | Owner saves retain original other-CPU pending-writer isolation. | Initial isolation; arbitrary old owner writes allowed. |
+| `X86Saved.loads_view` | same | Physical LOAD-list view equals old snapshot restore over same FIFO bytes, with unchanged physical memory. | Old fault-free LOAD semantics; no separate memory writer. |
+| `X86Saved.loads_saved` | same | Real forwarded slot reads derive old byte-level Saved predicate. | Resolved addresses and actual word-read facts from prefix/body proof. |
+| `X86Saved.loads_resolved` | same | Restore base stays fixed and every LOAD cell is resolved. | Frame register is not a restored destination; initial slot meaning. |
+| `X86Saved.loads_registers` | same | Actual physical LOAD list restores selected targets and frames all other registers. | Real saved reads, slot meanings and nonoverwritten frame register. |
+| `X86Saved.body_saved` | same | Every prefix-established word survives arbitrary original finite physical history. | Initial other-CPU isolation and all actual saved-region writers. |
+| `X86Saved.body_saved_run` | same | Every saved word survives at every turn of same infinite physical WithIdle run. | Same-start actual run and all-turn writer rely; no liveness. |
+| `X86Saved.next_unwritten` | same | Native field instruction retains a register outside its actual destination. | Destination predicate, not post-state bits. |
+| `X86Saved.interleaved_unwritten_step` | same | Real instruction/environment step retains register and remaining-code property. | Initial code destination property; local native context. |
+| `X86Saved.interleaved_unwritten_execution` | same | Arbitrary finite field/physical interleavings retain unused register. | Initial code property and same actual local-context history. |
+| `X86Saved.interleaved_unwritten_run` | same | Every infinite field/physical turn retains unused register. | Same run and initial destination property; no actual context-switch proof. |
+| `X86Saved.physical_restore` | same | Fetched STOREs/body/LOADs derive saved words and physical restore effects. | Named images/addresses/writers/frame contract; no Saved-word postcondition premise. |
+| `EBPFOS.NativeFrameJIT.call_frame_callee_registers` | `Instances/EBPFOS/NativeFrameJIT.lean` | Actual CALL/header supply original caller R6..R9 bits at save entry. | Ordinary header endpoint; later real stack-allocation prefix remains separate. |
+| `EBPFOS.NativeFrameJIT.physical_callee_execution` | same | Every compact used-mask yields one actual save/body/restore execution and all four initial callee-register bits. | Slot/image/type-free frame meaning, actual body Ready/writers and static unused-destination evidence; source EXIT glue remains open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

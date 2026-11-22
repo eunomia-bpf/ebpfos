@@ -159,6 +159,17 @@ epilogue fetches and both saved words; the original scheduler commit gives the
 whole source relation. Both captured modes retain exact task/queue/root/lease
 records. R6..R9 bit preservation is a separately named, still undischarged ABI
 condition; real save/restore instructions and local-stack RAM remain open.
+`formal/Core/X86Saved.lean` adds generic saved-slot proofs over the EXISTING
+X86Program STORE/LOAD lists, run/trace and fetched-step theorem. It derives
+FIFO saved values, finite/infinite retention and physical restoration, and
+frames unused registers from actual field instruction destinations.
+`NativeFrameJIT.physical_callee_execution` instantiates every used-mask in the
+existing compact slot order, deriving R6..R9 from actual STORE/body/LOAD
+execution. The caller prefix supplies their initial bits. Ordinary incoming-RBP
+slots, images, alias/value consistency and writer/unused-destination evidence
+remain explicit. This proof has not yet joined restoration to the captured
+source EXIT: source relatedness must refer to the body state BEFORE native
+restoration. Realignment, actual JIT emission and local-stack RAM remain open.
 
 ## Compiler
 

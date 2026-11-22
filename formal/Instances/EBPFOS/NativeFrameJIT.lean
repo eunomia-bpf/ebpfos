@@ -1,4 +1,4 @@
-import Core.X86Load
+import Core.X86Saved
 import Instances.EBPFOS.ExitJIT
 
 namespace Replacement.EBPFOS.NativeFrameJIT
@@ -164,5 +164,85 @@ theorem source_frame_execution (used : Fin 4 → Bool) (displacements : Fin (cal
     (slots_saved used displacements realigned (if realigned then 8 else localBytes)
       s.memory (s.registers X86Control.rbp) expected meaning saved savedR12)
     frame returnAddress loadFetched exitFetched
+
+/-- CALL and the ordinary header alter only RSP/RBP. This gives initial
+callee-save bits from the actual prefix, not a post-body register oracle. -/
+theorem call_frame_callee_registers (physical : NativeCells.Machine) (cpu : Nat) (caller : X86Immediate.Machine)
+    (offset : BitVec 32) (saved ret : NativeCells.Cell) (register : Fin 11)
+    (lower : 6 ≤ register.val) (upper : register.val < 10) :
+    (X86Store.callFrame physical cpu caller offset saved ret).2.registers (ImmediateJIT.registerMap register) =
+      caller.registers (ImmediateJIT.registerMap register) := by
+  have domain : ∀ r : Fin 11, 6 ≤ r.val → r.val < 10 → ImmediateJIT.registerMap r ≠ X86Control.rbp := by decide
+  have notFrame := domain register lower upper
+  have notStack := ImmediateJIT.register_map_not_rsp register
+  have header := congrArg (fun registers => registers (ImmediateJIT.registerMap register))
+    (X86Store.frame_header_effects (X86Store.callIssue physical cpu caller offset ret).1 cpu
+      (X86Store.callIssue physical cpu caller offset ret).2 saved).2.1
+  simpa [X86Store.callFrame, put, notFrame, notStack, X86Store.callIssue, X86Store.view] using header
+
+/-- All masks use the existing compact calleeSlots order. Actual STOREs,
+arbitrary fetched field/TSO body interleavings and actual restore LOADs derive
+ALL four callee-register values. Unselected registers are framed from actual
+body destinations; no desired post-body four-register equality is supplied.
+This is the ordinary incoming-RBP save area, without the realignment prefix. -/
+theorem physical_callee_execution (used : Fin 4 → Bool)
+    (displacements : Fin (callees used).length → Displacement)
+    (cells : Slot → NativeCells.Cell) (cpu : Nat) (initial after : X86Program.State)
+    (bodyProgram remaining : List X86Program.Instruction) {trace}
+    (consistent : ∀ one ∈ calleeSlots used displacements, ∀ two ∈ calleeSlots used displacements,
+      cells one = cells two → initial.2.registers one.1 = initial.2.registers two.1)
+    (resolved : ∀ slot ∈ calleeSlots used displacements,
+      initial.2.registers X86Control.rbp + slot.2.value = NativeCells.address (cells slot))
+    (safe : NativeCells.OtherProtected (X86Saved.region (calleeSlots used displacements) cells) cpu initial.1)
+    (saveImage : X86Program.Image cpu (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial)
+    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial.2.pc)
+    (saveSeparate : X86Program.Separated initial.2.pc (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells))
+    (bodyReady : X86Program.Ready id cpu
+      (bodyProgram, X86Program.run cpu (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial))
+    (body : Execution (X86Program.InterleavedStep id cpu)
+      (bodyProgram, X86Program.run cpu (X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells) initial)
+      trace (remaining, after))
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written
+      (NativeCells.Away (X86Saved.region (calleeSlots used displacements) cells)) (some (NativeCells.logicalEvent event)))
+    (frameUntouched : ∀ instruction ∈ bodyProgram, X86Saved.Unwritten X86Control.rbp instruction)
+    (unusedUntouched : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+      ImmediateJIT.registerMap register ∉ callees used →
+      ∀ instruction ∈ bodyProgram, X86Saved.Unwritten (ImmediateJIT.registerMap register) instruction)
+    (restoreImage : X86Program.Image cpu (X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells) after)
+    (restoreFits : X86Program.Fits (X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells) after.2.pc)
+    (restoreSeparate : X86Program.Separated after.2.pc (X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells)) :
+    let saves := X86Saved.stores X86Control.rbp (calleeSlots used displacements) cells
+    let restores := X86Saved.loads X86Control.rbp (calleeSlots used displacements) cells
+    let final := X86Program.run cpu restores after
+    Execution (X86Store.Step cpu) initial
+      (X86Program.trace cpu saves initial ++ trace ++ X86Program.trace cpu restores after) final ∧
+      final.1 = after.1 ∧ final.2.registers X86Control.rbp = initial.2.registers X86Control.rbp ∧
+      (∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
+        final.2.registers (ImmediateJIT.registerMap register) = initial.2.registers (ImmediateJIT.registerMap register)) ∧
+      (∀ other, other ∉ callees used → final.2.registers other = after.2.registers other) ∧
+      final.2.flags = after.2.flags ∧ final.2.pc = after.2.pc + BitVec.ofNat 64 (X86Program.bytes restores).length := by
+  have notFrame : X86Control.rbp ∉ (calleeSlots used displacements).map Prod.fst := by
+    rw [callee_slot_targets]
+    intro member
+    exact (callee_domain used X86Control.rbp member).1 rfl
+  have frame := (X86Saved.interleaved_unwritten_execution id cpu body X86Control.rbp frameUntouched).2
+  have savedRegisters := X86Saved.stores_registers cpu X86Control.rbp (calleeSlots used displacements) cells initial
+  have frameSame : after.2.registers X86Control.rbp = initial.2.registers X86Control.rbp :=
+    frame.trans (congrArg (fun registers => registers X86Control.rbp) savedRegisters)
+  have actualBody := (X86Program.interleaved_execution bodyReady body).2
+  have restore := X86Saved.physical_restore cpu X86Control.rbp (calleeSlots used displacements) cells initial after
+    notFrame consistent resolved safe (X86Store.memory_execution actualBody) writers frameSame saveImage saveFits saveSeparate
+    restoreImage restoreFits restoreSeparate
+  refine ⟨(restore.1.append actualBody).append restore.2.1, restore.2.2.1, restore.2.2.2.1, ?_, ?_,
+    X86Program.program_flags cpu _ after, X86Program.program_pc cpu _ after⟩
+  · intro register lower upper
+    by_cases selected : ImmediateJIT.registerMap register ∈ callees used
+    · exact restore.2.2.2.2.1 _ (by rw [callee_slot_targets]; exact selected)
+    · have unchanged := (X86Saved.interleaved_unwritten_execution id cpu body (ImmediateJIT.registerMap register)
+        (unusedUntouched register lower upper selected)).2
+      exact (restore.2.2.2.2.2 _ (by rw [callee_slot_targets]; exact selected)).trans
+        (unchanged.trans (congrArg (fun registers => registers (ImmediateJIT.registerMap register)) savedRegisters))
+  · intro other outside
+    exact restore.2.2.2.2.2 other (by rw [callee_slot_targets]; exact outside)
 
 end Replacement.EBPFOS.NativeFrameJIT
