@@ -604,7 +604,7 @@ def main():
     parser.add_argument('--sites', type=Path,
                         help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
-    if args.private_prototypes or args.dump_jited:
+    if args.private_prototypes or args.dump_jited or args.syscall_loader:
         args.verify_only = True
     source_layout(args.source_config, args.config)
     args.run.mkdir(parents=True, exist_ok=True)

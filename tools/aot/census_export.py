@@ -582,12 +582,14 @@ def main():
     parser.add_argument('--verifier-inputs', type=Path, nargs='*',
                         help='persistent tree: verifier changes retry every entry tier')
     args = parser.parse_args()
+    if args.syscall_loader:
+        args.verify_only = True
     if args.dry_run:
         selection = accepted_selection(args.accepted_census, args.sample_interval)[1] if args.accepted_census else None
         print(json.dumps(dict(files=str(args.files), files_present=args.files.exists(),
             kernel_image=str(args.kernel_image), driver=str(args.driver), output=str(args.output),
             verifier_log_level=args.verifier_log_level, selection=selection,
-            build=False, guest=False, syscall_loader=args.syscall_loader,
+            build=False, guest=False, syscall_loader=args.syscall_loader,verify_only=args.verify_only,
             driver_support='unchanged exporter prepares inputs; Python calls BPF_PROG_LOAD' if args.syscall_loader else 'not exercised by dry-run')))
         return
     if args.private_prototypes:
