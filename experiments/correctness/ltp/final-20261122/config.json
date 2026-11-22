@@ -1,0 +1,22 @@
+{
+  "producer_job": 1975,
+  "producer_trial": "1795351086604790730",
+  "reader_job": 1987,
+  "reader_trial": "1795351751088788061",
+  "kernel": "c6426300d8",
+  "rung": "04-isolation",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/real-ltp-final-20261122",
+  "cases": "/workspaces/store/trees/edit-loop-native/raw/ltp-20261113c/work-native/run-guest/fs",
+  "per_case_timeout_seconds": 60,
+  "guest_mib": 2048,
+  "1975_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "1987_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

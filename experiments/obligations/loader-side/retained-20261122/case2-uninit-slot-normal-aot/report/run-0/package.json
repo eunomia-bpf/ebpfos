@@ -1,0 +1,23 @@
+{
+  "id": "case2-uninit-slot-normal-aot",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-uninit-slot-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+  "verdict": {
+    "csv": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/final-verdicts-20261122/results.csv",
+    "where": {
+      "version": "case2-uninit-slot-normal",
+      "image": "aot"
+    },
+    "field": "status",
+    "entry_field": "function"
+  },
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "filemap_get_entry",
+      "entry": "filemap_get_entry",
+      "tier": "auto",
+      "table_only": false
+    }
+  ],
+  "package_diagnostics": []
+}

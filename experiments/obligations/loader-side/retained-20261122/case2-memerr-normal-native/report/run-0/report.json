@@ -1,0 +1,141 @@
+{
+  "report_only": true,
+  "versions": [
+    {
+      "id": "case2-memerr-normal-native",
+      "scope": null,
+      "obligations": {
+        "dependency_closure": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete providers inventory unavailable; complete bindings inventory unavailable; complete rules inventory unavailable; complete per-unit entry/type dependency inventory unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.linked",
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.current"
+          ],
+          "external_contracts": [],
+          "mechanisms": []
+        },
+        "shared_effects": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete co_running inventory unavailable; source comparisons do not cover every packaged unit; complete source effects unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "external_contracts": [],
+          "mechanisms": [],
+          "source": {}
+        },
+        "shared_invariants": {
+          "status": "open",
+          "reason": "complete field-write/value summary unavailable; target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete authority inventory unavailable; complete contracts inventory unavailable; complete co_running inventory unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "external_contracts": [
+            "component/environment shared-state invariant contract (external to the four claims)"
+          ],
+          "mechanisms": []
+        },
+        "shared_layout": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete shared_types inventory unavailable; complete shared-type layout inventory unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "external_contracts": [
+            "component/environment representation or inverse-migration contract (external)"
+          ],
+          "mechanisms": []
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete rules inventory unavailable; target scope verified policy unavailable",
+          "premises": [],
+          "external_contracts": [
+            "scope/verifier contract (external to the four claims)"
+          ],
+          "mechanisms": []
+        },
+        "operation_boundary": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete active inventory unavailable; complete queued inventory unavailable; complete callbacks inventory unavailable; complete decisions inventory unavailable; complete providers inventory unavailable; quiescent operation-boundary publication state unavailable; outermost rule-decision mechanism state unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_1_configuration.linked",
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "external_contracts": [],
+          "mechanisms": [
+            "kernel/kernel/ebpfos/kernel_rule.c:ebpfos_rule_resolve",
+            "kernel/kernel/ebpfos/rule_tasks.c:task_rule_resolve",
+            "kernel/arch/x86/kernel/text-poke-epoch.c:smp_text_poke_quiescent_transaction"
+          ]
+        },
+        "retirement": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete threads inventory unavailable; complete active inventory unavailable; complete queued inventory unavailable; complete callbacks inventory unavailable; complete bindings inventory unavailable; complete rules inventory unavailable; complete journals inventory unavailable; complete decisions inventory unavailable; retirement plan unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [],
+          "mechanisms": [
+            "kernel/kernel/ebpfos/function_entries.c:entry_retained"
+          ]
+        },
+        "unlink_order": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete providers inventory unavailable; provider unlink order unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [],
+          "mechanisms": []
+        },
+        "rollback": {
+          "status": "open",
+          "reason": "complete field-write/value summary unavailable; target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete journals inventory unavailable; complete bindings inventory unavailable; complete contracts inventory unavailable; complete providers inventory unavailable; inverse journal saved before publication unavailable; prepared pending inverse request unavailable",
+          "premises": [
+            "PaperClaims.claim_4_atomic_rollback.disjoint",
+            "PaperClaims.claim_4_atomic_rollback.current",
+            "PaperClaims.claim_4_atomic_rollback.found",
+            "PaperClaims.claim_4_atomic_rollback.pending",
+            "PaperClaims.claim_4_atomic_rollback.prepared",
+            "PaperClaims.claim_4_atomic_rollback.inverse",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [
+            "old-version acceptance of all new shared writes (external; not claim_4.retained)"
+          ],
+          "mechanisms": [
+            "runtime/link/component_version.c:update_link",
+            "kernel/kernel/ebpfos/function_entries.c:entry_set"
+          ]
+        },
+        "availability": {
+          "status": "open",
+          "reason": "target scope unavailable; publication/unlink operation unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete entries inventory unavailable; complete bindings inventory unavailable; complete rules inventory unavailable; complete providers inventory unavailable; nonempty complete required-entry map unavailable; (None, 'filemap_get_entry'): packaged entry absent from image inventory",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [],
+          "mechanisms": []
+        }
+      }
+    }
+  ],
+  "boundary": "Conditional package and binding-state evidence, not native execution, a full model premise proof, or admission.",
+  "assumptions": [
+    "Supplied inventories are complete, coherent and describe the actual package/image at commit.",
+    "Source summaries, field value sets, ownership, aliases and contracts faithfully describe all executions.",
+    "No mechanism name alone establishes deferred-work capture or reclamation; supplied state is required.",
+    "Equal epochs in files do not lock the kernel; a later state change invalidates this report."
+  ]
+}

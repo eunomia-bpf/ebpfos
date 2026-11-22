@@ -1,0 +1,39 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/real-ltp-final-20261122",
+  "cases": 214,
+  "compared": 214,
+  "same": 214,
+  "native_returncodes": {
+    "0": 200,
+    "2": 5,
+    "32": 7,
+    "1": 1,
+    "139": 1
+  },
+  "aot_returncodes": {
+    "0": 200,
+    "2": 5,
+    "32": 7,
+    "1": 1,
+    "139": 1
+  },
+  "program_observations": [
+    {
+      "arm": "native",
+      "samples": 57,
+      "stats_enable_rc": "0",
+      "positive_named_definitions_observed": 0,
+      "total_executed_definitions": null,
+      "observation_errors": 0
+    },
+    {
+      "arm": "aot",
+      "samples": 63,
+      "stats_enable_rc": "0",
+      "positive_named_definitions_observed": 0,
+      "total_executed_definitions": null,
+      "observation_errors": 0
+    }
+  ],
+  "scope": "Existing producer verdict comparison; matching failure/skip outcomes count as identical. Registered counters leave the complete static-AOT execution total unknown."
+}
