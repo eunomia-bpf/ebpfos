@@ -76,3 +76,11 @@ counts, complete missing population and metadata-only B counts are published
 without upgrading them into reliance or an unconditional safety proof. No
 kernel instrumentation, gate, replay or paper/design/benchmark change was
 made; the six official coverage definitions and rows are unchanged.
+
+## Job1937 measurement error and flag correction
+
+The restored-set reload1937 completed collection, but all2,098 direct calls returnedEINVAL(-22), with no direct-load log; all2,098 unchanged exporter controls verified. This is not2,098 body refusals or zero reliance on A-F. Its original raw diagnostics remain at raw/option-use-isolation-20261122.
+
+The measurement used21=1|4|16 because the fixed-log bit was assumed to be16. The frozen c642 kernel's bpf_verifier.h actually defines BPF_LOG_FIXED=8 and BPF_LOG_KERNEL=16;21 is invalid for this userspace log request. Correct requested verbosity+statistics+fixed-buffer flags are13=1|4|8. This changes no proof budget, sample selection, load parallelism, guest size, log allocation or kernel/exporter binary. The Python direct loader default and the successful-fixed-log projection were corrected in b8e766e8a8. Diagnostic-free failed direct calls also retain incomplete status rather than becoming a classified verifier refusal.
+
+Both corrected commands in log13-plan.json have genuine CLI previews0. A first shared sample object is prepared for an actual KVM check; the full2,098-entry replay remains prepared until that evidence is consumed. This is experiment verification discipline, not a loader admission gate. Job1967's existing census-batch node passes; its shared I/O node failed only because one expected tuple still said21 after its fixture changed to13. That fixture is corrected; the failed raw receipt/log stay. No native/kernel/image/tool build, gate, or paper edit.

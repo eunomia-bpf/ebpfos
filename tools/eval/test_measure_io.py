@@ -405,7 +405,7 @@ class MeasurementIOAssertions:
                 diagnostic="func#0 relies on verifier option B; name='root'\n")).encode()))
             joined=export.collect_verification(root/'export-run',root/'joined',
                 {'image.tsv':str(plan),'object.o':str(root/'object.o')},syscall_loader=True)
-            self.assertEqual((joined[0]['status'],joined[0]['log_level'],joined[0]['control_status']),('verified',21,'verified'))
+            self.assertEqual((joined[0]['status'],joined[0]['log_level'],joined[0]['control_status']),('verified',13,'verified'))
             self.assertEqual((joined[1]['status'],joined[1]['load_error'],joined[1]['control_status']),('incomplete',None,'verified'))
             for image in ('native', 'aot'):
                 args = SimpleNamespace(tree=root, run='discovery', image=image,

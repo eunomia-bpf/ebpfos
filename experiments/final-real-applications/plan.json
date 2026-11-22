@@ -3106,7 +3106,7 @@
    "group": "kvm",
    "memory_gib": 40,
    "priority": 6,
-   "status": "independently queued; waits04 restored marker; no guest or verbose verdict yet",
+   "status": "1937 completed with measurement configuration error: level21 invalid for frozen kernel FIXED8; option reliance unknown",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -3320,7 +3320,10 @@
     "--out",
     "experiments/verifier/census-option-reliance-20261122/verbose-reload"
    ],
-   "report_when": "After actual1937 receipt/raw rows are consumed; independent host read, no --after dependency. Keep prior1802/1899 reports unchanged and distinguish sample counts from population."
+   "report_when": "After actual1937 receipt/raw rows are consumed; independent host read, no --after dependency. Keep prior1802/1899 reports unchanged and distinguish sample counts from population.",
+   "returncode": 0,
+   "measurement_error": "all2098 direct syscalls EINVAL without log, all2098 original controls verified; not2098 verifier body refusals",
+   "retry_plan": "experiments/verifier/census-option-reliance-20261122/log13-plan.json"
   },
   {
    "id": "real-fixes-final-verdicts",
