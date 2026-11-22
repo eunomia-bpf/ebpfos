@@ -13,7 +13,8 @@
   "command": [
     "python3",
     "-m",
-    "tools.eval.whole_image.tiers",
+    "tools.eval",
+    "tiers",
     "--census",
     "04-isolation-1802=/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
     "--census",
