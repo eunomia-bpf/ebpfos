@@ -10880,3 +10880,9 @@ Inventory164 Lean files/1704 theorem+lemma includes6 private composition helpers
 counts are bookkeeping, not the progress criterion. No runtime check/gate/
 refusal,production executor,image/kernel/native/guest/census build/run,audit,
 extra lane or invented case5 input. Foreign kernel untouched.
+
+Canonical source ca27b2b89b preserves remote2253e8b9ca/e9f3df1d51 and both
+lanes' instruction/coordination append blocks. Full committed-source job1161 /
+trial1795317396677527570 onca27b2b89b PASS166targets rc0,
+03:16:37–03:17:10UTC. Exact own request/receipt/worker confirmed before push.
+No code changed during this run. Same persistent incremental proof tree.

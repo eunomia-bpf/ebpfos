@@ -4732,7 +4732,10 @@ and ELAN_HOME=/workspaces/elan. Inventory is 164 Lean files / 1704
 theorem+lemma declarations (four public claims and six private composition
 lemmas added). Counts are bookkeeping; the four rows and their named
 supplied/derived premises are the paper-facing result. Full committed-source
-validation and publication follow before the completion marker is written.
+job1161 / trial1795317396677527570 on canonical source ca27b2b89b PASS:
+166 targets, returncode 0, 2026-11-22 03:16:37–03:17:10 UTC. Exact own
+request/receipt/worker confirmed; same persistent incremental tree.
+Publication follows before the completion marker is written.
 
 ## Current correspondence (2026-11-21; model statements unchanged)
 
