@@ -3,7 +3,25 @@
   "created_from": "Coordinator updated prompt 2026-11-21 23:10 UTC; read once this turn",
   "minimal_publication_after_1903": {
     "status": "CLI/source inspected; not executed. Use after1903 on the restored01 set, before minimal census done. The latest01 report is2026-11-19 and its saved verification_census is absent, so existing --resume adds the new census without boot/live replay.",
-    "command": ["python3", "-m", "tools.eval", "measure", "--config", "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/config.json", "--out", "experiments/measure", "--rung", "01-minimal", "--resume", "--verification-census", "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121", "--verdicts", "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121", "--verdict-fallback", "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json"]
+    "command": [
+      "python3",
+      "-m",
+      "tools.eval",
+      "measure",
+      "--config",
+      "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/config.json",
+      "--out",
+      "experiments/measure",
+      "--rung",
+      "01-minimal",
+      "--resume",
+      "--verification-census",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
+      "--verdicts",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
+      "--verdict-fallback",
+      "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json"
+    ]
   },
   "tree": "/workspaces/store/trees/edit-loop-native",
   "order": [
@@ -64,7 +82,7 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-minimal-census-20261121.log",
-      "state": "queued",
+      "state": "old1903 stopped before marker and removed;1931 is active replacement; old raw trial retained",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
@@ -82,9 +100,47 @@
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
       "kernel_revision": "7538567c23",
       "queue": {
-        "job": "1903",
-        "receipt": "/workspaces/store/queue/job-1903/trials/1795302402962076330/receipt.json"
-      }
+        "job": "1931",
+        "receipt": "/workspaces/store/queue/job-1931/trials/1795321394861693790/receipt.json"
+      },
+      "queue_history": [
+        {
+          "job": "1903",
+          "receipt": "/workspaces/store/queue/job-1903/trials/1795302402962076330/receipt.json"
+        }
+      ],
+      "current_command": [
+        "python3",
+        "-m",
+        "tools.aot.tree",
+        "wait-and-build",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--rung",
+        "01-minimal",
+        "--wait-for",
+        "/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/steps-01-minimal-restored-census-20261121",
+        "--timeout",
+        "0",
+        "--jobs",
+        "12",
+        "--measure-targets",
+        "verified-census",
+        "--kernel-revision",
+        "7538567c23",
+        "--retained-census",
+        "--census",
+        "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121"
+      ],
+      "current_pre_restore_dry_run_log": "results/dry-retained-minimal-census-pre-restore-20261122.log",
+      "pre_restore_CC_LD_AR": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      },
+      "required_after_restore": "checkout753 then actual make-n.log recorded by --retained-census, before actual census; completion worker counts pending"
     },
     {
       "id": "case1-legacy-pairs",

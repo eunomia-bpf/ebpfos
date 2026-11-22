@@ -1,0 +1,1106 @@
+{
+ "observed_utc": "2026-11-22",
+ "scope": "Per-job records, not a new action gate or fixed linter; no old measurements replayed",
+ "preview_logs": [
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-machine-off.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-machine-on.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-process-on.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-process-on-cgroup.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-native-machine.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-native-process.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-machine-off.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-machine-on.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-process-on.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-process-on-cgroup.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-aot-machine.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-aot-process.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-case2-memerr-normal-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-case2-scalar-normal-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-case2-frame-overrun-normal-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-case2-uninit-slot-normal-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-no-rebuild-case2-logic-normal-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-applications-nginx-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-applications-database-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-applications-redis-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-prepare-ext4-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-prepare-virtio-net-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-prepare-loop-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ext4-control-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ext4-switch-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-virtio-net-control-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-virtio-net-switch-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ext4-compositions-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-guarantees-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-rules-0-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-rules-1-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-rules-16-native-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ext4-control-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ext4-switch-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-virtio-net-control-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-virtio-net-switch-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ext4-compositions-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-guarantees-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-rules-0-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-rules-1-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-rules-16-aot-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-loop-pairs-shared-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-loop-pairs-process-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-loop-ros2-pairs-shared-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-loop-ros2-pairs-process-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-ltp-retained-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-kselftest-retained-20261122-retry1.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-real-fixes-inventory-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-retained-minimal-census-pre-restore-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "results/dry-option-use-isolation-20261122.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "/workspaces/store/queue/job-1899/trials/1795297331204181211/worker.log",
+   "CC": 2,
+   "LD": 8,
+   "AR": 0
+  },
+  {
+   "log": "/workspaces/store/queue/job-1930/trials/1795321375975017953/worker.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  {
+   "log": "/workspaces/store/queue/job-1932/trials/1795321431746401383/worker.log",
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  }
+ ],
+ "queued_case_previews": [
+  {
+   "id": "20261122-restored-config-native-machine-off",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-native-machine-off",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-native-machine-off",
+    "PERF_CASE1_IMAGE=native",
+    "PERF_CASE1_ARM=machine-off",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-machine-off.log",
+   "job": "1910",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-native-machine-on",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-native-machine-on",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-native-machine-on",
+    "PERF_CASE1_IMAGE=native",
+    "PERF_CASE1_ARM=machine-on",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-machine-on.log",
+   "job": "1911",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-native-process-on",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-native-process-on",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-native-process-on",
+    "PERF_CASE1_IMAGE=native",
+    "PERF_CASE1_ARM=process-on",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-process-on.log",
+   "job": "1912",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-native-process-on-cgroup",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-native-process-on-cgroup",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-native-process-on-cgroup",
+    "PERF_CASE1_IMAGE=native",
+    "PERF_CASE1_ARM=process-on-cgroup",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-native-process-on-cgroup.log",
+   "job": "1913",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-throughput-native-machine",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-throughput-native-machine",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-throughput-native-machine",
+    "PERF_CASE1_IMAGE=native",
+    "PERF_CASE1_ARM=machine",
+    "IMAGE_TARGETS=perf-case1-throughput",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-native-machine.log",
+   "job": "1914",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-throughput-native-process",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-throughput-native-process",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-throughput-native-process",
+    "PERF_CASE1_IMAGE=native",
+    "PERF_CASE1_ARM=process",
+    "IMAGE_TARGETS=perf-case1-throughput",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-native-process.log",
+   "job": "1915",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-aot-machine-off",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-aot-machine-off",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-aot-machine-off",
+    "PERF_CASE1_IMAGE=aot",
+    "PERF_CASE1_ARM=machine-off",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-machine-off.log",
+   "job": "1916",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-aot-machine-on",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-aot-machine-on",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-aot-machine-on",
+    "PERF_CASE1_IMAGE=aot",
+    "PERF_CASE1_ARM=machine-on",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-machine-on.log",
+   "job": "1917",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-aot-process-on",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-aot-process-on",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-aot-process-on",
+    "PERF_CASE1_IMAGE=aot",
+    "PERF_CASE1_ARM=process-on",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-process-on.log",
+   "job": "1918",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-config-aot-process-on-cgroup",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-config-aot-process-on-cgroup",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-config-aot-process-on-cgroup",
+    "PERF_CASE1_IMAGE=aot",
+    "PERF_CASE1_ARM=process-on-cgroup",
+    "IMAGE_TARGETS=perf-case1-config",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-config-aot-process-on-cgroup.log",
+   "job": "1919",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-throughput-aot-machine",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-throughput-aot-machine",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-throughput-aot-machine",
+    "PERF_CASE1_IMAGE=aot",
+    "PERF_CASE1_ARM=machine",
+    "IMAGE_TARGETS=perf-case1-throughput",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-aot-machine.log",
+   "job": "1920",
+   "rc": 0
+  },
+  {
+   "id": "20261122-restored-throughput-aot-process",
+   "cmd": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "RUNG=04-isolation",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case1-20261122-restored-throughput-aot-process",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "PERF_RUN=20261122-restored-throughput-aot-process",
+    "PERF_CASE1_IMAGE=aot",
+    "PERF_CASE1_ARM=process",
+    "IMAGE_TARGETS=perf-case1-throughput",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-20261122-restored-throughput-aot-process.log",
+   "job": "1921",
+   "rc": 0
+  },
+  {
+   "id": "case2-memerr-normal",
+   "cmd": [
+    "make",
+    "-n",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "PERF_PREPARED_FILES=/workspaces/store/trees/edit-loop-native/raw/components/case2-memerr-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "PERF_VERIFY_IMAGES=native aot",
+    "PERF_VERIFY_CPU_SECONDS=60",
+    "PERF_VERIFY_MEMORY_MIB=6144",
+    "PERF_VERIFY_LOAD_JOBS=4",
+    "PERF_VERIFY_TIMEOUT_SECONDS=600",
+    "PERF_RUN=20261121-restored-case2-memerr-normal",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "RUNG=04-isolation",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-memerr-normal-restored-20261121",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=perf-m10-component-verify",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-case2-memerr-normal-20261122.log",
+   "job": "1905",
+   "rc": 0
+  },
+  {
+   "id": "case2-scalar-normal",
+   "cmd": [
+    "make",
+    "-n",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "PERF_PREPARED_FILES=/workspaces/store/trees/edit-loop-native/raw/components/case2-scalar-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "PERF_VERIFY_IMAGES=native aot",
+    "PERF_VERIFY_CPU_SECONDS=60",
+    "PERF_VERIFY_MEMORY_MIB=6144",
+    "PERF_VERIFY_LOAD_JOBS=4",
+    "PERF_VERIFY_TIMEOUT_SECONDS=600",
+    "PERF_RUN=20261121-restored-case2-scalar-normal",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "RUNG=04-isolation",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-scalar-normal-restored-20261121",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=perf-m10-component-verify",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-case2-scalar-normal-20261122.log",
+   "job": "1906",
+   "rc": 0
+  },
+  {
+   "id": "case2-frame-overrun-normal",
+   "cmd": [
+    "make",
+    "-n",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "PERF_PREPARED_FILES=/workspaces/store/trees/edit-loop-native/raw/components/case2-frame-overrun-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "PERF_VERIFY_IMAGES=native aot",
+    "PERF_VERIFY_CPU_SECONDS=60",
+    "PERF_VERIFY_MEMORY_MIB=6144",
+    "PERF_VERIFY_LOAD_JOBS=4",
+    "PERF_VERIFY_TIMEOUT_SECONDS=600",
+    "PERF_RUN=20261121-restored-case2-frame-overrun-normal",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "RUNG=04-isolation",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-frame-overrun-normal-restored-20261121",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=perf-m10-component-verify",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-case2-frame-overrun-normal-20261122.log",
+   "job": "1907",
+   "rc": 0
+  },
+  {
+   "id": "case2-uninit-slot-normal",
+   "cmd": [
+    "make",
+    "-n",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "PERF_PREPARED_FILES=/workspaces/store/trees/edit-loop-native/raw/components/case2-uninit-slot-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "PERF_VERIFY_IMAGES=native aot",
+    "PERF_VERIFY_CPU_SECONDS=60",
+    "PERF_VERIFY_MEMORY_MIB=6144",
+    "PERF_VERIFY_LOAD_JOBS=4",
+    "PERF_VERIFY_TIMEOUT_SECONDS=600",
+    "PERF_RUN=20261121-restored-case2-uninit-slot-normal",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "RUNG=04-isolation",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-uninit-slot-normal-restored-20261121",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=perf-m10-component-verify",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-case2-uninit-slot-normal-20261122.log",
+   "job": "1908",
+   "rc": 0
+  },
+  {
+   "id": "case2-logic-normal",
+   "cmd": [
+    "make",
+    "-n",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "-f",
+    "tools/aot/tree.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "PYTHON=python3",
+    "JOBS=12",
+    "PERF_PREPARED_FILES=/workspaces/store/trees/edit-loop-native/raw/components/case2-logic-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "PERF_VERIFY_IMAGES=native aot",
+    "PERF_VERIFY_CPU_SECONDS=60",
+    "PERF_VERIFY_MEMORY_MIB=6144",
+    "PERF_VERIFY_LOAD_JOBS=4",
+    "PERF_VERIFY_TIMEOUT_SECONDS=600",
+    "PERF_RUN=20261121-restored-case2-logic-normal",
+    "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
+    "RUNG=04-isolation",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-case2-logic-normal-restored-20261121",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=perf-m10-component-verify",
+    "image"
+   ],
+   "log": "results/dry-no-rebuild-case2-logic-normal-20261122.log",
+   "job": "1909",
+   "rc": 0
+  }
+ ],
+ "pending_worker_logs": [
+  {
+   "job": "1910",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1911",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1912",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1913",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1914",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1915",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1916",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1917",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1918",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1919",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1920",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1921",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1905",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1906",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1907",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1908",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  },
+  {
+   "job": "1909",
+   "CC": null,
+   "LD": null,
+   "AR": null
+  }
+ ],
+ "minimal": {
+  "old_trial": "1795302402962076330",
+  "old_result": "Killed; orphan make/wait stopped with TERM, old wait.json preserved as wait-before-retained-preview-20261122.json",
+  "replacement_job": "1931",
+  "trial": "1795321394861693790",
+  "request": [
+   "python3",
+   "-m",
+   "tools.aot.tree",
+   "wait-and-build",
+   "--tree",
+   "/workspaces/store/trees/edit-loop-native",
+   "--rung",
+   "01-minimal",
+   "--wait-for",
+   "/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
+   "--out",
+   "/workspaces/store/trees/edit-loop-native/raw/steps-01-minimal-restored-census-20261121",
+   "--timeout",
+   "0",
+   "--jobs",
+   "12",
+   "--measure-targets",
+   "verified-census",
+   "--kernel-revision",
+   "7538567c23",
+   "--retained-census",
+   "--census",
+   "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121"
+  ],
+  "post_checkout_preview": "pending actual01 restore; not claimed performed",
+  "worker_log_counts": null
+ },
+ "option_reload": {
+  "id": "option-use-isolation",
+  "step": "2h",
+  "group": "kvm",
+  "memory_gib": 40,
+  "priority": 6,
+  "status": "selection and CLI prepared; retained exporter lacks requested log-level parameter; no build or guest run",
+  "requires": [
+   "04-isolation-restored.marker",
+   "exporter already supporting --verifier-log-level (current retained exporter does not)"
+  ],
+  "command": [
+   "python3",
+   "-m",
+   "tools.aot.census_export",
+   "--verify-only",
+   "--accepted-census",
+   "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+   "--sample-interval",
+   "10",
+   "--verifier-log-level",
+   "21",
+   "--files",
+   "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+   "--constant-pools",
+   "/workspaces/store/trees/edit-loop-native/inputs/prepared/pools.json",
+   "--driver",
+   "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+   "--kernel-image",
+   "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+   "--run",
+   "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122/guests",
+   "--output",
+   "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+   "--jobs",
+   "12",
+   "--memory-mib",
+   "6144",
+   "--load-jobs",
+   "4",
+   "--load-cpu-seconds",
+   "60",
+   "--native",
+   "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+   "--objtool",
+   "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+   "--config",
+   "/workspaces/store/trees/edit-loop-native/kernel.config",
+   "--source-config",
+   "/workspaces/store/trees/edit-loop-native/kernel.config"
+  ],
+  "dry_run_argv": [
+   "python3",
+   "-m",
+   "tools.aot.census_export",
+   "--verify-only",
+   "--accepted-census",
+   "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+   "--sample-interval",
+   "10",
+   "--verifier-log-level",
+   "21",
+   "--files",
+   "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+   "--constant-pools",
+   "/workspaces/store/trees/edit-loop-native/inputs/prepared/pools.json",
+   "--driver",
+   "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+   "--kernel-image",
+   "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+   "--run",
+   "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122/guests",
+   "--output",
+   "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+   "--jobs",
+   "12",
+   "--memory-mib",
+   "6144",
+   "--load-jobs",
+   "4",
+   "--load-cpu-seconds",
+   "60",
+   "--native",
+   "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+   "--objtool",
+   "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+   "--config",
+   "/workspaces/store/trees/edit-loop-native/kernel.config",
+   "--source-config",
+   "/workspaces/store/trees/edit-loop-native/kernel.config",
+   "--dry-run"
+  ],
+  "dry_run_log": "results/dry-option-use-isolation-20261122.log",
+  "dry_run_returncode": 0,
+  "submit_argv": [
+   "python3",
+   "-m",
+   "tools.jobs",
+   "submit",
+   "--kvm",
+   "--lane",
+   "USECASE",
+   "--priority",
+   "6",
+   "--memory-gib",
+   "40",
+   "--",
+   "python3",
+   "-m",
+   "tools.aot.census_export",
+   "--verify-only",
+   "--accepted-census",
+   "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+   "--sample-interval",
+   "10",
+   "--verifier-log-level",
+   "21",
+   "--files",
+   "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+   "--constant-pools",
+   "/workspaces/store/trees/edit-loop-native/inputs/prepared/pools.json",
+   "--driver",
+   "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+   "--kernel-image",
+   "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+   "--run",
+   "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122/guests",
+   "--output",
+   "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+   "--jobs",
+   "12",
+   "--memory-mib",
+   "6144",
+   "--load-jobs",
+   "4",
+   "--load-cpu-seconds",
+   "60",
+   "--native",
+   "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+   "--objtool",
+   "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+   "--config",
+   "/workspaces/store/trees/edit-loop-native/kernel.config",
+   "--source-config",
+   "/workspaces/store/trees/edit-loop-native/kernel.config"
+  ],
+  "sample": {
+   "accepted_entries": 20980,
+   "selected_entries": 2098,
+   "interval": 10,
+   "offset": 0,
+   "order": "object,function,program"
+  },
+  "logging": {
+   "level": 21,
+   "meaning": "verbose level1 + stats4 + fixed16; success with retained complete log permits none; ENOSPC/incomplete/missing logs stay unknown",
+   "old_driver": "successful normal loads use hardcoded level4; --verify-only changes only rejected diagnostic retry to5",
+   "source_support": "37d669bfff; C source not compiled because no-rebuilding instruction; no current binary capability claimed"
+  },
+  "scope": "Existing census normal BPF_PROG_LOAD; no trusted retry, publication, JIT export, source compilation or image/kernel/Native rebuild.",
+  "build_evidence": {
+   "preview_kind": "direct tool --dry-run; no make invoked",
+   "preview_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   },
+   "worker_log_counts": null,
+   "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+  }
+ }
+}

@@ -6,7 +6,7 @@ Setup: the sole persistent tree is `/workspaces/store/trees/edit-loop-native`. F
 
 | Preparation evidence | Result |
 | --- | --- |
-| Individual command dry-runs | 31/31 return 0 |
+| Individual command dry-runs | 32/32 return 0; option-use reload binary remains unavailable |
 | Requested retained application executables | 13/13 present |
 | Reused LTP binaries | 214 |
 | Reused kselftest archive paths | 125 |
@@ -27,3 +27,15 @@ The retained-real-fix inventory command must run on 01 before its completion sig
 Step 4 was completed separately in `../verifier/census-option-reliance-20261122/analysis.md`, `../usecases/component-composition/m10-1812-timing-reclamation/analysis.md`, and `../measure/final-image-footprint/analysis.md` (handoff d79d50a3c4). Successful A–F reliance and historical post-boot memory remain unavailable in those raw records. No old reader or guest was rerun here. The new workload meminfo snapshots will provide future post-boot observations.
 
 Conclusion: commands and reusable observation paths are prepared for the restored sets. Submit each independent job when its real inputs exist, in plan priority order; no new application or whole-component success is claimed. Publish 01 column 4 from 1903, retain any real-fix inputs, then signal `minimal census done`; after 04 restoration, execute and report the actual outcomes.
+
+Coordinator 04:05/04:15 update: item h now selects every tenth accepted entry in lexicographic object/function/program order, offset zero: 2,098 of 20,980. The existing census CLI's selection dry-run returns 0, without a guest or compiler. Normal-load verbose logging is wired through the existing census/export/loader source at level21 (level1 verbose +4 statistics +16 fixed buffer). A successful fixed verbose log can report explicit A–F combinations, including `none`; missing logs, overflow and incomplete loads stay unknown. These are sample counts, not an estimate of the complete image population.
+
+The retained exporter has **no** `--verifier-log-level` switch (source main parser and binary strings inspected). It fixes first-attempt logs at4, and changes only rejection retries to5. The new C parameter support has been committed but has not been compiled, because the operator permits only required component-version compilation in this work. Therefore item h is **prepared but not executable with the current retained exporter**. No verbose reload, complete reliance count or zero-option count is claimed. No loader or kernel admission rule was added, and no alternative loader/tracer was substituted.
+
+The03 row analysis now explicitly records census1899's Native rebuild: 2 CC,8 LD,0 AR lines and bzImage BUILD in its worker.log. Its archived Native is the relinked version; equal sizes do not establish image equality. The earlier table's original boot observations remain historical. This corrects the prior inadequate timestamp-only description without replaying measurements or changing the six cells.
+
+To apply the requested post-checkout preview, old1903 was stopped before its restore marker, its orphan make/wait children terminated, and its original trial/worker log and wait record retained. Replacement **1931/trial1795321394861693790** now waits for the same01 marker and writes to the same census output. It selects7538567c23, saves `make-n.log`, then uses `make -o native -o verified-inputs -o aot -o boot ... verified-census`. The current-tree preview has CC/LD/AR=0/0/0; **the restored-tree preview after753 checkout is still pending**, not reported as done. Use1931 for the next receipt and wakeup; old1903 is no longer active.
+
+All17 exact existing case1/case2 make previews also return0 with CC/LD/AR=0/0/0; the31 direct-tool preparation logs have0/0/0. These observations and pending per-job worker-log counts are in `build-evidence-20261122.json`; no fixed linter or refusal was added. Actual completed-job worker counts must still be recorded per result. Required component-version codegen remains distinct from rebuilding the image or Native.
+
+Focused host job1930 passed the retained-preview and report/forwarding nodes, but its census fixture failed after incorrectly requiring the new argument on a subsequent default-mode call (2 passed,1 failed,8.14s). Fixture correction91dfa6daf2 preserves both modes;1932 passes the failed node in4.20s. After the missing-log projection fix71440b4057,1933 passes the measurement-I/O node in2.57s. All three worker logs have CC/LD/AR=0/0/0; the new C diagnostic parameter remains uncompiled and unproved in KVM. No new guest outcome is claimed.

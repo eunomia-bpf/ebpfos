@@ -106,7 +106,17 @@
     "0-3",
     "--pin-vcpus"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "applications-database",
@@ -207,7 +217,17 @@
     "0-3",
     "--pin-vcpus"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "applications-redis",
@@ -308,7 +328,17 @@
     "0-3",
     "--pin-vcpus"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "prepare-ext4",
@@ -372,7 +402,17 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "prepare-virtio-net",
@@ -436,7 +476,17 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "prepare-loop",
@@ -506,7 +556,17 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ext4-control-native",
@@ -586,7 +646,17 @@
     "--workload-disk",
     "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ext4-switch-native",
@@ -674,7 +744,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "virtio-net-control-native",
@@ -748,7 +828,17 @@
     "--cpus",
     "0-3"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "virtio-net-switch-native",
@@ -830,7 +920,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ext4-compositions-native",
@@ -933,7 +1033,17 @@
     "--peer-package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/baseline"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "guarantees-native",
@@ -1069,7 +1179,17 @@
     "--memory-mib",
     "8192"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "rules-0-native",
@@ -1153,7 +1273,17 @@
     "--rules",
     "0"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "rules-1-native",
@@ -1243,7 +1373,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "rules-16-native",
@@ -1333,7 +1473,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ext4-control-aot",
@@ -1413,7 +1563,17 @@
     "--workload-disk",
     "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ext4-switch-aot",
@@ -1501,7 +1661,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "virtio-net-control-aot",
@@ -1575,7 +1745,17 @@
     "--cpus",
     "0-3"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "virtio-net-switch-aot",
@@ -1657,7 +1837,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ext4-compositions-aot",
@@ -1760,7 +1950,17 @@
     "--peer-package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/baseline"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "guarantees-aot",
@@ -1896,7 +2096,17 @@
     "--memory-mib",
     "8192"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "rules-0-aot",
@@ -1980,7 +2190,17 @@
     "--rules",
     "0"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "rules-1-aot",
@@ -2070,7 +2290,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "rules-16-aot",
@@ -2160,7 +2390,17 @@
     "--package",
     "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "loop-pairs-shared",
@@ -2233,7 +2473,17 @@
     "shared",
     "pairs"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "loop-pairs-process",
@@ -2306,7 +2556,17 @@
     "process",
     "pairs"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "loop-ros2-pairs-shared",
@@ -2379,7 +2639,17 @@
     "shared",
     "ros2-pairs"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "loop-ros2-pairs-process",
@@ -2452,7 +2722,17 @@
     "process",
     "ros2-pairs"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "ltp-retained",
@@ -2521,7 +2801,17 @@
     "--timeout",
     "60"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   },
   {
    "id": "kselftest-retained",
@@ -2595,6 +2885,16 @@
     "returncode": 1,
     "log": "results/dry-kselftest-retained-20261122.log",
     "cause": "gzip SIGPIPE after cpio trailer; repaired shared retained-archive reader"
+   },
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
    }
   },
   {
@@ -2649,11 +2949,192 @@
     "--plan-out",
     "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-plan-20261122.json"
    ],
-   "dry_run_returncode": 0
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
+  },
+  {
+   "id": "option-use-isolation",
+   "step": "2h",
+   "group": "kvm",
+   "memory_gib": 40,
+   "priority": 6,
+   "status": "selection and CLI prepared; retained exporter lacks requested log-level parameter; no build or guest run",
+   "requires": [
+    "04-isolation-restored.marker",
+    "exporter already supporting --verifier-log-level (current retained exporter does not)"
+   ],
+   "command": [
+    "python3",
+    "-m",
+    "tools.aot.census_export",
+    "--verify-only",
+    "--accepted-census",
+    "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+    "--sample-interval",
+    "10",
+    "--verifier-log-level",
+    "21",
+    "--files",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "--constant-pools",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/pools.json",
+    "--driver",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "--kernel-image",
+    "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "--run",
+    "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122/guests",
+    "--output",
+    "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+    "--jobs",
+    "12",
+    "--memory-mib",
+    "6144",
+    "--load-jobs",
+    "4",
+    "--load-cpu-seconds",
+    "60",
+    "--native",
+    "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+    "--objtool",
+    "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/kernel.config",
+    "--source-config",
+    "/workspaces/store/trees/edit-loop-native/kernel.config"
+   ],
+   "dry_run_argv": [
+    "python3",
+    "-m",
+    "tools.aot.census_export",
+    "--verify-only",
+    "--accepted-census",
+    "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+    "--sample-interval",
+    "10",
+    "--verifier-log-level",
+    "21",
+    "--files",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "--constant-pools",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/pools.json",
+    "--driver",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "--kernel-image",
+    "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "--run",
+    "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122/guests",
+    "--output",
+    "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+    "--jobs",
+    "12",
+    "--memory-mib",
+    "6144",
+    "--load-jobs",
+    "4",
+    "--load-cpu-seconds",
+    "60",
+    "--native",
+    "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+    "--objtool",
+    "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/kernel.config",
+    "--source-config",
+    "/workspaces/store/trees/edit-loop-native/kernel.config",
+    "--dry-run"
+   ],
+   "dry_run_log": "results/dry-option-use-isolation-20261122.log",
+   "dry_run_returncode": 0,
+   "submit_argv": [
+    "python3",
+    "-m",
+    "tools.jobs",
+    "submit",
+    "--kvm",
+    "--lane",
+    "USECASE",
+    "--priority",
+    "6",
+    "--memory-gib",
+    "40",
+    "--",
+    "python3",
+    "-m",
+    "tools.aot.census_export",
+    "--verify-only",
+    "--accepted-census",
+    "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+    "--sample-interval",
+    "10",
+    "--verifier-log-level",
+    "21",
+    "--files",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "--constant-pools",
+    "/workspaces/store/trees/edit-loop-native/inputs/prepared/pools.json",
+    "--driver",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "--kernel-image",
+    "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "--run",
+    "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122/guests",
+    "--output",
+    "/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+    "--jobs",
+    "12",
+    "--memory-mib",
+    "6144",
+    "--load-jobs",
+    "4",
+    "--load-cpu-seconds",
+    "60",
+    "--native",
+    "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+    "--objtool",
+    "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/kernel.config",
+    "--source-config",
+    "/workspaces/store/trees/edit-loop-native/kernel.config"
+   ],
+   "sample": {
+    "accepted_entries": 20980,
+    "selected_entries": 2098,
+    "interval": 10,
+    "offset": 0,
+    "order": "object,function,program"
+   },
+   "logging": {
+    "level": 21,
+    "meaning": "verbose level1 + stats4 + fixed16; success with retained complete log permits none; ENOSPC/incomplete/missing logs stay unknown",
+    "old_driver": "successful normal loads use hardcoded level4; --verify-only changes only rejected diagnostic retry to5",
+    "source_support": "37d669bfff; C source not compiled because no-rebuilding instruction; no current binary capability claimed"
+   },
+   "scope": "Existing census normal BPF_PROG_LOAD; no trusted retry, publication, JIT export, source compilation or image/kernel/Native rebuild.",
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
   }
  ],
  "existing_queued": {
-  "minimal": "1903/trial1795302402962076330",
+  "minimal": "1931/trial1795321394861693790 replaces stopped1903; same01 census output; post-checkout make preview",
   "case2": "1905-1909, ordinary normal-load verdicts",
   "case1": "NEW1910-1921 trial paths in case1-per-process-config/restored-20261122.json; old reused task numbers are not the canceled profiles"
  },
@@ -2668,10 +3149,21 @@
  "guest_workload_disk": "Existing ext4 e4/disk.raw contains /payload268435456B; QEMU snapshot writes keep the original data disk unchanged. No new persistent image/base.",
  "submission": "Independent jobs only, no --after chain; start each only once its real set/package exists. Dry-run checks argument/payload syntax, not guest capability or a measurement result.",
  "dry_run_summary": {
-  "successful": 31,
-  "total": 31,
+  "successful": 32,
+  "total": 32,
   "guest_runs": 0,
   "ltp_retained_binaries": 214,
-  "kselftest_retained_paths": 125
+  "kselftest_retained_paths": 125,
+  "binary_unready": [
+   "option-use-isolation"
+  ]
+ },
+ "no_rebuilding": {
+  "source": "Coordinator 2026-11-22 04:15 UTC; operator no rebuilding",
+  "count_definition": "first non-space token equals CC, LD or AR; retain worker.log counts per completed result",
+  "direct_readers": "call tools directly; no make/build edges",
+  "minimal": "1931 waits marker, selects7538567c23, writes make-n.log then invokes make -o native -o verified-inputs -o aot -o boot verified-census",
+  "evidence": "build-evidence-20261122.json",
+  "after_completion": "worker.log counts remain pending until each actual restored-set job finishes; report nonzero honestly, not as a refusal"
  }
 }

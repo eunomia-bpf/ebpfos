@@ -33,3 +33,7 @@ dry-run,real-fixes-inventory,0,prepared only,results/dry-real-fixes-inventory-20
 dry-run,kselftest-retained-initial,1,gzip SIGPIPE repaired,results/dry-kselftest-retained-20261122.log
 host-test,1928,0,1 passed in 2.68s,/workspaces/store/queue/job-1928/trials/1795320191126193588/worker.log
 host-test,1929,0,1 passed in 2.62s,/workspaces/store/queue/job-1929/trials/1795320835407694934/worker.log
+dry-run,option-use-isolation,0,2098 of20980 interval10 offset0 CLI only binary unsupported,results/dry-option-use-isolation-20261122.log
+host-test,1930,1,2 passed1 failed in8.14s fixture repaired91dfa6daf2,/workspaces/store/queue/job-1930/trials/1795321375975017953/worker.log
+host-test,1932,0,1 passed in4.20s,/workspaces/store/queue/job-1932/trials/1795321431746401383/worker.log
+host-test,1933,0,1 passed in2.57s,/workspaces/store/queue/job-1933/trials/1795321510599867904/worker.log
