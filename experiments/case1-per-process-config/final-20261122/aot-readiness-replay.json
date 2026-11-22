@@ -24,7 +24,11 @@
       "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case1-aot-server-readiness.log",
-      "status": "prepared after removing startup poll-count cutoff; same600s guest timeout,3boots,warm10,duration30,6144MiB"
+      "status": "queued independently",
+      "queue": {
+        "job": "2030",
+        "receipt": "/workspaces/store/queue/job-2030/trials/1795391537439145894/receipt.json"
+      }
     }
   ],
   "scope": "Actual loader is still preparing at prior90s readiness cutoff; wait on existing socket/process readiness. Workload parameters, verification and guest budgets unchanged."

@@ -19,8 +19,12 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-current-operations-native.log",
-      "status": "prepared",
-      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261122-case4-current-operations-native/operations"
+      "status": "queued independently",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261122-case4-current-operations-native/operations",
+      "queue": {
+        "job": "2028",
+        "receipt": "/workspaces/store/queue/job-2028/trials/1795391535101605217/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -40,8 +44,12 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-current-operations-aot.log",
-      "status": "prepared",
-      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261122-case4-current-operations-aot/operations"
+      "status": "queued independently",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261122-case4-current-operations-aot/operations",
+      "queue": {
+        "job": "2029",
+        "receipt": "/workspaces/store/queue/job-2029/trials/1795391536268612715/receipt.json"
+      }
     }
   ]
 }
