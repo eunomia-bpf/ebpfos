@@ -145,66 +145,37 @@ On the filesystem configuration, the image also matches on ext4, overlayfs, proc
 
 These cost hours per configuration on the shared machine: 550~s to bind, 901~s to load and export, and 167~s to link for the minimal configuration, and for the filesystem configuration 6,329~s to bind, 1,499~s to export and 184~s to link. We treat these as observations rather than a build benchmark.
 
-\subsection{Why So Few Functions Verify}
+\subsection{What Keeps the Rest from Verifying}
 \label{sec:eval-verified}
-% Sources: experiments/verifier/2026-11-02/results.csv; experiments/verifier/2026-11-03-reachable/analysis.md;
-% experiments/verifier/2026-11-03-native-call/analysis.md; experiments/vpointer/2026-11-03/whole-class/analysis.md;
-% VERIFY, VPOINTER, VABI whole-class commits. These replays are not additive and do not update the whole-image count.
+% Sources: experiments/measure/rungs/{02-network/2026-11-19,03-filesystems/2026-11-21,04-isolation/2026-11-20}/refusal-histogram.csv;
+% experiments/verified-share-1502-1802/analysis.md; early whole-class replays: experiments/verifier/2026-11-03-native-call/analysis.md.
 
-The verifier accepts \RoneVerified{} of \RoneDefinitions{} functions on the minimal configuration (\RoneVerifiedShare{}) and \RtwoVerified{} of \RtwoDefinitions{} on the network configuration (\RtwoVerifiedShare{}). Table~\ref{tab:classes} groups the \RoneTrusted{} rejected functions of the minimal configuration by the verifier's first error. Native sequences are inline assembly carried as bytes, native-call contracts are calls to a function with no complete memory contract, and pointer provenance covers pointers the verifier sees as scalars.
+The verifier accepts \RtwoVerified{} of the network configuration's \RtwoCompiled{} compiled functions (\RtwoVerifiedShare{}), \RthreeVerified{} of the filesystem configuration's \RthreeCompiled{} (\RthreeVerifiedShare{}) and \RfourVerified{} of the isolation configuration's \RfourCompiled{} (\RfourVerifiedShare{}) \todo{the minimal configuration's census}. Early in the work the minimal configuration verified 9.6\%. Repairing one rejection class at a time did little, because the barriers in a function are conjunctive: a generic repair for one class of native-call contracts cleared the first error of 141 of 4,887 functions, and only 14 of them verified, while the other 127 failed on the next barrier. What moved the share to two thirds were generic rules that each relax a stock check for an idiom of compiled kernel code under the assumption it names, the six options of \S\ref{sec:safety}. \todo{how many verified functions rely on each option, and on none, from the census logs of the isolation and filesystem configurations}
 
 \begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-First rejection class & Functions & Verified after repair\\
+First refusal class & Network & Filesystem & Isolation\\
 \midrule
-Native sequence & 4,956 & 0 $\to$ 14\\
-Native-call contract & 4,887 & 0 $\to$ 14\\
-Pointer provenance & 3,471 & 14 $\to$ 138\\
-Variadic native ABI & 2,638 & 0 $\to$ 0\\
-BTF prototype & 1,753 & 17 $\to$ 20\\
-All others & 1,489 & not replayed\\
+Pointer provenance & 2,440 & 3,278 & 3,684\\
+Offset bounds & 966 & 1,375 & 1,367\\
+Memory bounds & 1,085 & 1,331 & 1,358\\
+Program context & 286 & 324 & 342\\
+Call structure & 194 & 202 & 208\\
+Smaller classes (stack, ownership, BTF, \ldots) & 292 & 302 & 299\\
+Other & 834 & 910 & 907\\
+\midrule
+Classified refusals & 6,097 & 7,722 & 8,165\\
+Trusted tier & \RtwoTrusted{} & \RthreeTrusted{} & \RfourTrusted{}\\
 \bottomrule
 \end{tabular}
-\caption{Rejections on the minimal configuration by first error, with whole-class replays of the repairs so far. Each replay measures one mechanism against its own baseline, so the gains do not add up and do not update the whole-image count.}
+\caption{The trusted tier of each configuration by the verifier's first refusal, from the census of its final image. Each refused function is counted once.}
 \label{tab:classes}
 \end{table}
 
-We expected to work through these classes largest-first. Whole-class replays showed why that fails. Our generic repair for one class of native-call contracts cleared the first error for 141 of 4,887 functions, and only 14 of them verified; the other 127 failed on something else. Recovering scalar storage cleared 42 pointer failures in a focused replay of 60 functions, and 4 verified, while the rest moved to native-call contracts (20), field authority (12), and return ABI (5). Carrying write authority through the AOT path dropped field-authority rejections from 157 to 6 across a 4,887-function class, with no newly verified function. Typed callback targets moved focused controls from 5 to 7 verified of 16, and left the whole class of 310 at 7. A rejection class is the first symptom a function shows, not its cause.
-
-To see past first errors, we drew a uniform sample of 250 functions from the \RoneTrusted{} rejected ones and listed every barrier that each would need cleared, reading its source, its compiled form, its direct callees and its provider chains. Each barrier belongs to one generic mechanism, and the sample contains 100 functions with their own inline assembly and 150 without. The barriers overlap heavily: 196 functions need complete memory contracts for native functions they reach, 192 need native machine, atomic or context effects, 181 need typed callback targets, 177 need pointer capability propagation, 177 are affected by mutable static-call targets, 168 need native returned-object ownership and lifetime, and 115 need field and write-scope authority. The chain behind a call can be long: \texttt{free\_pgt\_page} reaches \texttt{memblock\_free} and eventually \texttt{panic} through \texttt{vpanic}, and every step needs a contract.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\columnwidth, height=42mm,
-  ybar=0pt, bar width=5pt,
-  ymin=0, ymax=100,
-  ylabel={\footnotesize projected verified \%},
-  xtick=data,
-  symbolic x coords={now,P,A,W,E,G,C,T,M,S,D,O,V,R,B,L},
-  ticklabel style={font=\scriptsize},
-  xlabel style={font=\footnotesize},
-  xlabel={\footnotesize mechanism added, cumulative},
-  enlarge x limits=0.04,
-  ymajorgrids, major grid style={gray!30},
-  axis lines*=left,
-  nodes near coords,
-  every node near coord/.append style={font=\tiny,rotate=90,anchor=west},
-]
-\addplot[fill=black!55,draw=black!80] coordinates {
- (now,10.3) (P,11.8) (A,13.2) (W,15.4) (E,17.6) (G,19.7) (C,23.7) (T,25.5)
- (M,26.6) (S,30.6) (D,35.3) (O,81.2) (V,89.9) (R,93.9) (B,97.8) (L,98.6)};
-\end{axis}
-\end{tikzpicture}
-\caption{Projected verified share on the minimal configuration as generic mechanisms are added, largest gain first, from the 250-function sample. A sampled function counts only when all its identified barriers are in the set. Assumes each mechanism fully covers its cases and that no new barrier appears. P: pointer capability. A: caller machine semantics. W: write authority. E: object extents. G: storage binding. C: callbacks. T: return ABI. M: native memory contracts. S: native machine effects. D: static-call binding. O: native returned-object ownership. V: variadic transport. R: read-only provider import. B: BTF ABI. L: loops.}
-\label{fig:curve}
-\end{figure}
-
-Figure~\ref{fig:curve} shows the resulting cumulative curve. It is the main finding of this section. Because barriers are conjunctive, the first ten mechanisms each move the projected share by a few points, and one late mechanism moves it by 46. The curve starts above the measured 9.6\% because two sampled functions already verify in focused replays. It is not a forecast: it assumes that each mechanism fully covers its cases and that nothing new appears, and it ignores delivery. If the storage, pointer, extent, BTF, return, import and write-scope repairs land and compose, the sample projects about 17\% (14.1--20.5\% sampling interval), and 21\% with callbacks. The whole-image count is the only measured number, and it stays at \RoneVerifiedShare{} until the repairs compose in one image \todo{replace this sentence with the final whole-image share from one clean commit}. No sampled function was shown to be permanently unverifiable, so these limits are about the work remaining, not about Linux. Nothing here relies on forbidden shortcuts such as accepting native bytes as verified, unchecked scalar-to-pointer capabilities, or function-specific annotations. \todo{Replay the sample on current main with the landed mechanisms together, and report how many predicted functions really pass.}
+Table~\ref{tab:classes} groups the remaining third by the verifier's first refusal. The same three classes lead in every configuration and together hold 78.5\% of the isolation configuration's classified refusals. Pointer provenance, the largest and the one that grows most with configuration size, covers pointers the verifier cannot type at the point of use; on the isolation image its most frequent cause is a read through an RCU-qualified pointer outside a section the verifier recognizes, and on the network image arithmetic on a per-CPU pointer. Offset and memory bounds cover accesses whose offset or range the verifier cannot bound from the compiled code; the most frequent is a read-only memory pointer moved by a large constant offset. Program context covers calls the verifier allows only in another program type, for example a sleepable copy from user space. A first refusal is the first symptom a function shows, not its cause, so these counts rank where the verifier stops, not how much each repair would gain. The census records a classified refusal for 8,165 of the isolation configuration's \RfourTrusted{} trusted functions \todo{what the census records for the other 2,547}.
 
 \subsection{Performance}
 \label{sec:eval-perf}
