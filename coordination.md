@@ -10759,3 +10759,7 @@ emission/ELF-loading/relocation/context-switch/private-stack/fault/I-cache/
 extended-frame bridges remain open. No new runtime check/gate/refusal,
 executor, fence, image/kernel/native/guest/census build/run, paper/design
 edit, audit, extra lane or invented case5 input. Foreign kernel untouched.
+
+Full committed-source job1157 / trial1795315067637195091 on 3dbbe83c4d
+PASS165targets rc0,02:37:48–02:37:54UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
