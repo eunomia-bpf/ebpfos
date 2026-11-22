@@ -103,7 +103,6 @@ def release_units(tree, prefixes, releases, out, *, jobs):
 
 
 def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None):
-    from tools import toolchain
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
@@ -116,10 +115,10 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     (out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     original_image = tree/'inputs/native.vmlinux'
     compiler = tree/'compiler'
-    packager = toolchain.path('test-component_link-native_component')
+    packager = compiler/'native-component'
     transforms = []
     if not releases:
-        version = toolchain.path('test-component_link-version_object')
+        version = compiler/'version-object'
         transforms = [[version, '{input}', '{output}', '', '--unroll-count='+str(config['unroll_count'])],
                       ['opt-18', '-passes=loop-unroll', '-unroll-runtime',
                        '-unroll-allow-partial', '{input}', '-o', '{output}']]
