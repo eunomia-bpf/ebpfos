@@ -167,13 +167,46 @@ def source_obligation(package, state, source):
     if not functions or functions != compared:
         gaps.append("source comparisons do not cover every packaged unit")
     for member in source.get("members", []):
+        expected = set(peers)
+        if package.get("new_component") is True:
+            contracts = component_contracts(package, state, member["function"])
+            if not contracts:
+                gaps.append(f"{member['function']}: declared image effect contract unavailable")
+            expected.update("image-contract:" + c["id"] for c in contracts)
         origins = {c.get("old", {}).get("version") for c in member.get("comparisons", [])}
-        if origins != set(peers):
+        if origins != expected:
             gaps.append(f"{member['function']}: source pairs do not identify every co-running predecessor")
+    if package.get("new_component") is True:
+        gaps += complete(state, "component_contracts")
     evidence = source.get("obligations", {}).get("shared_effects", {})
     if evidence.get("status") != "discharged":
         gaps.append(evidence.get("reason", "complete source effects unavailable"))
     return result("shared_effects", gaps, evidence.get("reason", ""), source=source)
+
+
+def component_contracts(package, state, function):
+    """Select declarations from the image state, independently of the proposal."""
+    return [c for c in state.get("component_contracts", [])
+            if c.get("scope") == package.get("scope") and c.get("function") == function]
+
+
+def source_report(package, state, *, base, contract_base, out, reader, checker):
+    from verifier.tools.componentizer.effects.obligations import version_report
+    if package.get("new_component") is not True:
+        return version_report(package, 0, base=base, out=out, reader=reader, checker=checker)
+    members = []
+    for member in package.get("members", []):
+        references, owners = list(member.get("old", [])), []
+        for contract in component_contracts(package, state, member["function"]):
+            source = dict(contract.get("source", {}), version="image-contract:" + contract["id"])
+            if "ir" in source:
+                source["ir"] = str((contract_base / source["ir"]).resolve())
+            references.append(source)
+            # Proposed private addresses do not grant themselves ownership.
+            owners.append(set(contract.get("owned_addresses", [])))
+        owned = sorted(set.intersection(*owners)) if owners else []
+        members.append(dict(member, old=references, owned_addresses=owned))
+    return version_report(dict(package, members=members), 0, base=base, out=out, reader=reader, checker=checker)
 
 
 def shared_writes(package):
@@ -210,6 +243,12 @@ def invariants(package, state):
         if not any(a.get("scope") == package.get("scope") and a.get("type") == write["type"]
                    and a.get("field") == write["field"] for a in state.get("authority", [])):
             gaps.append(f"{write['field']}: no image field-write authority")
+        if package.get("new_component") is True:
+            declared = [c for c in state.get("contracts", []) if c.get("version") == "image"
+                        and c.get("scope") == package.get("scope") and c.get("field") == write["field"]
+                        and c.get("type") == write["type"]]
+            if not declared or not all(accepted(write, c) for c in declared):
+                gaps.append(f"{write['field']}: declared image invariant preservation unresolved")
         for peer in state.get("co_running", []):
             contracts = [c for c in state.get("contracts", []) if c.get("version") == peer["id"]
                          and c.get("field") == write["field"] and c.get("type") == write["type"]]
@@ -409,7 +448,6 @@ def evaluate(package, state, *, base, source=None):
 
 
 def run(package_path, state_path, *, out, reader=None, checker=None, workers=None):
-    from verifier.tools.componentizer.effects.obligations import version_report
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     try:
@@ -427,7 +465,11 @@ def run(package_path, state_path, *, out, reader=None, checker=None, workers=Non
     (out / "binding-state.json").write_text(json.dumps(state, indent=2) + "\n")
     source = {}
     if reader and checker and package.get("members"):
-        source = version_report(package, 0, base=base, out=out, reader=reader, checker=checker)
+        try:
+            source = source_report(package, state, base=base, contract_base=Path(state_path).resolve().parent,
+                                   out=out, reader=reader, checker=checker)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            source = dict(obligations=dict(shared_effects=dict(status="open", reason=f"source contract evidence unavailable: {error}")))
     report = evaluate(package, state, base=base, source=source)
     answer = dict(report_only=True, versions=[report],
                   boundary="Conditional package and binding-state evidence, not native execution, a full model premise proof, or admission.",

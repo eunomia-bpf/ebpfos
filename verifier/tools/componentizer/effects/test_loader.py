@@ -105,6 +105,43 @@ def controls(out, *, reader=None, checker=None):
     with ThreadPoolExecutor() as pool:
         rows.extend(pool.map(check, cases))
 
+    # A new component is compared with declarations in the image. An empty
+    # predecessor set does not establish the image's contract by itself.
+    p, s, e = deepcopy((package, state, source))
+    p.update(new_component=True, compared_versions=[])
+    s["co_running"] = []
+    s["component_contracts"] = [dict(id="entry-contract", scope="left", function="entry")]
+    s["complete"]["component_contracts"] = True
+    e["members"][0]["comparisons"][0]["old"]["version"] = "image-contract:entry-contract"
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_effects"]["status"] == "discharged"
+    rows.append(dict(case="new-component-image-contract", result="pass", detail="declared image contract supplies the reference, independently of predecessors"))
+    s["component_contracts"][0]["scope"] = "right"
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_effects"]["status"] == "open"
+    s["component_contracts"] = []
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_effects"]["status"] == "open"
+    rows.append(dict(case="new-component-missing-image-contract", result="pass", detail="missing or foreign-scope image declaration stays open"))
+    s["component_contracts"] = [dict(id="entry-contract", scope="left", function="entry")]
+    s["complete"]["component_contracts"] = False
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_effects"]["status"] == "open"
+    rows.append(dict(case="new-component-incomplete-contract-inventory", result="pass", detail="known reference does not complete an unknown image contract inventory"))
+    s["complete"]["component_contracts"] = True
+    s["co_running"] = [dict(id="peer")]
+    p["compared_versions"] = ["peer"]
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_effects"]["status"] == "open"
+    rows.append(dict(case="new-component-missing-peer-comparison", result="pass", detail="image declaration does not replace an actual co-running source comparison"))
+    s["co_running"] = []
+    p["compared_versions"] = []
+    p["writes"] = [dict(shared=True, type="state:v1", field="count", values=[1, 2])]
+    s["authority"] = [dict(scope="left", type="state:v1", field="count")]
+    s["contracts"] = [dict(version="image", scope="left", type="state:v1", field="count",
+                           invariant=dict(kind="field_values", values=[0, 1, 2]))]
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_invariants"]["status"] == "discharged"
+    s["contracts"][0]["invariant"]["values"] = [0, 1]
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_invariants"]["status"] == "open"
+    s["contracts"] = []
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_invariants"]["status"] == "open"
+    rows.append(dict(case="new-component-image-invariant-values", result="pass", detail="image contract must accept every shared write even with zero predecessors"))
+
     # Authoritative finite field contracts are sufficient; value ranges,
     # relational assertions and mere inverse function names are not proofs.
     p, s, e = deepcopy((package, state, source))
@@ -200,6 +237,28 @@ def controls(out, *, reader=None, checker=None):
         assert comparisons and comparisons[0]["old"]["version"] == "old", report
         assert Path(comparisons[0]["evidence"]).is_file()
         rows.append(dict(case="binding-cli-existing-differential-source-path", result="pass", detail="real reader/comparator diagnostics retained, no compilation"))
+        p.update(new_component=True, compared_versions=[])
+        p["members"][0]["old"] = []
+        p["members"][0]["owned_addresses"] = ["proposed-private-field"]
+        s = deepcopy(state)
+        s["co_running"] = []
+        s["component_contracts"] = [dict(id="read-contract", scope="left", function="selected_read", source=origin)]
+        s["complete"]["component_contracts"] = True
+        (out / "new-component-state.json").write_text(json.dumps(s))
+        (out / "source-description.json").write_text(json.dumps(p))
+        source_command[source_command.index("--state") + 1] = str(out / "new-component-state.json")
+        execution = subprocess.run(source_command, cwd=ROOT, capture_output=True, text=True)
+        (out / "new-component-cli-execution.json").write_text(json.dumps(dict(argv=source_command, rc=execution.returncode,
+                 stdout=execution.stdout, stderr=execution.stderr), indent=2) + "\n")
+        assert execution.returncode == 0, execution.stderr
+        report = json.loads((out / "cli/run-3/report.json").read_text())
+        effect = report["versions"][0]["obligations"]["shared_effects"]
+        comparisons = effect["source"]["members"][0]["comparisons"]
+        assert comparisons and comparisons[0]["old"]["version"] == "image-contract:read-contract", report
+        captured = json.loads((out / "cli/run-3/package.json").read_text())
+        assert captured["members"][0]["old"] == []
+        assert Path(comparisons[0]["evidence"]).is_file()
+        rows.append(dict(case="new-component-differential-image-contract-cli", result="pass", detail="real source reference comes from image state, with an empty replaced-version list"))
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()

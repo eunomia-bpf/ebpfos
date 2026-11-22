@@ -42,3 +42,11 @@ $(BUILD)/contract/contract: tools/componentizer/effects/contract.cpp $(wildcard 
 effects-config-controls:
 	$(PYTHON) $(VERIFIER_ROOT)tools/componentizer/effects/test_contracts.py --reader record-only \
 	  --out "$(OUT)/effects-config-controls" --configuration-only
+
+# Manual host controls against existing reader binaries; no build dependencies.
+LOADER_CONTROLS_OUT ?= $(OUT)/loader-obligations/controls
+.PHONY: loader-obligation-controls
+loader-obligation-controls:
+	$(PYTHON) $(VERIFIER_ROOT)tools/componentizer/effects/test_loader.py \
+	  --reader "$(abspath $(BUILD)/source-effects)" --checker "$(abspath $(BUILD)/contract/contract)" \
+	  --out "$(LOADER_CONTROLS_OUT)"

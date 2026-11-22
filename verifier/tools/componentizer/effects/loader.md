@@ -73,6 +73,32 @@ unit must appear in the source comparisons; every comparison identifies all
 replaced/co-running predecessors listed in `state.co_running`. No new IR is
 required merely to obtain a report: absent inputs produce open rows.
 
+For a wholly new component, set `new_component: true`. The candidate still
+supplies each member's `new` source. Its replaced-source list can be empty.
+The image state supplies `component_contracts`, with a complete-inventory
+flag and declarations such as:
+
+```json
+{"id":"entry-contract", "scope":"left", "function":"entry",
+ "source":{"ir":"image-contract.bc", "function":"entry"},
+ "owned_addresses":[]}
+```
+
+The source is the image's declared effect reference, not an invented old
+component. Its IR path is relative to the state file; a committed `git` source
+uses the existing source-reference format. The same differential comparison
+checks that reference and every actual co-running predecessor independently.
+References are named `image-contract:ID` in the evidence. Private-address
+authority comes from the image declarations, intersected when several apply.
+The proposed member's `owned_addresses` cannot expand it. Missing image
+declarations remain open even when there are zero predecessors.
+
+For a new component's shared field writes, image invariant contracts use
+`version: "image"` and the target `scope` in `state.contracts`, alongside the
+same versioned type, field and finite invariant fields documented below.
+Every shared value must satisfy these image contracts and all supplied peer
+contracts. Changed versions continue to compare every old version as before.
+
 `writes` is a complete source-derived field/value summary, with private
 writes `{"shared":false,"owner":"left"}` or shared writes
 `{"shared":true,"type":"state:v1","field":"count","values":[1,2]}`.
@@ -99,6 +125,7 @@ frames remain unknown. A passing historical workload is not such an inventory.
 | `entries` | Complete required `scope`, `entry` map, including entries retaining the Native version. |
 | `rules` | `id`, `scope`, `entries`, retained `providers`, `require_verified` from the image's scope policy. Candidate metadata cannot relax this policy. |
 | `co_running` | Every replaced or co-running predecessor's `id`. |
+| `component_contracts` | For wholly new components, declared image effect references with `id`, `scope`, `function`, `source`, optional `owned_addresses`. Mark this inventory complete explicitly. |
 | `authority` | Image field authority rows with `scope`, exact versioned `type`, `field`. |
 | `contracts` | Image contract rows with `version`, `type`, `field`, `invariant`. Supported invariant: `{"kind":"field_values","values":[0,1,2]}`. |
 | `shared_types` | All current shared representations with the same shape as package `shared_types`. |
@@ -168,7 +195,10 @@ Run the same command manually on phobos-vt for the whole ext4 and virtio-net
 upstream candidate packages under
 `/workspaces/store/trees/edit-loop-native/raw/final-real-components/`, M10's
 `alloc_pid`, `filemap_get_entry`, `inet_hash_connect`, `loop_add` packages, and
-the five case-study-2 candidate packages from jobs 1905–1909. Use their actual
+the five case-study-2 candidate packages from jobs 1905–1909, and the fixed
+`map_create` component of paper todo item 15. Its planned per-arm packages are
+`.../raw/case4-map-create-20261122/{native,aot}`; use the actual producer output
+paths from the completed preparation. Use their actual
 producer maps and the current image's observations, not the historical
 synthetic package used by these controls or a baseline census verdict.
 

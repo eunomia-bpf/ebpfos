@@ -24,7 +24,10 @@
     {"id": "UC2/3/__x64_sys_geteuid", "producer_package": null},
     {"id": "UC2/4/__x64_sys_getgid", "producer_package": null},
     {"id": "UC2/8/__x64_sys_getegid", "producer_package": null},
-    {"id": "UC2/9/__x64_sys_sched_get_priority_max", "producer_package": null}
+    {"id": "UC2/9/__x64_sys_sched_get_priority_max", "producer_package": null},
+    {"id": "map_create/fixed", "producer_package": null,
+     "planned_packages": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/{native,aot}",
+     "preparation_record": "experiments/usecases/uc1-specialized/map-create-20261122/config.json"}
   ],
   "real_package_paths_boundary": "USECASE selects the actual retained M10 and case-study-2 producer maps. Null is unknown here, not an absent or refused version. Job/version order must be checked against each real request, not inferred from this list.",
   "manual_command": [
@@ -32,6 +35,6 @@
     "--package", "VERSION_DESCRIPTION.json", "--state", "CURRENT_BINDING_STATE.json",
     "--out", "results/loader-obligations/VERSION"
   ],
-  "return_to_VERIFY": "Commit report.json, obligations.csv and the observed package/state metadata through Git per version, for safety-section counts. Preserve raw mechanism observations; keep incomplete inventories open. No paper edit.",
+  "return_to_VERIFY": "Commit report.json, obligations.csv and the observed package/state metadata through Git per version and image arm, for safety-section counts. Preserve raw mechanism observations; keep incomplete inventories open. VERIFY edits only the Changed versions paragraph of docs/paper-1201/draft/sections/safety.tex under todo item 15.",
   "format_and_limits": "verifier/tools/componentizer/effects/loader.md"
 }
