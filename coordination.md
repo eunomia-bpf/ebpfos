@@ -10701,3 +10701,7 @@ source/certificate/slot/type/writer/old-owner-publication interfaces explicit;
 five full concrete correspondence gaps remain open. No runtime check/gate/
 refusal/new executor/fence/image/kernel/native/guest/census build/run, design/
 paper edit, audit, extra lane or invented case5 input. Foreign kernel untouched.
+
+Full committed-source job1155 / trial1795314300679664773 on f6f7d3cf14
+PASS165targets rc0,02:25:01–02:25:08UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
