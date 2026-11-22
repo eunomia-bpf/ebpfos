@@ -506,7 +506,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "corrected line-preserving retry prepared; selected catalog and baseline reused",
+   "status": "queued line-preserving upstream retry; completed baseline and selected catalog reused",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -603,7 +603,11 @@
      "status": "1949 failed compose: original generated initstub line7295 became7292; baseline complete",
      "raw": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/failed-1949"
     }
-   ]
+   ],
+   "queue": {
+    "job": "2022",
+    "receipt": "/workspaces/store/queue/job-2022/trials/1795389685416263738/receipt.json"
+   }
   },
   {
    "id": "prepare-loop",
