@@ -10465,3 +10465,7 @@ lane. Foreign kernel checkout remains untouched. Native migration/publication,
 phase-specific prefix images, raw source bytes, actual LLVM/JIT emission,
 local-stack RAM and I-cache/fault correspondence remain open; the five full
 concrete gaps are not closed by this conditional fragment theorem.
+
+Full committed-source proof job1147 / trial1795309590123567211 on1f13715b31
+PASS165targets rc0, 01:06:30–01:06:37 UTC in the same incremental tree,
+before push. Actual request/receipt/worker log confirmed for this exact trial.

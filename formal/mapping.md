@@ -3714,7 +3714,9 @@ Focused Core.X86Program and Instances.EBPFOS.FrameRoundTrip --wfail PASS
 with the existing Lean4.19.0 and ELAN_HOME=/workspaces/elan. The source adds
 one theorem and strengthens the existing roundtrip interface: 163 Lean files
 and 1612 theorem/lemma declarations. Full committed-source validation is
-recorded below before publication.
+recorded below before publication. Full committed-source job1147 /
+trial1795309590123567211 on 1f13715b31 PASS: 165 targets, returncode 0,
+2026-11-22 01:06:30–01:06:37 UTC, using the same incremental build tree.
 
 | Theorem | Code | Proved connection | Test and remaining gap |
 |---|---|---|---|
