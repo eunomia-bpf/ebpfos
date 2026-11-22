@@ -3420,8 +3420,9 @@ No complete concrete gap or actual compiler execution is claimed proved.
 
 Focused Core.X86Store/Instances.EBPFOS.NativeFrameJIT/
 Instances.EBPFOS.FrameGlobal --wfail PASS on existing Lean4.19.0 with
-ELAN_HOME=/workspaces/elan. Full committed-source confirmation is recorded
-after the queued build. Adds 5 theorems (1 X86Store, 1 NativeFrameJIT,
+ELAN_HOME=/workspaces/elan. Full committed-source job1142 /
+trial1795306402873536671 on ffadbc074e PASS: 164 targets, returncode 0,
+before push. Adds 5 theorems (1 X86Store, 1 NativeFrameJIT,
 3 FrameGlobal), total 162 Lean files / 1584 theorem and lemma declarations.
 No project axioms, sorry or third-party libraries; no runtime check/gate/refusal/
 fence, native/guest/census/image/kernel build or run, paper/design edit, audit

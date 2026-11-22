@@ -10292,3 +10292,47 @@ mapping18code/test/gap rows andcode-map updated. Foreign kernel difference
 untouched/excluded. No thirdparty/projectaxiom/sorry, runtimecheck/gate/refusal/
 fence, image/kernel/native/guest/census build/run, design/paper edit, audit or
 extra lane. No new case5 semantic argv supplied; no measurement rerun.
+
+## KOPS: physical restore/LEAVE/RET joined to captured source EXIT, 2026-11-22
+
+Sourceffadbc074e adds5theorems (1X86Store/1NativeFrameJIT/3FrameGlobal), total
+162Leanfiles/1584theorem/lemma declarations. Concrete captured_saved_return
+joins actual CALL/header/save/body/restore/LEAVE/RET to ONE original source
+EXIT from source/native relation BEFORE LOAD restoration. No desired R6..R9
+post-body equalities, Saved-word postcondition, post-LOAD source relation or
+post-return Ready/whole-simulation is a premise of this concrete theorem.
+Existing ordinary all-mask physical save/body/restore proof derives selected
+bits and unused-register frames; actual CALL/header derive initial caller bits.
+callee_source_domain proves selected targets are R6..R9. Source returnRegisters
+ignores their intermediate restoration and retains real body R0..R5 bits.
+Old physical memory history through the whole callee derives both CALL/header
+words. Stack equations derive frame pointer/adjacency/distinctness/callerRSP.
+Pre-restore epilogue bytes at predicted actual LOAD byte length yield both real
+LEAVE/RET fetches. Pre-restore caller image and fixed-code coverage derive
+ALLCPU readiness. Original EXIT/ThreadScheduling.commit derive caller typing,
+ALLCPU SchedulerRelated, saved frame code/pop and only owner's continuation.
+Both live/fixed captured background EXITs retain exact active/queued/origin/
+resident maps and no extra dispatch/localState increment. One full actual
+native execution and the exact body-end restore/epilogue suffix are returned.
+Existing old conditional return theorem remains valid; new ordinary theorem
+discharges its four-register interface using actual stores/body/LOADs and
+correct pre-restore source state. No native Step/scheduler/decoder is added;
+physical_execution embeds old physical steps in NativeStep without changes.
+Named contracts still include actual source body-end state/typing/relatedness/
+Ready and frame/code/return-site binding, actual CALL/header/save/restore/
+epilogue/caller images and resolved slots/Fits/Separated, alias-value consistency,
+old pending/writer isolation, body Ready/history and static unused destinations.
+Local context with arbitrary original physical memory concurrency; real
+migration/context-switch/publication, stack allocation/realignment R12 prefix,
+CFI/NOP/RAX clobber, raw source EXIT bytes, local-stack RAM and actual LLVM/JIT/
+hardware remain open. Source selector starts at BODYEND; earlier source dispatch/
+prologue/body history is not constructed by this theorem alone. Next compose
+that original source history with typed callee-save metadata events and the
+complete return boundary, naming source-PC/native entry/body address bindings.
+Focused Core.X86Store/Instances.EBPFOS.NativeFrameJIT/Instances.EBPFOS.FrameGlobal
+--wfail PASS; full committed-source1142/trial1795306402873536671 onffadbc074e
+PASS164targets rc0 beforepush. Existing Lean4.19.0/ELAN_HOME=/workspaces/elan;
+mapping5code/test/gap rows andcode-map updated. Foreign kernel diff untouched.
+No thirdparty/projectaxiom/sorry/runtimecheck/gate/refusal/fence/image/kernel/
+native/guest/census build/run, paper/design edit, audit or extra lane. No new
+case5 semantic-arm argv or measurement rerun. Five full concrete gaps OPEN.
