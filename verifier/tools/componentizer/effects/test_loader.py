@@ -1,0 +1,183 @@
+"""Small-package controls for the standalone binding-state report. No build/KVM."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+from verifier.tools.componentizer.effects.loader import evaluate, load_package
+from verifier.tools.componentizer.effects.obligations import compare_obligations
+
+
+def fixture():
+    package = dict(id="candidate", scope="left", snapshot=12, dependencies_complete=True,
+                   units=[dict(function="entry", requires=[dict(kind="entry", name="helper", provider="base"),
+                                                         dict(kind="type", name="state:v1", provider="base")])],
+                   entries=[dict(program="entry", entry="entry")], compared_versions=["old"],
+                   writes_complete=True, writes=[], shared_types_complete=True, shared_types=[])
+    providers = [dict(id=name, resident=True, runnable=True, scopes=["left"],
+                      entries=["entry", "helper"], types=["state:v1"], depends_on=[])
+                 for name in ("base", "new")]
+    edit = dict(scope="left", entry="entry", before="base", after="new")
+    state = dict(snapshot=12, commit_snapshot=12, coherent=True, providers=providers,
+                 rules=[dict(id="rule", scope="left", entries=["entry", "helper"], providers=["base"], require_verified=False)],
+                 bindings=[dict(scope="left", entry=name, provider="base", providers=["base"]) for name in ("entry", "helper")],
+                 entries=[dict(scope="left", entry=name) for name in ("entry", "helper")],
+                 co_running=[dict(id="old")], authority=[], contracts=[], shared_types=[],
+                 publication=dict(mechanism="text-poke-epoch", quiescent=True, operation_boundary=True),
+                 selection=dict(mechanism="kernel_rule/rule_tasks", outermost=True),
+                 active=[dict(id="op", captured_decision="d1", decision="d1", providers=["base"])],
+                 queued=[dict(id="work", captured_decision="d1", decision="d1", providers=["base"])],
+                 callbacks=[], threads=[dict(id="thread", providers=["base"])],
+                 decisions=[dict(id="d1", retained=True, providers=["base"])],
+                 journals=[dict(id="inverse", version="candidate", old_version="old", snapshot=12,
+                                saved_before_publication=True, pending=True, remaining=[], providers=["base", "new"],
+                                patch=[edit], inverse=[dict(scope="left", entry="entry", before="new", after="base")])],
+                 operation=dict(kind="publish", unlink_order=[]))
+    state["complete"] = {key: True for key in ("providers", "rules", "bindings", "entries", "co_running", "authority",
+                         "contracts", "shared_types", "active", "queued", "callbacks", "threads", "decisions", "journals")}
+    graph = dict(complete=True, target="x86_64", data_layout="e", definitions={"$entry": {"blocks": []}})
+    source = dict(obligations=compare_obligations(graph, graph, {}),
+                  members=[dict(function="entry", comparisons=[dict(old=dict(version="old"))])])
+    return package, state, source
+
+
+def controls(out):
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    package, state, source = fixture()
+    baseline = evaluate(package, state, base=out, source=source)
+    assert len(baseline["obligations"]) == 10
+    assert all(v["status"] == "discharged" for v in baseline["obligations"].values()), baseline
+    rows.append(dict(case="complete-small-package", result="pass", detail="10 conditional discharged rows"))
+
+    # Each mutation represents a distinct unsatisfied premise, not a linter.
+    cases = [
+        ("stale-commit", "dependency_closure", lambda p, s, e: s.update(commit_snapshot=13)),
+        ("stale-package", "dependency_closure", lambda p, s, e: p.update(snapshot=11)),
+        ("missing-callee", "dependency_closure", lambda p, s, e: s["providers"][0].update(entries=[])),
+        ("wrong-type-version", "dependency_closure", lambda p, s, e: s["providers"][0].update(types=["state:v2"])),
+        ("wrong-scope", "dependency_closure", lambda p, s, e: s["providers"][0].update(scopes=["right"])),
+        ("unknown-unit-closure", "dependency_closure", lambda p, s, e: p["units"][0].pop("requires")),
+        ("missing-peer", "shared_effects", lambda p, s, e: s["co_running"].append(dict(id="other"))),
+        ("unlabelled-source-pair", "shared_effects", lambda p, s, e: e["members"][0]["comparisons"][0].update(old={})),
+        ("changed-effects", "shared_effects", lambda p, s, e: e["obligations"]["shared_effects"].update(status="open", reason="changed graph")),
+        ("missing-authority", "shared_invariants", lambda p, s, e: p["writes"].append(dict(shared=True, type="state:v1", field="count", values=[1]))),
+        ("unknown-alias", "shared_invariants", lambda p, s, e: p["writes"].append(dict(owner="left"))),
+        ("unknown-layout", "shared_layout", lambda p, s, e: p["shared_types"].append(dict(name="state", layout=None))),
+        ("missing-policy", "verified_policy", lambda p, s, e: s["rules"][0].pop("require_verified")),
+        ("quiescence-only", "operation_boundary", lambda p, s, e: s["publication"].update(operation_boundary=False)),
+        ("queued-reresolve", "operation_boundary", lambda p, s, e: s["queued"][0].update(decision="d2")),
+        ("queued-no-lease", "operation_boundary", lambda p, s, e: s["decisions"][0].update(retained=False)),
+        ("suspended-old-frame", "retirement", lambda p, s, e: s["operation"].update(unlink_order=["base"])),
+        ("incomplete-callbacks", "retirement", lambda p, s, e: s["complete"].update(callbacks=False)),
+        ("provider-before-dependent", "unlink_order", lambda p, s, e: (s["providers"][1].update(depends_on=["base"]), s["operation"].update(unlink_order=["base", "new"]))),
+        ("live-dependent", "unlink_order", lambda p, s, e: (s["providers"][1].update(depends_on=["base"]), s["operation"].update(unlink_order=["base"]))),
+        ("inverse-too-late", "rollback", lambda p, s, e: s["journals"][0].update(saved_before_publication=False)),
+        ("wrong-inverse", "rollback", lambda p, s, e: s["journals"][0]["inverse"][0].update(after="new")),
+        ("old-provider-gone", "rollback", lambda p, s, e: s["providers"][0].update(resident=False)),
+        ("inverse-request-not-ready", "rollback", lambda p, s, e: s["journals"][0].update(remaining=["entry"])),
+        ("foreign-journal-overlap", "rollback", lambda p, s, e: s["journals"].append(dict(version="foreign", patch=s["journals"][0]["patch"]))),
+        ("entry-hole", "availability", lambda p, s, e: s["bindings"].pop()),
+        ("duplicate-binding", "availability", lambda p, s, e: s["bindings"].append(s["bindings"][0])),
+        ("wrong-entry-provider", "availability", lambda p, s, e: s["providers"][1].update(entries=[])),
+    ]
+
+    def check(case):
+        name, obligation, mutate = case
+        p, s, e = deepcopy((package, state, source))
+        mutate(p, s, e)
+        report = evaluate(p, s, base=out, source=e)
+        value = report["obligations"][obligation]
+        assert value["status"] == "open", (name, report)
+        return dict(case=name, result="pass", detail=value["reason"])
+
+    with ThreadPoolExecutor() as pool:
+        rows.extend(pool.map(check, cases))
+
+    # Authoritative finite field contracts are sufficient; value ranges,
+    # relational assertions and mere inverse function names are not proofs.
+    p, s, e = deepcopy((package, state, source))
+    p["writes"] = [dict(shared=True, type="state:v1", field="count", values=[1, 2])]
+    s["authority"] = [dict(scope="left", type="state:v1", field="count")]
+    s["contracts"] = [dict(version="old", type="state:v1", field="count", invariant=dict(kind="field_values", values=[0, 1, 2]))]
+    report = evaluate(p, s, base=out, source=e)
+    assert report["obligations"]["shared_invariants"]["status"] == report["obligations"]["rollback"]["status"] == "discharged"
+    s["contracts"][0]["invariant"]["values"] = [0, 1]
+    report = evaluate(p, s, base=out, source=e)
+    assert report["obligations"]["shared_invariants"]["status"] == report["obligations"]["rollback"]["status"] == "open"
+    rows.append(dict(case="finite-contract-and-old-acceptance", result="pass", detail="every proposed value, not just authorized field"))
+    layout = dict(size=4, alignment=4, fields=[dict(name="count", offset=0, type="u32")])
+    p["shared_types"] = [dict(name="state", layout=layout)]
+    s["shared_types"] = deepcopy(p["shared_types"])
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_layout"]["status"] == "discharged"
+    p["shared_types"][0]["layout"] = {**layout, "size": 8}
+    p["migration"] = dict(forward="migrate", inverse="undo")
+    assert evaluate(p, s, base=out, source=e)["obligations"]["shared_layout"]["status"] == "open"
+    rows.append(dict(case="layout-and-named-migration", result="pass", detail="full layout equality; inverse name leaves changed layout open"))
+    p, s, e = deepcopy((package, state, source))
+    s["providers"][1]["depends_on"] = ["base"]
+    s["operation"]["unlink_order"] = ["new", "base"]
+    assert evaluate(p, s, base=out, source=e)["obligations"]["unlink_order"]["status"] == "discharged"
+    rows.append(dict(case="dependent-first-order", result="pass", detail="order discharges independently of live-reference retirement"))
+    s["rules"][0]["require_verified"] = True
+    p["verdict"] = dict(csv="verdict.csv", where=dict(version="candidate"))
+    verdict = out / "verdict.csv"
+    verdict.write_text("version,function,published_verified,verify_rc,execution_tier,proof_skipped\ncandidate,entry,1,0,verified,0\n")
+    assert evaluate(p, s, base=out, source=e)["obligations"]["verified_policy"]["status"] == "discharged"
+    p["entries"].append(dict(program="other", entry="other"))
+    assert evaluate(p, s, base=out, source=e)["obligations"]["verified_policy"]["status"] == "open"
+    p["entries"].pop()
+    verdict.write_text(verdict.read_text().replace("verified,0", "trusted,1"))
+    assert evaluate(p, s, base=out, source=e)["obligations"]["verified_policy"]["status"] == "open"
+    rows.append(dict(case="per-entry-verdict-without-trusted-skip", result="pass", detail="all entries required; trusted skipped record stays open"))
+
+    # Real CLI / producer manifest shape, no compiler or kernel call. Preserve
+    # all outputs for review, including an incomplete package's exit-zero report.
+    (out / "image.tsv").write_text("object-0.o\tentry\tentry\tauto\t-\n")
+    (out / "files.json").write_text(json.dumps({"image.tsv": "image.tsv"}))
+    parsed, _ = load_package(out)
+    assert parsed["producer_entries"][0]["entry"] == "entry"
+    (out / "state.json").write_text(json.dumps(state))
+    command = [sys.executable, "-m", "verifier.tools.componentizer.effects.obligations", "--package", str(out),
+               "--state", str(out / "state.json"), "--out", str(out / "cli")]
+    execution = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    (out / "cli-execution.json").write_text(json.dumps(dict(argv=command, rc=execution.returncode, stdout=execution.stdout, stderr=execution.stderr), indent=2) + "\n")
+    assert execution.returncode == 0, execution.stderr
+    report = json.loads((out / "cli/run-0/report.json").read_text())
+    assert report["report_only"] is True
+    assert len(report["versions"][0]["obligations"]) == 10
+    assert all(v["status"] == "open" for v in report["versions"][0]["obligations"].values())
+    rows.append(dict(case="producer-map-report-only-cli", result="pass", detail="10 open rows, exit 0, no source reader required"))
+    (out / "description.json").write_text(json.dumps(dict(package, files="files.json")))
+    parsed, _ = load_package(out / "description.json")
+    assert parsed["units"] == package["units"] and len(parsed["producer_entries"]) == 1
+    rows.append(dict(case="producer-map-with-unit-description", result="pass", detail="existing map and unit metadata consumed in place"))
+    with (out / "results.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
+
+
+def test_small_packages(tmp_path):
+    controls(tmp_path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    rows = controls(out)
+    print(json.dumps(dict(host_controls=len(rows), result="pass", output=str(out))))
+
+
+if __name__ == "__main__":
+    main()

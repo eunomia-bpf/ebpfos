@@ -2,6 +2,12 @@
 
 ## Manual changed-version obligations
 
+The same command now has a two-input `--package ... --state ...` mode for
+the ten composition and load/unload obligations. It reads existing producer
+maps and current mechanism state, reports named model premises and external
+contracts separately, and returns zero for open rows. No product pipeline
+calls it. See [input format, limits and USECASE commands](tools/componentizer/effects/loader.md).
+
 `tools/componentizer/effects/obligations.py` reuses the retained LLVM source
 reader, `SourceBatches` and differential C++ comparator. It reports four
 independent `discharged`/`open` obligations for each version and every listed

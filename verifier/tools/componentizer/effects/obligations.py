@@ -255,13 +255,19 @@ def run(config, *, base, out, reader, checker, workers=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", required=True, type=Path)
-    parser.add_argument("--reader", required=True, type=Path)
-    parser.add_argument("--checker", required=True, type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--config", type=Path)
+    inputs.add_argument("--package", type=Path, help="Existing package directory, files.json or package description")
+    parser.add_argument("--state", type=Path, help="Current image binding-state snapshot; report only")
+    parser.add_argument("--reader", type=Path)
+    parser.add_argument("--checker", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--workers", type=int)
     args = parser.parse_args(argv)
-    config = json.loads(args.config.read_text())
+    if args.config and (not args.reader or not args.checker):
+        parser.error("--config requires --reader and --checker")
+    if args.package and not args.state:
+        parser.error("--package requires --state")
     args.out.mkdir(parents=True, exist_ok=True)
     number = 0
     while True:
@@ -271,9 +277,15 @@ def main(argv=None):
             break
         except FileExistsError:
             number += 1
-    (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n")
-    result = run(config, base=args.config.resolve().parent, out=destination,
-                 reader=args.reader.resolve(), checker=args.checker.resolve(), workers=args.workers)
+    if args.package:
+        from verifier.tools.componentizer.effects.loader import run as loader_report
+        result = loader_report(args.package, args.state, out=destination,
+                               reader=args.reader, checker=args.checker, workers=args.workers)
+    else:
+        config = json.loads(args.config.read_text())
+        (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n")
+        result = run(config, base=args.config.resolve().parent, out=destination,
+                     reader=args.reader.resolve(), checker=args.checker.resolve(), workers=args.workers)
     print(json.dumps(dict(report_only=True, output=str(destination), versions=len(result["versions"]))))
     return 0
 

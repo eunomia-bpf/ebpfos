@@ -2355,6 +2355,15 @@ production import outcomes are recorded separately; equal-name imports do
 not establish full type rejection. The prior expectation and fixture remain
 in [the archive](../archive/tests/enum-import/README.md).
 
+Standalone loader obligation reporting lives in
+[loader.py](../verifier/tools/componentizer/effects/loader.py), the package and
+binding-state mode of the existing
+[obligations.py](../verifier/tools/componentizer/effects/obligations.py).
+It reads producer entry maps, dependency/type/effect contracts and current
+rules/providers/decisions/journals, reporting ten independent obligations;
+no pipeline calls it. Small-package host controls live in
+[test_loader.py](../verifier/tools/componentizer/effects/test_loader.py).
+
 Standalone effects cache selection lives in
 [contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded
 as `--cache-root`/`cache_root` through its comparison, scalar, history/replay
