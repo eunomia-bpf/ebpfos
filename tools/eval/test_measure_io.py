@@ -356,13 +356,13 @@ class MeasurementIOAssertions:
             from tools.aot import export
             plan = root/'image.tsv'; plan.write_text('object.o\troot\troot\tauto\t-\n')
             args = SimpleNamespace(run=root/'export-run', driver=root/'retained-exporter',
-                kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=21,
+                kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=13,
                 load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600,syscall_loader=True)
             with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport, \
                     patch('experiments.perf.attribution.applications.python_runtime_files',return_value={}):
                 with self.assertRaisesRegex(RuntimeError, 'preview only'):
                     export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
-            self.assertIn('--level 21 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
+            self.assertIn('--level 13 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
             self.assertNotIn('--verifier-log-level',transport.call_args.args[4])
             self.assertIn('census-load.py',transport.call_args.args[3])
             subprocess.run(['sh','-n'],input=transport.call_args.args[4],text=True,check=True)
@@ -401,7 +401,7 @@ class MeasurementIOAssertions:
             plan.write_text('object.o\troot\troot\tauto\t-\nobject.o\tabsent\tabsent\tauto\t-\n')
             (captured/'verbose/attempt-000001.json.gz').write_bytes(gzip.compress(json.dumps(dict(
                 candidates=[dict(object='object.o',program='root',function='root')],status='verified',
-                load_error=0,log_level=21,log_truncated=False,syscall_executed=True,func_info_cnt=1,
+                load_error=0,log_level=13,log_truncated=False,syscall_executed=True,func_info_cnt=1,
                 diagnostic="func#0 relies on verifier option B; name='root'\n")).encode()))
             joined=export.collect_verification(root/'export-run',root/'joined',
                 {'image.tsv':str(plan),'object.o':str(root/'object.o')},syscall_loader=True)
@@ -1021,9 +1021,9 @@ printf 'libbpf raw bytes\n'
                 check=True, capture_output=True, text=True)
             self.assertEqual(json.loads(invoked.stdout)[0]['verified_entries'], 2)
             (census/'diagnostics.json').write_text(json.dumps([
-                dict(object='none.o',function='none',status='verified',log_level=21,
+                dict(object='none.o',function='none',status='verified',log_level=13,
                      diagnostic='processed 1 insns\n',log_truncated=False),
-                dict(object='used.o',function='used',status='verified',log_level=21,
+                dict(object='used.o',function='used',status='verified',log_level=13,
                      diagnostic="func#0 relies on verifier option C; name='used'\n"
                                 'relies on verifier option A: probe-safe scalar read\n',log_truncated=False)]))
             complete = tiers.project_census_scopes('verbose', census, root/'scope')

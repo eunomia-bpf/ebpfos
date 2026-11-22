@@ -17,6 +17,9 @@ import resource
 import signal
 import struct
 
+# The frozen kernel's bpf_verifier.h defines FIXED=8, KERNEL=16.
+VERBOSE_FIXED_STATS = 1 | 4 | 8
+
 
 class Load(C.Structure):
     _fields_ = [('prog_type',C.c_uint32),('insn_cnt',C.c_uint32),
@@ -167,11 +170,13 @@ def direct_load(lib, pid, raw, record, destination, level, log_bytes, cpu_second
                 error = C.get_errno() if result < 0 else 0
                 if result >= 0:
                     os.close(result)
+                diagnostic = log.value.decode(errors='replace')
+                truncated = error == errno.ENOSPC or attr.log_true_size > log_bytes
                 record.update(syscall_executed=True,load_error=-error,
-                    status='verified' if result >= 0 else 'rejected',
-                    diagnostic=log.value.decode(errors='replace'),
+                    status='verified' if result >= 0 else 'rejected' if diagnostic and not truncated else 'incomplete',
+                    diagnostic=diagnostic,
                     log_true_size=attr.log_true_size,
-                    log_truncated=error == errno.ENOSPC or attr.log_true_size > log_bytes)
+                    log_truncated=truncated)
                 destination.write_text(json.dumps(record)+'\n')
                 os._exit(0)
             except BaseException as error:
@@ -191,7 +196,7 @@ def direct_load(lib, pid, raw, record, destination, level, log_bytes, cpu_second
             os.close(fd)
 
 
-def trace_loads(command, plan, out, *, level=21, log_bytes=16<<20, cpu_seconds=60):
+def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<20, cpu_seconds=60):
     lib = library()
     def ptrace(request,pid,address=0,data=0):
         result = lib.ptrace(request,pid,C.c_void_p(address),C.c_void_p(data))
@@ -283,7 +288,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plan',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
-    parser.add_argument('--level',type=int,default=21)
+    parser.add_argument('--level',type=int,default=VERBOSE_FIXED_STATS)
     parser.add_argument('--log-bytes',type=int,default=16<<20)
     parser.add_argument('--cpu-seconds',type=int,default=60)
     parser.add_argument('command',nargs=argparse.REMAINDER)
