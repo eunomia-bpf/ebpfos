@@ -169,7 +169,8 @@ def project_census_scopes(label, census, out):
         own = scope['scope_own_runtime_options']
         observed = sorted(set(re.findall(r'relies on verifier option ([A-F])', row.get('diagnostic') or '')))
         level = int(row.get('log_level') or 0)
-        complete = row['status'] == 'verified' and bool(level & 3 and level & 16) and not row.get('log_truncated')
+        complete = (row['status'] == 'verified' and bool(level & 3 and level & 16)
+                    and row.get('log_truncated') is False and bool((row.get('diagnostic') or '').strip()))
         combination = '+'.join(observed) or ('none' if complete else 'unrecorded')
         combinations[row['status'], combination] += 1
         if row['status'] == 'verified':
@@ -198,7 +199,8 @@ def project_census_scopes(label, census, out):
         verified_without_named_notes=sum(not r['observed_program_options'] for r in records),
         verified_truncated_logs=sum(bool(r['log_truncated']) for r in records),
         verified_log_levels=dict(Counter(str(r['log_level']) for r in records)),
-        zero_option_entries=sum(r['option_record'] == 'complete' and not r['observed_program_options'] for r in records),
+        zero_option_entries=(sum(r['option_record'] == 'complete' and not r['observed_program_options'] for r in records)
+                             if any(r['option_record'] == 'complete' for r in records) else None),
         complete_option_records=sum(r['option_record'] == 'complete' for r in records),
         exact_reliance_counts=({r['option']: r['exact_reliance_count'] for r in options}
                               if records and all(r['option_record'] == 'complete' for r in records) else None),
