@@ -1,6 +1,10 @@
 {
-  "coordinator_update_20261121T2355Z": "Duplicate generic jobs 1904 and 1910-1919 were removed from the queue by the coordinator; their stored payloads below are historical preparation records. Only minimal census 1903 and ordinary-verifier jobs 1905-1909 remain. Actual case1 arms are prepared in experiments/case1-per-process-config/restored-20261122.json.",
+  "coordinator_update_20261121T2355Z": "Duplicate generic job1904 and profile jobs1910-1919 were removed from the queue by the coordinator; their stored trial paths and payloads below are historical preparation records. Minimal census1903 and ordinary-verifier jobs1905-1909 remain. At2026-11-22 00:45 UTC Pueue reused task numbers1910-1919 for NEW actual case1 arms, with new trial paths recorded in experiments/case1-per-process-config/restored-20261122.json; task numbers alone do not identify the old removed requests.",
   "created_from": "Coordinator updated prompt 2026-11-21 23:10 UTC; read once this turn",
+  "minimal_publication_after_1903": {
+    "status": "CLI/source inspected; not executed. Use after1903 on the restored01 set, before minimal census done. The latest01 report is2026-11-19 and its saved verification_census is absent, so existing --resume adds the new census without boot/live replay.",
+    "command": ["python3", "-m", "tools.eval", "measure", "--config", "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/config.json", "--out", "experiments/measure", "--rung", "01-minimal", "--resume", "--verification-census", "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121", "--verdicts", "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121", "--verdict-fallback", "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json"]
+  },
   "tree": "/workspaces/store/trees/edit-loop-native",
   "order": [
     "finish 03 census/live/row; filesystems done",

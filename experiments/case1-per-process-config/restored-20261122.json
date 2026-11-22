@@ -31,6 +31,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-native-machine-off.log",
+      "queue": {
+        "job": "1910",
+        "receipt": "/workspaces/store/queue/job-1910/trials/1795308295961245028/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -59,6 +63,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-native-machine-on.log",
+      "queue": {
+        "job": "1911",
+        "receipt": "/workspaces/store/queue/job-1911/trials/1795308296749301368/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -87,6 +95,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-native-process-on.log",
+      "queue": {
+        "job": "1912",
+        "receipt": "/workspaces/store/queue/job-1912/trials/1795308297518890461/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -115,6 +127,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-native-process-on-cgroup.log",
+      "queue": {
+        "job": "1913",
+        "receipt": "/workspaces/store/queue/job-1913/trials/1795308298290035313/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -143,6 +159,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-throughput-native-machine.log",
+      "queue": {
+        "job": "1914",
+        "receipt": "/workspaces/store/queue/job-1914/trials/1795308299039562393/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -171,6 +191,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-throughput-native-process.log",
+      "queue": {
+        "job": "1915",
+        "receipt": "/workspaces/store/queue/job-1915/trials/1795308299809312833/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -199,6 +223,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-aot-machine-off.log",
+      "queue": {
+        "job": "1916",
+        "receipt": "/workspaces/store/queue/job-1916/trials/1795308300593029920/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -227,6 +255,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-aot-machine-on.log",
+      "queue": {
+        "job": "1917",
+        "receipt": "/workspaces/store/queue/job-1917/trials/1795308301375721751/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -255,6 +287,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-aot-process-on.log",
+      "queue": {
+        "job": "1918",
+        "receipt": "/workspaces/store/queue/job-1918/trials/1795308302162881882/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -283,6 +319,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-config-aot-process-on-cgroup.log",
+      "queue": {
+        "job": "1919",
+        "receipt": "/workspaces/store/queue/job-1919/trials/1795308302941135160/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -311,6 +351,10 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-throughput-aot-machine.log",
+      "queue": {
+        "job": "1920",
+        "receipt": "/workspaces/store/queue/job-1920/trials/1795308303707363588/receipt.json"
+      },
       "dry_run_returncode": 0
     },
     {
@@ -339,7 +383,12 @@
         "image"
       ],
       "dry_run_log": "results/dry-case1-20261122-restored-throughput-aot-process.log",
+      "queue": {
+        "job": "1921",
+        "receipt": "/workspaces/store/queue/job-1921/trials/1795308304481542059/receipt.json"
+      },
       "dry_run_returncode": 0
     }
-  ]
+  ],
+  "queue_note": "Pueue reused removed task numbers 1910-1919. Only the new trial paths below identify these case1 jobs. The removed legacy generic profile trials are not resubmitted."
 }
