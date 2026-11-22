@@ -3617,9 +3617,10 @@ EXIT; an actual full NativeStep prefix/body/restore/LEAVE/RET execution ending
 at the same returned global context; source/native typing and whole
 SchedulerRelated; ALLCPU GlobalReady and fixed-code protection; native caller
 PC+5 and original RBP/RSP; source caller PC+1, original saved frame stack and
-caller field code/continuation; and exact captured records. Only CALL advances
-task.localState once. return_endpoint/captured_saved_return were strengthened
-to expose the already-derived source return PC, without adding premises.
+caller field code/continuation; unchanged logical CPU owners; and exact captured
+records. Only CALL advances task.localState once. return_endpoint/
+captured_saved_return were strengthened to expose the already-derived source
+return PC and running-map preservation, without adding premises.
 
 All compiler/runtime interfaces remain named in the theorem: initial selector
 WF and source/native typing/relation/readiness; active task/provider, component
@@ -3643,8 +3644,11 @@ remain open; this is a composed conditional instruction-fragment refinement.
 
 Focused Core.X86Store/Core.X86Program/Core.X86Saved/Instances.EBPFOS.
 FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS on existing Lean4.19.0,
-ELAN_HOME=/workspaces/elan. Full committed-source confirmation is recorded
-after the queued build. Adds 17 theorems (13 Core, 4 instances), total
+ELAN_HOME=/workspaces/elan. Initial full committed-source job1144 /
+trial1795308566018480910 on 1a0fd5a92d PASS: 165 targets, returncode 0.
+The explicit returned-owner conclusion was then added and focused tests passed;
+final committed-source confirmation is recorded after the queued build.
+Adds 17 theorems (13 Core, 4 instances), total
 163 Lean files / 1611 theorem and lemma declarations. New source module is
 root-imported and in code-map. No project axioms, sorry or third-party library;
 no runtime check/gate/refusal/fence, native/guest/census/image/kernel build or

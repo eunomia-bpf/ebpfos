@@ -730,7 +730,8 @@ theorem captured_saved_return {Context : Type} (schema : Schema) (live : Nat →
       (next.resource.threads (selector.resource.running cpu)).control.frames = frames ∧
       (next.resource.threads (selector.resource.running cpu)).control.code = sourceFrame.code ∧
       next.active = selector.active ∧ next.queued = selector.queued ∧ next.origins = selector.origins ∧ next.resident = selector.resident ∧
-      (next.resource.threads (selector.resource.running cpu)).control.pc = sourceFrame.native.returnPC := by
+      (next.resource.threads (selector.resource.running cpu)).control.pc = sourceFrame.native.returnPC ∧
+      next.resource.running = selector.resource.running := by
   let initial := X86Store.callFrame before cpu caller offset saved ret
   let restores := X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells
   let restored := restoreNative physical cpu used displacements cells
@@ -788,7 +789,7 @@ theorem captured_saved_return {Context : Type} (schema : Schema) (live : Nat →
   refine ⟨next, (prefixExec.append (X86Store.physical_execution callee.1)).append nativeExit, restoreExec.append nativeExit,
     .background selector _ resource action True.intro, .background selector _ resource action True.intro,
     ThreadScheduling.rule_resource_wellformed selector resource wf, nextTyped, nextRelated, nextReady, ?_, pc, ?_, ?_, popped, code,
-    rfl, rfl, rfl, rfl, sourcePC⟩
+    rfl, rfl, rfl, rfl, sourcePC, ThreadScheduling.program_running action⟩
   · change NativeCells.Protected regionCells restored.1
     rw [memory]
     exact codeSafe

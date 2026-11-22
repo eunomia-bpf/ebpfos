@@ -111,7 +111,8 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
       final.active = put selector.active (selector.resource.running cpu) (some {task with localState := task.localState + 1}) ∧
       final.queued = selector.queued ∧ final.origins = selector.origins ∧ final.resident = selector.resident ∧
       (final.resource.threads (selector.resource.running cpu)).control.pc =
-        (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 := by
+        (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 ∧
+      final.resource.running = selector.resource.running := by
   let slots := NativeFrameJIT.calleeSlots used displacements
   let entered := prologueGlobal before cpu offset saved ret slots cells calleeProgram
   let refreshed := X86Program.refresh after cpu
@@ -183,7 +184,7 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
     rw [X86Program.refresh_context]
     rfl
   obtain ⟨final, nativeRun, _, exitLive, exitFixed, finalWF, finalTyped, finalRelated, finalReady, finalSafe, pc, rbp, rsp,
-    popped, code, finalActive, finalQueued, finalOrigins, finalResident, sourcePC⟩ :=
+    popped, code, finalActive, finalQueued, finalOrigins, finalResident, sourcePC, finalRunning⟩ :=
     captured_saved_return schema live authority components address bodyState refreshed cpu before.memory (before.contexts cpu).2 offset saved ret
       frame (selector.resource.threads (selector.resource.running cpu)).control.frames [] returnAddress callerProgram
       (put continuations (selector.resource.running cpu) [.exit]) callerContinuation regionCells used displacements cells
@@ -204,7 +205,7 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
     bodySourceTrace.map ScheduledSelection.Observation.machine ++
     [.machine (.program (selector.resource.running cpu) (.exit cpu frame.native.returnPC))]
   refine ⟨final, finalTrace, ?_, ?_, ?_, finalWF, finalTyped, finalRelated, finalReady, finalSafe,
-    ?_, rbp, rsp, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ?_, rbp, rsp, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact bodyLive.append (Execution.cons (by simpa only [owner] using exitLive) (Execution.nil _))
   · exact bodyFixed.append (Execution.cons (by simpa only [owner] using exitFixed) (Execution.nil _))
   · have run : ∃ nativeTrace, Execution (X86Store.NativeStep cpu) (before.memory, (before.contexts cpu).2) nativeTrace
@@ -223,5 +224,6 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
   · exact finalResident.trans bodyResident
   · rw [owner, framePC] at sourcePC
     exact sourcePC
+  · exact finalRunning.trans owners
 
 end Replacement.EBPFOS.FrameRoundTrip
