@@ -36,6 +36,8 @@ def main():
         "changed": "unsigned a,b; unsigned entry(unsigned x) { a=x+1; return x; }",
         "disjoint": "unsigned a,b; unsigned entry(unsigned x) { b=x; return x; }",
         "cross_read": "unsigned a,b; unsigned entry(unsigned x) { b=a+x; return x; }",
+        "range7": "unsigned a; unsigned entry(unsigned x) { a=x&7; return x; }",
+        "range3": "unsigned a; unsigned entry(unsigned x) { a=x&3; return x; }",
         "unknown": "extern void opaque(void); unsigned entry(unsigned x) { opaque(); return x; }",
         "invalid_protocol": SOURCE,
         "protocol": PROTOCOL,
@@ -66,6 +68,7 @@ def main():
         ("changed-shared-value", "same", "changed", (), ("open", "discharged", "open")),
         ("commuting-globals", "same", "disjoint", (), ("discharged", "discharged", "open")),
         ("cross-read-conflict", "same", "cross_read", (), ("open", "discharged", "open")),
+        ("contained-range-is-not-equality", "range7", "range3", (), ("open", "discharged", "open")),
         ("declared-owned", "same", "changed", tuple(event["address"] for definition in cache["changed"]["definitions"].values()
               for block in definition["blocks"] for event in block["events"] if event.get("kind") == "write"),
          ("discharged", "discharged", "discharged")),
@@ -92,11 +95,15 @@ def main():
     config = dict(versions=[dict(id="all-predecessors", require_verified=False,
                    members=[pair(["disjoint", "same"], "changed")]),
                  dict(id="missing-input", members=[dict(function="entry")]),
-                 dict(id="independent-identity", require_verified=False, members=[pair(["same"], "same")])])
+                 dict(id="independent-identity", require_verified=False, members=[pair(["same"], "same")]),
+                 dict(id="contained-only", require_verified=False, members=[pair(["range7"], "range3")])])
     aggregate = run(config, base=work, out=out / "aggregate", reader=args.reader, checker=args.checker)
-    assert [row["obligations"]["shared_effects"]["status"] for row in aggregate["versions"]] == ["open", "open", "discharged"]
+    assert [row["obligations"]["shared_effects"]["status"] for row in aggregate["versions"]] == ["open", "open", "discharged", "open"]
     assert len(aggregate["versions"][0]["members"][0]["comparisons"]) == 2
     rows.append(dict(case="real-comparator-and-all-predecessors", result="pass", detail="independent open/discharged rows"))
+    legacy = json.loads((out / "aggregate/version-3/comparison-0-0.json").read_text())["full"]
+    assert legacy["allowed"] is True and legacy["checked_write_ranges"] == 1, legacy
+    rows.append(dict(case="legacy-range-allowed-remains-open", result="pass", detail="real C++ containment is not effect equality or rollback acceptance"))
     verdict_path = out / "verdicts.csv"
     with verdict_path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["id", "tier", "verify_rc", "execution_tier", "proof_skipped"])
