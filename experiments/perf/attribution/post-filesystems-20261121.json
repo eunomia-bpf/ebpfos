@@ -2,7 +2,7 @@
   "coordinator_update_20261121T2355Z": "Duplicate generic job1904 and profile jobs1910-1919 were removed from the queue by the coordinator; their stored trial paths and payloads below are historical preparation records. Minimal census1903 and ordinary-verifier jobs1905-1909 remain. At2026-11-22 00:45 UTC Pueue reused task numbers1910-1919 for NEW actual case1 arms, with new trial paths recorded in experiments/case1-per-process-config/restored-20261122.json; task numbers alone do not identify the old removed requests.",
   "created_from": "Coordinator updated prompt 2026-11-21 23:10 UTC; read once this turn",
   "minimal_publication_after_1903": {
-    "status": "CLI/source inspected; not executed. Use after1903 on the restored01 set, before minimal census done. The latest01 report is2026-11-19 and its saved verification_census is absent, so existing --resume adds the new census without boot/live replay.",
+    "status": "Legacy key name; actual producer is1931. Run only after1931 ends on restored01, then commitcolumn4.1938 input retention is complete; create explicit work-done marker only after all01 consumers finish. No compile/boot/live replay.",
     "command": [
       "python3",
       "-m",
@@ -26,7 +26,7 @@
   "tree": "/workspaces/store/trees/edit-loop-native",
   "order": [
     "finish 03 census/live/row; filesystems done",
-    "coordinator retains 03 and restores 01; checkout kernel7538567c23; minimal census; publish column4; minimal census done",
+    "restored01/7538567c23: finish1931, publish column4, retain all required compiled real-fix inputs; after all01 consumers end create /workspaces/store/trees/edit-loop-native/raw/01-minimal-work-done.marker",
     "coordinator restores 04 and kernelc6426300d8; each requested run independently"
   ],
   "scope_correction": "1819/1837 are generic perf, not case1 configuration binding. 1838-1849 are incomplete generic profile commands, not case5 native/verified-view/trusted-service runners. Published final-image repeats are explicitly named; prepared reruns do not change that scope.",
@@ -96,7 +96,7 @@
         "7538567c23"
       ],
       "kernel_setup_when": "Handled inside image-wait after the restored marker, before the retained census; no checkout while03 live runs.",
-      "publication_note": "Use retained01 boot raw measure-20261119T055228Z with its original identity and actual new verification_census; publish column4 through tools.eval measure, then minimal census done. No compile/boot replay.",
+      "publication_note": "Publish column4 from1931 using its actual census and original saved measurement raw;1938retention complete. Marker=/workspaces/store/trees/edit-loop-native/raw/01-minimal-work-done.marker only after every01 consumer finishes.",
       "wait_for": "/workspaces/store/trees/edit-loop-native/raw/01-minimal-restored.marker",
       "kernel_revision": "7538567c23",
       "queue": {
@@ -203,7 +203,7 @@
         "image"
       ],
       "dry_run_log": "results/dry-marker-restored-case1-legacy-pairs-20261121.log",
-      "state": "queued",
+      "state": "historical canceled duplicate; no live orphan remains",
       "dry_run_result": {
         "returncode": 0,
         "scope": "make -n with WAIT_FOR/TIMEOUT0 and kernel selection after marker; no restoration, checkout, compiler or guest executed"
@@ -213,6 +213,16 @@
       "queue": {
         "job": "1904",
         "receipt": "/workspaces/store/queue/job-1904/trials/1795302403766466689/receipt.json"
+      },
+      "orphan_cleanup": {
+        "when": "2026-11-22 07:47UTC",
+        "pgid": 495439,
+        "pids": [
+          495439,
+          495447,
+          495448
+        ],
+        "action": "TERM already-canceled job1904's orphan recorder/make/marker waiter; all absent afterward; raw logs retained; never reached restored04"
       }
     },
     {
@@ -1530,7 +1540,7 @@
     "c6426300d83284b1a41d6fc039ca20944912e017"
   ],
   "case4_scope": "Frozen c642 operations-map dispatch is still the recorded unsupported map35/EPERM boundary. No rebuild or repeated known-failing guest is prepared.",
-  "marker_update": "Coordinator23:05UTC: um760:~/rung-chain.sh writes raw/01-minimal-restored.marker after filesystems done and retention; raw/04-isolation-restored.marker after minimal census done. All jobs use existing image-wait with WAIT_FOR/TIMEOUT0; kernel selection occurs after the marker.",
+  "marker_update": "Coordinator2026-11-22 07:35UTC: rung-chain v2 only uses raw/01-minimal-work-done.marker after all01 consumers end.1931 active;1938 retention complete;1937/1942 need only04 plus raw. No marker written yet.",
   "queue_order": [
     "minimal-retained-census",
     "case1-legacy-pairs",
@@ -1553,5 +1563,6 @@
   "host_compares": "Each compare remains prepared, to be submitted independently only after both new profile producers finish. Do not occupy light slots waiting for the restoration or run a compare before its inputs.",
   "queued_at": "2026-11-21T23:06:43Z through23:06:56Z",
   "marker_observation": "Both restored markers absent at submission;1903's actual wait.json records found=false and kernelc642. No kernel checkout/config/image action has run for a restored job.",
-  "performance_exposure": "Requested duplicate generic pair job1904 shares the kvm queue with the independent normal-verifier jobs; retain actual host overlap/exposure and do not silently label a future cohort idle. Existing idle final-image cohort1877 remains separately published."
+  "performance_exposure": "Historical generic1904 was canceled by coordinator; its surviving process group495439 was terminated2026-11-22. No duplicate micro pair is scheduled. Active real-case1 jobs use NEW1910-1921 trials.",
+  "historical_marker_update_20261121": "Coordinator23:05UTC: um760:~/rung-chain.sh writes raw/01-minimal-restored.marker after filesystems done and retention; raw/04-isolation-restored.marker after minimal census done. All jobs use existing image-wait with WAIT_FOR/TIMEOUT0; kernel selection occurs after the marker."
 }

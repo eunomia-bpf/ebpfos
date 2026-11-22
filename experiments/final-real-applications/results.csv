@@ -43,3 +43,8 @@ host-test,1934,0,2 passed in6.74s,/workspaces/store/queue/job-1934/trials/179532
 host-test,1935,0,1 passed in2.62s,/workspaces/store/queue/job-1935/trials/1795323435142455358/worker.log
 host-test,1936,0,1 passed in2.61s,/workspaces/store/queue/job-1936/trials/1795323584565861478/worker.log
 dry-run,python-syscall-implies-normal,0,verify_only true without separate flag no build,results/dry-option-use-python-normal-mode-20261122.log
+retention,1938,0,479 maps350 objects162 available slots44 missing slots,/workspaces/store/queue/job-1938/trials/1795332998405757706/worker.log
+host-test,1939,0,1 passed in3.72s,/workspaces/store/queue/job-1939/trials/1795332999716119214/worker.log
+prepare-load-map,1940,0,168 entries from raw only no object rewrite,/workspaces/store/queue/job-1940/trials/1795333428721852884/worker.log
+host-test,1941,0,1 passed in3.85s,/workspaces/store/queue/job-1941/trials/1795333429850833818/worker.log
+make-preview,real-fixes-final-isolation,0,CC0 LD0 AR0 raw-only inputs,results/dry-real-fixes-final-isolation-queue-20261122.log

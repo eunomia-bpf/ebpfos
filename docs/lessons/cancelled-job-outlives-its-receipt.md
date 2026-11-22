@@ -169,3 +169,16 @@ forever. A wait queued behind a long measurement must either leave `TIMEOUT`
 unset or set it above a measured projection — 1624's 14,400 s looked generous
 against a 4.6 h projection and would have expired ~1.2 h early, and
 `wait-and-build` then returns 3 without building.
+
+## Removed queue entry still has a marker waiter
+
+2026-11-22: while preparing the01-to04 handoff, an owned orphan from the
+coordinator-canceled generic1904 was still alive. Session/group495439 held
+the recorder495439, make495447 and marker waiter495448, all for
+`raw/steps-20261121-restored-case1-legacy-pairs`. Its queue entry had already
+been removed, but the04 marker would have resumed the unwanted duplicate
+measurement. Its wait record still said found=false; no guest had started.
+TERM to that owned process group stopped all three; their absence was
+confirmed and all original trial/run files stayed. After canceling a job,
+inspect its actual owned descendants as well as its receipt; queue removal
+alone does not stop those descendants.

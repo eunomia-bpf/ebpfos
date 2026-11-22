@@ -2,7 +2,7 @@
  "created_utc": "2026-11-22",
  "operator_goal": "Real applications; no micro-benchmarks; no image/kernel/Native rebuild. Only a needed component version is compiled by the existing generic producer.",
  "order": [
-  "01 census1931 (replacement for stopped1903): publish column4 and minimal census done",
+  "On restored01: finish1931 census and publish column4; retained real-fix input copy1938 complete; create /workspaces/store/trees/edit-loop-native/raw/01-minimal-work-done.marker only after every01 consumer ends",
   "while waiting: prepare2a-2g and retain existing step4 evidence",
   "after04 restored: applications, whole-component replacement, case studies, guarantees/rule costs, LTP/kselftest"
  ],
@@ -2903,7 +2903,7 @@
    "group": "light",
    "memory_gib": 4,
    "priority": 5,
-   "status": "prepared; no guest executed",
+   "status": "Success; compiled inputs copied and maps rebased; no guest verdict",
    "requires": [
     "01-minimal-restored.marker"
    ],
@@ -2913,6 +2913,8 @@
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--retained-plan",
+    "--retain-to",
+    "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122",
     "--plan-out",
     "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-plan-20261122.json"
    ],
@@ -2922,11 +2924,13 @@
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--retained-plan",
+    "--retain-to",
+    "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122",
     "--plan-out",
     "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-plan-20261122.json",
     "--dry-run"
    ],
-   "dry_run_log": "results/dry-real-fixes-inventory-20261122.log",
+   "dry_run_log": "results/dry-real-fixes-retention-final-20261122.log",
    "scope": "Read the existing103 pair manifest and saved old/new object file plans; never invoke source recovery, projection, compile or fresh preparation. Archive concrete loader inputs before the later04restore; normal-load requests need the actual maps, not placeholders.",
    "submit_argv": [
     "python3",
@@ -2937,7 +2941,7 @@
     "--lane",
     "USECASE",
     "--priority",
-    "5",
+    "20",
     "--memory-gib",
     "4",
     "--",
@@ -2946,6 +2950,8 @@
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--retained-plan",
+    "--retain-to",
+    "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122",
     "--plan-out",
     "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-plan-20261122.json"
    ],
@@ -2957,8 +2963,37 @@
      "LD": 0,
      "AR": 0
     },
-    "worker_log_counts": null,
+    "worker_log_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1938",
+    "receipt": "/workspaces/store/queue/job-1938/trials/1795332998405757706/receipt.json"
+   },
+   "result": {
+    "requested_pairs": 103,
+    "version_slots": 206,
+    "present_slots": 162,
+    "missing_slots": 44,
+    "loader_maps": 479,
+    "compiled_object_files": 350,
+    "data_files": 2060,
+    "source_bytes": 21456778,
+    "missing_referenced_files": 0,
+    "outside_archive_references": 0,
+    "copied_source_files": 0
+   },
+   "raw_load_plan": {
+    "job": "1940",
+    "receipt": "/workspaces/store/queue/job-1940/trials/1795333428721852884/receipt.json",
+    "state": "Success",
+    "plan": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/load-plan.json",
+    "entries": 168,
+    "uses_01": false
    }
   },
   {
@@ -3182,6 +3217,135 @@
     "experiments/verifier/census-option-reliance-20261122/verbose-reload"
    ],
    "report_when": "After actual1937 receipt/raw rows are consumed; independent host read, no --after dependency. Keep prior1802/1899 reports unchanged and distinguish sample counts from population."
+  },
+  {
+   "id": "real-fixes-final-verdicts",
+   "step": "2g",
+   "group": "kvm",
+   "memory_gib": 12,
+   "priority": 6,
+   "status": "Queued; no final-kernel verdict yet",
+   "requires": [
+    "04-isolation-restored.marker"
+   ],
+   "command": [
+    "make",
+    "-f",
+    "tools/aot/tree.mk",
+    "-o",
+    "native",
+    "-o",
+    "verified-inputs",
+    "-o",
+    "aot",
+    "-o",
+    "boot",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "RUNG=04-isolation",
+    "JOBS=12",
+    "CENSUS_FILES=/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/files.json",
+    "CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
+    "CENSUS_MEMORY_MIB=6144",
+    "CENSUS_LOAD_JOBS=4",
+    "CENSUS_LOAD_CPU_SECONDS=60",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-real-fixes-final-20261122",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=verified-census",
+    "image"
+   ],
+   "dry_run_argv": [
+    "make",
+    "-n",
+    "-f",
+    "tools/aot/tree.mk",
+    "-o",
+    "native",
+    "-o",
+    "verified-inputs",
+    "-o",
+    "aot",
+    "-o",
+    "boot",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "RUNG=04-isolation",
+    "JOBS=12",
+    "CENSUS_FILES=/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/files.json",
+    "CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
+    "CENSUS_MEMORY_MIB=6144",
+    "CENSUS_LOAD_JOBS=4",
+    "CENSUS_LOAD_CPU_SECONDS=60",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-real-fixes-final-20261122",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=verified-census",
+    "image"
+   ],
+   "dry_run_log": "results/dry-real-fixes-final-isolation-queue-20261122.log",
+   "dry_run_returncode": 0,
+   "submit_argv": [
+    "python3",
+    "-m",
+    "tools.jobs",
+    "submit",
+    "--kvm",
+    "--lane",
+    "USECASE",
+    "--priority",
+    "6",
+    "--memory-gib",
+    "12",
+    "--",
+    "make",
+    "-f",
+    "tools/aot/tree.mk",
+    "-o",
+    "native",
+    "-o",
+    "verified-inputs",
+    "-o",
+    "aot",
+    "-o",
+    "boot",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "RUNG=04-isolation",
+    "JOBS=12",
+    "CENSUS_FILES=/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/files.json",
+    "CENSUS_DIR=/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
+    "CENSUS_MEMORY_MIB=6144",
+    "CENSUS_LOAD_JOBS=4",
+    "CENSUS_LOAD_CPU_SECONDS=60",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/steps-real-fixes-final-20261122",
+    "WAIT_FOR=/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "TIMEOUT=0",
+    "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
+    "IMAGE_TARGETS=verified-census",
+    "image"
+   ],
+   "queue": {
+    "job": "1942",
+    "receipt": "/workspaces/store/queue/job-1942/trials/1795333635984954429/receipt.json"
+   },
+   "scope": "Normal BPF_PROG_LOAD of168 retained entry variants covering162 available old/new slots. All206 requested slots remain in outcome denominator;44 missing slots stay unknown. No compilation, object/BTF rewrite, attach, execution or trusted retry.",
+   "origins": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/origins.json",
+   "census": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/normal-loads/plan-000/census-final-isolation",
+   "uses_01": false,
+   "build_evidence": {
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null
+   }
   }
  ],
  "existing_queued": {
@@ -3194,14 +3358,15 @@
   "case4": "Prior final-image operations-map35/EPERM result remains; no observer/kernel/image rebuild.",
   "case5": "KOPS analysis retains missing guest boundary/reproducer and fixed CVE0386 Native source; no new gate or substitute exploit.",
   "counts": "Only positive registered-program counters with unambiguous name joins are observations. Static AOT and direct calls can be absent/unaccounted; exact total execution coverage remains unknown.",
-  "guarantees": "Body/task entries and real application results are finite observations, not complete operation histories or a proof of the four claims. Existing hardware observer is used outside timing cohorts; no standalone checker is called by these jobs."
+  "guarantees": "Body/task entries and real application results are finite observations, not complete operation histories or a proof of the four claims. Existing hardware observer is used outside timing cohorts; no standalone checker is called by these jobs.",
+  "real_fixes": "103 pairs/206 slots retained in inventory;162 slots have maps,44 have no observed load inputs;168 final-load entries include all stored translation-unit variants, not168 independent slots. No compilation or source recovery."
  },
  "step4": "Already published d79d50a3c4. A-F success reliance and post-boot memory unavailable in old records remain unknown. New real workload boots will record meminfo.",
  "guest_workload_disk": "Existing ext4 e4/disk.raw contains /payload268435456B; QEMU snapshot writes keep the original data disk unchanged. No new persistent image/base.",
  "submission": "Independent jobs only, no --after chain; start each only once its real set/package exists. Dry-run checks argument/payload syntax, not guest capability or a measurement result.",
  "dry_run_summary": {
-  "successful": 32,
-  "total": 32,
+  "successful": 33,
+  "total": 33,
   "guest_runs": 0,
   "ltp_retained_binaries": 214,
   "kselftest_retained_paths": 125,
@@ -3215,5 +3380,43 @@
   "minimal": "1931 waits marker, selects7538567c23, writes make-n.log then invokes make -o native -o verified-inputs -o aot -o boot verified-census",
   "evidence": "build-evidence-20261122.json",
   "after_completion": "worker.log counts remain pending until each actual restored-set job finishes; report nonzero honestly, not as a refusal"
+ },
+ "restore_handoff": {
+  "coordinator_update": "2026-11-22 07:35 UTC; rung-chain v2",
+  "marker": "/workspaces/store/trees/edit-loop-native/raw/01-minimal-work-done.marker",
+  "state": "not created;1931 and its row publication still pending",
+  "consumers_01": [
+   {
+    "job": "1931",
+    "purpose": "retained01 census",
+    "state": "Running"
+   },
+   {
+    "job": "1938",
+    "purpose": "copy compiled real-fix objects/maps and inventory archive",
+    "state": "Success"
+   },
+   {
+    "job": null,
+    "purpose": "publish01 row column4 from1931 while01 remains",
+    "state": "not run; needs completed1931"
+   }
+  ],
+  "does_not_need_01": [
+   {
+    "job": "1937",
+    "uses": "restored04 and raw04 accepted census"
+   },
+   {
+    "job": "1940",
+    "uses": "raw real-fix archive only",
+    "state": "Success"
+   },
+   {
+    "job": "1942",
+    "uses": "raw real-fix archive plus restored04",
+    "state": "Queued"
+   }
+  ]
  }
 }

@@ -677,3 +677,20 @@ after all01 consumers, including1931 and its row publication, have ended.
 It has not been created. Job1937 uses the04 restored marker and requires
 no01 inputs. Later real-fix verdict jobs will use the raw copy and the final
 04 kernel; retention alone establishes no old/new admission outcome.
+
+Raw-only preparation1940/trial1795333428721852884 completed07:43:50. The
+shared map combiner selected one producer map for each stored translation-unit
+variant and retained all variants:168 entry loads (84 old/84 new) cover162
+available slots. Only logical staged file names change; original object/BTF
+bytes remain in the raw copy. `origins.json` links each entry to its pair,
+version and producer variant. No final-kernel verdict is inferred from this
+preparation or from historical admission results.
+
+Independent job1942/trial1795333635984954429 waits the04 restored marker and
+selects c6426300d8. Its census reads
+`raw/real-fixes-retained-20261122/normal-loads/plan-000/files.json`, with6144MiB,
+4 load workers and60 CPU seconds. Exact make preview returns0 with zero
+CC/LD/AR, omits native/input/image/exporter builds and does not read the
+current image's constant pools. It needs no01 inputs. Host1941 passes the
+existing node in3.85s, including combined-map aliases and preserved object
+bytes. The44 missing slots remain in the requested206-slot denominator.
