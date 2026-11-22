@@ -1,0 +1,105 @@
+{
+  "applications": [
+    {
+      "path": "/workspaces/store/apps/static/nginx",
+      "present": true,
+      "bytes": 3793128
+    },
+    {
+      "path": "/workspaces/store/apps/static/wrk",
+      "present": true,
+      "bytes": 5297768
+    },
+    {
+      "path": "/workspaces/store/apps/static/postgres",
+      "present": true,
+      "bytes": 10236496
+    },
+    {
+      "path": "/workspaces/store/apps/static/initdb",
+      "present": true,
+      "bytes": 184448
+    },
+    {
+      "path": "/workspaces/store/apps/static/pg_ctl",
+      "present": true,
+      "bytes": 1223136
+    },
+    {
+      "path": "/workspaces/store/apps/static/pgbench",
+      "present": true,
+      "bytes": 1775736
+    },
+    {
+      "path": "/workspaces/store/apps/static/pg_amcheck",
+      "present": true,
+      "bytes": 121752
+    },
+    {
+      "path": "/workspaces/store/apps/static/redis-server",
+      "present": true,
+      "bytes": 10277896
+    },
+    {
+      "path": "/workspaces/store/apps/static/redis-cli",
+      "present": true,
+      "bytes": 1629448
+    },
+    {
+      "path": "/workspaces/store/apps/static/redis-benchmark",
+      "present": true,
+      "bytes": 1071448
+    },
+    {
+      "path": "/workspaces/store/apps/static/cyclictest",
+      "present": true,
+      "bytes": 1571160
+    },
+    {
+      "path": "/workspaces/store/apps/static/stress-ng",
+      "present": true,
+      "bytes": 8808232
+    },
+    {
+      "path": "/workspaces/store/apps/static/opt/ros/kilted/lib/controller_manager/ros2_control_node",
+      "present": true,
+      "bytes": 64176
+    }
+  ],
+  "agent_payload": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/rootfs.tar.gz",
+      "present": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/source-redis.tar.gz",
+      "present": true
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/source-linux.tar.gz",
+      "present": false
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/source-llvm.tar.gz",
+      "present": false
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/source-npm.tar.gz",
+      "present": false
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/root/usr/bin/git",
+      "present": false
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/agent-build/root/usr/bin/node",
+      "present": false
+    }
+  ],
+  "host_bpftool": null,
+  "stats_runtime": "existing Python3.12 and stdlib via shared application mapping; no new binary",
+  "restore_markers": {
+    "01-minimal-restored.marker": false,
+    "04-isolation-restored.marker": false
+  }
+}
