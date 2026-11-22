@@ -46,7 +46,7 @@
     全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 eda7f0eae7（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0；作业提交时的代码为 rebase 前 1bd5de0a1e）。
 15. 把运行命令交给 USECASE，在真实版本上跑：整个 ext4/virtio-net 上游版本、M10 四个组件、case study 2 五个版本、修好的 map_create。→ safety.tex 里"改动版本"那段，写每个版本满足哪几条。
 
-    进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json，含 map_create）；指定段已写工具范围及主机控制，真实逐版本条目保留 todo。USECASE 的实际 package/state 报告经 Git 返回后填每版本 discharged/open，再标完成。
+    进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json，含 map_create）。case2 五版×Native/AOT 的 10 份真实包报告已由 USECASE 提交 e345a1a264，逐版均 0 discharged / 10 open，合计 100 open；缺原作业未捕获的绑定状态与完整 inventory，不是 100 个运行故障。指定 safety 段及 numbers.tex 已填此部分（retained-20261122/version-summary.csv）。剩余 ext4、virtio-net、M10 四组件与修好 map_create 的逐版本报告经 Git 返回后填入，再标整项完成。
 
 ## coordinator
 

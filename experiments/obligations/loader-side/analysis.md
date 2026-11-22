@@ -45,9 +45,13 @@ Saved inverse residency is distinguished from old-state acceptance. Merely
 naming a mechanism or reverse function discharges neither lifecycle safety
 nor migration correctness.
 
-The requested real-version table has not been measured. No current package
-and coherent binding-state pair for these versions has arrived in will through
-Git. The handoff is the command and requested version identities in `config.json`,
+The first real-version reports are now published under retained-20261122:
+case2's five changed versions on Native/AOT, 10 reports and 100 open rows with
+0 discharged. Their original normal-load cohort captured no coherent binding
+state or complete lifecycle/source inventories. The per-version table and
+evidence boundary are in that report's analysis and version-summary.csv.
+Reports for the remaining requested versions are still pending. The handoff
+is the command and requested version identities in `config.json`,
 with full input schema in `loader.md`. USECASE runs the tool manually on the
 whole ext4/virtio-net upstream candidates, M10's four components and case
 study 2's five versions, then commits per-version reports. Unknown inventory

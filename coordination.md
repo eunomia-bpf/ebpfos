@@ -10891,6 +10891,30 @@ No code changed during this run. Same persistent incremental proof tree.
 
 formal claims done
 
+VERIFY 2026-11-22 item15, first real-package reports consumed from e345a1a264:
+case2 memory-error/scalar-as-pointer/frame-overrun/uninitialized-slot/logic-error
+on Native/AOT, ten manual jobs1988–1997. Read each committed report.json and
+the aggregate CSV: every version/image has0discharged/10open; totals0/100.
+The exact ten named obligations, per-image counts, job IDs and report paths
+are now in experiments/obligations/loader-side/retained-20261122/version-summary.csv.
+Every recorded worker has CC/LD/AR0/0/0 and rc0. This consumption adds no
+job, guest replay or build; existing49+18 host controls are unchanged.
+
+Open rows describe missing evidence from the normal-load cohort: coherent
+binding/scope/policy state, complete dependency/type/effect/field inventories,
+and retirement/deferred-work/journal state. They are neither detected runtime
+faults nor a substituted admission refusal. Normal verifier results from
+1905–1909 remain separate, including the scalar accepted/crash limitation.
+The frozen code and published rows stay as they are.
+
+Updated only the item15 Changed versions paragraph, preserving the coordinator's
+verifier opening, and three new numbers.tex macros (10reports/100open/0discharged).
+The paragraph names all five case2 variants and their all-open results with
+positive simple phrasing. Its remaining todo now names only ext4/virtio-net,
+M10 four components and repaired map_create. Todo15 progress is updated;
+the whole item stays open until those remaining actual reports arrive.
+nothing left until USECASE remaining component and binding-state reports for item15
+
 VERIFY 2026-11-22 11:50 UTC, paper todo14/15 update: read the new prompt once.
 Item14 is complete at published eda7f0eae7 (tested before publication rebase
 as1bd5de0a1e; loader/test/Makefile contents match): new_component mode compares the actual new
