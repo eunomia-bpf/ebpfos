@@ -320,11 +320,53 @@ class MeasurementIOAssertions:
             plan = root/'image.tsv'; plan.write_text('object.o\troot\troot\tauto\t-\n')
             args = SimpleNamespace(run=root/'export-run', driver=root/'retained-exporter',
                 kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=21,
-                load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600)
-            with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport:
+                load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600,syscall_loader=True)
+            with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport, \
+                    patch('experiments.perf.attribution.applications.python_runtime_files',return_value={}):
                 with self.assertRaisesRegex(RuntimeError, 'preview only'):
                     export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
-            self.assertIn('--verify-only --verifier-log-level 21 --load-cpu-seconds 60', transport.call_args.args[4])
+            self.assertIn('--level 21 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
+            self.assertNotIn('--verifier-log-level',transport.call_args.args[4])
+            self.assertIn('census-load.py',transport.call_args.args[3])
+            from runtime.measure.census_load import Load, copy_load
+            import ctypes as C
+            import struct
+            insns = (struct.pack('<BBhi',0x18,0x10,0,7)+bytes(8)+
+                     struct.pack('<BBhi',0x18,0x30,0,42)+struct.pack('<BBhi',0,0,0,8)+
+                     struct.pack('<BBhi',0x85,0x20,2,99)+
+                     struct.pack('<BBhi',0x18,0x50,0,1)+bytes(8))
+            source = Load(prog_type=28,insn_cnt=7,insns=100,license=200,prog_flags=123,
+                prog_btf_fd=12,expected_attach_type=24,attach_btf_id=45,attach_btf_obj_fd=13,
+                func_info=300,func_info_rec_size=8,func_info_cnt=1,fd_array=400,fd_array_cnt=3,
+                ebpfos_field_accesses=500,ebpfos_field_access_cnt=1)
+            blobs={100:insns,200:b'GPL',300:bytes(range(8)),400:struct.pack('<3i',9,10,11),500:bytes(range(16))}
+            retained, copied, keep = copy_load(bytes(source),lambda address,size:blobs[address],lambda fd:fd+100)
+            self.assertEqual((Load.fd_array.offset,Load.ebpfos_field_accesses.offset,Load.native_seqs.offset),(120,168,200))
+            self.assertEqual((copied.prog_type,copied.expected_attach_type,copied.attach_btf_id,copied.prog_flags),(28,24,45,123))
+            self.assertEqual((copied.prog_btf_fd,copied.attach_btf_obj_fd),(112,113))
+            actual=C.string_at(copied.insns,len(insns))
+            self.assertEqual(struct.unpack_from('<i',actual,4)[0],107)
+            self.assertEqual(struct.unpack_from('<i',actual,28)[0],108)
+            self.assertEqual(C.string_at(copied.func_info,8),bytes(range(8)))
+            self.assertEqual(C.string_at(copied.fd_array,12),struct.pack('<3i',109,110,111))
+            self.assertEqual(C.string_at(copied.ebpfos_field_accesses,16),bytes(range(16)))
+            from tools.aot.elf import ELF
+            image=ELF.empty(); image.header[2]=247; image.write(root/'object.o')
+            captured=root/'export-run/run'
+            (captured/'objects').mkdir(parents=True)
+            (captured/'verbose').mkdir()
+            (captured/'objects/loads.csv.gz').write_bytes(gzip.compress(
+                b'program,tier,load_error,verified_error,bodies,rejection,verifier_log_level\n'
+                b'entry-0,verified,0,0,1,stats only,0\nentry-1,verified,0,0,1,stats only,0\n'))
+            plan.write_text('object.o\troot\troot\tauto\t-\nobject.o\tabsent\tabsent\tauto\t-\n')
+            (captured/'verbose/attempt-000001.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                candidates=[dict(object='object.o',program='root',function='root')],status='verified',
+                load_error=0,log_level=21,log_truncated=False,syscall_executed=True,func_info_cnt=1,
+                diagnostic="func#0 relies on verifier option B; name='root'\n")).encode()))
+            joined=export.collect_verification(root/'export-run',root/'joined',
+                {'image.tsv':str(plan),'object.o':str(root/'object.o')},syscall_loader=True)
+            self.assertEqual((joined[0]['status'],joined[0]['log_level'],joined[0]['control_status']),('verified',21,'verified'))
+            self.assertEqual((joined[1]['status'],joined[1]['load_error'],joined[1]['control_status']),('incomplete',None,'verified'))
             for image in ('native', 'aot'):
                 args = SimpleNamespace(tree=root, run='discovery', image=image,
                     witness_function='function:fixture', switch_source='/fs/ramfs/file-mmu.c')

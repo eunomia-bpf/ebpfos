@@ -408,6 +408,10 @@ CENSUS_DIR ?=
 verified-census: verified-inputs
 	@census=$(or $(CENSUS_DIR),$(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$(date -u +%Y%m%dT%H%M%SZ)); \
 	$(PYTHON) -m tools.aot.census_export --verify-only $(if $(CENSUS_PRIVATE_PROTOTYPES),--private-prototypes) \
+	  $(if $(CENSUS_SYSCALL_LOADER),--syscall-loader) \
+	  $(if $(CENSUS_VERIFIER_LOG_LEVEL),--verifier-log-level $(CENSUS_VERIFIER_LOG_LEVEL)) \
+	  $(if $(CENSUS_ACCEPTED),--accepted-census $(CENSUS_ACCEPTED) --sample-interval $(or $(CENSUS_SAMPLE_INTERVAL),1)) \
+	  $(if $(CENSUS_BATCH_SIZE),--batch-size $(CENSUS_BATCH_SIZE)) \
 	  $(if $(CENSUS_RESUME),--resume) \
 	  --files $(IN)/prepared/export/files.json --constant-pools $(IN)/prepared/pools.json \
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \

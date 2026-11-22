@@ -123,7 +123,6 @@ static char *log_text(const char *log)
  return strndup(log, VERIFIER_LOG_BYTES);
 }
 static unsigned rejection_log_level = 4;
-static unsigned verification_log_level = 4;
 static const struct btf *source_types;
 static uint64_t *koperation_shifts;
 struct image_method {char *field, *marker;struct entry *entry;};
@@ -225,7 +224,6 @@ static int prepare_program(struct bpf_program *program,
   if (!object->loading->verification) return -ENOMEM;
  }
  object->loading = entry;
- if (verification_only) entry->rejection_log_level = opts->log_level;
  int relocated = entry->koperations_relocated ? 0 : relocate_koperations(object, program);
  if (relocated) return relocated;
  entry->koperations_relocated = true;
@@ -621,8 +619,7 @@ static int load_object_attempt(struct object *object)
    bpf_program__set_log_buf(program, object->log, VERIFIER_LOG_BYTES);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
-   bpf_program__set_log_level(program, object->diagnostic == entry ? rejection_log_level :
-                             verification_only ? verification_log_level : 4);
+   bpf_program__set_log_level(program, object->diagnostic == entry ? rejection_log_level : 4);
   }
   if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {

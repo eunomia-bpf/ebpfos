@@ -283,17 +283,36 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     return manifest
 
 
-def collect_verification(raw, output, files):
+def collect_verification(raw, output, files, *, syscall_loader=False):
     """Join normal load verdicts to the complete plan; never finish JIT bodies."""
     from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
     output.mkdir(parents=True, exist_ok=True)
     path = raw/'run/objects/loads.csv.gz'
     loads = {row['program']: row for row in csv_rows(path)} if path.is_file() else {}
+    direct = {}
+    if syscall_loader:
+        for path in sorted((raw/'run/verbose').glob('attempt-*.json.gz')):
+            if path.name.endswith('-control.json.gz'):
+                continue
+            record = json.loads(gzip.decompress(path.read_bytes()))
+            candidates = record.get('candidates') or []
+            for candidate in candidates:
+                direct[candidate['object'],candidate['program'],candidate['function']] = dict(record,
+                    ambiguous=len(candidates) != 1)
     rows = []
     for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
         object_name, program, function, *_ = line.split('\t')
         label = 'entry-'+str(index)
         load = loads.get(label, {})
+        control = dict(load)
+        replay = direct.get((object_name,program,function)) if syscall_loader else None
+        if syscall_loader:
+            replay = replay or dict(status='incomplete',load_error=None,diagnostic='direct userspace load not observed')
+            load = dict(load,tier='incomplete' if replay.get('ambiguous') else replay['status'],
+                load_error=replay.get('load_error'),verified_error=replay.get('load_error'),
+                rejection=replay.get('diagnostic') or replay.get('error') or 'no direct-load diagnostic',
+                verifier_log_level=replay.get('log_level'),log_truncated=str(int(bool(replay.get('log_truncated')))),
+                bodies=replay.get('func_info_cnt') or load.get('bodies'),diagnostic_scope='normal_userspace_syscall')
         log = load.get('rejection', '')
         error = int(load.get('load_error') or 0)
         causal_log = '\n'.join(line for line in log.splitlines() if 'relies on verifier option ' not in line)
@@ -332,6 +351,11 @@ def collect_verification(raw, output, files):
                          log_level=int(load.get('verifier_log_level') or 0),
                          instruction=instruction, first_diagnostic=cause,
                          log_truncated=error == -errno.ENOSPC or load.get('log_truncated') == '1', diagnostic=log))
+        if syscall_loader:
+            rows[-1].update(load_error=replay.get('load_error'),verified_error=replay.get('load_error'),
+                syscall_executed=bool(replay.get('syscall_executed')),control_status=control.get('tier'),
+                control_load_error=control.get('load_error'),direct_load_scope=replay.get('scope'),
+                direct_load_ambiguous=bool(replay.get('ambiguous')))
     (output/'verifications.json').write_text(json.dumps(rows, indent=2)+'\n')
     return rows
 
@@ -447,10 +471,18 @@ def export_units(files, args):
                 ' --dump-jited' if getattr(args, 'dump_jited', False) else
                 ' --verify-only' if getattr(args, 'verify_only', False) else '')
         if mode:
-            if getattr(args, 'verifier_log_level', None) is not None:
+            if getattr(args, 'verifier_log_level', None) is not None and not getattr(args,'syscall_loader',False):
                 mode += ' --verifier-log-level '+str(args.verifier_log_level)
             mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 60))
-        launch = '/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
+        prefix = ''
+        if getattr(args,'syscall_loader',False):
+            from experiments.perf.attribution.applications import python_runtime_files
+            supplied.update(python_runtime_files())
+            supplied['census-load.py'] = Path(__file__).resolve().parents[2]/'runtime/measure/census_load.py'
+            prefix = ('PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /census-load.py '
+                      '--plan /image.tsv --out /output/verbose --level %d --cpu-seconds %d -- '
+                      % (getattr(args,'verifier_log_level',None) or 21,getattr(args,'load_cpu_seconds',60)))
+        launch = prefix+'/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
             if incremental:
@@ -505,6 +537,8 @@ def export_units(files, args):
             for source in fresh_raw.glob('*.gz'):
                 if source.name != 'export.rc.gz':
                     shutil.copyfile(source, raw/source.name)
+            if (fresh_raw/'verbose').is_dir():
+                shutil.copytree(fresh_raw/'verbose',raw/'verbose',dirs_exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
     folder = raw/'objects'
     folder.mkdir(exist_ok=True)
@@ -545,7 +579,9 @@ def main():
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
     parser.add_argument('--verifier-log-level', type=int,
-                        help='normal verify-only load logging; requires exporter support, no compilation here')
+                        help='normal verify-only log level for Python direct syscall replay; no compilation here')
+    parser.add_argument('--syscall-loader', action='store_true',
+                        help='Python direct normal-load replay using the unchanged exporter for input preparation')
     parser.add_argument('--verify-only', action='store_true',
                         help='normal verification of every entry, without trusted retry or JIT exports')
     parser.add_argument('--private-prototypes', action='store_true',
@@ -587,7 +623,8 @@ def main():
             raise
         timing['guest_seconds'] = time.monotonic() - before
     if args.verify_only:
-        collect_verification(args.run, args.output, json.loads(args.files.read_text()))
+        collect_verification(args.run, args.output, json.loads(args.files.read_text()),
+                             **({'syscall_loader':True} if args.syscall_loader else {}))
         (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
         # The guest's own rc decides whether this batch has verdicts for every
         # planned entry. A batch that lost loads must not read as complete:

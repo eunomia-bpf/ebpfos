@@ -161,6 +161,8 @@ def _run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         if verify_only:
             command.append('--verify-only')
+            if getattr(args, 'syscall_loader', False):
+                command.append('--syscall-loader')
             if getattr(args, 'verifier_log_level', None) is not None:
                 command.extend(['--verifier-log-level', str(args.verifier_log_level)])
             command.extend(['--load-cpu-seconds', str(getattr(args, 'load_cpu_seconds', 60))])
@@ -287,7 +289,8 @@ def _run(args):
                 if not path.is_file():
                     from tools.aot.export import collect_verification
                     inputs = json.loads((folder/'files.json').read_text())
-                    collect_verification(args.run/label, folder/'objects', inputs)
+                    collect_verification(args.run/label, folder/'objects', inputs,
+                                         **({'syscall_loader':True} if getattr(args,'syscall_loader',False) else {}))
                 landed = json.loads(path.read_text())
                 census_rows.extend(dict(row, batch=label) for row in landed)
                 if rc:
@@ -561,7 +564,9 @@ def main():
                         help='stop after this many seconds without console output')
     parser.add_argument('--verify-only', action='store_true', help='fresh normal-verifier census of every prepared entry')
     parser.add_argument('--verifier-log-level', type=int,
-                        help='pass normal-load log level to an exporter that supports it; never builds that exporter')
+                        help='normal-load log level for the userspace syscall loader; never builds the exporter')
+    parser.add_argument('--syscall-loader', action='store_true',
+                        help='Python direct normal-load replay from unchanged exporter-prepared syscall inputs')
     parser.add_argument('--accepted-census', type=Path, help='reload accepted object/function pairs from this census')
     parser.add_argument('--sample-interval', type=int, default=1,
                         help='select every Nth accepted entry in object/function/program order, offset zero')
@@ -582,7 +587,8 @@ def main():
         print(json.dumps(dict(files=str(args.files), files_present=args.files.exists(),
             kernel_image=str(args.kernel_image), driver=str(args.driver), output=str(args.output),
             verifier_log_level=args.verifier_log_level, selection=selection,
-            build=False, guest=False, driver_support='not exercised by dry-run')))
+            build=False, guest=False, syscall_loader=args.syscall_loader,
+            driver_support='unchanged exporter prepares inputs; Python calls BPF_PROG_LOAD' if args.syscall_loader else 'not exercised by dry-run')))
         return
     if args.private_prototypes:
         args.verify_only = True
