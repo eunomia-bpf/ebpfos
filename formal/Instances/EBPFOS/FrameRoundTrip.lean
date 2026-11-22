@@ -37,18 +37,23 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
     (callFetched : X86Control.FetchedCall (X86Store.view before.memory cpu (before.contexts cpu).2) offset)
     (callStack : (before.contexts cpu).2.registers X86Control.rsp - 8 = NativeCells.address ret)
     (headerStack : (before.contexts cpu).2.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
-    (headerImage : X86Store.HeaderFetched (X86Store.view (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).1 cpu
-      (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2))
+    (initialHeader : X86Store.HeaderFetched (X86Store.view before.memory cpu
+      {(before.contexts cpu).2 with pc := entryAddress (address provider entry)}))
+    (headerCode : ∀ index, index < 4 →
+      regionCells ⟨(entryAddress (address provider entry) + BitVec.ofNat 64 index).toNat / 8,
+        by have bound := (entryAddress (address provider entry) + BitVec.ofNat 64 index).isLt; omega⟩)
     (headerSeparate : X86Store.HeaderSeparate (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2 saved)
     (saveResolved : ∀ slot ∈ NativeFrameJIT.calleeSlots used displacements,
       (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.registers X86Control.rbp + slot.2.value =
         NativeCells.address (cells slot))
-    (saveImage : X86Program.Image cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
-      (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret))
-    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
-      (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.pc)
-    (saveSeparate : X86Program.Separated (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.pc
+    (initialSave : X86Program.Image cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (before.memory, {(before.contexts cpu).2 with pc := entryAddress (address provider entry) + 4}))
+    (initialSaveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (entryAddress (address provider entry) + 4))
+    (initialSaveSeparate : X86Program.Separated (entryAddress (address provider entry) + 4)
       (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (saveCode : ∀ cell, X86Program.codeCells (entryAddress (address provider entry) + 4)
+      (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) cell → regionCells cell)
     (prefixWriters : ∀ event ∈ prologueTrace before cpu offset saved ret (NativeFrameJIT.calleeSlots used displacements) cells,
       ConcurrentFields.Written (fun point => Accepts live (NativeCells.indexedSchema schema point)) (some (NativeCells.logicalEvent event)))
     (callSite : (before.contexts cpu).2.pc + 5 + offset.signExtend 64 = entryAddress (address provider entry))
@@ -131,6 +136,9 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
         (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 ∧
       final.resource.running = selector.resource.running := by
   let slots := NativeFrameJIT.calleeSlots used displacements
+  obtain ⟨headerImage, saveImage, saveFits, saveSeparate⟩ :=
+    prologue_initial_images before cpu offset saved ret slots cells (entryAddress (address provider entry)) regionCells
+      callSite codeSafe prefixCodeWriters initialHeader headerCode initialSave initialSaveFits initialSaveSeparate saveCode
   let entered := prologueGlobal before cpu offset saved ret slots cells calleeProgram
   let refreshed := X86Program.refresh after cpu
   obtain ⟨entryState, nativePrefix, entryLive, entryFixed, entryWF, entryTyped, entryRelated, entryReady, entrySafe,
@@ -302,18 +310,23 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
     (callFetched : X86Control.FetchedCall (X86Store.view before.memory cpu (before.contexts cpu).2) offset)
     (callStack : (before.contexts cpu).2.registers X86Control.rsp - 8 = NativeCells.address ret)
     (headerStack : (before.contexts cpu).2.registers X86Control.rsp - 8 - 8 = NativeCells.address saved)
-    (headerImage : X86Store.HeaderFetched (X86Store.view (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).1 cpu
-      (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2))
+    (initialHeader : X86Store.HeaderFetched (X86Store.view before.memory cpu
+      {(before.contexts cpu).2 with pc := entryAddress (address provider entry)}))
+    (headerCode : ∀ index, index < 4 →
+      regionCells ⟨(entryAddress (address provider entry) + BitVec.ofNat 64 index).toNat / 8,
+        by have bound := (entryAddress (address provider entry) + BitVec.ofNat 64 index).isLt; omega⟩)
     (headerSeparate : X86Store.HeaderSeparate (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2 saved)
     (saveResolved : ∀ slot ∈ NativeFrameJIT.calleeSlots used displacements,
       (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.registers X86Control.rbp + slot.2.value =
         NativeCells.address (cells slot))
-    (saveImage : X86Program.Image cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
-      (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret))
-    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
-      (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.pc)
-    (saveSeparate : X86Program.Separated (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.pc
+    (initialSave : X86Program.Image cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (before.memory, {(before.contexts cpu).2 with pc := entryAddress (address provider entry) + 4}))
+    (initialSaveFits : X86Program.Fits (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (entryAddress (address provider entry) + 4))
+    (initialSaveSeparate : X86Program.Separated (entryAddress (address provider entry) + 4)
       (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (saveCode : ∀ cell, X86Program.codeCells (entryAddress (address provider entry) + 4)
+      (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) cell → regionCells cell)
     (prefixWriters : ∀ event ∈ prologueTrace before cpu offset saved ret (NativeFrameJIT.calleeSlots used displacements) cells,
       ConcurrentFields.Written (fun point => Accepts live (NativeCells.indexedSchema schema point)) (some (NativeCells.logicalEvent event)))
     (callSite : (before.contexts cpu).2.pc + 5 + offset.signExtend 64 = entryAddress (address provider entry))
@@ -463,6 +476,9 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
           (Replacement.InterleavedCalls.native (ThreadScheduling.view sourceEnd.resource) reader) =
           some (Replacement.InterleavedCalls.native (ThreadScheduling.view final.resource) reader) := by
   let slots := NativeFrameJIT.calleeSlots used displacements
+  obtain ⟨headerImage, saveImage, saveFits, saveSeparate⟩ :=
+    prologue_initial_images before cpu offset saved ret slots cells (entryAddress (address provider entry)) regionCells
+      callSite codeSafe prefixCodeWriters initialHeader headerCode initialSave initialSaveFits initialSaveSeparate saveCode
   let entered := prologueGlobal before cpu offset saved ret slots cells calleeProgram
   let fullTrace := trace ++ [.memory (.fence cpu)] ++ suffix
   have sourceWidth : encoded < 2^32 :=

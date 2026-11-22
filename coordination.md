@@ -10656,3 +10656,23 @@ gaps remain open. Foreign kernel checkout untouched.
 Full committed-source job1153 / trial1795313472027397112 onc900791b5a
 PASS165targets rc0,02:11:12–02:11:17UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: derive native prefix fetches from initial images, 2026-11-22
+
+Added X86Store.protected_header_image and FrameGlobal.prologue_initial_images
+(one Core, one instance theorem); 163 Lean files /1667 theorem+lemma.
+Both ordinary and migrating FrameRoundTrip theorems now use initial header
+bytes at the selected native entry and initial save bytes at entry+4.
+Post-CALL header/post-header save image premises removed; both phase PCs and
+images derive from the actual CALL/PUSH effects and existing fixed-code
+protection. The original prefix writer rely supplies both stored frame cells'
+code-region separation before any fetched prefix is assumed. Initial native
+coverage/Fits/Separated and all prior source/slot/type/writer/fence contracts
+stay explicit. Focused Core.X86Store/EBPFOS.FrameGlobal/FrameRoundTrip --wfail
+PASS,103 targets. Mapping code/test/gap rows and existing code-map updated;
+full committed-source validation follows. Five full concrete gaps remain
+open, including actual verifier/LLVM/JIT/relocation/loading/context-switch/
+private-stack/fault/I-cache bridges. No new runtime check/gate/refusal,
+executor, publication event, image/kernel/native/guest/census build/run,
+paper/design edit, audit, extra lane or invented case5 input. Foreign kernel
+checkout untouched.

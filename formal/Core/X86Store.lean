@@ -768,6 +768,22 @@ theorem call_frame_code (s : NativeCells.Machine) (cpu : Nat) (context : X86Imme
     (allowed saved _ savedOutside)
   exact ⟨pushed.1, rfl⟩
 
+/-- The original fixed-code region also transports the four header bytes.
+This uses the physical FIFO byte view; no instruction-cache claim is made. -/
+theorem protected_header_image (regionCells : NativeCells.Cell → Prop) (before after : NativeCells.Machine)
+    (cpu : Nat) (context : X86Immediate.Machine)
+    (image : HeaderFetched (view before cpu context))
+    (covered : ∀ index, index < 4 →
+      regionCells ⟨(context.pc + BitVec.ofNat 64 index).toNat / 8, by have bound := (context.pc + BitVec.ofNat 64 index).isLt; omega⟩)
+    (first : NativeCells.Protected regionCells before) (second : NativeCells.Protected regionCells after)
+    (same : ∀ cell, regionCells cell → after.memory cell = before.memory cell) :
+    HeaderFetched (view after cpu context) := by
+  intro index small
+  change NativeCells.cpuBytes after cpu (context.pc + BitVec.ofNat 64 index).toNat = _
+  rw [NativeCells.protected_byte_frame regionCells before after cpu cpu _
+    (context.pc + BitVec.ofNat 64 index).isLt (covered index small) first second same]
+  exact image index small
+
 theorem protected_return_image (regionCells : NativeCells.Cell → Prop) (before after : NativeCells.Machine)
     (cpu : Nat) (context : X86Immediate.Machine)
     (image : ReturnFetched (view before cpu context))

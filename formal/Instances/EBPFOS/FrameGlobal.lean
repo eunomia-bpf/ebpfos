@@ -811,6 +811,68 @@ def prologueTrace (physical : Global) (cpu : Nat) (offset : BitVec 32) (saved re
     X86Program.trace cpu (X86Saved.stores X86Control.rbp slots cells)
       (X86Store.callFrame physical.memory cpu (physical.contexts cpu).2 offset saved ret)
 
+/-- Initial header/save images suffice for the fetched prologue. The two
+actual CALL/PUSH stores already occur in the prefix writer rely; protection
+and committed-memory equality are derived without assuming their fetches. -/
+theorem prologue_initial_images (before : Global) (cpu : Nat) (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (slots : List X86Load.Slot) (cells : X86Load.Slot → NativeCells.Cell)
+    (entryPC : X86Immediate.Word) (regionCells : NativeCells.Cell → Prop)
+    (callSite : (before.contexts cpu).2.pc + 5 + offset.signExtend 64 = entryPC)
+    (safe : NativeCells.Protected regionCells before.memory)
+    (writers : ∀ event ∈ prologueTrace before cpu offset saved ret slots cells,
+      ConcurrentFields.Written (NativeCells.Away regionCells) (some (NativeCells.logicalEvent event)))
+    (headerImage : X86Store.HeaderFetched (X86Store.view before.memory cpu {(before.contexts cpu).2 with pc := entryPC}))
+    (headerCode : ∀ index, index < 4 →
+      regionCells ⟨(entryPC + BitVec.ofNat 64 index).toNat / 8, by have bound := (entryPC + BitVec.ofNat 64 index).isLt; omega⟩)
+    (saveImage : X86Program.Image cpu (X86Saved.stores X86Control.rbp slots cells)
+      (before.memory, {(before.contexts cpu).2 with pc := entryPC + 4}))
+    (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp slots cells) (entryPC + 4))
+    (saveSeparate : X86Program.Separated (entryPC + 4) (X86Saved.stores X86Control.rbp slots cells))
+    (saveCode : ∀ cell, X86Program.codeCells (entryPC + 4) (X86Saved.stores X86Control.rbp slots cells) cell → regionCells cell) :
+    X86Store.HeaderFetched (X86Store.view (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).1 cpu
+      (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2) ∧
+    X86Program.Image cpu (X86Saved.stores X86Control.rbp slots cells)
+      (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret) ∧
+    X86Program.Fits (X86Saved.stores X86Control.rbp slots cells)
+      (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.pc ∧
+    X86Program.Separated (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret).2.pc
+      (X86Saved.stores X86Control.rbp slots cells) := by
+  let called := X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret
+  let framed := X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret
+  have callPC : called.2.pc = entryPC := callSite
+  have framePC : framed.2.pc = entryPC + 4 :=
+    (X86Store.frame_header_effects called.1 cpu called.2 saved).1.trans (congrArg (· + 4) callPC)
+  have retWritten := writers (.store cpu ret ((before.contexts cpu).2.pc + 5)) (by simp [prologueTrace])
+  have savedWritten := writers (.store cpu saved ((before.contexts cpu).2.registers X86Control.rbp)) (by simp [prologueTrace])
+  have retOutside : ¬regionCells ret := fun inside => retWritten ret inside rfl
+  have savedOutside : ¬regionCells saved := fun inside => savedWritten saved inside rfl
+  have calledSafe := (NativeCells.protected_step regionCells safe
+    (.store before.memory cpu ret ((before.contexts cpu).2.pc + 5)) retWritten).1
+  have framedCode := X86Store.call_frame_code before.memory cpu (before.contexts cpu).2 offset saved ret regionCells safe savedOutside retOutside
+  have headerStart : X86Store.HeaderFetched (X86Store.view before.memory cpu called.2) := by
+    intro index small
+    change NativeCells.cpuBytes before.memory cpu (called.2.pc + BitVec.ofNat 64 index).toNat = _
+    rw [callPC]
+    exact headerImage index small
+  have headerCovered : ∀ index, index < 4 →
+      regionCells ⟨(called.2.pc + BitVec.ofNat 64 index).toNat / 8, by have bound := (called.2.pc + BitVec.ofNat 64 index).isLt; omega⟩ := by
+    intro index small
+    simpa only [callPC] using headerCode index small
+  have savedStart : X86Program.Image cpu (X86Saved.stores X86Control.rbp slots cells) (before.memory, framed.2) := by
+    intro index small
+    change NativeCells.cpuBytes before.memory cpu (framed.2.pc.toNat + index) = _
+    rw [framePC]
+    exact saveImage index small
+  have fits : X86Program.Fits (X86Saved.stores X86Control.rbp slots cells) framed.2.pc := by
+    rw [framePC]
+    exact saveFits
+  refine ⟨X86Store.protected_header_image regionCells before.memory called.1 cpu called.2 headerStart headerCovered safe calledSafe
+    (fun _ _ => rfl), ?_, fits, ?_⟩
+  · exact X86Program.protected_image regionCells before.memory framed.1 cpu cpu _ framed.2 savedStart fits
+      (by simpa only [framePC] using saveCode) safe framedCode.1 (fun cell _ => congrFun framedCode.2 cell)
+  · rw [framePC]
+    exact saveSeparate
+
 def prologueGlobal (physical : Global) (cpu : Nat) (offset : BitVec 32) (saved ret : NativeCells.Cell)
     (slots : List X86Load.Slot) (cells : X86Load.Slot → NativeCells.Cell) (program : List FieldProgram.Instruction) : Global :=
   X86Program.replaceContext physical cpu program (prologueNative physical cpu offset saved ret slots cells)
