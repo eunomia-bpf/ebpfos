@@ -4512,6 +4512,100 @@ Full committed-source job1158 / trial1795315514024895348 on ebf7d009ea
 PASS: 165 targets, returncode 0, 2026-11-22 02:45:14–02:45:20 UTC,
 same incremental tree. Exact own request/receipt/worker confirmed before push.
 
+### Roundup/selected decrement connected to public frame proofs (2026-11-22)
+
+Progress in this and future increments is recorded by supplied premises,
+following the coordinator's 2026-11-22 02:45 UTC instruction. The five gap
+names below are the original scopes recorded in docs/user-instruction.md
+(2026-11-21 16:35 UTC). Different theorems cover incomparable fragments;
+the ledger names the strongest composed result and relevant focused result,
+and does not present a local premise reduction as a whole-gap closure.
+
+The pinned include/linux/math.h:25 macro round_up(local,8) is now represented
+by the actual unsigned32 expression ((local-1) OR 7)+1, not just by a desired
+Nat ceiling. round_up_eight proves its toNat equals aligned local.toNat
+under the stated nonoverflow bound, with local=0 proved separately. The
+eight residue classes discharge the mask arithmetic. emitFrameSlots scans
+the register/used pairs, skips false entries without changing offset, and
+subtracts eight in BitVec32 only for true entries. emit_frame_slots_loop
+proves equivalence to the old compactSlots reference under the signed32
+whole-frame bound. negative_offset_int proves the signed value of each
+decrement, including the -2^31 endpoint. frame_registers_selected connects
+all sixteen masks to the original R6-R9/native-register selection.
+
+emitter_callee_slots and emitted_slots_eq compose that exact roundup and
+loop with the prior compact indexed formula. Their output is the existing
+calleeDisplacements/slots, so callee_displacement_form derives the actual
+disp8/disp32 choice and callee_displacement_value derives its signed meaning.
+Realigned saves use the actual local=8 call-site argument and reserved R12
+word; ordinary saves use localBytes. No arbitrary displacement function or
+meaning equation is supplied to the public source-facing proofs anymore.
+
+Specifically, slots_saved now returns Saved for emittedSlots and takes only
+bounded, saved and savedR12 as proof premises. Its former generic proof is
+private slots_saved_of_meaning; that private meaning is instantiated with
+the derived theorem, not passed by the caller. source_frame_execution now
+uses the SAME emittedSlots in its LOAD fetch, epilogue state and conclusion.
+It removes displacements and meaning and derives them internally; its
+remaining proof premises are exactly bounded, saved, savedR12, frame,
+returnAddress, loadFetched, exitFetched. bounded is an explicit replacement
+range contract, not a claim that an existing image's stack depth meets it.
+This is a source transcription proof, not a verified C frontend: the pinned
+C routine/macro's execution and emit_ldx/emit_stx output correspondence are
+still outside the theorem. No new runtime check or alternate pipeline exists.
+
+#### Five-gap supplied-premise ledger for this increment
+
+| Original gap / strongest applicable results | Still supplied, by Lean name | Turned into derived facts this turn |
+|---|---|---|
+| Native/compiler/JIT bridge: FrameRoundTrip.captured_migrating_roundtrip is the broader completed concurrent fragment; NativeFrameJIT.source_frame_execution is this turn's focused frame result. | Full broader-fragment premise inventory is listed immediately below, unchanged this turn. Focused frame result: bounded, saved, savedR12, frame, returnAddress, loadFetched, exitFetched. C/frontend/real emission/loading/I-cache/fault correspondence is not established by either result. | Focused public slots_saved/source_frame_execution: meaning and arbitrary displacements removed. round_up_eight, emit_frame_slots_loop, frame_registers_selected, emitter_callee_slots and emitted_slots_eq derive roundup, selected-index progression, finite-width offset meaning and the old slot representation; existing callee_displacement_form/value then derive the encodings/meaning. No premise removed from the broader roundtrip this turn. |
+| Allocator/root discovery: RootDiscovery.allocated_reachable_transfer with owned_discovery_exact. | valid, success, older, types, represented; slots, graph and old remain supplied finite inventory/representation inputs. Native inventory completeness, stability and physical root publication remain unproved. | None this turn. |
+| Queued/in-flight work and migration: ScheduledSelection.joint_run plus dispatch_entered; RuleSelection.retirement_requires_drain states retirement safety. | joint_run: certified, wf, typed, run. dispatch_entered: wf, history, recorded, actual. retirement_requires_drain: actual, before, after. Queue hooks/accounting and actual context-switch correspondence remain unproved; no eventual drain/fairness is derived. | None this turn. |
+| Full concurrency, including code publication/data: ConcurrentPublication.joint_execution together with ScheduledSelection.joint_run and the broader native roundtrip. | Publisher: inv, run, and region/other embedding laws plus codec.decode_encode supplied in the structures. Selector/scheduler: certified, wf, typed, run. Native roundtrip: complete inventory below, including body/fence/later and writer relies. Source sync/physical TSO/I-cache mapping remains external. | None this turn. |
+| Certification beyond scalar fragments, with trusted/native peers: ScheduledSelection.joint_run (also finite joint_execution); TypedFields.program_typed supplies the field fragment. | joint_run/joint_execution: certified, wf, typed, run. program_typed: certificate, heap, registers. certified includes all component CodeTyped proofs; typed/run contain initial and environment typing/liveness obligations. Real verifier C certificates, trusted/native peers' preservation and additional instruction forms remain unproved. | None this turn. |
+
+The broader captured_migrating_roundtrip still receives these proof arguments
+by name (model/data parameters such as schema, live, components and address
+maps are also supplied):
+
+- Initial/source call: certified, wf, typed, active, selected, related, ready,
+  head, found, compiled, allocated.
+- Native artifact/layout/slots: nativeImage, nativeFits, callWindow, callStack,
+  headerStack, calleeWindow, headerCode, saveResolved, saveCode, prefixWriters,
+  callSite, bodyLayout, codeSafe, prefixCodeWriters, oldCode, calleeCode,
+  bodySeparate.
+- Source positions and actual concurrent history: sourcePositions,
+  sourceCoverage, body, fence, later, arrived, done, bodyCodeWriters.
+- Frame/callee retention and return: slotSafe, consistent, calleeSafe,
+  calleeWriters, frameUntouched, unusedUntouched, restoreSeparate, restoreCode,
+  slotWriters, epilogueCode, callerCode, callerWindow, callerSeparate, returnSite.
+- Raw source artifact/boundaries: sourceImage, sourceValid, sourceCallAt,
+  sourceCallTarget, sourceExitAt.
+
+All five full concrete gaps therefore remain open. This ledger deliberately
+keeps the larger theorem's unchanged assumptions visible next to the focused
+meaning reduction. No image/kernel/native/guest/census build/run, runtime
+check/gate/refusal, inserted fence, paper/design edit, audit or new case5 input.
+
+Focused NativeFrameJIT/FrameGlobal/FrameRoundTrip --wfail PASS (103 targets),
+same Lean4.19 tree and ELAN_HOME=/workspaces/elan. Full committed-source
+validation follows before push. Inventory: 163 Lean files / 1694 theorem+lemma
+declarations, including private support lemmas; the supplied-premise changes
+above, not this inventory, are the progress claim.
+
+| Theorem | Code | Proved connection | Test / remaining premise |
+|---|---|---|---|
+| private or_seven | Instances/EBPFOS/NativeFrameJIT.lean | The low-three-bit OR mask has the exact Nat quotient/remainder formula. | Focused/full Lean; no native execution claim. |
+| NativeFrameJIT.round_up_eight | same | Exact unsigned32 round_up macro equals the aligned Nat size, including zero. | Focused/full Lean; bounded aligned extent. |
+| private negative_offset_int | same | Negated u32 distance has the intended signed32 offset, including the minimum signed value. | Focused/full Lean; bounded distance <=2^31. |
+| NativeFrameJIT.emit_frame_slots_loop | same | The source-style skip/decrement loop yields compact reference slots for any register/used list. | Focused/full Lean; bounded selected-frame extent. |
+| NativeFrameJIT.frame_registers_selected | same | All four used bits select exactly the old native callee order. | Focused/full Lean; no supplied mask-specific fact. |
+| NativeFrameJIT.emitter_callee_slots | same | Actual mask/roundup/decrement expressions yield the old computed-displacement slot API. | Focused/full Lean; bounded selected-frame extent, actual C/frontend bridge external. |
+| NativeFrameJIT.emitted_slots_eq | same | Ordinary or local=8 realigned emitter slots equal the original slot list with derived displacements. | Focused/full Lean; bounded selected-frame extent, realignment instructions not added. |
+| private slots_saved_of_meaning (renamed former slots_saved) | same | Retains the old generic proof solely as an internal helper. | Focused/full Lean; internal meaning comes from callee_displacement_value, no public meaning input. |
+| NativeFrameJIT.slots_saved (changed interface) | same | Emitted slots satisfy Saved without supplied meaning/displacements. | Focused/full Lean; bounded, saved, savedR12. |
+| NativeFrameJIT.source_frame_execution (strengthened) | same | The emitted-slot LOAD/return execution derives restored native state. | Focused/full Lean; bounded, saved, savedR12, frame, returnAddress, loadFetched, exitFetched. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

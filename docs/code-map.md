@@ -169,11 +169,15 @@ encoder choice between signed source fields and native frame saves.
 `NativeFrameJIT.compactSlots/compact_slots_indexed` derive the selected-slot
 decrement recurrence's rank formula. `calleeDisplacements`, its form/value
 lemmas and `compact_callee_slots` bind computed displacements to the old slot
-API. `computed_slots_saved` derives the old Saved relation without a supplied
-displacement-meaning premise, under an explicit signed32 frame-range bound.
-This transcribes the pinned `emit_native_frame_regs` arithmetic; the actual
-C execution/emission, extraction, byte images and frame memory remain separate
-contracts.
+API. `roundUp8/round_up_eight` prove the pinned unsigned32 mask/or/add roundup,
+including zero. `emitFrameSlots/emit_frame_slots_loop` cover the original
+selected-only signed32 decrement and skip branches; `emitter_callee_slots`
+and `emitted_slots_eq` derive the existing displacement/slot representation.
+Public `slots_saved` and `source_frame_execution` now use those emitted slots
+and derive `meaning`; they supply only the explicit signed32 frame bound,
+saved words and, for execution, fetched code/header words. The generic
+meaning-based proof is private. Actual C frontend/emission, extraction, byte
+images and frame memory remain separate contracts.
 `NativeFrameJIT.physical_callee_execution` instantiates every used-mask in the
 existing compact slot order, deriving R6..R9 from actual STORE/body/LOAD
 execution. The caller prefix supplies their initial bits. Ordinary incoming-RBP

@@ -10792,3 +10792,30 @@ lane or invented case5 input. Foreign kernel untouched.
 Full committed-source job1158 / trial1795315514024895348 on ebf7d009ea
 PASS165targets rc0,02:45:14–02:45:20UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: remove supplied meaning from public frame-emitter proofs, 2026-11-22
+
+Coordinator02:45 premise-based reporting instruction recorded verbatim in
+user-instruction.md; newest mapping increment lists named supplied/derived
+premises separately for all five original gaps, including the complete
+unchanged captured_migrating_roundtrip premise inventory. Native focused
+source_frame_execution and public slots_saved now REMOVE arbitrary
+displacements/meaning inputs. Exact unsigned32 round_up mask/or/add (zero
+included), selected-only int32 decrement/skip loop and all used masks derive
+the old compact slot representation and disp8/disp32 encoding/meaning.
+slots_saved supplies only bounded,saved,savedR12; source_frame_execution
+supplies bounded,saved,savedR12,frame,returnAddress,loadFetched,exitFetched.
+The previous generic meaning helper is private. bounded is an explicit
+selected-frame signed32 range contract, not a proved production stack bound.
+Broader captured_migrating_roundtrip retains every old premise this turn;
+allocator valid/success/older/types/represented, queued/migration and
+certification certified/wf/typed/run, publisher inv/run/region/codec laws
+are unchanged (exact strongest-result lists in mapping). Actual C frontend/
+production-emitter output/loading/certificates/context-switch/private-stack/
+fault/I-cache correspondence still open; all five full gaps remain open.
+Focused NativeFrameJIT/FrameGlobal/FrameRoundTrip --wfail PASS103targets;
+full committed-source validation follows. Inventory163 Lean files/1694
+theorem+lemma is bookkeeping, not the progress claim. Existing code-map
+updated. No runtime check/gate/refusal,new executor/fence,image/kernel/native/
+guest/census build/run,paper/design edit,audit,extra lane or invented case5
+input. Foreign kernel untouched.

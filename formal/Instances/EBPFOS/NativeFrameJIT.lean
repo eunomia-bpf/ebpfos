@@ -19,6 +19,53 @@ theorem aligned_bounds (localBytes : Nat) :
   unfold aligned
   omega
 
+/-- The pinned unsigned-u32 round_up(local,8) macro, including local=0. -/
+def roundUp8 (localBytes : BitVec 32) : BitVec 32 := ((localBytes - 1) ||| 7) + 1
+
+private theorem or_seven (value : Nat) : value ||| 7 = 8 * (value / 8) + 7 := by
+  have quotient := Nat.or_div_two_pow (a := value) (b := 7) (n := 3)
+  have residue := Nat.or_mod_two_pow (a := value) (b := 7) (n := 3)
+  simp only [Nat.reducePow, Nat.reduceDiv, Nat.or_zero] at quotient
+  have cases : value % 8 = 0 ∨ value % 8 = 1 ∨ value % 8 = 2 ∨ value % 8 = 3 ∨
+      value % 8 = 4 ∨ value % 8 = 5 ∨ value % 8 = 6 ∨ value % 8 = 7 := by omega
+  have remainder : (value ||| 7) % 8 = 7 := by
+    rcases cases with h | h | h | h | h | h | h | h <;> simpa [h] using residue
+  omega
+
+theorem round_up_eight (localBytes : BitVec 32) (bounded : aligned localBytes.toNat < 2^32) :
+    (roundUp8 localBytes).toNat = aligned localBytes.toNat := by
+  by_cases zero : localBytes.toNat = 0
+  · have same : localBytes = 0 := BitVec.eq_of_toNat_eq zero
+    subst localBytes
+    decide
+  · have nonzero : 1 ≤ localBytes.toNat := by omega
+    have sub : (localBytes - 1).toNat = localBytes.toNat - 1 := by
+      rw [BitVec.toNat_sub']
+      have bound := localBytes.isLt
+      change (localBytes.toNat + 4294967295) % 4294967296 = localBytes.toNat - 1
+      omega
+    unfold roundUp8
+    rw [BitVec.toNat_add, BitVec.toNat_or, sub]
+    change ((localBytes.toNat - 1 ||| 7) + 1) % 4294967296 = aligned localBytes.toNat
+    rw [or_seven]
+    unfold aligned at bounded ⊢
+    have arithmetic : 8 * ((localBytes.toNat - 1) / 8) + 7 + 1 = 8 * ((localBytes.toNat + 7) / 8) := by omega
+    rw [arithmetic, Nat.mod_eq_of_lt bounded]
+
+/-- Source-level transcription of the selected-only int32 decrement loop.
+The C frontend and emit_ldx/emit_stx byte correspondence remain external. -/
+def emitFrameSlots (offset : BitVec 32) : List (Register × Bool) → List Slot
+  | [] => []
+  | (register, selected) :: rest =>
+      if selected then
+        let next := offset - 8
+        (register, Displacement.ofInt next.toInt) :: emitFrameSlots next rest
+      else emitFrameSlots offset rest
+
+def frameRegisters (used : Fin 4 → Bool) : List (Register × Bool) :=
+  [(⟨3, by decide⟩, used 0), (⟨13, by decide⟩, used 1),
+    (⟨14, by decide⟩, used 2), (⟨15, by decide⟩, used 3)]
+
 /-- The frame emitter decrements its displacement only for selected registers.
 This is its mathematical compact-slot recurrence, using the original codec. -/
 def compactSlots (localBytes : Nat) : List Register → List Slot
@@ -42,6 +89,42 @@ theorem compact_slots_indexed (localBytes : Nat) (registers : List Register) :
     change (rest[index.val], Displacement.ofInt (-(Int.ofNat (localBytes + 8 + 8 * (index.val + 1))))) =
       (rest[index.val], Displacement.ofInt (-(Int.ofNat (localBytes + 8 * (index.val + 1 + 1)))))
     rw [offset]
+
+private theorem negative_offset_int (distance : Nat) (bounded : distance ≤ 2^31) :
+    (-(BitVec.ofNat 32 distance)).toInt = -(distance : Int) := by
+  have same : -(BitVec.ofNat 32 distance) = BitVec.ofInt 32 (-(distance : Int)) := by
+    rw [BitVec.ofInt_neg]
+    rfl
+  rw [same]
+  exact BitVec.toInt_ofInt_eq_self (by decide) (by omega) (by omega)
+
+theorem emit_frame_slots_loop (distance : Nat) (registers : List (Register × Bool))
+    (bounded : distance + 8 * (registers.filterMap (fun item => if item.2 then some item.1 else none)).length ≤ 2^31) :
+    emitFrameSlots (-(BitVec.ofNat 32 distance)) registers =
+      compactSlots distance (registers.filterMap (fun item => if item.2 then some item.1 else none)) := by
+  induction registers generalizing distance with
+  | nil => rfl
+  | cons item rest ih =>
+    rcases item with ⟨register, selected⟩
+    cases selected with
+    | false => exact ih distance bounded
+    | true =>
+      have next : -(BitVec.ofNat 32 distance) - 8 = -(BitVec.ofNat 32 (distance + 8)) := by
+        rw [BitVec.ofNat_add, BitVec.neg_add]
+        rfl
+      have remaining : distance + 8 + 8 * (rest.filterMap (fun item => if item.2 then some item.1 else none)).length ≤ 2^31 := by
+        simp only [List.filterMap_cons, if_true, List.length_cons] at bounded
+        omega
+      have first : distance + 8 ≤ 2^31 := by omega
+      simp only [emitFrameSlots, if_true, next, negative_offset_int (distance + 8) first,
+        List.filterMap_cons, compactSlots]
+      exact congrArg (fun tail : List Slot => (register, Displacement.ofInt (-(Int.ofNat (distance + 8)))) :: tail)
+        (ih (distance + 8) remaining)
+
+theorem frame_registers_selected (used : Fin 4 → Bool) :
+    (frameRegisters used).filterMap (fun item => if item.2 then some item.1 else none) = callees used := by
+  cases h0 : used 0 <;> cases h1 : used 1 <;> cases h2 : used 2 <;> cases h3 : used 3 <;>
+    simp [frameRegisters, callees, h0, h1, h2, h3]
 
 def calleeDisplacements (used : Fin 4 → Bool) (localBytes : Nat) (index : Fin (callees used).length) : Displacement :=
   Displacement.ofInt (-(Int.ofNat (aligned localBytes + 8 * (index.val + 1))))
@@ -76,9 +159,33 @@ theorem callee_displacement_value (used : Fin 4 → Bool) (localBytes : Nat)
     (by rw [Int.ofNat_eq_coe]; omega) (by rw [Int.ofNat_eq_coe]; omega)
   simpa only [calleeDisplacements, BitVec.ofInt_neg] using value
 
+theorem emitter_callee_slots (used : Fin 4 → Bool) (localBytes : Nat)
+    (bounded : aligned localBytes + 8 * (callees used).length ≤ 2^31) :
+    emitFrameSlots (-(roundUp8 (BitVec.ofNat 32 localBytes))) (frameRegisters used) =
+      calleeSlots used (calleeDisplacements used localBytes) := by
+  have alignedBound : aligned localBytes < 2^32 := by omega
+  have localBound : localBytes < 2^32 := by have first := (aligned_bounds localBytes).1; omega
+  have rounded : roundUp8 (BitVec.ofNat 32 localBytes) = BitVec.ofNat 32 (aligned localBytes) := by
+    apply BitVec.eq_of_toNat_eq
+    have result := round_up_eight (BitVec.ofNat 32 localBytes)
+      (by simpa only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt localBound] using alignedBound)
+    simpa only [BitVec.toNat_ofNat, Nat.mod_eq_of_lt localBound, Nat.mod_eq_of_lt alignedBound] using result
+  rw [rounded, emit_frame_slots_loop (aligned localBytes) (frameRegisters used)
+    (by rw [frame_registers_selected]; exact bounded), frame_registers_selected, compact_callee_slots]
+
 def slots (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
     (realigned : Bool) : List Slot :=
   calleeSlots used displacements ++ (if realigned then [(⟨12, by decide⟩, .byte 0xf8)] else [])
+
+def emittedSlots (used : Fin 4 → Bool) (localBytes : Nat) (realigned : Bool) : List Slot :=
+  emitFrameSlots (-(roundUp8 (BitVec.ofNat 32 (if realigned then 8 else localBytes)))) (frameRegisters used) ++
+    (if realigned then [(⟨12, by decide⟩, .byte 0xf8)] else [])
+
+theorem emitted_slots_eq (used : Fin 4 → Bool) (localBytes : Nat) (realigned : Bool)
+    (bounded : aligned (if realigned then 8 else localBytes) + 8 * (callees used).length ≤ 2^31) :
+    emittedSlots used localBytes realigned = slots used (calleeDisplacements used (if realigned then 8 else localBytes)) realigned := by
+  unfold emittedSlots slots
+  rw [emitter_callee_slots used _ bounded]
 
 /-- Concatenation of the existing ordinary-frame fragment encodings. Actual
 JIT emission, additional prologue instructions and relocation remain external. -/
@@ -149,7 +256,7 @@ theorem slot_domain (used : Fin 4 → Bool) (displacements : Fin (callees used).
 
 /-- Actual initial source-frame words imply the generic LOAD Saved relation.
 The negative offsets count COMPACT selected slots, not the BPF register index. -/
-theorem slots_saved (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
+private theorem slots_saved_of_meaning (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
     (realigned : Bool) (localBytes : Nat) (memory : Bytes.Memory) (frame : Word) (expected : Register → Word)
     (meaning : ∀ index, (displacements index).value = -(BitVec.ofNat 64 (aligned localBytes + 8 * (index.val + 1))))
     (saved : ∀ index : Fin (callees used).length,
@@ -181,8 +288,19 @@ theorem computed_slots_saved (used : Fin 4 → Bool) (realigned : Bool) (localBy
         expected (callees used)[index.val])
     (savedR12 : realigned = true → X86Control.readWord memory (frame - 8) = expected ⟨12, by decide⟩) :
     X86Load.Saved memory frame expected (slots used (calleeDisplacements used localBytes) realigned) :=
-  slots_saved used (calleeDisplacements used localBytes) realigned localBytes memory frame expected
+  slots_saved_of_meaning used (calleeDisplacements used localBytes) realigned localBytes memory frame expected
     (callee_displacement_value used localBytes bounded) saved savedR12
+
+theorem slots_saved (used : Fin 4 → Bool) (realigned : Bool) (localBytes : Nat)
+    (memory : Bytes.Memory) (frame : Word) (expected : Register → Word)
+    (bounded : aligned (if realigned then 8 else localBytes) + 8 * (callees used).length ≤ 2^31)
+    (saved : ∀ index : Fin (callees used).length,
+      X86Control.readWord memory (frame - BitVec.ofNat 64
+        (aligned (if realigned then 8 else localBytes) + 8 * (index.val + 1))) = expected (callees used)[index.val])
+    (savedR12 : realigned = true → X86Control.readWord memory (frame - 8) = expected ⟨12, by decide⟩) :
+    X86Load.Saved memory frame expected (emittedSlots used localBytes realigned) := by
+  rw [emitted_slots_eq used localBytes realigned bounded]
+  exact computed_slots_saved used realigned (if realigned then 8 else localBytes) memory frame expected bounded saved savedR12
 
 theorem restore_effects (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
     (realigned : Bool) (s : Machine) (expected : Register → Word)
@@ -244,14 +362,12 @@ theorem native_frame_execution (used : Fin 4 → Bool) (displacements : Fin (cal
     have outside : target ∉ ExitJIT.selected (fun _ => false) false := by simp [ExitJIT.selected]
     exact (returned.2.2.2.2.2.2.2 target domain.2.1 domain.1 outside).trans (restored.2.2.2.2.2.1 target member)
 
-/-- Source-facing form: realignment fixes the incoming-frame save area to8;
-otherwise the supplied native stack-depth input determines the rounded area.
-Only finite selected-slot displacements are required; no all-Nat machine codec
-or unbounded displacement representation is postulated. -/
-theorem source_frame_execution (used : Fin 4 → Bool) (displacements : Fin (callees used).length → Displacement)
+/-- Source-facing form using the unsigned roundup and selected-only int32
+emitter loop. Displacement meaning is derived; actual saved words, fetched
+code and the C frontend/emitter correspondence remain external. -/
+theorem source_frame_execution (used : Fin 4 → Bool)
     (realigned : Bool) (localBytes : Nat) (s : Machine) (expected : Register → Word) (callerFrame callerPC : Word)
-    (meaning : ∀ index, (displacements index).value =
-      -(BitVec.ofNat 64 (aligned (if realigned then 8 else localBytes) + 8 * (index.val + 1))))
+    (bounded : aligned (if realigned then 8 else localBytes) + 8 * (callees used).length ≤ 2^31)
     (saved : ∀ index : Fin (callees used).length,
       X86Control.readWord s.memory (s.registers X86Control.rbp -
         BitVec.ofNat 64 (aligned (if realigned then 8 else localBytes) + 8 * (index.val + 1))) =
@@ -260,18 +376,18 @@ theorem source_frame_execution (used : Fin 4 → Bool) (displacements : Fin (cal
       X86Control.readWord s.memory (s.registers X86Control.rbp - 8) = expected ⟨12, by decide⟩)
     (frame : X86Control.readWord s.memory (s.registers X86Control.rbp) = callerFrame)
     (returnAddress : X86Control.readWord s.memory (s.registers X86Control.rbp + 8) = callerPC)
-    (loadFetched : X86Load.ProgramFetched (loads X86Control.rbp (slots used displacements realigned)) s)
+    (loadFetched : X86Load.ProgramFetched (loads X86Control.rbp (emittedSlots used localBytes realigned)) s)
     (exitFetched : X86Control.ProgramFetched (ExitJIT.epilogue (fun _ => false) false)
-      (X86Load.restore X86Control.rbp (slots used displacements realigned) s)) :
+      (X86Load.restore X86Control.rbp (emittedSlots used localBytes realigned) s)) :
     ∃ final, Execution X86Load.Step s [(s.registers X86Control.rax).toNat] final ∧
       final.pc = callerPC ∧ final.registers X86Control.rsp = s.registers X86Control.rbp + 16 ∧
       final.registers X86Control.rbp = callerFrame ∧ final.registers X86Control.rax = s.registers X86Control.rax ∧
       final.memory = s.memory ∧ final.flags = s.flags ∧
-      ∀ target, target ∈ (slots used displacements realigned).map Prod.fst → final.registers target = expected target :=
-  native_frame_execution used displacements realigned s expected callerFrame callerPC
-    (slots_saved used displacements realigned (if realigned then 8 else localBytes)
-      s.memory (s.registers X86Control.rbp) expected meaning saved savedR12)
-    frame returnAddress loadFetched exitFetched
+      ∀ target, target ∈ (emittedSlots used localBytes realigned).map Prod.fst → final.registers target = expected target := by
+  have savedAll := slots_saved used realigned localBytes s.memory (s.registers X86Control.rbp) expected bounded saved savedR12
+  rw [emitted_slots_eq used localBytes realigned bounded] at savedAll loadFetched exitFetched ⊢
+  exact native_frame_execution used (calleeDisplacements used (if realigned then 8 else localBytes)) realigned
+    s expected callerFrame callerPC savedAll frame returnAddress loadFetched exitFetched
 
 /-- CALL and the ordinary header alter only RSP/RBP. This gives initial
 callee-save bits from the actual prefix, not a post-body register oracle. -/

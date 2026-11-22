@@ -1986,6 +1986,15 @@ Recorded 2026-11-21, directly in the KOPS session:
 
 Applied: KOPS read its latest cont.md entries first and continued the existing formal correspondence proofs.
 
+Recorded 2026-11-22 02:45 UTC, coordinator instruction relayed directly to KOPS:
+
+> Coordinator 2026-11-22 02:45 UTC: progress on the five gaps is measured by premises, not theorem count. In each end-of-turn report and in the newest mapping.md increment, list per gap the premises its strongest theorem still takes as supplied (by name), and which ones this turn turned into derived theorems. Continue as your notebook says: derive the JIT frame displacements and their disp8/disp32 encodings from emit_native_frame_regs (round_up and the decrement loop), so slots_saved stops being a supplied meaning.
+
+Applied: the newest formal/mapping.md increment and end-of-turn report carry
+per-gap named supplied/derived premise inventories. This is a coordinator
+instruction, not a new operator quote. KOPS continues the existing authorized
+frame-emitter proof; no production check or gate is introduced.
+
 Recorded 2026-11-22 about 02:55 UTC, on the coordinator's report that the remaining bridges (the JIT C code emitting the modelled bytes, the compiler, ELF loading, the verifier C code, context switch, instruction caches) were still named premises:
 
 > 还缺：真实的 JIT C 代码（bpf_jit_comp.c）确实发出了这些字节。... 编译器、ELF 加载、verifier 的 C 代码、真实上下文切换、icache 也都还是有名字的前提??? 到底哪些是必要的??? 说说?
