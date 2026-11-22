@@ -1,0 +1,92 @@
+{
+  "case": 1,
+  "records": 56,
+  "throughput_records": 12,
+  "jobs": [
+    {
+      "job": "1910",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1911",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1912",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1913",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1914",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1915",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1916",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1917",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1918",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1919",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1920",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    {
+      "job": "1921",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  ],
+  "scope": "Host-only read of every completed producer. Job success is separate from workload success; missing throughput and actual trusted loads remain explicit."
+}

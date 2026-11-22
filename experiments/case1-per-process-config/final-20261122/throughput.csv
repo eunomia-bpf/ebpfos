@@ -1,0 +1,13 @@
+job,image,arm,boot,warm_rate,measured_rate,seconds,duration,publication_recorded,import_diagnostic,raw
+1914,native,machine,0,1156.006936,1417.976713,30.0,30,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-native-machine/machine/boot-00/run/case1-throughput
+1914,native,machine,1,1079.770928,1448.280596,30.0,30,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-native-machine/machine/boot-01/run/case1-throughput
+1914,native,machine,2,1190.394938,1367.523351,30.0,30,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-native-machine/machine/boot-02/run/case1-throughput
+1915,native,process,0,,,,,1,ldimm64 failed to find the address for kernel symbol '.str.2.9084'.,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-native-process/process/boot-00/run/case1-throughput
+1915,native,process,1,,,,,1,ldimm64 failed to find the address for kernel symbol '.str.2.9084'.,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-native-process/process/boot-01/run/case1-throughput
+1915,native,process,2,,,,,1,ldimm64 failed to find the address for kernel symbol '.str.2.9084'.,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-native-process/process/boot-02/run/case1-throughput
+1920,aot,machine,0,1057.438241,1521.628549,30.0,30,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-aot-machine/machine/boot-00/run/case1-throughput
+1920,aot,machine,1,1048.944327,1510.0333,30.0,30,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-aot-machine/machine/boot-01/run/case1-throughput
+1920,aot,machine,2,1236.178875,1613.528035,30.0,30,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-aot-machine/machine/boot-02/run/case1-throughput
+1921,aot,process,0,,,,,0,ldimm64 failed to find the address for kernel symbol '.str.2.9084'.,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-aot-process/process/boot-00/run/case1-throughput
+1921,aot,process,1,,,,,0,ldimm64 failed to find the address for kernel symbol '.str.2.9084'.,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-aot-process/process/boot-01/run/case1-throughput
+1921,aot,process,2,,,,,0,ldimm64 failed to find the address for kernel symbol '.str.2.9084'.,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-restored-throughput-aot-process/process/boot-02/run/case1-throughput

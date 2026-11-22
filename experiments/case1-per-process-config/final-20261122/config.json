@@ -1,0 +1,10 @@
+{
+  "manifest": "experiments/case1-per-process-config/restored-20261122.json",
+  "reader_job": 1978,
+  "reader_trial": "1795351397697527690",
+  "kernel": "c6426300d8",
+  "configuration": "04-isolation",
+  "component_prepare_job": 1980,
+  "component_prepare_trial": "1795351405113263338",
+  "component_scope": "same specialized sk_alloc init_on_alloc=1; existing generator, current frozen linked IR only; no image or tool rebuild"
+}

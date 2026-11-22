@@ -1,0 +1,8 @@
+{
+  "manifest": "experiments/perf/attribution/post-filesystems-20261121.json",
+  "reader_job": 1979,
+  "reader_trial": "1795351404349171845",
+  "kernel": "c6426300d8",
+  "configuration": "04-isolation",
+  "load_method": "normal BPF_PROG_LOAD, existing exporter --verify-only; no trusted retry, attach or execution; original prepared variant inputs"
+}
