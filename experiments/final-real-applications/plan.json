@@ -510,7 +510,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "queued line-preserving upstream retry; completed baseline and selected catalog reused",
+   "status": "prototype-preserving retry prepared; source fix9c363ff4a4; same catalog and baseline",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -606,6 +606,14 @@
      "request": "/workspaces/store/queue/job-1949/trials/1795335583212613253/request.json",
      "status": "1949 failed compose: original generated initstub line7295 became7292; baseline complete",
      "raw": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/failed-1949"
+    },
+    {
+     "queue": {
+      "job": "2022",
+      "receipt": "/workspaces/store/queue/job-2022/trials/1795389685416263738/receipt.json"
+     },
+     "status": "2022 restored115 generated names; failed at mutex_lock missing extern source prototype",
+     "raw": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/failed-2022"
     }
    ],
    "queue": {
