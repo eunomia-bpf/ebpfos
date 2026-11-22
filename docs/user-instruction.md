@@ -2015,6 +2015,16 @@ Recorded 2026-11-22 about 03:05 UTC (server time), on the coordinator's summary 
 
 Applied: KOPS's running turn was stopped at once (its assistant process, 02:58 UTC). Marked as not needed, no further work: the JIT byte emission and its frame/displacement derivations, LLVM, ELF loading, the verifier C code, context switch, instruction caches, translation validation, allocators and root discovery. The proofs already pushed stay as they are. What continues is the four claims of the abstract on one concurrent model (KOPS's brief of 03:10).
 
+Recorded 2026-11-22 03:10 UTC, coordinator instruction relayed directly to KOPS:
+
+> Coordinator 2026-11-22 03:10 UTC: read prompt.md once; it changed again and supersedes the 03:00 message. The operator asked what the paper story requires. Answer: the four claims of the abstract on the concurrent model, nothing else. Do task 1 (four top-level theorems, premises named) and task 2 (one mapping table, a row per claim), then write formal claims done in coordination.md.
+
+Applied: KOPS read the updated lane prompt once and completed the four
+paper-facing concurrent-model theorems in one file, with named premises and
+one four-row mapping table. The older five-gap/JIT tasks are superseded; all
+previously pushed proofs are retained. The paper and formal/design.md stay
+unchanged.
+
 Recorded 2026-11-22 about 03:25 UTC, after the coordinator's account of the safety design (the stock verifier per version; the four guarantees of the model for mixing versions):
 
 > 我们是不是也要自己实现一部分额外的 verify?

@@ -4650,6 +4650,90 @@ Full committed-source job1160 / trial1795316233200023170 on 5254c83b95
 PASS: 165 targets, returncode 0, 2026-11-22 02:57:13 UTC. Exact own
 request/receipt/worker confirmed; same persistent incremental tree.
 
+## Paper abstract: four claims
+
+This is the single paper-facing table requested by the coordinator's
+2026-11-22 03:10 UTC prompt, superseding the older five-gap work list.
+The four public theorems are together in
+[Core/PaperClaims.lean](Core/PaperClaims.lean) and exported by Core;
+[README.md](README.md#paper-abstract-four-concurrent-model-claims) lists them.
+They are claims about one operational MODEL. The implementation dependency
+boundary is the trusted-dependency table in the preceding scope update;
+production JIT/compiler/loader/verifier-C/context-switch/cache correctness,
+translation validation and allocator/root discovery are not proof targets.
+The paper and formal/design.md are unchanged.
+
+PaperClaims.State has the ORIGINAL ScheduledSelection state/resource and
+SwitchMachine controller. There is one shared TSO memory, with its original
+per-CPU FIFOs, registers, migrating logical contexts, captured active tasks,
+queued/resumed/cancelled descendants and residency. Work delegates to the
+existing scheduler steps with unchanged rule; controller metadata delegates
+to SwitchStep with unchanged bindings. A prepared commit is the original
+SwitchStep.commit plus RuleSelection.update on the SAME new binding table,
+in ONE transition. Linked states that exact rule/table equation and is
+preserved. These operational conditions are model contracts, not new
+production checks. Arbitrary work and switch preparation/commit/rollback
+episodes may interleave in the same history.
+
+The work event's scope is DERIVED from the actual pre-step captured logical
+owner, or global when outside a captured operation; it is mathematical
+observation, not a runtime lookup or supplied attribution function. The scope
+view uses the existing TSORegions machine over a subtype of addresses that
+are either private to that scope or declared shared. Claim 2 proves an actual
+isolated TSO execution, exact forwarded reads, and that projection followed
+by re-embedding retains EVERY own-scope memory observation, including LOAD,
+STORE and exchange. Foreign visible effects are shared environment effects
+under footprint. There is no SC collapse, no copied data state and no claim
+that a scope has physically separate memory. Claim 3 proves foreign-visible
+writes must be declared shared, and scoped binding edits leave every other
+scope's rule choice unchanged. footprint is the explicit static/mixed-trust
+access contract for all component and environment effects, not a claimed
+production authority check.
+
+Claim 4 preserves switch invocation/response histories in AtomicStep: private
+preparation stutters, publication is one commit. A prepared inverse request
+undoes the actual own journal while disjoint foreign binding edits remain.
+It preserves the CURRENT whole scheduler resource (including memory/FIFOs,
+registers and migrated contexts), active and queued work, and origin records.
+retained supplies provider availability for the restored rule. No data/I/O
+rewind, overlapping-journal rollback, arbitrary-controller termination,
+unconditional source compatibility or production execution theorem is claimed.
+
+| Abstract claim | Top-level theorem (prefix Replacement.PaperClaims) | Implementing code / source association | Test | Supplied premises by name |
+|---|---|---|---|---|
+| Each logical operation runs under one version configuration. | claim_1_configuration | Model: Core/PaperClaims.lean, reusing Core/ScheduledSelection.lean and Core/RuleSelection.lean. Source association: kernel/kernel/ebpfos/kernel_rule.c (ebpfos_rule_resolve), rule_tasks.c (task_rule_resolve/ebpfos_task_rule_decision). | lake build Core.PaperClaims Core --wfail PASS; full Replacement build before publication. | wf: initial RuleSelection.WellFormed; linked: initial rule equals dispatch of the SAME switch bindings; history: actual concurrent Step execution. Configuration consistency and all final active/queued coherence are DERIVED, not supplied. |
+| Each scope behaves as if it had its own system. | claim_2_scope_system | Model: same PaperClaims history and Core/TSORegions.lean scope projection; source association: context-dependent rule selection plus the original directly shared kernel memory. | Same focused/full Lean checks; own LOAD/STORE/exchange observations, forwarded values and physical CPU queues are covered by the theorem. No new KVM run. | wf, linked, history, footprint; regions is the declared private/shared address classification. footprint is the per-effect component/environment contract. Fixed whole-history resolution, isolated TSO execution and own-event/read correspondence are DERIVED. |
+| A version reaches other scopes only through declared shared data. | claim_3_shared_only | Model: same PaperClaims history, Visible/Regions and existing patch_frame; source association: kernel_rule.c/ebpfos_rule_operations and ordinary direct LOAD/STORE shared-data effects. These paths are not asserted to enforce the supplied footprint contract. | Same focused/full Lean checks; exact foreign-scope binding equality and cross-scope write classification. | wf, linked, history, footprint; declared regions. Static/mixed-trust footprint remains supplied. Shared-only foreign-visible writes and exact framing of OTHER scopes' rule choices are DERIVED. |
+| A switch takes effect at one instant and can be undone. | claim_4_atomic_rollback | Model: same PaperClaims history, Core/Linearization.lean, Core/Availability.lean inverse journal and Core/Recovery.lean; source association: kernel/arch/x86/kernel/text-poke-epoch.c publication and runtime/link/component_version.c version update/return. | Same focused/full Lean checks; original atomic history, independent foreign patches, retained inverse and preservation of current data/contexts/queues. | wf, linked, history; disjoint: own/foreign journals; current: actual post-forward/foreign bindings; found, pending, prepared: inverse request state; inverse: that request uses inversePatch own before; retained: restored rules' providers resident. Atomic trace refinement, inverse exactness, rollback-step existence and unchanged current scheduler/active/queued/origin state are DERIVED. |
+
+All structural model inputs are also explicit: context scope mapping scopeOf,
+field schema/live relation, component code/address tables, initial states,
+traces, regions, and (for rollback) saved bindings/journals/request. Mixed
+trusted/native components supply the stated component/environment contracts;
+there is no verifier-C or C/JIT simulation premise disguised as a proved
+instance. The mathematical region lens is CONSTRUCTED from regions; its
+nonaliasing law is proved, not supplied. Scope attribution, fixed-history
+simulation and switch/selector linkage preservation are also proved.
+The history premise explicitly carries sameRule on scheduler work,
+sameBindings on controller metadata, and found/pending/prepared plus the
+original request.scopeOk at switch commit. These are the stated operational
+protocol contracts, not claims about checks in the evaluated image.
+
+Private composition helpers in the same file are tasks_step, switch_step,
+project_history, formed_step, fixed_step and memory_history. They project
+the SAME history and actual TSO resource into existing relations, erase only
+finite metadata idles, preserve Linked/WellFormed, and reuse the existing
+reference-step, TSO-region, switch-linearization and recovery theorems.
+They introduce no independent schedule, assumed post-state, source adapter,
+runtime check/gate/refusal, proof library or project axiom.
+
+Focused Core.PaperClaims/Core --wfail PASS (93 targets), existing Lean4.19.0
+and ELAN_HOME=/workspaces/elan. Inventory is 164 Lean files / 1704
+theorem+lemma declarations (four public claims and six private composition
+lemmas added). Counts are bookkeeping; the four rows and their named
+supplied/derived premises are the paper-facing result. Full committed-source
+validation and publication follow before the completion marker is written.
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

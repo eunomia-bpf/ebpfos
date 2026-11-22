@@ -22,6 +22,37 @@ lake build --wfail
 The toolchain is installed under `/workspaces/elan`; the release was fetched
 from Lean's GitHub release because elan's release-server TLS connection failed.
 
+## Paper abstract: four concurrent-model claims
+
+The current paper-facing entry point is [Core/PaperClaims.lean](Core/PaperClaims.lean).
+It composes the existing captured selector, migrating logical-thread scheduler,
+one shared TSO memory and prepared switch controller. A commit updates the
+controller bindings and selector rule in the same model step. Active/queued
+tasks retain their original captures. All proof premises are explicit; none
+adds a production check. The implementation dependencies are trusted as stated
+in the [four-row paper mapping](mapping.md#paper-abstract-four-claims).
+
+| Abstract claim | Top-level theorem | Supplied proof premises |
+|---|---|---|
+| One configuration per logical operation | `PaperClaims.claim_1_configuration` | `wf`, `linked`, `history` |
+| Each scope behaves as its own system | `PaperClaims.claim_2_scope_system` | `wf`, `linked`, `history`, `footprint`; declared `regions` |
+| Other scopes are reached only through declared shared data | `PaperClaims.claim_3_shared_only` | `wf`, `linked`, `history`, `footprint`; declared `regions` |
+| Atomic switching and retained rollback | `PaperClaims.claim_4_atomic_rollback` | `wf`, `linked`, `history`, `disjoint`, `current`, `found`, `pending`, `prepared`, `inverse`, `retained` |
+
+The scope view is an execution of the original TSO machine over that scope's
+private and declared shared addresses, with forwarded reads and physical CPU
+FIFOs preserved. All of the scope's own memory observations are retained;
+foreign shared effects are environment observations. Footprints are static or
+mixed-trust component/environment contracts. Each work observation's scope is
+derived from the actual pre-step captured logical owner (global outside a
+captured operation); it is not a supplied event-attribution function.
+Rollback restores saved bindings
+after independent foreign patches and retains the current shared memory,
+buffers, logical contexts, active/queued work and origins. It requires a
+prepared retained inverse; it does not promise arbitrary-controller progress
+or rewind data/I/O. Hardware/JIT/compiler/loader/verifier-C correctness,
+allocator/root discovery and translation validation are outside this task.
+
 Progress (2026-10-28):
 
 | Step | Checked statement or remaining work |
@@ -39,8 +70,10 @@ for the entire operation. An operation can take any number of memory steps;
 operations on different threads remain interleaved. The snapshots and thread
 maps describe execution history, not added runtime lookups or counters.
 
-This is a sequentially consistent interleaving model, not a formalization of
-the Linux weak-memory model, LLVM, the eBPF verifier or machine instructions.
+That original calculus uses sequentially consistent command interleavings.
+The current PaperClaims entry point above uses the existing TSO shared-memory
+and migrating-thread model. Neither is a formalization of Linux, LLVM, the
+verifier C implementation or hardware correctness.
 A successful `lake build` checks mathematical proofs, not kernel execution.
 
 The core proof (`Soundness.lean`) derives the fixed-view simulation from the

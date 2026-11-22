@@ -164,6 +164,17 @@ RAM and full real compiler/context-switch binding remain open.
 X86Program STORE/LOAD lists, run/trace and fetched-step theorem. It derives
 FIFO saved values, finite/infinite retention and physical restoration, and
 frames unused registers from actual field instruction destinations.
+The paper-facing concurrent composition is `formal/Core/PaperClaims.lean`.
+Its one state contains the existing ScheduledSelection tasks/resource and
+SwitchMachine controller. Work retains the original scheduler/TSO effects;
+prepared publication updates the same bindings and subsequent selector rule
+together. Four top-level claim theorems prove captured configuration
+consistency, exact scope TSO observations, shared-only cross-scope effects and
+atomic reversible switching. Static/mixed-trust footprints, initial state,
+actual history and rollback retention/preparation are named premises. The
+four-row `formal/mapping.md` table is the paper's single claim mapping;
+production compiler/JIT/loader/verifier/context-switch/cache correctness is
+outside these model proofs.
 `X86Load.Displacement.ofInt/ofInt_value` share the original disp8/disp32
 encoder choice between signed source fields and native frame saves.
 `NativeFrameJIT.compactSlots/compact_slots_indexed` derive the selected-slot

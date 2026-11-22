@@ -90,3 +90,4 @@ import Core.DataKOperations
 import Core.CallerContracts
 
 import Core.TypedFields
+import Core.PaperClaims

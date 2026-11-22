@@ -10851,3 +10851,32 @@ Operator: "kops 这直接停掉, 并且标注不需要搞了." Not needed, no fu
 ## Coordinator 2026-11-22 03:30 UTC: standalone obligation checker, outside the pipeline
 
 Operator: "我们是不是也要自己实现一部分额外的 verify?", then "你可以实现, 但不要急着接入 pipeline". KOPS task 3 (after the four theorems and the mapping table): a standalone checker of the changed-version obligations the theorems take as premises, run by hand, reporting only. No pipeline, loader, verifier or kernel change.
+
+## KOPS: paper abstract's four concurrent-model claims, 2026-11-22
+
+Read updated KOPS/prompt.md once on the03:10 instruction. Tasks1/2 implemented:
+Core/PaperClaims.lean contains four public top-level theorems on ONE concurrent
+model containing the original selector, TSO memory/FIFOs, migrating logical
+contexts, active/queued/deferred work and prepared switch/rollback controller.
+Commit updates that SAME controller binding table and subsequent selector
+rule together. No independent schedule or C/JIT bridge is supplied/proved.
+claim_1_configuration premises:wf,linked,history; derives fixed whole history
+and final coherence/residency. claim_2_scope_system:wf,linked,history,footprint,
+declared regions; derives exact isolated TSO execution/forwarded reads and
+retains all own memory observations. Actual scope annotation derives from
+pre-step active logical owner, including migration; no issuer oracle.
+claim_3_shared_only:same premises; derives shared-only cross-scope writes and
+exact rule-choice framing for foreign scoped patches. claim_4_atomic_rollback:
+wf,linked,history,disjoint,current,found,pending,prepared,inverse,retained;
+derives atomic invocation/response history and a real inverse model step
+preserving CURRENT data/FIFOs/contexts/active/queued/origins and independent
+foreign edits. Preparation/retention/footprints remain explicit contracts.
+README lists the four theorems and premises; mapping has ONE four-row
+paper-facing table (theorem,implementation source association,test,premises),
+with the trusted dependency boundary separate from model proofs. Paper and
+formal/design.md unchanged. Focused Core.PaperClaims/Core --wfail PASS93targets.
+Source and full committed-source publication follow before completion marker.
+Inventory164 Lean files/1704 theorem+lemma includes6 private composition helpers;
+counts are bookkeeping, not the progress criterion. No runtime check/gate/
+refusal,production executor,image/kernel/native/guest/census build/run,audit,
+extra lane or invented case5 input. Foreign kernel untouched.
