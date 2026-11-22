@@ -10788,3 +10788,7 @@ JIT/ELF-loading/relocation/context-switch/private-stack/fault/I-cache/extended
 frame bridges remain open. No runtime check/gate/refusal/new executor/fence,
 image/kernel/native/guest/census build/run, paper/design edit, audit, extra
 lane or invented case5 input. Foreign kernel untouched.
+
+Full committed-source job1158 / trial1795315514024895348 on ebf7d009ea
+PASS165targets rc0,02:45:14–02:45:20UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
