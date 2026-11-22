@@ -1,0 +1,41 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/real-kselftest-final-20261122",
+  "cases": 125,
+  "compared": 125,
+  "same": 125,
+  "native_returncodes": {
+    "0": 70,
+    "1": 36,
+    "4": 6,
+    "134": 1,
+    "143": 9,
+    "139": 3
+  },
+  "aot_returncodes": {
+    "0": 70,
+    "1": 36,
+    "4": 6,
+    "134": 1,
+    "143": 9,
+    "139": 3
+  },
+  "program_observations": [
+    {
+      "arm": "native",
+      "samples": 509,
+      "stats_enable_rc": "0",
+      "positive_named_definitions_observed": 0,
+      "total_executed_definitions": null,
+      "observation_errors": 0
+    },
+    {
+      "arm": "aot",
+      "samples": 509,
+      "stats_enable_rc": "0",
+      "positive_named_definitions_observed": 0,
+      "total_executed_definitions": null,
+      "observation_errors": 0
+    }
+  ],
+  "scope": "Existing producer verdict comparison; matching failure/skip outcomes count as identical. Registered counters leave the complete static-AOT execution total unknown."
+}

@@ -1,0 +1,21 @@
+{
+  "producer_job": 1976,
+  "producer_trial": "1795351087364839390",
+  "reader_job": 2016,
+  "reader_trial": "1795352332790580916",
+  "kernel": "c6426300d8",
+  "rung": "04-isolation",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/real-kselftest-final-20261122",
+  "cases_archive": "/workspaces/store/trees/edit-loop-native/raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz",
+  "per_case_timeout_seconds": 40,
+  "1976_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "2016_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

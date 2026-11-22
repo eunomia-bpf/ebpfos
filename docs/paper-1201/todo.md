@@ -29,7 +29,7 @@
 4. case study 2：五个版本的 verdict（1905、1906 已成功；1907–1909），加编译类负载和服务尾延迟（用 guest 里已有的程序）。→ case study 2 段、safety.tex 里的 verdict todo。进度15503c0456：五版正常verdict全发表，四版accepted/一版stack拒绝，含scalar accepted与另次trusted crash的限制；编译工作负载及并行服务尾延迟仍缺，条目未完成。
 5. case study 3：按作用域那组。→ case study 3 段。
 6. case study 4：先查清 live 1832 替换 map_create 时为何返回 -524；再把修好的 map_create（`case BPF_MAP_TYPE_OPERATIONS:` 加回权限 switch）全局发布到冻结镜像上，然后跑 case study 4。→ case study 4 段。
-7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。进度e345a1a264：最终LTP214/214一致（含共同失败/跳过），bpf_stats已启用、完整staticAOT执行总数仍unknown；kselftest1976运行中。
+7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。进度e345a1a264：最终LTP214/214一致（含共同失败/跳过），bpf_stats已启用、完整staticAOT执行总数仍unknown；kselftest1976/reader2016也完成125/125一致（含共同失败/跳过/信号退出）；完整staticAOT执行总数的接口限制已记录，论文覆盖率位置已填。
 8. 负载下反复发布和回滚，检查四条保证：没有操作混用两个版本，另一作用域零次执行，延迟工作都完成。→ M10 段。
 9. 规则 0、1、16 条的代价（真实应用）。→ M10 段的"代价"todo。完成68b38dc88f（数据59bd8d1644）：0/1/16规则×Native/AOT六臂全部结束、102次发布恢复成功；真实应用阶段吞吐与每秒bin尾延迟全保留，共享主机/单次窗口的因果限制已写明。
 10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。采样与论文记录完成 8e06b96e1e：2098 controls全匹配，2089完整日志、9溢出；A–E已报，冻结verifier无F emitter，F与零A–F记为unknown。

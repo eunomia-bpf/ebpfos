@@ -2880,7 +2880,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 0,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; all retained cases compared with identical Native/AOT outcomes; total static execution count unknown",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2955,7 +2955,8 @@
    "queue": {
     "job": "1975",
     "receipt": "/workspaces/store/queue/job-1975/trials/1795351086604790730/receipt.json"
-   }
+   },
+   "report": "experiments/correctness/ltp/final-20261122"
   },
   {
    "id": "kselftest-retained",
@@ -2963,7 +2964,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 0,
-   "status": "queued independently on restored isolation set",
+   "status": "completed; all retained cases compared with identical Native/AOT outcomes; total static execution count unknown",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -3043,7 +3044,8 @@
    "queue": {
     "job": "1976",
     "receipt": "/workspaces/store/queue/job-1976/trials/1795351087364839390/receipt.json"
-   }
+   },
+   "report": "experiments/correctness/kselftest/final-20261122"
   },
   {
    "id": "real-fixes-inventory",
