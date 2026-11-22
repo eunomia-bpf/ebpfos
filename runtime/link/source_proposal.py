@@ -30,7 +30,8 @@ def original_facts(entries, codegen, out, *, jobs=None):
     """
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    loads = sorted({Path(entry['object']).parent/'load.bc' for entry in entries})
+    loads = sorted({Path(entry['load_ir']) if entry.get('load_ir') else
+                    Path(entry['object']).parent/'load.bc' for entry in entries})
 
     def one(item):
         index, load = item
@@ -55,7 +56,8 @@ def original_facts(entries, codegen, out, *, jobs=None):
 
 
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
-            bitcode=None, direct_call_closure=False, original=False, codegen_options=None):
+            bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
+            lower_only=False):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -138,6 +140,10 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     results = [dict(json.loads((compiled/row['id']/'result.json').read_text()),
                     function=row['function']) for row in rows]
     write_if_changed(compiled/'compilation.json', json.dumps(results, indent=2)+chr(10))
+    if lower_only:
+        # A multi-file version composes these products together before any
+        # native imports or private copies are packaged.
+        return [dict(row, unit=str(compiled/row['id']/'lowered.bc')) for row in results]
     # Imports of a proposed private callee must use that proposal's ABI and
     # body, not an optimizer-specialized provider from the original image.
     providers = json.loads((inputs/'prepared/source-providers.json').read_text())

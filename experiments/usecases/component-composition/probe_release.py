@@ -13,6 +13,7 @@ usage: probe_release.py --tree T --holder ID --releases v6.16 v7.0 [--scope comp
 """
 import argparse
 import csv
+import difflib
 import gzip
 import json
 import subprocess
@@ -21,8 +22,87 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from alternate import release_text, splice  # noqa: E402
-from tools.componentizer.native_set.compile_original_unit import configured_command  # noqa: E402
+from alternate import release_text, scan, splice  # noqa: E402
+from tools.componentizer.native_set.compile_original_unit import frontend_command  # noqa: E402
+from tools.common import thread_map  # noqa: E402
+
+
+def subsystem_sources(tree, prefixes):
+    sources = {}
+    for inventory in sorted((tree/'inputs/inventory').glob('*/functions.tsv')):
+        for row in csv.DictReader(inventory.open(), delimiter='\t'):
+            path = row['source'].removeprefix('/ebpfos/').removeprefix('source/')
+            if path.endswith('.c') and any(p in '/'+path for p in prefixes):
+                sources.setdefault(path, set()).add(row['function'])
+    return {path: sorted(names) for path, names in sources.items()}
+
+
+def source_versions(kernel, image_release, path, releases):
+    """The widened pool keeps image declarations and data layouts in place."""
+    original = release_text(kernel, image_release, path)
+    names = sorted({name for name, _, _ in scan(original)})
+    for release in releases:
+        try:
+            other = release_text(kernel, release, path)
+        except SystemExit as error:
+            yield release, original, None, [], names, str(error)
+            continue
+        updated, replaced, missing = splice(original, other, names, whole=True)
+        yield release, original, updated, replaced, missing, ''
+
+
+def probe_sources(tree, kernel, sources, releases, out, *, image_release='HEAD', jobs=2,
+                  source_only=False):
+    """Retain every source diff and the real Clang result, in preference order."""
+    out.mkdir(parents=True, exist_ok=True)
+    def one(path):
+        records = []
+        recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
+        for release, original, updated, replaced, missing, error in source_versions(
+                kernel, image_release, path, releases):
+            folder = out/release/path
+            folder.mkdir(parents=True, exist_ok=True)
+            if updated is None:
+                records.append(dict(source_file=path, release=release, compiles='release-missing',
+                    spliced=0, missing=missing, source_changed=False, source='', diff='', errors=error))
+                continue
+            candidate = folder/'candidate.c'
+            candidate.write_text(updated)
+            diff = ''.join(difflib.unified_diff(original.splitlines(True), updated.splitlines(True),
+                fromfile=image_release+'/'+path, tofile=release+'/'+path))
+            (folder/'source.diff').write_text(diff)
+            record = dict(source_file=path, release=release, compiles='unobserved',
+                spliced=len(replaced), missing=missing, source_changed=bool(diff),
+                source=str(candidate), diff=str(folder/'source.diff'), errors='')
+            if not source_only and (tree/'build'/recipe).is_file():
+                argv = frontend_command(tree/'build', recipe, folder/'unused.bc', source=candidate)
+                cleaned, skip = [], False
+                for arg in argv:
+                    if skip:
+                        skip = False
+                    elif arg == '-o':
+                        skip = True
+                    elif arg not in ('-c', '-emit-llvm'):
+                        cleaned.append(arg)
+                argv = cleaned+['-fsyntax-only']
+                (folder/'command.json').write_text(json.dumps(argv, indent=2)+'\n')
+                result = subprocess.run(argv, cwd=tree/'build', capture_output=True, text=True)
+                diagnostic = result.stdout+result.stderr
+                (folder/'clang.log').write_text(diagnostic)
+                record.update(compiles='yes' if result.returncode == 0 else 'no',
+                    returncode=result.returncode, errors='; '.join(
+                        line for line in diagnostic.splitlines() if 'error:' in line)[:800])
+            elif not source_only:
+                record['compiles'] = 'no-recipe'
+            records.append(record)
+        return records
+    with thread_map(one, sorted(sources), jobs=jobs) as mapped:
+        rows = [row for group in mapped for row in group]
+    (out/'probe.json').write_text(json.dumps(rows, indent=2)+'\n')
+    accepted = {path: [r['release'] for r in rows if r['source_file'] == path and r['compiles'] == 'yes']
+                for path in sorted(sources)}
+    (out/'accepted.json').write_text(json.dumps(accepted, indent=2)+'\n')
+    return rows, accepted
 
 
 def closure_sources(tree, holder, scope):
@@ -40,62 +120,36 @@ def closure_sources(tree, holder, scope):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
-    parser.add_argument('--holder', required=True)
+    parser.add_argument('--holder')
+    parser.add_argument('--source-prefix', action='append')
+    parser.add_argument('--source-file', action='append')
+    parser.add_argument('--source-only', action='store_true', help='retain diffs without reading build inputs')
+    parser.add_argument('--image-release', default='HEAD')
     parser.add_argument('--releases', nargs='+', required=True)
     parser.add_argument('--scope', default='components-view')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
+    parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    tree, out = args.tree.resolve(), args.out.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    build = tree/'build'
-    members = closure_sources(tree, args.holder, args.scope)
-    rows = []
-    for path in sorted(set(members.values())):
-        names = sorted(name for name, file in members.items() if file == path)
-        recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
-        if not (build/recipe).is_file():
-            rows.append(dict(source_file=path, release='', compiles='no-recipe', error=''))
-            continue
-        argv = configured_command(build, recipe)
-        # Drop the output option with its value and the compile mode; the
-        # probe only asks for a syntax check of the spliced source.
-        cleaned, skip = [], False
-        for argument in argv:
-            if skip:
-                skip = False
-                continue
-            if argument == '-o':
-                skip = True
-                continue
-            if argument == '-c':
-                continue
-            cleaned.append(argument)
-        argv = cleaned
-        candidate = out/'source'/path
-        for release in args.releases:
-            updated, replaced, missing = splice((tree/'kernel'/path).read_text(),
-                                                release_text(args.kernel, release, path), names,
-                                                whole=True)
-            candidate.parent.mkdir(parents=True, exist_ok=True)
-            candidate.write_text(updated)
-            argv[-1] = str(candidate)
-            result = subprocess.run(argv+['-fsyntax-only'], cwd=build, capture_output=True, text=True)
-            errors = [line.split(': error: ')[-1][:110]
-                      for line in (result.stdout+result.stderr).splitlines() if ': error: ' in line]
-            rows.append(dict(source_file=path, release=release,
-                             compiles='yes' if not result.returncode else 'no',
-                             spliced=len(replaced), errors='; '.join(errors[:2])))
-    with (out/'probe.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    ok = {}
-    for row in rows:
-        if row['compiles'] == 'yes':
-            ok.setdefault(row['source_file'], []).append(row['release'])
-    (out/'accepted.json').write_text(json.dumps(ok, indent=2)+chr(10))
-    print(json.dumps({path: len(tags) for path, tags in sorted(ok.items())}))
+    if args.dry_run:
+        print(json.dumps(dict(source_file=args.source_file, source_prefix=args.source_prefix,
+            releases=args.releases, source_only=args.source_only, image_build=False,
+            compiler='image Clang -fsyntax-only; image headers and data declarations unchanged')))
+        return 0
+    tree = args.tree.resolve()
+    if args.source_file:
+        sources = {path: [] for path in args.source_file}
+    elif args.source_prefix:
+        sources = subsystem_sources(tree, args.source_prefix)
+    else:
+        members = closure_sources(tree, args.holder, args.scope)
+        sources = {path: [name for name, file in members.items() if file == path]
+                   for path in sorted(set(members.values()))}
+    rows, accepted = probe_sources(tree, args.kernel, sources, args.releases, args.out.resolve(),
+        image_release=args.image_release, jobs=args.jobs, source_only=args.source_only)
+    print(json.dumps(dict(files=len(sources), accepted=accepted,
+                         results=str(args.out/'probe.json'))))
     return 0
 
 

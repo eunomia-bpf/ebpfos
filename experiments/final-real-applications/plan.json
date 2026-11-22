@@ -346,7 +346,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "prepared; no guest executed",
+   "status": "upstream implementation prepared; header/codegen/live verdicts pending04",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -361,7 +361,16 @@
     "--source-prefix",
     "/fs/ext4/",
     "--out",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4"
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+    "--source-prefix",
+    "/mm/filemap.c",
+    "--releases",
+    "v6.16",
+    "v7.0.9",
+    "v7.2-rc1",
+    "v7.1.4",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_argv": [
     "python3",
@@ -374,10 +383,19 @@
     "/fs/ext4/",
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+    "--source-prefix",
+    "/mm/filemap.c",
+    "--releases",
+    "v6.16",
+    "v7.0.9",
+    "v7.2-rc1",
+    "v7.1.4",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
     "--dry-run"
    ],
    "dry_run_log": "results/dry-prepare-ext4-20261122.log",
-   "scope": "Only component versions compile; no whole-image, kernel, Native, compiler tool or application rebuild. Root selection includes all matching roots/holders without an eligibility filter; actual native exceptions remain explicit.",
+   "scope": "All subsystem roots plus ext4 folio/page-cache roots; all candidate units composed together, original data in place. Per-file release selection and exact source diff retained. Only component version compile; no image/kernel/Native/tool build.",
    "submit_argv": [
     "python3",
     "-m",
@@ -400,7 +418,16 @@
     "--source-prefix",
     "/fs/ext4/",
     "--out",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4"
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+    "--source-prefix",
+    "/mm/filemap.c",
+    "--releases",
+    "v6.16",
+    "v7.0.9",
+    "v7.2-rc1",
+    "v7.1.4",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_returncode": 0,
    "build_evidence": {
@@ -412,7 +439,14 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
-   }
+   },
+   "upstream_releases": [
+    "v6.16",
+    "v7.0.9",
+    "v7.2-rc1",
+    "v7.1.4"
+   ],
+   "application_path": "Redis SET append-only buffered writes on ext4 plus HTTP reads"
   },
   {
    "id": "prepare-virtio-net",
@@ -420,7 +454,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "prepared; no guest executed",
+   "status": "upstream implementation prepared; header/codegen/live verdicts pending04",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -435,7 +469,11 @@
     "--source-prefix",
     "/drivers/net/virtio_net.c",
     "--out",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net"
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net",
+    "--releases",
+    "v7.2-rc1",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_argv": [
     "python3",
@@ -448,10 +486,14 @@
     "/drivers/net/virtio_net.c",
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net",
+    "--releases",
+    "v7.2-rc1",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
     "--dry-run"
    ],
    "dry_run_log": "results/dry-prepare-virtio-net-20261122.log",
-   "scope": "Only component versions compile; no whole-image, kernel, Native, compiler tool or application rebuild. Root selection includes all matching roots/holders without an eligibility filter; actual native exceptions remain explicit.",
+   "scope": "All subsystem roots plus ext4 folio/page-cache roots; all candidate units composed together, original data in place. Per-file release selection and exact source diff retained. Only component version compile; no image/kernel/Native/tool build.",
    "submit_argv": [
     "python3",
     "-m",
@@ -474,7 +516,11 @@
     "--source-prefix",
     "/drivers/net/virtio_net.c",
     "--out",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net"
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net",
+    "--releases",
+    "v7.2-rc1",
+    "--wait-for",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
    ],
    "dry_run_returncode": 0,
    "build_evidence": {
@@ -486,7 +532,11 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
-   }
+   },
+   "upstream_releases": [
+    "v7.2-rc1"
+   ],
+   "application_path": "HTTP/Redis virtio-net RX NAPI virtnet_poll callback suppression difference"
   },
   {
    "id": "prepare-loop",
@@ -3418,5 +3468,169 @@
     "state": "Queued"
    }
   ]
+ },
+ "code_generation_controls": [
+  {
+   "id": "control-prepare-ext4",
+   "step": "2b/2c",
+   "group": "heavy",
+   "memory_gib": 40,
+   "priority": 20,
+   "status": "code-generation control only; no different-implementation claim; optional/unsubmitted",
+   "requires": [
+    "04-isolation-restored.marker",
+    "restored Source inventory/modules and generic compiler inputs"
+   ],
+   "command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/fs/ext4/",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/unroll-control/ext4"
+   ],
+   "dry_run_argv": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/fs/ext4/",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/unroll-control/ext4",
+    "--dry-run"
+   ],
+   "dry_run_log": "results/dry-prepare-ext4-20261122.log",
+   "scope": "Only component versions compile; no whole-image, kernel, Native, compiler tool or application rebuild. Root selection includes all matching roots/holders without an eligibility filter; actual native exceptions remain explicit.",
+   "submit_argv": [
+    "python3",
+    "-m",
+    "tools.jobs",
+    "submit",
+    "--heavy",
+    "--lane",
+    "USECASE",
+    "--priority",
+    "20",
+    "--memory-gib",
+    "40",
+    "--",
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/fs/ext4/",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/unroll-control/ext4"
+   ],
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
+  },
+  {
+   "id": "control-prepare-virtio-net",
+   "step": "2b/2c",
+   "group": "heavy",
+   "memory_gib": 40,
+   "priority": 20,
+   "status": "code-generation control only; no different-implementation claim; optional/unsubmitted",
+   "requires": [
+    "04-isolation-restored.marker",
+    "restored Source inventory/modules and generic compiler inputs"
+   ],
+   "command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/drivers/net/virtio_net.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/unroll-control/virtio-net"
+   ],
+   "dry_run_argv": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/drivers/net/virtio_net.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/unroll-control/virtio-net",
+    "--dry-run"
+   ],
+   "dry_run_log": "results/dry-prepare-virtio-net-20261122.log",
+   "scope": "Only component versions compile; no whole-image, kernel, Native, compiler tool or application rebuild. Root selection includes all matching roots/holders without an eligibility filter; actual native exceptions remain explicit.",
+   "submit_argv": [
+    "python3",
+    "-m",
+    "tools.jobs",
+    "submit",
+    "--heavy",
+    "--lane",
+    "USECASE",
+    "--priority",
+    "20",
+    "--memory-gib",
+    "40",
+    "--",
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/drivers/net/virtio_net.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/unroll-control/virtio-net"
+   ],
+   "dry_run_returncode": 0,
+   "build_evidence": {
+    "preview_kind": "direct tool --dry-run; no make invoked",
+    "preview_counts": {
+     "CC": 0,
+     "LD": 0,
+     "AR": 0
+    },
+    "worker_log_counts": null,
+    "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   }
+  }
+ ],
+ "minimal_complete": {
+  "producer": 1931,
+  "publisher": 1944,
+  "six_numbers": [
+   22217,
+   22217,
+   22216,
+   15540,
+   20117,
+   1
+  ],
+  "work_done_marker": "created2026-11-22T08:13Z",
+  "remaining_01_consumers": []
  }
 }

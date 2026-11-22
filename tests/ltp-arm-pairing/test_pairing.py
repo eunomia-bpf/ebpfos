@@ -306,15 +306,48 @@ def test_composition_runner_names_its_image_under_the_lock(name):
     assert 'guest(' in with_block.split('def ')[0], name
 
 
-def test_composition_identity_matches_the_file(tmp_path):
-    from datetime import datetime, timezone
-    image = tmp_path / 'aot.bzImage'
-    image.write_bytes(b'x' * 1234)
-    stat = image.stat()
-    recorded = dict(size=stat.st_size,
-                    mtime=datetime.fromtimestamp(stat.st_mtime, timezone.utc)
-                    .isoformat(timespec='seconds'))
-    assert recorded['size'] == 1234 and recorded['mtime'].endswith('+00:00')
+def test_composition_release_supplies_all_changed_private_providers(tmp_path, monkeypatch):
+    import csv
+    import sys
+    from runtime.link import source_proposal
+    folder = ROOT/'experiments/usecases/component-composition'
+    monkeypatch.syspath_prepend(str(folder))
+    spec = importlib.util.spec_from_file_location('composition_prepare', folder/'prepare.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    tree, out = tmp_path/'tree', tmp_path/'out'
+    inventory = tree/'inputs/inventory/0/functions.tsv'
+    inventory.parent.mkdir(parents=True)
+    inventory.write_text('id\tfunction\tsource\n0\tfirst\tsource/fs/demo/a.c\n'
+                         '1\tprivate\t/ebpfos/source/fs/demo/b.c\n')
+    shared = tree/'units/compilation.json'
+    shared.parent.mkdir()
+    shared.write_text(json.dumps([dict(id=i, function=name) for i, name in
+                                  enumerate(['first', 'private', 'unchanged'])]))
+    out.mkdir()
+    monkeypatch.setattr(module.subprocess, 'check_output', lambda *a, **k: 'image-pin\n')
+    def probe(tree, kernel, sources, releases, output, **kwargs):
+        return ([dict(source_file=path, release='v6.16', compiles='yes', source=str(out/path))
+                 for path in sources], {path: ['v6.16'] for path in sources})
+    monkeypatch.setattr(module, 'probe_sources', probe)
+    calls = []
+    def lower(tree, recipe, names, work, **kwargs):
+        calls.append((names, kwargs))
+        return [dict(function=name, unit=str(work/(name+'.bc')), stage='compiled') for name in names]
+    monkeypatch.setattr(source_proposal, 'prepare', lower)
+    result = module.release_units(tree, ['/fs/demo/'], ['v6.16'], out, jobs=2)
+    records = dict(csv.reader(result.read_text().splitlines()[1:], delimiter='\t'))
+    assert records['unchanged'] == str(shared.parent/'2/lowered.bc')
+    assert records['first'].startswith(str(out/'candidate-units/fs/demo/a.c'))
+    assert records['private'].startswith(str(out/'candidate-units/fs/demo/b.c'))
+    assert all(k['lower_only'] and k['codegen_options'] == () for _, k in calls)
+    assert len(calls) == 2
+    # An absent candidate product stays absent, rather than acquiring its old
+    # provider and silently mixing implementations in a private call.
+    monkeypatch.setattr(source_proposal, 'prepare', lambda *a, **k: [])
+    result = module.release_units(tree, ['/fs/demo/'], ['v6.16'], out, jobs=2)
+    records = dict(csv.reader(result.read_text().splitlines()[1:], delimiter='\t'))
+    assert '/absent/private.bc' in records['private']
 
 
 # The probe must not wait on a lease its own ancestor holds: declare it, skip

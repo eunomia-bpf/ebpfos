@@ -350,6 +350,19 @@ def configured_launch(a):
     script=launch()
     if a.workload_disk:
         script=script.replace('$bb dd if=/dev/zero', '$bb mount -t ext4 /dev/vda /tmp/nginx/html\n$bb dd if=/dev/zero',1)
+        # Continuous application SETs reach ext4's buffered write/folio path.
+        # HTTP alone can serve the small response entirely from page cache.
+        script=script.replace('redis-server --bind 0.0.0.0',
+            '$bb mkdir -p /tmp/nginx/html/redis\nredis-server --bind 0.0.0.0',1)
+        script=script.replace('--appendonly no --daemonize yes',
+            '--appendonly yes --appendfsync everysec --auto-aof-rewrite-min-size 8mb '
+            '--auto-aof-rewrite-percentage 50 --daemonize yes',1)
+        script=script.replace('--dir /tmp/redis --io-threads',
+                              '--dir /tmp/nginx/html/redis --io-threads',1)
+        script=script.replace('snapshot before',
+            'redis-cli INFO persistence > /output/redis-persistence-before\nsnapshot before',1)
+        script=script.replace('snapshot after',
+            'redis-cli INFO persistence > /output/redis-persistence-after\nsnapshot after',1)
     if a.scope_pair:
         original='nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n'
         servers='''$bb mkdir -p /sys/fs/cgroup

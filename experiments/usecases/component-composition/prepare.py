@@ -10,6 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from runtime.link.components import Components
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from probe_release import probe_sources, subsystem_sources
 
 SUBSYSTEM_QUERY = ('fromstream(2|truncate_stream(inputs|select(.[0][0]=="components"))) | '
                    'select($wanted[0][.root_function // ""] or '
@@ -64,7 +66,43 @@ def subsystem_catalog(tree, prefixes, out):
     return catalog
 
 
-def prepare(tree, config, *, catalog=None, out=None):
+def release_units(tree, prefixes, releases, out, *, jobs):
+    """Lower changed translation units before composing their shared closures."""
+    from runtime.link.source_proposal import prepare as proposal
+    from tools.common import thread_map
+    sources = subsystem_sources(tree, prefixes)
+    image_release = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'rev-parse', 'HEAD'], text=True).strip()
+    rows, accepted = probe_sources(tree, ROOT/'kernel', sources, releases, out/'release-probe',
+                                  image_release=image_release, jobs=jobs)
+    chosen = {path: next((r for r in rows if r['source_file'] == path and r['compiles'] == 'yes'),
+                        next(r for r in rows if r['source_file'] == path)) for path in sources}
+    def one(path):
+        recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
+        return proposal(tree, recipe, sources[path], out/'candidate-units'/path,
+                        source=Path(chosen[path]['source']), lower_only=True, codegen_options=())
+    with thread_map(one, sorted(sources), jobs=jobs) as results:
+        compiled = [row for group in results for row in group]
+    shared = tree/'units/compilation.json'
+    selected = {name for names in sources.values() for name in names}
+    units = {r['function']: str(shared.parent/str(r['id'])/'lowered.bc')
+             for r in json.loads(shared.read_text()) if r['function'] not in selected}
+    # Missing producer products are still handed to the linker, whose actual
+    # result remains observable. They never silently acquire the old body.
+    units.update({name: str(out/'candidate-units/absent'/name)+'.bc' for name in selected})
+    units.update({r['function']: r['unit'] for r in compiled})
+    path = out/'candidate-units.tsv'
+    with path.open('w', newline='') as stream:
+        writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+        writer.writerow(['function', 'unit'])
+        writer.writerows(sorted(units.items()))
+    (out/'release-selection.json').write_text(json.dumps(dict(image_release=image_release,
+        requested_releases=releases, per_file=chosen, producer_results=compiled,
+        source_functions=len(selected), unchanged='image headers, declarations, storage and Native',
+        private_calls='all proposed units replace the shared providers before component composition'), indent=2)+'\n')
+    return path
+
+
+def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None):
     from tools import toolchain
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
@@ -79,31 +117,54 @@ def prepare(tree, config, *, catalog=None, out=None):
     original_image = tree/'inputs/native.vmlinux'
     compiler = tree/'compiler'
     packager = toolchain.path('test-component_link-native_component')
-    version = toolchain.path('test-component_link-version_object')
-    transforms = [[version, '{input}', '{output}', '', '--unroll-count='+str(config['unroll_count'])],
-                  ['opt-18', '-passes=loop-unroll', '-unroll-runtime',
-                   '-unroll-allow-partial', '{input}', '-o', '{output}']]
+    transforms = []
+    if not releases:
+        version = toolchain.path('test-component_link-version_object')
+        transforms = [[version, '{input}', '{output}', '', '--unroll-count='+str(config['unroll_count'])],
+                      ['opt-18', '-passes=loop-unroll', '-unroll-runtime',
+                       '-unroll-allow-partial', '{input}', '-o', '{output}']]
     results, texts = {}, {}
     # Option B: the baseline closure is the unmodified image and records its
     # unchecked field paths; the transformed candidate takes that set.
     facts = out/'baseline'/'option-b-facts.json'
+    jobs = int(config.get('jobs') or os.environ.get('JOBS', os.cpu_count() or 1))
+    proposed = release_units(tree, prefixes, releases, out, jobs=jobs) if releases else None
     scopes = {'baseline': ['--source-invariants', '--source-invariant-facts='+str(facts)],
               'candidate': ['--source-invariants-from='+str(facts)]}
+    if releases:
+        scopes['baseline'] = ['--source-invariants']
+        from tools.aot.bind_koperations import TargetBindings, prepare as bind
+        from runtime.link.source_proposal import original_facts
+        resolver = TargetBindings(tree/'inputs/aot.vmlinux', census=compiler/'census-unit',
+                                  ids=compiler/'koperation-ids')
+    original_entries = None
     for phase, commands in [('baseline', []), ('candidate', transforms)]:
-        folder = out/phase
+        folder = out/('compiler-'+phase if releases else phase)
         entries, native = compile_components(selected, None, folder, codegen_options=scopes[phase],
-            units=tree/'units/compilation.json', linker=compiler/'linker',
-            jobs=int(config.get('jobs') or os.environ.get('JOBS', os.cpu_count() or 1)),
+            units=proposed if releases and phase == 'candidate' else tree/'units/compilation.json',
+            linker=compiler/'linker', jobs=jobs,
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},
-            transforms=commands)
+            transforms=[] if releases else commands)
+        if releases:
+            if phase == 'baseline':
+                original_entries = entries
+                facts = original_facts(entries, compiler/'bpf-codegen', out/'original-facts', jobs=jobs)
+                scopes['candidate'] = ['--source-invariants-from='+str(facts)]
+            bind(entries, resolver, out/phase, codegen=compiler/'bpf-codegen', jobs=jobs,
+                 original_entries=original_entries if phase == 'candidate' else None,
+                 source_invariants=phase == 'baseline', bind_pools=True)
+            entries = json.loads((out/phase/'entries.json').read_text())
+            (out/phase/'native.json').write_text(json.dumps(native, indent=2)+'\n')
         texts[phase] = executable_sections(entries)
         for index, path in enumerate(sorted({entry['object'] for entry in entries})):
             run(folder, 'disassembly-'+str(index), ['llvm-objdump-18', '-dr', path])
         results[phase] = dict(entries=len(entries), objects=len(texts[phase]), native=native,
             code_bytes=sum(len(code) for obj in texts[phase] for code in obj.values()),
-            package=str(folder/'files.json'))
+            package=str(out/phase/'files.json'))
     result = dict(catalog=str(out/'selection/catalog.json.gz'), components=[c['id'] for c in components],
+        implementation='per-file upstream definitions' if releases else 'same-source code-generation control',
+        releases=releases,
         members=len({m for c in components for m in c['members']}),
         private_members=len({m for c in components for m in c['private_members']}),
         entry_points=len({m for c in components for m in c['entry_points']}),
@@ -121,16 +182,26 @@ def main():
     parser.add_argument('--config', type=Path, default=Path(__file__).with_name('config.json'))
     parser.add_argument('--source-prefix', action='append', help='all roots of these subsystems from the restored Source inventory')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--releases', nargs='+', help='ordered upstream pool; image declarations and data remain in place')
+    parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     if args.dry_run:
         print(json.dumps(dict(tree=str(args.tree), source_prefix=args.source_prefix,
             out=str(args.out), compiler='existing component producer only',
+            releases=args.releases, implementation='upstream' if args.releases else 'code-generation control',
             image_build=False, selection='all subsystem roots, not the largest holder')))
         return
+    if args.wait_for:
+        from tools.aot.tree import wait_and_build
+        code = wait_and_build(args.tree, '04-isolation', args.wait_for, args.out/'restore-wait',
+                              wait_only=True, kernel_revision='c6426300d8')
+        if code:
+            return code
     catalog = subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery') if args.source_prefix else None
-    prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out)
+    prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out,
+            releases=args.releases, prefixes=args.source_prefix)
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

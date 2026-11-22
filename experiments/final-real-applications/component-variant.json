@@ -1,6 +1,6 @@
 {
   "unroll_count": 4,
   "jobs": 2,
-  "scope": "Existing generic whole-component transform; baseline and candidate use the restored image's own Source inputs. No image, Native, kernel, userspace tool or application build.",
+  "scope": "Same-source unroll-count4 code-generation CONTROL ONLY. A different upstream implementation is prepared by prepare.py --releases; no image/Native/kernel/tool/application build.",
   "effect": "Executable-code difference, native exceptions, loading, throughput and latency are measured; an improvement or a whole-component success is not assumed."
 }

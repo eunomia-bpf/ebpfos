@@ -88,7 +88,8 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
          source_invariants=source_invariants)
 
 
-def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4):
+def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4,
+            source_invariants=False, bind_pools=False):
     output.mkdir(parents=True, exist_ok=True)
     options = ()
     if original_entries is not None:
@@ -99,13 +100,16 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
     def one(item):
         index, entry = item
         obj = output/f'bound-{index}.o'
-        emitted = output/f'emitted-{index}.o' if original_entries is not None else obj
-        relocate(entry['object'], emitted, bindings, codegen=codegen,
-                 ir=entry.get('ir') or str(Path(entry['object']).parent/'load.bc'),
-                 pool_namespace=str(index) if original_entries is not None else None,
+        pools = bind_pools or original_entries is not None
+        emitted = output/f'emitted-{index}.o' if pools else obj
+        ir = entry.get('load_ir') or entry.get('ir') or str(Path(entry['object']).parent/'load.bc')
+        resolved = bindings(ir, entry['program'], output/f'bindings-{index}') if callable(bindings) else bindings
+        relocate(entry['object'], emitted, resolved, codegen=codegen, ir=ir,
+                 pool_namespace=str(index) if pools else None,
+                 source_invariants=source_invariants,
                  codegen_options=options)
         result = dict(entry, object=str(obj.resolve()))
-        if original_entries is not None:
+        if pools:
             from tools.aot.constant_pools import pool
             constants = output/f'constants-{index}.o'
             result.pop('constant_pool', None)
