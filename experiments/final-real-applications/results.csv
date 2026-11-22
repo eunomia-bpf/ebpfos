@@ -37,3 +37,8 @@ dry-run,option-use-isolation,0,2098 of20980 interval10 offset0 CLI only binary u
 host-test,1930,1,2 passed1 failed in8.14s fixture repaired91dfa6daf2,/workspaces/store/queue/job-1930/trials/1795321375975017953/worker.log
 host-test,1932,0,1 passed in4.20s,/workspaces/store/queue/job-1932/trials/1795321431746401383/worker.log
 host-test,1933,0,1 passed in2.57s,/workspaces/store/queue/job-1933/trials/1795321510599867904/worker.log
+dry-run,option-use-python-syscall,0,2098 of20980 interval10 offset0 no build,results/dry-option-use-python-syscall-20261122.log
+make-preview,option-use-python-syscall-queue,0,CC0 LD0 AR0 pending04 marker,results/dry-option-use-python-syscall-queue-20261122.log
+host-test,1934,0,2 passed in6.74s,/workspaces/store/queue/job-1934/trials/1795323339613793741/worker.log
+host-test,1935,0,1 passed in2.62s,/workspaces/store/queue/job-1935/trials/1795323435142455358/worker.log
+host-test,1936,0,1 passed in2.61s,/workspaces/store/queue/job-1936/trials/1795323584565861478/worker.log
