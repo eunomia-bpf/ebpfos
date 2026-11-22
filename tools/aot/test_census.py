@@ -1754,13 +1754,13 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         patch.setattr(census_export, 'guest_capacity', lambda *_a, **_k: 2)
         options = dict(files=files, output=tmp_path/'batches', run=tmp_path/'logs',
                        constant_pools=None, batch_size=1, collect_only=False, resume=False,
-                       memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True, verifier_log_level=13,
+                       memory_mib=2048, timeout_seconds=1200, jobs=2, verify_only=True, verifier_log_level=15,
                        native=tmp_path/'native', driver=tmp_path/'driver', objtool=tmp_path/'objtool',
                        config=tmp_path/'config', source_config=tmp_path/'source_config',
                        kernel_image=guest)
         census_export.run(SimpleNamespace(**options))
         assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
-        assert log_levels == ['13']*4
+        assert log_levels == ['15']*4
 
         # Stop at the first durable batch checkpoint, before the final join.
         # Its actual rows survive without publishing a completed receipt.

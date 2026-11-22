@@ -169,7 +169,7 @@ def project_census_scopes(label, census, out):
         own = scope['scope_own_runtime_options']
         observed = sorted(set(re.findall(r'relies on verifier option ([A-F])', row.get('diagnostic') or '')))
         level = int(row.get('log_level') or 0)
-        complete = (row['status'] == 'verified' and bool(level & 3 and level & 8)
+        complete = (row['status'] == 'verified' and bool(level & 2 and level & 8)
                     and row.get('log_truncated') is False and bool((row.get('diagnostic') or '').strip()))
         combination = '+'.join(observed) or ('none' if complete else 'unrecorded')
         combinations[row['status'], combination] += 1

@@ -59,9 +59,11 @@
       ],
       "dry_run_log": "results/dry-option-use-log13-one-20261122.log",
       "dry_run_returncode": 0,
-      "status": "prepared; not yet submitted",
+      "status": "completed: calibration direct and control verified; successful log was popped",
       "priority": 6,
-      "memory_gib": 12
+      "memory_gib": 12,
+      "job": 1969,
+      "trial": "1795349798025133267"
     },
     {
       "kind": "sample",
@@ -110,7 +112,7 @@
       ],
       "dry_run_log": "results/dry-option-use-log13-sample-20261122.log",
       "dry_run_returncode": 0,
-      "status": "prepared; not yet submitted",
+      "status": "superseded before submission: LEVEL2 needed to retain successful log",
       "priority": 6,
       "memory_gib": 12
     }

@@ -17,8 +17,8 @@ import resource
 import signal
 import struct
 
-# The frozen kernel's bpf_verifier.h defines FIXED=8, KERNEL=16.
-VERBOSE_FIXED_STATS = 1 | 4 | 8
+# FIXED=8, KERNEL=16. LEVEL2 also prevents successful logs being popped.
+VERBOSE_FIXED_STATS = 1 | 2 | 4 | 8
 
 
 class Load(C.Structure):

@@ -84,3 +84,19 @@ The restored-set reload1937 completed collection, but all2,098 direct calls retu
 The measurement used21=1|4|16 because the fixed-log bit was assumed to be16. The frozen c642 kernel's bpf_verifier.h actually defines BPF_LOG_FIXED=8 and BPF_LOG_KERNEL=16;21 is invalid for this userspace log request. Correct requested verbosity+statistics+fixed-buffer flags are13=1|4|8. This changes no proof budget, sample selection, load parallelism, guest size, log allocation or kernel/exporter binary. The Python direct loader default and the successful-fixed-log projection were corrected in b8e766e8a8. Diagnostic-free failed direct calls also retain incomplete status rather than becoming a classified verifier refusal.
 
 Both corrected commands in log13-plan.json have genuine CLI previews0. A first shared sample object is prepared for an actual KVM check; the full2,098-entry replay remains prepared until that evidence is consumed. This is experiment verification discipline, not a loader admission gate. Job1967's existing census-batch node passes; its shared I/O node failed only because one expected tuple still said21 after its fixture changed to13. That fixture is corrected; the failed raw receipt/log stay. No native/kernel/image/tool build, gate, or paper edit.
+
+Calibration1969/trial1795349798025133267 reloaded the first sampled object
+with log13: the direct syscall and unchanged exporter control both verified
+(`trace_raw_output_initcall_start`, program type26, expected attach59).
+The1937 mismatch was log21 containing the unsupported bit16: the frozen
+kernel's BPF_LOG_FIXED is8 and its user mask is15. Its2098 direct EINVALs
+therefore describe invalid logging requests; all2098 exporter controls verified.
+
+Log13 is valid, but the frozen verifier resets successful logs unless LEVEL2
+(bit2) is set (`kernel/bpf/verifier.c` pop_log and bpf_vlog_reset). Its
+successful statistics-only calibration log proves the matched verdict, and
+leaves option reliance unknown. Full replay is prepared with15=1|2|4|8,
+retaining the same16MiB buffer, load arguments, BTF, objects and frozen
+6144MiB/4-loader/60CPU-second settings. The reader requires LEVEL2 and FIXED
+before calling an untruncated successful option history complete. This is
+measurement completeness, with no change to admission or the built exporter.

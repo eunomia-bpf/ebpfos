@@ -356,13 +356,13 @@ class MeasurementIOAssertions:
             from tools.aot import export
             plan = root/'image.tsv'; plan.write_text('object.o\troot\troot\tauto\t-\n')
             args = SimpleNamespace(run=root/'export-run', driver=root/'retained-exporter',
-                kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=13,
+                kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=15,
                 load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600,syscall_loader=True)
             with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport, \
                     patch('experiments.perf.attribution.applications.python_runtime_files',return_value={}):
                 with self.assertRaisesRegex(RuntimeError, 'preview only'):
                     export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
-            self.assertIn('--level 13 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
+            self.assertIn('--level 15 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
             self.assertNotIn('--verifier-log-level',transport.call_args.args[4])
             self.assertIn('census-load.py',transport.call_args.args[3])
             subprocess.run(['sh','-n'],input=transport.call_args.args[4],text=True,check=True)
@@ -401,11 +401,11 @@ class MeasurementIOAssertions:
             plan.write_text('object.o\troot\troot\tauto\t-\nobject.o\tabsent\tabsent\tauto\t-\n')
             (captured/'verbose/attempt-000001.json.gz').write_bytes(gzip.compress(json.dumps(dict(
                 candidates=[dict(object='object.o',program='root',function='root')],status='verified',
-                load_error=0,log_level=13,log_truncated=False,syscall_executed=True,func_info_cnt=1,
+                load_error=0,log_level=15,log_truncated=False,syscall_executed=True,func_info_cnt=1,
                 diagnostic="func#0 relies on verifier option B; name='root'\n")).encode()))
             joined=export.collect_verification(root/'export-run',root/'joined',
                 {'image.tsv':str(plan),'object.o':str(root/'object.o')},syscall_loader=True)
-            self.assertEqual((joined[0]['status'],joined[0]['log_level'],joined[0]['control_status']),('verified',13,'verified'))
+            self.assertEqual((joined[0]['status'],joined[0]['log_level'],joined[0]['control_status']),('verified',15,'verified'))
             self.assertEqual((joined[1]['status'],joined[1]['load_error'],joined[1]['control_status']),('incomplete',None,'verified'))
             for image in ('native', 'aot'):
                 args = SimpleNamespace(tree=root, run='discovery', image=image,
@@ -1021,15 +1021,24 @@ printf 'libbpf raw bytes\n'
                 check=True, capture_output=True, text=True)
             self.assertEqual(json.loads(invoked.stdout)[0]['verified_entries'], 2)
             (census/'diagnostics.json').write_text(json.dumps([
-                dict(object='none.o',function='none',status='verified',log_level=13,
+                dict(object='none.o',function='none',status='verified',log_level=15,
                      diagnostic='processed 1 insns\n',log_truncated=False),
-                dict(object='used.o',function='used',status='verified',log_level=13,
+                dict(object='used.o',function='used',status='verified',log_level=15,
                      diagnostic="func#0 relies on verifier option C; name='used'\n"
                                 'relies on verifier option A: probe-safe scalar read\n',log_truncated=False)]))
             complete = tiers.project_census_scopes('verbose', census, root/'scope')
             self.assertEqual(complete['zero_option_entries'], 1)
             self.assertEqual(complete['complete_option_records'], 2)
             self.assertEqual(complete['exact_reliance_counts'], dict(A=1,B=0,C=1,D=0,E=0,F=0))
+            # LEVEL1 is a valid proof request, but success pops its history.
+            # Its statistics cannot establish zero option reliance.
+            (census/'diagnostics.json').write_text(json.dumps([
+                dict(object='level1.o',function='level1',status='verified',log_level=13,
+                     diagnostic='processed 1 insns\n',log_truncated=False)]))
+            popped = tiers.project_census_scopes('popped', census, root/'scope')
+            self.assertEqual(popped['complete_option_records'], 0)
+            self.assertIsNone(popped['zero_option_entries'])
+            self.assertIsNone(popped['exact_reliance_counts'])
 
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,
