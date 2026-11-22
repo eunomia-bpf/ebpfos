@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -26,6 +27,7 @@ from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.common import write_csv_stream
+from runtime.measure.host_contention import observe_host, contention_metrics
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
@@ -157,6 +159,18 @@ echo $? > /output/database-integrity.rc
 '''
             launch = launch.replace(stop, 'set +e\n'+integrity+'set -e\n'+stop)
     return launch
+
+
+def observed_launch(text):
+    """Bracket the complete application arm with the shared load observer."""
+    return ('/bin/busybox cat /proc/meminfo > /output/meminfo-before-apps\n'
+            '( echo 1 > /proc/sys/kernel/bpf_stats_enabled ) 2>/output/bpf-stats-enable.stderr\n'
+            'echo $? > /output/bpf-stats-enable.rc\n'
+            '/bin/busybox cat /proc/stat > /output/contention-start.stat\n'
+            'echo CASE_APPLICATIONS_START > /dev/console\n'+text+
+            '\n/bin/busybox cat /proc/meminfo > /output/meminfo-after-apps\n'
+            '/bin/busybox cat /proc/stat > /output/contention-end.stat\n'
+            'echo CASE_APPLICATIONS_END > /dev/console\n')
 
 
 def require_static_binary(path):
@@ -418,7 +432,17 @@ def main():
     parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
     parser.add_argument('--summarize-only',action='store_true')
     parser.add_argument('--resume',action='store_true',help='reuse complete exports and collect only missing arms')
+    parser.add_argument('--dry-run', action='store_true', help='map existing application files and print launch; no guest or build')
     args=parser.parse_args()
+    if args.dry_run:
+        files = application_files(args.applications.resolve(), args.apps, args.database) if args.applications else {}
+        script = observed_launch(application_launch(args.apps, args.database, args.warmup,
+                                                    args.duration, args.redis_requests))
+        subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+        print(json.dumps(dict(pairs=args.pairs, order='alternating native/aot',
+            files={name:str(path) for name,path in files.items()}, launch=script,
+            host_observation='shared per-arm load, vCPU scheduling and guest CPU counters')))
+        return
     if len(args.apps)!=len(set(args.apps)):
         parser.error('each application may be selected only once')
     if min(args.pairs,args.duration,args.warmup,args.redis_requests)<=0:
@@ -435,6 +459,7 @@ def main():
             files.update(application_files(args.applications.resolve(),args.apps,args.database))
             if 'database' in args.apps and args.database=='postgres':
                 launch=application_launch(args.apps,args.database,args.warmup,args.duration,args.redis_requests)
+        launch = observed_launch(launch)
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
         if args.resume:
             if (raw/'launch.sh').read_text()!=launch:
@@ -504,16 +529,28 @@ def main():
                 (out/'image.json').write_text(json.dumps(dict(image=image,path=str(kernel),bytes=state[0],mtime_ns=state[1]))+'\n')
                 with tempfile.TemporaryDirectory(prefix='perf-pinning-',dir='/var/tmp') as control:
                     qmp=Path(control)/'qmp.sock'
-                    pinned=[]
+                    pinned=[]; serial=bytearray()
+                    started, stop = threading.Event(), threading.Event()
                     def pin(process,data):
-                        if not pinned:
+                        if args.pin_vcpus and not pinned:
                             pinned.extend(pin_vcpus(qmp,sorted(os.sched_getaffinity(0))))
                             (out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
-                    placement=dict(extra_qemu_args=('-qmp',f'unix:{qmp},server=on,wait=off'),
-                                   on_serial=pin) if args.pin_vcpus else {}
-                    guest(out,out,kernel,files,launch,image,
-                          memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),
-                          staging_root=raw/'staging',**placement)
+                        serial.extend(data)
+                        if b'CASE_APPLICATIONS_START' in serial: started.set()
+                        if b'CASE_APPLICATIONS_END' in serial: stop.set()
+                        del serial[:-256]
+                    placement=dict(on_serial=pin)
+                    if args.pin_vcpus:
+                        placement['extra_qemu_args']=('-qmp',f'unix:{qmp},server=on,wait=off')
+                    observer=threading.Thread(target=observe_host,args=(out,pinned,started,stop))
+                    observer.start()
+                    try:
+                        guest(out,out,kernel,files,launch,image,
+                              memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),
+                              staging_root=raw/'staging',**placement)
+                    finally:
+                        stop.set();observer.join()
+                        (out/'contention.json').write_text(json.dumps(contention_metrics(out,run=out/image),indent=2)+'\n')
                 unchanged_sources()
                 stat=kernel.stat()
                 if (stat.st_size,stat.st_mtime_ns)!=state:

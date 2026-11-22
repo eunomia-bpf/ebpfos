@@ -2044,3 +2044,11 @@ Recorded 2026-11-22 about 03:30-03:45 UTC, on the coordinator's reviewer reading
 > (goal) ... 继续做. 要做到真实的应用, 不要跑 micro 了.
 
 Applied: all twelve items continue; every result on real applications, no micro-benchmarks; no image, kernel or Native is rebuilt, so the stock-Linux baseline is out and the baseline stays the native build of the same source and configuration. A new use case replaces a whole file system and a whole driver with a different implementation while real applications keep running; the new version of that one component is compiled by the existing generic producer against the restored image's own inputs, as the M10 and case-study versions were, and nothing else is compiled. USECASE's brief was rewritten at 03:40 UTC; the verify section of the paper was rewritten on the final images (d2cb5d815c); restore-rung.sh resumes instead of recopying after a transient kubectl failure.
+
+Recorded 2026-11-22, operator words relayed by the coordinator's 03:40 UTC USECASE prompt:
+
+> 继续做. 要做到真实的应用, 不要跑 micro 了.
+
+> 不要重新编译.
+
+Applied: prepare final-image real-application and component/case-study jobs from the retained sets; replace the paper's idle micro-pair comparison with real applications when measured, without editing the paper here. No image, kernel or Native is rebuilt. The coordinator's accompanying task explicitly permits the existing generic producer to compile a use case's changed component version against the restored image's own inputs. Other workload executables are reused. Missing application inputs and unsupported binding routes remain recorded limits, not reasons to silently change the workload or rebuild.
