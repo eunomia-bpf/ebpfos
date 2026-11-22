@@ -20,7 +20,6 @@ import subprocess
 import sys
 import tarfile
 import io
-import gzip
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -75,6 +74,25 @@ def verdicts(text):
     return result
 
 
+def retained_archive(archive, destination=None):
+    options = ['-idm', '--no-absolute-filenames', './kst/*', 'kst/*'] if destination else ['-it']
+    with subprocess.Popen(['gzip', '-dc', str(archive)], stdout=subprocess.PIPE) as source:
+        with subprocess.Popen(['cpio', *options, '--quiet'], cwd=destination,
+                              stdin=source.stdout, stdout=subprocess.PIPE, text=True) as consumer:
+            listing, _ = consumer.communicate()
+        # cpio stops at TRAILER!!! before gzip's padding ends. Keep the reader
+        # open and drain that tail so a valid retained archive does not SIGPIPE.
+        while source.stdout.read(1024 * 1024):
+            pass
+        source.stdout.close()
+        if source.wait():
+            raise subprocess.CalledProcessError(source.returncode, source.args)
+        if consumer.returncode:
+            raise subprocess.CalledProcessError(consumer.returncode, consumer.args)
+    return [line.strip().removeprefix('./') for line in listing.splitlines()
+            if line.strip().removeprefix('./').startswith('kst/')]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -90,16 +108,7 @@ def main():
     if args.dry_run:
         names = []
         if args.cases_archive:
-            with subprocess.Popen(['gzip', '-dc', str(args.cases_archive)], stdout=subprocess.PIPE) as source:
-                with subprocess.Popen(['cpio', '-it', '--quiet'], stdin=source.stdout,
-                                      stdout=subprocess.PIPE, text=True) as listing:
-                    source.stdout.close()
-                    names = [line.strip().removeprefix('./') for line in listing.stdout
-                             if line.strip().removeprefix('./').startswith('kst/')]
-                    if listing.wait():
-                        raise subprocess.CalledProcessError(listing.returncode, listing.args)
-                if source.wait():
-                    raise subprocess.CalledProcessError(source.returncode, source.args)
+            names = retained_archive(args.cases_archive)
         print(json.dumps(dict(cases=str(args.cases), cases_archive=str(args.cases_archive),
                               archived_case_paths=names, arms=args.arms, out=str(args.out),
                               build=False if args.cases or args.cases_archive else 'source mode not executed')))
@@ -109,16 +118,7 @@ def main():
     if args.cases_archive:
         retained = out/'retained-cases'
         retained.mkdir(parents=True, exist_ok=True)
-        with gzip.open(args.cases_archive, 'rb') as source:
-            # Use the original input archive, rather than compiling another suite.
-            # gzip.GzipFile is a wrapper; stream its decoded bytes to cpio.
-            with subprocess.Popen(['cpio', '-idm', '--quiet', '--no-absolute-filenames', './kst/*', 'kst/*'],
-                                  cwd=retained, stdin=subprocess.PIPE) as unpack:
-                import shutil
-                shutil.copyfileobj(source, unpack.stdin)
-                unpack.stdin.close()
-                if unpack.wait():
-                    raise subprocess.CalledProcessError(unpack.returncode, unpack.args)
+        retained_archive(args.cases_archive, retained)
         args.cases = retained
     if args.cases:
         binaries = sorted(p for p in (args.cases/'kst').iterdir() if p.is_file())

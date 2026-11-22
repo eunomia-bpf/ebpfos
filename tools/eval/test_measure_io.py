@@ -303,6 +303,19 @@ class MeasurementIOAssertions:
         self.assertEqual(ambiguous[0]['candidates'], ['a','b'])
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            import gzip
+            kselftest = import_module('experiments.correctness.kselftest.run')
+            (root/'kst').mkdir()
+            (root/'kst/retained').write_bytes(b'retained binary input')
+            packed = subprocess.run(['cpio', '-o', '-H', 'newc', '--quiet'], cwd=root,
+                input=b'kst/retained\n', capture_output=True, check=True).stdout
+            archive = root/'retained.gz'
+            archive.write_bytes(gzip.compress(packed + bytes(1024*1024)))
+            self.assertEqual(kselftest.retained_archive(archive), ['kst/retained'])
+            destination = root/'extracted'
+            destination.mkdir()
+            kselftest.retained_archive(archive, destination)
+            self.assertEqual((destination/'kst/retained').read_bytes(), b'retained binary input')
             for image in ('native', 'aot'):
                 args = SimpleNamespace(tree=root, run='discovery', image=image,
                     witness_function='function:fixture', switch_source='/fs/ramfs/file-mmu.c')

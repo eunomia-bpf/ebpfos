@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import os
 import subprocess
 from pathlib import Path
 import sys
@@ -30,7 +31,7 @@ def subsystem_catalog(tree, prefixes, out):
     def names(path):
         with path.open() as stream:
             return [r['function'] for r in csv.DictReader(stream, delimiter='\t')
-                    if any(prefix in r.get('source', '') for prefix in prefixes)]
+                    if any(prefix in '/'+r.get('source', '').lstrip('/') for prefix in prefixes)]
     with thread_map(names, sorted((tree/'inputs/inventory').glob('*/functions.tsv'))) as results:
         wanted = {name: True for group in results for name in group}
     selected = out/'source-functions.json'
@@ -92,6 +93,7 @@ def prepare(tree, config, *, catalog=None, out=None):
         folder = out/phase
         entries, native = compile_components(selected, None, folder, codegen_options=scopes[phase],
             units=tree/'units/compilation.json', linker=compiler/'linker',
+            jobs=int(config.get('jobs') or os.environ.get('JOBS', os.cpu_count() or 1)),
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},
             transforms=commands)
