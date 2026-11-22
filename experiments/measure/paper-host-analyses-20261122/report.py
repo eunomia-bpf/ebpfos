@@ -282,13 +282,67 @@ def application_results(out, tree, run):
               'Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies.')
 
 
+def case_results(out, tree, manifest, case):
+    """Read completed case producers, including failed application outcomes."""
+    spec = json.loads(manifest.read_text())
+    rows, throughput, jobs = [], [], []
+    for request in spec['jobs']:
+        if case == 2 and not request['id'].startswith('case2-'):
+            continue
+        queue = request['queue']
+        receipt = Path(queue['receipt'])
+        result = json.loads(receipt.read_text())
+        log = (receipt.parent/'worker.log').read_text()
+        jobs.append(dict(job=queue['job'], returncode=result['returncode'],
+            **{name:len(re.findall(r'^\s*'+name+r'\s', log, re.M)) for name in ('CC','LD','AR')}))
+        if case == 2:
+            run = next(x.split('=',1)[1] for x in request['submit_argv'] if x.startswith('PERF_RUN='))
+            for image in ('native', 'aot'):
+                raw = tree/'raw/attribution'/run/'component-verify'/image/'verdict/verifications.json'
+                for row in json.loads(raw.read_text()):
+                    rows.append(dict(job=queue['job'], version=request['id'], image=image,
+                        **{k:row.get(k) for k in ('function','status','load_error','first_error_class',
+                                                 'first_diagnostic','log_truncated')}, raw=str(raw)))
+            continue
+        raw = tree/'raw/case1'/request['run']
+        if request['kind'] == 'config':
+            for row in csv.DictReader((raw/'claim.csv').open()):
+                publication = json.loads(row['publication_json']) if row['publication_json'] else {}
+                rows.append(dict(job=queue['job'], image=request['image'], arm=row['arm'], boot=row['boot'],
+                    **{key:row.get(key) for key in ('mmap_min_addr','peer_status','peer_low_ok','peer_low_errno',
+                                                   'selected_status','selected_low_ok','selected_low_errno')},
+                    published=publication.get('linked_entries'), restored=publication.get('restored_entries'),
+                    loaded_verified=publication.get('loaded_programs',{}).get('verified'),
+                    loaded_trusted=publication.get('loaded_programs',{}).get('trusted'),
+                    publication_error=publication.get('publication_error'),
+                    restoration_error=publication.get('restoration_error'), raw=str(raw)))
+        else:
+            for row in csv.DictReader((raw/'throughput.csv').open()):
+                folder=raw/row['arm']/('boot-%02d'%int(row['boot']))/'run/case1-throughput'
+                path=folder/'database-server.log.gz'
+                text=gzip.decompress(path.read_bytes()).decode(errors='replace') if path.exists() else ''
+                errors=[line for line in text.splitlines() if 'ldimm64 failed to find' in line]
+                throughput.append(dict(job=queue['job'], image=request['image'],
+                    **{k:row.get(k) for k in ('arm','boot','warm_rate','measured_rate','seconds','duration')},
+                    publication_recorded=int(bool(row['publication'])),
+                    import_diagnostic='; '.join(dict.fromkeys(errors)), raw=str(folder)))
+    write_csv(out/'results.csv', rows)
+    write_csv(out/'jobs.csv', jobs)
+    if case == 1:
+        write_csv(out/'throughput.csv', throughput)
+    return dict(case=case, records=len(rows), throughput_records=len(throughput), jobs=jobs,
+        scope='Host-only read of every completed producer. Job success is separate from workload '
+              'success; missing throughput and actual trusted loads remain explicit.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     parser.add_argument('--run', help='completed application producer raw/attribution run')
+    parser.add_argument('--manifest', type=Path, help='completed case producer requests')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     if args.dry_run:
@@ -300,6 +354,8 @@ def main():
         summary = disassembly(args.out, args.jobs, args.tree)
     elif args.mode == 'application-results':
         summary = application_results(args.out, args.tree, args.run)
+    elif args.mode in ('case1-results', 'case2-results'):
+        summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     else:
         summary = globals()[args.mode.replace('-', '_')](args.out, args.jobs)
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')

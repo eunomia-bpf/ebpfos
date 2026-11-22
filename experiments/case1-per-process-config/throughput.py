@@ -322,10 +322,26 @@ def main():
     parser.add_argument('--image', choices=('native', 'aot'), default='native')
     parser.add_argument('--warm', type=int, default=10)
     parser.add_argument('--duration', type=int, default=30)
+    parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('phase', nargs='?', default='run',
-                        choices=('codegen', 'run', 'report'))
+                        choices=('codegen', 'prepare', 'run', 'report'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
+    if args.phase == 'prepare':
+        commands = [[str(sys.executable), str(SOURCE), '--tree', str(tree),
+                     '--config', str(CONFIG), '--scope', SCOPE, '--arm', 'specialized', phase]
+                    for phase in ('generate', 'package')]
+        if args.dry_run:
+            print(json.dumps(dict(commands=commands, component='sk_alloc',
+                source=str(tree/'inputs/linked-ir.preopt.bc'), image_build=False)))
+            return
+        for index, argv in enumerate(commands):
+            command(raw, 'prepare-specialized-'+str(index), argv)
+        return
+    if args.dry_run:
+        print(json.dumps(dict(phase=args.phase, tree=str(tree), raw=str(raw),
+                              image=args.image, arms=args.arms, boots=args.boots)))
+        return
     raw.mkdir(parents=True, exist_ok=True)
     if args.phase == 'codegen':
         codegen(tree, raw)

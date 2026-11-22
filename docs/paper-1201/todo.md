@@ -32,8 +32,8 @@
 7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。
 8. 负载下反复发布和回滚，检查四条保证：没有操作混用两个版本，另一作用域零次执行，延迟工作都完成。→ M10 段。
 9. 规则 0、1、16 条的代价（真实应用）。→ M10 段的"代价"todo。
-10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。
-11. 103 对真实修复前后的函数在最终 verifier 上的判定。→ 恢复 eval.tex 里被注释掉的那段，填入最终计数。
+10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。采样与论文记录完成 8e06b96e1e：2098 controls全匹配，2089完整日志、9溢出；A–E已报，冻结verifier无F emitter，F与零A–F记为unknown。
+11. 103 对真实修复前后的函数在最终 verifier 上的判定。→ 恢复 eval.tex 里被注释掉的那段，填入最终计数。完成 8e06b96e1e（206版本位全表，168实际TU variants，导入/未完成/缺输入保留unknown）。
 12. 反汇编核对（1961 已成功）：普通调用仍是直接调用，系统调用分派走 per-task 表。→ scope.tex"代价"段的 todo。完成 f66439a2ea（1961 静态反汇编；范围为列出的普通路径与实际 per-task 分派指令）。
 13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。
 
