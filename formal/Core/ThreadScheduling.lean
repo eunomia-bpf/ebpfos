@@ -46,6 +46,10 @@ def actor : InterleavedCalls.Observation → Nat
 
 theorem take_view (s : State) (cpu : Nat) : take (view s) cpu = s.threads (s.running cpu) := rfl
 
+theorem commit_native (s : State) (cpu : Nat) (next : InterleavedCalls.State) :
+    InterleavedCalls.native (view (commit s cpu next)) cpu = InterleavedCalls.native next cpu := by
+  simp [InterleavedCalls.native, view, commit, take, put]
+
 theorem view_typed {schema live authority components} (s : State)
     (wf : WellFormed schema live authority components s) :
     InterleavedCalls.WellFormed schema live (fun cpu => authority (s.running cpu)) components (view s) := by

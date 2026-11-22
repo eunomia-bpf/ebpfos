@@ -894,6 +894,17 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
         (next.resource.threads (selector.resource.running cpu)).control.frames = frame :: (selector.resource.threads (selector.resource.running cpu)).control.frames ∧
         frame.native.registers = TypedFields.nativeRegisters (physical.contexts cpu).2 ∧
         frame.code = rest ∧ frame.native.returnPC = (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 ∧
+        (∀ (sourceMemory : Bytes.Memory) (sourceBase encoded : Nat), encoded < 2^32 →
+          Scalar.Fetched sourceMemory (sourceBase + 8 * (selector.resource.threads (selector.resource.running cpu)).control.pc)
+            (TypedCalls.callInstruction encoded) →
+          Int.ofNat ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1) +
+            TypedCalls.signedImmediate encoded = Int.ofNat (address provider entry) →
+          TypedCalls.callTick (Scalar.instructionAt sourceMemory
+              (sourceBase + 8 * (selector.resource.threads (selector.resource.running cpu)).control.pc))
+            (NativeCells.address saved).toNat freshStack
+            (Replacement.InterleavedCalls.native (ThreadScheduling.view
+              {selector.resource with shared := NativeCells.logical actual.1}) cpu) =
+            some (Replacement.InterleavedCalls.native (ThreadScheduling.view next.resource) cpu)) ∧
         ∀ (after : Global) (trace : List X86Program.ScheduledEvent),
           Execution (X86Program.ScheduledStep FieldProgram.native) installed trace after →
           (∀ event ∈ trace, FieldProgram.scheduledWritten schema live (some event)) →
@@ -924,7 +935,14 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
               trace = memoryTrace.map X86Program.ScheduledEvent.memory → final.resource.running = selector.resource.running) ∧
             final.resource.running (X86Program.destination trace cpu) = selector.resource.running cpu ∧
             (∀ destination, final.resource.running destination = selector.resource.running cpu →
-              destination = X86Program.destination trace cpu) := by
+              destination = X86Program.destination trace cpu) ∧
+            Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) next
+              (sourceTrace.map ScheduledSelection.Observation.machine) final ∧
+            Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) next
+              (sourceTrace.map ScheduledSelection.Observation.machine) final ∧
+            (final.resource.threads (selector.resource.running cpu)).control.pc +
+              (final.resource.threads (selector.resource.running cpu)).control.code.length =
+              address provider entry + (FieldProgram.code program calleeContinuation).length := by
   let actual := prologueNative physical cpu offset saved ret slots cells
   let header := X86Store.callFrame physical.memory cpu (physical.contexts cpu).2 offset saved ret
   have prefixExec := X86Store.call_frame_execution physical.memory cpu (physical.contexts cpu).2 offset saved ret callFetched callStack headerStack headerImage headerSeparate
@@ -989,9 +1007,16 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
   refine ⟨⟨⟨(selector.resource.threads (selector.resource.running cpu)).control.pc + 1,
     (selector.resource.threads (selector.resource.running cpu)).registers, (selector.resource.threads (selector.resource.running cpu)).control.stack⟩,
     (selector.resource.threads (selector.resource.running cpu)).types, rest, (selector.resource.threads (selector.resource.running cpu)).control.output⟩,
-    ?_, (related.2 cpu).1, rfl, rfl, ?_⟩
+    ?_, (related.2 cpu).1, rfl, rfl, ?_, ?_⟩
   · simp [next, resource, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.enter, put,
       middle, ThreadScheduling.withResource, ThreadScheduling.view]
+  · intro sourceMemory sourceBase encoded width fetched resolved
+    have actualNext : Replacement.InterleavedCalls.native (ThreadScheduling.view next.resource) cpu =
+        Replacement.InterleavedCalls.native source cpu := ThreadScheduling.commit_native middle.resource cpu source
+    rw [actualNext]
+    exact (InterleavedCalls.fetched_call_transition (NativeCells.indexedSchema schema) live components
+      (ThreadScheduling.view middle.resource) cpu encoded (address provider entry) (NativeCells.address saved).toNat
+      function rest freshStack sourceMemory sourceBase head found allocated width fetched resolved).2
   · intro after trace actualBody bodyWriters bodyCodeWriters
     obtain ⟨final, sourceTrace, bodyLive, bodyFixed, traceMatch, finalRelated, finalFormed, finalTyped, finalReady, nativeTyped,
       finalActive, finalQueued, finalOrigins, finalResident⟩ :=
@@ -1003,7 +1028,8 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     have kept := X86Program.scheduled_protected_execution regionCells nativeReady codeProtection.1 actualBody bodyCodeWriters
     refine ⟨final, sourceTrace, history.append bodyLive, reference.2.append bodyFixed,
       memory.append (X86Program.scheduled_memory_execution nativeReady actualBody), traceMatch, finalRelated,
-      finalFormed, finalTyped, finalReady, nativeTyped, kept.2.1, ?_, ?_, finalActive, finalQueued, finalOrigins, finalResident, ?_, ?_, ?_, ?_⟩
+      finalFormed, finalTyped, finalReady, nativeTyped, kept.2.1, ?_, ?_, finalActive, finalQueued, finalOrigins, finalResident,
+      ?_, ?_, ?_, ?_, bodyLive, bodyFixed, ?_⟩
     · intro cell inside
       exact (kept.2.2 cell inside).trans (codeProtection.2 cell inside)
     · exact frames.trans (by
@@ -1020,6 +1046,9 @@ theorem captured_prologue {Context : Type} (schema : Schema) (live : Nat → Nat
     · exact FieldProgram.matched_context_execution scheduler traceMatch cpu
     · intro destination owner
       exact FieldProgram.matched_destination scheduler traceMatch cpu destination finalTyped.unique owner
+    · have position := FieldProgram.matched_position_execution scheduler traceMatch (selector.resource.running cpu)
+      simpa only [next, resource, ThreadScheduling.commit, ThreadScheduling.take, source, Replacement.InterleavedCalls.enter,
+        Replacement.TypedCalls.enter, compiled, middle, ThreadScheduling.withResource, ThreadScheduling.view, put, if_pos rfl, ite_true] using position
 
 /-- Join the actual migrating body and original owner publication to captured
 source EXIT from BEFORE native restoration. The original owner executes the

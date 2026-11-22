@@ -133,13 +133,13 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
   let entered := prologueGlobal before cpu offset saved ret slots cells calleeProgram
   let refreshed := X86Program.refresh after cpu
   obtain ⟨entryState, nativePrefix, entryLive, entryFixed, entryWF, entryTyped, entryRelated, entryReady, entrySafe,
-    _, _, _, _, _, _, _, frame, _, frameRegisters, frameCode, framePC, bodies⟩ :=
+    _, _, _, _, _, _, _, frame, _, frameRegisters, frameCode, framePC, _, bodies⟩ :=
     captured_prologue schema live authority components address selector innerContext before cpu task entry provider offset saved ret slots cells
       function (FieldProgram.code callerProgram callerContinuation) freshStack entryAddress bodyAddress calleeProgram continuations [.exit] regionCells
       certified wf typed active selected related ready head found compiled allocated callFetched callStack headerStack headerImage headerSeparate
       saveResolved saveImage saveFits saveSeparate prefixWriters callSite bodySite codeSafe prefixCodeWriters oldCode calleeCode bodyImage bodyFits bodySeparate
   obtain ⟨bodyState, bodySourceTrace, bodyLive, bodyFixed, _, _, bodyRelated, bodyWF, bodyTyped, bodyReady, _, bodySafe, bodyMemory, frames,
-    bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, bodyOwners, _, _⟩ :=
+    bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, bodyOwners, _, _, _, _, _⟩ :=
     bodies after (trace.map X86Program.ScheduledEvent.memory) (X86Program.scheduled_global_execution body)
       (by intro event member; obtain ⟨native, present, rfl⟩ := List.mem_map.mp member; exact bodyWriters native present)
       (by intro event member; obtain ⟨native, present, rfl⟩ := List.mem_map.mp member; exact bodyCodeWriters native present)
@@ -269,8 +269,10 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
 /-- Complete captured ordinary-frame roundtrip with actual all-CPU context
 migrations on both sides of an original issuing-CPU publication event. Source
 entry, saved frame, EXIT and destination owner are constructed. Every return
-fetch derives from initial code bytes; the actual context-switch implementation
-and compiler/JIT emission remain explicit external obligations. -/
+fetch derives from initial code bytes. Raw source CALL/EXIT images bind the
+constructed source boundaries at base + 8 * instruction index. Raw field-body
+binding, actual context-switch implementation and compiler/JIT emission remain
+explicit external obligations. -/
 theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : Nat → Nat → Prop)
     (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)
     (selector : ScheduledSelection.State Context) (innerContext : Context) (before : Global) (cpu reader : Nat)
@@ -372,7 +374,13 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
     (callerImage : X86Program.Image cpu (callerProgram.map FieldProgram.native) (before.memory, {(before.contexts cpu).2 with pc := (before.contexts cpu).2.pc + 5}))
     (callerFits : X86Program.Fits (callerProgram.map FieldProgram.native) ((before.contexts cpu).2.pc + 5))
     (callerSeparate : X86Program.Separated ((before.contexts cpu).2.pc + 5) (callerProgram.map FieldProgram.native))
-    (returnSite : returnAddress ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1) = (before.contexts cpu).2.pc + 5) :
+    (returnSite : returnAddress ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1) = (before.contexts cpu).2.pc + 5)
+    (sourceMemory : Bytes.Memory) (sourceBase encoded : Nat) (sourceWidth : encoded < 2^32)
+    (sourceCallImage : Scalar.Fetched sourceMemory
+      (sourceBase + 8 * (selector.resource.threads (selector.resource.running cpu)).control.pc) (TypedCalls.callInstruction encoded))
+    (sourceCallTarget : Int.ofNat ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1) +
+      TypedCalls.signedImmediate encoded = Int.ofNat (address provider entry))
+    (sourceExitImage : Scalar.Fetched sourceMemory (sourceBase + 8 * (address provider entry + calleeProgram.length)) Scalar.exit) :
     let slots := NativeFrameJIT.calleeSlots used displacements
     let nativeFinal := restoredReturnState after reader callerProgram used displacements cells
     let returnTrace := X86Program.trace reader (X86Saved.loads X86Control.rbp slots cells)
@@ -400,7 +408,38 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
       final.queued = selector.queued ∧ final.origins = selector.origins ∧ final.resident = selector.resident ∧
       (final.resource.threads (selector.resource.running cpu)).control.pc =
         (selector.resource.threads (selector.resource.running cpu)).control.pc + 1 ∧
-      final.resource.running reader = selector.resource.running cpu := by
+      final.resource.running reader = selector.resource.running cpu ∧
+      ∃ (sourceEntry sourceEnd : ScheduledSelection.State Context) (sourceBodyTrace : List ThreadScheduling.Observation),
+        sourceTrace = prologueDispatchTrace address selector cpu task entry provider (prologueTrace before cpu offset saved ret slots cells) ++
+          sourceBodyTrace.map ScheduledSelection.Observation.machine ++
+          [.machine (.program (selector.resource.running cpu)
+            (.exit reader ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1)))] ∧
+        FieldProgram.TraceMatches (trace ++ [.memory (.fence cpu)] ++ suffix) sourceBodyTrace ∧
+        Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector
+          (prologueDispatchTrace address selector cpu task entry provider (prologueTrace before cpu offset saved ret slots cells)) sourceEntry ∧
+        Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) selector
+          (prologueDispatchTrace address selector cpu task entry provider (prologueTrace before cpu offset saved ret slots cells)) sourceEntry ∧
+        Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) sourceEntry
+          (sourceBodyTrace.map ScheduledSelection.Observation.machine) sourceEnd ∧
+        Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) sourceEntry
+          (sourceBodyTrace.map ScheduledSelection.Observation.machine) sourceEnd ∧
+        ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live sourceEnd
+          (some (.machine (.program (selector.resource.running cpu)
+            (.exit reader ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1))))) final ∧
+        ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed sourceEnd
+          (some (.machine (.program (selector.resource.running cpu)
+            (.exit reader ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1))))) final ∧
+        (Replacement.InterleavedCalls.native (ThreadScheduling.view sourceEnd.resource) reader).pc =
+          address provider entry + calleeProgram.length ∧
+        TypedCalls.callTick (Scalar.instructionAt sourceMemory
+            (sourceBase + 8 * (selector.resource.threads (selector.resource.running cpu)).control.pc))
+          (NativeCells.address saved).toNat freshStack
+          (Replacement.InterleavedCalls.native (ThreadScheduling.view
+            {selector.resource with shared := NativeCells.logical (prologueNative before cpu offset saved ret slots cells).1}) cpu) =
+          some (Replacement.InterleavedCalls.native (ThreadScheduling.view sourceEntry.resource) cpu) ∧
+        TypedCalls.exitTick (Scalar.instructionAt sourceMemory (sourceBase + 8 * (address provider entry + calleeProgram.length)))
+          (Replacement.InterleavedCalls.native (ThreadScheduling.view sourceEnd.resource) reader) =
+          some (Replacement.InterleavedCalls.native (ThreadScheduling.view final.resource) reader) := by
   let slots := NativeFrameJIT.calleeSlots used displacements
   let entered := prologueGlobal before cpu offset saved ret slots cells calleeProgram
   let fullTrace := trace ++ [.memory (.fence cpu)] ++ suffix
@@ -412,14 +451,14 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
     dsimp only [fullTrace]
     rw [X86Program.destination_append, X86Program.destination_append]
     exact arrived
-  obtain ⟨entryState, nativePrefix, _, _, _, _, _, entryReady, _, _, _, _, _, _, _, _,
-    frame, _, frameRegisters, frameCode, framePC, bodies⟩ :=
+  obtain ⟨entryState, nativePrefix, entryLive, entryFixed, _, _, _, entryReady, _, _, _, _, _, _, _, _,
+    frame, _, frameRegisters, frameCode, framePC, callBytes, bodies⟩ :=
     captured_prologue schema live authority components address selector innerContext before cpu task entry provider offset saved ret slots cells
       function (FieldProgram.code callerProgram callerContinuation) freshStack entryAddress bodyAddress calleeProgram continuations [.exit] regionCells
       certified wf typed active selected related ready head found compiled allocated callFetched callStack headerStack headerImage headerSeparate
       saveResolved saveImage saveFits saveSeparate prefixWriters callSite bodySite codeSafe prefixCodeWriters oldCode calleeCode bodyImage bodyFits bodySeparate
-  obtain ⟨bodyState, bodySourceTrace, bodyLive, bodyFixed, _, _, bodyRelated, bodyWF, bodyTyped, bodyReady, _, bodySafe, bodyMemory, frames,
-    bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, _, bodyOwner, _⟩ :=
+  obtain ⟨bodyState, bodySourceTrace, bodyLive, bodyFixed, _, bodyMatches, bodyRelated, bodyWF, bodyTyped, bodyReady, _, bodySafe, bodyMemory, frames,
+    bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, _, bodyOwner, _, bodySegmentLive, bodySegmentFixed, bodyPosition⟩ :=
     bodies after fullTrace fullBody bodyWriters bodyCodeWriters
   have owner : bodyState.resource.running reader = selector.resource.running cpu := by
     rw [readerRoute]
@@ -428,6 +467,13 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
     change (bodyState.resource.threads (bodyState.resource.running reader)).control.code = _
     rw [owner]
     exact bodyCode reader owner done
+  have sourceExitPC : (bodyState.resource.threads (selector.resource.running cpu)).control.pc =
+      address provider entry + calleeProgram.length := by
+    have code := bodyCode reader owner done
+    rw [code] at bodyPosition
+    simp only [FieldProgram.code, List.length_append, List.length_map, List.length_cons, List.length_nil] at bodyPosition
+    omega
+  have decodedCall := callBytes sourceMemory sourceBase encoded sourceWidth sourceCallImage sourceCallTarget
   have sourceFrames : ((ThreadScheduling.view bodyState.resource).control reader).frames =
       frame :: (selector.resource.threads (selector.resource.running cpu)).control.frames := by
     change (bodyState.resource.threads (bodyState.resource.running reader)).control.frames = _
@@ -483,6 +529,19 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
       (by intro index small; change NativeCells.cpuBytes after.memory reader (((after.contexts reader).2.pc + _) + BitVec.ofNat 64 index).toNat = _
           rw [completedPC]; exact epilogueAfter index small)
       bodySafe finalCoverage callerCode (by intro index small; exact callerAfter index small) callerFits callerSeparate
+  have decodedExit : TypedCalls.exitTick
+      (Scalar.instructionAt sourceMemory (sourceBase + 8 * (address provider entry + calleeProgram.length)))
+      (Replacement.InterleavedCalls.native (ThreadScheduling.view bodyState.resource) reader) =
+      some (Replacement.InterleavedCalls.native (ThreadScheduling.view final.resource) reader) := by
+    have fetchedEnd : Scalar.Fetched sourceMemory
+        (sourceBase + 8 * (bodyState.resource.threads (bodyState.resource.running reader)).control.pc) Scalar.exit := by
+      rw [owner, sourceExitPC]
+      exact sourceExitImage
+    rcases ScheduledSelection.scheduler_step exitLive with idle | action
+    · cases idle.1
+    · have effect := InterleavedCalls.fetched_thread_exit action sourceMemory sourceBase fetchedEnd
+      rw [owner, sourceExitPC] at effect
+      exact effect
   have updatedContinuations : put (put continuations (selector.resource.running cpu) [.exit])
       (bodyState.resource.running reader) callerContinuation = put continuations (selector.resource.running cpu) callerContinuation := by
     rw [owner]
@@ -493,7 +552,7 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
     bodySourceTrace.map ScheduledSelection.Observation.machine ++
     [.machine (.program (selector.resource.running cpu) (.exit reader frame.native.returnPC))]
   refine ⟨final, finalTrace, ?_, ?_, nativePrefix, ?_, ?_, finalWF, finalTyped, finalRelated, finalReady, finalSafe,
-    ?_, rbp, rsp, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ?_, rbp, rsp, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact bodyLive.append (Execution.cons (by simpa only [owner] using exitLive) (Execution.nil _))
   · exact bodyFixed.append (Execution.cons (by simpa only [owner] using exitFixed) (Execution.nil _))
   · simpa [prologueTrace, X86Program.scheduledMemoryTrace, X86Program.memoryLabel, List.append_assoc] using physicalRun
@@ -511,5 +570,13 @@ theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : 
   · rw [owner, framePC] at sourcePC
     exact sourcePC
   · exact (congrFun finalRunning reader).trans owner
+  · refine ⟨entryState, bodyState, bodySourceTrace, ?_, bodyMatches, entryLive, entryFixed, bodySegmentLive, bodySegmentFixed,
+      ?_, ?_, ?_, decodedCall, decodedExit⟩
+    · simp only [finalTrace, framePC, slots]
+    · simpa only [owner, framePC] using exitLive
+    · simpa only [owner, framePC] using exitFixed
+    · change (bodyState.resource.threads (bodyState.resource.running reader)).control.pc = _
+      rw [owner]
+      exact sourceExitPC
 
 end Replacement.EBPFOS.FrameRoundTrip

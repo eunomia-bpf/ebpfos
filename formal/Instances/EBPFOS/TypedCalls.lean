@@ -57,6 +57,14 @@ theorem exit_instruction_executes (s : Replacement.TypedCalls.Machine) :
     exitTick Scalar.exit s = Replacement.TypedCalls.leave s := by
   simp [exitTick]
 
+/-- Decode the actual eight EXIT bytes at a named byte address. The source
+machine PC remains an instruction index, independently of this address. -/
+theorem fetched_exit_executes (memory : Bytes.Memory) (rawPC : Nat) (s : Replacement.TypedCalls.Machine)
+    (fetched : Scalar.Fetched memory rawPC Scalar.exit) :
+    exitTick (Scalar.instructionAt memory rawPC) s = Replacement.TypedCalls.leave s := by
+  rw [Scalar.fetched_instruction memory rawPC Scalar.exit (by simp [Scalar.Encodable, Scalar.exit]) fetched]
+  exact exit_instruction_executes s
+
 /-- A genuine decoded CALL followed by the certified finite body and EXIT has
 a returned state. Typing is obtained from the body certificate, not postulated
 as a machine-bridge hypothesis. The body still uses word-cell field steps. -/

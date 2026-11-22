@@ -3907,6 +3907,81 @@ Full committed-source job1149 / trial1795310773533819168 on 5b53b30f68
 PASS: 165 targets, returncode 0, 2026-11-22 01:26:13–01:26:20 UTC,
 same incremental tree. Exact own request/receipt/worker confirmed before push.
 
+## Raw source CALL/EXIT bound to migrating roundtrip (2026-11-22)
+
+The existing captured_migrating_roundtrip now requires an actual raw source
+byte memory, byte base, 32-bit pseudo-CALL immediate, initial CALL image and
+resolved signed target, and an EXIT image at base + 8 * (target + field-body
+length). It retains the original initial abstract source-head/component/body
+binding premises. Raw CALL uses opcode 0x85 with source 1; raw EXIT uses the
+canonical 0x95 instruction. Their eight-byte images pass through the original
+Scalar.instructionAt/fetched_instruction codec and original callTick/exitTick
+semantics. No new interpreter, decoder or product check is introduced.
+
+Source PC is an instruction index; sourceBase + 8 * PC is its byte address.
+Neither equals the native byte PC or its separate entry/body/return tables.
+FieldProgram.matched_position_step/execution derives every original logical
+thread's source PC + remaining abstract code length along the SAME actual
+matched data/environment/migration history, including silent flushes. The
+captured prologue constructs source entry at the resolved target. Its
+universal body clause now returns the separate live/fixed body executions and
+that position invariant. Reaching the already-derived EXIT-only continuation
+therefore gives source EXIT PC = target + calleeProgram.length. No supplied
+body-end source PC or independently chosen EXIT address is used.
+
+Core.ThreadScheduling.commit_native proves the current CPU's ABI projection
+of a committed source state is exactly the original interleaved successor.
+TypedCalls.fetched_exit_executes and InterleavedCalls.fetched_call_transition/
+fetched_exit_transition connect actual fetched instructions to the original
+ABI transitions. fetched_thread_exit derives the ABI result of an ACTUAL
+source scheduler EXIT directly; it assumes no desired returned registers.
+captured_prologue now also returns a universally quantified raw CALL bridge,
+without new premises on that generic theorem. The CALL ABI source machine
+includes the already-executed original native metadata writes, at the same
+unchanged original source PC. Its successor is the exact constructed source
+entry, not a separately selected state.
+
+The full migrating roundtrip instantiates that CALL bridge with its required
+raw image/target. It instantiates fetched_thread_exit on the exact constructed
+captured EXIT action and transfers the static EXIT image to its DERIVED source
+PC. In addition to all prior native/global/capture conclusions, it returns
+concrete source entry and pre-EXIT states, their live/fixed prefix and body
+executions, actual live/fixed EXIT actions to the SAME returned source state,
+the exact whole source-trace decomposition, TraceMatches to the SAME native
+scheduled bodies/publication, the derived source EXIT PC, and decoded raw
+CALL/EXIT ABI effects on those actual source states. The ordinary roundtrip
+keeps its existing interface and ignores the generic prologue's extra facts.
+
+Scope remains explicit. Actual raw field-body instructions have not yet been
+bound to all annotated field steps; abstract code-head/component/body bindings
+remain premises. Image/byte-base/target relationships are named artifact
+interfaces, not proof that actual LLVM emits them. Concrete compiler/JIT
+emission and relocation, real native context-switch code, extended native
+prologue/private-stack RAM, faults and I-cache correctness remain open. This
+adds two byte-bound source boundaries to the existing conditional ordinary
+frame/migrating body fragment; it does not close the five full concrete gaps.
+No runtime check/gate/refusal, image/native/guest/census/kernel build/run,
+design/paper edit, audit or extra lane was added.
+
+Focused Core.ThreadScheduling and Instances.EBPFOS.TypedCalls/
+InterleavedCalls/FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS with
+existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Adds seven theorems (one Core,
+six instances), total 163 Lean files / 1638 theorem+lemma declarations.
+Full committed-source validation follows before publication. All rows use
+these focused targets and the complete Replacement build.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `ThreadScheduling.commit_native` | `Core/ThreadScheduling.lean` | Committing the actual current source CPU successor retains exactly its ABI state projection. | Existing source commit/view definitions; real native context switch external. |
+| `EBPFOS.TypedCalls.fetched_exit_executes` | `Instances/EBPFOS/TypedCalls.lean` | Actual canonical EXIT bytes decode to the original leave semantics. | Named raw image and byte address; no emitted-image existence claim. |
+| `EBPFOS.InterleavedCalls.fetched_call_transition` | `Instances/EBPFOS/InterleavedCalls.lean` | Actual pseudo-CALL bytes with signed resolved target drive the same interleaved CALL/ABI entry. | Initial abstract head, component lookup, allocation, encoded width/target and image remain explicit. |
+| `EBPFOS.InterleavedCalls.fetched_exit_transition` | same | Fetched EXIT bytes drive the original interleaved return and ABI leave on the same frame. | Actual EXIT head/frame and byte image. |
+| `EBPFOS.InterleavedCalls.fetched_thread_exit` | same | The actual source scheduler EXIT successor equals the fetched instruction's ABI effect. | Actual source action and fetched bytes at base + 8 * actual source PC. |
+| `EBPFOS.FieldProgram.matched_position_step` | `Instances/EBPFOS/FieldProgram.lean` | Every logical thread retains PC + remaining length through one matched memory or migration event. | Actual source step/EventMatches; field-body raw byte binding remains separate. |
+| `EBPFOS.FieldProgram.matched_position_execution` | same | Same position invariant over the entire matched source/native history, including silent flushes. | Same actual source execution and TraceMatches. |
+| `EBPFOS.FrameGlobal.captured_prologue` (extended) | `Instances/EBPFOS/FrameGlobal.lean` | Exposes the decoded CALL bridge, actual source body segments and source position invariant. | No new premises; raw image/width/target supplied only when instantiating its CALL bridge. |
+| `EBPFOS.FrameRoundTrip.captured_migrating_roundtrip` (extended) | `Instances/EBPFOS/FrameRoundTrip.lean` | Required raw CALL/EXIT images bind exact constructed source boundaries, derived EXIT PC, trace decomposition and actual matched body segments to the prior complete native fragment. | Named raw boundary images/target and all prior slot/type/image/writer/fence/compiler interfaces; raw body and concrete compiler/native/hardware bridge open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

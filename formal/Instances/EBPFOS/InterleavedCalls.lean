@@ -31,6 +31,55 @@ theorem decoded_exit_transition (schema : Replacement.TypedFields.Schema) (live 
   rw [TypedCalls.exit_instruction_executes]
   exact leave_native s cpu frame rest saved
 
+theorem fetched_call_transition (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (components : Components) (s : Replacement.InterleavedCalls.State) (cpu encoded target framePointer : Nat)
+    (function : Function) (rest : List Instruction) (freshStack : Nat → Nat) (memory : Bytes.Memory) (base : Nat)
+    (head : (s.control cpu).code = .call target :: rest) (found : components target = some function)
+    (allocated : live framePointer function.stackTag) (width : encoded < 2^32)
+    (fetched : Scalar.Fetched memory (base + 8 * (s.control cpu).pc) (TypedCalls.callInstruction encoded))
+    (resolved : Int.ofNat ((s.control cpu).pc + 1) + TypedCalls.signedImmediate encoded = Int.ofNat target) :
+    Replacement.InterleavedCalls.Step schema live components s (some (.call cpu target))
+      (enter s cpu target function rest framePointer freshStack) ∧
+    TypedCalls.callTick (Scalar.instructionAt memory (base + 8 * (s.control cpu).pc)) framePointer freshStack (native s cpu) =
+      some (native (enter s cpu target function rest framePointer freshStack) cpu) := by
+  have decoded := decoded_call_transition schema live components s cpu encoded target framePointer function rest freshStack
+    head found allocated width resolved
+  rw [Scalar.fetched_instruction memory _ (TypedCalls.callInstruction encoded)
+    (by simp [Scalar.Encodable, TypedCalls.callInstruction, width]) fetched]
+  exact decoded
+
+theorem fetched_exit_transition (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (components : Components) (s : Replacement.InterleavedCalls.State) (cpu : Nat) (frame : Frame) (rest : List Frame)
+    (unreachable : List Instruction) (memory : Bytes.Memory) (base : Nat)
+    (head : (s.control cpu).code = .exit :: unreachable) (saved : (s.control cpu).frames = frame :: rest)
+    (fetched : Scalar.Fetched memory (base + 8 * (s.control cpu).pc) Scalar.exit) :
+    Replacement.InterleavedCalls.Step schema live components s (some (.exit cpu frame.native.returnPC)) (leave s cpu frame rest) ∧
+    TypedCalls.exitTick (Scalar.instructionAt memory (base + 8 * (s.control cpu).pc)) (native s cpu) =
+      some (native (leave s cpu frame rest) cpu) := by
+  exact ⟨(decoded_exit_transition schema live components s cpu frame rest unreachable head saved).1,
+    (TypedCalls.fetched_exit_executes memory _ (native s cpu) fetched).trans (leave_native s cpu frame rest saved)⟩
+
+/-- The actual scheduler EXIT commits precisely the native BPF ABI state
+computed from the fetched bytes. No supplied returned-register equality. -/
+theorem fetched_thread_exit {schema live components before after owner cpu pc}
+    (actual : ThreadScheduling.Step schema live components before (some (.program owner (.exit cpu pc))) after)
+    (memory : Bytes.Memory) (base : Nat)
+    (fetched : Scalar.Fetched memory (base + 8 * (before.threads (before.running cpu)).control.pc) Scalar.exit) :
+    TypedCalls.exitTick (Scalar.instructionAt memory (base + 8 * (before.threads (before.running cpu)).control.pc))
+      (native (ThreadScheduling.view before) cpu) = some (native (ThreadScheduling.view after) cpu) := by
+  cases actual with
+  | program label next effect =>
+    simp only [ThreadScheduling.actor]
+    rw [ThreadScheduling.commit_native]
+    generalize observed : some (Observation.exit cpu pc) = label at effect
+    cases effect with
+    | exit actor frame rest unreachable head saved =>
+      cases observed
+      exact (fetched_exit_transition schema live components (ThreadScheduling.view before) cpu frame rest unreachable memory base head saved fetched).2
+    | field actor instruction rest head => cases instruction <;> cases observed
+    | call => cases observed
+    | environment event next actual rely => cases event <;> cases observed
+
 theorem native_call_registers (physical : NativeCells.Machine) (cpu : Nat) (context : X86Immediate.Machine)
     (offset : BitVec 32) (cell : NativeCells.Cell) :
     TypedFields.nativeRegisters (X86Store.callIssue physical cpu context offset cell).2 = TypedFields.nativeRegisters context := by

@@ -220,6 +220,17 @@ code/PC preservation supply return fetches. Actual native prefix and suffix
 remain separate, with one identical projected physical TSO history between
 them. Concrete context-switch code, emitted compiler/JIT images and extended
 prologue/private-stack/hardware correspondence remain explicit obligations.
+Raw source CALL/EXIT boundaries now use the existing `Scalar.instructionAt`
+decoder and fetched-byte proofs in `TypedCalls`/`InterleavedCalls`.
+`ThreadScheduling.commit_native` identifies the exact committed ABI state.
+`FieldProgram.matched_position_execution` retains each logical thread's source
+PC plus remaining code length through the same matched migrations and data
+events. `FrameGlobal.captured_prologue` exposes source body segments and that
+position invariant. `captured_migrating_roundtrip` now takes actual raw source
+CALL/EXIT images at base plus eight times the instruction index, derives the
+EXIT location, and returns exact matched source segments and decoded boundary
+effects. Raw field-body byte binding and concrete compiler/JIT output remain
+separate obligations.
 
 ## Compiler
 

@@ -718,6 +718,43 @@ theorem matched_frames_execution {schema live components before after trace sour
       cases same with
       | cons head tail => exact (ih tail).trans (matched_frames_step first head thread)
 
+theorem matched_position_step {schema live components before after nativeEvent sourceEvent}
+    (actual : ThreadScheduling.Step schema live components before (some sourceEvent) after)
+    (same : EventMatches nativeEvent sourceEvent) (thread : Nat) :
+    (after.threads thread).control.pc + (after.threads thread).control.code.length =
+      (before.threads thread).control.pc + (before.threads thread).control.code.length := by
+  cases nativeEvent with
+  | memory event =>
+    cases sourceEvent with
+    | program owner label =>
+      cases label with
+      | data event => exact ThreadScheduling.data_position actual thread
+      | call => cases same
+      | exit => cases same
+    | switched => cases same
+    | migrated => cases same
+  | migration one two =>
+    cases sourceEvent with
+    | program => cases same
+    | switched => cases same
+    | migrated => cases actual; rfl
+
+theorem matched_position_execution {schema live components before after trace sourceTrace}
+    (actual : Execution (ThreadScheduling.Step schema live components) before sourceTrace after)
+    (same : TraceMatches trace sourceTrace) (thread : Nat) :
+    (after.threads thread).control.pc + (after.threads thread).control.code.length =
+      (before.threads thread).control.pc + (before.threads thread).control.code.length := by
+  induction actual generalizing trace with
+  | nil => rfl
+  | @cons before middle after event sourceTrace first rest ih =>
+    cases event with
+    | none =>
+      have unchanged : middle.threads = before.threads := by cases first; rfl
+      simpa only [unchanged] using ih same
+    | some event =>
+      cases same with
+      | cons head tail => exact (ih tail).trans (matched_position_step first head thread)
+
 theorem matched_running_step {schema live components before after event sourceEvent}
     (actual : ThreadScheduling.Step schema live components before (some sourceEvent) after)
     (same : EventMatches (.memory event) sourceEvent) : after.running = before.running := by

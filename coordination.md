@@ -10535,3 +10535,30 @@ audit, extra lane or invented case5 input; foreign kernel diff untouched.
 Full committed-source job1149 / trial1795310773533819168 on5b53b30f68
 PASS165targets rc0,01:26:13–01:26:20UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: fetched source CALL/EXIT on the actual migrating roundtrip, 2026-11-22
+
+Added seven theorems (one Core, six instances), 163 Lean files /1638
+theorem+lemma. Actual raw pseudo-CALL and EXIT images now feed the original
+instructionAt/callTick/exitTick codec/ABI semantics at sourceBase +8*sourcePC.
+Source PC remains an instruction index, distinct from raw byte and native
+addresses. Original signed pseudo-CALL target is explicit; no new decoder,
+interpreter or runtime condition is installed.
+Matched source position invariants derive EXIT PC from the actual all-CPU/
+migration body, rather than accepting its endpoint PC. Generic captured
+prologue now exposes decoded CALL effects, source body executions in both
+modes and that position invariant with no new premises. Full migrating
+roundtrip requires raw CALL/EXIT images/target and returns concrete source
+entry/pre-EXIT states, exact prefix/body/EXIT histories, whole trace equality,
+TraceMatches to the SAME native body, derived EXIT PC and actual fetched CALL/
+EXIT ABI effects on those states. All prior native/global/capture properties
+remain. Ordinary roundtrip interface unchanged.
+Focused Core.ThreadScheduling and EBPFOS.TypedCalls/InterleavedCalls/
+FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS. Mapping code/test/gap
+rows and code-map updated; full committed-source validation follows.
+Raw field-body byte binding and initial abstract code/component bindings,
+concrete LLVM/JIT output/relocations, real native context switch, extended
+prologue/privateRAM/fault/I-cache remain open. Five full concrete gaps remain
+open. No image/kernel/native/guest/census build/run, runtime check/gate/refusal,
+paper/design edit, audit, extra lane or invented case5 input. Foreign kernel
+checkout untouched.
