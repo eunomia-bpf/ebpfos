@@ -10892,7 +10892,8 @@ No code changed during this run. Same persistent incremental proof tree.
 formal claims done
 
 VERIFY 2026-11-22 11:50 UTC, paper todo14/15 update: read the new prompt once.
-Item14 is complete at 1bd5de0a1e: new_component mode compares the actual new
+Item14 is complete at published eda7f0eae7 (tested before publication rebase
+as1bd5de0a1e; loader/test/Makefile contents match): new_component mode compares the actual new
 source with effect references declared in the image's component_contracts,
 using the same reader/differential comparator. All old/co-running sources
 remain independent comparisons. Shared writes additionally satisfy the image's

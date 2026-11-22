@@ -43,7 +43,7 @@
     - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
     - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
 
-    全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 1bd5de0a1e（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0）。
+    全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 eda7f0eae7（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0；作业提交时的代码为 rebase 前 1bd5de0a1e）。
 15. 把运行命令交给 USECASE，在真实版本上跑：整个 ext4/virtio-net 上游版本、M10 四个组件、case study 2 五个版本、修好的 map_create。→ safety.tex 里"改动版本"那段，写每个版本满足哪几条。
 
     进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json，含 map_create）；指定段已写工具范围及主机控制，真实逐版本条目保留 todo。USECASE 的实际 package/state 报告经 Git 返回后填每版本 discharged/open，再标完成。

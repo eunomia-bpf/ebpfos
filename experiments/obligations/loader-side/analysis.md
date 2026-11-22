@@ -71,7 +71,9 @@ Final control populations are 49 small-package
 controls and the 18 existing source controls; repeated intermediate controls
 are not extra independent behaviors. The real-version handoff is recorded in
 `coordination.md`; the remaining input is USECASE's real package/state reports.
-The updated paper todo item 14 is complete at `1bd5de0a1e`. Item 15 adds the
+The updated paper todo item 14 is complete at published `eda7f0eae7` (tested
+before publication rebase as `1bd5de0a1e`; loader/test/Makefile contents match).
+Item 15 adds the
 fixed map_create packages to the handoff and remains open for actual per-version
 results. Its authorized Changed versions paragraph records tool scope and host
 evidence using numbers.tex macros, with a focused todo for the real-version
