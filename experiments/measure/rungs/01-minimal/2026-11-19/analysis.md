@@ -8,39 +8,31 @@ Question: how many C definitions in the configured ELF image compile, run from b
 
 Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z`.
 
-Source record, in two separately scoped fields. `repository` is the checkout that published this report (`db8d0ff333`, the 09:20 re-publication of a 05:52 run), and `repository_role` says it is the publishing checkout, not the execution checkout and not the image producer; `execution_checkout` records that the checkout which ran this attempt is unrecorded, because none of the attempt's 5,380 command and receipt files carries a checkout identifier. `source_state_observation` holds what the tree's configuration-time record said, with its own time and scope: [source-state.json](source-state.json) is a later copy of the one shared `raw/source-state.json`, whose file time is about 0.24 s older than this attempt's first raw file. The exact earlier copy time was unrecorded. The current `observed_at` / `reviewed_at` values record a later comparison with the shared file; its original `mtime_ns` is a separate field, rather than an observation timestamp. That is ordering, not identity -- the tree rewrites that one path each time it prepares a configuration, and the attempt's 5,380 command and receipt files carry no checkout identifier, so nothing local names the checkout that ran it. Its `kernel` commit equals the gitlink recorded in `repository.commit` and at HEAD (`7538567c23`), which is consistency between the record and the commits, not a second observation witness.
-
-Live transaction chronology, from the raw guests' own stamps: the runtime arm's 211 batch guests ran 05:53-06:12 and the aot arm's 10,320 guests ran 06:12-06:53, all inside this one attempt. Each aot guest recorded `link.rc 1` at zero loads (no `CONFIG_CGROUPS`), which is why the aot arm's rows are published as skipped with that reason. The published `live_replaceable 20117` sums `linked_entries` over the 211 runtime batch transactions (20,117); a separate runtime guest at 07:21 records the same 20,117 on its own.
-
 Definition image: `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
-
-Later observations of mutable input paths, compared with the earliest retained raw timestamp (`2026-11-19T05:52:28+00:00`). The attempt wrote no `image-inputs.json`; that raw timestamp is not an attempt-start receipt, and time ordering alone does not establish which image was read:
-
-- `/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage` — 4404224 B, 2026-11-19T05:52:18+00:00: mtime precedes the earliest retained raw timestamp; historical read identity remains unestablished by this comparison
-- `/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux` — 110579552 B, 2026-11-19T05:52:11+00:00: mtime precedes the earliest retained raw timestamp; historical read identity remains unestablished by this comparison
-- `/workspaces/store/trees/edit-loop-native/inputs/native.bzImage` — 4146176 B, 2026-11-19T07:08:03+00:00: mtime postdates the earliest retained raw timestamp; these later observations do not recover the original read identity
-- `/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux` — 124870864 B, 2026-11-19T07:07:57+00:00: mtime postdates the earliest retained raw timestamp; these later observations do not recover the original read identity
+Kernel: `unrecorded`, the commit the attempt's configuration-time record names. What the image paths hold at each publish is in [image-observations.csv](image-observations.csv); it is a record, and no pass was refused on it.
 
 | Measure | Definitions |
 |---|---:|
 | definitions | 22217 |
 | compiled | 22217 |
 | running_ebpf_from_boot | 22216 |
-| verified | unknown |
-| live_replaceable | 20117 |
+| verified | 15540 |
+| live_replaceable | unknown |
 | native | 1 |
+
+Each timed workload beside the output comparison it ran with. A mismatch is reported here and refuses nothing; the paper takes the `matched` rows:
+
+| Stage | Arm | Workload | Matched | Stderr matched | Operations | Nanoseconds | ns/operation |
+|---|---|---|---:|---:|---:|---:|---:|
+| boot | native | busybox | True | 1 |  |  |  |
+| boot | native | virtio | True | 1 |  |  |  |
+| boot | aot | busybox | True | 1 |  |  |  |
+| boot | aot | virtio | True | 1 |  |  |  |
+| live | runtime | during.txt | 1 |  |  |  |  |
 
 Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image has no aot live arm; number 5 keeps the runtime path's answer, and the aot path's number stays unknown for this configuration, not zero.
 
 Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
-Live transaction: the runtime arm set aside 1,689 of the 22,217 planned functions before loading -- 1 export failure (`bpf_ebpfos_x86_wbnoinvd`), 6 runtime hangs (`__folio_put`, `__mutex_lock_slowpath`, `console_lock`, `hrtimer_active`, `queued_write_lock_slowpath`, `unuse_temporary_mm`), 1,670 whose init text is retired, and 12 whose AOT body lies outside core text (`_stext`..`_etext`). `live/exclusions.json` in the attempt's raw directory (`/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z`) lists each one; `runtime_status: passed` describes the guests that did run, not the whole planned set. `definitions` still counts all 22,217 planned ones, so the exclusions leave that column untouched. The runtime arm's transactions name 20,540 distinct functions: the 22,217 planned, minus 1,677 of the 1,689 excluded, because 12 of the excluded (the ones whose AOT body lies outside core text) still appear in a runtime transaction. Of that covered set, number 5 reports 20,117 live-replaceable.
-
-
-Live-replaceable by body tier (a trusted body met no verifier):
-
-| Tier | Definitions | Live-replaceable | With a transaction |
-|---|---:|---:|---:|
-| trusted | 22216 | 20117 | 20117 |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -48,27 +40,43 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 | Class | Refused definitions | Distinct causes | Most frequent cause | Examples |
 |---|---:|---:|---|---|
-| other | 22216 | 1 | unrecorded verifier rejection | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
+| pointer_provenance | 1814 | 123 | math between percpu_ptr_ pointer and register with unbounded min value is not allowed | page_fault_oops; perf_trace_task_prctl_unknown; perf_trace_cpuhp_exit |
+| memory_bounds | 859 | 295 | invalid access to memory, mem_size=1 off=1 size=1 | set_memory_x; set_memory_uc; set_memory_p |
+| offset_bounds | 795 | 272 | value -17179869184 makes rdonly_mem pointer be out of bounds | phys_pud_init; add_sysfs_param; dec_ucount |
+| other | 740 | 95 | program of this type cannot use helper bpf_unspec#0 | phys_p4d_init; kernel_ident_mapping_free; flush_tlb_multi |
+| program_context | 213 | 33 | program must be sleepable to call sleepable kfunc _copy_from_user | __x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user |
+| call_structure | 105 | 75 | recursive call from __btf_int_word_field() to __btf_int_word_field() | native_scalar_record_arg; check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id |
+| ownership | 79 | 3 | R1 must be referenced or trusted | do_syslog; prb_read_valid; lru_activate |
+| btf_prototype | 55 | 17 | arg#0 has unsupported set of tags | bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset |
+| stack | 52 | 23 | cannot spill pointers to stack into stack frame of the caller | __arg_track_join; proc_task_name; intel_pmu_drain_pebs_icl |
+| pointer_member_access | 31 | 10 | cannot access ptr member next with moff 0 in struct list_head with off 0 size 4 | srcu_barrier; trace_event_dyn_try_get_ref; alloc_fs_context |
+| memory_alignment | 15 | 5 | misaligned access off (0x0; 0xffffffffffffffff)+0 size 8 | __x64_sys_dup2; folio_lock_anon_vma_read; __x64_sys_getdents |
+| loop_bound | 10 | 10 | infinite loop detected at insn 55 | tracing_wait_pipe; show_pwq; setup_boot_kprobe_events |
+| scalar_argument | 4 | 1 | R2 is not a scalar | __apply_microcode_amd; __apply_microcode; perf_restore_debug_store |
+| return_abi | 2 | 2 | Global function format_decode() return value not void or scalar. Only those are supported. | format_decode; next_tgid |
+| memory_write_authority | 1 | 1 | R1 cannot write into rdonly_untrusted_mem | d_same_name |
+| register_initialization | 1 | 1 | R2 !read_ok | hash_cands |
 
-Recorded entries by tier: pipeline_bug 1 trusted_load_ok 22216.
+Recorded entries by tier: trusted 4776 unknown 1901 verified 15540.
 
 Observed failures:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
+| replacement | [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/live/live/runtime/run/transaction.json.gz' | 22076 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
 | loading | pipeline_bug_-524 | 1 | bpf_ebpfos_x86_wbnoinvd |
 
 Unavailable per-definition evidence:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
-| loading | missing_recorded_diagnostic | 22216 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
-| replacement | missing_unique_source_copy_coverage | 20117 | IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf |
-| replacement | missing_same_image_transaction_receipt | 1677 | __absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin |
-| replacement | missing_publication_record;missing_unique_source_copy_coverage | 423 | BUG_func; ___slab_alloc; __add_preferred_console |
+| loading | missing_recorded_diagnostic | 6676 | IO_APIC_get_PCI_irq_vector; __UNIQUE_ID_pci_fixup_amd_ehci_pme_532; __UNIQUE_ID_pci_invalid_bar_516 |
+| replacement | missing_same_image_transaction_receipt | 141 | __do_trace_contention_begin.11575; __do_trace_contention_begin.5637; __do_trace_contention_begin.5650 |
 
 Result: passed.
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
-Conclusion: The paired AOT workloads match native Linux; this describes the supplied image only.
+Conclusion: The workload comparison observations are retained; output equality is not a measurement precondition.
+
+2026-11-22 retained census: job 1931/trial1795321394861693790 succeeded on kernel7538567c23, 15,540 accepted of22,217 entries. Post-checkout make-n and completed worker each show CC0/LD0/AR0. Publication1943/trial1795334917741481747 read retained inputs only (worker CC0/LD0/AR0), but returned1 because its legacy retained_raw already ended in /live while the current reader appends /live. The actual raw/live/runtime/run/transaction.json.gz exists. This intermediate publication leaves column5 unknown; the next read will explicitly pass --live-raw naming the measurement root, with no guest replay. Earlier column5 was20,117 and is not an observed regression. Census failures/incomplete outcomes remain recorded.

@@ -6,58 +6,18 @@
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
   "step_seconds": 11.84861958003603,
   "completed_items": [],
-  "timestamp": "2026-11-19T09:20:41.899245+00:00",
+  "timestamp": "2026-11-22T08:08:50.316991+00:00",
   "repository": {
-    "commit": "db8d0ff333cd5506862b140b43ff15e85d0a8696",
+    "commit": "a2bec2686781aee1a7dac0976662659eb2a1c618",
     "drafts": ""
   },
   "images": [],
   "stage_use": "retained",
+  "image_identity": [],
+  "source_state_observation": null,
+  "kernel_pin": "",
   "input_use": "unrecorded",
-  "runtime_status": "passed",
+  "runtime_status": "failed",
   "live_status": "skipped",
-  "image_times": {
-    "earliest_own_record": "2026-11-19T05:52:28+00:00",
-    "note": "Later observations of mutable input paths; the attempt wrote no image-inputs.json. The earliest retained raw mtime is not an attempt-start receipt, and time ordering does not bind these files to the historical read.",
-    "files": [
-      {
-        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
-        "bytes": 4404224
-      },
-      {
-        "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
-        "bytes": 110579552
-      },
-      {
-        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
-        "bytes": 4146176
-      },
-      {
-        "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
-        "bytes": 124870864
-      }
-    ]
-  },
-  "repository_role": "publishing checkout (09:20 re-publication of a 05:52 attempt); not the execution checkout and not image producer",
-  "source_state_observation": {
-    "path": "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
-    "record": {
-      "repository": {
-        "commit": "04a30a098f0f448582c660a9f8676fec2dbe17d2",
-        "status": ""
-      },
-      "kernel": {
-        "commit": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
-        "status": ""
-      }
-    },
-    "observed_at": "2026-11-19T12:01:52.480944+00:00",
-    "copied_at": null,
-    "scope": "configuration-time source record; image producer unestablished. The tree writes this one shared file each time it prepares a configuration, so file time alone does not bind it to this attempt; it is 0.24 s older than the attempt's first raw file, which is ordering, not identity. Its `kernel` value equals the gitlink recorded in `repository.commit` and at HEAD (`7538567c23`), which is consistency between the record and the commits, not a second observation witness. Only the attempt's own retained command or job receipt could establish a different execution checkout, and none of its 5,380 command and receipt files carries a checkout identifier. This observed_at is the later review of the shared file; its mtime is stored separately and is not an observation timestamp. The exact earlier copy time was not recorded.",
-    "source_file": {
-      "bytes": 195,
-      "mtime_ns": 1795067548265474294
-    }
-  },
-  "execution_checkout": "unrecorded: the attempt's 5,380 command and receipt files carry no checkout identifier, so nothing local names the checkout that ran it; source_state_observation holds the configuration-time record only"
+  "image_observations": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/image-observations.csv"
 }

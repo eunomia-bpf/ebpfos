@@ -50,7 +50,7 @@
     "/workspaces/store/trees/edit-loop-native/inputs/export/batch-016/objects/functions.csv",
     "/workspaces/store/trees/edit-loop-native/inputs/export/batch-017/objects/functions.csv"
   ],
-  "verdicts": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "verdicts": "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
   "boot": {
     "workloads": [
       {
@@ -134,5 +134,8 @@
   "live_notes": [
     "aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image has no aot live arm; number 5 keeps the runtime path's answer, and the aot path's number stays unknown for this configuration, not zero",
     "number 5 comes from the runtime path: the aot live arm did not run on this image"
-  ]
+  ],
+  "verification_census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
+  "verdict_fallback": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "source_state_observation": null
 }
