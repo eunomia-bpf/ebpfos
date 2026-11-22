@@ -10847,3 +10847,7 @@ same persistent incremental proof tree.
 ## Coordinator 2026-11-22 03:05 UTC: formal bridges marked not needed
 
 Operator: "kops 这直接停掉, 并且标注不需要搞了." Not needed, no further work: the JIT byte emission and frame/displacement derivations, LLVM, ELF loading, the verifier C code, context switch, instruction caches, translation validation, allocators and root discovery. The paper names them as trusted-base assumptions. KOPS continues only with the four claims of the abstract on one concurrent model (prompt.md of 03:10), then the mapping table, then "formal claims done".
+
+## Coordinator 2026-11-22 03:30 UTC: standalone obligation checker, outside the pipeline
+
+Operator: "我们是不是也要自己实现一部分额外的 verify?", then "你可以实现, 但不要急着接入 pipeline". KOPS task 3 (after the four theorems and the mapping table): a standalone checker of the changed-version obligations the theorems take as premises, run by hand, reporting only. No pipeline, loader, verifier or kernel change.
