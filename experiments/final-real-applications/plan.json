@@ -598,8 +598,8 @@
    "step": "2b/2c",
    "group": "heavy",
    "memory_gib": 40,
-   "priority": 20,
-   "status": "prepared; no guest executed",
+   "priority": 10,
+   "status": "queued same-source code-generation scope control; not a different RT scheduling algorithm",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -671,7 +671,12 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
-   }
+   },
+   "queue": {
+    "job": "1998",
+    "receipt": "/workspaces/store/queue/job-1998/trials/1795351950826831343/receipt.json"
+   },
+   "scope_boundary": "Unroll-count4 changes code generation only. Scoped control can measure binding/observations, not PREEMPT_RT semantics or an improved scheduling policy."
   },
   {
    "id": "ext4-control-native",
