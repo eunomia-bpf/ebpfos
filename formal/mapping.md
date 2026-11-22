@@ -3309,8 +3309,9 @@ to the original source EXIT and same-global caller continuation, preserving the
 actual body's R0..R5 values. No full concrete correspondence gap is closed.
 
 Focused Core.X86Saved/Instances.EBPFOS.NativeFrameJIT --wfail PASS on existing
-Lean4.19.0 with ELAN_HOME=/workspaces/elan. Full committed-source confirmation
-is recorded after the queued build. Adds 18 theorems (16 X86Saved, 2 NativeFrameJIT),
+Lean4.19.0 with ELAN_HOME=/workspaces/elan. Full committed-source
+job1141 / trial1795305814054635947 on 0bdd92a650 PASS: 164 targets,
+returncode 0, before push. Adds 18 theorems (16 X86Saved, 2 NativeFrameJIT),
 total 162 Lean files / 1579 theorem and lemma declarations. No third-party
 libraries, project axioms or sorry; no runtime check/gate/refusal/fence, image/
 kernel/native/guest/census build or run, paper/design edit, audit or extra lane.
@@ -3336,7 +3337,7 @@ All rows use those focused targets and the full Replacement proof build.
 | `X86Saved.interleaved_unwritten_run` | same | Every infinite field/physical turn retains unused register. | Same run and initial destination property; no actual context-switch proof. |
 | `X86Saved.physical_restore` | same | Fetched STOREs/body/LOADs derive saved words and physical restore effects. | Named images/addresses/writers/frame contract; no Saved-word postcondition premise. |
 | `EBPFOS.NativeFrameJIT.call_frame_callee_registers` | `Instances/EBPFOS/NativeFrameJIT.lean` | Actual CALL/header supply original caller R6..R9 bits at save entry. | Ordinary header endpoint; later real stack-allocation prefix remains separate. |
-| `EBPFOS.NativeFrameJIT.physical_callee_execution` | same | Every compact used-mask yields one actual save/body/restore execution and all four initial callee-register bits. | Slot/image/type-free frame meaning, actual body Ready/writers and static unused-destination evidence; source EXIT glue remains open. |
+| `EBPFOS.NativeFrameJIT.physical_callee_execution` | same | Every compact used-mask yields one actual save/body/restore execution and all four initial callee-register bits. | Resolved slot meanings/images, actual body Ready/writers and static unused-destination evidence; source EXIT glue remains open. |
 
 ## Current correspondence (2026-11-21; model statements unchanged)
 

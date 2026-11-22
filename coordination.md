@@ -10251,3 +10251,44 @@ testedbc6f8d691f. Full1140/trial1795305164611098768 on8f070a1c0d PASS rc0
 beforepush, same incremental tree. The attempted push of the pre-rebase hash
 was rejected as non-fast-forward while rebase was unresolved; remote unchanged.
 No foreign paper, kernel or raw measurement file was edited to resolve it.
+
+## KOPS: physical callee saves/body/restore, 2026-11-22
+
+Source0bdd92a650 adds18theorems (16Core.X86Saved/2EBPFOS.NativeFrameJIT),
+total162Leanfiles/1579theorem/lemma declarations. New general X86Saved reuses
+EXISTING X86Load.Slot/X86Program instruction lists/run/trace/fetched physical
+steps; no second interpreter/memory/scheduler or product path. Owner STOREs
+establish saved values despite arbitrary old owner FIFO entries, with explicit
+alias/value consistency and resolved frame slots. Finite/infinite actual
+physical TSO histories, including WithIdle and other CPU events/owner flushes,
+retain those values under original other-CPU isolation and all new writers
+avoiding saved cells. No initial/final empty FIFO or fairness/drain promise.
+Restore LOADs refresh the SAME physical byte view and reuse old snapshot
+restore_registers; saved-word facts are DERIVED from actual saves/body, not
+supplied as a desired post-body Saved relation. Actual save/restore code images,
+Fits/Separated/address bindings remain named compiler/frame contracts.
+Unwritten describes real field instruction destinations; finite/infinite old
+interleaved histories derive unused-register retention from initial code.
+NativeFrameJIT.physical_callee_execution covers EVERY existing compact used-mask:
+selected registers load actual prefix values, unused registers are framed from
+actual body destinations. One fetched STORE/body/LOAD physical execution derives
+all R6..R9 save-entry bits, actual final memory/flags/PC and other-register frame.
+CALL/header effects independently derive initial caller R6..R9 bits. Ordinary
+incoming-RBP area only; realignment/R12 ordering/stack allocation, emitted-code/
+used-mask binding and local-stack RAM remain open. Original arbitrary physical
+memory concurrency is modeled; actual native context-switch implementation is
+not proved by this local-context body statement. No four post-body register
+equality premise is passed to this new ordinary-frame proof.
+Existing FrameGlobal captured return still has its ABI interface. Next join
+actual restore LOADs plus LEAVE/RET to source EXIT from the body relation BEFORE
+restoration. Source EXIT restores saved registers atomically; do not require
+old source/body relatedness at native AFTER-LOAD intermediate state. Preserve
+actual body R0..R5. Full recursive/global/native/compiler/cache/fault bridge
+and five full concrete correspondence gaps remain open.
+Focused Core.X86Saved/Instances.EBPFOS.NativeFrameJIT --wfail PASS; full
+committed-source1141/trial1795305814054635947 on0bdd92a650 PASS164targets
+rc0 beforepush (existing Lean4.19.0/ELAN_HOME=/workspaces/elan). Root import,
+mapping18code/test/gap rows andcode-map updated. Foreign kernel difference
+untouched/excluded. No thirdparty/projectaxiom/sorry, runtimecheck/gate/refusal/
+fence, image/kernel/native/guest/census build/run, design/paper edit, audit or
+extra lane. No new case5 semantic argv supplied; no measurement rerun.
