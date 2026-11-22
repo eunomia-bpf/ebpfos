@@ -335,9 +335,38 @@ def case_results(out, tree, manifest, case):
               'success; missing throughput and actual trusted loads remain explicit.')
 
 
+def correctness_results(out, raw):
+    """Keep the existing case comparison and registered-counter observations."""
+    rows = list(csv.DictReader((raw/'results.csv').open()))
+    write_csv(out/'results.csv', rows)
+    for name in ('differences.csv', 'unpaired.csv', 'incomplete.json', 'images.json'):
+        if (raw/name).exists():
+            shutil.copyfile(raw/name, out/name)
+    programs = []
+    for arm in ('native', 'aot'):
+        folder = raw/arm/'run'
+        path = folder/'program-counts.jsonl.gz'
+        samples = [json.loads(line) for line in gzip.decompress(path.read_bytes()).decode().splitlines()]
+        last = samples[-1] if samples else {}
+        enabled = folder/'bpf-stats-enable.rc.gz'
+        programs.append(dict(arm=arm, samples=len(samples),
+            stats_enable_rc=gzip.decompress(enabled.read_bytes()).decode().strip() if enabled.exists() else None,
+            positive_named_definitions_observed=len(last.get('positive_named_definitions_observed', [])),
+            total_executed_definitions=last.get('total_executed_definitions'),
+            observation_errors=sum(len(sample.get('errors', [])) for sample in samples)))
+    write_csv(out/'executed-counts.csv', programs)
+    return dict(raw=str(raw), cases=len(rows), compared=sum(r['compared']=='True' for r in rows),
+        same=sum(r['same']=='True' for r in rows),
+        native_returncodes=dict(Counter(r['native_rc'] for r in rows)),
+        aot_returncodes=dict(Counter(r['aot_rc'] for r in rows)),
+        program_observations=programs,
+        scope='Existing producer verdict comparison; matching failure/skip outcomes count as identical. '
+              'Registered counters leave the complete static-AOT execution total unknown.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results', 'correctness-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -356,6 +385,8 @@ def main():
         summary = application_results(args.out, args.tree, args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
+    elif args.mode == 'correctness-results':
+        summary = correctness_results(args.out, args.tree/'raw'/args.run)
     else:
         summary = globals()[args.mode.replace('-', '_')](args.out, args.jobs)
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
