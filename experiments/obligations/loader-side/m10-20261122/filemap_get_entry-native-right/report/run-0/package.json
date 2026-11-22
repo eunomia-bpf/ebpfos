@@ -1,0 +1,15 @@
+{
+  "id": "M10/filemap_get_entry/native/right",
+  "scope": "right",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared/files.json",
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "filemap_get_entry",
+      "entry": "filemap_get_entry",
+      "tier": "auto",
+      "table_only": false
+    }
+  ],
+  "package_diagnostics": []
+}

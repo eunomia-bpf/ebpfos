@@ -1,0 +1,15 @@
+{
+  "id": "M10/alloc_pid/native/right",
+  "scope": "right",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-allocpid-20261116/candidate/kernel/pid.c/prepared/files.json",
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "alloc_pid",
+      "entry": "alloc_pid",
+      "tier": "auto",
+      "table_only": false
+    }
+  ],
+  "package_diagnostics": []
+}

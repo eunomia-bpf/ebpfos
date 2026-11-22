@@ -1,0 +1,7 @@
+# Retained M10 component obligations
+
+Question: what does the standalone checker establish for the four actual retained M10 candidate packages, by image and scope?
+
+Independent host jobs2000–2015 run the VERIFY lane's manual checker on the real alloc_pid, filemap_get_entry, inet_hash_connect and loop_add candidate files.json maps named by pair-four-refresh-20261116/pair.json, for Native/AOT and left/right scope descriptions. The historical final-AOT scope run1812 provides publication/restoration/execution observations, referenced in every state description. It supplies neither a current coherent binding snapshot nor a complete Native binding-state inventory. Missing dependencies, layouts, source effects, policy, active/queued work and provider retirement are left unknown. The reports do not invent snapshot, complete-inventory or policy facts from workload success.
+
+All16 jobs return0, CC/LD/AR0/0/0, no build or guest. The160 obligation rows contain0 discharged and160 open. Each report/run-0 keeps the parsed actual producer entries and consumed metadata alongside named premises and detailed open reasons. results.csv aggregates the per-version/image/scope rows for VERIFY. These open rows are missing proof evidence, not160 runtime failures or admission refusals. Historical16-phase trusted execution remains the separate published M10 outcome; this command changes neither it nor the product pipeline. Exact commands and CLI --help previews are in plan.json.

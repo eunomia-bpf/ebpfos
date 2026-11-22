@@ -1,0 +1,15 @@
+{
+  "id": "M10/loop_add/aot/right",
+  "scope": "right",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-loop_add-20261116/candidate/drivers/block/loop.c/prepared/files.json",
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "loop_add",
+      "entry": "loop_add",
+      "tier": "auto",
+      "table_only": false
+    }
+  ],
+  "package_diagnostics": []
+}

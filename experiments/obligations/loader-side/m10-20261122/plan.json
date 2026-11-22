@@ -15,10 +15,16 @@
         "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2000",
         "receipt": "/workspaces/store/queue/job-2000/trials/1795352173698624727/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -35,10 +41,16 @@
         "experiments/obligations/loader-side/m10-20261122/alloc_pid-native-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2001",
         "receipt": "/workspaces/store/queue/job-2001/trials/1795352174460385988/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -55,10 +67,16 @@
         "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2002",
         "receipt": "/workspaces/store/queue/job-2002/trials/1795352175280969450/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -75,10 +93,16 @@
         "experiments/obligations/loader-side/m10-20261122/alloc_pid-aot-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2003",
         "receipt": "/workspaces/store/queue/job-2003/trials/1795352176060348015/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -95,10 +119,16 @@
         "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2004",
         "receipt": "/workspaces/store/queue/job-2004/trials/1795352176820233036/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -115,10 +145,16 @@
         "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-native-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2005",
         "receipt": "/workspaces/store/queue/job-2005/trials/1795352177584157348/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -135,10 +171,16 @@
         "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2006",
         "receipt": "/workspaces/store/queue/job-2006/trials/1795352178340924709/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -155,10 +197,16 @@
         "experiments/obligations/loader-side/m10-20261122/filemap_get_entry-aot-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2007",
         "receipt": "/workspaces/store/queue/job-2007/trials/1795352179110823393/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -175,10 +223,16 @@
         "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2008",
         "receipt": "/workspaces/store/queue/job-2008/trials/1795352179862517996/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -195,10 +249,16 @@
         "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-native-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2009",
         "receipt": "/workspaces/store/queue/job-2009/trials/1795352180614599728/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -215,10 +275,16 @@
         "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2010",
         "receipt": "/workspaces/store/queue/job-2010/trials/1795352181352452229/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -235,10 +301,16 @@
         "experiments/obligations/loader-side/m10-20261122/inet_hash_connect-aot-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2011",
         "receipt": "/workspaces/store/queue/job-2011/trials/1795352182095217531/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -255,10 +327,16 @@
         "experiments/obligations/loader-side/m10-20261122/loop_add-native-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2012",
         "receipt": "/workspaces/store/queue/job-2012/trials/1795352182851307693/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -275,10 +353,16 @@
         "experiments/obligations/loader-side/m10-20261122/loop_add-native-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2013",
         "receipt": "/workspaces/store/queue/job-2013/trials/1795352183612743979/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -295,10 +379,16 @@
         "experiments/obligations/loader-side/m10-20261122/loop_add-aot-left/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2014",
         "receipt": "/workspaces/store/queue/job-2014/trials/1795352184372291797/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     },
     {
@@ -315,10 +405,16 @@
         "experiments/obligations/loader-side/m10-20261122/loop_add-aot-right/report"
       ],
       "dry_run_returncode": 0,
-      "status": "queued standalone report; no guest or build",
+      "status": "completed standalone report",
       "queue": {
         "job": "2015",
         "receipt": "/workspaces/store/queue/job-2015/trials/1795352185121914833/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
       }
     }
   ]
