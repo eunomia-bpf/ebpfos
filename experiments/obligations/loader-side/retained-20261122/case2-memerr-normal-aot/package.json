@@ -1,0 +1,13 @@
+{
+  "id": "case2-memerr-normal-aot",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-memerr-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+  "verdict": {
+    "csv": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/final-verdicts-20261122/results.csv",
+    "where": {
+      "version": "case2-memerr-normal",
+      "image": "aot"
+    },
+    "field": "status",
+    "entry_field": "function"
+  }
+}

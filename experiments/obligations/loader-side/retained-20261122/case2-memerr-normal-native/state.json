@@ -1,0 +1,7 @@
+{
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+  "observation_sources": [
+    "experiments/usecases/uc2-agent-self-change/final-verdicts-20261122/results.csv"
+  ],
+  "observation_limit": "Normal-load verdict cohort captures no binding-state snapshot, scope policy or complete lifecycle inventories. Missing facts remain unknown; historical trusted execution is separate."
+}

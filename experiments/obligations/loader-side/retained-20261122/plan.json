@@ -1,0 +1,175 @@
+{
+  "scope": "Manual standalone reports of actual retained case2 packages. Missing image/binding/source facts stay open; no loader or product pipeline invokes this tool.",
+  "jobs": [
+    {
+      "id": "case2-memerr-normal-native",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-memerr-normal-native/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-memerr-normal-native/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-memerr-normal-native/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-memerr-normal-aot",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-memerr-normal-aot/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-memerr-normal-aot/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-memerr-normal-aot/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-scalar-normal-native",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-scalar-normal-native/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-scalar-normal-native/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-scalar-normal-native/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-scalar-normal-aot",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-scalar-normal-aot/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-scalar-normal-aot/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-scalar-normal-aot/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-frame-overrun-normal-native",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-frame-overrun-normal-native/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-frame-overrun-normal-native/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-frame-overrun-normal-native/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-frame-overrun-normal-aot",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-frame-overrun-normal-aot/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-frame-overrun-normal-aot/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-frame-overrun-normal-aot/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-uninit-slot-normal-native",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-uninit-slot-normal-native/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-uninit-slot-normal-native/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-uninit-slot-normal-native/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-uninit-slot-normal-aot",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-uninit-slot-normal-aot/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-uninit-slot-normal-aot/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-uninit-slot-normal-aot/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-logic-normal-native",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-logic-normal-native/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-logic-normal-native/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-logic-normal-native/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    },
+    {
+      "id": "case2-logic-normal-aot",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/retained-20261122/case2-logic-normal-aot/package.json",
+        "--state",
+        "experiments/obligations/loader-side/retained-20261122/case2-logic-normal-aot/state.json",
+        "--out",
+        "experiments/obligations/loader-side/retained-20261122/case2-logic-normal-aot/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "exact CLI with --help; standalone tool has no dry-run option; no build or guest",
+      "status": "prepared"
+    }
+  ]
+}
