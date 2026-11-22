@@ -80,16 +80,42 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--timeout', type=int, default=40)
+    parser.add_argument('--cases', type=Path, help='reuse retained kst/<name> binaries without building')
+    parser.add_argument('--cases-archive', type=Path, help='reuse kst/ binaries in a retained gzip cpio guest archive')
+    parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--arms', default='native,aot',
                         help='arms to boot; a run of one arm reports its return codes and '
                              'writes no differences, because agreement needs both')
     args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(cases=str(args.cases), cases_archive=str(args.cases_archive),
+                              arms=args.arms, out=str(args.out), build=False if args.cases or args.cases_archive else 'source mode not executed')))
+        return
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    binaries = build()
-    names = [label(path) for path in binaries]
+    if args.cases_archive:
+        retained = out/'retained-cases'
+        retained.mkdir(parents=True, exist_ok=True)
+        with gzip.open(args.cases_archive, 'rb') as source:
+            # Use the original input archive, rather than compiling another suite.
+            # gzip.GzipFile is a wrapper; stream its decoded bytes to cpio.
+            with subprocess.Popen(['cpio', '-idm', '--quiet', '--no-absolute-filenames', './kst/*', 'kst/*'],
+                                  cwd=retained, stdin=subprocess.PIPE) as unpack:
+                import shutil
+                shutil.copyfileobj(source, unpack.stdin)
+                unpack.stdin.close()
+                if unpack.wait():
+                    raise subprocess.CalledProcessError(unpack.returncode, unpack.args)
+        args.cases = retained
+    if args.cases:
+        binaries = sorted(p for p in (args.cases/'kst').iterdir() if p.is_file())
+        names = [p.name for p in binaries]
+    else:
+        binaries = build()
+        names = [label(path) for path in binaries]
     files = {'kst/'+name: path for name, path in zip(names, binaries)}
-    script = launch(names, args.timeout)
+    from experiments.perf.attribution.applications import observed_launch
+    script = observed_launch(launch(names, args.timeout))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]
     unknown = set(arms) - {'native', 'aot'}

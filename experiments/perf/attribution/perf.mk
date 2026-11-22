@@ -1,6 +1,11 @@
 # PERF uses the shared tree runner; these targets do not rebuild Source.
 # MAKEFILES=$PWD/experiments/perf/attribution/perf.mk is read before tree.mk.
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+.PHONY: perf-real-applications
+perf-real-applications:
+	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN) \
+	 --applications /workspaces/store/apps/static --apps $(PERF_REAL_APP) --database postgres \
+	 --pairs 10 --warmup 5 --duration 30 --redis-requests 1000000 --cpus 0-3 --pin-vcpus
 .PHONY: perf-case1-config perf-case1-throughput
 # Retained components and userspace binary; these targets perform no codegen.
 perf-case1-config:

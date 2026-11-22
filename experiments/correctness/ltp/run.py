@@ -141,7 +141,13 @@ def main():
     parser.add_argument('--arms', default='native,aot',
                         help='arms to boot; a run of one arm reports its return codes and '
                              'writes no differences, because agreement needs both')
+    parser.add_argument('--dry-run', action='store_true', help='list retained test inputs; no build or guest')
     args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(cases=str(args.cases), arms=args.arms,
+            binaries=[str(p) for p in sorted((args.cases/'ltp').iterdir()) if p.is_file()] if args.cases else [],
+            build=False if args.cases else 'source mode not executed', out=str(args.out))))
+        return
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if args.cases:
@@ -180,7 +186,8 @@ def main():
         gzipped.write_bytes(gzip.compress(config.read_bytes()))
         files['proc/config.gz'] = gzipped
     files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
-    script = launch(names, args.timeout)
+    from experiments.perf.attribution.applications import observed_launch
+    script = observed_launch(launch(names, args.timeout))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]
     unknown = set(arms) - {'native', 'aot'}
