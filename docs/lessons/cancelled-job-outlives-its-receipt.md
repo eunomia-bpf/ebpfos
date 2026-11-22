@@ -182,3 +182,5 @@ TERM to that owned process group stopped all three; their absence was
 confirmed and all original trial/run files stayed. After canceling a job,
 inspect its actual owned descendants as well as its receipt; queue removal
 alone does not stop those descendants.
+
+2026-11-22 08:23 UTC recurrence: cancelling marker-waiting component preparation1948 left its Python608881 reparented toPID1 with PGID608881 even though the trial receipt returned1/Killed. It had not seen04 restored or compiled anything. SentTERM to that own group, preserving raw, before independently submitting corrected1953. Replacement avoids the already-imported toolchain.path call; queued1949 loads the corrected source. A completed cancellation receipt alone still does not establish that its Python or make descendants ended.

@@ -48,3 +48,11 @@ host-test,1939,0,1 passed in3.72s,/workspaces/store/queue/job-1939/trials/179533
 prepare-load-map,1940,0,168 entries from raw only no object rewrite,/workspaces/store/queue/job-1940/trials/1795333428721852884/worker.log
 host-test,1941,0,1 passed in3.85s,/workspaces/store/queue/job-1941/trials/1795333429850833818/worker.log
 make-preview,real-fixes-final-isolation,0,CC0 LD0 AR0 raw-only inputs,results/dry-real-fixes-final-isolation-queue-20261122.log
+host-test,1945,0,1 passed0.10s changed private providers; node replaces timestamp-only test,/workspaces/store/queue/job-1945/trials/1795335487877306028
+source-diff,1946,0,164 records41files73changed1release-missing; header unobserved,/workspaces/store/queue/job-1946/trials/1795335507610544035
+source-diff,1947,0,1 record1changed driver; header unobserved,/workspaces/store/queue/job-1947/trials/1795335508410943843
+queued,applications-nginx,,job1950 marker04 priority30,/workspaces/store/queue/job-1950/trials/1795335715809015311
+queued,applications-database,,job1951 marker04 priority30,/workspaces/store/queue/job-1951/trials/1795335716576483591
+queued,applications-redis,,job1952 marker04 priority30,/workspaces/store/queue/job-1952/trials/1795335717327249645
+queued,prepare-ext4,,job1953 marker04 priority20,/workspaces/store/queue/job-1953/trials/1795335788688939568
+queued,prepare-virtio-net,,job1949 marker04 priority20,/workspaces/store/queue/job-1949/trials/1795335583212613253

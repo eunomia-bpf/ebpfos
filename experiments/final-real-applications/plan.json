@@ -13,7 +13,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 30,
-   "status": "prepared; no guest executed",
+   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -122,7 +122,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
-   }
+   },
+   "queue_job": 1950,
+   "queue_trial": "1795335715809015311",
+   "request": "/workspaces/store/queue/job-1950/trials/1795335715809015311/request.json"
   },
   {
    "id": "applications-database",
@@ -130,7 +133,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 30,
-   "status": "prepared; no guest executed",
+   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -239,7 +242,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
-   }
+   },
+   "queue_job": 1951,
+   "queue_trial": "1795335716576483591",
+   "request": "/workspaces/store/queue/job-1951/trials/1795335716576483591/request.json"
   },
   {
    "id": "applications-redis",
@@ -247,7 +253,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 30,
-   "status": "prepared; no guest executed",
+   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -356,7 +362,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
-   }
+   },
+   "queue_job": 1952,
+   "queue_trial": "1795335717327249645",
+   "request": "/workspaces/store/queue/job-1952/trials/1795335717327249645/request.json"
   },
   {
    "id": "prepare-ext4",
@@ -364,7 +373,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "independent queued marker-aware upstream component preparation; no header/live result yet",
+   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -465,9 +474,16 @@
     "v7.1.4"
    ],
    "application_path": "Redis SET append-only buffered writes on ext4 plus HTTP reads",
-   "queue_job": 1948,
-   "queue_trial": "1795335582466195030",
-   "request": "/workspaces/store/queue/job-1948/trials/1795335582466195030/request.json"
+   "queue_job": 1953,
+   "queue_trial": "1795335788688939568",
+   "request": "/workspaces/store/queue/job-1953/trials/1795335788688939568/request.json",
+   "queue_history": [
+    {
+     "job": 1948,
+     "trial": "1795335582466195030",
+     "status": "Killed before marker; already imported old toolchain.path route; orphan PGID608881 terminated; raw preserved"
+    }
+   ]
   },
   {
    "id": "prepare-virtio-net",
@@ -475,7 +491,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "independent queued marker-aware upstream component preparation; no header/live result yet",
+   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"

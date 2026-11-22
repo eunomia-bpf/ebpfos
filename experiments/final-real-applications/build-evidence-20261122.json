@@ -1460,5 +1460,75 @@
   "LD": 0,
   "AR": 0,
   "worker_log_counts": null
+ },
+ "completed_20261122_0824": {
+  "1931": {
+   "trial": "1795321394861693790",
+   "returncode": 0,
+   "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  },
+  "1943": {
+   "trial": "1795334917741481747",
+   "returncode": 1,
+   "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  },
+  "1944": {
+   "trial": "1795335002330672159",
+   "returncode": 0,
+   "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  },
+  "1945": {
+   "trial": "1795335487877306028",
+   "returncode": 0,
+   "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  },
+  "1946": {
+   "trial": "1795335507610544035",
+   "returncode": 0,
+   "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  },
+  "1947": {
+   "trial": "1795335508410943843",
+   "returncode": 0,
+   "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+   }
+  }
+ },
+ "upstream_preparation": {
+  "active_jobs": [
+   1953,
+   1949
+  ],
+  "old_job": 1948,
+  "compiler_tools": "tree/compiler/native-component and version-object directly; no toolchain.path/CMake/Ninja; changed component emission only",
+  "preview_counts": {
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  },
+  "worker_counts": null
  }
 }
