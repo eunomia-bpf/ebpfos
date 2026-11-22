@@ -4064,6 +4064,88 @@ Full committed-source job1151 / trial1795312144644542117 on 6116837fad
 PASS: 165 targets, returncode 0, 2026-11-22 01:49:05–01:49:11 UTC,
 same incremental tree. Exact own request/receipt/worker confirmed before push.
 
+## Signed-16-bit raw field body, including negative offsets (2026-11-22)
+
+The existing aligned-64 field fragment now covers the full bpf_insn.off range
+[-32768,32767]. The old Signed-16 JIT displacement theorem alone was not used
+to claim raw negative-offset correspondence. New proof-only SignedLoadCertificate/
+SignedStoreCertificate bind canonical raw 0x79/0x7b operands, offset.toInt,
+the original 64-bit modular base-plus-signExtend address, and the ORIGINAL
+typed-field certificate. The existing finite cell supplies word alignment and
+extent via NativeCells.address_aligned. These contracts do not infer pointer
+provenance, target lifetime, verifier acceptance, mapped memory or compiler
+output from raw bits. No production check or code path was introduced.
+
+signed_load_encodable/signed_store_encodable prove that every BitVec16 offset
+and finite BPF register operand fits the original bpfel codec, including the
+negative endpoints. FieldJIT.load16/store16 are instruction annotations over
+the OLD FieldProgram.Instruction and OLD displacement/operand encoder.
+The old Nat load/store helpers specialize those annotations. load16_bytes/
+store16_bytes bind their native bytes to the original emittedBytes spelling.
+certified_load16_resolved/certified_store16_resolved derive the actual native
+effective address from the source certificate and displacement_value, with
+no post-address assumption. Global-step and store-writer results then use the
+original GlobalStep and typed-store theorem. Source arithmetic is modular
+Word64 arithmetic, matching the existing native model; the field still has
+the explicitly certified finite aligned address and authority/type evidence.
+
+The original positive certificates and all their public theorem statements
+remain available. load_certificate16/store_certificate16 prove they imply
+the new signed contracts using their ORIGINAL no-wrap bounds. Old positive
+address/global-step/writer helpers now delegate to the common signed proof.
+CertifiedStep and ByteStep each still have ONE load and ONE store constructor,
+now load16/store16 over BitVec16. Their old .load/.store creation names are
+thin specialization theorems with the prior positive arguments. Thus positive
+and negative cases share one physical consume/advance implementation and one
+erasure path; no separate signed execution model was added.
+
+load16_fetched/store16_fetched derive the canonical actual source bytes from
+the signed certificate on Scalar.instructionAt at the SAME actual cursor.
+Existing byte erasure, typed writers, cursor extent/positions, finite/infinite
+captured refinements and captured_migrating_roundtrip all build for that
+widened relation. The roundtrip's premises and results are unchanged, while
+its byte-bound body now admits signed negative offsets. The SAME source
+artifact, actual original owner publication, source/history matching, exact
+native prefix/destination suffix, returned global relation/readiness and
+capture records remain. No independent body-writer/address/post-register
+oracle was added.
+
+Scope remains aligned 64-bit word fields. This does not establish private
+local-stack RAM correspondence merely because a negative displacement is now
+supported. Actual verifier-to-certificate extraction, LLVM/JIT C emission and
+relocations, real context-switch code, extended frame prefixes, faults and
+I-cache remain external obligations. Initial artifact/annotation/image,
+authority/type/live-target, code/slot writer and actual original-fence premises
+remain explicit. The five full concrete gaps remain open; these certificates
+are proof inputs, never new gates or runtime pointer checks.
+
+Focused Instances.EBPFOS.TypedFields/FieldJIT/FrameGlobal/FrameRoundTrip
+--wfail PASS with existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Adds 17
+instance theorems (including four compatibility creation adapters), total
+163 Lean files / 1659 theorem+lemma declarations. Full committed-source
+validation follows before publication. All rows use these focused targets and
+the complete Replacement build.
+
+| Theorem | Code | Proved connection | Remaining gap or premise |
+|---|---|---|---|
+| `EBPFOS.TypedFields.signed_load_encodable` | `Instances/EBPFOS/TypedFields.lean` | Every signed16 LOAD offset with finite BPF operands fits the original raw codec. | Codec width property; actual source bytes still required. |
+| `EBPFOS.TypedFields.signed_store_encodable` | same | Same for every signed16 STORE offset. | No verifier or compiler acceptance inferred. |
+| `EBPFOS.FieldJIT.load16_bytes` | `Instances/EBPFOS/FieldJIT.lean` | Signed LOAD annotation emits the original JIT-fragment bytes. | Transcribed encoder/image binding; actual JIT C correspondence external. |
+| `EBPFOS.FieldJIT.store16_bytes` | same | Signed STORE annotation emits the original JIT-fragment bytes. | Same emitted-image obligation. |
+| `EBPFOS.FieldJIT.load_certificate16` | same | Original positive LOAD certificate specializes the signed contract. | Original positive no-wrap/address/type evidence retained. |
+| `EBPFOS.FieldJIT.store_certificate16` | same | Original positive STORE certificate specializes the signed contract. | Original authority/type/value evidence retained. |
+| `EBPFOS.FieldJIT.certified_load16_resolved` | same | Signed source base/displacement binds the actual native LOAD address. | Raw signed certificate, original register map and finite cell meaning. |
+| `EBPFOS.FieldJIT.certified_store16_resolved` | same | Same for the actual native STORE address. | No desired native address provided separately. |
+| `EBPFOS.FieldJIT.load16_global_step` | same | Signed raw LOAD certificate constructs the original global field step. | Head/annotation and original Ready/native image supplied by caller. |
+| `EBPFOS.FieldJIT.store16_global_step` | same | Signed raw STORE certificate constructs the original global field step. | Original active-code writer rely remains explicit. |
+| `EBPFOS.FieldJIT.store16_written_typed` | same | Original field/source register types derive the actual signed STORE's typed writer. | Genuine source certificate and register liveness/types, not a tier label. |
+| `EBPFOS.FieldJIT.CertifiedStep.load` | same | Prior positive creation API specializes the common signed LOAD step. | Compatibility adapter, not a second implementation. |
+| `EBPFOS.FieldJIT.CertifiedStep.store` | same | Prior positive creation API specializes the common signed STORE step. | Same original code/type conditions. |
+| `EBPFOS.FieldJIT.load16_fetched` | same | Certificate on the actual decoded cursor instruction derives signed raw LOAD bytes. | Same immutable source image/cursor/certificate. |
+| `EBPFOS.FieldJIT.store16_fetched` | same | Same for signed raw STORE bytes. | No independent raw instruction substituted. |
+| `EBPFOS.FieldJIT.ByteStep.load` | same | Prior positive byte-step API enters the same signed LOAD relation. | Old source image/address/type evidence preserved. |
+| `EBPFOS.FieldJIT.ByteStep.store` | same | Prior positive byte-step API enters the same signed STORE relation. | Original register/code/type relies preserved. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.

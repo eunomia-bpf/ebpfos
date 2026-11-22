@@ -10597,3 +10597,29 @@ foreign kernel checkout untouched.
 Full committed-source job1151 / trial1795312144644542117 on6116837fad
 PASS165targets rc0,01:49:05–01:49:11UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+
+## KOPS: full signed16 field offsets in the byte-bound roundtrip, 2026-11-22
+
+Added 17 instance theorems (four compatibility creation adapters included),
+163 Lean files /1659 theorem+lemma. Full raw signed16 offsets [-32768,32767]
+now flow from canonical 79/7b source operands and original typed certificates
+through the existing JIT displacement/encoding, derived effective address,
+actual global step and typed STORE writer. Alignment/extent comes from the
+original finite cell; base/address arithmetic is original modular Word64.
+Signed certificates are proof inputs, not runtime checks or verifier claims.
+Existing CertifiedStep/ByteStep each retain ONE load/store implementation,
+now BitVec16 load16/store16. Original positive .load/.store creation APIs and
+positive certificates specialize that common path; old positive global/address/
+writer proofs now delegate to it. Actual signed raw fetches use the SAME
+instructionAt/cursor/image. Existing finite/infinite captured refinements and
+migrating roundtrip pass over the widened body relation, with unchanged source/
+native/global/capture conclusions and all original image/slot/writer/fence
+premises. No new execution model, decoder, pipeline or publication event.
+Focused EBPFOS.TypedFields/FieldJIT/FrameGlobal/FrameRoundTrip --wfail PASS;
+mapping code/test/gap rows and code-map updated. Full committed-source check
+follows. Signed offsets do not prove private stack RAM, actual verifier/
+LLVM/JIT/relocation/native-switch/fault/I-cache correspondence; five full
+concrete gaps remain open. No image/kernel/native/guest/census build/run,
+product check/gate/refusal, paper/design edit, audit, extra lane or invented
+case5 input; foreign kernel checkout untouched.

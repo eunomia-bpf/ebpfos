@@ -22,6 +22,40 @@ def StoreCertificate (raw : Scalar.Instruction) (schema : Schema) (authority : A
   address = s.registers base + offset ∧ offset < 32768 ∧ address + 8 ≤ 2^64 ∧
   address % 8 = 0 ∧ Certificate schema authority types (.store address source)
 
+/-- The original aligned word contract with the full signed bpf_insn.off.
+The finite cell supplies alignment/extent; source pointer provenance, live
+types and actual compiler/verifier correspondence remain separate evidence.
+Address arithmetic is the original modular 64-bit register arithmetic. -/
+def SignedLoadCertificate (raw : Scalar.Instruction) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (s : Machine) (destination base : Nat) (offset : BitVec 16) (cell : NativeCells.Cell) : Prop :=
+  raw = ⟨0x79, destination, base, offset.toInt, 0⟩ ∧
+  BitVec.ofNat 64 (s.registers base) + offset.signExtend 64 = NativeCells.address cell ∧
+  Certificate schema authority types (.load destination (NativeCells.address cell).toNat)
+
+def SignedStoreCertificate (raw : Scalar.Instruction) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (s : Machine) (base source : Nat) (offset : BitVec 16) (cell : NativeCells.Cell) : Prop :=
+  raw = ⟨0x7b, base, source, offset.toInt, 0⟩ ∧
+  BitVec.ofNat 64 (s.registers base) + offset.signExtend 64 = NativeCells.address cell ∧
+  Certificate schema authority types (.store (NativeCells.address cell).toNat source)
+
+theorem signed_load_encodable (target base : Fin 11) (offset : BitVec 16) :
+    Scalar.Encodable ⟨0x79, target.val, base.val, offset.toInt, 0⟩ := by
+  have lower := BitVec.le_toInt offset
+  have upper := BitVec.toInt_lt (x := offset)
+  have targetBound := target.isLt
+  have baseBound := base.isLt
+  change 0x79 < 256 ∧ target.val < 16 ∧ base.val < 16 ∧ -32768 ≤ offset.toInt ∧ offset.toInt < 32768 ∧ 0 < 2^32
+  omega
+
+theorem signed_store_encodable (source base : Fin 11) (offset : BitVec 16) :
+    Scalar.Encodable ⟨0x7b, base.val, source.val, offset.toInt, 0⟩ := by
+  have lower := BitVec.le_toInt offset
+  have upper := BitVec.toInt_lt (x := offset)
+  have sourceBound := source.isLt
+  have baseBound := base.isLt
+  change 0x7b < 256 ∧ base.val < 16 ∧ source.val < 16 ∧ -32768 ≤ offset.toInt ∧ offset.toInt < 32768 ∧ 0 < 2^32
+  omega
+
 theorem certified_pointer_load (raw : Scalar.Instruction) (schema : Schema)
     (live : Nat → Nat → Prop) (authority : Authority) (types : RegisterTypes)
     (s : Machine) (destination base offset address tag : Nat)

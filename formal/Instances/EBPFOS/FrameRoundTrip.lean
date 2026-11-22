@@ -272,8 +272,8 @@ migrations on both sides of an original issuing-CPU publication event. Source
 entry, saved frame, EXIT and destination owner are constructed. Every return
 fetch derives from initial code bytes. Raw source CALL/EXIT images and the
 existing FieldJIT.ByteStep bind the same image to the constructed source PC.
-The field certificate fragment is aligned 64-bit accesses with nonnegative
-signed-16-bit offsets. Actual context-switch implementation, compiler/JIT
+The field certificate fragment is aligned 64-bit accesses with all signed
+16-bit offsets. Actual context-switch implementation, compiler/JIT
 emission and instructions outside that fragment remain external obligations. -/
 theorem captured_migrating_roundtrip {Context : Type} (schema : Schema) (live : Nat → Nat → Prop)
     (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)

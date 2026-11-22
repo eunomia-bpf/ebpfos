@@ -76,11 +76,101 @@ theorem emitted_decode (write : Bool) (value base : Fin 11) (offset : BitVec 16)
       some (operand value base offset, (emittedBytes write value base offset).length) := by
   cases write <;> exact X86Load.decode_opcode_encoded _ _ bytes fetched
 
+def load16 (target base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) : FieldProgram.Instruction :=
+  .load target base (displacement offset) cell
+
+def store16 (source base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) : FieldProgram.Instruction :=
+  .store source base (displacement offset) cell
+
 def load (target base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) : FieldProgram.Instruction :=
-  .load target base (displacement (BitVec.ofNat 16 offset)) cell
+  load16 target base (BitVec.ofNat 16 offset) cell
 
 def store (source base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) : FieldProgram.Instruction :=
-  .store source base (displacement (BitVec.ofNat 16 offset)) cell
+  store16 source base (BitVec.ofNat 16 offset) cell
+
+theorem load16_bytes (target base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) :
+    X86Program.encode (FieldProgram.native (load16 target base offset cell)) = emittedBytes false target base offset := rfl
+
+theorem store16_bytes (source base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) :
+    X86Program.encode (FieldProgram.native (store16 source base offset cell)) = emittedBytes true source base offset := rfl
+
+/-- Original nonnegative certificates specialize the signed contract; their
+old source bounds and no-wrap address equality supply the modular equality. -/
+theorem load_certificate16 (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
+    (s : Replacement.TypedFields.Machine) (target base offset : Nat) (cell : NativeCells.Cell)
+    (certificate : TypedFields.LoadCertificate raw schema authority types s target base offset (NativeCells.address cell).toNat) :
+    TypedFields.SignedLoadCertificate raw schema authority types s target base (BitVec.ofNat 16 offset) cell := by
+  refine ⟨?_, ?_, certificate.2.2.2.2.2⟩
+  · rw [nonnegative_offset offset certificate.2.2.1]
+    exact certificate.1
+  · rw [← displacement_value, nonnegative_value offset certificate.2.2.1, ← BitVec.ofNat_add, ← certificate.2.1, BitVec.ofNat_toNat]
+    simp
+
+theorem store_certificate16 (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
+    (s : Replacement.TypedFields.Machine) (source base offset : Nat) (cell : NativeCells.Cell)
+    (certificate : TypedFields.StoreCertificate raw schema authority types s base source offset (NativeCells.address cell).toNat) :
+    TypedFields.SignedStoreCertificate raw schema authority types s base source (BitVec.ofNat 16 offset) cell := by
+  refine ⟨?_, ?_, certificate.2.2.2.2.2⟩
+  · rw [nonnegative_offset offset certificate.2.2.1]
+    exact certificate.1
+  · rw [← displacement_value, nonnegative_value offset certificate.2.2.1, ← BitVec.ofNat_add, ← certificate.2.1, BitVec.ofNat_toNat]
+    simp
+
+theorem certified_load16_resolved (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
+    (target base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) (context : X86Immediate.Machine)
+    (certificate : TypedFields.SignedLoadCertificate raw schema authority types (TypedFields.nativeView context)
+      target.val base.val offset cell) :
+    X86Load.address context (operand target base offset) = NativeCells.address cell := by
+  simpa only [TypedFields.nativeView, TypedFields.nativeRegisters, dif_pos base.isLt, BitVec.ofNat_toNat,
+    operand, X86Load.address, displacement_value] using certificate.2.1
+
+theorem certified_store16_resolved (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
+    (source base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) (context : X86Immediate.Machine)
+    (certificate : TypedFields.SignedStoreCertificate raw schema authority types (TypedFields.nativeView context)
+      base.val source.val offset cell) :
+    X86Load.address context (operand source base offset) = NativeCells.address cell := by
+  simpa only [TypedFields.nativeView, TypedFields.nativeRegisters, dif_pos base.isLt, BitVec.ofNat_toNat,
+    operand, X86Load.address, displacement_value] using certificate.2.1
+
+theorem load16_global_step (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
+    (s : X86Program.Global FieldProgram.Instruction) (cpu : Nat) (target base : Fin 11) (offset : BitVec 16)
+    (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+    (head : (s.contexts cpu).1 = load16 target base offset cell :: rest)
+    (certificate : TypedFields.SignedLoadCertificate raw schema authority types
+      (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) target.val base.val offset cell) :
+    X86Program.GlobalStep FieldProgram.native s (some (.load cpu cell (X86TSO.read s.memory cpu cell)))
+      (X86Program.consume FieldProgram.native s cpu (load16 target base offset cell) rest) :=
+  .instruction s cpu (load16 target base offset cell) rest head
+    (certified_load16_resolved raw schema authority types target base offset cell (X86Store.view s.memory cpu (s.contexts cpu).2) certificate) True.intro
+
+theorem store16_global_step (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
+    (s : X86Program.Global FieldProgram.Instruction) (cpu : Nat) (source base : Fin 11) (offset : BitVec 16)
+    (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+    (head : (s.contexts cpu).1 = store16 source base offset cell :: rest)
+    (certificate : TypedFields.SignedStoreCertificate raw schema authority types
+      (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) base.val source.val offset cell)
+    (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s))
+      (some (.store cpu cell.val ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
+    X86Program.GlobalStep FieldProgram.native s
+      (some (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source))))
+      (X86Program.consume FieldProgram.native s cpu (store16 source base offset cell) rest) :=
+  .instruction s cpu (store16 source base offset cell) rest head
+    (certified_store16_resolved raw schema authority types source base offset cell (X86Store.view s.memory cpu (s.contexts cpu).2) certificate) code
+
+theorem store16_written_typed (raw : Scalar.Instruction) (schema : Schema) (live : Nat → Nat → Prop)
+    (authority : Authority) (types : RegisterTypes) (s : X86Program.Global FieldProgram.Instruction)
+    (cpu : Nat) (source base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell)
+    (certificate : TypedFields.SignedStoreCertificate raw schema authority types
+      (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) base.val source.val offset cell)
+    (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.contexts cpu).2)) :
+    FieldProgram.scheduledWritten schema live
+      (some (.memory (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source))))) := by
+  change Accepts live (NativeCells.indexedSchema schema cell.val) ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat
+  rw [NativeCells.indexed_schema_at]
+  have accepted := Replacement.TypedFields.store_value_typed schema live authority types
+    (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) (NativeCells.address cell).toNat source.val
+    certificate.2.2 registers
+  simpa [TypedFields.nativeView, TypedFields.nativeRegisters, X86Store.view, source.isLt] using accepted
 
 theorem load_bytes (target base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) :
     X86Program.encode (FieldProgram.native (load target base offset cell)) = emittedBytes false target base (BitVec.ofNat 16 offset) := rfl
@@ -92,20 +182,18 @@ theorem certified_load_resolved (raw : Scalar.Instruction) (schema : Schema) (au
     (target base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (context : X86Immediate.Machine)
     (certificate : TypedFields.LoadCertificate raw schema authority types (TypedFields.nativeView context)
       target.val base.val offset (NativeCells.address cell).toNat) :
-    X86Load.address context (operand target base (BitVec.ofNat 16 offset)) = NativeCells.address cell := by
-  apply BitVec.eq_of_toNat_eq
-  exact TypedFields.native_load_address raw schema authority types target base _ context offset _ certificate
-    (nonnegative_value offset certificate.2.2.1)
+    X86Load.address context (operand target base (BitVec.ofNat 16 offset)) = NativeCells.address cell :=
+  certified_load16_resolved raw schema authority types target base (BitVec.ofNat 16 offset) cell context
+    (load_certificate16 raw schema authority types _ target.val base.val offset cell certificate)
 
 theorem certified_store_resolved (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
     (source base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (physical : NativeCells.Machine)
     (cpu : Nat) (context : X86Immediate.Machine)
     (certificate : TypedFields.StoreCertificate raw schema authority types
       (TypedFields.nativeView (X86Store.view physical cpu context)) base.val source.val offset (NativeCells.address cell).toNat) :
-    X86Load.address context (operand source base (BitVec.ofNat 16 offset)) = NativeCells.address cell := by
-  apply BitVec.eq_of_toNat_eq
-  exact BufferedStores.native_store_address raw schema authority types source base _ physical cpu context offset _ certificate
-    (nonnegative_value offset certificate.2.2.1)
+    X86Load.address context (operand source base (BitVec.ofNat 16 offset)) = NativeCells.address cell :=
+  certified_store16_resolved raw schema authority types source base (BitVec.ofNat 16 offset) cell (X86Store.view physical cpu context)
+    (store_certificate16 raw schema authority types _ source.val base.val offset cell certificate)
 
 theorem load_global_step (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
     (s : X86Program.Global FieldProgram.Instruction) (cpu : Nat) (target base : Fin 11) (offset : Nat)
@@ -114,10 +202,9 @@ theorem load_global_step (raw : Scalar.Instruction) (schema : Schema) (authority
     (certificate : TypedFields.LoadCertificate raw schema authority types
       (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) target.val base.val offset (NativeCells.address cell).toNat) :
     X86Program.GlobalStep FieldProgram.native s (some (.load cpu cell (X86TSO.read s.memory cpu cell)))
-      (X86Program.consume FieldProgram.native s cpu (load target base offset cell) rest) := by
-  have resolved := certified_load_resolved raw schema authority types target base offset cell
-    (X86Store.view s.memory cpu (s.contexts cpu).2) certificate
-  exact .instruction s cpu (load target base offset cell) rest head resolved True.intro
+      (X86Program.consume FieldProgram.native s cpu (load target base offset cell) rest) :=
+  load16_global_step raw schema authority types s cpu target base (BitVec.ofNat 16 offset) cell rest head
+    (load_certificate16 raw schema authority types _ target.val base.val offset cell certificate)
 
 theorem store_global_step (raw : Scalar.Instruction) (schema : Schema) (authority : Authority) (types : RegisterTypes)
     (s : X86Program.Global FieldProgram.Instruction) (cpu : Nat) (source base : Fin 11) (offset : Nat)
@@ -129,9 +216,9 @@ theorem store_global_step (raw : Scalar.Instruction) (schema : Schema) (authorit
       (some (.store cpu cell.val ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
     X86Program.GlobalStep FieldProgram.native s
       (some (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source))))
-      (X86Program.consume FieldProgram.native s cpu (store source base offset cell) rest) := by
-  exact .instruction s cpu (store source base offset cell) rest head
-    (certified_store_resolved raw schema authority types source base offset cell s.memory cpu (s.contexts cpu).2 certificate) code
+      (X86Program.consume FieldProgram.native s cpu (store source base offset cell) rest) :=
+  store16_global_step raw schema authority types s cpu source base (BitVec.ofNat 16 offset) cell rest head
+    (store_certificate16 raw schema authority types _ source.val base.val offset cell certificate) code
 
 theorem store_written_typed (raw : Scalar.Instruction) (schema : Schema) (live : Nat → Nat → Prop)
     (authority : Authority) (types : RegisterTypes) (s : X86Program.Global FieldProgram.Instruction)
@@ -140,14 +227,9 @@ theorem store_written_typed (raw : Scalar.Instruction) (schema : Schema) (live :
       (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) base.val source.val offset (NativeCells.address cell).toNat)
     (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.contexts cpu).2)) :
     FieldProgram.scheduledWritten schema live
-      (some (.memory (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source))))) := by
-  change Accepts live (NativeCells.indexedSchema schema cell.val)
-    ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat
-  rw [NativeCells.indexed_schema_at]
-  have accepted := Replacement.TypedFields.store_value_typed schema live authority types
-    (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) (NativeCells.address cell).toNat source.val
-    certificate.2.2.2.2.2 registers
-  simpa [TypedFields.nativeView, TypedFields.nativeRegisters, X86Store.view, source.isLt] using accepted
+      (some (.memory (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source))))) :=
+  store16_written_typed raw schema live authority types s cpu source base (BitVec.ofNat 16 offset) cell
+    (store_certificate16 raw schema authority types _ source.val base.val offset cell certificate) registers
 
 abbrev Global := X86Program.Global FieldProgram.Instruction
 
@@ -157,26 +239,26 @@ Authority/types are supplied source evidence, not inferred verifier acceptance.
 Environment code/type guarantees remain the ORIGINAL explicit relies. -/
 inductive CertifiedStep (schema : Schema) (live : Nat → Nat → Prop) :
     Global → Option X86Program.ScheduledEvent → Global → Prop where
-  | load (s : Global) (cpu : Nat) (raw : Scalar.Instruction) (authority : Authority) (types : RegisterTypes)
-      (target base : Fin 11) (offset : Nat)
+  | load16 (s : Global) (cpu : Nat) (raw : Scalar.Instruction) (authority : Authority) (types : RegisterTypes)
+      (target base : Fin 11) (offset : BitVec 16)
       (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
-      (head : (s.contexts cpu).1 = FieldJIT.load target base offset cell :: rest)
-      (certificate : TypedFields.LoadCertificate raw schema authority types
-        (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) target.val base.val offset (NativeCells.address cell).toNat) :
+      (head : (s.contexts cpu).1 = FieldJIT.load16 target base offset cell :: rest)
+      (certificate : TypedFields.SignedLoadCertificate raw schema authority types
+        (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) target.val base.val offset cell) :
       CertifiedStep schema live s (some (.memory (.load cpu cell (X86TSO.read s.memory cpu cell))))
-        (X86Program.consume FieldProgram.native s cpu (FieldJIT.load target base offset cell) rest)
-  | store (s : Global) (cpu : Nat) (raw : Scalar.Instruction) (authority : Authority) (types : RegisterTypes)
-      (source base : Fin 11) (offset : Nat)
+        (X86Program.consume FieldProgram.native s cpu (FieldJIT.load16 target base offset cell) rest)
+  | store16 (s : Global) (cpu : Nat) (raw : Scalar.Instruction) (authority : Authority) (types : RegisterTypes)
+      (source base : Fin 11) (offset : BitVec 16)
       (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
-      (head : (s.contexts cpu).1 = FieldJIT.store source base offset cell :: rest)
-      (certificate : TypedFields.StoreCertificate raw schema authority types
-        (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) base.val source.val offset (NativeCells.address cell).toNat)
+      (head : (s.contexts cpu).1 = FieldJIT.store16 source base offset cell :: rest)
+      (certificate : TypedFields.SignedStoreCertificate raw schema authority types
+        (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) base.val source.val offset cell)
       (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.contexts cpu).2))
       (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s))
         (some (.store cpu cell.val ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
       CertifiedStep schema live s
         (some (.memory (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)))))
-        (X86Program.consume FieldProgram.native s cpu (FieldJIT.store source base offset cell) rest)
+        (X86Program.consume FieldProgram.native s cpu (FieldJIT.store16 source base offset cell) rest)
   | environment (s : Global) (memory : NativeCells.Machine) (event)
       (actual : X86TSO.Step s.memory event memory)
       (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s)) (event.map NativeCells.logicalEvent))
@@ -185,15 +267,41 @@ inductive CertifiedStep (schema : Schema) (live : Nat → Nat → Prop) :
   | migration (s : Global) (one two : Nat) :
       CertifiedStep schema live s (some (.migration one two)) (X86Program.migrate s one two)
 
+/-- Original nonnegative creation API, specializing the same signed step. -/
+theorem CertifiedStep.load {schema live} (s : Global) (cpu : Nat) (raw : Scalar.Instruction)
+    (authority : Authority) (types : RegisterTypes) (target base : Fin 11) (offset : Nat)
+    (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+    (head : (s.contexts cpu).1 = FieldJIT.load target base offset cell :: rest)
+    (certificate : TypedFields.LoadCertificate raw schema authority types
+      (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) target.val base.val offset (NativeCells.address cell).toNat) :
+    CertifiedStep schema live s (some (.memory (.load cpu cell (X86TSO.read s.memory cpu cell))))
+      (X86Program.consume FieldProgram.native s cpu (FieldJIT.load target base offset cell) rest) :=
+  .load16 s cpu raw authority types target base (BitVec.ofNat 16 offset) cell rest head
+    (load_certificate16 raw schema authority types _ target.val base.val offset cell certificate)
+
+theorem CertifiedStep.store {schema live} (s : Global) (cpu : Nat) (raw : Scalar.Instruction)
+    (authority : Authority) (types : RegisterTypes) (source base : Fin 11) (offset : Nat)
+    (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+    (head : (s.contexts cpu).1 = FieldJIT.store source base offset cell :: rest)
+    (certificate : TypedFields.StoreCertificate raw schema authority types
+      (TypedFields.nativeView (X86Store.view s.memory cpu (s.contexts cpu).2)) base.val source.val offset (NativeCells.address cell).toNat)
+    (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.contexts cpu).2))
+    (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s))
+      (some (.store cpu cell.val ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
+    CertifiedStep schema live s (some (.memory (.store cpu cell ((s.contexts cpu).2.registers (ImmediateJIT.registerMap source)))))
+      (X86Program.consume FieldProgram.native s cpu (FieldJIT.store source base offset cell) rest) :=
+  .store16 s cpu raw authority types source base (BitVec.ofNat 16 offset) cell rest head
+    (store_certificate16 raw schema authority types _ source.val base.val offset cell certificate) registers code
+
 theorem erase_step {schema live before after event}
     (actual : CertifiedStep schema live before event after) :
     X86Program.ScheduledStep FieldProgram.native before event after ∧ FieldProgram.scheduledWritten schema live event := by
   cases actual with
-  | load cpu raw authority types target base offset cell rest head certificate =>
-    exact ⟨.data (load_global_step raw schema authority types before cpu target base offset cell rest head certificate), True.intro⟩
-  | store cpu raw authority types source base offset cell rest head certificate registers code =>
-    exact ⟨.data (store_global_step raw schema authority types before cpu source base offset cell rest head certificate code),
-      store_written_typed raw schema live authority types before cpu source base offset cell certificate registers⟩
+  | load16 cpu raw authority types target base offset cell rest head certificate =>
+    exact ⟨.data (load16_global_step raw schema authority types before cpu target base offset cell rest head certificate), True.intro⟩
+  | store16 cpu raw authority types source base offset cell rest head certificate registers code =>
+    exact ⟨.data (store16_global_step raw schema authority types before cpu source base offset cell rest head certificate code),
+      store16_written_typed raw schema live authority types before cpu source base offset cell certificate registers⟩
   | environment memory event actual code written =>
     exact ⟨.data (.environment before memory event actual code), by cases event <;> exact written⟩
   | migration one two => exact ⟨.migration before one two, True.intro⟩
@@ -300,6 +408,20 @@ theorem relocate_twice (s : Located) (one two : Nat) : relocate (relocate s one 
     simp [relocate, ThreadScheduling.swap_twice]
   · exact X86Program.migrate_twice s.2 one two
 
+theorem load16_fetched (memory : Bytes.Memory) (pc : Nat) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (s : Replacement.TypedFields.Machine) (target base : Nat) (offset : BitVec 16) (cell : NativeCells.Cell)
+    (certificate : TypedFields.SignedLoadCertificate (Scalar.instructionAt memory pc) schema authority types s
+      target base offset cell) : Scalar.Fetched memory pc ⟨0x79, target, base, offset.toInt, 0⟩ := by
+  rw [← certificate.1]
+  exact Scalar.instruction_at_fetched memory pc
+
+theorem store16_fetched (memory : Bytes.Memory) (pc : Nat) (schema : Schema) (authority : Authority)
+    (types : RegisterTypes) (s : Replacement.TypedFields.Machine) (base source : Nat) (offset : BitVec 16) (cell : NativeCells.Cell)
+    (certificate : TypedFields.SignedStoreCertificate (Scalar.instructionAt memory pc) schema authority types s
+      base source offset cell) : Scalar.Fetched memory pc ⟨0x7b, base, source, offset.toInt, 0⟩ := by
+  rw [← certificate.1]
+  exact Scalar.instruction_at_fetched memory pc
+
 theorem load_fetched (memory : Bytes.Memory) (pc : Nat) (schema : Schema) (authority : Authority)
     (types : RegisterTypes) (s : Replacement.TypedFields.Machine) (target base offset address : Nat)
     (certificate : TypedFields.LoadCertificate (Scalar.instructionAt memory pc) schema authority types s
@@ -320,26 +442,26 @@ authority/types and environment relies remain explicit. This relation adds
 proof cursors only; all effects use the original consume/environment/migrate. -/
 inductive ByteStep (memory : Bytes.Memory) (schema : Schema) (live : Nat → Nat → Prop) :
     Located → Option X86Program.ScheduledEvent → Located → Prop where
-  | load (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
-      (target base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
-      (head : (s.2.contexts cpu).1 = FieldJIT.load target base offset cell :: rest)
-      (certificate : TypedFields.LoadCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
+  | load16 (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
+      (target base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+      (head : (s.2.contexts cpu).1 = FieldJIT.load16 target base offset cell :: rest)
+      (certificate : TypedFields.SignedLoadCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
         (TypedFields.nativeView (X86Store.view s.2.memory cpu (s.2.contexts cpu).2))
-        target.val base.val offset (NativeCells.address cell).toNat) :
+        target.val base.val offset cell) :
       ByteStep memory schema live s (some (.memory (.load cpu cell (X86TSO.read s.2.memory cpu cell))))
-        (advance s cpu (FieldJIT.load target base offset cell) rest)
-  | store (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
-      (source base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
-      (head : (s.2.contexts cpu).1 = FieldJIT.store source base offset cell :: rest)
-      (certificate : TypedFields.StoreCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
+        (advance s cpu (FieldJIT.load16 target base offset cell) rest)
+  | store16 (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
+      (source base : Fin 11) (offset : BitVec 16) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+      (head : (s.2.contexts cpu).1 = FieldJIT.store16 source base offset cell :: rest)
+      (certificate : TypedFields.SignedStoreCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
         (TypedFields.nativeView (X86Store.view s.2.memory cpu (s.2.contexts cpu).2))
-        base.val source.val offset (NativeCells.address cell).toNat)
+        base.val source.val offset cell)
       (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.2.contexts cpu).2))
       (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s.2))
         (some (.store cpu cell.val ((s.2.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
       ByteStep memory schema live s
         (some (.memory (.store cpu cell ((s.2.contexts cpu).2.registers (ImmediateJIT.registerMap source)))))
-        (advance s cpu (FieldJIT.store source base offset cell) rest)
+        (advance s cpu (FieldJIT.store16 source base offset cell) rest)
   | environment (s : Located) (physical : NativeCells.Machine) (event)
       (actual : X86TSO.Step s.2.memory event physical)
       (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s.2)) (event.map NativeCells.logicalEvent))
@@ -348,13 +470,36 @@ inductive ByteStep (memory : Bytes.Memory) (schema : Schema) (live : Nat → Nat
   | migration (s : Located) (one two : Nat) :
       ByteStep memory schema live s (some (.migration one two)) (relocate s one two)
 
+theorem ByteStep.load {memory schema live} (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
+    (target base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+    (head : (s.2.contexts cpu).1 = FieldJIT.load target base offset cell :: rest)
+    (certificate : TypedFields.LoadCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
+      (TypedFields.nativeView (X86Store.view s.2.memory cpu (s.2.contexts cpu).2)) target.val base.val offset (NativeCells.address cell).toNat) :
+    ByteStep memory schema live s (some (.memory (.load cpu cell (X86TSO.read s.2.memory cpu cell))))
+      (advance s cpu (FieldJIT.load target base offset cell) rest) :=
+  .load16 s cpu authority types target base (BitVec.ofNat 16 offset) cell rest head
+    (load_certificate16 _ schema authority types _ target.val base.val offset cell certificate)
+
+theorem ByteStep.store {memory schema live} (s : Located) (cpu : Nat) (authority : Authority) (types : RegisterTypes)
+    (source base : Fin 11) (offset : Nat) (cell : NativeCells.Cell) (rest : List FieldProgram.Instruction)
+    (head : (s.2.contexts cpu).1 = FieldJIT.store source base offset cell :: rest)
+    (certificate : TypedFields.StoreCertificate (Scalar.instructionAt memory (s.1 cpu)) schema authority types
+      (TypedFields.nativeView (X86Store.view s.2.memory cpu (s.2.contexts cpu).2)) base.val source.val offset (NativeCells.address cell).toNat)
+    (registers : RegistersTyped types live (TypedFields.nativeRegisters (s.2.contexts cpu).2))
+    (code : ConcurrentFields.Written (NativeCells.Away (X86Program.globalCode FieldProgram.native s.2))
+      (some (.store cpu cell.val ((s.2.contexts cpu).2.registers (ImmediateJIT.registerMap source)).toNat))) :
+    ByteStep memory schema live s (some (.memory (.store cpu cell ((s.2.contexts cpu).2.registers (ImmediateJIT.registerMap source)))))
+      (advance s cpu (FieldJIT.store source base offset cell) rest) :=
+  .store16 s cpu authority types source base (BitVec.ofNat 16 offset) cell rest head
+    (store_certificate16 _ schema authority types _ source.val base.val offset cell certificate) registers code
+
 theorem byte_step {memory schema live before after event}
     (actual : ByteStep memory schema live before event after) : CertifiedStep schema live before.2 event after.2 := by
   cases actual with
-  | load cpu authority types target base offset cell rest head certificate =>
-    exact .load before.2 cpu _ authority types target base offset cell rest head certificate
-  | store cpu authority types source base offset cell rest head certificate registers code =>
-    exact .store before.2 cpu _ authority types source base offset cell rest head certificate registers code
+  | load16 cpu authority types target base offset cell rest head certificate =>
+    exact .load16 before.2 cpu _ authority types target base offset cell rest head certificate
+  | store16 cpu authority types source base offset cell rest head certificate registers code =>
+    exact .store16 before.2 cpu _ authority types source base offset cell rest head certificate registers code
   | environment physical event actual code written => exact .environment before.2 physical event actual code written
   | migration one two => exact .migration before.2 one two
 
@@ -377,13 +522,13 @@ theorem byte_extent {memory schema live before after event}
     after.1 other + 8 * (after.2.contexts other).1.length =
       before.1 (positionCPU event other) + 8 * (before.2.contexts (positionCPU event other)).1.length := by
   cases actual with
-  | load cpu authority types target base offset cell rest head certificate =>
+  | load16 cpu authority types target base offset cell rest head certificate =>
     by_cases same : other = cpu
     · subst other
       simp [advance, X86Program.consume, put, head, positionCPU, X86Program.contextCPU, Nat.mul_add,
         Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
     · simp [advance, X86Program.consume, put, same, positionCPU, X86Program.contextCPU]
-  | store cpu authority types source base offset cell rest head certificate registers code =>
+  | store16 cpu authority types source base offset cell rest head certificate registers code =>
     by_cases same : other = cpu
     · subst other
       simp [advance, X86Program.consume, put, head, positionCPU, X86Program.contextCPU, Nat.mul_add,

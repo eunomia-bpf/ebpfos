@@ -236,8 +236,12 @@ generic context-route inverse. The old `positionCPU` name aliases that route.
 Initial cursor positions derive from the captured prologue's source entry
 PCs. Field address/type-writer facts derive from existing byte-indexed field
 certificates; all environment/code/slot relies remain explicit. This concrete
-field fragment covers aligned 64-bit accesses with nonnegative offsets below
-32768. Signed-negative and other instruction forms, actual verifier/JIT/
+field fragment now covers aligned 64-bit accesses with the full signed-16-bit
+offset range. `TypedFields.SignedLoadCertificate/SignedStoreCertificate` bind
+raw operands and modular 64-bit effective addresses to the original field
+contracts. `FieldJIT.load16/store16` share the original JIT displacement
+encoding and supply the two certificate/byte-step constructors. Old positive
+creation APIs specialize them. Other instruction forms, actual verifier/JIT/
 compiler output and real context-switch code remain separate obligations.
 
 ## Compiler
