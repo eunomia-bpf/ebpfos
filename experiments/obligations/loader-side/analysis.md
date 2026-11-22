@@ -88,3 +88,12 @@ logic, with exact jobs/trials/producer maps read from the retained requests in
 experiments/perf/attribution/post-filesystems-20261121.json. The historical
 beneficial syscall candidates in the original task-3 report are separate
 evidence; their old verified verdicts do not stand for these five versions.
+
+The M10 portion subsequently arrived in `0ca5d63d51`: sixteen reports for four
+actual retained candidates across Native/AOT and left/right descriptions,
+0 discharged / 160 open rows. Each component/image/scope description is 0/10;
+the per-component table and per-description CSV are under m10-20261122. These
+reports reference real producer maps and historical AOT observations while
+preserving the absence of current complete binding state, including Native
+state. The paper's authorized paragraph and macros include both report sets;
+the remaining item15 inputs are whole ext4/virtio-net and repaired map_create.

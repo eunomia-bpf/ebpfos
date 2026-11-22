@@ -10891,6 +10891,28 @@ No code changed during this run. Same persistent incremental proof tree.
 
 formal claims done
 
+VERIFY item15 M10 increment, after consuming 0ca5d63d51 during publication:
+all16 reports2000–2015 agree with the160-row CSV,0discharged/160open. Each of
+alloc_pid/filemap_get_entry/inet_hash_connect/loop_add has four descriptions
+(Native/AOT,left/right), each0/10. Per-description job IDs, exact open obligation
+names and JSON paths are in m10-20261122/version-summary.csv; its analysis has
+the per-component table. Each recorded worker rc0/CCLDAR0/0/0. This consumption
+adds no local job, test rerun, build or guest execution.
+
+The producer pair and historical1812 AOT observations support the named input
+descriptions, not a captured current coherent binding state. Native state and
+complete dependency/source/layout/scope-policy/active/deferred/retirement facts
+stay open. These160 rows remain evidence obligations, separate from historical
+workload success and runtime failures.
+
+The authorized Changed versions paragraph now names all four M10 components
+and their all-open reports, with new numbers.tex macros16/160/0. Case2's ten
+reports100open/0discharged remain in the same paragraph. Preserved the
+coordinator's verifier opening and every other paper slot. Todo15 progress
+and its specific paragraph todo now await only whole ext4/virtio-net upstream
+packages and repaired map_create; the whole item remains open.
+nothing left until USECASE ext4 virtio-net and repaired map_create obligation reports
+
 VERIFY 2026-11-22 item15, first real-package reports consumed from e345a1a264:
 case2 memory-error/scalar-as-pointer/frame-overrun/uninitialized-slot/logic-error
 on Native/AOT, ten manual jobs1988–1997. Read each committed report.json and
