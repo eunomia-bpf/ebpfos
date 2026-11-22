@@ -157,7 +157,7 @@ def project(source, entries, out, frozen=None):
 
 def project_census_scopes(label, census, out):
     """Read named option-use notes; missing success traces remain unknown."""
-    from .runtime_scopes import record_runtime_scopes
+    from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
     census, out = Path(census), Path(out)/label
     out.mkdir(parents=True, exist_ok=True)
     rows = json.loads((census/'diagnostics.json').read_text())

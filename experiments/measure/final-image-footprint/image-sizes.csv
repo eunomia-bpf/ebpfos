@@ -1,0 +1,17 @@
+rung,arm,artifact,bytes,mtime_ns,observation_scope
+01-minimal,native,bzImage,4146176,,Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.
+01-minimal,native,vmlinux,124870864,,Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.
+01-minimal,aot,bzImage,4404224,,Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.
+01-minimal,aot,vmlinux,110579552,,Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.
+02-network,native,bzImage,4146176,1795072083052130591,Saved attempt-start image-inputs; own differential boot logs
+02-network,native,vmlinux,124870864,1795072077653149620,Saved attempt-start image-inputs; own differential boot logs
+02-network,aot,bzImage,5436416,1795119554380412013,Saved attempt-start image-inputs; own differential boot logs
+02-network,aot,vmlinux,141422224,1795119545224424996,Saved attempt-start image-inputs; own differential boot logs
+03-filesystems,native,bzImage,4842496,1795290648892223769,Saved attempt-start image-inputs; own differential boot logs
+03-filesystems,native,vmlinux,147080808,1795290642412236176,Saved attempt-start image-inputs; own differential boot logs
+03-filesystems,aot,bzImage,6484992,1795296778476572299,Saved attempt-start image-inputs; own differential boot logs
+03-filesystems,aot,vmlinux,168526568,1795296767631586030,Saved attempt-start image-inputs; own differential boot logs
+04-isolation,native,bzImage,5006336,1795211259818360614,Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.
+04-isolation,native,vmlinux,153108960,1795211253022373248,Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.
+04-isolation,aot,bzImage,6685696,1795245295036380412,Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.
+04-isolation,aot,vmlinux,176860424,1795245280358408205,Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.

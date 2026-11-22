@@ -892,6 +892,10 @@ printf 'libbpf raw bytes\n'
             self.assertEqual(options['B']['observed_entry_uses'], '0')
             self.assertEqual(options['B']['metadata_present_entries'], '1')
             self.assertEqual(options['B']['exact_reliance_count'], '')
+            invoked = subprocess.run([sys.executable, '-m', 'tools.eval', 'tiers',
+                '--census', 'retained='+str(census), '--out', str(root/'cli-scope')],
+                check=True, capture_output=True, text=True)
+            self.assertEqual(json.loads(invoked.stdout)[0]['verified_entries'], 2)
 
     def _report_json_lines_contracts(self):
         from tools.eval.whole_image import (kernel_comparison, scope_follow,

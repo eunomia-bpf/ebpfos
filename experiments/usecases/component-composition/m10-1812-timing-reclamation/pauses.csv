@@ -1,0 +1,17 @@
+phase,component,cgroup,publish_ns,detach_ns,pause_samples,pause_max_ns,pause_mean_ns,pause_over_1ms,pause_looped,baseline_key,baseline_samples,baseline_max_ns,baseline_over_1ms,baseline_looped
+left-c0-0,function:alloc_pid,left,10998964,78688,25266730,26171950,102,23,True,0,25191284,1131164,29,True
+right-c0-0,function:alloc_pid,right,15862515,125578,16901079,12357686,162,45,True,0,25191284,1131164,29,True
+left-c1-0,function:filemap_get_entry,left,13225188,57406,16692909,5740161,164,103,True,0,25191284,1131164,29,True
+right-c1-0,function:filemap_get_entry,right,12680739,91313,15669027,5712830,175,147,True,0,25191284,1131164,29,True
+left-c2-0,function:inet_hash_connect,left,13013352,49338,16900034,11720200,162,74,True,0,25191284,1131164,29,True
+right-c2-0,function:inet_hash_connect,right,8900023,34617,25036088,4877374,103,31,True,0,25191284,1131164,29,True
+left-c3-0,function:loop_add,left,8736983,55405,25140996,85764555,103,8,True,0,25191284,1131164,29,True
+right-c3-0,function:loop_add,right,9292619,50701,24987011,111023905,104,19,True,0,25191284,1131164,29,True
+left-c0-1,function:alloc_pid,left,9683279,62401,19046000,3431802,141,5,True,1,20472818,3011228,9,True
+right-c0-1,function:alloc_pid,right,14258466,45558,19858724,6760076,134,38,True,1,20472818,3011228,9,True
+left-c1-1,function:filemap_get_entry,left,15452449,63012,24601263,5231627,104,28,True,1,20472818,3011228,9,True
+right-c1-1,function:filemap_get_entry,right,15461072,48468,17130900,7597842,159,16,True,1,20472818,3011228,9,True
+left-c2-1,function:inet_hash_connect,left,14215674,59870,20899730,4561541,127,167,True,1,20472818,3011228,9,True
+right-c2-1,function:inet_hash_connect,right,14077775,59771,17602346,5651996,155,36,True,1,20472818,3011228,9,True
+left-c3-1,function:loop_add,left,13381201,52076,21844831,1221022,120,114,True,1,20472818,3011228,9,True
+right-c3-1,function:loop_add,right,14167790,34974,16032423,7268618,171,130,True,1,20472818,3011228,9,True

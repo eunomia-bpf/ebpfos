@@ -1,0 +1,7 @@
+{
+  "config": "experiments/measure/final-image-footprint/config.json",
+  "cohorts": 4,
+  "post_boot_memory": "unrecorded in supplied boot records",
+  "early_boot_memory": "Linux Memory: line; not a post-boot footprint",
+  "host_qemu_memory": "not used as guest kernel memory"
+}

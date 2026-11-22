@@ -1,0 +1,9 @@
+rung,arm,kernel_log,boot_available_kib,boot_total_kib,boot_reserved_kib,post_boot_memfree_kib,post_boot_memavailable_kib,post_boot_status
+01-minimal,native,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/boot/00-native/kernel.log.gz,2039312,2096620,54792,,,unrecorded: no post-boot meminfo snapshot
+01-minimal,aot,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/boot/00-aot/kernel.log.gz,2026608,2096620,65984,,,unrecorded: no post-boot meminfo snapshot
+02-network,native,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/boot/00-native/kernel.log.gz,2034644,2096620,59436,,,unrecorded: no post-boot meminfo snapshot
+02-network,aot,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T201928Z/boot/00-aot/kernel.log.gz,2021844,2096620,70724,,,unrecorded: no post-boot meminfo snapshot
+03-filesystems,native,/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/boot/00-native/kernel.log.gz,2033992,2096608,60012,,,unrecorded: no post-boot meminfo snapshot
+03-filesystems,aot,/workspaces/store/trees/edit-loop-native/raw/measure-20261121T213315Z/boot/00-aot/kernel.log.gz,2018880,2096608,75124,,,unrecorded: no post-boot meminfo snapshot
+04-isolation,native,/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-idle-fork/00-native/run/kernel.log.gz,2033256,2096632,60520,,,unrecorded: no post-boot meminfo snapshot
+04-isolation,aot,/workspaces/store/trees/edit-loop-native/raw/attribution/20261121-relinked-isolation-idle-fork/00-aot/run/kernel.log.gz,2016104,2096632,77672,,,unrecorded: no post-boot meminfo snapshot

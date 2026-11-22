@@ -1,0 +1,38 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+  "phases": 16,
+  "publish_ns": {
+    "n": 16,
+    "minimum": 8736983,
+    "median": 13303194.5,
+    "maximum": 15862515
+  },
+  "detach_ns": {
+    "n": 16,
+    "minimum": 34617,
+    "median": 56405.5,
+    "maximum": 125578
+  },
+  "application_max_gap_ns": {
+    "n": 16,
+    "minimum": 1221022,
+    "median": 6250118.5,
+    "maximum": 111023905
+  },
+  "baseline_max_gap_ns": {
+    "n": 2,
+    "minimum": 1131164,
+    "median": 2071196.0,
+    "maximum": 3011228
+  },
+  "immediate_id_present": 16,
+  "delayed_id_present": 8,
+  "delayed_id_absent": 8,
+  "vmalloc_returned_bytes": {
+    "n": 16,
+    "minimum": 0,
+    "median": 24576.0,
+    "maximum": 24576
+  },
+  "scope": "Control-operation durations are not global stop times. Application maxima include host scheduling and a four-second observation. Delayed ID query is after3s; vmalloc is read after another3s. vmalloc samples match the existing probe caller strings, not per-program physical pages."
+}

@@ -1,0 +1,17 @@
+phase,component,immediate_query_rc,program_id,present,errno,waited_s,delayed,vmalloc_before,vmalloc_after,vmalloc_returned
+left-c0-0,function:alloc_pid,0,5,False,2,3,True,24576,0,24576
+right-c0-0,function:alloc_pid,0,11,False,2,3,True,24576,0,24576
+left-c1-0,function:filemap_get_entry,0,17,False,2,3,True,24576,0,24576
+right-c1-0,function:filemap_get_entry,0,23,False,2,3,True,24576,0,24576
+left-c2-0,function:inet_hash_connect,0,30,False,2,3,True,24576,0,24576
+right-c2-0,function:inet_hash_connect,0,37,True,0,3,True,24576,0,24576
+left-c3-0,function:loop_add,0,45,True,0,3,True,24576,24576,0
+right-c3-0,function:loop_add,0,54,True,0,3,True,49152,49152,0
+left-c0-1,function:alloc_pid,0,61,False,2,3,True,73728,49152,24576
+right-c0-1,function:alloc_pid,0,67,True,0,3,True,73728,49152,24576
+left-c1-1,function:filemap_get_entry,0,73,False,2,3,True,73728,49152,24576
+right-c1-1,function:filemap_get_entry,0,79,True,0,3,True,73728,49152,24576
+left-c2-1,function:inet_hash_connect,0,86,False,2,3,True,73728,49152,24576
+right-c2-1,function:inet_hash_connect,0,93,True,0,3,True,73728,49152,24576
+left-c3-1,function:loop_add,0,101,True,0,3,True,73728,73728,0
+right-c3-1,function:loop_add,0,110,True,0,3,True,98304,98304,0

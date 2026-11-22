@@ -1,0 +1,9 @@
+rung,artifact,native_bytes,aot_bytes,aot_over_native,paired_observations,observation_scope
+01-minimal,bzImage,4146176,4404224,,False,Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.
+01-minimal,vmlinux,124870864,110579552,,False,Later image_times observations from published2026-11-19 result; no attempt-start image-inputs record. Historical boot image pairing unestablished.
+02-network,bzImage,4146176,5436416,1.311187947641393,True,Saved attempt-start image-inputs; own differential boot logs
+02-network,vmlinux,124870864,141422224,1.1325478135556106,True,Saved attempt-start image-inputs; own differential boot logs
+03-filesystems,bzImage,4842496,6484992,1.3391837597800804,True,Saved attempt-start image-inputs; own differential boot logs
+03-filesystems,vmlinux,147080808,168526568,1.1458093703156702,True,Saved attempt-start image-inputs; own differential boot logs
+04-isolation,bzImage,5006336,6685696,1.3354469216608713,True,Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.
+04-isolation,vmlinux,153108960,176860424,1.1551278514333845,True,Final relink1804 images observed in job1877 first fork pair; original20:18 boot belongs to earlier image and is not reused.
