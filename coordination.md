@@ -10623,3 +10623,7 @@ LLVM/JIT/relocation/native-switch/fault/I-cache correspondence; five full
 concrete gaps remain open. No image/kernel/native/guest/census build/run,
 product check/gate/refusal, paper/design edit, audit, extra lane or invented
 case5 input; foreign kernel checkout untouched.
+
+Full committed-source job1152 / trial1795312851301798730 on0eaa4d7597
+PASS165targets rc0,02:00:51–02:00:52UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
