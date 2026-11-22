@@ -10729,3 +10729,7 @@ switch/private-stack/fault/I-cache bridges and all five full concrete gaps
 remain open. No runtime check/gate/refusal/executor/fence/image/kernel/native/
 guest/census build/run, design/paper edit, audit, extra lane or invented case5
 input. Foreign kernel checkout untouched.
+
+Full committed-source job1156 / trial1795314700215943617 on e8270e083c
+PASS165targets rc0,02:31:40–02:31:47UTC in the same incremental proof tree.
+Exact own request/receipt/worker confirmed before push.
