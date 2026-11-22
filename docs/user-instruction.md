@@ -2008,3 +2008,9 @@ Recorded 2026-11-22 about 03:05 UTC, right after the entry above:
 > 我们的故事要求的到底是什么?
 
 Applied: the paper's story decides, and it is narrower than formal/design.md. The abstract claims a mechanized model in which each logical operation runs under one version configuration, each scope behaves as if it had its own system, a version reaches other scopes only through declared shared data, and a switch takes effect at one instant and can be undone; the paper already names the stock verifier and JIT, the compiler and JIT as dependencies, and differential testing as the evidence of faithfulness. KOPS's brief is now four top-level theorems, one per claim, on the concurrent model with deferred work and named premises, plus one mapping table for the paper; translation validation, allocators and root discovery, and every bridge to the JIT, compiler, loader, verifier C code, context switch and caches are out. The entry above (formal/design.md as the measure) is superseded by this one.
+
+Recorded 2026-11-22 about 03:05 UTC (server time), on the coordinator's summary of what the story requires:
+
+> kops 这直接停掉, 并且标注不需要搞了. ... 这些继续推进. 做的咋样了?
+
+Applied: KOPS's running turn was stopped at once (its assistant process, 02:58 UTC). Marked as not needed, no further work: the JIT byte emission and its frame/displacement derivations, LLVM, ELF loading, the verifier C code, context switch, instruction caches, translation validation, allocators and root discovery. The proofs already pushed stay as they are. What continues is the four claims of the abstract on one concurrent model (KOPS's brief of 03:10).
