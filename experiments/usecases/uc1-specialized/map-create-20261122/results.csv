@@ -1,0 +1,5 @@
+arm,batch,function,transaction_returncode,load_error,program_id,target_btf_id,publication_record,execution_tier,raw
+runtime,batch-008-c07,map_create,0,0,197,90310,False,trusted,/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/runtime/batch-008-c07/run/transaction.json.gz
+runtime,batch-016-c12,bpf_ebpfos_x86_wbnoinvd,-524,-524,0,0,False,,/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/runtime/batch-016-c12/run/transaction.json.gz
+aot,batch-008-c07,map_create,0,0,197,90310,False,trusted,/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/aot/batch-008-c07/run/transaction.json.gz
+aot,batch-016-c12,bpf_ebpfos_x86_wbnoinvd,-524,-524,0,0,False,,/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/aot/batch-016-c12/run/transaction.json.gz

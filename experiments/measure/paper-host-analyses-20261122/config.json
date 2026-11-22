@@ -87,7 +87,7 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-disassembly-20261122.log",
-      "status": "queued marker-aware static reader; no isolation image read until04 restored",
+      "status": "completed after04restore; static inventory only",
       "submission_note": "negative priority -1 was rejected by pueue before a task/request was created; use0",
       "queue_history": [
         {
@@ -99,7 +99,12 @@
       "job": 1961,
       "trial": "1795344004645204640",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/paper-host-disassembly-20261122",
-      "returncode": null
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
     }
   ],
   "scope": "No guest or build. Git diff/show without checkout. Disassembly waits for04 restored marker; real-application/isolation jobs keep priority.",

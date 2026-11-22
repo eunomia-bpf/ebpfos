@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "arm": "runtime",
+      "batch": "batch-008-c07",
+      "function": "map_create",
+      "transaction_returncode": 0,
+      "load_error": 0,
+      "program_id": 197,
+      "target_btf_id": 90310,
+      "publication_record": false,
+      "execution_tier": "trusted",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/runtime/batch-008-c07/run/transaction.json.gz"
+    },
+    {
+      "arm": "runtime",
+      "batch": "batch-016-c12",
+      "function": "bpf_ebpfos_x86_wbnoinvd",
+      "transaction_returncode": -524,
+      "load_error": -524,
+      "program_id": 0,
+      "target_btf_id": 0,
+      "publication_record": false,
+      "execution_tier": "",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/runtime/batch-016-c12/run/transaction.json.gz"
+    },
+    {
+      "arm": "aot",
+      "batch": "batch-008-c07",
+      "function": "map_create",
+      "transaction_returncode": 0,
+      "load_error": 0,
+      "program_id": 197,
+      "target_btf_id": 90310,
+      "publication_record": false,
+      "execution_tier": "trusted",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/aot/batch-008-c07/run/transaction.json.gz"
+    },
+    {
+      "arm": "aot",
+      "batch": "batch-016-c12",
+      "function": "bpf_ebpfos_x86_wbnoinvd",
+      "transaction_returncode": -524,
+      "load_error": -524,
+      "program_id": 0,
+      "target_btf_id": 0,
+      "publication_record": false,
+      "execution_tier": "",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261120T201822Z/live/aot/batch-016-c12/run/transaction.json.gz"
+    }
+  ],
+  "restored_plan": "/workspaces/store/trees/edit-loop-native/inputs/prepared/image.tsv",
+  "map_create_rows": [
+    "object-0_17460.o\tmap_create\tmap_create\tauto\tframes-0_17460.tsv\t0\ttable"
+  ],
+  "distinction": "map_create loaded successfully but table-only plan did not ask for text publication. The aggregate -524 is the other batch wbnoinvd BPF_PROG_LOAD failure, not map_create.",
+  "remedy": "Prepare only the approved map_create component version, with a text entry plan, and hold its global entry link while case4 runs. No unrelated full-image reload or image build."
+}
