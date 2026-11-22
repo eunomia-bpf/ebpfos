@@ -10838,3 +10838,8 @@ proof defect. This turn's already proved requested frame results remain;
 no further bridge expansion follows. Mapping records the scope distinction
 and one trusted-dependency table; paper/design untouched. Canonical rebased
 source will be validated before publication.
+
+Canonical rebase source5f83fcf73f, scope record5254c83b95. Full committed-source
+job1160 /trial1795316233200023170 on5254c83b95 PASS165targets rc0,
+02:57:13UTC. Exact own request/receipt/worker confirmed before publication;
+same persistent incremental proof tree.
