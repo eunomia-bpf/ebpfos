@@ -1,0 +1,5 @@
+rung,kernel,denominator,project_added,syscall_resolvers,added_source_definitions,added_functions_in_upstream_files,linux_origin,identical_body_rename_candidates,unresolved
+01-minimal,7538567c23,22217,1670,472,1065,133,20547,1,0
+02-network,c6426300d8,26867,1659,472,1065,122,25208,1,0
+03-filesystems,c6426300d8,30738,1617,472,1025,120,29121,1,0
+04-isolation,c6426300d8,31692,1647,472,1055,120,30045,1,0

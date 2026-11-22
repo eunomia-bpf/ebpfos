@@ -15,7 +15,15 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-kernel-changes-20261122.log",
-      "status": "prepared; no execution result"
+      "status": "host reader completed",
+      "job": 1958,
+      "trial": "1795343842496661390",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
     },
     {
       "mode": "added-definitions",
@@ -31,7 +39,15 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-added-definitions-20261122.log",
-      "status": "prepared; no execution result"
+      "status": "host reader completed",
+      "job": 1959,
+      "trial": "1795343843330789879",
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
     },
     {
       "mode": "live-failures",
@@ -47,10 +63,15 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-live-failures-20261122.log",
-      "status": "completed; retained live rows/leaves only",
+      "status": "host reader completed",
       "job": 1957,
       "trial": "1795343645079807803",
-      "returncode": 0
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
     },
     {
       "mode": "disassembly",
@@ -66,8 +87,15 @@
       "memory_gib": 4,
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-paper-host-disassembly-20261122.log",
-      "status": "prepared; no execution result",
-      "submission_note": "negative priority -1 was rejected by pueue before a task/request was created; use0"
+      "status": "1960 waiting job will be replaced before marker; retain full disassembly in raw rather than tracked report path",
+      "submission_note": "negative priority -1 was rejected by pueue before a task/request was created; use0",
+      "queue_history": [
+        {
+          "job": 1960,
+          "trial": "1795343844185210447",
+          "status": "marker wait only; no image read yet"
+        }
+      ]
     }
   ],
   "scope": "No guest or build. Git diff/show without checkout. Disassembly waits for04 restored marker; real-application/isolation jobs keep priority.",

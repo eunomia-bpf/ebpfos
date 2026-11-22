@@ -1,0 +1,54 @@
+{
+  "base": "v7.1.8",
+  "configurations": [
+    {
+      "rung": "01-minimal",
+      "kernel": "7538567c23",
+      "denominator": 22217,
+      "project_added": 1670,
+      "syscall_resolvers": 472,
+      "added_source_definitions": 1065,
+      "added_functions_in_upstream_files": 133,
+      "linux_origin": 20547,
+      "identical_body_rename_candidates": 1,
+      "unresolved": 0
+    },
+    {
+      "rung": "02-network",
+      "kernel": "c6426300d8",
+      "denominator": 26867,
+      "project_added": 1659,
+      "syscall_resolvers": 472,
+      "added_source_definitions": 1065,
+      "added_functions_in_upstream_files": 122,
+      "linux_origin": 25208,
+      "identical_body_rename_candidates": 1,
+      "unresolved": 0
+    },
+    {
+      "rung": "03-filesystems",
+      "kernel": "c6426300d8",
+      "denominator": 30738,
+      "project_added": 1617,
+      "syscall_resolvers": 472,
+      "added_source_definitions": 1025,
+      "added_functions_in_upstream_files": 120,
+      "linux_origin": 29121,
+      "identical_body_rename_candidates": 1,
+      "unresolved": 0
+    },
+    {
+      "rung": "04-isolation",
+      "kernel": "c6426300d8",
+      "denominator": 31692,
+      "project_added": 1647,
+      "syscall_resolvers": 472,
+      "added_source_definitions": 1055,
+      "added_functions_in_upstream_files": 120,
+      "linux_origin": 30045,
+      "identical_body_rename_candidates": 1,
+      "unresolved": 0
+    }
+  ],
+  "method": "Join published denominator function/source rows to version-specific git file additions and named C function additions. Generated syscall resolver provenance is the rule_tasks.c macro. Linux-origin includes changed existing bodies; unresolved new identifiers are reported separately. Official denominator unchanged."
+}

@@ -203,15 +203,17 @@ def live_failures(out, jobs):
 def disassembly(out, jobs, tree):
     from tools.aot.tree import wait_and_build
     marker = tree/'raw/04-isolation-restored.marker'
-    wait_and_build(tree, '04-isolation', marker, out/'restore-wait', wait_only=True)
+    raw = tree/'raw/paper-host-disassembly-20261122'
+    raw.mkdir(parents=True, exist_ok=True)
+    wait_and_build(tree, '04-isolation', marker, raw/'restore-wait', wait_only=True)
     image = tree/'inputs/aot.vmlinux'
-    counts, functions, samples = Counter(), defaultdict(Counter), []
+    counts, functions, samples, indirect = Counter(), defaultdict(Counter), [], []
     current = ''
     command = ['llvm-objdump-18', '-d', '--no-show-raw-insn', str(image)]
-    with gzip.open(out/'disassembly.txt.gz', 'wt') as raw:
+    with gzip.open(raw/'disassembly.txt.gz', 'wt') as transcript:
         with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
             for line in proc.stdout:
-                raw.write(line)
+                transcript.write(line)
                 header = re.match(r'^[0-9a-f]+ <(.+)>:', line.strip())
                 if header:
                     current = header[1]
@@ -222,8 +224,11 @@ def disassembly(out, jobs, tree):
                 kind = 'indirect' if operand.startswith('*') else 'direct'
                 counts[kind] += 1
                 functions[current][kind] += 1
+                record = dict(function=current, address=insn[1], kind=kind, instruction=insn[2]+' '+operand)
+                if kind == 'indirect':
+                    indirect.append(record)
                 if len(samples) < 80 or current in ('do_syscall_64', 'x64_sys_call'):
-                    samples.append(dict(function=current, address=insn[1], kind=kind, instruction=insn[2]+' '+operand))
+                    samples.append(record)
             diagnostic = proc.stderr.read()
             code = proc.wait()
             (out/'objdump.stderr').write_text(diagnostic)
@@ -232,8 +237,11 @@ def disassembly(out, jobs, tree):
     write_csv(out/'results.csv', [dict(kind=k, calls=counts[k]) for k in ('direct', 'indirect')])
     write_tiers(out/'functions.csv', [dict(function=f, direct=c['direct'], indirect=c['indirect']) for f, c in sorted(functions.items())])
     write_csv(out/'samples.csv', samples)
+    write_tiers(out/'indirect-calls.csv', indirect,
+                fieldnames=['function', 'address', 'kind', 'instruction'])
     stat = image.stat()
     return dict(image=str(image), size=stat.st_size, mtime_ns=stat.st_mtime_ns, command=command,
+        raw_disassembly=str(raw/'disassembly.txt.gz'),
         calls=dict(counts), functions_with_calls=len(functions),
         limitation='Static x86 call-site inventory only, not dynamic counts. Native Linux callbacks and compiler indirect boundaries may also be indirect; inspect their callers before attributing all indirect calls to syscall task-table dispatch. No claim of execution or absence of other indirection from a selected sample.')
 

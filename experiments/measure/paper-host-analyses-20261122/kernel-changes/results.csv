@@ -1,0 +1,9 @@
+metric,value
+changed_files,250
+c_and_header_files,232
+files_changing_existing_c_bodies,60
+c_translation_units_changing_existing_bodies,55
+header_files_changing_existing_bodies,5
+changed_existing_file_function_pairs,329
+added_file_function_pairs,772
+removed_file_function_pairs,6
