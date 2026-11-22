@@ -3170,7 +3170,18 @@
    "queue": {
     "job": "1937",
     "receipt": "/workspaces/store/queue/job-1937/trials/1795323686256841144/receipt.json"
-   }
+   },
+   "report_argv": [
+    "python3",
+    "-m",
+    "tools.eval",
+    "tiers",
+    "--census",
+    "04-isolation-verbose1937=/workspaces/store/trees/edit-loop-native/raw/option-use-isolation-20261122",
+    "--out",
+    "experiments/verifier/census-option-reliance-20261122/verbose-reload"
+   ],
+   "report_when": "After actual1937 receipt/raw rows are consumed; independent host read, no --after dependency. Keep prior1802/1899 reports unchanged and distinguish sample counts from population."
   }
  ],
  "existing_queued": {
