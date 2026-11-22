@@ -117,6 +117,13 @@ theorem scheduler_step {Context schema live components address mode s u event}
 def schedulerTrace (trace : List Observation) : List ThreadScheduling.Observation :=
   trace.flatMap (fun event => (schedulerLabel (some event)).toList)
 
+theorem scheduler_machine_trace (trace : List ThreadScheduling.Observation) :
+    schedulerTrace (trace.map Observation.machine) = trace := by
+  induction trace with
+  | nil => rfl
+  | cons event rest ih => simpa only [List.map_cons, schedulerTrace, List.flatMap_cons, schedulerLabel, List.cons_append,
+      List.nil_append] using congrArg (List.cons event) ih
+
 theorem scheduler_trace_append (event : Option Observation) (trace : List Observation) :
     schedulerTrace (event.toList ++ trace) = (schedulerLabel event).toList ++ schedulerTrace trace := by
   cases event with

@@ -405,4 +405,17 @@ theorem invariant_run {schema live components invariant} (states : Nat → State
   | zero => exact initial
   | succ turn ih => exact invariant_step ih (run turn)
 
+/-- Data fields and original environment effects retain every saved call
+frame. The claim follows from the actual old step, not a frame oracle. -/
+theorem data_frames {schema live components s u event}
+    (actual : Step schema live components s (some (.data event)) u) (cpu : Nat) :
+    (u.control cpu).frames = (s.control cpu).frames := by
+  generalize observed : some (Observation.data event) = label at actual
+  cases actual with
+  | field selected instruction rest head =>
+    by_cases same : cpu = selected <;> simp [fieldStep, put, same]
+  | environment => rfl
+  | call => cases observed
+  | exit => cases observed
+
 end Replacement.InterleavedCalls

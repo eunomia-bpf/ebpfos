@@ -673,6 +673,41 @@ theorem trace_matches_background {trace sourceTrace} (same : TraceMatches trace 
     · subst event; exact matches_background matchHead
     · exact ih event member
 
+theorem matched_frames_step {schema live components before after nativeEvent sourceEvent}
+    (actual : ThreadScheduling.Step schema live components before (some sourceEvent) after)
+    (same : EventMatches nativeEvent sourceEvent) (thread : Nat) :
+    (after.threads thread).control.frames = (before.threads thread).control.frames := by
+  cases nativeEvent with
+  | memory event =>
+    cases sourceEvent with
+    | program owner label =>
+      cases label with
+      | data event => exact ThreadScheduling.data_frames actual thread
+      | call => cases same
+      | exit => cases same
+    | switched => cases same
+    | migrated => cases same
+  | migration one two =>
+    cases sourceEvent with
+    | program => cases same
+    | switched => cases same
+    | migrated first second firstOwner secondOwner => cases actual; rfl
+
+theorem matched_frames_execution {schema live components before after trace sourceTrace}
+    (actual : Execution (ThreadScheduling.Step schema live components) before sourceTrace after)
+    (same : TraceMatches trace sourceTrace) (thread : Nat) :
+    (after.threads thread).control.frames = (before.threads thread).control.frames := by
+  induction actual generalizing trace with
+  | nil => rfl
+  | @cons before middle after event sourceTrace first rest ih =>
+    cases event with
+    | none =>
+      have unchanged : (middle.threads thread).control.frames = (before.threads thread).control.frames := by cases first; rfl
+      exact (ih same).trans unchanged
+    | some event =>
+      cases same with
+      | cons head tail => exact (ih tail).trans (matched_frames_step first head thread)
+
 theorem scheduled_refinement (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
     (authority : Nat → Replacement.TypedFields.Authority) (components : Replacement.InterleavedCalls.Components)
     {before after trace} (model : ThreadScheduling.State) (continuations : Nat → List Replacement.InterleavedCalls.Instruction)

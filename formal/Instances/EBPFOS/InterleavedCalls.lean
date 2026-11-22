@@ -749,6 +749,64 @@ theorem scheduled_native_store (schema : Replacement.TypedFields.Schema) (live :
     rw [(ThreadScheduling.migrate_owners next cpu destination).2]
     exact saved
 
+def metadataTrace (model : ThreadScheduling.State) (trace : List (X86TSO.Event NativeCells.Cell X86Immediate.Word)) :
+    List ThreadScheduling.Observation :=
+  trace.map (fun event => ThreadScheduling.environmentObservation model (NativeCells.logicalEvent event))
+
+/-- Every actual physical metadata event is an ORIGINAL source environment
+step. This covers full save prefixes, not merely one handpicked store. -/
+theorem scheduled_metadata_execution (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components)
+    (model : ThreadScheduling.State) (before after : NativeCells.Machine) {trace}
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components model)
+    (shared : model.shared = NativeCells.logical before)
+    (actual : Execution X86TSO.Step before trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written
+      (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+      (some (NativeCells.logicalEvent event))) :
+    let next := {model with shared := NativeCells.logical after}
+    Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) model (metadataTrace model trace) next ∧
+      ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next ∧
+      NativeCells.Typed schema live after := by
+  have history := ThreadScheduling.environment_execution (components := components) model (NativeCells.logical_execution actual)
+    (by intro event member; obtain ⟨original, present, rfl⟩ := List.mem_map.mp member; exact writers original present)
+  have initial : {model with shared := NativeCells.logical before} = model := by rw [← shared]
+  rw [initial] at history
+  have run : Execution (ThreadScheduling.Step (NativeCells.indexedSchema schema) live components) model (metadataTrace model trace)
+      {model with shared := NativeCells.logical after} := by
+    simpa only [metadataTrace, List.map_map, Function.comp_def] using history
+  have formed := ThreadScheduling.execution_typed certified typed run
+  exact ⟨run, formed, NativeCells.typed_of_logical schema live after formed.shared⟩
+
+theorem captured_metadata_execution {Context : Type} (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)
+    (authority : Nat → Replacement.TypedFields.Authority) (components : Components) (address : Provider → Entry → Nat)
+    (selector : ScheduledSelection.State Context) (before after : NativeCells.Machine) {trace}
+    (certified : Certified (NativeCells.indexedSchema schema) authority components)
+    (wf : RuleSelection.WellFormed selector)
+    (typed : ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components selector.resource)
+    (shared : selector.resource.shared = NativeCells.logical before)
+    (actual : Execution X86TSO.Step before trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written
+      (fun point => Replacement.TypedFields.Accepts live (NativeCells.indexedSchema schema point))
+      (some (NativeCells.logicalEvent event))) :
+    let next := ThreadScheduling.withResource selector {selector.resource with shared := NativeCells.logical after}
+    Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .live) selector
+      ((metadataTrace selector.resource trace).map ScheduledSelection.Observation.machine) next ∧
+      Execution (ScheduledSelection.Step (NativeCells.indexedSchema schema) live components address .fixed) selector
+      ((metadataTrace selector.resource trace).map ScheduledSelection.Observation.machine) next ∧
+      RuleSelection.WellFormed next ∧ ThreadScheduling.WellFormed (NativeCells.indexedSchema schema) live authority components next.resource ∧
+      NativeCells.Typed schema live after ∧ next.active = selector.active ∧ next.queued = selector.queued ∧
+      next.origins = selector.origins ∧ next.resident = selector.resident := by
+  have physical := scheduled_metadata_execution schema live authority components selector.resource before after certified typed shared actual writers
+  have ordinary : ∀ event ∈ metadataTrace selector.resource trace, ScheduledSelection.Background (some event) := by
+    intro event member
+    obtain ⟨native, present, rfl⟩ := List.mem_map.mp member
+    trivial
+  have run := ScheduledSelection.background_execution (address := address) (mode := .live) selector physical.1 ordinary
+  have reference := ScheduledSelection.consistency wf run
+  exact ⟨run, reference.2, reference.1, physical.2.1, physical.2.2, rfl, rfl, rfl, rfl⟩
+
 /-- Lift an ACTUAL finite physical flush execution, preserving all saved
 contexts/running owners. No final logical heap or queue is guessed. -/
 theorem scheduled_physical_flushes (schema : Replacement.TypedFields.Schema) (live : Nat → Nat → Prop)

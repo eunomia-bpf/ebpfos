@@ -405,6 +405,49 @@ theorem preemption_retains_lease {Context} (s : RuleSelection.State Context Stat
 /-- An actual silent physical-memory execution lifts through the original
 scheduler's flush constructor. Saved contexts and running owners stay fixed.
 The template supplies only those fixed fields, not a guessed final memory. -/
+def environmentObservation (s : State) (event : ConcurrentFields.Observation) : Observation :=
+  .program (s.running (eventCPU event)) (.data event)
+
+theorem data_frames {schema live components s u owner event}
+    (actual : Step schema live components s (some (.program owner (.data event))) u) (thread : Nat) :
+    (u.threads thread).control.frames = (s.threads thread).control.frames := by
+  cases actual with
+  | program label next effect =>
+    by_cases same : thread = s.running (actor (.data event))
+    · subst thread
+      simpa [commit, put, take, view] using InterleavedCalls.data_frames effect (actor (.data event))
+    · simp [commit, put, same]
+
+/-- Lift original physical metadata events through the existing source
+environment constructor. All logical contexts and owners remain unchanged. -/
+theorem environment_step {schema live components} (s : State) (event : Option ConcurrentFields.Observation)
+    (next : ConcurrentFields.Shared) (actual : X86TSO.Step s.shared event next)
+    (written : ConcurrentFields.Written (fun point => TypedFields.Accepts live (schema point)) event) :
+    Step schema live components s (event.map (environmentObservation s)) {s with shared := next} := by
+  cases event with
+  | none => exact .flush s next actual
+  | some event =>
+    have source := InterleavedCalls.Step.environment (schema := schema) (live := live) (components := components)
+      (view s) (some event) next actual written
+    have lifted := Step.program s (.data event) _ source
+    simpa only [environmentObservation, actor, commit_memory] using lifted
+
+theorem environment_execution {schema live components} (template : State) {before after trace}
+    (actual : Execution X86TSO.Step before trace after)
+    (writers : ∀ event ∈ trace, ConcurrentFields.Written (fun point => TypedFields.Accepts live (schema point)) (some event)) :
+    Execution (Step schema live components) {template with shared := before}
+      (trace.map (environmentObservation template)) {template with shared := after} := by
+  induction actual with
+  | nil => exact .nil _
+  | @cons before middle after event trace first rest ih =>
+    have written : ConcurrentFields.Written (fun point => TypedFields.Accepts live (schema point)) event := by
+      cases event with
+      | none => trivial
+      | some event => exact writers event (by simp)
+    have head := environment_step (components := components) {template with shared := before} event middle first written
+    have tail := ih (fun item member => writers item (by simp [member]))
+    cases event <;> simpa only [List.map_cons, List.map_nil, List.nil_append, List.cons_append] using Execution.cons head tail
+
 theorem flush_execution {schema live components} (template : State)
     {before after : ConcurrentFields.Shared} {trace}
     (actual : Execution X86TSO.Step before trace after) (silent : trace = []) :

@@ -173,6 +173,16 @@ restoration. Its same-global caller relation/readiness and both captured modes
 follow from derived saved words/registers; no expected R6..R9 post-values or
 post-LOAD source relation is supplied. Realignment, actual JIT emission and
 local-stack RAM remain open.
+Original source environment lifting now covers entire physical metadata histories,
+including CALL/header/callee-save words, while retaining all saved contexts and
+owners. `FrameGlobal.captured_prologue` constructs both captured source histories
+from before native CALL, derives whole entry relatedness/readiness, then composes
+ANY original all-CPU field/TSO/migration body. Logical saved frames and exact
+capture metadata persist; reaching an empty field segment derives the source
+continuation. Native CALL entry and field-body addresses are separate named
+bindings. Prefix instructions form the supplied straight-line fetched sequence;
+arbitrary concurrency is covered in the subsequent body. Joining that derived
+body endpoint to the full restore/return remains the next composition step.
 
 ## Compiler
 

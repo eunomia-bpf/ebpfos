@@ -3438,6 +3438,121 @@ All rows use those focused targets and the full Replacement proof build.
 | `EBPFOS.FrameGlobal.return_endpoint` | same | Actual endpoint reconstructs original source EXIT, whole caller relatedness/typing/readiness and saved code/pop. | Low-level endpoint effects, discharged by concrete captured_saved_return. |
 | `EBPFOS.FrameGlobal.captured_saved_return` | same | Actual ordinary CALL/header/save/body/restore/LEAVE/RET joins both captured source EXIT modes and same-global caller, without four-register/post-LOAD-relatedness premises. | Named initial/source/slot/image/writer/body/compiler contracts; realignment, migration, recursive controller and full compiler/hardware binding remain open. |
 
+## Proof increment: captured prologue and constructed concurrent source body (2026-11-22)
+
+FrameGlobal.captured_prologue now starts BEFORE the native CALL and constructs
+the source history through CALL/header/callee-save metadata, the actual captured
+source CALL and ANY original all-CPU field/TSO/migration body. No already
+completed source body state is supplied. The theorem first returns the derived
+entry state, then quantifies over every actual body execution from that same
+native global endpoint and constructs its source endpoint and trace.
+
+Core.ThreadScheduling.environmentObservation attributes each physical source
+environment event to the logical thread currently owning its CPU. The new
+environment_step/execution use the ORIGINAL InterleavedCalls environment and
+scheduler constructors. They retain EVERY saved context and running owner,
+update the same physical shared state and preserve silent flush positions in
+the actual execution. The per-visible-event typed-writer premise is explicit.
+These are mathematical lifts of memory effects, not new instruction execution
+or metadata runtime code. A raw memory history does not claim to implement
+register effects of arbitrary native environment instructions.
+
+InterleavedCalls.scheduled_metadata_execution lifts ANY original finite native
+physical memory history through the existing finite-cell logical embedding.
+Its final source resource is determined exactly: initial contexts/owners and
+the actual final shared memory. Original source preservation derives typing,
+and the finite native typing statement follows from that same logical state.
+captured_metadata_execution supplies identical live/fixed source background
+histories and exact active/queued/origin/resident maps. The old one-store and
+silent-flush proofs remain valid special cases; no second store pipeline is
+introduced.
+
+The actual prologue uses old call_frame_execution followed by the old fetched
+X86Program save STORE execution, and its native_memory_execution is the exact
+input to that general metadata lift. Original source contexts and code remain
+unchanged while those physical stores occur. The selected source CALL then
+sets the actual new R10/frame pointer and enters the actual component code.
+CALL/header effects and STORE register preservation derive ALL mapped entry
+registers from the original caller; no desired post-prologue register relation
+or whole-source simulation is a premise. Actual saved source frame registers,
+caller code and return PC follow from the original CALL itself.
+
+Native CALL ENTRY and native FIELD BODY addresses are explicitly separate
+tables. callSite binds the actual rel32 CALL target to entryAddress; bodySite
+binds the actual header-plus-save endpoint to bodyAddress. The source target
+can therefore have a nonempty native prologue. No equality between those two
+native PCs or zero-length prologue is silently assumed. Function code equals
+the compiled field segment plus its declared source continuation. Initial
+field-body bytes and fixed-code protection/writer/coverage/Fits/Separated
+derive all CPU readiness after the full actual prologue, including other CPUs'
+images. The source entry relation is reconstructed from actual memory/register/
+code effects and original unique owners.
+
+Core.InterleavedCalls.data_frames and ThreadScheduling.data_frames derive saved
+frame preservation from the actual old data/environment steps. The two new
+FieldProgram matched_frames proofs combine those facts with actual native/source
+TraceMatches, including original source migrations and silent physical flushes.
+All logical threads' saved frames remain unchanged through every finite body;
+the result does not guess which physical CPU currently owns a frame. The new
+scheduler_machine_trace identity recovers the original scheduler history from
+the captured body trace for this proof.
+
+The universal body clause of captured_prologue invokes the EXISTING
+captured_scheduled_refinement on the DERIVED entry state. It constructs both
+full source histories from the original selector, physical prefix/body memory
+history, source body TraceMatches, whole relatedness/typing/readiness, native
+typing and fixed-code protection/committed-word equality to original memory.
+The actual saved caller frame persists on its logical thread through arbitrary
+body migrations. Only the original captured CALL advances task.localState once;
+body work retains the exact active/queued/origin/resident records. If a CPU
+owns that same logical thread and its native remaining field list is empty,
+the source code is DERIVED to be the original callee continuation. Choosing an
+EXIT continuation therefore derives the source EXIT head at the body endpoint.
+No source-body endpoint, saved-frame postcondition or EXIT-head postcondition
+is supplied to this universal body clause.
+
+Scope remains the supplied straight-line fetched CALL/PUSH/COPY/STORE prefix,
+then arbitrary original concurrent global body. General metadata lifting allows
+all physical memory histories, but this concrete prologue does not yet quantify
+over arbitrary instruction-level interleavings within its own prefix. Exact
+code images, rel32 target and field-body maps, resolved stack/save cells,
+function source-code annotation, allocated frame and typed metadata writers,
+initial source/native relation/typing/readiness, fixed code coverage and all
+body typed/code writer relies remain named compiler/runtime interfaces.
+No runtime check, additional writer policy or dispatch gate is installed.
+
+Next join the resulting constructed source body endpoint and preserved frame
+to the preceding actual restore/LEAVE/RET theorem, aligning the all-CPU body
+projection with its local native execution. That final composition is NOT
+claimed here. Full recursive call control, real native migration/publication
+of pending stack words, CFI/NOP/RAX and stack-allocation/realignment prefixes,
+raw source EXIT bytes, local-stack RAM, actual LLVM/JIT emission, mappings/
+faults and I-cache remain open. No complete concrete correspondence gap closes.
+
+Focused Core.InterleavedCalls/Core.ThreadScheduling/Instances.EBPFOS.
+InterleavedCalls/Instances.EBPFOS.FieldProgram/Instances.EBPFOS.FrameGlobal
+--wfail PASS on existing Lean4.19.0, ELAN_HOME=/workspaces/elan. Full
+committed-source confirmation is recorded after the queued build. Adds 10
+theorems (5 Core, 5 instances), total 162 Lean files / 1594 theorem and lemma
+declarations. No project axioms, sorry or third-party libraries; no image/
+kernel/native/guest/census build or run, paper/design edit, audit or extra lane.
+No new case5 semantic-arm argv or measurement rerun.
+
+All rows use those focused targets and the full Replacement proof build.
+
+| Prefix / theorem | Code | Proved connection | Remaining premise |
+|---|---|---|---|
+| `InterleavedCalls.data_frames` | `Core/InterleavedCalls.lean` | Actual source field/environment step retains every saved frame stack. | Original data-labelled step; no CALL/EXIT is included. |
+| `ThreadScheduling.data_frames` | `Core/ThreadScheduling.lean` | Data effects retain every logical thread's saved frames. | Actual original scheduler step and logical owner identity. |
+| `ThreadScheduling.environment_step` | same | Original physical source-memory event lifts with exact shared state and unchanged contexts/owners. | Actual TSO event and typed-writer rely; not arbitrary native register semantics. |
+| `ThreadScheduling.environment_execution` | same | Entire original memory history lifts to exact source environment history. | Every visible writer; original silent flushes retained as execution steps. |
+| `ScheduledSelection.scheduler_machine_trace` | `Core/ScheduledSelection.lean` | Captured machine-labelled history projects to the identical scheduler trace. | Existing trace projection; no new observation mechanism. |
+| `EBPFOS.InterleavedCalls.scheduled_metadata_execution` | `Instances/EBPFOS/InterleavedCalls.lean` | Actual finite physical prefix determines typed source metadata history and final memory. | Initial source typing/shared binding and every actual typed writer. |
+| `EBPFOS.InterleavedCalls.captured_metadata_execution` | same | Both captured modes lift same full metadata history with exact capture records. | Original selector WF plus scheduled metadata inputs. |
+| `EBPFOS.FieldProgram.matched_frames_step` | `Instances/EBPFOS/FieldProgram.lean` | Actual matching data/migration step retains logical saved frames. | Original actual source step and native/source EventMatches. |
+| `EBPFOS.FieldProgram.matched_frames_execution` | same | Arbitrary matching finite body, including migrations/flushes, retains every logical saved frame. | Actual scheduler history and original TraceMatches. |
+| `EBPFOS.FrameGlobal.captured_prologue` | `Instances/EBPFOS/FrameGlobal.lean` | Actual CALL/header/save prefix constructs captured entry; every actual global concurrent body then constructs both full source histories, final relatedness/typing/readiness, preserved frame and derived continuation head. | Named initial/image/slot/typed-writer/code-writer/address contracts; own-prefix interleavings and final native return composition remain open. |
+
 ## Current correspondence (2026-11-21; model statements unchanged)
 
 Historical November09 block was generated by `verifier/correspondence.py`; the November21 source correspondence below was inspected without invoking that command or any build.
