@@ -10390,7 +10390,8 @@ Case5 execution boundary remains the one KOPS recorded in census1802-analysis.md
 
 ## KOPS: complete ordinary captured native call roundtrip, 2026-11-22
 
-Source1a0fd5a92d plus ownership-strengthening50f9abf7c8 adds17theorems
+Sourcefae5cb193b (original1a0fd5a92d) plus ownership-strengthening0b25383848
+(original50f9abf7c8) adds17theorems
 (13Core/4instances), total163Leanfiles/1611theorem/lemma declarations. New
 root-imported FrameRoundTrip.captured_ordinary_roundtrip constructs BOTH full
 source live/fixed histories from BEFORE native CALL through metadata/header/
@@ -10436,3 +10437,11 @@ projectaxiom/sorry/runtimecheck/gate/refusal/fence/image/kernel/native/guest/
 census build/run, paper/design edit, audit or extra lane. No newcase5argv or
 measurement rerun. Next: migrate/publish saved words under actual old events,
 and bind remaining native prefix/raw-source/compiler interfaces explicitly.
+
+Publication: both concurrent USECASE case1/case5 boundary records and the KOPS
+proof entry were retained during coordination.md append-conflict resolution.
+No foreign benchmark/paper/kernel file was edited. Rebased Lean files are
+identical to tested50f9abf7c8. Full1146/trial1795308934757192850 on93a63d7657
+PASS rc0 beforepush in the same incremental tree. Case5 has no retained FUSE
+reproducer/executable unchanged semantic-arm plan per USECASE's new record;
+source inspection is not promoted to a guest result and no run was invented.

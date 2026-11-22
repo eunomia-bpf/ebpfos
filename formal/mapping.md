@@ -3649,6 +3649,10 @@ trial1795308566018480910 on 1a0fd5a92d PASS: 165 targets, returncode 0.
 The explicit returned-owner conclusion was then added and focused tests passed;
 final committed-source job1145 / trial1795308697488251555 on 50f9abf7c8
 also PASS: 165 targets, returncode 0, before push.
+Publication rebase retained both concurrent coordination entries. The canonical
+source commits are fae5cb193b and 0b25383848 with identical Lean files; full
+job1146 / trial1795308934757192850 on 93a63d7657 PASS, returncode 0,
+using the same incremental tree before push.
 Adds 17 theorems (13 Core, 4 instances), total
 163 Lean files / 1611 theorem and lemma declarations. New source module is
 root-imported and in code-map. No project axioms, sorry or third-party library;
