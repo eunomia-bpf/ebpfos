@@ -1720,11 +1720,12 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     guest = tmp_path/'native.bzImage'; guest.write_bytes(b'engine')
     for name in ('driver', 'native', 'objtool', 'config', 'source_config'):
         (tmp_path/name).write_bytes(b'input')
-    submitted, attempts = [], {}
+    submitted, attempts, log_levels = [], {}, []
     def export_batch(command, **kwargs):
         batch = Path(command[command.index('--files')+1]).parent
         submitted.append(batch.name)
-        assert command[command.index('--verifier-log-level')+1] == '21'
+        log_levels.append(command[command.index('--verifier-log-level')+1]
+                          if '--verifier-log-level' in command else None)
         attempts[batch.name] = attempts.get(batch.name, 0)+1
         destination = Path(command[command.index('--output')+1])
         destination.mkdir(parents=True, exist_ok=True)
@@ -1759,6 +1760,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
                        kernel_image=guest)
         census_export.run(SimpleNamespace(**options))
         assert sorted(submitted) == ['batch-000', 'batch-001', 'batch-002', 'batch-003']
+        assert log_levels == ['21']*4
 
         # Stop at the first durable batch checkpoint, before the final join.
         # Its actual rows survive without publishing a completed receipt.
