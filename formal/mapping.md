@@ -4735,7 +4735,10 @@ supplied/derived premises are the paper-facing result. Full committed-source
 job1161 / trial1795317396677527570 on canonical source ca27b2b89b PASS:
 166 targets, returncode 0, 2026-11-22 03:16:37–03:17:10 UTC. Exact own
 request/receipt/worker confirmed; same persistent incremental tree.
-Publication follows before the completion marker is written.
+Tasks 1 and 2 were pushed in ca27b2b89b/b017015ff4. The four claims and this
+table complete the paper-facing formal task under the 03:10 scope. The
+completion marker is recorded in coordination.md; implementation-dependency
+proofs and the superseded five-gap targets are not resumed.
 
 ## Current correspondence (2026-11-21; model statements unchanged)
 

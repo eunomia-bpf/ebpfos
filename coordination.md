@@ -10886,3 +10886,26 @@ lanes' instruction/coordination append blocks. Full committed-source job1161 /
 trial1795317396677527570 onca27b2b89b PASS166targets rc0,
 03:16:37–03:17:10UTC. Exact own request/receipt/worker confirmed before push.
 No code changed during this run. Same persistent incremental proof tree.
+
+## KOPS: formal claims done, 2026-11-22
+
+formal claims done
+
+Tasks1/2 pushed successfully in ca27b2b89b/b017015ff4 before this marker.
+Four public theorems in Core/PaperClaims.lean, listed in formal/README.md:
+claim_1_configuration, claim_2_scope_system, claim_3_shared_only,
+claim_4_atomic_rollback. One four-row paper-facing table in formal/mapping.md
+states each theorem, source association, Lean test and every named premise.
+One concurrent model, actual captured/migrating/queued work, original TSO
+memory/FIFOs and atomic prepared switch/inverse; no compiler/JIT/loader/
+verifier-C/context-switch/cache implementation proof is part of completion.
+Full canonical build job1161/trial1795317396677527570 onca27b2b89b PASS166
+ targets,rc0,03:16:37–03:17:10UTC; focused Core.PaperClaims/Core PASS93targets.
+Inventory164 Lean files/1704 theorem+lemma (4 new public claims,6 private
+composition lemmas). Remaining model premises: wf,linked,history; footprint
+for claims2/3 and declared regions; disjoint,current,found,pending,prepared,
+inverse,retained for rollback. Model results derive the configurations,
+scope projections/read/own-event equality, shared-only effects, atomic
+history and inverse/current-state preservation. Paper and formal/design.md
+untouched; foreign kernel checkout untouched. For the completed formal task:
+nothing left until case study 5 inputs
