@@ -88,8 +88,21 @@ def main():
                              'writes no differences, because agreement needs both')
     args = parser.parse_args()
     if args.dry_run:
+        names = []
+        if args.cases_archive:
+            with subprocess.Popen(['gzip', '-dc', str(args.cases_archive)], stdout=subprocess.PIPE) as source:
+                with subprocess.Popen(['cpio', '-it', '--quiet'], stdin=source.stdout,
+                                      stdout=subprocess.PIPE, text=True) as listing:
+                    source.stdout.close()
+                    names = [line.strip().removeprefix('./') for line in listing.stdout
+                             if line.strip().removeprefix('./').startswith('kst/')]
+                    if listing.wait():
+                        raise subprocess.CalledProcessError(listing.returncode, listing.args)
+                if source.wait():
+                    raise subprocess.CalledProcessError(source.returncode, source.args)
         print(json.dumps(dict(cases=str(args.cases), cases_archive=str(args.cases_archive),
-                              arms=args.arms, out=str(args.out), build=False if args.cases or args.cases_archive else 'source mode not executed')))
+                              archived_case_paths=names, arms=args.arms, out=str(args.out),
+                              build=False if args.cases or args.cases_archive else 'source mode not executed')))
         return
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
