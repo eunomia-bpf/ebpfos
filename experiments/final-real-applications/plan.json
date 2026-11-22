@@ -1302,7 +1302,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "prepared; no guest executed",
+   "status": "queued independently on restored isolation set",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -1388,6 +1388,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1981",
+    "receipt": "/workspaces/store/queue/job-1981/trials/1795351586433828008/receipt.json"
    }
   },
   {
@@ -1396,7 +1400,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "prepared; no guest executed",
+   "status": "queued independently on restored isolation set",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -1488,6 +1492,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1982",
+    "receipt": "/workspaces/store/queue/job-1982/trials/1795351587232810361/receipt.json"
    }
   },
   {
@@ -1496,7 +1504,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "prepared; no guest executed",
+   "status": "queued independently on restored isolation set",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -1588,6 +1596,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1983",
+    "receipt": "/workspaces/store/queue/job-1983/trials/1795351588078308542/receipt.json"
    }
   },
   {
@@ -2219,7 +2231,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "prepared; no guest executed",
+   "status": "queued independently on restored isolation set",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2305,6 +2317,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1984",
+    "receipt": "/workspaces/store/queue/job-1984/trials/1795351588868788589/receipt.json"
    }
   },
   {
@@ -2313,7 +2329,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "prepared; no guest executed",
+   "status": "queued independently on restored isolation set",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2405,6 +2421,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1985",
+    "receipt": "/workspaces/store/queue/job-1985/trials/1795351589686851841/receipt.json"
    }
   },
   {
@@ -2413,7 +2433,7 @@
    "group": "kvm",
    "memory_gib": 12,
    "priority": 7,
-   "status": "prepared; no guest executed",
+   "status": "queued independently on restored isolation set",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -2505,6 +2525,10 @@
     },
     "worker_log_counts": null,
     "phase": "pre-restore command preview; restored-kernel preview is still pending where needed"
+   },
+   "queue": {
+    "job": "1986",
+    "receipt": "/workspaces/store/queue/job-1986/trials/1795351590489216471/receipt.json"
    }
   },
   {
