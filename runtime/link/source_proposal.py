@@ -80,7 +80,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     if bitcode is None:
         argv = frontend_command(build, Path(recipe), pending, source=source)
         argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
-        argv = source_type_command(argv, functions, inputs/'source-declarations.so', out)
+        argv = source_type_command(argv, functions, inputs/'source-declarations.so', out,
+                                   declarations=lower_only)
         if overlay is not None:
             argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
     else:

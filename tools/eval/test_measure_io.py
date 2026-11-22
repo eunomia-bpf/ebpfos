@@ -316,6 +316,13 @@ class MeasurementIOAssertions:
         self.assertEqual(ambiguous[0]['candidates'], ['a','b'])
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            from runtime.native.native_entries import source_type_command
+            source_argv=source_type_command(['clang-18','-Xclang',
+                '-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types'],
+                ['root'],root/'kept-source-declarations.so',root/'source-types',declarations=True)
+            self.assertNotIn('abi-types',source_argv)
+            self.assertFalse(any(arg.startswith('defined-functions=') for arg in source_argv))
+            self.assertEqual(source_argv.count('ebpfos-source-declarations'),1)
             retainer=import_module('experiments.usecases.uc2-agent-self-change.real-bugs.recover')
             fix_tree=root/'fix-tree'; source=fix_tree/'inputs/real-fixes'
             package=source/'abc/current-admission/old-0/prepared/export'

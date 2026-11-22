@@ -23,7 +23,7 @@ def source_type_tool(work, helper, run):
     return tool
 
 
-def source_type_command(command, names, tool, work):
+def source_type_command(command, names, tool, work, *, declarations=False):
     """The selected declarations are inputs to the C frontend, not signatures."""
     work.mkdir(parents=True, exist_ok=True)
     selected=work/'source-types.functions';selected.write_text('\n'.join(names)+'\n')
@@ -32,6 +32,11 @@ def source_type_command(command, names, tool, work):
     command=without_source_declaration_plugin(command,arguments=options)
     frontend=['-Xclang','-load','-Xclang',str(tool),'-Xclang','-add-plugin',
               '-Xclang','ebpfos-source-declarations']
+    if declarations:
+        # Multi-unit composition needs the genuine source prototypes of
+        # referenced externs too, as in the existing Native source capture.
+        # The kept plugin's default mode emits those declaration witnesses.
+        return [*command,*frontend]
     # Match the retained native compile job's metadata, rather than adding
     # facts only to its witness. Install the action once: duplicate actions
     # would define the same witness twice, and Clang combines their options.
