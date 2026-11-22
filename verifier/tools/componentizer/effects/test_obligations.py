@@ -13,6 +13,13 @@ sys.path.insert(0, str(ROOT))
 from verifier.tools.componentizer.effects.obligations import Reports, compare_obligations, run, verdict_obligation
 from verifier.tools.componentizer.effects.test_complete_source import SOURCE
 
+# Keep the original fixture's algorithm, but expose ordinary C ABI functions
+# and the reader's existing Linux-source annotations. Static optimized helpers
+# use fastcc, which intentionally fails the stock primitive signature contract.
+PROTOCOL = SOURCE.replace("__attribute__((noinline)) static void", "__attribute__((noinline)) void")
+PROTOCOL = PROTOCOL.replace("__attribute__((noinline)) void spin_lock", "__attribute__((noinline, btf_decl_tag(\"context_acquire:l\"))) void spin_lock")
+PROTOCOL = PROTOCOL.replace("__attribute__((noinline)) void spin_unlock", "__attribute__((noinline, btf_decl_tag(\"context_release:l\"))) void spin_unlock")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -30,11 +37,12 @@ def main():
         "disjoint": "unsigned a,b; unsigned entry(unsigned x) { b=x; return x; }",
         "cross_read": "unsigned a,b; unsigned entry(unsigned x) { b=a+x; return x; }",
         "unknown": "extern void opaque(void); unsigned entry(unsigned x) { opaque(); return x; }",
-        "protocol": SOURCE,
-        "no_rcu": SOURCE.replace(" rcu_read_lock();", "").replace(" rcu_read_unlock();", ""),
-        "other_lock": SOURCE.replace("spin_lock(&s->lock);", "spin_lock(&s->other_lock);")
+        "invalid_protocol": SOURCE,
+        "protocol": PROTOCOL,
+        "no_rcu": PROTOCOL.replace(" rcu_read_lock();", "").replace(" rcu_read_unlock();", ""),
+        "other_lock": PROTOCOL.replace("spin_lock(&s->lock);", "spin_lock(&s->other_lock);")
                             .replace("spin_unlock(&s->lock);", "spin_unlock(&s->other_lock);"),
-        "no_ref": SOURCE.replace(" refcount_inc(&s->refs);", ""),
+        "no_ref": PROTOCOL.replace(" refcount_inc(&s->refs);", ""),
     }
 
     def compile_source(item):
@@ -62,6 +70,7 @@ def main():
               for block in definition["blocks"] for event in block["events"] if event.get("kind") == "write"),
          ("discharged", "discharged", "discharged")),
         ("unknown-self", "unknown", "unknown", (), ("open", "open", "open")),
+        ("invalid-primitive-self", "invalid_protocol", "invalid_protocol", (), ("open", "open", "open")),
         ("unchanged-sync", "protocol", "protocol", (), ("discharged", "discharged", "open")),
         ("removed-rcu", "protocol", "no_rcu", (), ("open", "open", "open")),
         ("changed-lock-object", "protocol", "other_lock", (), ("open", "open", "open")),
@@ -73,7 +82,7 @@ def main():
         result = compare_obligations(cache[old], cache[new], dict(allowed=True, checkable=True), owned)
         actual = tuple(result[key]["status"] for key in ("shared_effects", "synchronization", "rollback_state"))
         (out / (name + ".json")).write_text(json.dumps(result, indent=2) + "\n")
-        assert actual == expected, (name, expected, actual, cache[old], cache[new])
+        assert actual == expected, (name, expected, actual, cache[old].get("unresolved"), cache[new].get("unresolved"))
         rows.append(dict(case=name, result="pass", detail="/".join(actual)))
     # Exercise real IR capture + both existing C++ comparisons, all resident
     # predecessors, per-member failures, and independent version aggregation.
