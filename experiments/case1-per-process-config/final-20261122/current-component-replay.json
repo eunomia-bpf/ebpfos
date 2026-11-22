@@ -26,7 +26,11 @@
       "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case1-current-throughput-native.log",
-      "status": "prepared; submit separately when component is ready; failed attempts remain untouched"
+      "status": "queued independently after1980 completed",
+      "queue": {
+        "job": "2023",
+        "receipt": "/workspaces/store/queue/job-2023/trials/1795389700408731157/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -52,7 +56,11 @@
       "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case1-current-throughput-aot.log",
-      "status": "prepared; submit separately when component is ready; failed attempts remain untouched"
+      "status": "queued independently after1980 completed",
+      "queue": {
+        "job": "2024",
+        "receipt": "/workspaces/store/queue/job-2024/trials/1795389701653560174/receipt.json"
+      }
     }
   ],
   "scope": "Rerun only bound arms affected by the import failure, same3boots/10swarmup/30swindow/6144MiB configuration. Previous machine controls retain their own run times; any cost comparison reports that limitation."
