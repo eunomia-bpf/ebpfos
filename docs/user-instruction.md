@@ -2056,3 +2056,13 @@ Applied: prepare final-image real-application and component/case-study jobs from
 Coordinator, 2026-11-22 03:30 UTC (direct KOPS instruction):
 
 > Coordinator 2026-11-22 03:30 UTC: prompt.md gained task 3 (operator: "你可以实现, 但不要急着接入 pipeline"): after the four theorems and the table, a standalone obligation checker for changed versions, outside every pipeline. Read prompt.md once when your current step is pushed.
+
+Recorded 2026-11-22 about 09:45-09:55 UTC, on the hourly report that USECASE waits for the isolation set and KOPS stopped after its tasks:
+
+> usecase 和 verify 继续做
+
+The coordinator restarted KOPS for obligation reports on the changed versions. Then:
+
+> kops 不需要做, verify 应该是 verify 别的吧
+
+Applied: KOPS stopped again within minutes (its turn ended by exact pid, STOP restored, its previous brief back, nothing pushed). The verify work that runs on the frozen images without rebuilding is the verifier and correctness side of the operator's goal, on the restored isolation set through USECASE: LTP and kselftest against Native, case study 2's verdicts (1905-1909), options A-F (1937), the 103 real-fix pairs, and the four guarantees under load.
