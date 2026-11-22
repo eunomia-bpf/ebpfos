@@ -4,8 +4,9 @@ Question: which of the four changed-version obligations can the retained
 source-effects tool establish from the published version inputs, without
 connecting any check to the product pipeline?
 
-Setup: will Workspace `yunwei356/ebpfos-dev`, code `fe11dab65d`, published
-inventory initially read at `2f9b0c7986`, then integrated onto `b9659b0c33`.
+Setup: will Workspace `yunwei356/ebpfos-dev`, code `257f38c86c` (tested
+before the final rebase as `fe11dab65d`), published inventory initially read
+at `2f9b0c7986`, integrated onto `b9659b0c33` then `c76e12fb9e`.
 Clang/LLVM 18 compiled small host fixtures into the single persistent
 `.build/verifier/obligation-tests` directory. The existing source reader and
 C++ effect comparator are built incrementally with the standalone
@@ -68,11 +69,13 @@ The model's `retained` premise is provider residency, not shared-state
 compatibility. Verdict records are historical candidate evidence, not a
 new will verifier or guest run. No C/compiler/JIT correspondence is proved.
 
-Full Lean confirmation on the integrated committed source: job1163,
+Full Lean confirmation before the final rebase: job1163,
 trial1795318759774837828, `make check LAKE=/workspaces/elan/bin/lake
 ELAN_HOME=/workspaces/elan`, `lake build --wfail`, rc0 at
 03:39:20–03:39:21 UTC. Exact own request/receipt/worker inspected.
-The initial job1162 also passed. No Lean source changed: 164 files and
+The initial job1162 also passed. Canonical confirmation after the final
+rebase: job1164/trial1795318882891577704 on `547eda10e3`, same full command,
+rc0 at 03:41:23 UTC. No Lean source changed: 164 files and
 1704 theorem/lemma declarations. No supplied formal premise became a derived
 theorem in this implementation increment.
 

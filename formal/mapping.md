@@ -4773,6 +4773,8 @@ receipt tier; UC1's normal verdict is trusted. See
 per-version reasons. Full `lake build --wfail` job1163 /
 trial1795318759774837828 PASS rc0 on integrated source fe11dab65d,
 03:39:20–03:39:21 UTC. Inventory remains 164 Lean files / 1704 declarations.
+Canonical confirmation after the final rebase: job1164 /
+trial1795318882891577704 on 547eda10e3, full --wfail rc0, 03:41:23 UTC.
 
 ## Current correspondence (2026-11-21; model statements unchanged)
 

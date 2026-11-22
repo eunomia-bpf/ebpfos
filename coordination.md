@@ -10904,6 +10904,8 @@ trusted/proof_skipped records and UC1's trusted normal verdict stay open.
 This is no native/compiler/JIT proof and supplies no runtime admission.
 Full Lean --wfail job1163/trial1795318759774837828 rc0. No new theorem or
 discharged full model premise; 164 Lean files / 1704 declarations unchanged.
+Canonical post-rebase full --wfail job1164/trial1795318882891577704 on
+547eda10e3 also rc0, 03:41:23 UTC.
 The checker does not infer old-state acceptance from writer ranges or
 retained-provider residency. Coordinator owns any pending-list design edit.
 Formal claims done remains the final proof scope; no old five-gap work resumes.
