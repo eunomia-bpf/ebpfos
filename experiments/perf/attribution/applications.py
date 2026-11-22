@@ -166,9 +166,15 @@ def observed_launch(text):
     return ('/bin/busybox cat /proc/meminfo > /output/meminfo-before-apps\n'
             '( echo 1 > /proc/sys/kernel/bpf_stats_enabled ) 2>/output/bpf-stats-enable.stderr\n'
             'echo $? > /output/bpf-stats-enable.rc\n'
+            'PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /measure-observations.py '
+            '--guest-bpf-stats --definitions /definition-programs.json --stop-file /output/program-counts-stop '
+            '> /output/program-counts.jsonl 2>/output/program-counts.stderr &\n'
+            'stats_pid=$!\n'
             '/bin/busybox cat /proc/stat > /output/contention-start.stat\n'
             'echo CASE_APPLICATIONS_START > /dev/console\n'+text+
-            '\n/bin/busybox cat /proc/meminfo > /output/meminfo-after-apps\n'
+            '\nset +e\n/bin/busybox touch /output/program-counts-stop\nwait "$stats_pid"\n'
+            'echo $? > /output/program-counts.rc\n'
+            '/bin/busybox cat /proc/meminfo > /output/meminfo-after-apps\n'
             '/bin/busybox cat /proc/stat > /output/contention-end.stat\n'
             'echo CASE_APPLICATIONS_END > /dev/console\n')
 
@@ -295,6 +301,27 @@ def ros2_runtime_files(directory):
                 files.setdefault(destination, source)
     files.update(runtime_dependencies(files, ((directory, ''),)))
     return files
+
+
+def python_runtime_files():
+    """Reuse the installed Python runtime for syscall observations; no compilation."""
+    library = Path('/usr/lib/python3.12')
+    files = {'usr/bin/python3.12': Path('/usr/bin/python3.12')}
+    files.update({str(p).lstrip('/'):p for p in library.rglob('*')
+                  if p.is_file() and '__pycache__' not in p.parts})
+    files.update(runtime_dependencies(files, ()))
+    return files
+
+
+def measurement_files(tree, out):
+    """Program names are a partial join; direct static AOT execution can be absent."""
+    rows = json.loads((tree/'inputs/export/manifest.json').read_text())
+    definitions = out/'definition-programs.json'
+    definitions.write_text(json.dumps([dict(program=r.get('program') or r['function'],function=r['function'])
+                                      for r in rows])+'\n')
+    return dict(python_runtime_files(), **{
+        'measure-observations.py':ROOT/'runtime/measure/host_contention.py',
+        'definition-programs.json':definitions})
 
 
 def application_files(directory, apps, database, *, postgres_tools=()):
@@ -436,6 +463,8 @@ def main():
     args=parser.parse_args()
     if args.dry_run:
         files = application_files(args.applications.resolve(), args.apps, args.database) if args.applications else {}
+        files.update(python_runtime_files())
+        files['measure-observations.py'] = ROOT/'runtime/measure/host_contention.py'
         script = observed_launch(application_launch(args.apps, args.database, args.warmup,
                                                     args.duration, args.redis_requests))
         subprocess.run(['bash', '-n'], input=script, text=True, check=True)
@@ -454,6 +483,7 @@ def main():
     subprocess.run(['taskset','-cp',args.cpus,str(__import__('os').getpid())],check=True,stdout=subprocess.DEVNULL)
     files={}
     if not args.summarize_only:
+        files.update(measurement_files(tree,raw))
         launch=launch_for(args.apps,args.database,args.warmup,args.duration,args.redis_requests)
         if args.applications:
             files.update(application_files(args.applications.resolve(),args.apps,args.database))

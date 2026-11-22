@@ -127,7 +127,8 @@ def main():
         binaries = build()
         names = [label(path) for path in binaries]
     files = {'kst/'+name: path for name, path in zip(names, binaries)}
-    from experiments.perf.attribution.applications import observed_launch
+    from experiments.perf.attribution.applications import observed_launch, measurement_files
+    files.update(measurement_files(tree,out))
     script = observed_launch(launch(names, args.timeout))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]

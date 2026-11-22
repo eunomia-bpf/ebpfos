@@ -21,9 +21,40 @@ sys.path.insert(0, str(ROOT))
 csv.field_size_limit(sys.maxsize)
 
 
+def retained_plan(tree):
+    """Plan normal loads from saved objects; never enter recovery/compilation."""
+    tree = tree.resolve()
+    inputs = tree/'inputs/real-fixes'
+    pairs = list(csv.DictReader((HERE/'pairs.csv').open()))
+    packages = []
+    for path in sorted(inputs.rglob('files.json')) if inputs.exists() else []:
+        known = json.loads(path.read_text())
+        plan = Path(known.get('image.tsv', path.parent/'image.tsv'))
+        if not plan.is_file():
+            packages.append(dict(files=str(path), functions=[], version=None, plan_status='unavailable'))
+            continue
+        parts = path.relative_to(inputs).parts
+        version = next((v for p in parts for v in ('old', 'new') if p == v or p.startswith(v+'-')), None)
+        functions = sorted({line.split('\t')[2] for line in plan.read_text().splitlines() if line})
+        packages.append(dict(files=str(path), functions=functions, version=version, plan_status='retained'))
+    rows = []
+    for pair in pairs:
+        for version in ('old', 'new'):
+            matches = [p for p in packages if p['version'] == version and pair['function'] in p['functions']
+                       and pair['commit'] in p['files']]
+            rows.append(dict(pair=pair['pair'], function=pair['function'], commit=pair['commit'],
+                version=version, files=[p['files'] for p in matches],
+                status='normal-load inputs present' if matches else 'retained objects not yet observed'))
+    return dict(inputs=str(inputs), requested_pairs=len(pairs), halves=rows, packages=packages,
+        compile=False, scope='Load existing objects on final kernel; missing objects/verdicts stay unknown. No git recovery, projection, producer or source compilation.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--retained-plan', action='store_true', help='inventory old/new saved object plans without recovery or compilation')
+    parser.add_argument('--plan-out', type=Path)
+    parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--summarize-only', action='store_true', help='extract current load causes without compiling or loading again')
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
     parser.add_argument('--scope-commit', help='derive post-fix component closure using the shared source reader')
@@ -32,6 +63,13 @@ def main():
     parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
+    if args.retained_plan:
+        plan = retained_plan(args.tree)
+        if args.plan_out and not args.dry_run:
+            args.plan_out.parent.mkdir(parents=True, exist_ok=True)
+            args.plan_out.write_text(json.dumps(plan, indent=2)+'\n')
+        print(json.dumps(plan))
+        return
     output = args.tree.resolve()/'inputs/real-fixes'
     output.mkdir(parents=True, exist_ok=True)
     pairs = list(csv.DictReader((HERE/'pairs.csv').open()))

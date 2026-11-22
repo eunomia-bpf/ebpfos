@@ -17,9 +17,10 @@ import time
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.applications import SETUP, require_static_binary
+from experiments.perf.attribution.applications import SETUP, require_static_binary, measurement_files, observed_launch
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
+from runtime.measure.host_contention import observe_host, contention_metrics
 
 
 class Redis:
@@ -119,7 +120,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
     return result
 
 
-def host_workload(out, ports, applications, seconds, processes, stop):
+def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None):
     replica_log = (out/'replica.log').open('wb')
     replica = subprocess.Popen([str(applications/'redis-server'),'--bind','127.0.0.1','--port',str(ports['replica']),
         '--save','','--appendonly','no','--replicaof','127.0.0.1',str(ports['redis']),
@@ -148,6 +149,8 @@ def host_workload(out, ports, applications, seconds, processes, stop):
         window = {}
         def start_window():
             start = time.monotonic(); window.update(start=start, end=start+seconds)
+            if started_callback:
+                started_callback()
         barrier = threading.Barrier(13, action=start_window)
         with ThreadPoolExecutor(max_workers=12) as pool:
             futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,out)
@@ -187,7 +190,12 @@ def host_workload(out, ports, applications, seconds, processes, stop):
                 last = max((key[2] for key in timeline if key[:2]==(kind,side)), default=-1)
                 for second in range(max(math.ceil(seconds),last+1)):
                     values = sorted(timeline.get((kind,side,second),[]))
-                    writer.writerow((kind,side,second,'measurement' if second<seconds else 'drain',len(values),statistics.median(values)/1e6 if values else '',
+                    def phase_at(instant):
+                        seen = [e for e in (phase_events or []) if e['host_monotonic'] <= instant]
+                        return seen[-1]['phase'] if seen else 'before'
+                    begin, end = (phase_at(window['start']+second+offset) for offset in (0,1))
+                    phase = begin if begin == end else 'transition'
+                    writer.writerow((kind,side,second,phase if second<seconds else 'drain',len(values),statistics.median(values)/1e6 if values else '',
                         values[max(0,math.ceil(.99*len(values))-1)]/1e6 if values else '',max(values)/1e6 if values else ''))
         for r in results: r.pop('buckets'); r.pop('expected')
         report = dict(baseline_only=True, upgrade_executed=False, passed=passed, seconds=seconds,
@@ -213,6 +221,13 @@ for path in /sys/class/net/*; do
  esac
 done
 snapshot() {
+ for file in /tmp/nginx/nginx.pid /tmp/nginx-selected/nginx.pid /tmp/nginx-peer/nginx.pid /tmp/redis/server.pid; do
+  [ -r "$file" ] || continue
+  pid=$($bb cat "$file")
+  echo "$file $pid" >> /output/server-processes-$1
+  $bb cat /proc/$pid/stat >> /output/server-processes-$1
+  for child in $($bb cat /proc/$pid/task/$pid/children); do $bb cat /proc/$child/stat >> /output/server-processes-$1; done
+ done
  for side in selected peer; do
   nic=$($bb cat /output/$side-interface)
   $bb readlink -f /sys/class/net/$nic/device > /output/$side-device-$1
@@ -245,13 +260,93 @@ snapshot before
 $bb stty -F /dev/ttyS0 -echo
 echo CS2_NETWORK_READY > /dev/console
 read command < /dev/ttyS0
-[ "$command" = CS2_NETWORK_FINISH ]
+while [ "$command" != CS2_NETWORK_FINISH ]; do
+ [ "$command" != CS2_WORKLOAD_START ] || $bb touch /output/host-load-active
+ read command < /dev/ttyS0
+done
+$bb touch /output/host-finished
 snapshot after
 redis-cli info replication > /output/master-final-replication
 nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
 redis-cli shutdown nosave
 echo baseline-complete > /output/complete
 '''
+
+
+def publication_script(rounds, rules, hold, wait, scoped, peer):
+    """Existing entry/scoped links while the same HTTP/Redis connections run."""
+    return f'''
+(
+ while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
+ [ -f /output/host-load-active ] || exit 0
+ for round in $($bb seq 1 {rounds}); do
+  $bb sleep {wait}
+  pids=''
+  for rule in $($bb seq 1 {rules}); do
+   plan=/switch/image.tsv
+   scope=''
+   if [ {int(scoped)} -eq 1 ]; then
+    group=/sys/fs/cgroup/rule-$rule
+    [ "$rule" -ne 1 ] || group=/sys/fs/cgroup/nginx-selected
+    if [ {int(peer)} -eq 1 ] && [ "$rule" -eq 2 ]; then
+     group=/sys/fs/cgroup/nginx-peer
+     plan=/peer-switch/image.tsv
+    fi
+    $bb mkdir -p "$group"
+    scope="--cgroup $group"
+   fi
+   /image-link --result /output/tx-$round-$rule.json --jit-metadata $scope "$plan" -- \
+    $bb sh -c '/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done' sh "$round" "$rule" \
+    > /output/link-$round-$rule.log 2>&1 &
+   pids="$pids $!"
+  done
+  while :; do
+   live=0; alive=0
+   for rule in $($bb seq 1 {rules}); do [ ! -f /output/live-$round-$rule ] || live=$((live+1)); done
+   for pid in $pids; do kill -0 "$pid" 2>/dev/null && alive=$((alive+1)); done
+   [ "$live" -ge {rules} ] && break
+   [ "$alive" -ge {rules} ] || break
+   $bb sleep .05
+  done
+  echo "$live" > /output/live-rules-$round
+  snapshot live-$round
+  echo "CS2_SWITCH live $round $live" > /dev/console
+  $bb sleep {hold}
+  $bb touch /output/release-$round
+  for pid in $pids; do wait "$pid"; echo $? >> /output/rule-rc-$round; done
+  snapshot rollback-$round
+  echo "CS2_SWITCH rollback $round" > /dev/console
+ done
+) &
+upgrade_pid=$!
+'''
+
+
+def configured_launch(a):
+    script=launch()
+    if a.workload_disk:
+        script=script.replace('$bb dd if=/dev/zero', '$bb mount -t ext4 /dev/vda /tmp/nginx/html\n$bb dd if=/dev/zero',1)
+    if a.scope_pair:
+        original='nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n'
+        servers='''$bb mkdir -p /sys/fs/cgroup
+$bb mount -t cgroup2 none /sys/fs/cgroup
+for side in selected peer; do
+ group=/sys/fs/cgroup/nginx-$side
+ $bb mkdir -p "$group" /tmp/nginx-$side/logs
+ address=10.71.0.15
+ [ "$side" != peer ] || address=10.72.0.15
+ $bb sed "s/listen 8080/listen $address:8080/; s@/tmp/nginx/nginx.pid@/tmp/nginx-$side/nginx.pid@" /tmp/nginx/nginx.conf > /tmp/nginx-$side/nginx.conf
+ $bb sh -c 'echo 0 > "$1/cgroup.procs"; exec nginx -p "$2/" -c "$2/nginx.conf"' sh "$group" /tmp/nginx-$side
+done
+'''
+        script=script.replace(original,servers,1)
+        script=script.replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit',
+            'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
+    if a.package:
+        script=script.replace('echo CS2_NETWORK_READY > /dev/console',
+            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package)))
+        script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
+    return observed_launch(script)
 
 
 def main():
@@ -263,7 +358,23 @@ def main():
     parser.add_argument('--seconds',type=int,default=30)
     parser.add_argument('--cpus',default='0-3')
     parser.add_argument('--cpu',help='QEMU CPU model for fidelity controls; shared guest default when omitted')
+    parser.add_argument('--package', type=Path, help='prepared whole-component candidate; no compilation')
+    parser.add_argument('--peer-package', type=Path, help='second composition on the peer HTTP server')
+    parser.add_argument('--workload-disk', type=Path, help='existing ext4 workload data, QEMU snapshot writes only')
+    parser.add_argument('--scope-pair', action='store_true')
+    parser.add_argument('--rules', type=int, default=1)
+    parser.add_argument('--switch-rounds', type=int, default=3)
+    parser.add_argument('--switch-hold', type=int, default=5)
+    parser.add_argument('--switch-wait', type=int, default=5)
+    parser.add_argument('--dry-run', action='store_true')
     a=parser.parse_args()
+    if a.dry_run:
+        script=configured_launch(a)
+        subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
+        print(json.dumps(dict(image=a.image,applications=str(a.applications),package=str(a.package),
+            peer_package=str(a.peer_package),workload_disk=str(a.workload_disk),scope_pair=a.scope_pair,
+            rules=a.rules,switch_rounds=a.switch_rounds,seconds=a.seconds,compile=False,guest=False,launch=script)))
+        return
     if a.seconds <= 0: parser.error('duration must be positive')
     subprocess.run(['taskset','-cp',a.cpus,str(os.getpid())],check=True,stdout=subprocess.DEVNULL)
     out=a.tree/'raw/driver-upgrade'/a.run
@@ -272,7 +383,15 @@ def main():
     names=['nginx','redis-server','redis-cli']
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(require_static_binary,[a.applications/n for n in names]))
     files={'usr/local/bin/'+n:a.applications/n for n in names}
-    script=launch(); (out/'launch.sh').write_text(script)
+    files.update(measurement_files(a.tree,out))
+    script=configured_launch(a)
+    if a.package:
+        from tools.toolchain import HOME
+        files['image-link']=HOME/'llvm-bpf/bin/image-link'
+        for prefix,package in (('switch',a.package),('peer-switch',a.peer_package)):
+            if package:
+                files.update({prefix+'/'+name:Path(source) for name,source in json.loads((package/'files.json').read_text()).items()})
+    (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
     record_inputs(a.tree,out,4,extra=[Path(__file__),out/'launch.sh',*files.values()])
     ports={}
@@ -281,18 +400,30 @@ def main():
         while port in ports.values(): port=free_port()
         ports[name]=port
     options=['-cpu',a.cpu] if a.cpu else []
+    if a.workload_disk:
+        options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
         forward=f'hostfwd=tcp:127.0.0.1:{ports[side]}-10.{network}.0.15:8080'
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'
         options+=['-netdev',f'user,id={side},net=10.{network}.0.0/24,{forward}',
                   '-device',f'virtio-net-pci,netdev={side},mac={mac}']
-    processes=[]; state={}; seen=bytearray(); thread=None; stop=threading.Event()
+    processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
         nonlocal thread
         seen.extend(data)
+        phase_bytes.extend(data)
+        while b'\n' in phase_bytes:
+            line,_,tail=phase_bytes.partition(b'\n');phase_bytes[:]=tail
+            if line.startswith(b'CS2_SWITCH '):
+                fields=line.decode(errors='replace').split()
+                phase_events.append(dict(host_monotonic=time.monotonic(),phase=fields[1],guest_message=line.decode(errors='replace')))
+                (out/'upgrade-markers.json').write_text(json.dumps(phase_events,indent=2)+'\n')
         if thread is None and b'CS2_NETWORK_READY' in seen:
+            started.set()
             def run():
-                try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop)
+                def notify_started():
+                    process.stdin.write(b'CS2_WORKLOAD_START\n');process.stdin.flush()
+                try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started)
                 except Exception as error:
                     state['error']=repr(error); (out/'host-error.json').write_text(json.dumps(state)+'\n')
                 finally:
@@ -300,12 +431,16 @@ def main():
                     except (OSError,ValueError): pass
             thread=threading.Thread(target=run,daemon=True);thread.start()
         del seen[:-128]
+    observer=threading.Thread(target=observe_host,args=(out,[],started,stop))
+    observer.start()
     try:
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
               memory_mib=2048,cpus=4,timeout_seconds=max(180,a.seconds+120),on_serial=callback,
               extra_qemu_args=options,retire_staging=True)
     finally:
         stop.set()
+        observer.join()
+        (out/'contention.json').write_text(json.dumps(contention_metrics(out,run=out/'guest'),indent=2)+'\n')
         if thread: thread.join(timeout=60)
         for process,log in processes:
             if process.poll() is None:
@@ -330,7 +465,17 @@ def main():
         device={phase:gzip.decompress((out/f'guest/{side}-device-{phase}.gz').read_bytes()).decode().strip() for phase in ('before','after')}
         if device['before'] != device['after']: raise ValueError('device identity changed')
         devices[side]=dict(driver=driver.strip(),device=device['after'],counters=counters,delta=delta)
-    result=dict(baseline_only=True,upgrade_executed=False,passed=True,raw=str(out),devices=devices,
+    transactions=[]
+    for path in sorted((out/'guest').glob('tx-*.json.gz')):
+        transactions.append(dict(file=path.name,receipt=json.loads(gzip.decompress(path.read_bytes()))))
+    executed=any(r['receipt'].get('publication_attempted') and
+                 (r['receipt'].get('linked_entries',0) or r['receipt'].get('linked_operations',0))
+                 for r in transactions)
+    result=dict(baseline_only=not bool(a.package),upgrade_requested=bool(a.package),
+                upgrade_executed=bool(executed),transactions=transactions,phase_events=phase_events,
+                phase_scope='host-received serial notifications; transition bins retained; not exact guest switch instants',
+                rule_count_requested=a.rules if a.package else 0,
+                passed=True,raw=str(out),devices=devices,
                 host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))

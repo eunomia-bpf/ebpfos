@@ -11,6 +11,7 @@ import json
 import os
 import re
 import resource
+import shlex
 from pathlib import Path
 import statistics
 import subprocess
@@ -34,6 +35,26 @@ from runtime.measure.host_contention import (host_snapshot, cpu_counters, conten
 from runtime.measure.native_trace import capture_start, capture_end, captured_path, wakeup_context
 
 HERE = Path(__file__).resolve().parent
+
+
+def loop_binding(config):
+    """Use one prepared version for the loop process or the shared control."""
+    if not config.get('loop_package'):
+        return None
+    from tools.toolchain import HOME
+    package = Path(config['loop_package'])
+    files = {'rt-version/'+name:Path(source) for name,source in
+             json.loads((package/'files.json').read_text()).items()}
+    files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
+    return dict(loader='/usr/local/bin/image-link', plan='/rt-version/image.tsv',
+                files=files, mode=config.get('loop_mode', 'process'))
+
+
+def bound_loop_command(command, bind):
+    scope = '--process-tree $$ ' if bind.get('mode', 'process') == 'process' else ''
+    return '/bin/busybox sh -c '+shlex.quote('exec '+bind['loader']+
+        ' --result /output/publication.json --jit-metadata '+scope+
+        bind['plan']+' -- '+command)
 
 
 def launch(config, seconds, tools_only=False, postgres_integrity=False, traced=False):
@@ -104,6 +125,9 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             host_scheduler_trace=False):
     """One guest, input recorder and CPU-pinning path for both control programs."""
     output.mkdir(parents=True, exist_ok=True)
+    from experiments.perf.attribution.applications import observed_launch, measurement_files
+    files.update(measurement_files(tree,output))
+    script = observed_launch(script)
     for marker, name in (('START', 'start'), ('END', 'end')):
         text = f'echo CASE_REALTIME_{marker} > /dev/console'
         script = script.replace(text, f'/bin/busybox cat /proc/stat > /output/contention-{name}.stat\n'+text)
@@ -188,6 +212,12 @@ def collect(tree, applications, output, image, config, seconds, sampled=False, t
         if host_scheduler_trace:
             files['usr/local/bin/trace-clock'] = path('trace-clock')
     script = launch(config, seconds, tools_only, postgres_integrity, traced)
+    bind = loop_binding(config)
+    if bind:
+        files.update(bind['files'])
+        line = next(line for line in script.splitlines() if line.startswith('cyclictest '))
+        command, redirect = line.split(' > /output/cyclic.txt', 1)
+        script = script.replace(line, bound_loop_command(command, bind)+' > /output/cyclic.txt'+redirect, 1)
     if traced and host_scheduler_trace:
         for label in ('START', 'END'):
             marker = f'echo CASE_REALTIME_{label} > /dev/console'
@@ -313,10 +343,10 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     files['control-system.urdf'] = HERE/'control-system.urdf'
     files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
     manager = '/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml'
+    bind = bind or loop_binding(config)
     if bind:
         files.update(bind['files'])
-        manager = ("/bin/busybox sh -c 'exec " + bind['loader'] + " --result /output/publication.json"
-                   " --process-tree $$ " + bind['plan'] + " -- " + manager + "'")
+        manager = bound_loop_command(manager, bind)
     # `settings` is a guest shell fragment the caller supplies for the
     # machine-value side of an arm (a sysctl write); empty for the dataflow's
     # own runs, which reproduces its bytes.
@@ -544,6 +574,9 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
+    parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
+    parser.add_argument('--loop-mode', choices=('shared', 'process'), default='process')
+    parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
     parser.add_argument('--pilot-event-trace', action='store_true',
@@ -560,6 +593,15 @@ def main():
     raw = args.tree/'raw/realtime'/args.run
     config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'ros2-pairs-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
+    if args.loop_package:
+        config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
+    if args.dry_run:
+        script = launch(config, config['duration_seconds'])
+        subprocess.run(['sh', '-n'], input=script, text=True, check=True)
+        print(json.dumps(dict(phase=args.phase, config=config, applications=str(args.applications),
+            loop_package=str(args.loop_package), mode=args.loop_mode,
+            compile=False, guest=False, scope='package and binding are measured only after restored-image execution')))
+        return
     if args.phase == 'report':
         report(raw, args.report_output or raw/'report', plot=args.report_plot)
         return

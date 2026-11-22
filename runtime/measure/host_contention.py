@@ -7,7 +7,88 @@ import re
 import subprocess
 import threading
 import time
-from runtime.measure.native_trace import trace_lossless
+
+def trace_lossless(statistics):
+    from runtime.measure.native_trace import trace_lossless as retained_trace_lossless
+    return retained_trace_lossless(statistics)
+
+
+def guest_program_snapshot():
+    """Read upstream BPF program run counters; this neither loads nor executes code."""
+    import ctypes as C
+    import errno
+    import struct
+    libc = C.CDLL(None, use_errno=True)
+    libc.syscall.restype = C.c_long
+    # Prefix of include/uapi/linux/bpf.h bpf_prog_info through run_cnt, x86-64.
+    class Info(C.Structure):
+        _fields_ = [('type',C.c_uint32),('id',C.c_uint32),('unused_tag',C.c_ubyte*8),
+            ('jited_len',C.c_uint32),('xlated_len',C.c_uint32),
+            ('jited_insns',C.c_uint64),('xlated_insns',C.c_uint64),('load_time',C.c_uint64),
+            ('uid',C.c_uint32),('nr_map_ids',C.c_uint32),('map_ids',C.c_uint64),
+            ('name',C.c_char*16),('ifindex',C.c_uint32),('flags',C.c_uint32),
+            ('netns_dev',C.c_uint64),('netns_ino',C.c_uint64),
+            ('nr_ksyms',C.c_uint32),('nr_func_lens',C.c_uint32),
+            ('ksyms',C.c_uint64),('func_lens',C.c_uint64),
+            ('btf_id',C.c_uint32),('func_info_rec_size',C.c_uint32),('func_info',C.c_uint64),
+            ('nr_func_info',C.c_uint32),('nr_line_info',C.c_uint32),
+            ('line_info',C.c_uint64),('jited_line_info',C.c_uint64),
+            ('nr_jited_line_info',C.c_uint32),('line_info_rec_size',C.c_uint32),
+            ('jited_line_info_rec_size',C.c_uint32),('nr_tags',C.c_uint32),('tags',C.c_uint64),
+            ('run_time_ns',C.c_uint64),('run_cnt',C.c_uint64)]
+    def call(command, raw):
+        return libc.syscall(321, command, C.byref(raw), C.sizeof(raw))
+    records, errors, current = [], [], 0
+    while True:
+        cursor = C.create_string_buffer(struct.pack('III',current,0,0),12)
+        if call(11,cursor) < 0:
+            if C.get_errno() != errno.ENOENT:
+                errors.append(dict(operation='get_next_id',errno=C.get_errno()))
+            break
+        current = struct.unpack_from('I',cursor.raw,4)[0]
+        request = C.create_string_buffer(struct.pack('III',current,0,0),12)
+        fd = call(13,request)
+        if fd < 0:
+            errors.append(dict(operation='get_fd_by_id',id=current,errno=C.get_errno()))
+            continue
+        try:
+            info = Info()
+            request = C.create_string_buffer(struct.pack('IIQ',fd,C.sizeof(info),C.addressof(info)),16)
+            if call(15,request) < 0:
+                errors.append(dict(operation='get_info',id=current,errno=C.get_errno()))
+            else:
+                records.append(dict(id=info.id,name=info.name.decode(errors='replace'),
+                    type=info.type,btf_id=info.btf_id,run_cnt=info.run_cnt,run_time_ns=info.run_time_ns))
+        finally:
+            os.close(fd)
+    return dict(monotonic_ns=time.monotonic_ns(),programs=records,errors=errors,
+                scope='upstream registered BPF program counters; static AOT bodies or direct calls can be absent or uncounted')
+
+
+def sample_guest_programs(definitions, stop_file, interval):
+    """Keep positive named definitions as observations, never total AOT coverage."""
+    import sys
+    names = json.loads(definitions.read_text())
+    by_name = {}
+    for row in names:
+        by_name.setdefault(row['program'][:15],set()).add(row['function'])
+    observed = set()
+    while True:
+        sample = guest_program_snapshot()
+        ambiguous = []
+        for program in sample['programs']:
+            if program['run_cnt']:
+                candidates = by_name.get(program['name'],set())
+                if len(candidates) == 1:
+                    observed.update(candidates)
+                else:
+                    ambiguous.append(dict(id=program['id'],name=program['name'],candidates=sorted(candidates)))
+        sample.update(positive_named_definitions_observed=sorted(observed),
+                      ambiguous_positive_programs=ambiguous,total_executed_definitions=None)
+        print(json.dumps(sample),flush=True)
+        if stop_file.exists():
+            break
+        time.sleep(interval)
 
 
 def cohort_table(cohorts, output):
@@ -510,9 +591,16 @@ def uart_clock_brackets(output, family, uart, statistics):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='Export retained per-arm contention observations')
-    parser.add_argument('--cohort', type=Path, action='append', required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--cohort', type=Path, action='append')
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--guest-bpf-stats', action='store_true')
+    parser.add_argument('--definitions', type=Path)
+    parser.add_argument('--stop-file', type=Path)
+    parser.add_argument('--interval', type=float, default=1)
     args = parser.parse_args()
-    print(json.dumps(dict(rows=cohort_table(args.cohort, args.output),
-                          output=str(args.output), scope='retained observations; no timing correction or outlier exclusion')))
+    if args.guest_bpf_stats:
+        sample_guest_programs(args.definitions,args.stop_file,args.interval)
+    else:
+        print(json.dumps(dict(rows=cohort_table(args.cohort, args.output),
+                              output=str(args.output), scope='retained observations; no timing correction or outlier exclusion')))
 
