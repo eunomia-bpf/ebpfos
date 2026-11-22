@@ -1,2 +1,17 @@
 class,definitions,top_cause,causes,examples
-other,20006,unrecorded verifier rejection,1,IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf
+pointer_provenance,1670,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,119,page_fault_oops; perf_trace_task_prctl_unknown; perf_trace_cpuhp_exit
+memory_bounds,760,"invalid access to memory, mem_size=1 off=1 size=1",274,set_memory_x; set_memory_uc; set_memory_p
+offset_bounds,733,value -17179869184 makes rdonly_mem pointer be out of bounds,259,add_sysfs_param; dec_ucount; __resched_curr
+other,599,program of this type cannot use helper bpf_unspec#0,82,kernel_ident_mapping_free; flush_tlb_multi; __x64_sys_getrlimit
+program_context,210,program must be sleepable to call sleepable kfunc _copy_from_user,33,__x64_sys_rt_sigtimedwait; btf_get_info_by_fd; post_copy_siginfo_from_user
+call_structure,100,recursive call from __btf_int_word_field() to __btf_int_word_field(),75,native_scalar_record_arg; check_ptr_to_btf_access; process_kf_arg_ptr_to_btf_id
+ownership,76,R1 must be referenced or trusted,3,do_syslog; prb_read_valid; lru_activate
+btf_prototype,53,arg#0 has unsupported set of tags,16,bpf_list_push_front_impl; bpf_copy_from_user_dynptr; bpf_dynptr_memset
+stack,46,cannot spill pointers to stack into stack frame of the caller,23,__arg_track_join; proc_task_name; intel_pmu_drain_pebs_icl
+pointer_member_access,30,cannot access ptr member next with moff 0 in struct list_head with off 0 size 4,10,srcu_barrier; trace_event_dyn_try_get_ref; alloc_fs_context
+memory_alignment,14,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8,5,__x64_sys_dup2; folio_lock_anon_vma_read; __x64_sys_getdents
+loop_bound,5,infinite loop detected at insn 55,5,tracing_wait_pipe; show_pwq; seq_buf_do_printk
+scalar_argument,4,R2 is not a scalar,1,__apply_microcode_amd; __apply_microcode; perf_restore_debug_store
+return_abi,2,Global function format_decode() return value not void or scalar. Only those are supported.,2,format_decode; next_tgid
+memory_write_authority,1,R1 cannot write into rdonly_untrusted_mem,1,d_same_name
+register_initialization,1,R2 !read_ok,1,hash_cands

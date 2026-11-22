@@ -1,14 +1,14 @@
 {
-  "status": "failed",
+  "status": "passed",
   "stage": "live",
-  "error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/live/live/runtime/run/transaction.json.gz'",
+  "error": "",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z",
   "definition_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
   "step_seconds": 11.84861958003603,
   "completed_items": [],
-  "timestamp": "2026-11-22T08:08:48.905122+00:00",
+  "timestamp": "2026-11-22T08:10:13.745362+00:00",
   "repository": {
-    "commit": "a2bec2686781aee1a7dac0976662659eb2a1c618",
+    "commit": "09526e091c3548b26551793fb2de85d62a7b8077",
     "drafts": ""
   },
   "images": [],

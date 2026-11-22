@@ -1,3 +1,8 @@
 phase,failure_class,evidence,definitions,examples,raw
-replacement,[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/live/live/runtime/run/transaction.json.gz',observed,22148,BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
+loading,missing_recorded_diagnostic,unrecorded,20006,IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
+replacement,missing_unique_source_copy_coverage,unrecorded,20006,IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
+replacement,missing_same_image_transaction_receipt,unrecorded,1740,___sys_recvmsg; ___sys_sendmsg; __absent_pages_in_range,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
+loading,no_prepared_source_body,unrecorded,1739,___sys_recvmsg; ___sys_sendmsg; __absent_pages_in_range,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
+replacement,missing_publication_record;missing_unique_source_copy_coverage,unrecorded,402,BUG_func; ___slab_alloc; __add_preferred_console,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
 compilation,missing_current_compile_receipt,unrecorded,72,___sys_recvmsg; ___sys_sendmsg; __copy_msghdr,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z
+loading,pipeline_bug_-524,observed,1,bpf_ebpfos_x86_wbnoinvd,/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z

@@ -44,6 +44,15 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 Recorded entries by tier: trusted 4776 unknown 1901 verified 15540.
 
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1670 |
+| aot_outside_core_text | 12 |
+| runtime_hang | 6 |
+| export_failed | 1 |
+
 Observed failures:
 
 | Phase | Class | Definitions | Examples |

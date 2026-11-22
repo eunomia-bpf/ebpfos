@@ -17,7 +17,7 @@ Kernel: `unrecorded`, the commit the attempt's configuration-time record names. 
 | compiled | 22217 |
 | running_ebpf_from_boot | 22216 |
 | verified | 15540 |
-| live_replaceable | unknown |
+| live_replaceable | 20117 |
 | native | 1 |
 
 Each timed workload beside the output comparison it ran with. A mismatch is reported here and refuses nothing; the paper takes the `matched` rows:
@@ -33,6 +33,13 @@ Each timed workload beside the output comparison it ran with. A mismatch is repo
 Live transaction: aot arm skipped: this configuration does not set CONFIG_CGROUPS, and the per-view kernel rule publishes through a cgroup (image-link --cgroup), so this image has no aot live arm; number 5 keeps the runtime path's answer, and the aot path's number stays unknown for this configuration, not zero.
 
 Live transaction: number 5 comes from the runtime path: the aot live arm did not run on this image.
+
+Live-replaceable by body tier (a trusted body met no verifier):
+
+| Tier | Definitions | Live-replaceable | With a transaction |
+|---|---:|---:|---:|
+| verified | 15540 | 14065 | 14065 |
+| trusted | 6676 | 6052 | 6052 |
 
 Failure classes come from these same per-definition rows, using the shared cause labels. Each class counts original C definitions, not exported copies. Classes are sorted largest first. [Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; unattempted stages are not failures.
 
@@ -59,19 +66,29 @@ Refused definitions by verifier class, over the whole image (every refused defin
 
 Recorded entries by tier: trusted 4776 unknown 1901 verified 15540.
 
+Left out of the live transaction, by cause (the run's own record):
+
+| Cause | Definitions |
+|---|---:|
+| retired_init_text | 1670 |
+| aot_outside_core_text | 12 |
+| runtime_hang | 6 |
+| export_failed | 1 |
+
 Observed failures:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
-| replacement | [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z/live/live/runtime/run/transaction.json.gz' | 22076 | BUG_func; IO_APIC_get_PCI_irq_vector; I_BDEV |
 | loading | pipeline_bug_-524 | 1 | bpf_ebpfos_x86_wbnoinvd |
 
 Unavailable per-definition evidence:
 
 | Phase | Class | Definitions | Examples |
 |---|---|---:|---|
+| replacement | missing_unique_source_copy_coverage | 20117 | IO_APIC_get_PCI_irq_vector; I_BDEV; SEQ_printf |
 | loading | missing_recorded_diagnostic | 6676 | IO_APIC_get_PCI_irq_vector; __UNIQUE_ID_pci_fixup_amd_ehci_pme_532; __UNIQUE_ID_pci_invalid_bar_516 |
-| replacement | missing_same_image_transaction_receipt | 141 | __do_trace_contention_begin.11575; __do_trace_contention_begin.5637; __do_trace_contention_begin.5650 |
+| replacement | missing_same_image_transaction_receipt | 1677 | __absent_pages_in_range; __acpi_map_table; __acpi_osi_setup_darwin |
+| replacement | missing_publication_record;missing_unique_source_copy_coverage | 423 | BUG_func; ___slab_alloc; __add_preferred_console |
 
 Result: passed.
 
@@ -79,4 +96,4 @@ Limits: installed eBPF from boot is image placement, not a call witness for ever
 
 Conclusion: The workload comparison observations are retained; output equality is not a measurement precondition.
 
-2026-11-22 retained census: job 1931/trial1795321394861693790 succeeded on kernel7538567c23, 15,540 accepted of22,217 entries. Post-checkout make-n and completed worker each show CC0/LD0/AR0. Publication1943/trial1795334917741481747 read retained inputs only (worker CC0/LD0/AR0), but returned1 because its legacy retained_raw already ended in /live while the current reader appends /live. The actual raw/live/runtime/run/transaction.json.gz exists. This intermediate publication leaves column5 unknown; the next read will explicitly pass --live-raw naming the measurement root, with no guest replay. Earlier column5 was20,117 and is not an observed regression. Census failures/incomplete outcomes remain recorded.
+Retained census publication, 2026-11-22: producer1931/trial1795321394861693790 succeeded on7538567c23; post-checkout make-n and completed worker both CC0/LD0/AR0. Column4 is15,540 of22,217. Continuation1944/trial1795335002330672159 succeeded using explicit --live-raw measurement root; it re-read the existing transaction and restored unchanged column5=20,117. Six numbers:22,217 /22,217 /22,216 /15,540 /20,117 /1. No guest/build/live replay. Reader1944 worker CC0/LD0/AR0. Intermediate1943 returned1 on the legacy doubled /live path; its raw receipt/log stay. Census records verified15,540/trusted4,776/unknown1,901; incomplete results are not accepted. Definitions and all six meanings are unchanged.

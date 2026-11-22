@@ -2,7 +2,7 @@
  "coordinator_update_20261121T2355Z": "Duplicate generic job1904 and profile jobs1910-1919 were removed from the queue by the coordinator; their stored trial paths and payloads below are historical preparation records. Minimal census1903 and ordinary-verifier jobs1905-1909 remain. At2026-11-22 00:45 UTC Pueue reused task numbers1910-1919 for NEW actual case1 arms, with new trial paths recorded in experiments/case1-per-process-config/restored-20261122.json; task numbers alone do not identify the old removed requests.",
  "created_from": "Coordinator updated prompt 2026-11-21 23:10 UTC; read once this turn",
  "minimal_publication_after_1903": {
-  "status": "Legacy key name; actual producer is1931. Run only after1931 ends on restored01, then commitcolumn4.1938 input retention is complete; create explicit work-done marker only after all01 consumers finish. No compile/boot/live replay.",
+  "status": "1931 and host publication1944 finished; retention1938 and raw-only1940 finished. Explicit01 work-done marker can hand off to04 restore.",
   "command": [
    "python3",
    "-m",
@@ -20,7 +20,9 @@
    "--verdicts",
    "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
    "--verdict-fallback",
-   "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json"
+   "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+   "--live-raw",
+   "/workspaces/store/trees/edit-loop-native/raw/measure-20261119T055228Z"
   ],
   "producer_job": 1931,
   "producer_trial": "1795321394861693790",
@@ -30,9 +32,23 @@
    "LD": 0,
    "AR": 0
   },
-  "publication_job": 1943,
-  "publication_returncode": 1,
-  "publication_limit": "legacy retained_raw ends in /live; explicit --live-raw measurement-root continuation restores original live evidence without replay"
+  "publication_job": 1944,
+  "publication_returncode": 0,
+  "publication_limit": "1943 legacy retained_raw doubled /live;1944 explicit --live-raw root re-read existing transaction successfully; no replay",
+  "publication_trial": "1795335002330672159",
+  "six_numbers": [
+   22217,
+   22217,
+   22216,
+   15540,
+   20117,
+   1
+  ],
+  "publication_worker_counts": {
+   "CC": 0,
+   "LD": 0,
+   "AR": 0
+  }
  },
  "tree": "/workspaces/store/trees/edit-loop-native",
  "order": [
