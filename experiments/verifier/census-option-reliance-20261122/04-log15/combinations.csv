@@ -1,0 +1,23 @@
+status,observed_options,entries,record_scope
+incomplete,A,1,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+incomplete,A+B+C+D,3,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+incomplete,A+B+C+D+E,1,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+incomplete,B+C+D+E,2,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+incomplete,C+D,1,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+incomplete,unrecorded,1,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A,8,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+B,29,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+B+C+D,121,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+B+C+D+E,75,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+B+E,10,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+C+D,43,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+C+D+E,19,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,A+E,1,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,B,129,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,B+C+D,364,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,B+C+D+E,95,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,B+E,6,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,C+D,778,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,C+D+E,34,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,E,7,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown
+verified,no_logged_options,370,explicit option-use notes; none requires successful fixed verbose log; unrecorded remains unknown

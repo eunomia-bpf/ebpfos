@@ -100,3 +100,11 @@ retaining the same16MiB buffer, load arguments, BTF, objects and frozen
 6144MiB/4-loader/60CPU-second settings. The reader requires LEVEL2 and FIXED
 before calling an untruncated successful option history complete. This is
 measurement completeness, with no change to admission or the built exporter.
+
+Final restored-isolation replay1971 and corrected host projection1977 now
+publish [matched sample results](04-log15/analysis.md):2098 original controls
+verify,2089 detailed loads verify and9 exhaust the fixed log. The complete
+logs establish A–E observed-use counts. F has no emitter in the frozen
+verifier, so F and the zero-A–F count stay unknown. This supersedes the
+original saved-log availability limit for the sampled isolation population;
+the original03-filesystems saved-log limitation remains.

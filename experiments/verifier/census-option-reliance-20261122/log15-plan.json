@@ -50,14 +50,17 @@
       ],
       "dry_run_log": "results/dry-option-use-log15-sample-20261122.log",
       "dry_run_returncode": 0,
-      "status": "queued after1970 focused tests passed",
+      "status": "completed;2089 verbose verified,9 log-ENOSPC;2098 controls match baseline",
       "priority": 6,
       "memory_gib": 40,
       "queue": {
         "job": "1971",
         "receipt": "/workspaces/store/queue/job-1971/trials/1795350717103280470/receipt.json"
       },
-      "source_fix": "8ba78caa89"
+      "source_fix": "8ba78caa89",
+      "reader_job": 1977,
+      "reader_trial": "1795351107200075480",
+      "report": "experiments/verifier/census-option-reliance-20261122/04-log15"
     }
   ]
 }

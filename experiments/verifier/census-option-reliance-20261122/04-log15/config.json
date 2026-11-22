@@ -1,0 +1,33 @@
+{
+  "producer_job": 1971,
+  "producer_trial": "1795350717103280470",
+  "reader_job": 1977,
+  "reader_trial": "1795351107200075480",
+  "baseline_census": 1802,
+  "sampled_entries": 2098,
+  "uniform_interval": 10,
+  "offset": 0,
+  "baseline_verified": 20980,
+  "same_selected_keys": true,
+  "original_exporter_verified_controls": 2098,
+  "direct_verified": 2089,
+  "direct_log_enospc": 9,
+  "direct_ambiguous": 0,
+  "log_level": 15,
+  "log_bytes": 16777216,
+  "logged_options": "ABCDE",
+  "unrecorded_option": "F",
+  "fixed_guest_mib": 6144,
+  "fixed_load_workers": 4,
+  "fixed_cpu_seconds": 60,
+  "producer_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "reader_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

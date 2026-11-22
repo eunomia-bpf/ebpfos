@@ -1,0 +1,33 @@
+{
+  "census": "/workspaces/store/trees/edit-loop-native/raw/option-use-log15-20261122",
+  "entries": 2098,
+  "verified_entries": 2089,
+  "verified_with_named_notes": 1719,
+  "verified_without_named_notes": 370,
+  "verified_truncated_logs": 0,
+  "verified_log_levels": {
+    "15": 2089
+  },
+  "zero_option_entries": null,
+  "zero_logged_option_entries": 370,
+  "logged_options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "unrecorded_options": [
+    "F"
+  ],
+  "complete_option_records": 2089,
+  "exact_reliance_counts": {
+    "A": 306,
+    "B": 829,
+    "C": 1529,
+    "D": 1529,
+    "E": 247,
+    "F": null
+  },
+  "limitation": "Counts describe explicit verifier option-use notes on successful fixed verbose logs. Other missing notes remain unknown; source-invariant metadata is not a visited option-B use. Sample counts are not population totals."
+}
