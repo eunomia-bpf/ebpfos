@@ -2967,7 +2967,7 @@
    "group": "kvm",
    "memory_gib": 40,
    "priority": 6,
-   "status": "prepared; unchanged exporter plus Python ctypes direct BPF_PROG_LOAD; waiting for04 restore",
+   "status": "independently queued; waits04 restored marker; no guest or verbose verdict yet",
    "requires": [
     "04-isolation-restored.marker"
    ],
@@ -3166,7 +3166,11 @@
    ],
    "queue_dry_run_log": "results/dry-option-use-python-syscall-queue-20261122.log",
    "queue_dry_run_returncode": 0,
-   "historical_unsupported_cli_preview": "results/dry-option-use-isolation-20261122.log (earlier source-only route, never executed)"
+   "historical_unsupported_cli_preview": "results/dry-option-use-isolation-20261122.log (earlier source-only route, never executed)",
+   "queue": {
+    "job": "1937",
+    "receipt": "/workspaces/store/queue/job-1937/trials/1795323686256841144/receipt.json"
+   }
   }
  ],
  "existing_queued": {
