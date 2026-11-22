@@ -30,6 +30,17 @@ theorem image_window {memory : Memory} {base address : Nat} {artifact fragment :
     List.getElem?_append_right (l₁ := earlier) (l₂ := fragment ++ later) (Nat.le_add_right earlier.length index),
     Nat.add_sub_cancel_left, List.getElem?_append_left (l₂ := later) small, Nat.add_assoc] using fetched
 
+theorem window_append_left {base address : Nat} {artifact earlier later : List Byte}
+    (window : Window base artifact address (earlier ++ later)) : Window base artifact address earlier := by
+  obtain ⟨before, after, rfl, rfl⟩ := window
+  exact ⟨before, later ++ after, by simp only [List.append_assoc], rfl⟩
+
+theorem window_append_right {base address : Nat} {artifact earlier later : List Byte}
+    (window : Window base artifact address (earlier ++ later)) : Window base artifact (address + earlier.length) later := by
+  obtain ⟨before, after, rfl, rfl⟩ := window
+  refine ⟨before ++ earlier, after, by simp only [List.append_assoc], ?_⟩
+  simp only [List.length_append, Nat.add_assoc]
+
 /-- Little-endian byte extraction and direct four-byte load. These are
 semantics of ordinary memory instructions, not runtime access wrappers. -/
 def byte (value : BitVec width) (index : Nat) : Byte := BitVec.ofNat 8 (value.toNat / 256 ^ index)

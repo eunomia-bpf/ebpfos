@@ -127,6 +127,21 @@ theorem artifact_fetched (s : Machine) (base : Nat) (artifact fragment : List By
   rw [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt indexBound, Nat.mod_eq_of_lt inside]
   exact initial index small
 
+/-- Splitting one finite layout also determines the next modular native PC.
+Empty fragments use the same endpoint arithmetic and need no special fetch. -/
+theorem window_split (base : Nat) (artifact earlier later : List Bytes.Byte) (pc : Word)
+    (fits : base + artifact.length < 2^64)
+    (window : Bytes.Window base artifact pc.toNat (earlier ++ later)) :
+    Bytes.Window base artifact pc.toNat earlier ∧
+      Bytes.Window base artifact (pc + BitVec.ofNat 64 earlier.length).toNat later := by
+  have extent := Bytes.window_end window
+  simp only [List.length_append] at extent
+  have inside : pc.toNat + earlier.length < 2^64 := by omega
+  have lengthBound : earlier.length < 2^64 := by omega
+  refine ⟨Bytes.window_append_left window, ?_⟩
+  rw [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt lengthBound, Nat.mod_eq_of_lt inside]
+  exact Bytes.window_append_right window
+
 /-- This is a small fetched-byte ISA semantics, not a hardware implementation
 or a production interpreter. The auxiliary choice represents undefined AF. -/
 def tick (auxiliary : Bool) (s : Machine) : Option Machine := do

@@ -23,6 +23,36 @@ def slots (used : Fin 4 → Bool) (displacements : Fin (callees used).length →
     (realigned : Bool) : List Slot :=
   calleeSlots used displacements ++ (if realigned then [(⟨12, by decide⟩, .byte 0xf8)] else [])
 
+/-- Concatenation of the existing ordinary-frame fragment encodings. Actual
+JIT emission, additional prologue instructions and relocation remain external. -/
+def frameBytes (savedSlots : List Slot) (cells : Slot → NativeCells.Cell) (body : List X86Program.Instruction) : List Bytes.Byte :=
+  X86Store.headerBytes ++ (X86Program.bytes (X86Saved.stores X86Control.rbp savedSlots cells) ++
+    (X86Program.bytes body ++ (X86Program.bytes (X86Saved.loads X86Control.rbp savedSlots cells) ++ [0xc9, 0xc3])))
+
+theorem frame_windows (base : Nat) (artifact : List Bytes.Byte) (entryPC : Word)
+    (savedSlots : List Slot) (cells : Slot → NativeCells.Cell) (body : List X86Program.Instruction)
+    (fits : base + artifact.length < 2^64)
+    (window : Bytes.Window base artifact entryPC.toNat (frameBytes savedSlots cells body)) :
+    let bodyPC := entryPC + 4 + BitVec.ofNat 64 (X86Program.bytes (X86Saved.stores X86Control.rbp savedSlots cells)).length
+    let restorePC := bodyPC + BitVec.ofNat 64 (X86Program.bytes body).length
+    Bytes.Window base artifact entryPC.toNat X86Store.headerBytes ∧
+    Bytes.Window base artifact (entryPC + 4).toNat (X86Program.bytes (X86Saved.stores X86Control.rbp savedSlots cells)) ∧
+    Bytes.Window base artifact bodyPC.toNat (X86Program.bytes body) ∧
+    Bytes.Window base artifact restorePC.toNat (X86Program.bytes (X86Saved.loads X86Control.rbp savedSlots cells)) ∧
+    Bytes.Window base artifact (restorePC + BitVec.ofNat 64 (X86Program.bytes (X86Saved.loads X86Control.rbp savedSlots cells)).length).toNat [0xc9, 0xc3] := by
+  let savedBytes := X86Program.bytes (X86Saved.stores X86Control.rbp savedSlots cells)
+  let restoredBytes := X86Program.bytes (X86Saved.loads X86Control.rbp savedSlots cells)
+  obtain ⟨header, afterHeader⟩ := X86Immediate.window_split base artifact X86Store.headerBytes
+    (savedBytes ++ (X86Program.bytes body ++ (restoredBytes ++ [0xc9, 0xc3]))) entryPC fits window
+  change Bytes.Window base artifact (entryPC + 4).toNat _ at afterHeader
+  obtain ⟨savedImage, afterSave⟩ := X86Immediate.window_split base artifact savedBytes
+    (X86Program.bytes body ++ (restoredBytes ++ [0xc9, 0xc3])) (entryPC + 4) fits afterHeader
+  obtain ⟨bodyImage, afterBody⟩ := X86Immediate.window_split base artifact (X86Program.bytes body)
+    (restoredBytes ++ [0xc9, 0xc3]) (entryPC + 4 + BitVec.ofNat 64 savedBytes.length) fits afterSave
+  obtain ⟨restoreImage, epilogue⟩ := X86Immediate.window_split base artifact restoredBytes [0xc9, 0xc3]
+    (entryPC + 4 + BitVec.ofNat 64 savedBytes.length + BitVec.ofNat 64 (X86Program.bytes body).length) fits afterBody
+  exact ⟨header, savedImage, bodyImage, restoreImage, epilogue⟩
+
 theorem callee_domain (used : Fin 4 → Bool) (target : Register) (member : target ∈ callees used) :
     target ≠ X86Control.rbp ∧ target ≠ X86Control.rsp ∧ target ≠ X86Control.rax := by
   refine ⟨?_, ?_, ?_⟩

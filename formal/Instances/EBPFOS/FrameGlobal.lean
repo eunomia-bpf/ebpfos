@@ -805,6 +805,20 @@ def prologueNative (physical : Global) (cpu : Nat) (offset : BitVec 32) (saved r
   X86Program.run cpu (X86Saved.stores X86Control.rbp slots cells)
     (X86Store.callFrame physical.memory cpu (physical.contexts cpu).2 offset saved ret)
 
+theorem prologue_pc (physical : Global) (cpu : Nat) (offset : BitVec 32) (saved ret : NativeCells.Cell)
+    (slots : List X86Load.Slot) (cells : X86Load.Slot → NativeCells.Cell) (entryPC : X86Immediate.Word)
+    (callSite : (physical.contexts cpu).2.pc + 5 + offset.signExtend 64 = entryPC) :
+    (prologueNative physical cpu offset saved ret slots cells).2.pc =
+      entryPC + 4 + BitVec.ofNat 64 (X86Program.bytes (X86Saved.stores X86Control.rbp slots cells)).length := by
+  rw [prologueNative, X86Program.program_pc]
+  have header := (X86Store.frame_header_effects
+    (X86Store.callIssue physical.memory cpu (physical.contexts cpu).2 offset ret).1 cpu
+    (X86Store.callIssue physical.memory cpu (physical.contexts cpu).2 offset ret).2 saved).1
+  change (X86Store.callFrame physical.memory cpu (physical.contexts cpu).2 offset saved ret).2.pc = _ at header
+  rw [header]
+  change ((physical.contexts cpu).2.pc + 5 + offset.signExtend 64) + 4 + _ = _
+  rw [callSite]
+
 def prologueTrace (physical : Global) (cpu : Nat) (offset : BitVec 32) (saved ret : NativeCells.Cell)
     (slots : List X86Load.Slot) (cells : X86Load.Slot → NativeCells.Cell) : List (X86TSO.Event NativeCells.Cell X86Immediate.Word) :=
   [.store cpu ret ((physical.contexts cpu).2.pc + 5), .store cpu saved ((physical.contexts cpu).2.registers X86Control.rbp)] ++

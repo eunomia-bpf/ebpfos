@@ -193,8 +193,14 @@ capture metadata follow without post-body source/register oracles. Real native
 context-switch implementation, real prologue extensions and full compiler
 binding remain explicitly open.
 CALL, header/save, body, restore LOAD, LEAVE/RET and caller-continuation
-fetches now derive from one finite pre-CALL native byte image, seven static
-`Bytes.Window` layout facts and the artifact's ordinary no-wrap extent.
+fetches now derive from one finite pre-CALL native byte image, three static
+`Bytes.Window` layout facts (CALL, continuous callee, caller continuation)
+and the artifact's ordinary no-wrap extent. `NativeFrameJIT.frameBytes`
+concatenates the existing header/save/body/restore/return codecs;
+`frame_windows` and the generic byte-window split proofs derive all five
+callee windows and their PCs. `FrameGlobal.prologue_pc` derives the actual
+post-save PC from CALL/header/run effects. Both roundtrips supply only the
+static body-address/encoding-length binding rather than a post-prefix PC fact.
 `Bytes.Image` is shared by the existing Scalar and X86Program image APIs;
 `image_window/window_end`, `X86Immediate.artifact_fetched` and
 `X86Program.artifact_image` derive all initial fetches and individual field

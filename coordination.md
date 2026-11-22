@@ -10733,3 +10733,29 @@ input. Foreign kernel checkout untouched.
 Full committed-source job1156 / trial1795314700215943617 on e8270e083c
 PASS165targets rc0,02:31:40–02:31:47UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: continuous callee layout and derived prefix PC, 2026-11-22
+
+Added Bytes.window_append_left/right, X86Immediate.window_split,
+NativeFrameJIT.frame_windows and FrameGlobal.prologue_pc (3Core,2instance
+new theorems): 163 Lean files /1679 theorem+lemma. frameBytes concatenates
+only existing ordinary header/save/body/restore/LEAVE-RET codecs. Its one
+exact window in the same finite initial artifact derives all five callee
+windows/PCs, using the existing whole-artifact extent. Both complete
+FrameRoundTrip interfaces now require only THREE layout windows (CALL,
+continuous callee,caller continuation), replacing seven independent windows.
+Their actual post-prefix bodySite premise is replaced by a static native
+body-address/entry/save-encoding-length binding; the actual PC follows from
+original CALL/header/save effects without fetched/resolved/image premises.
+Every previous exact source/native/physical/capture/owner/position/window/
+boundary conclusion retained. Empty save/body/restore lists use original
+endpoint arithmetic. Focused Core.Bytes/X86Immediate/EBPFOS.NativeFrameJIT/
+FrameGlobal/FrameRoundTrip --wfail PASS103targets; full committed-source
+validation follows. Mapping code/test/gap rows and existing code-map updated.
+Exact artifact/layout/byte agreement, non-wrap, source/native address maps,
+code coverage, source/certificate/slot/type/writer/old-publication contracts
+remain explicit. All five full concrete gaps and actual verifierC/LLVM/JITC/
+emission/ELF-loading/relocation/context-switch/private-stack/fault/I-cache/
+extended-frame bridges remain open. No new runtime check/gate/refusal,
+executor, fence, image/kernel/native/guest/census build/run, paper/design
+edit, audit, extra lane or invented case5 input. Foreign kernel untouched.
