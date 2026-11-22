@@ -388,7 +388,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
+   "status": "1953 cancelled before component compilation to load corrected splice; replacement prepared; full discovery output retained for other subsystems",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -506,7 +506,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "independent queued; waits04 restored marker; existing tools only; no result yet",
+   "status": "corrected line-preserving retry prepared; selected catalog and baseline reused",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -525,7 +525,10 @@
     "--releases",
     "v7.2-rc1",
     "--wait-for",
-    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "--catalog",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
+    "--reuse-baseline"
    ],
    "dry_run_argv": [
     "python3",
@@ -589,9 +592,18 @@
     "v7.2-rc1"
    ],
    "application_path": "HTTP/Redis virtio-net RX NAPI virtnet_poll callback suppression difference",
-   "queue_job": 1949,
-   "queue_trial": "1795335583212613253",
-   "request": "/workspaces/store/queue/job-1949/trials/1795335583212613253/request.json"
+   "queue_job": null,
+   "queue_trial": null,
+   "request": "/workspaces/store/queue/job-1949/trials/1795335583212613253/request.json",
+   "attempts": [
+    {
+     "queue_job": 1949,
+     "queue_trial": "1795335583212613253",
+     "request": "/workspaces/store/queue/job-1949/trials/1795335583212613253/request.json",
+     "status": "1949 failed compose: original generated initstub line7295 became7292; baseline complete",
+     "raw": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/failed-1949"
+    }
+   ]
   },
   {
    "id": "prepare-loop",
@@ -599,7 +611,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 10,
-   "status": "queued same-source code-generation scope control; not a different RT scheduling algorithm",
+   "status": "1998 removed before start; use retained full ext4 discovery when ready, then submit independent scope-control preparation",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -616,7 +628,9 @@
     "--source-prefix",
     "/kernel/time/",
     "--out",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop"
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
+    "--discovery-input",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/discovery/full-catalog.json"
    ],
    "dry_run_argv": [
     "python3",
