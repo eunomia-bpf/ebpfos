@@ -12,7 +12,7 @@ Setup: the sole persistent tree is `/workspaces/store/trees/edit-loop-native`. F
 | Reused kselftest archive paths | 125 |
 | New guest or performance results | 0 |
 
-The first kselftest preview failed with gzip SIGPIPE because cpio stopped at its trailer before gzip padding ended. The shared reader now drains the remaining bytes; the successful retry and original failure both remain under `results/`. The focused existing measurement test exercises listing and extraction with padded input. A dry-run validates command/payload preparation; it does not establish guest execution, component reachability or a performance gain.
+The first kselftest preview failed with gzip SIGPIPE because cpio stopped at its trailer before gzip padding ended. The shared reader now drains the remaining bytes; the successful retry and original failure both remain under `results/`. The focused existing measurement test exercises listing and extraction with padded input. Independent light job 1929/trial1795320835407694934 passed 1 test in 2.62s on committed sources; earlier job 1928 passed 1 in 2.68s before the padding repair. Both are host checks. A dry-run validates command/payload preparation; it does not establish guest execution, component reachability or a performance gain.
 
 The first three commands alternate Native/AOT runs of nginx/wrk, PostgreSQL/pgbench and Redis using the existing ten-pair settings. Per-arm host observations, guest program counters and before/after meminfo accompany the results. Counter samples only count positive registered programs that join unambiguously to definitions; static AOT/direct-call execution can be absent from these counters, so total executed-definition coverage remains unknown.
 

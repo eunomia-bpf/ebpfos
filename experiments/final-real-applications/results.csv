@@ -1,0 +1,35 @@
+kind,id,returncode,detail,raw
+dry-run,applications-nginx,0,prepared only,results/dry-applications-nginx-20261122.log
+dry-run,applications-database,0,prepared only,results/dry-applications-database-20261122.log
+dry-run,applications-redis,0,prepared only,results/dry-applications-redis-20261122.log
+dry-run,prepare-ext4,0,prepared only,results/dry-prepare-ext4-20261122.log
+dry-run,prepare-virtio-net,0,prepared only,results/dry-prepare-virtio-net-20261122.log
+dry-run,prepare-loop,0,prepared only,results/dry-prepare-loop-20261122.log
+dry-run,ext4-control-native,0,prepared only,results/dry-ext4-control-native-20261122.log
+dry-run,ext4-switch-native,0,prepared only,results/dry-ext4-switch-native-20261122.log
+dry-run,virtio-net-control-native,0,prepared only,results/dry-virtio-net-control-native-20261122.log
+dry-run,virtio-net-switch-native,0,prepared only,results/dry-virtio-net-switch-native-20261122.log
+dry-run,ext4-compositions-native,0,prepared only,results/dry-ext4-compositions-native-20261122.log
+dry-run,guarantees-native,0,prepared only,results/dry-guarantees-native-20261122.log
+dry-run,rules-0-native,0,prepared only,results/dry-rules-0-native-20261122.log
+dry-run,rules-1-native,0,prepared only,results/dry-rules-1-native-20261122.log
+dry-run,rules-16-native,0,prepared only,results/dry-rules-16-native-20261122.log
+dry-run,ext4-control-aot,0,prepared only,results/dry-ext4-control-aot-20261122.log
+dry-run,ext4-switch-aot,0,prepared only,results/dry-ext4-switch-aot-20261122.log
+dry-run,virtio-net-control-aot,0,prepared only,results/dry-virtio-net-control-aot-20261122.log
+dry-run,virtio-net-switch-aot,0,prepared only,results/dry-virtio-net-switch-aot-20261122.log
+dry-run,ext4-compositions-aot,0,prepared only,results/dry-ext4-compositions-aot-20261122.log
+dry-run,guarantees-aot,0,prepared only,results/dry-guarantees-aot-20261122.log
+dry-run,rules-0-aot,0,prepared only,results/dry-rules-0-aot-20261122.log
+dry-run,rules-1-aot,0,prepared only,results/dry-rules-1-aot-20261122.log
+dry-run,rules-16-aot,0,prepared only,results/dry-rules-16-aot-20261122.log
+dry-run,loop-pairs-shared,0,prepared only,results/dry-loop-pairs-shared-20261122.log
+dry-run,loop-pairs-process,0,prepared only,results/dry-loop-pairs-process-20261122.log
+dry-run,loop-ros2-pairs-shared,0,prepared only,results/dry-loop-ros2-pairs-shared-20261122.log
+dry-run,loop-ros2-pairs-process,0,prepared only,results/dry-loop-ros2-pairs-process-20261122.log
+dry-run,ltp-retained,0,prepared only,results/dry-ltp-retained-20261122.log
+dry-run,kselftest-retained,0,prepared only,results/dry-kselftest-retained-20261122-retry1.log
+dry-run,real-fixes-inventory,0,prepared only,results/dry-real-fixes-inventory-20261122.log
+dry-run,kselftest-retained-initial,1,gzip SIGPIPE repaired,results/dry-kselftest-retained-20261122.log
+host-test,1928,0,1 passed in 2.68s,/workspaces/store/queue/job-1928/trials/1795320191126193588/worker.log
+host-test,1929,0,1 passed in 2.62s,/workspaces/store/queue/job-1929/trials/1795320835407694934/worker.log
