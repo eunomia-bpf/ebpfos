@@ -1,0 +1,28 @@
+{
+  "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z",
+  "entries": 31692,
+  "distinct_functions": 31692,
+  "recorded_status_counts": {
+    "verified": 20980,
+    "rejected": 8165,
+    "budget_exceeded": 354,
+    "incomplete": 2193
+  },
+  "nonverified_entries": 10712,
+  "classified_refusals": 8165,
+  "remaining_entries": 2547,
+  "categories": {
+    "load_error_without_classified_refusal": 133,
+    "budget_or_timeout": 354,
+    "incomplete_batch_or_worker": 2039,
+    "missing_or_truncated_diagnostic": 21,
+    "other": 0
+  },
+  "batches": {
+    "complete": true,
+    "planned": 19,
+    "collected": 19
+  },
+  "classification": "Budget status first, then worker-ended incomplete, truncated/missing diagnostic, returned error, other. Categories are exclusive. All error returns also retain their diagnostic fields; a load_error category is not a new verifier-refusal class.",
+  "scope": "Host-only retained census read; no guest, load, compilation, or coverage-definition change"
+}

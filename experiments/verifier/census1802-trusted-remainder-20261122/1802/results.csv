@@ -1,0 +1,6 @@
+category,entries,evidence
+load_error_without_classified_refusal,133,"Returned error, no complete classified refusal; log not marked truncated"
+budget_or_timeout,354,Explicit saved budget_exceeded or timeout status; signal alone is not attributed to a budget
+incomplete_batch_or_worker,2039,Saved incomplete status with worker-ended diagnostic; not an entirely absent batch
+missing_or_truncated_diagnostic,21,Saved truncated log or missing diagnostic; fragments are not promoted to a refusal
+other,0,Other recorded non-verdicts

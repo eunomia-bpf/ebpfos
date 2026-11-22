@@ -14,5 +14,17 @@
     "--out",
     "experiments/verifier/census1802-trusted-remainder-20261122"
   ],
-  "scope": "Host reader only; existing retained normal-load rows; no guest/build or paper edit; original census status is unchanged"
+  "scope": "Host reader only; existing retained normal-load rows; no guest/build or paper edit; original census status is unchanged",
+  "reader": {
+    "job": 1954,
+    "trial": "1795343143056222942",
+    "returncode": 0,
+    "worker_counts": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "dry_run_log": "results/dry-census1802-trusted-remainder-20261122.log",
+    "source_commit": "0434d281d6"
+  }
 }

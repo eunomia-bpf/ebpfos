@@ -1,0 +1,8 @@
+category,load_error,log_truncated,entries
+budget_or_timeout,-62,False,354
+incomplete_batch_or_worker,-62,False,2039
+load_error_without_classified_refusal,-13,False,74
+load_error_without_classified_refusal,-14,False,55
+load_error_without_classified_refusal,-22,False,3
+load_error_without_classified_refusal,-524,False,1
+missing_or_truncated_diagnostic,-28,True,21
