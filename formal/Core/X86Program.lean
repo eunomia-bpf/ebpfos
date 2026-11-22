@@ -45,6 +45,21 @@ def trace (cpu : Nat) : List Instruction → State → List (X86TSO.Event Native
   | [], _ => []
   | instruction :: rest, s => observation cpu instruction s :: trace cpu rest (next cpu instruction s)
 
+/-- Each annotated STORE is present in the original deterministic physical
+trace, with its actual value; no fetched-step premise is needed. -/
+theorem trace_store_event (cpu : Nat) (program : List Instruction) (s : State)
+    (native : X86Store.Instruction) (address : NativeCells.Cell)
+    (member : Instruction.store native address ∈ program) :
+    ∃ value, X86TSO.Event.store cpu address value ∈ trace cpu program s := by
+  induction program generalizing s with
+  | nil => simp at member
+  | cons instruction rest ih =>
+    rcases List.mem_cons.mp member with same | later
+    · subst instruction
+      exact ⟨s.2.registers native.target, List.mem_cons_self⟩
+    · obtain ⟨value, present⟩ := ih (next cpu instruction s) later
+      exact ⟨value, List.mem_cons_of_mem _ present⟩
+
 def Resolved (cpu : Nat) : List Instruction → State → Prop
   | [], _ => True
   | instruction :: rest, s =>
@@ -243,6 +258,30 @@ theorem trace_append (cpu : Nat) (earlier later : List Instruction) (s : State) 
 window protects the WHOLE word containing each byte. -/
 def codeCells (origin : Word) (program : List Instruction) (address : NativeCells.Cell) : Prop :=
   ∃ index, index < (bytes program).length ∧ (origin.toNat + index) / 8 = address.val
+
+/-- Every overlapping store word would contain a covered code byte. Thus
+the existing region/writer rely already implies static store separation. -/
+theorem separated_of_code_region (origin : Word) (program : List Instruction)
+    (regionCells : NativeCells.Cell → Prop)
+    (covered : ∀ address, codeCells origin program address → regionCells address)
+    (stores : ∀ native address, Instruction.store native address ∈ program → ¬regionCells address) :
+    Separated origin program := by
+  intro instruction member
+  cases instruction with
+  | load => trivial
+  | store native address =>
+    change 8 * address.val + 8 ≤ origin.toNat ∨ origin.toNat + (bytes program).length ≤ 8 * address.val
+    by_cases earlier : 8 * address.val + 8 ≤ origin.toNat
+    · exact Or.inl earlier
+    by_cases later : origin.toNat + (bytes program).length ≤ 8 * address.val
+    · exact Or.inr later
+    have positive : 0 < (bytes program).length := by
+      have nonempty := List.length_pos_of_mem member
+      have lower := (byte_length program).1
+      omega
+    have inside : codeCells origin program address := by
+      refine ⟨max origin.toNat (8 * address.val) - origin.toNat, ?_, ?_⟩ <;> omega
+    exact False.elim (stores native address member (covered address inside))
 
 theorem outside_written (cpu : Nat) (instruction : Instruction) (rest : List Instruction) (s : State)
     (outside : Outside s.2.pc (instruction :: rest) instruction) :

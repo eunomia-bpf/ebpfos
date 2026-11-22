@@ -10680,3 +10680,24 @@ checkout untouched.
 Full committed-source job1154 / trial1795313977717661996 on cb0c382498
 PASS165targets rc0,02:19:38–02:19:45UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: derive prefix separation from the original writer rely, 2026-11-22
+
+Added three Core theorems: X86Store.header_separate_of_code_region,
+X86Program.trace_store_event and separated_of_code_region. Counts now
+163 Lean files /1670 theorem+lemma. Header/save separation follows from the
+existing fixed-code coverage and the actual prologue writer rely. Generic
+trace membership supplies each save STORE's actual event/value independently
+of fetched execution; generic word/window overlap supplies byte separation.
+Positive encoded length follows from the existing byte_length theorem and
+STORE membership; no new Fits/no-wrap premise is needed. Strengthened
+FrameGlobal.prologue_initial_images and both whole FrameRoundTrip theorems:
+independent headerSeparate/initialSaveSeparate inputs removed, all previous
+source/native/physical/capture/owner/position conclusions retained. Focused
+Core.X86Store/Core.X86Program/EBPFOS.FrameGlobal/FrameRoundTrip --wfail PASS,
+103 targets; full committed-source validation follows. Mapping code/test/gap
+rows and existing code-map updated. All remaining initial image/coverage/Fits,
+source/certificate/slot/type/writer/old-owner-publication interfaces explicit;
+five full concrete correspondence gaps remain open. No runtime check/gate/
+refusal/new executor/fence/image/kernel/native/guest/census build/run, design/
+paper edit, audit, extra lane or invented case5 input. Foreign kernel untouched.

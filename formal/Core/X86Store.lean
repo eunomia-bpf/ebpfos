@@ -541,6 +541,22 @@ def HeaderSeparate (context : X86Immediate.Machine) (cell : NativeCells.Cell) : 
   ∀ index, index < 4 → ¬(8 * cell.val ≤ (context.pc + BitVec.ofNat 64 index).toNat ∧
     (context.pc + BitVec.ofNat 64 index).toNat < 8 * cell.val + 8)
 
+/-- Existing region coverage and the writer's exclusion imply byte separation;
+no additional stack/code check is required by the instruction fragment. -/
+theorem header_separate_of_code_region (context : X86Immediate.Machine) (cell : NativeCells.Cell)
+    (regionCells : NativeCells.Cell → Prop)
+    (covered : ∀ index, index < 4 →
+      regionCells ⟨(context.pc + BitVec.ofNat 64 index).toNat / 8,
+        by have bound := (context.pc + BitVec.ofNat 64 index).isLt; omega⟩)
+    (outside : ¬regionCells cell) : HeaderSeparate context cell := by
+  intro index small overlap
+  have same : (⟨(context.pc + BitVec.ofNat 64 index).toNat / 8,
+      by have bound := (context.pc + BitVec.ofNat 64 index).isLt; omega⟩ : NativeCells.Cell) = cell := by
+    apply Fin.ext
+    change (context.pc + BitVec.ofNat 64 index).toNat / 8 = cell.val
+    omega
+  exact outside (same ▸ covered index small)
+
 /-- One initial four-byte image and ordinary code/stack separation derive
 BOTH changing-PC fetches. PUSH's physical code-byte frame is proved using the
 original enqueue_bytes theorem, not assumed as a post-PUSH image. -/

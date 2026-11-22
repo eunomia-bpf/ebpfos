@@ -198,8 +198,12 @@ from pre-CALL physical byte images and fixed-code preservation.
 byte view. `FrameGlobal.prologue_initial_images` obtains CALL/PUSH code-region
 separation from the existing prefix writer rely, then derives the post-CALL
 header and post-header save images without assuming those fetches. Both
-roundtrip theorems use it; header/save coverage and initial save fit/separation
-remain explicit static interfaces. The generic
+roundtrip theorems use it; header/save coverage and initial save fit remain
+explicit static interfaces. `X86Store.header_separate_of_code_region` and
+`X86Program.separated_of_code_region` derive header/save separation from the
+same coverage and writer rely. `X86Program.trace_store_event` supplies each
+save STORE's membership in the actual prefix independently of its fetch, so
+neither roundtrip takes a separate header/save separation premise. The generic
 `Core.X86Program.global_completed_pc` determines the restore start from the
 same completed all-CPU body; no body-end code image or supplied end PC is used.
 Inactive restore/epilogue byte coverage remains an explicit static premise.

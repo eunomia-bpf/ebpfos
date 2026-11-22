@@ -827,10 +827,10 @@ theorem prologue_initial_images (before : Global) (cpu : Nat) (offset : BitVec 3
     (saveImage : X86Program.Image cpu (X86Saved.stores X86Control.rbp slots cells)
       (before.memory, {(before.contexts cpu).2 with pc := entryPC + 4}))
     (saveFits : X86Program.Fits (X86Saved.stores X86Control.rbp slots cells) (entryPC + 4))
-    (saveSeparate : X86Program.Separated (entryPC + 4) (X86Saved.stores X86Control.rbp slots cells))
     (saveCode : ∀ cell, X86Program.codeCells (entryPC + 4) (X86Saved.stores X86Control.rbp slots cells) cell → regionCells cell) :
     X86Store.HeaderFetched (X86Store.view (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).1 cpu
       (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2) ∧
+    X86Store.HeaderSeparate (X86Store.callIssue before.memory cpu (before.contexts cpu).2 offset ret).2 saved ∧
     X86Program.Image cpu (X86Saved.stores X86Control.rbp slots cells)
       (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret) ∧
     X86Program.Fits (X86Saved.stores X86Control.rbp slots cells)
@@ -846,6 +846,12 @@ theorem prologue_initial_images (before : Global) (cpu : Nat) (offset : BitVec 3
   have savedWritten := writers (.store cpu saved ((before.contexts cpu).2.registers X86Control.rbp)) (by simp [prologueTrace])
   have retOutside : ¬regionCells ret := fun inside => retWritten ret inside rfl
   have savedOutside : ¬regionCells saved := fun inside => savedWritten saved inside rfl
+  have saveSeparate := X86Program.separated_of_code_region (entryPC + 4)
+    (X86Saved.stores X86Control.rbp slots cells) regionCells saveCode (by
+      intro native address member
+      obtain ⟨value, present⟩ := X86Program.trace_store_event cpu _ framed native address member
+      have written := writers (.store cpu address value) (List.mem_append_right _ present)
+      exact fun inside => written address inside rfl)
   have calledSafe := (NativeCells.protected_step regionCells safe
     (.store before.memory cpu ret ((before.contexts cpu).2.pc + 5)) retWritten).1
   have framedCode := X86Store.call_frame_code before.memory cpu (before.contexts cpu).2 offset saved ret regionCells safe savedOutside retOutside
@@ -867,7 +873,7 @@ theorem prologue_initial_images (before : Global) (cpu : Nat) (offset : BitVec 3
     rw [framePC]
     exact saveFits
   refine ⟨X86Store.protected_header_image regionCells before.memory called.1 cpu called.2 headerStart headerCovered safe calledSafe
-    (fun _ _ => rfl), ?_, fits, ?_⟩
+    (fun _ _ => rfl), X86Store.header_separate_of_code_region called.2 saved regionCells headerCovered savedOutside, ?_, fits, ?_⟩
   · exact X86Program.protected_image regionCells before.memory framed.1 cpu cpu _ framed.2 savedStart fits
       (by simpa only [framePC] using saveCode) safe framedCode.1 (fun cell _ => congrFun framedCode.2 cell)
   · rw [framePC]
