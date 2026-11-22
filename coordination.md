@@ -10705,3 +10705,27 @@ paper edit, audit, extra lane or invented case5 input. Foreign kernel untouched.
 Full committed-source job1155 / trial1795314300679664773 on f6f7d3cf14
 PASS165targets rc0,02:25:01–02:25:08UTC in the same incremental proof tree.
 Exact own request/receipt/worker confirmed before push.
+
+## KOPS: one finite native artifact for both roundtrips, 2026-11-22
+
+Added Bytes.window_end/image_window, X86Immediate.artifact_fetched and
+X86Program.artifact_image (4Core theorems): 163 Lean files /1674 theorem+lemma.
+Scalar.Image and X86Program.Image specialize shared Bytes.Image with the
+same definitional byte predicates. Both FrameRoundTrip interfaces now take
+one issuing-CPU pre-CALL finite native artifact image, explicit non-wrapping
+whole-artifact extent and seven static layout windows. CALL/header/save/body/
+restore/LEAVE-RET/caller-continuation fetches and four native field Fits derive
+from them; separate initial images/fetch/Fits inputs removed. Migrating
+LEAVE/RET uses the SAME initial artifact bytes, transported to the destination
+CPU through original fixed-code protection/coverage. Every previous exact
+source/native/physical/capture/owner/position/window/decoded-boundary result
+retained. Focused Core.Bytes/X86Immediate/X86Program/EBPFOS.Scalar/FrameRoundTrip
+--wfail PASS103targets; full committed-source validation follows. Mapping
+code/test/gap rows and existing code-map updated. Layout/byte agreement,
+whole-artifact no-wrap, native target/body/return-site bindings, code coverage,
+source/certificate/slot/type/writer/old-owner-publication contracts remain
+explicit. Actual verifierC/LLVM/JITC/emission/ELF-loading/relocation/context
+switch/private-stack/fault/I-cache bridges and all five full concrete gaps
+remain open. No runtime check/gate/refusal/executor/fence/image/kernel/native/
+guest/census build/run, design/paper edit, audit, extra lane or invented case5
+input. Foreign kernel checkout untouched.

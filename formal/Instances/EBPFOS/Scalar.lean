@@ -124,7 +124,7 @@ def programBytes (program : Program) : List Bytes.Byte := program.flatMap instru
 /-- One immutable raw source image. ELF extraction and association with the
 compiled native image remain supplied interfaces, not inferred from this map. -/
 def Image (memory : Bytes.Memory) (pc : Nat) (program : Program) : Prop :=
-  ∀ index, index < (programBytes program).length → memory (pc + index) = (programBytes program)[index]!
+  Bytes.Image memory pc (programBytes program)
 
 theorem program_bytes_cons (raw : Instruction) (rest : Program) :
     programBytes (raw :: rest) = instructionBytes raw ++ programBytes rest := rfl

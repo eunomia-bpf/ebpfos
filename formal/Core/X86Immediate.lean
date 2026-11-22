@@ -112,6 +112,21 @@ def execute (instruction : Instruction) (length : Nat) (auxiliary : Bool) (s : M
 def code (s : Machine) (offset : Nat) : Bytes.Byte :=
   s.memory (s.pc + BitVec.ofNat 64 offset).toNat
 
+/-- Finite artifact layout and its ordinary no-wrap extent derive fetched
+bytes at the actual native PC, using the existing byte-addressed machine. -/
+theorem artifact_fetched (s : Machine) (base : Nat) (artifact fragment : List Bytes.Byte)
+    (image : Bytes.Image s.memory base artifact) (fits : base + artifact.length < 2^64)
+    (window : Bytes.Window base artifact s.pc.toNat fragment) :
+    ∀ index, index < fragment.length → code s index = fragment[index]! := by
+  have initial := Bytes.image_window image window
+  have extent := Bytes.window_end window
+  intro index small
+  have inside : s.pc.toNat + index < 2^64 := by omega
+  have indexBound : index < 2^64 := by omega
+  unfold code
+  rw [BitVec.toNat_add, BitVec.toNat_ofNat, Nat.mod_eq_of_lt indexBound, Nat.mod_eq_of_lt inside]
+  exact initial index small
+
 /-- This is a small fetched-byte ISA semantics, not a hardware implementation
 or a production interpreter. The auxiliary choice represents undefined AF. -/
 def tick (auxiliary : Bool) (s : Machine) : Option Machine := do

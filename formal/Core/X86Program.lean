@@ -69,11 +69,18 @@ def Resolved (cpu : Nat) : List Instruction → State → Prop
 /-- One initial contiguous DATA-byte image. Native instruction-cache/image
 correspondence remains a separate contract, as in the underlying fragment. -/
 def Image (cpu : Nat) (program : List Instruction) (s : State) : Prop :=
-  ∀ index, index < (bytes program).length →
-    NativeCells.cpuBytes s.1 cpu (s.2.pc.toNat + index) = (bytes program)[index]!
+  Bytes.Image (NativeCells.cpuBytes s.1 cpu) s.2.pc.toNat (bytes program)
 
 def Fits (program : List Instruction) (origin : Word) : Prop :=
   origin.toNat + (bytes program).length < 2^64
+
+theorem artifact_image (cpu : Nat) (program : List Instruction) (s : State)
+    (base : Nat) (artifact : List Bytes.Byte)
+    (image : Bytes.Image (NativeCells.cpuBytes s.1 cpu) base artifact)
+    (fits : base + artifact.length < 2^64)
+    (window : Bytes.Window base artifact s.2.pc.toNat (bytes program)) :
+    Image cpu program s ∧ Fits program s.2.pc :=
+  ⟨Bytes.image_window image window, Nat.lt_of_le_of_lt (Bytes.window_end window) fits⟩
 
 /-- Static code/data separation for a store; this is proof evidence only.
 It is not a production address check or an exclusion enforced by a new gate. -/

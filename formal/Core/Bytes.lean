@@ -6,6 +6,30 @@ abbrev Byte := BitVec 8
 abbrev Word := BitVec 32
 abbrev Memory := Nat → Byte
 
+/-- A finite byte artifact in an existing memory, with no loader or identity
+check. Source and native codecs specialize this same image predicate. -/
+def Image (memory : Memory) (base : Nat) (artifact : List Byte) : Prop :=
+  ∀ index, index < artifact.length → memory (base + index) = artifact[index]!
+
+/-- Static layout evidence for one contiguous fragment of that artifact. -/
+def Window (base : Nat) (artifact : List Byte) (address : Nat) (fragment : List Byte) : Prop :=
+  ∃ earlier later, artifact = earlier ++ fragment ++ later ∧ address = base + earlier.length
+
+theorem window_end {base address : Nat} {artifact fragment : List Byte}
+    (window : Window base artifact address fragment) : address + fragment.length ≤ base + artifact.length := by
+  obtain ⟨earlier, later, rfl, rfl⟩ := window
+  simp only [List.length_append]
+  omega
+
+theorem image_window {memory : Memory} {base address : Nat} {artifact fragment : List Byte}
+    (image : Image memory base artifact) (window : Window base artifact address fragment) : Image memory address fragment := by
+  obtain ⟨earlier, later, rfl, rfl⟩ := window
+  intro index small
+  have fetched := image (earlier.length + index) (by simp only [List.length_append]; omega)
+  simpa only [List.append_assoc, List.getElem!_eq_getElem?_getD,
+    List.getElem?_append_right (l₁ := earlier) (l₂ := fragment ++ later) (Nat.le_add_right earlier.length index),
+    Nat.add_sub_cancel_left, List.getElem?_append_left (l₂ := later) small, Nat.add_assoc] using fetched
+
 /-- Little-endian byte extraction and direct four-byte load. These are
 semantics of ordinary memory instructions, not runtime access wrappers. -/
 def byte (value : BitVec width) (index : Nat) : Byte := BitVec.ofNat 8 (value.toNat / 256 ^ index)

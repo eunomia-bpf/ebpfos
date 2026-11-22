@@ -192,14 +192,21 @@ return PCs, caller continuation/frames, whole relatedness/readiness and exact
 capture metadata follow without post-body source/register oracles. Real native
 context-switch implementation, real prologue extensions and full compiler
 binding remain explicitly open.
-Header/save, restore LOAD, LEAVE/RET and caller-continuation fetches now derive
-from pre-CALL physical byte images and fixed-code preservation.
+CALL, header/save, body, restore LOAD, LEAVE/RET and caller-continuation
+fetches now derive from one finite pre-CALL native byte image, seven static
+`Bytes.Window` layout facts and the artifact's ordinary no-wrap extent.
+`Bytes.Image` is shared by the existing Scalar and X86Program image APIs;
+`image_window/window_end`, `X86Immediate.artifact_fetched` and
+`X86Program.artifact_image` derive all initial fetches and individual field
+Fits. The migrating epilogue additionally uses original protected bytes to
+move the same initial fetch to the destination CPU. Layout agreements and
+actual LLVM/JIT emission/loading correspondence remain explicit obligations.
 `X86Store.protected_header_image` transports the header in the original FIFO
 byte view. `FrameGlobal.prologue_initial_images` obtains CALL/PUSH code-region
 separation from the existing prefix writer rely, then derives the post-CALL
 header and post-header save images without assuming those fetches. Both
-roundtrip theorems use it; header/save coverage and initial save fit remain
-explicit static interfaces. `X86Store.header_separate_of_code_region` and
+roundtrip theorems use it; code-region coverage remains an explicit static
+interface. `X86Store.header_separate_of_code_region` and
 `X86Program.separated_of_code_region` derive header/save separation from the
 same coverage and writer rely. `X86Program.trace_store_event` supplies each
 save STORE's membership in the actual prefix independently of its fetch, so
