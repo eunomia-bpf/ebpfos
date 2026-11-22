@@ -10,7 +10,7 @@
     "不要重新编译."
   ],
   "host_controls": [
-    "python3 verifier/tools/componentizer/effects/test_loader.py --out results/loader-obligations/controls-01",
+    "python3 verifier/tools/componentizer/effects/test_loader.py --reader .build/verifier/source-effects --checker .build/verifier/contract/contract --out results/loader-obligations/controls-03",
     "python3 verifier/tools/componentizer/effects/test_obligations.py --reader .build/verifier/source-effects --checker .build/verifier/contract/contract --work .build/verifier/obligation-tests --out results/loader-obligations/source-controls-01"
   ],
   "real_version_sets": [

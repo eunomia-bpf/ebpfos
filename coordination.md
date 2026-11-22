@@ -10891,6 +10891,58 @@ No code changed during this run. Same persistent incremental proof tree.
 
 formal claims done
 
+VERIFY 2026-11-22 10:50 UTC: standalone package/current-binding-state mode is
+implemented and host-tested in the existing
+`verifier.tools.componentizer.effects.obligations` command. Ten independent
+composition/lifecycle rows, reasons, exact `PaperClaims.claim_*` premise
+associations and separate external contracts; no aggregate admission result.
+No product pipeline calls it, no image build or guest run here, no change to
+image-link/tree.mk/perf.mk/queue/formal/design.md/paper. The existing foreign
+kernel checkout is untouched. Source effects reuse the existing reader and
+differential C++ comparator. Current mechanism-state facts are required;
+finding protocol source code alone discharges nothing.
+
+Focused queued host evidence: job1165/trial1795344279010559414 35/35 small
+package controls PASS; job1166/trial1795344279743799270 18/18 existing source
+controls PASS; job1167/trial1795344477129670717 41/41 extended small controls
+PASS; final job1168/trial1795344553644964906 on ce5a0e0f89 43/43 PASS, including
+actual binding-mode CLI → reader → differential comparator with committed IR,
+no compilation. All rc0. Final populations are 43+18, not a cumulative sum of
+reruns. Raw `results/loader-obligations/`, committed report/config/case CSVs
+under `experiments/obligations/loader-side/`.
+
+USECASE handoff: run manually on the whole ext4 and virtio-net upstream
+candidate packages of `experiments/final-real-applications`, M10's four
+components and case-study-2's five candidates. Existing exact producer package
+paths for the first two are
+`/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate`
+and `.../virtio-net/candidate`. Select the actual retained M10/UC2 producer
+maps from the real requests (normal-verdict jobs1905–1909); do not infer paths
+or substitute a baseline census. Command, once package facts and observed
+current state are described:
+
+```
+python3 -m verifier.tools.componentizer.effects.obligations --package VERSION_DESCRIPTION.json --state CURRENT_BINDING_STATE.json --out results/loader-obligations/VERSION
+```
+
+Input schema and supported sufficient cases:
+`verifier/tools/componentizer/effects/loader.md`; version identities and argv:
+`experiments/obligations/loader-side/config.json`. The description references
+the producer's files.json and original unit/entry maps in place. Add already
+available --reader/--checker paths only for actual original/candidate IR pairs.
+No recompilation or pipeline integration is needed. Missing inventories,
+suspended/deferred references, unsupported invariants and unproved changed-
+layout migrations remain open. Explicit complete flags must describe actual
+mechanism observations. There is no live locked snapshot exporter here:
+equal supplied epochs do not prevent a later state race. A saved reverse
+function or provider residency does not prove old shared-state acceptance.
+
+Commit each real version/scope's report.json and obligations.csv with the
+package/state metadata and raw observation locations through Git. VERIFY
+then publishes the per-version discharged/open safety table, without editing
+the paper. Real-version totals have not yet been measured; these host counts
+are not them. nothing left until USECASE real package and binding-state reports
+
 KOPS task3 (2026-11-22): standalone changed-version obligation reporting is
 implemented in verifier/tools/componentizer/effects/obligations.py, reusing
 the retained LLVM reader, SourceBatches and C++ differential comparator.

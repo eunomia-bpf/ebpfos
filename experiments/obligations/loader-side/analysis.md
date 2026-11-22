@@ -15,6 +15,7 @@ to LLVM IR; they do not build an image or component for publication.
 | 1165 / small packages and real CLI | 35/35 host controls pass, rc0 | `results/loader-obligations/controls-01/results.csv`; queue trial `1795344279010559414` |
 | 1166 / existing source effects | 18/18 host controls pass, rc0 | `results/loader-obligations/source-controls-01/results.csv`; queue trial `1795344279743799270` |
 | 1167 / recursive providers and producer-entry correspondence | 41/41 host controls pass, rc0 | `results/loader-obligations/controls-02/results.csv`; queue trial `1795344477129670717`, on `fbafa9bf22` |
+| 1168 / final small packages including differential-source CLI | 43/43 host controls pass, rc0 | `results/loader-obligations/controls-03/results.csv`; queue trial `1795344553644964906`, on `ce5a0e0f89` |
 
 The complete fixture has ten conditional discharged rows. A bare producer
 map without scope/current-state facts has ten open rows and exits zero.
@@ -56,5 +57,9 @@ Conclusion: the host control step passes and the report interface is
 available. Real per-version discharged/open totals require USECASE's actual
 package/state reports. Follow-up source inspection added transitive provider
 closure and producer-entry correspondence controls, passed in job 1167.
-The next focused run also exercises missing-state reporting and the new
-binding-mode CLI's route through the existing real reader/comparator.
+Job 1168 also passed missing-state reporting and the new binding-mode CLI's
+route through the existing real reader/comparator, using committed read-only
+LLVM IR without compilation. Final control populations are 43 small-package
+controls and the 18 existing source controls; repeated intermediate controls
+are not extra independent behaviors. The real-version handoff is recorded in
+`coordination.md`; the remaining input is USECASE's real package/state reports.

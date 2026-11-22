@@ -2,3 +2,4 @@ run,revision,job,trial,kind,controls,passed,returncode,raw
 controls-01,6ad8c19f60,1165,1795344279010559414,small-package-host,35,35,0,results/loader-obligations/controls-01
 source-controls-01,6ad8c19f60,1166,1795344279743799270,existing-source-effects-host,18,18,0,results/loader-obligations/source-controls-01
 controls-02,fbafa9bf22,1167,1795344477129670717,small-package-host,41,41,0,results/loader-obligations/controls-02
+controls-03,ce5a0e0f89,1168,1795344553644964906,small-package-and-differential-cli-host,43,43,0,results/loader-obligations/controls-03

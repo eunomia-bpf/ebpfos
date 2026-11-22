@@ -151,11 +151,14 @@ Commit the code before running the focused controls:
 
 ```
 python3 verifier/tools/componentizer/effects/test_loader.py \
+  --reader .build/verifier/source-effects --checker .build/verifier/contract/contract \
   --out results/loader-obligations/controls-01
 ```
 
 This uses small in-memory packages and the real CLI/producer-map format. It
-creates no object, image or guest. It retains case results and CLI output.
+creates no object, image or guest. The optional reader/checker arguments also
+exercise the actual differential-source path on committed read-only LLVM IR.
+It retains case results and CLI output.
 `test_small_packages` is also one standalone pytest item. These are host
 diagnostics, not Linux execution evidence.
 
