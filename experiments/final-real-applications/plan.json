@@ -510,7 +510,7 @@
    "group": "heavy",
    "memory_gib": 40,
    "priority": 20,
-   "status": "prototype-preserving retry prepared; source fix9c363ff4a4; same catalog and baseline",
+   "status": "queued corrected external declaration capture; same baseline reused",
    "requires": [
     "04-isolation-restored.marker",
     "restored Source inventory/modules and generic compiler inputs"
@@ -617,8 +617,8 @@
     }
    ],
    "queue": {
-    "job": "2022",
-    "receipt": "/workspaces/store/queue/job-2022/trials/1795389685416263738/receipt.json"
+    "job": "2027",
+    "receipt": "/workspaces/store/queue/job-2027/trials/1795390496265746576/receipt.json"
    }
   },
   {
