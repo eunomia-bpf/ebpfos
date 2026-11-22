@@ -281,6 +281,17 @@ class MeasurementIOAssertions:
         from types import SimpleNamespace
         from runtime.link.components import Components
         controller = import_module('experiments.usecases.uc1-specialized.application_cases')
+        producer = import_module('experiments.usecases.component-composition.prepare')
+        # A whole subsystem includes every matching root/holder, including an
+        # unbound root. Selection is not the former largest-holder heuristic.
+        catalog = dict(components=[
+            dict(id='small', root_function='fs_root', entry_points=[], replaceable=False),
+            dict(id='holder', root_function='', entry_points=['fs_root']),
+            dict(id='other', root_function='other', entry_points=['other'])])
+        selected = subprocess.run(['jq', '-nc', '--stream', '--argjson', 'wanted',
+            '[{"fs_root":true}]', producer.SUBSYSTEM_QUERY], input=json.dumps(catalog),
+            text=True, check=True, capture_output=True)
+        self.assertEqual({json.loads(line)['id'] for line in selected.stdout.splitlines()}, {'small', 'holder'})
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for image in ('native', 'aot'):
