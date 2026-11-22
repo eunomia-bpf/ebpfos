@@ -785,6 +785,100 @@ def prepare_switches(a):
                           launch_syntax='passed', execution='pending', publication='pending')))
 
 
+def map_create_evidence(a):
+    """Read the actual per-function load, separate from the aggregate rc."""
+    from tools.common import write_csv
+    out = a.map_create_out
+    out.mkdir(parents=True, exist_ok=True)
+    live = a.tree/'raw/measure-20261120T201822Z/live'
+    rows = []
+    for arm in ('runtime', 'aot'):
+        for batch, name in [('batch-008-c07', 'map_create'),
+                            ('batch-016-c12', 'bpf_ebpfos_x86_wbnoinvd')]:
+            path = live/arm/batch/'run/transaction.json.gz'
+            data = json.loads(gzip.decompress(path.read_bytes()))
+            function = next(f for f in data['functions'] if f['function'] == name)
+            load = function['copies'][0]['load']
+            rows.append(dict(arm=arm, batch=batch, function=name,
+                transaction_returncode=data['returncode'], load_error=load['load_error'],
+                program_id=load['program_id'], target_btf_id=load.get('target_btf_id'),
+                publication_record=load.get('publication') is not None,
+                execution_tier=load.get('execution_tier', ''), raw=str(path)))
+    write_csv(out/'results.csv', rows)
+    plan = a.tree/'inputs/prepared/image.tsv'
+    hints = [line for line in plan.read_text().splitlines() if line.split('\t')[2] == 'map_create']
+    summary = dict(rows=rows, restored_plan=str(plan), map_create_rows=hints,
+        distinction='map_create loaded successfully but table-only plan did not ask for text publication. '
+                    'The aggregate -524 is the other batch wbnoinvd BPF_PROG_LOAD failure, not map_create.',
+        remedy='Prepare only the approved map_create component version, with a text entry plan, '
+               'and hold its global entry link while case4 runs. No unrelated full-image reload or image build.')
+    (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
+def prepare_map_create(a):
+    """Compile the one approved component change; reuse every image input/tool."""
+    from runtime.link.source_proposal import original_facts, prepare as proposal
+    from tools.aot.bind_koperations import TargetBindings, prepare as bind
+    from tools.aot.outputs import write_if_changed
+    from importlib import import_module
+    spans = import_module('experiments.usecases.component-composition.alternate').scan
+    tree, out = a.tree.resolve(), a.map_create_out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    path = 'kernel/bpf/syscall.c'
+    original = (tree/'kernel'/path).read_text()
+    _, begin, end = next(span for span in spans(original) if span[0] == 'map_create')
+    body = original[begin:end].replace('\tcase BPF_MAP_TYPE_STRUCT_OPS:\n',
+        '\tcase BPF_MAP_TYPE_STRUCT_OPS:\n\tcase BPF_MAP_TYPE_OPERATIONS:\n', 1)
+    updated = original[:begin]+body+original[end:]
+    source = out/'source'/path
+    source.parent.mkdir(parents=True, exist_ok=True)
+    write_if_changed(source, updated)
+    (out/'source.diff').write_text(''.join(difflib.unified_diff(original.splitlines(True),
+        updated.splitlines(True), fromfile='c6426300d8/'+path, tofile='map-create-version/'+path)))
+    baseline = next(entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())
+                    if entry.get('target') == 'map_create')
+    codegen = tree/'compiler/bpf-codegen'
+    facts = original_facts([baseline], codegen, out/'baseline-facts')
+    entries = proposal(tree, Path('kernel/bpf/.syscall.o.cmd'), ['map_create'], out/'component',
+        source=source, codegen_options=('--source-invariants-from='+str(facts),))
+    # This version asks for global text publication, unlike the old image's
+    # table-only delivery row. The running kernel decides the actual link.
+    entries = [dict(entry, text_target=True) for entry in entries]
+    results = {}
+    for image in ('native', 'aot'):
+        resolver = TargetBindings(tree/('inputs/'+image+'.vmlinux'),
+            census=tree/'compiler/census-unit', ids=tree/'compiler/koperation-ids')
+        bind(entries, resolver, out/image, codegen=codegen,
+             original_entries=[baseline], bind_pools=True, jobs=4)
+        results[image] = str(out/image/'files.json')
+    (out/'preparation.json').write_text(json.dumps(dict(packages=results,
+        source_change='one case BPF_MAP_TYPE_OPERATIONS line in map_create capability switch',
+        image_build=False, component_source_compilations=1, publication='unobserved'), indent=2)+'\n')
+    print(json.dumps(results))
+
+
+def with_map_create_version(a, out, files, script):
+    """Keep the global map_create link alive through the existing case4 child."""
+    if not a.map_create_package:
+        return script
+    from tools.toolchain import HOME
+    files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
+    mapping = json.loads((a.map_create_package/'files.json').read_text())
+    files.update({'map-create/'+name: Path(path) for name, path in mapping.items()})
+    child = out/'after-map-create.sh'
+    child.write_text(script)
+    files[child.name] = child
+    return '''exec 2>/output/map-create-controller.stderr
+set +e
+/usr/local/bin/image-link --result /output/map-create-publication.json \\
+ /map-create/image.tsv -- /bin/busybox sh /after-map-create.sh
+status=$?
+echo "$status" > /output/map-create-publication.rc
+exit "$status"
+'''
+
+
 def switch_workload(a, execute=False):
     """Parallel existing workloads and a mid-run existing-loader lifecycle.
 
@@ -1018,6 +1112,7 @@ echo done > /output/done
 dmesg > /output/dmesg
 exit "$status"
 '''
+    script = with_map_create_version(a, out, files, script)
     path = out/'launch.sh'
     path.write_text(script)
     subprocess.run(['sh', '-n', path], check=True)
@@ -1256,8 +1351,25 @@ def main():
     p.add_argument('--duration', type=int, default=60)
     p.add_argument('--read-ahead-kb', type=int,
                    help='existing device readahead control, applied before files open')
-    p.add_argument('action', nargs='?', choices=('prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('--map-create-out', type=Path,
+                   help='host evidence output or approved component-version directory')
+    p.add_argument('--map-create-package', type=Path,
+                   help='prepared native/aot package held globally while case4 runs')
+    p.add_argument('--dry-run', action='store_true')
+    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
+    a.map_create_out = a.map_create_out or a.tree/'raw/case4-map-create-20261122'
+    if a.dry_run:
+        print(json.dumps(dict(action=a.action, image=a.image, package=str(a.map_create_package),
+            out=str(a.map_create_out), guest=False, image_build=False,
+            component_compile=a.action == 'map-create-prepare')))
+        return
+    if a.action == 'map-create-evidence':
+        map_create_evidence(a)
+        return
+    if a.action == 'map-create-prepare':
+        prepare_map_create(a)
+        return
     if a.action in ('file-switch-observer', 'switch-observer'):
         from runtime.native.native_build import observer_module
         module = observer_module(a.tree/'build', a.tree/'kernel', a.tree/'runtime-observer',

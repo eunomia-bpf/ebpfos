@@ -1,0 +1,18 @@
+{
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "size": 176860424,
+  "mtime_ns": 1795245280000000000,
+  "command": [
+    "llvm-objdump-18",
+    "-d",
+    "--no-show-raw-insn",
+    "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux"
+  ],
+  "raw_disassembly": "/workspaces/store/trees/edit-loop-native/raw/paper-host-disassembly-20261122/disassembly.txt.gz",
+  "calls": {
+    "direct": 143558,
+    "indirect": 6179
+  },
+  "functions_with_calls": 44232,
+  "limitation": "Static x86 call-site inventory only, not dynamic counts. Native Linux callbacks and compiler indirect boundaries may also be indirect; inspect their callers before attributing all indirect calls to syscall task-table dispatch. No claim of execution or absence of other indirection from a selected sample."
+}

@@ -1,0 +1,28 @@
+{
+  "question": "Did1832 return-524 for map_create; how to publish the approved capability-switch version without rebuilding the image?",
+  "evidence_command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--run",
+    "20261122-map-create",
+    "--map-create-out",
+    "experiments/usecases/uc1-specialized/map-create-20261122",
+    "map-create-evidence"
+  ],
+  "component_command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--run",
+    "20261122-map-create",
+    "map-create-prepare"
+  ],
+  "component_priority": 15,
+  "component_memory_gib": 12,
+  "component_scope": "Only one map_create source compilation; baseline facts from retained inputs; target binding separately for Native/AOT. No tool/kernel/Native/image/observer rebuild.",
+  "planned_packages": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/{native,aot}",
+  "guest_status": "not executed; actual global link and case4 after producer"
+}
