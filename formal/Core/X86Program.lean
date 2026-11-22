@@ -698,6 +698,17 @@ theorem global_position {Source : Type} {lower : Source → Instruction} {s u tr
     exact (ih (global_step ready first).1).trans
       (interleaved_position_step (ready cpu) (global_project_step ready first cpu))
 
+/-- Completion determines the actual end PC from the initial encoded window,
+even when other CPUs execute between this CPU's instructions. -/
+theorem global_completed_pc {Source : Type} {lower : Source → Instruction} {s u trace}
+    (ready : GlobalReady lower s) (actual : Execution (GlobalStep lower) s trace u) (cpu : Nat)
+    (done : (u.contexts cpu).1 = []) :
+    (u.contexts cpu).2.pc = (s.contexts cpu).2.pc + BitVec.ofNat 64 (bytes ((s.contexts cpu).1.map lower)).length := by
+  have position := global_position ready actual cpu
+  simp only [done, List.map_nil, bytes, List.flatMap_nil, List.length_nil, Nat.add_zero] at position
+  have bits := congrArg (BitVec.ofNat 64) position
+  simpa only [BitVec.ofNat_toNat, BitVec.ofNat_add] using bits
+
 theorem global_run_position {Source : Type} {lower : Source → Instruction} (cpu : Nat) (states : Nat → Global Source)
     (labels : Nat → Option (X86TSO.Event NativeCells.Cell Word)) (initial : GlobalReady lower (states 0))
     (actual : Run (GlobalStep lower) states labels) :

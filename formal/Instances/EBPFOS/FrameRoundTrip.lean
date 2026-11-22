@@ -9,7 +9,9 @@ original captured source history, starting BEFORE CALL. Every CPU can execute
 fields and original TSO events during the body. This corollary has no context
 migration in that body; it inserts no publication or context-switch operation.
 Source body endpoint, saved frame, EXIT head and all four callee-register
-post-values are constructed, not supplied. Remaining contracts are explicit. -/
+post-values are constructed, not supplied. Restore, epilogue and caller bytes
+come from initial images and the same fixed-code preservation proof. Remaining
+contracts are explicit. -/
 theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : Nat → Nat → Prop)
     (authority : Nat → Authority) (components : Replacement.InterleavedCalls.Components) (address : Provider → Entry → Nat)
     (selector : ScheduledSelection.State Context) (innerContext : Context) (before : Global) (cpu : Nat)
@@ -77,19 +79,33 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
     (unusedUntouched : ∀ register : Fin 11, 6 ≤ register.val → register.val < 10 →
       ImmediateJIT.registerMap register ∉ NativeFrameJIT.callees used →
       ∀ instruction ∈ calleeProgram.map FieldProgram.native, X86Saved.Unwritten (ImmediateJIT.registerMap register) instruction)
-    (restoreImage : X86Program.Image cpu (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) (X86Program.cpuView after cpu).2)
-    (restoreFits : X86Program.Fits (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) (after.contexts cpu).2.pc)
-    (restoreSeparate : X86Program.Separated (after.contexts cpu).2.pc (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (restoreImage : X86Program.Image cpu (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (before.memory, {(before.contexts cpu).2 with pc := (bodyAddress (address provider entry) +
+        BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length)}))
+    (restoreFits : X86Program.Fits (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+      (bodyAddress (address provider entry) + BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length))
+    (restoreSeparate : X86Program.Separated
+      (bodyAddress (address provider entry) + BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length)
+      (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells))
+    (restoreCode : ∀ cell, X86Program.codeCells
+      (bodyAddress (address provider entry) + BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length)
+      (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) cell → regionCells cell)
     (slotWriters : ∀ event ∈
       (X86Program.trace cpu (X86Saved.stores X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
         (X86Store.callFrame before.memory cpu (before.contexts cpu).2 offset saved ret) ++ trace ++
         X86Program.trace cpu (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells) (X86Program.cpuView after cpu).2),
       ConcurrentFields.Written (NativeCells.Away (X86Store.frameCells saved ret)) (some (NativeCells.logicalEvent event)))
-    (epilogueImage : X86Store.ReturnFetched (X86Store.view after.memory cpu
-      {(after.contexts cpu).2 with pc := ((after.contexts cpu).2.pc + BitVec.ofNat 64
+    (epilogueImage : X86Store.ReturnFetched (X86Store.view before.memory cpu
+      {(before.contexts cpu).2 with pc := ((bodyAddress (address provider entry) +
+        BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length) + BitVec.ofNat 64
         (X86Program.bytes (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)).length)}))
+    (epilogueCode : ∀ byteAddress : X86Immediate.Word,
+      (∃ index < 2, byteAddress = ((bodyAddress (address provider entry) +
+        BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length) + BitVec.ofNat 64
+        (X86Program.bytes (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)).length) +
+        BitVec.ofNat 64 index) → regionCells ⟨byteAddress.toNat / 8, by have bound := byteAddress.isLt; omega⟩)
     (callerCode : ∀ cell, X86Program.codeCells ((before.contexts cpu).2.pc + 5) (callerProgram.map FieldProgram.native) cell → regionCells cell)
-    (callerImage : X86Program.Image cpu (callerProgram.map FieldProgram.native) (after.memory, {(after.contexts cpu).2 with pc := (before.contexts cpu).2.pc + 5}))
+    (callerImage : X86Program.Image cpu (callerProgram.map FieldProgram.native) (before.memory, {(before.contexts cpu).2 with pc := (before.contexts cpu).2.pc + 5}))
     (callerFits : X86Program.Fits (callerProgram.map FieldProgram.native) ((before.contexts cpu).2.pc + 5))
     (callerSeparate : X86Program.Separated ((before.contexts cpu).2.pc + 5) (callerProgram.map FieldProgram.native))
     (returnSite : returnAddress ((selector.resource.threads (selector.resource.running cpu)).control.pc + 1) = (before.contexts cpu).2.pc + 5) :
@@ -122,7 +138,7 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
       function (FieldProgram.code callerProgram callerContinuation) freshStack entryAddress bodyAddress calleeProgram continuations [.exit] regionCells
       certified wf typed active selected related ready head found compiled allocated callFetched callStack headerStack headerImage headerSeparate
       saveResolved saveImage saveFits saveSeparate prefixWriters callSite bodySite codeSafe prefixCodeWriters oldCode calleeCode bodyImage bodyFits bodySeparate
-  obtain ⟨bodyState, bodySourceTrace, bodyLive, bodyFixed, _, _, bodyRelated, bodyWF, bodyTyped, bodyReady, _, bodySafe, _, frames,
+  obtain ⟨bodyState, bodySourceTrace, bodyLive, bodyFixed, _, _, bodyRelated, bodyWF, bodyTyped, bodyReady, _, bodySafe, bodyMemory, frames,
     bodyActive, bodyQueued, bodyOrigins, bodyResident, bodyCode, bodyOwners⟩ :=
     bodies after (trace.map X86Program.ScheduledEvent.memory) (X86Program.scheduled_global_execution body)
       (by intro event member; obtain ⟨native, present, rfl⟩ := List.mem_map.mp member; exact bodyWriters native present)
@@ -183,6 +199,25 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
   have refreshedPC : (refreshed.contexts cpu).2.pc = (after.contexts cpu).2.pc := by
     rw [X86Program.refresh_context]
     rfl
+  have completedPC : (after.contexts cpu).2.pc = bodyAddress (address provider entry) +
+      BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length := by
+    have actualPC := X86Program.global_completed_pc entryReady body cpu done
+    simp only [prologueGlobal, X86Program.replace_context] at actualPC
+    rw [bodySite] at actualPC
+    exact actualPC
+  have restoreAfter := X86Program.protected_image regionCells before.memory after.memory cpu cpu
+    (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)
+    {(before.contexts cpu).2 with pc := (bodyAddress (address provider entry) +
+      BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length)}
+    restoreImage restoreFits restoreCode codeSafe bodySafe bodyMemory
+  have epilogueAfter := X86Store.protected_return_image regionCells before.memory after.memory cpu
+    {(before.contexts cpu).2 with pc := ((bodyAddress (address provider entry) +
+      BitVec.ofNat 64 (X86Program.bytes (calleeProgram.map FieldProgram.native)).length) + BitVec.ofNat 64
+      (X86Program.bytes (X86Saved.loads X86Control.rbp (NativeFrameJIT.calleeSlots used displacements) cells)).length)}
+    epilogueImage (fun index small => epilogueCode _ ⟨index, small, rfl⟩) codeSafe bodySafe bodyMemory
+  have callerAfter := X86Program.protected_image regionCells before.memory after.memory cpu cpu
+    (callerProgram.map FieldProgram.native) {(before.contexts cpu).2 with pc := (before.contexts cpu).2.pc + 5}
+    callerImage callerFits callerCode codeSafe bodySafe bodyMemory
   obtain ⟨final, nativeRun, _, exitLive, exitFixed, finalWF, finalTyped, finalRelated, finalReady, finalSafe, pc, rbp, rsp,
     popped, code, finalActive, finalQueued, finalOrigins, finalResident, sourcePC, finalRunning⟩ :=
     captured_saved_return schema live authority components address bodyState refreshed cpu before.memory (before.contexts cpu).2 offset saved ret
@@ -191,15 +226,19 @@ theorem captured_ordinary_roundtrip {Context : Type} (schema : Schema) (live : N
       (calleeProgram.map FieldProgram.native) [] certified bodyWF bodyTyped normalizedRelated normalizedReady sourceExit sourceFrames
       frameRegisters frameCode (by rw [framePC]; exact returnSite) callFetched callStack headerStack headerImage headerSeparate slotSafe
       consistent saveResolved calleeSafe saveImage saveFits saveSeparate localReady localTrace calleeWriters frameUntouched unusedUntouched
-      (by rw [refreshedState]; exact restoreImage)
-      (by rw [refreshedPC]; exact restoreFits) (by rw [refreshedPC]; exact restoreSeparate)
+      (by
+        intro index small
+        change NativeCells.cpuBytes after.memory cpu ((refreshed.contexts cpu).2.pc.toNat + index) = _
+        rw [refreshedPC, completedPC]
+        exact restoreAfter index small)
+      (by rw [refreshedPC, completedPC]; exact restoreFits) (by rw [refreshedPC, completedPC]; exact restoreSeparate)
       (by simpa only [refreshedState] using slotWriters)
       (by
         intro index small
         change NativeCells.cpuBytes after.memory cpu (((refreshed.contexts cpu).2.pc + _) + BitVec.ofNat 64 index).toNat = _
-        rw [refreshedPC]
-        exact epilogueImage index small)
-      bodySafe finalCoverage callerCode (by intro index small; exact callerImage index small) callerFits callerSeparate
+        rw [refreshedPC, completedPC]
+        exact epilogueAfter index small)
+      bodySafe finalCoverage callerCode (by intro index small; exact callerAfter index small) callerFits callerSeparate
   rw [updatedContinuations] at finalRelated
   let finalTrace := prologueDispatchTrace address selector cpu task entry provider (prologueTrace before cpu offset saved ret slots cells) ++
     bodySourceTrace.map ScheduledSelection.Observation.machine ++

@@ -192,6 +192,11 @@ return PCs, caller continuation/frames, whole relatedness/readiness and exact
 capture metadata follow without post-body source/register oracles. Native
 migration/publication, real prologue extensions and full compiler binding remain
 explicitly open.
+The restore LOAD, LEAVE/RET and caller-continuation fetches now derive from
+pre-CALL physical byte images and fixed-code preservation. The generic
+`Core.X86Program.global_completed_pc` determines the restore start from the
+same completed all-CPU body; no body-end code image or supplied end PC is used.
+Inactive restore/epilogue byte coverage remains an explicit static premise.
 
 ## Compiler
 

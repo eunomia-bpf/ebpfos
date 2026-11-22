@@ -10445,3 +10445,23 @@ identical to tested50f9abf7c8. Full1146/trial1795308934757192850 on93a63d7657
 PASS rc0 beforepush in the same incremental tree. Case5 has no retained FUSE
 reproducer/executable unchanged semantic-arm plan per USECASE's new record;
 source inspection is not promoted to a guest result and no run was invented.
+
+## KOPS: derive return fetches from initial code images, 2026-11-22
+
+Added Core.X86Program.global_completed_pc and updated
+FrameRoundTrip.captured_ordinary_roundtrip. The actual completed all-CPU
+field/TSO body determines the restore PC from the initial body code window.
+Restore LOAD/LEAVE/RET/caller-continuation fetches now follow from pre-CALL
+physical images plus the already-derived fixed-code protection/word equality;
+no body-end code images or end-PC oracle are supplied. Restore Fits/Separated
+and inactive restore/epilogue coverage are explicit initial static contracts.
+All previous returned source/native PC/frame/owner/capture/whole-relation
+conclusions remain. Focused Core.X86Program/FrameRoundTrip --wfail PASS.
+Adds one theorem, 163 Lean files / 1612 theorem+lemma declarations. Mapping
+includes code/test/gap rows and code-map is updated. Full committed-source
+proof validation follows before push. No runtime check/gate/refusal/fence,
+image/kernel/native/guest/census build/run, design/paper edit, audit or extra
+lane. Foreign kernel checkout remains untouched. Native migration/publication,
+phase-specific prefix images, raw source bytes, actual LLVM/JIT emission,
+local-stack RAM and I-cache/fault correspondence remain open; the five full
+concrete gaps are not closed by this conditional fragment theorem.
