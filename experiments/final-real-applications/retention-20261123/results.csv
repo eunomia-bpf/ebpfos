@@ -5,3 +5,7 @@ job,files,before_bytes,after_bytes,volume_available_before,volume_available_afte
 2169,2605,10539299332,4240281494,84528594944,90803093504,/workspaces/store/trees/edit-loop-native/raw/component-unused-load-ir-compressed-20261123
 2227,1236,7170609044,2844524405,68454854656,72781455360,/workspaces/store/trees/edit-loop-native/raw/component-intermediates-retained-rerun-20261123
 2228,1236,9645268576,1622971056,72781414400,76793397248,/workspaces/store/trees/edit-loop-native/raw/component-unbound-retained-rerun-20261123
+2235,1567,11286309956,4436777803,52912779264,59763613696,/workspaces/store/trees/edit-loop-native/raw/component-intermediates-after-2230
+2239,1384,12913246816,2161126172,58225717248,63603015680,/workspaces/store/trees/edit-loop-native/raw/component-unbound-after-2236
+2240,11027,2707532148,1364102808,63602823168,64617533440,/workspaces/store/trees/edit-loop-native/raw/identity-units-retained-after-2226
+2244,11028,2700083116,1363398179,64571162624,65557209088,/workspaces/store/trees/edit-loop-native/raw/ext4-unit-copies-retained-after-2230

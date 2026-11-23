@@ -25,3 +25,5 @@ control writes concurrently. New unbound source/object paths can be hardlink
 aliases: summed path bytes count both names, whereas volume space counts the
 physical inode once. This and concurrent writers explain the difference.
 Actual consumer references remain uncompressed, and raw bytes stay retained.
+
+After 2230, jobs2235/2239 retain another 1,567 intermediate paths (11,286,309,956→4,436,777,803 bytes) and 1,384 unbound-object paths (12,913,246,816→2,161,126,172 bytes). Completed identity-unit copies2240 and upstream-unit copies2244 are retained as zstd after their compositions completed. Actual runtime load IR stays readable; future per-TU replay can restore its exact compressed inputs. Paths sharing inodes and concurrent writers remain distinct from physical volume savings. The volume is below90% before the next preparations.

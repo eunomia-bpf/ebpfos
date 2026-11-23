@@ -1,0 +1,3 @@
+version,components,entries,objects,code_bytes,native,producer_failures,package
+baseline,692,840,840,35818264,0,2,/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/baseline/files.json
+candidate,692,842,842,48409656,0,0,/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate/files.json
