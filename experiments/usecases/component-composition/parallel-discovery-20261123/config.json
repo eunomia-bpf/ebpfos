@@ -41,5 +41,28 @@
     "experiments/usecases/component-composition/parallel-discovery-20261123"
   ],
   "comparison_dry_run_returncode": 0,
-  "comparison_dry_run_log": "results/dry-subsystem-discovery-comparison-20261123.log"
+  "comparison_dry_run_log": "results/dry-subsystem-discovery-comparison-20261123.log",
+  "final_control": {
+    "command": [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--source-prefix",
+      "/drivers/net/virtio_net.c",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/subsystem-discovery-20261123/virtio-net-root-only",
+      "--reader",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/link-units",
+      "--discover-only"
+    ],
+    "dry_run_returncode": 0,
+    "dry_run_log": "results/dry-root-only-discovery-control-20261123.log",
+    "reference": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json"
+  },
+  "root_only_reader_build": {
+    "job": "2046",
+    "receipt": "/workspaces/store/queue/job-2046/trials/1795410380942890712/receipt.json",
+    "reason": "Omit unrelated per-function JSON rows while retaining all FunctionOwners graph facts; same component selection."
+  }
 }
