@@ -1,0 +1,98 @@
+{
+  "jobs": [
+    {
+      "job": "2071",
+      "trial": "1795413692642232229",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+        "--extractor-products",
+        "capture",
+        "--extractor-evidence",
+        "/workspaces/store/trees/edit-loop-native/raw/ext4-extractor-20261123"
+      ]
+    },
+    {
+      "job": "2072",
+      "trial": "1795413710294271395",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--build-extractor"
+      ]
+    },
+    {
+      "job": "2073",
+      "trial": "1795413753245514640",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+        "--extractor-products",
+        "qualify",
+        "--extractor-evidence",
+        "/workspaces/store/trees/edit-loop-native/raw/ext4-extractor-20261123"
+      ]
+    },
+    {
+      "job": "2074",
+      "trial": "1795413754030412318",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_build_scripts.py::test_make_build_roots_share_the_tree_and_honor_environment_overrides"
+      ]
+    },
+    {
+      "job": "2075",
+      "trial": "1795413790263980019",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--config",
+        "experiments/final-real-applications/component-variant.json",
+        "--source-prefix",
+        "/fs/ext4/",
+        "--source-prefix",
+        "/mm/filemap.c",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+        "--catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/discovery/catalog.json",
+        "--releases",
+        "v6.16",
+        "v7.0.9",
+        "v7.2-rc1",
+        "v7.1.4"
+      ]
+    },
+    {
+      "job": "2076",
+      "trial": "1795413816120070788",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_build_scripts.py::test_make_build_roots_share_the_tree_and_honor_environment_overrides"
+      ]
+    }
+  ],
+  "dry_runs": "capture/build/qualification CLI previews0; host Ninja preview3 actions: unchanged libbpf make prerequisite,1 CXX object,1 executable link; focused test collected1; retry2075 CLI0; no image/kernel/application build",
+  "passing_products": 618,
+  "passing_translation_units": 28,
+  "total_translation_units": 29
+}

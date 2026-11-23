@@ -1,0 +1,8 @@
+declaration,source_type,underlying_type,header,release_type_changed
+fs_param_is_gid,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
+fs_param_is_uid,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
+fs_param_is_u32,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
+fs_param_is_enum,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
+fs_param_is_blockdev,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
+fs_param_is_string,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
+fs_param_is_s32,fs_param_type,"int (struct p_log *, const struct fs_parameter_spec *, struct fs_parameter *, struct fs_parse_result *)",include/linux/fs_parser.h:22,no: v7.1.8 and v7.2-rc1 declarations identical
