@@ -573,8 +573,11 @@ def projected_prefix(pair, before, after, kernel, directory):
                 reached_changed=[row for row in reached if row['changed']],
                 reached_context=[row for row in reached if not row['changed']],notes=notes,
                 missing_record=report.get('comparison_input_error')))
-        paired = set(row['hunk'] for row in halves[0]['reached_changed']+halves[0]['reached_context']) & set(
-                     row['hunk'] for row in halves[1]['reached_changed']+halves[1]['reached_context'])
+        paired = {row['hunk'] for row in mapped}
+        for half in halves:
+            paired &= {hunk for hunk in paired if any(row['hunk']==hunk for row in (
+                half['reached_changed'] if any(row['side']==half['side'] and row['hunk']==hunk and row['changed'] for row in mapped)
+                else half['reached_context']))}
         return dict(result,status='mapped',producer_kernel=projection['kernel'],direction='reverse',
             patch_lines=mapped,halves=halves,paired_prefix_hunks=sorted(paired),
             unresolved_note_sources=[dict(side=half['side'],**note) for half in halves for note in half['notes'] if not note['source_resolved']])
