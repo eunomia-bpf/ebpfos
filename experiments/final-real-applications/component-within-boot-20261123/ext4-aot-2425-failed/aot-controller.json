@@ -1,0 +1,86 @@
+{
+  "functions": 614,
+  "operations": 36,
+  "transitions": [
+    {
+      "index": 1,
+      "selection": 1,
+      "begin_ns": 364957648845,
+      "end_ns": 364957757958,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 2,
+      "selection": 0,
+      "begin_ns": 394990300429,
+      "end_ns": 394990419034,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 3,
+      "selection": 1,
+      "begin_ns": 425033465931,
+      "end_ns": 425033529853,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 4,
+      "selection": 0,
+      "begin_ns": 455040640567,
+      "end_ns": 455040683201,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 5,
+      "selection": 1,
+      "begin_ns": 485046689182,
+      "end_ns": 485046821366,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 6,
+      "selection": 0,
+      "begin_ns": 515057665479,
+      "end_ns": 515057702789,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 7,
+      "selection": 1,
+      "begin_ns": 545059391446,
+      "end_ns": 545060685757,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 8,
+      "selection": 0,
+      "begin_ns": 575070136948,
+      "end_ns": 575075602879,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 9,
+      "selection": 1,
+      "begin_ns": 605077221723,
+      "end_ns": 605077254334,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 10,
+      "selection": 0,
+      "begin_ns": 635078804829,
+      "end_ns": 635078838958,
+      "returncode": 0,
+      "errno": 0
+    }
+  ]
+}

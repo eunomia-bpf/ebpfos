@@ -57,7 +57,8 @@ def original_facts(entries, codegen, out, *, jobs=None):
 
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
             bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
-            lower_only=False, source_identities=None, native_formals=None, native_entry_abi=False):
+            lower_only=False, source_identities=None, native_formals=None, native_entry_abi=False,
+            native_pointer_fields=None):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -91,6 +92,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     write_if_changed(definition, json.dumps(dict(recipe=str(recipe), functions=functions,
         source=str(source), overlay=str(overlay), bitcode=str(bitcode),
         native_formals=str(native_formals),native_entry_abi=native_entry_abi,
+        native_pointer_fields=str(native_pointer_fields),
         direct_call_closure=direct_call_closure, frontend=list(map(str, argv))))+chr(10))
     makefile = out/'proposal.mk'
     dependencies = [definition, inputs/'native.vmlinux', Path(__file__).resolve()]
@@ -115,7 +117,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         retained=out/'source-names.bc'
         name_commands=[chr(9)+shlex.join([str(HOME/'llvm-bpf/bin/native-source-names'),'--restore',
             str(pending),str(source_identities),str(retained),str(out/'source-name-restoration.json')])]
-    if native_entry_abi or native_formals is not None:
+    if native_entry_abi or native_formals is not None or native_pointer_fields is not None:
         from tools.toolchain import HOME
         adapter=HOME/'llvm-bpf/bin/native-source-names'
         dependencies.append(adapter)
@@ -123,6 +125,12 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
             projected=out/'source-registers.bc'
             name_commands.append(chr(9)+shlex.join([str(adapter),'--source-register-abi',
                 str(retained),str(projected),str(out/'source-registers.json')]))
+            retained=projected
+        if native_pointer_fields is not None:
+            dependencies.append(Path(native_pointer_fields))
+            projected=out/'source-native-pointer-fields.bc'
+            name_commands.append(chr(9)+shlex.join([str(adapter),'--source-native-pointer-fields',
+                str(retained),str(native_pointer_fields),str(projected),str(out/'source-native-pointer-fields.json')]))
             retained=projected
         if native_formals is not None:
             projected=out/'source-native-formals.bc'

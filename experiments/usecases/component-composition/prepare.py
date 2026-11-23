@@ -340,7 +340,7 @@ def extractor_products(tree, out, evidence, action):
 
 
 def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None,retain_intermediates=False,
-                  reuse_captured=False,native_formals=None,native_entry_abi=False):
+                  reuse_captured=False,native_formals=None,native_entry_abi=False,native_pointer_fields=None):
     """Lower changed translation units before composing their shared closures."""
     from runtime.link.source_proposal import prepare as proposal
     from tools.common import thread_map
@@ -386,7 +386,7 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
                             source=None if captured else Path(chosen[path]['source']),
                             bitcode=captured,lower_only=True,codegen_options=(),
                             source_identities=restoration,native_formals=native_formals,
-                            native_entry_abi=native_entry_abi)
+                            native_entry_abi=native_entry_abi,native_pointer_fields=native_pointer_fields)
             if retain_intermediates:
                 from tools.aot.outputs import compress_retained
                 required={Path(row['unit']) for row in result}
@@ -435,7 +435,7 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
 
 def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False,
             estimated_additional_gib=None,retain_intermediates=False,reuse_captured=False,
-            native_formals=None,native_entry_abi=False,retain_load_ir=False):
+            native_formals=None,native_entry_abi=False,retain_load_ir=False,native_pointer_fields=None):
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
@@ -477,7 +477,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     facts = out/'baseline'/'option-b-facts.json'
     jobs = int(config.get('jobs') or os.environ.get('JOBS', os.cpu_count() or 1))
     proposed = release_units(tree,prefixes,releases,out,jobs=jobs,retain_intermediates=retain_intermediates,
-        reuse_captured=reuse_captured,native_formals=native_formals,native_entry_abi=native_entry_abi) if releases else None
+        reuse_captured=reuse_captured,native_formals=native_formals,native_entry_abi=native_entry_abi,
+        native_pointer_fields=native_pointer_fields) if releases else None
     scopes = {'baseline': ['--source-invariants', '--source-invariant-facts='+str(facts)],
               'candidate': ['--source-invariants-from='+str(facts)]}
     if releases:
@@ -717,6 +718,7 @@ def main():
     parser.add_argument('--reuse-captured-units',action='store_true',help='reuse retained frontend bitcode and release selections; no C frontend')
     parser.add_argument('--native-formals',type=Path,help='observed unused arguments of unchanged Native callees')
     parser.add_argument('--native-entry-abi',action='store_true',help='ordinary whole-TU LLVM promotion for Native entry callers')
+    parser.add_argument('--native-pointer-fields',type=Path,help='actual retained Native pointer-field call operands; project definitions and callers together')
     parser.add_argument('--retain-load-ir',action='store_true',help='compress final component IR between emission and per-IR target binding')
     parser.add_argument('--retain-runtime-package',type=Path,help='retain the actual measured component inputs before preparing the next version')
     parser.add_argument('--pack-runtime', action='store_true',
@@ -944,6 +946,7 @@ def main():
             reuse_baseline=args.reuse_baseline,
             reuse_captured_units=args.reuse_captured_units,native_formals=str(args.native_formals),
             native_entry_abi=args.native_entry_abi,retain_load_ir=args.retain_load_ir,
+            native_pointer_fields=str(args.native_pointer_fields),
             estimated_additional_gib=args.estimated_additional_gib,
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
             build_extractor=args.build_extractor,extractor_products=args.extractor_products,
@@ -1034,7 +1037,8 @@ def main():
             releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline,
             estimated_additional_gib=args.estimated_additional_gib,retain_intermediates=args.retain_intermediates,
             reuse_captured=args.reuse_captured_units,native_formals=args.native_formals,
-            native_entry_abi=args.native_entry_abi,retain_load_ir=args.retain_load_ir)
+            native_entry_abi=args.native_entry_abi,retain_load_ir=args.retain_load_ir,
+            native_pointer_fields=args.native_pointer_fields)
 
 
 if __name__ == '__main__':

@@ -67,8 +67,27 @@ Dependent 2422 started no guest.
 
 ## Ext4 status
 
-AOT 2425 runs the same segment protocol with continuous PostgreSQL and
-repeated libbpf compilation beside HTTP/Redis. Its result remains pending.
+AOT 2425 ran the same segment protocol with continuous PostgreSQL and
+repeated libbpf compilation beside HTTP/Redis, and failed with rc137.
+The guest kernel records OOM kills of cc1, the inner image-link holder,
+Python and PostgreSQL. Four builds produced valid ELF files; the fifth
+returned2 after cc1 was killed. The retained guest serial has all eleven
+begin/end pairs and ten successful updates, but the asynchronous host
+observer received only ten complete segments. Every planned row, including
+the incomplete segment, stays in [the failed result](ext4-aot-2425-failed/).
+HTTP/Redis still compared 8,000 keys with zero byte errors; Pg check rc1,
+build rc2 and the killed holder invalidate a clean cohort claim. The nine
+available HTTP/Redis adjacent ratios are diagnostic only.
+
+The tool had left Pg data/WAL and the repeated build output on ramfs.
+Its sustained workload exhausted 2 GiB; this also meant those writes did
+not exercise ext4 as intended. The retry2444 uses the already-attached
+installed-userland ext4 data disk with QEMU snapshot=on, the existing
+chroot bound to that filesystem, and Pg at /data/pg. This disk has
+1,310,318 free 4 KiB blocks; the original 320 MiB HTTP/Redis disk has
+only7,073 free blocks and stays unchanged. The original disk inputs,
+memory, vCPUs, application commands, parallelism and segment times stay
+the same. The retry is pending.
 Native global window 2410 exposed a new metadata-write failure in
 ext4_group_desc_csum during Redis AOF fdatasync. Retained Native IR receives
 an already-promoted s_fs_info pointer, while the candidate still treats that

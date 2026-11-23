@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261123-ext4-csum-pointer-abi-native",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-writer-abi-20261123/field-projection/qualification/prepared",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--switch-rounds",
+    "1",
+    "--switch-hold",
+    "5",
+    "--switch-wait",
+    "5",
+    "--measured-window",
+    "--loader-diagnostic"
+  ],
+  "after": 2444,
+  "purpose": "Focused real Redis AOF write-path qualification of the generic Source pointer-field entry repair; no full-component performance claim"
+}

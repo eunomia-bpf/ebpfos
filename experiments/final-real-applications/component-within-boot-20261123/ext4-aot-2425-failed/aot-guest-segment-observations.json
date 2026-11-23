@@ -1,0 +1,11 @@
+{
+  "parse_errors": [
+    {
+      "file": "segment-pgbench.rc.gz",
+      "line": 1,
+      "text": "2"
+    }
+  ],
+  "assignment": "pgbench logged realtime timestamps; builds by guest monotonic start, entire task duration retained",
+  "build_force": "make --always-make in the one guest output directory; no output cleaning"
+}

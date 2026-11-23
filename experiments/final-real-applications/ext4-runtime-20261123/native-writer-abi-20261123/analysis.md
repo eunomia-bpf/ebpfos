@@ -57,3 +57,5 @@ failure before any guest. The CLI now dispatches either qualification flag
 directly; the focused retry uses the retained projected TU and no C frontend.
 No whole-image or Native build occurred. This attempt supplies no execution
 qualification.
+
+Focused retry2442 completed successfully: one real ext4_group_desc_csum component, LLVM/producer return0, zero C frontend and backend builds. Actual additional disk use was45,817,856 bytes against the96 MiB estimate. The normal Source producer and image packager emitted it; this is still host evidence. The focused Native AOF guest is prepared after AOT2444 to keep extra guests out of the segment timing. The shared Source proposal path now accepts the same observations for every TU, covering definitions and external direct-call declarations together.
