@@ -20,7 +20,13 @@
     ],
     "reference": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
     "source_functions": 115,
-    "reference_components": 59
+    "reference_components": 59,
+    "queue": {
+      "job": "2045",
+      "receipt": "/workspaces/store/queue/job-2045/trials/1795410171623985584/receipt.json"
+    },
+    "dry_run_returncode": 0,
+    "dry_run_log": "results/dry-subsystem-discovery-control-20261123.log"
   },
   "old_job_2025": "kept running until exact component comparison passes",
   "scope": "Only the host discovery reader is updated for the explicit2026-11-23 parallel-discovery request; image, Native and other compiler tools stay kept."
