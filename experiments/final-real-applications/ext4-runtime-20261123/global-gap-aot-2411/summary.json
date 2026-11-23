@@ -1,0 +1,7 @@
+{
+  "arms": 1,
+  "missing_extra_files": [
+    "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-ext4-global-switch-gap-aot/pinning.json"
+  ],
+  "scope": "Retained real-application windows; actual trusted tier, unpublished entries and host contention retained. Segmented arms export every segment and adjacent pair without treating overlapping pairs as independent replicates."
+}

@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+aot,20261123-ext4-global-switch-gap-aot,meminfo-after-apps,2024696,1481624,19524
+aot,20261123-ext4-global-switch-gap-aot,meminfo-before-apps,2024696,1699596,9456

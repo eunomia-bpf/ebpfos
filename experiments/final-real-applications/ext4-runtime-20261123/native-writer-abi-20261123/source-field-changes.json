@@ -1,0 +1,33 @@
+{
+  "changes": [
+    {
+      "argument": 0,
+      "byte_offset": 856,
+      "declaration": false,
+      "function": "ext4_group_desc_csum",
+      "native_calls": 13,
+      "source_calls": 6,
+      "source_loads": 2
+    },
+    {
+      "argument": 0,
+      "byte_offset": 856,
+      "declaration": false,
+      "function": "ext4_set_resv_clusters",
+      "native_calls": 1,
+      "source_calls": 1,
+      "source_loads": 1
+    },
+    {
+      "argument": 0,
+      "byte_offset": 856,
+      "declaration": false,
+      "function": "save_error_info",
+      "native_calls": 2,
+      "source_calls": 2,
+      "source_loads": 1
+    }
+  ],
+  "scope": "Source definitions and direct calls projected to the pointer-field inputs observed at every retained Native call; no image or loader modification",
+  "unrepresented": []
+}

@@ -483,3 +483,21 @@ metadata pack2405 completes740 objects with code/BTF/other sections,symbols
 and unique mappings unchanged;only duplicate symbolic metadata is reduced.
 No frozen binary is rebuilt. The volume again has space below90% for the
 two pending observations. Actual before/after records are exported.
+
+## Global switching windows after the ten-pair cohorts
+
+AOT 2411 completed with 842 trusted programs, 800 entries/36 operations maps
+published and restored, all transaction errors zero and 4,000 Redis keys
+matching. Publication syscall wall time was 753.825 ms; detach/close 0.007 ms.
+The full switching window's maximum HTTP selected/peer response gaps were
+372.219428/372.412855 ms, Redis 258.951673 ms; host load1 peaked at18.38.
+Cold loading and host scheduling belong to these windows; these values are
+not all-CPU stop times. Full receipts/guest/host evidence is in
+[global-gap-aot-2411](global-gap-aot-2411/). This older observer has no
+pinning.json; the export explicitly records that absence.
+
+Native 2410 faulted in the upstream Source version's metadata-write path
+while Redis AOF called fdatasync. The [retained IR and diagnosis](native-writer-abi-20261123/analysis.md)
+identify an argument-promoted Native entry that the Source producer failed
+to match. Thus the prior clean compilation/service windows do not establish
+all-path functional equivalence; no rollback or Native gap is claimed for2410.

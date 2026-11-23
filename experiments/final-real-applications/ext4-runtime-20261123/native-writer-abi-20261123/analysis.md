@@ -1,0 +1,59 @@
+# Native metadata-write ABI fault
+
+Question: why did Native global window 2410 fault after the first live
+marker although the compilation/service cohorts had completed?
+
+The same retained 842-object Native package ran on frozen c6426300d8,
+2 GiB/four vCPUs. Its serial records a page fault in the BPF version of
+ext4_group_desc_csum+0x2f from Redis bio_aof PID102, along the
+ext4_group_desc_csum → ext4_map_blocks → ext4_do_writepages →
+filemap_writeback → ext4_sync_file → fdatasync path. The bogus loaded
+pointer is 0x0000000a000000c8 and CR2 is 0x0000000a000002f8. The host's
+subsequent “write to closed file” is secondary. The guest died without a
+completed inner transaction or rollback receipt.
+
+Job 2419 compares the actual loaded Source IR against the retained Native
+post-LTO IR and disassembly. Native's first formal %.856.val already holds
+super_block.s_fs_info. Its first record access is ext4_sb_info+0x230;
+the candidate instead loads super_block+0x358 from this value again.
+This is a Source producer ABI defect, not evidence that the upstream ext4
+implementation itself has the metadata-write bug. Earlier successful
+workloads did not establish correctness of this path.
+
+The observational Native reader covered all 786 distinct retained target
+names. Job 2438 retains actual operands, typed GEPs, offsets and visibility.
+All 13 calls to ext4_group_desc_csum load a pointer at byte 856 from a
+typed super_block GEP; the function is local-to-unit after Native LTO and
+has zero non-call users. The ordinary Source TU retains its externally
+visible C prototype, so ordinary argument promotion did not reproduce the
+Native LTO projection.
+
+The generic adapter repair consumes these Native observations. It projects
+Source formals whose executable uses are exclusively loads of that exact
+pointer cell, updates direct Source callers together, and preserves the
+logical C prototype separately. Other body shapes are recorded; the loader
+receives no new admission rule. Job 2440 ran on the retained original
+super.c TU and LLVM verify passed:
+
+| Source definition | Argument | Field offset | Replaced loads | Adapted Source calls | Actual Native calls |
+|---|---:|---:|---:|---:|---:|
+| ext4_group_desc_csum | 0 | 856 | 2 | 6 | 13 |
+| ext4_set_resv_clusters | 0 | 856 | 1 | 1 | 1 |
+| save_error_info | 0 | 856 | 1 | 2 | 2 |
+
+This is host IR evidence. Native metadata-write execution remains pending;
+the original failing package is not rerun as a performance comparison.
+The image, Native code, backend, verifier, JIT and loader remain frozen.
+Only the existing host Source adapter was rebuilt. Its preliminary reader
+job 2428 missed a refreshed header and failed C++; 2429 repaired that source
+snapshot. Operand reader 2433 was stopped because it rebuilt full LLVM
+metadata numbering for every value; 2435/2438 use per-thread trackers and
+retain the actual complete observations. Raw job records remain.
+
+Qualification attempt 2441 accidentally selected the default component
+preparation because the existing CLI only dispatched --qualify-register-abi
+when --diagnose-register-abi was also supplied. It ended with a host compose
+failure before any guest. The CLI now dispatches either qualification flag
+directly; the focused retry uses the retained projected TU and no C frontend.
+No whole-image or Native build occurred. This attempt supplies no execution
+qualification.
