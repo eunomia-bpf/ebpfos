@@ -41,6 +41,9 @@ def stage(directory, name):
         if isinstance(error, subprocess.CalledProcessError):
             record.update(command=list(map(str, error.cmd)), returncode=error.returncode)
         receipt = directory/(name+'.pipeline-bug.json')
+        if receipt.exists():
+            with (directory/(name+'.failure-history.jsonl')).open('a') as history:
+                history.write(json.dumps(json.loads(receipt.read_text()))+'\n')
         receipt.write_text(json.dumps(record, indent=2)+'\n')
         raise PipelineBug(f'{name}: pipeline bug; see {receipt}') from error
 
@@ -100,10 +103,16 @@ def run(directory, name, command, *, environment=None, backend=False, success_co
     directory = Path(directory)
     with stage(directory, name):
         command = list(map(str, command))
-        (directory/(name+'.json')).write_text(json.dumps(command)+'\n')
-        with (directory/(name+'.log')).open('wb') as log:
+        record=directory/(name+'.json')
+        previous=json.loads(record.read_text()) if record.exists() else None
+        record.write_text(json.dumps(command)+'\n')
+        with (directory/(name+'.log')).open('ab') as log:
+            if previous is not None:
+                log.write((json.dumps(dict(event='previous-command',command=previous))+'\n').encode())
+            log.write((json.dumps(dict(event='start',command=command))+'\n').encode());log.flush()
             result = profiled_run(command, env={**os.environ, **(environment or {})},
                                     stdout=log, stderr=subprocess.STDOUT, cwd=cwd)
+            log.write((json.dumps(dict(event='end',returncode=result.returncode))+'\n').encode())
         return command_result(result.returncode, command, backend=backend,
                               success_codes=success_codes)
 
