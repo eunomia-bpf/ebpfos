@@ -24,7 +24,10 @@
     "switch-run"
   ],
   "dry_run_returncode": 0,
-  "scope": "Preview only: current map is Native ABI; execution must restage the future completed AOT-compatible producer output. No guest submitted.",
+  "scope": "Actual completed AOT ABI package; real script generation and CLI dry-run passed; full KVM verification running",
   "guest_memory_mib": 2048,
-  "vcpus": 4
+  "vcpus": 4,
+  "job": 2394,
+  "trial": "1795458224674754767",
+  "producer": 2393
 }

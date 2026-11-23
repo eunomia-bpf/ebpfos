@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "argument": 4,
+      "callee": "filemap_splice_read",
+      "caller": "ext4_file_splice_read"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

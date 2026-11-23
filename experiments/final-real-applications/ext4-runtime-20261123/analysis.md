@@ -339,3 +339,33 @@ The7GiB estimate leaves1,006,455,193 bytes below90percent. Job2393 depends
 on closed-IR recompression2387 and finished retention2392,then reuses the
 same34 captured frontends and692-component catalog in the same output
 directory. Native measured inputs stay in their retained replay directory.
+
+AOT producer2393 completed on the original34 captured frontends and692
+components:842 entries/objects,0 producer failures,0 native exceptions,
+47,826,944 executable bytes. Native entry projection is false;all69
+unused-formal substitutions and their caller/callee/argument/unit records
+are retained in producer-2393. These include pagecache_init waitqueue
+arguments,init_once rwsem arguments,and ext4_register_sysfs swait arguments
+beside the percpu-counter class. C frontend/image/Native/backend/JIT/loader
+build invocations are0;its worker CC/LD/AR counts are0/0/0.
+
+The preparation added5,371,301,888 volume bytes against the7GiB estimate,
+ending with482,962,812,928 used of539,980,652,544 bytes(below90percent).
+Recompression2387 completed too:32,640,256,492 to31,316,219,582 logical
+bytes;its concurrent volume change includes2392 and is not counted again
+as independent savings. Full AOT compilation/services runtime2394 has
+passed actual script generation and CLI dry-run and is now running. All
+seven old lock-key loads,whole publication/rollback,bytes and pg_amcheck
+still await that guest;producer success alone is not an AOT runtime result.
+
+Native body observer2390 completed with842 trusted loads,800 entries/36
+operation maps published and restored,transaction errors0 and clean kernel
+BUG/Oops/OOM counts. The same continuing HTTP connections and4000 Redis
+keys passed. One hardware stop is inside the loaded ext4_file_read_iter
+JIT body,at its armed entry,in actual nginx task PID/TGID101. This is an
+untimed debugger observation,retained with complete raw packets in
+body-2390;its timings are not part of the paired cohort. The run records
+selected/peer masters99/107,but its child proc snapshots did not enumerate
+workers. It therefore does not independently join PID101 to a cgroup or
+establish an all-peer zero-hit count;2385 retains the separate actual
+cgroup inventories and policy evidence.

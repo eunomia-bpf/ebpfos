@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "argument": 0,
+      "callee": "jbd2_wait_inode_data",
+      "caller": "ext4_fc_commit"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

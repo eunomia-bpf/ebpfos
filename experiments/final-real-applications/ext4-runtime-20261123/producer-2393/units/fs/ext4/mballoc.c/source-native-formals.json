@@ -1,0 +1,45 @@
+{
+  "changes": [
+    {
+      "argument": 1,
+      "callee": "__init_rwsem",
+      "caller": "ext4_mb_add_groupinfo"
+    },
+    {
+      "argument": 2,
+      "callee": "__init_rwsem",
+      "caller": "ext4_mb_add_groupinfo"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_mb_init_group"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_mb_init_group"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_mb_load_buddy_gfp"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_mb_load_buddy_gfp"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_mb_load_buddy_gfp"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_mb_load_buddy_gfp"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

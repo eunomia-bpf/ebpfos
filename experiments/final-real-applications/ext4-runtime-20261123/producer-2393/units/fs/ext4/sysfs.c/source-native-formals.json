@@ -1,0 +1,15 @@
+{
+  "changes": [
+    {
+      "argument": 1,
+      "callee": "__init_swait_queue_head",
+      "caller": "ext4_register_sysfs"
+    },
+    {
+      "argument": 2,
+      "callee": "__init_swait_queue_head",
+      "caller": "ext4_register_sysfs"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

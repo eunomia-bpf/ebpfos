@@ -1,0 +1,30 @@
+{
+  "changes": [
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_es_register_shrinker"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_es_register_shrinker"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_es_register_shrinker"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_es_register_shrinker"
+    },
+    {
+      "argument": 1,
+      "callee": "shrinker_alloc",
+      "caller": "ext4_es_register_shrinker"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

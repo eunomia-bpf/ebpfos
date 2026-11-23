@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_generic_write_inline_data"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_generic_write_inline_data"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_convert_inline_data_to_extent"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

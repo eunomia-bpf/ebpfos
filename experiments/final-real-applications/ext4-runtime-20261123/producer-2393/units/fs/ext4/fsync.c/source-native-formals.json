@@ -1,0 +1,4 @@
+{
+  "changes": [],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

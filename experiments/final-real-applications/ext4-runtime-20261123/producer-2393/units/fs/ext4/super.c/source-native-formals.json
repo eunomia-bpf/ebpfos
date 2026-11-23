@@ -1,0 +1,90 @@
+{
+  "changes": [
+    {
+      "argument": 1,
+      "callee": "__init_rwsem",
+      "caller": "init_once.20843"
+    },
+    {
+      "argument": 2,
+      "callee": "__init_rwsem",
+      "caller": "init_once.20843"
+    },
+    {
+      "argument": 1,
+      "callee": "__init_rwsem",
+      "caller": "init_once.20843"
+    },
+    {
+      "argument": 2,
+      "callee": "__init_rwsem",
+      "caller": "init_once.20843"
+    },
+    {
+      "argument": 3,
+      "callee": "timer_init_key",
+      "caller": "ext4_fill_super"
+    },
+    {
+      "argument": 4,
+      "callee": "timer_init_key",
+      "caller": "ext4_fill_super"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 4,
+      "callee": "__percpu_counter_init_many",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 1,
+      "callee": "__percpu_init_rwsem",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 2,
+      "callee": "__percpu_init_rwsem",
+      "caller": "ext4_percpu_param_init"
+    },
+    {
+      "argument": 0,
+      "callee": "ext4_ext_release",
+      "caller": "ext4_fill_super"
+    },
+    {
+      "argument": 0,
+      "callee": "ext4_ext_release",
+      "caller": "ext4_put_super"
+    },
+    {
+      "argument": 0,
+      "callee": "generic_set_sb_d_ops",
+      "caller": "ext4_fill_super"
+    },
+    {
+      "argument": 0,
+      "callee": "ext4_ext_init",
+      "caller": "ext4_fill_super"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

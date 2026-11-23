@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "argument": 2,
+      "callee": "ext4_inlinedir_to_tree",
+      "caller": "ext4_htree_fill_tree"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

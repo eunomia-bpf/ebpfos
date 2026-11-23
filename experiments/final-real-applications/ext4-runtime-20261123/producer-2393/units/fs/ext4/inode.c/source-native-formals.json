@@ -1,0 +1,45 @@
+{
+  "changes": [
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_do_writepages"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_truncate_page_cache_block_range"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_truncate_page_cache_block_range"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_wait_for_tail_page_commit"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_wait_for_tail_page_commit"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_write_begin"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_da_write_begin"
+    },
+    {
+      "argument": 4,
+      "callee": "__filemap_get_folio_mpol",
+      "caller": "ext4_load_tail_bh"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

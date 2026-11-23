@@ -1,0 +1,55 @@
+{
+  "changes": [
+    {
+      "argument": 0,
+      "callee": "ext4_check_map_extents_env",
+      "caller": "ext4_ext_precache"
+    },
+    {
+      "argument": 0,
+      "callee": "ext4_check_map_extents_env",
+      "caller": "ext4_collapse_range"
+    },
+    {
+      "argument": 0,
+      "callee": "ext4_check_map_extents_env",
+      "caller": "ext4_insert_range"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_ext_zeroout"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_ext_map_blocks"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_ext_map_blocks"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_split_convert_extents"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_split_convert_extents"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_split_convert_extents"
+    },
+    {
+      "argument": 1,
+      "callee": "ext4_issue_zeroout",
+      "caller": "ext4_alloc_file_blocks"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

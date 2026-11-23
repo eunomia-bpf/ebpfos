@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "argument": 4,
+      "callee": "ext4_getattr",
+      "caller": "ext4_encrypted_symlink_getattr"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}

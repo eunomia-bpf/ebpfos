@@ -1,0 +1,15 @@
+{
+  "changes": [
+    {
+      "argument": 0,
+      "callee": "mb_cache_entry_touch",
+      "caller": "ext4_xattr_inode_lookup_create"
+    },
+    {
+      "argument": 0,
+      "callee": "mb_cache_entry_touch",
+      "caller": "ext4_xattr_block_set"
+    }
+  ],
+  "scope": "External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"
+}
