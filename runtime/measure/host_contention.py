@@ -15,7 +15,7 @@ def trace_lossless(statistics):
 
 def guest_loader_capture(output, moment, bpftool, transaction=None):
     """Read the frozen guest interfaces; missing inventories remain partial."""
-    import csv
+    import csv,shutil
     from concurrent.futures import ThreadPoolExecutor
     root=output/moment;root.mkdir(parents=True,exist_ok=True)
     if moment=='before':
@@ -29,18 +29,29 @@ def guest_loader_capture(output, moment, bpftool, transaction=None):
     records=[]
     def command(name, argv=None, source=None, value=None, stat_source=None, link_source=None):
         path=root/name;path.parent.mkdir(parents=True,exist_ok=True)
+        if source is not None:path=path.with_name(path.name+'.gz')
         begin=time.monotonic_ns();rc=0;error=b''
         try:
             if argv is not None:
                 done=subprocess.run(list(map(str,argv)),capture_output=True)
                 data,error,rc=done.stdout,done.stderr,done.returncode
-            elif source is not None:data=Path(source).read_bytes()
+            elif source is not None:
+                # A live load receipt can exceed90MB. Stream its exact bytes
+                # to the retained gzip rather than duplicating it in Python
+                # memory and in the guest's unreclaimable output filesystem.
+                with Path(source).open('rb') as incoming,gzip.open(path,'wb',compresslevel=1) as retained:
+                    shutil.copyfileobj(incoming,retained,length=1<<20)
+                data=None
             elif stat_source is not None:data=str(Path(stat_source).stat().st_ino).encode()
             elif link_source is not None:data=os.readlink(link_source).encode()
             else:data=value
         except OSError as failure:
             data=b'';error=str(failure).encode();rc=failure.errno or 1
-        end=time.monotonic_ns();path.write_bytes(data)
+        end=time.monotonic_ns()
+        if data is not None:
+            if source is not None:
+                with gzip.open(path,'wb',compresslevel=1) as retained:retained.write(data)
+            else:path.write_bytes(data)
         path.with_name(path.name+'.stderr').write_bytes(error)
         return dict(moment=moment,file=str(path.relative_to(output)),
             command=json.dumps(list(map(str,argv))) if argv is not None else

@@ -322,7 +322,7 @@ echo baseline-complete > /output/complete
 
 
 def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False,
-                       measured_window=False, captures=None):
+                       measured_window=False, captures=None,loader_diagnostic=False):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     captures=captures or dict(before='',live='',rollback='')
     child=captures['live']+'/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done'
@@ -333,6 +333,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
  for round in $($bb seq 1 {rounds}); do
   $bb sleep {wait}
   pids=''
+  tails=''
   for rule in $($bb seq 1 {rules}); do
    plan=/switch/image.tsv
    scope=''
@@ -351,6 +352,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
     $bb sh -c {shlex.quote(child)} sh "$round" "$rule" \
     > /output/link-$round-$rule.log 2>&1 &
    pids="$pids $!"
+   {('$bb tail -n +1 -F /output/link-$round-$rule.log > /dev/console &'+chr(10)+'   tails="$tails $!"') if loader_diagnostic else ':'}
   done
   while :; do
    live=0; alive=0
@@ -388,6 +390,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
   for pid in $pids; do
    if wait "$pid"; then echo 0; else echo $?; fi >> /output/rule-rc-$round
   done
+  for tail_pid in $tails; do kill "$tail_pid" 2>/dev/null || :; wait "$tail_pid" 2>/dev/null || :; done
   for rule in $($bb seq 1 {rules}); do
    {captures['rollback'] or ':'}
   done
@@ -442,7 +445,7 @@ done
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
                 '$1-$2' if moment=='live' else '$round-$rule') for moment in ('before','live','rollback')}
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures))
+            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False)))
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
     else:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
@@ -586,6 +589,8 @@ def main():
     parser.add_argument('--witness-function', default='')
     parser.add_argument('--publication-diagnostic',action='store_true',
         help='untimed all-vCPU PC observations at the live boundary')
+    parser.add_argument('--loader-diagnostic',action='store_true',
+        help='copy the existing loader log to the serial console during cold loading')
     parser.add_argument('--map-create-package',type=Path,
         help='hold the retained approved one-line map_create version during this arm')
     parser.add_argument('--memory-mib', type=int, default=2048)

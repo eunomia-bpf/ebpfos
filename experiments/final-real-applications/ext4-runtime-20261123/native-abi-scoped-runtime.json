@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261123-ext4-two-compositions-native-abi",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--scope-pair",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--switch-rounds",
+    "1",
+    "--switch-hold",
+    "5",
+    "--switch-wait",
+    "5",
+    "--measured-window",
+    "--capture-loader",
+    "--loader-diagnostic"
+  ],
+  "dry_run": "passed; generated shell syntax passed",
+  "scope": "selected cgroup upstream ext4, peer image composition; pending successful global runtime"
+}
