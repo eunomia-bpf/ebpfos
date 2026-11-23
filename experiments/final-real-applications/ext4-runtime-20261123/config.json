@@ -121,7 +121,7 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "2347 packed all842: mappings/other sections/symbol differences0; 2346 focusedtest passed; prepared existing libbpf services guest commands",
+  "status": "packed objects qualified; fixed2GiB libbpf plus services Native2348/AOT2349 submitted; runtime success pending",
   "scoped_commands": [
     {
       "image": "native",
@@ -353,7 +353,9 @@
       "comparison_workload": "same libbpf and services as retained jobs2114/2115",
       "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job",
       "prepare_returncode": 0,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2348,
+      "trial": "1795445363829136881"
     },
     {
       "image": "aot",
@@ -383,7 +385,9 @@
       "comparison_workload": "same libbpf and services as retained jobs2114/2115",
       "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job",
       "prepare_returncode": 0,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2349,
+      "trial": "1795445364634281947"
     }
   ],
   "runtime_pack_result": {
