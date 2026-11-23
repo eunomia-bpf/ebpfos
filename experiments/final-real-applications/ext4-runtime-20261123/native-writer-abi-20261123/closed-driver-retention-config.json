@@ -16,7 +16,23 @@
       ],
       "dry_run_files": 2360,
       "dry_run_bytes": 588742098,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2464,
+      "trial": "1795475315112426137",
+      "status": "success",
+      "result": {
+        "files": 2360,
+        "before_bytes": 588742098,
+        "after_bytes": 527624746,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60311220224
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60385456128
+        }
+      }
     },
     {
       "name": "20261123-virtio-bound-btf-native",
@@ -32,7 +48,23 @@
       ],
       "dry_run_files": 874,
       "dry_run_bytes": 452098703,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2465,
+      "trial": "1795475316835153315",
+      "status": "success",
+      "result": {
+        "files": 874,
+        "before_bytes": 452098703,
+        "after_bytes": 174463351,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60385431552
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60663115776
+        }
+      }
     },
     {
       "name": "20261123-virtio-mapfix-diagnostic",
@@ -48,7 +80,23 @@
       ],
       "dry_run_files": 874,
       "dry_run_bytes": 449621278,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2466,
+      "trial": "1795475317921752148",
+      "status": "success",
+      "result": {
+        "files": 874,
+        "before_bytes": 449621278,
+        "after_bytes": 173965134,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60663091200
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60931600384
+        }
+      }
     },
     {
       "name": "20261123-virtio-publication-pcs",
@@ -64,7 +112,23 @@
       ],
       "dry_run_files": 867,
       "dry_run_bytes": 444377020,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2467,
+      "trial": "1795475318778790417",
+      "status": "success",
+      "result": {
+        "files": 867,
+        "before_bytes": 444377020,
+        "after_bytes": 170576254,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60938797056
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 61212721152
+        }
+      }
     },
     {
       "name": "20261123-virtio-real-native-candidate",
@@ -80,7 +144,23 @@
       ],
       "dry_run_files": 867,
       "dry_run_bytes": 444376895,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2468,
+      "trial": "1795475320212871382",
+      "status": "success",
+      "result": {
+        "files": 867,
+        "before_bytes": 444376895,
+        "after_bytes": 170575681,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 61212692480
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 61486575616
+        }
+      }
     },
     {
       "name": "20261123-virtio-real-aot-candidate",
@@ -96,7 +176,23 @@
       ],
       "dry_run_files": 867,
       "dry_run_bytes": 444374991,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2469,
+      "trial": "1795475321380577133",
+      "status": "success",
+      "result": {
+        "files": 867,
+        "before_bytes": 444374991,
+        "after_bytes": 170546870,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 61486551040
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 61760462848
+        }
+      }
     }
   ]
 }
