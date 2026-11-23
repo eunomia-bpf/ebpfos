@@ -1,0 +1,4 @@
+{
+  "arms": 20,
+  "scope": "Same-source unroll control in ROS2 process scope; partial trusted publication, shutdown status and actual returned state remain separate observations."
+}

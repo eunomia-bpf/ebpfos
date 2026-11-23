@@ -1,0 +1,124 @@
+[
+  {
+    "phase": 0,
+    "participant": "database",
+    "program_id": 7,
+    "address": 18446744072103149568,
+    "length": 4096,
+    "identity": "__list_del_entry_valid_or_report",
+    "controller_pid": 1585,
+    "initial_stop": "T05thread:01;",
+    "begin_host_ns": 1707700227529871,
+    "arm_reply": "OK",
+    "expected_comm": "nginx",
+    "stop_packet": "T05thread:03;",
+    "task_comm": "nginx",
+    "host_ns": 1707700479260036,
+    "gdb_thread": "03",
+    "thread_reply": "OK",
+    "registers_reply": "000000000000000018e73f158088ffff0100000000000000000000000000000060b998028088ffff18e73f158088ffffd87e62008088ffff707e62008088ffff014519098088ffff104519098088ffff004519098088ffff104519098088ffff00a014098088ffff00e73f158088ffff58b998028088ffff0000000000000000004040a0ffffffff0600000010000000180000000000000000000000000000000000000098e04e000000000000b02af98088ffff0000000000000000330005800000000050300e9a617f000005c01b0900000000b0063700000000000100000000000000010d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007f03000000000000000000000000000000000000000000000000000000000000050000000000000050a40e9a617f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c04cdc3cfe7f0000180000000000000093bd420000000000acbc42000000000099c84200000000002bc64200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000801f0000",
+    "rip_reply": "004040a0ffffffff",
+    "rip": 18446744072103149568,
+    "instruction_reply": "0f1f4400000f1f00554889e54881ec20",
+    "inside_jit": true,
+    "at_armed_address": true,
+    "hardware_hit": true,
+    "task_context": {
+      "pid_offset": 1104,
+      "tgid_offset": 1108,
+      "percpu_offset": 18446744071600246816,
+      "expected_comm": "nginx",
+      "comm_offset": 1568
+    },
+    "gs_base_candidates": {
+      "gs_base": {
+        "reply": "00b02af98088ffff",
+        "value": 18446612686250356736,
+        "register_reply": "00b02af98088ffff"
+      },
+      "k_gs_base": {
+        "reply": "0000000000000000",
+        "value": 0,
+        "register_reply": "0000000000000000"
+      }
+    },
+    "gs_base_register": "gs_base",
+    "gs_base_width": 8,
+    "gs_base_reply": "00b02af98088ffff",
+    "current_task_slot": 18446612684141051936,
+    "gs_base_valid": true,
+    "memory_mode_reply": "OK",
+    "current_task_reply": "00a014098088ffff",
+    "observed_task": 18446612682222379008,
+    "comm_reply": "6e67696e780000000000000000000000000000000000",
+    "task_pid": 109,
+    "task_tgid": 109,
+    "task_matches_expected_comm": true,
+    "debug_fault": {
+      "method": "debugger changes prev->next during Linux list-del validation; repairs the link and forces true at return so the original unlink can finish",
+      "entry": 18446612682426541848,
+      "previous": 18446612682113595720,
+      "original": "18e73f158088ffff",
+      "return_address": 18446744072103134430,
+      "changed": "20e73f158088ffff",
+      "write_reply": "OK",
+      "entry_remove_reply": "OK",
+      "return_arm_reply": "OK",
+      "return_stop": {
+        "address": 18446744072103134430,
+        "length": 1,
+        "stop_packet": "T05thread:03;",
+        "task_comm": "nginx",
+        "host_ns": 1707700496547451,
+        "gdb_thread": "03",
+        "thread_reply": "OK",
+        "registers_reply": "000000000000000018e73f158088ffff48b998028088ffff20e73f158088ffff18e73f158088ffff30d020a0ffffffffd87e62008088ffff787e62008088ffff0000000000000000107b62008088ffffffefffffffffff3f000000000000000000a014098088ffff00e73f158088ffff58b998028088ffff0000000000000000de0440a0ffffffff4600000010000000180000000000000000000000000000000000000098e04e000000000000b02af98088ffff0000000000000000330005800000000050300e9a617f000005c01b0900000000b0063700000000000100000000000000010d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007f03000000000000000000000000000000000000000000000000000000000000050000000000000050a40e9a617f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c04cdc3cfe7f0000180000000000000093bd420000000000acbc42000000000099c84200000000002bc64200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000801f0000",
+        "rip_reply": "de0440a0ffffffff",
+        "rip": 18446744072103134430,
+        "instruction_reply": "85c07410498b7d18498b752048897708",
+        "inside_jit": true,
+        "at_armed_address": true,
+        "hardware_hit": true,
+        "task_context": {
+          "pid_offset": 1104,
+          "tgid_offset": 1108,
+          "percpu_offset": 18446744071600246816,
+          "expected_comm": "nginx",
+          "comm_offset": 1568
+        },
+        "gs_base_candidates": {
+          "gs_base": {
+            "reply": "00b02af98088ffff",
+            "value": 18446612686250356736,
+            "register_reply": "00b02af98088ffff"
+          },
+          "k_gs_base": {
+            "reply": "0000000000000000",
+            "value": 0,
+            "register_reply": "0000000000000000"
+          }
+        },
+        "gs_base_register": "gs_base",
+        "gs_base_width": 8,
+        "gs_base_reply": "00b02af98088ffff",
+        "current_task_slot": 18446612684141051936,
+        "gs_base_valid": true,
+        "current_task_reply": "00a014098088ffff",
+        "observed_task": 18446612682222379008,
+        "comm_reply": "6e67696e780000000000000000000000000000000000",
+        "task_pid": 109,
+        "task_tgid": 109
+      },
+      "checker_return": 0,
+      "checker_returned_false": true,
+      "restore_reply": "OK",
+      "forced_true_reply": "OK",
+      "return_remove_reply": "OK"
+    },
+    "remove_reply": "E22",
+    "stop_host_ns": 1707700497724959,
+    "guest_completed": true,
+    "detach_stop": "T02thread:03;",
+    "detach_reply": "OK"
+  }
+]

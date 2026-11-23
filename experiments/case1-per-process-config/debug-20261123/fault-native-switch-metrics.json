@@ -1,0 +1,1938 @@
+{
+  "metrics": {
+    "nginx.requests": {
+      "value": 65580.45,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 5.39,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 26592.21,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 11.399,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 111000.11,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 1.775,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 3853.843292,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 4.152,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 20.414,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 1
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "__x64_sys_epoll_ctl",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "__x64_sys_epoll_ctl",
+              "object": "object-0.o",
+              "load_error": 0,
+              "program": "__x64_sys_epoll_ctl",
+              "program_id": 7,
+              "target_btf_id": 58838,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 11109 usec\nstack depth 16+56+0+16+0+72+8+16+0+56+88+40+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "__x64_sys_epoll_ctl": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 2628,
+                    "linkage_name": "",
+                    "name": "__x64_sys_epoll_ctl",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 2628,
+                      "linkage_name": "",
+                      "name": "__do_sys_epoll_ctl",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 2628,
+                      "linkage_name": "",
+                      "name": "__se_sys_epoll_ctl",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/eventpoll.h",
+                      "line": 68,
+                      "linkage_name": "",
+                      "name": "ep_op_has_event",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/uaccess.h",
+                      "line": 218,
+                      "linkage_name": "",
+                      "name": "copy_from_user",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 1,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "do_epoll_ctl": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 2481,
+                    "linkage_name": "",
+                    "name": "do_epoll_ctl",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                      "line": 91,
+                      "linkage_name": "",
+                      "name": "arch_atomic_fetch_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 71,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "__preempt_count_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 93,
+                      "linkage_name": "",
+                      "name": "__preempt_count_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 407,
+                      "linkage_name": "",
+                      "name": "free_ephead",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 424,
+                      "linkage_name": "",
+                      "name": "unlist_file",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 468,
+                      "linkage_name": "",
+                      "name": "is_file_epoll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 482,
+                      "linkage_name": "",
+                      "name": "ep_cmp_ffd",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 490,
+                      "linkage_name": "",
+                      "name": "ep_is_linked",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 826,
+                      "linkage_name": "",
+                      "name": "ep_remove_wait_queue",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 847,
+                      "linkage_name": "ep_unregister_pollwait",
+                      "name": "ep_unregister_pollwait",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 860,
+                      "linkage_name": "",
+                      "name": "ep_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 975,
+                      "linkage_name": "ep_refcount_dec_and_test",
+                      "name": "ep_refcount_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1012,
+                      "linkage_name": "",
+                      "name": "epi_fget",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1025,
+                      "linkage_name": "ep_remove_file",
+                      "name": "ep_remove_file",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1050,
+                      "linkage_name": "ep_remove_epi",
+                      "name": "ep_remove_epi",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1077,
+                      "linkage_name": "ep_remove",
+                      "name": "ep_remove",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1352,
+                      "linkage_name": "",
+                      "name": "ep_find",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 2398,
+                      "linkage_name": "",
+                      "name": "clear_tfile_check_list",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 2463,
+                      "linkage_name": "",
+                      "name": "ep_take_care_of_epollwakeup",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 2469,
+                      "linkage_name": "",
+                      "name": "epoll_mutex_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 941,
+                      "linkage_name": "",
+                      "name": "raw_atomic_fetch_sub_release",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 4442,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 397,
+                      "linkage_name": "",
+                      "name": "atomic_fetch_sub_release",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 4573,
+                      "linkage_name": "",
+                      "name": "atomic_long_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 1609,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/eventpoll.h",
+                      "line": 68,
+                      "linkage_name": "",
+                      "name": "ep_op_has_event",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 45,
+                      "linkage_name": "",
+                      "name": "fd_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 60,
+                      "linkage_name": "",
+                      "name": "fdput",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 83,
+                      "linkage_name": "",
+                      "name": "class_fd_constructor",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 83,
+                      "linkage_name": "",
+                      "name": "class_fd_destructor",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 97,
+                      "linkage_name": "",
+                      "name": "__free_fput",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file_ref.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "file_ref_get",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 43,
+                      "linkage_name": "",
+                      "name": "INIT_LIST_HEAD",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 114,
+                      "linkage_name": "",
+                      "name": "__list_del_entry_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 224,
+                      "linkage_name": "",
+                      "name": "__list_del",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 244,
+                      "linkage_name": "",
+                      "name": "__list_del_entry",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 316,
+                      "linkage_name": "",
+                      "name": "list_del_init",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 402,
+                      "linkage_name": "",
+                      "name": "list_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 1019,
+                      "linkage_name": "",
+                      "name": "hlist_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 1024,
+                      "linkage_name": "",
+                      "name": "__hlist_del",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 1141,
+                      "linkage_name": "",
+                      "name": "hlist_is_singular_node",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 69,
+                      "linkage_name": "",
+                      "name": "percpu_counter_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 270,
+                      "linkage_name": "",
+                      "name": "percpu_counter_dec",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/poll.h",
+                      "line": 73,
+                      "linkage_name": "",
+                      "name": "file_can_poll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rbtree.h",
+                      "line": 152,
+                      "linkage_name": "",
+                      "name": "rb_erase_cached",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rculist.h",
+                      "line": 597,
+                      "linkage_name": "",
+                      "name": "hlist_del_rcu",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "__rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 106,
+                      "linkage_name": "",
+                      "name": "__rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 833,
+                      "linkage_name": "",
+                      "name": "rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 864,
+                      "linkage_name": "",
+                      "name": "rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 387,
+                      "linkage_name": "",
+                      "name": "__refcount_sub_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 430,
+                      "linkage_name": "",
+                      "name": "__refcount_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 448,
+                      "linkage_name": "",
+                      "name": "refcount_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 339,
+                      "linkage_name": "",
+                      "name": "spin_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 369,
+                      "linkage_name": "",
+                      "name": "spin_lock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 387,
+                      "linkage_name": "",
+                      "name": "spin_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 399,
+                      "linkage_name": "",
+                      "name": "spin_unlock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 18,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_loop_check": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 2378,
+                    "linkage_name": "",
+                    "name": "ep_loop_check",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "__preempt_count_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 93,
+                      "linkage_name": "",
+                      "name": "__preempt_count_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "__rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 106,
+                      "linkage_name": "",
+                      "name": "__rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 833,
+                      "linkage_name": "",
+                      "name": "rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 864,
+                      "linkage_name": "",
+                      "name": "rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 0,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_insert": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1823,
+                    "linkage_name": "",
+                    "name": "ep_insert",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                      "line": 91,
+                      "linkage_name": "",
+                      "name": "arch_atomic_fetch_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "__preempt_count_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 93,
+                      "linkage_name": "",
+                      "name": "__preempt_count_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 407,
+                      "linkage_name": "",
+                      "name": "free_ephead",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 413,
+                      "linkage_name": "",
+                      "name": "list_file",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 468,
+                      "linkage_name": "",
+                      "name": "is_file_epoll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 474,
+                      "linkage_name": "",
+                      "name": "ep_set_ffd",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 482,
+                      "linkage_name": "",
+                      "name": "ep_cmp_ffd",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 490,
+                      "linkage_name": "",
+                      "name": "ep_is_linked",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 538,
+                      "linkage_name": "",
+                      "name": "epi_clear_ovflist",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 585,
+                      "linkage_name": "",
+                      "name": "ep_busy_loop_on",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 635,
+                      "linkage_name": "",
+                      "name": "ep_set_busy_poll_napi_id",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 818,
+                      "linkage_name": "",
+                      "name": "ep_poll_safewake",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 860,
+                      "linkage_name": "",
+                      "name": "ep_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 866,
+                      "linkage_name": "",
+                      "name": "ep_pm_stay_awake",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 967,
+                      "linkage_name": "",
+                      "name": "ep_get",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1563,
+                      "linkage_name": "",
+                      "name": "ep_rbtree_insert",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1612,
+                      "linkage_name": "",
+                      "name": "path_count_init",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1651,
+                      "linkage_name": "",
+                      "name": "reverse_path_check",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1705,
+                      "linkage_name": "",
+                      "name": "ep_attach_file",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1749,
+                      "linkage_name": "",
+                      "name": "ep_alloc_epitem",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1790,
+                      "linkage_name": "",
+                      "name": "ep_register_epitem",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 744,
+                      "linkage_name": "",
+                      "name": "raw_atomic_fetch_add_relaxed",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 250,
+                      "linkage_name": "",
+                      "name": "atomic_fetch_add_relaxed",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/err.h",
+                      "line": 63,
+                      "linkage_name": "",
+                      "name": "PTR_ERR",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/err.h",
+                      "line": 76,
+                      "linkage_name": "",
+                      "name": "IS_ERR",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 43,
+                      "linkage_name": "",
+                      "name": "INIT_LIST_HEAD",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 73,
+                      "linkage_name": "",
+                      "name": "__list_add_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 154,
+                      "linkage_name": "",
+                      "name": "__list_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 189,
+                      "linkage_name": "",
+                      "name": "list_add_tail",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 402,
+                      "linkage_name": "",
+                      "name": "list_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 64,
+                      "linkage_name": "",
+                      "name": "percpu_counter_compare",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 69,
+                      "linkage_name": "",
+                      "name": "percpu_counter_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 265,
+                      "linkage_name": "",
+                      "name": "percpu_counter_inc",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 270,
+                      "linkage_name": "",
+                      "name": "percpu_counter_dec",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/poll.h",
+                      "line": 67,
+                      "linkage_name": "",
+                      "name": "init_poll_funcptr",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rbtree.h",
+                      "line": 92,
+                      "linkage_name": "",
+                      "name": "rb_link_node",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rbtree.h",
+                      "line": 141,
+                      "linkage_name": "",
+                      "name": "rb_insert_color_cached",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rculist.h",
+                      "line": 672,
+                      "linkage_name": "",
+                      "name": "hlist_add_head_rcu",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "__rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 106,
+                      "linkage_name": "",
+                      "name": "__rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 833,
+                      "linkage_name": "",
+                      "name": "rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 864,
+                      "linkage_name": "",
+                      "name": "rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 281,
+                      "linkage_name": "",
+                      "name": "__refcount_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 364,
+                      "linkage_name": "",
+                      "name": "__refcount_inc",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 381,
+                      "linkage_name": "",
+                      "name": "refcount_inc",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 339,
+                      "linkage_name": "",
+                      "name": "spin_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 369,
+                      "linkage_name": "",
+                      "name": "spin_lock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 387,
+                      "linkage_name": "",
+                      "name": "spin_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 399,
+                      "linkage_name": "",
+                      "name": "spin_unlock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/wait.h",
+                      "line": 125,
+                      "linkage_name": "",
+                      "name": "waitqueue_active",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/net/busy_poll.h",
+                      "line": 27,
+                      "linkage_name": "",
+                      "name": "napi_id_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/net/busy_poll.h",
+                      "line": 40,
+                      "linkage_name": "",
+                      "name": "net_busy_loop_on",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/lib/list_debug.c",
+                      "line": 22,
+                      "linkage_name": "__list_add_valid_or_report",
+                      "name": "__list_add_valid_or_report",
+                      "unit": "/ebpfos/source/lib/list_debug.c"
+                    }
+                  ],
+                  "instructions_without_location": 11,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_remove": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1077,
+                    "linkage_name": "",
+                    "name": "ep_remove",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                      "line": 91,
+                      "linkage_name": "",
+                      "name": "arch_atomic_fetch_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 71,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "__preempt_count_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 93,
+                      "linkage_name": "",
+                      "name": "__preempt_count_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 407,
+                      "linkage_name": "",
+                      "name": "free_ephead",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 468,
+                      "linkage_name": "",
+                      "name": "is_file_epoll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 490,
+                      "linkage_name": "",
+                      "name": "ep_is_linked",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 826,
+                      "linkage_name": "",
+                      "name": "ep_remove_wait_queue",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 847,
+                      "linkage_name": "ep_unregister_pollwait",
+                      "name": "ep_unregister_pollwait",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 860,
+                      "linkage_name": "",
+                      "name": "ep_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 975,
+                      "linkage_name": "ep_refcount_dec_and_test",
+                      "name": "ep_refcount_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1012,
+                      "linkage_name": "",
+                      "name": "epi_fget",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1025,
+                      "linkage_name": "ep_remove_file",
+                      "name": "ep_remove_file",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1050,
+                      "linkage_name": "ep_remove_epi",
+                      "name": "ep_remove_epi",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 941,
+                      "linkage_name": "",
+                      "name": "raw_atomic_fetch_sub_release",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 4442,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 397,
+                      "linkage_name": "",
+                      "name": "atomic_fetch_sub_release",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 4573,
+                      "linkage_name": "",
+                      "name": "atomic_long_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 1609,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 97,
+                      "linkage_name": "",
+                      "name": "__free_fput",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file_ref.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "file_ref_get",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 43,
+                      "linkage_name": "",
+                      "name": "INIT_LIST_HEAD",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 114,
+                      "linkage_name": "",
+                      "name": "__list_del_entry_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 224,
+                      "linkage_name": "",
+                      "name": "__list_del",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 244,
+                      "linkage_name": "",
+                      "name": "__list_del_entry",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 316,
+                      "linkage_name": "",
+                      "name": "list_del_init",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 402,
+                      "linkage_name": "",
+                      "name": "list_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 1024,
+                      "linkage_name": "",
+                      "name": "__hlist_del",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 1141,
+                      "linkage_name": "",
+                      "name": "hlist_is_singular_node",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 69,
+                      "linkage_name": "",
+                      "name": "percpu_counter_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 270,
+                      "linkage_name": "",
+                      "name": "percpu_counter_dec",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rbtree.h",
+                      "line": 152,
+                      "linkage_name": "",
+                      "name": "rb_erase_cached",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rculist.h",
+                      "line": 597,
+                      "linkage_name": "",
+                      "name": "hlist_del_rcu",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "__rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 106,
+                      "linkage_name": "",
+                      "name": "__rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 833,
+                      "linkage_name": "",
+                      "name": "rcu_read_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcupdate.h",
+                      "line": 864,
+                      "linkage_name": "",
+                      "name": "rcu_read_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 387,
+                      "linkage_name": "",
+                      "name": "__refcount_sub_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 430,
+                      "linkage_name": "",
+                      "name": "__refcount_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/refcount.h",
+                      "line": 448,
+                      "linkage_name": "",
+                      "name": "refcount_dec_and_test",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 339,
+                      "linkage_name": "",
+                      "name": "spin_lock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 369,
+                      "linkage_name": "",
+                      "name": "spin_lock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 387,
+                      "linkage_name": "",
+                      "name": "spin_unlock",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 399,
+                      "linkage_name": "",
+                      "name": "spin_unlock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 8,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_modify": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1906,
+                    "linkage_name": "",
+                    "name": "ep_modify",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 490,
+                      "linkage_name": "",
+                      "name": "ep_is_linked",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 818,
+                      "linkage_name": "",
+                      "name": "ep_poll_safewake",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 860,
+                      "linkage_name": "",
+                      "name": "ep_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 866,
+                      "linkage_name": "",
+                      "name": "ep_pm_stay_awake",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 874,
+                      "linkage_name": "",
+                      "name": "ep_has_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 73,
+                      "linkage_name": "",
+                      "name": "__list_add_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 154,
+                      "linkage_name": "",
+                      "name": "__list_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 189,
+                      "linkage_name": "",
+                      "name": "list_add_tail",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 402,
+                      "linkage_name": "",
+                      "name": "list_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/poll.h",
+                      "line": 67,
+                      "linkage_name": "",
+                      "name": "init_poll_funcptr",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 369,
+                      "linkage_name": "",
+                      "name": "spin_lock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 399,
+                      "linkage_name": "",
+                      "name": "spin_unlock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/wait.h",
+                      "line": 125,
+                      "linkage_name": "",
+                      "name": "waitqueue_active",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/lib/list_debug.c",
+                      "line": 22,
+                      "linkage_name": "__list_add_valid_or_report",
+                      "name": "__list_add_valid_or_report",
+                      "unit": "/ebpfos/source/lib/list_debug.c"
+                    }
+                  ],
+                  "instructions_without_location": 3,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_loop_check_proc": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 2312,
+                    "linkage_name": "",
+                    "name": "ep_loop_check_proc",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 413,
+                      "linkage_name": "",
+                      "name": "list_file",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 468,
+                      "linkage_name": "",
+                      "name": "is_file_epoll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 4,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_get_upwards_depth_proc": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 2353,
+                    "linkage_name": "",
+                    "name": "ep_get_upwards_depth_proc",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [],
+                  "instructions_without_location": 4,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "reverse_path_check_proc": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1620,
+                    "linkage_name": "",
+                    "name": "reverse_path_check_proc",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1601,
+                      "linkage_name": "",
+                      "name": "path_count_inc",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 1019,
+                      "linkage_name": "",
+                      "name": "hlist_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 17,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_create_wakeup_source": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1667,
+                    "linkage_name": "",
+                    "name": "ep_create_wakeup_source",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [],
+                  "instructions_without_location": 1,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_item_poll": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1217,
+                    "linkage_name": "",
+                    "name": "ep_item_poll",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 71,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 468,
+                      "linkage_name": "",
+                      "name": "is_file_epoll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 490,
+                      "linkage_name": "",
+                      "name": "ep_is_linked",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 520,
+                      "linkage_name": "",
+                      "name": "ep_enter_scan",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 526,
+                      "linkage_name": "",
+                      "name": "ep_exit_scan",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 538,
+                      "linkage_name": "",
+                      "name": "epi_clear_ovflist",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 860,
+                      "linkage_name": "",
+                      "name": "ep_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 866,
+                      "linkage_name": "",
+                      "name": "ep_pm_stay_awake",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 896,
+                      "linkage_name": "ep_start_scan",
+                      "name": "ep_start_scan",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 917,
+                      "linkage_name": "ep_done_scan",
+                      "name": "ep_done_scan",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1012,
+                      "linkage_name": "",
+                      "name": "epi_fget",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 1174,
+                      "linkage_name": "__ep_eventpoll_poll",
+                      "name": "__ep_eventpoll_poll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 4442,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 4573,
+                      "linkage_name": "",
+                      "name": "atomic_long_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 1609,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_add_negative",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file_ref.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "file_ref_get",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 43,
+                      "linkage_name": "",
+                      "name": "INIT_LIST_HEAD",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 73,
+                      "linkage_name": "",
+                      "name": "__list_add_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 114,
+                      "linkage_name": "",
+                      "name": "__list_del_entry_valid",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 154,
+                      "linkage_name": "",
+                      "name": "__list_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 175,
+                      "linkage_name": "",
+                      "name": "list_add",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 224,
+                      "linkage_name": "",
+                      "name": "__list_del",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 244,
+                      "linkage_name": "",
+                      "name": "__list_del_entry",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 316,
+                      "linkage_name": "",
+                      "name": "list_del_init",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 393,
+                      "linkage_name": "",
+                      "name": "list_is_head",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 402,
+                      "linkage_name": "",
+                      "name": "list_empty",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 554,
+                      "linkage_name": "",
+                      "name": "__list_splice",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 573,
+                      "linkage_name": "",
+                      "name": "list_splice",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 599,
+                      "linkage_name": "",
+                      "name": "list_splice_init",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/poll.h",
+                      "line": 42,
+                      "linkage_name": "",
+                      "name": "poll_wait",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/poll.h",
+                      "line": 67,
+                      "linkage_name": "",
+                      "name": "init_poll_funcptr",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/poll.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "vfs_poll",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/seqlock.h",
+                      "line": 429,
+                      "linkage_name": "",
+                      "name": "do_raw_write_seqcount_begin",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/seqlock.h",
+                      "line": 450,
+                      "linkage_name": "",
+                      "name": "do_raw_write_seqcount_end",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/seqlock.h",
+                      "line": 476,
+                      "linkage_name": "",
+                      "name": "do_write_seqcount_begin_nested",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/seqlock.h",
+                      "line": 502,
+                      "linkage_name": "",
+                      "name": "do_write_seqcount_begin",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/seqlock.h",
+                      "line": 522,
+                      "linkage_name": "",
+                      "name": "do_write_seqcount_end",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 369,
+                      "linkage_name": "",
+                      "name": "spin_lock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 399,
+                      "linkage_name": "",
+                      "name": "spin_unlock_irq",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/wait.h",
+                      "line": 125,
+                      "linkage_name": "",
+                      "name": "waitqueue_active",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/lib/list_debug.c",
+                      "line": 22,
+                      "linkage_name": "__list_add_valid_or_report",
+                      "name": "__list_add_valid_or_report",
+                      "unit": "/ebpfos/source/lib/list_debug.c"
+                    }
+                  ],
+                  "instructions_without_location": 8,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "__list_add_valid_or_report": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/lib/list_debug.c",
+                    "line": 22,
+                    "linkage_name": "",
+                    "name": "__list_add_valid_or_report",
+                    "unit": "/ebpfos/source/lib/list_debug.c"
+                  },
+                  "inlined": [],
+                  "instructions_without_location": 0,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "ep_destroy_wakeup_source": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/eventpoll.c",
+                    "line": 1690,
+                    "linkage_name": "",
+                    "name": "ep_destroy_wakeup_source",
+                    "unit": "/ebpfos/source/fs/eventpoll.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/eventpoll.c",
+                      "line": 860,
+                      "linkage_name": "",
+                      "name": "ep_wakeup_source",
+                      "unit": "/ebpfos/source/fs/eventpoll.c"
+                    }
+                  ],
+                  "instructions_without_location": 0,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "__list_del_entry_valid_or_report": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/lib/list_debug.c",
+                    "line": 45,
+                    "linkage_name": "",
+                    "name": "__list_del_entry_valid_or_report",
+                    "unit": "/ebpfos/source/lib/list_debug.c"
+                  },
+                  "inlined": [],
+                  "instructions_without_location": 0,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "scope": "Server scopes and application completion are observed; file/request choices are unmeasured",
+  "timing": "diagnostic concurrent workload; not paired ratios"
+}

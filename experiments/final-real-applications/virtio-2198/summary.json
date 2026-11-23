@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "version": "baseline",
+      "components": 59,
+      "entries": 101,
+      "objects": 101,
+      "code_bytes": 6028888,
+      "native": 0,
+      "producer_failures": null,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/baseline/files.json"
+    },
+    {
+      "version": "candidate",
+      "components": 59,
+      "entries": 101,
+      "objects": 101,
+      "code_bytes": 8344040,
+      "native": 0,
+      "producer_failures": 0,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate/files.json"
+    }
+  ],
+  "scope": "Successful producer outputs form partial packages. Producer failures are separate from native backend exceptions; whole-subsystem composition and live execution remain unestablished."
+}

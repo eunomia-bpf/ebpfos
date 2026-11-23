@@ -1,0 +1,3 @@
+version,components,entries,objects,code_bytes,native,producer_failures,package
+baseline,59,101,101,6028888,0,,/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/baseline/files.json
+candidate,59,101,101,8344040,0,0,/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate/files.json
