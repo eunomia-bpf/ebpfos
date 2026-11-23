@@ -267,7 +267,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             results[phase] = dict(entries=len(entries), objects=len(texts[phase]), native=native,
                 code_bytes=sum(len(code) for obj in texts[phase] for code in obj.values()),
                 package=str(out/phase/'files.json'), reused=True,
-                producer_failures=json.loads((folder/'producer-failures.json').read_text()))
+                producer_failures=(json.loads((folder/'producer-failures.json').read_text())
+                                   if (folder/'producer-failures.json').exists() else None))
             continue
         entries, native = compile_components(selected, None, folder, codegen_options=scopes[phase],
             units=proposed if releases and phase == 'candidate' else tree/'units/compilation.json',
