@@ -50,6 +50,10 @@
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-map-markers-native-20261123.log",
       "queue": {
+        "job": "2055",
+        "receipt": "/workspaces/store/queue/job-2055/trials/1795411423662621581/receipt.json"
+      },
+      "failed_queue": {
         "job": "2053",
         "receipt": "/workspaces/store/queue/job-2053/trials/1795411373267431890/receipt.json"
       }
@@ -73,9 +77,73 @@
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-map-markers-aot-20261123.log",
       "queue": {
+        "job": "2056",
+        "receipt": "/workspaces/store/queue/job-2056/trials/1795411424478705365/receipt.json"
+      },
+      "failed_queue": {
         "job": "2054",
         "receipt": "/workspaces/store/queue/job-2054/trials/1795411374037544330/receipt.json"
       }
+    }
+  ],
+  "marker_diagnostics": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-marker-trace-native",
+        "--image",
+        "native",
+        "--switch-objects",
+        "--switch-probe-file",
+        "/tmp/nginx/html/index.html",
+        "--switch-probe-peer-file",
+        "/tmp/nginx/html/same-filesystem-peer.txt",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-native/operations",
+        "--switch-observer",
+        "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
+        "--switch-probe-peer-same-filesystem",
+        "--operations-trace",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-marker-trace-native-20261123.log"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-marker-trace-aot",
+        "--image",
+        "aot",
+        "--switch-objects",
+        "--switch-probe-file",
+        "/tmp/nginx/html/index.html",
+        "--switch-probe-peer-file",
+        "/tmp/nginx/html/same-filesystem-peer.txt",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-aot/operations",
+        "--switch-observer",
+        "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/aot",
+        "--switch-probe-peer-same-filesystem",
+        "--operations-trace",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-marker-trace-aot-20261123.log"
     }
   ]
 }
