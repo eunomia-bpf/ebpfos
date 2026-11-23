@@ -579,6 +579,9 @@ def operation_record_controls():
     assert result['counts']['paired_selected_operations']==1 and result['counts']['mixed_selected_operations']==0
     assert result['counts']['operations_spanning_transition']==1 and result['counts']['deferred_completed_after_switch']==1
     assert result['coverage']=='observed'
+    probed=assess(records+[event('probe',32,scope='selected',start_ns=19,end_ns=32),
+        event('probe',20,scope='peer',start_ns=15,end_ns=20)])
+    assert probed['switches'][0]['selected_probe_gap_ns']==13 and probed['switches'][0]['peer_probe_gap_ns'] is None
     assert result['quiescent_pause']['status']=='open' and result['deferred_version_inheritance']['status']=='open'
     rows.append(dict(case='operation-retained-version-and-work',result='pass',detail='one actually paired operation/work crosses a complete transition; control time is separate from pause and callback decisions'))
     changed=[dict(r,version=2) if r['kind']=='inner_enter' else r for r in records]

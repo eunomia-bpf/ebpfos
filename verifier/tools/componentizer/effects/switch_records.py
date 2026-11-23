@@ -4,6 +4,7 @@ Reads retained trace/JSONL only. Unknown scope, incomplete operations, lost
 events and absent pause probes stay explicit. No admission or publication.
 """
 import argparse
+from bisect import bisect_left,bisect_right
 from collections import Counter, defaultdict, deque
 import csv
 import gzip
@@ -157,20 +158,32 @@ def assess(records):
     counts['mixed_selected_operations']=sum(op['mixed'] for op in paired)
     counts['closed_without_inner']=sum(not op['inner_entries'] for op in operations)
     good=[row for row in switches if row['rc']==0]
+    good.sort(key=lambda row:row['start_ns'])
+    serial=all(good[i-1]['end_ns']<=good[i]['start_ns'] for i in range(1,len(good)))
+    starts=[s['start_ns'] for s in good];ends=[s['end_ns'] for s in good]
+    def crossing(start,end):
+        if not serial:return [s for s in good if start<s['start_ns'] and end>s['end_ns']]
+        return good[bisect_right(starts,start):bisect_left(ends,end)]
     counts['transitions']=len(switches)
     counts['successful_transitions']=len(good)
     counts['failed_transitions']=len(switches)-len(good)
-    counts['operations_spanning_transition']=sum(any(op['start_ns']<s['start_ns'] and op['end_ns']>s['end_ns'] for s in good) for op in paired)
-    crossed=[dict(work,crossed_cycles=[s['cycle'] for s in good if work['queue_ns']<s['start_ns'] and work['end_ns']>s['end_ns']])
+    counts['operations_spanning_transition']=sum(bool(crossing(op['start_ns'],op['end_ns'])) for op in paired)
+    crossed=[dict(work,crossed_cycles=[s['cycle'] for s in crossing(work['queue_ns'],work['end_ns'])])
              for work in works if work.get('queue_ns') is not None and work.get('origin_scope')=='selected' and work.get('operation_start_ns') is not None]
     counts['deferred_completed_after_switch']=sum(bool(work['crossed_cycles']) for work in crossed)
     counts['completed_origin_work']=len(crossed)
-    for switch in switches:
-        for scope in ('selected','peer'):
-            overlap=[p['end_ns']-p['start_ns'] for p in probes if p.get('scope')==scope and p['start_ns']<switch['end_ns'] and p['end_ns']>switch['start_ns']]
+    for scope in ('selected','peer'):
+        samples=sorted((p for p in probes if p.get('scope')==scope),key=lambda p:p['start_ns'])
+        probe_starts=[p['start_ns'] for p in samples];probe_ends=[p['end_ns'] for p in samples]
+        ordered=probe_ends==sorted(probe_ends)
+        for switch in switches:
+            candidates=(samples[bisect_right(probe_ends,switch['start_ns']):bisect_left(probe_starts,switch['end_ns'])]
+                        if ordered else [p for p in samples if p['start_ns']<switch['end_ns'] and p['end_ns']>switch['start_ns']])
+            overlap=[p['end_ns']-p['start_ns'] for p in candidates]
             switch[scope+'_probe_gap_ns']=max(overlap) if overlap else None
     coverage=[]
     coverage.extend(row['reason'] for row in gaps)
+    if not serial:coverage.append('policy transition intervals overlap')
     for key in ('loss','unparsed','unknown_scope_entries','unfinished_operations','unfinished_transitions','identity_mismatch','orphan_outer_exit'):
         if counts[key]:coverage.append(key+':'+str(counts[key]))
     if not paired:coverage.append('no closed selected operation reached both functions')
