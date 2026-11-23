@@ -1,0 +1,37 @@
+{
+  "jobs": [
+    {
+      "id": "map_create-fixed-native",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/map-create-20261123/native/package.json",
+        "--state",
+        "experiments/obligations/loader-side/map-create-20261123/native/state.json",
+        "--out",
+        "experiments/obligations/loader-side/map-create-20261123/native/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "Exact CLI with --help; standalone tool has no dry-run option; no compilation or guest."
+    },
+    {
+      "id": "map_create-fixed-aot",
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.obligations",
+        "--package",
+        "experiments/obligations/loader-side/map-create-20261123/aot/package.json",
+        "--state",
+        "experiments/obligations/loader-side/map-create-20261123/aot/state.json",
+        "--out",
+        "experiments/obligations/loader-side/map-create-20261123/aot/report"
+      ],
+      "dry_run_returncode": 0,
+      "preview": "Exact CLI with --help; standalone tool has no dry-run option; no compilation or guest."
+    }
+  ],
+  "scope": "Standalone reporting only; actual retained fixed map_create packages. No checker binaries rebuilt, incomplete facts stay open."
+}
