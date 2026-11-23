@@ -12,6 +12,28 @@ Setup: existing component producer, retained Kbuild commands and source, c642630
 
 All six hardware observations hit the armed JIT entry in the named task and complete. The full witness JSON retains task IDs, registers and observer results; witnesses.csv projects them. The case2 hit belongs to the Python build controller, not a claimed cc1 instruction. Earlier shmem_file_read_iter service witnesses 2130/2131 miss; those windows remain raw and receive no body-execution credit.
 
-Limits: an entry hit establishes finite execution of that component, not execution of every internal checker. The shmem list-add path depends on transparent hugepages, which this image leaves disabled. The eventpoll component contains the Linux list-check implementation, but an actual injected corruption and captured error have not yet been measured. All timing from hardware-observed windows includes observation overhead and stays out of the compilation-pair performance result.
+Limits: an entry hit establishes finite execution of that component, not execution of every internal checker. The shmem list-add path depends on transparent hugepages, which this image leaves disabled. The eventpoll component contains the Linux list-check implementation, and the separate Native fault arm below captures an injected error. AOT fault capture and selected/peer cost are still queued. All timing from hardware-observed windows includes observation overhead and stays out of the compilation-pair performance result.
 
-Conclusion: positive real-application entry execution is established on both images. Debug fault detection and its selected/peer cost remain open.
+Conclusion: positive real-application entry execution is established on both images. Native fault detection is now measured below; the AOT fault and selected/peer cost arms remain queued.
+
+## Native fault window 2209
+
+The actual loaded BPF program-info arrays and BTF locate the private Linux
+__list_del_entry_valid_or_report subprogram, BTF function ID565. A separate
+untimed guest stops at that entry in nginx PID109. The debugger observes a
+healthy prev->next, changes it to entry+8, then resumes the existing Linux
+checker. dmesg records the exact list_del corruption and WARNING in that
+BPF body. The checker returns false at its real caller return address.
+
+At that return point the debugger restores the original eight link bytes
+and explicitly sets the return register to true, allowing the original unlink
+to finish. Both memory-write replies and the register-write reply are OK.
+This is fault injection followed by debugger repair, not automatic kernel
+recovery. The repaired guest completes nginx, PostgreSQL, Redis and the
+retained-value/database integrity checks; publication/restoration complete.
+The full register, BTF, pointer and warning evidence is in fault-native-*.
+No timing from this stopped guest is used for overhead claims.
+
+Conclusion: the selected Linux debug component detects the injected error
+while the repaired real-application guest completes. The same AOT arm and
+four unchanged-workload original/debug cost arms are queued separately.
