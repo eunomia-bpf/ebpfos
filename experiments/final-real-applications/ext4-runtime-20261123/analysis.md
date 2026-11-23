@@ -131,3 +131,18 @@ only, with the retained frontend result and frozen backend/loader/image.
 The planned additional96MiB comes from the49.8MB retained full-TU producer
 and the smaller two-root cut. Its disk before/after and actual entries are
 reported by the qualification job, rather than presuming a guest repair.
+
+
+Focused Native guest2368 passed: both projected entry programs loaded
+trusted and published/restored, transaction/load/publication/restoration
+errors0; four phase byte checks and pg_amcheck0. The same libbpf workload
+built a valid ELF in17.215468140s. Three service workers completed, with no
+BUG/Oops/OOM marker in the retained kernel log. Full receipts and guest
+outputs are in abi-native-2368. This qualifies the Native pointer-argument
+projection on this two-root cut under the real workload; all842-entry
+publication and simultaneous full ext4 compositions remain separate work.
+The next Source adapter reads actual unused formal values once from the
+retained Native post-LTO module and applies ordinary poison substitution
+only at external calls of the same physical LLVM prototype, removing the
+obsolete noundef attribute as LLVM IPO does. Source-defined replacement
+bodies keep their own behavior. The frozen Native/kernel/loader are untouched.

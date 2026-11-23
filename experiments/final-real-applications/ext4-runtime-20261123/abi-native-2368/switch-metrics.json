@@ -1,0 +1,617 @@
+{
+  "metrics": {
+    "nginx.requests": {
+      "value": 64734.4,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 5.07,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 26963.62,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 12.167,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 121109.36,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 0.967,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 4252.60601,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 3.762,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 19.903,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "__es_tree_search",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "__es_tree_search",
+              "object": "object-1.o.gz",
+              "load_error": 0,
+              "program": "__es_tree_search",
+              "program_id": 14,
+              "target_btf_id": 52732,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "entry_link",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 361 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "__es_tree_search": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                    "line": 266,
+                    "linkage_name": "",
+                    "name": "__es_tree_search",
+                    "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 234,
+                      "linkage_name": "",
+                      "name": "ext4_es_end",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    }
+                  ],
+                  "instructions_without_location": 2,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "function": "ext4_es_cache_extent",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "ext4_es_cache_extent",
+              "object": "object-0.o.gz",
+              "load_error": 0,
+              "program": "ext4_es_cache_extent",
+              "program_id": 17,
+              "target_btf_id": 82754,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "entry_link",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "The function __ext4_warning_inode with variable args is unsupported.\nThe function _printk with variable args is unsupported.\ntrusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1782 usec\nstack depth 160+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "ext4_es_cache_extent": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                    "line": 1024,
+                    "linkage_name": "",
+                    "name": "ext4_es_cache_extent",
+                    "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                      "line": 17,
+                      "linkage_name": "",
+                      "name": "arch_atomic_read",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                      "line": 218,
+                      "linkage_name": "",
+                      "name": "variable_test_bit",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                      "line": 230,
+                      "linkage_name": "",
+                      "name": "arch_test_bit",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 1800,
+                      "linkage_name": "",
+                      "name": "EXT4_SB",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 159,
+                      "linkage_name": "",
+                      "name": "ext4_es_status",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 164,
+                      "linkage_name": "",
+                      "name": "ext4_es_type",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 169,
+                      "linkage_name": "",
+                      "name": "ext4_es_is_written",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 179,
+                      "linkage_name": "",
+                      "name": "ext4_es_is_delayed",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 194,
+                      "linkage_name": "",
+                      "name": "ext4_es_set_referenced",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 204,
+                      "linkage_name": "",
+                      "name": "ext4_es_is_referenced",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 209,
+                      "linkage_name": "",
+                      "name": "ext4_es_pblock",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 220,
+                      "linkage_name": "",
+                      "name": "ext4_es_store_pblock",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/extents_status.h",
+                      "line": 229,
+                      "linkage_name": "",
+                      "name": "ext4_es_store_pblock_status",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                      "line": 139,
+                      "linkage_name": "",
+                      "name": "_test_bit",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 455,
+                      "linkage_name": "",
+                      "name": "raw_atomic_read",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/cpumask.h",
+                      "line": 647,
+                      "linkage_name": "",
+                      "name": "cpumask_test_cpu",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/cpumask.h",
+                      "line": 1229,
+                      "linkage_name": "",
+                      "name": "cpu_online",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/jump_label.h",
+                      "line": 246,
+                      "linkage_name": "",
+                      "name": "static_key_count",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 43,
+                      "linkage_name": "",
+                      "name": "INIT_LIST_HEAD",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 154,
+                      "linkage_name": "",
+                      "name": "__list_add",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 189,
+                      "linkage_name": "",
+                      "name": "list_add_tail",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 224,
+                      "linkage_name": "",
+                      "name": "__list_del",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 244,
+                      "linkage_name": "",
+                      "name": "__list_del_entry",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 316,
+                      "linkage_name": "",
+                      "name": "list_del_init",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 402,
+                      "linkage_name": "",
+                      "name": "list_empty",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 69,
+                      "linkage_name": "",
+                      "name": "percpu_counter_add",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 265,
+                      "linkage_name": "",
+                      "name": "percpu_counter_inc",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 270,
+                      "linkage_name": "",
+                      "name": "percpu_counter_dec",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rbtree.h",
+                      "line": 92,
+                      "linkage_name": "",
+                      "name": "rb_link_node",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 339,
+                      "linkage_name": "",
+                      "name": "spin_lock",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/spinlock.h",
+                      "line": 387,
+                      "linkage_name": "",
+                      "name": "spin_unlock",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 380,
+                      "linkage_name": "",
+                      "name": "srcu_read_lock_fast_notrace",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 527,
+                      "linkage_name": "",
+                      "name": "srcu_read_unlock_fast_notrace",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 634,
+                      "linkage_name": "",
+                      "name": "class_srcu_fast_notrace_constructor",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 634,
+                      "linkage_name": "",
+                      "name": "class_srcu_fast_notrace_destructor",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 638,
+                      "linkage_name": "",
+                      "name": "__class_srcu_fast_notrace_constructor_attrs",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcutree.h",
+                      "line": 289,
+                      "linkage_name": "",
+                      "name": "__srcu_read_lock_fast",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcutree.h",
+                      "line": 313,
+                      "linkage_name": "",
+                      "name": "__srcu_read_unlock_fast",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/trace/events/ext4.h",
+                      "line": 2247,
+                      "linkage_name": "__do_trace_ext4_es_cache_extent",
+                      "name": "__do_trace_ext4_es_cache_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/trace/events/ext4.h",
+                      "line": 2247,
+                      "linkage_name": "",
+                      "name": "trace_ext4_es_cache_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 234,
+                      "linkage_name": "",
+                      "name": "ext4_es_end",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 247,
+                      "linkage_name": "",
+                      "name": "__es_check_extent_status",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 479,
+                      "linkage_name": "",
+                      "name": "ext4_es_list_add",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 495,
+                      "linkage_name": "",
+                      "name": "ext4_es_list_del",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 526,
+                      "linkage_name": "",
+                      "name": "ext4_es_must_keep",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 535,
+                      "linkage_name": "",
+                      "name": "__es_alloc_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 543,
+                      "linkage_name": "",
+                      "name": "ext4_es_init_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 562,
+                      "linkage_name": "",
+                      "name": "__es_free_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 567,
+                      "linkage_name": "ext4_es_free_extent",
+                      "name": "ext4_es_free_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 591,
+                      "linkage_name": "ext4_es_can_be_merged",
+                      "name": "ext4_es_can_be_merged",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 624,
+                      "linkage_name": "",
+                      "name": "ext4_es_try_to_merge_left",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 648,
+                      "linkage_name": "",
+                      "name": "ext4_es_try_to_merge_right",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 842,
+                      "linkage_name": "__es_insert_extent",
+                      "name": "__es_insert_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 1481,
+                      "linkage_name": "__es_remove_extent",
+                      "name": "__es_remove_extent",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    }
+                  ],
+                  "instructions_without_location": 40,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "__es_tree_search": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                    "line": 266,
+                    "linkage_name": "",
+                    "name": "__es_tree_search",
+                    "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                      "line": 234,
+                      "linkage_name": "",
+                      "name": "ext4_es_end",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    }
+                  ],
+                  "instructions_without_location": 2,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 2,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "scope": "Global publication and application completion are observed; per-task compositions are unmeasured",
+  "timing": "diagnostic concurrent workload; not paired ratios"
+}

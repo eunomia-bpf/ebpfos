@@ -596,6 +596,36 @@ def qualify_register_abi(tree, functions, out, recipe):
     print(json.dumps(result))
 
 
+def qualify_native_formals(tree, functions, out, recipe):
+    """Reuse retained Source and Native IPO facts for the absent-key class."""
+    import shutil
+    from runtime.link.pipeline import run
+    from runtime.link.source_proposal import prepare as proposal
+    from runtime.link.image import prepare as prepare_image
+    from tools.toolchain import HOME
+    before=shutil.disk_usage(out)
+    tool=str(HOME/'llvm-bpf/bin/native-source-names')
+    native=out/'native-unused-formals.json'
+    run(out,'native-unused-formals',[tool,'--unused-native-formals',
+        str(tree/'build/vmlinux.o.0.5.precodegen.bc'),str(native)])
+    mapped=out/'source-unused-formals.bc';projected=out/'source-native-abi.bc'
+    run(out,'source-unused-formals',[tool,'--source-native-formals',
+        str(out/'source-register-abi.bc'),str(native),str(mapped),str(out/'unused-formal-changes.json')])
+    run(out,'source-native-abi',['opt-18','-passes=cgscc(argpromotion),globaldce,verify',
+        str(mapped),'-o',str(projected)])
+    entries=proposal(tree,recipe,functions,out/'unused-formal-qualification',
+        bitcode=projected,codegen_options=())
+    package=out/'unused-formal-qualification/prepared'
+    prepare_image(entries,package,pack_objects=True,native_image=tree/'inputs/native.vmlinux')
+    result=dict(entries=len(entries),package=str(package),
+        changes=json.loads((out/'unused-formal-changes.json').read_text()),
+        image_build=False,backend_build=False,c_frontend_invocations=0,
+        estimated_additional_bytes=96*1024**2,volume_before=before._asdict(),
+        volume_after=shutil.disk_usage(out)._asdict(),guest_execution='unobserved')
+    (out/'unused-formal-qualification.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -640,6 +670,7 @@ def main():
     parser.add_argument('--diagnose-register-abi',action='store_true',help='compare retained TU argument promotion with the image, without changing production')
     parser.add_argument('--abi-function',action='append',help='function and caller names for retained ABI diagnosis')
     parser.add_argument('--qualify-register-abi',action='store_true',help='emit the diagnosed component through the existing producer for a focused Native guest')
+    parser.add_argument('--qualify-native-formals',action='store_true',help='reuse retained Source/Native IR and qualify the unused-argument relocation repair')
     parser.add_argument('--abi-recipe',type=Path,help='existing image TU command recipe for the qualification')
     parser.add_argument('--extractor-products',choices=('capture','qualify'),help='retain/compare actual passing unit products')
     parser.add_argument('--extractor-evidence',type=Path)
@@ -652,10 +683,12 @@ def main():
         if args.dry_run:
             print(json.dumps(dict(source=str(args.source_units/'source.bc'),
                 functions=args.abi_function, image=str(args.tree/'inputs/linked-ir.preopt.bc'),
-                image_build=False, component_compilation=args.qualify_register_abi,
-                estimated_additional_bytes=(96 if args.qualify_register_abi else 32)*1024**2)))
+                image_build=False, component_compilation=args.qualify_register_abi or args.qualify_native_formals,
+                estimated_additional_bytes=(96 if args.qualify_register_abi or args.qualify_native_formals else 32)*1024**2)))
         else:
-            if args.qualify_register_abi:
+            if args.qualify_native_formals:
+                qualify_native_formals(args.tree,args.abi_function,args.out,args.abi_recipe)
+            elif args.qualify_register_abi:
                 qualify_register_abi(args.tree,args.abi_function,args.out,args.abi_recipe)
             else:
                 diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out)
