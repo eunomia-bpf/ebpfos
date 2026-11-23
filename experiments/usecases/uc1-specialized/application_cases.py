@@ -1102,6 +1102,10 @@ echo "$request_status" > /output/request-choices.rc
 [ "$request_status" -eq 0 ]
 '''
         hold=hold.replace('/bin/busybox sleep 1',request+'/bin/busybox sleep 1')
+    if a.jit_witness:
+        hold=hold.replace('set -eu\n','set -eu\n'+JIT_BEGIN.replace(
+            '@WITNESS_FUNCTION@',shlex.quote(a.witness_function)).replace(
+            '/output/database.txt','/output/publication.stdout'),1)+JIT_END
     for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold),
                        ('case4-integrity.sh', integrity)]:
         path = out/name
@@ -1256,10 +1260,14 @@ echo CASE_REALTIME_START > /dev/console''', 1)
     # Reuse the existing ordinary host-contention recorder and CPU-pinning
     # path. Neither host tracing nor instruction-pointer sampling is enabled.
     from experiments.perf.realtime.run import execute as execute_guest
-    execute_guest(a.tree, out, a.image,
+    def boot(extra=(),callback=None):
+        execute_guest(a.tree, out, a.image,
                   dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048,
-                       extra_qemu_args=disk_args(build_disk) if build_disk else ()),
-                  30, files, script, timeout_seconds=600)
+                       extra_qemu_args=tuple(disk_args(build_disk) if build_disk else ())+tuple(extra)),
+                  30, files, script, timeout_seconds=600,serial_observer=callback)
+    if a.jit_witness:
+        observed_jit_boot(a.tree,a.image,out,boot,'postgres' if a.switch_application=='database' else a.switch_application)
+    else:boot()
     return summarize_switch_workload(a)
 
 

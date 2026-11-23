@@ -575,14 +575,23 @@ def debug_component(tree, raw):
         bitcode=list(pool.map(compile_unit,enumerate(units)))
     linked=raw/'debug-component.bc'
     command(raw,'debug-link',['llvm-link-18',*bitcode,'-o',linked])
-    entries=proposal(tree,None,[configuration['root']],raw/'component',bitcode=linked,
+    debug_root(tree,raw,configuration['root'])
+
+
+def debug_root(tree,raw,root):
+    from runtime.link.source_proposal import prepare as proposal
+    from tools.aot.bind_koperations import TargetBindings, prepare as bind
+    linked=raw/'debug-component.bc'
+    output=raw/('root-'+root)
+    entries=proposal(tree,None,[root],output/'component',bitcode=linked,
         direct_call_closure=True)
+    entries=[dict(entry,text_target=True) for entry in entries]
     for image in ('native','aot'):
         resolver=TargetBindings(tree/'inputs'/(image+'.vmlinux'),
             census=tree/'compiler/census-unit',ids=tree/'compiler/koperation-ids')
-        bind(entries,resolver,raw/image,codegen=tree/'compiler/bpf-codegen',bind_pools=True,jobs=4)
-    print(json.dumps(dict(packages={image:str(raw/image/'files.json') for image in ('native','aot')},
-        component_units=2,image_build=False)))
+        bind(entries,resolver,output/image,codegen=tree/'compiler/bpf-codegen',bind_pools=True,jobs=4)
+    print(json.dumps(dict(packages={image:str(output/image/'files.json') for image in ('native','aot')},
+        root=root,image_build=False)))
 
 
 def wine_arm(tree, raw, arm, image, disk):
@@ -637,6 +646,7 @@ def main():
     parser.add_argument('--boots', type=int, default=1)
     parser.add_argument('--image', choices=('native', 'aot'), default='native')
     parser.add_argument('--wine-data-disk',type=Path)
+    parser.add_argument('--debug-root',default='shmem_file_read_iter')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--workload-binary', type=Path,
                         help='reuse the retained userspace workload without compiling')
@@ -644,7 +654,7 @@ def main():
     parser.add_argument('--label', help='the run folder; default is the UTC time')
     parser.add_argument('phase', nargs='?', default='run',
                         choices=('codegen', 'run', 'summarize', 'application',
-                                 'debug','debug-component','wine'))
+                                 'debug','debug-component','debug-root','wine'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
@@ -656,6 +666,9 @@ def main():
     if args.phase == 'wine':
         for arm in arms:
             wine_arm(tree,raw/arm,arm,args.image,args.wine_data_disk)
+        return
+    if args.phase == 'debug-root':
+        debug_root(tree,raw,args.debug_root)
         return
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
