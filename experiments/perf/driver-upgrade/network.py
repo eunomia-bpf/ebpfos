@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 import time
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -408,6 +409,8 @@ def main():
     parser.add_argument('--switch-wait', type=int, default=5)
     parser.add_argument('--witness', action='store_true', help='separate untimed hardware-body observations under application load')
     parser.add_argument('--witness-function', default='')
+    parser.add_argument('--publication-diagnostic',action='store_true',
+        help='untimed all-vCPU PC observations at the live boundary')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--dry-run', action='store_true')
     a=parser.parse_args()
@@ -443,6 +446,11 @@ def main():
         while port in ports.values(): port=free_port()
         ports[name]=port
     options=['-cpu',a.cpu] if a.cpu else []
+    diagnostic_directory=tempfile.TemporaryDirectory(prefix='nic-publication-',dir='/var/tmp') if a.publication_diagnostic else None
+    diagnostic_worker=None;diagnostic_rips=[];diagnostic_records=[];diagnostic_errors={}
+    if diagnostic_directory:
+        qmp=Path(diagnostic_directory.name)/'qmp.sock'
+        options+=['-qmp',f'unix:{qmp},server=on,wait=off']
     if a.workload_disk:
         options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
@@ -463,7 +471,7 @@ def main():
         options+=['-gdb',f'unix:{observer_jit.path},server=on,wait=off']
     processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
-        nonlocal thread
+        nonlocal thread,diagnostic_worker
         seen.extend(data)
         phase_bytes.extend(data)
         while b'\n' in phase_bytes:
@@ -472,6 +480,12 @@ def main():
                 fields=line.decode(errors='replace').split()
                 phase_events.append(dict(host_monotonic=time.monotonic(),phase=fields[1],guest_message=line.decode(errors='replace')))
                 (out/'upgrade-markers.json').write_text(json.dumps(phase_events,indent=2)+'\n')
+                if diagnostic_directory and fields[1]=='live' and diagnostic_worker is None:
+                    from tools.kvm_guest.rip_sampler import sample_rips
+                    diagnostic_worker=threading.Thread(target=sample_rips,
+                        args=(qmp,20,2,diagnostic_rips,stop),
+                        kwargs=dict(interval=.1,records=diagnostic_records,diagnostics=diagnostic_errors))
+                    diagnostic_worker.start()
             if observer_jit and line.startswith(b'CS2_WITNESS_BEGIN '):
                 fields=line.decode().split()[1:]
                 observer_jit.begin(fields)
@@ -505,6 +519,11 @@ def main():
               extra_qemu_args=options,retire_staging=True)
     finally:
         stop.set()
+        if diagnostic_worker:diagnostic_worker.join()
+        if diagnostic_directory:
+            (out/'publication-samples.json').write_text(json.dumps(dict(rips=diagnostic_rips,
+                records=diagnostic_records,diagnostics=diagnostic_errors),indent=2)+'\n')
+            diagnostic_directory.cleanup()
         observer.join()
         if observer_jit:
             observer_jit.save()
