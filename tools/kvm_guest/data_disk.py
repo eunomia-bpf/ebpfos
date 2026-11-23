@@ -111,6 +111,16 @@ def assemble(out, wine=False):
         more={Path(os.path.realpath(p.parent))/p.name:p for p in additional}
         with ThreadPoolExecutor() as pool:list(pool.map(copy,more.items()))
         mapped.update(more);selected.update(installed)
+        # libwine's distribution postinst installs the prebuilt MinGW zlib
+        # DLL with Wine's DOS-stub header. Extraction alone omits that file.
+        # Apply the package's file-copy operation inside the DATA root only.
+        for source in sorted((root/'usr').glob('*-w64-mingw32/lib/zlib*.dll')):
+            architecture=source.parents[1].name.split('-')[0]
+            architecture='i386' if architecture=='i686' else architecture
+            destination=root/'usr/lib/x86_64-linux-gnu/wine'/(architecture+'-windows')/source.name
+            destination.parent.mkdir(parents=True,exist_ok=True)
+            data=source.read_bytes()
+            destination.write_bytes(data[:64]+b'Wine builtin DLL'+bytes(16)+data[96:])
     source=root/'src/kernel-tools'
     names=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'ls-files','--',*SOURCES],text=True).splitlines()
     def source_copy(name):
