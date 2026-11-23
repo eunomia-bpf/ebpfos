@@ -449,6 +449,7 @@ def main():
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
     parser.add_argument('--build-packager',action='store_true',help='repair only the host component BTF declaration adapter')
     parser.add_argument('--build-source-reader',action='store_true',help='update only the host source/register adapter')
+    parser.add_argument('--build-storage-adapter',action='store_true',help='repair the Source producer storage-import adapter only')
     parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
     parser.add_argument('--diagnose-component',help='compose a representative component using retained units')
     parser.add_argument('--source-units',type=Path)
@@ -576,12 +577,24 @@ def main():
             estimated_additional_gib=args.estimated_additional_gib,
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
             build_extractor=args.build_extractor,extractor_products=args.extractor_products,
+            build_storage_adapter=args.build_storage_adapter,
             build_linker_diagnostics=args.build_linker_diagnostics,
             discover_only=args.discover_only,
             image_build=False, selection='all subsystem roots, not the largest holder')))
         return
     if args.build_reader:
         print(build_discovery_reader())
+        return
+    if args.build_storage_adapter:
+        from tools.aot.outputs import point,share
+        from tools.toolchain import HOME,_build
+        work=HOME/'llvm-bpf'
+        for path in (Path('tools/componentizer/native_set/native_symbol_relocations.h'),
+                     Path('tools/componentizer/native_set/kernel_global_storage_pass.cpp')):
+            point(work/'source'/path,ROOT/path)
+        binary=_build('kernel-globals.so',work,jobs=os.cpu_count() or 1)
+        share(binary,args.tree/'compiler/kernel-globals.so')
+        print(binary)
         return
     if args.build_source_reader:
         from tools.aot.outputs import point

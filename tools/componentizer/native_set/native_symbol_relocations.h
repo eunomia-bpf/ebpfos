@@ -8,8 +8,9 @@ namespace ebpfos::native_set {
 // const-void ksym form: it relocates an address without claiming a memory
 // extent, pointee type or lifetime. The normal verifier decides whether its
 // uses verify; the trusted path and final linker can still consume the body.
-// Linux owns every original initializer, including those of section-placed
-// objects and statics. Never emit a private copy in the BPF object.
+// Linux owns its original allocated objects. Address-insignificant immutable
+// literal pools instead belong to their source version, using the same policy
+// as the component packager's native-import path.
 inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     const char *imagePath, bool preserveConstantPools = false) {
   using namespace llvm;
@@ -114,7 +115,8 @@ inline llvm::json::Array importKernelStorage(llvm::Module &module,const char *im
   }
   if(!typed)rows.push_back(llvm::json::Object{
       {"status","native type information unavailable"},{"reason",unavailable}});
-  for(auto &row:importNativeSymbolRelocations(module,imagePath))rows.push_back(std::move(row));
+  for(auto &row:importNativeSymbolRelocations(module,imagePath,/*preserveConstantPools=*/true))
+    rows.push_back(std::move(row));
   return rows;
 }
 } // namespace ebpfos::native_set
