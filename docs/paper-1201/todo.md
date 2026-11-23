@@ -35,7 +35,7 @@
 10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。采样与论文记录完成 8e06b96e1e：2098 controls全匹配，2089完整日志、9溢出；A–E已报，冻结verifier无F emitter，F与零A–F记为unknown。
 11. 103 对真实修复前后的函数在最终 verifier 上的判定。→ 恢复 eval.tex 里被注释掉的那段，填入最终计数。完成 8e06b96e1e（206版本位全表，168实际TU variants，导入/未完成/缺输入保留unknown）。
 12. 反汇编核对（1961 已成功）：普通调用仍是直接调用，系统调用分派走 per-task 表。→ scope.tex"代价"段的 todo。完成 f66439a2ea（1961 静态反汇编；范围为列出的普通路径与实际 per-task 分派指令）。
-13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。当前已填1/2/4/5已有数字（7boot、4accepted/1refused、38bytes、1368/2218份额），其余真实应用和scoped RT位置继续保留，未将静态份额写成container执行。
+13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。当前已填1/2/4/5已有数字（7boot、4accepted/1refused、38bytes、1368/2218份额），其余真实应用和scoped RT位置继续保留，未将静态份额写成container执行。case study 2 在开头和引言里的结果，等第 19 项检查器的数字再填（coordinator 11-23 07:00：四个改动版本被普通 verifier 接受，正是第 19 项要解决的问题，先不写进引言）。
 
 ## VERIFY（will，11-22 10:35 起）
 
