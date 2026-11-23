@@ -25,15 +25,15 @@ from .pipeline import codegen_flags, emit, run, stage
 
 
 def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None,
-                    codegen_options=(), contracts=None):
+                    codegen_options=(), contracts=None, reuse_driver=False):
     with stage(out, 'compile'):
         return _compile_trusted(entries, out, driver=driver, codegen=codegen,
                                 packager=packager, environment=environment,
-                                codegen_options=codegen_options, contracts=contracts)
+                                codegen_options=codegen_options, contracts=contracts,reuse_driver=reuse_driver)
 
 
 def _compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None,
-                     codegen_options=(), contracts=None):
+                     codegen_options=(), contracts=None,reuse_driver=False):
     """Package final compiler-produced component IR, then prepare its entries.
 
     Component discovery, source lowering and native import binding precede this
@@ -61,6 +61,7 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
             [str(driver), '--input', str(ir), '--entry-list', str(roots), '--trusted-entry', '--out', str(load)],
         ]
         steps = ['driver']
+        if reuse_driver:commands=[];steps=[]
         component = group[0].get('component')
         if component is not None:
             catalog = out/f'component-{index}.json'
@@ -294,14 +295,14 @@ def pack_object(path, destination, *, compress=True):
             os.replace(pending, destination)
 
 
-def prepare(entries, out, *, frame_reader=frames, pack_objects=False, component_catalog=None):
+def prepare(entries, out, *, frame_reader=frames, pack_objects=False, component_catalog=None,native_image=None):
     with stage(out, 'image-prepare'):
         if component_catalog is not None:
             entries = source_copies(entries, component_catalog)
-        return _prepare(entries, out, frame_reader=frame_reader, pack_objects=pack_objects)
+        return _prepare(entries, out, frame_reader=frame_reader, pack_objects=pack_objects,native_image=native_image)
 
 
-def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
+def _prepare(entries, out, *, frame_reader=frames, pack_objects=False,native_image=None):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     objects = {}
@@ -321,6 +322,13 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         path = Path(entry['object']).resolve(strict=True)
         objects.setdefault(path, []).append(entry)
     lines, tables = [], []
+    variable_names={};storage_variables={}
+    if native_image:
+        from tools.aot.tasks import btf_types
+        for identity,name,kind,size,payload in btf_types(native_image):
+            if kind==14:variable_names.setdefault(name,[]).append(identity)
+            if kind==15:
+                storage_variables[name]={row[0] for row in struct.iter_unpack('<III',payload)}
     runtime_files = {}
     # A tree's objects sit in their units' folders (module_number). Names
     # follow those units, so adding or removing one unit leaves the other
@@ -376,7 +384,10 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             lines.append('\t'.join(fields) + '\n')
             for binding in entry.get('operations_bindings', []):
                 row = [obj, binding['table'], str(binding['slot']), entry['program']]
-                if 'native_section' in binding:
+                named_provider=(native_image and len(variable_names.get(binding['table'],[]))==1
+                    and binding.get('marker',binding['table'])==binding['table']
+                    and variable_names[binding['table']][0] not in storage_variables.get(binding.get('native_section'),set()))
+                if 'native_section' in binding and not named_provider:
                     row.extend([binding.get('marker', binding['table']),
                                 binding['native_section'], str(binding['native_offset'])])
                 tables.append('\t'.join(row) + '\n')

@@ -203,11 +203,11 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
     if continue_failures:
         (out/'producer-failures.json').write_text(json.dumps(failures,indent=2)+'\n')
     return prepare_components(catalog, entries, native, out, target_resolver=target_resolver,
-                              image_btf=image_btf, require_all=require_all)
+                              image_btf=image_btf, require_all=require_all,native_image=environment.get('EBPFOS_NATIVE_IMAGE') if environment else None)
 
 
 def prepare_components(catalog, entries, native, out, *, target_resolver=None,
-                       image_btf=None, require_all=False):
+                       image_btf=None, require_all=False,native_image=None):
     """Resolve compiled component entries and prepare one publication.
 
     Target lookup supplies optional binding hints, never a native decision.
@@ -231,7 +231,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if entries:
         from tools.aot.frames import frames
-        prepare(entries, out, frame_reader=frames, pack_objects=True)
+        prepare(entries, out, frame_reader=frames, pack_objects=True,native_image=native_image)
     return entries, native
 
 

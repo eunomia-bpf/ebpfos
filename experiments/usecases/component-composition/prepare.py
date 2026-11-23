@@ -27,6 +27,59 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
+def repackage_retained(tree,out,phase,components,config):
+    """Repackage affected retained driver outputs through the same producer."""
+    import time,gzip
+    from runtime.link.image import compile_trusted,prepare as prepare_image
+    from tools.aot.outputs import restore_retained
+    from tools.aot.bind_koperations import TargetBindings,prepare as bind
+    from tools.common import thread_map
+    destination=out/phase;compiler=tree/'compiler'
+    old=json.loads((destination/'entries.json').read_text())
+    files=json.loads((destination/'files.json').read_text())
+    object_names=list(dict.fromkeys(line.split('\t')[0] for line in (destination/'image.tsv').read_text().splitlines()))
+    staged={source:Path(files[name]) for source,name in zip(dict.fromkeys(entry['object'] for entry in old),object_names)}
+    saved=out/('repackage-before-'+str(time.time_ns()));saved.mkdir()
+    for name in ('entries.json','files.json','image.tsv','operations.tsv'):
+        path=destination/name
+        if path.exists():(saved/(name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+    catalog=Components.open(destination/'catalog.json')
+    selected=[(index,row) for index,row in enumerate(catalog.list()) if row['id'] in components]
+    jobs=int(config.get('jobs') or os.cpu_count() or 1)
+    loads=[destination/'source'/('component-'+str(index))/'component-0.load.bc' for index,row in selected]
+    missing=[path for path in loads if not path.exists()]
+    if missing:restore_retained(missing,saved/'restored-driver-ir',jobs=jobs)
+    options=(['--source-invariants'] if phase=='baseline' else
+             ['--source-invariants-from='+str(out/'baseline/option-b-facts.json')])
+    def one(item):
+        index,component=item;scratch=destination/'source'/('component-'+str(index))
+        roots=[dict(ir=str(scratch/'component-0.load.bc'),function=name,target=name,
+                    tier='trusted',component=component) for name in component['entry_points'] or [component['root_function']]]
+        return compile_trusted(roots,scratch,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
+            packager=compiler/'native-component',environment={'EBPFOS_TYPE_BTF':str(tree/'inputs/native.vmlinux')},
+            codegen_options=options,reuse_driver=True)
+    with thread_map(one,selected,jobs=jobs) as values:repaired=[entry for group in values for entry in group]
+    resolver=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
+    # This candidate was emitted directly before. Namespaced target binding
+    # gives the repaired objects their own constant pools through the shared path.
+    bind(repaired,resolver,destination,codegen=compiler/'bpf-codegen',jobs=jobs,
+         original_entries=json.loads((out/'baseline/entries.json').read_text()) if phase=='candidate' else None,
+         source_invariants=phase=='baseline',bind_pools=True)
+    repaired=json.loads((destination/'entries.json').read_text())
+    replacements={(entry['component_id'],entry['program'],entry['target']):entry for entry in repaired}
+    combined=[]
+    for entry in old:
+        key=entry['component_id'],entry['program'],entry['target']
+        if key in replacements:entry=replacements[key]
+        elif not Path(entry['object']).exists():entry=dict(entry,object=str(staged[entry['object']]))
+        combined.append(entry)
+    (destination/'entries.json').write_text(json.dumps(combined,indent=2)+'\n')
+    prepare_image(combined,destination,pack_objects=True,native_image=tree/'inputs/aot.vmlinux')
+    result=dict(components=len(selected),repaired_entries=len(repaired),total_entries=len(combined),
+        c_compilation=False,driver_reused=True,previous_records=str(saved))
+    (saved/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
+
+
 def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None):
     """Select all compiler-discovered roots in a source subsystem, not one holder."""
     from tools.aot.tree import modules
@@ -374,6 +427,9 @@ def main():
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
     parser.add_argument('--recover-output-aliases',action='store_true',
         help='recover successful emissions hidden by scratch-copy SameFileError, then bind the complete candidate')
+    parser.add_argument('--repackage-component',action='append',
+        help='component id with an observed packaging defect; reuse its retained driver output')
+    parser.add_argument('--repackage-phase',choices=('baseline','candidate'),default='candidate')
     parser.add_argument('--compress-intermediates',action='store_true',
         help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
     parser.add_argument('--compress-unbound-objects',action='store_true',
@@ -396,6 +452,12 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.repackage_component:
+        if args.dry_run:
+            print(json.dumps(dict(components=args.repackage_component,phase=args.repackage_phase,
+                source='retained driver IR',image_build=False,c_compilation=False,driver_reused=True)))
+        else:repackage_retained(args.tree,args.out,args.repackage_phase,args.repackage_component,json.loads(args.config.read_text()))
+        return
     if args.recover_output_aliases:
         if args.dry_run:
             print(json.dumps(dict(action='recover retained successful codegen and rebind candidate',
