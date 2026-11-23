@@ -1,0 +1,1501 @@
+{
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/90/bound.o",
+      "program": "splice_folio_into_pipe",
+      "target": "splice_folio_into_pipe",
+      "tier": "verified",
+      "source_sections": [
+        ".text.splice_folio_into_pipe"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "splice_folio_into_pipe": {
+          "source_origins": {
+            "splice_folio_into_pipe": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                "line": 3006,
+                "linkage_name": "",
+                "name": "splice_folio_into_pipe",
+                "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 51,
+                  "linkage_name": "",
+                  "name": "arch_atomic_inc",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                  "line": 20,
+                  "linkage_name": "",
+                  "name": "get_current",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 989,
+                  "linkage_name": "",
+                  "name": "raw_atomic_inc",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 433,
+                  "linkage_name": "",
+                  "name": "atomic_inc",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1719,
+                  "linkage_name": "",
+                  "name": "folio_large_order",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1761,
+                  "linkage_name": "",
+                  "name": "folio_order",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2088,
+                  "linkage_name": "",
+                  "name": "folio_get",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2852,
+                  "linkage_name": "",
+                  "name": "folio_size",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 841,
+                  "linkage_name": "",
+                  "name": "folio_test_head",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 862,
+                  "linkage_name": "",
+                  "name": "folio_test_large",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 151,
+                  "linkage_name": "",
+                  "name": "page_ref_inc",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 158,
+                  "linkage_name": "",
+                  "name": "folio_ref_inc",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 175,
+                  "linkage_name": "",
+                  "name": "pipe_occupancy",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 196,
+                  "linkage_name": "",
+                  "name": "pipe_full",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 206,
+                  "linkage_name": "",
+                  "name": "pipe_is_full",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 234,
+                  "linkage_name": "",
+                  "name": "pipe_buf",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 244,
+                  "linkage_name": "",
+                  "name": "pipe_head_buf",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                }
+              ],
+              "instructions_without_location": 8,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/91/bound.o",
+      "program": "filemap_splice_read",
+      "target": "filemap_splice_read",
+      "tier": "verified",
+      "source_sections": [
+        ".text.filemap_splice_read"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "filemap_splice_read": {
+          "source_origins": {
+            "filemap_splice_read": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                "line": 3056,
+                "linkage_name": "",
+                "name": "filemap_splice_read",
+                "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 65,
+                  "linkage_name": "",
+                  "name": "arch_atomic_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 105,
+                  "linkage_name": "",
+                  "name": "arch_atomic_try_cmpxchg",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 52,
+                  "linkage_name": "",
+                  "name": "arch_set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 66,
+                  "linkage_name": "",
+                  "name": "arch___set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 72,
+                  "linkage_name": "",
+                  "name": "arch_clear_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 97,
+                  "linkage_name": "",
+                  "name": "arch_xor_unlock_is_negative_byte",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 134,
+                  "linkage_name": "",
+                  "name": "arch_test_and_set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 140,
+                  "linkage_name": "",
+                  "name": "arch_test_and_set_bit_lock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 218,
+                  "linkage_name": "",
+                  "name": "variable_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                  "line": 20,
+                  "linkage_name": "",
+                  "name": "get_current",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 78,
+                  "linkage_name": "",
+                  "name": "__preempt_count_add",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 93,
+                  "linkage_name": "",
+                  "name": "__preempt_count_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 26,
+                  "linkage_name": "",
+                  "name": "set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 39,
+                  "linkage_name": "",
+                  "name": "clear_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 68,
+                  "linkage_name": "",
+                  "name": "test_and_set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-lock.h",
+                  "line": 55,
+                  "linkage_name": "",
+                  "name": "test_and_set_bit_lock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-lock.h",
+                  "line": 75,
+                  "linkage_name": "",
+                  "name": "xor_unlock_is_negative_byte",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 26,
+                  "linkage_name": "",
+                  "name": "___set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2127,
+                  "linkage_name": "",
+                  "name": "raw_atomic_try_cmpxchg",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2275,
+                  "linkage_name": "",
+                  "name": "raw_atomic_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2421,
+                  "linkage_name": "",
+                  "name": "raw_atomic_fetch_add_unless",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2451,
+                  "linkage_name": "",
+                  "name": "raw_atomic_add_unless",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 30,
+                  "linkage_name": "",
+                  "name": "atomic_read",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1380,
+                  "linkage_name": "",
+                  "name": "atomic_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1514,
+                  "linkage_name": "",
+                  "name": "atomic_add_unless",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 647,
+                  "linkage_name": "",
+                  "name": "cpumask_test_cpu",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 1229,
+                  "linkage_name": "",
+                  "name": "cpu_online",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/folio_batch.h",
+                  "line": 54,
+                  "linkage_name": "",
+                  "name": "folio_batch_count",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/folio_batch.h",
+                  "line": 74,
+                  "linkage_name": "",
+                  "name": "folio_batch_add",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/folio_batch.h",
+                  "line": 98,
+                  "linkage_name": "",
+                  "name": "folio_batch_release",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 569,
+                  "linkage_name": "",
+                  "name": "mapping_writably_mapped",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1096,
+                  "linkage_name": "",
+                  "name": "filemap_invalidate_lock_shared",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1101,
+                  "linkage_name": "",
+                  "name": "filemap_invalidate_trylock_shared",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1107,
+                  "linkage_name": "",
+                  "name": "filemap_invalidate_unlock_shared",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1132,
+                  "linkage_name": "",
+                  "name": "i_size_read",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 2197,
+                  "linkage_name": "",
+                  "name": "init_sync_kiocb",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 2268,
+                  "linkage_name": "",
+                  "name": "file_accessed",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/gfp.h",
+                  "line": 295,
+                  "linkage_name": "",
+                  "name": "__folio_alloc_node_noprof",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/gfp.h",
+                  "line": 333,
+                  "linkage_name": "",
+                  "name": "folio_alloc_noprof",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/hash.h",
+                  "line": 74,
+                  "linkage_name": "",
+                  "name": "hash_64_generic",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/hash.h",
+                  "line": 85,
+                  "linkage_name": "",
+                  "name": "hash_ptr",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/jump_label.h",
+                  "line": 246,
+                  "linkage_name": "",
+                  "name": "static_key_count",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 43,
+                  "linkage_name": "",
+                  "name": "INIT_LIST_HEAD",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 154,
+                  "linkage_name": "",
+                  "name": "__list_add",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 189,
+                  "linkage_name": "",
+                  "name": "list_add_tail",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 224,
+                  "linkage_name": "",
+                  "name": "__list_del",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 244,
+                  "linkage_name": "",
+                  "name": "__list_del_entry",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 258,
+                  "linkage_name": "",
+                  "name": "list_del",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 402,
+                  "linkage_name": "",
+                  "name": "list_empty",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1725,
+                  "linkage_name": "",
+                  "name": "folio_large_nr_pages",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1803,
+                  "linkage_name": "",
+                  "name": "put_page_testzero",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1809,
+                  "linkage_name": "",
+                  "name": "folio_put_testzero",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2126,
+                  "linkage_name": "",
+                  "name": "folio_put",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2787,
+                  "linkage_name": "",
+                  "name": "folio_nr_pages",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 545,
+                  "linkage_name": "",
+                  "name": "folio_test_locked",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 546,
+                  "linkage_name": "",
+                  "name": "folio_clear_waiters",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 546,
+                  "linkage_name": "",
+                  "name": "folio_set_waiters",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 557,
+                  "linkage_name": "",
+                  "name": "folio_test_workingset",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 598,
+                  "linkage_name": "",
+                  "name": "folio_test_readahead",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 603,
+                  "linkage_name": "",
+                  "name": "__folio_set_dropbehind",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 768,
+                  "linkage_name": "",
+                  "name": "folio_xor_flags_has_waiters",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 784,
+                  "linkage_name": "",
+                  "name": "folio_test_uptodate",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 841,
+                  "linkage_name": "",
+                  "name": "folio_test_head",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 862,
+                  "linkage_name": "",
+                  "name": "folio_test_large",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 203,
+                  "linkage_name": "",
+                  "name": "page_ref_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 231,
+                  "linkage_name": "",
+                  "name": "page_ref_add_unless_zero",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 240,
+                  "linkage_name": "",
+                  "name": "folio_ref_add_unless_zero",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 256,
+                  "linkage_name": "",
+                  "name": "folio_try_get",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 348,
+                  "linkage_name": "",
+                  "name": "mapping_gfp_mask",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 354,
+                  "linkage_name": "",
+                  "name": "mapping_gfp_constraint",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 657,
+                  "linkage_name": "",
+                  "name": "filemap_alloc_folio_noprof",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 944,
+                  "linkage_name": "",
+                  "name": "folio_next_index",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 1045,
+                  "linkage_name": "",
+                  "name": "folio_pos",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 1120,
+                  "linkage_name": "",
+                  "name": "folio_trylock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 1237,
+                  "linkage_name": "",
+                  "name": "folio_wait_locked_killable",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 175,
+                  "linkage_name": "",
+                  "name": "pipe_occupancy",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 196,
+                  "linkage_name": "",
+                  "name": "pipe_full",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 206,
+                  "linkage_name": "",
+                  "name": "pipe_is_full",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pipe_fs_i.h",
+                  "line": 224,
+                  "linkage_name": "",
+                  "name": "pipe_buf_usage",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 101,
+                  "linkage_name": "",
+                  "name": "__rcu_read_lock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 106,
+                  "linkage_name": "",
+                  "name": "__rcu_read_unlock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 833,
+                  "linkage_name": "",
+                  "name": "rcu_read_lock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 864,
+                  "linkage_name": "",
+                  "name": "rcu_read_unlock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched.h",
+                  "line": 2078,
+                  "linkage_name": "",
+                  "name": "test_tsk_thread_flag",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/mm.h",
+                  "line": 333,
+                  "linkage_name": "",
+                  "name": "memalloc_flags_save",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/mm.h",
+                  "line": 340,
+                  "linkage_name": "",
+                  "name": "memalloc_flags_restore",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/mm.h",
+                  "line": 357,
+                  "linkage_name": "",
+                  "name": "memalloc_noio_save",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/mm.h",
+                  "line": 370,
+                  "linkage_name": "",
+                  "name": "memalloc_noio_restore",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 382,
+                  "linkage_name": "",
+                  "name": "task_sigpending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 387,
+                  "linkage_name": "",
+                  "name": "signal_pending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 399,
+                  "linkage_name": "",
+                  "name": "__fatal_signal_pending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 404,
+                  "linkage_name": "",
+                  "name": "fatal_signal_pending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 409,
+                  "linkage_name": "",
+                  "name": "signal_pending_state",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/signal.h",
+                  "line": 83,
+                  "linkage_name": "",
+                  "name": "sigismember",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 369,
+                  "linkage_name": "",
+                  "name": "spin_lock_irq",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 399,
+                  "linkage_name": "",
+                  "name": "spin_unlock_irq",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 405,
+                  "linkage_name": "",
+                  "name": "spin_unlock_irqrestore",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 380,
+                  "linkage_name": "",
+                  "name": "srcu_read_lock_fast_notrace",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 527,
+                  "linkage_name": "",
+                  "name": "srcu_read_unlock_fast_notrace",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 634,
+                  "linkage_name": "",
+                  "name": "class_srcu_fast_notrace_constructor",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 634,
+                  "linkage_name": "",
+                  "name": "class_srcu_fast_notrace_destructor",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 638,
+                  "linkage_name": "",
+                  "name": "__class_srcu_fast_notrace_constructor_attrs",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcutree.h",
+                  "line": 289,
+                  "linkage_name": "",
+                  "name": "__srcu_read_lock_fast",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcutree.h",
+                  "line": 313,
+                  "linkage_name": "",
+                  "name": "__srcu_read_unlock_fast",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/thread_info.h",
+                  "line": 131,
+                  "linkage_name": "",
+                  "name": "test_ti_thread_flag",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/wait.h",
+                  "line": 125,
+                  "linkage_name": "",
+                  "name": "waitqueue_active",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/wait.h",
+                  "line": 194,
+                  "linkage_name": "",
+                  "name": "__add_wait_queue_entry_tail",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/wait.h",
+                  "line": 207,
+                  "linkage_name": "",
+                  "name": "__remove_wait_queue",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1222,
+                  "linkage_name": "",
+                  "name": "xa_entry",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1460,
+                  "linkage_name": "",
+                  "name": "xas_invalid",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1471,
+                  "linkage_name": "",
+                  "name": "xas_valid",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1482,
+                  "linkage_name": "",
+                  "name": "xas_is_node",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1488,
+                  "linkage_name": "",
+                  "name": "xas_not_node",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1515,
+                  "linkage_name": "",
+                  "name": "xas_reset",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1532,
+                  "linkage_name": "",
+                  "name": "xas_retry",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1614,
+                  "linkage_name": "",
+                  "name": "xas_reload",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1659,
+                  "linkage_name": "",
+                  "name": "xas_advance",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1902,
+                  "linkage_name": "",
+                  "name": "xas_next",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/trace/events/filemap.h",
+                  "line": 96,
+                  "linkage_name": "__do_trace_mm_filemap_get_pages",
+                  "name": "__do_trace_mm_filemap_get_pages",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/trace/events/filemap.h",
+                  "line": 96,
+                  "linkage_name": "",
+                  "name": "trace_mm_filemap_get_pages",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1071,
+                  "linkage_name": "",
+                  "name": "folio_waitqueue",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1185,
+                  "linkage_name": "folio_wake_bit",
+                  "name": "folio_wake_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1232,
+                  "linkage_name": "",
+                  "name": "folio_trylock_flag",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1245,
+                  "linkage_name": "folio_wait_bit_common",
+                  "name": "folio_wait_bit_common",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1472,
+                  "linkage_name": "",
+                  "name": "folio_wait_bit_killable",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1491,
+                  "linkage_name": "",
+                  "name": "folio_put_wait_locked",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1505,
+                  "linkage_name": "",
+                  "name": "folio_unlock",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1717,
+                  "linkage_name": "",
+                  "name": "__folio_lock_async",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2442,
+                  "linkage_name": "",
+                  "name": "shrink_readahead_size_eio",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2456,
+                  "linkage_name": "filemap_get_read_batch",
+                  "name": "filemap_get_read_batch",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2492,
+                  "linkage_name": "filemap_read_folio",
+                  "name": "filemap_read_folio",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2518,
+                  "linkage_name": "",
+                  "name": "filemap_range_uptodate",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2545,
+                  "linkage_name": "",
+                  "name": "filemap_update_page",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2601,
+                  "linkage_name": "",
+                  "name": "filemap_create_folio",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2654,
+                  "linkage_name": "",
+                  "name": "filemap_readahead",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 2668,
+                  "linkage_name": "filemap_get_pages",
+                  "name": "filemap_get_pages",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                }
+              ],
+              "instructions_without_location": 86,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            },
+            "folio_wait_bit_common": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                "line": 1245,
+                "linkage_name": "",
+                "name": "folio_wait_bit_common",
+                "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 65,
+                  "linkage_name": "",
+                  "name": "arch_atomic_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 52,
+                  "linkage_name": "",
+                  "name": "arch_set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 134,
+                  "linkage_name": "",
+                  "name": "arch_test_and_set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 218,
+                  "linkage_name": "",
+                  "name": "variable_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                  "line": 20,
+                  "linkage_name": "",
+                  "name": "get_current",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 26,
+                  "linkage_name": "",
+                  "name": "set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 68,
+                  "linkage_name": "",
+                  "name": "test_and_set_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2275,
+                  "linkage_name": "",
+                  "name": "raw_atomic_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1380,
+                  "linkage_name": "",
+                  "name": "atomic_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/hash.h",
+                  "line": 74,
+                  "linkage_name": "",
+                  "name": "hash_64_generic",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/hash.h",
+                  "line": 85,
+                  "linkage_name": "",
+                  "name": "hash_ptr",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/jump_label.h",
+                  "line": 246,
+                  "linkage_name": "",
+                  "name": "static_key_count",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 43,
+                  "linkage_name": "",
+                  "name": "INIT_LIST_HEAD",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 154,
+                  "linkage_name": "",
+                  "name": "__list_add",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 189,
+                  "linkage_name": "",
+                  "name": "list_add_tail",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1803,
+                  "linkage_name": "",
+                  "name": "put_page_testzero",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1809,
+                  "linkage_name": "",
+                  "name": "folio_put_testzero",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2126,
+                  "linkage_name": "",
+                  "name": "folio_put",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 546,
+                  "linkage_name": "",
+                  "name": "folio_set_waiters",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 557,
+                  "linkage_name": "",
+                  "name": "folio_test_workingset",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 784,
+                  "linkage_name": "",
+                  "name": "folio_test_uptodate",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 203,
+                  "linkage_name": "",
+                  "name": "page_ref_dec_and_test",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched.h",
+                  "line": 2078,
+                  "linkage_name": "",
+                  "name": "test_tsk_thread_flag",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 382,
+                  "linkage_name": "",
+                  "name": "task_sigpending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 387,
+                  "linkage_name": "",
+                  "name": "signal_pending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 399,
+                  "linkage_name": "",
+                  "name": "__fatal_signal_pending",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched/signal.h",
+                  "line": 409,
+                  "linkage_name": "",
+                  "name": "signal_pending_state",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/signal.h",
+                  "line": 83,
+                  "linkage_name": "",
+                  "name": "sigismember",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 369,
+                  "linkage_name": "",
+                  "name": "spin_lock_irq",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 399,
+                  "linkage_name": "",
+                  "name": "spin_unlock_irq",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/thread_info.h",
+                  "line": 131,
+                  "linkage_name": "",
+                  "name": "test_ti_thread_flag",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/wait.h",
+                  "line": 194,
+                  "linkage_name": "",
+                  "name": "__add_wait_queue_entry_tail",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1071,
+                  "linkage_name": "",
+                  "name": "folio_waitqueue",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c",
+                  "line": 1232,
+                  "linkage_name": "",
+                  "name": "folio_trylock_flag",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/source/mm/filemap.c"
+                }
+              ],
+              "instructions_without_location": 8,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ],
+  "files": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/files.json",
+  "image": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/image.tsv",
+  "execution_tier": "read from actual load receipt",
+  "disk": {
+    "estimated_additional_gib": 0.5,
+    "volume_before": {
+      "total": 539980652544,
+      "used": 483763175424,
+      "free": 56200699904
+    },
+    "volume_after": {
+      "total": 539980652544,
+      "used": 483848978432,
+      "free": 56114896896
+    },
+    "retained_bytes": 30505821
+  }
+}

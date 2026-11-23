@@ -1,0 +1,268 @@
+{
+  "baseline_only": true,
+  "upgrade_executed": false,
+  "passed": true,
+  "seconds": 30,
+  "ports": {
+    "selected": 37137,
+    "peer": 52455,
+    "redis": 51137,
+    "replica": 52823
+  },
+  "connections": [
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 0,
+      "errors": [],
+      "requests": 15299,
+      "max_response_gap_ns": 63236702,
+      "server_connection": "1",
+      "local_endpoint": [
+        "127.0.0.1",
+        33258
+      ],
+      "total_requests": 38153,
+      "switch_window_max_response_gap_ns": 78022115,
+      "requests_after_rollback": 2812,
+      "raw_latencies": "latencies-http-selected-0.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 1,
+      "errors": [],
+      "requests": 16397,
+      "max_response_gap_ns": 44059243,
+      "server_connection": "2",
+      "local_endpoint": [
+        "127.0.0.1",
+        33264
+      ],
+      "total_requests": 42195,
+      "switch_window_max_response_gap_ns": 68730417,
+      "requests_after_rollback": 2905,
+      "raw_latencies": "latencies-http-selected-1.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 2,
+      "errors": [],
+      "requests": 16516,
+      "max_response_gap_ns": 37279913,
+      "server_connection": "4",
+      "local_endpoint": [
+        "127.0.0.1",
+        33278
+      ],
+      "total_requests": 40769,
+      "switch_window_max_response_gap_ns": 116336686,
+      "requests_after_rollback": 2950,
+      "raw_latencies": "latencies-http-selected-2.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 3,
+      "errors": [],
+      "requests": 16915,
+      "max_response_gap_ns": 67806557,
+      "server_connection": "3",
+      "local_endpoint": [
+        "127.0.0.1",
+        33274
+      ],
+      "total_requests": 42371,
+      "switch_window_max_response_gap_ns": 67806557,
+      "requests_after_rollback": 2953,
+      "raw_latencies": "latencies-http-selected-3.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 0,
+      "errors": [],
+      "requests": 18170,
+      "max_response_gap_ns": 42896346,
+      "server_connection": "5",
+      "local_endpoint": [
+        "127.0.0.1",
+        34376
+      ],
+      "total_requests": 48315,
+      "switch_window_max_response_gap_ns": 71889848,
+      "requests_after_rollback": 2901,
+      "raw_latencies": "latencies-http-peer-0.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 1,
+      "errors": [],
+      "requests": 18434,
+      "max_response_gap_ns": 58325850,
+      "server_connection": "6",
+      "local_endpoint": [
+        "127.0.0.1",
+        34378
+      ],
+      "total_requests": 48864,
+      "switch_window_max_response_gap_ns": 204518112,
+      "requests_after_rollback": 2945,
+      "raw_latencies": "latencies-http-peer-1.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 2,
+      "errors": [],
+      "requests": 18740,
+      "max_response_gap_ns": 58478249,
+      "server_connection": "8",
+      "local_endpoint": [
+        "127.0.0.1",
+        34380
+      ],
+      "total_requests": 49884,
+      "switch_window_max_response_gap_ns": 80395343,
+      "requests_after_rollback": 3023,
+      "raw_latencies": "latencies-http-peer-2.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 3,
+      "errors": [],
+      "requests": 18623,
+      "max_response_gap_ns": 58285135,
+      "server_connection": "7",
+      "local_endpoint": [
+        "127.0.0.1",
+        34388
+      ],
+      "total_requests": 49517,
+      "switch_window_max_response_gap_ns": 80884902,
+      "requests_after_rollback": 2920,
+      "raw_latencies": "latencies-http-peer-3.json.gz"
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 0,
+      "errors": [],
+      "requests": 20730,
+      "max_response_gap_ns": 36712540,
+      "total_requests": 55945,
+      "switch_window_max_response_gap_ns": 264102928,
+      "requests_after_rollback": 3653,
+      "raw_latencies": "latencies-redis-selected-0.json.gz",
+      "replicas_acknowledging": 1
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 1,
+      "errors": [],
+      "requests": 20696,
+      "max_response_gap_ns": 34852804,
+      "total_requests": 56220,
+      "switch_window_max_response_gap_ns": 210196761,
+      "requests_after_rollback": 3651,
+      "raw_latencies": "latencies-redis-selected-1.json.gz",
+      "replicas_acknowledging": 1
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 2,
+      "errors": [],
+      "requests": 21106,
+      "max_response_gap_ns": 51311133,
+      "total_requests": 56912,
+      "switch_window_max_response_gap_ns": 167290943,
+      "requests_after_rollback": 3678,
+      "raw_latencies": "latencies-redis-selected-2.json.gz",
+      "replicas_acknowledging": 1
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 3,
+      "errors": [],
+      "requests": 21540,
+      "max_response_gap_ns": 59617158,
+      "total_requests": 57416,
+      "switch_window_max_response_gap_ns": 167251270,
+      "requests_after_rollback": 3768,
+      "raw_latencies": "latencies-redis-selected-3.json.gz",
+      "replicas_acknowledging": 1
+    }
+  ],
+  "errors": [],
+  "startup_error": null,
+  "late_completions": 12,
+  "keys_checked": 4000,
+  "mismatched_keys": [],
+  "replication_sync_delta": {
+    "sync_full": 0,
+    "sync_partial_ok": 0,
+    "sync_partial_err": 0
+  },
+  "replica_before": {
+    "role": "slave",
+    "master_host": "127.0.0.1",
+    "master_port": "51137",
+    "master_link_status": "up",
+    "master_last_io_seconds_ago": "0",
+    "master_sync_in_progress": "0",
+    "slave_read_repl_offset": "0",
+    "slave_repl_offset": "0",
+    "slave_priority": "100",
+    "slave_read_only": "1",
+    "replica_announced": "1",
+    "connected_slaves": "0",
+    "master_failover_state": "no-failover",
+    "master_replid": "c88fd7b8b4b64c3ca445726b043fefd817202af0",
+    "master_replid2": "0000000000000000000000000000000000000000",
+    "master_repl_offset": "0",
+    "second_repl_offset": "-1",
+    "repl_backlog_active": "1",
+    "repl_backlog_size": "1048576",
+    "repl_backlog_first_byte_offset": "1",
+    "repl_backlog_histlen": "0"
+  },
+  "replica_after": {
+    "role": "slave",
+    "master_host": "127.0.0.1",
+    "master_port": "51137",
+    "master_link_status": "up",
+    "master_last_io_seconds_ago": "0",
+    "master_sync_in_progress": "0",
+    "slave_read_repl_offset": "69690510",
+    "slave_repl_offset": "69690510",
+    "slave_priority": "100",
+    "slave_read_only": "1",
+    "replica_announced": "1",
+    "connected_slaves": "0",
+    "master_failover_state": "no-failover",
+    "master_replid": "c88fd7b8b4b64c3ca445726b043fefd817202af0",
+    "master_replid2": "0000000000000000000000000000000000000000",
+    "master_repl_offset": "69690510",
+    "second_repl_offset": "-1",
+    "repl_backlog_active": "1",
+    "repl_backlog_size": "1048576",
+    "repl_backlog_first_byte_offset": "68632577",
+    "repl_backlog_histlen": "1057934"
+  },
+  "http_continuity_failures": 0,
+  "measurement_window": {
+    "measured_window": true,
+    "continuous": false,
+    "start": 1730893.725012172,
+    "end": 1730935.769142611,
+    "measured_start": 1730893.725012172,
+    "measured_end": 1730923.725012172,
+    "rollback_at": 1730930.758920279
+  }
+}

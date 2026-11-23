@@ -1,0 +1,80 @@
+{
+  "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+  "guest_cpu_counters": {
+    "cpu": {
+      "delta_ticks": [
+        3162,
+        0,
+        6339,
+        26977,
+        2,
+        0,
+        1818,
+        0
+      ],
+      "steal_ticks": 0,
+      "steal_fraction": 0.0
+    },
+    "cpu2": {
+      "delta_ticks": [
+        279,
+        0,
+        1374,
+        7260,
+        0,
+        0,
+        110,
+        0
+      ],
+      "steal_ticks": 0,
+      "steal_fraction": 0.0
+    },
+    "cpu3": {
+      "delta_ticks": [
+        2118,
+        0,
+        3059,
+        4882,
+        1,
+        0,
+        39,
+        0
+      ],
+      "steal_ticks": 0,
+      "steal_fraction": 0.0
+    },
+    "cpu0": {
+      "delta_ticks": [
+        390,
+        0,
+        1175,
+        7590,
+        0,
+        0,
+        509,
+        0
+      ],
+      "steal_ticks": 0,
+      "steal_fraction": 0.0
+    },
+    "cpu1": {
+      "delta_ticks": [
+        374,
+        0,
+        731,
+        7245,
+        0,
+        0,
+        1159,
+        0
+      ],
+      "steal_ticks": 0,
+      "steal_fraction": 0.0
+    }
+  },
+  "host_samples": 97,
+  "host_load1_max": 12.62,
+  "host_window_seconds": 110.03137582,
+  "host_vcpu_scheduler_deltas": [],
+  "host_vcpu_runqueue_wait_ms": null
+}

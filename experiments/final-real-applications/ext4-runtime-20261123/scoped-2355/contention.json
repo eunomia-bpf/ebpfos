@@ -1,0 +1,9 @@
+{
+  "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+  "guest_cpu_counters": null,
+  "host_samples": 170,
+  "host_load1_max": 13.12,
+  "host_window_seconds": 190.861069669,
+  "host_vcpu_scheduler_deltas": [],
+  "host_vcpu_runqueue_wait_ms": null
+}

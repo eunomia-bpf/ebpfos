@@ -1,0 +1,32 @@
+[
+  {
+    "case": "filesystems__overlayfs__dev_in_maps",
+    "available": false,
+    "archive": "/workspaces/store/trees/edit-loop-native/raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz"
+  },
+  {
+    "case": "filesystems__overlayfs__set_layers_via_fds",
+    "available": false,
+    "archive": "/workspaces/store/trees/edit-loop-native/raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz"
+  },
+  {
+    "case": "x86__test_mremap_vdso_64",
+    "available": true,
+    "archive": "/workspaces/store/trees/edit-loop-native/raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz"
+  },
+  {
+    "case": "CVE-2023-0386",
+    "available": false,
+    "checked_path": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/CVE-2023-0386"
+  },
+  {
+    "case": "CVE-2022-0847",
+    "available": false,
+    "checked_path": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/CVE-2022-0847"
+  },
+  {
+    "case": "CVE-2016-5195",
+    "available": false,
+    "checked_path": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/CVE-2016-5195"
+  }
+]

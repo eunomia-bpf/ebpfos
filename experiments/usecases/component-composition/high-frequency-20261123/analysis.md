@@ -70,3 +70,23 @@ CC/LD/AR0/0/0. No image, Native, kernel, loader or producer was built/run by
 VERIFY; no pipeline, design or paper was changed. USECASE runs the component
 producer and Native/AOT guest arms in its one existing Workspace/image.
 This host-preparation step is complete; execution results remain open.
+
+
+## Phobos producer and first guest attempts
+
+Jobs2350/2351 produced A/B through the existing Source producer, each with
+the two bound roots filemap_splice_read and splice_folio_into_pipe. Actual
+maps, entry records, objects and before/after disk estimates are retained in
+phobos-producer. Their Native image entries are resident at
+ffffffff81407ad0 and ffffffff81407de0. Production did not establish loading.
+Four actual guest arms2356–2359 used6144MiB/four pinned vCPUs, the ext4
+data disk and nginx selected/peer plus PostgreSQL. All failed before policy
+selection: both program loads return ENOENT because the new source's
+trace_printk_fmt constants were imported as absent Native symbols.
+The controller then reports KeyError for splice_folio_into_pipe, with
+zero loaded programs. The loader also diagnoses the variadic __trace_bprintk
+path. Full guest files, raw load diagnostics and exact job records remain
+under phobos-2356 through phobos-2359. No2000-cycle switching denominator,
+mixed-operation count or zero-loss success is claimed. The next correctness
+work belongs to the existing Source constant/trace import path, with the
+frozen image/backend/loader unchanged.

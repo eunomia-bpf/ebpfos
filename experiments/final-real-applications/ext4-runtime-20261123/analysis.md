@@ -73,8 +73,39 @@ No image, Native, backend, verifier, JIT or application binary is rebuilt.
 The existing focused test2346 passed, including an intentionally conflicting
 mapping and unchanged code/BTF checks; this is not guest publication evidence.
 
-Global publication, application integrity under the new version, withdrawal,
-measured differences and simultaneous scoped compositions still need their
-actual runtime receipts. The standalone VERIFY result remains0 discharged /
-80 open; capture.md has not arrived, and coherent guest inventories are not
-inferred from these partial load records. Paper files remain untouched.
+The packed AOT attempt2349 loaded835 programs and published/restored795
+entries plus36 operation maps, with zero publication/restoration errors.
+All three30s service workers, four phase byte/integrity checks and
+pg_amcheck returned zero. The libbpf compilation returned zero and produced
+a valid ELF in18.602615352s. Seven object loads returned ENOENT for absent
+zero-sized source-private lock keys: ext4_percpu_param_init.__key (two
+objects), pagecache_init.__key, init_once.__key, init_completion.__key,
+ext4_mb_add_groupinfo.__key and ext4_es_register_shrinker.__key. The final
+transaction returncode is-2 and the wrapper fails. These outcomes establish
+partial publication under real applications, with rollback; they do not
+establish a complete successful842-object replacement. Full guest outputs
+are retained in packed-2349.
+
+Native2348 instead faults after publication at BPF__es_tree_search+0xe,
+with a zero first argument. The native ext4_es_cache_extent caller passes
+the root node value; Source __es_tree_search first dereferences a root
+pointer. Retained Native disassembly tests the incoming value for zero
+before accessing it. Diagnostic2364 consumes only retained Source IR and
+runs the existing declaration-witness adapter followed by ordinary LLVM
+cgscc(argpromotion): LLVM moves the root load into the caller and gives
+the callee the node value, reproducing this exact physical distinction.
+The image's pre-LTO IR still has the pointer ABI. This identifies an
+unhandled post-LTO Native entry ABI, rather than a required application or
+kernel rebuild. The diagnostic changes no production input and does not
+qualify a repair; both source and promoted IR and Native disassembly are
+retained in abi-2364. Native2348 has no complete guest export; its original
+serial and launch records remain in packed-2348. Native is not rerun with
+the same known-faulting input.
+
+The standalone VERIFY result remains0 discharged /80 open pending its
+review. Its capture handoff has arrived:2353/2354 collect exposed inventories
+on the proven virtio-net arms;2355 attempted the AOT ext4 scoped arm and
+has an incomplete guest, not a rollback receipt. These records supply no
+coherent full reference census or saved inverse journal. Two clean ext4
+compositions and the complete package remain open. Paper files remain
+untouched.
