@@ -121,7 +121,7 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "global and scoped jobs queued after producer/global dependencies; runtime unmeasured",
+  "status": "2341/2342 guests running after preparation-path repair; original 2337/2338 commands and dependencies untouched",
   "scoped_commands": [
     {
       "image": "native",
@@ -218,7 +218,9 @@
       ],
       "preparation_returncode": 0,
       "dry_run_returncode": 0,
-      "reason": "2335/2336 preparation and execution input-record path collision before guest startup"
+      "reason": "2335/2336 preparation and execution input-record path collision before guest startup",
+      "job": 2341,
+      "trial": "1795443295932672097"
     },
     {
       "image": "aot",
@@ -246,7 +248,9 @@
       ],
       "preparation_returncode": 0,
       "dry_run_returncode": 0,
-      "reason": "2335/2336 preparation and execution input-record path collision before guest startup"
+      "reason": "2335/2336 preparation and execution input-record path collision before guest startup",
+      "job": 2342,
+      "trial": "1795443296717053718"
     }
   ],
   "producer_result": {
