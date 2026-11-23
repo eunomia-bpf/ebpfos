@@ -1,5 +1,25 @@
 # Retained follow-up for item19, 2026-11-23
 
+11:15 delivery assessment completed2bad6a6d58 in followup-review-1115.
+All three projection records and both guest completion exports are read.
+Pair96 retains0/0 note delta; pair98 has paired reached fix-line prefixes,
+with its PC0/source0 A note still open. Pair101 is bpf_bprintf_prepare:
+its old PC64 reaches the changed helpers.c848 condition before refusal;
+new fails .str.9291 import with processed0 and lacks a normalized listing.
+The earlier prep_new_page label for this commit was incorrect.
+Ordinary real-fix phases are20completed/3started-uncompleted/145unstarted;
+147 is the distinct direct-incomplete count,148 is missing ordinary receipts,
+and137 is exporter status. Fifteen completed real-fix controls lack a complete
+direct verifier verdict (13infrastructure/2incomplete), rather than the
+earlier proposed10. The later147-entry batch covers the incomplete direct
+rows; the16 infrastructure rows remain separately classified, including
+pair101's import failure. Missing source-zero site correspondence, normalized
+bodies after import failures and22 absent new-version inputs remain exact
+limits. No new run is requested here; USECASE2261–2275 already cover the
+batched replay, host self regression and retained inet provider load.
+Paper work is suspended under operator11:24; result data and todo progress
+only. Resume this finite review on delivery of those substantive records.
+
 Update: the serial compatibility framing includes the full output tar archive.
 VERIFY recovered its kernel.log and partial .loads-*.csv locally, so those
 log exports below are already resolved. Real-fix guest OOM killed seven
@@ -13,7 +33,7 @@ setting is changed.
 New exact data request: export the existing projection.json and
 current-admission/result.json for commits8f4a16200785f49cf02c5b71bdfe7a9dab63f23a
 (__sched_fork),9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1(get_data), and
-a9a532d35ebbdd5e6f604019c48fa007f098df04(prep_new_page), plus their recorded
+a9a532d35ebbdd5e6f604019c48fa007f098df04(bpf_bprintf_prepare), plus their recorded
 change.patch.gz if retained. Those files were copied into
 raw/real-fixes-retained-20261122 by1938's retention_inputs; otherwise read
 their original retained input record. Preserve the projection kernel/source

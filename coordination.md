@@ -1,13 +1,22 @@
 # will verify tree
 
-VERIFY actual lane stop: no new evidence after f530872fc1. The existing
-agent-loop.sh documents touch <lane>/STOP as its stop mechanism; VERIFY has
-created /workspaces/.agent-state/ebpfos-lanes/VERIFY/STOP so automatic turns
-cease instead of repeatedly reporting unchanged results. Resume on delivery
-of the retained provider/projection/self records named in
-experiments/obligations/site-provenance-20261123/review-next-handoff.md, or a
-new substantive task. Published counts and all frozen artifacts stay as
-recorded; no additional verification/measurement job was run to fill time.
+VERIFY 11:15 delivery assessment completed2bad6a6d58, followup-review-1115.
+Three retained projections map exact producer contexts to visited source
+prefixes: pair96 added storePC9 has0/0 emitted-note delta; pair98 oldPC53
+and new65–68 reach their changed conditions, while A atPC0/source0 keeps its
+delta open; pair101 is bpf_bprintf_prepare, oldPC64 reaches helpers.c848 and
+refuses R2 mem_or_null, new has .str.9291 import-2/processed0 and no normalized
+body. Primary103pairs remain1observed-zero/102open. Transported logs agree
+with serial archive members. Real normal phases20completed/3unfinished/
+145unstarted; direct147incomplete is separate from148missing normal receipts.
+Exporter137 is a return code. Legitimate Native phases12completed/2unfinished;
+OOM kills8real/3legitimate. Final jobs1225report/1226controls121pass on
+14b7906785, allCC/LD/AR0/0/0; no guest, producer or compile this turn.
+Operator11:24 suspended paper edits; draft/numbers.tex stay unchanged.
+The lane's existing STOP marker remains set. Resume on USECASE2261–2273
+batched147-entry delivery or2274self/2275provider results, or a substantive
+new task. The16 direct infrastructure rows and22 absent new inputs retain
+explicit gaps beside the147-entry replay; no repeated wait-only turns.
 
 VERIFY 09:00 retained-correction result: corrected-0900 plus field-prefix-1213
 published7939f3ff83. All18 originally rejected/open legitimate comparisons
