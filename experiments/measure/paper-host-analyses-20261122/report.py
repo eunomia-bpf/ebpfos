@@ -848,7 +848,7 @@ def component_application_results(out,tree,manifest):
     def arm(record):
         root=tree/'raw/driver-upgrade'/record['run']
         identity=dict(image=record['image'],run=record['run'])
-        result=json.loads((root/'result.json').read_text())
+        result=switch_record(root,'result.json')
         clients=json.loads((root/'host-results.json').read_text())
         rows=[];unpublished=[]
         for transaction in result['transactions']:
@@ -878,15 +878,23 @@ def component_application_results(out,tree,manifest):
         host,memory=guest_context(root,identity,'guest')
         for name in ('host-results.json','contention.json','upgrade-markers.json'):
             (out/(record['image']+'-'+name+'.gz')).write_bytes(gzip.compress((root/name).read_bytes()))
+        missing=[]
+        for name in record.get('extra_files',[]):
+            source=root/name
+            if not source.exists():missing.append(str(source));continue
+            destination=out/(record['image']+'-'+name)
+            if source.suffix=='.gz':shutil.copyfile(source,destination)
+            else:destination.with_name(destination.name+'.gz').write_bytes(gzip.compress(source.read_bytes()))
         return rows,unpublished,applications,host,memory,dict(**identity,keys_checked=clients['keys_checked'],
             mismatched_keys=len(clients['mismatched_keys']),errors=len(clients['errors']),
-            http_continuity_failures=clients['http_continuity_failures'])
+            http_continuity_failures=clients['http_continuity_failures']),missing
     with thread_map(arm,arms)as values:results=list(values)
     for name,index in (('publications',0),('unpublished',1),('applications',2),('memory',4)):
         write_csv(out/(name+'.csv'),[row for result in results for row in result[index]])
     write_csv(out/'host.csv',[result[3]for result in results])
     write_csv(out/'integrity.csv',[result[5]for result in results])
-    return dict(arms=len(results),scope='One real-application window per image; actual trusted tier, unpublished entries and host contention retained')
+    return dict(arms=len(results),missing_extra_files=[p for result in results for p in result[6]],
+        scope='One real-application window per image; actual trusted tier, unpublished entries and host contention retained')
 
 
 def site_export(out,tree,run,manifest=None):

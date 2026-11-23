@@ -1,0 +1,20 @@
+{
+  "arms": [
+    {
+      "image": "aot",
+      "run": "20261123-ext4-two-compositions-aot-captured-body",
+      "extra_files": [
+        "witness.json",
+        "guest-output.tar.gz",
+        "guest-serial.log.gz",
+        "guest-command.json.gz",
+        "guest-memory.json.gz",
+        "guest-export.json.gz",
+        "inputs.json"
+      ]
+    }
+  ],
+  "job": 2400,
+  "kernel": "c6426300d8",
+  "scope": "Untimed actual body plus simultaneous composition and exposed inventory; no timing-gain claim"
+}
