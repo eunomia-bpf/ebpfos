@@ -1,0 +1,21 @@
+{
+  "entries": 2,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/abi-postopt/qualification/prepared",
+  "source": "retained whole-TU IR after ordinary LLVM argument promotion",
+  "execution": "unobserved; a focused Native guest is required",
+  "estimated_additional_bytes": 100663296,
+  "estimate_basis": "retained full extents_status TU uses49.8MB; two-root cut plus Source/provider records",
+  "volume_before": {
+    "total": 539980652544,
+    "used": 485825982464,
+    "free": 54137892864
+  },
+  "volume_after": {
+    "total": 539980652544,
+    "used": 485835153408,
+    "free": 54128721920
+  },
+  "image_build": false,
+  "backend_build": false,
+  "c_frontend_invocations": 0
+}
