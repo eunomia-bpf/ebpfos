@@ -145,6 +145,8 @@ def replay(config, tree, out, image, *, dry_run=False):
         commands.append(record)
     result = dict(image=image, plans=commands, dry_run=dry_run, build=False, producer=False,
                   unavailable=unavailable, retained_selection=selection,
+                  status='inputs_unavailable' if not requests else 'planned' if dry_run else 'replayed',
+                  guest=bool(commands) and not dry_run,
                   boundary='same retained objects; normal verify-only requests, no program execution')
     if not dry_run:
         (out / image).mkdir(parents=True, exist_ok=True)
@@ -594,7 +596,8 @@ def review(out, contracts, deliveries=None):
     for record in records:
         before = [old for old in records if old['id'] == record.get('baseline', 'original') and old['image'] == record['image']]
         schema = before[0]['submitted_inputs'][0] if len(before) == 1 and len(before[0]['submitted_inputs']) == 1 else None
-        enriched.append(dict(record, boundary_table=contracts, schema_input=schema))
+        table = contracts.get('functions', {}).get(record['origin']['function'], {}) if 'functions' in contracts else contracts
+        enriched.append(dict(record, boundary_table=table, schema_input=schema))
     records = enriched
     with ProcessPoolExecutor(max_workers=min(len(records), os.cpu_count() or 1) or 1) as pool:
         programs = list(pool.map(program_report, records))
@@ -611,7 +614,8 @@ def review(out, contracts, deliveries=None):
                 fields = ('insns', 'btf', 'func_info', 'line_info', 'native_seqs', 'trusted_stack_sizes', 'ebpfos_field_accesses', 'attach_btf_id', 'prog_flags')
                 identical = (bool(old.get('insns')) and bool(old.get('btf')) and bool(old.get('func_info'))
                              and all(field in old and field in new and old[field] == new[field] for field in fields))
-            result = compare_sites(before, after, contracts, identical=identical)
+            table = contracts.get('functions', {}).get(after['origin']['function'], {}) if 'functions' in contracts else contracts
+            result = compare_sites(before, after, table, identical=identical)
         results.append(dict(id=after['id'], family=after.get('family', 'case2'),
                             baseline=after.get('baseline', 'original'), image=after['image'], normal_verdict=after['verdict'], **result))
     return dict(report_only=True, programs=programs, versions=results,
