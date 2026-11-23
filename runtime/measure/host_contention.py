@@ -13,6 +13,114 @@ def trace_lossless(statistics):
     return retained_trace_lossless(statistics)
 
 
+def guest_loader_capture(output, moment, bpftool, transaction=None):
+    """Read the frozen guest interfaces; missing inventories remain partial."""
+    import csv
+    from concurrent.futures import ThreadPoolExecutor
+    root=output/moment;root.mkdir(parents=True,exist_ok=True)
+    if moment=='before':
+        package=output/'package';package.mkdir(exist_ok=True)
+        for name in ('files.json','entries.json','image.tsv','functions.tsv','operations.tsv','catalog.json','catalog.json.gz'):
+            source=Path('/switch')/name
+            if source.is_file() and not (package/name).exists():os.link(source,package/name)
+        for name in ('publish-package.json','unlink-package.json'):
+            source=Path('/switch')/name
+            if source.is_file() and not (output/name).exists():os.link(source,output/name)
+    records=[]
+    def command(name, argv=None, source=None, value=None, stat_source=None, link_source=None):
+        path=root/name;path.parent.mkdir(parents=True,exist_ok=True)
+        begin=time.monotonic_ns();rc=0;error=b''
+        try:
+            if argv is not None:
+                done=subprocess.run(list(map(str,argv)),capture_output=True)
+                data,error,rc=done.stdout,done.stderr,done.returncode
+            elif source is not None:data=Path(source).read_bytes()
+            elif stat_source is not None:data=str(Path(stat_source).stat().st_ino).encode()
+            elif link_source is not None:data=os.readlink(link_source).encode()
+            else:data=value
+        except OSError as failure:
+            data=b'';error=str(failure).encode();rc=failure.errno or 1
+        end=time.monotonic_ns();path.write_bytes(data)
+        path.with_name(path.name+'.stderr').write_bytes(error)
+        return dict(moment=moment,file=str(path.relative_to(output)),
+            command=json.dumps(list(map(str,argv))) if argv is not None else
+                'read '+str(source) if source else 'stat '+str(stat_source) if stat_source else
+                'readlink '+str(link_source) if link_source else 'observed value',
+            rc=rc,read_begin_ns=begin,read_end_ns=end,missing_reason=error.decode(errors='replace') if rc else '')
+    def batch(jobs):
+        with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+            records.extend(pool.map(lambda job:command(**job),jobs))
+    records.append(command('links.begin.json',[bpftool,'-j','link','show']))
+    batch([dict(name='programs.json',argv=[bpftool,'-j','prog','show']),
+           dict(name='maps.json',argv=[bpftool,'-j','map','show']),
+           dict(name='modules.txt',source='/proc/modules'),dict(name='kallsyms.txt',source='/proc/kallsyms')])
+    def parsed(name):
+        try:
+            data=json.loads((root/name).read_text())
+            return data if isinstance(data,list) else [data]
+        except (OSError,ValueError):return []
+    programs=parsed('programs.json');links=parsed('links.begin.json')
+    policies={row.get('prog_id') for row in links if row.get('type')=='kernel_rule'}
+    maps={identity for row in programs for identity in row.get('map_ids',[])}
+    batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])
+           for identity in policies if identity is not None]+
+          [dict(name='maps/'+str(identity)+'.json',argv=[bpftool,'-j','map','dump','id',identity]) for identity in sorted(maps)])
+    jobs=[];pids=set()
+    scope=Path('/sys/fs/cgroup')
+    for group in [scope,*scope.glob('*')]:
+        if not group.is_dir():continue
+        relative=str(group.relative_to(scope))
+        for name in ('cgroup.procs','cgroup.threads'):
+            jobs.append(dict(name='scope/'+relative+'/'+name,source=group/name))
+        jobs.append(dict(name='scope/'+relative+'/inode.txt',stat_source=group))
+        try:pids.update(map(int,(group/'cgroup.procs').read_text().split()))
+        except (OSError,ValueError):pass
+    for process in Path('/proc').glob('[0-9]*'):
+        try:
+            if (process/'comm').read_text().strip()=='image-link':
+                pids.add(int(process.name))
+                jobs.append(dict(name='publisher-command-'+process.name+'.txt',source=process/'cmdline'))
+        except OSError:pass
+    for pid in sorted(pids):
+        process=Path('/proc')/str(pid)
+        jobs.append(dict(name='scope/process-'+str(pid)+'.cgroup',source=process/'cgroup'))
+        for task in (process/'task').glob('[0-9]*'):
+            for name in ('stack','status','wchan'):
+                jobs.append(dict(name='tasks/'+str(pid)+'/'+task.name+'/'+name,source=task/name))
+        for fd in (process/'fd').glob('*'):
+            try:target=os.readlink(fd)
+            except OSError:continue
+            if 'bpf' in target:
+                jobs.append(dict(name='fdinfo/'+str(pid)+'/'+fd.name,source=process/'fdinfo'/fd.name))
+                jobs.append(dict(name='fdinfo/'+str(pid)+'/'+fd.name+'.link',link_source=fd))
+    for module in Path('/sys/module').glob('*'):
+        if (module/'refcnt').exists():jobs.append(dict(name='module-refcnt/'+module.name,source=module/'refcnt'))
+    if moment=='before':
+        for source in Path('/sys/kernel/btf').glob('*'):
+            jobs.append(dict(name='../btf/'+source.name,source=source))
+    trace=Path('/sys/kernel/tracing')
+    if (trace/'tracing_on').exists():
+        jobs.append(dict(name='trace/trace',source=trace/'trace'))
+        for stats in trace.glob('per_cpu/cpu*/stats'):
+            jobs.append(dict(name='trace/'+str(stats.relative_to(trace)),source=stats))
+    if transaction:jobs.append(dict(name='transaction.json',source=transaction))
+    batch(jobs)
+    records.append(command('links.end.json',[bpftool,'-j','link','show']))
+    state=dict(providers=[dict(id='bpf_prog:'+str(row['id']),resident=True,program_id=row['id'],observed=row)
+                          for row in programs if 'id'in row],
+        observation_limit='Partial exposed interfaces only; no complete runnable/dependency/reference/journal inventory or coherent snapshot is asserted',
+        observations=dict(moment=moment,links_begin=moment+'/links.begin.json',links_end=moment+'/links.end.json',
+                          begin_ns=records[0]['read_begin_ns'],end_ns=records[-1]['read_end_ns']))
+    if moment in ('before','live'):
+        (output/('publish-state.json' if moment=='before' else 'unlink-state.json')).write_text(json.dumps(state,indent=2)+'\n')
+    index=output/'capture-index.csv';existed=index.exists()
+    with index.open('a',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(records[0]))
+        if not existed:writer.writeheader()
+        writer.writerows(records)
+    return dict(moment=moment,reads=len(records),errors=sum(row['rc']!=0 for row in records),report_only=True)
+
+
 def guest_program_snapshot(program_id=None, jit_details=False):
     """Read upstream BPF program run counters; this neither loads nor executes code."""
     import ctypes as C
@@ -747,6 +855,10 @@ if __name__ == '__main__':
     parser.add_argument('--cohort', type=Path, action='append')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--guest-bpf-stats', action='store_true')
+    parser.add_argument('--guest-loader-capture',action='store_true')
+    parser.add_argument('--moment',choices=('before','live','rollback'))
+    parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
+    parser.add_argument('--transaction',type=Path)
     parser.add_argument('--guest-jit-details',action='store_true')
     parser.add_argument('--program-id',type=int)
     parser.add_argument('--function-type-id',type=int)
@@ -761,7 +873,10 @@ if __name__ == '__main__':
     parser.add_argument('--perf-guest-mode',choices=('cycles','exits'),default='cycles')
     parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
-    if args.perf_report:
+    if args.guest_loader_capture:
+        if args.dry_run:print(json.dumps(dict(moment=args.moment,report_only=True,guest_reads=False)))
+        else:print(json.dumps(guest_loader_capture(args.output,args.moment,args.bpftool,args.transaction)))
+    elif args.perf_report:
         if args.dry_run:print(json.dumps(dict(report_only=True,guest=False,output=str(args.output))))
         else:
             observer=PerfGuestTrace(args.output,args.perf_probe,args.perf_library_path,args.perf_guest_mode)

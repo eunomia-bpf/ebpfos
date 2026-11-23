@@ -322,8 +322,10 @@ echo baseline-complete > /output/complete
 
 
 def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False,
-                       measured_window=False):
+                       measured_window=False, captures=None):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
+    captures=captures or dict(before='',live='',rollback='')
+    child=captures['live']+'/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done'
     return f'''
 (
  while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
@@ -344,8 +346,9 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
     $bb mkdir -p "$group"
     scope="--cgroup $group"
    fi
+   {captures['before']}
    {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata $scope "$plan" -- \
-    $bb sh -c '/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done' sh "$round" "$rule" \
+    $bb sh -c {shlex.quote(child)} sh "$round" "$rule" \
     > /output/link-$round-$rule.log 2>&1 &
    pids="$pids $!"
   done
@@ -382,7 +385,12 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
   fi
   $bb sleep {hold}
   $bb touch /output/release-$round
-  for pid in $pids; do wait "$pid"; echo $? >> /output/rule-rc-$round; done
+  for pid in $pids; do
+   if wait "$pid"; then echo 0; else echo $?; fi >> /output/rule-rc-$round
+  done
+  for rule in $($bb seq 1 {rules}); do
+   {captures['rollback'] or ':'}
+  done
   snapshot rollback-$round
   echo "CS2_SWITCH rollback $round" > /dev/console
  done
@@ -427,8 +435,14 @@ done
         script=script.replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit',
             'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
     if a.package:
+        captures=None
+        if getattr(a,'capture_loader',False):
+            from experiments.perf.attribution.applications import loader_capture_command
+            captures={moment:loader_capture_command(a.package.parent.name,a.image,a.run,moment,
+                '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
+                '$1-$2' if moment=='live' else '$round-$rule') for moment in ('before','live','rollback')}
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window))
+            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures))
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
     else:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
@@ -563,6 +577,7 @@ def main():
     parser.add_argument('--peer-package', type=Path, help='second composition on the peer HTTP server')
     parser.add_argument('--workload-disk', type=Path, help='existing ext4 workload data, QEMU snapshot writes only')
     parser.add_argument('--scope-pair', action='store_true')
+    parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
     parser.add_argument('--rules', type=int, default=1)
     parser.add_argument('--switch-rounds', type=int, default=3)
     parser.add_argument('--switch-hold', type=int, default=5)
@@ -625,6 +640,10 @@ def main():
         for prefix,package in (('switch',a.package),('peer-switch',a.peer_package)):
             if package:
                 files.update({prefix+'/'+name:Path(source) for name,source in json.loads((package/'files.json').read_text()).items()})
+        if getattr(a,'capture_loader',False):
+            from experiments.perf.attribution.applications import loader_capture_files
+            files.update(loader_capture_files(a.tree,a.package,out,
+                '/sys/fs/cgroup/nginx-selected' if a.scope_pair else 'global'))
     if a.map_create_package:
         from importlib import import_module
         case=import_module('experiments.usecases.uc1-specialized.application_cases')

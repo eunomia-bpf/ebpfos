@@ -12,6 +12,7 @@ import gzip
 import json
 import os
 import re
+import shlex
 import statistics
 import struct
 from concurrent.futures import ThreadPoolExecutor
@@ -322,6 +323,29 @@ def measurement_files(tree, out):
     return dict(python_runtime_files(), **{
         'measure-observations.py':ROOT/'runtime/measure/host_contention.py',
         'definition-programs.json':definitions})
+
+
+def loader_capture_files(tree, package, output, scope='global'):
+    """Stage the retained bpftool and metadata, with no tool build."""
+    binary=tree/'build/tools/bpf/bpftool/bpftool'
+    files={'usr/local/bin/bpftool':binary}
+    files.update(runtime_dependencies(files,()))
+    for name in ('files.json','entries.json','catalog.json','catalog.json.gz'):
+        path=package/name
+        if path.exists():files['switch/'+name]=path
+    for operation in ('publish','unlink'):
+        path=output/(operation+'-package.json')
+        path.write_text(json.dumps(dict(id=package.parent.name+'/candidate',scope=scope,
+            files=str(package/'files.json'),evidence_basis='Actual retained package; exposed guest inventories are partial'),indent=2)+'\n')
+        files['switch/'+path.name]=path
+    return files
+
+
+def loader_capture_command(label, image, run, moment, transaction, sequence=''):
+    root='/output/capture/'+label+'/'+image+'/'+run
+    return ('/usr/bin/python3.12 /measure-observations.py --guest-loader-capture --moment '+moment+
+            ' --output '+shlex.quote(root)+('/"'+sequence+'"' if sequence else '')+
+            ' --transaction '+transaction+'\n')
 
 
 def application_files(directory, apps, database, *, postgres_tools=()):

@@ -412,5 +412,69 @@
     },
     "compiler_invocations": 0,
     "scope": "Retained ELF metadata serialization; comparisons report observations, not admission"
-  }
+  },
+  "capture_commands": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-two-compositions-native-captured",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--scope-pair",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--switch-rounds",
+        "1",
+        "--switch-hold",
+        "5",
+        "--switch-wait",
+        "5",
+        "--measured-window",
+        "--capture-loader"
+      ],
+      "dry_run_returncode": 0
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-two-compositions-aot-captured",
+        "--image",
+        "aot",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--scope-pair",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--switch-rounds",
+        "1",
+        "--switch-hold",
+        "5",
+        "--switch-wait",
+        "5",
+        "--measured-window",
+        "--capture-loader"
+      ],
+      "dry_run_returncode": 0
+    }
+  ]
 }
