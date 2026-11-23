@@ -393,7 +393,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines, projected_note_delta
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -425,6 +425,18 @@ def provenance_controls():
         else:
             raise AssertionError('ambiguous or missing complete producer context must remain unresolved')
     rows.append(dict(case='site-retained-reverse-projection-context',result='pass',detail='exact complete hunks recover both compiled coordinates with earlier reverse shifts; ambiguous/absent context stays unresolved'))
+    fixed = dict(side='after',file='unit.c',line=2,source='changed();',hunk=1)
+    note = dict(instruction=1,option='C',source=dict(file='unit.c',line=99))
+    old = dict(log_level=15,verdict='verified',sites=[])
+    new = dict(log_level=15,verdict='rejected',sites=[note])
+    prefix = dict(paired_prefix_hunks=[1],unresolved_note_sources=[],halves=[
+        dict(notes=[],reached_changed=[],reached_context=[fixed]),
+        dict(notes=[dict(fixed_lines=[fixed])],reached_changed=[fixed],reached_context=[])])
+    observed = projected_note_delta(old,new,prefix,[fixed])
+    assert observed['status']=='observed_prefix' and observed['added'][0]['source']['line']==2
+    assert observed['added'][0]['source']['compiled_location']['line']==99
+    assert projected_note_delta(old,new,dict(prefix,unresolved_note_sources=[dict(option='A',instruction=0)]),[fixed])['status']=='open'
+    rows.append(dict(case='site-projected-prefix-note-delta',result='pass',detail='reached refusal prefix retains changed-line notes and original coordinates; source-zero notes retain an open delta'))
     assert source_path('/project/old/source/mm/unit.c',{'mm/unit.c'}) == 'mm/unit.c'
     assert source_path('/project/old/source/mm/unit.c',{'other.c'}) == '/project/old/source/mm/unit.c'
     rows.append(dict(case='site-source-path-namespace',result='pass',detail='producer source prefix is normalized only to an existing Git path'))
