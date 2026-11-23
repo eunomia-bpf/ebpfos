@@ -761,6 +761,12 @@ def compare_sites(before, after, contracts=None, *, identical=False):
             # Numeric/control order alone does not establish successful
             # acquisition, same-object pairing or release on every exit.
             pending.append(dict(kind='boundary_protocol', contract=protocol.get('id'), reason='same-object success/release and all-path protocol proof is required'))
+    for failure in failures:
+        if not failure['kind'].startswith('normal_verifier'):
+            failure['required_contract_update'] = dict(
+                kind=failure['kind'], original_entry=failure.get('contract') or failure.get('event',{}).get('contract'),
+                site=failure.get('site') or failure.get('source') or failure.get('event',{}).get('source'),
+                reason='an explicit replacement premise with its source and witness is required; this report grants no exception')
     return dict(status='rejected' if failures else 'open' if pending else 'accepted', failures=failures,
                 pending=pending, covered=covered, report_only=True,
                 boundary='standalone original-site policy; stock counterfactual and functional safety remain separate')
