@@ -149,6 +149,7 @@ def release_units(tree, prefixes, releases, out, *, jobs):
     def one(path):
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
         folder=out/'candidate-units'/path
+        folder.mkdir(parents=True,exist_ok=True)
         try:
             return proposal(tree, recipe, sources[path], folder,
                             source=Path(chosen[path]['source']), lower_only=True, codegen_options=())

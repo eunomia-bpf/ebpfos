@@ -348,6 +348,23 @@ def test_composition_release_supplies_all_changed_private_providers(tmp_path, mo
     result = module.release_units(tree, ['/fs/demo/'], ['v6.16'], out, jobs=2)
     records = dict(csv.reader(result.read_text().splitlines()[1:], delimiter='\t'))
     assert '/absent/private.bc' in records['private']
+    # One extractor crash records the affected declaration/member while the
+    # independent TU keeps its proposed provider, never its baseline body.
+    import subprocess
+    def failed_lower(tree,recipe,names,work,**kwargs):
+        if names==['first']:
+            (work/'frontend.log').write_text('invalid source function declaration type: typedef_fixture\n')
+            raise subprocess.CalledProcessError(2,['units','--input','a.bc'])
+        return lower(tree,recipe,names,work,**kwargs)
+    monkeypatch.setattr(source_proposal,'prepare',failed_lower)
+    result=module.release_units(tree,['/fs/demo/'],['v6.16'],out,jobs=2)
+    records=dict(csv.reader(result.read_text().splitlines()[1:],delimiter='\t'))
+    assert '/unemitted/first.bc' in records['first']
+    assert records['private'].endswith('candidate-units/fs/demo/b.c/private.bc')
+    receipt=json.loads((out/'candidate-units/fs/demo/a.c/producer-error.json').read_text())
+    assert receipt['returncode']==2 and receipt['stage']=='producer_error'
+    rows=json.loads((out/'release-selection.json').read_text())['producer_results']
+    assert {r['function']:r['stage'] for r in rows}=={'first':'producer_error','private':'compiled'}
 
 
 # The probe must not wait on a lease its own ancestor holds: declare it, skip
