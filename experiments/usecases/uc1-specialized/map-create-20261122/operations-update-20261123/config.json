@@ -29,5 +29,45 @@
   "queue": {
     "job": "2052",
     "receipt": "/workspaces/store/queue/job-2052/trials/1795411143517667317/receipt.json"
-  }
+  },
+  "package_repair_jobs": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-map-markers-native",
+        "--image",
+        "native",
+        "--switch-catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operation-component/component/catalog.json",
+        "--switch-current",
+        "switch-operations"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-map-markers-native-20261123.log"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-map-markers-aot",
+        "--image",
+        "aot",
+        "--switch-catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operation-component/component/catalog.json",
+        "--switch-current",
+        "switch-operations"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-map-markers-aot-20261123.log"
+    }
+  ]
 }

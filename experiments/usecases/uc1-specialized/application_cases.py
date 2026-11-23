@@ -1375,6 +1375,30 @@ def prepare_switch_operations(a):
                     for entry in entries if entry['target'] in targets]
         bound = a.tree/'raw/usecase-applications'/a.run/'bound'
         compiler = a.tree/'compiler'
+        # An image census entry has its body and private callees, but no
+        # operations-map marker. Pass its retained IR through the existing
+        # component packager before target rebinding; operations.tsv alone
+        # cannot cause libbpf to prepare an absent map.
+        from runtime.link.pipeline import run
+        packaged = bound.parent/'packaged'
+        packaged.mkdir(parents=True, exist_ok=True)
+        tables = {table['symbol']:table for component in catalog.list()
+                  for table in component.get('operations_tables', [])}
+        for index, entry in enumerate(selected):
+            entry_tables = {}
+            for binding in entry['operations_bindings']:
+                table = dict(tables[binding['table']])
+                for key in ('marker','native_section','native_offset'):
+                    if key in binding:
+                        table[key] = binding[key]
+                entry_tables[table['symbol']] = table
+            description = packaged/f'component-{index}.json'
+            description.write_text(json.dumps(dict(members=[entry['program']],
+                entry_points=[entry['program']], operations_tables=list(entry_tables.values())))+'\n')
+            output = packaged/f'component-{index}.bc'
+            run(packaged, f'component-{index}', [str(compiler/'native-component'), '--ir',
+                str(description), entry['load_ir'], str(output)])
+            entry['load_ir'] = str(output)
         resolver = TargetBindings(image, census=compiler/'census-unit', ids=compiler/'koperation-ids')
         bind(selected, resolver, bound, codegen=compiler/'bpf-codegen',
              source_invariants=True, bind_pools=True)
