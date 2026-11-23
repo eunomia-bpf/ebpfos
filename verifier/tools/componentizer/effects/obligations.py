@@ -295,7 +295,8 @@ def main(argv=None):
         result = (self_census(base / spec["root"]) if spec.get("self_census")
                   else review(base / spec["root"], contracts, spec.get("deliveries")))
         if spec.get("fix_pairs"):
-            result['fix_note_deltas'] = fix_note_deltas(result, base / spec['fix_pairs'], Path('kernel').resolve())
+            result['fix_note_deltas'] = fix_note_deltas(result, base / spec['fix_pairs'], Path('kernel').resolve(),
+                base / spec['projections'] if spec.get('projections') else None)
             result['fix_note_totals'] = fix_note_totals(result['fix_note_deltas'])
         if spec.get('previous_review'):
             result['finding_causes'] = finding_causes(result, read(base / spec['previous_review']))

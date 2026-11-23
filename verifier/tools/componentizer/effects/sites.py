@@ -503,12 +503,94 @@ def align_fix_notes(report, changes, sources, side):
     return result, gaps
 
 
+def projected_lines(anchors, snapshots):
+    """Join retained patch hunks to their producer revision, entirely in memory.
+
+    Reverse projection starts with the fixed producer source. Each complete
+    new-side hunk must occur exactly once, including its context. Earlier
+    reverse hunks shift the old-side coordinates. No source tree is created
+    or modified, and patch offsets alone never establish correspondence.
+    """
+    mapped, shifts, ends = [], {}, {}
+    for hunk in sorted({row['hunk'] for row in anchors}):
+        rows = [row for row in anchors if row['hunk'] == hunk]
+        new = [row for row in rows if row['side'] == 'after']
+        old = [row for row in rows if row['side'] == 'before']
+        if not new or not old or len({row['file'] for row in rows}) != 1:
+            raise ValueError('both nonempty sides of one retained file hunk are required')
+        path = new[0]['file']
+        source = snapshots[path].splitlines()
+        block = [row['source'] for row in new]
+        starts = [i for i in range(len(source) - len(block) + 1) if source[i:i+len(block)] == block]
+        if len(starts) != 1 or starts[0] < ends.get(path, 0):
+            raise ValueError('complete new-side hunk has ambiguous, absent or overlapping producer context')
+        start = starts[0] + 1
+        for side, part, offset in (('after',new,0),('before',old,shifts.get(path,0))):
+            mapped.extend(dict(row, compiled_line=start+offset+i) for i,row in enumerate(part))
+        shifts[path] = shifts.get(path,0) + len(old) - len(new)
+        ends[path] = starts[0] + len(block)
+    return mapped
+
+
+def projected_prefix(pair, before, after, kernel, directory):
+    """Assess reached source prefixes using existing producer receipts only."""
+    if directory is None or not (directory / pair['commit']).is_dir():
+        return None
+    root = directory / pair['commit']
+    result = dict(record=str(root), boundary='visited fixed-line prefixes; emitted-note coverage and bug attribution remain separate')
+    try:
+        projection = read(root/'projection/projection.json')
+        admission = read(root/'current-admission/result.json')
+        if (projection.get('direction') != 'reverse' or projection.get('status') != 'projected' or
+                admission.get('commit') != pair['commit'] or admission.get('projection') != projection or
+                not any(a.get('applied') and a.get('returncode') == 0 for a in projection.get('attempts',[]))):
+            raise ValueError('matching successful reverse projection and current-admission receipts are required')
+        packaged = {row['version']+'/'+row['guest_label'] for row in admission['observations'] if row.get('stage') == 'packaged'}
+        for side,report in (('old',before),('new',after)):
+            variant = report['origin']['variant'].split('/current-admission/')[-1]
+            if side+'/'+variant not in packaged or report['origin'].get('commit') != pair['commit']:
+                raise ValueError('retained program variant does not match a packaged projection observation')
+        patch = gzip.decompress((root/'change.patch.gz').read_bytes()).decode()
+        anchors = patch_lines(patch,context=True)
+        paths = {row['file'] for row in anchors}
+        if not paths <= set(projection['files']):
+            raise ValueError('patch paths are outside the recorded projection')
+        sources = {path:subprocess.run(['git','-C',str(kernel),'show',projection['kernel']+':'+path],
+                    check=True,capture_output=True,text=True).stdout for path in paths}
+        mapped = projected_lines(anchors,sources)
+        halves = []
+        for side,report in (('before',before),('after',after)):
+            def locate(site):
+                source = site.get('source') or {}
+                return [dict(row,instruction=site['instruction'],function=site.get('function')) for row in mapped
+                        if row['side']==side and source.get('file')==row['file'] and source.get('line')==row['compiled_line']]
+            reached = [row for site in report.get('reached_sources',[]) for row in locate(site)]
+            notes = [dict(instruction=site.get('instruction'),option=site.get('option'),source=site.get('source'),
+                          fixed_lines=[row for row in locate(site) if row['changed']],
+                          source_resolved=bool((site.get('source') or {}).get('line')))
+                     for site in report.get('sites',[])]
+            halves.append(dict(side=side,verdict=report.get('verdict'),instruction_stream=bool(report.get('instruction_stream')),
+                reached_changed=[row for row in reached if row['changed']],
+                reached_context=[row for row in reached if not row['changed']],notes=notes,
+                missing_record=report.get('comparison_input_error')))
+        paired = set(row['hunk'] for row in halves[0]['reached_changed']+halves[0]['reached_context']) & set(
+                     row['hunk'] for row in halves[1]['reached_changed']+halves[1]['reached_context'])
+        return dict(result,status='mapped',producer_kernel=projection['kernel'],direction='reverse',
+            patch_lines=mapped,halves=halves,paired_prefix_hunks=sorted(paired),
+            unresolved_note_sources=[dict(side=half['side'],**note) for half in halves for note in half['notes'] if not note['source_resolved']])
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as error:
+        return dict(result,status='open',reason=str(error))
+
+
 def fix_note_task(task):
-    pair, before, after, kernel = task
+    pair, before, after, kernel, projections = task
     result = dict(pair=pair['pair'], commit=pair['commit'], function=pair['function'],
                   image=after['image'], variant=after['id'], baseline=before['id'],
                   normal_before=before.get('verdict'), normal_after=after.get('verdict'),
                   prefix_notes_before=before.get('notes',[]),prefix_notes_after=after.get('notes',[]))
+    prefix = projected_prefix(pair,before,after,kernel,projections)
+    if prefix is not None:
+        result['projected_prefix'] = prefix
     if any(not report.get('instruction_stream') for report in (before, after)):
         return dict(result, status='open', reason='both retained normalized program listings are required', added=[], removed=[])
     try:
@@ -573,7 +655,7 @@ def fix_note_task(task):
         return dict(result, status='open', reason='retained fix source/record unavailable: ' + str(error), added=[], removed=[])
 
 
-def fix_note_deltas(result, pairs_path, kernel):
+def fix_note_deltas(result, pairs_path, kernel, projections=None):
     with Path(pairs_path).open() as stream:
         pairs = list(csv.DictReader(stream))
     programs = result.get('programs', [])
@@ -587,7 +669,7 @@ def fix_note_deltas(result, pairs_path, kernel):
         for after in candidates:
             before = [p for p in programs if p['id'] == after.get('baseline') and p['image'] == after['image']]
             if len(before) == 1:
-                tasks.append((pair, before[0], after, kernel))
+                tasks.append((pair, before[0], after, kernel, projections))
             else:
                 missing.append(dict(pair=pair['pair'], commit=pair['commit'], function=pair['function'], image=after['image'],
                                     status='open', reason='one matching retained old-version report is required', added=[], removed=[]))
@@ -658,6 +740,7 @@ def termination_evidence(specifications, base, destination):
         recovered = destination / 'retained-termination' / spec['id']
         recovered.mkdir(parents=True,exist_ok=True)
         controls = []
+        recovered_members = {}
         with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
             for member in archive:
                 name = member.name.removeprefix('./')
@@ -668,6 +751,7 @@ def termination_evidence(specifications, base, destination):
                 target = recovered / name
                 target.parent.mkdir(parents=True,exist_ok=True)
                 target.write_bytes(content)
+                recovered_members[name] = content
                 if name.startswith('objects/'):
                     for row in csv.reader(io.StringIO(content.decode(errors='replace'))):
                         if len(row) >= 7:
@@ -679,17 +763,38 @@ def termination_evidence(specifications, base, destination):
         origins = read(base / spec['origins'])
         verdicts = read(base / spec['verdicts'])
         by_entry = {int(row['entry'].split('-')[1]):row for row in controls}
+        begun = set(re.findall(rb'AOT load begin (\S+)',serial))
+        exports = []
+        if spec.get('exported_guest'):
+            # Independently transported completion files must agree with the
+            # serial payload, including the header-only aggregate loads.csv.
+            for path in sorted((base/spec['exported_guest']).rglob('*.gz')):
+                if path.name not in ('kernel.log.gz','export.rc.gz','launch.rc.gz','loads.csv.gz') and not re.fullmatch(r'\.loads-\d+\.csv\.gz',path.name):
+                    continue
+                member = 'objects/'+path.name[:-3] if path.parent.name == 'objects' else path.name[:-3]
+                content = gzip.decompress(path.read_bytes())
+                row = dict(path=str(path),member=member)
+                if member in recovered_members:
+                    row['matches_serial_member'] = content == recovered_members[member]
+                if member == 'objects/loads.csv':
+                    row['aggregate_data_rows'] = len(list(csv.DictReader(io.StringIO(content.decode()))))
+                exports.append(row)
         outcomes = []
         for origin in origins:
             original = by_entry.get(origin['entry'])
             direct = next((v for v in verdicts if (v['object'],v['program'],v['function']) ==
                            tuple(origin[key] for key in ('object','program','function'))),{})
+            started = origin['object'].encode() in begun
             outcomes.append(dict(id=origin['id'],object=origin['object'],function=origin['function'],
                                  original_control=original, direct_status=direct.get('status'),
+                                 normal_started=started,
+                                 normal_phase='completed' if original else 'started_uncompleted' if started else 'unstarted',
                                  cause='completed worker receipt' if original else 'worker completion receipt absent after guest OOM termination'))
         findings.append(dict(id=spec['id'],guest=str(guest),archive_source='retained serial RT_COMPONENT_RESULTS payload',
             exporter_returncode=int((recovered/'export.rc').read_text()),oom_kills=oom,
+            launch_returncode=int((recovered/'launch.rc').read_text()),transported_records=exports,
             slab_unreclaimable_pages=slabs,normal_control_rows=controls,versions=outcomes,
+            normal_phases={phase:sum(row['normal_phase']==phase for row in outcomes) for phase in ('completed','started_uncompleted','unstarted')},
             boundary='guest OOM kills and partial worker receipts are execution evidence, separate from queue success and verifier refusals'))
     return findings
 
@@ -904,7 +1009,11 @@ def review(out, contracts, deliveries=None):
 def write_review(destination, result):
     """Publish compact row tables alongside the complete evidence report."""
     (destination / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
-    for name, rows in [('versions', result['versions']), ('finding_causes', result.get('finding_causes', [])), ('fix_note_deltas', result.get('fix_note_deltas', []))] + [
+    for name, rows in [('versions', result['versions']), ('finding_causes', result.get('finding_causes', [])), ('fix_note_deltas', result.get('fix_note_deltas', [])),
+            ('termination_versions',[dict(guest=guest['id'],**row) for guest in result.get('termination_evidence',[]) for row in guest['versions']]),
+            ('projection_prefixes',[dict(pair=delta['pair'],commit=delta['commit'],side=half['side'],verdict=half['verdict'],**row)
+                for delta in result.get('fix_note_deltas',[]) for half in delta.get('projected_prefix',{}).get('halves',[])
+                for row in half['reached_changed']+half['reached_context']])] + [
             (name, [dict(image=p['image'], id=p['id'], **row) for p in result.get('programs', [])
                     for row in p.get(name, [])])
             for name in ('sites', 'writes', 'stack_reads', 'return_views', 'protocol_events', 'protocol_witnesses', 'reached_sources')]:

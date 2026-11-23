@@ -393,7 +393,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -411,6 +411,20 @@ def provenance_controls():
     assert aligned['sites'][0]['source']['compiled_location']['line'] == 99
     assert align_fix_notes(located,edits,{'unit.c':'value = lookup();\nvalue = lookup();\n'},'after')[1]
     rows.append(dict(case='site-fix-projected-source-alignment',result='pass',detail='unique complete source statement joins projected coordinates; duplicate statements stay open'))
+    projected = patch_lines('--- a/unit.c\n+++ b/unit.c\n@@ -1,3 +1,2 @@ entry\n head\n-old\n tail\n@@ -8,2 +7,3 @@ entry\n start\n+added\n end\n',context=True)
+    snapshots = {'unit.c':'prefix\nhead\ntail\nbetween\nstart\nadded\nend\n'}
+    actual = projected_lines(projected,snapshots)
+    assert next(row['compiled_line'] for row in actual if row['source']=='old') == 3
+    assert next(row['compiled_line'] for row in actual if row['source']=='start' and row['side']=='before') == 6
+    assert next(row['compiled_line'] for row in actual if row['source']=='added') == 6
+    for source in ('head\ntail\nhead\ntail\nstart\nadded\nend\n','head\nwrong\ntail\nstart\nadded\nend\n'):
+        try:
+            projected_lines(projected,{'unit.c':source})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('ambiguous or missing complete producer context must remain unresolved')
+    rows.append(dict(case='site-retained-reverse-projection-context',result='pass',detail='exact complete hunks recover both compiled coordinates with earlier reverse shifts; ambiguous/absent context stays unresolved'))
     assert source_path('/project/old/source/mm/unit.c',{'mm/unit.c'}) == 'mm/unit.c'
     assert source_path('/project/old/source/mm/unit.c',{'other.c'}) == '/project/old/source/mm/unit.c'
     rows.append(dict(case='site-source-path-namespace',result='pass',detail='producer source prefix is normalized only to an existing Git path'))

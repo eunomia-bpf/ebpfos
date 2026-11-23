@@ -1,0 +1,31 @@
+{
+  "site_review": {
+    "root": "real-fixes-phobos-20261123",
+    "deliveries": [
+      {
+        "image": "native",
+        "origins": "native/inputs/plan-000/origins.json.gz",
+        "verdicts": "native/load-000/verdict/verifications.json.gz",
+        "captures": "native/load-000/guest/run/verbose"
+      }
+    ],
+    "fix_pairs": "../../usecases/uc2-agent-self-change/real-bugs/pairs.csv",
+    "projections": "followup-phobos-20261123/projections",
+    "termination_records": [
+      {
+        "id": "real-fixes-native",
+        "guest": "native/load-000/guest",
+        "origins": "native/inputs/plan-000/origins.json.gz",
+        "verdicts": "native/load-000/verdict/verifications.json.gz",
+        "exported_guest": "../followup-phobos-20261123/guests/site-real-fixes-20261123"
+      },
+      {
+        "id": "legitimate-native",
+        "guest": "../legitimate-phobos-20261123/native/load-000/guest",
+        "origins": "../legitimate-phobos-20261123/native/inputs/plan-000/origins.json.gz",
+        "verdicts": "../legitimate-phobos-20261123/native/load-000/verdict/verifications.json.gz",
+        "exported_guest": "../followup-phobos-20261123/guests/site-legitimate-20261123"
+      }
+    ]
+  }
+}

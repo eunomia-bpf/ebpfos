@@ -2395,6 +2395,13 @@ Its source anchors can also match a unique direct constant assignment by
 BTF parameter name, complete field chain and literal value, within the
 patch's named function, with a visited store on each required side. Other
 hunks and ambiguous expressions retain their separate open status.
+Retained reverse-projection receipts also join complete patch contexts to
+the producer Git revision, in memory, to report visited changed/context
+lines even when a second normalized body is missing. Source-zero option
+notes retain an explicit alignment gap. Transported guest completion files
+are compared with their serial archive members; each ordinary load is
+listed as completed, started-uncompleted or unstarted, separately from its
+direct log15 verdict.
 [trace.py](../verifier/tools/componentizer/effects/trace.py) reads the frozen
 kernel's numeric normalized listing and source observations, keeping its
 expanded instruction indices separate from submitted ABI-marker indices.
