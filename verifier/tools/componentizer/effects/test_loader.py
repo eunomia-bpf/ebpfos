@@ -330,12 +330,13 @@ def boundary_controls():
     from verifier.tools.componentizer.effects.boundary import observe, order_witness, source_store_witnesses
     rows = []
     line = dict(side='after',file='unit.c',line=10,source='p->state.value = 0;',scope='void entry(struct object *p)',hunk=1,changed=True)
-    written = dict(function='entry',instruction=1,field_path=[['argument',1],['object','state',0,64],['state','value',0,32]],operation_term=['constant',0])
+    written = dict(function='entry',instruction=1,access_width=4,field_path=[['argument',1],['object','state',0,64],['state','value',0,32]],operation_term=['constant',0])
     program = dict(origin=dict(function='entry'),parameter_names={'entry':['p']},writes=[written],reached_sources=[dict(function='entry',instruction=1)])
     assert source_store_witnesses(program,[line],{'unit.c':line['source']},'after')[0]['instruction'] == 1
     assert not source_store_witnesses(dict(program,reached_sources=[]),[line],{'unit.c':line['source']},'after')
     assert not source_store_witnesses(program,[line],{'unit.c':line['source']+'\np -> state.value=0;'},'after')
     assert not source_store_witnesses(program,[dict(line,scope='void other(void)')],{'unit.c':line['source']},'after')
+    assert not source_store_witnesses(dict(program,writes=[dict(written,access_width=1)]),[line],{'unit.c':line['source']},'after')
     rows.append(dict(case='boundary-unique-visited-field-assignment',result='pass',detail='BTF parameter/field/literal anchors survive shifted source lines; duplicates, wrong scope and unvisited writes stay unresolved'))
     types = {1: dict(kind=1, name='u32', target=4),
              2: dict(kind=4, name='object', target=4, fields=[dict(name='counter', type=1, offset_bits=0)]),

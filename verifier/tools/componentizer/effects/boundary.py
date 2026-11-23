@@ -39,6 +39,8 @@ def source_store_witnesses(program, lines, snapshots, side):
             number = path[0][1]
             if number > len(names) or names[number-1] != parameter or any(len(field)!=4 for field in path[1:]):
                 continue
+            if len(path)<2 or (write.get('access_width') or 0)*8 != path[-1][3]:
+                continue  # A partial byte store does not implement a full C assignment.
             if tuple(field[1] for field in path[1:]) == fields and (write['function'],write['instruction']) in executed:
                 candidates.append(write)
         if len(candidates) == 1:
