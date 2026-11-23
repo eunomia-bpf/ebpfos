@@ -622,9 +622,49 @@ def request_results(out, tree, manifest):
         'Finite sequential phase ratios on a shared host are observations rather than causal speedup estimates.')
 
 
+def corun_results(out, tree, manifest):
+    plan=json.loads(manifest.read_text())
+    def arm(record):
+        root=tree/'raw/usecase-applications'/record['run'];raw=root/'run'
+        identity=dict(image=record['image'],arm=record['arm'])
+        data=json.loads((root/'switch-metrics.json').read_text())
+        build=json.loads((root/'build-metrics.json').read_text())
+        rows=[dict(**identity,application=name,metric=value['value'],unit=value['unit'],
+            errors=json.dumps(value['errors'],sort_keys=True)) for name,value in data['metrics'].items()]
+        publication=data['publication']
+        result=dict(**identity,build_seconds=build['wall_ns']/1e9,build_returncode=build['returncode'],
+            elf_returncode=build['elf_returncode'],library_bytes=build['library_bytes'],
+            linked_entries=publication['linked_entries'] if publication else 0,
+            restored_entries=publication['restored_entries'] if publication else 0,
+            actual_trusted=publication['loaded_programs']['trusted'] if publication else 0,
+            actual_verified=publication['loaded_programs']['verified'] if publication else 0,
+            build_start=float(gzip.decompress((raw/'build-start.uptime.gz').read_bytes()).split()[0]),
+            build_end=float(gzip.decompress((raw/'build-end.uptime.gz').read_bytes()).split()[0]))
+        overlaps=[]
+        for app in ('nginx','redis','database'):
+            start=float(gzip.decompress((raw/(app+'.client-start.gz')).read_bytes()).split()[0])
+            end=float(gzip.decompress((raw/(app+'.client-end.gz')).read_bytes()).split()[0])
+            overlaps.append(dict(**identity,application=app,client_start=start,client_end=end,
+                overlap_seconds=max(0,min(end,result['build_end'])-max(start,result['build_start']))))
+        host=json.loads((root/'contention.json').read_text())
+        result.update(host_load1_max=host.get('host_load1_max'),vcpu_wait_ms=host.get('host_vcpu_runqueue_wait_ms'))
+        memory=[]
+        for path in raw.glob('meminfo-*.gz'):
+            values=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
+                gzip.decompress(path.read_bytes()).decode(),re.M))
+            memory.append(dict(**identity,phase=path.name[:-3],**values))
+        return result,rows,overlaps,memory
+    with thread_map(arm,plan['arms']) as values:observed=list(values)
+    for index,name in enumerate(('results','services','overlap','memory')):
+        write_csv(out/(name+'.csv'),[row for value in observed for row in ([value[index]] if index==0 else value[index])])
+    return dict(arms=len(observed),successful_builds=sum(v[0]['build_returncode']==0 and v[0]['elf_returncode']==0 for v in observed),
+        scope='One Native/AOT concurrent-control and scoped-logic arm each. Frozen service windows/Redis '
+        'request counts and guest build parameters stay unchanged; overlap and tails are finite shared-host observations.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'corun-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -647,6 +687,8 @@ def main():
         summary = component_preparation_results(args.out, args.tree, args.run)
     elif args.mode == 'request-results':
         summary = request_results(args.out, args.tree, args.manifest)
+    elif args.mode == 'corun-results':
+        summary = corun_results(args.out, args.tree, args.manifest)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':

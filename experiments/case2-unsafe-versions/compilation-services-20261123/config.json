@@ -1,0 +1,30 @@
+{
+  "kernel": "c6426300d8",
+  "compilation": "installed GCC/make compile tracked libbpf",
+  "arms": [
+    {
+      "image": "native",
+      "arm": "control",
+      "run": "20261123-compilation-services-held-native",
+      "job": 2114
+    },
+    {
+      "image": "aot",
+      "arm": "control",
+      "run": "20261123-compilation-services-held-aot",
+      "job": 2115
+    },
+    {
+      "image": "native",
+      "arm": "logic",
+      "run": "20261123-compilation-services-logic-native",
+      "job": 2121
+    },
+    {
+      "image": "aot",
+      "arm": "logic",
+      "run": "20261123-compilation-services-logic-aot",
+      "job": 2122
+    }
+  ]
+}
