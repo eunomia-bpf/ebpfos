@@ -114,7 +114,11 @@
         "switch-run"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-case4-marker-trace-native-20261123.log"
+      "dry_run_log": "results/dry-case4-marker-trace-native-20261123.log",
+      "queue": {
+        "job": "2057",
+        "receipt": "/workspaces/store/queue/job-2057/trials/1795411470316561460/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -143,7 +147,11 @@
         "switch-run"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-case4-marker-trace-aot-20261123.log"
+      "dry_run_log": "results/dry-case4-marker-trace-aot-20261123.log",
+      "queue": {
+        "job": "2058",
+        "receipt": "/workspaces/store/queue/job-2058/trials/1795411471047902021/receipt.json"
+      }
     }
   ]
 }

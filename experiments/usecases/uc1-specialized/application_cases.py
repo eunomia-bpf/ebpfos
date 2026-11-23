@@ -825,6 +825,32 @@ def prepare_map_create(a):
     spans = import_module('experiments.usecases.component-composition.alternate').scan
     tree, out = a.tree.resolve(), a.map_create_out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if a.map_create_entry != 'map_create':
+        # The AOT syscall wrapper calls private compiled copies of __sys_bpf
+        # and map_create. Reuse the already captured one-line-fixed Source
+        # input and package its syscall holder, including those callees.
+        baseline = next(entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())
+                        if entry.get('target') == a.map_create_entry)
+        codegen = tree/'compiler/bpf-codegen'
+        facts = original_facts([baseline], codegen, out/'baseline-facts')
+        source = tree/'raw/case4-map-create-20261122/component/source.bc'
+        entries = proposal(tree, Path('kernel/bpf/.syscall.o.cmd'),
+            ['map_create', '__sys_bpf', a.map_create_entry], out/'component',
+            bitcode=source, targets=[a.map_create_entry], direct_call_closure=True,
+            codegen_options=('--source-invariants-from='+str(facts),))
+        results = {}
+        for image in ('native', 'aot'):
+            resolver = TargetBindings(tree/('inputs/'+image+'.vmlinux'),
+                census=tree/'compiler/census-unit', ids=tree/'compiler/koperation-ids')
+            bind([dict(entry, text_target=True) for entry in entries], resolver, out/image,
+                codegen=codegen, original_entries=[baseline], bind_pools=True, jobs=4)
+            results[image] = str(out/image/'files.json')
+        (out/'preparation.json').write_text(json.dumps(dict(packages=results, source_ir=str(source),
+            source_change='same approved one-line operations-map capability case',
+            publication_entry=a.map_create_entry, component_source_compilations=0,
+            image_build=False, publication='unobserved'), indent=2)+'\n')
+        print(json.dumps(results))
+        return
     path = 'kernel/bpf/syscall.c'
     original = (tree/'kernel'/path).read_text()
     _, begin, end = next(span for span in spans(original) if span[0] == 'map_create')
@@ -1456,6 +1482,8 @@ def main():
                    help='existing device readahead control, applied before files open')
     p.add_argument('--map-create-out', type=Path,
                    help='host evidence output or approved component-version directory')
+    p.add_argument('--map-create-entry', default='map_create',
+                   help='entry holding the approved map_create version; syscall holders reuse its retained Source IR')
     p.add_argument('--map-create-package', type=Path,
                    help='prepared native/aot package held globally while case4 runs')
     p.add_argument('--operations-trace', action='store_true',
