@@ -762,7 +762,7 @@ def identity_results(out,tree,run):
 
 def component_pair_results(out,tree,manifest):
     cohorts=json.loads(manifest.read_text())['cohorts']
-    windows=[];pairs=[];contexts=[];memories=[];receipts=[];comparisons=[];durations=[]
+    windows=[];pairs=[];contexts=[];memories=[];receipts=[];comparisons=[];durations=[];missing_queue_artifacts=[]
     def arm(item):
         cohort,row=item
         root=Path(row['raw']);identity={key:row[key]for key in ('image','cycle','variant')}
@@ -827,7 +827,10 @@ def component_pair_results(out,tree,manifest):
                     windows=len(values),median_ms=statistics.median(values),min_ms=min(values),max_ms=max(values)))
         request=Path('/workspaces/store/queue')/('job-'+str(cohort['job']))/'trials'/cohort['trial']
         for name in ('request.json','receipt.json','worker.log'):
-            (out/(cohort['image']+'-'+name+'.gz')).write_bytes(gzip.compress((request/name).read_bytes()))
+            source=request/name
+            if source.exists():
+                (out/(cohort['image']+'-'+name+'.gz')).write_bytes(gzip.compress(source.read_bytes()))
+            else:missing_queue_artifacts.append(str(source))
     with thread_map(arm,work)as values:
         for host,memory,receipt in values:contexts.append(host);memories.extend(memory);receipts.extend(receipt)
     for name,rows in (('windows',windows),('pairs',pairs),('comparisons',comparisons),
@@ -836,7 +839,8 @@ def component_pair_results(out,tree,manifest):
                   ['image','variant','metric','windows','median_ms','min_ms','max_ms'])
     return dict(windows=len(windows),pairs=len(pairs),clean_pairs=sum(
         r['clean']=='True'if 'clean'in r else r['image_returncode']=='0'and r['upstream_returncode']=='0'for r in pairs),
-        upstream_transactions=len(receipts),scope='All alternating pairs retained with host context; compilation/service cohorts have no switch-pause observer. Syscall wall and full switching-window response gaps, where present, are not isolated all-CPU pause measurements')
+        upstream_transactions=len(receipts),missing_queue_artifacts=missing_queue_artifacts,
+        scope='All alternating pairs retained with host context; compilation/service cohorts have no switch-pause observer. Syscall wall and full switching-window response gaps, where present, are not isolated all-CPU pause measurements')
 
 
 def component_application_results(out,tree,manifest):

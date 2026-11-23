@@ -33,3 +33,12 @@ fails is: read each dependent's `worker.log`, and only resubmit the empty ones.
 
 Traps and toolchain facts go in `docs/lessons.md`'s index; this file is the
 detail it points to.
+
+On 2026-11-23 Native cohort2396 became Done at21:04:42.939 and dependent
+host reader2412 started at21:04:43.138, before the completion callback had
+written2396's receipt.json. The reader failed on that missing transport
+attachment even though all twenty guest windows and ten pairs were complete.
+The receipt arrived afterwards. Pair-result transport now lists missing
+queue attachments explicitly and continues exporting actual experiment
+records; it does not invent a receipt or infer completion from the label.
+The same retained inputs can be exported again after the real receipt arrives.
