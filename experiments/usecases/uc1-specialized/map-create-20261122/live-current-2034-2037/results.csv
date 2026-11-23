@@ -1,0 +1,9 @@
+job,run,phase,returncode,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,loaded_verified,loaded_trusted,recorded_load_errors,unresolved_native_symbols,application_done,raw
+2034,20261123-case4-current-entry-native-same-filesystem,global_map_create,134,1,1,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native-same-filesystem/run
+2034,20261123-case4-current-entry-native-same-filesystem,operations,-22,0,0,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native-same-filesystem/run
+2035,20261123-case4-current-entry-native-mixed-filesystems,global_map_create,134,1,1,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native-mixed-filesystems/run
+2035,20261123-case4-current-entry-native-mixed-filesystems,operations,-22,0,0,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native-mixed-filesystems/run
+2036,20261123-case4-current-entry-aot-same-filesystem,global_map_create,134,1,1,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-aot-same-filesystem/run
+2036,20261123-case4-current-entry-aot-same-filesystem,operations,-22,0,0,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-aot-same-filesystem/run
+2037,20261123-case4-current-entry-aot-mixed-filesystems,global_map_create,134,1,1,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-aot-mixed-filesystems/run
+2037,20261123-case4-current-entry-aot-mixed-filesystems,operations,-22,0,0,0,0,0,0,0,1,0,,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-aot-mixed-filesystems/run

@@ -1,0 +1,5 @@
+{
+  "runs": 4,
+  "records": 8,
+  "scope": "Global map_create entry-link receipts, inner operations load receipts and application completion remain separate. No missing completion is promoted to success."
+}

@@ -1,0 +1,4 @@
+job,returncode,candidate_units,expected_source_functions,baseline_entries,diagnostic,CC,LD,AR,raw,candidate_raw
+1949,1,114,115,101,generated initstub line identity moved; linker missing member,0,0,0,/workspaces/store/queue/job-1949/trials/1795335583212613253,/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net
+2022,1,115,115,101,virtnet_free_queues: source type mismatch mutex_lock,0,0,0,/workspaces/store/queue/job-2022/trials/1795389685416263738,/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net
+2027,1,115,115,101,virtnet_free_queues: source type mismatch mutex_lock after declaration frontend capture,0,0,0,/workspaces/store/queue/job-2027/trials/1795390496265746576,/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net
