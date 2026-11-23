@@ -15,8 +15,9 @@ def guest(label):
     error=ctypes.get_errno()
     if address != ctypes.c_void_p(-1).value:
         libc.munmap(ctypes.c_void_p(address),4096)
-    environment=dict(PATH='/usr/bin:/usr/sbin:/bin:/sbin',LC_ALL='C',HOME='/tmp',
-        WINEDEBUG='-all',WINEPREFIX='/tmp/wine-'+label)
+    home=Path('/tmp/wine-user-'+label);home.mkdir(exist_ok=True)
+    environment=dict(PATH='/usr/bin:/usr/sbin:/bin:/sbin',LC_ALL='C',HOME=str(home),
+        WINEDEBUG='-all',WINEPREFIX=str(home/'prefix'))
     operations=[['reg.exe','import','Z:\\tmp\\case1.reg'],
                 ['reg.exe','query','HKCU\\Software\\eBPFOSCase1']]
     results=[];started=time.monotonic_ns()

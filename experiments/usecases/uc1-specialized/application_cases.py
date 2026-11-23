@@ -1260,6 +1260,16 @@ echo CASE_REALTIME_START > /dev/console''', 1)
                   dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048,
                        extra_qemu_args=disk_args(build_disk) if build_disk else ()),
                   30, files, script, timeout_seconds=600)
+    return summarize_switch_workload(a)
+
+
+def summarize_switch_workload(a):
+    out=a.tree/'raw/usecase-applications'/a.run
+    apps=('nginx','redis','database')
+    package=a.switch_package
+    probe=bool(package and a.switch_probe_file)
+    build_disk=a.build_data_disk
+    manifest=json.loads((out/'switch-workload.json').read_text())
     raw = out/'run'
     metrics = parse(raw, apps, 'postgres')
     if build_disk:
@@ -1285,7 +1295,8 @@ echo CASE_REALTIME_START > /dev/console''', 1)
                         receipt.get('linked_operations', 0) == receipt.get('restored_operations', 0)):
         raise ValueError('publication or withdrawal incomplete; raw retained')
     phases = ('before-publication', 'published', 'before-withdraw', 'after-withdraw') if package else (
-        'clients-started', 'midrun', 'after-withdraw')
+        ('clients-started','published','before-withdraw','after-withdraw') if build_disk else
+        ('clients-started', 'midrun', 'after-withdraw'))
     active = {}
     for phase in phases:
         active[phase] = {}
@@ -1659,7 +1670,7 @@ def main():
     p.add_argument('--switch-length',type=int,
                    help='specialize the operation entry length argument for the selected request class')
     p.add_argument('--dry-run', action='store_true')
-    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'request-prepare', 'request-run', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'request-prepare', 'request-run', 'switch-prepare', 'switch-run', 'switch-summarize', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
     a.map_create_out = a.map_create_out or a.tree/'raw/case4-map-create-20261122'
     if a.dry_run:
@@ -1694,6 +1705,9 @@ def main():
         return
     if a.action == 'switch-component':
         prepare_switch_component(a)
+        return
+    if a.action == 'switch-summarize':
+        summarize_switch_workload(a)
         return
     if a.action in ('switch-prepare', 'switch-run'):
         switch_workload(a, execute=a.action == 'switch-run')
