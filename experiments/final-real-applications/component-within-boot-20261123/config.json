@@ -157,9 +157,11 @@
         "--workload-disk",
         "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
         "--build-data-disk",
-        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4"
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--capture-loader"
       ],
-      "retry3_status": "prepared; wait for closed-record compression/Native producer to avoid host contention"
+      "retry3_status": "prepared; wait for closed-record compression/Native producer to avoid host contention",
+      "retry3_capture": "before/bootstrap-live/rollback outside all timed segments"
     },
     {
       "component": "ext4",
@@ -188,8 +190,33 @@
         "--build-data-disk",
         "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4"
       ],
-      "status": "Native2410 writer ABI diagnosis first",
-      "after_successful_completed_gap": 2411
+      "status": "prepared; Native2445 passed; full Native producer and measured space pending",
+      "after_successful_completed_gap": 2411,
+      "fixed_command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-within-boot-native-pointer-fields",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--within-boot-switches",
+        "10",
+        "--segment-seconds",
+        "30",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--capture-loader"
+      ]
     }
   ],
   "per_boot_references": [

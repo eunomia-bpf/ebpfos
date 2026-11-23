@@ -1,0 +1,70 @@
+{
+  "scope": "closed Nov14\u201316 failed application launch payloads; never used by current jobs; preserve every decoded byte with existing zstd retention",
+  "archive_transport": "um760 SSH BatchMode ConnectTimeout5 returned255/TCP22 timed out on Nov23 about22:55Z",
+  "arms": [
+    {
+      "name": "20261114-q5-sqlite-v2-applications",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261114-q5-sqlite-v2-applications/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261114-q5-sqlite-v2-applications"
+      ],
+      "dry_run_files": 360,
+      "dry_run_bytes": 1278373176,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261114-q5-pause-v1-applications",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261114-q5-pause-v1-applications/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261114-q5-pause-v1-applications"
+      ],
+      "dry_run_files": 360,
+      "dry_run_bytes": 1278372135,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261115-restored-feature-preservation-applications",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261115-restored-feature-preservation-applications/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261115-restored-feature-preservation-applications"
+      ],
+      "dry_run_files": 360,
+      "dry_run_bytes": 1278374059,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261116-symbol-load-optimization-applications",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261116-symbol-load-optimization-applications/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261116-symbol-load-optimization-applications"
+      ],
+      "dry_run_files": 360,
+      "dry_run_bytes": 1278374374,
+      "dry_run_returncode": 0
+    }
+  ]
+}

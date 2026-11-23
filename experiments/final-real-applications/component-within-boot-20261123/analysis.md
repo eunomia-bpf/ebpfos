@@ -87,7 +87,56 @@ chroot bound to that filesystem, and Pg at /data/pg. This disk has
 1,310,318 free 4 KiB blocks; the original 320 MiB HTTP/Redis disk has
 only7,073 free blocks and stays unchanged. The original disk inputs,
 memory, vCPUs, application commands, parallelism and segment times stay
-the same. The retry is pending.
+the same.
+
+Retry2444 completed with rc0: 842 trusted programs, 800 entries and36
+operations maps published/restored, all transaction errors zero. Eleven
+segments and ten updates completed; all8,000 keys matched, HTTP identity
+and bytes were clean, all39 libbpf builds returned0 with valid ELF, Pg
+check and orderly server stop returned0, and the kernel logged no OOM,
+Oops or ext4 error. The controller reused614 direct functions and36 maps.
+Update syscall median/max was0.0431815/0.551737ms. The eleven host segment
+windows were29.614–30.412s, host load1 peaked at11.31 and aggregate four-vCPU
+wait ranged23.780–25.275s per segment. Full exported evidence is in
+[ext4-aot-2444](ext4-aot-2444/).
+
+| AOT metric | Earlier per-boot median | Within-boot adjacent median |
+|---|---:|---:|
+| HTTP selected throughput | 0.904079 (wrk) | 1.054270 (persistent HTTP) |
+| HTTP selected p99 | 1.391724 (wrk) | 0.894996 (persistent HTTP) |
+| HTTP peer throughput | — | 0.986970 |
+| HTTP peer p99 | — | 0.987852 |
+| Redis SET throughput | 0.996952 | 0.992340 |
+| Redis SET p99 | 1.021874 | 1.042920 |
+| Redis GET throughput | 0.964708 | 0.988955 |
+| Redis GET p99 | 1.084963 | 1.035448 |
+| Build task duration | 1.007918 | 1.036946 |
+| Build starts per second | — | 0.762084 |
+| Pg throughput/p99 | 0.964495 /1.031322 | unavailable |
+
+Ratios are upstream/image, with all ranges in the CSVs. Each image segment
+contains four build starts and each upstream segment three; these coarse
+counts and tasks spanning a switch explain why their ratio differs from
+the task-duration comparison. Durations are assigned by start, keeping
+the complete task. The new harness and writable-data setup differ from
+the earlier per-boot controls, whose numbers remain beside them rather
+than being pooled. These observations do not isolate an implementation
+speedup.
+
+Pg completed619,963 transactions with zero failed transactions during
+the complete690-second client lifetime (898.503223TPS overall), including
+time outside the timed segments. Its per-transaction files were not
+exported: relocating /tmp/pg to /data/pg also changed the /tmp/pgbench
+log prefix, so the files stayed on the temporary data-disk snapshot.
+The retained snapshot has ended; the overall Pg summary cannot supply
+segment latency distributions. The old parser also mistook
+segment-pgbench.rc for a transaction log, recording a spurious parse error.
+The tool now places the log prefix in /output before relocating database
+paths, reads only numeric PID/thread transaction files, and represents
+missing log populations as unavailable. The prepared repeat changes
+logging only. It will also collect the existing before/bootstrap-live/
+rollback inventories outside every timed segment, reusing the existing
+streaming observer and frozen interfaces; no capture runs in a segment.
 Native global window 2410 exposed a new metadata-write failure in
 ext4_group_desc_csum during Redis AOF fdatasync. Retained Native IR receives
 an already-promoted s_fs_info pointer, while the candidate still treats that

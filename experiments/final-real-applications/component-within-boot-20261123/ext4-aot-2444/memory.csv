@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+aot,20261123-ext4-within-boot-aot-r2,meminfo-after-apps,2024684,1342556,42364
+aot,20261123-ext4-within-boot-aot-r2,meminfo-before-apps,2024684,1504940,10672

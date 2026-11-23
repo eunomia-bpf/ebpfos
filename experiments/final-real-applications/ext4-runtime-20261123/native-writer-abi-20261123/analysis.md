@@ -41,7 +41,7 @@ super.c TU and LLVM verify passed:
 | ext4_set_resv_clusters | 0 | 856 | 1 | 1 | 1 |
 | save_error_info | 0 | 856 | 1 | 2 | 2 |
 
-This is host IR evidence. Native metadata-write execution remains pending;
+These IR observations precede the focused runtime result below;
 the original failing package is not rerun as a performance comparison.
 The image, Native code, backend, verifier, JIT and loader remain frozen.
 Only the existing host Source adapter was rebuilt. Its preliminary reader
@@ -59,5 +59,15 @@ No whole-image or Native build occurred. This attempt supplies no execution
 qualification.
 
 Focused retry2442 completed successfully: one real ext4_group_desc_csum component, LLVM/producer return0, zero C frontend and backend builds. Actual additional disk use was45,817,856 bytes against the96 MiB estimate. The normal Source producer and image packager emitted it; this is still host evidence. The focused Native AOF guest is prepared after AOT2444 to keep extra guests out of the segment timing. The shared Source proposal path now accepts the same observations for every TU, covering definitions and external direct-call declarations together.
+
+Native2445 completed the focused real AOF window with rc0: one trusted
+program and one entry published/restored, all publication/restoration/
+pipeline errors zero,4,000 keys matching, no HTTP/Redis errors, and no
+kernel Oops, OOM or ext4 error. [Full guest and receipt](native-2445/) retain
+the outcome. This is a one-entry functional qualification, not a full842-
+object replacement or an exhaustive proof of the metadata-write surface.
+Host export2455 initially failed on its legitimately empty unpublished
+table; the existing report now emits that table's header, and2456 exported
+the same retained KVM run with no missing files. No guest was repeated.
 
 The qualified BPF disassembly now starts its incoming-pointer accesses at +0x230, matching the frozen Native body, rather than loading +0x358 directly from that input. This is code evidence, not a guest execution claim. The direct-call projection was also exercised on the original xattr.c TU: preliminary2449/2450 exposed missing forwarded-input handling, which is retained. The repair reuses the reader's exact incoming-field observations and iterates definitions/callers to a fixed point. Forward/reverse Native observation orders2452/2453 both project ext4_xattr_block_csum and ext4_xattr_block_csum_set at inode.i_sb+24 (two loads each, two/five Source calls respectively), with zero unrepresented entries. LLVM verify and llvm-diff both return0. No additional compiler/loader refusal was introduced. Native2445 remains queued after AOT2444. Lossless retention2446 (only5,686 closed logs,1,527,695,183 B) then2447 (level19 recompression) is queued after that timing run; JSON producer inputs and actual runtime packages stay in place. The full692-component command is dry-run0 with the previous7 GiB estimate, and awaits real qualification plus actual measured disk room before submission.

@@ -561,12 +561,16 @@ upgrade_pid=$!
 '''
 
 
-def segmented_publication_script(a):
+def segmented_publication_script(a,captures=None):
+    control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
+        '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
+        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else''))
+    child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
-/image-link --result /output/tx-1-1.json --jit-metadata /switch/image.tsv -- \\
- /usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console \\
- --segment-seconds '''+str(a.segment_seconds)+''' --switches '''+str(a.within_boot_switches)+(' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else'')+''' > /output/link-1-1.log 2>&1 &
+round=1; rule=1
+'''+('('+captures['before']+') || :\n'if captures else'')+'''
+/image-link --result /output/tx-1-1.json --jit-metadata /switch/image.tsv -- '''+child+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
 monitor_pid=$!
@@ -583,8 +587,7 @@ $bb touch /output/segment-workloads-ready
 wait "$loader_pid"
 echo $? > /output/segment-loader.rc
 kill "$monitor_pid" "$tail_pid" 2>/dev/null
-'''+('''$bb touch /output/segment-workloads-stop
-wait "$segment_build_pid"
+'''+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+('''wait "$segment_build_pid"
 echo $? > /output/segment-build-loop.rc
 kill -INT "$segment_pg_pid"
 wait "$segment_pg_pid"
@@ -662,7 +665,7 @@ done
                 '$1-$2' if moment=='live' else '$round-$rule') for moment in ('before','live','rollback')}
         if getattr(a,'within_boot_switches',0):
             setup=segment_build_setup(a)if a.build_data_disk else''
-            publication=segmented_publication_script(a)
+            publication=segmented_publication_script(a,captures)
         else:
             setup='';publication=publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False))
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',

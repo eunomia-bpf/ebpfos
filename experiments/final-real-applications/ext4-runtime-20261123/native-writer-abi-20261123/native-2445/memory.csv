@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+native,20261123-ext4-csum-pointer-abi-native,meminfo-after-apps,2039824,1914408,7756
+native,20261123-ext4-csum-pointer-abi-native,meminfo-before-apps,2039824,1902292,6856
