@@ -365,9 +365,10 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     manager = '/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml'
     bind = bind or loop_binding(config)
     manager='/bin/busybox sh -c '+shlex.quote('echo ready > /output/manager-exec.ready; exec '+manager)
-    if bind:
+    if bind and bind.get('mode')!='workloads':
         files.update(bind['files'])
         manager = bound_loop_command(manager, bind)
+    elif bind:files.update(bind['files'])
     # `settings` is a guest shell fragment the caller supplies for the
     # machine-value side of an arm (a sysctl write); empty for the dataflow's
     # own runs, which reproduces its bytes.
@@ -450,6 +451,17 @@ echo $? > /output/stress.rc
             '/output/database.txt','/output/controller-manager.txt')
         script=script.replace(' echo CASE_REALTIME_START',begin+'\n echo CASE_REALTIME_START')
         script=script.replace(' echo CASE_REALTIME_END',' echo CASE_REALTIME_END\n'+case.JIT_END)
+    if bind and bind.get('mode')=='workloads':
+        # One shared configuration for every measured application. The
+        # publisher stays outside that cgroup, so cold publication does not
+        # rewrite the scheduler executing its own text-patch scan.
+        child=output/'shared-workload.sh'
+        child.write_text('echo 0 > /sys/fs/cgroup/realtime-shared/cgroup.procs\n'+script)
+        files[child.name]=child
+        script=SETUP+'''/bin/busybox mkdir -p /sys/fs/cgroup
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir -p /sys/fs/cgroup/realtime-shared
+'''+bind['loader']+' --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/realtime-shared '+bind['plan']+' -- /bin/busybox sh /shared-workload.sh\n'
     if config.get('map_create_package'):
         from importlib import import_module
         from types import SimpleNamespace
@@ -628,7 +640,8 @@ def main():
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
-    parser.add_argument('--loop-mode', choices=('shared', 'process'), default='process')
+    parser.add_argument('--loop-mode', choices=('shared', 'process','workloads'), default='process',
+        help='global text publication, ROS2 process scope, or one cgroup shared by all measured workloads')
     parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
     parser.add_argument('--map-create-package',type=Path,help='retained approved map_create fix held through this guest')
     parser.add_argument('--publication-diagnostic',action='store_true',help='separate untimed QMP samples at publication')
