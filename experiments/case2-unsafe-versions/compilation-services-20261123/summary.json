@@ -1,0 +1,5 @@
+{
+  "arms": 4,
+  "successful_builds": 4,
+  "scope": "One Native/AOT concurrent-control and scoped-logic arm each. Frozen service windows/Redis request counts and guest build parameters stay unchanged; overlap and tails are finite shared-host observations."
+}

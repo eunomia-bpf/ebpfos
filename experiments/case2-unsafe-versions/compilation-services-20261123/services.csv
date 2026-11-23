@@ -1,0 +1,37 @@
+image,arm,application,metric,unit,errors
+native,control,nginx.requests,25685.97,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,control,nginx.p99,26.06,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,control,redis.set,6183.79,requests/s,{}
+native,control,redis.set.p99,30.191,ms,{}
+native,control,redis.get,10454.67,requests/s,{}
+native,control,redis.get.p99,17.999,ms,{}
+native,control,postgres.transactions,971.156748,transactions/s,{}
+native,control,postgres.latency,16.475,ms,{}
+native,control,postgres.p99,94.01,ms,{}
+aot,control,nginx.requests,21645.28,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,control,nginx.p99,29.36,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,control,redis.set,6250.35,requests/s,{}
+aot,control,redis.set.p99,30.079,ms,{}
+aot,control,redis.get,10898.23,requests/s,{}
+aot,control,redis.get.p99,17.935,ms,{}
+aot,control,postgres.transactions,846.759772,transactions/s,{}
+aot,control,postgres.latency,18.896,ms,{}
+aot,control,postgres.p99,105.462,ms,{}
+native,logic,nginx.requests,24639.36,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,logic,nginx.p99,32.27,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,logic,redis.set,5869.54,requests/s,{}
+native,logic,redis.set.p99,31.167,ms,{}
+native,logic,redis.get,6477.61,requests/s,{}
+native,logic,redis.get.p99,18.143,ms,{}
+native,logic,postgres.transactions,1013.114386,transactions/s,{}
+native,logic,postgres.latency,15.793,ms,{}
+native,logic,postgres.p99,91.397,ms,{}
+aot,logic,nginx.requests,20497.14,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,logic,nginx.p99,24.52,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,logic,redis.set,5640.32,requests/s,{}
+aot,logic,redis.set.p99,30.127,ms,{}
+aot,logic,redis.get,6819.89,requests/s,{}
+aot,logic,redis.get.p99,18.015,ms,{}
+aot,logic,postgres.transactions,1052.933863,transactions/s,{}
+aot,logic,postgres.latency,15.196,ms,{}
+aot,logic,postgres.p99,92.374,ms,{}

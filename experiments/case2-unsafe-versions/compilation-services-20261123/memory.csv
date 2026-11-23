@@ -1,0 +1,5 @@
+image,arm,phase,MemTotal,MemAvailable,Slab
+native,control,meminfo-before-apps,2039824,1873952,6956
+aot,control,meminfo-before-apps,2024696,1890916,7020
+native,logic,meminfo-before-apps,2039824,1903456,6876
+aot,logic,meminfo-before-apps,2024696,1878764,7044

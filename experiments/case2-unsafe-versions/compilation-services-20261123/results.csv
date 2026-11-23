@@ -1,0 +1,5 @@
+image,arm,build_seconds,build_returncode,elf_returncode,library_bytes,linked_entries,restored_entries,actual_trusted,actual_verified,build_start,build_end,host_load1_max,vcpu_wait_ms
+native,control,30.126206591,0,0,1975704,0,0,0,0,31.88,62.89,14.19,498235.818963
+aot,control,30.096982582,0,0,1975704,0,0,0,0,32.73,63.78,14.19,493765.131699
+native,logic,30.284557327,0,0,1975704,1,1,1,0,34.39,65.47,14.57,646878.458494
+aot,logic,30.411896797,0,0,1975704,1,1,1,0,36.09,67.43,14.57,643052.694737

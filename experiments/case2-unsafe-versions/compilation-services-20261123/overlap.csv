@@ -1,0 +1,13 @@
+image,arm,application,client_start,client_end,overlap_seconds
+native,control,nginx,31.92,62.03,30.11
+native,control,redis,31.89,289.26,31.0
+native,control,database,31.91,61.97,30.06
+aot,control,nginx,32.74,62.87,30.129999999999995
+aot,control,redis,32.76,284.53,31.020000000000003
+aot,control,database,32.78,62.87,30.089999999999996
+native,logic,nginx,34.44,64.54,30.10000000000001
+native,logic,redis,34.4,359.16,31.07
+native,logic,database,34.43,64.52,30.089999999999996
+aot,logic,nginx,36.15,66.27,30.119999999999997
+aot,logic,redis,36.11,360.04,31.320000000000007
+aot,logic,database,36.14,66.22,30.08
