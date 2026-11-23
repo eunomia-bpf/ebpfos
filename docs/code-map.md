@@ -2402,6 +2402,11 @@ notes retain an explicit alignment gap. Transported guest completion files
 are compared with their serial archive members; each ordinary load is
 listed as completed, started-uncompleted or unstarted, separately from its
 direct log15 verdict.
+Later retained replays replace only explicitly incomplete direct records,
+joined by stable variant/source-object/function identity across guest-local
+basenames and entry numbers. Earlier observations stay in each result.
+All Git source reads disable lazy fetching; unavailable local objects stay
+explicit evidence gaps rather than starting an implicit network request.
 [trace.py](../verifier/tools/componentizer/effects/trace.py) reads the frozen
 kernel's numeric normalized listing and source observations, keeping its
 expanded instruction indices separate from submitted ABI-marker indices.

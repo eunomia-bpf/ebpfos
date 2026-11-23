@@ -224,6 +224,27 @@ def collect_delivered(deliveries, base):
     return dict(report_only=True, versions=reports)
 
 
+def merge_replays(originals, replays):
+    """Use a later observation only for the explicitly incomplete population.
+
+    Loader basenames and entry numbers are local to a guest. Stable retained
+    variant IDs, source-object references and function names join attempts;
+    every earlier observation remains in the resulting record.
+    """
+    selected = {(row['image'],row['id']):dict(row) for row in originals}
+    for row in replays:
+        key = (row['image'],row['id'])
+        prior = selected.get(key)
+        identity = ('id','baseline','function','pair','commit','version','variant','source_object','source_entry')
+        if prior is None or any(prior['origin'].get(k) != row['origin'].get(k) for k in identity):
+            raise ValueError('replayed variant lacks one matching retained original: '+row['id'])
+        if prior['verdict'] != 'incomplete':
+            raise ValueError('replay selection includes an already observed direct load: '+row['id'])
+        selected[key] = dict(row,prior_observations=prior.get('prior_observations',[])+[
+            {k:prior.get(k) for k in ('verdict','verdict_file','origin','submitted_inputs','control_status','control_load_error')}])
+    return list(selected.values())
+
+
 def location(function, pc):
     previous = [line for line in function['lines'] if line['instruction'] <= pc]
     return previous[-1] if previous else None
@@ -295,14 +316,14 @@ def program_report(record):
         known_sources = set()
         if record['origin'].get('family') == 'real-fix' and record['origin'].get('commit'):
             revision = record['origin']['commit'] + ('^' if record['origin'].get('version') == 'old' else '')
-            sources = subprocess.run(['git', '-C', 'kernel', 'ls-tree', '-r', '--name-only', revision], capture_output=True, text=True)
+            sources = subprocess.run(['git', '--no-lazy-fetch', '-C', 'kernel', 'ls-tree', '-r', '--name-only', revision], capture_output=True, text=True)
             if sources.returncode:
                 result['comparison_input_error'] = 'retained source namespace is unavailable at Git revision ' + revision
                 result['coverage_gaps'].append(result['comparison_input_error'])
             else:
                 known_sources = set(sources.stdout.splitlines())
         if record['id'] == record.get('baseline', 'original') and root_path and original.get('revision'):
-            source = subprocess.run(['git', '-C', 'kernel', 'show', original['revision'] + ':' + root_path], capture_output=True, text=True)
+            source = subprocess.run(['git', '--no-lazy-fetch', '-C', 'kernel', 'show', original['revision'] + ':' + root_path], capture_output=True, text=True)
             if source.returncode == 0:
                 original_lines = source.stdout.splitlines()
         for function in functions:
@@ -555,7 +576,7 @@ def projected_prefix(pair, before, after, kernel, directory):
         paths = {row['file'] for row in anchors}
         if not paths <= set(projection['files']):
             raise ValueError('patch paths are outside the recorded projection')
-        sources = {path:subprocess.run(['git','-C',str(kernel),'show',projection['kernel']+':'+path],
+        sources = {path:subprocess.run(['git','--no-lazy-fetch','-C',str(kernel),'show',projection['kernel']+':'+path],
                     check=True,capture_output=True,text=True).stdout for path in paths}
         mapped = projected_lines(anchors,sources)
         halves = []
@@ -620,7 +641,7 @@ def fix_note_task(task):
         return dict(result, status='open', reason='both retained normalized program listings are required', added=[], removed=[])
     try:
         def git(*args):
-            return subprocess.run(['git', '-C', str(kernel), *args], check=True, capture_output=True, text=True).stdout
+            return subprocess.run(['git', '--no-lazy-fetch', '-C', str(kernel), *args], check=True, capture_output=True, text=True).stdout
         patch = git('diff', '--no-ext-diff', '--unified=3', pair['commit'] + '^', pair['commit'])
         changes = patch_lines(patch)
         if not changes:
@@ -1000,9 +1021,11 @@ def self_census(census):
                 census=str(census), requested=len(rows), boundary='same retained artifact on both sides; original-site inheritance only')
 
 
-def review(out, contracts, deliveries=None):
+def review(out, contracts, deliveries=None, replays=None):
     gathered = collect_delivered(deliveries, out) if deliveries else collect(out)
     records = gathered['versions']
+    for replay in replays or []:
+        records = merge_replays(records,collect_delivered(replay['deliveries'],replay['root'])['versions'])
     enriched = []
     for record in records:
         before = [old for old in records if old['id'] == record.get('baseline', 'original') and old['image'] == record['image']]

@@ -292,8 +292,9 @@ def main(argv=None):
         spec = config["site_review"]
         base = args.config.resolve().parent
         contracts = json.loads((base / spec["contracts"]).read_text()) if spec.get("contracts") else {}
+        replays = [dict(root=base/replay['root'],deliveries=read(base/replay['deliveries'])) for replay in spec.get('replays',[])]
         result = (self_census(base / spec["root"]) if spec.get("self_census")
-                  else review(base / spec["root"], contracts, spec.get("deliveries")))
+                  else review(base / spec["root"], contracts, spec.get("deliveries"),replays))
         if spec.get("fix_pairs"):
             result['fix_note_deltas'] = fix_note_deltas(result, base / spec['fix_pairs'], Path('kernel').resolve(),
                 base / spec['projections'] if spec.get('projections') else None)

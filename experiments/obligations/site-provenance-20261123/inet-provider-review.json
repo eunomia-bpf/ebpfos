@@ -1,0 +1,6 @@
+{
+  "site_review": {
+    "root": "oom-split-20261123/delivery/provider",
+    "deliveries": [{"image": "native", "origins": "native/inputs/plan-000/origins.json.gz", "verdicts": "native/load-000/verdict/verifications.json.gz", "captures": "native/load-000/guest/run/verbose"}]
+  }
+}
