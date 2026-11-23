@@ -1,5 +1,39 @@
 # will verify tree
 
+VERIFY item19(a) results (2026-11-23 07:40Z): source and retained results are
+published under experiments/obligations/site-provenance-20261123/review-1185.
+107 host controls pass; twelve package/image comparisons give two accepted
+original self-pairs and ten rejected changed pairs. Eight new source-contract
+findings accompany four ordinarily accepted packages on both images; two
+frame results retain ordinary-control -13, with verbose ENOSPC preserved.
+The retained uninit-slot has only initialized stack reads: its checker finding
+is the common agent-base reload-before-reference ordering, not detection of
+the advertised uninitialized read. Actual roots emit C/D/E only,42 distinct
+sites across both arms, including four sites in partial frame logs. F has no
+executable field-access consumer in c642; bytecode writes are used externally.
+All replay/control/review CC/LD/AR0/0/0. No image or pipeline change.
+
+USECASE next retained-data handoff for item19(b)/(c):
+- Run sites replay with legitimate-config.json under the same experiment,
+  first --dry-run, then each image, using the existing site_load adapter.
+  It selects the four M10 candidates, case1 cap_mmap_addr/sk_alloc and repaired
+  map_create plus their image originals. No producer or compilation; if a
+  retained map has another actual path, record that path in the config.
+- Export the existing 1971 census diagnostics/manifest plus its batch loader
+  maps and their selected ELF/BTF records for the2098 original-self test.
+  These are retained data; a new guest census is unnecessary for reflexivity.
+  Keep all2098 ordinary controls and the nine verbose ENOSPC rows distinct.
+- Replay the existing raw/real-fixes-retained-plan-20261122.json old/new
+  requests at log15 with the same buffer adapter and frozen budgets. Reuse
+  recover.py's retained_load_requests, not recovery/producer code. Preserve
+  all103 pair slots,162 retained halves/168 TU variants and missing outcomes.
+  Export origins, full diagnostic logs, exact buffers/BTF and image metadata
+  through Git. Also export the retained plan as data. VERIFY handles source
+  diff alignment and note deltas; ordinary rejection/import failures remain
+  separately visible. Every job records make-n and CC/LD/AR0/0/0.
+VERIFY continues the self-comparison and real-fix reader support while these
+retained records are gathered; item19(b)/(c) remain open.
+
 VERIFY item19 step1 handoff (2026-11-23): replay original plus five retained
 filemap_get_entry packages at log15, verify-only, using existing
 combine_load_files and tools.aot.export syscall-loader. No producer/build.

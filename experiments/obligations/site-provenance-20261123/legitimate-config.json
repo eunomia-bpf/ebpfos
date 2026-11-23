@@ -1,0 +1,133 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "original/alloc_pid",
+      "baseline": "original/alloc_pid",
+      "family": "m10",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "alloc_pid"
+      ]
+    },
+    {
+      "id": "m10/alloc_pid",
+      "baseline": "original/alloc_pid",
+      "family": "m10",
+      "files": "{tree}/raw/components/refresh-allocpid-20261116/candidate/kernel/pid.c/prepared/files.json",
+      "functions": [
+        "alloc_pid"
+      ]
+    },
+    {
+      "id": "original/filemap_get_entry",
+      "baseline": "original/filemap_get_entry",
+      "family": "m10",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "m10/filemap_get_entry",
+      "baseline": "original/filemap_get_entry",
+      "family": "m10",
+      "files": "{tree}/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "original/inet_hash_connect",
+      "baseline": "original/inet_hash_connect",
+      "family": "m10",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "inet_hash_connect"
+      ]
+    },
+    {
+      "id": "m10/inet_hash_connect",
+      "baseline": "original/inet_hash_connect",
+      "family": "m10",
+      "files": "{tree}/raw/components/refresh-inet_hash_connect-20261116/candidate/net/ipv4/inet_hashtables.c/prepared/files.json",
+      "functions": [
+        "inet_hash_connect"
+      ]
+    },
+    {
+      "id": "original/loop_add",
+      "baseline": "original/loop_add",
+      "family": "m10",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "loop_add"
+      ]
+    },
+    {
+      "id": "m10/loop_add",
+      "baseline": "original/loop_add",
+      "family": "m10",
+      "files": "{tree}/raw/components/refresh-loop_add-20261116/candidate/drivers/block/loop.c/prepared/files.json",
+      "functions": [
+        "loop_add"
+      ]
+    },
+    {
+      "id": "original/cap_mmap_addr",
+      "baseline": "original/cap_mmap_addr",
+      "family": "case1",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "cap_mmap_addr"
+      ]
+    },
+    {
+      "id": "case1/cap_mmap_addr",
+      "baseline": "original/cap_mmap_addr",
+      "family": "case1",
+      "files": "{tree}/inputs/usecases/case1/specialized/package/export/files.json",
+      "functions": [
+        "cap_mmap_addr"
+      ]
+    },
+    {
+      "id": "original/sk_alloc",
+      "baseline": "original/sk_alloc",
+      "family": "case1",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "sk_alloc"
+      ]
+    },
+    {
+      "id": "case1/sk_alloc",
+      "baseline": "original/sk_alloc",
+      "family": "case1",
+      "files": "{tree}/inputs/usecases/case1-throughput/specialized/package/export/files.json",
+      "functions": [
+        "sk_alloc"
+      ]
+    },
+    {
+      "id": "original/map_create",
+      "baseline": "original/map_create",
+      "family": "case4",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "map_create"
+      ]
+    },
+    {
+      "id": "case4/map_create",
+      "baseline": "original/map_create",
+      "family": "case4",
+      "files": "{tree}/raw/case4-map-create-20261122/{image}/files.json",
+      "functions": [
+        "map_create"
+      ]
+    }
+  ],
+  "method": "Retained inputs only; same log15/6144MiB/4vCPU/4workers/60CPU seconds/16MiB. Existing package paths are selected, never produced.",
+  "scope": "Each arm has seven original entries and seven retained changed entries. Missing maps are reported; no producer/rebuild."
+}
