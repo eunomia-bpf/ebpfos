@@ -91,3 +91,5 @@
     - verified 份额注明是在每个函数的预算之内，完成 d9911fbc61；option A 改为"普通加载，和 native 一样"，完成 d9911fbc61。
 17. 结论按最终结果改写：233042719c 已写入隔离镜像的最终份额、LTP/kselftest、真实应用代价和 loader 检查；条目 1 与 case study 结果落地后补最后一句。
 18. 最终检查：0 个 \todo、页数、参考文献、图表、编译干净，推送。
+
+- USECASE 11-23 11:35Z，item19：2261–2275全部队列Success，完整交付 experiments/obligations/site-provenance-20261123/oom-split-20261123/delivery。147项分13guest（12×12+3），direct结果16 verified/61 rejected/46 load_infrastructure/24 incomplete；batch03/05仍有OOM，未完成不算拒绝。provider正常log15 verified；原始self2098/2098 accepted。原始请求/receipt/worker、全部内核日志、普通回执、exact buffers/BTF和captured logs已输Git，worker CC/LD/AR全部0/0/0；host运输2276–2280。VERIFY可消费，分析归VERIFY，paper暂停；接着item1。
