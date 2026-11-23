@@ -744,9 +744,63 @@ def identity_results(out,tree,run):
         'they are not evidence of an upstream release difference.')
 
 
+def site_export(out,tree,run):
+    """Transport retained site evidence and its original objects as data."""
+    source=tree/'raw'/run
+    copies={};objects={};deliveries=[]
+    for replay in sorted(source.glob('*/replay.json')):
+        copies[replay]=out/replay.relative_to(source)
+        image=replay.parent.name
+        for plan in json.loads(replay.read_text())['plans']:
+            inputs=Path(plan['files']).parent
+            for path in inputs.iterdir():
+                if path.is_file():copies[path]=out/path.relative_to(source)
+            mapping=json.loads(Path(plan['files']).read_text())
+            for name,value in mapping.items():
+                path=Path(value)
+                if path.is_file() and path not in copies:
+                    objects.setdefault(path,out/'objects'/('input-%05d'%len(objects))/path.name)
+            load=source/image/plan['relative_output']
+            guest=source/image/plan['relative_run']
+            for path in load.rglob('*'):
+                if path.is_file():copies[path]=out/path.relative_to(source)
+            for path in (guest/'run/verbose').glob('*'):
+                if path.is_file():copies[path]=out/path.relative_to(source)
+            for path in guest.glob('*.json*'):
+                if path.is_file():copies[path]=out/path.relative_to(source)
+            serial=guest/'run-serial.log.gz'
+            if serial.exists():copies[serial]=out/serial.relative_to(source)
+            for name in ('launch.rc.gz','export.rc.gz','export.stderr.gz'):
+                path=guest/'run'/name
+                if path.exists():copies[path]=out/path.relative_to(source)
+            deliveries.append(dict(image=image,
+                origins=str((out/image/plan['relative_origins']).relative_to(out)),
+                verdicts=str((out/image/plan['relative_output']/'verifications.json').relative_to(out)),
+                captures=str((out/image/plan['relative_run']/'run/verbose').relative_to(out))))
+    def save(item):
+        src,dest=item
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        # Existing compressed logs keep their transport names. Objects and
+        # plain records retain complete contents in gzip, with an explicit map.
+        if src.suffix=='.gz':shutil.copyfile(src,dest)
+        else:
+            dest=dest.with_name(dest.name+'.gz')
+            dest.write_bytes(gzip.compress(src.read_bytes()))
+        return dict(source=str(src),transport=str(dest.relative_to(out)),bytes=src.stat().st_size)
+    with thread_map(save,list(copies.items())+list(objects.items())) as rows:
+        transported=list(rows)
+    (out/'transported-files.json').write_text(json.dumps(transported,indent=2)+'\n')
+    # The existing delivered reader accepts gzip for origins and verdicts.
+    for delivery in deliveries:
+        delivery['origins']+='.gz';delivery['verdicts']+='.gz'
+    (out/'deliveries.json').write_text(json.dumps(deliveries,indent=2)+'\n')
+    return dict(raw=str(source),files=len(transported),objects=len(objects),deliveries=len(deliveries),
+                build=False,producer=False,scope='Retained evidence transport; loader child failures remain in replay and verdict records.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -777,6 +831,8 @@ def main():
         summary = wine_results(args.out,args.tree,args.manifest)
     elif args.mode == 'identity-results':
         summary = identity_results(args.out,args.tree,args.run)
+    elif args.mode == 'site-export':
+        summary = site_export(args.out,args.tree,args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':
