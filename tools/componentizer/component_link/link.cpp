@@ -663,7 +663,10 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
             auto *incoming=dyn_cast<GlobalVariable>(&value);
             auto *retained=dyn_cast<GlobalVariable>(previous);
             if(incoming && retained && incoming->getSection()==".ksyms" &&
-                retained->getSection()==".ksyms")continue;
+                retained->getSection()==".ksyms") {
+              constantNames[&value]=previous;
+              continue;
+            }
           }
           if (value.getAddressSpace() != previous->getAddressSpace() ||
               !constantTypes.match(value.getValueType(), previous->getValueType())) {
