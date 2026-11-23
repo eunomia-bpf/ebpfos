@@ -1087,7 +1087,7 @@ stage("entries",stageClock);
   std::set<Owner> scopedDefinitions,std::set<Owner> scopedCopies) {
   bool missing=unresolved[key]||recordUnresolved[key];
   for(auto &definition:defined)if(nativeSyscalls.count(definition))syscallSources.insert(name);
-  if(componentReport.empty())
+  if(componentReport.empty()&&componentRootsPath.empty())
    functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key.get())},
     {"line",std::get<1>(key.get())},{"source_name",std::get<2>(key.get())},{"origin",origin},
     {"unresolved_native_ranges",int64_t(unresolved[key])},
@@ -1363,6 +1363,7 @@ stage("report-files",stageClock);
   // Retain scalar diagnostics, not whole-image ownership/failure row lists.
   for(auto key:{"entries","functions","discarded_weak_inline_owners","inline_record_failures"})result.erase(key);
  }
+ if(!componentRootsPath.empty())result.erase("functions");
  if(!entryImage.empty())result["entry_image"]=entryImage;
  if(!nativeSymbolsPath.empty())result["native_symbols"]=nativeSymbolsPath;
  for(auto &field:catalog)result[field.first]=std::move(field.second);
