@@ -19,6 +19,7 @@ $bb mount --bind /proc /guestroot/proc
 $bb mount --bind /dev /guestroot/dev
 $bb mkdir -p /guestroot/src/kernel-tools/scripts
 $bb cp /bpf_doc.py /guestroot/src/kernel-tools/scripts/bpf_doc.py
+$bb cp -r /kernel-tools/. /guestroot/src/kernel-tools/
 '''
 
 
@@ -70,7 +71,12 @@ def guest_build(workload='libbpf'):
 
 def stage_files():
     root=Path(__file__).resolve().parents[3]
-    return {'compile-workload.py':Path(__file__).resolve(),'bpf_doc.py':root/'kernel/scripts/bpf_doc.py'}
+    files={'compile-workload.py':Path(__file__).resolve(),'bpf_doc.py':root/'kernel/scripts/bpf_doc.py'}
+    # Linux tools/lib/api shares userland C sources with tools/lib. Put the
+    # tracked files in the writable overlay; the mounted data disk stays as is.
+    files.update({'kernel-tools/'+str(path.relative_to(root/'kernel')):path
+                  for path in (root/'kernel/tools/lib').glob('*.c')})
+    return files
 
 
 def disk_args(disk):
