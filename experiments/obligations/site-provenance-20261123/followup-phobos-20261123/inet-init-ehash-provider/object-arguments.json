@@ -1,0 +1,1 @@
+["opt-18", "-load-pass-plugin=/workspaces/store/trees/edit-loop-native/compiler/types.so", "-passes=ebpfos-btf-native-object-descriptions,verify", "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/load.bc", "-o", "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/object-arguments.bc"]

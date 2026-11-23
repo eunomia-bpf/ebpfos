@@ -1,0 +1,169 @@
+{
+  "commit": "8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+  "functions": [
+    "__sched_fork"
+  ],
+  "projection": {
+    "kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+    "direction": "reverse",
+    "files": [
+      "kernel/sched/core.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file kernel/sched/core.c\nHunk #1 succeeded at 4459 (offset 61 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file kernel/sched/core.c\nHunk #1 succeeded at 4459 (offset 61 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "repository_commit": "92c12cbf856c17081dee0e152313013bcf563bb2",
+  "observations": [
+    {
+      "commit": "8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+      "version": "old",
+      "source": "kernel/sched/core.c",
+      "functions": [
+        "__sched_fork"
+      ],
+      "stage": "packaged",
+      "targets": [
+        "__sched_fork"
+      ],
+      "guest_label": "old-0",
+      "export_rc": 0,
+      "loads.csv": "function,tier,load_error,verified_error,program,verifier_log_level,rejection,bodies,log_truncated\n__sched_fork,verified,0,0,entry-0,0,\"\",1,0\n",
+      "objects.csv": "program,index,function,tier,error,file,bytes,jit_error\nentry-0,0,__sched_fork,0,0,entry-0-0.o,1528,0\n"
+    },
+    {
+      "version": "old",
+      "selected_roots": [
+        "__sched_fork"
+      ],
+      "roots_not_packaged": []
+    },
+    {
+      "commit": "8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+      "version": "new",
+      "source": "kernel/sched/core.c",
+      "functions": [
+        "__sched_fork"
+      ],
+      "stage": "packaged",
+      "targets": [
+        "__sched_fork"
+      ],
+      "guest_label": "new-2",
+      "export_rc": 0,
+      "loads.csv": "function,tier,load_error,verified_error,program,verifier_log_level,rejection,bodies,log_truncated\n__sched_fork,verified,0,0,entry-0,0,\"\",1,0\n",
+      "objects.csv": "program,index,function,tier,error,file,bytes,jit_error\nentry-0,0,__sched_fork,0,0,entry-0-0.o,1536,0\n"
+    },
+    {
+      "version": "new",
+      "selected_roots": [
+        "__sched_fork"
+      ],
+      "roots_not_packaged": []
+    }
+  ],
+  "controls": {
+    "control-before": 0,
+    "control-after": 0
+  },
+  "counts": {
+    "verified": 6345,
+    "trusted": 68430,
+    "native": 468,
+    "replaced_sections": 74579,
+    "mode": "jit"
+  },
+  "export_receipt": {
+    "status": "failed",
+    "failures": [
+      {
+        "batch": "batch-000",
+        "rc": 1,
+        "function": "__cpa_flush_tlb",
+        "program": "entry-1011",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-000.log"
+      },
+      {
+        "batch": "batch-001",
+        "rc": 1,
+        "function": "trace_probe_cleanup",
+        "program": "entry-1904",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-001.log"
+      },
+      {
+        "batch": "batch-002",
+        "rc": 1,
+        "function": "early_init_intel",
+        "program": "entry-1375",
+        "load_error": -524,
+        "reason": "recursive call from do_clear_cpu_cap() to do_clear_cpu_cap()\nverification time 639 usec\nstack depth 96+0+96+0+80\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-002.log"
+      },
+      {
+        "batch": "batch-004",
+        "rc": 1,
+        "function": "split_page",
+        "program": "entry-1591",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-004.log"
+      },
+      {
+        "batch": "batch-007",
+        "rc": 1,
+        "function": "bpf_fd_array_map_clear",
+        "program": "entry-464",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-007.log"
+      },
+      {
+        "batch": "batch-008",
+        "rc": 1,
+        "function": "array_map_free_internal_structs",
+        "program": "entry-2015",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-008.log"
+      },
+      {
+        "batch": "batch-009",
+        "rc": 1,
+        "function": "dma_pool_free",
+        "program": "entry-1023",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-009.log"
+      }
+    ]
+  },
+  "producer_state": {
+    "repository": {
+      "commit": "9414de8648b45377b9860650a0f86c0dad7fbfab",
+      "status": ""
+    },
+    "kernel": {
+      "commit": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+      "status": ""
+    }
+  },
+  "published_or_executed_bug_versions": 0,
+  "scope": "Current-context projection; normal verifier loads only. No defect attribution, scope binding, execution or rollback claim."
+}

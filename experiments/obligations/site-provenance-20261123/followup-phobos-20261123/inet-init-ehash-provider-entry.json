@@ -1,0 +1,81 @@
+{
+  "object": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.o",
+  "program": "inet_init_ehash_secret",
+  "target": "inet_init_ehash_secret",
+  "tier": "auto",
+  "source_sections": [
+    ".text.inet_init_ehash_secret"
+  ],
+  "text_target": true,
+  "scope_records": {
+    "inet_init_ehash_secret": {
+      "source_origins": {
+        "inet_init_ehash_secret": {
+          "compiler_generated": false,
+          "definition": {
+            "file": "/ebpfos/source/net/ipv4/inet_hashtables.c",
+            "line": 34,
+            "linkage_name": "",
+            "name": "inet_init_ehash_secret",
+            "unit": "/ebpfos/build/net/ipv4/inet_hashtables.c"
+          },
+          "inlined": [
+            {
+              "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+              "line": 17,
+              "linkage_name": "",
+              "name": "arch_atomic_read",
+              "unit": "/ebpfos/build/net/ipv4/inet_hashtables.c"
+            },
+            {
+              "file": "/ebpfos/source/drivers/char/random.c",
+              "line": 386,
+              "linkage_name": "_get_random_bytes",
+              "name": "_get_random_bytes",
+              "unit": "/ebpfos/build/drivers/char/random.c"
+            },
+            {
+              "file": "/ebpfos/source/drivers/char/random.c",
+              "line": 425,
+              "linkage_name": "get_random_bytes",
+              "name": "get_random_bytes",
+              "unit": "/ebpfos/build/drivers/char/random.c"
+            },
+            {
+              "file": "/ebpfos/source/include/crypto/chacha.h",
+              "line": 97,
+              "linkage_name": "",
+              "name": "chacha_zeroize_state",
+              "unit": "/ebpfos/build/drivers/char/random.c"
+            },
+            {
+              "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+              "line": 455,
+              "linkage_name": "",
+              "name": "raw_atomic_read",
+              "unit": "/ebpfos/build/net/ipv4/inet_hashtables.c"
+            },
+            {
+              "file": "/ebpfos/source/include/linux/jump_label.h",
+              "line": 246,
+              "linkage_name": "",
+              "name": "static_key_count",
+              "unit": "/ebpfos/build/net/ipv4/inet_hashtables.c"
+            },
+            {
+              "file": "/ebpfos/source/include/linux/string.h",
+              "line": 364,
+              "linkage_name": "",
+              "name": "memzero_explicit",
+              "unit": "/ebpfos/build/drivers/char/random.c"
+            }
+          ],
+          "instructions_without_location": 1,
+          "locations_without_source_scope": 0,
+          "outlined_source_gaps": null,
+          "source_owners": []
+        }
+      }
+    }
+  }
+}

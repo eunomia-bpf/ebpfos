@@ -1,0 +1,23 @@
+{
+  "kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+  "direction": "reverse",
+  "files": [
+    "kernel/printk/printk_ringbuffer.c"
+  ],
+  "attempts": [
+    {
+      "direction": "reverse",
+      "returncode": 0,
+      "stdout": "checking file kernel/printk/printk_ringbuffer.c\nHunk #2 succeeded at 1322 (offset 3 lines).\n",
+      "stderr": ""
+    },
+    {
+      "direction": "reverse",
+      "applied": true,
+      "returncode": 0,
+      "stdout": "patching file kernel/printk/printk_ringbuffer.c\nHunk #2 succeeded at 1322 (offset 3 lines).\n",
+      "stderr": ""
+    }
+  ],
+  "status": "projected"
+}

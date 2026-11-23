@@ -1,0 +1,23 @@
+{
+  "kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+  "direction": "reverse",
+  "files": [
+    "kernel/sched/core.c"
+  ],
+  "attempts": [
+    {
+      "direction": "reverse",
+      "returncode": 0,
+      "stdout": "checking file kernel/sched/core.c\nHunk #1 succeeded at 4459 (offset 61 lines).\n",
+      "stderr": ""
+    },
+    {
+      "direction": "reverse",
+      "applied": true,
+      "returncode": 0,
+      "stdout": "patching file kernel/sched/core.c\nHunk #1 succeeded at 4459 (offset 61 lines).\n",
+      "stderr": ""
+    }
+  ],
+  "status": "projected"
+}

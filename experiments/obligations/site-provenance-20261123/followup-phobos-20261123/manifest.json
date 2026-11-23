@@ -1,0 +1,594 @@
+{
+  "compile": false,
+  "guest_replay": false,
+  "files": [
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/projection/projection.json",
+      "path": "projections/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/projection/projection.json",
+      "bytes": 569,
+      "mtime_ns": 1794219428000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/current-admission/result.json",
+      "path": "projections/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/current-admission/result.json",
+      "bytes": 5328,
+      "mtime_ns": 1794220173000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/change.patch.gz",
+      "path": "projections/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/change.patch.gz",
+      "bytes": 274,
+      "mtime_ns": 1794219427000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1/projection/projection.json",
+      "path": "projections/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1/projection/projection.json",
+      "bytes": 609,
+      "mtime_ns": 1794219428000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1/current-admission/result.json",
+      "path": "projections/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1/current-admission/result.json",
+      "bytes": 5326,
+      "mtime_ns": 1794220182000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1/change.patch.gz",
+      "path": "projections/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1/change.patch.gz",
+      "bytes": 479,
+      "mtime_ns": 1794219427000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/a9a532d35ebbdd5e6f604019c48fa007f098df04/projection/projection.json",
+      "path": "projections/a9a532d35ebbdd5e6f604019c48fa007f098df04/projection/projection.json",
+      "bytes": 667,
+      "mtime_ns": 1794219428000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/a9a532d35ebbdd5e6f604019c48fa007f098df04/current-admission/result.json",
+      "path": "projections/a9a532d35ebbdd5e6f604019c48fa007f098df04/current-admission/result.json",
+      "bytes": 7091,
+      "mtime_ns": 1794220209000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/a9a532d35ebbdd5e6f604019c48fa007f098df04/change.patch.gz",
+      "path": "projections/a9a532d35ebbdd5e6f604019c48fa007f098df04/change.patch.gz",
+      "bytes": 853,
+      "mtime_ns": 1794219427000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/run/launch.rc.gz",
+      "path": "guests/site-real-fixes-20261123/run/launch.rc.gz",
+      "bytes": 22,
+      "mtime_ns": 1795423730094185633,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/run/export.rc.gz",
+      "path": "guests/site-real-fixes-20261123/run/export.rc.gz",
+      "bytes": 24,
+      "mtime_ns": 1795423730112676285,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/run/kernel.log.gz",
+      "path": "guests/site-real-fixes-20261123/run/kernel.log.gz",
+      "bytes": 8558,
+      "mtime_ns": 1795423730094229206,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/run/export.stderr.gz",
+      "path": "guests/site-real-fixes-20261123/run/export.stderr.gz",
+      "bytes": 3304,
+      "mtime_ns": 1795423730094309404,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/run/objects/loads.csv.gz",
+      "path": "guests/site-real-fixes-20261123/run/objects/loads.csv.gz",
+      "bytes": 145,
+      "mtime_ns": 1795423730112541467,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/run/verbose/prepared-loads.jsonl.gz",
+      "path": "guests/site-real-fixes-20261123/run/verbose/prepared-loads.jsonl.gz",
+      "bytes": 593,
+      "mtime_ns": 1795423730084634252,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/launch.rc.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/launch.rc.gz",
+      "bytes": 22,
+      "mtime_ns": 1795423729804232229,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/export.rc.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/export.rc.gz",
+      "bytes": 24,
+      "mtime_ns": 1795423729806067079,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/kernel.log.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/kernel.log.gz",
+      "bytes": 8558,
+      "mtime_ns": 1795423729805849996,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/export.stderr.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/export.stderr.gz",
+      "bytes": 3304,
+      "mtime_ns": 1795423730085240822,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-12.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-12.csv.gz",
+      "bytes": 89,
+      "mtime_ns": 1795423729812729326,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-3.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-3.csv.gz",
+      "bytes": 1343,
+      "mtime_ns": 1795423729817908509,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-2.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-2.csv.gz",
+      "bytes": 249,
+      "mtime_ns": 1795423729818841686,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-6.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-6.csv.gz",
+      "bytes": 159,
+      "mtime_ns": 1795423729816060733,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-9.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-9.csv.gz",
+      "bytes": 162,
+      "mtime_ns": 1795423729814405641,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-13.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-13.csv.gz",
+      "bytes": 89,
+      "mtime_ns": 1795423729812167368,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-16.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-16.csv.gz",
+      "bytes": 20,
+      "mtime_ns": 1795423729810461795,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-11.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-11.csv.gz",
+      "bytes": 216,
+      "mtime_ns": 1795423729813285950,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-21.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-21.csv.gz",
+      "bytes": 903,
+      "mtime_ns": 1795423729807449979,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-18.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-18.csv.gz",
+      "bytes": 252,
+      "mtime_ns": 1795423729809380504,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-7.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-7.csv.gz",
+      "bytes": 159,
+      "mtime_ns": 1795423729815488591,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/loads.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/loads.csv.gz",
+      "bytes": 122,
+      "mtime_ns": 1795423729819771492,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-10.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-10.csv.gz",
+      "bytes": 216,
+      "mtime_ns": 1795423729814180791,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-20.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-20.csv.gz",
+      "bytes": 987,
+      "mtime_ns": 1795423729808140367,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-4.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-4.csv.gz",
+      "bytes": 259,
+      "mtime_ns": 1795423729817177697,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-17.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-17.csv.gz",
+      "bytes": 20,
+      "mtime_ns": 1795423729809931524,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-1.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-1.csv.gz",
+      "bytes": 219,
+      "mtime_ns": 1795423729819396776,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-14.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-14.csv.gz",
+      "bytes": 210,
+      "mtime_ns": 1795423729811621064,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-0.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-0.csv.gz",
+      "bytes": 218,
+      "mtime_ns": 1795423729819588610,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-19.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-19.csv.gz",
+      "bytes": 252,
+      "mtime_ns": 1795423729808785944,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-15.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-15.csv.gz",
+      "bytes": 211,
+      "mtime_ns": 1795423729811053996,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-8.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-8.csv.gz",
+      "bytes": 162,
+      "mtime_ns": 1795423729814934880,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-22.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-22.csv.gz",
+      "bytes": 20,
+      "mtime_ns": 1795423729806722993,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/objects/.loads-5.csv.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/objects/.loads-5.csv.gz",
+      "bytes": 259,
+      "mtime_ns": 1795423729816617045,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123/native/load-000/guest/completed-load-1795423730086013048/run/verbose/prepared-loads.jsonl.gz",
+      "path": "guests/site-real-fixes-20261123/completed-load-1795423730086013048/run/verbose/prepared-loads.jsonl.gz",
+      "bytes": 593,
+      "mtime_ns": 1795423730084634252,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/launch.rc.gz",
+      "path": "guests/site-legitimate-20261123/run/launch.rc.gz",
+      "bytes": 22,
+      "mtime_ns": 1795423696191740180,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/export.rc.gz",
+      "path": "guests/site-legitimate-20261123/run/export.rc.gz",
+      "bytes": 24,
+      "mtime_ns": 1795423696203466011,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/kernel.log.gz",
+      "path": "guests/site-legitimate-20261123/run/kernel.log.gz",
+      "bytes": 7519,
+      "mtime_ns": 1795423696191782754,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/export.stderr.gz",
+      "path": "guests/site-legitimate-20261123/run/export.stderr.gz",
+      "bytes": 5864,
+      "mtime_ns": 1795423696191860428,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/objects/loads.csv.gz",
+      "path": "guests/site-legitimate-20261123/run/objects/loads.csv.gz",
+      "bytes": 145,
+      "mtime_ns": 1795423696203327818,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/prepared-loads.jsonl.gz",
+      "path": "guests/site-legitimate-20261123/run/verbose/prepared-loads.jsonl.gz",
+      "bytes": 422,
+      "mtime_ns": 1795423696172978756,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/launch.rc.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/launch.rc.gz",
+      "bytes": 22,
+      "mtime_ns": 1795423694300572073,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/export.rc.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/export.rc.gz",
+      "bytes": 24,
+      "mtime_ns": 1795423694301445887,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/kernel.log.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/kernel.log.gz",
+      "bytes": 7519,
+      "mtime_ns": 1795423694301340349,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/export.stderr.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/export.stderr.gz",
+      "bytes": 5864,
+      "mtime_ns": 1795423696174472549,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-12.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-12.csv.gz",
+      "bytes": 440,
+      "mtime_ns": 1795423694301987219,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-3.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-3.csv.gz",
+      "bytes": 158,
+      "mtime_ns": 1795423694304340882,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-2.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-2.csv.gz",
+      "bytes": 20,
+      "mtime_ns": 1795423694304952725,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-6.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-6.csv.gz",
+      "bytes": 2394,
+      "mtime_ns": 1795423694303603327,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-9.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-9.csv.gz",
+      "bytes": 165,
+      "mtime_ns": 1795423694302662832,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-13.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-13.csv.gz",
+      "bytes": 20,
+      "mtime_ns": 1795423694301711993,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-11.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-11.csv.gz",
+      "bytes": 166,
+      "mtime_ns": 1795423694302215089,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-7.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-7.csv.gz",
+      "bytes": 165,
+      "mtime_ns": 1795423694303097261,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/loads.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/loads.csv.gz",
+      "bytes": 122,
+      "mtime_ns": 1795423694305761544,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-10.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-10.csv.gz",
+      "bytes": 166,
+      "mtime_ns": 1795423694302435350,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-4.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-4.csv.gz",
+      "bytes": 158,
+      "mtime_ns": 1795423694304086767,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-1.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-1.csv.gz",
+      "bytes": 3035,
+      "mtime_ns": 1795423694305676573,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-0.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-0.csv.gz",
+      "bytes": 418,
+      "mtime_ns": 1795423694304573304,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-8.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-8.csv.gz",
+      "bytes": 164,
+      "mtime_ns": 1795423694302876918,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/objects/.loads-5.csv.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/objects/.loads-5.csv.gz",
+      "bytes": 161,
+      "mtime_ns": 1795423694303866416,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/completed-load-1795423696175165650/run/verbose/prepared-loads.jsonl.gz",
+      "path": "guests/site-legitimate-20261123/completed-load-1795423696175165650/run/verbose/prepared-loads.jsonl.gz",
+      "bytes": 422,
+      "mtime_ns": 1795423696172978756,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/provider-units-0.json",
+      "path": "inet-init-ehash-provider/provider-units-0.json",
+      "bytes": 3,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.tmp.bindings.csv",
+      "path": "inet-init-ehash-provider/bound.tmp.bindings.csv",
+      "bytes": 3082,
+      "mtime_ns": 1795205488000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/memory.json",
+      "path": "inet-init-ehash-provider/memory.json",
+      "bytes": 55,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/program.o",
+      "path": "inet-init-ehash-provider/program.o",
+      "bytes": 23984,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.o",
+      "path": "inet-init-ehash-provider/bound.o",
+      "bytes": 23984,
+      "mtime_ns": 1795205488000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/package.json",
+      "path": "inet-init-ehash-provider/package.json",
+      "bytes": 831,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.o.frames.tsv",
+      "path": "inet-init-ehash-provider/bound.o.frames.tsv",
+      "bytes": 26,
+      "mtime_ns": 1795205643000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/program.o.frames.tsv",
+      "path": "inet-init-ehash-provider/program.o.frames.tsv",
+      "bytes": 26,
+      "mtime_ns": 1795205370000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/codegen.json",
+      "path": "inet-init-ehash-provider/codegen.json",
+      "bytes": 325,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/object-arguments.json",
+      "path": "inet-init-ehash-provider/object-arguments.json",
+      "bytes": 317,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/memory.csv",
+      "path": "inet-init-ehash-provider/memory.csv",
+      "bytes": 1741,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.tmp-codegen.json",
+      "path": "inet-init-ehash-provider/bound.tmp-codegen.json",
+      "bytes": 468,
+      "mtime_ns": 1795205488000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.json",
+      "path": "inet-init-ehash-provider/bound.json",
+      "bytes": 87,
+      "mtime_ns": 1795205488000000000,
+      "status": "exported"
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/inputs.json",
+      "path": "inet-init-ehash-provider/inputs.json",
+      "bytes": 531,
+      "mtime_ns": 1795204554000000000,
+      "status": "exported"
+    }
+  ]
+}
