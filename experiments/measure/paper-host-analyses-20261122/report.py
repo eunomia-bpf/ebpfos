@@ -1004,7 +1004,7 @@ def post2400_results(out,tree):
     write_csv(paths['case3']/'failed-functions.csv',ledger)
     log=gzip.open(rt/'real-loop-ros2-ready-process/00-native/run/controller-manager.txt.gz','rt').read()
     failures=[dict(object=m[0],message=m[1],errno=int(m[2]))for m in
-        re.findall(r'pipeline bug: load \(([^)]+)\): ([^\n]*?) \((-\d+)\)',log)]
+        re.findall(r'pipeline bug: load ([^:\n]+): ([^\n]*?) \((-\d+)\)',log)]
     write_csv(paths['case3']/'failed-objects.csv',failures)
     classes=Counter(('EPERM+ENOENT'if r['eperm']and r['enoent']else'EPERM'if r['eperm']else'ENOENT'if r['enoent']else'other')for r in ledger)
     write_csv(paths['case3']/'failure-classes.csv',[
