@@ -1,5 +1,26 @@
 # will verify tree
 
+VERIFY 2026-11-23 retained-evidence correction complete d11d1b458b
+(reader ef920de28a): 28 preserved package/image/scope reports now20
+discharged/260open, with54 discharged protocol/code subpremises and two
+refuted normal frame-overrun code verdicts. Full policy rows for those two
+remain open because the normal-load cohort has no recorded target policy.
+M10 AOT-left candidates and map_create discharge declared-entry availability
+and trusted-permitted tier conditions; four case2 accepted variants discharge
+the code-verdict condition on each image. M10 right1812 runs the image baseline,
+whereas its original right descriptions point to candidate packages; no
+candidate-right or AOT-to-Native evidence is transferred.
+Exact missing records, per-version rows, source revisions and retained
+transaction/verdict references are in
+experiments/obligations/loader-side/retained-review-20261123/.
+59/59 package controls1170 and28-report reader1171 pass, rc0, make-n and
+worker CC/LD/AR0/0/0. Protocol subpremises cover task-boundary selection,
+global quiescent text publication, inverse bindings/restoration and provider
+leases; full shared-state/deferred-work/retirement premises stay explicit.
+Only the authorized Changed versions paragraph and its numbers macros/todo
+progress are updated. No builds, guest replay, admission or pipeline edits.
+Only whole ext4/virtio-net actual reports remain external inputs. STOP.
+
 Coordinator layout, 2026-11-14: yunwei356/ebpfos-dev on will owns verification;
 phobos-vt owns configurations and image building. Each keeps one checkout,
 kernel, persistent tree, base and image. Results cross Workspaces through Git.
