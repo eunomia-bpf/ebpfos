@@ -92,7 +92,11 @@ def compress_retained(paths, result, *, jobs):
     library.ZSTD_compress.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int]
     library.ZSTD_compress.restype=C.c_size_t
     library.ZSTD_isError.argtypes=[C.c_size_t];library.ZSTD_isError.restype=C.c_uint
-    def one(path):
+    groups={}
+    for path in paths:
+        status=path.stat();groups.setdefault((status.st_dev,status.st_ino),[]).append(path)
+    def one(group):
+        path=group[0]
         size=path.stat().st_size
         temporary=path.with_name(path.name+'.compressing')
         data=path.read_bytes();buffer=C.create_string_buffer(library.ZSTD_compressBound(len(data)))
@@ -107,12 +111,20 @@ def compress_retained(paths, result, *, jobs):
         # no source/output deletion command is used.
         os.replace(temporary,path)
         path.rename(destination)
-        return dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)
+        records=[dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)]
+        for alias in group[1:]:
+            retained=alias.with_name(alias.name+'.zst')
+            if retained.exists():retained=alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst')
+            share(destination,alias);alias.rename(retained)
+            records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
+                after_bytes=compressed,shares=str(destination)))
+        return records
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         with (result/'files.jsonl').open('a') as stream:
             records=[]
-            for row in pool.map(one,paths):
-                records.append(row);stream.write(json.dumps(row)+'\n');stream.flush()
+            for group in pool.map(one,groups.values()):
+                for row in group:
+                    records.append(row);stream.write(json.dumps(row)+'\n');stream.flush()
     summary=dict(files=len(records),before_bytes=sum(r['before_bytes'] for r in records),
         after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume())
     (result/'result.json').write_text(json.dumps(summary,indent=2)+'\n')

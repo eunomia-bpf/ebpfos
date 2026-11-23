@@ -350,6 +350,8 @@ def main():
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
     parser.add_argument('--compress-intermediates',action='store_true',
         help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
+    parser.add_argument('--compress-unbound-objects',action='store_true',
+        help='compress unused pre-binding objects; keep bound runtime packages and their load IR')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
@@ -375,16 +377,18 @@ def main():
             identity_candidate(args.tree,args.out,Components.open(args.catalog),args.source_prefix,
                 json.loads(args.config.read_text()))
         return
-    if args.compress_intermediates:
+    if args.compress_intermediates or args.compress_unbound_objects:
         from tools.aot.outputs import compress_retained
         roots=[args.tree/'raw/final-real-components'/name for name in ('ext4','loop')]
         paths=[]
         for root in roots:
             for name in ('compiler-baseline','compiler-candidate','baseline','candidate'):
-                for folder in (root/name/'source').glob('component-*'):
-                    paths.extend(p for p in folder.iterdir() if p.is_file() and not p.is_symlink() and
-                        (p.name.endswith('.package.bc') or p.name=='lowered.bc' or
-                         (p.name.startswith('transformed-') and p.suffix=='.bc')))
+                for parent in ([root/name/'source',root/name] if args.compress_unbound_objects else [root/name/'source']):
+                    for folder in parent.glob('component-*'):
+                        paths.extend(p for p in folder.iterdir() if p.is_file() and not p.is_symlink() and
+                            (p.name=='component-0.o' if args.compress_unbound_objects else
+                             (p.name.endswith('.package.bc') or p.name=='lowered.bc' or
+                              (p.name.startswith('transformed-') and p.suffix=='.bc'))))
         if args.dry_run:
             print(json.dumps(dict(files=len(paths),bytes=sum(p.stat().st_size for p in paths),
                 retained='final load IR, per-unit inputs, objects, packages, facts and every log',
