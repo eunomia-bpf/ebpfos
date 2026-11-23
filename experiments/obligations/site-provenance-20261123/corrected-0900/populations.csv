@@ -8,3 +8,5 @@ case1-replacements,changed version,4,2,1,1,1,0
 map-create-replacements,changed version,2,0,2,0,2,0
 case2-regression,both images including originals,12,2,10,0,2,8
 real-fix-variants,both halves and TU variants,168,2,2,164,1,1
+real-fixed-variants,post-fix TU variants,84,0,1,83,0,1
+real-fixed-requested-slots,post-fix slots including missing inputs,103,0,1,102,0,1

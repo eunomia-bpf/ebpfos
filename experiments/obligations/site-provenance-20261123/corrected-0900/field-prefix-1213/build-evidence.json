@@ -1,0 +1,9 @@
+{
+  "controls": {"job": 1214, "trial": "1795426708387811082", "source": "e2a39de7cc", "passed": 119, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "fixed_line_report": {"job": 1213, "trial": "1795426581459104390", "source": "c191a0dd4c", "observed_zero_pairs": [96], "open_pairs": 102, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "legitimate_regression": {"job": 1215, "trial": "1795426708836653614", "source": "e2a39de7cc", "accepted": 12, "rejected": 11, "open": 5, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "case2_regression": {"job": 1216, "trial": "1795426709297552998", "source": "e2a39de7cc", "accepted_originals": 2, "rejected_changed": 10, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "make_n": {"command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-21", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "raw": "results/loader-obligations/real-fix-review-06/run-0",
+  "limits": "One mapped assignment hunk has zero observed emitted-note differences;102pairs retain missing/reachability/alignment records. No new image, guest or producer on VERIFY."
+}

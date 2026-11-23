@@ -108,3 +108,41 @@ tested commits, jobs and raw paths. The original captures and intermediate
 reports stay intact. The outstanding source/provider/self records are named
 in ../review-next-handoff.md. Paper counts wait for that final correspondence
 step as requested by the coordinator; todo19 remains open.
+
+Follow-up source anchoring establishes one fixed-line pair. A generic narrow
+matcher uses the BTF parameter name, complete field chain and literal store
+value, a unique assignment in the historical Git source, the patch's named
+function and an actually visited instruction. It accepts neither duplicate
+statements nor unknown aliases/expressions and grants no field authority.
+For insertion-only hunks, an actually visited unchanged context assignment
+anchors the old side. Other hunks stay separate. This avoids equating the
+projected debug line number with the historical source line number.
+
+Pair96 (__sched_fork,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a) now has a
+complete mapped hunk: old/new nr_migrations,vruntime,vlag assignments and
+the new p->se.rel_deadline=0 store, at new normalizedPC9. The two C/D notes
+at init_dl_entity move fromPC15 to16, outside the changed assignment.
+The mapped fix hunk has zero emitted-note additions/removals. This is one
+observed-zero pair and102open pairs among103, not a claim of zero Linux bugs.
+get_data retains its explicit source-alignment gap; the first-use A note
+has compiled source line0. Refusal/partial prefixes remain retained wherever
+a second reached side is absent. field-prefix-1213 preserves this report;
+the preceding all-open report stays as the earlier observation.
+
+Fixed versions must be counted separately from original self-pairs. Of84
+post-fix TU variants,0accept,1requires expanded field authority for
+sched_entity.rel_deadline, and83stay open. The103requested post-fix slots
+have0accepted/1contract finding/102open, including22missing input slots and
+the additional TU contexts of the retained slots. These are report outcomes
+and evidence gaps, not a defect-selective catch rate.
+
+Final focused119/119 controls pass in1214/trial1795426708387811082 on
+e2a39de7cc;1213/trial1795426581459104390 records the mapped fixed-line pair
+on c191a0dd4c. Legitimate1215/trial1795426708836653614 keeps12/11/5 across28,
+and case2 regression1216/trial1795426709297552998 keeps2accepted originals
+and10rejected changed packages. All return0 withCC/LD/AR0/0/0. The119controls
+remain the existing pytest item (59package/receipt plus60site/bytecode).
+The finite retained-population results are ready for the authorized paper
+slots with102unpaired fix records explicit. Additional provider/projection
+records and the optional fresh unchanged-reader self replay remain in the
+handoff; they may refine open rows but are not reported as completed work.
