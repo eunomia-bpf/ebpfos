@@ -722,6 +722,11 @@ int main(int argc, char **argv) {
       // real initializer too; metadata references remain source effects.
       if (original->hasInitializer() && !global->hasInitializer())
         global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
+      // A frontend's private, address-insignificant literal is not shared
+      // Linux state. Preserve its existing namespace after materialization;
+      // otherwise unrelated per-TU .str names collide during composition.
+      if(original->isConstant() && original->hasLocalLinkage() && original->hasGlobalUnnamedAddr())
+        global->setLinkage(original->getLinkage());
       SmallVector<std::pair<unsigned, MDNode *>, 4> metadata;
       sharedTypes.retain(*original, mapping);
       original->getAllMetadata(metadata);
