@@ -1,0 +1,10 @@
+population,role,comparisons,accepted,rejected,open,stock_refusal,changed_premise
+original-self-2188,published unchanged artifact controls,2098,2098,0,0,0,0
+legitimate-all,both images including originals,28,12,11,5,9,2
+legitimate-originals,original against itself,14,10,2,2,2,0
+legitimate-replacements,changed version,14,2,9,3,7,2
+M10-replacements,changed version,8,0,6,2,4,2
+case1-replacements,changed version,4,2,1,1,1,0
+map-create-replacements,changed version,2,0,2,0,2,0
+case2-regression,both images including originals,12,2,10,0,2,8
+real-fix-variants,both halves and TU variants,168,2,2,164,1,1

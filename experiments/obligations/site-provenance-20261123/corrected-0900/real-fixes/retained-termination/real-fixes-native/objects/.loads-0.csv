@@ -1,0 +1,5 @@
+map_kptr_match_type,rejected,-2,-2,entry-167,5,"ldimm64 failed to find the address for kernel symbol '.str.271.8989'.
+verification time 341 usec
+stack depth 152
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1,0,normal,0,0

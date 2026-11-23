@@ -1,0 +1,13 @@
+alloc_pid,rejected,-13,-13,entry-1,5,"Validating alloc_pid() func#0...
+0: R1=mem_or_null(id=1,sz=576) R2=rdonly_untrusted_mem(sz=0) R3=scalar() R10=fp0 R11=fp-336 R14=fp-352
+; struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid, @ pid.c:158
+0: (7b) *(u64 *)(r10 -312) = r2       ; R2=rdonly_untrusted_mem(sz=0) R10=fp0 fp-312=rdonly_untrusted_mem(sz=0)
+1: (bf) r6 = r1                       ; R1=mem_or_null(id=1,sz=576) R6=mem_or_null(id=1,sz=576)
+2: (b7) r8 = -22                      ; R8=-22
+; if (arg_set_tid_size > ns->level + 1) @ pid.c:177
+3: (61) r1 = *(u32 *)(r6 +176)
+R6 invalid mem access 'mem_or_null'
+verification time 2114 usec
+stack depth 336
+processed 4 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",1,0,normal,0,0

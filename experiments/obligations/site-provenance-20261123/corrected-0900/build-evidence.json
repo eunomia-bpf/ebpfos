@@ -1,0 +1,10 @@
+{
+  "controls": {"job": 1209, "trial": "1795426087367905722", "tested_source": "bfff58b881", "passed": 118, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "legitimate": {"job": 1210, "trial": "1795426087826586000", "tested_source": "bfff58b881", "reports": 28, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "real_fixes": {"job": 1208, "trial": "1795425945399572389", "tested_source": "529519a8fc", "reports": 168, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "case2_regression": {"job": 1206, "trial": "1795425944492044427", "tested_source": "529519a8fc", "reports": 12, "accepted_original": 2, "rejected_changed": 10, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "self_baseline": {"source_job": 2188, "reports": 2098, "accepted": 2098, "fresh_replay_requested": true},
+  "make_n": {"command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-19", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "raw_paths": ["results/loader-obligations/site-controls-19", "results/loader-obligations/legitimate-review-06/run-0", "results/loader-obligations/real-fix-review-04/run-0", "results/loader-obligations/site-real-review-09/run-0"],
+  "limits": "Retained KVM evidence and host report controls are separate; no producer, compilation, changed frozen setting or admission integration."
+}

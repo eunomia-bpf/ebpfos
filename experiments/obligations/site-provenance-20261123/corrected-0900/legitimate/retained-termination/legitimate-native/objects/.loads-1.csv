@@ -1,0 +1,244 @@
+map_create,rejected,-22,-22,entry-12,5,"Validating map_create() func#0...
+0: R1=mem(sz=216) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 R11=fp-24 R14=fp-40
+;  @ syscall.c:1375
+0: (63) *(u32 *)(r10 -20) = r2        ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-24=mmmm????
+1: (bf) r8 = r1                       ; R1=mem(sz=216) R8=mem(sz=216)
+2: (b4) w7 = -1                       ; R7=0xffffffff
+;  @ bpf.h:3120
+3: (61) r6 = *(u32 *)(r8 +16)         ; R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+4: (bc) w1 = w6                       ; R1=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (54) w1 &= 4                       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x4))
+6: (16) if w1 == 0x0 goto pc+1        ; R1=4
+;  @ bpf.h:3121
+7: (61) r7 = *(u32 *)(r8 +24)         ; R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+;  @ syscall.c:1386
+8: (bf) r1 = r8                       ; R1=mem(sz=216) R8=mem(sz=216)
+9: (07) r1 += 92                      ; R1=mem(sz=216,imm=92)
+10: (b4) w2 = 0                       ; R2=0
+11: (b7) r3 = 124                     ; R3=124
+12: (85) call memchr_inv#90801
+func#0 relies on verifier option C; name='map_create'
+func#0 relies on verifier option D; name='map_create'
+13: R0=scalar()
+13: (b4) w9 = -22                     ; R9=0xffffffea
+;  @ syscall.c:1387
+14: (55) if r0 != 0x0 goto pc+12      ; R0=0
+;  @ syscall.c:1394
+15: (bc) w1 = w6                      ; R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+16: (54) w1 &= -65537                 ; R1=scalar(smin=0,smax=umax=umax32=0xfffeffff,smax32=0x7ffeffff,var_off=(0x0; 0xfffeffff))
+17: (63) *(u32 *)(r8 +16) = r1        ; R1=scalar(smin=0,smax=umax=umax32=0xfffeffff,smax32=0x7ffeffff,var_off=(0x0; 0xfffeffff)) R8=mem(sz=216)
+;  @ syscall.c:1396
+18: (61) r1 = *(u32 *)(r8 +60)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+19: (16) if w1 == 0x0 goto pc+9       ; R1=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ syscall.c:1397
+20: (61) r1 = *(u32 *)(r8 +0)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+21: (16) if w1 == 0x23 goto pc+1      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+22: (56) if w1 != 0x1a goto pc+4      ; R1=26
+;  @ syscall.c:1399
+23: (61) r1 = *(u32 *)(r8 +52)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+24: (56) if w1 != 0x0 goto pc+2       ; R1=0
+25: (61) r1 = *(u32 *)(r8 +56)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+;  @ syscall.c:1397
+26: (16) if w1 == 0x0 goto pc+6 33: R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216) R9=0xffffffea R10=fp0 R11=fp-24 R14=fp-40 fp-24=mmmmpppp
+;  @ syscall.c:1405
+33: (61) r5 = *(u32 *)(r8 +0)         ; R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+34: (26) if w5 > 0x23 goto pc+5       ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=35,var_off=(0x0; 0x3f))
+35: (b7) r1 = 1                       ; R1=1
+36: (6f) r1 <<= r5                    ; R1=scalar() R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=35,var_off=(0x0; 0x3f))
+37: (18) r2 = 0xa40000000             ; R2=0xa40000000
+39: (4d) if r1 & r2 goto pc+2         ; R1=scalar(smax=0x7ffffff5bfffffff,umax=0xfffffff5bfffffff,smax32=0x3fffffff,umax32=0xbfffffff,var_off=(0x0; 0xfffffff5bfffffff)) R2=0xa40000000
+;  @ syscall.c:1408
+40: (79) r1 = *(u64 *)(r8 +64)        ; R1=scalar() R8=mem(sz=216)
+;  @ syscall.c:1405
+41: (55) if r1 != 0x0 goto pc-15      ; R1=0
+42: (bc) w1 = w6                      ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+43: (54) w1 &= 16                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=16,var_off=(0x0; 0x10))
+44: (b4) w4 = 2                       ; R4=2
+;  @ syscall.c:1201
+45: (16) if w1 == 0x0 goto pc+1       ; R1=16
+46: (b4) w4 = 1                       ; R4=1
+47: (bc) w1 = w6                      ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+48: (54) w1 &= 24                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=24,var_off=(0x0; 0x18))
+49: (b4) w2 = -22                     ; R2=0xffffffea
+50: (16) if w1 == 0x18 goto pc+1      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=23,var_off=(0x0; 0x18))
+51: (b4) w2 = 0                       ; R2=0
+52: (bc) w3 = w6                      ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+53: (54) w3 &= 8                      ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=8,var_off=(0x0; 0x8))
+54: (16) if w3 == 0x0 goto pc+1       ; R3=8
+55: (bc) w4 = w2                      ; R4=0
+56: (bc) w9 = w4                      ; R4=0 R9=0
+;  @ syscall.c:1412
+57: (16) if w1 == 0x18 goto pc-31     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=23,var_off=(0x0; 0x18))
+58: (b4) w9 = -22                     ; R9=0xffffffea
+;  @ syscall.c:1415
+59: (04) w7 += 1                      ; R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+60: (26) if w7 > 0x1 goto pc-34       ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+;  @ syscall.c:1422
+61: (26) if w5 > 0x23 goto pc-35      ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=35,var_off=(0x0; 0x3f))
+62: (b7) r3 = 0                       ; R3=0
+;  @ syscall.c:1425
+63: (66) if w5 s> 0x11 goto pc+9      ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=17,var_off=(0x0; 0x1f))
+64: (66) if w5 s> 0x8 goto pc+19      ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=8,var_off=(0x0; 0xf))
+65: (66) if w5 s> 0x4 goto pc+47      ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x7))
+66: (66) if w5 s> 0x2 goto pc+86      ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))
+67: (16) if w5 == 0x0 goto pc+153     ; R5=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))
+68: (16) if w5 == 0x2 goto pc+1       ; R5=1
+69: (05) goto pc+149
+219: (18) r3 = 0xffffffff81a222a8     ; R3=ptr_()
+221: (b7) r1 = 271187969              ; R1=0x102a0001
+;  @ syscall.c:1426
+222: (7f) r1 >>= r5                   ; R1=0x8150000 R5=1
+223: (b4) w9 = -22                    ; R9=0xffffffea
+224: (45) if r1 & 0x1 goto pc-198     ; R1=0x8150000
+;  @ syscall.c:1429
+225: (79) r2 = *(u64 *)(r3 +0)        ; R2=untrusted_btf_func_or_null(id=5) R3=ptr_()
+226: (15) if r2 == 0x0 goto pc+10     ; R2=untrusted_btf_func()
+;  @ syscall.c:1430
+227: (bf) r1 = r8                     ; R1=mem(sz=216) R8=mem(sz=216)
+228: (bc) w7 = w4                     ; R4=0 R7=0
+229: (bf) r9 = r5                     ; R5=1 R9=1
+230: (7b) *(u64 *)(r10 -8) = r3       ; R3=ptr_() R10=fp0 fp-8=ptr_()
+231: (8d) callx r2                    ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+232: (79) r3 = *(u64 *)(r10 -8)       ; R3=ptr_() R10=fp0 fp-8=ptr_()
+233: (bf) r5 = r9                     ; R5=1 R9=1
+234: (bc) w4 = w7                     ; R4=0 R7=0
+235: (bc) w9 = w0                     ; R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ syscall.c:1431
+236: (56) if w9 != 0x0 goto pc-210    ; R9=0
+;  @ syscall.c:1434
+237: (61) r1 = *(u32 *)(r8 +44)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+238: (16) if w1 == 0x0 goto pc+2      ; R1=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+239: (18) r3 = 0xffffffff81a26230     ; R3=ptr_()
+;  @ syscall.c:1436
+241: (79) r1 = *(u64 *)(r3 +328)      ; R1=untrusted_btf_func_or_null(id=7) R3=ptr_()
+242: (b4) w9 = -22                    ; R9=0xffffffea
+243: (15) if r1 == 0x0 goto pc-217    ; R1=untrusted_btf_func()
+244: (7b) *(u64 *)(r10 -8) = r3       ; R3=ptr_() R10=fp0 fp-8=ptr_()
+245: (bf) r7 = r5                     ; R5=1 R7=1
+246: (63) *(u32 *)(r10 -24) = r4      ; R4=0 R10=fp0 fp-24=mmmm0
+247: (54) w6 &= 65536                 ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000,var_off=(0x0; 0x10000))
+248: (b7) r3 = 0                      ; R3=0
+;  @ syscall.c:1439
+249: (16) if w6 == 0x0 goto pc+24     ; R6=0x10000
+;  @ syscall.c:1440
+250: (61) r1 = *(u32 *)(r8 +76)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+251: (85) call bpf_token_get_from_fd#74024
+func#0 relies on verifier option C; name='map_create'
+func#0 relies on verifier option D; name='map_create'
+252: R0=untrusted_ptr_or_null_bpf_token(id=8)
+252: (bf) r3 = r0                     ; R3=untrusted_ptr_or_null_bpf_token(id=8)
+;  @ syscall.c:1441
+253: (a5) if r3 < 0xfffff001 goto pc+2 256: R3=untrusted_ptr_or_null_bpf_token(id=8) R7=1 R8=mem(sz=216) R10=fp0 R11=fp-24 R14=fp-40 fp-8=ptr_() fp-24=mmmm0
+;  @ token.c:238
+256: (15) if r3 == 0x0 goto pc+14     ; R3=untrusted_ptr_bpf_token()
+;  @ token.c:240
+257: (79) r1 = *(u64 *)(r3 +48)
+func#0 relies on verifier option A; name='map_create'
+258: R1=scalar() R3=untrusted_ptr_bpf_token()
+258: (57) r1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+259: (15) if r1 == 0x0 goto pc+11     ; R1=1
+;  @ token.c:242
+260: (bf) r1 = r3                     ; R1=untrusted_ptr_bpf_token() R3=untrusted_ptr_bpf_token()
+261: (b4) w2 = 0                      ; R2=0
+262: (bf) r6 = r3                     ; R3=untrusted_ptr_bpf_token() R6=untrusted_ptr_bpf_token()
+263: (85) call security_bpf_token_cmd#102013
+func#0 relies on verifier option C; name='map_create'
+func#0 relies on verifier option D; name='map_create'
+264: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+264: (bf) r3 = r6                     ; R3=untrusted_ptr_bpf_token()
+;  @ syscall.c:1448
+265: (56) if w0 != 0x0 goto pc+5      ; R0=0
+;  @ syscall.c:1449
+266: (61) r1 = *(u32 *)(r8 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=mem(sz=216)
+;  @ token.c:247
+267: (26) if w1 > 0x23 goto pc+3      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=35,var_off=(0x0; 0x3f))
+;  @ token.c:250
+268: (79) r2 = *(u64 *)(r3 +56)       ; R2=scalar() R3=untrusted_ptr_bpf_token()
+;  @ syscall.c:1448
+269: (7f) r2 >>= r1                   ; R2=scalar()
+270: (45) if r2 & 0x1 goto pc+3       ; R2=scalar(smax=0x7ffffffffffffffe,umax=0xfffffffffffffffe,smax32=0x7ffffffe,umax32=0xfffffffe,var_off=(0x0; 0xfffffffffffffffe))
+;  @ syscall.c:1450
+271: (bf) r1 = r3                     ; R1=untrusted_ptr_bpf_token() R3=untrusted_ptr_bpf_token()
+272: (85) call bpf_token_put#74029
+func#0 relies on verifier option C; name='map_create'
+func#0 relies on verifier option D; name='map_create'
+273:
+273: (b7) r3 = 0                      ; R3=0
+;  @ syscall.c:1463
+274: (18) r1 = 0xffffffff82125de0     ; R1=trusted_ptr_sysctl_unprivileged_bpf_disabled()
+276: (61) r1 = *(u32 *)(r1 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+277: (16) if w1 == 0x0 goto pc+9      ; R1=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+278: (bf) r1 = r3                     ; R1=0 R3=0
+279: (b4) w2 = 39                     ; R2=39
+280: (bf) r6 = r3                     ; R3=0 R6=0
+281: (85) call bpf_token_capable#74021
+func#0 relies on verifier option C; name='map_create'
+func#0 relies on verifier option D; name='map_create'
+282: R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+282: (bf) r3 = r6                     ; R3=0 R6=0
+283: (57) r0 &= 1                     ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+284: (b4) w9 = -1                     ; R9=0xffffffff
+285: (54) w0 &= 1                     ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+286: (16) if w0 == 0x0 goto pc+137    ; R0=1
+287: (bf) r2 = r7                     ; R2=1 R7=1
+;  @ syscall.c:1467
+288: (26) if w2 > 0x22 goto pc+183    ; R2=1
+289: (b7) r1 = 1                      ; R1=1
+290: (6f) r1 <<= r2                   ; R1=2 R2=1
+291: (18) r2 = 0x775d10e80            ; R2=0x775d10e80
+293: (4d) if r1 & r2 goto pc+17       ; R1=2 R2=0x775d10e80
+294: (18) r2 = 0x8828317e             ; R2=0x8828317e
+296: (4d) if r1 & r2 goto pc+23       ; R1=2 R2=0x8828317e
+;  @ syscall.c:1499
+320: (7b) *(u64 *)(r10 -16) = r3      ; R3=0 R10=fp0 fp-16=0
+321: (79) r6 = *(u64 *)(r10 -8)       ; R6=ptr_() R10=fp0 fp-8=ptr_()
+;  @ syscall.c:1515
+322: (79) r2 = *(u64 *)(r6 +8)        ; R2=untrusted_btf_func_or_null(id=10) R6=ptr_()
+323: (bf) r1 = r8                     ; R1=mem(sz=216) R8=mem(sz=216)
+324: (8d) callx r2                    ; R0=untrusted_ptr_or_null_bpf_map(id=11)
+;  @ syscall.c:1516
+325: (a5) if r0 < 0xfffff001 goto pc+2 328: R0=untrusted_ptr_or_null_bpf_map(id=11) R6=ptr_() R7=1 R8=mem(sz=216) R10=fp0 R11=fp-24 R14=fp-40 fp-16=0 fp-24=mmmm0
+;  @ syscall.c:1521
+328: (63) *(u32 *)(r0 +64) = r7
+func#0 relies on verifier option B; name='map_create'
+329: R0=trusted_ptr_bpf_map(id=11) R7=1
+;  @ syscall.c:1520
+329: (7b) *(u64 *)(r0 +40) = r6       ; R0=trusted_ptr_bpf_map(id=11) R6=ptr_()
+330: (7b) *(u64 *)(r10 -8) = r0       ; R0=trusted_ptr_bpf_map(id=11) R10=fp0 fp-8=trusted_ptr_bpf_map(id=11)
+;  @ syscall.c:1523
+331: (bf) r1 = r0                     ; R0=trusted_ptr_bpf_map(id=11) R1=trusted_ptr_bpf_map(id=11)
+332: (07) r1 += 136                   ; R1=trusted_ptr_bpf_map(id=11,imm=136)
+333: (bf) r2 = r8                     ; R2=mem(sz=216) R8=mem(sz=216)
+334: (07) r2 += 28                    ; R2=mem(sz=216,imm=28)
+335: (b4) w3 = 16                     ; R3=16
+336: (85) call bpf_obj_name_cpy#73219
+func#0 relies on verifier option C; name='map_create'
+func#0 relies on verifier option D; name='map_create'
+337: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+337: (bc) w9 = w0                     ; R9=scalar(id=13,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ syscall.c:1525
+338: (c6) if w9 s< 0x0 goto pc+82     ; R9=scalar(id=13,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+;  @ preempt.h:80
+339: (18) r1 = 0xffffffff82455000     ; R1=percpu_ptr___percpu_layout()
+341: (b7) r2 = 1                      ; R2=1
+342: (bf) r6 = r2                     ; R2=1 R6=1
+343: (85) call bpf_this_cpu_ptr#154   ; R0=ptr___percpu_layout() R1=percpu_ptr___percpu_layout()
+344: (07) r0 += 81964                 ; R0=ptr___percpu_layout(imm=0x1402c)
+345: (61) r3 = *(u32 *)(r0 +0)        ; R0=ptr___percpu_layout(imm=0x1402c) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+346: (04) w3 += 1                     ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+347: (63) *(u32 *)(r0 +0) = r3        ; R0=ptr___percpu_layout(imm=0x1402c) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+348: (b4) w0 = 0                      ; R0=0
+349: (b4) w3 = 0                      ; R3=0
+;  @ cookie.h:32
+350: (85) call bpf_this_cpu_ptr#154   ; R0=ptr___percpu_layout()
+351: (07) r0 += 81944                 ; R0=ptr___percpu_layout(imm=0x14018)
+352: (79) r0 = *(u64 *)(r0 +0)        ; R0=scalar()
+353: (bf) r12 = r0                    ; R0=scalar(id=14) R12=scalar(id=14)
+354: (18) r7 = 0xffffffff820ad380     ; R7=ptr_gen_cookie()
+356: (79) r1 = *(u64 *)(r7 +0)        ; R1=percpu_ptr_or_null_pcpu_gen_cookie(id=15) R7=ptr_gen_cookie()
+357: (0f) r12 += r1
+math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed
+verification time 8176 usec
+stack depth 24+32+0
+processed 182 insns (limit 32000000) max_states_per_insn 0 total_states 18 peak_states 18 mark_read 0
+",3,0,normal,0,0

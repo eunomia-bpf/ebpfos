@@ -1,0 +1,154 @@
+loop_add,rejected,-13,-13,entry-7,5,"The function sprintf with variable args is unsupported.
+Validating loop_add() func#0...
+0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-208 R14=fp-224
+; };static int loop_add(int i) @ loop.c:1997
+0: (bc) w9 = w1                       ; R1=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (b4) w1 = 2560                     ; R1=2560
+; .max_hw_sectors		= i >= 0 ? 2560u : 640u, @ loop.c:2006
+2: (66) if w9 s> 0xffffffff goto pc+1         ; R9=scalar(id=1,smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff))
+3: (b4) w1 = 640                      ; R1=640
+4: (7a) *(u64 *)(r10 -8) = 0          ; R10=fp0 fp-8=0
+5: (7a) *(u64 *)(r10 -16) = 0         ; R10=fp0 fp-16=0
+6: (7a) *(u64 *)(r10 -24) = 0         ; R10=fp0 fp-24=0
+7: (7a) *(u64 *)(r10 -32) = 0         ; R10=fp0 fp-32=0
+8: (7a) *(u64 *)(r10 -40) = 0         ; R10=fp0 fp-40=0
+9: (7a) *(u64 *)(r10 -48) = 0         ; R10=fp0 fp-48=0
+10: (7a) *(u64 *)(r10 -56) = 0        ; R10=fp0 fp-56=0
+11: (7a) *(u64 *)(r10 -64) = 0        ; R10=fp0 fp-64=0
+12: (7a) *(u64 *)(r10 -72) = 0        ; R10=fp0 fp-72=0
+13: (7a) *(u64 *)(r10 -80) = 0        ; R10=fp0 fp-80=0
+14: (7a) *(u64 *)(r10 -88) = 0        ; R10=fp0 fp-88=0
+15: (7a) *(u64 *)(r10 -96) = 0        ; R10=fp0 fp-96=0
+16: (7a) *(u64 *)(r10 -104) = 0       ; R10=fp0 fp-104=0
+17: (7a) *(u64 *)(r10 -112) = 0       ; R10=fp0 fp-112=0
+18: (7a) *(u64 *)(r10 -120) = 0       ; R10=fp0 fp-120=0
+19: (7a) *(u64 *)(r10 -128) = 0       ; R10=fp0 fp-128=0
+20: (7a) *(u64 *)(r10 -136) = 0       ; R10=fp0 fp-136=0
+21: (7a) *(u64 *)(r10 -144) = 0       ; R10=fp0 fp-144=0
+22: (7a) *(u64 *)(r10 -152) = 0       ; R10=fp0 fp-152=0
+23: (7a) *(u64 *)(r10 -160) = 0       ; R10=fp0 fp-160=0
+24: (7a) *(u64 *)(r10 -168) = 0       ; R10=fp0 fp-168=0
+25: (7a) *(u64 *)(r10 -176) = 0       ; R10=fp0 fp-176=0
+26: (7a) *(u64 *)(r10 -184) = 0       ; R10=fp0 fp-184=0
+27: (7a) *(u64 *)(r10 -192) = 0       ; R10=fp0 fp-192=0
+; struct queue_limits lim = { @ loop.c:1999
+28: (63) *(u32 *)(r10 -168) = r1      ; R1=640 R10=fp0 fp-168=mmmm640
+;  @ slab.h:966
+29: (18) r1 = 0xffffffff81a88da0      ; R1=0xffffffff81a88da0
+31: (79) r1 = *(u64 *)(r1 +80)        ; R1=scalar()
+;  @ slab.h:965
+32: (b4) w2 = 3520                    ; R2=3520
+33: (b7) r3 = 536                     ; R3=536
+34: (85) call __kmalloc_cache_noprof#54713
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+35: R0=scalar()
+35: (bf) r8 = r0                      ; R0=scalar(id=2) R8=scalar(id=2)
+36: (b4) w7 = -12                     ; R7=0xfffffff4
+; if (!lo) @ loop.c:2014
+37: (15) if r8 == 0x0 goto pc+175     ; R8=scalar(id=2,umin=1)
+;  @ loop.c:0
+38: (bf) r6 = r8                      ; R6=scalar(id=2,umin=1) R8=scalar(id=2,umin=1)
+; INIT_LIST_HEAD(&lo->idle_worker_list); @ loop.c:2017
+39: (bf) r1 = r8                      ; R1=scalar(id=2,umin=1) R8=scalar(id=2,umin=1)
+40: (07) r1 += 192                    ; R1=scalar(id=2+192)
+;  @ list.h:45
+41: (7b) *(u64 *)(r6 +192) = r1       ; R1=scalar(id=2+192) R6=scalar(id=2,umin=1)
+;  @ list.h:46
+42: (7b) *(u64 *)(r6 +200) = r1       ; R1=scalar(id=2+192) R6=scalar(id=2,umin=1)
+; lo->worker_tree = RB_ROOT; @ loop.c:2016
+43: (7a) *(u64 *)(r6 +208) = 0        ; R6=scalar(id=2,umin=1)
+;  @ loop.c:0
+44: (bf) r1 = r8                      ; R1=scalar(id=2,umin=1) R8=scalar(id=2,umin=1)
+45: (07) r1 += 216                    ; R1=scalar(id=2+216)
+; if (i >= 0) @ loop.c:2022
+46: (c6) if w9 s< 0x0 goto pc+28      ; R9=scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff))
+; timer_setup(&lo->timer, loop_free_idle_workers_timer, TIMER_DEFERRABLE); @ loop.c:2025
+75: (18) r2 = 0xffffffff81681f20      ; R2=0xffffffff81681f20
+77: (b4) w3 = 524288                  ; R3=0x80000
+78: (b7) r4 = 0                       ; R4=0
+79: (b7) r5 = 0                       ; R5=0
+80: (85) call timer_init_key#106493
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+81:
+; WRITE_ONCE(lo->lo_state, Lo_unbound); @ loop.c:2026
+81: (62) *(u32 *)(r6 +128) = 0        ; R6=scalar(id=2,umin=1)
+; err = mutex_lock_killable(&loop_ctl_mutex); @ loop.c:2028
+82: (18) r1 = 0xffffffff824cc990      ; R1=0xffffffff824cc990
+84: (85) call mutex_lock_killable#91671
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+85: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+85: (bc) w7 = w0                      ; R7=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; if (err) @ loop.c:2029
+86: (16) if w7 == 0x0 goto pc+1 88: R6=scalar(id=2,umin=1) R8=scalar(id=2,umin=1) R10=fp0 R11=fp-208 R14=fp-224 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=0 fp-56=0 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=0 fp-104=0 fp-112=0 fp-120=0 fp-128=0 fp-136=0 fp-144=0 fp-152=0 fp-160=0 fp-168=mmmm640 fp-176=0 fp-184=0 fp-192=0
+; err = idr_alloc(&loop_index_idr, lo, 0, 0, GFP_KERNEL); @ loop.c:2038
+88: (18) r1 = 0xffffffff820f4b20      ; R1=0xffffffff820f4b20
+90: (bf) r2 = r6                      ; R2=scalar(id=2,umin=1) R6=scalar(id=2,umin=1)
+91: (b4) w3 = 0                       ; R3=0
+92: (b4) w4 = 0                       ; R4=0
+93: (b4) w5 = 3264                    ; R5=3264
+94: (85) call idr_alloc#86395
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+95: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+95: (bc) w7 = w0                      ; R7=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; mutex_unlock(&loop_ctl_mutex); @ loop.c:2040
+96: (18) r1 = 0xffffffff824cc990      ; R1=0xffffffff824cc990
+98: (85) call mutex_unlock#91674
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+99:
+; if (err < 0) @ loop.c:2041
+99: (c6) if w7 s< 0x0 goto pc+111     ; R7=scalar(id=4,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+; lo->tag_set.ops = &loop_mq_ops; @ loop.c:2045
+100: (18) r1 = 0xffffffff81a5b518     ; R1=0xffffffff81a5b518
+102: (7b) *(u64 *)(r6 +272) = r1      ; R1=0xffffffff81a5b518 R6=scalar(id=2,umin=1)
+; lo->tag_set.nr_hw_queues = 1; @ loop.c:2046
+103: (62) *(u32 *)(r6 +332) = 1       ; R6=scalar(id=2,umin=1)
+; lo->tag_set.queue_depth = hw_queue_depth; @ loop.c:2047
+104: (18) r1 = 0xffffffff820f4acc     ; R1=0xffffffff820f4acc
+106: (61) r1 = *(u32 *)(r1 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+107: (63) *(u32 *)(r6 +336) = r1      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=2,umin=1)
+108: (18) r1 = 0xffffffff00000068     ; R1=0xffffffff00000068
+; lo->tag_set.cmd_size = sizeof(struct loop_cmd); @ loop.c:2049
+110: (7b) *(u64 *)(r6 +344) = r1      ; R1=0xffffffff00000068 R6=scalar(id=2,umin=1)
+; lo->tag_set.driver_data = lo; @ loop.c:2051
+111: (7b) *(u64 *)(r6 +360) = r6      ; R6=scalar(id=2,umin=1)
+; lo->tag_set.flags = BLK_MQ_F_STACKING | BLK_MQ_F_NO_SCHED_BY_DEFAULT; @ loop.c:2050
+112: (62) *(u32 *)(r6 +356) = 68      ; R6=scalar(id=2,umin=1)
+; lo->tag_set.ops = &loop_mq_ops; @ loop.c:2045
+113: (bf) r9 = r8                     ; R8=scalar(id=2,umin=1) R9=scalar(id=2,umin=1)
+114: (07) r9 += 272                   ; R9=scalar(id=2+272)
+; err = blk_mq_alloc_tag_set(&lo->tag_set); @ loop.c:2053
+115: (bf) r1 = r9                     ; R1=scalar(id=5) R9=scalar(id=5)
+116: (85) call blk_mq_alloc_tag_set#63735
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+117: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; if (err) @ loop.c:2054
+117: (56) if w0 != 0x0 goto pc+81     ; R0=0
+118: (bf) r2 = r10                    ; R2=fp0 R10=fp0
+; disk = lo->lo_disk = blk_mq_alloc_disk(&lo->tag_set, &lim, lo); @ loop.c:2057
+119: (07) r2 += -192                  ; R2=fp-192
+120: (7b) *(u64 *)(r10 -200) = r9     ; R9=scalar(id=6) R10=fp0 fp-200=scalar(id=6)
+121: (bf) r1 = r9                     ; R1=scalar(id=6) R9=scalar(id=6)
+122: (bf) r3 = r6                     ; R3=scalar(id=2,umin=1) R6=scalar(id=2,umin=1)
+123: (b7) r4 = 0                      ; R4=0
+124: (85) call __blk_mq_alloc_disk#50510
+func#0 relies on verifier option C; name='loop_add'
+func#0 relies on verifier option D; name='loop_add'
+125: R0=untrusted_ptr_or_null_gendisk(id=7)
+125: (bf) r12 = r0                    ; R0=untrusted_ptr_or_null_gendisk(id=7) R12=untrusted_ptr_or_null_gendisk(id=7)
+126: (7b) *(u64 *)(r6 +496) = r12     ; R6=scalar(id=2,umin=1) R12=untrusted_ptr_or_null_gendisk(id=7)
+127: (bf) r9 = r12                    ; R9=untrusted_ptr_or_null_gendisk(id=7) R12=untrusted_ptr_or_null_gendisk(id=7)
+; if (IS_ERR(disk)) { @ loop.c:2058
+128: (a5) if r12 < 0xfffff001 goto pc+1 130: R6=scalar(id=2,umin=1) R7=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R8=scalar(id=2,umin=1) R9=untrusted_ptr_or_null_gendisk(id=7) R10=fp0 R11=fp-208 R12=untrusted_ptr_or_null_gendisk(id=7) R14=fp-224 fp-200=scalar()
+; lo->lo_queue = lo->lo_disk->queue; @ loop.c:2062
+130: (79) r1 = *(u64 *)(r9 +80)
+R9 invalid mem access 'untrusted_ptr_or_null_'
+verification time 2989 usec
+stack depth 208
+processed 115 insns (limit 32000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+",1,0,normal,0,0

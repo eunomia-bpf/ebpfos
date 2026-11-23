@@ -1,0 +1,13 @@
+map_create,rejected,-13,-13,entry-13,5,"Validating map_create() func#0...
+0: R1=mem_or_null(id=1,sz=216) R2=user_mem(id=2,sz=0) R3=Pscalar() R10=fp0 R11=fp-64 R14=fp-80
+; static int map_create(union bpf_attr *attr, bpfptr_t uattr) @ syscall.c:1375
+0: (63) *(u32 *)(r10 -24) = r3        ; R3=Pscalar() R10=fp0 fp-24=????Pscalar()
+1: (bf) r9 = r1                       ; R1=mem_or_null(id=1,sz=216) R9=mem_or_null(id=1,sz=216)
+2: (b4) w6 = -1                       ; R6=0xffffffff
+;  @ bpf.h:3120
+3: (61) r1 = *(u32 *)(r9 +16)
+R9 invalid mem access 'mem_or_null'
+verification time 3310 usec
+stack depth 64+0
+processed 4 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2,0,normal,0,0

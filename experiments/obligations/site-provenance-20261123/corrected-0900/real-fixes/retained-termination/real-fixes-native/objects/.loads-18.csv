@@ -1,0 +1,6 @@
+vm_normal_page,rejected,-2,-2,entry-149,5,"The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.10.13042'.
+verification time 449 usec
+stack depth 0+24
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",2,0,normal,0,0

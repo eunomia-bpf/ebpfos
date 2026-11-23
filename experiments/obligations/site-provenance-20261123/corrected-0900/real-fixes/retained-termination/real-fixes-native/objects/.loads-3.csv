@@ -1,0 +1,82 @@
+bpf_bprintf_prepare,rejected,-13,-13,entry-164,5,"The function snprintf with variable args is unsupported.
+Validating bpf_bprintf_prepare() func#0...
+0: R1=mem_or_null(id=1,sz=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=rdonly_untrusted_mem(sz=0) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=trusted_ptr_bpf_bprintf_data(id=2) R10=fp0 R11=fp-112 R14=fp-128
+;  @ helpers.c:818
+0: (7b) *(u64 *)(r10 -72) = r3        ; R3=rdonly_untrusted_mem(sz=0) R10=fp0 fp-72=rdonly_untrusted_mem(sz=0)
+1: (bf) r9 = r1                       ; R1=mem_or_null(id=1,sz=1) R9=mem_or_null(id=1,sz=1)
+2: (63) *(u32 *)(r10 -112) = r4       ; R4=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-112=uuuuscalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ helpers.c:821
+3: (16) if w4 == 0x0 goto pc+3        ; R4=scalar(id=3,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-112=uuuuscalar(id=3,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (b4) w6 = 1                        ; R6=1
+5: (71) r1 = *(u8 *)(r5 +16)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5=trusted_ptr_bpf_bprintf_data(id=2)
+6: (56) if w1 != 0x0 goto pc+4        ; R1=0
+7: (71) r1 = *(u8 *)(r5 +17)          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5=trusted_ptr_bpf_bprintf_data(id=2)
+8: (b4) w6 = 1                        ; R6=1
+9: (56) if w1 != 0x0 goto pc+1        ; R1=0
+10: (b4) w6 = 0                       ; R6=0
+11: (7b) *(u64 *)(r10 -64) = r5       ; R5=trusted_ptr_bpf_bprintf_data(id=2) R10=fp0 fp-64=trusted_ptr_bpf_bprintf_data(id=2)
+;  @ helpers.c:823
+12: (7a) *(u64 *)(r10 -8) = 0         ; R10=fp0 fp-8=0
+;  @ helpers.c:827
+13: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+14: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+15: (72) *(u8 *)(r10 -36) = 0         ; R10=fp0 fp-40=ppp0pppp
+16: (62) *(u32 *)(r10 -40) = 1482190885       ; R10=fp0 fp-40=ppp00x58587025
+;  @ helpers.c:829
+17: (bc) w2 = w2                      ; R2=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+18: (bf) r1 = r9                      ; R1=mem_or_null(id=1,sz=1) R9=mem_or_null(id=1,sz=1)
+19: (b4) w3 = 0                       ; R3=0
+20: (85) call strnchr#105055
+func#0 relies on verifier option C; name='bpf_bprintf_prepare'
+func#0 relies on verifier option D; name='bpf_bprintf_prepare'
+21: R0=rdonly_untrusted_mem_or_null(id=5,sz=0)
+21: (bf) r5 = r0                      ; R0=rdonly_untrusted_mem_or_null(id=5,sz=0) R5=rdonly_untrusted_mem_or_null(id=5,sz=0)
+22: (b4) w7 = -22                     ; R7=0xffffffea
+;  @ helpers.c:830
+23: (15) if r5 == 0x0 goto pc+423     ; R5=rdonly_untrusted_mem(sz=0)
+;  @ helpers.c:834
+24: (54) w6 &= 1                      ; R6=0
+25: (16) if w6 == 0x0 goto pc+7       ; R6=0
+33: (b7) r2 = 0                       ; R2=0
+34: (79) r3 = *(u64 *)(r10 -64)       ; R3=trusted_ptr_bpf_bprintf_data(id=2) R10=fp0 fp-64=trusted_ptr_bpf_bprintf_data(id=2)
+;  @ helpers.c:837
+35: (71) r1 = *(u8 *)(r3 +16)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=trusted_ptr_bpf_bprintf_data(id=2)
+36: (b7) r4 = 0                       ; R4=0
+37: (16) if w1 == 0x0 goto pc+7       ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+38: (79) r2 = *(u64 *)(r10 -8)        ; R2=0 R10=fp0 fp-8=0
+;  @ helpers.c:838
+39: (61) r1 = *(u32 *)(r10 -112)      ; R1=scalar(id=6,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-112=uuuuscalar(id=6,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+40: (56) if w1 != 0x0 goto pc+1       ; R1=scalar(id=6,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+;  @ helpers.c:841
+42: (7b) *(u64 *)(r3 +0) = r2         ; R2=0 R3=trusted_ptr_bpf_bprintf_data(id=2)
+;  @ helpers.c:840
+43: (bf) r4 = r2                      ; R2=0 R4=0
+44: (07) r4 += 512                    ; R4=512
+45: (7b) *(u64 *)(r10 -80) = r4       ; R4=512 R10=fp0 fp-80=512
+46: (1c) w5 -= w9                     ; R5=scalar() R9=mem_or_null(id=1,sz=1)
+;  @ helpers.c:844
+47: (71) r1 = *(u8 *)(r3 +17)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R3=trusted_ptr_bpf_bprintf_data(id=2)
+48: (16) if w1 == 0x0 goto pc+3       ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+;  @ helpers.c:845
+49: (79) r1 = *(u64 *)(r10 -8)        ; R1=0 R10=fp0 fp-8=0
+50: (07) r1 += 512                    ; R1=512
+51: (7b) *(u64 *)(r3 +8) = r1         ;
+52: (b4) w7 = 0                       ; R7=0
+;  @ helpers.c:847
+53: (16) if w5 == 0x0 goto pc+393     ; R5=scalar(smin=0x8000000000000001,umin=umin32=1)
+54: (b4) w1 = 0                       ; R1=0
+55: (63) *(u32 *)(r10 -108) = r1      ; R1=0 R10=fp0 fp-112=0000mmmm
+56: (18) r8 = 0x1280100000000         ; R8=0x1280100000000
+58: (b4) w6 = 0                       ; R6=0
+59: (7b) *(u64 *)(r10 -56) = r5       ; R10=fp0 fp-56=scalar(smin=0x8000000000000001,umin=umin32=1)
+60: (7b) *(u64 *)(r10 -48) = r2       ; R2=0 R10=fp0 fp-48=0
+;  @ helpers.c:848
+61: (bf) r1 = (s32)r6                 ; R1=0 R6=0
+62: (bf) r2 = r9                      ; R2=mem_or_null(id=1,sz=1) R9=mem_or_null(id=1,sz=1)
+63: (0f) r2 += r1                     ; R1=0 R2=mem_or_null(id=1,sz=1)
+64: (91) r1 = *(s8 *)(r2 +0)
+R2 invalid mem access 'mem_or_null'
+verification time 1567 usec
+stack depth 112
+processed 56 insns (limit 32000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+",1,0,normal,0,0
