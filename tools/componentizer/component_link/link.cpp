@@ -654,6 +654,17 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         if (auto *previous = result->getNamedValue(value.getName())) {
           if (CompiledUnits && (value.hasLocalLinkage() || previous->hasLocalLinkage()))
             continue;
+          // Each unresolved kernel-data import was already bound to this
+          // image by its owning producer. LLVM may spell that same storage
+          // as a literal initializer view or a named C record in different
+          // units. Opaque-pointer uses retain their own concrete GEP types;
+          // leave declaration coalescing to LLVM and actual BTF loads.
+          if (CompiledUnits && value.isDeclaration() && previous->isDeclaration()) {
+            auto *incoming=dyn_cast<GlobalVariable>(&value);
+            auto *retained=dyn_cast<GlobalVariable>(previous);
+            if(incoming && retained && incoming->getSection()==".ksyms" &&
+                retained->getSection()==".ksyms")continue;
+          }
           if (value.getAddressSpace() != previous->getAddressSpace() ||
               !constantTypes.match(value.getValueType(), previous->getValueType())) {
             errs()<<"data_type_side incoming module="<<unit->getModuleIdentifier()<<'\n';

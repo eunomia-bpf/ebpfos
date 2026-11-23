@@ -272,7 +272,7 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
   auto *originalA = sourcePrototype(left), *originalB = sourcePrototype(right);
   // Imports without source type records still face actual BTF/stock checks;
   // do not invent a pointee description from their opaque LLVM pointer.
-  if (!a || !b || !a->getType() || !b->getType()) return !originalA && !originalB;
+  if (!a || !b || !a->getType() || !b->getType()) return true;
   std::set<std::pair<llvm::DIType *, llvm::DIType *>> seen;
   auto *typeA=originalA ? originalA : a->getType();
   auto *typeB=originalB ? originalB : b->getType();
