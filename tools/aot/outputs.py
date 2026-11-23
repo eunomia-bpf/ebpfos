@@ -105,7 +105,7 @@ def compress_retained(paths, result, *, jobs):
         with temporary.open('wb') as stream:
             stream.write(buffer.raw[:compressed])
         destination=path.with_name(path.name+'.zst')
-        if destination.exists():
+        if destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
             destination=path.with_name(path.name+'.'+str(time.time_ns())+'.zst')
         # Replacement retains the full raw data in its compressed format;
         # no source/output deletion command is used.
@@ -114,7 +114,8 @@ def compress_retained(paths, result, *, jobs):
         records=[dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)]
         for alias in group[1:]:
             retained=alias.with_name(alias.name+'.zst')
-            if retained.exists():retained=alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst')
+            if retained.exists() and not filecmp.cmp(destination,retained,shallow=False):
+                retained=alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst')
             share(destination,alias);alias.rename(retained)
             records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
                 after_bytes=compressed,shares=str(destination)))

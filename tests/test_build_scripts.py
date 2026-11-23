@@ -203,6 +203,17 @@ def _component_contract_arguments(root):
     assert (retained/'source/component-0/kept.bc').read_bytes()==b'final load input'
     assert (retained/'source/component-0/lowered.bc.zst').exists()
     assert not (retained/'source/component-0/lowered.bc').exists()
+    from tools.aot.outputs import compress_retained
+    unused=retained/'source/component-0/lowered.bc'
+    canonical=unused.with_name(unused.name+'.zst');original=canonical.read_bytes()
+    unused.write_bytes(b'unused composed Source')
+    compress_retained([unused],retained/'repeat-retention',jobs=2)
+    assert list(unused.parent.glob('lowered.bc*.zst'))==[canonical]
+    assert canonical.read_bytes()==original
+    unused.write_bytes(b'a different compiler product')
+    compress_retained([unused],retained/'changed-retention',jobs=2)
+    assert len(list(unused.parent.glob('lowered.bc*.zst')))==2
+    assert canonical.read_bytes()==original
 
     # A failing producer keeps its own diagnostic, and independent closures
     # still contribute their real output; producer faults are not native.

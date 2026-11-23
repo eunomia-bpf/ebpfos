@@ -38,7 +38,8 @@ Selected/peer maximum response gaps over the complete window are
 observations, not isolated switching-pause measurements. Phase events are
 host-received serial notifications; transition bins and full host results
 remain retained. These single concurrent windows do not establish a speedup.
-Host load, run-queue wait and guest memory per arm are in host.csv/memory.csv.
+Host load and guest memory per arm are in host.csv/memory.csv. The driver
+runner did not record per-vCPU run-queue wait; that field stays unknown.
 The driver counters show positive RX/TX on both actual virtio-net devices,
 without recorded dropped/error packet deltas.
 
