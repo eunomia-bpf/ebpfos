@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT/'experiments/usecases/component-composition'))
 from alternate import scan
 from tools.aot.link import read_tiers, write_tiers
 from tools.eval.measure import failure_classes, publication_outcome
-from tools.common import thread_map, write_csv
+from tools.common import thread_map, write_csv, read_packed_json
 
 BASE = 'v7.1.8'
 VERSION = 'c6426300d8'
@@ -29,6 +29,11 @@ RUNS = [('01-minimal', '2026-11-19', '7538567c23'),
         ('03-filesystems', '2026-11-21', VERSION),
         ('04-isolation', '2026-11-20', VERSION)]
 TOKENS = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_]\w*|[^\s]', re.S)
+
+
+def switch_record(parent,name):
+    packed=parent/(name+'.gz')
+    return read_packed_json(packed) if packed.exists() else json.loads((parent/name).read_text())
 
 
 def git(*args):
@@ -401,13 +406,13 @@ def case4_results(out, tree, manifest):
                 unresolved_native_symbols=unresolved,
                 application_done=int((raw/'done.gz').exists())))
         path=parent/'switch-metrics.json'
-        if path.exists():
-            for name,value in json.loads(path.read_text())['metrics'].items():
+        if path.exists() or path.with_name(path.name+'.gz').exists():
+            for name,value in switch_record(parent,path.name)['metrics'].items():
                 metrics.append(dict(**identity,metric=name,value=value['value'],unit=value['unit'],
                     errors=json.dumps(value.get('errors',{}),sort_keys=True)))
         path=parent/'switch-observations.json'
-        if path.exists():
-            for phase,apps in json.loads(path.read_text())['active_clients'].items():
+        if path.exists() or path.with_name(path.name+'.gz').exists():
+            for phase,apps in switch_record(parent,path.name)['active_clients'].items():
                 clients.extend(dict(**identity,phase=phase,application=app,active=active)
                                for app,active in apps.items())
         path=raw/'file-choices.csv.gz'
@@ -663,7 +668,7 @@ def corun_results(out, tree, manifest):
     def arm(record):
         root=tree/'raw/usecase-applications'/record['run'];raw=root/'run'
         identity=dict(image=record['image'],arm=record['arm'])
-        data=json.loads((root/'switch-metrics.json').read_text())
+        data=switch_record(root,'switch-metrics.json')
         build=json.loads((root/'build-metrics.json').read_text())
         rows=[dict(**identity,application=name,metric=value['value'],unit=value['unit'],
             errors=json.dumps(value['errors'],sort_keys=True)) for name,value in data['metrics'].items()]
@@ -961,14 +966,14 @@ def switch_results(out,tree,manifest):
     def arm(record):
         root=tree/'raw/usecase-applications'/record['run']
         identity=dict(image=record['image'],variant=record['variant'],run=record['run'])
-        data=json.loads((root/'switch-metrics.json').read_text())
+        data=switch_record(root,'switch-metrics.json')
         rows=[dict(**identity,metric=name,value=value['value'],unit=value['unit'],
                    errors=json.dumps(value.get('errors',{}),sort_keys=True)) for name,value in data['metrics'].items()]
         receipt=data['publication'] or {}
         publication=dict(**identity,**{k:receipt.get(k) for k in ('returncode','linked_entries','restored_entries',
             'publication_error','restoration_error')},actual_trusted=receipt.get('loaded_programs',{}).get('trusted'),
             actual_verified=receipt.get('loaded_programs',{}).get('verified'))
-        observation=json.loads((root/'switch-observations.json').read_text())
+        observation=switch_record(root,'switch-observations.json')
         active=[dict(**identity,phase=phase,application=app,active=value)
                 for phase,apps in observation['active_clients'].items() for app,value in apps.items()]
         host,memory=guest_context(root,identity)
