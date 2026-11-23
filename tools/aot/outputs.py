@@ -129,3 +129,31 @@ def compress_retained(paths, result, *, jobs):
         after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume())
     (result/'result.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
+
+
+def restore_retained(paths,result,*,jobs):
+    """Restore referenced IR from its retained zstd representation in place."""
+    from concurrent.futures import ThreadPoolExecutor
+    result=Path(result);result.mkdir(parents=True,exist_ok=True)
+    library=C.CDLL('libzstd.so.1')
+    library.ZSTD_getFrameContentSize.argtypes=[C.c_void_p,C.c_size_t];library.ZSTD_getFrameContentSize.restype=C.c_ulonglong
+    library.ZSTD_decompress.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t];library.ZSTD_decompress.restype=C.c_size_t
+    library.ZSTD_isError.argtypes=[C.c_size_t];library.ZSTD_isError.restype=C.c_uint
+    before=os.statvfs(result)
+    def one(path):
+        source=path.with_name(path.name+'.zst');data=source.read_bytes()
+        size=library.ZSTD_getFrameContentSize(data,len(data));buffer=C.create_string_buffer(size)
+        written=library.ZSTD_decompress(buffer,size,data,len(data))
+        if library.ZSTD_isError(written):raise RuntimeError('libzstd decompression error: '+str(source))
+        pending=path.with_name(path.name+'.restoring')
+        with pending.open('wb') as stream:stream.write(buffer.raw[:written])
+        os.replace(pending,source);source.rename(path)
+        return dict(source=str(source),restored=str(path),before_bytes=len(data),after_bytes=written)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:records=list(pool.map(one,paths))
+    after=os.statvfs(result)
+    summary=dict(files=len(records),before_bytes=sum(r['before_bytes'] for r in records),
+        after_bytes=sum(r['after_bytes'] for r in records),
+        available_before=before.f_bavail*before.f_frsize,available_after=after.f_bavail*after.f_frsize)
+    (result/'files.json').write_text(json.dumps(records,indent=2)+'\n')
+    (result/'result.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary

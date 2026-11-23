@@ -352,6 +352,7 @@ def main():
         help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
     parser.add_argument('--compress-unbound-objects',action='store_true',
         help='compress unused pre-binding objects; keep bound runtime packages and their load IR')
+    parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
@@ -364,6 +365,20 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.restore_referenced_ir:
+        from tools.aot.outputs import restore_retained
+        paths=set()
+        for name in ('ext4','loop'):
+            root=args.tree/'raw/final-real-components'/name
+            for record in root.rglob('entries.json'):
+                for entry in json.loads(record.read_text()):
+                    value=entry.get('load_ir') or entry.get('ir')
+                    if value:
+                        path=Path(value)
+                        if not path.exists() and path.with_name(path.name+'.zst').exists():paths.add(path)
+        if args.dry_run:print(json.dumps(dict(referenced_files=len(paths),action='restore exact retained IR',compile=False)))
+        else:print(json.dumps(restore_retained(sorted(paths),args.out,jobs=os.cpu_count() or 1)))
+        return
     if args.read_source_identities:
         if args.dry_run:print(json.dumps(dict(source='retained linked-ir.preopt.bc',out=str(args.out),compile=False)))
         else:read_source_identities(args.tree,args.out,args.source_prefix)
