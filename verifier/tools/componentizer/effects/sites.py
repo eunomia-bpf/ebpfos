@@ -391,9 +391,13 @@ def compare_sites(before, after, contracts=None, *, identical=False):
     """
     contracts = contracts or {}
     failures, pending, covered = [], [], []
+    try:
+        control_error = int(after.get('control_load_error'))
+    except (TypeError, ValueError):
+        control_error = None
     if after.get('verdict') == 'rejected':
         failures.append(dict(kind='normal_verifier', reason='retained normal verifier rejection', load_error=after.get('load_error')))
-    elif after.get('control_status') == 'rejected' and (after.get('control_load_error') or 0) < 0:
+    elif after.get('control_status') == 'rejected' and control_error is not None and control_error < 0:
         failures.append(dict(kind='normal_verifier_control', reason='unchanged exporter normal-load control rejects; verbose terminal may be incomplete',
                              load_error=after['control_load_error']))
     if identical and not failures and (after.get('verdict') == 'verified' or after.get('control_status') == 'verified'):

@@ -359,6 +359,8 @@ def provenance_controls():
     check('site-original-self-control', changed, 'accepted', identical=True)
     changed.update(verdict='rejected', load_error=-13)
     check('site-stock-rejection-retained', changed, 'rejected', identical=True)
+    changed.update(verdict='incomplete', control_status='rejected', control_load_error='-13')
+    check('site-control-error-string', changed, 'rejected')
     changed = deepcopy(original)
     changed['calls'] = [dict(target='acquire'), dict(target='reload')]
     changed['control_flow'] = [dict(function='entry', nodes=[dict(instruction=0, call='reload', successors=[1]),
