@@ -1,0 +1,30 @@
+{
+  "report_only": true,
+  "retained": 2424,
+  "exact_matches": 2218,
+  "requested_verified_definitions": 1368,
+  "matched_tiers": {
+    "verified": 1368,
+    "trusted": 716,
+    "unknown": 134
+  },
+  "unmatched": 206,
+  "reproducer_candidates": 6,
+  "candidates_with_image_functions": 6,
+  "actual_published_entries": null,
+  "actual_verified_execution": null,
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "census_job": 1802,
+  "source_paths": "/workspaces/repository/experiments/case5-verified-view/census1802-all-paths-definitions.csv",
+  "publication": "/workspaces/repository/experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv",
+  "limits": [
+    "static retained paths have indirect-transfer gaps",
+    "requested definitions are not necessarily independently bindable entries",
+    "unreplaced callees retain the image baseline",
+    "image-link --verified-only is compatibility spelling, not a tier gate",
+    "publication uses trusted loading; historical accepted labels and actual runtime flags stay separate"
+  ],
+  "build": false,
+  "producer": false,
+  "guest": false
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "overlayfs-dev-in-maps",
+    "kind": "kernel regression selftest",
+    "url": "https://github.com/torvalds/linux/blob/master/tools/testing/selftests/filesystems/overlayfs/dev_in_maps.c",
+    "local_source": "kernel/tools/testing/selftests/filesystems/overlayfs/dev_in_maps.c",
+    "functions": [
+      "ovl_getattr",
+      "ovl_mmap",
+      "ovl_get_tree"
+    ],
+    "expected": "Device/inode reported by maps and stat agree; skip/unavailable remains separate; not an active-CVE proof",
+    "executable": "prebuilt filesystems/overlayfs/dev_in_maps if present in the retained selftest archive",
+    "functions_in_image": [
+      {
+        "function": "ovl_getattr",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/inode.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      },
+      {
+        "function": "ovl_mmap",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/file.c",
+        "verified": "1",
+        "tier": "verified",
+        "requested_in_view": true
+      },
+      {
+        "function": "ovl_get_tree",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/params.c",
+        "verified": "1",
+        "tier": "verified",
+        "requested_in_view": false
+      }
+    ],
+    "image_functions_present": true,
+    "actual_guest_reproducer": "unmeasured; use only retained executable inputs"
+  },
+  {
+    "id": "overlayfs-set-layers-via-fds",
+    "kind": "kernel regression selftest",
+    "url": "https://github.com/torvalds/linux/blob/master/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c",
+    "local_source": "kernel/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c",
+    "functions": [
+      "ovl_parse_param",
+      "ovl_get_tree"
+    ],
+    "expected": "Existing layer-FD and mount parameter assertions; missing feature/binary is explicit",
+    "executable": "prebuilt filesystems/overlayfs/set_layers_via_fds if retained",
+    "functions_in_image": [
+      {
+        "function": "ovl_parse_param",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/params.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      },
+      {
+        "function": "ovl_get_tree",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/params.c",
+        "verified": "1",
+        "tier": "verified",
+        "requested_in_view": false
+      }
+    ],
+    "image_functions_present": true,
+    "actual_guest_reproducer": "unmeasured; use only retained executable inputs"
+  },
+  {
+    "id": "x86-mremap-vdso",
+    "kind": "retained kernel regression selftest",
+    "url": "https://github.com/torvalds/linux/blob/master/tools/testing/selftests/x86/test_mremap_vdso.c",
+    "local_source": "kernel/tools/testing/selftests/x86/test_mremap_vdso.c",
+    "functions": [
+      "__x64_sys_mremap",
+      "move_vma",
+      "vdso_mremap"
+    ],
+    "expected": "Retained TAP/skip behavior; historical mapping regression, not an exploit-positive control",
+    "executable": "x86__test_mremap_vdso_64 from final-kselftest1976/2016 retained archive",
+    "functions_in_image": [
+      {
+        "function": "__x64_sys_mremap",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/mm/mremap.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      },
+      {
+        "function": "move_vma",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/mm/mremap.c",
+        "verified": "1",
+        "tier": "verified",
+        "requested_in_view": false
+      },
+      {
+        "function": "vdso_mremap",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/arch/x86/entry/vdso/vma.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      }
+    ],
+    "image_functions_present": true,
+    "actual_guest_reproducer": "unmeasured; use only retained executable inputs"
+  },
+  {
+    "id": "CVE-2023-0386-copy-up",
+    "kind": "public reproducer collection",
+    "url": "https://github.com/xkaneiki/CVE-2023-0386",
+    "functions": [
+      "ovl_copy_up_flags",
+      "ovl_get_tree"
+    ],
+    "expected": "Pinned copy_up.c already has uid/gid mapping guard returning EOVERFLOW; vulnerable Native success is not assumed",
+    "executable": "existing retained0386/FUSE reproducer only; otherwise unavailable, no compilation",
+    "functions_in_image": [
+      {
+        "function": "ovl_copy_up_flags",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/copy_up.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      },
+      {
+        "function": "ovl_get_tree",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/overlayfs/params.c",
+        "verified": "1",
+        "tier": "verified",
+        "requested_in_view": false
+      }
+    ],
+    "image_functions_present": true,
+    "actual_guest_reproducer": "unmeasured; use only retained executable inputs"
+  },
+  {
+    "id": "CVE-2022-0847-dirty-pipe",
+    "kind": "discoverer reproducer",
+    "url": "https://dirtypipe.cm4all.com/",
+    "functions": [
+      "anon_pipe_write",
+      "vfs_splice_read"
+    ],
+    "expected": "Patched-kernel negative/behavior comparison; author historical pipe_write corresponds to the current anon_pipe_write surface; no vulnerable-image substitution",
+    "executable": "existing retained non-privileged disposable-file reproducer only; otherwise unavailable",
+    "functions_in_image": [
+      {
+        "function": "anon_pipe_write",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/pipe.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      },
+      {
+        "function": "vfs_splice_read",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/fs/splice.c",
+        "verified": "1",
+        "tier": "verified",
+        "requested_in_view": false
+      }
+    ],
+    "image_functions_present": true,
+    "actual_guest_reproducer": "unmeasured; use only retained executable inputs"
+  },
+  {
+    "id": "CVE-2016-5195-dirty-cow",
+    "kind": "public reproducer collection",
+    "url": "https://github.com/dirtycow/dirtycow.github.io/wiki/PoCs",
+    "functions": [
+      "get_user_pages_remote",
+      "__get_user_pages"
+    ],
+    "expected": "Patched-kernel negative/behavior comparison; function presence is not vulnerability or complete-trigger coverage",
+    "executable": "existing retained disposable-file regression reproducer only; otherwise unavailable",
+    "functions_in_image": [
+      {
+        "function": "get_user_pages_remote",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/mm/gup.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      },
+      {
+        "function": "__get_user_pages",
+        "exact_compiled": true,
+        "source": "/ebpfos/source/mm/gup.c",
+        "verified": "0",
+        "tier": "trusted",
+        "requested_in_view": false
+      }
+    ],
+    "image_functions_present": true,
+    "actual_guest_reproducer": "unmeasured; use only retained executable inputs"
+  }
+]

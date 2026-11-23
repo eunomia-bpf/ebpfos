@@ -1,0 +1,1057 @@
+function,historical_status,match,published_verified,published_tier,published_cause,source,subsystem,selection,reason
+__SCT__WARN_trap,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_audit_rule_match_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_backing_file_alloc_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_backing_file_alloc_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_backing_file_free_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_backing_file_free_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_capable_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_current_getlsmprop_subj_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_alloc_security_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_alloc_security_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_free_security_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_free_security_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_ioctl_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_open_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_permission_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_file_set_fowner_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_alloc_security_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_alloc_security_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_copy_up_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_copy_up_xattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_create_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_file_getattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_follow_link_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_free_security_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_free_security_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_getattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_getlsmprop_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_getsecurity_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_getxattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_killpriv_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_link_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_listsecurity_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_listxattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_mkdir_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_mknod_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_need_killpriv_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_permission_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_post_create_tmpfile_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_post_removexattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_post_setattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_readlink_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_removexattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_rename_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_rename_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_rmdir_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_setattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_setxattr_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_symlink_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_unlink_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_xattr_skipcap_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_inode_xattr_skipcap_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_kernfs_init_security_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_mmap_backing_file_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_release_secctx_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_release_secctx_1,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__lsm_static_call_socket_sock_rcv_skb_0,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_alloc_vmap_area,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_bdi_dirty_ratelimit,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_block_bio_complete,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_block_rq_complete,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_block_rq_error,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_block_rq_insert,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_block_rq_requeue,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_block_unplug,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_break_lease_block,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_break_lease_noblock,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_break_lease_unblock,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_cgroup_notify_frozen,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_cgroup_notify_populated,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_console,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_consume_skb,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_contention_begin,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_contention_end,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_count_memcg_events,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_csd_function_entry,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_csd_function_exit,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_csd_queue_cpu,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_ctime_ns_xchg,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_ctime_xchg_skip,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_devres_log,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_fib_table_lookup,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_folio_wait_writeback,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_free_vmap_area_noflush,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_hrtimer_cancel,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_hrtimer_setup,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_hrtimer_start,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_inode_set_ctime_to_ts,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_ipi_send_cpu,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_ipi_send_cpumask,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_kfree,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_kfree_skb,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_kmalloc,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_kmem_cache_alloc,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_kmem_cache_free,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_leases_conflict,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mark_victim,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_memcg_flush_stats,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_filemap_add_to_page_cache,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_filemap_delete_from_page_cache,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_page_alloc,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_page_alloc_extfrag,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_page_alloc_zone_locked,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_page_free,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_page_free_batched,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_page_pcpu_drain,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_shrink_slab_end,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_shrink_slab_start,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_direct_reclaim_begin,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_direct_reclaim_end,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_lru_isolate,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_lru_shrink_active,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_lru_shrink_inactive,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_memcg_reclaim_begin,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_memcg_reclaim_end,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_throttled,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_wakeup_kswapd,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mm_vmscan_write_folio,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mod_memcg_lruvec_state,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_mod_memcg_state,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_neigh_cleanup_and_release,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_neigh_create,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_net_dev_queue,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_net_dev_start_xmit,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_net_dev_xmit,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_notifier_run,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_pelt_dl_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_pelt_rt_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_pelt_se_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_percpu_alloc_percpu,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_percpu_alloc_percpu_fail,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_percpu_create_chunk,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_percpu_free_percpu,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_purge_vmap_area_lazy,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_qdisc_dequeue,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_qdisc_drop,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_qdisc_enqueue,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_rcu_stall_warning,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_rcu_utilization,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_read_msr,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_reclaim_retry_zone,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_cpu_capacity_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_dl_replenish_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_dl_throttle_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_entry_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_exit_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_kthread_stop,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_kthread_stop_ret,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_kthread_work_queue_work,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_migrate_task,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_set_need_resched_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_set_state_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_stat_runtime,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_switch,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_update_nr_running_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_util_est_se_tp,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_wait_task,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_wake_idle_without_ipi,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_wakeup,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_sched_waking,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_softirq_raise,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_time_out_leases,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_timer_cancel,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_timer_init,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_timer_start,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_tlb_flush,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_workqueue_activate_work,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_workqueue_queue_work,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_write_msr,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_dirty_inode,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_dirty_inode_start,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_lazytime,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_mark_inode_dirty,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_single_inode,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_single_inode_start,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_write_inode,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__SCT__tp_func_writeback_write_inode_start,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+___d_drop,rejected,exact,0,trusted,R3 bitwise operator |= on pointer prohibited,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+___free_pages,rejected,exact,0,trusted,value -137438953472 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+___neigh_create,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/net/core/neighbour.c,net/core,excluded,census definition is trusted
+___pskb_trim,rejected,exact,0,trusted,recursive call from ___pskb_trim() to ___pskb_trim(),/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+___slab_alloc,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+__account_obj_stock,rejected,exact,0,trusted,value -17179869184 makes ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__alloc_frozen_pages_noprof,rejected,exact,0,trusted,math between ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__alloc_pages_slowpath,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is unknown
+__alloc_skb,rejected,exact,0,trusted,"R6 is ptr___percpu_layout invalid variable offset: off=24, var_off=(0x0; 0xffffffff8)",/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+__audit_inode,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/auditsc.c,kernel,excluded,census definition is unknown
+__audit_inode_child,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/auditsc.c,kernel,excluded,census definition is unknown
+__bio_advance,verified,exact,0,trusted,"R5 is ptr_bio_vec invalid variable offset: off=8, var_off=(0x0; 0xffffffff0)",/ebpfos/source/block/bio.c,block,excluded,census definition is trusted
+__bitmap_clear,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range,/ebpfos/source/lib/bitmap.c,lib,excluded,census definition is trusted
+__bitmap_set,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range,/ebpfos/source/lib/bitmap.c,lib,excluded,census definition is trusted
+__blk_flush_plug,rejected,exact,0,trusted,same insn cannot be used with different pointers (fp vs trusted_ptr_),/ebpfos/source/block/blk-core.c,block,excluded,census definition is trusted
+__blk_mq_alloc_driver_tag,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+__blk_mq_sched_dispatch_requests,incomplete,exact,0,trusted,same insn cannot be used with different pointers (untrusted_ptr_ vs fp),/ebpfos/source/block/blk-mq-sched.c,block,excluded,census definition is trusted
+__cgroup_get_from_id,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+__change_page_attr_set_clr,rejected,exact,0,trusted,recursive call from __change_page_attr_set_clr() to __change_page_attr_set_clr(),/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+__check_sticky,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+__clear_pages_unrolled,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__console_rewind_all,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+__cpa_process_fault,rejected,exact,0,trusted,"R7 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+__css_rstat_updated,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/cgroup/rstat.c,kernel/cgroup,excluded,census definition is trusted
+__d_alloc,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is unknown
+__d_lookup,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+__d_lookup_rcu,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+__d_lookup_unhash,rejected,exact,0,trusted,R12 pointer arithmetic with >>= operator prohibited,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+__d_move,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+__d_rehash,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+__dentry_kill,verified,exact,0,trusted,R1 is ptr_hlist_node invalid negative access: off=-152,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+__dequeue_entity,rejected,exact,0,trusted,R1 bitwise operator &= on pointer prohibited,/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+__dev_queue_xmit,incomplete,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+__dma_sync_single_for_device,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/dma/mapping.c,kernel/dma,excluded,census definition is unknown
+__do_trace_contention_begin.5604,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_contention_begin.5623,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_contention_begin.5666,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_contention_begin.5692,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_contention_end.5605,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_contention_end.5624,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_contention_end.5667,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_ipi_send_cpu.7886,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__do_trace_writeback_dirty_inode,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/include/trace/events/writeback.h,include/trace,excluded,census definition is unknown
+__do_trace_writeback_write_inode_start,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/include/trace/events/writeback.h,include/trace,excluded,census definition is unknown
+__drain_all_pages,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is unknown
+__f_setown,incomplete,exact,0,trusted,R8 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/fcntl.c,fs,excluded,census definition is trusted
+__fget_files,rejected,exact,0,trusted,R6 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/file.c,fs,excluded,census definition is trusted
+__filemap_fdatawait_range,rejected,exact,0,trusted,invalid read from stack R1 off=0 size=8,/ebpfos/source/mm/filemap.c,mm,excluded,census definition is trusted
+__filemap_get_folio_mpol,rejected,exact,0,trusted,R2 is ptr_inode invalid negative access: off=-656,/ebpfos/source/mm/filemap.c,mm,excluded,census definition is trusted
+__find_next_entry,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/trace/trace.c,kernel/trace,excluded,census definition is unknown
+__flush_work,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+__follow_mount_rcu,rejected,exact,0,trusted,R9 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+__free_frozen_pages,rejected,exact,0,trusted,R0 32-bit pointer arithmetic prohibited,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__free_one_page,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__free_slab,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+__fsnotify_recalc_mask,rejected,exact,0,trusted,R4 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/fs/notify/mark.c,fs/notify,excluded,census definition is trusted
+__fw_devlink_link_to_suppliers,rejected,exact,0,trusted,recursive call from __fw_devlink_link_to_suppliers() to __fw_devlink_link_to_suppliers(),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+__fw_devlink_pickup_dangling_consumers,rejected,exact,0,trusted,recursive call from __fw_devlink_pickup_dangling_consumers() to __fw_devlink_pickup_dangling_consumers(),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+__fw_devlink_relax_cycles,rejected,exact,0,trusted,recursive call from __fw_devlink_relax_cycles() to __fw_devlink_relax_cycles(),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+__get_obj_cgroup_from_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__get_pfnblock_flags_mask,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__get_user_nocheck_8,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__get_vm_area_node,rejected,exact,0,trusted,invalid func unknown#1072,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+__get_xps_queue_idx,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=24 size=8",/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+__ip_dev_find,verified,exact,0,trusted,"R1 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",/ebpfos/source/net/ipv4/devinet.c,net/ipv4,excluded,census definition is trusted
+__irq_work_queue_local,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/irq_work.c,kernel,excluded,census definition is trusted
+__is_local_mountpoint,verified,exact,0,trusted,R7 is ptr_rb_node invalid negative access: off=-40,/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+__kernfs_iattrs,rejected,exact,0,trusted,R1 type=scalar expected=fp,/ebpfos/source/fs/kernfs/inode.c,fs/kernfs,excluded,census definition is trusted
+__kernfs_remove,rejected,exact,0,trusted,R1 type=scalar expected=fp,/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is trusted
+__kernfs_setattr,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/fs/kernfs/inode.c,fs/kernfs,excluded,census definition is trusted
+__kmalloc_cache_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+__kmalloc_cache_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+__kmalloc_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+__kmalloc_node_track_caller_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+__kmalloc_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+__kmem_cache_free_bulk,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+__kvmalloc_node_noprof,rejected,exact,0,trusted,invalid func unknown#1072,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+__locks_insert_block,rejected,exact,0,trusted,R4 is ptr_list_head invalid negative access: off=-8,/ebpfos/source/fs/locks.c,fs,excluded,census definition is trusted
+__locks_wake_up_blocks,rejected,exact,0,trusted,R3 is ptr_list_head invalid negative access: off=-24,/ebpfos/source/fs/locks.c,fs,excluded,census definition is trusted
+__lookup_mnt,rejected,exact,0,trusted,R4 pointer += pointer prohibited,/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+__mark_inode_dirty,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/fs-writeback.c,fs,excluded,census definition is unknown
+__mem_cgroup_charge,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__mem_cgroup_flush_stats,rejected,exact,0,trusted,program must be sleepable to call sleepable kfunc css_rstat_flush,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__mem_cgroup_handle_over_high,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__mem_cgroup_uncharge_folios,rejected,exact,0,trusted,"invalid access to memory, mem_size=256 off=256 size=8",/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__memcg_kmem_charge_page,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__memcg_kmem_uncharge_page,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__memcg_memory_event,rejected,exact,0,trusted,"R1 is ptr_mem_cgroup invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__memcg_slab_free_hook,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__memcg_slab_post_alloc_hook,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__memcpy,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__memmove,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__memset,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__mod_node_page_state,rejected,exact,0,trusted,variable percpu_ptr_or_null_ access var_off=(0x0; 0x1ffffffff) disallowed,/ebpfos/source/mm/vmstat.c,mm,excluded,census definition is trusted
+__mod_zone_page_state,rejected,exact,0,trusted,variable percpu_ptr_or_null_ access var_off=(0x0; 0xffffffff) disallowed,/ebpfos/source/mm/vmstat.c,mm,excluded,census definition is trusted
+__move_freepages_block,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__mutex_lock_interruptible_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking,excluded,census definition is trusted
+__mutex_lock_killable_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking,excluded,census definition is trusted
+__mutex_lock_slowpath,rejected,exact,0,trusted,R2 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking,excluded,census definition is trusted
+__nbcon_atomic_flush_pending,rejected,exact,0,trusted,R6 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk,excluded,census definition is trusted
+__neigh_fill_info,rejected,exact,0,trusted,R2 32-bit pointer arithmetic prohibited,/ebpfos/source/net/core/neighbour.c,net/core,excluded,census definition is trusted
+__neigh_notify,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/core/neighbour.c,net/core,excluded,census definition is trusted
+__netlink_deliver_tap,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is trusted
+__oom_kill_process,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm,excluded,census definition is trusted
+__p4d_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm,excluded,census definition is trusted
+__page_cache_release,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/mm/swap.c,mm,excluded,census definition is trusted
+__perf_event_overflow,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+__perf_event_task_sched_out,rejected,exact,0,trusted,R3 pointer |= pointer prohibited,/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+__pmd_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm,excluded,census definition is trusted
+__pmu_ctx_sched_in,rejected,exact,0,trusted,"arg#0 pointer type STRUCT perf_event must point to scalar, or struct with scalar",/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+__pskb_pull_tail,rejected,exact,0,trusted,recursive call from __pskb_pull_tail() to __pskb_pull_tail(),/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+__pte_alloc_kernel,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm,excluded,census definition is trusted
+__pud_alloc,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memory.c,mm,excluded,census definition is trusted
+__purge_vmap_area_lazy,rejected,exact,0,trusted,invalid func unknown#1240,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+__pwq_activate_work,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_ vs trusted_ptr_),/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+__qdisc_run,rejected,exact,0,trusted,"R6 is ptr_netdev_queue invalid variable offset: off=144, var_off=(0x0; 0xffffc0)",/ebpfos/source/net/sched/sch_generic.c,net/sched,excluded,census definition is trusted
+__queue_work,rejected,exact,0,trusted,R4 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+__radix_tree_delete,rejected,exact,0,trusted,"R1 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is trusted
+__radix_tree_replace,rejected,exact,0,trusted,"R6 is ptr_xa_node invalid variable offset: off=552, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is trusted
+__rb_erase_color,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib,excluded,census definition is trusted
+__rb_insert_augmented,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib,excluded,census definition is trusted
+__refill_obj_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+__resched_curr,rejected,exact,0,trusted,R7 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+__rht_bucket_nested,rejected,exact,0,trusted,"invalid access to memory, mem_size=64 off=64 size=8",/ebpfos/source/lib/rhashtable.c,lib,excluded,census definition is trusted
+__rmqueue_pcplist,rejected,exact,0,trusted,math between ptr_or_null_ pointer and -549755813764 is not allowed,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__schedule,rejected,exact,0,trusted,R8 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+__set_cpus_allowed_ptr_locked,rejected,exact,0,trusted,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+__set_pfnblock_flags_mask,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+__show_mem,rejected,exact,0,trusted,"R3 min value is negative, either use unsigned index or do a if (index >=0) check.",/ebpfos/source/mm/show_mem.c,mm,excluded,census definition is trusted
+__show_regs,incomplete,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/kernel/process_64.c,arch/x86,excluded,census definition is trusted
+__siphash_unaligned,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/lib/siphash.c,lib,excluded,census definition is trusted
+__skb_dequeue_bad_txq,verified,exact,0,trusted,"R12 is ptr_netdev_queue invalid variable offset: off=144, var_off=(0x0; 0xffffc0)",/ebpfos/source/net/sched/sch_generic.c,net/sched,excluded,census definition is trusted
+__skb_flow_dissect,rejected,exact,0,trusted,R3 32-bit pointer arithmetic prohibited,/ebpfos/source/net/core/flow_dissector.c,net/core,excluded,census definition is trusted
+__skb_get_hash_net,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/net/core/flow_dissector.c,net/core,excluded,census definition is unknown
+__smp_call_single_queue,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/smp.c,kernel,excluded,census definition is trusted
+__sprint_symbol,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/kernel/kallsyms.c,kernel,excluded,census definition is trusted
+__sw_hweight64,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__switch_to_asm,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+__task_pid_nr_ns,verified,exact,0,trusted,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",/ebpfos/source/kernel/pid.c,kernel,excluded,census definition is trusted
+__tlb_gather_mmu,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/mmu_gather.c,mm,excluded,census definition is trusted
+__traverse_mounts,rejected,exact,0,trusted,R8 invalid mem access 'scalar',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+__unlock_mount,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+__unmap_pmd_range,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+__unwind_start,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86,excluded,census definition is trusted
+__vfs_getxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs,excluded,census definition is trusted
+__vfs_removexattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs,excluded,census definition is trusted
+__virt_addr_valid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/physaddr.c,arch/x86,excluded,census definition is trusted
+__vmalloc_node_noprof,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+__vmalloc_node_range_noprof,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is unknown
+__vmap_pages_range_noflush,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+__vunmap_range_noflush,rejected,exact,0,trusted,"R4 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+__wait_on_freeing_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+__wakeup_flusher_threads_bdi,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-560,/ebpfos/source/fs/fs-writeback.c,fs,excluded,census definition is trusted
+__xas_nomem,rejected,exact,0,trusted,same insn cannot be used with different pointers (rcu_ptr_ vs ptr_),/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+__zone_watermark_ok,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+_find_first_and_bit,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/find_bit.c,lib,excluded,census definition is unknown
+_find_next_bit,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/find_bit.c,lib,excluded,census definition is trusted
+_find_next_zero_bit,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/find_bit.c,lib,excluded,census definition is trusted
+_get_random_bytes,rejected,exact,0,trusted,R2 invalid mem access 'mem_or_null',/ebpfos/source/drivers/char/random.c,drivers/char,excluded,census definition is trusted
+_prb_commit,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+_prb_read_valid,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+_vm_unmap_aliases,rejected,exact,0,trusted,invalid func unknown#1240,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+acpi_bind_one,rejected,exact,0,trusted,access beyond struct fwnode_handle at off 1096 size 8,/ebpfos/source/drivers/acpi/glue.c,drivers/acpi,excluded,census definition is trusted
+acpi_device_notify,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/drivers/acpi/glue.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_call_control_method,rejected,exact,0,trusted,"R2 is ptr_acpi_walk_state invalid variable offset: off=872, var_off=(0x0; 0x7f8)",/ebpfos/source/drivers/acpi/acpica/dsmethod.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_create_operand,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/dsutils.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_get_buffer_field_arguments,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/drivers/acpi/acpica/dsargs.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_get_predicate_value,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/dswexec.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_init_object_from_op,rejected,exact,0,trusted,R0 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/dsobject.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_is_result_used,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/dsutils.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_method_data_get_node,rejected,exact,0,trusted,R4 invalid mem access 'mem_or_null',/ebpfos/source/drivers/acpi/acpica/dsmthdat.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_method_data_init_args,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/drivers/acpi/acpica/dsmthdat.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_obj_stack_push,rejected,exact,0,trusted,"R0 is ptr_acpi_walk_state invalid variable offset: off=872, var_off=(0x0; 0x7f8)",/ebpfos/source/drivers/acpi/acpica/dswstate.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_result_pop,verified,exact,0,trusted,"R3 is ptr_acpi_generic_state invalid variable offset: off=16, var_off=(0x0; 0x38)",/ebpfos/source/drivers/acpi/acpica/dswstate.c,drivers/acpi,excluded,census definition is trusted
+acpi_ds_result_push,verified,exact,0,trusted,"R2 is ptr_acpi_generic_state invalid variable offset: off=16, var_off=(0x0; 0x38)",/ebpfos/source/drivers/acpi/acpica/dswstate.c,drivers/acpi,excluded,census definition is trusted
+acpi_ev_delete_gpe_block,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/evgpeblk.c,drivers/acpi,excluded,census definition is trusted
+acpi_ev_release_global_lock,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/evglock.c,drivers/acpi,excluded,census definition is trusted
+acpi_evaluate_object,incomplete,exact,0,unknown,no terminating verifier diagnostic,/ebpfos/source/drivers/acpi/acpica/nsxfeval.c,drivers/acpi,excluded,census definition is unknown
+acpi_ex_allocate_name_string,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/exnames.c,drivers/acpi,excluded,census definition is unknown
+acpi_ex_convert_to_ascii,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/exconvrt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_convert_to_buffer,incomplete,exact,0,trusted,R6 invalid mem access 'mem_or_null',/ebpfos/source/drivers/acpi/acpica/exconvrt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_convert_to_integer,rejected,exact,0,trusted,R6 invalid mem access 'mem_or_null',/ebpfos/source/drivers/acpi/acpica/exconvrt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_convert_to_string,rejected,exact,0,trusted,R9 invalid mem access 'mem_or_null',/ebpfos/source/drivers/acpi/acpica/exconvrt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_extract_from_field,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/drivers/acpi/acpica/exfldio.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_field_datum_io,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=1",/ebpfos/source/drivers/acpi/acpica/exfldio.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_get_name_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=2 off=2 size=1",/ebpfos/source/drivers/acpi/acpica/exnames.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_insert_into_field,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/exfldio.c,drivers/acpi,excluded,census definition is unknown
+acpi_ex_read_data_from_field,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/exfield.c,drivers/acpi,excluded,census definition is unknown
+acpi_ex_release_all_mutexes,rejected,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/drivers/acpi/acpica/exmutex.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_resolve_node_to_value,rejected,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/drivers/acpi/acpica/exresnte.c,drivers/acpi,excluded,census definition is trusted
+acpi_ex_start_trace_method,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/extrace.c,drivers/acpi,excluded,census definition is unknown
+acpi_hw_disable_gpe_block,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/hwgpe.c,drivers/acpi,excluded,census definition is trusted
+acpi_hw_read,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/hwregs.c,drivers/acpi,excluded,census definition is unknown
+acpi_hw_read_port,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/hwvalid.c,drivers/acpi,excluded,census definition is unknown
+acpi_hw_write,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/hwregs.c,drivers/acpi,excluded,census definition is unknown
+acpi_hw_write_port,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/hwvalid.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_build_internal_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsutils.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_build_normalized_path,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/nsnames.c,drivers/acpi,excluded,census definition is trusted
+acpi_ns_build_prefixed_pathname,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsnames.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_check_package,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsprepkg.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_check_package_elements,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsprepkg.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_check_return_value,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/nspredef.c,drivers/acpi,excluded,census definition is trusted
+acpi_ns_convert_to_buffer,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsconvert.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_convert_to_integer,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsconvert.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_convert_to_string,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/drivers/acpi/acpica/nsconvert.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_delete_namespace_by_owner,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/nsalloc.c,drivers/acpi,excluded,census definition is trusted
+acpi_ns_delete_namespace_subtree,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsalloc.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_evaluate,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nseval.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_externalize_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsutils.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_get_internal_name_length,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsutils.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_handle_to_pathname,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/nsnames.c,drivers/acpi,excluded,census definition is unknown
+acpi_ns_install_node,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs ptr_),/ebpfos/source/drivers/acpi/acpica/nsalloc.c,drivers/acpi,excluded,census definition is trusted
+acpi_ns_lookup,rejected,exact,0,trusted,"invalid access to memory, mem_size=2 off=2 size=1",/ebpfos/source/drivers/acpi/acpica/nsaccess.c,drivers/acpi,excluded,census definition is trusted
+acpi_ns_normalize_pathname,rejected,exact,0,trusted,"invalid access to memory, mem_size=2 off=2 size=1",/ebpfos/source/drivers/acpi/acpica/nsnames.c,drivers/acpi,excluded,census definition is trusted
+acpi_os_write_memory,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/drivers/acpi/osl.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_alloc_op,rejected,exact,0,trusted,R1 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/psutils.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_append_arg,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/pstree.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_complete_this_op,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/psparse.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_create_op,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/psobject.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_delete_parse_tree,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/drivers/acpi/acpica/pswalk.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_get_arg,rejected,exact,0,trusted,R12 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/pstree.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_get_next_arg,rejected,exact,0,trusted,R1 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/psargs.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_get_next_namestring,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/psargs.c,drivers/acpi,excluded,census definition is unknown
+acpi_ps_get_next_package_length,rejected,exact,0,trusted,value 4294967292 makes rdonly_mem pointer be out of bounds,/ebpfos/source/drivers/acpi/acpica/psargs.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_get_next_simple_arg,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/drivers/acpi/acpica/psargs.c,drivers/acpi,excluded,census definition is unknown
+acpi_ps_parse_aml,rejected,exact,0,trusted,R6 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/drivers/acpi/acpica/psparse.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_parse_loop,incomplete,exact,0,trusted,R2 max value is outside of the allowed memory range,/ebpfos/source/drivers/acpi/acpica/psloop.c,drivers/acpi,excluded,census definition is trusted
+acpi_ps_update_parameter_list,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/psxface.c,drivers/acpi,excluded,census definition is unknown
+acpi_tb_print_table_header,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store),/ebpfos/source/drivers/acpi/acpica/tbprint.c,drivers/acpi,excluded,census definition is unknown
+acpi_ut_acquire_mutex,rejected,exact,0,trusted,invalid size of register spill,/ebpfos/source/drivers/acpi/acpica/utmutex.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_convert_decimal_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/utstrsuppt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_convert_hex_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/utstrsuppt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_convert_octal_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/utstrsuppt.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_copy_eobject_to_iobject,rejected,exact,0,trusted,recursive call from acpi_ut_copy_eobject_to_iobject() to acpi_ut_copy_eobject_to_iobject(),/ebpfos/source/drivers/acpi/acpica/utcopy.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_copy_isimple_to_esimple,rejected,exact,0,trusted,R5 invalid mem access 'mem_or_null',/ebpfos/source/drivers/acpi/acpica/utcopy.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_delete_internal_object_list,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/drivers/acpi/acpica/utdelete.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_explicit_strtoul64,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/utstrtoul64.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_get_expected_return_types,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=4 size=1",/ebpfos/source/drivers/acpi/acpica/utpredef.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_implicit_strtoul64,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/utstrtoul64.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_remove_address_range,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/drivers/acpi/acpica/utaddress.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_strtoul64,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/drivers/acpi/acpica/utstrtoul64.c,drivers/acpi,excluded,census definition is trusted
+acpi_ut_update_object_reference,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/acpi/acpica/utdelete.c,drivers/acpi,excluded,census definition is unknown
+acpi_ut_walk_package_tree,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/drivers/acpi/acpica/utmisc.c,drivers/acpi,excluded,census definition is trusted
+add_uevent_var,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/lib/kobject_uevent.c,lib,excluded,census definition is trusted
+addr_to_vb_xa,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+address_val,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+alloc_from_pcs,rejected,exact,0,trusted,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+alloc_frozen_pages_nolock_noprof,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is unknown
+alloc_pages_bulk_noprof,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+alloc_pipe_info,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/pipe.c,fs,excluded,census definition is trusted
+alloc_uevent_skb,rejected,exact,0,trusted,"invalid access to memory, mem_size=2592 off=2592 size=1",/ebpfos/source/lib/kobject_uevent.c,lib,excluded,census definition is trusted
+alloc_unbound_pwq,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is unknown
+alloc_vfsmnt,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+alloc_vmap_area,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+alloc_workqueue_va,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+allow_direct_reclaim,verified,exact,0,trusted,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+apply_wqattrs_commit,rejected,exact,0,trusted,R5 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+apply_wqattrs_prepare,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+arch_tlbbatch_flush,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+audit_alloc_name,rejected,exact,0,trusted,value -257698037760 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/kernel/auditsc.c,kernel,excluded,census definition is trusted
+audit_compare_dname_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/auditfilter.c,kernel,excluded,census definition is unknown
+audit_filter,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/kernel/auditfilter.c,kernel,excluded,census definition is trusted
+audit_log_d_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel,excluded,census definition is unknown
+audit_log_n_untrustedstring,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel,excluded,census definition is unknown
+audit_log_subj_ctx,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit.c,kernel,excluded,census definition is unknown
+audit_log_task_info,incomplete,exact,0,trusted,R9 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/audit.c,kernel,excluded,census definition is trusted
+audit_put_chunk,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/audit_tree.c,kernel,excluded,census definition is unknown
+backing_file_mmap,rejected,exact,0,trusted,R1 pointer arithmetic on btf_func prohibited,/ebpfos/source/fs/backing-file.c,fs,excluded,census definition is trusted
+backing_file_open,rejected,exact,0,trusted,R6 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/backing-file.c,fs,excluded,census definition is trusted
+bad_page,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+bcmp,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+bdev_name,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+bio_endio,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_mem vs trusted_ptr_),/ebpfos/source/block/bio.c,block,excluded,census definition is trusted
+bio_put,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/block/bio.c,block,excluded,census definition is trusted
+bitmap_list_string,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+bitmap_string,rejected,exact,0,trusted,R3 max value is outside of the allowed memory range,/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+blake2s_compress,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/crypto/x86/blake2s.h,lib/crypto,excluded,census definition is unknown
+blake2s_compress_avx512,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+blake2s_compress_ssse3,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+blake2s_update,rejected,exact,0,trusted,R5 invalid mem access 'mem_or_null',/ebpfos/source/lib/crypto/blake2s.c,lib/crypto,excluded,census definition is trusted
+blk_account_io_completion,rejected,exact,0,trusted,variable percpu_ptr_or_null_ access var_off=(0x20; 0x8) disallowed,/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_dump_rq_flags,verified,exact,0,trusted,"R0 is ptr_bio_vec invalid variable offset: off=8, var_off=(0x0; 0xffffffff0)",/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_commit_rqs,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_delay_run_hw_queues,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-mq.c,block,excluded,census definition is unknown
+blk_mq_dequeue_from_ctx,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-mq.c,block,excluded,census definition is unknown
+blk_mq_dispatch_list,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_dispatch_queue_requests,verified,exact,0,trusted,dereference of modified percpu_ptr_or_null_ ptr R1 off=8 disallowed,/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_dispatch_rq_list,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-40,/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_flush_busy_ctxs,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_flush_plug_list,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-mq.c,block,excluded,census definition is unknown
+blk_mq_hctx_mark_pending,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_insert_request,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_issue_direct,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_request_issue_directly,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-mq.c,block,excluded,census definition is unknown
+blk_mq_run_hw_queue,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+blk_mq_try_issue_list_directly,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-mq.c,block,excluded,census definition is unknown
+blk_recalc_rq_segments,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/block/blk-merge.c,block,excluded,census definition is unknown
+blk_update_request,verified,exact,0,trusted,"R4 is ptr_bio_vec invalid variable offset: off=8, var_off=(0x0; 0xffffffff0)",/ebpfos/source/block/blk-mq.c,block,excluded,census definition is trusted
+bpf_flow_dissect,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/net/core/flow_dissector.c,net/core,excluded,census definition is trusted
+bpf_kernel_rule_cgroup_under,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/kernel/ebpfos/rule_context.c,kernel/ebpfos,excluded,census definition is trusted
+bpf_ksym_find,rejected,exact,0,trusted,R12 is ptr_rb_node invalid negative access: off=-568,/ebpfos/source/kernel/bpf/core.c,kernel/bpf,excluded,census definition is trusted
+bpf_operations_find,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/operations.c,kernel/ebpfos,excluded,census definition is unknown
+build_detached_freelist,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+bvec_split_segs,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/block/blk-merge.c,block,excluded,census definition is trusted
+can_migrate_task,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+cap_convert_nscap,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/security/commoncap.c,security,excluded,census definition is trusted
+capable_wrt_inode_uidgid,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/capability.c,kernel,excluded,census definition is trusted
+cgroup_task_dead,verified,exact,0,trusted,R8 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+cgroup_update_frozen,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/cgroup/freezer.c,kernel/cgroup,excluded,census definition is unknown
+cgroup_update_populated,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+change_page_attr_set_clr,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+charge_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+check_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+choose_mountpoint_rcu,rejected,exact,0,trusted,R6 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+choose_new_asid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+clock,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+collapse_large_pages,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+console_flush_all,rejected,exact,0,trusted,R9 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+console_lock_spinning_disable_and_check,rejected,exact,0,trusted,value -34359738368 makes percpu_ptr_or_null_ pointer be out of bounds,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+console_unblank,rejected,exact,0,trusted,R2 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+console_unlock,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+copy_from_kernel_nofault,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/maccess.c,mm,excluded,census definition is unknown
+copy_from_kernel_nofault_allowed,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/maccess.c,arch/x86,excluded,census definition is trusted
+copy_from_user_nmi,rejected,exact,0,trusted,R2 type=scalar expected=fp,/ebpfos/source/arch/x86/lib/usercopy.c,arch/x86,excluded,census definition is trusted
+count_memcg_events,rejected,exact,0,trusted,variable percpu_ptr_or_null_ access var_off=(0x0; 0xff8) disallowed,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+cpu_util,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+cpudl_clear,rejected,exact,0,trusted,value -34359738368 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched,excluded,census definition is trusted
+cpudl_heapify,rejected,exact,0,trusted,"R0 is ptr_cpudl_item invalid variable offset: off=0, var_off=(0x0; 0xffffffff0)",/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched,excluded,census definition is trusted
+cpudl_heapify_up,rejected,exact,0,trusted,value -34359738368 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched,excluded,census definition is trusted
+cpudl_set,rejected,exact,0,trusted,value -34359738368 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/kernel/sched/cpudeadline.c,kernel/sched,excluded,census definition is trusted
+cpupri_set,rejected,exact,0,trusted,"R3 is ptr_cpupri invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/sched/cpupri.c,kernel/sched,excluded,census definition is trusted
+crng_fast_key_erasure,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/drivers/char/random.c,drivers/char,excluded,census definition is trusted
+crng_make_state,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/drivers/char/random.c,drivers/char,excluded,census definition is trusted
+css_get,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/include/linux/cgroup_refcnt.h,include/linux,excluded,census definition is trusted
+css_next_descendant_pre,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+css_set_move_task,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is unknown
+css_task_iter_advance,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-96,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+css_task_iter_next,rejected,exact,0,trusted,R1 is ptr_list_head invalid negative access: off=-1904,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+css_task_iter_start,verified,exact,0,trusted,value -34359738368 makes rcu_ptr_or_null_ pointer be out of bounds,/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+csum_partial,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/arch/x86/lib/csum-partial_64.c,arch/x86,excluded,census definition is unknown
+current_objcg_update,rejected,exact,0,trusted,invalid func unknown#472,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+d_alloc_parallel,rejected,exact,0,trusted,R1 pointer arithmetic with >>= operator prohibited,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+d_path,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/fs/d_path.c,fs,excluded,census definition is trusted
+d_same_name,rejected,exact,0,trusted,R1 cannot write into rdonly_untrusted_mem,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+d_walk,rejected,exact,0,trusted,R7 is ptr_hlist_node invalid negative access: off=-152,/ebpfos/source/fs/dcache.c,fs,excluded,census definition is trusted
+data_push_tail,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+dec_ucount,rejected,exact,0,trusted,"R5 is ptr_ucounts invalid variable offset: off=56, var_off=(0x0; 0x7fffffff8)",/ebpfos/source/kernel/ucount.c,kernel,excluded,census definition is trusted
+decay_va_pool_node,rejected,exact,0,trusted,R12 is ptr_list_head invalid negative access: off=-24,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+default_pointer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+deliver_skb,rejected,exact,0,trusted,R8 invalid mem access 'scalar',/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+dentry_name,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+dequeue_entities,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+dequeue_pushable_dl_task,rejected,exact,0,trusted,"R3 is ptr_root_domain invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/sched/deadline.c,kernel/sched,excluded,census definition is trusted
+desc_make_final,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+desc_read,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+detach_if_pending,rejected,exact,0,trusted,"R3 is ptr_timer_base invalid variable offset: off=0, var_off=(0x0; 0xf8)",/ebpfos/source/kernel/time/timer.c,kernel/time,excluded,census definition is trusted
+dev_add_physical_location,rejected,exact,0,trusted,R2 is ptr_fwnode_handle invalid negative access: off=-8,/ebpfos/source/drivers/base/physical_location.c,drivers/base,excluded,census definition is trusted
+dev_hard_start_xmit,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+device_del,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_or_null_ vs trusted_ptr_),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+device_get_devnode,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is unknown
+device_is_dependent,rejected,exact,0,trusted,recursive call from device_is_dependent() to device_is_dependent(),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+device_link_add,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is unknown
+device_links_flush_sync_list,rejected,exact,0,trusted,R6 is ptr_list_head invalid negative access: off=-56,/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+device_links_unbind_consumers,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+device_node_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+device_remove,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/dd.c,drivers/base,excluded,census definition is unknown
+device_reorder_to_tail,rejected,exact,0,trusted,recursive call from device_reorder_to_tail() to device_reorder_to_tail(),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+devres_release_all,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs fp),/ebpfos/source/drivers/base/devres.c,drivers/base,excluded,census definition is trusted
+dl_scaled_delta_exec,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/deadline.c,kernel/sched,excluded,census definition is trusted
+do_dentry_open,rejected,exact,0,trusted,R2 is ptr_inode invalid negative access: off=-656,/ebpfos/source/fs/open.c,fs,excluded,census definition is trusted
+do_getname_kernel,rejected,exact,0,trusted,R3 invalid mem access 'mem_or_null',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+do_shrink_slab,rejected,exact,0,trusted,math between ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/shrinker.c,mm,excluded,census definition is trusted
+do_softirq,rejected,exact,0,trusted,invalid func unknown#440,/ebpfos/source/kernel/softirq.c,kernel,excluded,census definition is trusted
+do_try_to_free_pages,rejected,exact,0,trusted,variable percpu_ptr_ access var_off=(0x0; 0x7fffffff8) disallowed,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+do_writepages,rejected,exact,0,trusted,R2 is ptr_inode invalid negative access: off=-656,/ebpfos/source/mm/page-writeback.c,mm,excluded,census definition is trusted
+down_read,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking,excluded,census definition is trusted
+down_read_killable,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking,excluded,census definition is trusted
+downgrade_write,rejected,exact,0,trusted,R0 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking,excluded,census definition is trusted
+drain_all_stock,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+drain_obj_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+drain_pages_zone,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+drain_stock,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+drain_workqueue,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is unknown
+drop_links,verified,exact,0,trusted,value -103079215104 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+dump_stack_print_info,incomplete,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/lib/dump_stack.c,lib,excluded,census definition is trusted
+dump_task,rejected,exact,0,trusted,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm,excluded,census definition is trusted
+ebpfos_ptview_mm_free,verified,exact,0,trusted,"R3 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/kernel/ebpfos/ptview.c,kernel/ebpfos,excluded,census definition is trusted
+ebpfos_ptview_put,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/ptview.c,kernel/ebpfos,excluded,census definition is unknown
+ebpfos_rule_context,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos,excluded,census definition is trusted
+ebpfos_rule_decision_put,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos,excluded,census definition is unknown
+ebpfos_rule_operations,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos,excluded,census definition is unknown
+ebpfos_rule_resolve,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos,excluded,census definition is unknown
+enqueue_timer,rejected,exact,0,trusted,"R1 is ptr_timer_base invalid variable offset: off=112, var_off=(0x0; 0x7fffffff8)",/ebpfos/source/kernel/time/timer.c,kernel/time,excluded,census definition is trusted
+entity_lag,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=48 size=8",/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+escaped_string,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds,/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+exportfs_decode_fh_raw,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/exportfs/expfs.c,fs/exportfs,excluded,census definition is trusted
+extract_entropy,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/char/random.c,drivers/char,excluded,census definition is unknown
+fdget_raw,verified,exact,0,trusted,R3 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/file.c,fs,excluded,census definition is trusted
+fib_detect_death,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/net/ipv4/fib_semantics.c,net/ipv4,excluded,census definition is trusted
+fib_lookup_good_nhc,rejected,exact,0,trusted,R12 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/ipv4/fib_trie.c,net/ipv4,excluded,census definition is trusted
+fib_select_path,rejected,exact,0,trusted,"R1 is ptr_hlist_head invalid variable offset: off=0, var_off=(0x0; 0x7f8)",/ebpfos/source/net/ipv4/fib_semantics.c,net/ipv4,excluded,census definition is trusted
+fib_table_lookup,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/net/ipv4/fib_trie.c,net/ipv4,excluded,census definition is unknown
+file_dentry_name,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+filemap_get_folios_tag,rejected,exact,0,trusted,"R4 is ptr_folio_batch invalid variable offset: off=8, var_off=(0x0; 0x7f8)",/ebpfos/source/mm/filemap.c,mm,excluded,census definition is trusted
+filemap_unaccount_folio,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/filemap.c,mm,excluded,census definition is trusted
+find_exception,rejected,exact,0,trusted,"R8 is ptr_fnhe_hash_bucket invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",/ebpfos/source/net/ipv4/route.c,net/ipv4,excluded,census definition is trusted
+find_inode,rejected,exact,0,trusted,R7 is ptr_hlist_node invalid negative access: off=-160,/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+find_inode_fast,rejected,exact,0,trusted,R7 is ptr_hlist_node invalid negative access: off=-136,/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+find_kallsyms_symbol,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/module/kallsyms.c,kernel/module,excluded,census definition is unknown
+find_unlink_vmap_area,rejected,exact,0,trusted,R2 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+find_vmap_area,rejected,exact,0,trusted,R7 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+flags_string,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+flush_tlb_all,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+flush_tlb_func,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+flush_tlb_kernel_range,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+flush_tlb_mm_range,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+flush_tlb_multi,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+flush_tlb_one_user,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+flush_workqueue_prep_pwqs,rejected,exact,0,trusted,"R2 is ptr_list_head invalid variable offset: off=-108, var_off=(0x0; 0x1fffffffc)",/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+folio_clear_dirty_for_io,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/mm/page-writeback.c,mm,excluded,census definition is trusted
+folio_mark_accessed,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1ff8)",/ebpfos/source/mm/swap.c,mm,excluded,census definition is trusted
+folio_wait_bit_common,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/mm/filemap.c,mm,excluded,census definition is trusted
+folio_wait_stable,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/mm/page-writeback.c,mm,excluded,census definition is trusted
+folio_wake_bit,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/mm/filemap.c,mm,excluded,census definition is trusted
+folios_put_refs,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/swap.c,mm,excluded,census definition is trusted
+format_decode,rejected,exact,0,trusted,Global function format_decode() return value not void or scalar. Only those are supported.,/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+format_flags,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+fourcc_string,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: memory store),/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is unknown
+free_frozen_page_commit,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+free_large_kmalloc,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+free_one_page,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+free_pcppages_bulk,rejected,exact,0,trusted,value -34359738368 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+free_percpu,rejected,exact,0,trusted,math between percpu_mem pointer and -2109386752 is not allowed,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+free_tail_page_prepare,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs trusted_ptr_or_null_),/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+free_to_partial_list,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+free_to_pcs,rejected,exact,0,trusted,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+free_unref_folios,rejected,exact,0,trusted,R7 32-bit pointer arithmetic prohibited,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+fsnotify,rejected,exact,0,trusted,R3 invalid mem access 'scalar',/ebpfos/source/fs/notify/fsnotify.c,fs/notify,excluded,census definition is trusted
+fsnotify_access.17641,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+fsnotify_detach_connector_from_object,rejected,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/fs/notify/mark.c,fs/notify,excluded,census definition is trusted
+fsnotify_grab_connector,rejected,exact,0,trusted,dereference of modified percpu_ptr_or_null_ ptr R1 off=8 disallowed,/ebpfos/source/fs/notify/mark.c,fs/notify,excluded,census definition is trusted
+fsnotify_modify.17642,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+fsnotify_update_sb_watchers,rejected,exact,0,trusted,R1 is ptr_hlist_node invalid negative access: off=-32,/ebpfos/source/fs/notify/mark.c,fs/notify,excluded,census definition is trusted
+ftrace_dump_one,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/trace/trace.c,kernel/trace,excluded,census definition is unknown
+full_name_hash,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=0 size=8",/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+fw_devlink_parse_fwtree,rejected,exact,0,trusted,recursive call from fw_devlink_parse_fwtree() to fw_devlink_parse_fwtree(),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+fwnode_count_parents,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/property.c,drivers/base,excluded,census definition is unknown
+fwnode_full_name_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+fwnode_get_next_available_child_node,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/drivers/base/property.c,drivers/base,excluded,census definition is trusted
+fwnode_links_purge_suppliers,rejected,exact,0,trusted,R1 is ptr_list_head invalid negative access: off=-16,/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is trusted
+fwnode_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+generation_put,rejected,exact,0,trusted,invalid func unknown#1240,/ebpfos/source/kernel/ebpfos/kernel_rule.c,kernel/ebpfos,excluded,census definition is trusted
+generic_permission,rejected,exact,0,trusted,R2 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+get_mem_cgroup_from_folio,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+get_mem_cgroup_from_mm,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+get_mountpoint,rejected,exact,0,trusted,R8 pointer arithmetic with >>= operator prohibited,/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+get_page_from_freelist,rejected,exact,0,trusted,value -17179869184 makes ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+get_perf_callchain,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22000; 0x1fff)",/ebpfos/source/kernel/events/callchain.c,kernel/events,excluded,census definition is trusted
+get_random_u32,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x24000; 0xfc)",/ebpfos/source/drivers/char/random.c,drivers/char,excluded,census definition is trusted
+get_stack_info,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_or_null_ vs trusted_ptr_),/ebpfos/source/arch/x86/kernel/dumpstack_64.c,arch/x86,excluded,census definition is trusted
+get_stack_info_noinstr,rejected,exact,0,trusted,R5 is ptr_cea_exception_stacks invalid negative access: off=-16,/ebpfos/source/arch/x86/kernel/dumpstack_64.c,arch/x86,excluded,census definition is trusted
+get_symbol_pos,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/kallsyms.c,kernel,excluded,census definition is unknown
+get_task_struct.13458,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+get_vm_area_caller,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+group_sched_out,incomplete,exact,0,trusted,R2 must be referenced or trusted,/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+grow_tree_refs,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs ptr_),/ebpfos/source/kernel/auditsc.c,kernel,excluded,census definition is trusted
+handle_dots,rejected,exact,0,trusted,R8 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+hex_dump_to_buffer,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/hexdump.c,lib,excluded,census definition is trusted
+hex_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+hrtimer_start_range_ns,rejected,exact,0,trusted,R3 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/time/hrtimer.c,kernel/time,excluded,census definition is trusted
+idr_destroy,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is unknown
+idr_for_each,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/idr.c,lib,excluded,census definition is unknown
+idr_get_free,rejected,exact,0,trusted,R12 invalid mem access 'scalar',/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is trusted
+in_group_p,verified,exact,0,trusted,R3 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/groups.c,kernel,excluded,census definition is trusted
+inactive_is_low,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is unknown
+inet_select_addr,rejected,exact,0,trusted,R2 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/ipv4/devinet.c,net/ipv4,excluded,census definition is trusted
+info_print_prefix,rejected,exact,0,trusted,value -2147483648 makes mem pointer be out of bounds,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+init_pwq,rejected,exact,0,trusted,R1 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+inode_insert5,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+inode_owner_or_capable,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+inode_sync_complete,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/fs-writeback.c,fs,excluded,census definition is trusted
+inode_wait_for_writeback,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/fs-writeback.c,fs,excluded,census definition is trusted
+insert_vmap_area,rejected,exact,0,trusted,R8 is ptr_rb_node invalid negative access: off=-16,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+insert_vmap_area_augment,rejected,exact,0,trusted,R5 is ptr_rb_node invalid negative access: off=-16,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+insert_work,rejected,exact,0,trusted,R5 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+install_unbound_pwq,rejected,exact,0,trusted,"R5 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+internal_create_group,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/sysfs/group.c,fs/sysfs,excluded,census definition is unknown
+internal_create_groups,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/fs/sysfs/group.c,fs/sysfs,excluded,census definition is trusted
+ioremap_change_attr,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/arch/x86/mm/ioremap.c,arch/x86,excluded,census definition is trusted
+ioremap_page_range,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+iounmap,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/ioremap.c,arch/x86,excluded,census definition is trusted
+ip_addr_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+ip_check_mc_rcu,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/net/ipv4/igmp.c,net/ipv4,excluded,census definition is trusted
+ip_neigh_gw4,rejected,exact,0,trusted,R1 pointer arithmetic with >>= operator prohibited,/ebpfos/source/include/net/route.h,include/net,excluded,census definition is trusted
+ip_route_output_key_hash_rcu,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/ipv4/route.c,net/ipv4,excluded,census definition is trusted
+is_free_buddy_page,rejected,exact,0,trusted,R12 invalid mem access 'scalar',/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+isolate_lru_folios,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is unknown
+jhash,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/include/linux/jhash.h,include/linux,excluded,census definition is unknown
+kallsyms_expand_symbol,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/kernel/kallsyms.c,kernel,excluded,census definition is trusted
+kallsyms_lookup_buildid,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/kernel/kallsyms.c,kernel,excluded,census definition is trusted
+kernel_fpu_begin_mask,rejected,exact,0,trusted,kernel function save_fpregs_to_fpstate args#0 expected pointer to STRUCT fpu but R1 has a pointer to STRUCT task_struct,/ebpfos/source/arch/x86/kernel/fpu/core.c,arch/x86,excluded,census definition is trusted
+kernel_init_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+kernfs_add_one,rejected,exact,0,trusted,R8 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is trusted
+kernfs_drain_open_files,rejected,exact,0,trusted,math between trusted_ptr_or_null_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/kernfs/file.c,fs/kernfs,excluded,census definition is trusted
+kernfs_link_sibling,rejected,exact,0,trusted,R9 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is trusted
+kernfs_name_compare,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is unknown
+kernfs_name_hash,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is unknown
+kernfs_path_from_node_locked,rejected,exact,0,trusted,R2 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is trusted
+kernfs_put,rejected,exact,0,trusted,recursive call from kernfs_put() to kernfs_put(),/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is trusted
+kernfs_unlink_sibling,verified,exact,0,trusted,R2 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/kernfs/dir.c,fs/kernfs,excluded,census definition is trusted
+kfree,rejected,exact,0,trusted,recursive call from __free_slab() to kfree(),/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+kfree_nolock,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+kfree_skbmem,rejected,exact,0,trusted,access beyond struct sk_buff at off 208 size 4,/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+kick_pool,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+klist_add_tail,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/klist.c,lib,excluded,census definition is unknown
+klist_next,rejected,exact,0,trusted,access beyond struct list_head at off 16 size 4,/ebpfos/source/lib/klist.c,lib,excluded,census definition is trusted
+klist_put,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/klist.c,lib,excluded,census definition is unknown
+kmalloc_nolock_noprof,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+kmem_cache_alloc_bulk_noprof,rejected,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+kmem_cache_alloc_lru_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+kmem_cache_alloc_node_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+kmem_cache_alloc_noprof,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+kmem_cache_free,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+kmem_cache_free_bulk,rejected,exact,0,trusted,value -17179869184 makes mem_or_null pointer be out of bounds,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+kobject_get_path,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/kobject.c,lib,excluded,census definition is unknown
+kobject_put,incomplete,exact,0,trusted,same insn cannot be used with different pointers (ptr_ vs trusted_ptr_),/ebpfos/source/lib/kobject.c,lib,excluded,census definition is trusted
+kobject_set_name_vargs,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/kobject.c,lib,excluded,census definition is unknown
+kobject_uevent_env,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/lib/kobject_uevent.c,lib,excluded,census definition is trusted
+kobject_uevent_net_broadcast,incomplete,exact,0,trusted,cannot access ptr member next with moff 0 in struct (anon) with off 0 size 4,/ebpfos/source/lib/kobject_uevent.c,lib,excluded,census definition is trusted
+kref_get.29730,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+kstrdup,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/util.c,mm,excluded,census definition is trusted
+kvasprintf_const,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/kasprintf.c,lib,excluded,census definition is trusted
+kvfree,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+legitimize_links,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/namei.c,fs,excluded,census definition is unknown
+link_path_walk,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+list_lru_add,rejected,exact,0,trusted,value -137438953472 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/list_lru.c,mm,excluded,census definition is trusted
+list_lru_del,rejected,exact,0,trusted,value -137438953472 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/list_lru.c,mm,excluded,census definition is trusted
+list_sort,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/lib/list_sort.c,lib,excluded,census definition is trusted
+llist_add.17653,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+locks_dump_ctx_list,rejected,exact,0,trusted,infinite loop detected at insn 13,/ebpfos/source/fs/locks.c,fs,excluded,census definition is trusted
+lookup_address_in_pgd_attr,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+lookup_mountpoint,rejected,exact,0,trusted,R5 pointer += pointer prohibited,/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+lookup_noperm_common,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/namei.c,fs,excluded,census definition is unknown
+lru_note_cost_unlock_irq,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/swap.c,mm,excluded,census definition is trusted
+lruvec_lru_size,rejected,exact,0,trusted,"R8 is ptr_mem_cgroup_per_node invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+lruvec_page_state,rejected,exact,0,trusted,"R2 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mac_address_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=5 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+make_visible,rejected,exact,0,trusted,R4 pointer arithmetic with >>= operator prohibited,/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+map_id_range_down,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/kernel/user_namespace.c,kernel,excluded,census definition is trusted
+mark_oom_victim,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm,excluded,census definition is trusted
+may_create_dentry,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+may_open,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+maybe_free_mountpoint,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+mem_cgroup_from_virt,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mem_cgroup_get_oom_group,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mem_cgroup_iter,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mem_cgroup_iter_break,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mem_cgroup_print_oom_context,verified,exact,0,trusted,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mem_cgroup_update_lru_size,rejected,exact,0,trusted,value -85899345920 makes trusted_ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+memcg_alloc_abort_single,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+memcg_events,verified,exact,0,trusted,"R1 is ptr_memcg_vmstats invalid variable offset: off=408, var_off=(0x0; 0x7f8)",/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+memcg_page_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+memchr,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+mm_free_global_asid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+mod_lruvec_state,rejected,exact,0,trusted,"invalid access to memory, mem_size=144 off=-64 size=8",/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mod_memcg_lruvec_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mod_memcg_state,rejected,exact,0,trusted,value -2147483648 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+mod_node_page_state,rejected,exact,0,trusted,variable percpu_ptr_or_null_ access var_off=(0x0; 0x1ffffffff) disallowed,/ebpfos/source/mm/vmstat.c,mm,excluded,census definition is trusted
+mod_zone_page_state,rejected,exact,0,trusted,variable percpu_ptr_or_null_ access var_off=(0x0; 0xffffffff) disallowed,/ebpfos/source/mm/vmstat.c,mm,excluded,census definition is trusted
+module_flags,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/kernel/module/main.c,kernel/module,excluded,census definition is trusted
+move_folios_to_lru,rejected,exact,0,trusted,R1 is ptr_list_head invalid negative access: off=-8,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+move_freepages_block,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+msg_add_dict_text,rejected,exact,0,trusted,math between mem pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+msg_add_ext_text,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+mutex_trylock,rejected,exact,0,trusted,R4 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/mutex.c,kernel/locking,excluded,census definition is trusted
+namespace_unlock,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+napi_pp_put_page,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+nbcon_kthreads_wake,rejected,exact,0,trusted,R6 is ptr_hlist_node invalid negative access: off=-40,/ebpfos/source/kernel/printk/nbcon.c,kernel/printk,excluded,census definition is trusted
+nd_jump_root,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+need_active_balance,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+neigh_destroy,rejected,exact,0,trusted,R7 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/net/core/neighbour.c,net/core,excluded,census definition is trusted
+neigh_lookup,rejected,exact,0,trusted,R8 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/core/neighbour.c,net/core,excluded,census definition is trusted
+neigh_remove_one,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/net/core/neighbour.c,net/core,excluded,census definition is trusted
+nested_bucket_table_free,rejected,exact,0,trusted,"invalid access to memory, mem_size=64 off=64 size=8",/ebpfos/source/lib/rhashtable.c,lib,excluded,census definition is trusted
+nested_table_free,rejected,exact,0,trusted,recursive call from nested_table_free() to nested_table_free(),/ebpfos/source/lib/rhashtable.c,lib,excluded,census definition is trusted
+netdev_bits,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+netdev_core_stats_inc,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+netdev_pick_tx,rejected,exact,0,trusted,"R2 is ptr_net_device invalid variable offset: off=64, var_off=(0x0; 0x3fc)",/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+netlink_broadcast_filtered,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is trusted
+netlink_deliver_tap,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is trusted
+netlink_has_listeners,rejected,exact,0,trusted,"invalid access to memory, mem_size=728 off=728 size=8",/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is trusted
+netlink_overrun,rejected,exact,0,trusted,access beyond struct sock at off 768 size 8,/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is trusted
+netlink_set_err,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is unknown
+netlink_trim,rejected,exact,0,trusted,invalid func unknown#1072,/ebpfos/source/net/netlink/af_netlink.c,net/netlink,excluded,census definition is trusted
+new_slab,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+nexthop_get_nhc_lookup,incomplete,exact,0,unknown,no terminating verifier diagnostic,/ebpfos/source/include/net/nexthop.h,include/net,excluded,census definition is unknown
+nla_put,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/lib/nlattr.c,lib,excluded,census definition is unknown
+node_tag_clear,rejected,exact,0,trusted,"R1 is ptr_xa_node invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is trusted
+number,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+obj_cgroup_charge_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+obj_cgroup_put,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/include/linux/memcontrol.h,include/linux,excluded,census definition is trusted
+obj_cgroup_uncharge_pages,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+oom_badness,verified,exact,0,trusted,R2 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm,excluded,census definition is trusted
+oom_kill_process,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/mm/oom_kill.c,mm,excluded,census definition is trusted
+ovl_check_origin_fh,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is unknown
+ovl_check_protattr,rejected,exact,0,trusted,invalid read from stack R1 off=0 size=1,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_check_redirect,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is unknown
+ovl_cleanup,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs,excluded,census definition is trusted
+ovl_copy_up_data,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs,excluded,census definition is trusted
+ovl_copy_up_end,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_copy_up_flags,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs,excluded,census definition is trusted
+ovl_copy_up_start,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8,/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_create_temp,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1,/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs,excluded,census definition is trusted
+ovl_dentry_init_flags,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_encode_real_fh,rejected,exact,0,trusted,R7 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/overlayfs/copy_up.c,fs/overlayfs,excluded,census definition is trusted
+ovl_end_write,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_get_index_name_fh,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=24 size=1",/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is trusted
+ovl_get_inode,rejected,exact,0,trusted,R3 invalid mem access 'scalar',/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs,excluded,census definition is trusted
+ovl_i_path_real,rejected,exact,0,trusted,R4 invalid mem access 'scalar',/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_inode_init,rejected,exact,0,trusted,R6 is ptr_inode invalid negative access: off=-24,/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs,excluded,census definition is trusted
+ovl_lookup,rejected,exact,0,trusted,R3 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is trusted
+ovl_lookup_data_layers,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is unknown
+ovl_lookup_index,rejected,exact,0,trusted,invalid size of register spill,/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is trusted
+ovl_lookup_layer,rejected,exact,0,trusted,R0 invalid mem access 'rdonly_untrusted_mem_or_null',/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is trusted
+ovl_path_real,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is unknown
+ovl_set_impure,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is unknown
+ovl_set_nlink_lower,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/fs/overlayfs/inode.c,fs/overlayfs,excluded,census definition is trusted
+ovl_stack_cpy,rejected,exact,0,trusted,R4 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_start_creating_temp,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/overlayfs/dir.c,fs/overlayfs,excluded,census definition is trusted
+ovl_start_write,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/overlayfs/util.c,fs/overlayfs,excluded,census definition is trusted
+ovl_verify_lowerdata,rejected,exact,0,trusted,access beyond struct inode at off 552 size 8,/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is trusted
+ovl_verify_set_fh,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/overlayfs/namei.c,fs/overlayfs,excluded,census definition is unknown
+p4d_clear_bad,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/pgtable-generic.c,mm,excluded,census definition is trusted
+page_counter_charge,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_ vs trusted_ptr_),/ebpfos/source/mm/page_counter.c,mm,excluded,census definition is trusted
+page_counter_try_charge,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs ptr_),/ebpfos/source/mm/page_counter.c,mm,excluded,census definition is trusted
+page_pool_put_unrefed_netmem,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/net/core/page_pool.c,net/core,excluded,census definition is trusted
+pagecache_isize_extended,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/mm/truncate.c,mm,excluded,census definition is trusted
+parent_len,rejected,exact,0,trusted,"R3 min value is negative, either use unsigned index or do a if (index >=0) check.",/ebpfos/source/kernel/auditfilter.c,kernel,excluded,census definition is trusted
+path_get,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+path_init,rejected,exact,0,trusted,R3 invalid mem access 'scalar',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+pcpu_alloc_area,verified,exact,0,trusted,value -68719476736 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_alloc_noprof,rejected,exact,0,trusted,R9 invalid mem access 'ptr_or_null_',/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_block_refresh_hint,rejected,exact,0,trusted,value -68719476736 makes mem pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_block_update_hint_alloc,rejected,exact,0,trusted,value -68719476736 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_chunk_relocate,rejected,exact,0,trusted,R3 invalid mem access 'ptr_or_null_',/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_free_area,incomplete,exact,0,trusted,value -68719476736 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_free_pages,rejected,exact,0,trusted,value -17179869184 makes mem pointer be out of bounds,/ebpfos/source/mm/percpu-vm.c,mm,excluded,census definition is trusted
+pcpu_get_vm_areas,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+pcpu_init_md_blocks,rejected,exact,0,trusted,value -68719476736 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_next_fit_region,rejected,exact,0,trusted,value -68719476736 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_next_md_free_region,rejected,exact,0,trusted,value -68719476736 makes ptr_or_null_ pointer be out of bounds,/ebpfos/source/mm/percpu.c,mm,excluded,census definition is trusted
+pcpu_populate_chunk,rejected,exact,0,trusted,value -17179869184 makes mem pointer be out of bounds,/ebpfos/source/mm/percpu-vm.c,mm,excluded,census definition is trusted
+percpu_counter_destroy_many,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/percpu_counter.c,lib,excluded,census definition is unknown
+perf_arch_instruction_pointer,rejected,exact,0,trusted,"R0 is ptr___percpu_layout invalid variable offset: off=20482, var_off=(0x0; 0x78)",/ebpfos/source/arch/x86/events/core.c,arch/x86,excluded,census definition is trusted
+perf_callchain_kernel,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/arch/x86/events/core.c,arch/x86,excluded,census definition is trusted
+perf_callchain_user,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/arch/x86/events/core.c,arch/x86,excluded,census definition is trusted
+perf_clear_dirty_counters,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0xfffffffffffffff8)",/ebpfos/source/arch/x86/events/core.c,arch/x86,excluded,census definition is trusted
+perf_event_aux_pause,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+perf_event_groups_first,rejected,exact,0,trusted,"invalid access to memory, mem_size=24 off=620 size=4",/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+perf_event_sync_stat,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+perf_get_page_size,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+perf_output_begin,verified,exact,0,trusted,value -17179869184 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/events/ring_buffer.c,kernel/events,excluded,census definition is trusted
+perf_output_copy,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/events/ring_buffer.c,kernel/events,excluded,census definition is trusted
+perf_pmu_sched_task,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+perf_prepare_sample,rejected,exact,0,trusted,invalid func unknown#1072,/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+pfn_valid,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/include/linux/mmzone.h,include/linux,excluded,census definition is trusted
+pgd_clear_bad,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/pgtable-generic.c,mm,excluded,census definition is trusted
+pgd_free,rejected,exact,0,trusted,math between mem_or_null pointer and 2147483648 is not allowed,/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86,excluded,census definition is trusted
+pgdat_balanced,rejected,exact,0,trusted,R9 pointer += pointer prohibited,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+pick_link,rejected,exact,0,trusted,"R9 is ptr_saved invalid variable offset: off=0, var_off=(0x0; 0x3ffffffff0)",/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+pick_next_entity,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+pidfs_free_pid,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/pidfs.c,fs,excluded,census definition is unknown
+pointer,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds,/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+populate_pmd,rejected,exact,0,trusted,R6 invalid mem access 'scalar',/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+populate_pte,rejected,exact,0,trusted,R5 invalid mem access 'scalar',/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+pr_cont_pool_info,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+prb_next_reserve_seq,verified,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+prb_reserve,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is unknown
+prb_reserve_in_last,rejected,exact,0,trusted,math between ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/printk/printk_ringbuffer.c,kernel/printk,excluded,census definition is trusted
+preempt_schedule_notrace_thunk,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+preempt_schedule_thunk,not-in-census,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+prep_compound_page,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is unknown
+prepare_to_wait_event,rejected,exact,0,trusted,R3 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/wait.c,kernel/sched,excluded,census definition is trusted
+prepend,rejected,exact,0,trusted,value -2147483648 makes mem_or_null pointer be out of bounds,/ebpfos/source/fs/d_path.c,fs,excluded,census definition is trusted
+print_cpu.7544,incomplete,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+print_hex_dump,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/hexdump.c,lib,excluded,census definition is unknown
+printk_get_console_flush_type.5815,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+printk_get_next_message,rejected,exact,0,trusted,R1 must be referenced or trusted,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+printk_sprint,rejected,exact,0,trusted,R2 max value is outside of the allowed memory range,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+propagate_mount_unlock,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/pnode.c,fs,excluded,census definition is unknown
+propagate_umount,rejected,exact,0,trusted,invalid read from stack R2 off=120 size=4,/ebpfos/source/fs/pnode.c,fs,excluded,census definition is trusted
+pskb_expand_head,budget_exceeded,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is unknown
+pud_free_pmd_page,rejected,exact,0,trusted,R2 invalid mem access 'scalar',/ebpfos/source/arch/x86/mm/pgtable.c,arch/x86,excluded,census definition is trusted
+purge_vmap_node,rejected,exact,0,trusted,"R2 is ptr_work_struct invalid variable offset: off=0, var_off=(0xffffffffffffe000; 0x1ff8)",/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+put_css_set_locked,rejected,exact,0,trusted,recursive call from put_css_set_locked() to put_css_set_locked(),/ebpfos/source/kernel/cgroup/cgroup.c,kernel/cgroup,excluded,census definition is trusted
+put_link,verified,exact,0,trusted,"R1 is ptr_saved invalid variable offset: off=16, var_off=(0x0; 0x3ffffffff0)",/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+put_pid,rejected,exact,0,trusted,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",/ebpfos/source/kernel/pid.c,kernel,excluded,census definition is trusted
+pvm_determine_end_from_reverse,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+pwq_dec_nr_in_flight,rejected,exact,0,trusted,"R2 is ptr_pool_workqueue invalid variable offset: off=28, var_off=(0x0; 0x3c)",/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+pwq_tryinc_nr_active,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+queued_spin_lock_slowpath,rejected,exact,0,trusted,value -34359738368 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/locking/qspinlock.c,kernel/locking,excluded,census definition is trusted
+radix_tree_extend,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is unknown
+radix_tree_next_chunk,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/radix-tree.c,lib,excluded,census definition is trusted
+rb_advance_reader,verified,exact,0,trusted,"R2 is ptr_buffer_data_page invalid variable offset: off=16, var_off=(0x0; 0xffffffff)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+rb_buffer_peek,verified,exact,0,trusted,"R12 is ptr_buffer_data_page invalid variable offset: off=16, var_off=(0x0; 0xffffffff)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+rb_erase,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib,excluded,census definition is trusted
+rb_erase_linked,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs ptr_),/ebpfos/source/lib/rbtree.c,lib,excluded,census definition is trusted
+rb_get_reader_page,budget_exceeded,exact,0,trusted,value -4294967295 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+rb_insert_color,rejected,exact,0,trusted,R2 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/lib/rbtree.c,lib,excluded,census definition is trusted
+rb_iter_head_event,rejected,exact,0,trusted,"R5 is ptr_buffer_data_page invalid variable offset: off=16, var_off=(0x0; 0xffffffff)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+rcu_exp_sel_wait_wake,rejected,exact,0,trusted,value -1374389534720 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/rcu/tree_exp.h,kernel/rcu,excluded,census definition is trusted
+rcu_start_this_gp,verified,exact,0,trusted,same insn cannot be used with different pointers (ptr_ vs trusted_ptr_),/ebpfos/source/kernel/rcu/tree.c,kernel/rcu,excluded,census definition is trusted
+reclaim_and_purge_vmap_areas,rejected,exact,0,trusted,invalid func unknown#1240,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+reclaim_list_global,rejected,exact,0,trusted,R9 is ptr_rb_node invalid negative access: off=-16,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+reclaim_throttle,verified,exact,0,trusted,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+reconnect_path,incomplete,exact,0,trusted,R6 invalid mem access 'scalar',/ebpfos/source/fs/exportfs/expfs.c,fs/exportfs,excluded,census definition is trusted
+record_print_text,rejected,exact,0,trusted,invalid read from stack R3 off=0 size=1,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+refcount_inc.29729,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+refcount_inc.31481,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+refill_stock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+release_pages,rejected,exact,0,trusted,"arg#0 has pointer tag, but is not a pointer type",/ebpfos/source/mm/swap.c,mm,excluded,census definition is trusted
+remove_nodes,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/devres.c,drivers/base,excluded,census definition is unknown
+reserve_highatomic_pageblock,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+resource_or_range,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is unknown
+restricted_pointer,rejected,exact,0,trusted,R2 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+rhashtable_free_and_destroy,incomplete,exact,0,trusted,R3 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/lib/rhashtable.c,lib,excluded,census definition is trusted
+ring_buffer_consume,rejected,exact,0,trusted,"R1 is ptr_trace_buffer invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+ring_buffer_empty_cpu,rejected,exact,0,trusted,"R4 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+ring_buffer_event_length,rejected,exact,0,trusted,"invalid access to memory, mem_size=4 off=4 size=4",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+ring_buffer_iter_empty,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+ring_buffer_peek,rejected,exact,0,trusted,"R1 is ptr_trace_buffer invalid variable offset: off=16, var_off=(0x0; 0x1ffffff8)",/ebpfos/source/kernel/trace/ring_buffer.c,kernel/trace,excluded,census definition is trusted
+rt_bind_exception,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/ipv4/route.c,net/ipv4,excluded,census definition is trusted
+rt_cache_valid,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/ipv4/route.c,net/ipv4,excluded,census definition is trusted
+rt_dst_alloc,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/ipv4/route.c,net/ipv4,excluded,census definition is trusted
+rwsem_down_read_slowpath,rejected,exact,0,trusted,R6 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking,excluded,census definition is trusted
+rwsem_down_write_slowpath,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_or_null_ vs trusted_ptr_),/ebpfos/source/kernel/locking/rwsem.c,kernel/locking,excluded,census definition is trusted
+rwsem_mark_wake,rejected,exact,0,trusted,R5 bitwise operator |= on pointer prohibited,/ebpfos/source/kernel/locking/rwsem.c,kernel/locking,excluded,census definition is trusted
+save_fpregs_to_fpstate,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/kernel/fpu/core.c,arch/x86,excluded,census definition is trusted
+sbitmap_any_bit_set,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/sbitmap.c,lib,excluded,census definition is unknown
+sbitmap_find_bit,rejected,exact,0,trusted,"R2 is ptr_sbitmap_word invalid variable offset: off=0, var_off=(0x40; 0x7fffffff80)",/ebpfos/source/lib/sbitmap.c,lib,excluded,census definition is trusted
+sch_direct_xmit,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs untrusted_ptr_),/ebpfos/source/net/sched/sch_generic.c,net/sched,excluded,census definition is trusted
+sched_balance_rq,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+sched_show_task,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+sched_use_asym_prio,rejected,exact,0,trusted,R0 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+select_task_rq,verified,exact,0,trusted,R4 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+send_signal_locked,rejected,exact,0,trusted,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)",/ebpfos/source/kernel/signal.c,kernel,excluded,census definition is trusted
+seq_buf_do_printk,rejected,exact,0,trusted,infinite loop detected at insn 49,/ebpfos/source/lib/seq_buf.c,lib,excluded,census definition is trusted
+seq_buf_puts,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/lib/seq_buf.c,lib,excluded,census definition is unknown
+set_primary_fwnode,verified,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/drivers/base/core.c,drivers/base,excluded,census definition is unknown
+set_ps_flags,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/util.c,mm,excluded,census definition is trusted
+set_root.16455,rejected,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+set_shrinker_bit,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/shrinker.c,mm,excluded,census definition is trusted
+setattr_prepare,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/attr.c,fs,excluded,census definition is trusted
+show_pwq,rejected,exact,0,trusted,infinite loop detected at insn 360,/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+show_state_filter,rejected,exact,0,trusted,R8 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+shrink_folio_list,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-8,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+shrink_lruvec,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+shrink_node,rejected,exact,0,trusted,R7 invalid mem access 'scalar',/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+shrink_slab,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/shrinker.c,mm,excluded,census definition is trusted
+simple_xattrs_free,rejected,exact,0,trusted,"R3 is ptr_list_head invalid variable offset: off=8, var_off=(0xfffffffffffe0000; 0x1ffff)",/ebpfos/source/fs/xattr.c,fs,excluded,census definition is trusted
+sized_strscpy,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=0 size=8",/ebpfos/source/lib/string.c,lib,excluded,census definition is trusted
+sk_filter_trim_cap,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/core/filter.c,net/core,excluded,census definition is trusted
+sk_tx_queue_get,verified,exact,0,trusted,R3 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+skb_clone,rejected,exact,0,trusted,R6 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+skb_copy_bits,rejected,exact,0,trusted,recursive call from skb_copy_bits() to skb_copy_bits(),/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+skb_copy_ubufs,rejected,exact,0,trusted,R12 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+skb_do_redirect,rejected,exact,0,trusted,R6 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/core/filter.c,net/core,excluded,census definition is trusted
+skb_dump,rejected,exact,0,trusted,recursive call from skb_dump() to skb_dump(),/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+skb_free_head,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+skb_may_tx_timestamp,verified,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+skb_release_data,rejected,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/net/core/skbuff.c,net/core,excluded,census definition is trusted
+slab_alloc_node,incomplete,exact,0,unknown,no terminating verifier diagnostic (last instruction: instruction),/ebpfos/source/mm/slub.c,mm,excluded,census definition is unknown
+slab_post_alloc_hook,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/mm/slub.c,mm,excluded,census definition is trusted
+smp_call_function_many_cond,rejected,exact,0,trusted,"R3 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x0; 0x3ffffff8)",/ebpfos/source/kernel/smp.c,kernel,excluded,census definition is trusted
+snapshot_page,rejected,exact,0,trusted,R6 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/mm/util.c,mm,excluded,census definition is trusted
+snapshot_refaults,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+software_node_notify,rejected,exact,0,trusted,R8 is ptr_fwnode_handle invalid negative access: off=-16,/ebpfos/source/drivers/base/swnode.c,drivers/base,excluded,census definition is trusted
+software_node_notify_remove,rejected,exact,0,trusted,R8 is ptr_fwnode_handle invalid negative access: off=-16,/ebpfos/source/drivers/base/swnode.c,drivers/base,excluded,census definition is trusted
+special_hex_number,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+splice_direct_to_actor,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/splice.c,fs,excluded,census definition is unknown
+split_large_buddy,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+split_page_memcg,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+start_dl_timer,rejected,exact,0,trusted,R6 is ptr_sched_dl_entity invalid negative access: off=-392,/ebpfos/source/kernel/sched/deadline.c,kernel/sched,excluded,census definition is trusted
+strcat,rejected,exact,0,trusted,"R1 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/lib/string.c,lib,excluded,census definition is trusted
+strchr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/string.c,lib,excluded,census definition is trusted
+strchrnul,rejected,exact,0,trusted,"R0 unbounded memory access, make sure to bounds check any such access",/ebpfos/source/lib/string.c,lib,excluded,census definition is trusted
+strcmp,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+strcpy,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/string.c,lib,excluded,census definition is trusted
+strcspn,budget_exceeded,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+string_escape_mem,rejected,exact,0,trusted,math between mem_or_null pointer and register with unbounded min value is not allowed,/ebpfos/source/lib/string_helpers.c,lib,excluded,census definition is trusted
+string_nocheck,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+strlen,incomplete,exact,0,unknown,load CPU budget exceeded: 60 seconds,/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+strncmp,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+strncpy_from_kernel_nofault,rejected,exact,0,trusted,R6 invalid mem access 'mem_or_null',/ebpfos/source/mm/maccess.c,mm,excluded,census definition is trusted
+strnlen,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+strsep,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/string.c,lib,excluded,census definition is unknown
+switch_hrtimer_base,rejected,exact,0,trusted,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/time/hrtimer.c,kernel/time,excluded,census definition is trusted
+switch_mm_irqs_off,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/tlb.c,arch/x86,excluded,census definition is trusted
+sx_hashfn,rejected,exact,0,trusted,R0 32-bit pointer arithmetic prohibited,/ebpfos/source/fs/xattr.c,fs,excluded,census definition is trusted
+symbol_string,rejected,exact,0,trusted,value -2147483648 makes fp pointer be out of bounds,/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+sync_global_pgds,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/arch/x86/mm/init_64.c,arch/x86,excluded,census definition is trusted
+synchronize_rcu_expedited,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_ vs trusted_ptr_),/ebpfos/source/kernel/rcu/tree_exp.h,kernel/rcu,excluded,census definition is trusted
+sysfs_remove_groups,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/fs/sysfs/group.c,fs/sysfs,excluded,census definition is trusted
+sysrq_sched_debug_show,rejected,exact,0,trusted,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/debug.c,kernel/sched,excluded,census definition is trusted
+sysrq_timer_list_show,incomplete,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/kernel/time/timer_list.c,kernel/time,excluded,census definition is trusted
+task_contending,rejected,exact,0,trusted,R6 is ptr_sched_dl_entity invalid negative access: off=-392,/ebpfos/source/kernel/sched/deadline.c,kernel/sched,excluded,census definition is trusted
+task_work_add,rejected,exact,0,trusted,same insn cannot be used with different pointers (trusted_ptr_ vs trusted_ptr_or_null_),/ebpfos/source/kernel/task_work.c,kernel,excluded,census definition is trusted
+terminate_walk,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/namei.c,fs,excluded,census definition is unknown
+time_and_date,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+tlb_flush_mmu,rejected,exact,0,trusted,R3 pointer arithmetic with >>= operator prohibited,/ebpfos/source/mm/mmu_gather.c,mm,excluded,census definition is trusted
+tlb_table_flush,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/mmu_gather.c,mm,excluded,census definition is trusted
+trace_array_find,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/kernel/trace/trace.c,kernel/trace,excluded,census definition is unknown
+trace_printk_seq,rejected,exact,0,trusted,math between trusted_ptr_ pointer and register with unbounded min value is not allowed,/ebpfos/source/kernel/trace/trace.c,kernel/trace,excluded,census definition is trusted
+try_break_deleg.16774,verified,absent,,,,,unknown-source,excluded,unmatched/ambiguous name
+try_to_claim_block,rejected,exact,0,trusted,"R3 is ptr_zone invalid variable offset: off=256, var_off=(0x0; 0x3ffffffff8)",/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+try_to_free_pages,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is unknown
+try_to_free_pmd_page,rejected,exact,0,trusted,"invalid access to memory, mem_size=8 off=8 size=8",/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+ttwu_queue_wakelist,verified,exact,0,trusted,R3 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+umount_tree,rejected,exact,0,trusted,R8 is ptr_list_head invalid negative access: off=-64,/ebpfos/source/fs/namespace.c,fs,excluded,census definition is trusted
+uncharge_batch,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+uncharge_folio,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memcontrol.c,mm,excluded,census definition is trusted
+unlock_new_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+unmap_mapping_range_tree,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/memory.c,mm,excluded,census definition is trusted
+unmap_pmd_range,rejected,exact,0,trusted,R8 invalid mem access 'scalar',/ebpfos/source/arch/x86/mm/pat/set_memory.c,arch/x86,excluded,census definition is trusted
+unreserve_highatomic_pageblock,rejected,exact,0,trusted,value -34359738368 makes ptr_ pointer be out of bounds,/ebpfos/source/mm/page_alloc.c,mm,excluded,census definition is trusted
+unroll_tree_refs,rejected,exact,0,trusted,value -17179869184 makes ptr_ pointer be out of bounds,/ebpfos/source/kernel/auditsc.c,kernel,excluded,census definition is trusted
+unwind_dump,incomplete,exact,0,trusted,R9 invalid mem access 'scalar',/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86,excluded,census definition is trusted
+unwind_next_frame,rejected,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/arch/x86/kernel/unwind_orc.c,arch/x86,excluded,census definition is unknown
+update_curr,verified,exact,0,trusted,R6 is ptr_sched_entity invalid negative access: off=-108,/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+update_group_capacity,rejected,exact,0,trusted,value -17179869184 makes rdonly_mem pointer be out of bounds,/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+update_other_load_avgs,verified,exact,0,trusted,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/pelt.c,kernel/sched,excluded,census definition is trusted
+update_rq_clock,rejected,exact,0,trusted,R2 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+update_se,rejected,exact,0,trusted,R8 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/fair.c,kernel/sched,excluded,census definition is trusted
+uuid_string,rejected,exact,0,trusted,R12 max value is outside of the allowed memory range,/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+va_alloc,rejected,exact,0,trusted,R5 is ptr_rb_node invalid negative access: off=-16,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+validate_xmit_skb,rejected,exact,0,trusted,R1 invalid mem access 'scalar',/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+validate_xmit_skb_list,rejected,exact,0,trusted,R0 invalid mem access 'scalar',/ebpfos/source/net/core/dev.c,net/core,excluded,census definition is trusted
+vfs_fsync_range,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/sync.c,fs,excluded,census definition is trusted
+vfs_getxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs,excluded,census definition is trusted
+vfs_iter_write,rejected,exact,0,trusted,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_, percpu_ptr_or_null_, percpu_rcu_ptr_or_null_, percpu_trusted_ptr_or_null_, percpu_untrusted_ptr_or_null_, percpu_untrusted_mem, rdonly_percpu_untrusted_mem",/ebpfos/source/fs/read_write.c,fs,excluded,census definition is trusted
+vfs_link,rejected,exact,0,trusted,R1 invalid mem access 'untrusted_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+vfs_rename,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+vfs_rmdir,rejected,exact,0,trusted,R6 invalid mem access 'scalar',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+vfs_setxattr,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/fs/xattr.c,fs,excluded,census definition is trusted
+vfs_tmpfile,verified,exact,0,trusted,R2 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/fs/namei.c,fs,excluded,census definition is trusted
+visit_groups_merge,rejected,exact,0,trusted,"arg#0 pointer type STRUCT perf_event must point to scalar, or struct with scalar",/ebpfos/source/kernel/events/core.c,kernel/events,excluded,census definition is trusted
+vma_interval_tree_iter_first,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/mm/interval_tree.c,mm,excluded,census definition is trusted
+vmalloc_to_page,rejected,exact,0,trusted,R3 pointer arithmetic with >>= operator prohibited,/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+vmap_range_noflush,rejected,exact,0,trusted,"R2 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)",/ebpfos/source/mm/vmalloc.c,mm,excluded,census definition is trusted
+vprintk_store,rejected,exact,0,trusted,invalid read from stack R2 off=0 size=1,/ebpfos/source/kernel/printk/printk.c,kernel/printk,excluded,census definition is trusted
+vsnprintf,rejected,exact,0,trusted,recursive call from __sprint_symbol() to vsnprintf(),/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+wait_on_new_inode,rejected,exact,0,trusted,math between trusted_ptr_ pointer and 7046029254386353131 is not allowed,/ebpfos/source/fs/inode.c,fs,excluded,census definition is trusted
+wake_q_add,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+wake_q_add_safe,rejected,exact,0,trusted,R12 invalid mem access 'trusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+wake_up_q,rejected,exact,0,trusted,R6 is ptr_wake_q_node invalid negative access: off=-1784,/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+wakeup_kswapd,rejected,exact,0,trusted,"R2 is ptr_pglist_data invalid variable offset: off=0, var_off=(0x0; 0x3ffffffffc0)",/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted
+wakeup_preempt,verified,exact,0,trusted,R8 invalid mem access 'rcu_untrusted_ptr_or_null_',/ebpfos/source/kernel/sched/core.c,kernel/sched,excluded,census definition is trusted
+widen_string,rejected,exact,0,trusted,"invalid access to memory, mem_size=1 off=1 size=1",/ebpfos/source/lib/vsprintf.c,lib,excluded,census definition is trusted
+work_grab_pending,rejected,exact,0,trusted,same insn cannot be used with different pointers (ptr_ vs trusted_ptr_),/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+workingset_eviction,rejected,exact,0,trusted,value -17179869184 makes trusted_ptr_ pointer be out of bounds,/ebpfos/source/mm/workingset.c,mm,excluded,census definition is trusted
+workingset_refault,rejected,exact,0,trusted,program of this type cannot use helper bpf_unspec#0,/ebpfos/source/mm/workingset.c,mm,excluded,census definition is trusted
+workingset_test_recent,rejected,exact,0,trusted,R2 pointer arithmetic with >>= operator prohibited,/ebpfos/source/mm/workingset.c,mm,excluded,census definition is trusted
+workqueue_sysfs_register,rejected,exact,0,trusted,"invalid access to memory, mem_size=160 off=160 size=8",/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+wq_update_node_max_active,rejected,exact,0,trusted,R1 invalid mem access 'rcu_ptr_or_null_',/ebpfos/source/kernel/workqueue.c,kernel,excluded,census definition is trusted
+write_inode_now,rejected,exact,0,trusted,R3 is ptr_inode invalid negative access: off=-656,/ebpfos/source/fs/fs-writeback.c,fs,excluded,census definition is trusted
+writeback_single_inode,rejected,exact,0,trusted,R1 invalid mem access 'ptr_or_null_',/ebpfos/source/fs/fs-writeback.c,fs,excluded,census definition is trusted
+xas_clear_mark,verified,exact,0,trusted,"R3 is ptr_xa_node invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_create,rejected,exact,0,trusted,same insn cannot be used with different pointers (rdonly_mem vs trusted_ptr_),/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_find,rejected,exact,0,trusted,math between ptr_or_null_ pointer and 17179869180 is not allowed,/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_find_conflict,incomplete,exact,0,trusted,math between ptr_or_null_ pointer and 17179869180 is not allowed,/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_find_marked,rejected,exact,0,trusted,math between ptr_or_null_ pointer and 17179869180 is not allowed,/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_free_nodes,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/lib/xarray.c,lib,excluded,census definition is unknown
+xas_nomem,verified,exact,0,trusted,same insn cannot be used with different pointers (rcu_ptr_ vs ptr_),/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_set_mark,verified,exact,0,trusted,"R3 is ptr_xa_node invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)",/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_start,rejected,exact,0,trusted,R2 invalid mem access 'ptr_or_null_',/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xas_store,rejected,exact,0,trusted,"R3 is ptr_xa_node invalid variable offset: off=0, var_off=(0x200; 0x78)",/ebpfos/source/lib/xarray.c,lib,excluded,census definition is trusted
+xattr_resolve_name,incomplete,exact,0,unknown,load worker ended during this load (signal 9),/ebpfos/source/fs/xattr.c,fs,excluded,census definition is unknown
+zap_modalias_env,rejected,exact,0,trusted,R4 invalid mem access 'scalar',/ebpfos/source/lib/kobject_uevent.c,lib,excluded,census definition is trusted
+zone_reclaimable_pages,verified,exact,0,trusted,math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed,/ebpfos/source/mm/vmscan.c,mm,excluded,census definition is trusted

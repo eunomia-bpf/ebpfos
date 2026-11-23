@@ -1,0 +1,68 @@
+# Census-selected container-view host preparation
+
+Question: which retained service-path definitions enter the requested
+verified publication set, and which regression/reproducer functions actually
+exist in the frozen isolation image?
+
+Setup: c6426300d83284b1a41d6fc039ca20944912e017, census1802 and the committed
+census1802-all-paths-definitions.csv table. The common read_tiers routine
+reads every page of the matching verification/compilation publication.
+Job1242/trial1795443203425477708 on9a66778c35 prepares data only, rc0,
+CC/LD/AR0/0/0. No graph is regenerated, source compiled or image booted.
+
+| Retained definition category | Count |
+|---|---:|
+|Retained union names|2424|
+|Unique exact matched definitions|2218|
+|Requested verified definitions|1368|
+|Matched trusted definitions excluded|716|
+|Matched unknown definitions excluded|134|
+|Absent names excluded|206|
+|Candidate regression/reproducer cases|6|
+|Cases whose named kernel functions are in the compiled image|6|
+
+The requested matched share is1368/2218=61.6772%. The data files preserve
+every selected/excluded row and its original source/tier, the exact function
+list and a request for the existing prepared loader map. No name alias or
+missing verdict is guessed. This is a definition set, not1368 observed
+independent live entries. Program/target/member mapping and current cohort
+correspondence remain actual phobos observations.
+
+Three regression candidates come from the kernel selftests: overlayfs
+mapping device/inode, layer-FD mount parameters and the retained x86 vDSO
+mremap test. Three historical public-reproducer candidates are0386 copy-up,
+Dirty Pipe and Dirty COW; primary URLs and expectations are in the committed
+input list and handoff. All14 function-to-case records are present in the
+compiled image table. Only ovl_mmap, one of those14 records, is in the
+requested1368-name set. Thus none of the six candidate cases has every
+listed function covered by this partial publication set. This is a concrete
+coverage limit, not an exploit-blocking result.
+
+The existing final1976/2016 selftest archive establishes a retained
+x86__test_mremap_vdso_64 executable. Overlayfs binary and public-reproducer
+availability remain explicit inputs to inspect on phobos. Missing executables
+or FUSE/runtime inputs stay unavailable; nothing is compiled or cloned to
+fill them. Function presence alone establishes neither reproducer
+compatibility nor vulnerability. The pinned overlay copy-up source already
+returns EOVERFLOW for unmapped uid/gid; no vulnerable Native control is
+assumed or fabricated with another kernel.
+
+The run plan uses Native-out, AOT-out and AOT-with-container-rule arms,
+keeping the same container workload and trusted nginx/PostgreSQL beside it.
+The data-only existing prepare adapter selects retained objects. Existing
+image-link performs the ordinary cgroup publication and records all failures,
+partial entries, flags and actual runtime tiers. Its --verified-only option
+is a compatibility spelling; ordinary publication uses trusted loading.
+Unreplaced calls retain the image baseline, including the850 non-verified
+matched definitions. Accordingly these runs can measure the partial
+census-selected view's behavior/performance, while complete verified-only
+execution and isolation remain open with this frozen interface. No new gate,
+fallback prohibition, loader build or runtime enforcement is introduced.
+
+The host request-selection control covers accepted, trusted, unknown,
+unmatched and duplicate rows in the existing133-control item. Final host
+job1244 succeeds; the earlier132-control jobs1241/1243 also succeed. These
+are host diagnostics, not guest execution or reproduced vulnerabilities.
+All worker/make-n CC/LD/AR counts are0/0/0. Sources and plans are ready for
+USECASE; actual publication counts, container/peer performance and reproduced
+outcomes remain unmeasured. Papers and numbers.tex remain unchanged.

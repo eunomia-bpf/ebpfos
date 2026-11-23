@@ -1,0 +1,12 @@
+metric,count,status,job,trial,source,CC,LD,AR
+retained-definitions,2424,observed,1242,1795443203425477708,9a66778c35,0,0,0
+matched-definitions,2218,observed,1242,1795443203425477708,9a66778c35,0,0,0
+requested-verified-definitions,1368,prepared,1242,1795443203425477708,9a66778c35,0,0,0
+matched-trusted-excluded,716,observed,1242,1795443203425477708,9a66778c35,0,0,0
+matched-unknown-excluded,134,observed,1242,1795443203425477708,9a66778c35,0,0,0
+absent-excluded,206,observed,1242,1795443203425477708,9a66778c35,0,0,0
+reproducer-candidates,6,prepared,1242,1795443203425477708,9a66778c35,0,0,0
+candidate-image-function-records,14,observed,1242,1795443203425477708,9a66778c35,0,0,0
+candidate-function-records-in-view,1,observed,1242,1795443203425477708,9a66778c35,0,0,0
+actual-publications,,unmeasured,,,,0,0,0
+actual-reproduced-defects,,unmeasured,,,,0,0,0

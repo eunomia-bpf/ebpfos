@@ -1,0 +1,13 @@
+{
+  "preparation":{"job":1242,"trial":"1795443203425477708","source":"9a66778c35","returncode":0,"CC":0,"LD":0,"AR":0},
+  "controls":{"job":1244,"trial":"1795443536742716030","source":"3aa524ff97","passed":133,"returncode":0,"CC":0,"LD":0,"AR":0},
+  "dry_run":{"command":"python3 experiments/case5-verified-view/view.py --out results/case5-view-preparation-01 --dry-run","returncode":0,"CC":0,"LD":0,"AR":0},
+  "kernel":"c6426300d83284b1a41d6fc039ca20944912e017",
+  "census":1802,
+  "source_table":"experiments/case5-verified-view/census1802-all-paths-definitions.csv",
+  "verification":"experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv",
+  "compilation":"experiments/measure/rungs/04-isolation/2026-11-20/stages/compilation.csv",
+  "producer_runs":0,"guest_runs":0,"compilation_counts":{"CC":0,"LD":0,"AR":0},
+  "raw":"results/case5-view-preparation-01",
+  "scope":"Definition-name request and candidate-function presence only; no runtime verified-tier or isolation claim."
+}
