@@ -507,6 +507,60 @@ def compare_sites(before, after, contracts=None, *, identical=False):
                 boundary='standalone original-site policy; stock counterfactual and functional safety remain separate')
 
 
+def self_records(rows, functions):
+    """Identity-policy controls on retained original ELF/BTF, not safety proofs.
+
+    The same existing artifact supplies both operands. Unchanged relaxed sites,
+    unknown aliases and original stack reads are inherited by reflexivity;
+    no source-equivalence claim or new relaxation grant follows from this.
+    """
+    results = []
+    for row in rows:
+        matches = [f for f in functions if f['function'] == row['function']]
+        reasons = []
+        if len(matches) != 1 or not matches[0]['code'] or not matches[0]['types']:
+            reasons.append('one nonempty retained function body and its BTF are required')
+        accepted = row.get('status') == 'verified' or row.get('control_status') == 'verified'
+        if not accepted or row.get('status') == 'rejected':
+            reasons.append('consistent recorded original normal acceptance is required')
+        results.append(dict(id=row['function'], family='original-self', image='retained-census',
+            object=row['object'], program=row['program'], batch=row.get('batch'),
+            normal_verdict=row.get('status'), control_status=row.get('control_status'),
+            log_truncated=row.get('log_truncated'), status='open' if reasons else 'accepted',
+            failures=[], pending=reasons, report_only=True,
+            reason='same retained ELF function and BTF on both sides; original-site inheritance is reflexive',
+            boundary='original-self inheritance control; source, existing relaxed assumptions and functional safety stay premises'))
+    return results
+
+
+def self_object(task):
+    path, rows = task
+    try:
+        functions = object_functions(Path(path))
+        return self_records(rows, functions)
+    except (OSError, ValueError, KeyError, IndexError, TypeError, struct.error) as error:
+        return [dict(item, status='open', pending=[str(error)]) for item in self_records(rows, [])]
+
+
+def self_census(census):
+    """Read existing census rows/maps and test each original against itself."""
+    diagnostics = next((p for p in (census / 'diagnostics.json', census / 'diagnostics.json.gz') if p.is_file()), census / 'diagnostics.json')
+    rows = read(diagnostics)
+    objects, missing = {}, []
+    for row in rows:
+        batch = row.get('batch')
+        candidates = [census / batch / 'files.json'] if batch else sorted(census.glob('batch-*/files.json'))
+        paths = {str(read(p)[row['object']]) for p in candidates if p.is_file() and row['object'] in read(p)}
+        if len(paths) != 1:
+            missing.extend(self_records([row], []))
+        else:
+            objects.setdefault(next(iter(paths)), []).append(row)
+    with ProcessPoolExecutor(max_workers=min(len(objects), os.cpu_count() or 1) or 1) as pool:
+        results = [row for group in pool.map(self_object, objects.items()) for row in group]
+    return dict(report_only=True, programs=[], versions=results + missing,
+                census=str(census), requested=len(rows), boundary='same retained artifact on both sides; original-site inheritance only')
+
+
 def review(out, contracts, deliveries=None):
     gathered = collect_delivered(deliveries, out) if deliveries else collect(out)
     records = gathered['versions']

@@ -283,11 +283,12 @@ def main(argv=None):
         result = loader_report(args.package, args.state, out=destination,
                                reader=args.reader, checker=args.checker, workers=args.workers)
     elif "site_review" in config:
-        from verifier.tools.componentizer.effects.sites import review, write_review
+        from verifier.tools.componentizer.effects.sites import review, self_census, write_review
         spec = config["site_review"]
         base = args.config.resolve().parent
         contracts = json.loads((base / spec["contracts"]).read_text()) if spec.get("contracts") else {}
-        result = review(base / spec["root"], contracts, spec.get("deliveries"))
+        result = (self_census(base / spec["root"]) if spec.get("self_census")
+                  else review(base / spec["root"], contracts, spec.get("deliveries")))
         write_review(destination, result)
     elif "binding_reports" in config:
         from verifier.tools.componentizer.effects.receipts import batch

@@ -374,8 +374,14 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records
     rows = []
+    self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
+    function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
+    assert self_records([self_row],[function])[0]['status'] == 'accepted'
+    assert self_records([self_row],[])[0]['status'] == 'open'
+    assert self_records([dict(self_row,status='rejected')],[function])[0]['status'] == 'open'
+    rows.append(dict(case='site-original-artifact-reflexivity',result='pass',detail='same retained body/BTF and normal acceptance; missing artifacts and contradictory refusal stay open'))
     site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
                 guards=[['nonnull', 'arg1']], option='B', operation_term=None)

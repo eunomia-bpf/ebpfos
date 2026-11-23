@@ -2379,6 +2379,9 @@ reads existing ELF/BTF, computes CFG stack-byte initialization, and records
 typed writes/guards for standalone site comparison. Neither is a build stage.
 The existing obligations.py --config route also accepts site_review to call
 this comparison; sites.py inspect is a read-only retained-ELF diagnostic.
+The same module's self_census reader exercises original-site inheritance on
+each existing census entry's unchanged ELF/BTF, preserving ordinary controls
+and incomplete verbose records as distinct evidence.
 [trace.py](../verifier/tools/componentizer/effects/trace.py) reads the frozen
 kernel's numeric normalized listing and source observations, keeping its
 expanded instruction indices separate from submitted ABI-marker indices.
