@@ -1067,6 +1067,25 @@ exit "$status"
 /bin/busybox sleep 1
 /bin/busybox sh /case4-snapshot.sh before-withdraw
 '''
+    if a.request_package:
+        from experiments.perf.attribution.applications import runtime_dependencies
+        from tools.toolchain import HOME
+        supplied=json.loads((a.request_package/'request-files.json').read_text())
+        files.update({name:Path(path) for name,path in supplied.items()})
+        files['usr/local/lib/libcomponent.so']=HOME/'llvm-bpf/bin/libcomponent.so'
+        files['usr/lib/x86_64-linux-gnu/liburing-ffi.so.2']=Path('/usr/lib/x86_64-linux-gnu/liburing-ffi.so.2')
+        files.update(runtime_dependencies({k:v for k,v in files.items() if k.endswith('.so') or '.so.' in k},()))
+        request = '''/bin/busybox mkdir -p /tmp/request/lower /tmp/request/upper /tmp/request/work /tmp/request/merged
+/bin/busybox printf '%s\\n' request-correctness > /tmp/request/lower/shared
+/bin/busybox mount -t overlay overlay -o lowerdir=/tmp/request/lower,upperdir=/tmp/request/upper,workdir=/tmp/request/work /tmp/request/merged
+set +e
+/usr/bin/python3.12 /request-choices.py > /output/request-choices.stdout 2> /output/request-choices.stderr
+request_status=$?
+set -e
+echo "$request_status" > /output/request-choices.rc
+[ "$request_status" -eq 0 ]
+'''
+        hold=hold.replace('/bin/busybox sleep 1',request+'/bin/busybox sleep 1')
     for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold),
                        ('case4-integrity.sh', integrity)]:
         path = out/name
@@ -1209,6 +1228,8 @@ exit "$status"
         raise ValueError('file choice probe failed; raw retained')
     if read(raw, 'database-integrity.rc').strip() != '0':
         raise ValueError('pg_amcheck failed; raw retained')
+    if a.request_package and read(raw, 'request-choices.rc').strip() != '0':
+        raise ValueError('request choice witness failed; raw retained')
     for app in apps:
         if read(raw, app+'.worker-rc').strip() != '0':
             raise ValueError(app+' worker failed; raw retained')
@@ -1488,6 +1509,8 @@ def main():
                    help='prepared native/aot package held globally while case4 runs')
     p.add_argument('--operations-trace', action='store_true',
                    help='untimed diagnostic: record native update-path entry/return events')
+    p.add_argument('--request-package', type=Path,
+                   help='finite request correctness witness beside the unchanged real applications')
     p.add_argument('--switch-bind-image', action='store_true',
                    help='bind a newly prepared component to this image and emit its operations-only package')
     p.add_argument('--switch-current', action='store_true',
