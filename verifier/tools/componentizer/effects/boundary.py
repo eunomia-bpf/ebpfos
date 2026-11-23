@@ -5,6 +5,46 @@ retained BTF/normalized locations. These checks report abstract CFG witnesses;
 they neither establish concrete path feasibility nor authorize publication.
 """
 from verifier.tools.componentizer.effects.bytecode import guards, successors, unwrap, size_of, value_term
+import re
+
+
+def source_store_witnesses(program, lines, snapshots, side):
+    """Unique direct assignments matched by BTF argument, fields and literal.
+
+    This is a narrow semantic source anchor, independent of shifted debug
+    line numbers. It grants no new site/field permission or functional proof.
+    Ambiguous fields, aliases, expressions and multiple writes remain open.
+    """
+    witnesses = []
+    root_function = program.get('origin',{}).get('function')
+    assignment = re.compile(r'\s*([A-Za-z_]\w*)\s*->\s*([A-Za-z_]\w*(?:\s*\.\s*[A-Za-z_]\w*)*)\s*=\s*(-?(?:0[xX][0-9a-fA-F]+|[0-9]+))[uUlL]*\s*;\s*')
+    def signature(text):
+        match = assignment.fullmatch(text)
+        return (match[1],tuple(field.strip() for field in match[2].split('.')),
+                int(match[3],16 if match[3].lstrip('-').lower().startswith('0x') else 10)) if match else None
+    executed = {(row['function'],row['instruction']) for row in program.get('reached_sources',[])}
+    for source in lines:
+        if source['side'] != side or not root_function or not re.search(r'\b'+re.escape(root_function)+r'\s*\(',source.get('scope','')):
+            continue
+        key = signature(source['source'])
+        if not key or sum(signature(line)==key for line in snapshots.get(source['file'],'').splitlines()) != 1:
+            continue
+        parameter, fields, literal = key
+        candidates = []
+        for write in program.get('writes',[]):
+            path, term = write.get('field_path') or [], write.get('operation_term')
+            if write['function'] != root_function or not path or path[0][0] != 'argument' or not term or term[0] != 'constant' or term[1] != literal:
+                continue
+            names = program.get('parameter_names',{}).get(write['function'],[])
+            number = path[0][1]
+            if number > len(names) or names[number-1] != parameter or any(len(field)!=4 for field in path[1:]):
+                continue
+            if tuple(field[1] for field in path[1:]) == fields and (write['function'],write['instruction']) in executed:
+                candidates.append(write)
+        if len(candidates) == 1:
+            witnesses.append(dict(source, instruction=candidates[0]['instruction'],function=candidates[0]['function'],
+                                  mapping='unique BTF argument/field chain and literal store, actually visited'))
+    return witnesses
 
 
 def return_root(value):

@@ -332,6 +332,7 @@ def program_report(record):
         schema_types = captured_functions(read(record['schema_input']))[0]['types'] if record.get('schema_input') else {}
         for function in functions:
             analysis = analyses[function['index']]
+            result.setdefault('parameter_names',{})[function['function']] = function.get('parameter_names',[])
             result['reached_sources'].extend(dict(function=function['function'],instruction=pc,source=location(function,pc))
                                              for pc in function.get('executed',[]))
             from verifier.tools.componentizer.effects.bytecode import successors
@@ -412,9 +413,9 @@ def same_site(left, right):
             and all(left.get(key) == right.get(key) for key in ('field_path', 'guards', 'opcode', 'access_width', 'operation_term')))
 
 
-def patch_lines(text):
+def patch_lines(text, *, context=False):
     """Actual +/- source lines from a retained git unified diff, not keywords."""
-    rows, file, old_file, old, new, active = [], None, None, 0, 0, False
+    rows, file, old_file, old, new, active, hunk, scope = [], None, None, 0, 0, False, 0, ''
     for line in text.splitlines():
         if line.startswith('diff --git '):
             active = False
@@ -426,13 +427,18 @@ def patch_lines(text):
         if match:
             old, new = int(match[1]), int(match[2])
             active = True
+            hunk += 1
+            scope = line[match.end():].strip()
         elif active and line.startswith('-'):
-            rows.append(dict(side='before', file=old_file, line=old, source=line[1:]))
+            rows.append(dict(side='before', file=old_file, line=old, source=line[1:],hunk=hunk,changed=True,scope=scope))
             old += 1
         elif active and line.startswith('+'):
-            rows.append(dict(side='after', file=file, line=new, source=line[1:]))
+            rows.append(dict(side='after', file=file, line=new, source=line[1:],hunk=hunk,changed=True,scope=scope))
             new += 1
         elif active and line.startswith(' '):
+            if context:
+                rows.extend([dict(side='before',file=old_file,line=old,source=line[1:],hunk=hunk,changed=False,scope=scope),
+                             dict(side='after',file=file,line=new,source=line[1:],hunk=hunk,changed=False,scope=scope)])
             old, new = old + 1, new + 1
     return rows
 
@@ -454,7 +460,7 @@ def changed_notes(before, after, changes):
             removed.remove(match)
         else:
             added.append(site)
-    unknown = [site for report in (before, after) for site in report.get('sites', []) if not site.get('source')]
+    unknown = [site for report in (before, after) for site in report.get('sites', []) if site.get('fix_line_match',True) and not site.get('source')]
     return dict(status='open' if unknown else 'observed_prefix' if partial or any(report.get('verdict') == 'rejected' for report in (before,after)) else 'observed', added=added, removed=removed, unmapped=unknown,
                 boundary='emitted notes on exact mapped diff lines; A deduplication and concrete bug causality remain separate')
 
@@ -507,12 +513,38 @@ def fix_note_task(task):
     try:
         def git(*args):
             return subprocess.run(['git', '-C', str(kernel), *args], check=True, capture_output=True, text=True).stdout
-        patch = git('diff', '--no-ext-diff', '--unified=0', pair['commit'] + '^', pair['commit'])
+        patch = git('diff', '--no-ext-diff', '--unified=3', pair['commit'] + '^', pair['commit'])
         changes = patch_lines(patch)
         if not changes:
             return dict(result, status='open', reason='source diff contains no mapped changed lines', added=[], removed=[])
         sources = [{path: git('show', rev + ':' + path) for path in {row['file'] for row in changes if row['side'] == side}}
                    for side, rev in [('before', pair['commit'] + '^'), ('after', pair['commit'])]]
+        from verifier.tools.componentizer.effects.boundary import source_store_witnesses
+        anchors = patch_lines(patch,context=True)
+        store_witnesses = [source_store_witnesses(report,anchors,source,side)
+                           for report,source,side in ((before,sources[0],'before'),(after,sources[1],'after'))]
+        eligible = []
+        for hunk in {line['hunk'] for line in changes}:
+            covered = True
+            for side,witnesses in zip(('before','after'),store_witnesses):
+                needed = [line for line in changes if line['side']==side and line['hunk']==hunk]
+                found = [w for w in witnesses if w['hunk']==hunk]
+                covered &= (all(any(w['line']==line['line'] and w['changed'] for w in found) for line in needed)
+                            if needed else bool(found))
+            if covered:
+                eligible.append(hunk)
+        if eligible:
+            selected = [line for line in changes if line['hunk'] in eligible]
+            mapped = []
+            for report,witnesses in zip((before,after),store_witnesses):
+                by_pc = {(w['function'],w['instruction']):w for w in witnesses if w['hunk'] in eligible and w['changed']}
+                mapped.append(dict(report,fixed_lines_reached=[w for w in witnesses if w['hunk'] in eligible],
+                    sites=[dict(site,fix_line_match=(site.get('function'),site.get('instruction')) in by_pc,
+                        source=by_pc.get((site.get('function'),site.get('instruction')),site.get('source')))
+                        for site in report.get('sites',[])]))
+            delta = changed_notes(*mapped,selected)
+            return dict(result,**delta,source_store_witnesses=store_witnesses,compared_hunks=eligible,
+                        unpaired_hunks=sorted({line['hunk'] for line in changes}-set(eligible)))
         a, gaps_a = align_fix_notes(before, changes, sources[0], 'before')
         b, gaps_b = align_fix_notes(after, changes, sources[1], 'after')
         reach_a, reach_gaps_a = align_fix_notes(dict(before,sites=before.get('reached_sources',[])),changes,sources[0],'before')

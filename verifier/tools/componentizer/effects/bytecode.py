@@ -238,6 +238,7 @@ def captured_functions(capture, kernel_types=None):
                 if target:
                     calls[pc] = target
         result.append(dict(function=names[start], index=index, program_start=start, code=code,
+            parameter_names=[ELF.string(strings, name) for name, _ in struct.iter_unpack('<II', metadata[metadata[functions[index][1]]['target']]['payload'])],
             calls=calls, types=metadata, lines=[dict(instruction=pc - start,
                 file=ELF.string(strings, file), source=ELF.string(strings, source),
                 line=coordinate >> 10, column=coordinate & 1023)
