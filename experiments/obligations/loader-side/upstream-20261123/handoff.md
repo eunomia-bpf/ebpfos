@@ -8,8 +8,20 @@ The concrete inputs here reference the actual producer files.json maps,
 not a census or a single representative function. The latest transported
 preparation records are virtio-2198 (59 components,101 candidate entries)
 and ext4-2241 (692 components,842 candidate entries). USECASE has newer
-virtio2242 at the same package path; use the actual existing map and retain
+virtio2286 at the same package path; use the actual existing map and retain
 its source metadata. No producer, compiler, image build or package copy.
+
+New receipt delivery41b5373f5e records jobs2294 Native/2295 AOT in
+experiments/final-real-applications/virtio-literals-20261123/publications.csv:
+101 loaded trusted programs,96 published/restored entries,6 published/
+restored operation maps,zero publication/restoration errors on each image.
+unpublished.csv identifies the five CPU-hotplug/init entries with no resident
+target binding. This is bounded successful publication, not coverage of all
+101 declared producer entries. The full per-function tx-1-1.json.gz receipts
+named for runs20261123-virtio-literals-native/aot are not in that Git delivery;
+export them with the actual producer image.tsv/maps and saved inverse/
+binding observations. Preserve actual execution_tier/load flags: trusted101/
+verified0. The receipt's per-function verified labels are not code verdicts.
 
 The current binding-state capture has not reached VERIFY. The supplied
 state files therefore record only target image/operation and leave unknown

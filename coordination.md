@@ -21,6 +21,15 @@ packages and returns reports/maps plus real retained or current binding/
 journal observations through Git. It needs no guest, producer or compiler
 and imposes no publication gate. Paper/numbers stay frozen under11:24.
 
+Consumed new virtio receipt delivery41b5373f5e:2294Native/2295AOT load101
+trusted and publish/restore96entries plus6operation maps,errors0; five
+hotplug/init targets are absent from resident bindings. This is useful
+bounded transaction evidence and is distinct from all101-entry availability.
+The named full tx-1-1.json.gz receipts and producer image.tsv maps are absent
+from the Git delivery; the upstream handoff requests them and the existing
+inverse/binding observations alongside actual manual reports. Current binding
+snapshots remain unknown; no success or coherent inventory was invented.
+
 VERIFY 11:15 delivery assessment completed2bad6a6d58, followup-review-1115.
 Three retained projections map exact producer contexts to visited source
 prefixes: pair96 added storePC9 has0/0 emitted-note delta; pair98 oldPC53

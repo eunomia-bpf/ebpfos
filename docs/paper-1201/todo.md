@@ -57,6 +57,8 @@
 
     11:51优先级已执行：条目19按41ddf9dc73现有结果收尾，停止读取工具打磨和其额外metadata请求；转本项。真实virtio-net→ext4八个Native/AOT×publish/unlink两输入配置已具体化在experiments/obligations/loader-side/upstream-20261123，引用现有candidate files.json（virtio101、ext4-2241 842 entries），CLI dry-run rc0、CC/LD/AR0/0/0，不重编/不跑producer。绑定状态尚未传到VERIFY，配置明确保留未知，不捏造snapshot/complete/空队列；USECASE在实际包处读取已有rules/entries/providers/journals，运行现有独立obligations命令并通过Git交回报告及消耗的地图/状态。部分挂起的virtio live不作整包成功收据。具体命令及资料边界见该目录handoff.md。本地无phobos实际maps，未称八份报告已执行。论文及numbers按11:24暂停。
 
+    新交付41b5373f5e已读：virtio2286包101 entries，2294Native/2295AOT各加载101trusted，发布恢复96entries/6operations，pub/restore错误0；unpublished.csv明确五个hotplug/init目标不驻留。只作96项事务证据，不提升成101整包入口可用性。交付中缺所称完整tx-1-1.json.gz及producer image.tsv/maps，已在同一handoff请求随实际独立报告交回，包含inverse/binding记录与真实trusted tier，未将per-function verified标签当普通verifier结论。
+
     进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json）。保留证据修正完成 e6b6256bbc（实现 ab88255508，测试为rebase前ef920de28a）：逐版读取 M10 1812、case2 1814/1815/1833/1861–1863 与普通 verifier1905–1909、map_create2018–2021/2034–2037 的已提交记录及 producer/BTF 信息。原28份报告保留，修正报告在 retained-review-20261123：M10 16份为8 discharged/152 open，case2 10份为8/92，map_create 2份为4/16；总计20 discharged/260 open，54个协议/判定子前提discharged，另有2个frame-overrun代码判定refuted（完整scope策略义务仍open）。每版十项义务均列出具体缺失记录；M10右侧baseline与candidate对应问题单列。job1170主机控制59/59、job1171重算28份均rc0；make -n及两worker CC/LD/AR均0/0/0。指定 safety 段及 numbers.tex 已按此修正。条目15保留证据部分完成；整项仍OPEN，仅余整个ext4/virtio-net实际报告。STOP。
 
 19. 放宽只给原函数（operator 11-23："verifier 放过了 4 个注入的错误版本……我觉得我们是不是得有一些边界的约定和标记什么的?"，"通过 aoontation 保证一些放宽对源码合理但是新的实际上并不放宽? 无论如何不能重新编译."）。做成独立检查步骤，只报告，不接入 pipeline。什么都不重编，也不跑 producer，输入全部是已保留的对象。
