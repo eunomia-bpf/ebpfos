@@ -64,7 +64,7 @@ def replay(config, tree, out, image, *, dry_run=False):
     commands = []
     for index, plan in enumerate(plans):
         folder = out / image / ('load-%03d' % index)
-        command = [sys.executable, '-m', 'tools.aot.export', '--verify-only', '--syscall-loader',
+        command = [sys.executable, '-m', 'verifier.tools.componentizer.effects.site_load', '--verify-only', '--syscall-loader',
             '--verifier-log-level', '15', '--files', plan['files'],
             '--driver', str(tree / 'inputs/exporter/image_export'),
             '--kernel-image', str(tree / ('inputs/' + image + '.bzImage')),

@@ -2372,6 +2372,11 @@ Standalone site evidence for item19 lives in
 combine_load_files and the unchanged normal-load syscall logger to replay
 retained packages at level15, preserving per-note attribution limits.
 It is invoked manually and is outside the product pipeline.
+Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)
+adapter observes copied syscall buffers while delegating to the unchanged
+census logger. [bytecode.py](../verifier/tools/componentizer/effects/bytecode.py)
+reads existing ELF/BTF, computes CFG stack-byte initialization, and records
+typed writes/guards for standalone site comparison. Neither is a build stage.
 
 Standalone effects cache selection lives in
 [contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded

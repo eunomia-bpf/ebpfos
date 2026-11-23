@@ -5,6 +5,11 @@ packages through existing combine_load_files. It preserves object/frame paths
 and groups different field-authority sidecars separately. Object bytes/BTF
 stay intact. Existing export --verify-only --syscall-loader prepares the
 original load arguments and changes logging only, at level15.
+The standalone site_load adapter delegates to that unchanged logger and
+also observes its copied instruction/func-info/line-info/native-sequence
+buffers and program BTF. Saved site-inputs-attempt-*.json files are data
+snapshots, outside the existing attempt-*.json verdict selection. They do
+not modify syscall fields or the original exporter control.
 
 USECASE runs on phobos-vt, where the five retained candidate maps exist.
 For each arm (native and aot), use the following command first with --dry-run,
@@ -20,6 +25,8 @@ python3 -m verifier.tools.componentizer.effects.sites collect --out /workspaces/
 Publish through Git replay.json, selected inputs/plan-*/origins.json and
 files.json/image.tsv, each verdict/verifications.json (gzip is fine), notes.json.
 Retain original objects and raw guest/run/verbose attempts. Also export the
+new site-inputs-attempt-*.json records from that same verbose directory.
+These contain the exact submitted indices and BTF graph. Also export the
 selected retained ELF objects (data, not regenerated), or their existing
 full numeric instruction/relocation/BTF/BTF.ext dumps and native-sequence
 descriptors, to map submitted program indices to source/BTF access paths.

@@ -274,10 +274,64 @@ def controls(out, *, reader=None, checker=None):
                      out, out / "replay", "aot", dry_run=True)
     assert missing["status"] == "inputs_unavailable" and not missing["guest"] and not missing["build"]
     rows.append(dict(case="site-replay-absent-package", result="pass", detail="exact missing input reported; no build or guest"))
+    rows.extend(bytecode_controls())
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()
         writer.writerows(rows)
+    return rows
+
+
+def bytecode_controls():
+    import ctypes as C
+    import struct
+    from runtime.measure.census_load import Load
+    from verifier.tools.componentizer.effects.bytecode import analyze, member, guards
+    from verifier.tools.componentizer.effects.site_load import buffers
+    rows = []
+
+    def code(*insns):
+        return b''.join(struct.pack('<BBhi', op, dst | src << 4, off, imm) for op, dst, src, off, imm in insns)
+
+    read = (0x79, 0, 10, -8, 0)
+    store = (0x7a, 10, 0, -8, 0)
+    exit_ = (0x95, 0, 0, 0, 0)
+    cases = [
+        ('stack-unwritten-read', code(read, exit_), 'uninitialized'),
+        ('stack-whole-write', code(store, read, exit_), 'initialized'),
+        ('stack-partial-write', code((0x62, 10, 0, -8, 0), read, exit_), 'uninitialized'),
+        ('stack-branch-missing-write', code((0x55, 1, 0, 1, 0), store, read, exit_), 'uninitialized'),
+        ('stack-both-branches-write', code((0x15, 1, 0, 2, 0), store, (0x05, 0, 0, 1, 0), store, read, exit_), 'initialized'),
+        ('stack-alias-write', code((0xbf, 2, 10, 0, 0), (0x07, 2, 0, 0, -8), (0x7a, 2, 0, 0, 0), read, exit_), 'initialized'),
+        ('stack-loop-fixed-point', code(store, read, (0x55, 0, 0, -2, 0), exit_), 'initialized'),
+        ('stack-atomic-read-before-write', code((0xdb, 10, 1, -8, 0), exit_), 'uninitialized'),
+        ('stack-opaque-output', code((0xbf, 1, 10, 0, 0), (0x07, 1, 0, 0, -8), (0x85, 0, 0, 0, 1), read, exit_), 'open'),
+    ]
+    for name, raw, expected in cases:
+        report = analyze(raw)
+        assert report['reads'][-1]['status'] == expected, (name, report)
+        rows.append(dict(case=name, result='pass', detail='byte initialization at CFG joins and aliases: ' + expected))
+    out = analyze(cases[-1][1], call_writes={'opaque:1': [dict(argument=1, size=8)]})
+    assert out['reads'][-1]['status'] == 'initialized'
+    rows.append(dict(case='stack-explicit-output-contract', result='pass', detail='only declared unconditional output initializes escaped bytes'))
+    types = {1: dict(kind=2, target=2), 2: dict(kind=4, name='node', target=8,
+        fields=[dict(name='next', type=1, offset_bits=0, bitfield_size=0)])}
+    assert member(types, 1, 0, 8)[0] == [('node', 'next', 0, 64)]
+    assert member(types, 1, 4, 8) is None
+    rows.append(dict(case='btf-recursive-pointer-field', result='pass', detail='pointer field is a leaf; crossing bounds is unresolved'))
+    types.update({3: dict(kind=12, name='entry', target=4),
+                  4: dict(kind=13, target=0, payload=struct.pack('<II', 0, 1))})
+    guarded = analyze(code((0x15, 1, 0, 2, 0), (0x79, 0, 1, 0, 0), exit_, exit_))
+    guard, complete = guards(guarded, 1, types, 'entry')
+    assert complete and len(guard) == 1 and guard[0][-1] is False
+    rows.append(dict(case='site-cfg-null-guard', result='pass', detail='fallthrough-only access retains its actual branch predicate'))
+    raw = code(store, read, exit_)
+    keep = C.create_string_buffer(raw)
+    load = Load(insns=C.addressof(keep), insn_cnt=len(raw) // 8)
+    before = bytes(keep)
+    captured = buffers(load)
+    assert bytes.fromhex(captured['insns']) == raw and bytes(keep) == before
+    rows.append(dict(case='site-capture-observes-copied-buffers', result='pass', detail='exact numeric stream retained; input unchanged'))
     return rows
 
 
