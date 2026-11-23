@@ -153,5 +153,126 @@
         "receipt": "/workspaces/store/queue/job-2058/trials/1795411471047902021/receipt.json"
       }
     }
-  ]
+  ],
+  "final_runs": [
+    {
+      "image": "native",
+      "run": "20261123-case4-final-markers-native-same-filesystem",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-final-markers-native-same-filesystem",
+        "--image",
+        "native",
+        "--switch-objects",
+        "--switch-probe-file",
+        "/tmp/nginx/html/index.html",
+        "--switch-probe-peer-file",
+        "/tmp/nginx/html/same-filesystem-peer.txt",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-native/operations",
+        "--switch-observer",
+        "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
+        "--switch-probe-peer-same-filesystem",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-20261123-case4-final-markers-native-same-filesystem.log"
+    },
+    {
+      "image": "native",
+      "run": "20261123-case4-final-markers-native-mixed-filesystems",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-final-markers-native-mixed-filesystems",
+        "--image",
+        "native",
+        "--switch-objects",
+        "--switch-probe-file",
+        "/tmp/nginx/html/index.html",
+        "--switch-probe-peer-file",
+        "/case4-independent-peer.txt",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-native/operations",
+        "--switch-observer",
+        "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-20261123-case4-final-markers-native-mixed-filesystems.log"
+    },
+    {
+      "image": "aot",
+      "run": "20261123-case4-final-markers-aot-same-filesystem",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-final-markers-aot-same-filesystem",
+        "--image",
+        "aot",
+        "--switch-objects",
+        "--switch-probe-file",
+        "/tmp/nginx/html/index.html",
+        "--switch-probe-peer-file",
+        "/tmp/nginx/html/same-filesystem-peer.txt",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-aot/operations",
+        "--switch-observer",
+        "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--switch-probe-peer-same-filesystem",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-20261123-case4-final-markers-aot-same-filesystem.log"
+    },
+    {
+      "image": "aot",
+      "run": "20261123-case4-final-markers-aot-mixed-filesystems",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-final-markers-aot-mixed-filesystems",
+        "--image",
+        "aot",
+        "--switch-objects",
+        "--switch-probe-file",
+        "/tmp/nginx/html/index.html",
+        "--switch-probe-peer-file",
+        "/case4-independent-peer.txt",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-aot/operations",
+        "--switch-observer",
+        "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-20261123-case4-final-markers-aot-mixed-filesystems.log"
+    }
+  ],
+  "syscall_holder": {
+    "job": "2059",
+    "receipt": "/workspaces/store/queue/job-2059/trials/1795411831797476481/receipt.json",
+    "status": "queued/running holder preparation from existing fixed Source IR"
+  }
 }
