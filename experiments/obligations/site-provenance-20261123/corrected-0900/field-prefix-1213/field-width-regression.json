@@ -1,0 +1,7 @@
+{
+  "source": "031e7e8fa7",
+  "controls": {"job": 1217, "trial": "1795426925591680938", "passed": 119, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "report": {"job": 1218, "trial": "1795426926043974363", "returncode": 0, "CC": 0, "LD": 0, "AR": 0, "observed_zero_pairs": [96], "open_pairs": 102, "pair_totals_equal_1213": true},
+  "make_n": {"command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-22", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "boundary": "The anchor also requires store width to cover the complete BTF leaf field; partial byte stores remain unresolved. Reports use the same retained data."
+}

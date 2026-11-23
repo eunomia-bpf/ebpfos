@@ -146,3 +146,12 @@ The finite retained-population results are ready for the authorized paper
 slots with102unpaired fix records explicit. Additional provider/projection
 records and the optional fresh unchanged-reader self replay remain in the
 handoff; they may refine open rows but are not reported as completed work.
+
+The final anchor additionally requires the emitted store to cover the full
+BTF leaf-field width. Focused1217/trial1795426925591680938 passes119controls
+on031e7e8fa7;1218/trial1795426926043974363 returns0 and preserves the one
+observed-zero/102open pair totals. Both workers/make-n haveCC/LD/AR0/0/0.
+Their source is committed; the paper text was still pending at submission
+and was committed before further work. No execution evidence uses that
+paper draft. The authorized paper slots now report the finite results and
+their open scope through numbers.tex; the coordinator compiles LaTeX.
