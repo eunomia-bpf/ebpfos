@@ -500,7 +500,8 @@ def fix_note_task(task):
     pair, before, after, kernel = task
     result = dict(pair=pair['pair'], commit=pair['commit'], function=pair['function'],
                   image=after['image'], variant=after['id'], baseline=before['id'],
-                  normal_before=before.get('verdict'), normal_after=after.get('verdict'))
+                  normal_before=before.get('verdict'), normal_after=after.get('verdict'),
+                  prefix_notes_before=before.get('notes',[]),prefix_notes_after=after.get('notes',[]))
     if any(not report.get('instruction_stream') for report in (before, after)):
         return dict(result, status='open', reason='both retained normalized program listings are required', added=[], removed=[])
     try:

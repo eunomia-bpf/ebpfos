@@ -16,6 +16,14 @@
       }
     ],
     "contracts": "legitimate-contracts.json",
-    "previous_review": "legitimate-phobos-20261123/review/report.json.gz"
+    "previous_review": "legitimate-phobos-20261123/review/report.json.gz",
+    "termination_records": [
+      {
+        "id": "legitimate-native",
+        "guest": "native/load-000/guest",
+        "origins": "native/inputs/plan-000/origins.json.gz",
+        "verdicts": "native/load-000/verdict/verifications.json.gz"
+      }
+    ]
   }
 }
