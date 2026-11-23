@@ -114,8 +114,11 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             previous = done; result['requests'] += 1
         if window.get('measured_window'):
             result['total_requests']=result['requests'];result['buckets']={}
+            result['switch_window_max_response_gap_ns']=result['max_response_gap_ns']
             begin=window.get('measured_start',float('inf'));end=window.get('measured_end',0)
-            timed=[(start,done)for start,done in observations if begin<=start/1e9 and done/1e9<=end]
+            # Keep late completions of every request issued in the fixed
+            # window, including a long response crossing its end.
+            timed=[(start,done)for start,done in observations if begin<=start/1e9<end]
             result['requests']=len(timed)
             result['max_response_gap_ns']=max((right[1]-left[1]for left,right in zip(timed,timed[1:])),default=0)
             for start,done in timed:
@@ -486,6 +489,7 @@ def paired_window_result(out,image,cycle,variant,returncode):
         row[prefix+'_rps']=row[prefix+'_requests']/host['seconds']
         row[prefix+'_p99_ms']=values[max(0,math.ceil(.99*len(values))-1)]/1e6 if values else None
         row[prefix+'_max_gap_ms']=max((r['max_response_gap_ns']for r in clients),default=0)/1e6
+        row[prefix+'_switch_window_max_gap_ms']=max((r.get('switch_window_max_response_gap_ns',0)for r in clients),default=0)/1e6
         row[prefix+'_post_rollback_requests']=sum(r.get('requests_after_rollback',0)for r in clients)
     timings=switch_syscall_times(out)
     for operation in ('publish','detach'):
@@ -525,8 +529,25 @@ def run_pairs(a):
         with (out/'windows.csv').open('w')as stream:
             writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
         print(json.dumps(row),flush=True)
+    pairs=[]
+    for cycle in range(a.pairs):
+        arms={r['variant']:r for r in rows if r['cycle']==cycle}
+        original,upstream=arms['image'],arms['upstream']
+        clean=all(r.get('returncode')==0 and r.get('passed') for r in (original,upstream))
+        clean=clean and upstream.get('upgrade_executed',False) and all(
+            upstream.get(field)==0 for field in ('publication_errors','restoration_errors','pipeline_findings'))
+        record=dict(image=a.image,cycle=cycle,clean=clean)
+        for kind,side in (('http','selected'),('http','peer'),('redis','selected')):
+            for suffix in ('rps','p99_ms'):
+                key=kind+'_'+side+'_'+suffix
+                record[key+'_upstream_over_image']=(upstream[key]/original[key]
+                    if clean and original.get(key) else None)
+        pairs.append(record)
+    with (out/'pairs.csv').open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
     print(json.dumps(dict(image=a.image,pairs=a.pairs,arms=len(rows),
-        completed=sum(r.get('returncode')==0 for r in rows),raw=str(out))))
+        outer_successful_arms=sum(r.get('returncode')==0 for r in rows),
+        clean_pairs=sum(r['clean']for r in pairs),raw=str(out))))
 
 
 def main():
