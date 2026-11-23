@@ -49,6 +49,8 @@
     进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json）。保留证据修正完成 e6b6256bbc（实现 ab88255508，测试为rebase前ef920de28a）：逐版读取 M10 1812、case2 1814/1815/1833/1861–1863 与普通 verifier1905–1909、map_create2018–2021/2034–2037 的已提交记录及 producer/BTF 信息。原28份报告保留，修正报告在 retained-review-20261123：M10 16份为8 discharged/152 open，case2 10份为8/92，map_create 2份为4/16；总计20 discharged/260 open，54个协议/判定子前提discharged，另有2个frame-overrun代码判定refuted（完整scope策略义务仍open）。每版十项义务均列出具体缺失记录；M10右侧baseline与candidate对应问题单列。job1170主机控制59/59、job1171重算28份均rc0；make -n及两worker CC/LD/AR均0/0/0。指定 safety 段及 numbers.tex 已按此修正。条目15保留证据部分完成；整项仍OPEN，仅余整个ext4/virtio-net实际报告。STOP。
 
 19. 放宽只给原函数（operator 11-23："verifier 放过了 4 个注入的错误版本……我觉得我们是不是得有一些边界的约定和标记什么的?"，"通过 aoontation 保证一些放宽对源码合理但是新的实际上并不放宽? 无论如何不能重新编译."）。做成独立检查步骤，只报告，不接入 pipeline。什么都不重编，也不跑 producer，输入全部是已保留的对象。
+
+    进度：逐点比较、栈字节初始化、F冻结源码核查及首张外部filemap边界表已完成，结果9e8906c588；作业1184控制107/107，1185读取12份实际记录均rc0（测试源码09f5c5724b为rebase前，CC/LD/AR0/0/0）。(a)两镜像一致：original-self各accepted，五个changed各rejected；其中四个普通verifier接受的包获得源码契约发现，frame沿用普通control -13（verbose ENOSPC保留）。逐站点42项及open原因已发表。实际产物修正：uninit-slot栈读均初始化，其拒绝来自共同agent基底的reload-before-reference，不能计为检出了未初始化读；memerr/scalar也共用该重排。指定safety段和case2 verdict句通过numbers.tex填写实际数字。(b)2098自比较、M10/两case1/map_create合法版本及(c)103真实修复对仍OPEN；retained handoff及legitimate-config已交付4aa2e90099。整项19仍OPEN。
     - 事实：case study 2 被放过的四个版本，各自去掉了原函数的一个前提：
       - 内存错误版删掉 `xa_is_value` 判断；
       - 标量版把值条目当指针解引用；
