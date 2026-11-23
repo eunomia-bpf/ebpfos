@@ -766,6 +766,44 @@ def fix_note_totals(rows):
                 boundary='one requested pair per primary category; unresolved-variant set can overlap observed witnesses; emitted notes, not discovered bugs')
 
 
+def fix_pair_summary(result):
+    grouped = {}
+    for row in result.get('fix_note_deltas',[]):
+        grouped.setdefault(str(row['pair']),[]).append(row)
+    totals = fix_note_totals(result.get('fix_note_deltas',[]))
+    summaries = []
+    for pair,variants in grouped.items():
+        missing = []
+        for row in variants:
+            for side,key in (('old','baseline'),('new','variant')):
+                program = next((p for p in result['programs'] if p['id']==row.get(key) and p['image']==row.get('image')),None)
+                if program and not program.get('instruction_stream'):
+                    missing.append(dict(side=side,version=program['id'],record=program['verdict_file'],
+                        source_files=program['origin'].get('files'),verdict=program['verdict'],
+                        reason=program.get('comparison_input_error') or 'normalized listing was not captured'))
+        if pair in totals['observed_zero_pairs']:
+            category = 'observed_zero'
+        elif pair in totals['observed_delta_pairs']:
+            category = 'observed_delta'
+        elif any(row.get('reason')=='retained new-version program report is absent' for row in variants):
+            category = 'missing_new_inputs'
+            missing.extend(half for half in result.get('retained_half_records',[]) if str(half['pair'])==pair and half['version']=='new')
+        elif missing:
+            category = 'missing_normalized_listing'
+        elif any(row.get('projected_prefix',{}).get('unresolved_note_sources') for row in variants):
+            category = 'source_zero_note'
+        else:
+            category = 'fixed_line_correspondence'
+            source_roots = {p['origin']['files'].split('/current-admission/')[0] for p in result['programs']
+                            if str(p['origin'].get('pair'))==pair and '/current-admission/' in p['origin'].get('files','')}
+            missing.extend(dict(record=root+'/'+name,reason='producer source coordinates and reached fixed-line correspondence are required')
+                           for root in sorted(source_roots) for name in ('projection/projection.json','current-admission/result.json','change.patch'))
+        summaries.append(dict(pair=pair,commit=variants[0]['commit'],function=variants[0]['function'],
+            category=category,variants=len(variants),reasons=list(dict.fromkeys(row.get('reason') or row['status'] for row in variants)),
+            missing_records=missing))
+    return summaries
+
+
 def finding_causes(result, previous):
     """Keep every formerly rejected/open comparison, with its actual evidence."""
     rows = []
@@ -1094,6 +1132,7 @@ def write_review(destination, result):
     """Publish compact row tables alongside the complete evidence report."""
     (destination / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
     for name, rows in [('versions', result['versions']), ('finding_causes', result.get('finding_causes', [])), ('fix_note_deltas', result.get('fix_note_deltas', [])),
+            ('fix_pairs',fix_pair_summary(result)),
             ('termination_versions',[dict(guest=guest['id'],**row) for guest in result.get('termination_evidence',[]) for row in guest['versions']]),
             ('projection_prefixes',[dict(pair=delta['pair'],commit=delta['commit'],verdict=half['verdict'],**row)
                 for delta in result.get('fix_note_deltas',[]) for half in delta.get('projected_prefix',{}).get('halves',[])

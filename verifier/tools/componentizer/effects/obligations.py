@@ -299,6 +299,8 @@ def main(argv=None):
             result['fix_note_deltas'] = fix_note_deltas(result, base / spec['fix_pairs'], Path('kernel').resolve(),
                 base / spec['projections'] if spec.get('projections') else None)
             result['fix_note_totals'] = fix_note_totals(result['fix_note_deltas'])
+            if spec.get('selection'):
+                result['retained_half_records'] = read(base/spec['selection'])['retained_selection']['halves']
         if spec.get('previous_review'):
             result['finding_causes'] = finding_causes(result, read(base / spec['previous_review']))
         if spec.get('termination_records'):

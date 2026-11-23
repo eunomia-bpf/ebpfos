@@ -395,7 +395,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines, projected_note_delta, merge_replays
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines, projected_note_delta, merge_replays, fix_pair_summary
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -458,6 +458,8 @@ def provenance_controls():
     assert totals['requested_pairs'] == 3 and totals['observed_delta_pairs'] == ['1']
     assert totals['open_pairs'] == ['2'] and totals['observed_zero_pairs'] == ['3'] and totals['pairs_with_unresolved_variants'] == ['1','2']
     assert fix_note_totals([dict(pair=4,status='observed_prefix',unpaired_hunks=[2])])['open_pairs'] == ['4']
+    summary = fix_pair_summary(dict(programs=[],fix_note_deltas=[dict(pair=7,commit='revision',function='entry',status='observed'),dict(pair=7,commit='revision',function='entry',status='observed')]))
+    assert len(summary)==1 and summary[0]['variants']==2 and summary[0]['category']=='observed_zero'
     rows.append(dict(case='site-fix-pair-versus-variant-count',result='pass',detail='TU variants share one requested pair; unresolved variants remain explicit beside observed witnesses'))
     site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
