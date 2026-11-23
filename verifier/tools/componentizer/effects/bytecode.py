@@ -62,7 +62,7 @@ def join(left, right):
             tuple((key, value) for key, value in asp if dict(bsp).get(key) == value), au | bu)
 
 
-def analyze(data, *, call_names=None, call_writes=None):
+def analyze(data, *, call_names=None, call_writes=None, call_arity=None):
     """Must-initialize each byte on every CFG predecessor before its read.
 
     call_writes is an explicit boundary table: {call_target: [{argument,size}]}.
@@ -72,7 +72,7 @@ def analyze(data, *, call_names=None, call_writes=None):
     instructions = decode(data)
     if not instructions:
         return dict(reads=[], writes=[], unknown=['empty function'], states={})
-    call_names, call_writes = call_names or {}, call_writes or {}
+    call_names, call_writes, call_arity = call_names or {}, call_writes or {}, call_arity or {}
     start = min(instructions)
     initial = [None] * 11
     for index in range(1, 6):
@@ -137,7 +137,8 @@ def analyze(data, *, call_names=None, call_writes=None):
                 registers[dst] = ('alu', cls, op, left, right) if left is not None and right is not None else None
         elif cls in (5, 6) and op == 0x80:
             name = call_names.get(insn.pc, 'opaque:' + str(imm))
-            escaped = [r for r in registers[1:6] if r is not None and r[0] == 'stack']
+            arguments = registers[1:call_arity.get(name, 5) + 1]
+            escaped = [r for r in arguments if r is not None and r[0] == 'stack']
             contracts = call_writes.get(name)
             if escaped and contracts is None:
                 uncertain.add(-1)
@@ -146,7 +147,7 @@ def analyze(data, *, call_names=None, call_writes=None):
                 argument = registers[contract['argument']]
                 if argument is not None and argument[0] == 'stack':
                     initialized.update(range(argument[1], argument[1] + contract['size']))
-            value = ('return', name, tuple(registers[1:6]))
+            value = ('return', name, tuple(arguments))
             for index in range(6):
                 registers[index] = None
             registers[0] = value
@@ -361,6 +362,11 @@ def value_term(value, types, function):
         return ('typed_path', tuple(tuple(item) for item in path[0]))
     if value[0] == 'constant':
         return value
+    if value[0] == 'stack':
+        return ('frame_address', value[1])
+    if value[0] == 'u32':
+        operand = value_term(value[1], types, function)
+        return ('u32', operand) if operand is not None else None
     if value[0] == 'alu':
         a, b = (value_term(item, types, function) for item in value[3:])
         return ('alu', value[1], value[2], a, b) if a is not None and b is not None else None

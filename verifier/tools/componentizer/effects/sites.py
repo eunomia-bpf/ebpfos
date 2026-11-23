@@ -33,8 +33,11 @@ def notes(log):
     """
     pc, instruction, source = None, None, None
     result = []
-    for line_number, line in enumerate(log.splitlines(), 1):
-        match = re.match(r'^(\d+):\s*\(([0-9a-fA-F]{2})\)\s*(.*)', line)
+    lines = log.splitlines()
+    for line_number, line in enumerate(lines, 1):
+        if re.match(r'^Validating .* func#\d+\.\.\.$', line):
+            pc, instruction, source = None, None, None
+        match = re.match(r'^\s*(\d+):\s*\(([0-9a-fA-F]{2})\)\s*(.*)', line)
         if match:
             pc, instruction = int(match[1]), line
         if line.startswith(';'):
@@ -42,9 +45,13 @@ def notes(log):
         match = USE.fullmatch(line)
         generic = re.match(r"^(?:relies on verifier option ([A-F])\b|func '[^']+' relies on verifier option ([A-F])\b)", line)
         if match or generic:
-            result.append(dict(option=match[2] if match else generic[1] or generic[2],
+            option = match[2] if match else generic[1] or generic[2]
+            loop = (re.search(r'kernel protocol loop state covered at insn (\d+)', lines[line_number])
+                    if option == 'E' and line_number < len(lines) else None)
+            result.append(dict(option=option,
                 function=match[3] if match else None, subprogram=int(match[1]) if match else None,
-                instruction_index=pc, printed_instruction=instruction, source_comment=source,
+                instruction_index=int(loop[1]) if loop else pc, loop_index_explicit=bool(loop),
+                printed_instruction=instruction, source_comment=source,
                 log_line=line_number, note=line,
                 attribution='last printed instruction; requires load/BTF correspondence' if pc is not None
                             else 'function/context note; instruction unrecorded',
@@ -154,9 +161,34 @@ def collect(out):
                     verdict=verdict.get('status', 'incomplete'), load_error=verdict.get('load_error'),
                     log_level=verdict.get('log_level'), log_truncated=verdict.get('log_truncated', True),
                     control_status=verdict.get('control_status'), submitted_inputs=inputs,
+                    control_load_error=verdict.get('control_load_error'),
                     input_error=error or '; '.join(capture_errors),
                     notes=notes(verdict.get('diagnostic', '')),
                     site_coverage='emitted notes only; A notes are subprogram-deduplicated'))
+    return dict(report_only=True, versions=reports)
+
+
+def collect_delivered(deliveries, base):
+    """Read committed evidence in its exported layout; original paths stay data."""
+    reports = []
+    for delivery in deliveries:
+        origins = read(base / delivery['origins'])
+        path = base / delivery['verdicts']
+        verdicts = read(path)
+        captures = [(p, read(p)) for p in sorted((base / delivery['captures']).glob('site-inputs-*.json*'))]
+        for origin in origins:
+            key = (origin['object'], origin['program'], origin['function'])
+            matches = [row for row in verdicts if (row['object'], row['program'], row['function']) == key]
+            verdict = matches[0] if len(matches) == 1 else {}
+            inputs = [str(p) for p, record in captures if any(
+                (row['object'], row['program'], row['function']) == key for row in record.get('candidates', []))]
+            reports.append(dict(id=origin['id'], baseline=origin.get('baseline', 'original'),
+                family=origin.get('family', 'case2'), image=delivery['image'], origin=origin,
+                verdict_file=str(path), verdict=verdict.get('status', 'incomplete'),
+                load_error=verdict.get('load_error'), control_status=verdict.get('control_status'),
+                control_load_error=verdict.get('control_load_error'), log_level=verdict.get('log_level'),
+                log_truncated=verdict.get('log_truncated', True), submitted_inputs=inputs,
+                notes=notes(verdict.get('diagnostic', ''))))
     return dict(report_only=True, versions=reports)
 
 
@@ -214,7 +246,31 @@ def program_report(record):
         return result
     try:
         functions = captured_functions(read(record['submitted_inputs'][0]))
-        analyses = {f['index']: analyze(f['code'], call_names=f['calls']) for f in functions}
+        verdicts = read(record['verdict_file'])
+        raw = next(item for item in verdicts if (item['object'], item['program'], item['function']) ==
+                   (record['origin']['object'], record['origin']['program'], record['origin']['function']))
+        from verifier.tools.componentizer.effects.trace import normalized_functions
+        functions = normalized_functions(raw['diagnostic'], functions)
+        table = record.get('boundary_table', {})
+        original = table.get('original', {})
+        root_path = original.get('path')
+        original_lines = []
+        if record['id'] == record.get('baseline', 'original') and root_path and original.get('revision'):
+            source = subprocess.run(['git', '-C', 'kernel', 'show', original['revision'] + ':' + root_path], capture_output=True, text=True)
+            if source.returncode == 0:
+                original_lines = source.stdout.splitlines()
+        for function in functions:
+            for line in function['lines']:
+                if root_path and function['function'] == table.get('function') and line['file'].endswith('/' + root_path):
+                    line['file'] = root_path
+                    if (not line['source'] and original.get('start_line', 0) <= line['line'] <= original.get('end_line', 0)
+                            and line['line'] <= len(original_lines)):
+                        line['source'] = original_lines[line['line'] - 1]
+                        line['source_origin'] = 'pinned original function body; compiled header coordinates stay separate'
+        analyses = {f['index']: analyze(f['code'], call_names=f['calls'],
+                    call_arity={name: len(proto['args']) for name in f['calls'].values()
+                                if (proto := prototype(f['types'], name)) and len(proto['args']) <= 5}) for f in functions}
+        result['instruction_stream'] = 'kernel normalized listing; submitted/native-ABI indices remain separate'
         for function in functions:
             analysis = analyses[function['index']]
             from verifier.tools.componentizer.effects.bytecode import successors
@@ -245,7 +301,7 @@ def program_report(record):
             site = site_record(function, analyses[function['index']], pc)
             # The opcode in the trace must describe this exact saved stream.
             printed = re.search(r'\(([0-9a-fA-F]{2})\)', note['printed_instruction'] or '')
-            if not printed or int(printed[1], 16) != site.get('opcode'):
+            if not note.get('loop_index_explicit') and (not printed or int(printed[1], 16) != site.get('opcode')):
                 site['coverage'] = 'printed instruction and submitted stream differ'
             result['sites'].append(dict(site, option=note['option'], log_line=note['log_line'], note=note['note']))
         if any(note['option'] == 'A' for note in record['notes']):
@@ -256,6 +312,15 @@ def program_report(record):
             result['coverage_gaps'].append('native-sequence shared writes require their decoded boundary contracts')
     except (OSError, ValueError, KeyError, IndexError, TypeError, struct.error, subprocess.SubprocessError) as error:
         result['coverage_gaps'].append('submitted bytecode/BTF evidence unavailable: ' + str(error))
+    unique = {}
+    for site in result['sites']:
+        key = (site.get('function'), site.get('instruction'), site.get('option'))
+        if key in unique:
+            unique[key].setdefault('log_visits', [unique[key]['log_line']]).append(site['log_line'])
+        else:
+            unique[key] = site
+    result['sites'] = list(unique.values())
+    result.pop('boundary_table', None)
     return result
 
 
@@ -264,8 +329,10 @@ def same_site(left, right):
     if left.get('coverage') != 'mapped' or right.get('coverage') != 'mapped':
         return False
     a, b = left.get('source') or {}, right.get('source') or {}
-    return (left.get('function') == right.get('function') and a.get('file') == b.get('file')
-            and a.get('source', '').strip() == b.get('source', '').strip()
+    text_a, text_b = a.get('source', '').strip(), b.get('source', '').strip()
+    anchor = (text_a == text_b if text_a and text_b else
+              a.get('line') == b.get('line') and (not a.get('column') or not b.get('column') or a['column'] == b['column']))
+    return (left.get('function') == right.get('function') and a.get('file') == b.get('file') and anchor
             and all(left.get(key) == right.get(key) for key in ('field_path', 'guards', 'opcode', 'access_width', 'operation_term')))
 
 
@@ -326,6 +393,9 @@ def compare_sites(before, after, contracts=None, *, identical=False):
     failures, pending, covered = [], [], []
     if after.get('verdict') == 'rejected':
         failures.append(dict(kind='normal_verifier', reason='retained normal verifier rejection', load_error=after.get('load_error')))
+    elif after.get('control_status') == 'rejected' and (after.get('control_load_error') or 0) < 0:
+        failures.append(dict(kind='normal_verifier_control', reason='unchanged exporter normal-load control rejects; verbose terminal may be incomplete',
+                             load_error=after['control_load_error']))
     if identical and not failures and (after.get('verdict') == 'verified' or after.get('control_status') == 'verified'):
         return dict(status='accepted', reason='identical original program and BTF; original-site inheritance is reflexive',
                     failures=failures, pending=[], covered=['identical original'], report_only=True)
@@ -407,9 +477,10 @@ def compare_sites(before, after, contracts=None, *, identical=False):
                 boundary='standalone original-site policy; stock counterfactual and functional safety remain separate')
 
 
-def review(out, contracts):
-    gathered = collect(out)
+def review(out, contracts, deliveries=None):
+    gathered = collect_delivered(deliveries, out) if deliveries else collect(out)
     records = gathered['versions']
+    records = [dict(record, boundary_table=contracts) for record in records]
     with ProcessPoolExecutor(max_workers=min(len(records), os.cpu_count() or 1) or 1) as pool:
         programs = list(pool.map(program_report, records))
     results = []

@@ -1,0 +1,20 @@
+{
+  "site_review": {
+    "root": ".",
+    "contracts": "filemap-boundary.json",
+    "deliveries": [
+      {
+        "image": "native",
+        "origins": "retained-2085-2086/native/inputs/plan-000/origins.json",
+        "verdicts": "load-buffers-2088-2089/native/verifications.json.gz",
+        "captures": "load-buffers-2088-2089/native"
+      },
+      {
+        "image": "aot",
+        "origins": "retained-2085-2086/aot/inputs/plan-000/origins.json",
+        "verdicts": "load-buffers-2088-2089/aot/verifications.json.gz",
+        "captures": "load-buffers-2088-2089/aot"
+      }
+    ]
+  }
+}

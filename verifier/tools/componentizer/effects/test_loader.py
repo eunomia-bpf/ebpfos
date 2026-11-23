@@ -291,6 +291,24 @@ def controls(out, *, reader=None, checker=None):
     rows.append(dict(case='site-distinct-loader-basenames', result='pass', detail='data names distinguish variants; retained object paths stay unchanged'))
     rows.extend(bytecode_controls())
     rows.extend(provenance_controls())
+    from verifier.tools.componentizer.effects.trace import normalized_functions, operand
+    import struct
+    submitted = dict(index=0, function='entry', program_start=0,
+                     code=struct.pack('<BBhi', 0xb7, 12, 0, 0) + struct.pack('<BBhi', 0x85, 0x40, 0, 999) + struct.pack('<BBhi', 0x95, 0, 0, 0),
+                     calls={}, types={}, lines=[])
+    normalized = normalized_functions('subprog#0 entry:\n  0: (b7) r1 = 1\n  1: (85) call helper#154\n  2: (95) exit\nEND\n', [submitted])[0]
+    assert normalized['calls'] == {1: 'helper'} and normalized['code'] != submitted['code']
+    rows.append(dict(case='site-normalized-stream-is-separate', result='pass', detail='expanded ABI markers use kernel listing PCs, not submitted PCs'))
+    event = notes('35: (b4) w2 = 1\nfunc#0 relies on verifier option E; name=\'entry\'\nkernel protocol loop state covered at insn 36\n')[0]
+    assert event['instruction_index'] == 36 and event['loop_index_explicit']
+    rows.append(dict(case='site-explicit-loop-index', result='pass', detail='E state coverage identifies the actual next instruction'))
+    assert operand(0xc3, 'r0 = atomic_cmpxchg((u32 *)(r7 +52), r0, r2)')[0] == (7, 2, 52, 241)
+    rows.append(dict(case='site-normalized-atomic-operands', result='pass', detail='numeric opcode and printed CAS operands retained'))
+    a = dict(function='entry', coverage='mapped', source=dict(file='unit.c', source='', line=1, column=2))
+    b = dict(a, source=dict(file='unit.c', source='', line=2, column=2))
+    from verifier.tools.componentizer.effects.sites import same_site
+    assert not same_site(a, b)
+    rows.append(dict(case='site-empty-source-uses-coordinates', result='pass', detail='empty BTF source text cannot erase line identity'))
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()
