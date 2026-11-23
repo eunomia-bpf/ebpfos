@@ -332,6 +332,9 @@ def ros2_metrics(output, image):
     periods = re.findall(r'loop took ([\d.]+) ms', text)
     metrics['max_logged_overrun_loop_ms'] = max(map(float, periods), default=None)
     metrics['interfering_load'] = (run/'database-client.rc.gz').is_file()
+    if (run/'controller-statistics.jsonl.gz').exists():
+        from experiments.perf.realtime.ros2_statistics import summarize
+        metrics['controller_statistics']=summarize(run/'controller-statistics.jsonl.gz')
     if metrics['interfering_load']:
         for name in ('database-client', 'stress'):
             statuses[name] = int(read(run, name+'.rc'))

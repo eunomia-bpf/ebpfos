@@ -5,6 +5,7 @@ import signal
 import time
 import gzip
 import math
+import struct
 from pathlib import Path
 
 
@@ -67,8 +68,9 @@ def main():
     from rclpy.qos import QoSProfile
     from rosidl_runtime_py.utilities import get_message
     from rosidl_runtime_py.convert import message_to_ordereddict
+    from rclpy.serialization import deserialize_message
     rclpy.init();node=rclpy.create_node('retained_controller_statistics')
-    stopping=False;subscriptions={};counts={};discovery=[];marks=[]
+    stopping=False;subscriptions={};counts={};discovery=[];marks=[];topic_ids={};schemas=[]
     def stop(signum,frame):
         nonlocal stopping
         stopping=True
@@ -76,11 +78,14 @@ def main():
     for number,event in ((signal.SIGUSR1,'start'),(signal.SIGUSR2,'end')):
         signal.signal(number,lambda signum,frame,e=event:marks.append(dict(event=e,
             realtime_ns=time.time_ns(),monotonic_ns=time.monotonic_ns())))
-    with open(args.out,'w') as stream:
+    # Keep the middleware's serialized message during the measurement. JSON
+    # conversion runs after the observer stops, so it does not drop cycles
+    # while formatting redundant field names in the subscriber callback.
+    capture=args.out+'.cdr'
+    with open(capture,'wb') as stream:
         def receive(topic,kind,message):
             counts[topic]=counts.get(topic,0)+1
-            stream.write(json.dumps(dict(monotonic_ns=time.monotonic_ns(),topic=topic,
-                type=kind,message=message_to_ordereddict(message)))+'\n')
+            stream.write(struct.pack('<QII',time.monotonic_ns(),topic_ids[topic,kind],len(message))+message)
         def discover():
             topics=node.get_topic_names_and_types()
             discovery.append(dict(monotonic_ns=time.monotonic_ns(),topics=topics))
@@ -96,16 +101,30 @@ def main():
                     offers=node.get_publishers_info_by_topic(topic)
                     qos=offers[0].qos_profile if offers else QoSProfile(depth=100)
                     qos.depth=max(qos.depth,100)
+                    topic_ids[key]=len(schemas);schemas.append(dict(topic=topic,type=kind,
+                        reliability=int(qos.reliability),durability=int(qos.durability),depth=qos.depth))
                     subscriptions[key]=node.create_subscription(get_message(kind),topic,
-                        lambda message,t=topic,k=kind:receive(t,k,message),qos)
+                        lambda message,t=topic,k=kind:receive(t,k,message),qos,raw=True)
         node.create_timer(.5,discover)
         while rclpy.ok() and not stopping:
             rclpy.spin_once(node,timeout_sec=.1)
-            while marks:stream.write(json.dumps(marks.pop(0))+'\n')
-    with open(args.out+'.summary.json','w') as stream:
-        json.dump(dict(message_counts=counts,discovery=discovery),stream,indent=2)
+            while marks:
+                mark=marks.pop(0);payload=json.dumps(mark).encode()
+                stream.write(struct.pack('<QII',mark['monotonic_ns'],2**32-1,len(payload))+payload)
     node.destroy_node()
     if rclpy.ok():rclpy.shutdown()
+    with open(args.out+'.topics.json','w') as stream:json.dump(schemas,stream,indent=2)
+    with open(capture,'rb') as source,open(args.out,'w') as stream:
+        while header:=source.read(16):
+            timestamp,index,length=struct.unpack('<QII',header);payload=source.read(length)
+            if index==2**32-1:row=json.loads(payload)
+            else:
+                schema=schemas[index];message=deserialize_message(payload,get_message(schema['type']))
+                row=dict(monotonic_ns=timestamp,topic=schema['topic'],type=schema['type'],
+                    message=message_to_ordereddict(message))
+            stream.write(json.dumps(row)+'\n')
+    with open(args.out+'.summary.json','w') as stream:
+        json.dump(dict(message_counts=counts,discovery=discovery),stream,indent=2)
 
 
 if __name__=='__main__':main()
