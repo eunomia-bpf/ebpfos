@@ -97,8 +97,12 @@ int main(int argc,char **argv)try {
       dyn_cast_or_null<DICompositeType>(plain(pointer->getBaseType())):nullptr;
     if(!record||!argument->getType()->isPointerTy()||record->getName().empty())continue;
     std::optional<int64_t> offset;bool same=true;
+    if(auto *fields=row->getArray("incoming_pointer_fields"))for(auto &entry:*fields)
+     if(auto *field=entry.getAsObject())
+      if(field->getInteger("argument")==index&&field->getString("source_record")==record->getName())
+       offset=field->getInteger("byte_offset");
     std::string prefix="%struct."+record->getName().str()+" = type ";
-    for(auto &entry:*calls) {
+    if(!offset)for(auto &entry:*calls) {
      auto *call=entry.getAsObject();auto next=call?call->getInteger("load_byte_offset"):std::nullopt;
      auto type=call?call->getString("gep_source_type"):std::nullopt;
      if(!next||*next<0||!type||!type->starts_with(prefix)||(offset&&*offset!=*next)){same=false;break;}
