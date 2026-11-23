@@ -34,9 +34,11 @@ def retain_runtime_package(package, out, *, dry_run=False):
     from tools.aot.outputs import share
     files=json.loads((package/'files.json').read_text())
     entries=json.loads((package/'entries.json').read_text())
+    pools=sorted({e['constant_pool'] for e in entries if e.get('constant_pool')})
     metadata=[p for p in package.iterdir() if p.is_file() and
               p.name in ('entries.json','catalog.json','catalog.json.gz','native.json','option-b-facts.json')]
-    estimate=sum(Path(p).stat().st_size for p in files.values())+sum(p.stat().st_size for p in metadata)
+    estimate=(sum(Path(p).stat().st_size for p in files.values())+
+              sum(p.stat().st_size for p in metadata)+sum(Path(p).stat().st_size for p in pools))
     if dry_run:
         print(json.dumps(dict(package=str(package),out=str(out),files=len(files),entries=len(entries),
             estimated_additional_bytes=estimate,load_ir='hard links to closed retained IR',compile=False)))
@@ -48,6 +50,9 @@ def retain_runtime_package(package, out, *, dry_run=False):
         shutil.copy2(source,destination)
         return name,str(destination)
     with thread_map(copy,files.items()) as copied:retained=dict(copied)
+    with thread_map(copy,[(f'pools/{i}.o',p) for i,p in enumerate(pools)]) as copied:
+        pool_files=dict(copied)
+    pool_map={p:pool_files[f'pools/{i}.o']for i,p in enumerate(pools)}
     for p in metadata:shutil.copy2(p,out/('original-'+p.name))
     image=[line.split('\t') for line in (package/'image.tsv').read_text().splitlines()]
     objects={(r[1],r[2]):retained[r[0]] for r in image}
@@ -62,6 +67,7 @@ def retain_runtime_package(package, out, *, dry_run=False):
     for e in entries:
         e['object']=objects[(e.get('program') or e['target'],e['target'])]
         if e.get('load_ir'):e['load_ir']=ir_map[e['load_ir']]
+        if e.get('constant_pool'):e['constant_pool']=pool_map[e['constant_pool']]
     (out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
     (out/'original-files.json').write_text((package/'files.json').read_text())
     (out/'files.json').write_text(json.dumps(retained,indent=2)+'\n')
