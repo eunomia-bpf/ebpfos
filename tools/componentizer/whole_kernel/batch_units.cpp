@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "../native_import_names.h"
+#include "llvm/ADT/StringExtras.h"
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
 #include "../sections/native_sections.h"
@@ -230,6 +231,12 @@ public:
           GlobalValue::ExternalLinkage,
           nullptr, g->getName(), nullptr, g->getThreadLocalMode(), g->getAddressSpace());
       copy->copyAttributesFrom(g); copy->setComdat(nullptr);
+      // Separately compiled translation units can each have a private .str.
+      // Its C namespace stays local, and its compiler spelling must also be
+      // distinct before a later native-symbol lookup sees it. Source-defined
+      // static objects retain their debug declaration identity independently.
+      if(g->isConstant() && g->hasLocalLinkage() && g->hasGlobalUnnamedAddr())
+        copy->setName("__wk_literal_"+llvm::toHex(g->getParent()->getSourceFileName())+"."+g->getName().str());
       // Mutable Linux state has users in other compilation units. Privatizing
       // it makes O2 fold reads to initial values and remove writes entirely.
       // This is an isolated measurement unit, not the whole kernel's users.

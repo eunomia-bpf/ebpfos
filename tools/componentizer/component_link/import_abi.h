@@ -428,8 +428,12 @@ static bool restoreCallbackSymbolResult(const Function &declaration,Function &pr
 inline Function *adapt(Function &declaration,Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
     declaration.getCallingConv()!=provider.getCallingConv() ||
-    declaration.getAddressSpace()!=provider.getAddressSpace() ||
-    !declaration.getSubprogram() || !provider.getSubprogram())return nullptr;
+    declaration.getAddressSpace()!=provider.getAddressSpace())return nullptr;
+ // Narrow integer extension is a physical register-transport adaptation.
+ // Apply the existing exact-signature proof independently of whether one
+ // retained debug scope was omitted; it changes no pointer transport.
+ if(normalizeArgumentExtensions(declaration,provider))return &declaration;
+ if(!declaration.getSubprogram() || !provider.getSubprogram())return nullptr;
  bool complete=completeArgumentRecords(declaration) && completeArgumentRecords(provider);
  // Private SSA packet forwarding neither dereferences an opaque argument nor
  // changes its pointer identity. Its full source/transport comparison requires
