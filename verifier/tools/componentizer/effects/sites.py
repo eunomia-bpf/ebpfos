@@ -237,7 +237,7 @@ def site_record(function, analysis, pc):
 
 
 def program_report(record):
-    """Map emitted notes into the saved submitted stream, never guessed ELF PCs."""
+    """Map emitted notes into the observed normalized stream and retained BTF."""
     result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[], return_views=[], protocol_witnesses=[])
     if record.get('input_error'):
         result['coverage_gaps'].append(record['input_error'])
@@ -333,7 +333,7 @@ def program_report(record):
             result['coverage_gaps'].append('complete level15 history is required')
         if read(record['submitted_inputs'][0]).get('native_seqs'):
             result['coverage_gaps'].append('native-sequence shared writes require their decoded boundary contracts')
-    except (OSError, ValueError, KeyError, IndexError, TypeError, struct.error, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration, struct.error, subprocess.SubprocessError) as error:
         result['coverage_gaps'].append('submitted bytecode/BTF evidence unavailable: ' + str(error))
     unique = {}
     for site in result['sites']:
@@ -528,7 +528,8 @@ def review(out, contracts, deliveries=None):
             if len(before['submitted_inputs']) == len(after['submitted_inputs']) == 1:
                 old, new = (read(item['submitted_inputs'][0]) for item in (before, after))
                 fields = ('insns', 'btf', 'func_info', 'line_info', 'native_seqs', 'trusted_stack_sizes', 'ebpfos_field_accesses', 'attach_btf_id', 'prog_flags')
-                identical = all(old.get(field) == new.get(field) for field in fields)
+                identical = (bool(old.get('insns')) and bool(old.get('btf')) and bool(old.get('func_info'))
+                             and all(field in old and field in new and old[field] == new[field] for field in fields))
             result = compare_sites(before, after, contracts, identical=identical)
         results.append(dict(id=after['id'], family=after.get('family', 'case2'),
                             baseline=after.get('baseline', 'original'), image=after['image'], normal_verdict=after['verdict'], **result))

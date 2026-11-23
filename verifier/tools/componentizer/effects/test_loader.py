@@ -352,6 +352,8 @@ def boundary_controls():
     branch = analyze(pack([(0xb7,0,0,0,0),(0x1d,0,1,0,0),(0x95,0,0,0,0)]))
     selectors = dict(event_templates=[dict(id='inline',source=dict(file='unit.c',expression='if (old != reload())'),opcodes=[29,93],kind='confirm_lookup')])
     assert observe(observed,branch,selectors,types)[1][0]['instruction'] == 1
+    observed['lines'][0]['source'] += ' {'
+    assert observe(observed,branch,selectors,types)[1][0]['instruction'] == 1
     observed['lines'][0]['correspondence'] = 'unique unchanged numeric instruction; normalization attribution'
     assert observe(observed,branch,selectors,types)[1] == []
     rows.append(dict(case='boundary-inline-expression-witness',result='pass',detail='source annotation requires observed normalized linfo plus the comparison opcode'))

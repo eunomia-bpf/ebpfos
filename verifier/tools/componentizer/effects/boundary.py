@@ -83,7 +83,7 @@ def observe(function, analysis, table, schema_types):
             selector = template.get('source')
             if (selector and source and source.get('correspondence') == 'kernel normalized linfo observation'
                     and source['file'] == selector['file']
-                    and source['source'].strip() == selector['expression']
+                    and source['source'].strip().rstrip('{').rstrip() == selector['expression']
                     and insn.code in template.get('opcodes', [])):
                 events.append(dict(instruction=pc, kind=template['kind'], source=source, contract=template['id'],
                     boundary='source-annotated comparison in the observed normalized listing; inlined lookup memory effects remain separate'))
