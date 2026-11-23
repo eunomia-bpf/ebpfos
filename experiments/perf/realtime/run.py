@@ -446,6 +446,8 @@ echo $? > /output/stress.rc
             '/usr/bin/python3.12 /ros2-statistics.py --out /output/controller-statistics.jsonl > /output/statistics.stdout 2>/output/statistics.stderr &\nstatistics_pid=$!\n')
         script=script.replace('echo done > /output/done',
             'kill -INT "$statistics_pid"\nwait "$statistics_pid"\necho $? > /output/statistics.rc\necho done > /output/done')
+        script=script.replace(' echo CASE_REALTIME_START',' kill -USR1 "$statistics_pid"\n echo CASE_REALTIME_START')
+        script=script.replace(' echo CASE_REALTIME_END',' kill -USR2 "$statistics_pid"\n echo CASE_REALTIME_END')
     if config.get('publication_diagnostic') and bind:
         plan=Path(json.loads((Path(config['loop_package'])/'files.json').read_text())['image.tsv'])
         config=dict(config,publication_sample_last=plan.read_text().splitlines()[0].split('\t')[1])
