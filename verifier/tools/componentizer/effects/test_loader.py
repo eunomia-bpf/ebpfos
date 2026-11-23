@@ -374,7 +374,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -385,6 +385,13 @@ def provenance_controls():
     requests, selection = replay_requests(dict(requests=[dict(files='{tree}/raw/{image}/files.json',id='retained')]),Path('/retained'), 'aot')
     assert requests[0]['files'] == '/retained/raw/aot/files.json' and selection is None
     rows.append(dict(case='site-retained-map-arm-selection',result='pass',detail='image-specific existing maps are selected as data'))
+    edits = [dict(side='after',file='unit.c',line=10,source='value = lookup();')]
+    located = dict(sites=[dict(instruction=1,source=dict(file='/projected/unit.c',line=99,source='value = lookup();'))])
+    aligned,gaps = align_fix_notes(located,edits,{'unit.c':'value = lookup();\n'},'after')
+    assert not gaps and aligned['sites'][0]['source']['line'] == 10
+    assert aligned['sites'][0]['source']['compiled_location']['line'] == 99
+    assert align_fix_notes(located,edits,{'unit.c':'value = lookup();\nvalue = lookup();\n'},'after')[1]
+    rows.append(dict(case='site-fix-projected-source-alignment',result='pass',detail='unique complete source statement joins projected coordinates; duplicate statements stay open'))
     site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
                 guards=[['nonnull', 'arg1']], option='B', operation_term=None)

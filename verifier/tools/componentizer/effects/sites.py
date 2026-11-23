@@ -419,7 +419,7 @@ def changed_notes(before, after, changes):
         return dict(status='open', reason='complete level15 logs are required for emitted-note differences')
     selected = []
     for side, report in (('before', before), ('after', after)):
-        selected.append([site for site in report.get('sites', []) if any(
+        selected.append([site for site in report.get('sites', []) if site.get('fix_line_match', True) and any(
             row['side'] == side and (site.get('source') or {}).get('file') == row['file'] and
             (site.get('source') or {}).get('line') == row['line'] for row in changes)])
     removed, added = list(selected[0]), []
@@ -432,6 +432,93 @@ def changed_notes(before, after, changes):
     unknown = [site for report in (before, after) for site in report.get('sites', []) if not site.get('source')]
     return dict(status='open' if unknown else 'observed', added=added, removed=removed, unmapped=unknown,
                 boundary='emitted notes on exact mapped diff lines; A deduplication and concrete bug causality remain separate')
+
+
+def align_fix_notes(report, changes, sources, side):
+    """Align projected debug locations only with unique complete source lines.
+
+    Old projected objects may carry a different line numbering from the Linux
+    fix commit. A coordinate alone cannot join them. A changed statement must
+    be unique in that side's complete Git source file; ambiguous expressions
+    and empty source text keep an explicit alignment gap.
+    """
+    result, gaps = dict(report, sites=[]), []
+    files = {row['file'] for row in changes if row['side'] == side}
+    for site in report.get('sites', []):
+        source = site.get('source')
+        if not source:
+            gaps.append(dict(instruction=site.get('instruction'), reason='note source location is absent'))
+            result['sites'].append(site)
+            continue
+        matching = [path for path in files if source['file'] == path or source['file'].endswith('/' + path)]
+        if len(matching) != 1:
+            result['sites'].append(site)
+            continue
+        path, text = matching[0], source.get('source', '').strip()
+        candidates = [row for row in changes if row['side'] == side and row['file'] == path and row['source'].strip() == text]
+        snapshot = sources.get(path, '').splitlines()
+        if text and len(candidates) == 1 and sum(line.strip() == text for line in snapshot) == 1:
+            aligned = dict(source, file=path, line=candidates[0]['line'],
+                           compiled_location=dict(source), fix_alignment='unique complete source line in retained Git revision')
+            result['sites'].append(dict(site, source=aligned, fix_line_match=True))
+        else:
+            # A note outside a changed statement still needs a known source
+            # line before a zero delta can be reported for this file.
+            if not text or sum(line.strip() == text for line in snapshot) != 1:
+                gaps.append(dict(instruction=site.get('instruction'), source=source,
+                                 reason='unique source statement correspondence to the fix revision is unavailable'))
+            result['sites'].append(dict(site, fix_line_match=False))
+    return result, gaps
+
+
+def fix_note_task(task):
+    pair, before, after, kernel = task
+    result = dict(pair=pair['pair'], commit=pair['commit'], function=pair['function'],
+                  image=after['image'], variant=after['id'], baseline=before['id'],
+                  normal_before=before.get('verdict'), normal_after=after.get('verdict'))
+    if any(not report.get('instruction_stream') for report in (before, after)):
+        return dict(result, status='open', reason='both retained normalized program listings are required', added=[], removed=[])
+    try:
+        def git(*args):
+            return subprocess.run(['git', '-C', str(kernel), *args], check=True, capture_output=True, text=True).stdout
+        patch = git('diff', '--no-ext-diff', '--unified=0', pair['commit'] + '^', pair['commit'])
+        changes = patch_lines(patch)
+        if not changes:
+            return dict(result, status='open', reason='source diff contains no mapped changed lines', added=[], removed=[])
+        sources = [{path: git('show', rev + ':' + path) for path in {row['file'] for row in changes if row['side'] == side}}
+                   for side, rev in [('before', pair['commit'] + '^'), ('after', pair['commit'])]]
+        a, gaps_a = align_fix_notes(before, changes, sources[0], 'before')
+        b, gaps_b = align_fix_notes(after, changes, sources[1], 'after')
+        delta = changed_notes(a, b, changes)
+        gaps = gaps_a + gaps_b
+        if gaps:
+            delta.update(status='open', source_alignment_gaps=gaps)
+        return dict(result, **delta)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        return dict(result, status='open', reason='retained fix source/record unavailable: ' + str(error), added=[], removed=[])
+
+
+def fix_note_deltas(result, pairs_path, kernel):
+    with Path(pairs_path).open() as stream:
+        pairs = list(csv.DictReader(stream))
+    programs = result.get('programs', [])
+    tasks, missing = [], []
+    for pair in pairs:
+        candidates = [p for p in programs if str(p['origin'].get('pair')) == str(pair['pair'])
+                      and p['origin'].get('version') == 'new']
+        if not candidates:
+            missing.append(dict(pair=pair['pair'], commit=pair['commit'], function=pair['function'],
+                                status='open', reason='retained new-version program report is absent', added=[], removed=[]))
+        for after in candidates:
+            before = [p for p in programs if p['id'] == after.get('baseline') and p['image'] == after['image']]
+            if len(before) == 1:
+                tasks.append((pair, before[0], after, kernel))
+            else:
+                missing.append(dict(pair=pair['pair'], commit=pair['commit'], function=pair['function'], image=after['image'],
+                                    status='open', reason='one matching retained old-version report is required', added=[], removed=[]))
+    with ProcessPoolExecutor(max_workers=min(len(tasks), os.cpu_count() or 1) or 1) as pool:
+        deltas = list(pool.map(fix_note_task, tasks))
+    return deltas + missing
 
 
 def compare_sites(before, after, contracts=None, *, identical=False):
@@ -625,7 +712,7 @@ def review(out, contracts, deliveries=None):
 def write_review(destination, result):
     """Publish compact row tables alongside the complete evidence report."""
     (destination / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
-    for name, rows in [('versions', result['versions'])] + [
+    for name, rows in [('versions', result['versions']), ('fix_note_deltas', result.get('fix_note_deltas', []))] + [
             (name, [dict(image=p['image'], id=p['id'], **row) for p in result.get('programs', [])
                     for row in p.get(name, [])])
             for name in ('sites', 'writes', 'stack_reads', 'return_views', 'protocol_events', 'protocol_witnesses')]:
