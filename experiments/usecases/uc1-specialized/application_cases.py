@@ -1534,7 +1534,7 @@ echo done > /output/done
         limits='finite splice byte/pointer diagnostic; no pathname or request selector, application benchmark or timing ratio')
     (out/'file-switch.json').write_text(json.dumps(manifest, indent=2)+'\n')
     if not execute:
-        record_inputs(a.tree, out, [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
+        record_inputs(a.tree, out/'preparation', [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
         print(json.dumps(dict(prepared=str(out), execution='pending', **manifest)))
         return
     from experiments.perf.realtime.run import execute as execute_guest
