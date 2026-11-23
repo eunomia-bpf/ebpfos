@@ -1,0 +1,3 @@
+version,diagnostic,components
+baseline,component unit ABI mismatch: inode_init_owner,1
+baseline,component unit data type mismatch: __func__.ext4_map_blocks,1

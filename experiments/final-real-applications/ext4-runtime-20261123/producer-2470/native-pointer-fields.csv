@@ -1,0 +1,9 @@
+unit,function,argument,byte_offset,source_loads,source_calls,native_calls,declaration
+fs/ext4/fast_commit.c,ext4_fc_record_modified_inode,0,856,1,3,3,False
+fs/ext4/mmp.c,write_mmp_block_thawed,0,856,1,2,2,False
+fs/ext4/namei.c,get_dirent_tail,1,40,1,2,2,False
+fs/ext4/super.c,ext4_group_desc_csum,0,856,2,6,13,False
+fs/ext4/super.c,ext4_set_resv_clusters,0,856,1,1,1,False
+fs/ext4/super.c,save_error_info,0,856,1,2,2,False
+fs/ext4/xattr.c,ext4_xattr_block_csum,0,24,2,2,2,False
+fs/ext4/xattr.c,ext4_xattr_block_csum_set,0,24,2,5,5,False

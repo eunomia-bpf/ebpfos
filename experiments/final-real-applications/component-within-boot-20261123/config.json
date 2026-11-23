@@ -222,7 +222,7 @@
         "--capture-loader"
       ],
       "fixed_after": 2470,
-      "fixed_status": "Pueue Stashed, dependency2470; release only after actual producer-result review",
+      "fixed_status": "running after actual2470 review; released23:34:43Z",
       "fixed_job": 2472,
       "fixed_trial": "1795475776669621337",
       "fixed_dry_run_returncode": 0

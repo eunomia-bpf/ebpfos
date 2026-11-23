@@ -1,0 +1,3 @@
+version,component,members,stage,diagnostic,raw
+baseline,function:__ext4_new_inode,193,producer_error,component unit ABI mismatch: inode_init_owner,/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/compiler-baseline/component-34/compose.log
+baseline,function:ext4_map_blocks,131,producer_error,component unit data type mismatch: __func__.ext4_map_blocks,/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/compiler-baseline/component-371/compose.log

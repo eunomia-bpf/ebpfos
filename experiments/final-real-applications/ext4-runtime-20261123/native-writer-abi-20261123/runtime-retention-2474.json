@@ -1,0 +1,44 @@
+{
+  "retention_job": 2474,
+  "retention_trial": "1795477008533326732",
+  "raw_package": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+  "retention_result": {
+    "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+    "files": 1687,
+    "entries": 842,
+    "load_ir": 692,
+    "estimated_additional_bytes": 166275260,
+    "disk_before": {
+      "total": 539980652544,
+      "used": 485164351488,
+      "free": 54799523840
+    },
+    "disk_after": {
+      "total": 539980652544,
+      "used": 485341138944,
+      "free": 54622736384
+    },
+    "source_ir": "immutable retained inode links; runtime objects and metadata copied",
+    "compile": false
+  },
+  "archive_cache": "/var/tmp/usecase-runtime-inputs-2470.tar.gz",
+  "archive_command": [
+    "tar",
+    "-C",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+    "--exclude=./ir",
+    "-czf",
+    "/var/tmp/usecase-runtime-inputs-2470.tar.gz",
+    "."
+  ],
+  "archive_dry_run": [
+    "tar",
+    "-C",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+    "--exclude=./ir",
+    "-cf",
+    "/dev/null",
+    "."
+  ],
+  "scope": "Exact runtime inputs and original/rebased maps; final IR stays retained on phobos; transport archive is regenerable node scratch, not a build or raw-data replacement"
+}
