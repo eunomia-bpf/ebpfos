@@ -265,7 +265,7 @@ def main(argv=None):
     parser.add_argument("--workers", type=int)
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text()) if args.config else {}
-    if args.config and "binding_reports" not in config and (not args.reader or not args.checker):
+    if args.config and not any(key in config for key in ("binding_reports", "site_review")) and (not args.reader or not args.checker):
         parser.error("--config requires --reader and --checker")
     if args.package and not args.state:
         parser.error("--package requires --state")
@@ -282,6 +282,13 @@ def main(argv=None):
         from verifier.tools.componentizer.effects.loader import run as loader_report
         result = loader_report(args.package, args.state, out=destination,
                                reader=args.reader, checker=args.checker, workers=args.workers)
+    elif "site_review" in config:
+        from verifier.tools.componentizer.effects.sites import review
+        spec = config["site_review"]
+        base = args.config.resolve().parent
+        contracts = json.loads((base / spec["contracts"]).read_text()) if spec.get("contracts") else {}
+        result = review(base / spec["root"], contracts)
+        (destination / "report.json").write_text(json.dumps(result, indent=2) + "\n")
     elif "binding_reports" in config:
         from verifier.tools.componentizer.effects.receipts import batch
         (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n")

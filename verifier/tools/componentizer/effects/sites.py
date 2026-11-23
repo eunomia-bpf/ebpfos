@@ -4,18 +4,20 @@ Replay uses retained loader maps and the existing verbose normal-load method.
 Missing site evidence is open, including function-deduplicated option notes.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-import csv
+from concurrent.futures import ProcessPoolExecutor
 import gzip
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
+import struct
 import sys
 
 from tools.aot.prepare import combine_load_files
 from tools.eval.whole_image.runtime_scopes import USE
+from verifier.tools.componentizer.effects.bytecode import (
+    analyze, captured_functions, guards, object_functions, prototype, value_path, value_term)
 
 
 def read(path):
@@ -38,10 +40,9 @@ def notes(log):
         if line.startswith(';'):
             source = line[1:].strip()
         match = USE.fullmatch(line)
-        generic = re.search(r'relies on verifier option ([A-F])\b', line)
-        retry = 'verifier option E' in line
-        if match or generic or retry:
-            result.append(dict(option=match[2] if match else generic[1] if generic else 'E',
+        generic = re.match(r"^(?:relies on verifier option ([A-F])\b|func '[^']+' relies on verifier option ([A-F])\b)", line)
+        if match or generic:
+            result.append(dict(option=match[2] if match else generic[1] or generic[2],
                 function=match[3] if match else None, subprogram=int(match[1]) if match else None,
                 instruction_index=pc, printed_instruction=instruction, source_comment=source,
                 log_line=line_number, note=line,
@@ -50,6 +51,32 @@ def notes(log):
                 emitter_coverage='first use per subprogram' if match and match[2] == 'A'
                                  else 'emitted event; absence is not a per-site proof'))
     return result
+
+
+def unique_input_names(plan):
+    """Give the existing syscall logger distinct basenames, as loader data.
+
+    Its open(2) attribution uses basename+program, so multiple object-0.o
+    candidates need distinct logical names. Actual retained ELF paths/bytes
+    and the producer's source_object references remain unchanged.
+    """
+    path = Path(plan['files'])
+    files = read(path)
+    renamed = {name: 'site-input-%06d%s' % (index, Path(name).suffix)
+               for index, name in enumerate(files) if name not in ('image.tsv', 'field-authority.tsv')}
+    lines = []
+    image = Path(files['image.tsv'])
+    for line in image.read_text().splitlines():
+        row = line.split('\t')
+        for column in (0, 4):
+            row[column] = renamed.get(row[column], row[column])
+        lines.append('\t'.join(row))
+    origins = read(plan['origins'])
+    for origin in origins:
+        origin['object'] = renamed.get(origin['object'], origin['object'])
+    image.write_text('\n'.join(lines) + '\n')
+    path.write_text(json.dumps({renamed.get(key, key): value for key, value in files.items()}, indent=2) + '\n')
+    Path(plan['origins']).write_text(json.dumps(origins, indent=2) + '\n')
 
 
 def replay(config, tree, out, image, *, dry_run=False):
@@ -63,6 +90,8 @@ def replay(config, tree, out, image, *, dry_run=False):
                     producer=False, guest=False)
     commands = []
     for index, plan in enumerate(plans):
+        if not dry_run:
+            unique_input_names(plan)
         folder = out / image / ('load-%03d' % index)
         command = [sys.executable, '-m', 'verifier.tools.componentizer.effects.site_load', '--verify-only', '--syscall-loader',
             '--verifier-log-level', '15', '--files', plan['files'],
@@ -73,7 +102,10 @@ def replay(config, tree, out, image, *, dry_run=False):
             '--objtool', str(tree / 'build/tools/objtool/objtool'),
             '--config', str(tree / 'kernel.config'), '--source-config', str(tree / 'kernel.config'),
             '--memory-mib', '6144', '--cpus', '4', '--load-jobs', '4', '--load-cpu-seconds', '60']
-        record = dict(plan, argv=command, build=False, producer=False, attach=False)
+        record = dict(plan, argv=command, build=False, producer=False, attach=False, unique_loader_basenames=True)
+        record['relative_origins'] = str(Path(plan['origins']).relative_to(out / image))
+        record['relative_run'] = str((folder / 'guest').relative_to(out / image))
+        record['relative_output'] = str((folder / 'verdict').relative_to(out / image))
         if not dry_run:
             folder.mkdir(parents=True, exist_ok=True)
             with (folder / 'worker.log').open('w') as log:
@@ -91,36 +123,348 @@ def collect(out):
     for replay_path in sorted(Path(out).glob('*/replay.json')):
         replay_ = read(replay_path)
         for plan in replay_['plans']:
-            origins = read(plan['origins'])
-            destination = Path(plan['argv'][plan['argv'].index('--output') + 1])
-            verdicts = read(destination / 'verifications.json')
+            origins = read(replay_path.parent / plan['relative_origins'] if plan.get('relative_origins') else plan['origins'])
+            destination = (replay_path.parent / plan['relative_output'] if plan.get('relative_output')
+                           else Path(plan['argv'][plan['argv'].index('--output') + 1]))
+            try:
+                verdicts = read(destination / 'verifications.json')
+                error = None
+            except (OSError, ValueError) as missing:
+                verdicts, error = [], str(missing)
             by_key = {(r['object'], r['program'], r['function']): r for r in verdicts}
+            run = (replay_path.parent / plan['relative_run'] if plan.get('relative_run')
+                   else Path(plan['argv'][plan['argv'].index('--run') + 1]))
+            captures, capture_errors = [], []
+            for path in sorted((run / 'run/verbose').glob('site-inputs-*.json*')):
+                try:
+                    captures.append((path, read(path)))
+                except (OSError, ValueError) as missing:
+                    capture_errors.append(str(missing))
             for origin in origins:
                 verdict = by_key.get((origin['object'], origin['program'], origin['function']), {})
-                reports.append(dict(id=origin['id'], image=replay_['image'], origin=origin,
+                inputs = []
+                for path, record in captures:
+                    candidates = record.get('candidates') or []
+                    if any((row['object'], row['program'], row['function']) ==
+                           (origin['object'], origin['program'], origin['function']) for row in candidates):
+                        inputs.append(str(path))
+                reports.append(dict(id=origin['id'], baseline=origin.get('baseline', 'original'),
+                    family=origin.get('family', 'case2'), image=replay_['image'], origin=origin,
                     verdict_file=str(destination / 'verifications.json'),
                     verdict=verdict.get('status', 'incomplete'), load_error=verdict.get('load_error'),
                     log_level=verdict.get('log_level'), log_truncated=verdict.get('log_truncated', True),
+                    control_status=verdict.get('control_status'), submitted_inputs=inputs,
+                    input_error=error or '; '.join(capture_errors),
                     notes=notes(verdict.get('diagnostic', '')),
                     site_coverage='emitted notes only; A notes are subprogram-deduplicated'))
     return dict(report_only=True, versions=reports)
 
 
+def location(function, pc):
+    previous = [line for line in function['lines'] if line['instruction'] <= pc]
+    return previous[-1] if previous else None
+
+
+def site_record(function, analysis, pc):
+    insn = analysis['instructions'].get(pc)
+    if insn is None or pc not in analysis['states']:
+        return dict(instruction=pc, coverage='instruction is not in the captured reachable function')
+    row = dict(function=function['function'], instruction=pc, source=location(function, pc),
+               opcode=insn.code, access_width=None, field_path=None, operation_term=None)
+    types, registers = function['types'], analysis['states'][pc][1]
+    cls = insn.code & 7
+    if cls in (1, 2, 3) and insn.code & 0xe0 in (0x60, 0xc0):
+        base = registers[insn.src if cls == 1 else insn.dst]
+        row['access_width'] = insn.width
+        if base is not None and base[0] == 'stack':
+            row['field_path'] = [('stack', base[1] + insn.off, insn.width)]
+        else:
+            path = value_path(('load', base, insn.off, insn.width), types, function['function'])
+            row['field_path'] = path[0] if path else None
+        if cls != 1:
+            row['operation_term'] = value_term(registers[insn.src], types, function['function']) if cls == 3 else ('constant', insn.imm)
+    elif cls in (5, 6) and insn.code & 0xf0 == 0x80:
+        target = function['calls'].get(pc)
+        proto = prototype(types, target) if target else None
+        if proto and (len(proto['args']) > 5 or any(arg == 0 for arg in proto['args'])):
+            proto = None  # Native-record and vararg ABIs need their boundary description.
+        args = [value_term(value, types, function['function']) for value in registers[1:len(proto['args']) + 1]] if proto else []
+        row['field_path'] = [('call', target, args)] if proto and all(value is not None for value in args) else None
+    elif cls in (5, 6):
+        row['field_path'] = [('control', insn.code & 0xf0)]
+        row['operation_term'] = (value_term(registers[insn.dst], types, function['function']),
+                                 value_term(registers[insn.src], types, function['function']) if insn.code & 8 else ('constant', insn.imm))
+    row['guards'], row['guards_complete'] = guards(analysis, pc, types, function['function'])
+    row['coverage'] = ('mapped' if row['source'] and row['field_path'] and row['guards_complete']
+                       else 'source, BTF access path or controlling value is unresolved')
+    if cls in (2, 3) and row['operation_term'] is None:
+        row['coverage'] = 'stored-value provenance is unresolved'
+    if cls in (5, 6) and insn.code & 0xf0 not in (0, 0x80, 0x90) and any(value is None for value in row['operation_term']):
+        row['coverage'] = 'current branch predicate is unresolved'
+    return row
+
+
+def program_report(record):
+    """Map emitted notes into the saved submitted stream, never guessed ELF PCs."""
+    result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[])
+    if record.get('input_error'):
+        result['coverage_gaps'].append(record['input_error'])
+    if len(record.get('submitted_inputs', [])) != 1:
+        result['coverage_gaps'].append('exactly one unambiguous submitted-input capture is required')
+        return result
+    try:
+        functions = captured_functions(read(record['submitted_inputs'][0]))
+        analyses = {f['index']: analyze(f['code'], call_names=f['calls']) for f in functions}
+        for function in functions:
+            analysis = analyses[function['index']]
+            from verifier.tools.componentizer.effects.bytecode import successors
+            result['control_flow'].append(dict(function=function['function'],
+                nodes=[dict(instruction=pc, successors=successors(insn), call=function['calls'].get(pc))
+                       for pc, insn in analysis['instructions'].items() if pc in analysis['states']]))
+            for write in analysis['writes']:
+                if not write['stack']:
+                    result['writes'].append(site_record(function, analysis, write['instruction']))
+            for stack in analysis['reads']:
+                result['stack_reads'].append(dict(site_record(function, analysis, stack['instruction']), stack=stack))
+            for pc, target in function['calls'].items():
+                result['calls'].append(dict(site_record(function, analysis, pc), target=target))
+            result['coverage_gaps'].extend(function['function'] + ': ' + reason for reason in analysis['unknown'])
+            for pc, insn in analysis['instructions'].items():
+                if insn.code & 7 in (5, 6) and insn.code & 0xf0 == 0x80 and pc not in function['calls']:
+                    result['coverage_gaps'].append(function['function'] + ': unresolved call target/effects at ' + str(pc))
+                if insn.code & 7 in (1, 2, 3) and insn.code & 0xe0 in (0x60, 0xc0) and pc in analysis['states']:
+                    memory = site_record(function, analysis, pc)
+                    if memory['coverage'] != 'mapped':
+                        result['coverage_gaps'].append(function['function'] + ': unresolved memory source/path/guards at ' + str(pc))
+        for note in record['notes']:
+            function = next((f for f in functions if f['index'] == note['subprogram']), None)
+            if function is None or note['instruction_index'] is None or note.get('function') != function['function']:
+                result['sites'].append(dict(note, coverage='function/PC correspondence is unresolved'))
+                continue
+            pc = note['instruction_index'] - function['program_start']
+            site = site_record(function, analyses[function['index']], pc)
+            # The opcode in the trace must describe this exact saved stream.
+            printed = re.search(r'\(([0-9a-fA-F]{2})\)', note['printed_instruction'] or '')
+            if not printed or int(printed[1], 16) != site.get('opcode'):
+                site['coverage'] = 'printed instruction and submitted stream differ'
+            result['sites'].append(dict(site, option=note['option'], log_line=note['log_line'], note=note['note']))
+        if any(note['option'] == 'A' for note in record['notes']):
+            result['coverage_gaps'].append('A notes are first-use-per-subprogram; complete later A-site classification remains required')
+        if record.get('log_level') != 15 or record.get('log_truncated'):
+            result['coverage_gaps'].append('complete level15 history is required')
+        if read(record['submitted_inputs'][0]).get('native_seqs'):
+            result['coverage_gaps'].append('native-sequence shared writes require their decoded boundary contracts')
+    except (OSError, ValueError, KeyError, IndexError, TypeError, struct.error, subprocess.SubprocessError) as error:
+        result['coverage_gaps'].append('submitted bytecode/BTF evidence unavailable: ' + str(error))
+    return result
+
+
+def same_site(left, right):
+    """Source line text is the anchor; changed source guards stay independent."""
+    if left.get('coverage') != 'mapped' or right.get('coverage') != 'mapped':
+        return False
+    a, b = left.get('source') or {}, right.get('source') or {}
+    return (left.get('function') == right.get('function') and a.get('file') == b.get('file')
+            and a.get('source', '').strip() == b.get('source', '').strip()
+            and all(left.get(key) == right.get(key) for key in ('field_path', 'guards', 'opcode', 'access_width', 'operation_term')))
+
+
+def patch_lines(text):
+    """Actual +/- source lines from a retained git unified diff, not keywords."""
+    rows, file, old_file, old, new, active = [], None, None, 0, 0, False
+    for line in text.splitlines():
+        if line.startswith('diff --git '):
+            active = False
+        if not active and line.startswith('--- a/'):
+            old_file = line[6:]
+        if not active and line.startswith('+++ b/'):
+            file = line[6:]
+        match = re.match(r'^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@', line)
+        if match:
+            old, new = int(match[1]), int(match[2])
+            active = True
+        elif active and line.startswith('-'):
+            rows.append(dict(side='before', file=old_file, line=old, source=line[1:]))
+            old += 1
+        elif active and line.startswith('+'):
+            rows.append(dict(side='after', file=file, line=new, source=line[1:]))
+            new += 1
+        elif active and line.startswith(' '):
+            old, new = old + 1, new + 1
+    return rows
+
+
+def changed_notes(before, after, changes):
+    """Emitted-note deltas on mapped fix lines; this is not bug discovery."""
+    if any(report.get('log_truncated') or report.get('log_level') != 15 for report in (before, after)):
+        return dict(status='open', reason='complete level15 logs are required for emitted-note differences')
+    selected = []
+    for side, report in (('before', before), ('after', after)):
+        selected.append([site for site in report.get('sites', []) if any(
+            row['side'] == side and (site.get('source') or {}).get('file') == row['file'] and
+            (site.get('source') or {}).get('line') == row['line'] for row in changes)])
+    removed, added = list(selected[0]), []
+    for site in selected[1]:
+        match = next((old for old in removed if old.get('option') == site.get('option') and same_site(old, site)), None)
+        if match is not None:
+            removed.remove(match)
+        else:
+            added.append(site)
+    unknown = [site for report in (before, after) for site in report.get('sites', []) if not site.get('source')]
+    return dict(status='open' if unknown else 'observed', added=added, removed=removed, unmapped=unknown,
+                boundary='emitted notes on exact mapped diff lines; A deduplication and concrete bug causality remain separate')
+
+
+def compare_sites(before, after, contracts=None, *, identical=False):
+    """Report inheritance policy; a rejection is not a pipeline decision.
+
+    Each old event can justify only one new event. Unknown provenance never
+    becomes a proof of the stock counterfactual. Explicit grants are complete
+    site records with their source and boundary-contract origin.
+    """
+    contracts = contracts or {}
+    failures, pending, covered = [], [], []
+    if after.get('verdict') == 'rejected':
+        failures.append(dict(kind='normal_verifier', reason='retained normal verifier rejection', load_error=after.get('load_error')))
+    if identical and not failures and (after.get('verdict') == 'verified' or after.get('control_status') == 'verified'):
+        return dict(status='accepted', reason='identical original program and BTF; original-site inheritance is reflexive',
+                    failures=failures, pending=[], covered=['identical original'], report_only=True)
+    remaining = list(before.get('sites', []))
+    for site in after.get('sites', []):
+        if site.get('coverage') != 'mapped':
+            pending.append(dict(kind='site', site=site, reason='source/BTF/guard correspondence unresolved'))
+            continue
+        match = next((old for old in remaining if old.get('option') == site.get('option') and same_site(old, site)), None)
+        if match is not None:
+            remaining.remove(match)
+            covered.append(dict(kind='original_site', site=site))
+        elif any(grant.get('option') == site.get('option') and grant.get('origin') and same_site(grant, site)
+                 for grant in contracts.get('site_grants', [])):
+            covered.append(dict(kind='explicit_boundary_contract', site=site,
+                contracts=[grant for grant in contracts['site_grants'] if grant.get('option') == site.get('option') and grant.get('origin') and same_site(grant, site)]))
+        elif (before.get('log_truncated') or before.get('log_level', 15) != 15 or
+              (site.get('option') == 'A' and any('A notes are first-use' in reason for reason in before.get('coverage_gaps', [])))):
+            pending.append(dict(kind='site', site=site, reason='original note coverage cannot establish that this is a new relaxation site'))
+        else:
+            failures.append(dict(kind='new_relaxation_site', site=site,
+                reason='original relaxation has no same-source/path/guard site; stock rule is required'))
+    for row in after.get('stack_reads', []):
+        status = row['stack']['status']
+        if status == 'open':
+            pending.append(dict(kind='stack', site=row, reason='escaped stack or instruction semantics unresolved'))
+        elif status == 'uninitialized' and not any(old['stack']['status'] == 'uninitialized' and same_site(old, row)
+                                                   for old in before.get('stack_reads', [])):
+            failures.append(dict(kind='new_uninitialized_stack_read', site=row,
+                                 reason='new stack bytes can be read before initialization'))
+    for write in after.get('writes', []):
+        if write.get('coverage') != 'mapped':
+            pending.append(dict(kind='write_set', site=write, reason='write BTF path/guard unresolved'))
+        elif not any(old.get('field_path') == write['field_path'] for old in before.get('writes', [])) and not any(
+                grant.get('field_path') == write['field_path'] and grant.get('origin') for grant in contracts.get('write_grants', [])):
+            failures.append(dict(kind='new_shared_write', site=write, reason='field is outside original writes and explicit boundary grants'))
+    pending.extend(dict(kind='coverage', reason=reason) for reason in before.get('coverage_gaps', []) + after.get('coverage_gaps', []))
+    if after.get('verdict') not in ('verified', 'rejected'):
+        pending.append(dict(kind='normal_verifier', reason='complete normal verdict is unavailable'))
+    if before.get('verdict') != 'verified' and before.get('control_status') != 'verified':
+        pending.append(dict(kind='original_verifier', reason='original normal acceptance is unavailable'))
+    for protocol in contracts.get('protocols', []):
+        # Named-call protocols require actual target correspondence. Inlined
+        # operations need their own source/native-sequence witness first.
+        calls = after.get('calls', [])
+        first = [r for r in calls if r['target'] == protocol.get('before')]
+        last = [r for r in calls if r['target'] == protocol.get('after')]
+        if protocol.get('kind') != 'call_order' or not first or not last:
+            pending.append(dict(kind='boundary_protocol', contract=protocol.get('id'), reason='complete call/inlined-operation witness is required'))
+        else:
+            for flow in after.get('control_flow', []):
+                if protocol.get('function') not in (None, flow['function']):
+                    continue
+                nodes = {node['instruction']: node for node in flow['nodes']}
+                if not nodes:
+                    continue
+                todo, seen = [(min(nodes), False, [])], set()
+                while todo:
+                    pc, acquired, path = todo.pop()
+                    if (pc, acquired) in seen or pc not in nodes:
+                        continue
+                    seen.add((pc, acquired))
+                    target = nodes[pc]['call']
+                    if target in protocol.get('reset', []):
+                        acquired = False
+                    if target == protocol['before']:
+                        acquired = True
+                    if target == protocol['after'] and not acquired:
+                        failures.append(dict(kind='boundary_protocol_order', contract=protocol.get('id'),
+                            function=flow['function'], path=path + [pc],
+                            reason='abstract CFG reaches the later protocol event before acquisition; concrete path feasibility remains separate'))
+                        break
+                    todo.extend((child, acquired, path + [pc]) for child in nodes[pc]['successors'])
+            # Numeric/control order alone does not establish successful
+            # acquisition, same-object pairing or release on every exit.
+            pending.append(dict(kind='boundary_protocol', contract=protocol.get('id'), reason='same-object success/release and all-path protocol proof is required'))
+    return dict(status='rejected' if failures else 'open' if pending else 'accepted', failures=failures,
+                pending=pending, covered=covered, report_only=True,
+                boundary='standalone original-site policy; stock counterfactual and functional safety remain separate')
+
+
+def review(out, contracts):
+    gathered = collect(out)
+    records = gathered['versions']
+    with ProcessPoolExecutor(max_workers=min(len(records), os.cpu_count() or 1) or 1) as pool:
+        programs = list(pool.map(program_report, records))
+    results = []
+    for after in programs:
+        originals = [item for item in programs if item['id'] == after.get('baseline', 'original') and item['image'] == after['image']]
+        if len(originals) != 1:
+            result = dict(status='open', reason='one matching original program is required', failures=[], pending=[])
+        else:
+            before = originals[0]
+            identical = False
+            if len(before['submitted_inputs']) == len(after['submitted_inputs']) == 1:
+                old, new = (read(item['submitted_inputs'][0]) for item in (before, after))
+                fields = ('insns', 'btf', 'func_info', 'line_info', 'native_seqs', 'trusted_stack_sizes', 'ebpfos_field_accesses', 'attach_btf_id', 'prog_flags')
+                identical = all(old.get(field) == new.get(field) for field in fields)
+            result = compare_sites(before, after, contracts, identical=identical)
+        results.append(dict(id=after['id'], family=after.get('family', 'case2'),
+                            baseline=after.get('baseline', 'original'), image=after['image'], normal_verdict=after['verdict'], **result))
+    return dict(report_only=True, programs=programs, versions=results,
+                boundary='retained original-site policy, not kernel admission or a complete source-equivalence proof')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['replay', 'collect'])
+    parser.add_argument('action', choices=['replay', 'collect', 'review', 'inspect'])
     parser.add_argument('--config', type=Path)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=['native', 'aot'], default='aot')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--contracts', type=Path)
+    parser.add_argument('--object', type=Path)
+    parser.add_argument('--function')
     args = parser.parse_args()
     if args.action == 'replay':
         result = replay(read(args.config), args.tree.resolve(), args.out.resolve(), args.image, dry_run=args.dry_run)
-    else:
+    elif args.action == 'collect':
         result = collect(args.out)
         (args.out / 'notes.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps(result))
+    elif args.action == 'review':
+        result = review(args.out, read(args.contracts) if args.contracts else {})
+        (args.out / 'review.json').write_text(json.dumps(result, indent=2) + '\n')
+    else:
+        result = dict(report_only=True, versions=[], boundary='host retained-ELF diagnostic; no load or execution')
+        args.out.mkdir(parents=True, exist_ok=True)
+        for function in object_functions(args.object):
+            if args.function and args.function != function['function']:
+                continue
+            analysis = analyze(function['code'], call_names=function['calls'])
+            result['versions'].append(dict(id=function['function'], image='ELF-only', status='diagnostic',
+                bytes=len(function['code']), lines=function['lines'], stack_reads=analysis['reads'],
+                writes=analysis['writes'], unknown=analysis['unknown']))
+        (args.out / 'inspect.json').write_text(json.dumps(result, indent=2) + '\n')
+    # Detailed logs/streams stay in files, keeping the worker log small.
+    print(json.dumps(dict(report_only=True, action=args.action, output=str(args.out),
+                         result=result if args.action == 'replay' else [dict(id=r['id'], image=r['image'], status=r.get('status', r.get('verdict'))) for r in result['versions']])))
 
 
 if __name__ == '__main__':

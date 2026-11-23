@@ -2377,6 +2377,8 @@ adapter observes copied syscall buffers while delegating to the unchanged
 census logger. [bytecode.py](../verifier/tools/componentizer/effects/bytecode.py)
 reads existing ELF/BTF, computes CFG stack-byte initialization, and records
 typed writes/guards for standalone site comparison. Neither is a build stage.
+The existing obligations.py --config route also accepts site_review to call
+this comparison; sites.py inspect is a read-only retained-ELF diagnostic.
 
 Standalone effects cache selection lives in
 [contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded

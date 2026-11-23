@@ -119,7 +119,8 @@ def analyze(data, *, call_names=None, call_writes=None):
                     writes[insn.pc] = dict(instruction=insn.pc, base=base, offset=off, width=width,
                                           stack=stack, atomic=atomic)
                 if stack:
-                    initialized.update(span)
+                    if not atomic or imm & 0xf0 != 0xf0:  # CMPXCHG may leave the old bytes unchanged.
+                        initialized.update(span)
                     for key in list(spills):
                         if span & set(range(key, key + 8)):
                             spills.pop(key)
@@ -199,7 +200,10 @@ def captured_functions(capture, kernel_types=None):
     if stride < 8 or len(info) % stride:
         raise ValueError('invalid captured func_info stride')
     functions = [struct.unpack_from('<II', info, at) for at in range(0, len(info), stride)]
-    if not functions or functions[0][0] != 0 or sorted(functions) != functions:
+    if (not functions or functions[0][0] != 0 or sorted(functions) != functions
+            or len({item[0] for item in functions}) != len(functions)
+            or len(raw) % 8 or len(raw) // 8 != capture['insn_count']
+            or functions[-1][0] >= len(raw) // 8):
         raise ValueError('captured program function offsets are incomplete/unordered')
     names = {offset: metadata[type_]['name'] for offset, type_ in functions}
     line_info = bytes.fromhex(capture['line_info'])
@@ -370,25 +374,27 @@ def guards(analysis, pc, types, function):
     """Control dependence from dominators and paths that stop at a retry."""
     insns, states = analysis['instructions'], analysis['states']
     nodes = set(states)
-    pred = {node: set() for node in nodes}
-    for node in nodes:
-        for child in successors(insns[node]):
-            if child in nodes:
-                pred[child].add(node)
-    entry = min(nodes)
-    # Integer bitsets keep full-program dominance finite and compact.
-    all_ = sum(1 << node for node in nodes)
-    dom = {node: (1 << entry if node == entry else all_) for node in nodes}
-    changed = True
-    while changed:
-        changed = False
-        for node in sorted(nodes - {entry}):
-            bits = all_
-            for parent in pred[node]:
-                bits &= dom[parent]
-            bits |= 1 << node
-            if bits != dom[node]:
-                dom[node], changed = bits, True
+    dom = analysis.get('_dominators')
+    if dom is None:
+        pred = {node: set() for node in nodes}
+        for node in nodes:
+            for child in successors(insns[node]):
+                if child in nodes:
+                    pred[child].add(node)
+        entry = min(nodes)
+        all_ = sum(1 << node for node in nodes)
+        dom = {node: (1 << entry if node == entry else all_) for node in nodes}
+        changed = True
+        while changed:
+            changed = False
+            for node in sorted(nodes - {entry}):
+                bits = all_
+                for parent in pred[node]:
+                    bits &= dom[parent]
+                bits |= 1 << node
+                if bits != dom[node]:
+                    dom[node], changed = bits, True
+        analysis['_dominators'] = dom
 
     def reaches(start, cut):
         seen, todo = set(), [start]

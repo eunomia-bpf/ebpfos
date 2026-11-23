@@ -274,11 +274,102 @@ def controls(out, *, reader=None, checker=None):
                      out, out / "replay", "aot", dry_run=True)
     assert missing["status"] == "inputs_unavailable" and not missing["guest"] and not missing["build"]
     rows.append(dict(case="site-replay-absent-package", result="pass", detail="exact missing input reported; no build or guest"))
+    from verifier.tools.componentizer.effects.sites import unique_input_names
+    folder = out / 'same-basename'
+    folder.mkdir()
+    mapping = {'part-0/object-0.o': '/retained/first.o', 'part-1/object-0.o': '/retained/second.o',
+               'image.tsv': str(folder / 'image.tsv')}
+    (folder / 'files.json').write_text(json.dumps(mapping))
+    (folder / 'image.tsv').write_text('part-0/object-0.o\tentry\tentry\tauto\t-\npart-1/object-0.o\tentry\tentry\tauto\t-\n')
+    (folder / 'origins.json').write_text(json.dumps([dict(object=name, source_object='object-0.o')
+                                                    for name in list(mapping)[:2]]))
+    unique_input_names(dict(files=str(folder / 'files.json'), origins=str(folder / 'origins.json')))
+    renamed = json.loads((folder / 'files.json').read_text())
+    assert len({Path(key).name for key in renamed if key != 'image.tsv'}) == 2
+    assert set(renamed.values()) == set(mapping.values())
+    assert all(row['source_object'] == 'object-0.o' for row in json.loads((folder / 'origins.json').read_text()))
+    rows.append(dict(case='site-distinct-loader-basenames', result='pass', detail='data names distinguish variants; retained object paths stay unchanged'))
     rows.extend(bytecode_controls())
+    rows.extend(provenance_controls())
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()
         writer.writerows(rows)
+    return rows
+
+
+def provenance_controls():
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes
+    rows = []
+    site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
+                coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
+                guards=[['nonnull', 'arg1']], option='B', operation_term=None)
+    original = dict(verdict='verified', sites=[site], coverage_gaps=[], writes=[], stack_reads=[])
+
+    def check(name, candidate, expected, **kwargs):
+        result = compare_sites(original, candidate, **kwargs)
+        assert result['status'] == expected, (name, result)
+        rows.append(dict(case=name, result='pass', detail='original-site policy: ' + expected))
+
+    check('site-original-guard-preserved', deepcopy(original), 'accepted')
+    changed = deepcopy(original)
+    changed['sites'][0]['guards'] = []
+    check('site-deleted-guard', changed, 'rejected')
+    grant = dict(changed['sites'][0], origin='explicit reviewed boundary contract')
+    check('site-explicit-boundary-grant', changed, 'accepted', contracts=dict(site_grants=[grant]))
+    changed = deepcopy(original)
+    changed['sites'][0]['field_path'][0][1] = 'other'
+    check('site-new-field-access', changed, 'rejected')
+    changed = deepcopy(original)
+    changed['sites'][0]['operation_term'] = ['constant', 7]
+    check('site-changed-value', changed, 'rejected')
+    changed = deepcopy(original)
+    changed['sites'][0]['coverage'] = 'unresolved BTF path'
+    check('site-unknown-is-open', changed, 'open')
+    changed = deepcopy(original)
+    changed['sites'].append(deepcopy(site))
+    check('site-original-event-used-once', changed, 'rejected')
+    changed = deepcopy(original)
+    changed['stack_reads'] = [dict(site, stack=dict(status='uninitialized'))]
+    check('site-new-uninitialized-read', changed, 'rejected')
+    changed = deepcopy(original)
+    changed['writes'] = [dict(site)]
+    check('site-new-shared-write', changed, 'rejected')
+    check('site-explicit-write-grant', changed, 'accepted', contracts=dict(write_grants=[dict(site, origin='reviewed field contract')]))
+    changed = deepcopy(original)
+    changed.update(verdict='incomplete', control_status='verified')
+    check('site-original-self-control', changed, 'accepted', identical=True)
+    changed.update(verdict='rejected', load_error=-13)
+    check('site-stock-rejection-retained', changed, 'rejected', identical=True)
+    changed = deepcopy(original)
+    changed['calls'] = [dict(target='acquire'), dict(target='reload')]
+    changed['control_flow'] = [dict(function='entry', nodes=[dict(instruction=0, call='reload', successors=[1]),
+        dict(instruction=1, call='acquire', successors=[])])]
+    contract = dict(protocols=[dict(id='ref-before-reload', function='entry', kind='call_order', before='acquire', after='reload')])
+    check('site-boundary-order-counterexample', changed, 'rejected', contracts=contract)
+    changed['control_flow'][0]['nodes'][0]['call'] = 'acquire'
+    changed['control_flow'][0]['nodes'][1]['call'] = 'reload'
+    check('site-order-alone-leaves-pairing-open', changed, 'open', contracts=contract)
+    changed = deepcopy(original)
+    changed['sites'][0]['guards'] = []
+    original['log_truncated'] = True
+    check('site-truncated-original-is-open', changed, 'open')
+    original['log_truncated'] = False
+    original['sites'][0]['option'] = changed['sites'][0]['option'] = 'A'
+    original['coverage_gaps'] = ['A notes are first-use-per-subprogram; later sites need mapping']
+    check('site-deduplicated-original-is-open', changed, 'open')
+    assert notes('; const char *s = "relies on verifier option B";') == []
+    rows.append(dict(case='site-source-text-is-not-an-emitter', result='pass', detail='source comments do not create verifier notes'))
+    edits = patch_lines('--- a/unit.c\n+++ b/unit.c\n@@ -1,1 +1,1 @@\n-old\n+new\n')
+    assert [edit['side'] for edit in edits] == ['before', 'after']
+    first = dict(log_level=15, log_truncated=False, sites=[dict(site, source=dict(file='unit.c', line=1, source='old'))])
+    last = dict(log_level=15, log_truncated=False, sites=[])
+    delta = changed_notes(first, last, edits)
+    assert len(delta['removed']) == 1 and delta['added'] == []
+    rows.append(dict(case='site-fix-lines-note-delta', result='pass', detail='actual diff lines select emitted-note removal'))
+    first['log_truncated'] = True
+    assert changed_notes(first, last, edits)['status'] == 'open'
+    rows.append(dict(case='site-partial-fix-log-is-open', result='pass', detail='partial log cannot establish absence of a note'))
     return rows
 
 

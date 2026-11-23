@@ -1,0 +1,33 @@
+{
+  "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "method": "git -C kernel grep -n 'field_access_cnt|field_accesses|bpf_ebpfos_field_access' <revision> -- kernel include (basic-regexp alternation escaped)",
+  "matches": [
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "line": 1561,
+      "text": "struct bpf_ebpfos_field_access {"
+    },
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "line": 1713,
+      "text": "__aligned_u64 ebpfos_field_accesses;"
+    },
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "line": 1714,
+      "text": "__u32 ebpfos_field_access_cnt;"
+    }
+  ],
+  "executable_consumers": 0,
+  "conclusion": "The frozen kernel does not read this per-field declaration. Standalone bytecode write-set comparison is required for item19 F.",
+  "scope": "Read-only pinned source evidence; no new kernel build/load experiment. Kernel field/type checks elsewhere are separate.",
+  "A_coverage": {
+    "path": "kernel/bpf/verifier.c",
+    "lines": [
+      9017,
+      9021,
+      9023
+    ],
+    "fact": "note_probe_read_scope guards its emission with subprog_info[owner].probe_read_scope. A notes are first-use-per-subprogram, not an exhaustive per-site stream."
+  }
+}
