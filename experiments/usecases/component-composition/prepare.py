@@ -287,23 +287,27 @@ def extractor_products(tree, out, evidence, action):
         failed=sum(r.get('returncode',0)!=0 for r in records),evidence=str(evidence))))
 
 
-def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None,retain_intermediates=False):
+def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None,retain_intermediates=False,
+                  reuse_captured=False,native_formals=None,native_entry_abi=False):
     """Lower changed translation units before composing their shared closures."""
     from runtime.link.source_proposal import prepare as proposal
     from tools.common import thread_map
     sources = subsystem_sources(tree, prefixes)
     image_release = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'rev-parse', 'HEAD'], text=True).strip()
-    rows, accepted = probe_sources(tree, ROOT/'kernel', sources, releases, out/'release-probe',
-                                  image_release=image_release, jobs=jobs)
-    chosen = {path: next((r for r in rows if r['source_file'] == path and r['compiles'] == 'yes'),
-                        next(r for r in rows if r['source_file'] == path)) for path in sources}
+    if reuse_captured:
+        chosen=json.loads((out/'release-selection.json').read_text())['per_file']
+    else:
+        rows, accepted = probe_sources(tree, ROOT/'kernel', sources, releases, out/'release-probe',
+                                      image_release=image_release, jobs=jobs)
+        chosen = {path: next((r for r in rows if r['source_file'] == path and r['compiles'] == 'yes'),
+                            next(r for r in rows if r['source_file'] == path)) for path in sources}
     identity_path=source_identities or out/'source-identities.json'
     identities=json.loads(identity_path.read_text())['functions'] if identity_path.exists() else []
     def one(path):
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
         folder=out/'candidate-units'/path
         folder.mkdir(parents=True,exist_ok=True)
-        if retain_intermediates:
+        if retain_intermediates and not reuse_captured:
             from tools.aot.outputs import restore_retained
             missing=[path.with_name(path.name[:-4]) for path in folder.rglob('*.bc.zst')
                      if not path.with_name(path.name[:-4]).exists()]
@@ -318,13 +322,24 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
             restoration=folder/'source-identity-map.json'
             restoration.write_text(json.dumps(dict(functions=aliases),indent=2)+'\n')
         try:
+            captured=None
+            if reuse_captured:
+                from tools.aot.outputs import share,restore_retained
+                captured=folder/'captured-source.bc'
+                if not captured.exists():
+                    frontend=folder/'source.bc'
+                    if not frontend.exists():restore_retained([frontend],folder/'captured-restoration',jobs=1)
+                    share(frontend,captured)
             result=proposal(tree, recipe, sources[path], folder,
-                            source=Path(chosen[path]['source']), lower_only=True, codegen_options=(),
-                            source_identities=restoration)
+                            source=None if captured else Path(chosen[path]['source']),
+                            bitcode=captured,lower_only=True,codegen_options=(),
+                            source_identities=restoration,native_formals=native_formals,
+                            native_entry_abi=native_entry_abi)
             if retain_intermediates:
                 from tools.aot.outputs import compress_retained
                 required={Path(row['unit']) for row in result}
-                unused=[p for p in folder.rglob('*.bc') if p not in required and not p.is_symlink()]
+                unused=[p for p in folder.rglob('*.bc') if p not in required and not p.is_symlink()
+                        and p.name!='captured-source.bc']
                 if unused:compress_retained(unused,folder/'unused-ir-retention',jobs=jobs)
             return result
         except subprocess.CalledProcessError as error:
@@ -361,12 +376,14 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
     (out/'release-selection.json').write_text(json.dumps(dict(image_release=image_release,
         requested_releases=releases, per_file=chosen, producer_results=compiled,
         source_functions=len(selected), unchanged='image headers, declarations, storage and Native',
+        captured_frontend_reused=reuse_captured,native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         private_calls='all proposed units replace the shared providers before component composition'), indent=2)+'\n')
     return path
 
 
 def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False,
-            estimated_additional_gib=None,retain_intermediates=False):
+            estimated_additional_gib=None,retain_intermediates=False,reuse_captured=False,
+            native_formals=None,native_entry_abi=False,retain_load_ir=False):
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
@@ -407,7 +424,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     # unchecked field paths; the transformed candidate takes that set.
     facts = out/'baseline'/'option-b-facts.json'
     jobs = int(config.get('jobs') or os.environ.get('JOBS', os.cpu_count() or 1))
-    proposed = release_units(tree, prefixes, releases, out, jobs=jobs,retain_intermediates=retain_intermediates) if releases else None
+    proposed = release_units(tree,prefixes,releases,out,jobs=jobs,retain_intermediates=retain_intermediates,
+        reuse_captured=reuse_captured,native_formals=native_formals,native_entry_abi=native_entry_abi) if releases else None
     scopes = {'baseline': ['--source-invariants', '--source-invariant-facts='+str(facts)],
               'candidate': ['--source-invariants-from='+str(facts)]}
     if releases:
@@ -437,7 +455,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             linker=compiler/'linker', jobs=jobs,
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},
-            transforms=[] if releases else commands,continue_failures=True,retain_intermediates=retain_intermediates)
+            transforms=[] if releases else commands,continue_failures=True,retain_intermediates=retain_intermediates,
+            retain_load_ir=retain_load_ir)
         if releases:
             if phase == 'baseline':
                 original_entries = entries
@@ -445,7 +464,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
                 scopes['candidate'] = ['--source-invariants-from='+str(facts)]
             bind(entries, resolver, out/phase, codegen=compiler/'bpf-codegen', jobs=jobs,
                  original_entries=original_entries if phase == 'candidate' else None,
-                 source_invariants=phase == 'baseline', bind_pools=True)
+                 source_invariants=phase == 'baseline', bind_pools=True,retain_load_ir=retain_load_ir)
             entries = json.loads((out/phase/'entries.json').read_text())
             (out/phase/'native.json').write_text(json.dumps(native, indent=2)+'\n')
         texts[phase] = executable_sections(entries)
@@ -456,6 +475,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             package=str(out/phase/'files.json'),producer_failures=
                 json.loads((folder/'producer-failures.json').read_text()))
     result = dict(catalog=str(out/'selection/catalog.json.gz'), components=[c['id'] for c in components],
+        native_entry_abi=native_entry_abi,native_formals=str(native_formals),captured_frontend_reused=reuse_captured,
         implementation='per-file upstream definitions' if releases else 'same-source code-generation control',
         releases=releases,
         members=len({m for c in components for m in c['members']}),
@@ -635,6 +655,10 @@ def main():
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
+    parser.add_argument('--reuse-captured-units',action='store_true',help='reuse retained frontend bitcode and release selections; no C frontend')
+    parser.add_argument('--native-formals',type=Path,help='observed unused arguments of unchanged Native callees')
+    parser.add_argument('--native-entry-abi',action='store_true',help='ordinary whole-TU LLVM promotion for Native entry callers')
+    parser.add_argument('--retain-load-ir',action='store_true',help='compress final component IR between emission and per-IR target binding')
     parser.add_argument('--pack-runtime', action='store_true',
         help='pack retained runtime objects with distinct symbolic KOperation records; no code generation')
     parser.add_argument('--recover-output-aliases',action='store_true',
@@ -848,6 +872,8 @@ def main():
             catalog=str(args.catalog) if args.catalog else None,
             discovery_input=str(args.discovery_input) if args.discovery_input else None,
             reuse_baseline=args.reuse_baseline,
+            reuse_captured_units=args.reuse_captured_units,native_formals=str(args.native_formals),
+            native_entry_abi=args.native_entry_abi,retain_load_ir=args.retain_load_ir,
             estimated_additional_gib=args.estimated_additional_gib,
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
             build_extractor=args.build_extractor,extractor_products=args.extractor_products,
@@ -935,7 +961,9 @@ def main():
         return
     prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out,
             releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline,
-            estimated_additional_gib=args.estimated_additional_gib,retain_intermediates=args.retain_intermediates)
+            estimated_additional_gib=args.estimated_additional_gib,retain_intermediates=args.retain_intermediates,
+            reuse_captured=args.reuse_captured_units,native_formals=args.native_formals,
+            native_entry_abi=args.native_entry_abi,retain_load_ir=args.retain_load_ir)
 
 
 if __name__ == '__main__':

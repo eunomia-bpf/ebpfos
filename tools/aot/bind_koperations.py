@@ -90,7 +90,7 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
 
 
 def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4,
-            source_invariants=False, bind_pools=False):
+            source_invariants=False, bind_pools=False, retain_load_ir=False):
     output.mkdir(parents=True, exist_ok=True)
     options = ()
     if original_entries is not None:
@@ -119,8 +119,34 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
         return result
 
     from tools.common import thread_map
-    with thread_map(one, list(enumerate(entries)), jobs=jobs) as results:
-        result = list(results)
+    indexed=list(enumerate(entries))
+    if retain_load_ir:
+        from tools.aot.outputs import restore_retained,compress_retained
+        groups={}
+        for item in indexed:
+            entry=item[1]
+            ir=Path(entry.get('load_ir') or entry.get('ir') or Path(entry['object']).parent/'load.bc')
+            groups.setdefault(ir,[]).append(item)
+        def bind_group(item):
+            ir,group=item
+            folder=output/('retained-ir-'+str(group[0][0]))
+            if not ir.exists():restore_retained([ir],folder/'restore',jobs=1)
+            try:
+                result=[(index,one((index,entry))) for index,entry in group]
+                objects=[path for index,_ in group for path in
+                    (output/f'bound-{index}.o',output/f'emitted-{index}.o',output/f'constants-{index}.o')
+                    if path.exists() and not path.is_symlink()]
+                if objects:compress_retained(objects,folder/'objects',jobs=1,
+                    codec='gzip',level=1,keep_name=True)
+                return result
+            finally:
+                if ir.exists():compress_retained([ir],folder/'retain',jobs=1)
+        with thread_map(bind_group,list(groups.items()),jobs=jobs) as results:
+            ordered={index:entry for group in results for index,entry in group}
+        result=[ordered[index] for index,_ in indexed]
+    else:
+        with thread_map(one,indexed,jobs=jobs) as results:
+            result=list(results)
     (output/'entries.json').write_text(json.dumps(result, indent=2)+'\n')
     (output/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in result if entry.get('constant_pool')}, indent=2)+'\n')

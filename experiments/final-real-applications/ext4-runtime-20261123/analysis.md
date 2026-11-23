@@ -146,3 +146,27 @@ retained Native post-LTO module and applies ordinary poison substitution
 only at external calls of the same physical LLVM prototype, removing the
 obsolete noundef attribute as LLVM IPO does. Source-defined replacement
 bodies keep their own behavior. The frozen Native/kernel/loader are untouched.
+
+
+Native unused-formal guest2371 passed: the ext4_es_register_shrinker entry
+loaded trusted and published/restored, with zero load/publication/restoration
+errors. All four phase byte checks, the three service workers and pg_amcheck
+returned0, with no kernel BUG/Oops/OOM marker. libbpf compiled and validated
+its ELF in17.998643350s. Full results are in unused-formals-native-2371 and
+focused-results.csv. Together with2368, this supports applying the two
+compiler-ABI corrections through the shared Source producer; it still
+establishes only the focused cuts, not full upstream ext4 publication.
+
+Job2372 retained all692 completed candidate load-IR files as zstd:
+4,818,468,764B became1,902,405,756B, with decoded input bytes retained.
+The next preparation reuses the captured C frontend and per-file release
+selection, applies the Native entry ABI and unused-formal observations before
+unit extraction, then uses the existing compiler/target binder. It does not
+compile C or rebuild the frozen kernel/backend/JIT/verifier/loader. Source
+workers use24 host cores; guest settings remain unchanged. Streaming retention
+compresses each completed IR/object, and target binding restores/compresses
+one shared-IR group at a time. A retry keeps the current compressed bytes at
+the canonical IR name and archives the preceding bytes; the existing focused
+test includes a two-version restoration control. Preparation estimates2GiB
+additional persistent space from the retained component, IR and object sizes;
+extra compression of closed archives precedes the preparation for peak space.

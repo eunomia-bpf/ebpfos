@@ -17,6 +17,22 @@ from tools.aot.census import prepare
 
 
 def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
+    # After replacing a retained producer input, logical-path restoration
+    # selects its newest bytes and preserves the previous raw input.
+    from tools.aot.outputs import compress_retained,restore_retained
+    retained_ir=tmp_path/'versioned.bc'
+    first=b'first component IR\n';second=b'replacement component IR\n'
+    retained_ir.write_bytes(first)
+    compress_retained([retained_ir],tmp_path/'retain-first',jobs=2)
+    retained_ir.write_bytes(second)
+    compress_retained([retained_ir],tmp_path/'retain-second',jobs=2)
+    previous=list(tmp_path.glob('versioned.bc.*.zst'))
+    assert len(previous)==1
+    restore_retained([retained_ir],tmp_path/'restore-current',jobs=2)
+    assert retained_ir.read_bytes()==second
+    old=tmp_path/'old.bc';previous[0].rename(old.with_name(old.name+'.zst'))
+    restore_retained([old],tmp_path/'restore-previous',jobs=2)
+    assert old.read_bytes()==first
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
     cores = max(1, (os.cpu_count() or 4)//4)

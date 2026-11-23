@@ -1,0 +1,166 @@
+{
+  "metrics": {
+    "nginx.requests": {
+      "value": 66409.91,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 5.35,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 27333.61,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 12.183,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 124921.92,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 0.959,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 4115.094227,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 3.888,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 18.626,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 1
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "ext4_es_register_shrinker",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "ext4_es_register_shrinker",
+              "object": "object-0.o.gz",
+              "load_error": 0,
+              "program": "ext4_es_register_shrinker",
+              "program_id": 14,
+              "target_btf_id": 82768,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "entry_link",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "The function shrinker_alloc with variable args is unsupported.\ntrusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 265 usec\nstack depth 16\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "ext4_es_register_shrinker": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c",
+                    "line": 1832,
+                    "linkage_name": "",
+                    "name": "ext4_es_register_shrinker",
+                    "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/include/linux/list.h",
+                      "line": 43,
+                      "linkage_name": "",
+                      "name": "INIT_LIST_HEAD",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                      "line": 50,
+                      "linkage_name": "",
+                      "name": "percpu_counter_destroy",
+                      "unit": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/release-probe/v7.0.9/fs/ext4/extents_status.c/candidate.c"
+                    }
+                  ],
+                  "instructions_without_location": 0,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "scope": "Global publication and application completion are observed; per-task compositions are unmeasured",
+  "timing": "diagnostic concurrent workload; not paired ratios"
+}

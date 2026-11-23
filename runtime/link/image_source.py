@@ -26,7 +26,7 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
                        contracts=None, continue_failures=False, compose_only=False,
-                       retain_intermediates=False):
+                       retain_intermediates=False, retain_load_ir=False):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -75,13 +75,14 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
         units=units, linker=linker, codegen_options=codegen_options, contracts=contracts,
-        continue_failures=continue_failures,compose_only=compose_only,retain_intermediates=retain_intermediates)
+        continue_failures=continue_failures,compose_only=compose_only,retain_intermediates=retain_intermediates,
+        retain_load_ir=retain_load_ir)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
                         units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False,
-                        retain_intermediates=False):
+                        retain_intermediates=False, retain_load_ir=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     description = out/'catalog.json'
@@ -193,8 +194,13 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
             if retain_intermediates and scratch.exists():
                 from tools.aot.outputs import compress_retained
                 required={Path(entry[key]) for entry in compiled for key in ('ir','load_ir') if entry.get(key)}
-                unused=[path for path in scratch.glob('*.bc') if path not in required]
+                unused=[path for path in scratch.glob('*.bc') if retain_load_ir or path not in required]
                 if unused:compress_retained(unused,directory/'unused-ir-retention',jobs=1)
+                if retain_load_ir:
+                    objects=[p for parent in (scratch,directory) for p in parent.glob('*.o')
+                             if not p.is_symlink() and p.open('rb').read(4)==b'\x7fELF']
+                    if objects:compress_retained(objects,directory/'object-retention',jobs=1,
+                        codec='gzip',level=1,keep_name=True)
         return compiled, refusal
 
     entries, native, failures = [], [], []

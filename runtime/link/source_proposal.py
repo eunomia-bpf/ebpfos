@@ -57,7 +57,7 @@ def original_facts(entries, codegen, out, *, jobs=None):
 
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
             bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
-            lower_only=False, source_identities=None):
+            lower_only=False, source_identities=None, native_formals=None, native_entry_abi=False):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -90,6 +90,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     definition = out/'proposal.json'
     write_if_changed(definition, json.dumps(dict(recipe=str(recipe), functions=functions,
         source=str(source), overlay=str(overlay), bitcode=str(bitcode),
+        native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         direct_call_closure=direct_call_closure, frontend=list(map(str, argv))))+chr(10))
     makefile = out/'proposal.mk'
     dependencies = [definition, inputs/'native.vmlinux', Path(__file__).resolve()]
@@ -101,6 +102,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         dependencies.append(Path(source).resolve())
     if source_identities is not None:
         dependencies.append(Path(source_identities).resolve())
+    if native_formals is not None:
+        dependencies.append(Path(native_formals).resolve())
     if overlay is not None:
         dependencies.append(Path(overlay).resolve())
         mapping = json.loads(Path(overlay).read_text())
@@ -112,6 +115,25 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         retained=out/'source-names.bc'
         name_commands=[chr(9)+shlex.join([str(HOME/'llvm-bpf/bin/native-source-names'),'--restore',
             str(pending),str(source_identities),str(retained),str(out/'source-name-restoration.json')])]
+    if native_entry_abi or native_formals is not None:
+        from tools.toolchain import HOME
+        adapter=HOME/'llvm-bpf/bin/native-source-names'
+        dependencies.append(adapter)
+        if native_entry_abi:
+            projected=out/'source-registers.bc'
+            name_commands.append(chr(9)+shlex.join([str(adapter),'--source-register-abi',
+                str(retained),str(projected),str(out/'source-registers.json')]))
+            retained=projected
+        if native_formals is not None:
+            projected=out/'source-native-formals.bc'
+            name_commands.append(chr(9)+shlex.join([str(adapter),'--source-native-formals',
+                str(retained),str(native_formals),str(projected),str(out/'source-native-formals.json')]))
+            retained=projected
+        projected=out/'source-call-abi.bc'
+        name_commands.append(chr(9)+shlex.join(['opt-18',
+            '-passes='+('cgscc(argpromotion),' if native_entry_abi else '')+'globaldce,verify',
+            str(retained),'-o',str(projected)]))
+        retained=projected
     rules = ['-include '+str(out/'source.d'), str(frontend)+': '+' '.join(map(str, dependencies)),
              chr(9)+'cd '+shlex.quote(str(build))+' && '+shlex.join(list(map(str, argv))),*name_commands,
              chr(9)+shlex.join([sys.executable,'-c',

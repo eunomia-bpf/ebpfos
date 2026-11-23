@@ -1,0 +1,6 @@
+{
+  "unroll_count": 4,
+  "jobs": 24,
+  "scope": "Retained different-upstream component version: correct Native entry arguments and unused external arguments before extraction; no C frontend, kernel, Native, image, backend, JIT, verifier or loader build.",
+  "effect": "Ordinary LLVM argpromotion and observed unused-formal substitution. Unroll count is unused on this upstream route. Source workers use available host cores; guest measurement parameters stay unchanged."
+}

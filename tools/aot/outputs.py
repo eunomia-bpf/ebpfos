@@ -122,7 +122,9 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         in_place=recompress or keep_name
         destination=path if in_place else path.with_name(path.name+'.zst')
         if not in_place and destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
-            destination=path.with_name(path.name+'.'+str(time.time_ns())+'.zst')
+            # A logical IR path must restore its current bytes. Archive the
+            # previous compressed product, keeping the canonical name current.
+            destination.rename(path.with_name(path.name+'.'+str(time.time_ns())+'.zst'))
         # Replacement retains the full raw data in its compressed format;
         # no source/output deletion command is used.
         os.replace(temporary,path)
@@ -131,7 +133,7 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         for alias in group[1:]:
             retained=alias if in_place else alias.with_name(alias.name+'.zst')
             if not in_place and retained.exists() and not filecmp.cmp(destination,retained,shallow=False):
-                retained=alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst')
+                retained.rename(alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst'))
             share(destination,alias)
             if not in_place:alias.rename(retained)
             records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
