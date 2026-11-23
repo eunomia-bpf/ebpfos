@@ -15,7 +15,9 @@
 
 每个作业：make -n 和 worker.log 里的 CC、LD、AR 行数都是 0，并把这个数写进结果。
 
-改论文：
+暂停改论文（operator 11-23 11:24："不需要花时间改论文."）：谁也不改 docs/paper-1201/draft，等 operator 再说。结果只写进实验目录的 analysis.md 和小 CSV，以及本文件各项的进度；numbers.tex 和各节保持原样。各项里"→ 某某段"的论文步骤、第 13 项和第 16–18 项都暂停，实验照常做。
+
+原来的改论文规则（暂停期间不适用）：
 - 只改条目指定的那一段、那一个 \todo，其他措辞不动；
 - 数字写进 numbers.tex 的宏；
 - 用正面表述，不写 not、no、never、without、none、cannot、nothing、rather than、instead of；

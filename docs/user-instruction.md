@@ -2110,3 +2110,9 @@ Recorded 2026-11-23 about 05:55 UTC, on case study 2's normal-verifier verdicts 
 > 1. verifier 放过了 4 个注入的错误版本（内存错误、标量当指针、未初始化、逻辑错误），只拦住了栈帧越界。我觉得我们是不是得有一些边界的约定和标记什么的? 你想想? 以及我们自己在 verify 的时候会发现 linux 内核的 bug 吗? 另外? verify 能不能继续思考一下如何完善? 比如可以收紧一些或者通过 aoontation 保证一些放宽对源码合理但是新的实际上并不放宽? 无论如何不能重新编译.
 
 Applied: todo item 19 in docs/paper-1201/todo.md, for VERIFY (will). A relaxation that the original function's source justifies stays with the original's sites; a new or changed site of a new version gets the stock rule unless a boundary contract covers it. The boundary contracts are a data table outside the image, read from the image's verifier records and Linux's own source annotations. The same per-site notes, compared before and after each of the real-fix pairs, answer whether the verification points at Linux bugs. Report only, outside the pipeline, like item 14. Nothing is rebuilt and no producer runs: the frozen verifier already writes named option A–D notes per instruction (kernel/bpf/verifier.c) and option E notes (kernel/bpf/states.c) at log level 15, and every input is a retained prepared object.
+
+Recorded 2026-11-23 about 11:24 UTC, while the lanes were filling paper slots and the coordinator was checking each edit with a local build:
+
+> 不需要花时间改论文.
+
+Applied: nobody edits docs/paper-1201/draft any more until the operator asks. The lanes write results into the experiment directories (analysis.md and the small CSV files) and the progress lines of docs/paper-1201/todo.md only; numbers.tex and the sections stay as they are. The coordinator stops its paper edits and local builds; todo items 13 and 16-18 and the paper sub-steps of other items are paused. The experiments themselves continue unchanged.
