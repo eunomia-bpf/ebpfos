@@ -28,5 +28,7 @@
     "--loader-diagnostic"
   ],
   "dry_run": "passed; generated shell syntax passed",
-  "scope": "selected cgroup upstream ext4, peer image composition; pending successful global runtime"
+  "scope": "Actual selected nginx cgroup upstream ext4, peer image composition; completed rc0 with bytes and4000 Redis keys checked",
+  "job": 2385,
+  "trial": "1795454927679990137"
 }

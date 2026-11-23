@@ -299,3 +299,10 @@ was copied. The20-arm Native paired-command preview also exposed an
 experiment-wrapper omission:run_pairs discarded --workload-disk and scope
 options. Forwarding those options preserves the requested ext4 workload;
 the previous virtio pairs did not request them and are unchanged.
+
+Body-observer2389 did not boot:the QEMU Unix-domain debugger socket path
+exceeded108 bytes. body-launch-2389 preserves its actual error;no execution
+claim follows. The existing optional observer now uses a short temporary
+socket directory;2390 is the separately dry-run retry with identical
+workload and target. Native ten-pair job2391 depends on retention2387;the
+AOT preparation preview is ready with7GiB estimate,awaiting actual space.
