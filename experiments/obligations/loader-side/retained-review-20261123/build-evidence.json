@@ -1,0 +1,43 @@
+{
+  "revision": "ef920de28a",
+  "boundary": "Host controls and read-only retained CSV/package review; no guest or compile",
+  "make_n": {
+    "command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/controls-05",
+    "log": "results/loader-obligations/controls-05-make-n.log",
+    "returncode": 0,
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "jobs": [
+    {
+      "job": 1170,
+      "trial": "1795410343074583867",
+      "receipt": "/workspaces/store/queue/job-1170/trials/1795410343074583867/receipt.json",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0,
+      "host_controls": 59,
+      "passed": 59
+    },
+    {
+      "job": 1171,
+      "trial": "1795410343532850965",
+      "receipt": "/workspaces/store/queue/job-1171/trials/1795410343532850965/receipt.json",
+      "returncode": 0,
+      "CC": 0,
+      "LD": 0,
+      "AR": 0,
+      "versions": 28,
+      "discharged": 20,
+      "open": 260,
+      "refuted": 0,
+      "parts": {
+        "discharged": 54,
+        "open": 44,
+        "refuted": 2
+      }
+    }
+  ]
+}
