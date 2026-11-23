@@ -500,6 +500,46 @@ def redis_metrics(raw):
             ('connection_errors',connections,'events'),('failed_requests',failed,'operations')]
 
 
+def observed_jit_boot(tree,image,out,boot,comm):
+    """Shared serial/RSP handshake for finite, untimed body observations."""
+    with tempfile.TemporaryDirectory(prefix='usecase-jit-', dir='/var/tmp') as control:
+        observer = JitObservation(Path(control)/'gdb', out)
+        from tools.aot.tasks import struct_members
+        scoped = import_module('experiments.usecases.component-composition.scoped')
+        offsets=struct_members(tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
+        observer.task_context = dict(
+            pid_offset=offsets['task_struct.pid'],tgid_offset=offsets['task_struct.tgid'],
+            percpu_offset=scoped.current_task_offset(tree, image),
+            expected_comm=comm,
+            comm_offset=offsets['task_struct.comm'])
+        pending = bytearray()
+
+        def observe(process, data):
+            pending.extend(data)
+            while b'\n' in pending:
+                line, _, rest = pending.partition(b'\n')
+                pending[:] = rest
+                line = line.decode(errors='replace').strip()
+                line = line[line.find('USECASE_JIT_'):] if 'USECASE_JIT_' in line else line
+                reply = None
+                if line.startswith('USECASE_JIT_BEGIN '):
+                    observer.begin(line.split()[1:])
+                    reply = b'USECASE_JIT_GO\n'
+                elif line == 'USECASE_JIT_DONE':
+                    observer.end()
+                    reply = b'USECASE_JIT_RELEASE\n'
+                elif line == 'USECASE_JIT_CLOSE':
+                    observer.close()
+                    reply = b'USECASE_JIT_CLOSED\n'
+                if reply:
+                    process.stdin.write(reply)
+                    process.stdin.flush()
+        try:
+            boot(('-gdb', f'unix:{observer.path},server=on,wait=off'), observe)
+        finally:
+            observer.save()
+
+
 def measure_application(a, loader=None):
     names = ['ycsb', 'leveldb-integrity']
     if a.case == 'q2': names += ['redis-server', 'redis-cli', 'memtier_benchmark']
@@ -565,41 +605,7 @@ def measure_application(a, loader=None):
         if getattr(a, 'profile_kernel', False):
             profile_application(out, a.duration, boot, a.tree/'inputs'/(a.image+'.vmlinux'))
         elif getattr(a, 'jit_witness', False):
-            with tempfile.TemporaryDirectory(prefix='usecase-jit-', dir='/var/tmp') as control:
-                observer = JitObservation(Path(control)/'gdb', out)
-                from tools.aot.tasks import struct_members
-                scoped = import_module('experiments.usecases.component-composition.scoped')
-                observer.task_context = dict(
-                    percpu_offset=scoped.current_task_offset(a.tree, a.image),
-                    expected_comm='ycsb',
-                    comm_offset=struct_members(a.tree/'inputs/native.vmlinux',
-                                               dict(task_struct=['comm']))['task_struct.comm'])
-                pending = bytearray()
-
-                def observe(process, data):
-                    pending.extend(data)
-                    while b'\n' in pending:
-                        line, _, rest = pending.partition(b'\n')
-                        pending[:] = rest
-                        line = line.decode(errors='replace').strip()
-                        line = line[line.find('USECASE_JIT_'):] if 'USECASE_JIT_' in line else line
-                        reply = None
-                        if line.startswith('USECASE_JIT_BEGIN '):
-                            observer.begin(line.split()[1:])
-                            reply = b'USECASE_JIT_GO\n'
-                        elif line == 'USECASE_JIT_DONE':
-                            observer.end()
-                            reply = b'USECASE_JIT_RELEASE\n'
-                        elif line == 'USECASE_JIT_CLOSE':
-                            observer.close()
-                            reply = b'USECASE_JIT_CLOSED\n'
-                        if reply:
-                            process.stdin.write(reply)
-                            process.stdin.flush()
-                try:
-                    boot(('-gdb', f'unix:{observer.path},server=on,wait=off'), observe)
-                finally:
-                    observer.save()
+            observed_jit_boot(a.tree,a.image,out,boot,'ycsb')
         else:
             boot()
         return summarize_application(a)
@@ -1474,12 +1480,20 @@ for worker in $($bb cat /output/nginx-workers); do
 done
 '''
     phases=[]
-    for phase,moving in [('baseline',False),('generic',True),('specialized',True),('rollback',False)]:
+    for index,(phase,moving) in enumerate([('baseline',False),('generic',True),('specialized',True),('rollback',False)]):
         text='set -eu\n'
-        for label,seconds in [('warm',5),('measured',30)]:
+        windows=[('selected',0),('other',0)] if a.jit_witness else [('warm',5),('measured',30)]
+        for count,(label,seconds) in enumerate(windows):
+            if a.jit_witness and moving:
+                text+=JIT_BEGIN.replace('@WITNESS_FUNCTION@','shmem_file_splice_read').replace(
+                    '/output/database.txt','/output/'+phase+'-publication.stdout').replace(
+                    'USECASE_JIT_BEGIN 0 database','USECASE_JIT_BEGIN '+str(index*2+count)+' nginx')
             text+=('/usr/bin/python3.12 /request-choices.py --http --phase '+phase+'-'+label+
-                ' --seconds '+str(seconds)+(' --move' if moving else '')+
+                (' --only '+label+' --count 8' if a.jit_witness else ' --seconds '+str(seconds))+
+                (' --move' if moving else '')+
                 ' > /output/'+phase+'-'+label+'.stdout 2> /output/'+phase+'-'+label+'.stderr\n')
+            if a.jit_witness and moving:
+                text+=JIT_END.split("/bin/busybox printf 'USECASE_JIT_CLOSE",1)[0]
         path=out/(phase+'.sh');path.write_text(text);files[path.name]=path
         if moving:
             phases.append('/usr/local/bin/image-link --result /output/'+phase+'-publication.json '
@@ -1487,7 +1501,10 @@ done
                 '/image.tsv -- /bin/busybox sh /'+phase+'.sh > /output/'+phase+
                 '-publication.stdout 2> /output/'+phase+'-publication.stderr\n')
         else:phases.append('/bin/busybox sh /'+phase+'.sh\n')
-    script=SETUP+prepare+'echo CASE_REALTIME_START > /dev/console\n'+''.join(phases)+'''nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
+    finish=''
+    if a.jit_witness:
+        finish="/bin/busybox printf 'USECASE_JIT_CLOSE\\n' > /dev/ttyS0\nread -r reply < /dev/ttyS0\n"
+    script=SETUP+prepare+'echo CASE_REALTIME_START > /dev/console\n'+''.join(phases)+finish+'''nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
 echo CASE_REALTIME_END > /dev/console
 echo done > /output/done
 '''
@@ -1496,11 +1513,16 @@ echo done > /output/done
     subprocess.run(['sh','-n',out/'launch.sh'],check=True)
     if not execute:
         print(json.dumps(dict(prepared=str(out),guest=False,image_build=False)));return
-    run_guest(a.tree,out,a.image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),
-        140,files,script,timeout_seconds=600)
+    def boot(extra=(),callback=None):
+        run_guest(a.tree,out,a.image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048,
+            extra_qemu_args=extra),140,files,script,timeout_seconds=600,serial_observer=callback)
+    if a.jit_witness:
+        observed_jit_boot(a.tree,a.image,out,boot,'nginx')
+    else:boot()
     raw=out/'run';results={}
     for phase in ('baseline','generic','specialized','rollback'):
-        results[phase]=json.loads(read(raw,'request-'+phase+'-measured.json'))
+        results[phase]={label:json.loads(read(raw,'request-'+phase+'-'+label+'.json'))
+            for label in (('selected','other') if a.jit_witness else ('measured',))}
         if phase in ('generic','specialized'):
             results[phase]['publication']=json.loads(read(raw,phase+'-publication.json'))
     (out/'request-results.json').write_text(json.dumps(results,indent=2)+'\n')

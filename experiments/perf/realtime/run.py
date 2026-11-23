@@ -122,7 +122,7 @@ def cyclic_result(text):
 
 
 def execute(tree, output, image, config, seconds, files, script, sampled=False, timeout_seconds=None,
-            host_scheduler_trace=False):
+            host_scheduler_trace=False, serial_observer=None):
     """One guest, input recorder and CPU-pinning path for both control programs."""
     output.mkdir(parents=True, exist_ok=True)
     from experiments.perf.attribution.applications import observed_launch, measurement_files
@@ -149,6 +149,8 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
         qmp = Path(scratch)/'qmp.sock'
 
         def serial_callback(process, data):
+            if serial_observer:
+                serial_observer(process,data)
             if not pinned:
                 pinned.extend(pin_vcpus(qmp, config['host_cpus']))
                 (output/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
