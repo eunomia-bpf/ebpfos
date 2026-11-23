@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import json
+from importlib import import_module
 import os
 from pathlib import Path
 import resource
@@ -54,11 +55,12 @@ def disk_args(disk):
     return ['-drive','if=virtio,format=raw,readonly=on,cache=none,file='+str(disk.resolve())]
 
 
-def one(tree,disk,out,image):
+def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry'):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root))
     from experiments.perf.attribution.applications import SETUP
     from experiments.perf.realtime.run import execute,read
-    script=SETUP+DISK_SETUP+'''echo CASE_REALTIME_START > /dev/console
+    files=stage_files()
+    body='''echo CASE_REALTIME_START > /dev/console
 set +e
 /usr/bin/python3.12 /compile-workload.py --guest
 status=$?
@@ -67,12 +69,37 @@ echo "$status" > /output/build.rc
 echo CASE_REALTIME_END > /dev/console
 echo done > /output/done
 '''
-    execute(tree,out,image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048,
-        extra_qemu_args=disk_args(disk)),30,stage_files(),script,timeout_seconds=1200)
+    script=SETUP+DISK_SETUP+body
+    case=import_module('experiments.usecases.uc1-specialized.application_cases')
+    if package:
+        out.mkdir(parents=True,exist_ok=True)
+        files['usr/local/bin/image-link']=case.current_loader(out)
+        files.update({'version/'+name:Path(source) for name,source in json.loads((package/'files.json').read_text()).items()})
+        begin=end=''
+        if witness:
+            begin=case.JIT_BEGIN.replace('@WITNESS_FUNCTION@',witness_function).replace(
+                '/output/database.txt','/output/publication.stdout').replace('0 database','0 compiler')
+            end=case.JIT_END
+        child=out/'build-child.sh'
+        child.write_text('set -e\necho 0 > /sys/fs/cgroup/build/cgroup.procs\n'+begin+body+end)
+        files[child.name]=child
+        script=SETUP+DISK_SETUP+'''/bin/busybox mkdir -p /sys/fs/cgroup
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir -p /sys/fs/cgroup/build
+/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/build /version/image.tsv -- /bin/busybox sh /build-child.sh > /output/publication.stdout 2> /output/publication.stderr
+'''
+    def boot(extra=(),callback=None):
+        execute(tree,out,image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048,
+            extra_qemu_args=disk_args(disk)+list(extra)),30,files,script,timeout_seconds=1200,
+            serial_observer=callback)
+    if witness:case.observed_jit_boot(tree,image,out,boot,None)
+    else:boot()
     text=read(out/'run','build-metrics.json')
     result=json.loads(text) if text else dict(returncode=None,reason='build metrics missing')
     result['host']=json.loads((out/'contention.json').read_text())
     result['image']=image
+    if package:
+        result['publication']=json.loads(read(out/'run','publication.json'))
     (out/'metrics.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
@@ -86,6 +113,9 @@ def main():
     parser.add_argument('--image',choices=('native','aot'),default='native')
     parser.add_argument('--pairs',type=int,default=10)
     parser.add_argument('--one',action='store_true')
+    parser.add_argument('--package',type=Path)
+    parser.add_argument('--jit-witness',action='store_true')
+    parser.add_argument('--witness-function',default='filemap_get_entry')
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     if args.guest:raise SystemExit(guest_build())
@@ -98,7 +128,7 @@ def main():
     for cycle,images in cycles:
         for image in images:
             out=args.out/f'cycle-{cycle:02d}'/image
-            metrics=one(args.tree,args.disk,out,image)
+            metrics=one(args.tree,args.disk,out,image,args.package,args.jit_witness,args.witness_function)
             rows.append(dict(cycle=cycle,image=image,returncode=metrics.get('returncode'),
                 wall_ns=metrics.get('wall_ns'),library_bytes=metrics.get('library_bytes'),
                 elf_returncode=metrics.get('elf_returncode'),raw=str(out)))
