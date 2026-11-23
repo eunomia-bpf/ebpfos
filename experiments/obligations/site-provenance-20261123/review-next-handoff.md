@@ -1,5 +1,30 @@
 # Retained follow-up for item19, 2026-11-23
 
+Update: the serial compatibility framing includes the full output tar archive.
+VERIFY recovered its kernel.log and partial .loads-*.csv locally, so those
+log exports below are already resolved. Real-fix guest OOM killed seven
+direct-proof Python children and the Python tracer itself (eight kills);
+slab_unreclaimable reaches1,485,919 pages in6144MiB. Normal partial receipts
+cover20/168 entries (4verified/14refused/2infrastructure), with148 missing
+completion receipts; direct records are4verified/1refused/16infrastructure/
+147incomplete. Exporter137 is an exit status. No memory/budget/parallelism
+setting is changed.
+
+New exact data request: export the existing projection.json and
+current-admission/result.json for commits8f4a16200785f49cf02c5b71bdfe7a9dab63f23a
+(__sched_fork),9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1(get_data), and
+a9a532d35ebbdd5e6f604019c48fa007f098df04(prep_new_page), plus their recorded
+change.patch.gz if retained. Those files were copied into
+raw/real-fixes-retained-20261122 by1938's retention_inputs; otherwise read
+their original retained input record. Preserve the projection kernel/source
+revision, forward/reverse direction and applied hunk offsets. The original
+Git fix/parent objects are now available on VERIFY, but current-admission
+compiled source coordinates differ and empty BTF source strings cannot be
+joined to the historical fix's coordinates by line number alone. Only these
+existing source-projection records are requested; no projection/producer/
+compilation is run. This allows reached fixed-line prefixes to be assessed
+where their source correspondence is established.
+
 The first legitimate review improves from10/11/7 to12 accepted/11 rejected/
 5 open after removing an original's irrelevant alias gaps from effect-free
 replacements. The nine ordinary verifier refusals stay ordinary refusals;

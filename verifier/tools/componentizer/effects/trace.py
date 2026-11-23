@@ -100,7 +100,7 @@ def normalized_functions(log, submitted):
             blocks[current]['rows'].setdefault(int(match[1]), (int(match[2], 16), match[3]))
         elif current is not None and blocks[current]['rows'] and line.strip():
             current = None
-    observed, active, context = {}, False, None
+    observed, executed, active, context = {}, set(), False, None
     for line in log.splitlines():
         if re.match(r'^Validating .* func#\d+\.\.\.$', line):
             active, context = True, None
@@ -110,6 +110,8 @@ def normalized_functions(log, submitted):
         if source:
             context = dict(short_file=source[2], line=int(source[3]), source=source[1].strip())
         match = re.match(r'^\s*(\d+): \(([\da-fA-F]{2})\)', line)
+        if match:
+            executed.add(int(match[1]))
         if match and context is not None:
             observed.setdefault(int(match[1]), context.copy())
     result = []
@@ -155,5 +157,6 @@ def normalized_functions(log, submitted):
                 if prior:
                     lines.append(dict(prior[-1], instruction=pc, correspondence='unique unchanged numeric instruction; normalization attribution'))
         result.append(dict(original, code=bytes(code), calls=calls, lines=lines, program_start=start,
+                           executed=[pc-start for pc in executed if start <= pc < end],
                            stream='kernel normalized listing; pseudo-source fields are abstracted'))
     return result

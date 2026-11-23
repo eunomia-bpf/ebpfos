@@ -275,7 +275,7 @@ def site_record(function, analysis, pc):
 
 def program_report(record):
     """Map emitted notes into the observed normalized stream and retained BTF."""
-    result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[], return_views=[], protocol_witnesses=[])
+    result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[], return_views=[], protocol_witnesses=[], reached_sources=[])
     if record.get('input_error'):
         result['coverage_gaps'].append(record['input_error'])
     if len(record.get('submitted_inputs', [])) != 1:
@@ -332,6 +332,8 @@ def program_report(record):
         schema_types = captured_functions(read(record['schema_input']))[0]['types'] if record.get('schema_input') else {}
         for function in functions:
             analysis = analyses[function['index']]
+            result['reached_sources'].extend(dict(function=function['function'],instruction=pc,source=location(function,pc))
+                                             for pc in function.get('executed',[]))
             from verifier.tools.componentizer.effects.bytecode import successors
             result['control_flow'].append(dict(function=function['function'],
                 nodes=[dict(instruction=pc, successors=successors(insn), call=function['calls'].get(pc))
@@ -436,8 +438,9 @@ def patch_lines(text):
 
 def changed_notes(before, after, changes):
     """Emitted-note deltas on mapped fix lines; this is not bug discovery."""
-    if any(report.get('log_truncated') or report.get('log_level') != 15 for report in (before, after)):
-        return dict(status='open', reason='complete level15 logs are required for emitted-note differences')
+    partial = any(report.get('log_truncated') for report in (before,after))
+    if any(report.get('log_level') != 15 for report in (before,after)) or (partial and not all(report.get('fixed_lines_reached') for report in (before,after))):
+        return dict(status='open', reason='level15 notes and fixed-line reach evidence on both halves are required')
     selected = []
     for side, report in (('before', before), ('after', after)):
         selected.append([site for site in report.get('sites', []) if site.get('fix_line_match', True) and any(
@@ -451,7 +454,7 @@ def changed_notes(before, after, changes):
         else:
             added.append(site)
     unknown = [site for report in (before, after) for site in report.get('sites', []) if not site.get('source')]
-    return dict(status='open' if unknown else 'observed', added=added, removed=removed, unmapped=unknown,
+    return dict(status='open' if unknown else 'observed_prefix' if partial or any(report.get('verdict') == 'rejected' for report in (before,after)) else 'observed', added=added, removed=removed, unmapped=unknown,
                 boundary='emitted notes on exact mapped diff lines; A deduplication and concrete bug causality remain separate')
 
 
@@ -510,7 +513,16 @@ def fix_note_task(task):
                    for side, rev in [('before', pair['commit'] + '^'), ('after', pair['commit'])]]
         a, gaps_a = align_fix_notes(before, changes, sources[0], 'before')
         b, gaps_b = align_fix_notes(after, changes, sources[1], 'after')
+        reach_a, reach_gaps_a = align_fix_notes(dict(before,sites=before.get('reached_sources',[])),changes,sources[0],'before')
+        reach_b, reach_gaps_b = align_fix_notes(dict(after,sites=after.get('reached_sources',[])),changes,sources[1],'after')
+        for report, reach in ((a,reach_a),(b,reach_b)):
+            report['fixed_lines_reached'] = [site['source'] for site in reach['sites'] if site.get('fix_line_match')]
+        if not a['fixed_lines_reached'] or not b['fixed_lines_reached']:
+            return dict(result,status='open',reason='the retained prefixes lack mapped fixed-line reach on both halves',
+                        fixed_lines_before=a['fixed_lines_reached'],fixed_lines_after=b['fixed_lines_reached'],
+                        source_alignment_gaps=reach_gaps_a+reach_gaps_b,added=[],removed=[])
         delta = changed_notes(a, b, changes)
+        delta.update(fixed_lines_before=a['fixed_lines_reached'],fixed_lines_after=b['fixed_lines_reached'])
         gaps = gaps_a + gaps_b
         if gaps:
             delta.update(status='open', source_alignment_gaps=gaps)
@@ -547,10 +559,11 @@ def fix_note_totals(rows):
     for row in rows:
         grouped.setdefault(str(row['pair']), []).append(row)
     positive = {pair for pair, variants in grouped.items() if any(
-        row['status'] == 'observed' and (row.get('added') or row.get('removed')) for row in variants)}
-    zero = {pair for pair, variants in grouped.items() if pair not in positive and all(row['status'] == 'observed' for row in variants)}
+        row['status'] in ('observed','observed_prefix') and (row.get('added') or row.get('removed')) for row in variants)}
+    zero = {pair for pair, variants in grouped.items() if pair not in positive and all(row['status'] in ('observed','observed_prefix') for row in variants)}
     return dict(requested_pairs=len(grouped), observed_delta_pairs=sorted(positive),
                 observed_zero_pairs=sorted(zero), open_pairs=sorted(set(grouped) - positive - zero),
+                prefix_only_pairs=sorted(pair for pair,variants in grouped.items() if any(row['status']=='observed_prefix' for row in variants)),
                 pairs_with_unresolved_variants=sorted(pair for pair, variants in grouped.items() if any(row['status'] != 'observed' for row in variants)),
                 boundary='one requested pair per primary category; unresolved-variant set can overlap observed witnesses; emitted notes, not discovered bugs')
 
@@ -843,7 +856,7 @@ def write_review(destination, result):
     for name, rows in [('versions', result['versions']), ('finding_causes', result.get('finding_causes', [])), ('fix_note_deltas', result.get('fix_note_deltas', []))] + [
             (name, [dict(image=p['image'], id=p['id'], **row) for p in result.get('programs', [])
                     for row in p.get(name, [])])
-            for name in ('sites', 'writes', 'stack_reads', 'return_views', 'protocol_events', 'protocol_witnesses')]:
+            for name in ('sites', 'writes', 'stack_reads', 'return_views', 'protocol_events', 'protocol_witnesses', 'reached_sources')]:
         keys = list(dict.fromkeys(key for row in rows for key in row))
         with (destination / (name + '.csv')).open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=keys or ['id', 'image'], lineterminator='\n')

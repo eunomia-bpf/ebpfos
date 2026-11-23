@@ -488,6 +488,9 @@ def provenance_controls():
     first['log_truncated'] = True
     assert changed_notes(first, last, edits)['status'] == 'open'
     rows.append(dict(case='site-partial-fix-log-is-open', result='pass', detail='partial log cannot establish absence of a note'))
+    first['fixed_lines_reached'] = last['fixed_lines_reached'] = [dict(file='unit.c',line=1)]
+    assert changed_notes(first,last,edits)['status'] == 'observed_prefix'
+    rows.append(dict(case='site-fixed-line-prefix-observation',result='pass',detail='reached fixed lines allow a bounded emitted-note observation; unfinished remainder stays separate'))
     return rows
 
 

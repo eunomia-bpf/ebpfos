@@ -2385,6 +2385,12 @@ and incomplete verbose records as distinct evidence.
 Its fix_note_deltas reader joins retained old/new reports to actual Git diff
 lines, requiring unique source-statement correspondence for projected debug
 coordinates and retaining missing/incomplete pair records.
+Reached-source records distinguish the static normalized listing from the
+prefix actually visited. Refusal/truncated prefixes can contribute bounded
+note observations when both fixed-line correspondences are available.
+The same reader recovers retained kernel logs and partial worker receipts
+from the existing serial archive framing, and lists causes for each earlier
+rejected/open legitimate comparison.
 [trace.py](../verifier/tools/componentizer/effects/trace.py) reads the frozen
 kernel's numeric normalized listing and source observations, keeping its
 expanded instruction indices separate from submitted ABI-marker indices.
