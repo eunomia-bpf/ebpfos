@@ -1,0 +1,13 @@
+{
+  "arms": 20,
+  "pairs": 10,
+  "successful": 20,
+  "paired_wall_ratio_median": 1.030368489341162,
+  "paired_wall_ratio_min": 0.9176221603681853,
+  "paired_wall_ratio_max": 1.1474541533080282,
+  "native_median_seconds": 4.2643769565,
+  "aot_median_seconds": 4.400062095,
+  "host_load_min": 6.53,
+  "host_load_max": 8.3,
+  "scope": "Installed GCC/make compile tracked libbpf userland inside unchanged Native/AOT boots. Shared-host paired wall ratios retain all arms. Kernel/toolchain/application executables remain as built."
+}

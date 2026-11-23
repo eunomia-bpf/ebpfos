@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "version": "baseline",
+      "components": 692,
+      "entries": 840,
+      "objects": 840,
+      "code_bytes": 35818264,
+      "native": 0,
+      "producer_failures": 2,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/baseline/files.json"
+    },
+    {
+      "version": "candidate",
+      "components": 692,
+      "entries": 447,
+      "objects": 447,
+      "code_bytes": 9714088,
+      "native": 0,
+      "producer_failures": 257,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate/files.json"
+    }
+  ],
+  "scope": "Successful producer outputs form partial packages. Producer failures are separate from native backend exceptions; whole-subsystem composition and live execution remain unestablished."
+}

@@ -1,0 +1,25 @@
+version,diagnostic,components
+baseline,component unit ABI mismatch: inode_init_owner,1
+baseline,component unit data type mismatch: __func__.ext4_map_blocks,1
+candidate,component unit ABI mismatch: mb_cache_entry_create,2
+candidate,component unit data type mismatch: .str.28,1
+candidate,component unit data type mismatch: init_user_ns,2
+candidate,component unit source type mismatch: __SCT__WARN_trap,15
+candidate,component unit source type mismatch: __SCT__tp_func_ext4_mballoc_discard,2
+candidate,component unit source type mismatch: _raw_read_lock,9
+candidate,component unit source type mismatch: _raw_spin_lock,56
+candidate,component unit source type mismatch: _raw_spin_lock_irq,3
+candidate,component unit source type mismatch: _raw_spin_lock_irqsave,55
+candidate,component unit source type mismatch: _raw_spin_trylock,16
+candidate,component unit source type mismatch: _raw_spin_unlock,5
+candidate,component unit source type mismatch: _raw_spin_unlock_irqrestore,24
+candidate,component unit source type mismatch: _raw_write_lock,9
+candidate,component unit source type mismatch: down_read,14
+candidate,component unit source type mismatch: down_read_trylock,1
+candidate,component unit source type mismatch: down_write,31
+candidate,component unit source type mismatch: down_write_trylock,1
+candidate,component unit source type mismatch: mutex_lock,6
+candidate,component unit source type mismatch: up_read,1
+candidate,component unit source type mismatch: up_write,2
+candidate,component unit: /workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate-units/absent/ext4_update_super.20087.bc: error: Could not open input file: No such file or directory,1
+candidate,component unit: /workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate-units/absent/init_once.20843.bc: error: Could not open input file: No such file or directory,1
