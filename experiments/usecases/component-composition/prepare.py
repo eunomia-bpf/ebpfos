@@ -599,7 +599,7 @@ def read_source_identities(tree,out,prefixes):
         report=str(report))))
 
 
-def diagnose_register_abi(tree, unit, functions, out):
+def diagnose_register_abi(tree, unit, functions, out, package=None):
     """Compare retained Source, ordinary LLVM promotion and the image ABI."""
     import shutil
     from runtime.link.pipeline import run
@@ -608,7 +608,10 @@ def diagnose_register_abi(tree, unit, functions, out):
     out.mkdir(parents=True, exist_ok=True)
     volume_before = shutil.disk_usage(out)
     source = out/'source.bc'
-    original = unit/'source.bc'
+    if package:
+        entries=json.loads((package/'entries.json').read_text())
+        original=Path(next(row['load_ir']for row in entries if row['target']==functions[0]))
+    else:original = unit/'source.bc'
     if original.exists():
         shutil.copyfile(original, source)
     else:
@@ -618,13 +621,15 @@ def diagnose_register_abi(tree, unit, functions, out):
         restore_retained([source],out/'restoration',jobs=os.cpu_count() or 1)
     projected = out/'source-register-abi.bc'
     promoted = out/'source-argpromotion.bc'
-    run(out, 'source-register-abi', [str(HOME/'llvm-bpf/bin/native-source-names'),
-        '--source-register-abi', str(source), str(projected), str(out/'projection.json')])
-    run(out, 'source-argpromotion', ['opt-18', '-passes=cgscc(argpromotion),verify',
-        str(projected), '-o', str(promoted)])
-    inputs = [('source', source), ('registers', projected), ('promoted', promoted),
-              ('image', tree/'inputs/linked-ir.preopt.bc'),
-              ('native-postopt', tree/'build/vmlinux.o.0.5.precodegen.bc')]
+    inputs=[('loaded-source',source),('native-postopt',tree/'build/vmlinux.o.0.5.precodegen.bc')]
+    if not package:
+        run(out, 'source-register-abi', [str(HOME/'llvm-bpf/bin/native-source-names'),
+            '--source-register-abi', str(source), str(projected), str(out/'projection.json')])
+        run(out, 'source-argpromotion', ['opt-18', '-passes=cgscc(argpromotion),verify',
+            str(projected), '-o', str(promoted)])
+        inputs = [('source', source), ('registers', projected), ('promoted', promoted),
+                  ('image', tree/'inputs/linked-ir.preopt.bc'),
+                  ('native-postopt', tree/'build/vmlinux.o.0.5.precodegen.bc')]
 
     def extract(item):
         label, path = item
@@ -752,6 +757,7 @@ def main():
     parser.add_argument('--source-units',type=Path)
     parser.add_argument('--diagnose-register-abi',action='store_true',help='compare retained TU argument promotion with the image, without changing production')
     parser.add_argument('--abi-function',action='append',help='function and caller names for retained ABI diagnosis')
+    parser.add_argument('--abi-package',type=Path,help='compare actual retained loaded IR against Native post-LTO, without applying another transformation')
     parser.add_argument('--qualify-register-abi',action='store_true',help='emit the diagnosed component through the existing producer for a focused Native guest')
     parser.add_argument('--qualify-native-formals',action='store_true',help='reuse retained Source/Native IR and qualify the unused-argument relocation repair')
     parser.add_argument('--abi-recipe',type=Path,help='existing image TU command recipe for the qualification')
@@ -764,8 +770,8 @@ def main():
     args = parser.parse_args()
     if args.diagnose_register_abi:
         if args.dry_run:
-            print(json.dumps(dict(source=str(args.source_units/'source.bc'),
-                functions=args.abi_function, image=str(args.tree/'inputs/linked-ir.preopt.bc'),
+            print(json.dumps(dict(source=str(args.abi_package or args.source_units),
+                functions=args.abi_function, image=str(args.tree/('build/vmlinux.o.0.5.precodegen.bc'if args.abi_package else'inputs/linked-ir.preopt.bc')),
                 image_build=False, component_compilation=args.qualify_register_abi or args.qualify_native_formals,
                 estimated_additional_bytes=(96 if args.qualify_register_abi or args.qualify_native_formals else 32)*1024**2)))
         else:
@@ -774,7 +780,7 @@ def main():
             elif args.qualify_register_abi:
                 qualify_register_abi(args.tree,args.abi_function,args.out,args.abi_recipe)
             else:
-                diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out)
+                diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out,args.abi_package)
         return
     if args.retain_runtime_package:
         retain_runtime_package(args.retain_runtime_package,args.out,dry_run=args.dry_run)

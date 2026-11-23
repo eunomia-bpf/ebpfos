@@ -23,7 +23,7 @@ $bb cp -r /kernel-tools/. /guestroot/src/kernel-tools/
 '''
 
 
-def guest_build(workload='libbpf'):
+def guest_build(workload='libbpf',force=False):
     prefix=['/bin/busybox','chroot','/guestroot']
     library=Path('/guestroot/build/libbpf.so')
     commands=[['/usr/bin/make','--output-sync=target','-j4',
@@ -43,6 +43,8 @@ def guest_build(workload='libbpf'):
         library=None
         commands=[['/usr/bin/node','/src/npm/bin/npm-cli.js','--prefix','/src/npm','--ignore-scripts','test','--',
                    '--no-coverage','--jobs=4']]
+    if force:
+        commands=[command[:1]+['--always-make']+command[1:]if command[0]=='/usr/bin/make'else command for command in commands]
     commands=[prefix+command for command in commands]
     started=time.monotonic_ns()
     with Path('/output/build.log').open('a') as log:

@@ -8,6 +8,7 @@ import argparse
 import ctypes as C
 import json
 import os
+import subprocess
 from pathlib import Path
 import time
 
@@ -33,6 +34,89 @@ def loaded(path):
 def checked(value,what):
     if value<0:raise OSError(C.get_errno(),what)
     return value
+
+
+def entry_segments(args):
+    """Reuse a complete loaded graph; alternate global default/upstream policies."""
+    lib=C.CDLL(str(args.library),use_errno=True)
+    for name in ('bpf_link_get_fd_by_id','bpf_prog_get_fd_by_id','bpf_map_get_fd_by_id'):
+        getattr(lib,name).argtypes=[C.c_uint32]
+    lib.rt_kernel_rule_query_program.argtypes=[C.c_char_p,C.c_uint64,C.c_uint32,C.c_void_p,C.c_uint32]
+    lib.rt_kernel_rule_link.argtypes=[C.c_int,C.POINTER(Version),C.c_uint32,C.c_int]
+    lib.rt_kernel_rule_update.argtypes=[C.c_int,C.c_int,C.c_int]
+    lib.rt_component_link_detach.argtypes=[C.c_int]
+    lib.rt_component_rule_info.argtypes=[C.c_int,C.POINTER(C.c_uint64),C.POINTER(C.c_uint32),C.POINTER(C.c_uint32)]
+    inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','link','show']))
+    original=next(row for row in inventory if row.get('type')=='entry' and
+        any(p['pid']==os.getppid() for p in row.get('pids',[])))
+    args.result.with_name('segment-bootstrap-link.json').write_text(json.dumps(original,indent=2)+'\n')
+    opened=[];link=-1;result={}
+    marker=args.marker.open('w',buffering=1)
+    def emit(event,index,variant):
+        marker.write(f'CS2_SEGMENT {event} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
+    try:
+        functions=[]
+        for row in original['members']:
+            fd=checked(lib.bpf_prog_get_fd_by_id(row['prog_id']),'retained program');opened.append(fd)
+            functions.append(Function(0,row['target_btf_id'],fd))
+        maps=[]
+        for identity in original['operations_ids']:
+            fd=checked(lib.bpf_map_get_fd_by_id(identity),'retained operations map');opened.append(fd);maps.append(fd)
+        array=(Function*len(functions))(*functions);operations=(C.c_int*len(maps))(*maps)
+        version=Version(len(maps),0,C.addressof(operations),len(functions),0,C.addressof(array),0)
+        bootstrap=checked(lib.bpf_link_get_fd_by_id(original['id']),'bootstrap link');opened.append(bootstrap)
+        checked(lib.rt_component_link_detach(bootstrap),'restore image before segment zero')
+        policies=[]
+        for selection in (0,1):
+            fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'global selection policy')
+            opened.append(fd);policies.append(fd)
+        link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,0),'prepared global graph')
+        if args.ready_file:args.ready_file.write_text('ready\n')
+        if args.go_file:
+            while not args.go_file.exists():time.sleep(.01)
+        transitions=[];selections=[];current=0
+        for index in range(args.switches+1):
+            selected=index%2;variant='upstream'if selected else'image'
+            if index:
+                begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[selected],policies[current])
+                transitions.append(dict(index=index,selection=selected,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
+                args.result.write_text(json.dumps(dict(functions=len(functions),operations=len(maps),transitions=transitions),indent=2)+'\n')
+                checked(rc,'global policy update');current=selected
+            epoch=C.c_uint64();count=C.c_uint32();policy=C.c_uint32()
+            rc=lib.rt_component_rule_info(link,C.byref(epoch),C.byref(count),C.byref(policy))
+            selections.append(dict(segment=index,variant=variant,returncode=rc,epoch=epoch.value,versions=count.value,policy_program_id=policy.value))
+            emit('begin',index,variant)
+            time.sleep(args.segment_seconds)
+            emit('end',index,variant)
+        result.update(functions=len(functions),operations=len(maps),transitions=transitions,selections=selections,
+                    component_loads=1,policy_loads=2,segments=args.switches+1)
+        return result
+    finally:
+        if link>=0:
+            result['detach_returncode']=lib.rt_component_link_detach(link)
+            result['detach_errno']=C.get_errno()if result['detach_returncode']<0 else 0
+            os.close(link)
+        for fd in reversed(opened):os.close(fd)
+        args.result.write_text(json.dumps(result,indent=2)+'\n')
+        marker.close()
+
+
+def build_loop(args):
+    from importlib import import_module
+    workload=import_module('compile-workload')
+    iteration=0
+    with Path('/output/segment-builds.jsonl').open('w',buffering=1)as log:
+        while not Path('/output/segment-workloads-stop').exists():
+            begin=time.monotonic_ns();rc=workload.guest_build(force=True)
+            metrics=json.loads(Path('/output/build-metrics.json').read_text())
+            log.write(json.dumps(dict(iteration=iteration,begin_ns=begin,end_ns=time.monotonic_ns(),metrics=metrics))+'\n')
+            Path('/output/build-metrics.json').rename('/output/build-metrics-'+str(iteration)+'.json')
+            for name in ('build-elf.txt','build.done'):
+                source=Path('/output')/name
+                if source.exists():source.rename('/output/'+name+'-'+str(iteration))
+            iteration+=1
+            if rc:return rc
+    return 0
 
 
 def run(args):
@@ -98,7 +182,15 @@ def run(args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in ('library','a-plan','a-log','b-plan','b-log','cgroup'):
-        parser.add_argument('--'+name,type=Path,required=True)
+        parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--entry-segments',action='store_true')
+    parser.add_argument('--build-loop',action='store_true')
+    parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
+    parser.add_argument('--switches',type=int,default=10)
+    parser.add_argument('--segment-seconds',type=float,default=30)
+    parser.add_argument('--result',type=Path,default=Path('/output/segment-controller.json'))
+    parser.add_argument('--ready-file',type=Path)
+    parser.add_argument('--go-file',type=Path)
     parser.add_argument('--marker',type=Path,default=Path('/sys/kernel/tracing/trace_marker'))
     parser.add_argument('--cycles',type=int,default=2000)
     parser.add_argument('--hold-ms',type=float,default=20)
@@ -107,9 +199,14 @@ def main():
     args=parser.parse_args()
     if args.cycles<0 or args.hold_ms<0 or args.fixed_seconds<0:parser.error('nonnegative cycles/hold/control duration required')
     if args.dry_run:
-        print(json.dumps(dict(cycles=args.cycles,transitions=2*args.cycles,version_record_bytes=C.sizeof(Version),
+        print(json.dumps(dict(cycles=args.cycles,transitions=args.switches if args.entry_segments else 2*args.cycles,
+            segments=args.switches+1 if args.entry_segments else None,version_record_bytes=C.sizeof(Version),
             function_record_bytes=C.sizeof(Function),build=False,guest_syscalls=False)))
-    else:print(json.dumps(run(args)))
+    elif args.build_loop:raise SystemExit(build_loop(args))
+    else:
+        result=entry_segments(args)if args.entry_segments else run(args)
+        if args.entry_segments:args.result.write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result))
 
 
 if __name__=='__main__':main()

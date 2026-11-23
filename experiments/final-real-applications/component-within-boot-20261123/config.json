@@ -1,0 +1,133 @@
+{
+  "kernel": "c6426300d8",
+  "switches": 10,
+  "segments": 11,
+  "segment_seconds": 30,
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "guest_memory_mib": 2048,
+  "arms": [
+    {
+      "component": "virtio-net",
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-virtio-net-within-boot-aot",
+        "--image",
+        "aot",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--within-boot-switches",
+        "10",
+        "--segment-seconds",
+        "30"
+      ],
+      "status": "prepared",
+      "after_successful_completed_gap": 2411
+    },
+    {
+      "component": "virtio-net",
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-virtio-net-within-boot-native",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--within-boot-switches",
+        "10",
+        "--segment-seconds",
+        "30"
+      ],
+      "status": "prepared",
+      "after_successful_completed_gap": 2411
+    },
+    {
+      "component": "ext4",
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-within-boot-aot",
+        "--image",
+        "aot",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--within-boot-switches",
+        "10",
+        "--segment-seconds",
+        "30",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4"
+      ],
+      "status": "prepared",
+      "after_successful_completed_gap": 2411
+    },
+    {
+      "component": "ext4",
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-within-boot-native",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2381",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--within-boot-switches",
+        "10",
+        "--segment-seconds",
+        "30",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4"
+      ],
+      "status": "Native2410 writer ABI diagnosis first",
+      "after_successful_completed_gap": 2411
+    }
+  ],
+  "per_boot_references": [
+    "../ext4-runtime-20261123/paired-comparisons.csv",
+    "../virtio-ten-pairs-20261123/comparisons.csv"
+  ],
+  "estimated_workspace_additional_bytes": 800000000,
+  "estimated_node_payload_peak_bytes": 5000000000
+}

@@ -1,5 +1,6 @@
 """Continuous HTTP/Redis traffic over real virtio NICs and component versions."""
 import argparse
+import bisect
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
@@ -24,7 +25,135 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.applications import SETUP, require_static_binary, measurement_files, observed_launch
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
-from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script
+from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script, host_snapshot
+
+
+def segment_windows(events):
+    windows={}
+    for event in events:
+        if event['phase']not in ('segment_begin','segment_end'):continue
+        row=windows.setdefault(event['segment'],dict(segment=event['segment'],variant=event['variant']))
+        row[event['phase'].split('_')[1]]=event
+    return [windows[key]for key in sorted(windows)]
+
+
+def group_segments(observations,events):
+    windows=[r for r in segment_windows(events)if 'begin'in r and'end'in r]
+    starts=[r['begin']['host_monotonic'] for r in windows];result={}
+    for start,done in observations:
+        index=bisect.bisect_right(starts,start/1e9)-1
+        if index>=0 and start/1e9<windows[index]['end']['host_monotonic']:
+            result.setdefault(str(windows[index]['segment']),[]).append((start,done))
+    return result
+
+
+def within_boot_results(out,clients,events,switches,requested_seconds=30):
+    """Keep every planned segment and all adjacent pairs, including missing data."""
+    windows={r['segment']:r for r in segment_windows(events)};rows=[];pairs=[]
+    host_samples=[json.loads(line)for line in(out/'host-contention.jsonl').read_text().splitlines()]
+    series=[('http','selected'),('http','peer'),('redis','selected')]
+    if any(r['kind']=='redis-get'for r in clients):series.append(('redis-get','selected'))
+    for index in range(switches+1):
+        window=windows.get(index,{});begin=window.get('begin',{});end=window.get('end',{})
+        seconds=end.get('host_monotonic',0)-begin.get('host_monotonic',0)if begin and end else None
+        a,b=begin.get('snapshot',{}),end.get('snapshot',{})
+        first={r['tid']:r for r in a.get('vcpus',[])if 'schedstat'in r}
+        delays=[r['schedstat'][1]-first[r['tid']]['schedstat'][1]for r in b.get('vcpus',[])
+                if r['tid']in first and'schedstat'in r]
+        context=dict(segment=index,variant=window.get('variant','upstream'if index%2 else'image'),
+            observed=bool(begin and end),requested_seconds=requested_seconds,seconds=seconds,host_load1_begin=a.get('loadavg','').split(' ')[0],
+            host_load1_end=b.get('loadavg','').split(' ')[0],vcpu_wait_ms=sum(delays)/1e6 if delays else None,
+            readable_vcpus=len(delays),begin_host_ns=int(begin['host_monotonic']*1e9)if begin else None,
+            end_host_ns=int(end['host_monotonic']*1e9)if end else None)
+        loads=[float(r['loadavg'].split()[0])for r in host_samples if 'loadavg'in r and begin and end and
+               begin['host_monotonic']<=r['monotonic_ns']/1e9<=end['host_monotonic']]
+        context.update(host_load1_max=max(loads)if loads else None,host_samples=len(loads))
+        for kind,side in series:
+            samples=[value for r in clients if r['kind']==kind and r['side']==side
+                     for value in r.get('segment_samples',{}).get(str(index),[])]
+            latencies=sorted(done-start for start,done in samples)
+            rows.append(dict(**context,application=kind,side=side,requests=len(samples)if seconds else None,
+                throughput=len(samples)/seconds if seconds else None,
+                p99_ms=latencies[math.ceil(.99*len(latencies))-1]/1e6 if latencies else None,
+                median_ms=statistics.median(latencies)/1e6 if latencies else None,
+                max_ms=max(latencies)/1e6 if latencies else None,
+                completions_after_end=sum(done/1e9>end['host_monotonic']for _,done in samples)if end else None))
+    for index in range(switches):
+        for kind,side in series:
+            adjacent=[r for r in rows if r['segment']in (index,index+1)and r['application']==kind and r['side']==side]
+            arms={r['variant']:r for r in adjacent};image,upstream=arms['image'],arms['upstream']
+            pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,
+                order='-'.join(r['variant']for r in adjacent),application=kind,side=side,
+                throughput_upstream_over_image=upstream['throughput']/image['throughput']if image['throughput']and upstream['throughput']is not None else None,
+                p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image['p99_ms']and upstream['p99_ms']is not None else None))
+    for name,data in [('segments',rows),('adjacent-pairs',pairs)]:
+        with(out/(name+'.csv')).open('w')as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(data[0]));writer.writeheader();writer.writerows(data)
+    summary=dict(planned_segments=switches+1,observed_complete_segments=sum('begin'in r and'end'in r for r in windows.values()),
+        planned_adjacent_pairs=switches,ratios={},scope='Adjacent pairs share segments; not independent replicates. Requests are assigned by issue time and late completions retained. Host-received UART boundaries have scheduling uncertainty.')
+    for kind,side in series:
+        for metric in ['throughput_upstream_over_image','p99_upstream_over_image']:
+            values=[r[metric]for r in pairs if r['application']==kind and r['side']==side and r[metric]is not None]
+            summary['ratios'][kind+'_'+side+'_'+metric]=dict(observed=len(values),median=statistics.median(values)if values else None,min=min(values)if values else None,max=max(values)if values else None)
+    (out/'within-boot-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
+def within_boot_guest_results(out,events):
+    """Add the same libbpf task and pgbench transaction logs to segment rows."""
+    path=out/'segments.csv'
+    with path.open()as stream:rows=list(csv.DictReader(stream))
+    windows=segment_windows(events);groups={};parse_errors=[]
+    guest=out/'guest'
+    for source in guest.glob('segment-pgbench.*.gz'):
+        with gzip.open(source,'rt')as stream:
+            for line_number,line in enumerate(stream,1):
+                fields=line.split()
+                try:stamp=int(fields[4])*10**9+int(fields[5])*1000;latency=float(fields[2])/1000
+                except (ValueError,IndexError):parse_errors.append(dict(file=source.name,line=line_number,text=line.strip()));continue
+                for window in windows:
+                    if 'begin'in window and'end'in window and window['begin']['guest_realtime_ns']<=stamp<window['end']['guest_realtime_ns']:
+                        groups.setdefault(('postgres',window['segment']),[]).append(latency);break
+    source=guest/'segment-builds.jsonl.gz'
+    if source.exists():
+        with gzip.open(source,'rt')as stream:
+            for line in stream:
+                build=json.loads(line)
+                for window in windows:
+                    if 'begin'in window and'end'in window and window['begin']['guest_monotonic_ns']<=build['begin_ns']<window['end']['guest_monotonic_ns']:
+                        groups.setdefault(('build',window['segment']),[]).append(build['metrics']['wall_ns']/1e6);break
+    for application in ('postgres','build'):
+        for index in range(max((int(r['segment'])for r in rows),default=-1)+1):
+            reference=next(r for r in rows if int(r['segment'])==index)
+            row={key:value for key,value in reference.items()if key not in ['requests','throughput','p99_ms','median_ms','max_ms','completions_after_end']}
+            values=sorted(groups.get((application,index),[]));seconds=float(reference['seconds'])if reference['seconds']else None
+            row.update(application=application,side='selected',requests=len(values)if seconds else None,
+                throughput=len(values)/seconds if seconds else None,p99_ms=values[math.ceil(.99*len(values))-1]if values else None,
+                median_ms=statistics.median(values)if values else None,max_ms=max(values)if values else None,completions_after_end=None)
+            rows.append(row)
+    with path.open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    pairs=[]
+    for index in range(max((int(r['segment'])for r in rows),default=0)):
+        for application in ('postgres','build'):
+            adjacent=[r for r in rows if int(r['segment'])in(index,index+1)and r['application']==application]
+            arms={r['variant']:r for r in adjacent};image,upstream=arms['image'],arms['upstream']
+            pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,order='-'.join(r['variant']for r in adjacent),
+                application=application,side='selected',throughput_upstream_over_image=upstream['throughput']/image['throughput']if image['throughput']else None,
+                p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image['p99_ms']and upstream['p99_ms']is not None else None,
+                median_upstream_over_image=upstream['median_ms']/image['median_ms']if image['median_ms']and upstream['median_ms']is not None else None))
+    with(out/'guest-adjacent-pairs.csv').open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
+    (out/'guest-segment-observations.json').write_text(json.dumps(dict(parse_errors=parse_errors,
+        assignment='pgbench logged realtime timestamps; builds by guest monotonic start, entire task duration retained',
+        build_force='make --always-make in the one guest output directory; no output cleaning'),indent=2)+'\n')
+    summary=json.loads((out/'within-boot-summary.json').read_text())
+    for application in ('postgres','build'):
+        for metric in ['throughput_upstream_over_image','p99_upstream_over_image','median_upstream_over_image']:
+            values=[r[metric]for r in pairs if r['application']==application and r[metric]is not None]
+            summary['ratios'][application+'_'+metric]=dict(observed=len(values),median=statistics.median(values)if values else None,min=min(values)if values else None,max=max(values)if values else None)
+    summary['guest_log_parse_errors']=len(parse_errors)
+    (out/'within-boot-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 
 
 class Redis:
@@ -89,6 +218,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
         else:
             client = Redis(port)
             if client.command('PING') != b'PONG': raise ValueError('Redis warmup failed')
+            if kind=='redis-get':result['expected']={f'cs2:read:{index}:{i}':('r'*256).encode()for i in range(1000)}
         barrier.wait(timeout=30)
         previous = time.perf_counter_ns()
         observations=[]
@@ -100,6 +230,9 @@ def worker(kind, side, port, index, barrier, window, stop, out):
                 if (response.status != 200 or body != b'x'*4096 or response.will_close or
                     response.getheader('X-CS2-Connection') != identity or client.sock is not original_socket):
                     raise ValueError('HTTP connection identity or payload changed')
+            elif kind=='redis-get':
+                key=f'cs2:read:{index}:{result["requests"]%1000}'
+                if client.command('GET',key)!=b'r'*256:raise ValueError('Redis GET payload changed')
             else:
                 sequence = result['requests']
                 key = f'cs2:writer:{index}:{sequence % 1000}'
@@ -112,7 +245,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             result['buckets'].setdefault(bucket, []).append(done-start)
             result['max_response_gap_ns'] = max(result['max_response_gap_ns'], done-previous)
             previous = done; result['requests'] += 1
-        if window.get('measured_window'):
+        if window.get('measured_window') and not window.get('segmented'):
             result['total_requests']=result['requests'];result['buckets']={}
             result['switch_window_max_response_gap_ns']=result['max_response_gap_ns']
             begin=window.get('measured_start',float('inf'));end=window.get('measured_end',0)
@@ -124,6 +257,9 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             for start,done in timed:
                 bucket=int(done/1e9-begin);result['buckets'].setdefault(bucket,[]).append(done-start)
             result['requests_after_rollback']=sum(done/1e9>=window.get('rollback_at',float('inf'))for start,done in observations)
+        if window.get('segmented'):
+            result['segment_samples']=group_segments(observations,window['events'])
+        if window.get('measured_window'):
             raw=out/f'latencies-{kind}-{side}-{index}.json.gz'
             raw.write_bytes(gzip.compress(json.dumps(observations).encode()))
             result['raw_latencies']=raw.name
@@ -142,7 +278,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
 
 
 def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None,
-                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5):
+                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5,within_boot=False,switches=10):
     replica_log = (out/'replica.log').open('wb')
     replica = subprocess.Popen([str(applications/'redis-server'),'--bind','127.0.0.1','--port',str(ports['replica']),
         '--save','','--appendonly','no','--replicaof','127.0.0.1',str(ports['redis']),
@@ -168,23 +304,32 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             time.sleep(.1)
         if not ready: raise RuntimeError('replica startup/synchronization failed')
         before = info(master, 'stats'); replication_before = info(slave, 'replication')
-        window = dict(measured_window=measured_window,continuous=measured_window)
+        if within_boot:
+            for worker_index in range(4):
+                for offset in range(0,1000,100):
+                    values=[part for i in range(offset,offset+100)for part in(f'cs2:read:{worker_index}:{i}','r'*256)]
+                    master.command('MSET',*values)
+        window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events)
         def start_window():
             start = time.monotonic(); window.update(start=start, end=start+seconds)
             if started_callback:
                 started_callback()
-        barrier = threading.Barrier(13, action=start_window)
-        with ThreadPoolExecutor(max_workers=12) as pool:
+        barrier = threading.Barrier(17 if within_boot else 13, action=start_window)
+        with ThreadPoolExecutor(max_workers=16 if within_boot else 12) as pool:
             futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,out)
                        for side in ('selected','peer') for i in range(4)]
             futures += [pool.submit(worker,'redis','selected',ports['redis'],i,barrier,window,stop,out) for i in range(4)]
+            if within_boot:futures += [pool.submit(worker,'redis-get','selected',ports['redis'],i,barrier,window,stop,out)for i in range(4)]
             startup_error = None
             try: barrier.wait(timeout=30)
             except threading.BrokenBarrierError as error:
                 startup_error = repr(error)
                 window.setdefault('start', time.monotonic())
                 window.setdefault('end', window['start'])
-            if measured_window and startup_error is None:
+            if within_boot and startup_error is None:
+                while not stop.is_set()and not any(e['phase']=='upgrade_done'for e in phase_events):time.sleep(.01)
+                window.update(continuous=False,end=time.monotonic())
+            elif measured_window and startup_error is None:
                 warm_started=window['start']
                 while not stop.is_set():
                     live=next((e for e in phase_events or [] if e['phase']=='live'),None)
@@ -227,7 +372,8 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                 timeline.setdefault((r['kind'],r['side'],second),[]).extend(latencies)
         with (out/'timeline.csv').open('w') as stream:
             writer = csv.writer(stream); writer.writerow(('application','device','second','phase','completed','p50_ms','p99_ms','max_ms'))
-            for kind,side in [('http','selected'),('http','peer'),('redis','selected')]:
+            series=[('http','selected'),('http','peer'),('redis','selected')]+([('redis-get','selected')]if within_boot else[])
+            for kind,side in series:
                 last = max((key[2] for key in timeline if key[:2]==(kind,side)), default=-1)
                 for second in range(max(math.ceil(seconds),last+1)):
                     values = sorted(timeline.get((kind,side,second),[]))
@@ -238,13 +384,15 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                     phase = begin if begin == end else 'transition'
                     writer.writerow((kind,side,second,phase if second<seconds else 'drain',len(values),statistics.median(values)/1e6 if values else '',
                         values[max(0,math.ceil(.99*len(values))-1)]/1e6 if values else '',max(values)/1e6 if values else ''))
-        for r in results: r.pop('buckets'); r.pop('expected')
+        segment_summary=within_boot_results(out,results,phase_events,switches,seconds/(switches+1))if within_boot else None
+        for r in results:r.pop('buckets');r.pop('expected');r.pop('segment_samples',None)
         report = dict(baseline_only=True, upgrade_executed=False, passed=passed, seconds=seconds,
             ports=ports, connections=results, errors=errors, startup_error=startup_error,
             late_completions=sum(len(v) for key,v in timeline.items() if key[2]>=seconds), keys_checked=len(keys), mismatched_keys=mismatches,
             replication_sync_delta=sync_delta, replica_before=replication_before, replica_after=replication_after,
             http_continuity_failures=sum(bool(r['errors']) for r in results if r['kind']=='http'))
         if measured_window:report['measurement_window']=window
+        if within_boot:report['within_boot']=segment_summary
         (out/'host-results.json').write_text(json.dumps(report,indent=2)+'\n')
         return report
     finally:
@@ -409,6 +557,59 @@ upgrade_pid=$!
 '''
 
 
+def segmented_publication_script(a):
+    return '''(
+while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
+/image-link --result /output/tx-1-1.json --jit-metadata /switch/image.tsv -- \\
+ /usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console \\
+ --segment-seconds '''+str(a.segment_seconds)+''' --switches '''+str(a.within_boot_switches)+(' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else'')+''' > /output/link-1-1.log 2>&1 &
+loader_pid=$!
+'''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
+monitor_pid=$!
+$bb tail -n +1 -F /output/link-1-1.log > /dev/console &
+tail_pid=$!
+set +e
+'''+('''while [ ! -e /output/segment-ready ] && kill -0 "$loader_pid" 2>/dev/null; do $bb sleep .05; done
+'''+segment_database(a)[1].replace('-T330 ','-T'+str(int(a.seconds*2+30))+' ').replace('/tmp/pgbench','/output/segment-pgbench')+''' &
+segment_pg_pid=$!
+/usr/bin/python3.12 /segment-control.py --build-loop > /output/segment-build-loop.stdout 2>/output/segment-build-loop.stderr &
+segment_build_pid=$!
+$bb touch /output/segment-workloads-ready
+'''if a.build_data_disk else'')+'''
+wait "$loader_pid"
+echo $? > /output/segment-loader.rc
+kill "$monitor_pid" "$tail_pid" 2>/dev/null
+'''+('''$bb touch /output/segment-workloads-stop
+wait "$segment_build_pid"
+echo $? > /output/segment-build-loop.rc
+kill -INT "$segment_pg_pid"
+wait "$segment_pg_pid"
+echo $? > /output/segment-pgbench.rc
+pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /tmp/pg/socket -U postgres postgres > /output/segment-pg-check.txt 2>/output/segment-pg-check.stderr
+echo $? > /output/segment-pg-check.rc
+su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/segment-pg-stop.txt 2>&1
+'''if a.build_data_disk else'')+'''
+snapshot rollback-1
+$bb touch /output/upgrade-done
+echo CS2_UPGRADE_DONE > /dev/console
+) &
+upgrade_pid=$!
+'''
+
+
+def segment_database(a):
+    from experiments.perf.attribution.applications import application_launch
+    database=application_launch(('database',),'postgres',5,330,1000000)[len(SETUP):]
+    timed=next(line for line in database.splitlines()if line.startswith('pgbench ')and'/output/database.txt'in line)
+    before=database.split(timed,1)[0]
+    return before,timed
+
+
+def segment_build_setup(a):
+    from experiments.perf.attribution.compilation import DISK_SETUP
+    return DISK_SETUP.replace('/dev/vda','/dev/vdb')+segment_database(a)[0]
+
+
 def configured_launch(a):
     script=launch()
     if a.workload_disk:
@@ -449,8 +650,13 @@ done
             captures={moment:loader_capture_command(a.package.parent.name,a.image,a.run,moment,
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
                 '$1-$2' if moment=='live' else '$round-$rule') for moment in ('before','live','rollback')}
+        if getattr(a,'within_boot_switches',0):
+            setup=segment_build_setup(a)if a.build_data_disk else''
+            publication=segmented_publication_script(a)
+        else:
+            setup='';publication=publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False))
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False)))
+            setup+'echo CS2_NETWORK_READY > /dev/console\n'+publication)
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
     else:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
@@ -606,7 +812,12 @@ def main():
     parser.add_argument('--pairs',type=int,default=0,help='alternating original-image/upstream windows per image')
     parser.add_argument('--retire-completed',action='store_true',help='retire successful arm launch caches; preserve all captured outputs')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
+    parser.add_argument('--segment-seconds',type=float,default=30)
+    parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
     a=parser.parse_args()
+    if a.within_boot_switches:
+        a.measured_window=True;a.seconds=(a.within_boot_switches+1)*a.segment_seconds
     if a.retire_completed:
         from tools.kvm_guest import retire_launch_payload
         root=a.tree/'raw/driver-upgrade'/a.run
@@ -642,6 +853,17 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(require_static_binary,[a.applications/n for n in names]))
     files={'usr/local/bin/'+n:a.applications/n for n in names}
     files.update(measurement_files(a.tree,out))
+    if a.within_boot_switches:
+        from tools.toolchain import HOME
+        from experiments.perf.attribution.applications import runtime_dependencies
+        files.update({'segment-control.py':ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py',
+                      'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
+                      'usr/local/bin/bpftool':a.tree/'build/tools/bpf/bpftool/bpftool'})
+        files.update(runtime_dependencies({k:v for k,v in files.items()if k.endswith('.so')or k.endswith('/bpftool')},()))
+        if a.build_data_disk:
+            from experiments.perf.attribution.compilation import stage_files
+            from experiments.perf.attribution.applications import application_files
+            files.update(stage_files());files.update(application_files(a.applications,('database',),'postgres',postgres_tools=('pg_amcheck',)))
     if a.measured_window and a.package:
         from experiments.perf.attribution.applications import runtime_dependencies
         tracing={'usr/local/bin/strace':Path(shutil.which('strace'))}
@@ -672,11 +894,17 @@ def main():
     options=['-cpu',a.cpu] if a.cpu else []
     diagnostic_directory=tempfile.TemporaryDirectory(prefix='nic-publication-',dir='/var/tmp') if a.publication_diagnostic else None
     diagnostic_worker=None;diagnostic_rips=[];diagnostic_records=[];diagnostic_errors={}
-    if diagnostic_directory:
+    segment_directory=tempfile.TemporaryDirectory(prefix='nic-segments-',dir='/var/tmp')if a.within_boot_switches else None
+    if segment_directory:
+        qmp=Path(segment_directory.name)/'qmp.sock';options+=['-qmp',f'unix:{qmp},server=on,wait=off']
+    elif diagnostic_directory:
         qmp=Path(diagnostic_directory.name)/'qmp.sock'
         options+=['-qmp',f'unix:{qmp},server=on,wait=off']
     if a.workload_disk:
         options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
+    if a.build_data_disk:
+        from experiments.perf.attribution.compilation import disk_args
+        options+=disk_args(a.build_data_disk)
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
         forward=f'hostfwd=tcp:127.0.0.1:{ports[side]}-10.{network}.0.15:8080'
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'
@@ -694,14 +922,22 @@ def main():
         observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
             **{field+'_offset':offsets['task_struct.'+field] for field in ('comm','pid','tgid')})
         options+=['-gdb',f'unix:{observer_jit.path},server=on,wait=off']
-    processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; thread=None; stop=threading.Event();started=threading.Event()
+    processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; pinned=[];thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
         nonlocal thread,diagnostic_worker
+        if a.within_boot_switches and not pinned:
+            from tools.kvm_guest.memory import pin_vcpus
+            pinned.extend(pin_vcpus(qmp,[0,1,2,3]));(out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
         seen.extend(data)
         phase_bytes.extend(data)
         while b'\n' in phase_bytes:
             line,_,tail=phase_bytes.partition(b'\n');phase_bytes[:]=tail
-            if line.startswith(b'CS2_SWITCH '):
+            if line.startswith(b'CS2_SEGMENT '):
+                fields=line.decode().split()
+                phase_events.append(dict(phase='segment_'+fields[1],segment=int(fields[2]),variant=fields[3],
+                    guest_monotonic_ns=int(fields[4]),guest_realtime_ns=int(fields[5]),host_monotonic=time.monotonic(),snapshot=host_snapshot(pinned)))
+                (out/'upgrade-markers.json').write_text(json.dumps(phase_events,indent=2)+'\n')
+            elif line.startswith(b'CS2_SWITCH '):
                 fields=line.decode(errors='replace').split()
                 phase_events.append(dict(host_monotonic=time.monotonic(),phase=fields[1],guest_message=line.decode(errors='replace')))
                 (out/'upgrade-markers.json').write_text(json.dumps(phase_events,indent=2)+'\n')
@@ -720,6 +956,7 @@ def main():
                 observer_jit.end()
                 process.stdin.write(('CS2_WITNESS_RELEASE '+' '.join(fields)+'\n').encode());process.stdin.flush()
             elif line.startswith(b'CS2_UPGRADE_DONE'):
+                if a.within_boot_switches:phase_events.append(dict(phase='upgrade_done',host_monotonic=time.monotonic()))
                 if observer_jit:
                     observer_jit.close()
                 process.stdin.write(b'CS2_UPGRADE_COMPLETE\n');process.stdin.flush()
@@ -731,7 +968,7 @@ def main():
                 def finish_window():
                     process.stdin.write(b'CS2_MEASUREMENT_DONE\n');process.stdin.flush()
                 try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started,
-                    a.measured_window,bool(a.package),finish_window,a.switch_hold)
+                    a.measured_window,bool(a.package),finish_window,a.switch_hold,bool(a.within_boot_switches),a.within_boot_switches)
                 except Exception as error:
                     state['error']=repr(error); (out/'host-error.json').write_text(json.dumps(state)+'\n')
                 finally:
@@ -739,12 +976,13 @@ def main():
                     except (OSError,ValueError): pass
             thread=threading.Thread(target=run,daemon=True);thread.start()
         del seen[:-128]
-    observer=threading.Thread(target=observe_host,args=(out,[],started,stop))
+    observer=threading.Thread(target=observe_host,args=(out,pinned,started,stop))
     observer.start()
+    payload_directory=tempfile.TemporaryDirectory(prefix='segment-payload-',dir='/var/tmp')if a.within_boot_switches else None
     try:
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
               memory_mib=a.memory_mib,cpus=4,timeout_seconds=max(180,a.seconds+120),on_serial=callback,
-              extra_qemu_args=options,retire_staging=True,staging_root=out/'staging')
+              extra_qemu_args=options,retire_staging=True,staging_root=Path(payload_directory.name)if payload_directory else out/'staging')
     finally:
         stop.set()
         if diagnostic_worker:diagnostic_worker.join()
@@ -752,6 +990,8 @@ def main():
             (out/'publication-samples.json').write_text(json.dumps(dict(rips=diagnostic_rips,
                 records=diagnostic_records,diagnostics=diagnostic_errors),indent=2)+'\n')
             diagnostic_directory.cleanup()
+        if segment_directory:segment_directory.cleanup()
+        if payload_directory:payload_directory.cleanup()
         observer.join()
         if observer_jit:
             observer_jit.save()
@@ -771,6 +1011,7 @@ def main():
             (out/'host-error.json').write_text(json.dumps(state, default=str)+'\n')
     if state.get('error') or not state.get('report',{}).get('passed'): raise ValueError('CS2 network baseline failed; raw retained')
     if gzip.decompress((out/'guest/complete.gz').read_bytes()).strip()!=b'baseline-complete': raise ValueError('guest incomplete')
+    if a.within_boot_switches and a.build_data_disk:within_boot_guest_results(out,phase_events)
     devices={}
     for side in ('selected','peer'):
         driver=gzip.decompress((out/f'guest/{side}-driver-after.gz').read_bytes()).decode()
@@ -794,12 +1035,21 @@ def main():
                 untimed_body_observer=a.witness,
                 passed=True,raw=str(out),devices=devices,
                 host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
+    if a.within_boot_switches:
+        result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
+        result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None
+        result['workload_status']={name:(gzip.decompress((out/'guest'/(name+'.gz')).read_bytes()).decode().strip()
+            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc']}
+        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc']if result['workload_status'][name]is not None]
+        result['controller_returncode']=next((rc for rc in statuses if rc),0)
+        result['passed']=result['passed']and result['controller_returncode']==0
     if a.measured_window:
         (out/'result.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
         print(json.dumps({key:result[key]for key in ('passed','baseline_only','upgrade_executed','raw')}))
     else:
         (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
         print(json.dumps(result))
+    if a.within_boot_switches:raise SystemExit(result['controller_returncode'])
 
 
 if __name__=='__main__': main()
