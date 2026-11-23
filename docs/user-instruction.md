@@ -2096,3 +2096,11 @@ Recorded 2026-11-23 about 05:35 UTC, on the coordinator listing three abstract w
 > 摘要里"按文件、按请求切换"：case study 4 还没走完（卡在 EINVAL）。干嘛等我/??
 
 Applied: none of the three waits. The claim stays and case study 4 becomes USECASE's first priority (find and repair the EINVAL in operation-table population the way map_create was repaired, by a live version, or in the tool). The abstract and introduction say Linux C with every function body as Linux wrote it apart from a small patch, and the verified share within the per-function budget; option A now states plain loads, as the final verifier does (d9911fbc61, todo 7847a09bbc).
+
+Recorded 2026-11-23 about 05:45 UTC, on the title and OSDI-style abstract the coordinator drafted, which named the system Tessera:
+
+> 改改, 不叫 Tessera, 叫 ebpf os
+
+> 通知一下那个 lane, 改名
+
+Applied: the system is named eBPF OS. USECASE (phobos-vt, the one running lane) got the order in its resume-msg.md: `\sys` in docs/paper-1201/draft/main.tex becomes eBPF OS, and the placeholder-name sentence in docs/paper-1201/draft/README.md becomes the name. docs/paper stays as it is (decision cbdeff13d0).
