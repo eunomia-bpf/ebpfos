@@ -366,6 +366,7 @@ def program_report(record):
                     memory = site_record(function, analysis, pc)
                     if memory['coverage'] != 'mapped':
                         result['coverage_gaps'].append(function['function'] + ': unresolved memory source/path/guards at ' + str(pc))
+        result['write_inventory_recorded'] = True
         for note in record['notes']:
             function = next((f for f in functions if f['index'] == note['subprogram']), None)
             if function is None or note['instruction_index'] is None or note.get('function') != function['function']:
@@ -712,6 +713,8 @@ def compare_sites(before, after, contracts=None, *, identical=False):
     for write in after.get('writes', []):
         if write.get('coverage') != 'mapped':
             pending.append(dict(kind='write_set', site=write, reason='write BTF path/guard unresolved'))
+        elif 'submitted_inputs' in before and not before.get('write_inventory_recorded'):
+            pending.append(dict(kind='write_set', site=write, reason='the original direct-write inventory is unavailable; absence of a recorded write is not authority evidence'))
         elif not any(old.get('field_path') == write['field_path'] for old in before.get('writes', [])) and not any(
                 grant.get('field_path') == write['field_path'] and grant.get('origin') for grant in contracts.get('write_grants', [])):
             failures.append(dict(kind='new_shared_write', site=write, reason='field is outside original writes and explicit boundary grants'))

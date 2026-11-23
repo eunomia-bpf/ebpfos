@@ -416,6 +416,9 @@ def provenance_controls():
     assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,sites=[],calls=[],writes=[],stack_reads=[]))['status'] == 'accepted'
     assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,calls=[{}]))['status'] == 'open'
     rows.append(dict(case='site-eliminated-sensitive-operations',result='pass',detail='effect-free replacement inherits no old alias gaps; retained operations still need correspondence'))
+    unknown_writes = dict(original,submitted_inputs=[],write_inventory_recorded=False)
+    assert compare_sites(unknown_writes,dict(original,writes=[dict(site,field_path=[['new','field']])]))['status'] == 'open'
+    rows.append(dict(case='site-original-write-inventory-required',result='pass',detail='missing original inventory cannot establish a new field write'))
     unresolved_old = deepcopy(original)
     unresolved_old['sites'][0]['coverage'] = 'BTF unresolved'
     assert compare_sites(unresolved_old,deepcopy(original))['status'] == 'open'
