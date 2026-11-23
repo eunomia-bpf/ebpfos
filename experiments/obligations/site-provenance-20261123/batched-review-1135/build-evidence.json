@@ -1,0 +1,18 @@
+{
+  "report_only": true,
+  "controls": {"job": 1239, "trial": "1795434535498725198", "source": "b50eca45d0", "passed": 123, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "real_fixes": {"job": 1238, "trial": "1795434535052625239", "source": "b50eca45d0", "versions": 168, "pairs": 103, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "legitimate": {"job": 1234, "trial": "1795434372443748229", "source": "fed75f4852", "accepted": 12, "rejected": 11, "open": 5, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "case2": {"job": 1237, "trial": "1795434373892154780", "source": "fed75f4852", "original_accepted": 2, "changed_rejected": 10, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "provider": {"job": 1228, "trial": "1795433930357974153", "source": "d408aba756", "guest_source_job": 2275, "guest_verdict": "verified", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "self": {"guest_source_job": 2274, "source": "f468fcc76a", "accepted": 2098, "record": "../oom-split-20261123/delivery/self/run-0/report.json.gz", "CC": 0, "LD": 0, "AR": 0},
+  "make_n": {"command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-batches-19", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "report_dry_run": {"command": "python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/site-provenance-20261123/real-fixes-batched-review.json --out results/loader-obligations/real-fix-batches-19 --dry-run", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "frozen_image_kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "phobos_delivery_commit": "126e53438e",
+  "raw_results": "results/loader-obligations/",
+  "guest_runs_on_VERIFY_this_turn": 0,
+  "producer_runs_this_turn": 0,
+  "compile_this_turn": {"CC": 0, "LD": 0, "AR": 0},
+  "paper": "Draft and numbers.tex unchanged under operator 11:24."
+}

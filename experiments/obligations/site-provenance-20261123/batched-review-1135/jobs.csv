@@ -1,0 +1,14 @@
+job,trial,source,kind,returncode,CC,LD,AR,raw
+1227,1795433929642208926,d408aba756,host-controls-122,0,0,0,0,results/loader-obligations/site-controls-batches-16
+1228,1795433930357974153,d408aba756,retained-provider,0,0,0,0,results/loader-obligations/inet-provider-16/run-0
+1229,1795434041395681439,d408aba756,initial-batched-report,0,0,0,0,results/loader-obligations/real-fix-batches-16/run-0
+1230,1795434183796369694,7d66d0cbb7,shifted-source-report,0,0,0,0,results/loader-obligations/real-fix-batches-17/run-0
+1231,1795434184240721531,7d66d0cbb7,case2-regression,0,0,0,0,results/loader-obligations/case2-batches-17/run-0
+1232,1795434184689504950,7d66d0cbb7,host-controls-123,0,0,0,0,results/loader-obligations/site-controls-batches-17
+1233,1795434185278257553,7d66d0cbb7,legitimate-regression,0,0,0,0,results/loader-obligations/legitimate-batches-17/run-0
+1234,1795434372443748229,fed75f4852,final-legitimate-regression,0,0,0,0,results/loader-obligations/legitimate-batches-18/run-0
+1235,1795434372891534483,fed75f4852,host-controls-123,0,0,0,0,results/loader-obligations/site-controls-batches-18
+1236,1795434373369404938,fed75f4852,unknown-write-report,0,0,0,0,results/loader-obligations/real-fix-batches-18/run-0
+1237,1795434373892154780,fed75f4852,final-case2-regression,0,0,0,0,results/loader-obligations/case2-batches-18/run-0
+1238,1795434535052625239,b50eca45d0,final-103-pair-report,0,0,0,0,results/loader-obligations/real-fix-batches-19/run-0
+1239,1795434535498725198,b50eca45d0,final-host-controls-123,0,0,0,0,results/loader-obligations/site-controls-batches-19
