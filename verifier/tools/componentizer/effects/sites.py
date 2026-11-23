@@ -490,6 +490,7 @@ def align_fix_notes(report, changes, sources, side):
         snapshot = sources.get(path, '').splitlines()
         if text and len(candidates) == 1 and sum(line.strip() == text for line in snapshot) == 1:
             aligned = dict(source, file=path, line=candidates[0]['line'],
+                           fix_hunk=candidates[0].get('hunk'),
                            compiled_location=dict(source), fix_alignment='unique complete source line in retained Git revision')
             result['sites'].append(dict(site, source=aligned, fix_line_match=True))
         else:
@@ -517,10 +518,10 @@ def fix_note_task(task):
         changes = patch_lines(patch)
         if not changes:
             return dict(result, status='open', reason='source diff contains no mapped changed lines', added=[], removed=[])
-        sources = [{path: git('show', rev + ':' + path) for path in {row['file'] for row in changes if row['side'] == side}}
+        anchors = patch_lines(patch,context=True)
+        sources = [{path: git('show', rev + ':' + path) for path in {row['file'] for row in anchors if row['side'] == side}}
                    for side, rev in [('before', pair['commit'] + '^'), ('after', pair['commit'])]]
         from verifier.tools.componentizer.effects.boundary import source_store_witnesses
-        anchors = patch_lines(patch,context=True)
         store_witnesses = [source_store_witnesses(report,anchors,source,side)
                            for report,source,side in ((before,sources[0],'before'),(after,sources[1],'after'))]
         eligible = []
@@ -543,6 +544,8 @@ def fix_note_task(task):
                         source=by_pc.get((site.get('function'),site.get('instruction')),site.get('source')))
                         for site in report.get('sites',[])]))
             delta = changed_notes(*mapped,selected)
+            if len(eligible) < len({line['hunk'] for line in changes}) and delta['status'] != 'open':
+                delta['status'] = 'observed_prefix'
             return dict(result,**delta,source_store_witnesses=store_witnesses,compared_hunks=eligible,
                         unpaired_hunks=sorted({line['hunk'] for line in changes}-set(eligible)))
         a, gaps_a = align_fix_notes(before, changes, sources[0], 'before')
@@ -551,11 +554,16 @@ def fix_note_task(task):
         reach_b, reach_gaps_b = align_fix_notes(dict(after,sites=after.get('reached_sources',[])),changes,sources[1],'after')
         for report, reach in ((a,reach_a),(b,reach_b)):
             report['fixed_lines_reached'] = [site['source'] for site in reach['sites'] if site.get('fix_line_match')]
-        if not a['fixed_lines_reached'] or not b['fixed_lines_reached']:
+        paired = {s.get('fix_hunk') for s in a['fixed_lines_reached']} & {s.get('fix_hunk') for s in b['fixed_lines_reached']}
+        paired.discard(None)
+        if not paired:
             return dict(result,status='open',reason='the retained prefixes lack mapped fixed-line reach on both halves',
                         fixed_lines_before=a['fixed_lines_reached'],fixed_lines_after=b['fixed_lines_reached'],
                         source_alignment_gaps=reach_gaps_a+reach_gaps_b,added=[],removed=[])
-        delta = changed_notes(a, b, changes)
+        delta = changed_notes(a, b, [line for line in changes if line['hunk'] in paired])
+        delta['unpaired_hunks'] = sorted({line['hunk'] for line in changes}-paired)
+        if delta['unpaired_hunks'] and delta['status'] != 'open':
+            delta['status'] = 'observed_prefix'
         delta.update(fixed_lines_before=a['fixed_lines_reached'],fixed_lines_after=b['fixed_lines_reached'])
         gaps = gaps_a + gaps_b
         if gaps:
@@ -594,7 +602,8 @@ def fix_note_totals(rows):
         grouped.setdefault(str(row['pair']), []).append(row)
     positive = {pair for pair, variants in grouped.items() if any(
         row['status'] in ('observed','observed_prefix') and (row.get('added') or row.get('removed')) for row in variants)}
-    zero = {pair for pair, variants in grouped.items() if pair not in positive and all(row['status'] in ('observed','observed_prefix') for row in variants)}
+    zero = {pair for pair, variants in grouped.items() if pair not in positive and all(
+        row['status'] in ('observed','observed_prefix') and not row.get('unpaired_hunks') for row in variants)}
     return dict(requested_pairs=len(grouped), observed_delta_pairs=sorted(positive),
                 observed_zero_pairs=sorted(zero), open_pairs=sorted(set(grouped) - positive - zero),
                 prefix_only_pairs=sorted(pair for pair,variants in grouped.items() if any(row['status']=='observed_prefix' for row in variants)),
