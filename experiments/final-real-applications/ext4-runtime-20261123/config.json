@@ -115,5 +115,68 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "prepared; await actual producer completion"
+  "status": "prepared; await actual producer completion",
+  "scoped_commands": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-two-compositions-native",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--scope-pair",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--switch-rounds",
+        "1",
+        "--switch-hold",
+        "5",
+        "--switch-wait",
+        "5",
+        "--measured-window"
+      ],
+      "dry_run_returncode": 0
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-two-compositions-aot",
+        "--image",
+        "aot",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--scope-pair",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--switch-rounds",
+        "1",
+        "--switch-hold",
+        "5",
+        "--switch-wait",
+        "5",
+        "--measured-window"
+      ],
+      "dry_run_returncode": 0
+    }
+  ],
+  "scoped_protocol": "two nginx server cgroups on one kernel; upstream in selected, image in peer; shared ext4 data disk, HTTP response bytes and Redis replication checked by existing network runner"
 }
