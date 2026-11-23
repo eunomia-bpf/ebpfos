@@ -1168,10 +1168,10 @@ echo "$request_status" > /output/request-choices.rc
         files['request-choices.py']=Path(__file__).with_name('request_choices.py')
         source='/sys/fs/cgroup/case4-'+a.switch_application
         destination='/sys/fs/cgroup/case4-live'
-        publication=('/usr/bin/python3.12 /request-choices.py --move-group '+source+' '+destination+
+        publication=('(\nset -e\n/usr/bin/python3.12 /request-choices.py --move-group '+source+' '+destination+
             ' --out /output/binding-enter.json\n/bin/busybox sh /case4-hold.sh\n'+
             '/usr/bin/python3.12 /request-choices.py --move-group '+destination+' '+source+
-            ' --out /output/binding-leave.json')
+            ' --out /output/binding-leave.json\n)')
     script = SETUP+probe_load+'''
 bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
@@ -1245,7 +1245,7 @@ echo CASE_REALTIME_START > /dev/console''', 1)
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
     if a.preload_switch and package:
         child=out/'preloaded-controller.sh'
-        child.write_text('exec 2>/output/controller.stderr\nset -e\n'
+        child.write_text('exec 2>>/output/controller.stderr\nset -e\n'
             'echo 0 > /sys/fs/cgroup/case4-controller/cgroup.procs\n'+script.removeprefix(SETUP))
         files[child.name]=child
         script=SETUP+'''bb=/bin/busybox
