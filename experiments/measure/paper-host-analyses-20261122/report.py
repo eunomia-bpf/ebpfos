@@ -376,7 +376,7 @@ def case4_results(out, tree, manifest):
     """Separate global entry replacement from operations/application outcomes."""
     jobs=json.loads(manifest.read_text())['case4_runs']
     def read_job(job):
-        rows, metrics, handles, checks, timings, clients = [], [], [], [], [], []
+        rows, metrics, handles, checks, timings, clients, host, memory = [], [], [], [], [], [], [], []
         queue=job['queue']; receipt_path=Path(queue['receipt'])
         completed=json.loads(receipt_path.read_text())
         worker=receipt_path.with_name('worker.log').read_text()
@@ -426,14 +426,25 @@ def case4_results(out, tree, manifest):
             stdout=gzip.decompress(path.read_bytes()).decode(errors='replace')
             timings=[dict(**identity,operation=operation,nanoseconds=int(ns))
                 for operation,ns in re.findall(r'^control_ns\t(\w+)\t(\d+)$',stdout,re.M)]
-        return rows,worker_row,metrics,handles,checks,timings,clients
+        path=parent/'contention.json'
+        if path.exists():
+            record=json.loads(path.read_text())
+            host.append(dict(**identity,host_load1_max=record.get('host_load1_max'),
+                host_samples=record.get('host_samples'),host_window_seconds=record.get('host_window_seconds'),
+                sampled_vcpu_wait_ns=sum(r.get('runqueue_wait_ns',0) for r in
+                    record.get('host_vcpu_scheduler_deltas',[]))))
+        for path in sorted(raw.glob('meminfo-*.gz')):
+            record=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
+                gzip.decompress(path.read_bytes()).decode(),re.M))
+            memory.append(dict(**identity,phase=path.name.removesuffix('.gz'),**record))
+        return rows,worker_row,metrics,handles,checks,timings,clients,host,memory
     with thread_map(read_job,jobs) as results:
         observed=list(results)
     rows=[r for result in observed for r in result[0]]
     workers=[result[1] for result in observed]
     write_csv(out/'results.csv',rows)
     write_csv(out/'jobs.csv',workers)
-    for index,name in enumerate(('applications','handles','checks','control-timings','active-clients'),2):
+    for index,name in enumerate(('applications','handles','checks','control-timings','active-clients','host','memory'),2):
         values=[r for result in observed for r in result[index]]
         if values:
             write_csv(out/(name+'.csv'),values,fields=list(dict.fromkeys(k for r in values for k in r)))
