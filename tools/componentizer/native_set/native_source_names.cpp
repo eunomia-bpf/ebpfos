@@ -163,8 +163,15 @@ int main(int argc,char **argv)try {
          raw_string_ostream stream(text);slots->incorporateFunction(*call->getFunction());
          if(isa<GlobalValue>(input))input->printAsOperand(stream,true,*slots);
          else input->print(stream,*slots,true);
-         calls.push_back(json::Object{{"caller",call->getFunction()->getName()},
-          {"value",text}});
+         json::Object observed{{"caller",call->getFunction()->getName()},{"value",text}};
+         if(auto *load=dyn_cast<LoadInst>(input)) {
+          int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,module->getDataLayout());
+          std::string baseText;raw_string_ostream baseStream(baseText);base->printAsOperand(baseStream,true,*slots);
+          observed["load_base"]=baseText;observed["load_byte_offset"]=offset;
+          if(auto *gep=dyn_cast<GEPOperator>(load->getPointerOperand()))
+           observed["gep_source_type"]=typeText(gep->getSourceElementType());
+         }
+         calls.push_back(std::move(observed));
         }
        incoming.push_back(json::Object{{"argument",argument.getArgNo()},{"calls",std::move(calls)}});
        auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])));
@@ -183,6 +190,9 @@ int main(int argc,char **argv)try {
       }
      row["incoming_pointer_fields"]=std::move(fields);
      row["incoming_pointer_values"]=std::move(incoming);
+     unsigned noncalls=0;for(User *user:function->users())if(!isa<CallBase>(user))++noncalls;
+     row["noncall_users"]=noncalls;
+     row["local_to_unit"]=scope->isLocalToUnit();
     }
    }
    return row;
