@@ -553,18 +553,20 @@ def debug(tree, raw):
     print('debug-on compiled entries:', len(entries), flush=True)
 
 
-def debug_component(tree, raw):
+def debug_component(tree, raw, root=None, unit=None, reporter=None):
     """Only the touched unit and its debug reporter form this version."""
     from concurrent.futures import ThreadPoolExecutor
     from runtime.link.source_proposal import prepare as proposal
     from tools.aot.bind_koperations import TargetBindings, prepare as bind
     raw.mkdir(parents=True,exist_ok=True)
     configuration=json.loads((HERE/'config.json').read_text())['debug_arm']
-    units=[(configuration['units'][0],None)]
+    units=[(unit or configuration['units'][0],None)]
     saved,source=configuration['reporter'].rsplit(':',1)
     units.append((saved,ROOT/source))
     def compile_unit(item):
         index,(unit,source)=item
+        if index==1 and reporter:
+            return reporter
         output=raw/('debug-unit-'+str(index)+'.bc')
         result=debug_body.compile_with_check(tree,unit,output,HERE/'debug-arm.config',source)
         with (raw/('debug-unit-'+str(index)+'.log')).open('a') as stream:
@@ -575,7 +577,7 @@ def debug_component(tree, raw):
         bitcode=list(pool.map(compile_unit,enumerate(units)))
     linked=raw/'debug-component.bc'
     command(raw,'debug-link',['llvm-link-18',*bitcode,'-o',linked])
-    debug_root(tree,raw,configuration['root'])
+    debug_root(tree,raw,root or configuration['root'])
 
 
 def debug_root(tree,raw,root):
@@ -655,6 +657,8 @@ def main():
     parser.add_argument('--image', choices=('native', 'aot'), default='native')
     parser.add_argument('--wine-data-disk',type=Path)
     parser.add_argument('--debug-root',default='shmem_file_read_iter')
+    parser.add_argument('--debug-unit')
+    parser.add_argument('--debug-reporter',type=Path)
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--workload-binary', type=Path,
                         help='reuse the retained userspace workload without compiling')
@@ -682,7 +686,7 @@ def main():
         codegen(tree, raw, arms)
         return
     if args.phase == 'debug-component':
-        debug_component(tree,raw)
+        debug_component(tree,raw,args.debug_root,args.debug_unit,args.debug_reporter)
         return
     if args.phase == 'debug':
         debug(tree, raw)
