@@ -244,8 +244,9 @@ def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<
                             path = remote_string(lib,pid,address).decode()
                             if not os.path.isabs(path):
                                 base = '/proc/%d/cwd' % pid
-                                if number == 257 and C.c_longlong(arguments[0]).value != -100:
-                                    base = '/proc/%d/fd/%d' % (pid,arguments[0])
+                                descriptor=C.c_int(arguments[0]).value
+                                if number == 257 and descriptor != -100:
+                                    base = '/proc/%d/fd/%d' % (pid,descriptor)
                                 path = os.path.join(os.readlink(base),path)
                             name = objects.get(os.path.normpath(path))
                             if name is not None:
