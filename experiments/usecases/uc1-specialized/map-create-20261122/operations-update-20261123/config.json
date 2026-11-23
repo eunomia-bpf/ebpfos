@@ -25,5 +25,9 @@
   ],
   "dry_run_returncode": 0,
   "dry_run_log": "results/dry-case4-operations-trace-20261123.log",
-  "scope": "Untimed Native real-application diagnostic of actual existing syscall/update/program-FD path; same current operation package and fixed map_create, retained observer. No rebuild."
+  "scope": "Untimed Native real-application diagnostic of actual existing syscall/update/program-FD path; same current operation package and fixed map_create, retained observer. No rebuild.",
+  "queue": {
+    "job": "2052",
+    "receipt": "/workspaces/store/queue/job-2052/trials/1795411143517667317/receipt.json"
+  }
 }
