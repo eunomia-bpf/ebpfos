@@ -372,6 +372,8 @@ def main():
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
+    parser.add_argument('--recover-output-aliases',action='store_true',
+        help='recover successful emissions hidden by scratch-copy SameFileError, then bind the complete candidate')
     parser.add_argument('--compress-intermediates',action='store_true',
         help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
     parser.add_argument('--compress-unbound-objects',action='store_true',
@@ -393,6 +395,35 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.recover_output_aliases:
+        if args.dry_run:
+            print(json.dumps(dict(action='recover retained successful codegen and rebind candidate',
+                image_build=False,c_compilation=False,estimated_additional_gib=args.estimated_additional_gib)))
+        else:
+            import shutil,time
+            from runtime.link.image_source import recover_output_aliases
+            from tools.aot.bind_koperations import TargetBindings,prepare as bind
+            jobs=int(json.loads(args.config.read_text()).get('jobs') or os.cpu_count() or 1)
+            before=shutil.disk_usage(args.out)
+            source=args.out/'compiler-candidate';destination=args.out/'candidate'
+            entries,native,failures=recover_output_aliases(source,jobs=jobs)
+            compiler=args.tree/'compiler'
+            resolver=TargetBindings(args.tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
+            bind(entries,resolver,destination,codegen=compiler/'bpf-codegen',jobs=jobs,
+                original_entries=json.loads((args.out/'compiler-baseline/entries.json').read_text()),bind_pools=True)
+            (destination/'native.json').write_text(json.dumps(native,indent=2)+'\n')
+            path=args.out/'preparation.json'
+            old=path.read_text();(args.out/('preparation-before-recovery-'+str(time.time_ns())+'.json')).write_text(old)
+            result=json.loads(old);bound=json.loads((destination/'entries.json').read_text());texts=executable_sections(bound)
+            result['versions']['candidate']=dict(entries=len(bound),objects=len(texts),native=native,
+                code_bytes=sum(len(code) for obj in texts for code in obj.values()),
+                package=str(destination/'files.json'),producer_failures=failures)
+            after=shutil.disk_usage(args.out)
+            result['output_copy_recovery']=dict(before=before._asdict(),after=after._asdict(),
+                estimated_additional_gib=args.estimated_additional_gib,c_compilation=False)
+            path.write_text(json.dumps(result,indent=2)+'\n')
+            print(json.dumps(dict(candidate_entries=len(bound),producer_failures=len(failures))))
+        return
     if args.diagnose_component:
         if args.dry_run:
             print(json.dumps(dict(component=args.diagnose_component,units=str(args.source_units),compile='composition only',image_build=False)))

@@ -235,6 +235,54 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     return entries, native
 
 
+def recover_output_aliases(out, *, jobs):
+    """Recover completed emission hidden by the old scratch-copy SameFileError.
+
+    This reads the producer's actual final codegen status and its retained
+    component input. A failed emission remains a producer outcome. It does
+    not run a compiler or make a load/admission decision.
+    """
+    from .image import compiled_entry_records
+    from tools.aot.outputs import share,restore_retained
+    import gzip,time
+    out=Path(out)
+    failures=json.loads((out/'producer-failures.json').read_text())
+    original=json.loads((out/'entries.json').read_text())
+    saved=out/('output-copy-recovery-'+str(time.time_ns()));saved.mkdir()
+    for name in ('producer-failures.json','entries.json'):
+        (saved/(name+'.gz')).write_bytes(gzip.compress((out/name).read_bytes()))
+    def one(failure):
+        directory=Path(failure['logs']);scratch=out/'source'/directory.name
+        diagnostic=json.loads((directory/'compile.pipeline-bug.json').read_text())
+        log=scratch/'component-0.codegen.log'
+        terminal=json.loads(log.read_text().splitlines()[-1]) if log.exists() else {}
+        if diagnostic.get('error')!='SameFileError' or terminal.get('event')!='end' or terminal.get('returncode')!=0:
+            return [],failure
+        component=json.loads((scratch/'component-0.json').read_text())
+        group=[dict(function=name,target=name,tier='trusted',component=component)
+               for name in compilation_entries(component)]
+        obj=scratch/'component-0.o';load=scratch/'component-0.package.bc'
+        share(obj,directory/obj.name)
+        return compiled_entry_records(group,directory/obj.name,load),None
+    with thread_map(one,failures,jobs=jobs) as results:observed=list(results)
+    recovered=[entry for entries,failure in observed for entry in entries]
+    remaining=[failure for entries,failure in observed if failure is not None]
+    entries=original+recovered
+    missing={Path(entry['load_ir']) for entry in recovered if not Path(entry['load_ir']).exists()}
+    if missing:restore_retained(sorted(missing),saved/'restored-ir',jobs=jobs)
+    # Keep the compiler catalog order after merging the recovered records.
+    catalog=Components.open(out/'catalog.json')
+    order={row['id']:index for index,row in enumerate(catalog.list())}
+    entries.sort(key=lambda row:order[row['component_id']])
+    native=json.loads((out/'native.json').read_text())
+    prepare_components(catalog,entries,native,out)
+    (out/'producer-failures.json').write_text(json.dumps(remaining,indent=2)+'\n')
+    (saved/'result.json').write_text(json.dumps(dict(recovered_entries=len(recovered),
+        recovered_components=len(failures)-len(remaining),remaining_failures=len(remaining),
+        c_compilation=False,emission=False),indent=2)+'\n')
+    return entries,native,remaining
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True,

@@ -75,37 +75,45 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
         emit(out, load, obj, codegen=codegen, environment=environment,
              name=f'component-{index}.codegen',
              flags=[*codegen_flags(), '-stack-size-section', *codegen_options] if codegen_options else None)
-        for ordinal, entry in enumerate(group):
-            record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
-            record.update(object=str(obj), program=entry['function'], tier='auto',
-                          load_ir=str(load))
-            if component is not None:
-                record.update(component_id=component['id'], members=component['members'])
-                if 'entry_bindings' in component:
-                    bindings = [b for b in component['entry_bindings']
-                                if b['function'] == entry['function']]
-                    record['text_target'] = bool(bindings)
-                else:
-                    bindings = []
-                record['operations_bindings'] = [b for b in component.get('bindings', [])
-                                                  if b['function'] == entry['function']]
+        prepared.extend(compiled_entry_records(group,obj,load,scopes))
+    return prepared
+
+
+def compiled_entry_records(group, obj, load, scopes=None):
+    """Describe an emitted object using the compiler's retained component input."""
+    prepared=[]
+    component=group[0].get('component')
+    for ordinal, entry in enumerate(group):
+        record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
+        record.update(object=str(obj), program=entry['function'], tier='auto',
+                      load_ir=str(load))
+        if component is not None:
+            record.update(component_id=component['id'], members=component['members'])
+            if 'entry_bindings' in component:
+                bindings = [b for b in component['entry_bindings']
+                            if b['function'] == entry['function']]
+                record['text_target'] = bool(bindings)
             else:
                 bindings = []
-            if scopes:
-                record['scope_records'] = scopes
-            if bindings:
-                # One compiled callable may replace several surviving native
-                # definitions. Keep every discovered target in the same link;
-                # the loader shares this object/program's actual load.
-                for binding_index, binding in enumerate(bindings):
-                    alias = {**record, 'target': binding['target']}
-                    # Table fields refer to the callable, independently of
-                    # how many native entries publish it.
-                    if binding_index:
-                        alias['operations_bindings'] = []
-                    prepared.append(alias)
-            else:
-                prepared.append(record)
+            record['operations_bindings'] = [b for b in component.get('bindings', [])
+                                              if b['function'] == entry['function']]
+        else:
+            bindings = []
+        if scopes:
+            record['scope_records'] = scopes
+        if bindings:
+            # One compiled callable may replace several surviving native
+            # definitions. Keep every discovered target in the same link;
+            # the loader shares this object/program's actual load.
+            for binding_index, binding in enumerate(bindings):
+                alias = {**record, 'target': binding['target']}
+                # Table fields refer to the callable, independently of
+                # how many native entries publish it.
+                if binding_index:
+                    alias['operations_bindings'] = []
+                prepared.append(alias)
+        else:
+            prepared.append(record)
     return prepared
 
 
