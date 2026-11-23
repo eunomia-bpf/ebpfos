@@ -281,7 +281,7 @@
   "syscall_holder": {
     "job": "2059",
     "receipt": "/workspaces/store/queue/job-2059/trials/1795411831797476481/receipt.json",
-    "status": "queued/running holder preparation from existing fixed Source IR"
+    "status": "success: reused fixed Source IR and actual syscall-holder target"
   },
   "holder_diagnostic": {
     "command": [
@@ -309,7 +309,11 @@
       "switch-run"
     ],
     "dry_run_returncode": 0,
-    "dry_run_log": "results/dry-case4-holder-trace-aot-20261123.log"
+    "dry_run_log": "results/dry-case4-holder-trace-aot-20261123.log",
+    "queue": {
+      "job": "2062",
+      "receipt": "/workspaces/store/queue/job-2062/trials/1795411912144510600/receipt.json"
+    }
   },
   "controls": [
     {
@@ -330,7 +334,11 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-control-native-20261123.log",
-      "scope": "Same existing concurrent applications and repaired global BPF control path; no operations publication."
+      "scope": "Same existing concurrent applications and repaired global BPF control path; no operations publication.",
+      "queue": {
+        "job": "2063",
+        "receipt": "/workspaces/store/queue/job-2063/trials/1795411912940725675/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -350,7 +358,11 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-control-aot-20261123.log",
-      "scope": "Same existing concurrent applications and repaired global BPF control path; no operations publication."
+      "scope": "Same existing concurrent applications and repaired global BPF control path; no operations publication.",
+      "queue": {
+        "job": "2064",
+        "receipt": "/workspaces/store/queue/job-2064/trials/1795411913751601957/receipt.json"
+      }
     }
   ]
 }

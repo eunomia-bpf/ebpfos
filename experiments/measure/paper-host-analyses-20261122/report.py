@@ -375,33 +375,72 @@ def correctness_results(out, raw):
 def case4_results(out, tree, manifest):
     """Separate global entry replacement from operations/application outcomes."""
     jobs=json.loads(manifest.read_text())['case4_runs']
-    rows=[]
-    workers=[]
-    for job in jobs:
+    def read_job(job):
+        rows, metrics, handles, checks, timings, clients = [], [], [], [], [], []
         queue=job['queue']; receipt_path=Path(queue['receipt'])
         completed=json.loads(receipt_path.read_text())
         worker=receipt_path.with_name('worker.log').read_text()
-        workers.append(dict(job=queue['job'],returncode=completed['returncode'],
-            **{name:len(re.findall(r'^\s*'+name+r'\s',worker,re.M)) for name in ('CC','LD','AR')}))
-        raw=tree/'raw/usecase-applications'/job['run']/'run'
+        worker_row=dict(job=queue['job'],returncode=completed['returncode'],
+            **{name:len(re.findall(r'^\s*'+name+r'\s',worker,re.M)) for name in ('CC','LD','AR')})
+        parent=tree/'raw/usecase-applications'/job['run']; raw=parent/'run'
+        identity=dict(job=queue['job'],run=job['run'],image=job.get('image'),raw=str(raw))
         kernel=gzip.decompress((raw/'kernel.log.gz').read_bytes()).decode(errors='replace')
         unresolved=';'.join(dict.fromkeys(re.findall(r'native sequence unresolved symbol (\S+)',kernel)))
         for phase,name in [('global_map_create','map-create-publication'),('operations','publication')]:
-            receipt=json.loads(gzip.decompress((raw/(name+'.json.gz')).read_bytes()))
+            path=raw/(name+'.json.gz')
+            receipt=json.loads(gzip.decompress(path.read_bytes())) if path.exists() else {}
             loads=[copy['load'] for function in receipt.get('functions',[])
                    for copy in function.get('copies',[]) if copy.get('load')]
-            rows.append(dict(job=job['queue']['job'],run=job['run'],phase=phase,
+            rows.append(dict(**identity,phase=phase,receipt_recorded=int(path.exists()),
                 **{key:receipt.get(key) for key in ('returncode','linked_entries','restored_entries',
                     'linked_operations','restored_operations','publication_error','restoration_error')},
                 loaded_verified=receipt.get('loaded_programs',{}).get('verified'),
                 loaded_trusted=receipt.get('loaded_programs',{}).get('trusted'),
                 recorded_load_errors=';'.join(sorted({str(load.get('load_error')) for load in loads})),
                 unresolved_native_symbols=unresolved,
-                application_done=int((raw/'done.gz').exists()),raw=str(raw)))
+                application_done=int((raw/'done.gz').exists())))
+        path=parent/'switch-metrics.json'
+        if path.exists():
+            for name,value in json.loads(path.read_text())['metrics'].items():
+                metrics.append(dict(**identity,metric=name,value=value['value'],unit=value['unit'],
+                    errors=json.dumps(value.get('errors',{}),sort_keys=True)))
+        path=parent/'switch-observations.json'
+        if path.exists():
+            for phase,apps in json.loads(path.read_text())['active_clients'].items():
+                clients.extend(dict(**identity,phase=phase,application=app,active=active)
+                               for app,active in apps.items())
+        path=raw/'file-choices.csv.gz'
+        if path.exists():
+            handles=[dict(**identity,**row) for row in csv.DictReader(
+                gzip.decompress(path.read_bytes()).decode().splitlines())]
+        path=parent/'run-serial.log.gz'
+        if path.exists():
+            console=gzip.decompress(path.read_bytes()).decode(errors='replace')
+            checks=[dict(**identity,handle=handle,phase=phase,bytes=int(size))
+                for handle,phase,size in re.findall(r'FILE_SPLICE_BYTES_OK (\S+) (\S+) bytes=(\d+)',console)]
+        for path in sorted(raw.glob('*.rc.gz')):
+            checks.append(dict(**identity,handle=path.name.removesuffix('.rc.gz'),phase='returncode',
+                bytes='',returncode=gzip.decompress(path.read_bytes()).decode().strip()))
+        path=raw/'publication.stdout.gz'
+        if path.exists():
+            stdout=gzip.decompress(path.read_bytes()).decode(errors='replace')
+            timings=[dict(**identity,operation=operation,nanoseconds=int(ns))
+                for operation,ns in re.findall(r'^control_ns\t(\w+)\t(\d+)$',stdout,re.M)]
+        return rows,worker_row,metrics,handles,checks,timings,clients
+    with thread_map(read_job,jobs) as results:
+        observed=list(results)
+    rows=[r for result in observed for r in result[0]]
+    workers=[result[1] for result in observed]
     write_csv(out/'results.csv',rows)
     write_csv(out/'jobs.csv',workers)
+    for index,name in enumerate(('applications','handles','checks','control-timings','active-clients'),2):
+        values=[r for result in observed for r in result[index]]
+        if values:
+            write_csv(out/(name+'.csv'),values,fields=list(dict.fromkeys(k for r in values for k in r)))
     return dict(runs=len(jobs),records=len(rows),scope='Global map_create entry-link receipts, inner '
-        'operations load receipts and application completion remain separate. No missing completion is promoted to success.')
+        'operations load receipts and application completion remain separate. Control-call timings '
+        'are not global switching pauses; finite byte/handle observations and single shared-host '
+        'application windows do not establish arbitrary per-request selection or a causal performance ratio.')
 
 
 def rule_results(out, tree, manifest):
