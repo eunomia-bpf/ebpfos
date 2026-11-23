@@ -748,11 +748,12 @@ def identity_results(out,tree,run):
         'they are not evidence of an upstream release difference.')
 
 
-def site_export(out,tree,run):
+def site_export(out,tree,run,manifest=None):
     """Transport retained site evidence and its original objects as data."""
     source=tree/'raw'/run
     copies={};objects={};deliveries=[]
-    for replay in sorted(source.glob('*/replay.json')):
+    replays=sorted(source.rglob('replay.json'))
+    for replay in replays:
         copies[replay]=out/replay.relative_to(source)
         image=replay.parent.name
         for plan in json.loads(replay.read_text())['plans']:
@@ -764,11 +765,11 @@ def site_export(out,tree,run):
                 path=Path(value)
                 if path.is_file() and path not in copies:
                     objects.setdefault(path,out/'objects'/('input-%05d'%len(objects))/path.name)
-            load=source/image/plan['relative_output']
-            guest=source/image/plan['relative_run']
+            load=replay.parent/plan['relative_output']
+            guest=replay.parent/plan['relative_run']
             for path in load.rglob('*'):
                 if path.is_file():copies[path]=out/path.relative_to(source)
-            for path in (guest/'run/verbose').glob('*'):
+            for path in (guest/'run').rglob('*'):
                 if path.is_file():copies[path]=out/path.relative_to(source)
             for path in guest.glob('*.json*'):
                 if path.is_file():copies[path]=out/path.relative_to(source)
@@ -778,9 +779,24 @@ def site_export(out,tree,run):
                 path=guest/'run'/name
                 if path.exists():copies[path]=out/path.relative_to(source)
             deliveries.append(dict(image=image,
-                origins=str((out/image/plan['relative_origins']).relative_to(out)),
-                verdicts=str((out/image/plan['relative_output']/'verifications.json').relative_to(out)),
-                captures=str((out/image/plan['relative_run']/'run/verbose').relative_to(out))))
+                origins=str((replay.parent/plan['relative_origins']).relative_to(source)),
+                verdicts=str((load/'verifications.json').relative_to(source)),
+                captures=str((guest/'run/verbose').relative_to(source))))
+    if not replays:
+        for path in source.rglob('*'):
+            if path.is_file():copies[path]=out/path.relative_to(source)
+    jobs=[]
+    if manifest:
+        for record in json.loads(manifest.read_text()):
+            trial=Path(record['request']).parent
+            counts=Counter()
+            for path in trial.iterdir():
+                if path.is_file():copies[path]=out/'queue'/str(record['job'])/path.name
+            worker=trial/'worker.log'
+            if worker.exists():
+                counts.update(re.findall(r'^\s*(CC|LD|AR)\s+',worker.read_text(errors='replace'),re.M))
+            jobs.append(dict(**record,worker_build_lines={name:counts[name] for name in ('CC','LD','AR')}))
+        (out/'jobs.json').write_text(json.dumps(jobs,indent=2)+'\n')
     def save(item):
         src,dest=item
         dest.parent.mkdir(parents=True,exist_ok=True)
@@ -790,7 +806,8 @@ def site_export(out,tree,run):
         else:
             dest=dest.with_name(dest.name+'.gz')
             dest.write_bytes(gzip.compress(src.read_bytes()))
-        return dict(source=str(src),transport=str(dest.relative_to(out)),bytes=src.stat().st_size)
+        return dict(source=str(src),transport=str(dest.relative_to(out)),bytes=src.stat().st_size,
+                    mtime_ns=src.stat().st_mtime_ns)
     with thread_map(save,list(copies.items())+list(objects.items())) as rows:
         transported=list(rows)
     (out/'transported-files.json').write_text(json.dumps(transported,indent=2)+'\n')
@@ -892,7 +909,7 @@ def main():
     elif args.mode == 'identity-results':
         summary = identity_results(args.out,args.tree,args.run)
     elif args.mode == 'site-export':
-        summary = site_export(args.out,args.tree,args.run)
+        summary = site_export(args.out,args.tree,args.run,args.manifest)
     elif args.mode == 'ros2-scope-results':
         summary = ros2_scope_results(args.out,args.tree,args.run)
     elif args.mode == 'switch-results':
