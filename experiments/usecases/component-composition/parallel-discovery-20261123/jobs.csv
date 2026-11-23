@@ -1,0 +1,6 @@
+job,role,returncode,CC,LD,AR,host_reader_CXX_compilations,host_reader_executable_links,receipt
+2044,reader build,0,0,0,0,1,1,/workspaces/store/queue/job-2044/trials/1795410110553551020/receipt.json
+2045,first root discovery,0,0,0,0,0,0,/workspaces/store/queue/job-2045/trials/1795410171623985584/receipt.json
+2046,root-only reader build,0,0,0,0,1,1,/workspaces/store/queue/job-2046/trials/1795410380942890712/receipt.json
+2047,report import failure,1,0,0,0,0,0,/workspaces/store/queue/job-2047/trials/1795410461880995998/receipt.json
+2049,first comparison,0,0,0,0,0,0,/workspaces/store/queue/job-2049/trials/1795410492492893810/receipt.json
