@@ -24,14 +24,14 @@ Object lifetime is checked only where the verifier models it. Elsewhere it follo
 \begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}p{24mm}p{51mm}@{}}
+\begin{tabular}{@{}p{28mm}p{50mm}@{}}
 \toprule
 Guarantee and theorem & Implementing code; premises beyond the common ones\\
 \midrule
-One configuration per operation (\texttt{claim\_1\_configuration}) & \texttt{kernel\_rule.c} and \texttt{rule\_tasks.c} resolve at the outermost binding point; inner calls and queued work inherit the decision.\\
-Each scope as its own system (\texttt{claim\_2\_scope\_system}) & Rule selection over directly shared kernel memory; each version's footprint.\\
-Other scopes only through declared data (\texttt{claim\_3\_shared\_only}) & Rule operations and direct loads and stores; each version's footprint.\\
-One instant, and undone (\texttt{claim\_4\_atomic\_rollback}) & \texttt{text-poke-epoch.c} publication and \texttt{component\_version.c} update and return; disjoint journals, the saved inverse and retained providers.\\
+One configuration per operation (\texttt{claim\_1\_}\allowbreak\texttt{configuration}) & \texttt{kernel\_rule.c} and \texttt{rule\_tasks.c} resolve at the outermost binding point; inner calls and queued work inherit the decision.\\
+Each scope as its own system (\texttt{claim\_2\_}\allowbreak\texttt{scope\_system}) & Rule selection over directly shared kernel memory; each version's footprint.\\
+Other scopes only through declared data (\texttt{claim\_3\_}\allowbreak\texttt{shared\_only}) & Rule operations and direct loads and stores; each version's footprint.\\
+One instant, and undone (\texttt{claim\_4\_}\allowbreak\texttt{atomic\_rollback}) & \texttt{text-poke-epoch.c} publication and \texttt{component\_version.c} update and return; disjoint journals, the saved inverse and retained providers.\\
 \bottomrule
 \end{tabular}
 \caption{The four guarantees and their theorems, on one concurrent model with TSO memory, migrating threads and deferred work. The common premises are a well-formed initial state, a linked rule and the concurrent history; the mapping document gives each theorem's code, check and premises.}
