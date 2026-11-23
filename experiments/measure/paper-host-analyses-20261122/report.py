@@ -498,9 +498,49 @@ def rule_results(out, tree, manifest):
               'shared-host observations do not isolate a causal rule cost.')
 
 
+def compilation_results(out, tree, run):
+    """Project completed guest builds and their host/memory observations."""
+    root=tree/'raw'/run
+    def arm(path):
+        metric=json.loads((path/'metrics.json').read_text())
+        host=json.loads((path/'contention.json').read_text())
+        row=dict(cycle=int(path.parent.name.split('-')[1]),image=path.name,
+            wall_seconds=metric['wall_ns']/1e9,returncode=metric['returncode'],
+            library_bytes=metric['library_bytes'],elf_returncode=metric['elf_returncode'],
+            child_user_seconds=metric['child_user_seconds'],child_system_seconds=metric['child_system_seconds'],
+            maximum_child_rss_kib=metric['maximum_child_rss_kib'],
+            host_load1_max=host.get('host_load1_max'),host_samples=host.get('host_samples'),
+            vcpu_wait_ms=host.get('host_vcpu_runqueue_wait_ms'),raw=str(path))
+        memory=[]
+        for file in sorted((path/'run').glob('meminfo-*.gz')):
+            values=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
+                gzip.decompress(file.read_bytes()).decode(),re.M))
+            memory.append(dict(cycle=row['cycle'],image=path.name,phase=file.name[:-3],**values))
+        return row,memory
+    with thread_map(arm,[p.parent for p in sorted(root.glob('cycle-*/*/metrics.json'))]) as values:
+        observed=list(values)
+    rows=[value[0] for value in observed]
+    write_csv(out/'results.csv',rows)
+    write_csv(out/'memory.csv',[row for value in observed for row in value[1]])
+    ratios=[]
+    for cycle in sorted({row['cycle'] for row in rows}):
+        pair={r['image']:r for r in rows if r['cycle']==cycle}
+        ratios.append(dict(cycle=cycle,aot_over_native=pair['aot']['wall_seconds']/pair['native']['wall_seconds']))
+    write_csv(out/'pairs.csv',ratios)
+    return dict(arms=len(rows),pairs=len(ratios),successful=sum(r['returncode']==0 and r['elf_returncode']==0 for r in rows),
+        paired_wall_ratio_median=statistics.median(r['aot_over_native'] for r in ratios),
+        paired_wall_ratio_min=min(r['aot_over_native'] for r in ratios),
+        paired_wall_ratio_max=max(r['aot_over_native'] for r in ratios),
+        native_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='native'),
+        aot_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='aot'),
+        host_load_min=min(r['host_load1_max'] for r in rows),host_load_max=max(r['host_load1_max'] for r in rows),
+        scope='Installed GCC/make compile tracked libbpf userland inside unchanged Native/AOT boots. '
+              'Shared-host paired wall ratios retain all arms. Kernel/toolchain/application executables remain as built.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -517,6 +557,8 @@ def main():
         summary = disassembly(args.out, args.jobs, args.tree)
     elif args.mode == 'application-results':
         summary = application_results(args.out, args.tree, args.run)
+    elif args.mode == 'compilation-results':
+        summary = compilation_results(args.out, args.tree, args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':
