@@ -656,6 +656,10 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
             continue;
           if (value.getAddressSpace() != previous->getAddressSpace() ||
               !constantTypes.match(value.getValueType(), previous->getValueType())) {
+            errs()<<"data_type_side incoming module="<<unit->getModuleIdentifier()<<'\n';
+            value.getValueType()->print(errs());errs()<<'\n';
+            errs()<<"data_type_side retained module="<<result->getModuleIdentifier()<<'\n';
+            previous->getValueType()->print(errs());errs()<<'\n';
             errs() << "component unit data type mismatch: " << value.getName() << '\n'; return nullptr;
           }
           constantNames[&value] = previous;
