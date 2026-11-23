@@ -27,6 +27,40 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
+def qualify_storage_adapter(tree,unit,out):
+    """Compare the retained failing Source stage with the repaired adapter."""
+    import re,shutil
+    from tools.common import write_csv
+    out.mkdir(parents=True,exist_ok=True)
+    source=unit/'constant-data.bc';before=unit/'kernel-globals.bc'
+    for path in (source,before):
+        shutil.copyfile(path,out/('before-'+path.name))
+    recipe=json.loads((tree/'units/kernel-globals.recipe.json').read_text())
+    environment={key:value for key,value in os.environ.items() if key not in recipe['unset']}
+    environment.update(recipe['environment'])
+    command=['opt-18','-load-pass-plugin='+str(tree/'compiler/kernel-globals.so'),
+             '-passes='+recipe['passes'],str(source),'-o',str(out/'after.bc')]
+    with (out/'worker.log').open('a') as log:
+        subprocess.run(command,env=environment,stdout=log,stderr=subprocess.STDOUT,check=True)
+    def globals_at(path):
+        text=subprocess.check_output(['llvm-dis-18',str(path),'-o','-'],text=True)
+        return {line.split(' = ',1)[0]:line for line in text.splitlines()
+                if line.startswith('@') and ' = ' in line}
+    original,old,new=map(globals_at,(source,before,out/'after.bc'))
+    names=[name for name,line in original.items() if 'unnamed_addr constant' in line]
+    rows=[dict(symbol=name,source=original[name],before=old.get(name,''),after=new.get(name,''),
+               before_ksym='section ".ksyms"' in old.get(name,''),
+               after_ksym='section ".ksyms"' in new.get(name,'')) for name in names]
+    write_csv(out/'literals.csv',rows)
+    result=dict(source=str(source),previous=str(before),command=command,literals=len(rows),
+        before_literal_ksyms=sum(row['before_ksym'] for row in rows),
+        after_literal_ksyms=sum(row['after_ksym'] for row in rows),
+        image_build=False,source_compilation=False,backend_build=False,
+        scope='Retained Source-stage diagnostic; guest publication remains unobserved')
+    (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result))
+
+
 def repackage_retained(tree,out,phase,components,config,estimate=None):
     """Repackage affected retained driver outputs through the same producer."""
     import time,gzip,shutil
@@ -450,6 +484,7 @@ def main():
     parser.add_argument('--build-packager',action='store_true',help='repair only the host component BTF declaration adapter')
     parser.add_argument('--build-source-reader',action='store_true',help='update only the host source/register adapter')
     parser.add_argument('--build-storage-adapter',action='store_true',help='repair the Source producer storage-import adapter only')
+    parser.add_argument('--qualify-storage-adapter',action='store_true',help='compare a retained Source storage stage, without C compilation')
     parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
     parser.add_argument('--diagnose-component',help='compose a representative component using retained units')
     parser.add_argument('--source-units',type=Path)
@@ -584,6 +619,9 @@ def main():
         return
     if args.build_reader:
         print(build_discovery_reader())
+        return
+    if args.qualify_storage_adapter:
+        qualify_storage_adapter(args.tree,args.source_units,args.out)
         return
     if args.build_storage_adapter:
         from tools.aot.outputs import point,share
