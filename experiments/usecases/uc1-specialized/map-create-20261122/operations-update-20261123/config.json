@@ -48,7 +48,11 @@
         "switch-operations"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-case4-map-markers-native-20261123.log"
+      "dry_run_log": "results/dry-case4-map-markers-native-20261123.log",
+      "queue": {
+        "job": "2053",
+        "receipt": "/workspaces/store/queue/job-2053/trials/1795411373267431890/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -67,7 +71,11 @@
         "switch-operations"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-case4-map-markers-aot-20261123.log"
+      "dry_run_log": "results/dry-case4-map-markers-aot-20261123.log",
+      "queue": {
+        "job": "2054",
+        "receipt": "/workspaces/store/queue/job-2054/trials/1795411374037544330/receipt.json"
+      }
     }
   ]
 }

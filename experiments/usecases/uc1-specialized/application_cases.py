@@ -1396,7 +1396,7 @@ def prepare_switch_operations(a):
             description.write_text(json.dumps(dict(members=[entry['program']],
                 entry_points=[entry['program']], operations_tables=list(entry_tables.values())))+'\n')
             output = packaged/f'component-{index}.bc'
-            run(packaged, f'component-{index}', [str(compiler/'native-component'), '--ir',
+            run(packaged, f'package-{index}', [str(compiler/'native-component'), '--ir',
                 str(description), entry['load_ir'], str(output)])
             entry['load_ir'] = str(output)
         resolver = TargetBindings(image, census=compiler/'census-unit', ids=compiler/'koperation-ids')
