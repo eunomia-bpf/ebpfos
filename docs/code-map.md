@@ -2382,6 +2382,9 @@ this comparison; sites.py inspect is a read-only retained-ELF diagnostic.
 [trace.py](../verifier/tools/componentizer/effects/trace.py) reads the frozen
 kernel's numeric normalized listing and source observations, keeping its
 expanded instruction indices separate from submitted ABI-marker indices.
+[boundary.py](../verifier/tools/componentizer/effects/boundary.py) applies
+source-derived return-view premises and annotated protocol events as data;
+it reports necessary ordering witnesses and keeps success/pairing separate.
 
 Standalone effects cache selection lives in
 [contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded

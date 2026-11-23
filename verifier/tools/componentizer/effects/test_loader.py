@@ -291,6 +291,7 @@ def controls(out, *, reader=None, checker=None):
     rows.append(dict(case='site-distinct-loader-basenames', result='pass', detail='data names distinguish variants; retained object paths stay unchanged'))
     rows.extend(bytecode_controls())
     rows.extend(provenance_controls())
+    rows.extend(boundary_controls())
     from verifier.tools.componentizer.effects.trace import normalized_functions, operand
     import struct
     submitted = dict(index=0, function='entry', program_start=0,
@@ -313,6 +314,48 @@ def controls(out, *, reader=None, checker=None):
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()
         writer.writerows(rows)
+    return rows
+
+
+def boundary_controls():
+    import struct
+    from verifier.tools.componentizer.effects.bytecode import analyze, member
+    from verifier.tools.componentizer.effects.boundary import observe, order_witness
+    rows = []
+    types = {1: dict(kind=1, name='u32', target=4),
+             2: dict(kind=4, name='object', target=4, fields=[dict(name='counter', type=1, offset_bits=0)]),
+             3: dict(kind=2, target=2), 4: dict(kind=2, target=0),
+             5: dict(kind=13, target=4, payload=struct.pack('<II', 0, 3)),
+             6: dict(kind=12, name='lookup', target=5), 7: dict(kind=12, name='entry', target=5)}
+    def pack(items):
+        return b''.join(struct.pack('<BBhi', op, dst | src << 4, off, imm) for op, dst, src, off, imm in items)
+    items = [(0x85,0,0,0,10),(0xbf,7,0,0,0),(0x15,7,0,3,0),(0x45,7,0,2,1),(0x61,1,7,0,0),(0x95,0,0,0,0),(0x95,0,0,0,0)]
+    function = dict(function='entry', types=types, calls={0:'lookup'}, lines=[])
+    table = dict(return_views=[dict(id='view',callee='lookup',type='object',exclude_values=[],tag_mask=1)])
+    analysis = analyze(pack(items), call_names=function['calls'], call_arity={'lookup':1})
+    views, _ = observe(function, analysis, table, types)
+    assert views[0]['status'] == 'conditional_view' and views[0]['missing'] == []
+    rows.append(dict(case='boundary-guarded-return-view', result='pass', detail='NULL and value-tag guards justify the attempted object view conditionally'))
+    items[3] = (0xbf,1,1,0,0)
+    analysis = analyze(pack(items), call_names=function['calls'], call_arity={'lookup':1})
+    views, _ = observe(function, analysis, table, types)
+    assert views[0]['status'] == 'rejected' and 'tag_clear' in views[0]['missing']
+    rows.append(dict(case='boundary-missing-tag-guard', result='pass', detail='new view cannot inherit the original tag premise'))
+    flow = analyze(pack([(0xb7,0,0,0,0)]*3+[(0x95,0,0,0,0)]))
+    initial, acquire, confirm = [dict(instruction=pc, kind=kind) for pc,kind in [(0,'initial_lookup'),(2,'acquire_attempt'),(3,'confirm_lookup')]]
+    assert order_witness(flow, [initial, acquire, confirm]) is None
+    witness = order_witness(flow, [initial, acquire, dict(confirm,instruction=1)])
+    assert witness and witness['path'] == [0,1]
+    rows.append(dict(case='boundary-reload-before-attempt', result='pass', detail='abstract path reaches confirmation before even attempting acquisition'))
+    code = pack([(0xbf,6,1,0,0),(0x85,0,0,0,10),(0xbf,7,0,0,0),(0xbf,1,6,0,0),(0x85,0,0,0,10),(0xbf,8,0,0,0),(0x95,0,0,0,0)])
+    analysis = analyze(code,call_names={1:'lookup',4:'lookup'},call_arity={'lookup':1},call_origins={1:('site',1),4:('site',2)})
+    assert analysis['states'][6][1][7] != analysis['states'][6][1][8]
+    rows.append(dict(case='boundary-distinct-return-instances', result='pass', detail='a guard on one call does not certify another return'))
+    union = {1:dict(kind=1,name='u32',target=4),2:dict(kind=5,name='u',target=4,
+        fields=[dict(name='a',type=1,offset_bits=0),dict(name='b',type=1,offset_bits=0)]),
+        3:dict(kind=4,name='wrapper',target=4,fields=[dict(name='',type=2,offset_bits=0)])}
+    assert member(union,3,0,4) is None
+    rows.append(dict(case='boundary-union-is-not-a-wide-grant', result='pass', detail='unresolved nested union keeps field authority unresolved'))
     return rows
 
 

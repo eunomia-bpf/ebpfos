@@ -238,7 +238,7 @@ def site_record(function, analysis, pc):
 
 def program_report(record):
     """Map emitted notes into the saved submitted stream, never guessed ELF PCs."""
-    result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[])
+    result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[], return_views=[], protocol_witnesses=[])
     if record.get('input_error'):
         result['coverage_gaps'].append(record['input_error'])
     if len(record.get('submitted_inputs', [])) != 1:
@@ -267,10 +267,20 @@ def program_report(record):
                             and line['line'] <= len(original_lines)):
                         line['source'] = original_lines[line['line'] - 1]
                         line['source_origin'] = 'pinned original function body; compiled header coordinates stay separate'
-        analyses = {f['index']: analyze(f['code'], call_names=f['calls'],
+        def call_origins(function):
+            occurrences, result = {}, {}
+            for pc in sorted(function['calls']):
+                source = location(function, pc) or {}
+                anchor = (source.get('file'), source.get('source', '').strip() or (source.get('line'), source.get('column')))
+                index = occurrences.get(anchor, 0)
+                result[pc] = (anchor, index)
+                occurrences[anchor] = index + 1
+            return result
+        analyses = {f['index']: analyze(f['code'], call_names=f['calls'], call_origins=call_origins(f),
                     call_arity={name: len(proto['args']) for name in f['calls'].values()
                                 if (proto := prototype(f['types'], name)) and len(proto['args']) <= 5}) for f in functions}
         result['instruction_stream'] = 'kernel normalized listing; submitted/native-ABI indices remain separate'
+        schema_types = captured_functions(read(record['schema_input']))[0]['types'] if record.get('schema_input') else {}
         for function in functions:
             analysis = analyses[function['index']]
             from verifier.tools.componentizer.effects.bytecode import successors
@@ -285,6 +295,19 @@ def program_report(record):
             for pc, target in function['calls'].items():
                 result['calls'].append(dict(site_record(function, analysis, pc), target=target))
             result['coverage_gaps'].extend(function['function'] + ': ' + reason for reason in analysis['unknown'])
+            from verifier.tools.componentizer.effects.boundary import observe, order_witness
+            views, events = observe(function, analysis, table, schema_types)
+            result['return_views'].extend(views)
+            result.setdefault('protocol_events', []).extend(events)
+            witness = order_witness(analysis, events)
+            if witness:
+                result['protocol_witnesses'].append(dict(function=function['function'], **witness))
+            # Return-view attribution uses the original image's external BTF
+            # schema; it does not add that schema to the candidate or kernel.
+            for write in result['writes']:
+                matching = [view for view in views if view['instruction'] == write['instruction'] and view['function'] == write['function']]
+                if matching and matching[0]['status'] == 'conditional_view' and write.get('source'):
+                    write.update(field_path=matching[0]['field_path'], coverage='mapped')
             for pc, insn in analysis['instructions'].items():
                 if insn.code & 7 in (5, 6) and insn.code & 0xf0 == 0x80 and pc not in function['calls']:
                     result['coverage_gaps'].append(function['function'] + ': unresolved call target/effects at ' + str(pc))
@@ -400,6 +423,8 @@ def compare_sites(before, after, contracts=None, *, identical=False):
     elif after.get('control_status') == 'rejected' and control_error is not None and control_error < 0:
         failures.append(dict(kind='normal_verifier_control', reason='unchanged exporter normal-load control rejects; verbose terminal may be incomplete',
                              load_error=after['control_load_error']))
+    failures.extend(dict(kind='return_view_precondition', **view) for view in after.get('return_views', []) if view['status'] == 'rejected')
+    failures.extend(dict(kind='source_protocol_order', **witness) for witness in after.get('protocol_witnesses', []))
     if identical and not failures and (after.get('verdict') == 'verified' or after.get('control_status') == 'verified'):
         return dict(status='accepted', reason='identical original program and BTF; original-site inheritance is reflexive',
                     failures=failures, pending=[], covered=['identical original'], report_only=True)
@@ -484,7 +509,12 @@ def compare_sites(before, after, contracts=None, *, identical=False):
 def review(out, contracts, deliveries=None):
     gathered = collect_delivered(deliveries, out) if deliveries else collect(out)
     records = gathered['versions']
-    records = [dict(record, boundary_table=contracts) for record in records]
+    enriched = []
+    for record in records:
+        before = [old for old in records if old['id'] == record.get('baseline', 'original') and old['image'] == record['image']]
+        schema = before[0]['submitted_inputs'][0] if len(before) == 1 and len(before[0]['submitted_inputs']) == 1 else None
+        enriched.append(dict(record, boundary_table=contracts, schema_input=schema))
+    records = enriched
     with ProcessPoolExecutor(max_workers=min(len(records), os.cpu_count() or 1) or 1) as pool:
         programs = list(pool.map(program_report, records))
     results = []

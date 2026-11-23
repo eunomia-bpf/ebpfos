@@ -156,6 +156,46 @@
       }
     }
   ],
+  "return_views": [
+    {
+      "id": "xas-entry-as-folio",
+      "callee": "xas_load",
+      "type": "folio",
+      "tag_mask": 1,
+      "exclude_values": [1026, 1030],
+      "origin": {
+        "path": "mm/filemap.c",
+        "line": 1902,
+        "description": "Original xas_retry, NULL and xa_is_value guards before dereferencing the lookup result; layout comes from the original retained program BTF."
+      }
+    }
+  ],
+  "event_templates": [
+    {
+      "id": "lookup-candidate",
+      "callee": "xas_load",
+      "initial_source": "folio = xas_load(&xas);",
+      "kind": "confirm_lookup",
+      "origin": "original filemap_get_entry lookup statement; other calls of this lookup are confirmations"
+    },
+    {
+      "id": "folio-reference-attempt",
+      "view": "xas-entry-as-folio",
+      "opcode": 195,
+      "immediate": 241,
+      "field": "_refcount",
+      "kind": "acquire_attempt",
+      "origin": "original retained BTF folio._refcount and inlined refcount CMPXCHG; only a necessary precursor to successful acquisition"
+    },
+    {
+      "id": "inline-xarray-confirmation",
+      "opcode": 121,
+      "width": 8,
+      "source": {"file": "/ebpfos/source/include/linux/xarray.h", "line": 1517},
+      "kind": "confirm_lookup",
+      "origin": "reviewed original normalized listing entry-read in the inlined xas_reload; captured IR coordinates, distinct from current header line numbers"
+    }
+  ],
   "site_grants": [],
   "write_grants": [],
   "unconditional_call_outputs": {},

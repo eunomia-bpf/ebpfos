@@ -62,7 +62,7 @@ def join(left, right):
             tuple((key, value) for key, value in asp if dict(bsp).get(key) == value), au | bu)
 
 
-def analyze(data, *, call_names=None, call_writes=None, call_arity=None):
+def analyze(data, *, call_names=None, call_writes=None, call_arity=None, call_origins=None):
     """Must-initialize each byte on every CFG predecessor before its read.
 
     call_writes is an explicit boundary table: {call_target: [{argument,size}]}.
@@ -73,6 +73,7 @@ def analyze(data, *, call_names=None, call_writes=None, call_arity=None):
     if not instructions:
         return dict(reads=[], writes=[], unknown=['empty function'], states={})
     call_names, call_writes, call_arity = call_names or {}, call_writes or {}, call_arity or {}
+    call_origins = call_origins or {}
     start = min(instructions)
     initial = [None] * 11
     for index in range(1, 6):
@@ -147,7 +148,7 @@ def analyze(data, *, call_names=None, call_writes=None, call_arity=None):
                 argument = registers[contract['argument']]
                 if argument is not None and argument[0] == 'stack':
                     initialized.update(range(argument[1], argument[1] + contract['size']))
-            value = ('return', name, tuple(arguments))
+            value = ('return', name, tuple(arguments), call_origins.get(insn.pc, insn.pc))
             for index in range(6):
                 registers[index] = None
             registers[0] = value
@@ -299,8 +300,10 @@ def member(types, ident, offset, width):
             bits = field.get('bitfield_size') or ((size_of(types, field_type) or 0) * 8)
             if offset * 8 >= start and (offset + width) * 8 <= start + bits:
                 child = types.get(unwrap(types, field_type), {})
-                suffix = (member(types, field_type, offset - start // 8, width)
-                          if child.get('kind') in (3, 4, 5) else None)
+                aggregate = child.get('kind') in (3, 4, 5)
+                suffix = member(types, field_type, offset - start // 8, width) if aggregate else None
+                if aggregate and suffix is None:
+                    continue  # An unresolved union is not a grant for its whole byte extent.
                 matches.append(([(row['name'], field['name'], start, bits)] + suffix[0], suffix[1]) if suffix
                                else ([(row['name'], field['name'], start, bits)], field_type))
         return matches[0] if len(matches) == 1 else None
@@ -343,7 +346,8 @@ def value_path(value, types, function):
     if value[0] == 'return':
         proto = prototype(types, value[1])
         args = tuple(value_term(item, types, function) for item in value[2][:len(proto['args'])]) if proto else ()
-        return ([('return', value[1], args)], proto['result']) if proto and all(arg is not None for arg in args) else None
+        origin = value[3] if len(value) > 3 else None
+        return ([('return', value[1], args, origin)], proto['result']) if proto and all(arg is not None for arg in args) else None
     if value[0] == 'alu' and value[1] == 7 and value[2] in (0, 0x10) and value[4][0] == 'constant':
         parent = value_path(value[3], types, function)
         offset = value[4][1] * (1 if value[2] == 0 else -1)
@@ -372,7 +376,7 @@ def value_term(value, types, function):
         return ('alu', value[1], value[2], a, b) if a is not None and b is not None else None
     if value[0] == 'return':
         args = tuple(value_term(item, types, function) for item in value[2])
-        return ('return', value[1], args)
+        return ('return', value[1], args, value[3] if len(value) > 3 else None) if all(arg is not None for arg in args) else None
     return None
 
 
