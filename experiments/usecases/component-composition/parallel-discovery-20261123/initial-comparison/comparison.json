@@ -1,0 +1,9 @@
+{
+  "reference": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
+  "candidate": "/workspaces/store/trees/edit-loop-native/raw/subsystem-discovery-20261123/virtio-net/discovery/catalog.json",
+  "reference_components": 59,
+  "candidate_components": 59,
+  "identical": 59,
+  "different": 0,
+  "scope": "Every component JSON field compared, including complete members, private copies, entries and operation bindings; no digest or new admission policy."
+}

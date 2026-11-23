@@ -98,5 +98,26 @@
     "status": "prepared;2025 stays running until final candidate catalog matches",
     "preserve_old_discovery": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/discovery-2025-full-at-cancel",
     "reader_install": "Replace the tree compiler/link-units from the existing host build only after matching the retained component table; preserve raw data."
-  }
+  },
+  "initial_comparison": {
+    "job": "2049",
+    "receipt": "/workspaces/store/queue/job-2049/trials/1795410492492893810/receipt.json",
+    "identical": 59,
+    "different": 0
+  },
+  "initial_report_failure": {
+    "job": "2047",
+    "receipt": "/workspaces/store/queue/job-2047/trials/1795410461880995998/receipt.json",
+    "reason": "Queued report did not yet add the repository root to Python imports; source fixed, same retained catalogs consumed by2049."
+  },
+  "final_comparison_command": [
+    "python3",
+    "experiments/usecases/component-composition/report.py",
+    "--catalog",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
+    "--compare-catalog",
+    "/workspaces/store/trees/edit-loop-native/raw/subsystem-discovery-20261123/virtio-net-root-only/discovery/catalog.json",
+    "--out",
+    "experiments/usecases/component-composition/parallel-discovery-20261123/final-comparison"
+  ]
 }
