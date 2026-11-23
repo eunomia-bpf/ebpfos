@@ -11,8 +11,10 @@ def guest(label):
     output=Path('/tmp/wine-results');output.mkdir(exist_ok=True)
     libc=ctypes.CDLL(None,use_errno=True)
     libc.mmap.restype=ctypes.c_void_p
+    ctypes.set_errno(0)
     address=libc.mmap(None,4096,3,0x100022,-1,0)
     error=ctypes.get_errno()
+    address=0 if address is None else address
     if address != ctypes.c_void_p(-1).value:
         libc.munmap(ctypes.c_void_p(address),4096)
     home=Path('/tmp/wine-user-'+label);home.mkdir(exist_ok=True)

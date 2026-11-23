@@ -120,7 +120,8 @@ def main():
     args=parser.parse_args()
     if args.guest:raise SystemExit(guest_build())
     if args.dry_run:
-        print(json.dumps(dict(source='tracked libbpf userland C',disk=str(args.disk),pairs=args.pairs,
+        print(json.dumps(dict(source='tracked libbpf userland C',disk=str(args.disk),
+            arms=1 if args.one else args.pairs*2,package=str(args.package),witness=args.jit_witness,
             image_build=False,host_compile=False,guest_make_jobs=4,guest_memory_mib=2048,cpus=4)));return
     args.out.mkdir(parents=True,exist_ok=True)
     rows=[]
