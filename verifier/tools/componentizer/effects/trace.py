@@ -35,7 +35,8 @@ def operand(code, text):
                 return (0, 1, 0, int(match[1])), None, None
             match = re.fullmatch(r'callx r(\d+)', text)
             if match and code == 0x8d:
-                return (0, int(match[1]), 0, 0), None, None
+                # Frozen disasm.c prints the CALLX register from insn->imm.
+                return (0, 0, 0, int(match[1])), None, None
             match = re.fullmatch(r'call ([\w.$]+)#(-?\d+)', text)
             if match:
                 return (0, 0, 0, integer(match[2])), None, match[1]

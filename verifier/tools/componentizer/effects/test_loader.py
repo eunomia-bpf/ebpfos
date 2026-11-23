@@ -308,7 +308,7 @@ def controls(out, *, reader=None, checker=None):
     assert operand(0xdb,'r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)')[0] == (1,2,0,241)
     assert operand(0xbf,'r8 = (s32)r1')[0] == (8,1,32,0)
     assert operand(0x85,'call pc+192')[0] == (0,1,0,192)
-    assert operand(0x8d,'callx r2')[0] == (0,2,0,0)
+    assert operand(0x8d,'callx r2')[0] == (0,0,0,2)
     listing='subprog#0 entry:\n'+''.join('%3d: (b7) r0 = 0\n'%i for i in range(101))+'101: (95) exit\nEND\n'
     assert len(normalized_functions(listing,[submitted])[0]['code']) == 102*8
     rows.append(dict(case='site-three-digit-listing-and-extended-operands',result='pass',detail='PC100 onward, atomic64, signed move and call encodings retain numeric operands'))
