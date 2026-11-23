@@ -26,7 +26,7 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
-def subsystem_catalog(tree, prefixes, out, discovery_input=None):
+def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None):
     """Select all compiler-discovered roots in a source subsystem, not one holder."""
     from tools.aot.tree import modules
     from tools.common import thread_map
@@ -40,9 +40,10 @@ def subsystem_catalog(tree, prefixes, out, discovery_input=None):
     selected = out/'source-functions.json'
     selected.write_text(json.dumps(wanted)+'\n')
     listed = modules(tree)
-    command = [str(tree/'compiler/link-units'), str(listed[0]),
+    command = [str(reader or tree/'compiler/link-units'), str(listed[0]),
         str(tree/'inputs/native.vmlinux'), '--components', '--after-initmem',
         '--inline-inputs', str(tree/'inputs/link.json'),
+        '--component-roots', str(selected),
         *[arg for module in listed[1:] for arg in ('--source-module', str(module))]]
     if discovery_input:
         command = (['gzip', '-dc'] if str(discovery_input).endswith('.gz') else ['cat'])+[str(discovery_input)]
@@ -79,6 +80,17 @@ def subsystem_catalog(tree, prefixes, out, discovery_input=None):
         selection='all matching source roots and holders; no replaceability filter',
         scope='compiler-discovered subsystem closures; actual native exceptions and publication remain measured'))+'\n')
     return catalog
+
+
+def build_discovery_reader():
+    """Update only the requested discovery reader in its existing build."""
+    from tools.aot.outputs import point
+    from tools.toolchain import HOME, _build
+    work = HOME/'llvm-bpf'
+    for name in ('link_units.cpp', 'minimal_components.h'):
+        path = Path('tools/componentizer/component_link')/name
+        point(work/'source'/path, ROOT/path)
+    return _build('link-units', work, jobs=os.cpu_count() or 1)
 
 
 def release_units(tree, prefixes, releases, out, *, jobs):
@@ -210,6 +222,9 @@ def main():
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
+    parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
+    parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
+    parser.add_argument('--discover-only', action='store_true', help='retain subsystem catalog without preparing component versions')
     parser.add_argument('--releases', nargs='+', help='ordered upstream pool; image declarations and data remain in place')
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
@@ -221,7 +236,12 @@ def main():
             catalog=str(args.catalog) if args.catalog else None,
             discovery_input=str(args.discovery_input) if args.discovery_input else None,
             reuse_baseline=args.reuse_baseline,
+            reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
+            discover_only=args.discover_only,
             image_build=False, selection='all subsystem roots, not the largest holder')))
+        return
+    if args.build_reader:
+        print(build_discovery_reader())
         return
     if args.wait_for:
         from tools.aot.tree import wait_and_build
@@ -230,8 +250,12 @@ def main():
         if code:
             return code
     catalog = (Components.open(args.catalog) if args.catalog else
-               subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery', args.discovery_input)
+               subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery', args.discovery_input,
+                                 reader=args.reader)
                if args.source_prefix else None)
+    if args.discover_only:
+        print(json.dumps(dict(components=len(catalog.list()), out=str(args.out/'discovery/catalog.json'))))
+        return
     prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out,
             releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline)
 

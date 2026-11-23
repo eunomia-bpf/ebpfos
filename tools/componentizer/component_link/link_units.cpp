@@ -210,7 +210,8 @@ int main(int argc,char **argv) {
   addRecord(record);auto &inputs=recordInputs[record];
   if(std::find(inputs.begin(),inputs.end(),input)==inputs.end())inputs.push_back(input);
  };
- std::string componentReport,componentSource,componentRoot;
+ std::string componentReport,componentSource,componentRoot,componentRootsPath;
+ std::set<std::string> componentRoots;
  bool afterInitmem=false,components=false,taskView=false,bothScopes=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
@@ -223,6 +224,9 @@ int main(int argc,char **argv) {
   }
   if(StringRef(argv[index])=="--component-root") {
    componentRoot=argv[++index];continue;
+  }
+  if(StringRef(argv[index])=="--component-roots") {
+   componentRootsPath=argv[++index];continue;
   }
   if(StringRef(argv[index])=="--inline-inputs") {
    if(index+1>=argc){errs()<<"inline inputs requires the owning native link receipt\n";return 2;}
@@ -289,6 +293,15 @@ int main(int argc,char **argv) {
    }
    observedLTO=addPair(inputs->getObject("lto"),"lto",false);
   }
+ }
+ if(!componentRootsPath.empty()) {
+  auto bytes=MemoryBuffer::getFile(componentRootsPath);
+  if(!bytes){errs()<<"cannot read component roots\n";return 1;}
+  auto parsed=json::parse((*bytes)->getBuffer());
+  if(!parsed){errs()<<toString(parsed.takeError())<<'\n';return 1;}
+  auto *names=parsed->getAsObject();
+  if(!names){errs()<<"component roots must be a source-function object\n";return 1;}
+  for(auto &name:*names)componentRoots.insert(name.first.str());
  }
  LLVMContext context;SMDiagnostic diagnostic;
  std::set<std::string> callableNames;
@@ -661,9 +674,26 @@ int main(int argc,char **argv) {
    std::vector<std::pair<const Function *,Source>> weakInputs;
    std::map<const Function *,Origin> inputFunctionOrigins;
    std::map<const Function *,std::set<const Function *>> inputCalls;
+   std::vector<Function *> inputFunctions;
    for(auto &function:*inputModule)if(!function.isDeclaration()||function.isMaterializable()) {
-    definedInputs.insert(&function);if(function.hasAddressTaken())addressTakenInputs.insert(&function);
+    definedInputs.insert(&function);inputFunctions.push_back(&function);
    }
+   // A fully parsed input already has every use. Compute address-taking
+   // once per definition, on read-only workers before simplification adds
+   // temporary clones. Repeating hasAddressTaken for every instruction
+   // operand rescanned the same large intrinsic use lists for hours.
+   std::vector<unsigned char> taken(inputFunctions.size());
+   std::atomic<size_t> nextInput{0};
+   auto addresses=[&] {
+    for(size_t at;(at=nextInput.fetch_add(1))<inputFunctions.size();)
+     taken[at]=inputFunctions[at]->hasAddressTaken();
+   };
+   std::vector<std::thread> addressPool;
+   size_t addressJobs=componentReport.empty()?componentJobs(inputFunctions.size()/64):1;
+   for(size_t worker=1;worker<addressJobs;++worker)addressPool.emplace_back(addresses);
+   addresses();for(auto &worker:addressPool)worker.join();
+   for(size_t at=0;at<inputFunctions.size();++at)
+    if(taken[at])addressTakenInputs.insert(inputFunctions[at]);
    for(auto &function:*inputModule)if(definedInputs.count(&function)) {
     if(auto error=function.materialize()){errs()<<toString(std::move(error));out.ok=false;return out;}
     inputFunctionOrigins[&function]={source(function.getSubprogram()),sourceUnitPath(function.getSubprogram())};
@@ -681,7 +711,9 @@ int main(int argc,char **argv) {
     }
     // Preserve address-taking observations before dropping this body. The
     // remaining lazy bodies will contribute their uses when read in turn.
-    for(auto &instruction:instructions(function)) {
+    // Lazy report inputs learn uses as bodies materialize. Full inputs
+    // have complete use lists above; declarations cannot be weak inputs.
+    if(!componentReport.empty())for(auto &instruction:instructions(function)) {
      std::vector<const Value *> pending;std::set<const Value *> seen;
      for(auto &operand:instruction.operands())pending.push_back(operand.get());
      while(!pending.empty()) {
@@ -1286,7 +1318,8 @@ stage("report-files",stageClock);
      {"native_offset",int64_t(object->offset)}};
    },viewChanges,[&](json::Object component) {
     if(componentReport.empty())output.value(std::move(component));else selected=std::move(component);
-   },taskView,observe,componentReport.empty()?nullptr:&bodyFacts);
+   },taskView,observe,componentReport.empty()?nullptr:&bodyFacts,
+     componentRootsPath.empty()?nullptr:&componentRoots);
   if(!componentReport.empty()&&selected)output.value(std::move(*selected));
   output.arrayEnd();
   output.attributeEnd();

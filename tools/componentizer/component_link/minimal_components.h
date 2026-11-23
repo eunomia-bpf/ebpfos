@@ -28,7 +28,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  const std::function<void(llvm::json::Object)> &emit, bool taskView=false,
  const std::function<bool(const llvm::json::Object &,const std::set<std::string> &,
   const std::set<std::string> &,const std::set<std::string> &,bool)> &observe={},
- const std::map<std::string,FunctionBodyFacts> *bodyFacts=nullptr) {
+ const std::map<std::string,FunctionBodyFacts> *bodyFacts=nullptr,
+ const std::set<std::string> *selectedRoots=nullptr) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
   std::set<std::string> copies, definitions;
@@ -526,7 +527,21 @@ stage("attach-tables",*componentStageClock());
  // built component raises peak memory by the catalog's own size, which the
  // control measures beside the wall time; each slot is released as it emits.
  std::vector<unsigned> order;
- for(auto &entry:groups)order.push_back(entry.first);
+ for(auto &entry:groups) {
+  unsigned group=entry.first;
+  bool selected=!selectedRoots;
+  if(selectedRoots) {
+   if(tableGroups.count(group)) {
+    for(auto id:tableEntries[group])
+     selected|=nodes[id].body&&!nodes[id].boot&&selectedRoots->count(nodes[id].name);
+   } else {
+    selected=selectedRoots->count(nodes[group].name);
+    if(!nodes[group].body&&!nodes[group].boot)
+     for(auto &name:nodes[group].definitions)selected|=selectedRoots->count(name);
+   }
+  }
+  if(selected)order.push_back(group);
+ }
  std::vector<Built> built(order.size());
  auto worker=[&](size_t begin,size_t end) {
   for(size_t at=begin;at<end;++at)built[at]=build(order[at],groups[order[at]]);
