@@ -150,7 +150,8 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
     (output/'entries.json').write_text(json.dumps(result, indent=2)+'\n')
     (output/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in result if entry.get('constant_pool')}, indent=2)+'\n')
-    prepare_image(result, output, frame_reader=frames,native_image=getattr(bindings,'image',None))
+    prepare_image(result,output,frame_reader=frames,pack_objects=True,
+                  native_image=getattr(bindings,'image',None))
     prepare_export(output, output/'export')
 
 
