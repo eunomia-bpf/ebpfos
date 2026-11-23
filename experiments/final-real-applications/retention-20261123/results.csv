@@ -3,3 +3,5 @@ job,files,before_bytes,after_bytes,volume_available_before,volume_available_afte
 2167,5210,28361209792,4795944308,67270369280,90838118400,/workspaces/store/trees/edit-loop-native/raw/component-unbound-objects-compressed-20261123
 2168,2605,4240702342,10540100684,90828652544,84525637632,/workspaces/store/trees/edit-loop-native/raw/component-referenced-ir-restored-20261123
 2169,2605,10539299332,4240281494,84528594944,90803093504,/workspaces/store/trees/edit-loop-native/raw/component-unused-load-ir-compressed-20261123
+2227,1236,7170609044,2844524405,68454854656,72781455360,/workspaces/store/trees/edit-loop-native/raw/component-intermediates-retained-rerun-20261123
+2228,1236,9645268576,1622971056,72781414400,76793397248,/workspaces/store/trees/edit-loop-native/raw/component-unbound-retained-rerun-20261123

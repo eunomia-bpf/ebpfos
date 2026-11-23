@@ -16,3 +16,12 @@ The first selection incorrectly assumed the filename load.bc identified the cons
 Available volume space moves from 55,588,978,688 bytes before 2162 to 90,803,093,504 after 2169, about 84% use. Other jobs write concurrently, so per-file byte changes are exact while volume changes include those writers. The identity control estimates 8 GiB additional space from the old preparations; actual retained identity output was about 3.12 GB. Actual ext4 rerun 2173 estimates 30 GiB with baseline reuse, starts at about 84% use, and records before/after disk values. A later preparation is sized again from its retained predecessor before submission.
 
 Conclusion: compressing unused evidence and preserving actual consumer references restores room for the next preparation. No raw evidence is deleted.
+
+After the2173 rerun, jobs2227/2228 retain the newly unused intermediates
+again:1,236 paths7,170,609,044→2,844,524,405bytes, and1,236 unbound object
+paths9,645,268,576→1,622,971,056bytes. Available volume space moves
+68,454,854,656→76,793,397,248bytes, about86%use, while the next identity
+control writes concurrently. New unbound source/object paths can be hardlink
+aliases: summed path bytes count both names, whereas volume space counts the
+physical inode once. This and concurrent writers explain the difference.
+Actual consumer references remain uncompressed, and raw bytes stay retained.
