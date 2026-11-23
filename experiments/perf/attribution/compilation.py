@@ -83,7 +83,7 @@ def disk_args(disk):
     return ['-drive','if=virtio,format=raw,readonly=on,cache=none,file='+str(disk.resolve())]
 
 
-def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry',workload='libbpf',perf=None,perf_library_path=None):
+def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry',workload='libbpf',perf=None,perf_library_path=None,perf_mode='cycles'):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root))
     from experiments.perf.attribution.applications import SETUP
     from experiments.perf.realtime.run import execute,read
@@ -119,7 +119,7 @@ echo done > /output/done
 '''
     def boot(extra=(),callback=None):
         execute(tree,out,image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048,
-            perf_guest=perf,perf_library_path=perf_library_path,
+            perf_guest=perf,perf_library_path=perf_library_path,perf_guest_mode=perf_mode,
             extra_qemu_args=disk_args(disk)+list(extra)),30,files,script,timeout_seconds=1200,
             serial_observer=callback)
     if witness:case.observed_jit_boot(tree,image,out,boot,None)
@@ -140,6 +140,7 @@ def main():
     parser.add_argument('--workload',choices=('libbpf','linux','llvm','npm'),default='libbpf')
     parser.add_argument('--perf-guest',type=Path)
     parser.add_argument('--perf-library-path',type=Path)
+    parser.add_argument('--perf-guest-mode',choices=('cycles','exits'),default='cycles')
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--disk',type=Path)
     parser.add_argument('--out',type=Path)
@@ -163,7 +164,7 @@ def main():
         for image in images:
             out=args.out/f'cycle-{cycle:02d}'/image
             metrics=one(args.tree,args.disk,out,image,args.package,args.jit_witness,args.witness_function,
-                        args.workload,args.perf_guest,args.perf_library_path)
+                        args.workload,args.perf_guest,args.perf_library_path,args.perf_guest_mode)
             rows.append(dict(cycle=cycle,image=image,returncode=metrics.get('returncode'),
                 wall_ns=metrics.get('wall_ns'),library_bytes=metrics.get('library_bytes'),
                 elf_returncode=metrics.get('elf_returncode'),raw=str(out)))

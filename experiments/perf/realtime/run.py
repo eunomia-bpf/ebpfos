@@ -128,7 +128,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     from experiments.perf.attribution.applications import observed_launch, measurement_files
     files.update(measurement_files(tree,output))
     script = observed_launch(script)
-    perf=PerfGuestTrace(output,config['perf_guest'],config.get('perf_library_path')) if config.get('perf_guest') else None
+    perf=PerfGuestTrace(output,config['perf_guest'],config.get('perf_library_path'),config.get('perf_guest_mode','cycles')) if config.get('perf_guest') else None
     if perf:
         script=script.replace('echo CASE_REALTIME_START > /dev/console',
             '/bin/busybox cat /proc/kallsyms > /output/perf-kallsyms\necho CASE_REALTIME_START > /dev/console')

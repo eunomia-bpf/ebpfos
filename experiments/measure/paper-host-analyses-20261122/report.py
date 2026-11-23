@@ -785,7 +785,7 @@ def component_application_results(out,tree,manifest):
             (out/(record['image']+'-'+name+'.gz')).write_bytes(gzip.compress((root/name).read_bytes()))
         return rows,unpublished,applications,host,memory,dict(**identity,keys_checked=clients['keys_checked'],
             mismatched_keys=len(clients['mismatched_keys']),errors=len(clients['errors']),
-            http_continuity_failures=len(clients['http_continuity_failures']))
+            http_continuity_failures=clients['http_continuity_failures'])
     with thread_map(arm,arms)as values:results=list(values)
     for name,index in (('publications',0),('unpublished',1),('applications',2),('memory',4)):
         write_csv(out/(name+'.csv'),[row for result in results for row in result[index]])

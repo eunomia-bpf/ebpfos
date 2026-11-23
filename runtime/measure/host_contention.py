@@ -631,8 +631,9 @@ def uart_clock_brackets(output, family, uart, statistics):
 
 class PerfGuestTrace:
     """Optional guest-kernel PMU observer, attached to this guest's vCPU TIDs."""
-    def __init__(self,output,perf,library_path=None):
+    def __init__(self,output,perf,library_path=None,mode='cycles'):
         self.output,self.perf=Path(output),Path(perf)
+        self.mode=mode
         self.environment=dict(os.environ)
         if library_path:self.environment['LD_LIBRARY_PATH']=str(library_path)
         self.process=None;self.records={};self.streams=[]
@@ -641,6 +642,7 @@ class PerfGuestTrace:
         self.records['start_monotonic_ns']=time.monotonic_ns()
         command=[str(self.perf),'kvm','record','--no-buildid','-e','cycles:Gk','-F','99',
                  '-t',','.join(str(pin['tid']) for pin in pins),'-o',str(self.output/'guest-perf.data')]
+        if self.mode=='exits':command[5:9]=['kvm:kvm_exit','-c','100']
         self.records.update(command=command,pins=pins)
         self.streams=[(self.output/('guest-perf.'+name)).open('w') for name in ('stdout','stderr')]
         try:
@@ -649,6 +651,7 @@ class PerfGuestTrace:
 
     def stop(self):
         if 'end_monotonic_ns' in self.records:return
+        if not self.records:return
         import signal
         self.records['end_monotonic_ns']=time.monotonic_ns()
         if self.process:
@@ -657,23 +660,33 @@ class PerfGuestTrace:
             except subprocess.TimeoutExpired:
                 self.process.terminate();self.records['returncode']=self.process.wait()
         for stream in self.streams:stream.close()
+        (self.output/'guest-perf-recording.json').write_text(json.dumps(self.records,indent=2)+'\n')
 
     def report(self,image,kallsyms):
         import bisect
         from collections import Counter
         from tools.aot.elf import ELF
         self.stop()
-        record=dict(self.records,frequency_hz=99,image=str(image),
+        record=dict(self.records,frequency_hz=99 if self.mode=='cycles' else None,
+            exit_sample_period=100 if self.mode=='exits' else None,image=str(image),
             scope='Observed guest-kernel function definitions are a sampling lower bound; no timing correction')
         data=self.output/'guest-perf.data'
         if data.exists():
-            result=subprocess.run([str(self.perf),'script','-i',str(data),'-F','ip'],
+            result=subprocess.run([str(self.perf),'script','-i',str(data),'-F','trace' if self.mode=='exits' else 'ip,misc'],
                 capture_output=True,text=True,env=self.environment)
             (self.output/'guest-perf-script.stderr').write_text(result.stderr)
-            with gzip.open(self.output/'guest-perf-ips.txt.gz','wt') as stream:stream.write(result.stdout)
+            listing=self.output/'guest-perf-ips.txt.gz'
+            if listing.exists():listing.rename(listing.with_name('guest-perf-ips-before-'+str(time.time_ns())+'.txt.gz'))
+            with gzip.open(listing,'wt') as stream:stream.write(result.stdout)
             record['script_returncode']=result.returncode
-            ips=Counter(int(line.strip(),16) for line in result.stdout.splitlines()
-                        if re.fullmatch(r'\s*[0-9a-fA-F]+\s*',line))
+            samples=[line.split() for line in result.stdout.splitlines() if len(line.split())==2]
+            modes=Counter(fields[0]for fields in samples)
+            ips=Counter(int(fields[-1],16) for fields in samples
+                        if 'G' in fields[0] and 'g' not in fields[0] and re.fullmatch(r'[0-9a-fA-F]+',fields[-1]))
+            if self.mode=='exits':
+                ips=Counter(int(value,16)for value in re.findall(r'\brip 0x([0-9a-fA-F]+)',result.stdout))
+                modes=Counter(guest_rip_tracepoint=sum(ips.values()))
+            record['sample_modes']=dict(modes)
             elf=ELF(image,relocatable=False,load_data=False)
             symbols=[(s[4],s[5],elf.symbol_name(s)) for s in elf.symbols if s[1]&15==2 and s[5]]
             image_start=next((s[4] for s in elf.symbols if elf.symbol_name(s)=='_stext'),None)
@@ -682,7 +695,7 @@ class PerfGuestTrace:
                 fields=line.split()
                 if len(fields)>=3 and fields[2]=='_stext':guest_start=int(fields[0],16);break
             record.update(samples=sum(ips.values()),guest_stext=guest_start,image_stext=image_start)
-            if guest_start and image_start and result.returncode==0:
+            if ips and guest_start and image_start and result.returncode==0:
                 slide=guest_start-image_start;groups={}
                 for address,size,name in symbols:
                     group=groups.setdefault(address,dict(size=size,names=[]));group['names'].append(name)
@@ -696,10 +709,11 @@ class PerfGuestTrace:
                       symbols=';'.join(sorted(set(groups[address]['names']))),samples=count)
                       for address,count in sorted(counts.items())]
                 from tools.common import write_csv
-                write_csv(self.output/'guest-executed-functions.csv',rows)
+                write_csv(self.output/'guest-executed-functions.csv',rows,
+                          fields=['address','bytes','symbols','samples'])
                 record.update(slide=slide,observed_definition_addresses=len(rows),unmapped_samples=outside,
                     alias_policy='one start address per definition; every ELF alias retained in its row')
-            else:record['mapping_status']='perf script or guest/image _stext correspondence unavailable; definition count unknown'
+            else:record['mapping_status']='guest-kernel samples or guest/image _stext correspondence unavailable; definition count unknown'
         (self.output/'guest-perf.json').write_text(json.dumps(record,indent=2)+'\n')
         return record
 
@@ -742,9 +756,20 @@ if __name__ == '__main__':
     parser.add_argument('--interval', type=float, default=1)
     parser.add_argument('--perf-probe',type=Path)
     parser.add_argument('--perf-library-path',type=Path)
+    parser.add_argument('--perf-report',action='store_true')
+    parser.add_argument('--perf-image',type=Path)
+    parser.add_argument('--perf-guest-mode',choices=('cycles','exits'),default='cycles')
     parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
-    if args.perf_probe:
+    if args.perf_report:
+        if args.dry_run:print(json.dumps(dict(report_only=True,guest=False,output=str(args.output))))
+        else:
+            observer=PerfGuestTrace(args.output,args.perf_probe,args.perf_library_path,args.perf_guest_mode)
+            recording=args.output/'guest-perf-recording.json'
+            if recording.exists():observer.records=json.loads(recording.read_text())
+            kallsyms=args.output/'run/perf-kallsyms.gz'
+            print(json.dumps(observer.report(args.perf_image,gzip.decompress(kallsyms.read_bytes()).decode())))
+    elif args.perf_probe:
         print(json.dumps(perf_kvm_probe(args.perf_probe,args.output,args.perf_library_path,dry_run=args.dry_run)))
     elif args.guest_jit_details:
         result=guest_program_snapshot(args.program_id,jit_details=True)
