@@ -1,0 +1,9 @@
+job,run,image,raw,operation,nanoseconds
+2060,20261123-case4-final-markers-native-same-filesystem,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-same-filesystem/run,publish,434832
+2060,20261123-case4-final-markers-native-same-filesystem,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-same-filesystem/run,detach,30825
+2061,20261123-case4-final-markers-native-mixed-filesystems,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-mixed-filesystems/run,publish,11897816
+2061,20261123-case4-final-markers-native-mixed-filesystems,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-mixed-filesystems/run,detach,35262
+2066,20261123-case4-final-markers-aot-same-filesystem,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-aot-same-filesystem/run,publish,24613983
+2066,20261123-case4-final-markers-aot-same-filesystem,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-aot-same-filesystem/run,detach,34358
+2067,20261123-case4-final-markers-aot-mixed-filesystems,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-aot-mixed-filesystems/run,publish,1567151
+2067,20261123-case4-final-markers-aot-mixed-filesystems,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-aot-mixed-filesystems/run,detach,35258

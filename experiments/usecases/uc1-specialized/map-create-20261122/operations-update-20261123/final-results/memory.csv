@@ -1,0 +1,7 @@
+job,run,image,raw,phase,MemTotal,MemAvailable,Slab
+2060,20261123-case4-final-markers-native-same-filesystem,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-same-filesystem/run,meminfo-before-apps,2039836,1870836,6816
+2061,20261123-case4-final-markers-native-mixed-filesystems,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-mixed-filesystems/run,meminfo-before-apps,2039836,1871080,6852
+2066,20261123-case4-final-markers-aot-same-filesystem,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-aot-same-filesystem/run,meminfo-before-apps,2024708,1880756,6872
+2067,20261123-case4-final-markers-aot-mixed-filesystems,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-aot-mixed-filesystems/run,meminfo-before-apps,2024708,1870448,6896
+2063,20261123-case4-control-native,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-control-native/run,meminfo-before-apps,2039836,1872736,6824
+2064,20261123-case4-control-aot,aot,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-control-aot/run,meminfo-before-apps,2024708,1855084,6756

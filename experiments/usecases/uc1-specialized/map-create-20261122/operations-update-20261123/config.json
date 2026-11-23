@@ -400,5 +400,10 @@
       "receipt": "/workspaces/store/queue/job-2069/trials/1795412787902017757/receipt.json",
       "outcome": "corrected Native projection complete"
     }
-  ]
+  ],
+  "final_reader": {
+    "job": "2070",
+    "receipt": "/workspaces/store/queue/job-2070/trials/1795413083946656461/receipt.json",
+    "dry_run_returncode": 0
+  }
 }
