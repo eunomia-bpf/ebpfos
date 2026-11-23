@@ -585,23 +585,78 @@ def debug_component(tree, raw):
         component_units=2,image_build=False)))
 
 
+def wine_arm(tree, raw, arm, image, disk):
+    from experiments.perf.attribution.applications import SETUP as setup
+    from experiments.perf.attribution.compilation import DISK_SETUP, disk_args, stage_files
+    from experiments.perf.realtime.run import execute,read
+    raw.mkdir(parents=True,exist_ok=True)
+    files=stage_files()
+    files['wine-workload.py']=HERE/'wine.py'
+    files['image-link']=LOADER
+    files.update(staged_files(tree,json.loads((HERE/'config.json').read_text())))
+    data=raw/'case1.reg'
+    data.write_text('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\eBPFOSCase1]\n'+
+        ''.join('"value'+str(i).zfill(4)+'"="case1-registry-data-'+str(i).zfill(4)+'"\n' for i in range(1024)))
+    files[data.name]=data
+    command=('/bin/busybox chroot /guestroot /usr/bin/setpriv --reuid=65534 --regid=65534 '
+        '--clear-groups /usr/bin/python3 /wine-workload.py ')
+    selected=command+'selected'
+    if ARMS[arm]['bind']=='process':
+        selected="/bin/busybox sh -c "+__import__('shlex').quote(
+            'exec /image-link --result /output/publication.json --process-tree $$ /candidate/image.tsv -- '+selected)
+    elif ARMS[arm]['bind']=='cgroup':
+        selected='/image-link --result /output/publication.json --cgroup /sys/fs/cgroup/selected /candidate/image.tsv -- '+selected
+    setting='echo 0 > /proc/sys/vm/mmap_min_addr\n' if ARMS[arm]['machine']==0 else ''
+    script=setup+DISK_SETUP+'''bb=/bin/busybox
+$bb mkdir -p /sys/fs/cgroup
+$bb mount -t cgroup2 none /sys/fs/cgroup
+$bb mkdir -p /sys/fs/cgroup/selected
+$bb cp /wine-workload.py /guestroot/wine-workload.py
+$bb cp /case1.reg /guestroot/tmp/case1.reg
+$bb chmod 1777 /guestroot/tmp
+'''+setting+'''$bb cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr
+echo CASE_REALTIME_START > /dev/console
+set +e
+'''+command+'peer > /output/peer.stdout 2> /output/peer.stderr\necho $? > /output/peer.rc\n'+selected+''' > /output/selected.stdout 2> /output/selected.stderr
+echo $? > /output/selected.rc
+$bb cp /guestroot/tmp/wine-results/* /output/
+echo CASE_REALTIME_END > /dev/console
+echo done > /output/done
+'''
+    execute(tree,raw,image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048,
+        extra_qemu_args=disk_args(disk)),60,files,script,timeout_seconds=600)
+    results={name:json.loads(read(raw/'run',name+'.json')) for name in ('peer','selected')}
+    (raw/'wine-results.json').write_text(json.dumps(results,indent=2)+'\n')
+    print(json.dumps(results))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--boots', type=int, default=1)
     parser.add_argument('--image', choices=('native', 'aot'), default='native')
+    parser.add_argument('--wine-data-disk',type=Path)
+    parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--workload-binary', type=Path,
                         help='reuse the retained userspace workload without compiling')
     parser.add_argument('--arms', default='machine-off,process-on')
     parser.add_argument('--label', help='the run folder; default is the UTC time')
     parser.add_argument('phase', nargs='?', default='run',
                         choices=('codegen', 'run', 'summarize', 'application',
-                                 'debug','debug-component'))
+                                 'debug','debug-component','wine'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
+    if args.dry_run:
+        print(json.dumps(dict(phase=args.phase,arms=arms,image=args.image,image_build=False,
+            component_compile=args.phase=='debug-component',data_disk=str(args.wine_data_disk))))
+        return
     raw.mkdir(parents=True, exist_ok=True)
+    if args.phase == 'wine':
+        for arm in arms:
+            wine_arm(tree,raw/arm,arm,args.image,args.wine_data_disk)
+        return
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
         return

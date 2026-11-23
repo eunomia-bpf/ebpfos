@@ -1478,8 +1478,8 @@ done
                 ' > /output/'+phase+'-'+label+'.stdout 2> /output/'+phase+'-'+label+'.stderr\n')
         path=out/(phase+'.sh');path.write_text(text);files[path.name]=path
         if moving:
-            phases.append('/usr/local/bin/image-link --objects --cgroup /sys/fs/cgroup/requests/selected '
-                '--jit-metadata --result /output/'+phase+'-publication.json /'+phase+
+            phases.append('/usr/local/bin/image-link --result /output/'+phase+'-publication.json '
+                '--jit-metadata --cgroup /sys/fs/cgroup/requests/selected --objects /'+phase+
                 '/image.tsv -- /bin/busybox sh /'+phase+'.sh > /output/'+phase+
                 '-publication.stdout 2> /output/'+phase+'-publication.stderr\n')
         else:phases.append('/bin/busybox sh /'+phase+'.sh\n')
