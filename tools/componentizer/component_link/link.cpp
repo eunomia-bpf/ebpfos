@@ -631,6 +631,10 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
             continue;
           if (!sameABI(function.getFunctionType(), function.getCallingConv(),
                        function.getAttributes(), *previous, true)) {
+            errs()<<"abi_side incoming module="<<unit->getModuleIdentifier()<<'\n';
+            function.getFunctionType()->print(errs());errs()<<'\n';function.getAttributes().print(errs());
+            errs()<<"abi_side retained module="<<result->getModuleIdentifier()<<'\n';
+            previous->getFunctionType()->print(errs());errs()<<'\n';previous->getAttributes().print(errs());
             errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
           }
           if (!component_link::sameUnitSourceTypes(function, *previous)) {
