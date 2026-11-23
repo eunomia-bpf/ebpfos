@@ -629,6 +629,29 @@ def uart_clock_brackets(output, family, uart, statistics):
         scope='local host-minus-guest offset at the first UART byte; no constant-offset, drift, interpolation or latency-subtraction claim')
 
 
+def perf_kvm_probe(perf,output,library_path=None,*,dry_run=False):
+    """Record actual host PMU access before attempting guest-IP sampling."""
+    commands=[[str(perf),'--version'],
+        [str(perf),'stat','-e','cycles:Gk','--','true'],
+        [str(perf),'kvm','record','--no-buildid','-e','cycles:Gk','-F','99',
+         '-o',str(output/'probe.data'),'--','true']]
+    result=dict(commands=commands,sample_frequency_hz=99,guest=False,
+        scope='Host PMU/permission diagnostic only; no guest execution counts')
+    if dry_run:return result
+    output.mkdir(parents=True,exist_ok=True)
+    environment=dict(os.environ)
+    if library_path:environment['LD_LIBRARY_PATH']=str(library_path)
+    records=[]
+    for index,command in enumerate(commands):
+        completed=subprocess.run(command,capture_output=True,text=True,env=environment)
+        (output/(str(index)+'.stdout')).write_text(completed.stdout)
+        (output/(str(index)+'.stderr')).write_text(completed.stderr)
+        records.append(dict(command=command,returncode=completed.returncode))
+    result['receipts']=records
+    (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='Export retained per-arm contention observations')
@@ -642,8 +665,13 @@ if __name__ == '__main__':
     parser.add_argument('--definitions', type=Path)
     parser.add_argument('--stop-file', type=Path)
     parser.add_argument('--interval', type=float, default=1)
+    parser.add_argument('--perf-probe',type=Path)
+    parser.add_argument('--perf-library-path',type=Path)
+    parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
-    if args.guest_jit_details:
+    if args.perf_probe:
+        print(json.dumps(perf_kvm_probe(args.perf_probe,args.output,args.perf_library_path,dry_run=args.dry_run)))
+    elif args.guest_jit_details:
         result=guest_program_snapshot(args.program_id,jit_details=True)
         if args.output:args.output.write_text(json.dumps(result)+'\n')
         if args.function_type_id is None:print(json.dumps(result))

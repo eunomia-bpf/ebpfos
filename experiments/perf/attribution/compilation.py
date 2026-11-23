@@ -41,7 +41,7 @@ def guest_build(workload='libbpf'):
             ['/usr/bin/cmake','--build','/build/llvm','--target','LLVMCore','--parallel','4']]
     elif workload=='npm':
         library=None
-        commands=[['/usr/bin/npm','--prefix','/src/npm','--ignore-scripts','test','--',
+        commands=[['/usr/bin/node','/src/npm/bin/npm-cli.js','--prefix','/src/npm','--ignore-scripts','test','--',
                    '--no-coverage','--jobs=4']]
     commands=[prefix+command for command in commands]
     started=time.monotonic_ns()
