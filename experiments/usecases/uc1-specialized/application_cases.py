@@ -1463,7 +1463,7 @@ CONF
 nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf
 master=$($bb cat /tmp/nginx/nginx.pid)
 $bb sleep 0.2
-$bb cat /proc/$master/task/$master/children > /output/nginx-workers
+/usr/bin/python3.12 -c 'import sys;from pathlib import Path;master=int(sys.argv[1]);print(" ".join(p.name for p in Path("/proc").iterdir() if p.name.isdigit() and (p/"stat").exists() and (p/"stat").read_text().rsplit(") ",1)[1].split()[1]==str(master)))' "$master" > /output/nginx-workers
 for worker in $($bb cat /output/nginx-workers); do
  echo "$worker" > /sys/fs/cgroup/requests/cgroup.procs
  echo "$worker" > /sys/fs/cgroup/requests/base/cgroup.threads

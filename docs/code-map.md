@@ -2402,3 +2402,5 @@ exception adapter and the distinct UTF-16/text behavior remain unchanged.
 | Assemble an extra ext4 guest data device from installed package files, prebuilt Wine packages and tracked libbpf userland sources; compile only inside the unchanged guest. | [data_disk.py](../tools/kvm_guest/data_disk.py); the boot image and its Native base are reused. |
 
 | Measure compilation of tracked libbpf userland C using an installed compiler on an extra read-only data disk, with a writable guest overlay, ten alternating image pairs and shared host/memory observation. | [compilation.py](../experiments/perf/attribution/compilation.py) reuses realtime.execute; its optional extra QEMU device arguments leave existing callers unchanged. |
+
+The case1 runner `debug-component` replays only the saved shmem and list-debug reporter units, joins those two units and uses the shared source producer and image binder for the two existing boot images.

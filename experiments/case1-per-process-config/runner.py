@@ -553,6 +553,38 @@ def debug(tree, raw):
     print('debug-on compiled entries:', len(entries), flush=True)
 
 
+def debug_component(tree, raw):
+    """Only the touched unit and its debug reporter form this version."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.source_proposal import prepare as proposal
+    from tools.aot.bind_koperations import TargetBindings, prepare as bind
+    raw.mkdir(parents=True,exist_ok=True)
+    configuration=json.loads((HERE/'config.json').read_text())['debug_arm']
+    units=[(configuration['units'][0],None)]
+    saved,source=configuration['reporter'].rsplit(':',1)
+    units.append((saved,ROOT/source))
+    def compile_unit(item):
+        index,(unit,source)=item
+        output=raw/('debug-unit-'+str(index)+'.bc')
+        result=debug_body.compile_with_check(tree,unit,output,HERE/'debug-arm.config',source)
+        with (raw/('debug-unit-'+str(index)+'.log')).open('a') as stream:
+            stream.write(result.stdout+result.stderr)
+        result.check_returncode()
+        return output
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        bitcode=list(pool.map(compile_unit,enumerate(units)))
+    linked=raw/'debug-component.bc'
+    command(raw,'debug-link',['llvm-link-18',*bitcode,'-o',linked])
+    entries=proposal(tree,None,[configuration['root']],raw/'component',bitcode=linked,
+        direct_call_closure=True)
+    for image in ('native','aot'):
+        resolver=TargetBindings(tree/'inputs'/(image+'.vmlinux'),
+            census=tree/'compiler/census-unit',ids=tree/'compiler/koperation-ids')
+        bind(entries,resolver,raw/image,codegen=tree/'compiler/bpf-codegen',bind_pools=True,jobs=4)
+    print(json.dumps(dict(packages={image:str(raw/image/'files.json') for image in ('native','aot')},
+        component_units=2,image_build=False)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -565,13 +597,16 @@ def main():
     parser.add_argument('--label', help='the run folder; default is the UTC time')
     parser.add_argument('phase', nargs='?', default='run',
                         choices=('codegen', 'run', 'summarize', 'application',
-                                 'debug'))
+                                 'debug','debug-component'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     arms = args.arms.split(',')
     raw.mkdir(parents=True, exist_ok=True)
     if args.phase == 'codegen':
         codegen(tree, raw, arms)
+        return
+    if args.phase == 'debug-component':
+        debug_component(tree,raw)
         return
     if args.phase == 'debug':
         debug(tree, raw)
