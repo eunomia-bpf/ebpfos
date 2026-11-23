@@ -57,7 +57,7 @@ def original_facts(entries, codegen, out, *, jobs=None):
 
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
             bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
-            lower_only=False):
+            lower_only=False, source_identities=None):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -99,15 +99,24 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         dependencies.append(bitcode)
     if source is not None:
         dependencies.append(Path(source).resolve())
+    if source_identities is not None:
+        dependencies.append(Path(source_identities).resolve())
     if overlay is not None:
         dependencies.append(Path(overlay).resolve())
         mapping = json.loads(Path(overlay).read_text())
         dependencies += [Path(row['external-contents']) for row in mapping['roots']]
+    retained=pending
+    name_commands=[]
+    if source_identities is not None:
+        from tools.toolchain import HOME
+        retained=out/'source-names.bc'
+        name_commands=[chr(9)+shlex.join([str(HOME/'llvm-bpf/bin/native-source-names'),'--restore',
+            str(pending),str(source_identities),str(retained),str(out/'source-name-restoration.json')])]
     rules = ['-include '+str(out/'source.d'), str(frontend)+': '+' '.join(map(str, dependencies)),
-             chr(9)+'cd '+shlex.quote(str(build))+' && '+shlex.join(list(map(str, argv))),
+             chr(9)+'cd '+shlex.quote(str(build))+' && '+shlex.join(list(map(str, argv))),*name_commands,
              chr(9)+shlex.join([sys.executable,'-c',
                  'from tools.aot.outputs import replace_if_changed; from pathlib import Path; '+
-                 'replace_if_changed(Path('+repr(str(pending))+'),Path('+repr(str(frontend))+'))']),
+                 'replace_if_changed(Path('+repr(str(retained))+'),Path('+repr(str(frontend))+'))']),
              str(extracted/'functions-0.tsv')+': '+str(frontend)+' '+str(compiler/'units')+' '+str(definition)+' '+str(inputs/'native-callable-symbols.txt'),
              chr(9)+shlex.join([str(compiler/'units'), '--input', str(frontend),
                  '--out', str(extracted), '--native-pointer-results',

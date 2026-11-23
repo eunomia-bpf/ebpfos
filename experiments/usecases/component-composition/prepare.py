@@ -146,13 +146,25 @@ def release_units(tree, prefixes, releases, out, *, jobs):
                                   image_release=image_release, jobs=jobs)
     chosen = {path: next((r for r in rows if r['source_file'] == path and r['compiles'] == 'yes'),
                         next(r for r in rows if r['source_file'] == path)) for path in sources}
+    identity_path=out/'source-identities.json'
+    identities=json.loads(identity_path.read_text())['functions'] if identity_path.exists() else []
     def one(path):
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
         folder=out/'candidate-units'/path
         folder.mkdir(parents=True,exist_ok=True)
+        aliases=[]
+        for row in identities:
+            if row['function'] in sources[path] and row['status']=='definition' and row['source_function']!=row['function']:
+                proposed=str(Path(chosen[path]['source']).resolve())
+                aliases.append(dict(row,original_file=row['file'],original_unit=row['unit'],file=proposed,unit=proposed))
+        restoration=None
+        if aliases:
+            restoration=folder/'source-identity-map.json'
+            restoration.write_text(json.dumps(dict(functions=aliases),indent=2)+'\n')
         try:
             return proposal(tree, recipe, sources[path], folder,
-                            source=Path(chosen[path]['source']), lower_only=True, codegen_options=())
+                            source=Path(chosen[path]['source']), lower_only=True, codegen_options=(),
+                            source_identities=restoration)
         except subprocess.CalledProcessError as error:
             # The failed compiler owns the diagnostic. Keep every selected
             # member in the provider inventory and collect all sibling TUs.
