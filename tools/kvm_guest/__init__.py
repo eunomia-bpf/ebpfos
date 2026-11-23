@@ -270,6 +270,11 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
+def retire_launch_payload(staging):
+    """Retire regenerable launch copies after raw captures are retained outside."""
+    shutil.rmtree(staging)
+
+
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None,function_events=None):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
@@ -413,7 +418,7 @@ echo RT_COMPONENT_COMPLETE
         # channel appends to, the cpio listing and the export helper are all
         # rebuilt by the next guest. The receipts are in out, and out is not
         # under the staging root, so nothing a reader needs is removed.
-        shutil.rmtree(staging)
+        retire_launch_payload(staging)
 
 
 

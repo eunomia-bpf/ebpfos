@@ -576,8 +576,21 @@ def main():
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--measured-window',action='store_true',help='keep traffic across cold load and rollback; measure thirty seconds after live')
     parser.add_argument('--pairs',type=int,default=0,help='alternating original-image/upstream windows per image')
+    parser.add_argument('--retire-completed',action='store_true',help='retire successful arm launch caches; preserve all captured outputs')
     parser.add_argument('--dry-run', action='store_true')
     a=parser.parse_args()
+    if a.retire_completed:
+        from tools.kvm_guest import retire_launch_payload
+        root=a.tree/'raw/driver-upgrade'/a.run
+        with (root/'windows.csv').open()as stream:
+            paths=[Path(row['raw'])/'staging/guest-guest'for row in csv.DictReader(stream)
+                   if row['returncode']=='0']
+        paths=[path for path in paths if path.exists()]
+        if a.dry_run:print(json.dumps(dict(retire_launch_caches=list(map(str,paths)),raw_outputs_retained=True)))
+        else:
+            for path in paths:retire_launch_payload(path)
+            print(json.dumps(dict(retired_launch_caches=len(paths),raw_outputs_retained=True)))
+        return
     if a.pairs:return run_pairs(a)
     if a.dry_run:
         script=configured_launch(a)
@@ -692,7 +705,7 @@ def main():
     try:
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
               memory_mib=a.memory_mib,cpus=4,timeout_seconds=max(180,a.seconds+120),on_serial=callback,
-              extra_qemu_args=options,retire_staging=True)
+              extra_qemu_args=options,retire_staging=True,staging_root=out/'staging')
     finally:
         stop.set()
         if diagnostic_worker:diagnostic_worker.join()
