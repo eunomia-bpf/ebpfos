@@ -11,7 +11,7 @@ make
 
 ## Layout
 
-- `main.tex`: title, abstract, section order. `Tessera` is a placeholder system name, set by `\sys`; the call requires a name different from any public one.
+- `main.tex`: title, abstract, section order. The system is named eBPF OS, set by `\sys`.
 - `numbers.tex`: published rung numbers, with their sources.
 - `sections/`: one file per section. Comments at the top of each evaluation subsection name the source records.
 - `references.bib`: each entry says whether it was checked or recalled from memory. Recheck all of them, and read Plugsched, KFlex, PROTEOS, Kitsune and Hayden et al. before citing them.
