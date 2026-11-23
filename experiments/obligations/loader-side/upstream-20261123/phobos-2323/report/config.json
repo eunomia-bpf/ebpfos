@@ -1,0 +1,44 @@
+{
+  "binding_reports": [
+    {
+      "name": "virtio-net-native-publish",
+      "package": "virtio-net.json",
+      "state": "native-publish-state.json"
+    },
+    {
+      "name": "virtio-net-aot-publish",
+      "package": "virtio-net.json",
+      "state": "aot-publish-state.json"
+    },
+    {
+      "name": "virtio-net-native-unlink",
+      "package": "virtio-net.json",
+      "state": "native-unlink-state.json"
+    },
+    {
+      "name": "virtio-net-aot-unlink",
+      "package": "virtio-net.json",
+      "state": "aot-unlink-state.json"
+    },
+    {
+      "name": "ext4-native-publish",
+      "package": "ext4.json",
+      "state": "native-publish-state.json"
+    },
+    {
+      "name": "ext4-aot-publish",
+      "package": "ext4.json",
+      "state": "aot-publish-state.json"
+    },
+    {
+      "name": "ext4-native-unlink",
+      "package": "ext4.json",
+      "state": "native-unlink-state.json"
+    },
+    {
+      "name": "ext4-aot-unlink",
+      "package": "ext4.json",
+      "state": "aot-unlink-state.json"
+    }
+  ]
+}

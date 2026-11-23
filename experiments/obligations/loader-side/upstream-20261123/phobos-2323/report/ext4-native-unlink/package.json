@@ -1,0 +1,5903 @@
+{
+  "id": "ext4/upstream-candidate",
+  "scope": "global",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate/files.json",
+  "evidence_basis": "Existing whole-subsystem candidate from2241; retain the current producer map in place. No producer or compilation.",
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "__dump_mmp_msg",
+      "entry": "__dump_mmp_msg",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-1.o",
+      "program": "__es_find_extent_range",
+      "entry": "__es_find_extent_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-2.o",
+      "program": "__es_insert_extent",
+      "entry": "__es_insert_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-3.o",
+      "program": "__es_remove_extent",
+      "entry": "__es_remove_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-4.o",
+      "program": "__es_scan_range",
+      "entry": "__es_scan_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-5.o",
+      "program": "__es_tree_search",
+      "entry": "__es_tree_search",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-6.o",
+      "program": "__ext4_add_entry",
+      "entry": "__ext4_add_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-7.o",
+      "program": "__ext4_check_dir_entry",
+      "entry": "__ext4_check_dir_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-8.o",
+      "program": "__ext4_error",
+      "entry": "__ext4_error",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-9.o",
+      "program": "__ext4_error_file",
+      "entry": "__ext4_error_file",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-10.o",
+      "program": "__ext4_error_inode",
+      "entry": "__ext4_error_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-11.o",
+      "program": "__ext4_expand_extra_isize",
+      "entry": "__ext4_expand_extra_isize",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-12.o",
+      "program": "__ext4_ext_check",
+      "entry": "__ext4_ext_check",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-13.o",
+      "program": "__ext4_ext_dirty",
+      "entry": "__ext4_ext_dirty",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-14.o",
+      "program": "__ext4_fc_track_create",
+      "entry": "__ext4_fc_track_create",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-15.o",
+      "program": "__ext4_fc_track_link",
+      "entry": "__ext4_fc_track_link",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-16.o",
+      "program": "__ext4_fc_track_unlink",
+      "entry": "__ext4_fc_track_unlink",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-17.o",
+      "program": "__ext4_find_entry",
+      "entry": "__ext4_find_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-18.o",
+      "program": "__ext4_forget",
+      "entry": "__ext4_forget",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-19.o",
+      "program": "__ext4_get_inode_loc",
+      "entry": "__ext4_get_inode_loc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-20.o",
+      "program": "__ext4_get_inode_loc_noinmem",
+      "entry": "__ext4_get_inode_loc_noinmem",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-21.o",
+      "program": "__ext4_grp_locked_error",
+      "entry": "__ext4_grp_locked_error",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-22.o",
+      "program": "__ext4_handle_dirty_metadata",
+      "entry": "__ext4_handle_dirty_metadata",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-23.o",
+      "program": "__ext4_iget",
+      "entry": "__ext4_iget",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-24.o",
+      "program": "__ext4_journal_ensure_credits",
+      "entry": "__ext4_journal_ensure_credits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-25.o",
+      "program": "__ext4_journal_get_create_access",
+      "entry": "__ext4_journal_get_create_access",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-26.o",
+      "program": "__ext4_journal_get_write_access",
+      "entry": "__ext4_journal_get_write_access",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-27.o",
+      "program": "__ext4_journal_start_reserved",
+      "entry": "__ext4_journal_start_reserved",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-28.o",
+      "program": "__ext4_journal_start_sb",
+      "entry": "__ext4_journal_start_sb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-29.o",
+      "program": "__ext4_journal_stop",
+      "entry": "__ext4_journal_stop",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-30.o",
+      "program": "__ext4_journalled_invalidate_folio",
+      "entry": "__ext4_journalled_invalidate_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-31.o",
+      "program": "__ext4_link",
+      "entry": "__ext4_link",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-32.o",
+      "program": "__ext4_mark_inode_dirty",
+      "entry": "__ext4_mark_inode_dirty",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-33.o",
+      "program": "__ext4_msg",
+      "entry": "__ext4_msg",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-34.o",
+      "program": "__ext4_new_inode",
+      "entry": "__ext4_new_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-35.o",
+      "program": "__ext4_read_dirblock",
+      "entry": "__ext4_read_dirblock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-36.o",
+      "program": "__ext4_sb_bread_gfp",
+      "entry": "__ext4_sb_bread_gfp",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-37.o",
+      "program": "__ext4_std_error",
+      "entry": "__ext4_std_error",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-38.o",
+      "program": "__ext4_unlink",
+      "entry": "__ext4_unlink",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-39.o",
+      "program": "__ext4_warning",
+      "entry": "__ext4_warning",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-40.o",
+      "program": "__ext4_warning_inode",
+      "entry": "__ext4_warning_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-41.o",
+      "program": "__ext4_xattr_set_credits",
+      "entry": "__ext4_xattr_set_credits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-42.o",
+      "program": "__filemap_add_folio",
+      "entry": "__filemap_add_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-43.o",
+      "program": "__filemap_fdatawait_range",
+      "entry": "__filemap_fdatawait_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-44.o",
+      "program": "__filemap_remove_folio",
+      "entry": "__filemap_remove_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-45.o",
+      "program": "__folio_lock",
+      "entry": "__folio_lock",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-46.o",
+      "program": "__folio_lock_killable",
+      "entry": "__folio_lock_killable",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-47.o",
+      "program": "__folio_lock_or_retry",
+      "entry": "__folio_lock_or_retry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-48.o",
+      "program": "__initstub__kmod_ext4__1843_7605_ext4_init_fs6",
+      "entry": "__initstub__kmod_ext4__1843_7605_ext4_init_fs6",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-49.o",
+      "program": "__insert_pending",
+      "entry": "__insert_pending",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-50.o",
+      "program": "__read_end_io",
+      "entry": "__read_end_io",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-51.o",
+      "program": "__read_extent_tree_block",
+      "entry": "__read_extent_tree_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-52.o",
+      "program": "__remove_pending",
+      "entry": "__remove_pending",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-53.o",
+      "program": "__xattr_check_inode",
+      "entry": "__xattr_check_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-54.o",
+      "program": "_ext4_get_block",
+      "entry": "_ext4_get_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-55.o",
+      "program": "add_dirent_to_buf",
+      "entry": "add_dirent_to_buf",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-56.o",
+      "program": "add_system_zone",
+      "entry": "add_system_zone",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-57.o",
+      "program": "bclean",
+      "entry": "bclean",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-58.o",
+      "program": "bio_post_read_processing",
+      "entry": "bio_post_read_processing",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-59.o",
+      "program": "call_filldir",
+      "entry": "call_filldir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-60.o",
+      "program": "check_igot_inode",
+      "entry": "check_igot_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-61.o",
+      "program": "check_xattrs",
+      "entry": "check_xattrs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-62.o",
+      "program": "count_rsvd",
+      "entry": "count_rsvd",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-63.o",
+      "program": "delete_from_page_cache_batch",
+      "entry": "delete_from_page_cache_batch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-64.o",
+      "program": "descriptor_loc",
+      "entry": "descriptor_loc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-65.o",
+      "program": "do_journal_get_write_access",
+      "entry": "do_journal_get_write_access",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-66.o",
+      "program": "do_read_cache_folio",
+      "entry": "do_read_cache_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-67.o",
+      "program": "do_read_cache_page",
+      "entry": "do_read_cache_page",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-68.o",
+      "program": "do_split",
+      "entry": "do_split",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-69.o",
+      "program": "do_sync_mmap_readahead",
+      "entry": "do_sync_mmap_readahead",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-70.o",
+      "program": "dx_insert_block",
+      "entry": "dx_insert_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-71.o",
+      "program": "dx_node_limit",
+      "entry": "dx_node_limit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-72.o",
+      "program": "dx_probe",
+      "entry": "dx_probe",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-73.o",
+      "program": "dx_release",
+      "entry": "dx_release",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-74.o",
+      "program": "empty_inline_dir",
+      "entry": "empty_inline_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-75.o",
+      "program": "es_do_reclaim_extents",
+      "entry": "es_do_reclaim_extents",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-76.o",
+      "program": "ext4_add_dirent_to_inline",
+      "entry": "ext4_add_dirent_to_inline",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-77.o",
+      "program": "ext4_add_nondir",
+      "entry": "ext4_add_nondir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-78.o",
+      "program": "ext4_alloc_da_blocks",
+      "entry": "ext4_alloc_da_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-79.o",
+      "program": "ext4_alloc_file_blocks",
+      "entry": "ext4_alloc_file_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-80.o",
+      "program": "ext4_alloc_flex_bg_array",
+      "entry": "ext4_alloc_flex_bg_array",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-81.o",
+      "program": "ext4_alloc_io_end_vec",
+      "entry": "ext4_alloc_io_end_vec",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-82.o",
+      "program": "ext4_append",
+      "entry": "ext4_append",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-83.o",
+      "program": "ext4_apply_options",
+      "entry": "ext4_apply_options",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-84.o",
+      "program": "ext4_atomic_write_init",
+      "entry": "ext4_atomic_write_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-85.o",
+      "program": "ext4_begin_ordered_truncate",
+      "entry": "ext4_begin_ordered_truncate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-86.o",
+      "program": "ext4_bg_has_super",
+      "entry": "ext4_bg_has_super",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-87.o",
+      "program": "ext4_bg_num_gdb",
+      "entry": "ext4_bg_num_gdb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-88.o",
+      "program": "ext4_bg_num_gdb_nometa",
+      "entry": "ext4_bg_num_gdb_nometa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-89.o",
+      "program": "ext4_bio_write_folio",
+      "entry": "ext4_bio_write_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-90.o",
+      "program": "ext4_block_bitmap",
+      "entry": "ext4_block_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-91.o",
+      "program": "ext4_block_bitmap_csum_set",
+      "entry": "ext4_block_bitmap_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-92.o",
+      "program": "ext4_block_bitmap_csum_verify",
+      "entry": "ext4_block_bitmap_csum_verify",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-93.o",
+      "program": "ext4_block_bitmap_set",
+      "entry": "ext4_block_bitmap_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-94.o",
+      "program": "ext4_block_group_meta_init",
+      "entry": "ext4_block_group_meta_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-95.o",
+      "program": "ext4_block_to_path",
+      "entry": "ext4_block_to_path",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-96.o",
+      "program": "ext4_block_write_begin",
+      "entry": "ext4_block_write_begin",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-97.o",
+      "program": "ext4_block_zero_eof",
+      "entry": "ext4_block_zero_eof",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-98.o",
+      "program": "ext4_block_zero_range",
+      "entry": "ext4_block_zero_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-99.o",
+      "program": "ext4_bread",
+      "entry": "ext4_bread",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-100.o",
+      "program": "ext4_bread_batch",
+      "entry": "ext4_bread_batch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-101.o",
+      "program": "ext4_break_layouts",
+      "entry": "ext4_break_layouts",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-102.o",
+      "program": "ext4_buffer_uptodate",
+      "entry": "ext4_buffer_uptodate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-103.o",
+      "program": "ext4_buffered_write_iter",
+      "entry": "ext4_buffered_write_iter",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-104.o",
+      "program": "ext4_cache_extents",
+      "entry": "ext4_cache_extents",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-105.o",
+      "program": "ext4_calculate_overhead",
+      "entry": "ext4_calculate_overhead",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-106.o",
+      "program": "ext4_can_truncate",
+      "entry": "ext4_can_truncate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-107.o",
+      "program": "ext4_change_inode_journal_flag",
+      "entry": "ext4_change_inode_journal_flag",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-108.o",
+      "program": "ext4_check_all_de",
+      "entry": "ext4_check_all_de",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-109.o",
+      "program": "ext4_check_blockref",
+      "entry": "ext4_check_blockref",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-110.o",
+      "program": "ext4_check_feature_compatibility",
+      "entry": "ext4_check_feature_compatibility",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-111.o",
+      "program": "ext4_check_geometry",
+      "entry": "ext4_check_geometry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-112.o",
+      "program": "ext4_check_journal_data_mode",
+      "entry": "ext4_check_journal_data_mode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-113.o",
+      "program": "ext4_check_map_extents_env",
+      "entry": "ext4_check_map_extents_env",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-114.o",
+      "program": "ext4_check_opt_consistency",
+      "entry": "ext4_check_opt_consistency",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-115.o",
+      "program": "ext4_chunk_trans_blocks",
+      "entry": "ext4_chunk_trans_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-116.o",
+      "program": "ext4_chunk_trans_extent",
+      "entry": "ext4_chunk_trans_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-117.o",
+      "program": "ext4_claim_free_clusters",
+      "entry": "ext4_claim_free_clusters",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-118.o",
+      "program": "ext4_clear_blocks",
+      "entry": "ext4_clear_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-119.o",
+      "program": "ext4_clear_inode",
+      "entry": "ext4_clear_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-120.o",
+      "program": "ext4_clear_inode_es",
+      "entry": "ext4_clear_inode_es",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-121.o",
+      "program": "ext4_clear_journal_err",
+      "entry": "ext4_clear_journal_err",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-122.o",
+      "program": "ext4_clear_request_list",
+      "entry": "ext4_clear_request_list",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-123.o",
+      "program": "ext4_clu_alloc_state",
+      "entry": "ext4_clu_alloc_state",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-124.o",
+      "program": "ext4_clu_mapped",
+      "entry": "ext4_clu_mapped",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-125.o",
+      "program": "ext4_collapse_range",
+      "entry": "ext4_collapse_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-126.o",
+      "program": "ext4_commit_super",
+      "entry": "ext4_commit_super",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-127.o",
+      "program": "ext4_convert_inline_data",
+      "entry": "ext4_convert_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-128.o",
+      "program": "ext4_convert_inline_data_nolock",
+      "entry": "ext4_convert_inline_data_nolock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-129.o",
+      "program": "ext4_convert_inline_data_to_extent",
+      "entry": "ext4_convert_inline_data_to_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-130.o",
+      "program": "ext4_convert_unwritten_extents",
+      "entry": "ext4_convert_unwritten_extents",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-131.o",
+      "program": "ext4_convert_unwritten_extents_atomic",
+      "entry": "ext4_convert_unwritten_extents_atomic",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-132.o",
+      "program": "ext4_convert_unwritten_io_end_vec",
+      "entry": "ext4_convert_unwritten_io_end_vec",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-133.o",
+      "program": "ext4_count_dirs",
+      "entry": "ext4_count_dirs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-134.o",
+      "program": "ext4_count_free",
+      "entry": "ext4_count_free",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-135.o",
+      "program": "ext4_count_free_clusters",
+      "entry": "ext4_count_free_clusters",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-136.o",
+      "program": "ext4_count_free_inodes",
+      "entry": "ext4_count_free_inodes",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-137.o",
+      "program": "ext4_create_inline_data",
+      "entry": "ext4_create_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-138.o",
+      "program": "ext4_da_release_space",
+      "entry": "ext4_da_release_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-139.o",
+      "program": "ext4_da_reserve_space",
+      "entry": "ext4_da_reserve_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-140.o",
+      "program": "ext4_da_update_reserve_space",
+      "entry": "ext4_da_update_reserve_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-141.o",
+      "program": "ext4_datasem_ensure_credits",
+      "entry": "ext4_datasem_ensure_credits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-142.o",
+      "program": "ext4_dax_dontcache",
+      "entry": "ext4_dax_dontcache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-143.o",
+      "program": "ext4_decode_error",
+      "entry": "ext4_decode_error",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-144.o",
+      "program": "ext4_delete_entry",
+      "entry": "ext4_delete_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-145.o",
+      "program": "ext4_delete_inline_entry",
+      "entry": "ext4_delete_inline_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-146.o",
+      "program": "ext4_destroy_inline_data",
+      "entry": "ext4_destroy_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-147.o",
+      "program": "ext4_destroy_inline_data_nolock",
+      "entry": "ext4_destroy_inline_data_nolock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-148.o",
+      "program": "ext4_dio_alignment",
+      "entry": "ext4_dio_alignment",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-149.o",
+      "program": "ext4_dirblock_csum_verify",
+      "entry": "ext4_dirblock_csum_verify",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-150.o",
+      "program": "ext4_dirty_journalled_data",
+      "entry": "ext4_dirty_journalled_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-151.o",
+      "program": "ext4_discard_allocated_blocks",
+      "entry": "ext4_discard_allocated_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-152.o",
+      "program": "ext4_discard_preallocations",
+      "entry": "ext4_discard_preallocations",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-153.o",
+      "program": "ext4_do_fallocate",
+      "entry": "ext4_do_fallocate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-154.o",
+      "program": "ext4_do_writepages",
+      "entry": "ext4_do_writepages",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-155.o",
+      "program": "ext4_double_down_write_data_sem",
+      "entry": "ext4_double_down_write_data_sem",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-156.o",
+      "program": "ext4_double_up_write_data_sem",
+      "entry": "ext4_double_up_write_data_sem",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-157.o",
+      "program": "ext4_dx_csum",
+      "entry": "ext4_dx_csum",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-158.o",
+      "program": "ext4_dx_csum_verify",
+      "entry": "ext4_dx_csum_verify",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-159.o",
+      "program": "ext4_empty_dir",
+      "entry": "ext4_empty_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-160.o",
+      "program": "ext4_end_io_end",
+      "entry": "ext4_end_io_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-161.o",
+      "program": "ext4_es_cache_extent",
+      "entry": "ext4_es_cache_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-162.o",
+      "program": "ext4_es_can_be_merged",
+      "entry": "ext4_es_can_be_merged",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-163.o",
+      "program": "ext4_es_find_extent_range",
+      "entry": "ext4_es_find_extent_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-164.o",
+      "program": "ext4_es_free_extent",
+      "entry": "ext4_es_free_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-165.o",
+      "program": "ext4_es_init_tree",
+      "entry": "ext4_es_init_tree",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-166.o",
+      "program": "ext4_es_insert_delayed_extent",
+      "entry": "ext4_es_insert_delayed_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-167.o",
+      "program": "ext4_es_insert_extent",
+      "entry": "ext4_es_insert_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-168.o",
+      "program": "ext4_es_lookup_extent",
+      "entry": "ext4_es_lookup_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-169.o",
+      "program": "ext4_es_register_shrinker",
+      "entry": "ext4_es_register_shrinker",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-170.o",
+      "program": "ext4_es_remove_extent",
+      "entry": "ext4_es_remove_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-171.o",
+      "program": "ext4_es_scan_clu",
+      "entry": "ext4_es_scan_clu",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-172.o",
+      "program": "ext4_es_scan_range",
+      "entry": "ext4_es_scan_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-173.o",
+      "program": "ext4_es_unregister_shrinker",
+      "entry": "ext4_es_unregister_shrinker",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-174.o",
+      "program": "ext4_evict_ea_inode",
+      "entry": "ext4_evict_ea_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-175.o",
+      "program": "ext4_exit_es",
+      "entry": "ext4_exit_es",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-176.o",
+      "program": "ext4_exit_mballoc",
+      "entry": "ext4_exit_mballoc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-177.o",
+      "program": "ext4_exit_pageio",
+      "entry": "ext4_exit_pageio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-178.o",
+      "program": "ext4_exit_pending",
+      "entry": "ext4_exit_pending",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-179.o",
+      "program": "ext4_exit_post_read_processing",
+      "entry": "ext4_exit_post_read_processing",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-180.o",
+      "program": "ext4_exit_sysfs",
+      "entry": "ext4_exit_sysfs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-181.o",
+      "program": "ext4_exit_system_zone",
+      "entry": "ext4_exit_system_zone",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-182.o",
+      "program": "ext4_expand_extra_isize",
+      "entry": "ext4_expand_extra_isize",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-183.o",
+      "program": "ext4_expand_extra_isize_ea",
+      "entry": "ext4_expand_extra_isize_ea",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-184.o",
+      "program": "ext4_ext_calc_credits_for_single_extent",
+      "entry": "ext4_ext_calc_credits_for_single_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-185.o",
+      "program": "ext4_ext_check_inode",
+      "entry": "ext4_ext_check_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-186.o",
+      "program": "ext4_ext_clear_bb",
+      "entry": "ext4_ext_clear_bb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-187.o",
+      "program": "ext4_ext_correct_indexes",
+      "entry": "ext4_ext_correct_indexes",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-188.o",
+      "program": "ext4_ext_drop_refs",
+      "entry": "ext4_ext_drop_refs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-189.o",
+      "program": "ext4_ext_find_goal",
+      "entry": "ext4_ext_find_goal",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-190.o",
+      "program": "ext4_ext_get_access",
+      "entry": "ext4_ext_get_access",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-191.o",
+      "program": "ext4_ext_index_trans_blocks",
+      "entry": "ext4_ext_index_trans_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-192.o",
+      "program": "ext4_ext_init",
+      "entry": "ext4_ext_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-193.o",
+      "program": "ext4_ext_insert_extent",
+      "entry": "ext4_ext_insert_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-194.o",
+      "program": "ext4_ext_insert_index",
+      "entry": "ext4_ext_insert_index",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-195.o",
+      "program": "ext4_ext_map_blocks",
+      "entry": "ext4_ext_map_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-196.o",
+      "program": "ext4_ext_migrate",
+      "entry": "ext4_ext_migrate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-197.o",
+      "program": "ext4_ext_next_allocated_block",
+      "entry": "ext4_ext_next_allocated_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-198.o",
+      "program": "ext4_ext_precache",
+      "entry": "ext4_ext_precache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-199.o",
+      "program": "ext4_ext_release",
+      "entry": "ext4_ext_release",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-200.o",
+      "program": "ext4_ext_remove_space",
+      "entry": "ext4_ext_remove_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-201.o",
+      "program": "ext4_ext_replay_set_iblocks",
+      "entry": "ext4_ext_replay_set_iblocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-202.o",
+      "program": "ext4_ext_replay_shrink_inode",
+      "entry": "ext4_ext_replay_shrink_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-203.o",
+      "program": "ext4_ext_replay_update_ex",
+      "entry": "ext4_ext_replay_update_ex",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-204.o",
+      "program": "ext4_ext_rm_idx",
+      "entry": "ext4_ext_rm_idx",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-205.o",
+      "program": "ext4_ext_search_right",
+      "entry": "ext4_ext_search_right",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-206.o",
+      "program": "ext4_ext_shift_extents",
+      "entry": "ext4_ext_shift_extents",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-207.o",
+      "program": "ext4_ext_swap_inode_data",
+      "entry": "ext4_ext_swap_inode_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-208.o",
+      "program": "ext4_ext_tree_init",
+      "entry": "ext4_ext_tree_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-209.o",
+      "program": "ext4_ext_truncate",
+      "entry": "ext4_ext_truncate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-210.o",
+      "program": "ext4_ext_try_to_merge",
+      "entry": "ext4_ext_try_to_merge",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-211.o",
+      "program": "ext4_ext_try_to_merge_right",
+      "entry": "ext4_ext_try_to_merge_right",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-212.o",
+      "program": "ext4_ext_zeroout",
+      "entry": "ext4_ext_zeroout",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-213.o",
+      "program": "ext4_extent_block_csum_set",
+      "entry": "ext4_extent_block_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-214.o",
+      "program": "ext4_fast_commit_init",
+      "entry": "ext4_fast_commit_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-215.o",
+      "program": "ext4_fc_add_dentry_tlv",
+      "entry": "ext4_fc_add_dentry_tlv",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-216.o",
+      "program": "ext4_fc_commit",
+      "entry": "ext4_fc_commit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-217.o",
+      "program": "ext4_fc_del",
+      "entry": "ext4_fc_del",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-218.o",
+      "program": "ext4_fc_destroy_dentry_cache",
+      "entry": "ext4_fc_destroy_dentry_cache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-219.o",
+      "program": "ext4_fc_init",
+      "entry": "ext4_fc_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-220.o",
+      "program": "ext4_fc_init_dentry_cache",
+      "entry": "ext4_fc_init_dentry_cache",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-221.o",
+      "program": "ext4_fc_init_inode",
+      "entry": "ext4_fc_init_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-222.o",
+      "program": "ext4_fc_mark_ineligible",
+      "entry": "ext4_fc_mark_ineligible",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-223.o",
+      "program": "ext4_fc_record_modified_inode",
+      "entry": "ext4_fc_record_modified_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-224.o",
+      "program": "ext4_fc_record_regions",
+      "entry": "ext4_fc_record_regions",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-225.o",
+      "program": "ext4_fc_replay_check_excluded",
+      "entry": "ext4_fc_replay_check_excluded",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-226.o",
+      "program": "ext4_fc_replay_cleanup",
+      "entry": "ext4_fc_replay_cleanup",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-227.o",
+      "program": "ext4_fc_replay_link_internal",
+      "entry": "ext4_fc_replay_link_internal",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-228.o",
+      "program": "ext4_fc_reserve_space",
+      "entry": "ext4_fc_reserve_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-229.o",
+      "program": "ext4_fc_set_bitmaps_and_counters",
+      "entry": "ext4_fc_set_bitmaps_and_counters",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-230.o",
+      "program": "ext4_fc_submit_bh",
+      "entry": "ext4_fc_submit_bh",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-231.o",
+      "program": "ext4_fc_track_create",
+      "entry": "ext4_fc_track_create",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-232.o",
+      "program": "ext4_fc_track_inode",
+      "entry": "ext4_fc_track_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-233.o",
+      "program": "ext4_fc_track_link",
+      "entry": "ext4_fc_track_link",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-234.o",
+      "program": "ext4_fc_track_range",
+      "entry": "ext4_fc_track_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-235.o",
+      "program": "ext4_fc_track_template",
+      "entry": "ext4_fc_track_template",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-236.o",
+      "program": "ext4_fc_track_unlink",
+      "entry": "ext4_fc_track_unlink",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-237.o",
+      "program": "ext4_fc_update_stats",
+      "entry": "ext4_fc_update_stats",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-238.o",
+      "program": "ext4_fc_write_inode",
+      "entry": "ext4_fc_write_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-239.o",
+      "program": "ext4_fc_write_inode_data",
+      "entry": "ext4_fc_write_inode_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-240.o",
+      "program": "ext4_feature_set_ok",
+      "entry": "ext4_feature_set_ok",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-241.o",
+      "program": "ext4_fill_flex_info",
+      "entry": "ext4_fill_flex_info",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-242.o",
+      "program": "ext4_fill_raw_inode",
+      "entry": "ext4_fill_raw_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-243.o",
+      "program": "ext4_find_dest_de",
+      "entry": "ext4_find_dest_de",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-244.o",
+      "program": "ext4_find_extent",
+      "entry": "ext4_find_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-245.o",
+      "program": "ext4_find_inline_data_nolock",
+      "entry": "ext4_find_inline_data_nolock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-246.o",
+      "program": "ext4_find_inline_entry",
+      "entry": "ext4_find_inline_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-247.o",
+      "program": "ext4_find_shared",
+      "entry": "ext4_find_shared",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-248.o",
+      "program": "ext4_finish_bio",
+      "entry": "ext4_finish_bio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-249.o",
+      "program": "ext4_flex_group_add",
+      "entry": "ext4_flex_group_add",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-250.o",
+      "program": "ext4_flex_groups_free",
+      "entry": "ext4_flex_groups_free",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-251.o",
+      "program": "ext4_force_commit",
+      "entry": "ext4_force_commit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-252.o",
+      "program": "ext4_force_shutdown",
+      "entry": "ext4_force_shutdown",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-253.o",
+      "program": "ext4_free_blocks",
+      "entry": "ext4_free_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-254.o",
+      "program": "ext4_free_branches",
+      "entry": "ext4_free_branches",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-255.o",
+      "program": "ext4_free_clusters_after_init",
+      "entry": "ext4_free_clusters_after_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-256.o",
+      "program": "ext4_free_data",
+      "entry": "ext4_free_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-257.o",
+      "program": "ext4_free_ext_path",
+      "entry": "ext4_free_ext_path",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-258.o",
+      "program": "ext4_free_group_clusters",
+      "entry": "ext4_free_group_clusters",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-259.o",
+      "program": "ext4_free_group_clusters_set",
+      "entry": "ext4_free_group_clusters_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-260.o",
+      "program": "ext4_free_inode",
+      "entry": "ext4_free_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-261.o",
+      "program": "ext4_free_inodes_count",
+      "entry": "ext4_free_inodes_count",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-262.o",
+      "program": "ext4_free_inodes_set",
+      "entry": "ext4_free_inodes_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-263.o",
+      "program": "ext4_fsmap_from_internal",
+      "entry": "ext4_fsmap_from_internal",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-264.o",
+      "program": "ext4_fsmap_to_internal",
+      "entry": "ext4_fsmap_to_internal",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-265.o",
+      "program": "ext4_generic_delete_entry",
+      "entry": "ext4_generic_delete_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-266.o",
+      "program": "ext4_generic_write_checks",
+      "entry": "ext4_generic_write_checks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-267.o",
+      "program": "ext4_generic_write_inline_data",
+      "entry": "ext4_generic_write_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-268.o",
+      "program": "ext4_get_bitmap",
+      "entry": "ext4_get_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-269.o",
+      "program": "ext4_get_branch",
+      "entry": "ext4_get_branch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-270.o",
+      "program": "ext4_get_es_cache",
+      "entry": "ext4_get_es_cache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-271.o",
+      "program": "ext4_get_fc_inode_loc",
+      "entry": "ext4_get_fc_inode_loc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-272.o",
+      "program": "ext4_get_first_inline_block",
+      "entry": "ext4_get_first_inline_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-273.o",
+      "program": "ext4_get_group_desc",
+      "entry": "ext4_get_group_desc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-274.o",
+      "program": "ext4_get_group_info",
+      "entry": "ext4_get_group_info",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-275.o",
+      "program": "ext4_get_group_no_and_offset",
+      "entry": "ext4_get_group_no_and_offset",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-276.o",
+      "program": "ext4_get_group_number",
+      "entry": "ext4_get_group_number",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-277.o",
+      "program": "ext4_get_inode_loc",
+      "entry": "ext4_get_inode_loc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-278.o",
+      "program": "ext4_get_inode_usage",
+      "entry": "ext4_get_inode_usage",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-279.o",
+      "program": "ext4_get_io_end",
+      "entry": "ext4_get_io_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-280.o",
+      "program": "ext4_get_journal_inode",
+      "entry": "ext4_get_journal_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-281.o",
+      "program": "ext4_get_max_inline_size",
+      "entry": "ext4_get_max_inline_size",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-282.o",
+      "program": "ext4_get_projid",
+      "entry": "ext4_get_projid",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-283.o",
+      "program": "ext4_get_stripe_size",
+      "entry": "ext4_get_stripe_size",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-284.o",
+      "program": "ext4_getblk",
+      "entry": "ext4_getblk",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-285.o",
+      "program": "ext4_getfsmap",
+      "entry": "ext4_getfsmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-286.o",
+      "program": "ext4_getfsmap_free_fixed_metadata",
+      "entry": "ext4_getfsmap_free_fixed_metadata",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-287.o",
+      "program": "ext4_getfsmap_helper",
+      "entry": "ext4_getfsmap_helper",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-288.o",
+      "program": "ext4_getfsmap_is_valid_device",
+      "entry": "ext4_getfsmap_is_valid_device",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-289.o",
+      "program": "ext4_group_add",
+      "entry": "ext4_group_add",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-290.o",
+      "program": "ext4_group_add_blocks",
+      "entry": "ext4_group_add_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-291.o",
+      "program": "ext4_group_desc_csum",
+      "entry": "ext4_group_desc_csum",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-292.o",
+      "program": "ext4_group_desc_csum_set",
+      "entry": "ext4_group_desc_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-293.o",
+      "program": "ext4_group_desc_csum_verify",
+      "entry": "ext4_group_desc_csum_verify",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-294.o",
+      "program": "ext4_group_desc_free",
+      "entry": "ext4_group_desc_free",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-295.o",
+      "program": "ext4_group_desc_init",
+      "entry": "ext4_group_desc_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-296.o",
+      "program": "ext4_group_extend",
+      "entry": "ext4_group_extend",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-297.o",
+      "program": "ext4_group_extend_no_check",
+      "entry": "ext4_group_extend_no_check",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-298.o",
+      "program": "ext4_group_overhead_blocks",
+      "entry": "ext4_group_overhead_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-299.o",
+      "program": "ext4_handle_clustersize",
+      "entry": "ext4_handle_clustersize",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-300.o",
+      "program": "ext4_handle_dirty_dirblock",
+      "entry": "ext4_handle_dirty_dirblock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-301.o",
+      "program": "ext4_handle_dirty_dx_node",
+      "entry": "ext4_handle_dirty_dx_node",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-302.o",
+      "program": "ext4_handle_error",
+      "entry": "ext4_handle_error",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-303.o",
+      "program": "ext4_has_free_clusters",
+      "entry": "ext4_has_free_clusters",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-304.o",
+      "program": "ext4_has_journal_option",
+      "entry": "ext4_has_journal_option",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-305.o",
+      "program": "ext4_has_uninit_itable",
+      "entry": "ext4_has_uninit_itable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-306.o",
+      "program": "ext4_hash_info_init",
+      "entry": "ext4_hash_info_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-307.o",
+      "program": "ext4_htree_fill_tree",
+      "entry": "ext4_htree_fill_tree",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-308.o",
+      "program": "ext4_htree_free_dir_info",
+      "entry": "ext4_htree_free_dir_info",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-309.o",
+      "program": "ext4_htree_next_block",
+      "entry": "ext4_htree_next_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-310.o",
+      "program": "ext4_htree_store_dirent",
+      "entry": "ext4_htree_store_dirent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-311.o",
+      "program": "ext4_iget_extra_inode",
+      "entry": "ext4_iget_extra_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-312.o",
+      "program": "ext4_inc_count",
+      "entry": "ext4_inc_count",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-313.o",
+      "program": "ext4_ind_map_blocks",
+      "entry": "ext4_ind_map_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-314.o",
+      "program": "ext4_ind_migrate",
+      "entry": "ext4_ind_migrate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-315.o",
+      "program": "ext4_ind_remove_space",
+      "entry": "ext4_ind_remove_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-316.o",
+      "program": "ext4_ind_trans_blocks",
+      "entry": "ext4_ind_trans_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-317.o",
+      "program": "ext4_ind_truncate",
+      "entry": "ext4_ind_truncate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-318.o",
+      "program": "ext4_ind_truncate_ensure_credits",
+      "entry": "ext4_ind_truncate_ensure_credits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-319.o",
+      "program": "ext4_init_block_bitmap",
+      "entry": "ext4_init_block_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-320.o",
+      "program": "ext4_init_dirblock",
+      "entry": "ext4_init_dirblock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-321.o",
+      "program": "ext4_init_es",
+      "entry": "ext4_init_es",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-322.o",
+      "program": "ext4_init_fs",
+      "entry": "ext4_init_fs",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-323.o",
+      "program": "ext4_init_inode_table",
+      "entry": "ext4_init_inode_table",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-324.o",
+      "program": "ext4_init_io_end",
+      "entry": "ext4_init_io_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-325.o",
+      "program": "ext4_init_journal_params",
+      "entry": "ext4_init_journal_params",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-326.o",
+      "program": "ext4_init_mballoc",
+      "entry": "ext4_init_mballoc",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-327.o",
+      "program": "ext4_init_new_dir",
+      "entry": "ext4_init_new_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-328.o",
+      "program": "ext4_init_orphan_info",
+      "entry": "ext4_init_orphan_info",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-329.o",
+      "program": "ext4_init_pageio",
+      "entry": "ext4_init_pageio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-330.o",
+      "program": "ext4_init_pending",
+      "entry": "ext4_init_pending",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-331.o",
+      "program": "ext4_init_pending_tree",
+      "entry": "ext4_init_pending_tree",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-332.o",
+      "program": "ext4_init_post_read_processing",
+      "entry": "ext4_init_post_read_processing",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-333.o",
+      "program": "ext4_init_sysfs",
+      "entry": "ext4_init_sysfs",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-334.o",
+      "program": "ext4_init_system_zone",
+      "entry": "ext4_init_system_zone",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-335.o",
+      "program": "ext4_initialize_dirent_tail",
+      "entry": "ext4_initialize_dirent_tail",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-336.o",
+      "program": "ext4_inline_data_iomap",
+      "entry": "ext4_inline_data_iomap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-337.o",
+      "program": "ext4_inline_data_truncate",
+      "entry": "ext4_inline_data_truncate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-338.o",
+      "program": "ext4_inlinedir_to_tree",
+      "entry": "ext4_inlinedir_to_tree",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-339.o",
+      "program": "ext4_inode_attach_jinode",
+      "entry": "ext4_inode_attach_jinode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-340.o",
+      "program": "ext4_inode_bitmap",
+      "entry": "ext4_inode_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-341.o",
+      "program": "ext4_inode_bitmap_csum_set",
+      "entry": "ext4_inode_bitmap_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-342.o",
+      "program": "ext4_inode_bitmap_csum_verify",
+      "entry": "ext4_inode_bitmap_csum_verify",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-343.o",
+      "program": "ext4_inode_bitmap_set",
+      "entry": "ext4_inode_bitmap_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-344.o",
+      "program": "ext4_inode_block_valid",
+      "entry": "ext4_inode_block_valid",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-345.o",
+      "program": "ext4_inode_blocks",
+      "entry": "ext4_inode_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-346.o",
+      "program": "ext4_inode_csum",
+      "entry": "ext4_inode_csum",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-347.o",
+      "program": "ext4_inode_csum_set",
+      "entry": "ext4_inode_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-348.o",
+      "program": "ext4_inode_is_fast_symlink",
+      "entry": "ext4_inode_is_fast_symlink",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-349.o",
+      "program": "ext4_inode_journal_mode",
+      "entry": "ext4_inode_journal_mode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-350.o",
+      "program": "ext4_inode_table",
+      "entry": "ext4_inode_table",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-351.o",
+      "program": "ext4_inode_table_set",
+      "entry": "ext4_inode_table_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-352.o",
+      "program": "ext4_inode_to_goal_block",
+      "entry": "ext4_inode_to_goal_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-353.o",
+      "program": "ext4_insert_dentry",
+      "entry": "ext4_insert_dentry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-354.o",
+      "program": "ext4_insert_range",
+      "entry": "ext4_insert_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-355.o",
+      "program": "ext4_io_end_defer_completion",
+      "entry": "ext4_io_end_defer_completion",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-356.o",
+      "program": "ext4_io_submit",
+      "entry": "ext4_io_submit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-357.o",
+      "program": "ext4_io_submit_init",
+      "entry": "ext4_io_submit_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-358.o",
+      "program": "ext4_ioctl_group_add",
+      "entry": "ext4_ioctl_group_add",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-359.o",
+      "program": "ext4_is_pending",
+      "entry": "ext4_is_pending",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-360.o",
+      "program": "ext4_issue_zeroout",
+      "entry": "ext4_issue_zeroout",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-361.o",
+      "program": "ext4_itable_unused_count",
+      "entry": "ext4_itable_unused_count",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-362.o",
+      "program": "ext4_itable_unused_set",
+      "entry": "ext4_itable_unused_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-363.o",
+      "program": "ext4_journal_check_start",
+      "entry": "ext4_journal_check_start",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-364.o",
+      "program": "ext4_journal_folio_buffers",
+      "entry": "ext4_journal_folio_buffers",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-365.o",
+      "program": "ext4_kvfree_array_rcu",
+      "entry": "ext4_kvfree_array_rcu",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-366.o",
+      "program": "ext4_last_io_end_vec",
+      "entry": "ext4_last_io_end_vec",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-367.o",
+      "program": "ext4_list_backups",
+      "entry": "ext4_list_backups",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-368.o",
+      "program": "ext4_load_and_init_journal",
+      "entry": "ext4_load_and_init_journal",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-369.o",
+      "program": "ext4_load_tail_bh",
+      "entry": "ext4_load_tail_bh",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-370.o",
+      "program": "ext4_lock_group.19238",
+      "entry": "ext4_lock_group.19238",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-371.o",
+      "program": "ext4_map_blocks",
+      "entry": "ext4_map_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-372.o",
+      "program": "ext4_map_create_blocks",
+      "entry": "ext4_map_create_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-373.o",
+      "program": "ext4_map_query_blocks",
+      "entry": "ext4_map_query_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-374.o",
+      "program": "ext4_mark_bitmap_end",
+      "entry": "ext4_mark_bitmap_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-375.o",
+      "program": "ext4_mark_group_bitmap_corrupted",
+      "entry": "ext4_mark_group_bitmap_corrupted",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-376.o",
+      "program": "ext4_mark_iloc_dirty",
+      "entry": "ext4_mark_iloc_dirty",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-377.o",
+      "program": "ext4_mark_inode_used",
+      "entry": "ext4_mark_inode_used",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-378.o",
+      "program": "ext4_mb_add_groupinfo",
+      "entry": "ext4_mb_add_groupinfo",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-379.o",
+      "program": "ext4_mb_alloc_groupinfo",
+      "entry": "ext4_mb_alloc_groupinfo",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-380.o",
+      "program": "ext4_mb_check_limits",
+      "entry": "ext4_mb_check_limits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-381.o",
+      "program": "ext4_mb_complex_scan_group",
+      "entry": "ext4_mb_complex_scan_group",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-382.o",
+      "program": "ext4_mb_discard_group_preallocations",
+      "entry": "ext4_mb_discard_group_preallocations",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-383.o",
+      "program": "ext4_mb_discard_lg_preallocations",
+      "entry": "ext4_mb_discard_lg_preallocations",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-384.o",
+      "program": "ext4_mb_discard_preallocations_should_retry",
+      "entry": "ext4_mb_discard_preallocations_should_retry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-385.o",
+      "program": "ext4_mb_find_by_goal",
+      "entry": "ext4_mb_find_by_goal",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-386.o",
+      "program": "ext4_mb_free_metadata",
+      "entry": "ext4_mb_free_metadata",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-387.o",
+      "program": "ext4_mb_generate_buddy",
+      "entry": "ext4_mb_generate_buddy",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-388.o",
+      "program": "ext4_mb_generate_from_pa",
+      "entry": "ext4_mb_generate_from_pa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-389.o",
+      "program": "ext4_mb_good_group",
+      "entry": "ext4_mb_good_group",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-390.o",
+      "program": "ext4_mb_init",
+      "entry": "ext4_mb_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-391.o",
+      "program": "ext4_mb_init_cache",
+      "entry": "ext4_mb_init_cache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-392.o",
+      "program": "ext4_mb_init_group",
+      "entry": "ext4_mb_init_group",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-393.o",
+      "program": "ext4_mb_initialize_context",
+      "entry": "ext4_mb_initialize_context",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-394.o",
+      "program": "ext4_mb_load_buddy_gfp",
+      "entry": "ext4_mb_load_buddy_gfp",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-395.o",
+      "program": "ext4_mb_mark_bb",
+      "entry": "ext4_mb_mark_bb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-396.o",
+      "program": "ext4_mb_mark_context",
+      "entry": "ext4_mb_mark_context",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-397.o",
+      "program": "ext4_mb_mark_diskspace_used",
+      "entry": "ext4_mb_mark_diskspace_used",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-398.o",
+      "program": "ext4_mb_mark_free_simple",
+      "entry": "ext4_mb_mark_free_simple",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-399.o",
+      "program": "ext4_mb_mark_pa_deleted",
+      "entry": "ext4_mb_mark_pa_deleted",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-400.o",
+      "program": "ext4_mb_new_blocks",
+      "entry": "ext4_mb_new_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-401.o",
+      "program": "ext4_mb_new_group_pa",
+      "entry": "ext4_mb_new_group_pa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-402.o",
+      "program": "ext4_mb_new_inode_pa",
+      "entry": "ext4_mb_new_inode_pa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-403.o",
+      "program": "ext4_mb_normalize_request",
+      "entry": "ext4_mb_normalize_request",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-404.o",
+      "program": "ext4_mb_pa_put_free",
+      "entry": "ext4_mb_pa_put_free",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-405.o",
+      "program": "ext4_mb_prefetch",
+      "entry": "ext4_mb_prefetch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-406.o",
+      "program": "ext4_mb_prefetch_fini",
+      "entry": "ext4_mb_prefetch_fini",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-407.o",
+      "program": "ext4_mb_regular_allocator",
+      "entry": "ext4_mb_regular_allocator",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-408.o",
+      "program": "ext4_mb_release",
+      "entry": "ext4_mb_release",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-409.o",
+      "program": "ext4_mb_release_group_pa",
+      "entry": "ext4_mb_release_group_pa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-410.o",
+      "program": "ext4_mb_release_inode_pa",
+      "entry": "ext4_mb_release_inode_pa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-411.o",
+      "program": "ext4_mb_scan_aligned",
+      "entry": "ext4_mb_scan_aligned",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-412.o",
+      "program": "ext4_mb_scan_group",
+      "entry": "ext4_mb_scan_group",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-413.o",
+      "program": "ext4_mb_scan_groups_linear",
+      "entry": "ext4_mb_scan_groups_linear",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-414.o",
+      "program": "ext4_mb_scan_groups_xa_range",
+      "entry": "ext4_mb_scan_groups_xa_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-415.o",
+      "program": "ext4_mb_simple_scan_group",
+      "entry": "ext4_mb_simple_scan_group",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-416.o",
+      "program": "ext4_mb_try_best_found",
+      "entry": "ext4_mb_try_best_found",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-417.o",
+      "program": "ext4_mb_unload_buddy",
+      "entry": "ext4_mb_unload_buddy",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-418.o",
+      "program": "ext4_mb_use_best_found",
+      "entry": "ext4_mb_use_best_found",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-419.o",
+      "program": "ext4_mb_use_inode_pa",
+      "entry": "ext4_mb_use_inode_pa",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-420.o",
+      "program": "ext4_mb_use_preallocated",
+      "entry": "ext4_mb_use_preallocated",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-421.o",
+      "program": "ext4_mballoc_query_range",
+      "entry": "ext4_mballoc_query_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-422.o",
+      "program": "ext4_meta_trans_blocks",
+      "entry": "ext4_meta_trans_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-423.o",
+      "program": "ext4_move_extents",
+      "entry": "ext4_move_extents",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-424.o",
+      "program": "ext4_multi_mount_protect",
+      "entry": "ext4_multi_mount_protect",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-425.o",
+      "program": "ext4_new_meta_blocks",
+      "entry": "ext4_new_meta_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-426.o",
+      "program": "ext4_nfs_get_inode",
+      "entry": "ext4_nfs_get_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-427.o",
+      "program": "ext4_nonda_switch",
+      "entry": "ext4_nonda_switch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-428.o",
+      "program": "ext4_normal_submit_inode_data_buffers",
+      "entry": "ext4_normal_submit_inode_data_buffers",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-429.o",
+      "program": "ext4_notify_error_sysfs",
+      "entry": "ext4_notify_error_sysfs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-430.o",
+      "program": "ext4_num_base_meta_blocks",
+      "entry": "ext4_num_base_meta_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-431.o",
+      "program": "ext4_orphan_add",
+      "entry": "ext4_orphan_add",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-432.o",
+      "program": "ext4_orphan_cleanup",
+      "entry": "ext4_orphan_cleanup",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-433.o",
+      "program": "ext4_orphan_del",
+      "entry": "ext4_orphan_del",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-434.o",
+      "program": "ext4_orphan_file_empty",
+      "entry": "ext4_orphan_file_empty",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-435.o",
+      "program": "ext4_orphan_get",
+      "entry": "ext4_orphan_get",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-436.o",
+      "program": "ext4_percpu_param_destroy",
+      "entry": "ext4_percpu_param_destroy",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-437.o",
+      "program": "ext4_percpu_param_init",
+      "entry": "ext4_percpu_param_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-438.o",
+      "program": "ext4_prepare_inline_data",
+      "entry": "ext4_prepare_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-439.o",
+      "program": "ext4_process_freed_data",
+      "entry": "ext4_process_freed_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-440.o",
+      "program": "ext4_process_orphan",
+      "entry": "ext4_process_orphan",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-441.o",
+      "program": "ext4_punch_hole",
+      "entry": "ext4_punch_hole",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-442.o",
+      "program": "ext4_put_io_end",
+      "entry": "ext4_put_io_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-443.o",
+      "program": "ext4_put_io_end_defer",
+      "entry": "ext4_put_io_end_defer",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-444.o",
+      "program": "ext4_read_bh",
+      "entry": "ext4_read_bh",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-445.o",
+      "program": "ext4_read_bh_lock",
+      "entry": "ext4_read_bh_lock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-446.o",
+      "program": "ext4_read_bh_nowait",
+      "entry": "ext4_read_bh_nowait",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-447.o",
+      "program": "ext4_read_block_bitmap",
+      "entry": "ext4_read_block_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-448.o",
+      "program": "ext4_read_block_bitmap_nowait",
+      "entry": "ext4_read_block_bitmap_nowait",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-449.o",
+      "program": "ext4_read_inline_data",
+      "entry": "ext4_read_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-450.o",
+      "program": "ext4_read_inline_dir",
+      "entry": "ext4_read_inline_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-451.o",
+      "program": "ext4_read_inline_folio",
+      "entry": "ext4_read_inline_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-452.o",
+      "program": "ext4_read_inline_link",
+      "entry": "ext4_read_inline_link",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-453.o",
+      "program": "ext4_read_inode_bitmap",
+      "entry": "ext4_read_inode_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-454.o",
+      "program": "ext4_readpage_inline",
+      "entry": "ext4_readpage_inline",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-455.o",
+      "program": "ext4_register_li_request",
+      "entry": "ext4_register_li_request",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-456.o",
+      "program": "ext4_register_sysfs",
+      "entry": "ext4_register_sysfs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-457.o",
+      "program": "ext4_release_io_end",
+      "entry": "ext4_release_io_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-458.o",
+      "program": "ext4_release_orphan_info",
+      "entry": "ext4_release_orphan_info",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-459.o",
+      "program": "ext4_release_system_zone",
+      "entry": "ext4_release_system_zone",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-460.o",
+      "program": "ext4_remove_li_request",
+      "entry": "ext4_remove_li_request",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-461.o",
+      "program": "ext4_remove_pending",
+      "entry": "ext4_remove_pending",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-462.o",
+      "program": "ext4_rename_delete",
+      "entry": "ext4_rename_delete",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-463.o",
+      "program": "ext4_rename_dir_finish",
+      "entry": "ext4_rename_dir_finish",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-464.o",
+      "program": "ext4_rename_dir_prepare",
+      "entry": "ext4_rename_dir_prepare",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-465.o",
+      "program": "ext4_rereserve_cluster",
+      "entry": "ext4_rereserve_cluster",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-466.o",
+      "program": "ext4_reserve_inode_write",
+      "entry": "ext4_reserve_inode_write",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-467.o",
+      "program": "ext4_reset_inode_seed",
+      "entry": "ext4_reset_inode_seed",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-468.o",
+      "program": "ext4_resetent",
+      "entry": "ext4_resetent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-469.o",
+      "program": "ext4_resize_begin",
+      "entry": "ext4_resize_begin",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-470.o",
+      "program": "ext4_resize_end",
+      "entry": "ext4_resize_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-471.o",
+      "program": "ext4_resize_fs",
+      "entry": "ext4_resize_fs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-472.o",
+      "program": "ext4_sb_block_valid",
+      "entry": "ext4_sb_block_valid",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-473.o",
+      "program": "ext4_sb_bread",
+      "entry": "ext4_sb_bread",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-474.o",
+      "program": "ext4_sb_bread_nofail",
+      "entry": "ext4_sb_bread_nofail",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-475.o",
+      "program": "ext4_sb_bread_unmovable",
+      "entry": "ext4_sb_bread_unmovable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-476.o",
+      "program": "ext4_sb_breadahead_unmovable",
+      "entry": "ext4_sb_breadahead_unmovable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-477.o",
+      "program": "ext4_search_dir",
+      "entry": "ext4_search_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-478.o",
+      "program": "ext4_set_aops",
+      "entry": "ext4_set_aops",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-479.o",
+      "program": "ext4_set_inode_flags",
+      "entry": "ext4_set_inode_flags",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-480.o",
+      "program": "ext4_set_inode_mapping_order",
+      "entry": "ext4_set_inode_mapping_order",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-481.o",
+      "program": "ext4_set_iomap",
+      "entry": "ext4_set_iomap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-482.o",
+      "program": "ext4_set_resv_clusters",
+      "entry": "ext4_set_resv_clusters",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-483.o",
+      "program": "ext4_setent",
+      "entry": "ext4_setent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-484.o",
+      "program": "ext4_setup_super",
+      "entry": "ext4_setup_super",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-485.o",
+      "program": "ext4_setup_system_zone",
+      "entry": "ext4_setup_system_zone",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-486.o",
+      "program": "ext4_should_dioread_nolock",
+      "entry": "ext4_should_dioread_nolock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-487.o",
+      "program": "ext4_should_retry_alloc",
+      "entry": "ext4_should_retry_alloc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-488.o",
+      "program": "ext4_should_use_dio",
+      "entry": "ext4_should_use_dio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-489.o",
+      "program": "ext4_split_extent_at",
+      "entry": "ext4_split_extent_at",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-490.o",
+      "program": "ext4_stop_mmpd",
+      "entry": "ext4_stop_mmpd",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-491.o",
+      "program": "ext4_superblock_csum",
+      "entry": "ext4_superblock_csum",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-492.o",
+      "program": "ext4_superblock_csum_set",
+      "entry": "ext4_superblock_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-493.o",
+      "program": "ext4_swap_extents",
+      "entry": "ext4_swap_extents",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-494.o",
+      "program": "ext4_trim_fs",
+      "entry": "ext4_trim_fs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-495.o",
+      "program": "ext4_truncate",
+      "entry": "ext4_truncate",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-496.o",
+      "program": "ext4_truncate_page_cache_block_range",
+      "entry": "ext4_truncate_page_cache_block_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-497.o",
+      "program": "ext4_try_add_inline_entry",
+      "entry": "ext4_try_add_inline_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-498.o",
+      "program": "ext4_try_create_inline_dir",
+      "entry": "ext4_try_create_inline_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-499.o",
+      "program": "ext4_try_to_trim_range",
+      "entry": "ext4_try_to_trim_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-500.o",
+      "program": "ext4_try_to_write_inline_data",
+      "entry": "ext4_try_to_write_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-501.o",
+      "program": "ext4_unregister_li_request",
+      "entry": "ext4_unregister_li_request",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-502.o",
+      "program": "ext4_unregister_sysfs",
+      "entry": "ext4_unregister_sysfs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-503.o",
+      "program": "ext4_update_bh_state",
+      "entry": "ext4_update_bh_state",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-504.o",
+      "program": "ext4_update_dir_count",
+      "entry": "ext4_update_dir_count",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-505.o",
+      "program": "ext4_update_disksize_before_punch",
+      "entry": "ext4_update_disksize_before_punch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-506.o",
+      "program": "ext4_update_dx_flag",
+      "entry": "ext4_update_dx_flag",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-507.o",
+      "program": "ext4_update_dynamic_rev",
+      "entry": "ext4_update_dynamic_rev",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-508.o",
+      "program": "ext4_update_final_de",
+      "entry": "ext4_update_final_de",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-509.o",
+      "program": "ext4_update_inline_data",
+      "entry": "ext4_update_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-510.o",
+      "program": "ext4_update_overhead",
+      "entry": "ext4_update_overhead",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-511.o",
+      "program": "ext4_update_super.20087",
+      "entry": "ext4_update_super.20087",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-512.o",
+      "program": "ext4_update_superblocks_fn",
+      "entry": "ext4_update_superblocks_fn",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-513.o",
+      "program": "ext4_used_dirs_count",
+      "entry": "ext4_used_dirs_count",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-514.o",
+      "program": "ext4_used_dirs_set",
+      "entry": "ext4_used_dirs_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-515.o",
+      "program": "ext4_validate_block_bitmap",
+      "entry": "ext4_validate_block_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-516.o",
+      "program": "ext4_wait_block_bitmap",
+      "entry": "ext4_wait_block_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-517.o",
+      "program": "ext4_wait_for_tail_page_commit",
+      "entry": "ext4_wait_for_tail_page_commit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-518.o",
+      "program": "ext4_walk_page_buffers",
+      "entry": "ext4_walk_page_buffers",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-519.o",
+      "program": "ext4_write_inline_data",
+      "entry": "ext4_write_inline_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-520.o",
+      "program": "ext4_write_inline_data_end",
+      "entry": "ext4_write_inline_data_end",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-521.o",
+      "program": "ext4_xattr_block_cache_insert",
+      "entry": "ext4_xattr_block_cache_insert",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-522.o",
+      "program": "ext4_xattr_block_csum",
+      "entry": "ext4_xattr_block_csum",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-523.o",
+      "program": "ext4_xattr_block_csum_set",
+      "entry": "ext4_xattr_block_csum_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-524.o",
+      "program": "ext4_xattr_block_find",
+      "entry": "ext4_xattr_block_find",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-525.o",
+      "program": "ext4_xattr_block_set",
+      "entry": "ext4_xattr_block_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-526.o",
+      "program": "ext4_xattr_create_cache",
+      "entry": "ext4_xattr_create_cache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-527.o",
+      "program": "ext4_xattr_delete_inode",
+      "entry": "ext4_xattr_delete_inode",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-528.o",
+      "program": "ext4_xattr_destroy_cache",
+      "entry": "ext4_xattr_destroy_cache",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-529.o",
+      "program": "ext4_xattr_free_space",
+      "entry": "ext4_xattr_free_space",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-530.o",
+      "program": "ext4_xattr_get",
+      "entry": "ext4_xattr_get",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-531.o",
+      "program": "ext4_xattr_get_block",
+      "entry": "ext4_xattr_get_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-532.o",
+      "program": "ext4_xattr_ibody_find",
+      "entry": "ext4_xattr_ibody_find",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-533.o",
+      "program": "ext4_xattr_ibody_get",
+      "entry": "ext4_xattr_ibody_get",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-534.o",
+      "program": "ext4_xattr_ibody_set",
+      "entry": "ext4_xattr_ibody_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-535.o",
+      "program": "ext4_xattr_inode_array_free",
+      "entry": "ext4_xattr_inode_array_free",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-536.o",
+      "program": "ext4_xattr_inode_dec_ref_all",
+      "entry": "ext4_xattr_inode_dec_ref_all",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-537.o",
+      "program": "ext4_xattr_inode_free_quota",
+      "entry": "ext4_xattr_inode_free_quota",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-538.o",
+      "program": "ext4_xattr_inode_get",
+      "entry": "ext4_xattr_inode_get",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-539.o",
+      "program": "ext4_xattr_inode_iget",
+      "entry": "ext4_xattr_inode_iget",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-540.o",
+      "program": "ext4_xattr_inode_inc_ref_all",
+      "entry": "ext4_xattr_inode_inc_ref_all",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-541.o",
+      "program": "ext4_xattr_inode_lookup_create",
+      "entry": "ext4_xattr_inode_lookup_create",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-542.o",
+      "program": "ext4_xattr_inode_read",
+      "entry": "ext4_xattr_inode_read",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-543.o",
+      "program": "ext4_xattr_inode_update_ref",
+      "entry": "ext4_xattr_inode_update_ref",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-544.o",
+      "program": "ext4_xattr_list_entries",
+      "entry": "ext4_xattr_list_entries",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-545.o",
+      "program": "ext4_xattr_release_block",
+      "entry": "ext4_xattr_release_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-546.o",
+      "program": "ext4_xattr_set",
+      "entry": "ext4_xattr_set",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-547.o",
+      "program": "ext4_xattr_set_credits",
+      "entry": "ext4_xattr_set_credits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-548.o",
+      "program": "ext4_xattr_set_entry",
+      "entry": "ext4_xattr_set_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-549.o",
+      "program": "ext4_xattr_set_handle",
+      "entry": "ext4_xattr_set_handle",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-550.o",
+      "program": "ext4_xattr_update_super_block",
+      "entry": "ext4_xattr_update_super_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-551.o",
+      "program": "ext4_xattr_value_same",
+      "entry": "ext4_xattr_value_same",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-552.o",
+      "program": "ext4_zero_partial_blocks",
+      "entry": "ext4_zero_partial_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-553.o",
+      "program": "ext4_zero_range",
+      "entry": "ext4_zero_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-554.o",
+      "program": "ext4_zeroout_es",
+      "entry": "ext4_zeroout_es",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-555.o",
+      "program": "ext4fs_dirhash",
+      "entry": "ext4fs_dirhash",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-556.o",
+      "program": "file_fdatawait_range",
+      "entry": "file_fdatawait_range",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-557.o",
+      "program": "filemap_end_dropbehind",
+      "entry": "filemap_end_dropbehind",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-558.o",
+      "program": "filemap_fault_recheck_pte_none",
+      "entry": "filemap_fault_recheck_pte_none",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-559.o",
+      "program": "filemap_fdatawait_range",
+      "entry": "filemap_fdatawait_range",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-560.o",
+      "program": "filemap_fdatawait_range_keep_errors",
+      "entry": "filemap_fdatawait_range_keep_errors",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-561.o",
+      "program": "filemap_fdatawrite",
+      "entry": "filemap_fdatawrite",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-562.o",
+      "program": "filemap_fdatawrite_range",
+      "entry": "filemap_fdatawrite_range",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-563.o",
+      "program": "filemap_flush",
+      "entry": "filemap_flush",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-564.o",
+      "program": "filemap_flush_nr",
+      "entry": "filemap_flush_nr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-565.o",
+      "program": "filemap_flush_range",
+      "entry": "filemap_flush_range",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-566.o",
+      "program": "filemap_free_folio",
+      "entry": "filemap_free_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-567.o",
+      "program": "filemap_get_entry",
+      "entry": "filemap_get_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-568.o",
+      "program": "filemap_get_folios",
+      "entry": "filemap_get_folios",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-569.o",
+      "program": "filemap_get_folios_dirty",
+      "entry": "filemap_get_folios_dirty",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-570.o",
+      "program": "filemap_get_pages",
+      "entry": "filemap_get_pages",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-571.o",
+      "program": "filemap_get_read_batch",
+      "entry": "filemap_get_read_batch",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-572.o",
+      "program": "filemap_invalidate_inode",
+      "entry": "filemap_invalidate_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-573.o",
+      "program": "filemap_invalidate_lock_two",
+      "entry": "filemap_invalidate_lock_two",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-574.o",
+      "program": "filemap_invalidate_pages",
+      "entry": "filemap_invalidate_pages",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-575.o",
+      "program": "filemap_invalidate_unlock_two",
+      "entry": "filemap_invalidate_unlock_two",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-576.o",
+      "program": "filemap_read_folio",
+      "entry": "filemap_read_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-577.o",
+      "program": "filemap_remove_folio",
+      "entry": "filemap_remove_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-578.o",
+      "program": "filemap_unaccount_folio",
+      "entry": "filemap_unaccount_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-579.o",
+      "program": "filemap_writeback",
+      "entry": "filemap_writeback",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-580.o",
+      "program": "find_get_entries",
+      "entry": "find_get_entries",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-581.o",
+      "program": "find_group_orlov",
+      "entry": "find_group_orlov",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-582.o",
+      "program": "find_inode_bit",
+      "entry": "find_inode_bit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-583.o",
+      "program": "find_lock_entries",
+      "entry": "find_lock_entries",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-584.o",
+      "program": "finish_range",
+      "entry": "finish_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-585.o",
+      "program": "folio_end_private_2",
+      "entry": "folio_end_private_2",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-586.o",
+      "program": "folio_end_read",
+      "entry": "folio_end_read",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-587.o",
+      "program": "folio_unlock",
+      "entry": "folio_unlock",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-588.o",
+      "program": "folio_wait_bit",
+      "entry": "folio_wait_bit",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-589.o",
+      "program": "folio_wait_bit_common",
+      "entry": "folio_wait_bit_common",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-590.o",
+      "program": "folio_wait_bit_killable",
+      "entry": "folio_wait_bit_killable",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-591.o",
+      "program": "folio_wait_private_2",
+      "entry": "folio_wait_private_2",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-592.o",
+      "program": "folio_wait_private_2_killable",
+      "entry": "folio_wait_private_2_killable",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-593.o",
+      "program": "folio_wake_bit",
+      "entry": "folio_wake_bit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-594.o",
+      "program": "free_dind_blocks",
+      "entry": "free_dind_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-595.o",
+      "program": "free_ext_idx",
+      "entry": "free_ext_idx",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-596.o",
+      "program": "free_flex_gd",
+      "entry": "free_flex_gd",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-597.o",
+      "program": "free_rb_tree_fname",
+      "entry": "free_rb_tree_fname",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-598.o",
+      "program": "generic_file_mmap",
+      "entry": "generic_file_mmap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-599.o",
+      "program": "generic_file_readonly_mmap",
+      "entry": "generic_file_readonly_mmap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-600.o",
+      "program": "get_dirent_tail",
+      "entry": "get_dirent_tail",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-601.o",
+      "program": "get_dx_countlimit",
+      "entry": "get_dx_countlimit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-602.o",
+      "program": "get_implied_cluster_alloc",
+      "entry": "get_implied_cluster_alloc",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-603.o",
+      "program": "get_max_inline_xattr_value_size",
+      "entry": "get_max_inline_xattr_value_size",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-604.o",
+      "program": "get_orlov_stats",
+      "entry": "get_orlov_stats",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-605.o",
+      "program": "htree_dirblock_to_tree",
+      "entry": "htree_dirblock_to_tree",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-606.o",
+      "program": "init_inodecache",
+      "entry": "init_inodecache",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-607.o",
+      "program": "init_once.20843",
+      "entry": "init_once.20843",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-608.o",
+      "program": "is_dx_dir",
+      "entry": "is_dx_dir",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-609.o",
+      "program": "kiocb_invalidate_pages",
+      "entry": "kiocb_invalidate_pages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-610.o",
+      "program": "kiocb_invalidate_post_direct_write",
+      "entry": "kiocb_invalidate_post_direct_write",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-611.o",
+      "program": "mapping_read_folio_gfp",
+      "entry": "mapping_read_folio_gfp",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-612.o",
+      "program": "mapping_seek_hole_data",
+      "entry": "mapping_seek_hole_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-613.o",
+      "program": "mb_avg_fragment_size_order",
+      "entry": "mb_avg_fragment_size_order",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-614.o",
+      "program": "mb_clear_bits",
+      "entry": "mb_clear_bits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-615.o",
+      "program": "mb_find_buddy",
+      "entry": "mb_find_buddy",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-616.o",
+      "program": "mb_find_extent",
+      "entry": "mb_find_extent",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-617.o",
+      "program": "mb_find_order_for_block",
+      "entry": "mb_find_order_for_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-618.o",
+      "program": "mb_free_blocks",
+      "entry": "mb_free_blocks",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-619.o",
+      "program": "mb_mark_used",
+      "entry": "mb_mark_used",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-620.o",
+      "program": "mb_regenerate_buddy",
+      "entry": "mb_regenerate_buddy",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-621.o",
+      "program": "mb_set_bits",
+      "entry": "mb_set_bits",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-622.o",
+      "program": "mb_set_largest_free_order",
+      "entry": "mb_set_largest_free_order",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-623.o",
+      "program": "mb_update_avg_fragment_size",
+      "entry": "mb_update_avg_fragment_size",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-624.o",
+      "program": "mext_folio_double_unlock",
+      "entry": "mext_folio_double_unlock",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-625.o",
+      "program": "mext_folio_mkwrite",
+      "entry": "mext_folio_mkwrite",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-626.o",
+      "program": "mpage_folio_done",
+      "entry": "mpage_folio_done",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-627.o",
+      "program": "mpage_prepare_extent_to_map",
+      "entry": "mpage_prepare_extent_to_map",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-628.o",
+      "program": "mpage_process_page_bufs",
+      "entry": "mpage_process_page_bufs",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-629.o",
+      "program": "mpage_release_unused_pages",
+      "entry": "mpage_release_unused_pages",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-630.o",
+      "program": "next_uptodate_folio",
+      "entry": "next_uptodate_folio",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-631.o",
+      "program": "num_clusters_in_group",
+      "entry": "num_clusters_in_group",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-632.o",
+      "program": "pagecache_init",
+      "entry": "pagecache_init",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-633.o",
+      "program": "read_cache_folio",
+      "entry": "read_cache_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-634.o",
+      "program": "read_cache_page",
+      "entry": "read_cache_page",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-635.o",
+      "program": "read_cache_page_gfp",
+      "entry": "read_cache_page_gfp",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-636.o",
+      "program": "read_mmp_block",
+      "entry": "read_mmp_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-637.o",
+      "program": "register_as_ext3",
+      "entry": "register_as_ext3",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-638.o",
+      "program": "release_system_zone",
+      "entry": "release_system_zone",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-639.o",
+      "program": "replace_page_cache_folio",
+      "entry": "replace_page_cache_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-640.o",
+      "program": "save_error_info",
+      "entry": "save_error_info",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-641.o",
+      "program": "set_flexbg_block_bitmap",
+      "entry": "set_flexbg_block_bitmap",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-642.o",
+      "program": "skip_hole",
+      "entry": "skip_hole",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-643.o",
+      "program": "splice_folio_into_pipe",
+      "entry": "splice_folio_into_pipe",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-644.o",
+      "program": "swap_inode_boot_loader",
+      "entry": "swap_inode_boot_loader",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-645.o",
+      "program": "swap_inode_data",
+      "entry": "swap_inode_data",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-646.o",
+      "program": "update_backups",
+      "entry": "update_backups",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-647.o",
+      "program": "update_dind_extent_range",
+      "entry": "update_dind_extent_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-648.o",
+      "program": "update_extent_range",
+      "entry": "update_extent_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-649.o",
+      "program": "update_ind_extent_range",
+      "entry": "update_ind_extent_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-650.o",
+      "program": "update_tind_extent_range",
+      "entry": "update_tind_extent_range",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-651.o",
+      "program": "verify_reserved_gdb",
+      "entry": "verify_reserved_gdb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-652.o",
+      "program": "write_end_fn",
+      "entry": "write_end_fn",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-653.o",
+      "program": "write_mmp_block",
+      "entry": "write_mmp_block",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-654.o",
+      "program": "write_mmp_block_thawed",
+      "entry": "write_mmp_block_thawed",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-655.o",
+      "program": "xattr_find_entry",
+      "entry": "xattr_find_entry",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-656.o",
+      "program": "aio_ring_mremap",
+      "entry": "aio_ring_mremap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-657.o",
+      "program": "filemap_fault",
+      "entry": "filemap_fault",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-658.o",
+      "program": "filemap_map_pages",
+      "entry": "filemap_map_pages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-659.o",
+      "program": "filemap_page_mkwrite",
+      "entry": "filemap_page_mkwrite",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-660.o",
+      "program": "blkdev_fallocate",
+      "entry": "blkdev_fallocate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-661.o",
+      "program": "blkdev_fsync",
+      "entry": "blkdev_fsync",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-662.o",
+      "program": "blkdev_ioctl",
+      "entry": "blkdev_ioctl",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-663.o",
+      "program": "blkdev_llseek",
+      "entry": "blkdev_llseek",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-664.o",
+      "program": "blkdev_mmap_prepare",
+      "entry": "blkdev_mmap_prepare",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-665.o",
+      "program": "blkdev_open",
+      "entry": "blkdev_open",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-666.o",
+      "program": "blkdev_read_iter",
+      "entry": "blkdev_read_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-667.o",
+      "program": "blkdev_release",
+      "entry": "blkdev_release",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-668.o",
+      "program": "blkdev_uring_cmd",
+      "entry": "blkdev_uring_cmd",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-669.o",
+      "program": "blkdev_write_iter",
+      "entry": "blkdev_write_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-670.o",
+      "program": "filemap_splice_read",
+      "entry": "filemap_splice_read",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-671.o",
+      "program": "iocb_bio_iopoll",
+      "entry": "iocb_bio_iopoll",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-672.o",
+      "program": "iter_file_splice_write",
+      "entry": "iter_file_splice_write",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-673.o",
+      "program": "ext4_init_fs_context",
+      "entry": "ext4_init_fs_context",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-674.o",
+      "program": "ext4_kill_sb",
+      "entry": "ext4_kill_sb",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-675.o",
+      "program": "block_is_partially_uptodate",
+      "entry": "block_is_partially_uptodate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-676.o",
+      "program": "ext4_bmap",
+      "entry": "ext4_bmap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-677.o",
+      "program": "ext4_dirty_folio",
+      "entry": "ext4_dirty_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-678.o",
+      "program": "ext4_invalidate_folio",
+      "entry": "ext4_invalidate_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-679.o",
+      "program": "ext4_iomap_swap_activate",
+      "entry": "ext4_iomap_swap_activate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-680.o",
+      "program": "ext4_read_folio",
+      "entry": "ext4_read_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-681.o",
+      "program": "ext4_readahead",
+      "entry": "ext4_readahead",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-682.o",
+      "program": "ext4_release_folio",
+      "entry": "ext4_release_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-683.o",
+      "program": "ext4_write_begin",
+      "entry": "ext4_write_begin",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-684.o",
+      "program": "ext4_write_end",
+      "entry": "ext4_write_end",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-685.o",
+      "program": "ext4_writepages",
+      "entry": "ext4_writepages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-686.o",
+      "program": "generic_error_remove_folio",
+      "entry": "generic_error_remove_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-687.o",
+      "program": "ext4_attr_show",
+      "entry": "ext4_attr_show",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-688.o",
+      "program": "ext4_attr_store",
+      "entry": "ext4_attr_store",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-689.o",
+      "program": "ext4_fc_free",
+      "entry": "ext4_fc_free",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-690.o",
+      "program": "ext4_get_tree",
+      "entry": "ext4_get_tree",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-691.o",
+      "program": "ext4_parse_param",
+      "entry": "ext4_parse_param",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-692.o",
+      "program": "ext4_reconfigure",
+      "entry": "ext4_reconfigure",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-693.o",
+      "program": "block_is_partially_uptodate",
+      "entry": "block_is_partially_uptodate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-694.o",
+      "program": "ext4_bmap",
+      "entry": "ext4_bmap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-695.o",
+      "program": "ext4_da_write_begin",
+      "entry": "ext4_da_write_begin",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-696.o",
+      "program": "ext4_da_write_end",
+      "entry": "ext4_da_write_end",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-697.o",
+      "program": "ext4_dirty_folio",
+      "entry": "ext4_dirty_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-698.o",
+      "program": "ext4_invalidate_folio",
+      "entry": "ext4_invalidate_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-699.o",
+      "program": "ext4_iomap_swap_activate",
+      "entry": "ext4_iomap_swap_activate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-700.o",
+      "program": "ext4_read_folio",
+      "entry": "ext4_read_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-701.o",
+      "program": "ext4_readahead",
+      "entry": "ext4_readahead",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-702.o",
+      "program": "ext4_release_folio",
+      "entry": "ext4_release_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-703.o",
+      "program": "ext4_writepages",
+      "entry": "ext4_writepages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-704.o",
+      "program": "generic_error_remove_folio",
+      "entry": "generic_error_remove_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-705.o",
+      "program": "ext4_dio_write_end_io",
+      "entry": "ext4_dio_write_end_io",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-706.o",
+      "program": "ext4_create",
+      "entry": "ext4_create",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-707.o",
+      "program": "ext4_fiemap",
+      "entry": "ext4_fiemap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-708.o",
+      "program": "ext4_fileattr_get",
+      "entry": "ext4_fileattr_get",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-709.o",
+      "program": "ext4_fileattr_set",
+      "entry": "ext4_fileattr_set",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-710.o",
+      "program": "ext4_getattr",
+      "entry": "ext4_getattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-711.o",
+      "program": "ext4_link",
+      "entry": "ext4_link",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-712.o",
+      "program": "ext4_listxattr",
+      "entry": "ext4_listxattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-713.o",
+      "program": "ext4_lookup",
+      "entry": "ext4_lookup",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-714.o",
+      "program": "ext4_mkdir",
+      "entry": "ext4_mkdir",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-715.o",
+      "program": "ext4_mknod",
+      "entry": "ext4_mknod",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-716.o",
+      "program": "ext4_rename2",
+      "entry": "ext4_rename2",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-717.o",
+      "program": "ext4_rmdir",
+      "entry": "ext4_rmdir",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-718.o",
+      "program": "ext4_setattr",
+      "entry": "ext4_setattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-719.o",
+      "program": "ext4_symlink",
+      "entry": "ext4_symlink",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-720.o",
+      "program": "ext4_tmpfile",
+      "entry": "ext4_tmpfile",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-721.o",
+      "program": "ext4_unlink",
+      "entry": "ext4_unlink",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-722.o",
+      "program": "ext4_dir_llseek",
+      "entry": "ext4_dir_llseek",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-723.o",
+      "program": "ext4_dir_open",
+      "entry": "ext4_dir_open",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-724.o",
+      "program": "ext4_ioctl",
+      "entry": "ext4_ioctl",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-725.o",
+      "program": "ext4_readdir",
+      "entry": "ext4_readdir",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-726.o",
+      "program": "ext4_release_dir",
+      "entry": "ext4_release_dir",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-727.o",
+      "program": "ext4_sync_file",
+      "entry": "ext4_sync_file",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-728.o",
+      "program": "generic_read_dir",
+      "entry": "generic_read_dir",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-729.o",
+      "program": "generic_setlease",
+      "entry": "generic_setlease",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-730.o",
+      "program": "ext4_encrypted_get_link",
+      "entry": "ext4_encrypted_get_link",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-731.o",
+      "program": "ext4_encrypted_symlink_getattr",
+      "entry": "ext4_encrypted_symlink_getattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-732.o",
+      "program": "ext4_listxattr",
+      "entry": "ext4_listxattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-733.o",
+      "program": "ext4_setattr",
+      "entry": "ext4_setattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-734.o",
+      "program": "ext4_fh_to_dentry",
+      "entry": "ext4_fh_to_dentry",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-735.o",
+      "program": "ext4_fh_to_parent",
+      "entry": "ext4_fh_to_parent",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-736.o",
+      "program": "ext4_get_parent",
+      "entry": "ext4_get_parent",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-737.o",
+      "program": "ext4_nfs_commit_metadata",
+      "entry": "ext4_nfs_commit_metadata",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-738.o",
+      "program": "generic_encode_ino32_fh",
+      "entry": "generic_encode_ino32_fh",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-739.o",
+      "program": "ext4_getattr",
+      "entry": "ext4_getattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-740.o",
+      "program": "ext4_listxattr",
+      "entry": "ext4_listxattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-741.o",
+      "program": "ext4_setattr",
+      "entry": "ext4_setattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-742.o",
+      "program": "simple_get_link",
+      "entry": "simple_get_link",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-743.o",
+      "program": "ext4_feat_release",
+      "entry": "ext4_feat_release",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-744.o",
+      "program": "ext4_fiemap",
+      "entry": "ext4_fiemap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-745.o",
+      "program": "ext4_file_getattr",
+      "entry": "ext4_file_getattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-746.o",
+      "program": "ext4_fileattr_get",
+      "entry": "ext4_fileattr_get",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-747.o",
+      "program": "ext4_fileattr_set",
+      "entry": "ext4_fileattr_set",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-748.o",
+      "program": "ext4_listxattr",
+      "entry": "ext4_listxattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-749.o",
+      "program": "ext4_setattr",
+      "entry": "ext4_setattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-750.o",
+      "program": "ext4_fallocate",
+      "entry": "ext4_fallocate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-751.o",
+      "program": "ext4_file_mmap_prepare",
+      "entry": "ext4_file_mmap_prepare",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-752.o",
+      "program": "ext4_file_open",
+      "entry": "ext4_file_open",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-753.o",
+      "program": "ext4_file_read_iter",
+      "entry": "ext4_file_read_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-754.o",
+      "program": "ext4_file_splice_read",
+      "entry": "ext4_file_splice_read",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-755.o",
+      "program": "ext4_file_write_iter",
+      "entry": "ext4_file_write_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-756.o",
+      "program": "ext4_ioctl",
+      "entry": "ext4_ioctl",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-757.o",
+      "program": "ext4_llseek",
+      "entry": "ext4_llseek",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-758.o",
+      "program": "ext4_release_file",
+      "entry": "ext4_release_file",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-759.o",
+      "program": "ext4_sync_file",
+      "entry": "ext4_sync_file",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-760.o",
+      "program": "generic_setlease",
+      "entry": "generic_setlease",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-761.o",
+      "program": "iocb_bio_iopoll",
+      "entry": "iocb_bio_iopoll",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-762.o",
+      "program": "iter_file_splice_write",
+      "entry": "iter_file_splice_write",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-763.o",
+      "program": "ext4_page_mkwrite",
+      "entry": "ext4_page_mkwrite",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-764.o",
+      "program": "filemap_fault",
+      "entry": "filemap_fault",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-765.o",
+      "program": "filemap_map_pages",
+      "entry": "filemap_map_pages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-766.o",
+      "program": "ext4_init_fs_context",
+      "entry": "ext4_init_fs_context",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-767.o",
+      "program": "ext4_kill_sb",
+      "entry": "ext4_kill_sb",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-768.o",
+      "program": "ext4_iomap_begin",
+      "entry": "ext4_iomap_begin",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-769.o",
+      "program": "ext4_iomap_begin_report",
+      "entry": "ext4_iomap_begin_report",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-770.o",
+      "program": "ext4_iomap_xattr_begin",
+      "entry": "ext4_iomap_xattr_begin",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-771.o",
+      "program": "block_is_partially_uptodate",
+      "entry": "block_is_partially_uptodate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-772.o",
+      "program": "ext4_bmap",
+      "entry": "ext4_bmap",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-773.o",
+      "program": "ext4_iomap_swap_activate",
+      "entry": "ext4_iomap_swap_activate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-774.o",
+      "program": "ext4_journalled_dirty_folio",
+      "entry": "ext4_journalled_dirty_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-775.o",
+      "program": "ext4_journalled_invalidate_folio",
+      "entry": "ext4_journalled_invalidate_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-776.o",
+      "program": "ext4_journalled_write_end",
+      "entry": "ext4_journalled_write_end",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-777.o",
+      "program": "ext4_read_folio",
+      "entry": "ext4_read_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-778.o",
+      "program": "ext4_readahead",
+      "entry": "ext4_readahead",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-779.o",
+      "program": "ext4_release_folio",
+      "entry": "ext4_release_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-780.o",
+      "program": "ext4_write_begin",
+      "entry": "ext4_write_begin",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-781.o",
+      "program": "ext4_writepages",
+      "entry": "ext4_writepages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-782.o",
+      "program": "generic_error_remove_folio",
+      "entry": "generic_error_remove_folio",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-783.o",
+      "program": "ext4_mb_seq_groups_next",
+      "entry": "ext4_mb_seq_groups_next",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-784.o",
+      "program": "ext4_mb_seq_groups_show",
+      "entry": "ext4_mb_seq_groups_show",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-785.o",
+      "program": "ext4_mb_seq_groups_start",
+      "entry": "ext4_mb_seq_groups_start",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-786.o",
+      "program": "ext4_mb_seq_groups_stop",
+      "entry": "ext4_mb_seq_groups_stop",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-787.o",
+      "program": "ext4_mb_seq_structs_summary_next",
+      "entry": "ext4_mb_seq_structs_summary_next",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-788.o",
+      "program": "ext4_mb_seq_structs_summary_show",
+      "entry": "ext4_mb_seq_structs_summary_show",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-789.o",
+      "program": "ext4_mb_seq_structs_summary_start",
+      "entry": "ext4_mb_seq_structs_summary_start",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-790.o",
+      "program": "ext4_mb_seq_structs_summary_stop",
+      "entry": "ext4_mb_seq_structs_summary_stop",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-791.o",
+      "program": "ext4_sb_release",
+      "entry": "ext4_sb_release",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-792.o",
+      "program": "ext4_alloc_inode",
+      "entry": "ext4_alloc_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-793.o",
+      "program": "ext4_destroy_inode",
+      "entry": "ext4_destroy_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-794.o",
+      "program": "ext4_dirty_inode",
+      "entry": "ext4_dirty_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-795.o",
+      "program": "ext4_drop_inode",
+      "entry": "ext4_drop_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-796.o",
+      "program": "ext4_evict_inode",
+      "entry": "ext4_evict_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-797.o",
+      "program": "ext4_free_in_core_inode",
+      "entry": "ext4_free_in_core_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-798.o",
+      "program": "ext4_freeze",
+      "entry": "ext4_freeze",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-799.o",
+      "program": "ext4_put_super",
+      "entry": "ext4_put_super",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-800.o",
+      "program": "ext4_show_options",
+      "entry": "ext4_show_options",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-801.o",
+      "program": "ext4_shutdown",
+      "entry": "ext4_shutdown",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-802.o",
+      "program": "ext4_statfs",
+      "entry": "ext4_statfs",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-803.o",
+      "program": "ext4_sync_fs",
+      "entry": "ext4_sync_fs",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-804.o",
+      "program": "ext4_unfreeze",
+      "entry": "ext4_unfreeze",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-805.o",
+      "program": "ext4_write_inode",
+      "entry": "ext4_write_inode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-806.o",
+      "program": "ext4_getattr",
+      "entry": "ext4_getattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-807.o",
+      "program": "ext4_listxattr",
+      "entry": "ext4_listxattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-808.o",
+      "program": "ext4_setattr",
+      "entry": "ext4_setattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-809.o",
+      "program": "ext4_get_link",
+      "entry": "ext4_get_link",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-810.o",
+      "program": "ext4_getattr",
+      "entry": "ext4_getattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-811.o",
+      "program": "ext4_listxattr",
+      "entry": "ext4_listxattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-812.o",
+      "program": "ext4_setattr",
+      "entry": "ext4_setattr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-813.o",
+      "program": "ext4_xattr_hurd_get",
+      "entry": "ext4_xattr_hurd_get",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-814.o",
+      "program": "ext4_xattr_hurd_list",
+      "entry": "ext4_xattr_hurd_list",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-815.o",
+      "program": "ext4_xattr_hurd_set",
+      "entry": "ext4_xattr_hurd_set",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-816.o",
+      "program": "ext4_xattr_trusted_get",
+      "entry": "ext4_xattr_trusted_get",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-817.o",
+      "program": "ext4_xattr_trusted_list",
+      "entry": "ext4_xattr_trusted_list",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-818.o",
+      "program": "ext4_xattr_trusted_set",
+      "entry": "ext4_xattr_trusted_set",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-819.o",
+      "program": "ext4_xattr_user_get",
+      "entry": "ext4_xattr_user_get",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-820.o",
+      "program": "ext4_xattr_user_list",
+      "entry": "ext4_xattr_user_list",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-821.o",
+      "program": "ext4_xattr_user_set",
+      "entry": "ext4_xattr_user_set",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-822.o",
+      "program": "filemap_fault",
+      "entry": "filemap_fault",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-823.o",
+      "program": "filemap_map_pages",
+      "entry": "filemap_map_pages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-824.o",
+      "program": "filemap_page_mkwrite",
+      "entry": "filemap_page_mkwrite",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-825.o",
+      "program": "filemap_splice_read",
+      "entry": "filemap_splice_read",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-826.o",
+      "program": "generic_file_llseek",
+      "entry": "generic_file_llseek",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-827.o",
+      "program": "generic_file_read_iter",
+      "entry": "generic_file_read_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-828.o",
+      "program": "generic_file_readonly_mmap_prepare",
+      "entry": "generic_file_readonly_mmap_prepare",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-829.o",
+      "program": "generic_setlease",
+      "entry": "generic_setlease",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-830.o",
+      "program": "filemap_splice_read",
+      "entry": "filemap_splice_read",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-831.o",
+      "program": "generic_file_llseek",
+      "entry": "generic_file_llseek",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-832.o",
+      "program": "generic_file_mmap_prepare",
+      "entry": "generic_file_mmap_prepare",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-833.o",
+      "program": "generic_file_read_iter",
+      "entry": "generic_file_read_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-834.o",
+      "program": "generic_file_write_iter",
+      "entry": "generic_file_write_iter",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-835.o",
+      "program": "iter_file_splice_write",
+      "entry": "iter_file_splice_write",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-836.o",
+      "program": "noop_fsync",
+      "entry": "noop_fsync",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-837.o",
+      "program": "ramfs_mmu_get_unmapped_area",
+      "entry": "ramfs_mmu_get_unmapped_area",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-838.o",
+      "program": "filemap_map_pages",
+      "entry": "filemap_map_pages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-839.o",
+      "program": "shmem_fault",
+      "entry": "shmem_fault",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-840.o",
+      "program": "filemap_map_pages",
+      "entry": "filemap_map_pages",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-841.o",
+      "program": "shmem_fault",
+      "entry": "shmem_fault",
+      "tier": "auto",
+      "table_only": true
+    }
+  ],
+  "package_diagnostics": []
+}

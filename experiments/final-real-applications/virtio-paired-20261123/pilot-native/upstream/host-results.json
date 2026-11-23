@@ -1,0 +1,256 @@
+{
+  "baseline_only": true,
+  "upgrade_executed": false,
+  "passed": true,
+  "seconds": 30,
+  "ports": {
+    "selected": 48011,
+    "peer": 58827,
+    "redis": 38695,
+    "replica": 55951
+  },
+  "connections": [
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 0,
+      "errors": [],
+      "requests": 21670,
+      "max_response_gap_ns": 31976181,
+      "server_connection": "1",
+      "local_endpoint": [
+        "127.0.0.1",
+        45690
+      ],
+      "total_requests": 58690,
+      "requests_after_rollback": 3650,
+      "raw_latencies": "latencies-http-selected-0.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 1,
+      "errors": [],
+      "requests": 22004,
+      "max_response_gap_ns": 30260310,
+      "server_connection": "2",
+      "local_endpoint": [
+        "127.0.0.1",
+        45706
+      ],
+      "total_requests": 73512,
+      "requests_after_rollback": 3765,
+      "raw_latencies": "latencies-http-selected-1.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 2,
+      "errors": [],
+      "requests": 21969,
+      "max_response_gap_ns": 29556314,
+      "server_connection": "3",
+      "local_endpoint": [
+        "127.0.0.1",
+        45718
+      ],
+      "total_requests": 74991,
+      "requests_after_rollback": 3689,
+      "raw_latencies": "latencies-http-selected-2.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 3,
+      "errors": [],
+      "requests": 21973,
+      "max_response_gap_ns": 29658115,
+      "server_connection": "4",
+      "local_endpoint": [
+        "127.0.0.1",
+        45724
+      ],
+      "total_requests": 73009,
+      "requests_after_rollback": 3690,
+      "raw_latencies": "latencies-http-selected-3.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 0,
+      "errors": [],
+      "requests": 22357,
+      "max_response_gap_ns": 28839251,
+      "server_connection": "5",
+      "local_endpoint": [
+        "127.0.0.1",
+        33402
+      ],
+      "total_requests": 65803,
+      "requests_after_rollback": 3868,
+      "raw_latencies": "latencies-http-peer-0.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 1,
+      "errors": [],
+      "requests": 22320,
+      "max_response_gap_ns": 29453307,
+      "server_connection": "6",
+      "local_endpoint": [
+        "127.0.0.1",
+        33420
+      ],
+      "total_requests": 65977,
+      "requests_after_rollback": 3867,
+      "raw_latencies": "latencies-http-peer-1.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 2,
+      "errors": [],
+      "requests": 22488,
+      "max_response_gap_ns": 32373097,
+      "server_connection": "7",
+      "local_endpoint": [
+        "127.0.0.1",
+        33404
+      ],
+      "total_requests": 66454,
+      "requests_after_rollback": 3919,
+      "raw_latencies": "latencies-http-peer-2.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 3,
+      "errors": [],
+      "requests": 22569,
+      "max_response_gap_ns": 30722645,
+      "server_connection": "8",
+      "local_endpoint": [
+        "127.0.0.1",
+        33430
+      ],
+      "total_requests": 66756,
+      "requests_after_rollback": 3839,
+      "raw_latencies": "latencies-http-peer-3.json.gz"
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 0,
+      "errors": [],
+      "requests": 27286,
+      "max_response_gap_ns": 29680582,
+      "total_requests": 95105,
+      "requests_after_rollback": 4610,
+      "raw_latencies": "latencies-redis-selected-0.json.gz",
+      "replicas_acknowledging": 1
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 1,
+      "errors": [],
+      "requests": 27487,
+      "max_response_gap_ns": 30514814,
+      "total_requests": 96336,
+      "requests_after_rollback": 4630,
+      "raw_latencies": "latencies-redis-selected-1.json.gz",
+      "replicas_acknowledging": 1
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 2,
+      "errors": [],
+      "requests": 27453,
+      "max_response_gap_ns": 29969103,
+      "total_requests": 95657,
+      "requests_after_rollback": 4672,
+      "raw_latencies": "latencies-redis-selected-2.json.gz",
+      "replicas_acknowledging": 1
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 3,
+      "errors": [],
+      "requests": 27631,
+      "max_response_gap_ns": 30440984,
+      "total_requests": 96206,
+      "requests_after_rollback": 4654,
+      "raw_latencies": "latencies-redis-selected-3.json.gz",
+      "replicas_acknowledging": 1
+    }
+  ],
+  "errors": [],
+  "startup_error": null,
+  "late_completions": 0,
+  "keys_checked": 4000,
+  "mismatched_keys": [],
+  "replication_sync_delta": {
+    "sync_full": 0,
+    "sync_partial_ok": 0,
+    "sync_partial_err": 0
+  },
+  "replica_before": {
+    "role": "slave",
+    "master_host": "127.0.0.1",
+    "master_port": "38695",
+    "master_link_status": "up",
+    "master_last_io_seconds_ago": "0",
+    "master_sync_in_progress": "0",
+    "slave_read_repl_offset": "0",
+    "slave_repl_offset": "0",
+    "slave_priority": "100",
+    "slave_read_only": "1",
+    "replica_announced": "1",
+    "connected_slaves": "0",
+    "master_failover_state": "no-failover",
+    "master_replid": "7718cc3677166c392aceefea566cf3faef122696",
+    "master_replid2": "0000000000000000000000000000000000000000",
+    "master_repl_offset": "0",
+    "second_repl_offset": "-1",
+    "repl_backlog_active": "1",
+    "repl_backlog_size": "1048576",
+    "repl_backlog_first_byte_offset": "1",
+    "repl_backlog_histlen": "0"
+  },
+  "replica_after": {
+    "role": "slave",
+    "master_host": "127.0.0.1",
+    "master_port": "38695",
+    "master_link_status": "up",
+    "master_last_io_seconds_ago": "2",
+    "master_sync_in_progress": "0",
+    "slave_read_repl_offset": "117970881",
+    "slave_repl_offset": "117970881",
+    "slave_priority": "100",
+    "slave_read_only": "1",
+    "replica_announced": "1",
+    "connected_slaves": "0",
+    "master_failover_state": "no-failover",
+    "master_replid": "7718cc3677166c392aceefea566cf3faef122696",
+    "master_replid2": "0000000000000000000000000000000000000000",
+    "master_repl_offset": "117970881",
+    "second_repl_offset": "-1",
+    "repl_backlog_active": "1",
+    "repl_backlog_size": "1048576",
+    "repl_backlog_first_byte_offset": "116916225",
+    "repl_backlog_histlen": "1054657"
+  },
+  "http_continuity_failures": 0,
+  "measurement_window": {
+    "measured_window": true,
+    "continuous": false,
+    "start": 1720262.068773232,
+    "end": 1720302.409122721,
+    "measured_start": 1720262.068773232,
+    "measured_end": 1720292.068773232,
+    "rollback_at": 1720297.395196913
+  }
+}

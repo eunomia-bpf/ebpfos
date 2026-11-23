@@ -1,0 +1,141 @@
+{
+  "report_only": true,
+  "versions": [
+    {
+      "id": "virtio-net/upstream-candidate",
+      "scope": "global",
+      "obligations": {
+        "dependency_closure": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete providers inventory unavailable; complete bindings inventory unavailable; complete rules inventory unavailable; complete per-unit entry/type dependency inventory unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.linked",
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.current"
+          ],
+          "external_contracts": [],
+          "mechanisms": []
+        },
+        "shared_effects": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete co_running inventory unavailable; source comparisons do not cover every packaged unit; complete source effects unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "external_contracts": [],
+          "mechanisms": [],
+          "source": {}
+        },
+        "shared_invariants": {
+          "status": "open",
+          "reason": "complete field-write/value summary unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete authority inventory unavailable; complete contracts inventory unavailable; complete co_running inventory unavailable",
+          "premises": [
+            "PaperClaims.claim_2_scope_system.footprint",
+            "PaperClaims.claim_3_shared_only.footprint"
+          ],
+          "external_contracts": [
+            "component/environment shared-state invariant contract (external to the four claims)"
+          ],
+          "mechanisms": []
+        },
+        "shared_layout": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete shared_types inventory unavailable; complete shared-type layout inventory unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "external_contracts": [
+            "component/environment representation or inverse-migration contract (external)"
+          ],
+          "mechanisms": []
+        },
+        "verified_policy": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete rules inventory unavailable; target scope verified policy unavailable",
+          "premises": [],
+          "external_contracts": [
+            "scope/verifier contract (external to the four claims)"
+          ],
+          "mechanisms": []
+        },
+        "operation_boundary": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete active inventory unavailable; complete queued inventory unavailable; complete callbacks inventory unavailable; complete decisions inventory unavailable; complete providers inventory unavailable; quiescent operation-boundary publication state unavailable; outermost rule-decision mechanism state unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_1_configuration.linked",
+            "PaperClaims.claim_1_configuration.history",
+            "PaperClaims.claim_4_atomic_rollback.history"
+          ],
+          "external_contracts": [],
+          "mechanisms": [
+            "kernel/kernel/ebpfos/kernel_rule.c:ebpfos_rule_resolve",
+            "kernel/kernel/ebpfos/rule_tasks.c:task_rule_resolve",
+            "kernel/arch/x86/kernel/text-poke-epoch.c:smp_text_poke_quiescent_transaction"
+          ]
+        },
+        "retirement": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete threads inventory unavailable; complete active inventory unavailable; complete queued inventory unavailable; complete callbacks inventory unavailable; complete bindings inventory unavailable; complete rules inventory unavailable; complete journals inventory unavailable; complete decisions inventory unavailable; retirement plan unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [],
+          "mechanisms": [
+            "kernel/kernel/ebpfos/function_entries.c:entry_retained"
+          ]
+        },
+        "unlink_order": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete providers inventory unavailable; provider unlink order unavailable",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [],
+          "mechanisms": []
+        },
+        "rollback": {
+          "status": "open",
+          "reason": "complete field-write/value summary unavailable; binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete journals inventory unavailable; complete bindings inventory unavailable; complete contracts inventory unavailable; complete providers inventory unavailable; inverse journal saved before publication unavailable; prepared pending inverse request unavailable",
+          "premises": [
+            "PaperClaims.claim_4_atomic_rollback.disjoint",
+            "PaperClaims.claim_4_atomic_rollback.current",
+            "PaperClaims.claim_4_atomic_rollback.found",
+            "PaperClaims.claim_4_atomic_rollback.pending",
+            "PaperClaims.claim_4_atomic_rollback.prepared",
+            "PaperClaims.claim_4_atomic_rollback.inverse",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [
+            "old-version acceptance of all new shared writes (external; not claim_4.retained)"
+          ],
+          "mechanisms": [
+            "runtime/link/component_version.c:update_link",
+            "kernel/kernel/ebpfos/function_entries.c:entry_set"
+          ]
+        },
+        "availability": {
+          "status": "open",
+          "reason": "binding snapshot is absent or differs from commit snapshot; coherent mechanism-state capture is not supplied; complete entries inventory unavailable; complete bindings inventory unavailable; complete rules inventory unavailable; complete providers inventory unavailable; nonempty complete required-entry map unavailable; ('global', '__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6'): packaged entry absent from image inventory; ('global', 'check_sq_full_and_disable'): packaged entry absent from image inventory; ('global', 'mergeable_buf_free'): packaged entry absent from image inventory; ('global', 'page_to_skb'): packaged entry absent from image inventory; ('global', 'put_xdp_frags'): packaged entry absent from image inventory; ('global', 'receive_buf'): packaged entry absent from image inventory; ('global', 'receive_mergeable_xdp'): packaged entry absent from image inventory; ('global', 'receive_small_xdp'): packaged entry absent from image inventory; ('global', 'try_fill_recv'): packaged entry absent from image inventory; ('global', 'tx_may_stop'): packaged entry absent from image inventory; ('global', 'virtio_net_driver_init'): packaged entry absent from image inventory; ('global', 'virtnet_build_skb'): packaged entry absent from image inventory; ('global', 'virtnet_clean_affinity'): packaged entry absent from image inventory; ('global', 'virtnet_commit_rss_command'): packaged entry absent from image inventory; ('global', 'virtnet_cpu_dead'): packaged entry absent from image inventory; ('global', 'virtnet_cpu_down_prep'): packaged entry absent from image inventory; ('global', 'virtnet_cpu_notif_add'): packaged entry absent from image inventory; ('global', 'virtnet_cpu_online'): packaged entry absent from image inventory; ('global', 'virtnet_destroy_page_pools'): packaged entry absent from image inventory; ('global', 'virtnet_disable_queue_pair'): packaged entry absent from image inventory; ('global', 'virtnet_fill_stats'): packaged entry absent from image inventory; ('global', 'virtnet_free_irq_moder'): packaged entry absent from image inventory; ('global', 'virtnet_free_queues'): packaged entry absent from image inventory; ('global', 'virtnet_get_hw_stats'): packaged entry absent from image inventory; ('global', 'virtnet_get_stats_string'): packaged entry absent from image inventory; ('global', 'virtnet_napi_disable'): packaged entry absent from image inventory; ('global', 'virtnet_napi_do_enable'): packaged entry absent from image inventory; ('global', 'virtnet_napi_enable'): packaged entry absent from image inventory; ('global', 'virtnet_napi_tx_disable'): packaged entry absent from image inventory; ('global', 'virtnet_napi_tx_enable'): packaged entry absent from image inventory; ('global', 'virtnet_rq_bind_xsk_pool'): packaged entry absent from image inventory; ('global', 'virtnet_rq_get_buf'): packaged entry absent from image inventory; ('global', 'virtnet_rq_submit'): packaged entry absent from image inventory; ('global', 'virtnet_rx_pause'): packaged entry absent from image inventory; ('global', 'virtnet_rx_resume_all'): packaged entry absent from image inventory; ('global', 'virtnet_send_command_reply'): packaged entry absent from image inventory; ('global', 'virtnet_send_ctrl_coal_vq_cmd'): packaged entry absent from image inventory; ('global', 'virtnet_send_rx_ctrl_coal_vq_cmd'): packaged entry absent from image inventory; ('global', 'virtnet_send_tx_ctrl_coal_vq_cmd'): packaged entry absent from image inventory; ('global', 'virtnet_set_affinity'): packaged entry absent from image inventory; ('global', 'virtnet_set_guest_offloads'): packaged entry absent from image inventory; ('global', 'virtnet_set_queues'): packaged entry absent from image inventory; ('global', 'virtnet_sq_bind_xsk_pool'): packaged entry absent from image inventory; ('global', 'virtnet_stats_ctx_init'): packaged entry absent from image inventory; ('global', 'virtnet_stats_sprintf'): packaged entry absent from image inventory; ('global', 'virtnet_tx_pause'): packaged entry absent from image inventory; ('global', 'virtnet_tx_resume'): packaged entry absent from image inventory; ('global', 'virtnet_tx_wake_queue'): packaged entry absent from image inventory; ('global', 'virtnet_update_settings'): packaged entry absent from image inventory; ('global', 'virtnet_xdp_handler'): packaged entry absent from image inventory; ('global', 'virtqueue_napi_schedule'): packaged entry absent from image inventory; ('global', 'xdp_linearize_page'): packaged entry absent from image inventory; ('global', 'xsk_wakeup'): packaged entry absent from image inventory; ('global', 'mergeable_rx_buffer_size_show'): packaged entry absent from image inventory; ('global', 'virtnet_config_changed'): packaged entry absent from image inventory; ('global', 'virtnet_probe'): packaged entry absent from image inventory; ('global', 'virtnet_remove'): packaged entry absent from image inventory; ('global', 'virtnet_validate'): packaged entry absent from image inventory; ('global', 'ethtool_op_get_link'): packaged entry absent from image inventory; ('global', 'ethtool_op_get_ts_info'): packaged entry absent from image inventory; ('global', 'virtnet_get_channels'): packaged entry absent from image inventory; ('global', 'virtnet_get_coalesce'): packaged entry absent from image inventory; ('global', 'virtnet_get_drvinfo'): packaged entry absent from image inventory; ('global', 'virtnet_get_ethtool_stats'): packaged entry absent from image inventory; ('global', 'virtnet_get_hashflow'): packaged entry absent from image inventory; ('global', 'virtnet_get_link_ksettings'): packaged entry absent from image inventory; ('global', 'virtnet_get_per_queue_coalesce'): packaged entry absent from image inventory; ('global', 'virtnet_get_ringparam'): packaged entry absent from image inventory; ('global', 'virtnet_get_rx_ring_count'): packaged entry absent from image inventory; ('global', 'virtnet_get_rxfh'): packaged entry absent from image inventory; ('global', 'virtnet_get_rxfh_indir_size'): packaged entry absent from image inventory; ('global', 'virtnet_get_rxfh_key_size'): packaged entry absent from image inventory; ('global', 'virtnet_get_sset_count'): packaged entry absent from image inventory; ('global', 'virtnet_get_strings'): packaged entry absent from image inventory; ('global', 'virtnet_set_channels'): packaged entry absent from image inventory; ('global', 'virtnet_set_coalesce'): packaged entry absent from image inventory; ('global', 'virtnet_set_hashflow'): packaged entry absent from image inventory; ('global', 'virtnet_set_link_ksettings'): packaged entry absent from image inventory; ('global', 'virtnet_set_per_queue_coalesce'): packaged entry absent from image inventory; ('global', 'virtnet_set_ringparam'): packaged entry absent from image inventory; ('global', 'virtnet_set_rxfh'): packaged entry absent from image inventory; ('global', 'eth_validate_addr'): packaged entry absent from image inventory; ('global', 'start_xmit'): packaged entry absent from image inventory; ('global', 'virtnet_close'): packaged entry absent from image inventory; ('global', 'virtnet_features_check'): packaged entry absent from image inventory; ('global', 'virtnet_get_phys_port_name'): packaged entry absent from image inventory; ('global', 'virtnet_open'): packaged entry absent from image inventory; ('global', 'virtnet_set_features'): packaged entry absent from image inventory; ('global', 'virtnet_set_mac_address'): packaged entry absent from image inventory; ('global', 'virtnet_set_rx_mode'): packaged entry absent from image inventory; ('global', 'virtnet_stats'): packaged entry absent from image inventory; ('global', 'virtnet_tx_timeout'): packaged entry absent from image inventory; ('global', 'virtnet_vlan_rx_add_vid'): packaged entry absent from image inventory; ('global', 'virtnet_vlan_rx_kill_vid'): packaged entry absent from image inventory; ('global', 'virtnet_xdp'): packaged entry absent from image inventory; ('global', 'virtnet_xdp_xmit'): packaged entry absent from image inventory; ('global', 'virtnet_xsk_wakeup'): packaged entry absent from image inventory; ('global', 'virtnet_get_base_stats'): packaged entry absent from image inventory; ('global', 'virtnet_get_queue_stats_rx'): packaged entry absent from image inventory; ('global', 'virtnet_get_queue_stats_tx'): packaged entry absent from image inventory; ('global', 'virtnet_xdp_rx_hash'): packaged entry absent from image inventory",
+          "premises": [
+            "PaperClaims.claim_1_configuration.wf",
+            "PaperClaims.claim_4_atomic_rollback.retained"
+          ],
+          "external_contracts": [],
+          "mechanisms": []
+        }
+      }
+    }
+  ],
+  "boundary": "Conditional package and binding-state evidence, not native execution, a full model premise proof, or admission.",
+  "assumptions": [
+    "Supplied inventories are complete, coherent and describe the actual package/image at commit.",
+    "Source summaries, field value sets, ownership, aliases and contracts faithfully describe all executions.",
+    "No mechanism name alone establishes deferred-work capture or reclamation; supplied state is required.",
+    "Equal epochs in files do not lock the kernel; a later state change invalidates this report."
+  ]
+}

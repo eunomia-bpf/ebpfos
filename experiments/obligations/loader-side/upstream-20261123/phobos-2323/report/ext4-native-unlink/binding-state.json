@@ -1,0 +1,8 @@
+{
+  "image": "native",
+  "operation": {
+    "kind": "unlink"
+  },
+  "complete": {},
+  "evidence_basis": "Requested unlink on the frozen c6426300d8 Native image. An intended operation is not a completed unlink. Actual current references, dependents, inverse journals and runnable entry bindings remain required; absent inventories stay unknown."
+}

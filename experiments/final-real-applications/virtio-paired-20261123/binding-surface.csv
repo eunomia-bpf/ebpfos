@@ -1,0 +1,6 @@
+function,native_elf_address,native_btf_id,manifest_text_target,classification
+virtnet_cpu_dead,0xffffffff81691f30,111669,false,resident CPU-hotplug callback; catalog has no entry binding
+virtnet_cpu_online,0xffffffff81691ef0,111672,false,resident CPU-hotplug callback; catalog has no entry binding
+virtnet_cpu_down_prep,0xffffffff81691f10,111670,false,resident CPU-hotplug callback; catalog has no entry binding
+virtio_net_driver_init,0xffffffff823d7e10,111607,false,initialization text
+__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6,0xffffffff823d7e00,,false,initialization stub

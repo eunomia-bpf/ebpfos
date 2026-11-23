@@ -1,0 +1,8 @@
+{
+  "image": "aot",
+  "operation": {
+    "kind": "publish"
+  },
+  "complete": {},
+  "evidence_basis": "Requested global publication on the frozen c6426300d8 AOT image. Current binding snapshot, providers, rules, linked entries and journals have not been transported to VERIFY; unknown fields remain absent. USECASE can fill only actual retained or current observations, with their source records."
+}
