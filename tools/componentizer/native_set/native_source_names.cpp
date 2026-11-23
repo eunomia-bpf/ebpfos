@@ -148,10 +148,20 @@ int main(int argc,char **argv)try {
       return type;
      };
      json::Array fields;
+     json::Array incoming;
      component_link::PointerSourceDescriptions pointers(*module);
      auto signature=scope->getType()?scope->getType()->getTypeArray():DITypeRefArray();
      if(signature.size()==function->arg_size()+1)
       for(auto &argument:function->args())if(argument.getType()->isPointerTy()) {
+       json::Array calls;
+       for(User *user:function->users())if(auto *call=dyn_cast<CallBase>(user))
+        if(call->getCalledOperand()==function && call->arg_size()>argument.getArgNo()) {
+         auto *input=call->getArgOperand(argument.getArgNo());std::string text;
+         raw_string_ostream stream(text);input->print(stream);
+         calls.push_back(json::Object{{"caller",call->getFunction()->getName()},
+          {"value",text}});
+        }
+       incoming.push_back(json::Object{{"argument",argument.getArgNo()},{"calls",std::move(calls)}});
        auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])));
        auto *record=pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type?
         dyn_cast_or_null<DICompositeType>(plain(pointer->getBaseType())):nullptr;
@@ -167,6 +177,7 @@ int main(int argc,char **argv)try {
        }
       }
      row["incoming_pointer_fields"]=std::move(fields);
+     row["incoming_pointer_values"]=std::move(incoming);
     }
    }
    return row;
