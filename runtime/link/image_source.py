@@ -182,7 +182,11 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
             # Keep reusable objects and raw diagnostics; bitcode is scratch.
             for path in scratch.iterdir() if scratch.exists() else ():
                 if path.suffix != '.bc' and not compose_only:
-                    shutil.copyfile(path, directory/path.name)
+                    if path.suffix=='.o':
+                        from tools.aot.outputs import share
+                        share(path,directory/path.name)
+                    else:
+                        shutil.copyfile(path, directory/path.name)
         return compiled, refusal
 
     entries, native, failures = [], [], []
