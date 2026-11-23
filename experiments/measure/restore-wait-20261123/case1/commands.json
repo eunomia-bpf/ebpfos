@@ -1,0 +1,116 @@
+[
+  {
+    "job": 2212,
+    "trial": "1795425113144060453",
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--run",
+      "20261123-debug-cost-native-original",
+      "--image",
+      "native",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case1-original-epoll-control-20261123/plan-000",
+      "--switch-application",
+      "nginx",
+      "switch-run"
+    ],
+    "returncode": 0,
+    "repeat_needed": false
+  },
+  {
+    "job": 2213,
+    "trial": "1795425114012111573",
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--run",
+      "20261123-debug-cost-native-debug",
+      "--image",
+      "native",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case1-debug-epoll-20261123/root-__x64_sys_epoll_ctl/native",
+      "--switch-application",
+      "nginx",
+      "switch-run"
+    ],
+    "returncode": 0,
+    "repeat_needed": false
+  },
+  {
+    "job": 2214,
+    "trial": "1795425114938582953",
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--run",
+      "20261123-debug-cost-aot-original",
+      "--image",
+      "aot",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case1-original-epoll-control-20261123/plan-000",
+      "--switch-application",
+      "nginx",
+      "switch-run"
+    ],
+    "returncode": 0,
+    "repeat_needed": false
+  },
+  {
+    "job": 2215,
+    "trial": "1795425115828242100",
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--run",
+      "20261123-debug-cost-aot-debug",
+      "--image",
+      "aot",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case1-debug-epoll-20261123/root-__x64_sys_epoll_ctl/aot",
+      "--switch-application",
+      "nginx",
+      "switch-run"
+    ],
+    "returncode": 0,
+    "repeat_needed": false
+  },
+  {
+    "job": 2216,
+    "trial": "1795425116701655547",
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--run",
+      "20261123-debug-list-fault-aot",
+      "--image",
+      "aot",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case1-debug-epoll-20261123/root-__x64_sys_epoll_ctl/aot",
+      "--switch-application",
+      "nginx",
+      "--jit-witness",
+      "--jit-subprograms",
+      "--witness-program",
+      "__x64_sys_epoll_ctl",
+      "--witness-function",
+      "__list_del_entry_valid_or_report",
+      "--witness-type-id",
+      "565",
+      "--debug-list-fault",
+      "switch-run"
+    ],
+    "returncode": 0,
+    "repeat_needed": false
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "kernel": "c6426300d8",
+  "guest": false,
+  "build": false,
+  "reader_jobs": [
+    2403,
+    2404
+  ],
+  "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "make": "not invoked; direct retained-data readers",
+  "requested_at": "2026-11-23 19:45 UTC"
+}

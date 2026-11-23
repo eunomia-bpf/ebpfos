@@ -1,0 +1,2 @@
+job,task,pid,inside_jit,hardware_hit,guest_completed,checker_return,repair,forced_true
+2216,nginx,100,True,True,True,0,OK,OK

@@ -1,0 +1,37 @@
+image,variant,run,metric,value,unit,errors
+native,original,20261123-debug-cost-native-original,nginx.requests,33279.28,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,original,20261123-debug-cost-native-original,nginx.p99,24.61,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,original,20261123-debug-cost-native-original,redis.set,5761.33,requests/s,{}
+native,original,20261123-debug-cost-native-original,redis.set.p99,24.319,ms,{}
+native,original,20261123-debug-cost-native-original,redis.get,5865.24,requests/s,{}
+native,original,20261123-debug-cost-native-original,redis.get.p99,18.543,ms,{}
+native,original,20261123-debug-cost-native-original,postgres.transactions,1367.718736,transactions/s,{}
+native,original,20261123-debug-cost-native-original,postgres.latency,11.698,ms,{}
+native,original,20261123-debug-cost-native-original,postgres.p99,72.74,ms,{}
+native,debug,20261123-debug-cost-native-debug,nginx.requests,31919.37,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,debug,20261123-debug-cost-native-debug,nginx.p99,30.02,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+native,debug,20261123-debug-cost-native-debug,redis.set,5512.8,requests/s,{}
+native,debug,20261123-debug-cost-native-debug,redis.set.p99,24.735,ms,{}
+native,debug,20261123-debug-cost-native-debug,redis.get,6213.84,requests/s,{}
+native,debug,20261123-debug-cost-native-debug,redis.get.p99,18.367,ms,{}
+native,debug,20261123-debug-cost-native-debug,postgres.transactions,1454.761469,transactions/s,{}
+native,debug,20261123-debug-cost-native-debug,postgres.latency,10.998,ms,{}
+native,debug,20261123-debug-cost-native-debug,postgres.p99,69.057,ms,{}
+aot,original,20261123-debug-cost-aot-original,nginx.requests,28799.56,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,original,20261123-debug-cost-aot-original,nginx.p99,35.69,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,original,20261123-debug-cost-aot-original,redis.set,4996.83,requests/s,{}
+aot,original,20261123-debug-cost-aot-original,redis.set.p99,32.895,ms,{}
+aot,original,20261123-debug-cost-aot-original,redis.get,5708.51,requests/s,{}
+aot,original,20261123-debug-cost-aot-original,redis.get.p99,29.119,ms,{}
+aot,original,20261123-debug-cost-aot-original,postgres.transactions,1379.471502,transactions/s,{}
+aot,original,20261123-debug-cost-aot-original,postgres.latency,11.599,ms,{}
+aot,original,20261123-debug-cost-aot-original,postgres.p99,70.201,ms,{}
+aot,debug,20261123-debug-cost-aot-debug,nginx.requests,29323.55,requests/s,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,debug,20261123-debug-cost-aot-debug,nginx.p99,20.67,ms,"{""connect_errors"": 0, ""http_errors"": 0, ""read_errors"": 0, ""timeouts"": 0, ""write_errors"": 0}"
+aot,debug,20261123-debug-cost-aot-debug,redis.set,5077.12,requests/s,{}
+aot,debug,20261123-debug-cost-aot-debug,redis.set.p99,31.935,ms,{}
+aot,debug,20261123-debug-cost-aot-debug,redis.get,5628.38,requests/s,{}
+aot,debug,20261123-debug-cost-aot-debug,redis.get.p99,30.111,ms,{}
+aot,debug,20261123-debug-cost-aot-debug,postgres.transactions,1425.220397,transactions/s,{}
+aot,debug,20261123-debug-cost-aot-debug,postgres.latency,11.226,ms,{}
+aot,debug,20261123-debug-cost-aot-debug,postgres.p99,63.555,ms,{}

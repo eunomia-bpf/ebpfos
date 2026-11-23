@@ -1,0 +1,6 @@
+kind,error,count
+function-ledger,ENOENT,29
+function-ledger,EPERM,696
+function-ledger,EPERM+ENOENT,123
+object-load,-2,7
+object-load,-1,52

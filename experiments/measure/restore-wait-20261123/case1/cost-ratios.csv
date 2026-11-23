@@ -1,0 +1,19 @@
+image,metric,original,debug,debug_over_original,unit,scope
+native,nginx.p99,24.61,30.02,1.2198293376676148,ms,one window per version; host contention retained; debugger absent
+native,nginx.requests,33279.28,31919.37,0.9591364356440404,requests/s,one window per version; host contention retained; debugger absent
+native,postgres.latency,11.698,10.998,0.9401607112326893,ms,one window per version; host contention retained; debugger absent
+native,postgres.p99,72.74,69.057,0.9493676106681331,ms,one window per version; host contention retained; debugger absent
+native,postgres.transactions,1367.718736,1454.761469,1.063640813501293,transactions/s,one window per version; host contention retained; debugger absent
+native,redis.get,5865.24,6213.84,1.0594349080344538,requests/s,one window per version; host contention retained; debugger absent
+native,redis.get.p99,18.543,18.367,0.9905085476999408,ms,one window per version; host contention retained; debugger absent
+native,redis.set,5761.33,5512.8,0.956862391149266,requests/s,one window per version; host contention retained; debugger absent
+native,redis.set.p99,24.319,24.735,1.017105966528229,ms,one window per version; host contention retained; debugger absent
+aot,nginx.p99,35.69,20.67,0.5791538246007286,ms,one window per version; host contention retained; debugger absent
+aot,nginx.requests,28799.56,29323.55,1.0181943751918432,requests/s,one window per version; host contention retained; debugger absent
+aot,postgres.latency,11.599,11.226,0.9678420553495991,ms,one window per version; host contention retained; debugger absent
+aot,postgres.p99,70.201,63.555,0.9053289839176081,ms,one window per version; host contention retained; debugger absent
+aot,postgres.transactions,1379.471502,1425.220397,1.033164074019414,transactions/s,one window per version; host contention retained; debugger absent
+aot,redis.get,5708.51,5628.38,0.9859630621650833,requests/s,one window per version; host contention retained; debugger absent
+aot,redis.get.p99,29.119,30.111,1.0340671039527456,ms,one window per version; host contention retained; debugger absent
+aot,redis.set,4996.83,5077.12,1.0160681872307042,requests/s,one window per version; host contention retained; debugger absent
+aot,redis.set.p99,32.895,31.935,0.9708162334701321,ms,one window per version; host contention retained; debugger absent

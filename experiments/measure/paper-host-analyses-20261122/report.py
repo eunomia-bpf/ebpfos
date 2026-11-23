@@ -1030,6 +1030,8 @@ def post2400_results(out,tree):
     write_csv(paths['case1']/'cost-ratios.csv',ratios)
     fault=tree/'raw/usecase-applications/20261123-debug-list-fault-aot'
     shutil.copyfile(fault/'witness.json',paths['case1']/'aot-fault-witness.json')
+    for name in ('run-output.tar.gz','run-serial.log.gz','contention.json','pinning.json'):
+        shutil.copyfile(fault/name,paths['case1']/('aot-fault-'+name))
     for name in ('publication.json','kernel.log','launch.rc'):
         source=fault/'run'/(name+'.gz')
         if source.exists():shutil.copyfile(source,paths['case1']/source.name)

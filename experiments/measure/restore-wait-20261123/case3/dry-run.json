@@ -1,0 +1,31 @@
+{
+  "returncode": 0,
+  "planned_arms": 40,
+  "prepared_scripts": 4,
+  "previews": [
+    {
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/ros2-clean-scopes-after-ext4/preview-native-workloads",
+      "files": 14985,
+      "guest": false,
+      "compile": false
+    },
+    {
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/ros2-clean-scopes-after-ext4/preview-native-process",
+      "files": 14984,
+      "guest": false,
+      "compile": false
+    },
+    {
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/ros2-clean-scopes-after-ext4/preview-aot-workloads",
+      "files": 14985,
+      "guest": false,
+      "compile": false
+    },
+    {
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/ros2-clean-scopes-after-ext4/preview-aot-process",
+      "files": 14984,
+      "guest": false,
+      "compile": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+image,variant,run,returncode,linked_entries,restored_entries,publication_error,restoration_error,actual_trusted,actual_verified
+native,original,20261123-debug-cost-native-original,0,1,1,0,0,1,0
+native,debug,20261123-debug-cost-native-debug,0,1,1,0,0,1,0
+aot,original,20261123-debug-cost-aot-original,0,1,1,0,0,1,0
+aot,debug,20261123-debug-cost-aot-debug,0,1,1,0,0,1,0

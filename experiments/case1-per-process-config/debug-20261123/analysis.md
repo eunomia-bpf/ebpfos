@@ -12,9 +12,9 @@ Setup: existing component producer, retained Kbuild commands and source, c642630
 
 All six hardware observations hit the armed JIT entry in the named task and complete. The full witness JSON retains task IDs, registers and observer results; witnesses.csv projects them. The case2 hit belongs to the Python build controller, not a claimed cc1 instruction. Earlier shmem_file_read_iter service witnesses 2130/2131 miss; those windows remain raw and receive no body-execution credit.
 
-Limits: an entry hit establishes finite execution of that component, not execution of every internal checker. The shmem list-add path depends on transparent hugepages, which this image leaves disabled. The eventpoll component contains the Linux list-check implementation, and the separate Native fault arm below captures an injected error. AOT fault capture and selected/peer cost are still queued. All timing from hardware-observed windows includes observation overhead and stays out of the compilation-pair performance result.
+Limits: an entry hit establishes finite execution of that component, not execution of every internal checker. The shmem list-add path depends on transparent hugepages, which this image leaves disabled. The eventpoll component contains the Linux list-check implementation. Native and AOT fault captures now both record the injected error. All timing from hardware-observed windows includes observation overhead and stays out of the compilation-pair performance result.
 
-Conclusion: positive real-application entry execution is established on both images. Native fault detection is now measured below; the AOT fault and selected/peer cost arms remain queued.
+Conclusion: positive real-application entry execution is established on both images. Fault detection and the completed selected/peer cost arms are reported below and in the linked retained-data export.
 
 ## Native fault window 2209
 
@@ -35,5 +35,17 @@ The full register, BTF, pointer and warning evidence is in fault-native-*.
 No timing from this stopped guest is used for overhead claims.
 
 Conclusion: the selected Linux debug component detects the injected error
-while the repaired real-application guest completes. The same AOT arm and
-four unchanged-workload original/debug cost arms are queued separately.
+while the repaired real-application guest completes.
+
+## AOT fault and selected/peer costs, recovered at 20:05 UTC
+
+Jobs 2212–2215 already completed all four original/debug windows, with one
+trusted program and one entry published/restored per arm, all receipts zero.
+Selected nginx throughput is Native 33279.28/31919.37 and AOT
+28799.56/29323.55 req/s (original/debug); peers retain Pg/Redis throughput
+and tails. Host-load peaks 11.35/36.22 and one window per version limit
+causal cost attribution. AOT fault 2216 records nginx PID100 entering the
+private Linux checker, its false return and Linux WARNING, then explicit
+debugger link repair/forced true and completed guest. These arms need no
+repeat. [Full tables, contexts and AOT fault evidence](../../measure/restore-wait-20261123/case1/analysis.md)
+retain the distinction between ordinary costs and untimed debugger output.

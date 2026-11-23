@@ -1,0 +1,5 @@
+image,variant,run,host_load1_max,host_samples,host_window_seconds,vcpu_wait_ms
+native,original,20261123-debug-cost-native-original,11.35,311,344.248634782,684633.856687
+native,debug,20261123-debug-cost-native-debug,11.35,310,342.526289208,680592.707393
+aot,original,20261123-debug-cost-aot-original,36.22,328,375.128983901,791288.849121
+aot,debug,20261123-debug-cost-aot-debug,36.22,332,374.610990563,786170.310296

@@ -1,0 +1,5 @@
+workload,image,wall_seconds,returncode,validation_returncode,proposed_kernel_versions,item19_verdict,service_tails,role,raw
+linux,native,0.391420322,0,0,0,not run: no proposed version,not recorded,installed-toolchain control; not an agent modification loop,/workspaces/store/trees/edit-loop-native/raw/agent-workloads-linux-complete-input-native-20261123/cycle-00/native
+llvm,aot,95.722860635,0,0,0,not run: no proposed version,not recorded,installed-toolchain control; not an agent modification loop,/workspaces/store/trees/edit-loop-native/raw/executed-llvm-exit-aot-20261123/cycle-00/aot
+llvm,native,110.133536306,0,0,0,not run: no proposed version,not recorded,installed-toolchain control; not an agent modification loop,/workspaces/store/trees/edit-loop-native/raw/agent-workloads-llvm-native-20261123/cycle-00/native
+npm,native,24.671748195,1,1,0,not run: no proposed version,not recorded,installed-toolchain control; not an agent modification loop,/workspaces/store/trees/edit-loop-native/raw/agent-workloads-npm-source-cli-native-20261123/cycle-00/native

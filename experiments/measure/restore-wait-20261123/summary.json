@@ -1,0 +1,10 @@
+{
+  "guest": false,
+  "build": false,
+  "failed_objects": 59,
+  "failed_function_rows": 848,
+  "failed_functions_with_successful_copy": 517,
+  "debug_cost_arms": 4,
+  "agent_control_windows": 4,
+  "observed_definitions": 996
+}

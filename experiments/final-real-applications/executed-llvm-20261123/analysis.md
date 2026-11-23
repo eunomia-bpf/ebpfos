@@ -9,6 +9,7 @@ finishes the guest build and ELF validation successfully.
 | Requested capture window | 95.71302034 seconds |
 | KVM exit sample period | 100 exits |
 | Recorded guest_rip samples | 1,599,204 |
+| Samples mapped to ELF function extents | 698,780 |
 | Distinct mapped ELF function start addresses | 996 |
 | Samples outside mapped image function extents | 900,424 |
 | Runtime/image _stext slide | 0 |

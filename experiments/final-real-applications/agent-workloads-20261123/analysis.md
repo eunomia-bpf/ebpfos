@@ -34,3 +34,9 @@ Next: profile these workloads, have USECASE prepare actual component changes,
 run the standalone item19 report before each version, then measure the scoped
 changed arm and services. Those agent version runs have not been executed.
 The existing libbpf ten-pair result is unchanged. No paper edits.
+
+The [19:45 request status table](../../measure/restore-wait-20261123/case2/analysis.md)
+explicitly records zero proposed kernel versions, no applicable item 19
+verdict and no co-running service tails for each of these four controls.
+The seconds above are guest workload time, not end-to-end coding-agent task
+time. Earlier libbpf version verdicts do not fill these missing cells.

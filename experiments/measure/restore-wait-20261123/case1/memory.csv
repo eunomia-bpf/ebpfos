@@ -1,0 +1,5 @@
+image,variant,run,phase,MemTotal,MemAvailable,Slab
+native,original,20261123-debug-cost-native-original,meminfo-before-apps,2039836,1872596,6808
+native,debug,20261123-debug-cost-native-debug,meminfo-before-apps,2039836,1872940,6708
+aot,original,20261123-debug-cost-aot-original,meminfo-before-apps,2024708,1864972,6852
+aot,debug,20261123-debug-cost-aot-debug,meminfo-before-apps,2024708,1888512,6816
