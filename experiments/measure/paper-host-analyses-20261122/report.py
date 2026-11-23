@@ -376,7 +376,13 @@ def case4_results(out, tree, manifest):
     """Separate global entry replacement from operations/application outcomes."""
     jobs=json.loads(manifest.read_text())['case4_runs']
     rows=[]
+    workers=[]
     for job in jobs:
+        queue=job['queue']; receipt_path=Path(queue['receipt'])
+        completed=json.loads(receipt_path.read_text())
+        worker=receipt_path.with_name('worker.log').read_text()
+        workers.append(dict(job=queue['job'],returncode=completed['returncode'],
+            **{name:len(re.findall(r'^\s*'+name+r'\s',worker,re.M)) for name in ('CC','LD','AR')}))
         raw=tree/'raw/usecase-applications'/job['run']/'run'
         kernel=gzip.decompress((raw/'kernel.log.gz').read_bytes()).decode(errors='replace')
         unresolved=';'.join(dict.fromkeys(re.findall(r'native sequence unresolved symbol (\S+)',kernel)))
@@ -393,6 +399,7 @@ def case4_results(out, tree, manifest):
                 unresolved_native_symbols=unresolved,
                 application_done=int((raw/'done.gz').exists()),raw=str(raw)))
     write_csv(out/'results.csv',rows)
+    write_csv(out/'jobs.csv',workers)
     return dict(runs=len(jobs),records=len(rows),scope='Global map_create entry-link receipts, inner '
         'operations load receipts and application completion remain separate. No missing completion is promoted to success.')
 
