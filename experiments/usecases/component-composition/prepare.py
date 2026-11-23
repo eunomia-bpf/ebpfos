@@ -549,7 +549,8 @@ def diagnose_register_abi(tree, unit, functions, out):
     run(out, 'source-argpromotion', ['opt-18', '-passes=cgscc(argpromotion),verify',
         str(projected), '-o', str(promoted)])
     inputs = [('source', source), ('registers', projected), ('promoted', promoted),
-              ('image', tree/'inputs/linked-ir.preopt.bc')]
+              ('image', tree/'inputs/linked-ir.preopt.bc'),
+              ('native-postopt', tree/'build/vmlinux.o.0.5.precodegen.bc')]
 
     def extract(item):
         label, path = item
