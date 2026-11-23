@@ -1,0 +1,5 @@
+version,program,object,splice_definitions,text_target
+A,splice_folio_into_pipe,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/A/mm/filemap.c/prepared/object-0.o.gz,"[""splice_folio_into_pipe""]",True
+A,filemap_splice_read,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/A/mm/filemap.c/prepared/object-1.o.gz,"[""filemap_splice_read""]",True
+B,splice_folio_into_pipe,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/object-0.o.gz,"[""splice_folio_into_pipe""]",True
+B,filemap_splice_read,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/object-1.o.gz,"[""filemap_splice_read""]",True

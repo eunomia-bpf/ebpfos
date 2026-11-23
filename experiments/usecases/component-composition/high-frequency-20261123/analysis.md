@@ -105,3 +105,14 @@ Native symbol inventory and retained post-LTO type independently record
 i64(i64,i64,i64,i64,i64),unused formal4. Frozen helper code accepts the
 existing %px fields. This is preparation for the actual loader decision,
 not a successful guest or mixed-operation denominator.
+
+Updated producers2398/2399 completed in12.36/11.99s. Each emits the same
+two distinct roots with text targets requested;A/B retain32,157,291/
+32,157,244 logical bytes against0.5GiB per-version estimates. Actual
+objects,plans,entry metadata,transport maps,job logs and emitted splice
+function symbols are in vprintk-producer. Native/AOT fixed controls
+2401/2402 have passed actual generated-script syntax/CLI previews and are
+queued at the existing lower priority. The2000-cycle switch commands are
+also prepared;actual loading,nonempty operation records and kernel-rule
+results remain guest observations. No new mixed-operation denominator is
+claimed from production alone.

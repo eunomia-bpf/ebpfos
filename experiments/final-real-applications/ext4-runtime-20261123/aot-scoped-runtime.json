@@ -35,5 +35,8 @@
   "after": [
     2396,
     2397
-  ]
+  ],
+  "job": 2400,
+  "trial": "1795459605287666140",
+  "status": "queued after both ten-pair jobs"
 }

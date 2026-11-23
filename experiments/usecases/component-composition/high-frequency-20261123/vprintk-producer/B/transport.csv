@@ -1,0 +1,6 @@
+name,original,export,codec
+object-0.o.gz,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/object-0.o.gz,experiments/usecases/component-composition/high-frequency-20261123/vprintk-producer/B/object-0.o.gz,original gzip bytes
+object-1.o.gz,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/object-1.o.gz,experiments/usecases/component-composition/high-frequency-20261123/vprintk-producer/B/object-1.o.gz,original gzip bytes
+image.tsv,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/image.tsv,experiments/usecases/component-composition/high-frequency-20261123/vprintk-producer/B/image.tsv.gz,gzip transport
+functions.tsv,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/functions.tsv,experiments/usecases/component-composition/high-frequency-20261123/vprintk-producer/B/functions.tsv.gz,gzip transport
+operations.tsv,/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123/B/mm/filemap.c/prepared/operations.tsv,experiments/usecases/component-composition/high-frequency-20261123/vprintk-producer/B/operations.tsv.gz,gzip transport

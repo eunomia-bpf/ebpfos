@@ -1,0 +1,23 @@
+{
+  "producer_jobs": [
+    2398,
+    2399
+  ],
+  "fixed": [
+    {
+      "image": "native",
+      "job": 2401,
+      "trial": "1795459745046731293",
+      "run": "m10-vprintk-native-fixed"
+    },
+    {
+      "image": "aot",
+      "job": 2402,
+      "trial": "1795459745895252397",
+      "run": "m10-vprintk-aot-fixed"
+    }
+  ],
+  "switch_commands_prepared": true,
+  "switch_guests": "submit after fixed arms establish actual loading and nonempty records",
+  "queue": "fixed guests queued at lower priority in the existing KVM group"
+}

@@ -573,5 +573,7 @@
     "workload": "unchanged compilation plus nginx/Redis/PostgreSQL"
   },
   "dry_run_returncode": 0,
-  "status": "AOT full qualification2394 passed; actual pair jobs pending retained-input copy"
+  "status": "running ten alternating compilation plus services pairs",
+  "job": 2396,
+  "trial": "1795458729210446545"
 }

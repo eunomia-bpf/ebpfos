@@ -390,3 +390,23 @@ reference/inverse-journal inventory is invented. Worker CC/LD/AR are0/0/0.
 The Native and AOT ABI packages now both have complete real compilation/
 services lifecycle results. Retention2395 will preserve the actual AOT
 inputs for replay/VERIFY before the two independent ten-pair cohorts.
+
+Retention2395 copied1687 actual AOT runtime-map inputs with byte differences0,
+plus rebased entries/pool sidecars and692 final-IR inode links. The three
+aot-runtime-inputs-2395/runtime-inputs.tar.gz.part-* files export runtime
+objects/BTF/plans and original/rebased metadata for VERIFY;IR remains on
+phobos. A first archive command reported only directory-mtime change
+because its output was inside that directory;that archive remains raw.
+The delivered archive was regenerated with output outside the input tree
+and completed0. No raw bytes were deleted.
+
+Native2396 and AOT2397 now each run ten alternating image/upstream windows
+using the original libbpf compile plus nginx/Redis/PostgreSQL workloads and
+retained matching ABI packages. Both cohorts log host load and per-vCPU
+run-queue wait per arm,with no outlier exclusion. They run in the existing
+shared queue;host contention is a measured limitation of the comparisons.
+Their first image controls completed with valid ELF,all four byte checks
+and pg_amcheck0;full ten-pair results remain pending. AOT two-cgroup2400
+is queued after both cohorts,with byte checks,exposed scope capture and an
+untimed actual-body observation in the same guest. Native2385/2390 records
+remain separate from these timing cohorts.
