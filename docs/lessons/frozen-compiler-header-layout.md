@@ -1595,3 +1595,19 @@ only archived subfolder sources. TEST's host extract records that missing-input
 failure identically before and after DEDUP; TEST restores the live paths and
 archives nothing. A move that rewrites consumer paths must prove each referenced
 file actually moved.
+
+The November23 subsystem-discovery repair updates only the independently
+requested host catalog reader, while keeping the isolation image and its other
+tools fixed. A full-input scan repeatedly called `Function::hasAddressTaken`
+for every instruction operand; long intrinsic use lists made that repeated
+read take11.5 hours. Fully parsed inputs already expose every use, so read-only
+workers compute address-taking once per definition before temporary
+simplification clones exist. Lazy report inputs retain their body-by-body
+handling. Inventory roots now select component groups before their closures
+are materialized, with all source/owner graph facts still available. The real
+virtio-net control compares every field of53 function and6 operations
+components to the retained full-catalog selection,59 identical/0 different.
+A root-scoped raw catalog covers those requested roots; an ext4 catalog is
+not an input universe for scheduling/timer discovery. The finite comparison,
+raw timing and remaining execution limits live in
+[the discovery experiment](../../experiments/usecases/component-composition/parallel-discovery-20261123/config.json).
