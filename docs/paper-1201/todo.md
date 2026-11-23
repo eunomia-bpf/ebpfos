@@ -43,10 +43,10 @@
     - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
     - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
 
-    全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 eda7f0eae7（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0；作业提交时的代码为 rebase 前 1bd5de0a1e）。保留收据读取补充完成 ef920de28a，结果 d11d1b458b：job1170 控制59/59，含包/批次对应、失败恢复、入口数量与负面verifier记录，仍为同一个pytest条目；新增入口仅用于独立报告，pipeline保持原样。
+    全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 eda7f0eae7（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0；作业提交时的代码为 rebase 前 1bd5de0a1e）。保留收据读取补充完成 ab88255508，结果 e6b6256bbc（测试提交为rebase前ef920de28a）：job1170 控制59/59，含包/批次对应、失败恢复、入口数量与负面verifier记录，仍为同一个pytest条目；新增入口仅用于独立报告，pipeline保持原样。
 15. 把运行命令交给 USECASE，在真实版本上跑：整个 ext4/virtio-net 上游版本、M10 四个组件、case study 2 五个版本、修好的 map_create。→ safety.tex 里"改动版本"那段，写每个版本满足哪几条。
 
-    进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json）。保留证据修正完成 d11d1b458b（实现 ef920de28a）：逐版读取 M10 1812、case2 1814/1815/1833/1861–1863 与普通 verifier1905–1909、map_create2018–2021/2034–2037 的已提交记录及 producer/BTF 信息。原28份报告保留，修正报告在 retained-review-20261123：M10 16份为8 discharged/152 open，case2 10份为8/92，map_create 2份为4/16；总计20 discharged/260 open，54个协议/判定子前提discharged，另有2个frame-overrun代码判定refuted（完整scope策略义务仍open）。每版十项义务均列出具体缺失记录；M10右侧baseline与candidate对应问题单列。job1170主机控制59/59、job1171重算28份均rc0；make -n及两worker CC/LD/AR均0/0/0。指定 safety 段及 numbers.tex 已按此修正。条目15保留证据部分完成；整项仍OPEN，仅余整个ext4/virtio-net实际报告。STOP。
+    进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json）。保留证据修正完成 e6b6256bbc（实现 ab88255508，测试为rebase前ef920de28a）：逐版读取 M10 1812、case2 1814/1815/1833/1861–1863 与普通 verifier1905–1909、map_create2018–2021/2034–2037 的已提交记录及 producer/BTF 信息。原28份报告保留，修正报告在 retained-review-20261123：M10 16份为8 discharged/152 open，case2 10份为8/92，map_create 2份为4/16；总计20 discharged/260 open，54个协议/判定子前提discharged，另有2个frame-overrun代码判定refuted（完整scope策略义务仍open）。每版十项义务均列出具体缺失记录；M10右侧baseline与candidate对应问题单列。job1170主机控制59/59、job1171重算28份均rc0；make -n及两worker CC/LD/AR均0/0/0。指定 safety 段及 numbers.tex 已按此修正。条目15保留证据部分完成；整项仍OPEN，仅余整个ext4/virtio-net实际报告。STOP。
 
 ## coordinator
 

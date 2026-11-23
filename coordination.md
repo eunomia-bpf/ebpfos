@@ -1,7 +1,7 @@
 # will verify tree
 
-VERIFY 2026-11-23 retained-evidence correction complete d11d1b458b
-(reader ef920de28a): 28 preserved package/image/scope reports now20
+VERIFY 2026-11-23 retained-evidence correction complete e6b6256bbc
+(reader ab88255508; tested before rebase as ef920de28a): 28 preserved package/image/scope reports now20
 discharged/260open, with54 discharged protocol/code subpremises and two
 refuted normal frame-overrun code verdicts. Full policy rows for those two
 remain open because the normal-load cohort has no recorded target policy.

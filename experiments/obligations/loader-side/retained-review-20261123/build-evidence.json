@@ -1,5 +1,7 @@
 {
   "revision": "ef920de28a",
+  "published_source_revision": "ab88255508",
+  "published_report_revision": "e6b6256bbc",
   "boundary": "Host controls and read-only retained CSV/package review; no guest or compile",
   "make_n": {
     "command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/controls-05",
