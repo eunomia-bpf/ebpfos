@@ -357,6 +357,7 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     if interference:
         files.update(application_files(applications, ('database',), 'postgres'))
         files['usr/local/bin/stress-ng'] = applications/'stress-ng'
+    if config.get('ros2_statistics'):files['ros2-statistics.py']=HERE/'ros2_statistics.py'
     libraries = output/'library-path'
     libraries.write_text(runtime_library_path(files)+'\n')
     files['ros2-library-path'] = libraries
@@ -440,6 +441,11 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     script = script.replace('@MANAGER@', manager)
+    if config.get('ros2_statistics'):
+        script=script.replace('ulimit -l unlimited\n','ulimit -l unlimited\n'+
+            '/usr/bin/python3.12 /ros2-statistics.py --out /output/controller-statistics.jsonl > /output/statistics.stdout 2>/output/statistics.stderr &\nstatistics_pid=$!\n')
+        script=script.replace('echo done > /output/done',
+            'kill -INT "$statistics_pid"\nwait "$statistics_pid"\necho $? > /output/statistics.rc\necho done > /output/done')
     if config.get('publication_diagnostic') and bind:
         plan=Path(json.loads((Path(config['loop_package'])/'files.json').read_text())['image.tsv'])
         config=dict(config,publication_sample_last=plan.read_text().splitlines()[0].split('\t')[1])
@@ -645,6 +651,7 @@ def main():
     parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
     parser.add_argument('--map-create-package',type=Path,help='retained approved map_create fix held through this guest')
     parser.add_argument('--publication-diagnostic',action='store_true',help='separate untimed QMP samples at publication')
+    parser.add_argument('--ros2-statistics',action='store_true',help='retain the installed controller statistics topics')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
@@ -667,6 +674,7 @@ def main():
     if args.witness_function:config['witness_function']=args.witness_function
     if args.map_create_package:config['map_create_package']=str(args.map_create_package)
     if args.publication_diagnostic:config['publication_diagnostic']=True
+    if args.ros2_statistics:config['ros2_statistics']=True
     if args.dry_run:
         if args.phase.startswith('ros2-'):
             print(json.dumps(collect_ros2(args.tree,args.applications,raw/'preview',args.pilot_image,config,
