@@ -1,0 +1,16 @@
+{
+  "report_only": true,
+  "tested_source": "14b7906785",
+  "controls": {"job": 1226, "trial": "1795433464441857975", "passed": 121, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "real_fix_report": {"job": 1225, "trial": "1795433463980779759", "versions": 168, "requested_pairs": 103, "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "make_n": {"command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-followup-15", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "report_dry_run": {"command": "python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/site-provenance-20261123/real-fixes-followup-review.json --out results/loader-obligations/real-fix-followup-15 --dry-run", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "producer_kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+  "frozen_image_kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "projection_receipt_commit": "83dacbb133",
+  "guest_runs_this_turn": 0,
+  "producer_runs_this_turn": 0,
+  "compile_this_turn": {"CC": 0, "LD": 0, "AR": 0},
+  "raw_paths": ["results/loader-obligations/site-controls-followup-15", "results/loader-obligations/real-fix-followup-15/run-0"],
+  "paper": "Draft and numbers.tex unchanged under the operator's 11:24 instruction recorded in b4675a0519."
+}
