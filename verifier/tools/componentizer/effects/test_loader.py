@@ -607,6 +607,14 @@ def operation_record_controls():
     parsed=list(trace_records(['nginx-12 [001] .... 1.000000001: __trace_printk: M10V1 event=outer_enter version=1 task=ab pid=12 tgid=12 object=cd\n']))
     assert parsed[0]['time_ns']==1_000_000_001 and parsed[0]['pid']==12 and parsed[0]['object']=='cd'
     rows.append(dict(case='operation-trace-task-clock-parser',result='pass',detail='integer trace clock and explicit task record preserve identity without floating clock conversion'))
+    from importlib import import_module
+    select=import_module('experiments.case5-verified-view.view').selection
+    definition=dict(function='safe',match='exact',published_verified='1',published_tier='verified')
+    accepted,excluded=select([definition,dict(definition,function='trusted',published_verified='0',published_tier='trusted'),
+        dict(definition,function='unknown',published_verified='',published_tier='unknown'),dict(definition,function='absent',match='absent')])
+    assert len(accepted)==1 and len(excluded)==3
+    assert not select([definition,definition])[0]
+    rows.append(dict(case='view-publication-definition-selection',result='pass',detail='only unique exact census acceptance enters the request; trusted/unknown/absent and duplicate names stay separate'))
     return rows
 
 
