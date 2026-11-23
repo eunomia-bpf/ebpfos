@@ -29,12 +29,14 @@ def guest(label):
         (output/(label+'-'+str(index)+'.stderr')).write_bytes(process.stderr)
         results.append(dict(arguments=arguments,returncode=process.returncode,
             wall_ns=time.monotonic_ns()-before))
+    server=subprocess.run(['/usr/lib/wine/wineserver64','-w'],env=environment,cwd='/tmp',capture_output=True)
     query=process.stdout.decode(errors='replace')
     matched=sum(('value'+str(index).zfill(4)) in query and
         ('case1-registry-data-'+str(index).zfill(4)) in query for index in range(1024))
     result=dict(label=label,uid=libc.getuid(),mmap_address=address,mmap_errno=error,
         low_mapping=address==0,operations=results,wall_ns=time.monotonic_ns()-started,
         registry_values=1024,matched_values=matched,
+        server_wait_returncode=server.returncode,
         scope='Wine64 registry import/query; low-address probe is separate from the application')
     (output/(label+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))

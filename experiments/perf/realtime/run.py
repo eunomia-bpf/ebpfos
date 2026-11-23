@@ -326,7 +326,7 @@ def ros2_metrics(output, image):
 
 
 def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False,
-                 bind=None, keep_failed=False):
+                 bind=None, keep_failed=False, prepare_only=False):
     """One ROS 2 dataflow boot.
 
     `bind` runs the controller manager under a published kernel rule, so that
@@ -347,6 +347,7 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
     manager = '/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml'
     bind = bind or loop_binding(config)
+    manager='/bin/busybox sh -c '+shlex.quote('echo ready > /output/manager-exec.ready; exec '+manager)
     if bind:
         files.update(bind['files'])
         manager = bound_loop_command(manager, bind)
@@ -370,6 +371,12 @@ set +e
 publisher_pid=$!
 @MANAGER@ > /output/controller-manager.txt 2>&1 &
 manager_pid=$!
+/bin/busybox tail -f /output/controller-manager.txt > /dev/console &
+startup_log_pid=$!
+while [ ! -e /output/manager-exec.ready ] && kill -0 "$manager_pid" 2>/dev/null; do
+ /bin/busybox sleep 0.1
+done
+kill "$startup_log_pid" 2>/dev/null
 /usr/bin/python3.12 /opt/ros/kilted/lib/controller_manager/spawner joint_state_broadcaster forward_position_controller -c /controller_manager --controller-manager-timeout 10 --switch-timeout 5 > /output/spawner.txt 2>&1
 spawner_status=$?
 echo "$spawner_status" > /output/spawner.rc
@@ -415,6 +422,10 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     script = script.replace('@MANAGER@', manager)
+    if prepare_only:
+        subprocess.run(['sh','-n'],input=script,text=True,check=True)
+        (output/'launch.sh').write_text(script)
+        return dict(prepared=str(output),files=len(files),guest=False,compile=False)
     execute(tree, output, image, config, 2, files, script,
             timeout_seconds=config.get('timeout_seconds', 90),
             host_scheduler_trace=host_scheduler_trace)
@@ -599,6 +610,10 @@ def main():
     if args.loop_package:
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
     if args.dry_run:
+        if args.phase.startswith('ros2-'):
+            print(json.dumps(collect_ros2(args.tree,args.applications,raw/'preview',args.pilot_image,config,
+                interference=args.phase in ('ros2-pairs','ros2-load-pilot'),prepare_only=True)))
+            return
         script = launch(config, config['duration_seconds'])
         subprocess.run(['sh', '-n'], input=script, text=True, check=True)
         print(json.dumps(dict(phase=args.phase, config=config, applications=str(args.applications),

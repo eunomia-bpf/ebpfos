@@ -623,7 +623,14 @@ $bb mkdir -p /sys/fs/cgroup/selected
 $bb cp /wine-workload.py /guestroot/wine-workload.py
 $bb cp /case1.reg /guestroot/tmp/case1.reg
 $bb chmod 1777 /guestroot/tmp
-'''+setting+'''$bb cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr
+'''+setting+command+'''seed > /output/seed.stdout 2> /output/seed.stderr
+$bb du -sk /tmp/compile-upper/tmp/wine-user-seed/prefix > /output/wine-seed-kib
+for name in peer selected; do
+ $bb mkdir -p /tmp/wine-$name-upper /tmp/wine-$name-work /guestroot/tmp/wine-user-$name/prefix
+ $bb chown 65534:65534 /guestroot/tmp/wine-user-$name
+ $bb mount -t overlay overlay -o lowerdir=/tmp/compile-upper/tmp/wine-user-seed/prefix,upperdir=/tmp/wine-$name-upper,workdir=/tmp/wine-$name-work /guestroot/tmp/wine-user-$name/prefix
+done
+$bb cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr
 echo CASE_REALTIME_START > /dev/console
 set +e
 '''+command+'peer > /output/peer.stdout 2> /output/peer.stderr\necho $? > /output/peer.rc\n'+selected+''' > /output/selected.stdout 2> /output/selected.stderr
