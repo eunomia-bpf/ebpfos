@@ -25,7 +25,7 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
-                       contracts=None, continue_failures=False):
+                       contracts=None, continue_failures=False, compose_only=False):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -74,12 +74,12 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
         units=units, linker=linker, codegen_options=codegen_options, contracts=contracts,
-        continue_failures=continue_failures)
+        continue_failures=continue_failures,compose_only=compose_only)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
-                        units, linker, codegen_options=(), contracts=None, continue_failures=False):
+                        units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     description = out/'catalog.json'
@@ -154,6 +154,13 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
         try:
             for step, command in commands:
                 run(directory, step, command, environment=environment)
+            if compose_only:
+                from tools.aot.outputs import compress_retained
+                retained=compress_retained([bound],directory/'retention',jobs=1)
+                (directory/'composition.json').write_text(json.dumps(dict(
+                    component=component['id'],members=len(members),entries=names,
+                    composed=True,retained=retained))+'\n')
+                return [],None
             # Live entry discovery does not decide whether source can compile.
             # Boot-only or fully private groups still have their real bodies;
             # make those reachable for compilation and let target resolution
@@ -174,7 +181,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
         finally:
             # Keep reusable objects and raw diagnostics; bitcode is scratch.
             for path in scratch.iterdir() if scratch.exists() else ():
-                if path.suffix != '.bc':
+                if path.suffix != '.bc' and not compose_only:
                     shutil.copyfile(path, directory/path.name)
         return compiled, refusal
 

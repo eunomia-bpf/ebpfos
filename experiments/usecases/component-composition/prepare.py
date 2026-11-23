@@ -276,6 +276,34 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     return result
 
 
+def identity_candidate(tree,out,catalog,prefixes,config):
+    """Run image text through the exact candidate frontend and compose path."""
+    from runtime.link.image_source import compile_components
+    import shutil
+    tree=Path(tree).resolve();out.mkdir(parents=True,exist_ok=True)
+    before=shutil.disk_usage(out)
+    image=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'rev-parse','HEAD'],text=True).strip()
+    jobs=int(config.get('jobs') or os.cpu_count() or 1)
+    proposed=release_units(tree,prefixes,[image],out,jobs=jobs)
+    compiler=tree/'compiler'
+    compile_components(catalog,None,out/'compiler-identity',units=proposed,linker=compiler/'linker',
+        jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',packager=compiler/'native-component',
+        native_image=tree/'inputs/native.vmlinux',environment={'EBPFOS_TYPE_BTF':str(tree/'inputs/native.vmlinux')},
+        continue_failures=True,compose_only=True)
+    failures=json.loads((out/'compiler-identity/producer-failures.json').read_text())
+    after=shutil.disk_usage(out)
+    result=dict(image_release=image,components=len(catalog.list()),producer_failures=len(failures),
+        composed=len(list((out/'compiler-identity').glob('component-*/composition.json'))),
+        scope='Same per-file release selection, frontend flags, unit extraction and compiled-unit linker; '
+              'stop after the source-type comparison and retain successful composition bitcode as zstd.',
+        estimated_incremental_bytes=8*1024**3,estimate_basis='retained candidate units plus zstd composed IR; '
+              'omit downstream BPF/object packaging, which is after the failing source-type comparison',
+        volume_before=dict(total=before.total,used=before.used,free=before.free),
+        volume_after=dict(total=after.total,used=after.used,free=after.free))
+    (out/'identity-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -287,6 +315,7 @@ def main():
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
     parser.add_argument('--compress-intermediates',action='store_true',
         help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
+    parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
@@ -297,6 +326,15 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.identity_candidate:
+        if args.dry_run:
+            print(json.dumps(dict(identity_release='current kernel HEAD for every file',catalog=str(args.catalog),
+                source_prefix=args.source_prefix,estimated_incremental_bytes=8*1024**3,
+                baseline='retained 2075',stop='after compiled-unit composition',image_build=False)))
+        else:
+            identity_candidate(args.tree,args.out,Components.open(args.catalog),args.source_prefix,
+                json.loads(args.config.read_text()))
+        return
     if args.compress_intermediates:
         from tools.aot.outputs import compress_retained
         roots=[args.tree/'raw/final-real-components'/name for name in ('ext4','loop')]
