@@ -3,7 +3,7 @@
 Reuse CORE's static base and the existing guest runner. Native/compiled here
 names the boot image, not a claimed scope or policy. Historical lifecycle
 actions publish before client startup. The application switch controller
-publishes during a concurrent run; per-file/request selection remains open.
+publishes during a concurrent run and can observe finite file choices.
 """
 import argparse
 import bisect
@@ -1207,7 +1207,10 @@ exit "$status"
                                  'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
-                    scope_limit='No application request-boundary selection or per-file coexistence is established by this controller',
+                    scope_limit=('Finite observer snapshots and byte checks establish coexistence for the observed file handles; '
+                                 'matching object creation within the server scope also selects same-filesystem peers. '
+                                 'Application request-boundary selection remains unmeasured' if probe else
+                                 'Server scopes and application completion are observed; file/request choices are unmeasured'),
                     integrity='standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated')
     manifest_path = out/'switch-workload.json'
     manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
