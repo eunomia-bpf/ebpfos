@@ -34,7 +34,7 @@ def summarize(path,period_us=1000):
                 if 'publish_async_failures' in key or 'publish_buffer_full_errors' in key:
                     publisher_errors[key]=max(value,publisher_errors.get(key,0))
     ordered=sorted(samples.items());times=[row['total_us'] for _,row in ordered]
-    intervals=[(b['stamp_ns']-a['stamp_ns'])/1000 for (_,a),(_,b) in zip(ordered,ordered[1:])]
+    intervals=[(b['stamp_ns']-a['stamp_ns'])/1000 for (aseq,a),(bseq,b) in zip(ordered,ordered[1:]) if bseq==aseq+1]
     def distribution(values):
         values=sorted(values)
         if not values:return dict(samples=0)
@@ -45,6 +45,7 @@ def summarize(path,period_us=1000):
         observed_execution_over_period=sum(value>period_us for value in times),
         first_attempt=ordered[0][0] if ordered else None,last_attempt=ordered[-1][0] if ordered else None,
         missing_attempts=(ordered[-1][0]-ordered[0][0]+1-len(ordered)) if ordered else None,
+        skipped_completion_intervals=sum(bseq!=aseq+1 for (aseq,_),(bseq,_) in zip(ordered,ordered[1:])),
         publisher_errors=publisher_errors,nonmonotonic_completion_timestamps=sum(value<=0 for value in intervals),
         percentile_method='nearest rank',
         measurement='controller_manager.total_time: sum of its read/update/write steady-clock timings in microseconds; '
@@ -57,6 +58,7 @@ def main():
     parser.add_argument('--out',required=True)
     parser.add_argument('--input',type=Path)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--all-topics',action='store_true',help='untimed schema discovery of redundant full/introspection streams')
     args=parser.parse_args()
     if args.input:
         if args.dry_run:print(json.dumps(dict(input=str(args.input),out=args.out,guest=False,build=False)));return
@@ -83,7 +85,9 @@ def main():
             topics=node.get_topic_names_and_types()
             discovery.append(dict(monotonic_ns=time.monotonic_ns(),topics=topics))
             for topic,kinds in topics:
-                if 'statistics' not in topic and 'introspection_data' not in topic:continue
+                if args.all_topics:
+                    if 'statistics' not in topic and 'introspection_data' not in topic:continue
+                elif topic not in ('/controller_manager/statistics/names','/controller_manager/statistics/values'):continue
                 for kind in kinds:
                     key=topic,kind
                     if key in subscriptions:continue
