@@ -954,6 +954,10 @@ def switch_workload(a, execute=False):
     out = a.tree/'raw/usecase-applications'/a.run
     out.mkdir(parents=True, exist_ok=True)
     files = application_files(a.applications, apps, 'postgres', postgres_tools=('pg_amcheck',))
+    build_disk = getattr(a, 'build_data_disk', None)
+    if build_disk:
+        from experiments.perf.attribution.compilation import DISK_SETUP, stage_files, disk_args
+        files.update(stage_files())
     footer = '\necho done > /output/done\ndmesg > /output/dmesg\n'
     startup = {'nginx': 'nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n',
                'redis': 'redis-server --bind ',
@@ -1067,6 +1071,10 @@ exit "$status"
 /bin/busybox sleep 1
 /bin/busybox sh /case4-snapshot.sh before-withdraw
 '''
+    if build_disk:
+        hold = hold.replace('/bin/busybox sleep 1',
+            'while [ ! -e /output/build.done ]; do /bin/busybox sleep 0.05; done\n'
+            '[ "$(/bin/busybox cat /output/build.done)" = 0 ]')
     if a.request_package:
         from experiments.perf.attribution.applications import runtime_dependencies
         from tools.toolchain import HOME
@@ -1142,6 +1150,8 @@ echo "$request_status" > /output/request-choices.rc
                        '> /output/publication.stdout 2> /output/publication.stderr')
     else:
         publication = '/bin/busybox sh /case4-snapshot.sh midrun'
+        if build_disk:
+            publication = '/bin/busybox sh /case4-hold.sh'
     script = SETUP+probe_load+'''
 bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
@@ -1194,6 +1204,20 @@ echo done > /output/done
 dmesg > /output/dmesg
 exit "$status"
 '''
+    if build_disk:
+        script = script.replace(SETUP, SETUP+DISK_SETUP, 1)
+        script = script.replace('echo CASE_REALTIME_START > /dev/console', '''$bb mkdir -p /sys/fs/cgroup/case4-build
+(
+ echo 0 > /sys/fs/cgroup/case4-build/cgroup.procs
+ while [ ! -e /output/clients-go ]; do $bb sleep 0.01; done
+ $bb cat /proc/uptime > /output/build-start.uptime
+ /usr/bin/python3.12 /compile-workload.py --guest > /output/build-controller.stdout 2> /output/build-controller.stderr
+ $bb cat /proc/uptime > /output/build-end.uptime
+) &
+build_pid=$!
+echo CASE_REALTIME_START > /dev/console''', 1)
+        script = script.replace('echo CASE_REALTIME_END > /dev/console',
+            'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
     if a.operations_trace:
         script = script.replace('set +e\n'+publication,
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
@@ -1223,10 +1247,16 @@ exit "$status"
     # path. Neither host tracing nor instruction-pointer sampling is enabled.
     from experiments.perf.realtime.run import execute as execute_guest
     execute_guest(a.tree, out, a.image,
-                  dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048),
+                  dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048,
+                       extra_qemu_args=disk_args(build_disk) if build_disk else ()),
                   30, files, script, timeout_seconds=600)
     raw = out/'run'
     metrics = parse(raw, apps, 'postgres')
+    if build_disk:
+        build = json.loads(read(raw, 'build-metrics.json'))
+        (out/'build-metrics.json').write_text(json.dumps(build,indent=2)+'\n')
+        if build['returncode'] != 0 or build['elf_returncode'] != 0:
+            raise ValueError('concurrent application compilation failed; raw retained')
     if probe and read(raw, 'file-choices.rc').strip() != '0':
         raise ValueError('file choice probe failed; raw retained')
     if read(raw, 'database-integrity.rc').strip() != '0':
@@ -1419,7 +1449,7 @@ $bb mount -t cgroup2 none /sys/fs/cgroup
 $bb mkdir -p /sys/fs/cgroup/requests/base /sys/fs/cgroup/requests/selected
 echo threaded > /sys/fs/cgroup/requests/base/cgroup.type
 echo threaded > /sys/fs/cgroup/requests/selected/cgroup.type
-/usr/bin/python3.12 -c "from pathlib import Path;Path('/tmp/nginx/html/selected.dat').write_bytes(bytes(i%251 for i in range(4096)));Path('/tmp/nginx/html/other.dat').write_bytes(bytes((i+17)%251 for i in range(8192)))"
+/usr/bin/python3.12 -c "from pathlib import Path;Path('/tmp/nginx/html/identity').write_bytes(b'');Path('/tmp/nginx/html/selected.dat').write_bytes(bytes(i%251 for i in range(4096)));Path('/tmp/nginx/html/other.dat').write_bytes(bytes((i+17)%251 for i in range(8192)))"
 $bb cat > /tmp/nginx/nginx.conf <<'CONF'
 user root;
 worker_processes 4;
@@ -1428,7 +1458,6 @@ error_log /tmp/nginx/logs/error.log warn;
 events { worker_connections 1024; }
 http { access_log off; sendfile on;
 server { listen 127.0.0.1:8080; add_header X-Worker $pid always;
- location = /identity { return 204; }
  location / { root /tmp/nginx/html; } } }
 CONF
 nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf
@@ -1568,7 +1597,9 @@ def main():
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
     p.add_argument('--switch-observer', type=Path,
                    help='existing observer module compatible with the selected image; file-only diagnostic builds none')
-    p.add_argument('--switch-application', choices=('nginx', 'redis', 'database'), default='nginx')
+    p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
+    p.add_argument('--build-data-disk',type=Path,
+                   help='installed userland and tracked source data for concurrent guest compilation')
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
     p.add_argument('--verify-only', action='store_true',
