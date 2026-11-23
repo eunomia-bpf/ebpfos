@@ -582,9 +582,11 @@ def component_preparation_results(out, tree, run):
                 stage=item['stage'],diagnostic=lines[-1] if lines else text[-500:].strip(),raw=str(path))
         with thread_map(failure,producer_failures or []) as values:
             failures.extend(values)
-    write_csv(out/'results.csv',rows);write_csv(out/'failures.csv',failures)
+    write_csv(out/'results.csv',rows);write_csv(out/'failures.csv',failures,
+        fields=['version','component','members','stage','diagnostic','raw'])
     classified=Counter((r['version'],r['diagnostic']) for r in failures)
-    write_csv(out/'classes.csv',[dict(version=v,diagnostic=d,components=n) for (v,d),n in sorted(classified.items())])
+    write_csv(out/'classes.csv',[dict(version=v,diagnostic=d,components=n) for (v,d),n in sorted(classified.items())],
+              fields=['version','diagnostic','components'])
     return dict(rows=rows,scope='Successful producer outputs form partial packages. Producer failures are '
         'separate from native backend exceptions; whole-subsystem composition and live execution remain unestablished.')
 

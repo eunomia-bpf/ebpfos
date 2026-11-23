@@ -147,9 +147,19 @@ def combine_load_files(requests, output, *, dry_run=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, action='append', required=True)
+    inputs=parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--source', type=Path, action='append')
+    inputs.add_argument('--requests',type=Path,help='retained loader-map/function selections as JSON data')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
+    if args.requests:
+        print(json.dumps(dict(plans=combine_load_files(json.loads(args.requests.read_text()),args.output,
+                                                      dry_run=args.dry_run),compile=False,guest=False)))
+        return
+    if args.dry_run:
+        print(json.dumps(dict(sources=list(map(str,args.source)),output=str(args.output),compile=False,guest=False)))
+        return
     count = (prepare(args.source[0],args.output) if len(args.source)==1 else
              combine(args.source,args.output))
     print(json.dumps(dict(entries=count)))
