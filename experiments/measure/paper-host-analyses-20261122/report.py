@@ -989,9 +989,81 @@ def switch_results(out,tree,manifest):
                 'services retain their own metrics and shared host/memory observations. Hardware pauses are excluded.')
 
 
+def post2400_results(out,tree):
+    """Retained observations for the four host-side tasks of 19:45 UTC."""
+    paths={name:out/name for name in ('case3','case1','case2','item7')}
+    for path in paths.values():path.mkdir(parents=True,exist_ok=True)
+    rt=tree/'raw/realtime'
+    receipt=read_packed_json(rt/'real-loop-ros2-ready-process/00-native/run/publication.json.gz')
+    ledger=[]
+    for function in receipt['functions']:
+        errors={copy['load'].get('load_error')for copy in function['copies']}
+        if function['tier']=='pipeline_bug':
+            ledger.append(dict(function=function['function'],eperm=-1 in errors,enoent=-2 in errors,
+                               also_successful_copy=0 in errors))
+    write_csv(paths['case3']/'failed-functions.csv',ledger)
+    log=gzip.open(rt/'real-loop-ros2-ready-process/00-native/run/controller-manager.txt.gz','rt').read()
+    failures=[dict(object=m[0],message=m[1],errno=int(m[2]))for m in
+        re.findall(r'pipeline bug: load \(([^)]+)\): ([^\n]*?) \((-\d+)\)',log)]
+    write_csv(paths['case3']/'failed-objects.csv',failures)
+    classes=Counter(('EPERM+ENOENT'if r['eperm']and r['enoent']else'EPERM'if r['eperm']else'ENOENT'if r['enoent']else'other')for r in ledger)
+    write_csv(paths['case3']/'failure-classes.csv',[
+        dict(kind='function-ledger',error=k,count=v)for k,v in sorted(classes.items())]+[
+        dict(kind='object-load',error=k,count=v)for k,v in sorted(Counter(r['errno']for r in failures).items())])
+    for source,name in [(rt/'real-loop-ros2-ready-process/00-native/run/publication.json.gz','old-scoped-publication.json.gz'),
+                        (rt/'real-loop-ros2-ready-shared/00-native/run-serial.log.gz','old-shared-serial.log.gz'),
+                        (rt/'loop-mapfix-shared-diagnostic/pilot-native/publication-samples.json','global-publication-samples.json')]:
+        shutil.copyfile(source,paths['case3']/name)
+    # The ordinary cost reducer already exports contexts, memory, publications
+    # and every selected/peer metric. Reuse it for the completed four arms.
+    costs=ROOT/'experiments/case1-per-process-config/debug-20261123/cost-config.json'
+    switch_results(paths['case1'],tree,costs)
+    data=list(csv.DictReader((paths['case1']/'applications.csv').open()))
+    ratios=[]
+    for image in ('native','aot'):
+        for metric in sorted({r['metric']for r in data}):
+            arms={r['variant']:r for r in data if r['image']==image and r['metric']==metric}
+            original,debug=(float(arms[v]['value'])for v in ('original','debug'))
+            ratios.append(dict(image=image,metric=metric,original=original,debug=debug,
+                debug_over_original=debug/original if original else None,unit=arms['original']['unit'],
+                scope='one window per version; host contention retained; debugger absent'))
+    write_csv(paths['case1']/'cost-ratios.csv',ratios)
+    fault=tree/'raw/usecase-applications/20261123-debug-list-fault-aot'
+    shutil.copyfile(fault/'witness.json',paths['case1']/'aot-fault-witness.json')
+    for name in ('publication.json','kernel.log','launch.rc'):
+        source=fault/'run'/(name+'.gz')
+        if source.exists():shutil.copyfile(source,paths['case1']/source.name)
+    witness=json.loads((fault/'witness.json').read_text())[0]
+    write_csv(paths['case1']/'aot-fault.csv',[dict(job=2216,task=witness['task_comm'],pid=witness['task_pid'],
+        inside_jit=witness['inside_jit'],hardware_hit=witness['hardware_hit'],
+        guest_completed=witness['guest_completed'],checker_return=witness['debug_fault']['checker_return'],
+        repair=witness['debug_fault']['restore_reply'],forced_true=witness['debug_fault']['forced_true_reply'])])
+    controls=[]
+    for source in sorted((ROOT/'experiments/final-real-applications/agent-workloads-20261123').glob('*/results.csv')):
+        for row in csv.DictReader(source.open()):
+            controls.append(dict(workload=row['workload'],image=row['image'],wall_seconds=row['wall_seconds'],
+                returncode=row['returncode'],validation_returncode=row['validation_returncode'],
+                proposed_kernel_versions=0,item19_verdict='not run: no proposed version',
+                service_tails='not recorded',role='installed-toolchain control; not an agent modification loop',
+                raw=row['raw']))
+    write_csv(paths['case2']/'workload-controls.csv',controls)
+    executed=ROOT/'experiments/final-real-applications/executed-llvm-20261123/result.json'
+    perf=json.loads(executed.read_text())
+    shutil.copyfile(executed,paths['item7']/'result.json')
+    write_csv(paths['item7']/'observed-definitions.csv',[dict(job=2303,image='aot',workload='LLVMCore',
+        window_seconds=(perf['end_monotonic_ns']-perf['start_monotonic_ns'])/1e9,
+        exit_sample_period=perf['exit_sample_period'],samples=perf['samples'],
+        mapped_samples=perf['samples']-perf['unmapped_samples'],unmapped_samples=perf['unmapped_samples'],
+        observed_definition_addresses=perf['observed_definition_addresses'],slide=perf['slide'],
+        interpretation='exit-biased sampling lower bound; aliases coalesced by ELF start address')])
+    return dict(guest=False,build=False,failed_objects=len(failures),failed_function_rows=len(ledger),
+        failed_functions_with_successful_copy=sum(r['also_successful_copy']for r in ledger),
+        debug_cost_arms=4,agent_control_windows=len(controls),observed_definitions=perf['observed_definition_addresses'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'component-application-results', 'component-pair-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['post2400-results', 'kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'component-application-results', 'component-pair-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -1004,7 +1076,9 @@ def main():
             inputs='retained published rows, git history and raw transactions; disassembly waits04 marker', jobs=args.jobs)))
         return
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.mode == 'disassembly':
+    if args.mode == 'post2400-results':
+        summary = post2400_results(args.out,args.tree)
+    elif args.mode == 'disassembly':
         summary = disassembly(args.out, args.jobs, args.tree)
     elif args.mode == 'application-results':
         summary = application_results(args.out, args.tree, args.run)

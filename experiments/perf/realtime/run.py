@@ -481,12 +481,17 @@ echo $? > /output/stress.rc
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir -p /sys/fs/cgroup/realtime-shared
 '''+bind['loader']+' --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/realtime-shared '+bind['plan']+' -- /bin/busybox sh /shared-workload.sh\n'
-    if config.get('map_create_package'):
+    holder=config.get('map_create_packages',{}).get(image,config.get('map_create_package'))
+    if holder:
         from importlib import import_module
         from types import SimpleNamespace
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
-        script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(config['map_create_package'])),
+        script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(holder)),
                                              output,files,script)
+    if bind:
+        from runtime.measure.host_contention import loader_progress_script
+        script=script.replace(SETUP,SETUP+loader_progress_script(
+            '[ ! -e /output/manager-exec.ready ]','ROS2_LOADER_STAT'),1)
     if prepare_only:
         subprocess.run(['sh','-n'],input=script,text=True,check=True)
         (output/'launch.sh').write_text(script)
@@ -500,6 +505,10 @@ echo $? > /output/stress.rc
     if witness:case.observed_jit_boot(tree,image,output,boot,None)
     else:boot()
     metrics = ros2_metrics(output, image)
+    receipt=output/'run/publication.json.gz'
+    if receipt.exists():
+        metrics['publication']={key:value for key,value in json.loads(read(output/'run','publication.json')).items()
+                                if key!='functions'}
     metrics['contention'] = json.loads((output/'contention.json').read_text())
     metrics['commands_completed'] = all(status == 0 for status in metrics['statuses'].values())
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
@@ -653,6 +662,69 @@ def ros2_pairs(tree, applications, raw, config, *, retained=False, report_output
     print(json.dumps(summary))
 
 
+def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False):
+    """One serial queue job compares a common workload scope with ROS2 scope."""
+    plans=[]
+    for cycle in range(config['pairs']):
+        images=('native','aot')if cycle%2==0 else('aot','native')
+        modes=('workloads','process')if cycle%2==0 else('process','workloads')
+        for image in images:
+            for mode in modes:plans.append(dict(cycle=cycle,image=image,mode=mode,
+                output=str(raw/f'{cycle:02d}-{image}-{mode}')))
+    if prepare_only:
+        previews=[]
+        for image in ('native','aot'):
+            for mode in ('workloads','process'):
+                previews.append(collect_ros2(tree,applications,raw/f'preview-{image}-{mode}',image,
+                    dict(config,loop_mode=mode),interference=True,prepare_only=True))
+        print(json.dumps(dict(plans=plans,previews=previews,guest=False,image_build=False,
+            execution='one serial queue job, with other USECASE guests scheduled after it')))
+        return
+    raw.mkdir(parents=True,exist_ok=True)
+    (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')
+    (raw/'plan.json').write_text(json.dumps(plans,indent=2)+'\n')
+    rows=[]
+    for plan in plans:
+        metrics=collect_ros2(tree,applications,Path(plan['output']),plan['image'],
+            dict(config,loop_mode=plan['mode']),interference=True,keep_failed=True)
+        receipt=metrics.get('publication',{});stats=metrics.get('controller_statistics',{})
+        execution=stats.get('execution_us',{});completion=stats.get('inter_completion_us',{})
+        row=dict(cycle=plan['cycle'],image=plan['image'],mode=plan['mode'],raw=plan['output'],
+            statuses=json.dumps(metrics['statuses'],sort_keys=True),
+            publication_rc=receipt.get('returncode'),pipeline_findings=receipt.get('pipeline_bugs'),
+            publication_error=receipt.get('publication_error'),restoration_error=receipt.get('restoration_error'),
+            linked=receipt.get('linked_entries'),restored=receipt.get('restored_entries'),
+            linked_operations=receipt.get('linked_operations'),restored_operations=receipt.get('restored_operations'),
+            actual_tiers=json.dumps(receipt.get('loaded_programs',{}),sort_keys=True),
+            timing_usable=metrics['commands_completed'] and receipt.get('returncode')==0 and
+                          receipt.get('pipeline_bugs')==0 and execution.get('samples',0)>0 and
+                          metrics.get('observed_joint_positions')==[1.0],
+            observed_joint_positions=json.dumps(metrics.get('observed_joint_positions')),
+            period_us=config['period_us'],execution_samples=execution.get('samples',0),
+            execution_p99_us=execution.get('p99'),execution_p999_us=execution.get('p999'),
+            execution_max_us=execution.get('max'),execution_over_period=stats.get('observed_execution_over_period'),
+            inter_completion_p99_us=completion.get('p99'),inter_completion_max_us=completion.get('max'),
+            missing_attempts=stats.get('missing_attempts'),publisher_errors=json.dumps(stats.get('publisher_errors',{})),
+            postgres_tps=metrics.get('postgres_tps'),postgres_p99_ms=metrics.get('postgres_p99_ms'),
+            host_load1_max=metrics['contention'].get('host_load1_max'),
+            host_vcpu_runqueue_wait_ms=metrics['contention'].get('host_vcpu_runqueue_wait_ms'))
+        rows.append(row)
+        with (raw/'scope-windows.csv').open('w')as stream:
+            write_csv_stream(stream,rows,list(row))
+        print(json.dumps(row),flush=True)
+    comparisons=[]
+    for cycle in range(config['pairs']):
+        for image in ('native','aot'):
+            arms={r['mode']:r for r in rows if r['cycle']==cycle and r['image']==image}
+            shared,scoped=arms['workloads'],arms['process']
+            row=dict(cycle=cycle,image=image,both_usable=shared['timing_usable']and scoped['timing_usable'])
+            for key in ('execution_p99_us','execution_max_us','postgres_tps'):
+                row[key+'_scoped_over_shared']=(scoped[key]/shared[key]if row['both_usable']and shared.get(key)and scoped.get(key)is not None else None)
+            comparisons.append(row)
+    with (raw/'scope-pairs.csv').open('w')as stream:
+        write_csv_stream(stream,comparisons,list(comparisons[0]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -663,6 +735,9 @@ def main():
         help='global text publication, ROS2 process scope, or one cgroup shared by all measured workloads')
     parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
     parser.add_argument('--map-create-package',type=Path,help='retained approved map_create fix held through this guest')
+    parser.add_argument('--map-create-native-package',type=Path,help='retained Native register-ABI holder in mixed-image cohorts')
+    parser.add_argument('--map-create-aot-package',type=Path,help='retained AOT syscall holder in mixed-image cohorts')
+    parser.add_argument('--compare-loop-scopes',action='store_true',help='alternate common-workload and ROS2 process scopes in one serial cohort')
     parser.add_argument('--publication-diagnostic',action='store_true',help='separate untimed QMP samples at publication')
     parser.add_argument('--ros2-statistics',action='store_true',help='retain the installed controller statistics topics')
     parser.add_argument('--dry-run', action='store_true')
@@ -686,9 +761,18 @@ def main():
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
     if args.witness_function:config['witness_function']=args.witness_function
     if args.map_create_package:config['map_create_package']=str(args.map_create_package)
+    if args.map_create_native_package or args.map_create_aot_package:
+        config['map_create_packages']={image:str(path)for image,path in
+            (('native',args.map_create_native_package),('aot',args.map_create_aot_package))if path}
+    if args.compare_loop_scopes:
+        config['compare_loop_scopes']=True
+        config['ros2_statistics']=True
     if args.publication_diagnostic:config['publication_diagnostic']=True
     if args.ros2_statistics:config['ros2_statistics']=True
     if args.dry_run:
+        if args.compare_loop_scopes:
+            ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True)
+            return
         if args.phase.startswith('ros2-'):
             print(json.dumps(collect_ros2(args.tree,args.applications,raw/'preview',args.pilot_image,config,
                 interference=args.phase in ('ros2-pairs','ros2-load-pilot'),prepare_only=True)))
@@ -754,7 +838,8 @@ echo CASE_REALTIME_END > /dev/console
                                      host_scheduler_trace=args.host_scheduler_trace)))
         return
     if args.phase == 'ros2-pairs':
-        ros2_pairs(args.tree, args.applications, raw, config)
+        if args.compare_loop_scopes:ros2_scope_pairs(args.tree,args.applications,raw,config)
+        else:ros2_pairs(args.tree, args.applications, raw, config)
         return
     if args.phase in ('pilot', 'tools-pilot', 'integrity-pilot'):
         print(json.dumps(collect(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config, 2,

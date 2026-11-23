@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.attribution.applications import SETUP, require_static_binary, measurement_files, observed_launch
 from experiments.perf.attribution.run import record_inputs
 from tools.kvm_guest import guest
-from runtime.measure.host_contention import observe_host, contention_metrics
+from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script
 
 
 class Redis:
@@ -330,22 +330,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
    pids="$pids $loader_pid"
    $bb tail -n +1 -F /output/link-$round-$rule.log > /dev/console &
    tails="$tails $!"
-   (
-    previous=''
-    while kill -0 "$loader_pid" 2>/dev/null; do
-     current=''
-     for process in /proc/[0-9]*; do
-      [ "$($bb cat "$process/comm" 2>/dev/null)" = image-link ] || continue
-      current="$current
-$($bb cat "$process/stat" 2>/dev/null)"
-     done
-     if [ "$current" != "$previous" ]; then
-      $bb printf 'CS2_LOADER_STAT%s\\n' "$current" > /dev/console
-      previous=$current
-     fi
-     $bb sleep 5
-    done
-   ) &
+   '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
    tails="$tails $!"''' if loader_diagnostic else 'pids="$pids $!"'
     return f'''
 (

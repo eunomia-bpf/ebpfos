@@ -132,6 +132,27 @@ def guest_loader_capture(output, moment, bpftool, transaction=None):
     return dict(moment=moment,reads=len(records),errors=sum(row['rc']!=0 for row in records),report_only=True)
 
 
+def loader_progress_script(condition,label='CS2_LOADER_STAT'):
+    """Retain changed guest loader CPU/state counters during cold publication."""
+    return '''(
+ previous=''
+ while '''+condition+'''; do
+  current=''
+  for process in /proc/[0-9]*; do
+   [ "$(/bin/busybox cat "$process/comm" 2>/dev/null)" = image-link ] || continue
+   current="$current
+$(/bin/busybox cat "$process/stat" 2>/dev/null)"
+  done
+  if [ "$current" != "$previous" ]; then
+   /bin/busybox printf '''+"'"+label+'''%s\\n' "$current" > /dev/console
+   previous=$current
+  fi
+  /bin/busybox sleep 5
+ done
+) &
+'''
+
+
 def guest_program_snapshot(program_id=None, jit_details=False):
     """Read upstream BPF program run counters; this neither loads nor executes code."""
     import ctypes as C
