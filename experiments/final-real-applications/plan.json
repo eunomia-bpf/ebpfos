@@ -627,7 +627,7 @@
       "group": "heavy",
       "memory_gib": 40,
       "priority": 10,
-      "status": "1998 removed before start; use retained full ext4 discovery when ready, then submit independent scope-control preparation",
+      "status": "1998 removed before start; prepare independently with the direct-root reader after the whole-component job, since an ext4-root catalog excludes scheduling/timer roots",
       "requires": [
         "04-isolation-restored.marker",
         "restored Source inventory/modules and generic compiler inputs"
@@ -644,9 +644,7 @@
         "--source-prefix",
         "/kernel/time/",
         "--out",
-        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
-        "--discovery-input",
-        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/discovery/full-catalog.json"
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop"
       ],
       "dry_run_argv": [
         "python3",

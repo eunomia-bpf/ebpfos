@@ -56,10 +56,11 @@ def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None)
             stream = reader.stdout
             capture = None
             if not discovery_input:
-                # Keep the compiler's complete raw discovery, before selecting
-                # a subsystem; later subsystem jobs can read this same result.
+                # The reader receives the roots before materializing groups.
+                # This raw output is complete for those roots, not for other
+                # subsystems. Older full-catalog inputs remain readable above.
                 capture = processes.enter_context(subprocess.Popen(
-                    ['tee', str(out/'full-catalog.json')], stdin=stream, stdout=subprocess.PIPE, stderr=log))
+                    ['tee', str(out/'root-catalog.json')], stdin=stream, stdout=subprocess.PIPE, stderr=log))
                 stream.close()
                 stream = capture.stdout
             with subprocess.Popen(['jq', '-nc', '--stream', '--slurpfile', 'wanted', str(selected), SUBSYSTEM_QUERY],
