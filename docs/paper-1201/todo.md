@@ -48,6 +48,33 @@
 
     进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json）。保留证据修正完成 e6b6256bbc（实现 ab88255508，测试为rebase前ef920de28a）：逐版读取 M10 1812、case2 1814/1815/1833/1861–1863 与普通 verifier1905–1909、map_create2018–2021/2034–2037 的已提交记录及 producer/BTF 信息。原28份报告保留，修正报告在 retained-review-20261123：M10 16份为8 discharged/152 open，case2 10份为8/92，map_create 2份为4/16；总计20 discharged/260 open，54个协议/判定子前提discharged，另有2个frame-overrun代码判定refuted（完整scope策略义务仍open）。每版十项义务均列出具体缺失记录；M10右侧baseline与candidate对应问题单列。job1170主机控制59/59、job1171重算28份均rc0；make -n及两worker CC/LD/AR均0/0/0。指定 safety 段及 numbers.tex 已按此修正。条目15保留证据部分完成；整项仍OPEN，仅余整个ext4/virtio-net实际报告。STOP。
 
+19. 放宽只给原函数（operator 11-23："verifier 放过了 4 个注入的错误版本……我觉得我们是不是得有一些边界的约定和标记什么的?"，"通过 aoontation 保证一些放宽对源码合理但是新的实际上并不放宽? 无论如何不能重新编译."）。做成独立检查步骤，只报告，不接入 pipeline。什么都不重编，也不跑 producer，输入全部是已保留的对象。
+    - 事实：case study 2 被放过的四个版本，各自去掉了原函数的一个前提：
+      - 内存错误版删掉 `xa_is_value` 判断；
+      - 标量版把值条目当指针解引用；
+      - 未初始化版读了没写过的栈槽；
+      - 逻辑错误版把 `xas_reload` 复查挪到 `folio_try_get` 之前。
+
+      原函数里这些前提成立，所以对原函数放宽是合理的；新版本继承了放宽，却没有继承前提。
+    - 逐点来源：
+      - 冻结 verifier 在 log level 15 下逐条写出 "relies on verifier option A–D"（verifier.c）和 E 的说明（states.c）。
+      - 原函数和新版本各做一次 verify-only 加载（方法同 experiments/verifier/census-option-reliance-20261122），把每条说明对到指令、源码行和 BTF 访问路径。
+      - 新版本的每条说明，都要在原函数里找到同一位置、同一访问路径、同样守卫条件下的对应说明；对应不上的位置按 stock 规则处理，记为检查器拒绝，并写明是哪条放宽、哪一行。
+    - F：先查证冻结内核是否按 bpf_ebpfos_field_access 声明逐字段检查写入。
+      - 如果是，新版本只声明原函数源码写过的字段，由内核自己执行；
+      - 如果不是，由检查器从字节码算出写集合，和原函数比较。
+    - 未初始化栈：privileged 加载时，stock verifier 允许读未初始化的栈（allow_uninit_stack）。检查器在字节码上做栈槽初始化分析，新版本里出现原函数没有的未初始化读，记为拒绝。
+    - 边界约定（标记）：
+      - 每个函数一张约定表，放在镜像之外的数据文件里，内容包括：参数和返回值的非空、值条目标记、引用获取与释放的配对（如 folio_try_get / folio_put）、E 依赖的重试协议、可写的共享数据。
+      - 来源是原镜像的 verifier 记录，以及 Linux 源码里已有的标注（__rcu、__must_hold、__acquires、__releases、__counted_by、lockdep_assert_held 等）；只读源码，不重编。
+      - 新版本要满足约定表；新版本要改约定，必须显式写一条新约定，由检查器报告。
+    - 判定数字：
+      - (a) case study 2 五个版本，各自的检查器结论；
+      - (b) 误拒，分别数出多少通过：原函数对自己（census 抽样 2,098 个）、M10 四个组件、case study 1 的 cap_mmap_addr 和 sk_alloc 版本、修好的 map_create、真实修复对里的修复后版本（以修复前版本为原函数）；
+      - (c) 逻辑错误：只有破坏了约定表里的协议或引用配对才会被拦住，按实际结果写。
+    - Linux bug（operator："我们自己在 verify 的时候会发现 linux 内核的 bug 吗?"）：在真实修复对上比较修复前后的逐点说明，数出修复改动的行上有说明出现或消失的对数，再写出这些位置各是什么。
+    - 论文：safety.tex 里"改动版本"那一段和 case study 2 的 verdict 句，写入检查器的数字，数字进 numbers.tex。
+
 ## coordinator
 
 16. 摘要、引言的措辞（operator 11-23："干嘛等我/??"，coordinator 自己定）：

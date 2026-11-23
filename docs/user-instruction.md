@@ -2104,3 +2104,9 @@ Recorded 2026-11-23 about 05:45 UTC, on the title and OSDI-style abstract the co
 > 通知一下那个 lane, 改名
 
 Applied: the system is named eBPF OS. USECASE (phobos-vt, the one running lane) got the order in its resume-msg.md: `\sys` in docs/paper-1201/draft/main.tex becomes eBPF OS, and the placeholder-name sentence in docs/paper-1201/draft/README.md becomes the name. docs/paper stays as it is (decision cbdeff13d0).
+
+Recorded 2026-11-23 about 05:55 UTC, on case study 2's normal-verifier verdicts (the memory-error, scalar-as-pointer, uninitialized-slot and logic-error versions verified; the frame overrun refused):
+
+> 1. verifier 放过了 4 个注入的错误版本（内存错误、标量当指针、未初始化、逻辑错误），只拦住了栈帧越界。我觉得我们是不是得有一些边界的约定和标记什么的? 你想想? 以及我们自己在 verify 的时候会发现 linux 内核的 bug 吗? 另外? verify 能不能继续思考一下如何完善? 比如可以收紧一些或者通过 aoontation 保证一些放宽对源码合理但是新的实际上并不放宽? 无论如何不能重新编译.
+
+Applied: todo item 19 in docs/paper-1201/todo.md, for VERIFY (will). A relaxation that the original function's source justifies stays with the original's sites; a new or changed site of a new version gets the stock rule unless a boundary contract covers it. The boundary contracts are a data table outside the image, read from the image's verifier records and Linux's own source annotations. The same per-site notes, compared before and after each of the real-fix pairs, answer whether the verification points at Linux bugs. Report only, outside the pipeline, like item 14. Nothing is rebuilt and no producer runs: the frozen verifier already writes named option A–D notes per instruction (kernel/bpf/verifier.c) and option E notes (kernel/bpf/states.c) at log level 15, and every input is a retained prepared object.
