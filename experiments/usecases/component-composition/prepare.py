@@ -538,8 +538,10 @@ def diagnose_register_abi(tree, unit, functions, out):
     if original.exists():
         shutil.copyfile(original, source)
     else:
-        with source.open('wb') as stream:
-            subprocess.run(['zstd', '-dc', str(original)+'.zst'], stdout=stream, check=True)
+        from tools.aot.outputs import restore_retained
+        retained = source.with_name(source.name+'.zst')
+        shutil.copyfile(str(original)+'.zst', retained)
+        restore_retained([source],out/'restoration',jobs=os.cpu_count() or 1)
     projected = out/'source-register-abi.bc'
     promoted = out/'source-argpromotion.bc'
     run(out, 'source-register-abi', [str(HOME/'llvm-bpf/bin/native-source-names'),
