@@ -1,0 +1,14 @@
+{
+  "tested_source": "09f5c5724b",
+  "controls": {"job": "1184", "trial": "1795419240618320408", "returncode": 0, "passed": 107, "CC": 0, "LD": 0, "AR": 0},
+  "review": {"job": "1185", "trial": "1795419241066774206", "returncode": 0, "versions": 12, "CC": 0, "LD": 0, "AR": 0},
+  "make_n": {
+    "command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-08",
+    "recipe": "python3 verifier/tools/componentizer/effects/test_loader.py --reader .build/verifier/source-effects --checker .build/verifier/contract/contract --out results/loader-obligations/site-controls-08",
+    "returncode": 0, "CC": 0, "LD": 0, "AR": 0
+  },
+  "replay_jobs": [2085, 2086, 2088, 2089],
+  "raw_review": "results/loader-obligations/site-real-review-05/run-0",
+  "raw_controls": "results/loader-obligations/site-controls-08",
+  "boundary": "Retained KVM load evidence, host reporting and host controls are separate; no producer or compilation."
+}
