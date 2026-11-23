@@ -1,0 +1,5 @@
+image,section,generic_bytes,specialized_bytes,byte_identical
+native,.text,4184,4168,False
+native,component/shmem_file_splice_read,1352,1352,False
+aot,.text,4184,4168,False
+aot,component/shmem_file_splice_read,1352,1352,False

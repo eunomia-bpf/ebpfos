@@ -1,0 +1,7 @@
+{
+  "requests": 994872,
+  "byte_mismatches": 0,
+  "arms": 2,
+  "witness_rows": 8,
+  "scope": "Four nginx workers, four clients and 32 persistent connections with one leased data request per serving worker. Timed phases exclude debugger pauses. Per-class latency includes HTTP and separately records worker-lease/move cost. Finite sequential phase ratios on a shared host are observations rather than causal speedup estimates."
+}

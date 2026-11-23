@@ -1,0 +1,5 @@
+image,phase,returncode,linked_operations,restored_operations,actual_verified,actual_trusted
+native,generic,0,1,1,0,1
+native,specialized,0,1,1,0,1
+aot,generic,0,1,1,0,1
+aot,specialized,0,1,1,0,1
