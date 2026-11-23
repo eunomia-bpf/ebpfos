@@ -64,5 +64,35 @@
     "job": "2046",
     "receipt": "/workspaces/store/queue/job-2046/trials/1795410380942890712/receipt.json",
     "reason": "Omit unrelated per-function JSON rows while retaining all FunctionOwners graph facts; same component selection."
+  },
+  "replacement": {
+    "command": [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--config",
+      "experiments/final-real-applications/component-variant.json",
+      "--source-prefix",
+      "/fs/ext4/",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4",
+      "--source-prefix",
+      "/mm/filemap.c",
+      "--releases",
+      "v6.16",
+      "v7.0.9",
+      "v7.2-rc1",
+      "v7.1.4",
+      "--wait-for",
+      "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+      "--reader",
+      "/workspaces/store/trees/edit-loop-native/compiler/link-units"
+    ],
+    "dry_run_returncode": 0,
+    "dry_run_log": "results/dry-direct-root-ext4-replacement-20261123.log",
+    "status": "prepared;2025 stays running until final candidate catalog matches",
+    "preserve_old_discovery": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/discovery-2025-full-at-cancel",
+    "reader_install": "Replace the tree compiler/link-units from the existing host build only after matching the retained component table; preserve raw data."
   }
 }
