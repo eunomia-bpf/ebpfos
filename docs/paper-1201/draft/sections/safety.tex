@@ -6,7 +6,7 @@
 ``Verified'' is still weaker than unconditional memory safety. The verifier log names, for each verified function, which of six options it relies on:
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item[A.] Reads through kernel-typed pointers use stock fault-handled loads, so whether a read hits a live object follows the source.
+\item[A.] Reads through kernel-typed pointers stay plain loads, as in the native build, so whether a read hits a live object follows the source.
 \item[B.] A pointer that the source dereferences directly is treated as valid and trusted, under the source's own invariant.
 \item[C.] Indirect calls whose target set stays open keep the original call, and their targets stay outside the proof.
 \item[D.] Per-CPU accesses are typed, but the current CPU and preemption state follow the source's discipline.
