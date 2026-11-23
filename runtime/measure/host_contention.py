@@ -67,6 +67,10 @@ def guest_program_snapshot(program_id=None, jit_details=False):
                     functions=C.create_string_buffer(info.nr_func_info*info.func_info_rec_size)
                     info.ksyms=C.addressof(addresses);info.func_lens=C.addressof(lengths)
                     info.func_info=C.addressof(functions)
+                    # Size discovery returns counts for unrelated optional
+                    # arrays too. Request only the three buffers supplied.
+                    info.jited_len=info.xlated_len=info.nr_map_ids=0
+                    info.nr_line_info=info.nr_jited_line_info=info.nr_tags=0
                     if call(15,request)<0:
                         row['jit_info_error']=C.get_errno()
                     else:
