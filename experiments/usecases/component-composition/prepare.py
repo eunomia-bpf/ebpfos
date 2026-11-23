@@ -469,7 +469,9 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             (out/phase/'native.json').write_text(json.dumps(native, indent=2)+'\n')
         texts[phase] = executable_sections(entries)
         for index, path in enumerate(sorted({entry['object'] for entry in entries})):
-            run(folder, 'disassembly-'+str(index), ['llvm-objdump-18', '-dr', path])
+            with Path(path).open('rb') as stream:compressed=stream.read(2)==b'\x1f\x8b'
+            run(folder,'disassembly-'+str(index),['llvm-objdump-18','-dr','-' if compressed else path],
+                input=gzip.decompress(Path(path).read_bytes()) if compressed else None)
         results[phase] = dict(entries=len(entries), objects=len(texts[phase]), native=native,
             code_bytes=sum(len(code) for obj in texts[phase] for code in obj.values()),
             package=str(out/phase/'files.json'),producer_failures=

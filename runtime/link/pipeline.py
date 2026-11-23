@@ -99,7 +99,7 @@ def emit(directory, source, output, *, codegen, environment=None, name='codegen'
     return result
 
 
-def run(directory, name, command, *, environment=None, backend=False, success_codes=(0,), cwd=None):
+def run(directory, name, command, *, environment=None, backend=False, success_codes=(0,), cwd=None,input=None):
     directory = Path(directory)
     with stage(directory, name):
         command = list(map(str, command))
@@ -110,7 +110,7 @@ def run(directory, name, command, *, environment=None, backend=False, success_co
             if previous is not None:
                 log.write((json.dumps(dict(event='previous-command',command=previous))+'\n').encode())
             log.write((json.dumps(dict(event='start',command=command))+'\n').encode());log.flush()
-            result = profiled_run(command, env={**os.environ, **(environment or {})},
+            result = profiled_run(command,input=input,env={**os.environ, **(environment or {})},
                                     stdout=log, stderr=subprocess.STDOUT, cwd=cwd)
             log.write((json.dumps(dict(event='end',returncode=result.returncode))+'\n').encode())
         return command_result(result.returncode, command, backend=backend,

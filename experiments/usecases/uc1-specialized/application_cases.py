@@ -1403,6 +1403,17 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
         script = script.replace('echo "$publication_status" > /output/publication.rc\n',
             'echo "$publication_status" > /output/publication.rc\necho go > /output/clients-go\n', 1)
         hold = hold.replace('set -eu\n', 'set -eu\nbb=/bin/busybox\n'+clients, 1)
+        if getattr(a,'capture_loader',False):
+            from experiments.perf.attribution.applications import loader_capture_files,loader_capture_command
+            files.update(loader_capture_files(a.tree,package,out))
+            files['measure-observations.py']=ROOT/'runtime/measure/host_contention.py'
+            def capture(moment):
+                command=loader_capture_command(package.parent.name,a.image,a.run,moment,
+                    '/output/publication.json').rstrip('\n')
+                return ('( set +e\n'+command+'\nstatus=$?\necho "$status" > /output/capture-'+moment+'.rc\n)\n')
+            script=script.replace(publication,capture('before')+publication,1)
+            script=script.replace('publication_status=$?\n','publication_status=$?\n'+capture('rollback'),1)
+            hold=hold.replace('set -eu\n','set -eu\n'+capture('live'),1)
         (out/'case4-hold.sh').write_text(hold)
         subprocess.run(['sh', '-n', out/'case4-hold.sh'], check=True)
     if a.switch_diagnostic:
@@ -1474,6 +1485,7 @@ exit "$status"
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
                     diagnostic=a.switch_diagnostic,
+                    loader_capture=bool(getattr(a,'capture_loader',False)),
                     preloaded=a.preload_switch,
                     activation=('scope publication before server creation' if getattr(a,'scope_from_start',False) else
                                 'same warmed servers; timed clients and compilation start after global publication' if a.switch_global else
@@ -1884,6 +1896,8 @@ def argument_parser():
                    help='publish the package globally after service warmups; start timed clients and compilation while live')
     p.add_argument('--switch-diagnostic', action='store_true',
                    help='untimed diagnostic: retain existing phase and loader output on the serial console')
+    p.add_argument('--capture-loader',action='store_true',
+                   help='read existing before/live/rollback inventories during a global component run')
     p.add_argument('--switch-observer', type=Path,
                    help='existing observer module compatible with the selected image; file-only diagnostic builds none')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
