@@ -1,0 +1,11 @@
+item,column,expected,matching,phases
+same continuing processes,same_processes,True,16,16
+published body observed,execution_observed,True,16,16
+one witnessed body in spanning phase,bodies_recorded,1,16,16
+witnessed body agrees with phase,in_flight_body_matches_phase,True,16,16
+operation brackets publication,in_flight_at_publication,True,16,16
+other scope executions,other_task_executions,0,16,16
+deferred completion,deferred_completed,True,16,16
+cross-scope shared data read,shared_object_read_across_cgroups,True,16,16
+publication,linked_entries,1,16,16
+restoration,restored_entries,1,16,16

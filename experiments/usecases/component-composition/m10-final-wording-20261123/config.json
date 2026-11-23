@@ -1,0 +1,8 @@
+{
+  "job": "1812",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "source": "experiments/usecases/component-composition/scoped-20261121.csv",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/components/four-scoped-20261121T074006",
+  "guest": false,
+  "build": false
+}
