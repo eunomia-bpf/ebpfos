@@ -78,7 +78,7 @@ def publish(source, target):
     return True
 
 
-def compress_retained(paths, result, *, jobs, level=3, recompress=False):
+def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='zstd',keep_name=False):
     """Change unused intermediates to zstd representations; retain every byte."""
     from concurrent.futures import ThreadPoolExecutor
     result=Path(result);result.mkdir(parents=True,exist_ok=True)
@@ -110,25 +110,30 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False):
             written=library.ZSTD_decompress(decoded,len(decoded),data,len(data))
             if library.ZSTD_isError(written):raise RuntimeError('libzstd decompression error: '+str(path))
             data=decoded.raw[:written]
-        buffer=C.create_string_buffer(library.ZSTD_compressBound(len(data)))
-        compressed=library.ZSTD_compress(buffer,len(buffer),data,len(data),level)
-        if library.ZSTD_isError(compressed):raise RuntimeError('libzstd compression error: '+str(path))
-        with temporary.open('wb') as stream:
-            stream.write(buffer.raw[:compressed])
-        destination=path if recompress else path.with_name(path.name+'.zst')
-        if not recompress and destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
+        if codec=='gzip':
+            import gzip
+            packed=gzip.compress(data,compresslevel=level,mtime=0)
+            temporary.write_bytes(packed);compressed=len(packed)
+        else:
+            buffer=C.create_string_buffer(library.ZSTD_compressBound(len(data)))
+            compressed=library.ZSTD_compress(buffer,len(buffer),data,len(data),level)
+            if library.ZSTD_isError(compressed):raise RuntimeError('libzstd compression error: '+str(path))
+            with temporary.open('wb') as stream:stream.write(buffer.raw[:compressed])
+        in_place=recompress or keep_name
+        destination=path if in_place else path.with_name(path.name+'.zst')
+        if not in_place and destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
             destination=path.with_name(path.name+'.'+str(time.time_ns())+'.zst')
         # Replacement retains the full raw data in its compressed format;
         # no source/output deletion command is used.
         os.replace(temporary,path)
-        if not recompress:path.rename(destination)
+        if not in_place:path.rename(destination)
         records=[dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)]
         for alias in group[1:]:
-            retained=alias if recompress else alias.with_name(alias.name+'.zst')
-            if not recompress and retained.exists() and not filecmp.cmp(destination,retained,shallow=False):
+            retained=alias if in_place else alias.with_name(alias.name+'.zst')
+            if not in_place and retained.exists() and not filecmp.cmp(destination,retained,shallow=False):
                 retained=alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst')
             share(destination,alias)
-            if not recompress:alias.rename(retained)
+            if not in_place:alias.rename(retained)
             records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
                 after_bytes=compressed,shares=str(destination)))
         return records

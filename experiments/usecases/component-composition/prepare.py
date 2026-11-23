@@ -489,6 +489,7 @@ def main():
     parser.add_argument('--estimated-additional-gib',type=float,help='record the estimate made from retained preparation sizes')
     parser.add_argument('--retain-intermediates',action='store_true',help='compress unused IR after each completed TU/component; keep every final load input')
     parser.add_argument('--recompress-root',type=Path,help='recompress completed retained zstd data at level19 in place, preserving decoded bytes')
+    parser.add_argument('--retain-source-objects',type=Path,help='gzip completed unbound ELF objects in place; existing ELF readers already accept gzip')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
@@ -508,6 +509,31 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.retain_source_objects:
+        from tools.aot.outputs import compress_retained
+        paths=[];opened=set()
+        # A paused producer can still own a partially written object. Retain
+        # completed files only; do not replace any process's open inode.
+        for process in Path('/proc').iterdir():
+            if not process.name.isdigit():continue
+            try:
+                for fd in (process/'fd').iterdir():
+                    try:
+                        target=fd.resolve()
+                        if target.is_relative_to(args.retain_source_objects):
+                            status=fd.stat();opened.add((status.st_dev,status.st_ino))
+                    except OSError:pass
+            except OSError:pass
+        for path in args.retain_source_objects.rglob('*.o'):
+            status=path.stat()
+            if (status.st_dev,status.st_ino)in opened:continue
+            with path.open('rb') as stream:magic=stream.read(4)
+            if magic==b'\x7fELF':paths.append(path)
+        if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(p.stat().st_size for p in paths),
+            codec='gzip',level=1,keep_name=True,build=False)))
+        else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count()or 1,
+            codec='gzip',level=1,keep_name=True)))
+        return
     if args.recompress_root:
         from tools.aot.outputs import compress_retained
         paths=sorted(args.recompress_root.rglob('*.zst'))

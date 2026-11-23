@@ -23,15 +23,24 @@ as built. Each command had a successful dry run.
 
 Both receipts return zero with zero publication/restoration errors and zero
 pipeline findings. Both application windows pass, with zero HTTP connection
-errors and zero continuity failures. The actual tier is trusted: the receipt's
+errors and zero continuity failures. A subsequent phase readback finds that
+every timed client bin is `before`: cold load/publication took longer than
+the original 30-second client window. Thus these requests do not demonstrate
+traffic during live or rollback. Publication/restoration succeeded later,
+but their concurrent-traffic and performance requirement remains open.
+The actual tier is trusted: the receipt's
 per-function verified labels do not replace execution_tier or load flags.
 Full receipts are transported as *-tx-1-1.json.gz for independent review.
 
-Five successfully loaded entries have no resident target binding and were
+Five successfully loaded entries have no attempted target binding and were
 not published: virtnet_cpu_dead, virtnet_cpu_online, virtnet_cpu_down_prep,
 virtio_net_driver_init and its init stub. unpublished.csv retains them on
-both images. Consequently these runs establish 96 live entry replacements,
-not publication of all 101 produced entries.
+both images. The earlier attribution of all five to absent resident code
+is withdrawn: the three CPU callbacks exist in Native ELF text and BTF
+(111669/111672/111670), but catalog entry_bindings is empty and the producer
+sets text_target=false. The two initialization entries are in init text.
+These runs establish 96 entry replacements, not the driver's entire call
+surface including CPU hotplug and initialization.
 
 Selected/peer maximum response gaps over the complete window are
 181.367/183.547 ms Native and 59.968/74.387 ms AOT. They are application

@@ -1,4 +1,4 @@
-"""CS2 workload readiness over real virtio NICs; no driver upgrade is executed."""
+"""Continuous HTTP/Redis traffic over real virtio NICs and component versions."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
@@ -7,7 +7,9 @@ import http.client
 import json
 import math
 import os
+import re
 import shlex
+import shutil
 from pathlib import Path
 import socket
 import statistics
@@ -89,7 +91,8 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             if client.command('PING') != b'PONG': raise ValueError('Redis warmup failed')
         barrier.wait(timeout=30)
         previous = time.perf_counter_ns()
-        while not stop.is_set() and time.monotonic() < window['end']:
+        observations=[]
+        while not stop.is_set() and (window.get('continuous') or time.monotonic() < window['end']):
             start = time.perf_counter_ns()
             if kind == 'http':
                 client.request('GET', '/', headers={'Connection':'keep-alive'})
@@ -104,10 +107,23 @@ def worker(kind, side, port, index, barrier, window, stop, out):
                 if client.command('SET', key, value) != b'OK': raise ValueError('Redis SET failed')
                 result['expected'][key] = value
             done = time.perf_counter_ns()
+            if window.get('measured_window'):observations.append((start,done))
             bucket = int((time.monotonic()-window['start']))
             result['buckets'].setdefault(bucket, []).append(done-start)
             result['max_response_gap_ns'] = max(result['max_response_gap_ns'], done-previous)
             previous = done; result['requests'] += 1
+        if window.get('measured_window'):
+            result['total_requests']=result['requests'];result['buckets']={}
+            begin=window.get('measured_start',float('inf'));end=window.get('measured_end',0)
+            timed=[(start,done)for start,done in observations if begin<=start/1e9 and done/1e9<=end]
+            result['requests']=len(timed)
+            result['max_response_gap_ns']=max((right[1]-left[1]for left,right in zip(timed,timed[1:])),default=0)
+            for start,done in timed:
+                bucket=int(done/1e9-begin);result['buckets'].setdefault(bucket,[]).append(done-start)
+            result['requests_after_rollback']=sum(done/1e9>=window.get('rollback_at',float('inf'))for start,done in observations)
+            raw=out/f'latencies-{kind}-{side}-{index}.json.gz'
+            raw.write_bytes(gzip.compress(json.dumps(observations).encode()))
+            result['raw_latencies']=raw.name
         if kind == 'redis':
             result['replicas_acknowledging'] = client.command('WAIT', 1, 10000)
             if result['replicas_acknowledging'] != 1: raise ValueError('replica did not acknowledge writes')
@@ -122,7 +138,8 @@ def worker(kind, side, port, index, barrier, window, stop, out):
     return result
 
 
-def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None):
+def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None,
+                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5):
     replica_log = (out/'replica.log').open('wb')
     replica = subprocess.Popen([str(applications/'redis-server'),'--bind','127.0.0.1','--port',str(ports['replica']),
         '--save','','--appendonly','no','--replicaof','127.0.0.1',str(ports['redis']),
@@ -148,7 +165,7 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             time.sleep(.1)
         if not ready: raise RuntimeError('replica startup/synchronization failed')
         before = info(master, 'stats'); replication_before = info(slave, 'replication')
-        window = {}
+        window = dict(measured_window=measured_window,continuous=measured_window)
         def start_window():
             start = time.monotonic(); window.update(start=start, end=start+seconds)
             if started_callback:
@@ -164,6 +181,25 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                 startup_error = repr(error)
                 window.setdefault('start', time.monotonic())
                 window.setdefault('end', window['start'])
+            if measured_window and startup_error is None:
+                warm_started=window['start']
+                while not stop.is_set():
+                    live=next((e for e in phase_events or [] if e['phase']=='live'),None)
+                    if live or (not expect_live and time.monotonic()>=warm_started+5):break
+                    time.sleep(.01)
+                if not stop.is_set():
+                    begin=live['host_monotonic']if expect_live else time.monotonic()
+                    window.update(start=begin,measured_start=begin,measured_end=begin+seconds)
+                    while not stop.is_set() and time.monotonic()<begin+seconds:time.sleep(.01)
+                    if measurement_finished:measurement_finished()
+                    if expect_live:
+                        while not stop.is_set():
+                            rollback=next((e for e in phase_events or [] if e['phase']=='rollback'),None)
+                            if rollback:window['rollback_at']=rollback['host_monotonic'];break
+                            time.sleep(.01)
+                    finish=time.monotonic()+post_seconds
+                    while not stop.is_set() and time.monotonic()<finish:time.sleep(.01)
+                window.update(continuous=False,end=time.monotonic())
             results = [f.result() for f in futures]
         after = info(master, 'stats'); replication_after = info(slave, 'replication')
         expected = {k:v for r in results for k,v in r['expected'].items()}
@@ -205,6 +241,7 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             late_completions=sum(len(v) for key,v in timeline.items() if key[2]>=seconds), keys_checked=len(keys), mismatched_keys=mismatches,
             replication_sync_delta=sync_delta, replica_before=replication_before, replica_after=replication_after,
             http_continuity_failures=sum(bool(r['errors']) for r in results if r['kind']=='http'))
+        if measured_window:report['measurement_window']=window
         (out/'host-results.json').write_text(json.dumps(report,indent=2)+'\n')
         return report
     finally:
@@ -267,6 +304,7 @@ while :; do
  case "$1" in
  CS2_WORKLOAD_START) $bb touch /output/host-load-active ;;
  CS2_NETWORK_FINISH) $bb touch /output/host-finished ;;
+ CS2_MEASUREMENT_DONE) $bb touch /output/measurement-done ;;
  CS2_WITNESS_GO) $bb touch /output/witness-go-$2-$3 ;;
  CS2_WITNESS_RELEASE) $bb touch /output/witness-release-$2-$3 ;;
  esac
@@ -280,7 +318,8 @@ echo baseline-complete > /output/complete
 '''
 
 
-def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False):
+def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False,
+                       measured_window=False):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     return f'''
 (
@@ -302,7 +341,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
     $bb mkdir -p "$group"
     scope="--cgroup $group"
    fi
-   /image-link --result /output/tx-$round-$rule.json --jit-metadata $scope "$plan" -- \
+   {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata $scope "$plan" -- \
     $bb sh -c '/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done' sh "$round" "$rule" \
     > /output/link-$round-$rule.log 2>&1 &
    pids="$pids $!"
@@ -318,6 +357,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
   echo "$live" > /output/live-rules-$round
   snapshot live-$round
   echo "CS2_SWITCH live $round $live" > /dev/console
+  {'while [ ! -f /output/measurement-done ]; do $bb sleep .01; done' if measured_window else ':'}
   if [ {int(diagnostic)} -eq 1 ]; then
    for rule in $($bb seq 1 {rules}); do $bb cat /output/link-$round-$rule.log > /dev/console; done
   fi
@@ -385,12 +425,108 @@ done
             'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
     if a.package:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic))
+            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window))
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
     else:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
                               '$bb touch /output/upgrade-done\necho CS2_NETWORK_READY > /dev/console')
     return observed_launch(script)
+
+
+def switch_syscall_times(out):
+    """Read the frozen loader's observed link-create and link-close durations."""
+    rows=[]
+    for path in sorted((out/'guest').glob('switch-syscalls-*.log.gz')):
+        active=set()
+        for line in gzip.decompress(path.read_bytes()).decode(errors='replace').splitlines():
+            timing=re.search(r'<([0-9.]+)>\s*$',line)
+            if not timing:continue
+            created=re.search(r'bpf\(BPF_LINK_CREATE,.*\)\s*=\s*(\d+)',line)
+            closed=re.search(r'close\((\d+)\)\s*=\s*0',line)
+            if created:
+                fd=int(created[1]);active.add(fd);operation='publish'
+            elif closed and int(closed[1])in active:
+                fd=int(closed[1]);active.remove(fd);operation='detach'
+            else:continue
+            rows.append(dict(file=path.name,operation=operation,fd=fd,
+                wall_seconds=float(timing[1]),raw=line))
+    (out/'switch-syscalls.json').write_text(json.dumps(rows,indent=2)+'\n')
+    return rows
+
+
+def paired_window_result(out,image,cycle,variant,returncode):
+    row=dict(image=image,cycle=cycle,variant=variant,returncode=returncode,raw=str(out))
+    path=out/'result.json.gz'
+    if not path.exists():return row
+    result=json.loads(gzip.decompress(path.read_bytes()))
+    host=json.loads((out/'host-results.json').read_text())
+    context=json.loads((out/'contention.json').read_text())
+    row.update(passed=result['passed'],upgrade_executed=result['upgrade_executed'],host_load1_max=context.get('host_load1_max'),
+        keys_checked=host['keys_checked'],mismatched_keys=len(host['mismatched_keys']),
+        measurement_start=host['measurement_window'].get('measured_start'),
+        measurement_end=host['measurement_window'].get('measured_end'),
+        linked_entries=sum(t['receipt']['linked_entries']for t in result['transactions']),
+        restored_entries=sum(t['receipt']['restored_entries']for t in result['transactions']),
+        receipt_returncodes=json.dumps([t['receipt']['returncode']for t in result['transactions']]),
+        publication_errors=sum(t['receipt']['publication_error']for t in result['transactions']),
+        restoration_errors=sum(t['receipt']['restoration_error']for t in result['transactions']),
+        pipeline_findings=sum(t['receipt']['pipeline_bugs']for t in result['transactions']))
+    with (out/'timeline.csv').open()as stream:
+        phases={}
+        for value in csv.DictReader(stream):phases[value['phase']]=phases.get(value['phase'],0)+1
+    row['measured_phases']=json.dumps(phases,sort_keys=True)
+    for kind,side in (('http','selected'),('http','peer'),('redis','selected')):
+        clients=[r for r in host['connections']if r['kind']==kind and r['side']==side]
+        values=[]
+        for client in clients:
+            saved=json.loads(gzip.decompress((out/f"worker-{kind}-{side}-{client['worker']}.json.gz").read_bytes()))
+            values.extend(value for bucket in saved['buckets'].values()for value in bucket)
+        values.sort();prefix=kind+'_'+side
+        row[prefix+'_requests']=sum(r['requests']for r in clients)
+        row[prefix+'_rps']=row[prefix+'_requests']/host['seconds']
+        row[prefix+'_p99_ms']=values[max(0,math.ceil(.99*len(values))-1)]/1e6 if values else None
+        row[prefix+'_max_gap_ms']=max((r['max_response_gap_ns']for r in clients),default=0)/1e6
+        row[prefix+'_post_rollback_requests']=sum(r.get('requests_after_rollback',0)for r in clients)
+    timings=switch_syscall_times(out)
+    for operation in ('publish','detach'):
+        values=[r['wall_seconds']for r in timings if r['operation']==operation]
+        row[operation+'_syscall_max_ms']=max(values)*1000 if values else None
+        row[operation+'_syscall_count']=len(values)
+    return row
+
+
+def run_pairs(a):
+    """Alternate original-image and upstream windows on one fixed image."""
+    out=a.tree/'raw/driver-upgrade'/a.run
+    commands=[]
+    for cycle in range(a.pairs):
+        for variant in (('image','upstream')if cycle%2==0 else('upstream','image')):
+            run=a.run+f'/pair-{cycle:02d}-{variant}'
+            command=[sys.executable,str(Path(__file__).resolve()),'--tree',str(a.tree),
+                '--applications',str(a.applications),'--run',run,'--image',a.image,
+                '--seconds',str(a.seconds),'--cpus',a.cpus,'--memory-mib',str(a.memory_mib),
+                '--switch-rounds','1','--switch-wait',str(a.switch_wait),
+                '--switch-hold',str(a.switch_hold),'--measured-window']
+            if a.map_create_package:command+=['--map-create-package',str(a.map_create_package)]
+            if variant=='upstream':command+=['--package',str(a.package)]
+            commands.append(dict(cycle=cycle,variant=variant,run=run,argv=command))
+    if a.dry_run:
+        print(json.dumps(dict(image=a.image,pairs=a.pairs,arms=len(commands),seconds=a.seconds,
+            commands=commands,image_build=False,compile=False)));return
+    out.mkdir(parents=True,exist_ok=True)
+    (out/'plan.json').write_text(json.dumps(commands,indent=2)+'\n')
+    rows=[]
+    for plan in commands:
+        with (out/f"pair-{plan['cycle']:02d}-{plan['variant']}.worker.log").open('a')as log:
+            rc=subprocess.run(plan['argv'],stdout=log,stderr=subprocess.STDOUT).returncode
+        row=paired_window_result(a.tree/'raw/driver-upgrade'/plan['run'],a.image,plan['cycle'],plan['variant'],rc)
+        rows.append(row)
+        fields=list(dict.fromkeys(key for r in rows for key in r))
+        with (out/'windows.csv').open('w')as stream:
+            writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+        print(json.dumps(row),flush=True)
+    print(json.dumps(dict(image=a.image,pairs=a.pairs,arms=len(rows),
+        completed=sum(r.get('returncode')==0 for r in rows),raw=str(out))))
 
 
 def main():
@@ -417,8 +553,11 @@ def main():
     parser.add_argument('--map-create-package',type=Path,
         help='hold the retained approved one-line map_create version during this arm')
     parser.add_argument('--memory-mib', type=int, default=2048)
+    parser.add_argument('--measured-window',action='store_true',help='keep traffic across cold load and rollback; measure thirty seconds after live')
+    parser.add_argument('--pairs',type=int,default=0,help='alternating original-image/upstream windows per image')
     parser.add_argument('--dry-run', action='store_true')
     a=parser.parse_args()
+    if a.pairs:return run_pairs(a)
     if a.dry_run:
         script=configured_launch(a)
         subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
@@ -435,6 +574,10 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(require_static_binary,[a.applications/n for n in names]))
     files={'usr/local/bin/'+n:a.applications/n for n in names}
     files.update(measurement_files(a.tree,out))
+    if a.measured_window and a.package:
+        from experiments.perf.attribution.applications import runtime_dependencies
+        tracing={'usr/local/bin/strace':Path(shutil.which('strace'))}
+        files.update(tracing);files.update(runtime_dependencies(tracing,()))
     script=configured_launch(a)
     if a.package:
         from tools.toolchain import HOME
@@ -512,7 +655,10 @@ def main():
             def run():
                 def notify_started():
                     process.stdin.write(b'CS2_WORKLOAD_START\n');process.stdin.flush()
-                try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started)
+                def finish_window():
+                    process.stdin.write(b'CS2_MEASUREMENT_DONE\n');process.stdin.flush()
+                try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started,
+                    a.measured_window,bool(a.package),finish_window,a.switch_hold)
                 except Exception as error:
                     state['error']=repr(error); (out/'host-error.json').write_text(json.dumps(state)+'\n')
                 finally:
@@ -574,8 +720,12 @@ def main():
                 untimed_body_observer=a.witness,
                 passed=True,raw=str(out),devices=devices,
                 host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
-    (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
-    print(json.dumps(result))
+    if a.measured_window:
+        (out/'result.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
+        print(json.dumps({key:result[key]for key in ('passed','baseline_only','upgrade_executed','raw')}))
+    else:
+        (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result))
 
 
 if __name__=='__main__': main()

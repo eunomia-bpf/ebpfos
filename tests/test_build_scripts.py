@@ -220,6 +220,13 @@ def _component_contract_arguments(root):
     restored=unused.with_name('alias.bc')
     restore_retained([restored],retained/'decoded',jobs=2)
     assert restored.read_bytes()==b'unused composed Source'
+    import gzip
+    object_data=retained/'retained-object.o';object_data.write_bytes(b'complete compiler object bytes')
+    object_alias=retained/'retained-alias.o';share(object_data,object_alias)
+    compress_retained([object_data,object_alias],retained/'gzip-object',jobs=2,
+        codec='gzip',level=1,keep_name=True)
+    assert gzip.decompress(object_data.read_bytes())==b'complete compiler object bytes'
+    assert object_data.stat().st_ino==object_alias.stat().st_ino
     original=canonical.read_bytes()
     unused.write_bytes(b'a different compiler product')
     compress_retained([unused],retained/'changed-retention',jobs=2)
