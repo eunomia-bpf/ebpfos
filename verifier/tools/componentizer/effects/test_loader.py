@@ -260,6 +260,20 @@ def controls(out, *, reader=None, checker=None):
         assert Path(comparisons[0]["evidence"]).is_file()
         rows.append(dict(case="new-component-differential-image-contract-cli", result="pass", detail="real source reference comes from image state, with an empty replaced-version list"))
     rows.extend(receipt_controls(out / "receipts"))
+    from verifier.tools.componentizer.effects.sites import notes, replay
+    n = notes("func#0 relies on verifier option C; name='entry'\n"
+              "; source expression\n7: (79) r1 = *(u64 *)(r2 +0)\n"
+              "func#0 relies on verifier option A; name='entry'\n")
+    assert n[0]["instruction_index"] is None
+    assert n[1]["instruction_index"] == 7 and n[1]["source_comment"] == "source expression"
+    rows.append(dict(case="site-note-printed-instruction", result="pass", detail="startup has no PC; event keeps actual printed PC and source comment"))
+    assert n[1]["emitter_coverage"] == "first use per subprogram"
+    assert notes("8: (79) r1 = *(u64 *)(r2 +0)\n") == []
+    rows.append(dict(case="site-note-deduplicated-coverage", result="pass", detail="missing repeated A note supplies no negative site evidence"))
+    missing = replay(dict(requests=[dict(id="absent", files=str(out / "absent-files.json"), functions=["entry"])]),
+                     out, out / "replay", "aot", dry_run=True)
+    assert missing["status"] == "inputs_unavailable" and not missing["guest"] and not missing["build"]
+    rows.append(dict(case="site-replay-absent-package", result="pass", detail="exact missing input reported; no build or guest"))
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()

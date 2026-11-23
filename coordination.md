@@ -1,5 +1,17 @@
 # will verify tree
 
+VERIFY item19 step1 handoff (2026-11-23): replay original plus five retained
+filemap_get_entry packages at log15, verify-only, using existing
+combine_load_files and tools.aot.export syscall-loader. No producer/build.
+USECASE commands and exact requested raw/ELF/BTF records are in
+experiments/obligations/site-provenance-20261123/handoff.md.
+Both image arms use retained objects,6144MiB/4vCPU/4loadworkers/60CPU seconds.
+Five candidate packages are absent on will; USECASE runs these on phobos-vt
+and publishes evidence through Git. VERIFY continues the independent
+bytecode/provenance implementation. A notes are deduplicated per subprogram;
+absence of a repeated note is not absence of a later use. Frozen c642 field
+access ABI has no executable consumer, so F uses bytecode write-set comparison.
+
 VERIFY 2026-11-23 retained-evidence correction complete e6b6256bbc
 (reader ab88255508; tested before rebase as ef920de28a): 28 preserved package/image/scope reports now20
 discharged/260open, with54 discharged protocol/code subpremises and two

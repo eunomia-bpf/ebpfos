@@ -2367,6 +2367,11 @@ The same command's retained-evidence mode uses
 [receipts.py](../verifier/tools/componentizer/effects/receipts.py) to select
 committed transaction/verdict rows by explicit package and cohort, retain
 protocol subpremises, and batch reports; it performs no image operations.
+Standalone site evidence for item19 lives in
+[sites.py](../verifier/tools/componentizer/effects/sites.py). It reuses
+combine_load_files and the unchanged normal-load syscall logger to replay
+retained packages at level15, preserving per-note attribution limits.
+It is invoked manually and is outside the product pipeline.
 
 Standalone effects cache selection lives in
 [contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded

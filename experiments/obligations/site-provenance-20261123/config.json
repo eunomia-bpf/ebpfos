@@ -1,0 +1,49 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "original",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "memerr",
+      "files": "{tree}/raw/components/case2-memerr-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "scalar",
+      "files": "{tree}/raw/components/case2-scalar-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "frame-overrun",
+      "files": "{tree}/raw/components/case2-frame-overrun-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "uninit-slot",
+      "files": "{tree}/raw/components/case2-uninit-slot-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "logic",
+      "files": "{tree}/raw/components/case2-logic-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "method": "existing census-option-reliance-20261122 method:6144MiB/4vCPU/4load workers/60CPU seconds/16MiB log; no producer"
+}

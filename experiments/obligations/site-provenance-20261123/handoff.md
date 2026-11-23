@@ -1,0 +1,40 @@
+# Retained site replay handoff
+
+Item19 step1 selects the original and all five retained filemap_get_entry
+packages through existing combine_load_files. It preserves object/frame paths
+and groups different field-authority sidecars separately. Object bytes/BTF
+stay intact. Existing export --verify-only --syscall-loader prepares the
+original load arguments and changes logging only, at level15.
+
+USECASE runs on phobos-vt, where the five retained candidate maps exist.
+For each arm (native and aot), use the following command first with --dry-run,
+then through the existing queue (--kvm --lane USECASE --memory-gib12):
+```
+python3 -m verifier.tools.componentizer.effects.sites replay --config experiments/obligations/site-provenance-20261123/config.json --out /workspaces/store/trees/edit-loop-native/raw/site-provenance-20261123 --image native
+```
+Change --image to aot for the other arm. Then collect:
+```
+python3 -m verifier.tools.componentizer.effects.sites collect --out /workspaces/store/trees/edit-loop-native/raw/site-provenance-20261123
+```
+
+Publish through Git replay.json, selected inputs/plan-*/origins.json and
+files.json/image.tsv, each verdict/verifications.json (gzip is fine), notes.json.
+Retain original objects and raw guest/run/verbose attempts. Also export the
+selected retained ELF objects (data, not regenerated), or their existing
+full numeric instruction/relocation/BTF/BTF.ext dumps and native-sequence
+descriptors, to map submitted program indices to source/BTF access paths.
+Record image metadata, job/trial, rc, CLI previews and workerCC/LD/AR0/0/0.
+ENOSPC, ambiguous captures and absent inputs stay open. No producer runs.
+
+The parser records the most recent printed instruction and source comment for
+each emitted note. This is an attribution candidate, not a complete site map.
+Frozen note_probe_read_scope emits A once per subprogram; later uses need
+reconstruction from complete instruction/state history and submitted BTF
+correspondence. Startup notes can lack a PC. Complete sampled option sets
+do not imply complete site lists.
+
+F source finding on pinned c6426300d8: git grep across kernel/ and include/
+finds ebpfos_field_access only in include/uapi/linux/bpf.h (struct and load
+ABI fields), with no executable kernel consumer. Those declarations do not
+enforce per-field write sets. Item19's fallback is standalone bytecode write
+comparison; the kernel stays frozen.
