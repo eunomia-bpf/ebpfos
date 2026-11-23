@@ -280,7 +280,7 @@ echo baseline-complete > /output/complete
 '''
 
 
-def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function=''):
+def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     return f'''
 (
@@ -318,6 +318,9 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
   echo "$live" > /output/live-rules-$round
   snapshot live-$round
   echo "CS2_SWITCH live $round $live" > /dev/console
+  if [ {int(diagnostic)} -eq 1 ]; then
+   for rule in $($bb seq 1 {rules}); do $bb cat /output/link-$round-$rule.log > /dev/console; done
+  fi
   if [ {int(witness)} -eq 1 ]; then
    for rule in $($bb seq 1 {rules}); do
     while IFS="$($bb printf '\\t')" read -r kind program id address length identity rc; do
@@ -382,7 +385,7 @@ done
             'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
     if a.package:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function))
+            'echo CS2_NETWORK_READY > /dev/console\n'+publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic))
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
     else:
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
@@ -411,6 +414,8 @@ def main():
     parser.add_argument('--witness-function', default='')
     parser.add_argument('--publication-diagnostic',action='store_true',
         help='untimed all-vCPU PC observations at the live boundary')
+    parser.add_argument('--map-create-package',type=Path,
+        help='hold the retained approved one-line map_create version during this arm')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--dry-run', action='store_true')
     a=parser.parse_args()
@@ -437,6 +442,10 @@ def main():
         for prefix,package in (('switch',a.package),('peer-switch',a.peer_package)):
             if package:
                 files.update({prefix+'/'+name:Path(source) for name,source in json.loads((package/'files.json').read_text()).items()})
+    if a.map_create_package:
+        from importlib import import_module
+        case=import_module('experiments.usecases.uc1-specialized.application_cases')
+        script=case.with_map_create_version(a,out,files,script)
     (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
     record_inputs(a.tree,out,4,extra=[Path(__file__),out/'launch.sh',*files.values()])
