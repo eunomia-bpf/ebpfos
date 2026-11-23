@@ -740,8 +740,9 @@ def identity_results(out,tree,run):
         diagnostic=next((line for line in reversed(text.splitlines()) if 'mismatch:' in line),text[-300:])
         classified[diagnostic]+=1
         details.append(dict(component=record['component'],members=len(record['members']),diagnostic=diagnostic,raw=str(path)))
-    write_csv(out/'classes.csv',[dict(diagnostic=k,components=v) for k,v in classified.most_common()])
-    write_csv(out/'failures.csv',details)
+    write_csv(out/'classes.csv',[dict(diagnostic=k,components=v) for k,v in classified.most_common()],
+              ['diagnostic','components'])
+    write_csv(out/'failures.csv',details,['component','members','diagnostic','raw'])
     return dict(controls=len(rows),current=rows[-1],scope='Image release through the candidate selection/frontend '
         'and unchanged composition comparisons. Residual identity refusals are candidate-path issues; '
         'they are not evidence of an upstream release difference.')

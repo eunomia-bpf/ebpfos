@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import time
+import urllib.request
 
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -42,10 +44,38 @@ def packages(extra=()):
     return found
 
 
-def assemble(out, wine=False):
+def agent_sources(root,out):
+    """Pinned public application sources; guest builds, never host builds."""
+    archives=out/'source-archives';archives.mkdir(exist_ok=True)
+    sources=[dict(name='llvm',version='18.1.8',
+        url='https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/llvm-project-18.1.8.src.tar.xz',
+        archive='llvm-project-18.1.8.src.tar.xz',prefix='llvm-project-18.1.8.src',members=['llvm','cmake']),
+        dict(name='minimist',version='1.2.8',
+        url='https://github.com/minimistjs/minimist/archive/refs/tags/v1.2.8.tar.gz',
+        archive='minimist-1.2.8.tar.gz',prefix='minimist-1.2.8',members=[])]
+    def prepare(record):
+        archive=archives/record['archive'];destination=root/'src'/record['name']
+        if not archive.exists():
+            partial=archive.with_name(archive.name+'.partial')
+            with urllib.request.urlopen(record['url']) as response,partial.open('wb') as stream:
+                shutil.copyfileobj(response,stream)
+            partial.replace(archive)
+        destination.mkdir(parents=True,exist_ok=True)
+        command=['tar','-xf',str(archive),'-C',str(destination),'--strip-components=1']
+        if archive.name.endswith('.xz'):command[1:1]=['--use-compress-program=xz -T0']
+        command += [record['prefix']+'/'+name for name in record['members']]
+        with (out/(record['name']+'-extract.log')).open('a') as log:
+            subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+        return dict(record,path=str(destination),archive_bytes=archive.stat().st_size)
+    with ThreadPoolExecutor(max_workers=len(sources)) as pool:return list(pool.map(prepare,sources))
+
+
+def assemble(out, wine=False, agent=False):
     out.mkdir(parents=True,exist_ok=True)
     root=out/'root';root.mkdir(exist_ok=True)
-    selected=packages()
+    previous=out/'manifest.json'
+    if previous.exists():shutil.copyfile(previous,out/('manifest-before-'+str(time.time_ns())+'.json'))
+    selected=packages(['g++','cmake','ninja-build','nodejs','npm','node-tape'] if agent else [])
     def listing(package):
         return subprocess.check_output(['dpkg-query','-L',package],text=True).splitlines()
     files=set()
@@ -74,10 +104,11 @@ def assemble(out, wine=False):
         path=root/name
         if not path.exists() and not path.is_symlink():path.symlink_to(target)
     archive=out/'wine-packages';archive.mkdir(exist_ok=True)
-    if wine:
+    if wine or agent:
         with (out/'wine-download.log').open('a') as log:
             command=['apt-get','--download-only','--yes','--no-install-recommends',
-                '-o','Dir::Cache::archives='+str(archive.resolve()),'install','wine64']
+                '-o','Dir::Cache::archives='+str(archive.resolve()),'install',
+                *(['wine64'] if wine else []),*(['linux-tools-generic'] if agent else [])]
             result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
             if result.returncode:
                 subprocess.run(['apt-get','update'],stdout=log,stderr=subprocess.STDOUT,check=True)
@@ -122,11 +153,13 @@ def assemble(out, wine=False):
             data=source.read_bytes()
             destination.write_bytes(data[:64]+b'Wine builtin DLL'+bytes(16)+data[96:])
     source=root/'src/kernel-tools'
-    names=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'ls-files','--',*SOURCES],text=True).splitlines()
+    paths=SOURCES+(['tools/lib/api','tools/lib/subcmd'] if agent else [])
+    names=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'ls-files','--',*paths],text=True).splitlines()
     def source_copy(name):
         target=source/name;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(ROOT/'kernel'/name,target,follow_symlinks=True)
     with ThreadPoolExecutor() as pool:list(pool.map(source_copy,names))
+    additional_sources=agent_sources(root,out) if agent else []
     for name in ['tmp','proc','dev','sys','output','etc','build']:(root/name).mkdir(exist_ok=True)
     (root/'tmp').chmod(0o1777)
     (root/'etc/passwd').write_text('root:x:0:0:root:/root:/bin/sh\nnobody:x:65534:65534:nobody:/tmp:/bin/sh\n')
@@ -135,10 +168,10 @@ def assemble(out, wine=False):
     (root/'etc/nsswitch.conf').write_text('passwd: files\ngroup: files\nhosts: files dns\n')
     image=out/'workload-data.ext4'
     with (out/'format.log').open('a') as log:
-        subprocess.run(['/usr/sbin/mke2fs','-q','-t','ext4','-F','-d',str(root),str(image),'4G'],stdout=log,stderr=subprocess.STDOUT,check=True)
+        subprocess.run(['/usr/sbin/mke2fs','-q','-t','ext4','-F','-d',str(root),str(image),'8G' if agent else '4G'],stdout=log,stderr=subprocess.STDOUT,check=True)
     result=dict(disk=str(image),packages=selected,installed_files=len(mapped),source_files=len(names),
         source='tracked userland libbpf and tools build/include support only; no kernel boot/source checkout',
-        wine=wine,host_compilation=False,kernel_build=False)
+        wine=wine,agent=agent,additional_sources=additional_sources,host_compilation=False,kernel_build=False)
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(disk=str(image),installed_files=len(mapped),source_files=len(names),wine=wine)))
 
@@ -147,7 +180,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--wine',action='store_true')
+    parser.add_argument('--agent-workloads',action='store_true')
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
-    if args.dry_run:print(json.dumps(dict(packages=PACKAGES,source_paths=SOURCES,wine=args.wine,host_compilation=False,boot_image_build=False)))
-    else:assemble(args.out,args.wine)
+    if args.dry_run:print(json.dumps(dict(packages=PACKAGES,source_paths=SOURCES,wine=args.wine,
+        agent=args.agent_workloads,host_compilation=False,boot_image_build=False)))
+    else:assemble(args.out,args.wine,args.agent_workloads)

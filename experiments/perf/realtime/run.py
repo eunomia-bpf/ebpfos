@@ -143,7 +143,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
-    publication_rips,publication_records,publication_errors=[],[],[]
+    publication_rips,publication_records,publication_errors=[],[],{}
     publication_worker=None;publication_lines=bytearray()
     serial = bytearray()
     scheduler = HostSchedulingTrace(output, config['host_cpus']) if host_scheduler_trace else None
@@ -439,12 +439,6 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     script = script.replace('@MANAGER@', manager)
-    if config.get('map_create_package'):
-        from importlib import import_module
-        from types import SimpleNamespace
-        case=import_module('experiments.usecases.uc1-specialized.application_cases')
-        script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(config['map_create_package'])),
-                                             output,files,script)
     if config.get('publication_diagnostic') and bind:
         plan=Path(json.loads((Path(config['loop_package'])/'files.json').read_text())['image.tsv'])
         config=dict(config,publication_sample_last=plan.read_text().splitlines()[0].split('\t')[1])
@@ -456,6 +450,12 @@ echo $? > /output/stress.rc
             '/output/database.txt','/output/controller-manager.txt')
         script=script.replace(' echo CASE_REALTIME_START',begin+'\n echo CASE_REALTIME_START')
         script=script.replace(' echo CASE_REALTIME_END',' echo CASE_REALTIME_END\n'+case.JIT_END)
+    if config.get('map_create_package'):
+        from importlib import import_module
+        from types import SimpleNamespace
+        case=import_module('experiments.usecases.uc1-specialized.application_cases')
+        script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(config['map_create_package'])),
+                                             output,files,script)
     if prepare_only:
         subprocess.run(['sh','-n'],input=script,text=True,check=True)
         (output/'launch.sh').write_text(script)
