@@ -31,8 +31,15 @@ USECASE next retained-data handoff for item19(b)/(c):
   through Git. Also export the retained plan as data. VERIFY handles source
   diff alignment and note deltas; ordinary rejection/import failures remain
   separately visible. Every job records make-n and CC/LD/AR0/0/0.
-VERIFY continues the self-comparison and real-fix reader support while these
-retained records are gathered; item19(b)/(c) remain open.
+VERIFY follow-up tooling is ready in d5964c8108: self-config.json reads1971
+directly; legitimate-config/review select seven retained changed entries and
+their originals per image with per-function source tables; real-fixes-config/
+review reuse retained requests and report changed-line note deltas for all103
+requested pairs. All commands and raw roots are in handoff.md.1192 passes113
+controls,1191 keeps1185's12 statuses/failure classes; workers/make-n CC/LD/AR
+all0/0/0. The only remaining item19(b)/(c) work needs those retained phobos
+results through Git. VERIFY stops now and resumes when that evidence arrives;
+no wait-only turns or additional producer/rebuild are needed.
 
 VERIFY item19 step1 handoff (2026-11-23): replay original plus five retained
 filemap_get_entry packages at log15, verify-only, using existing

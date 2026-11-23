@@ -74,3 +74,23 @@ above, with the uninit artifact discrepancy explicit. Item19(a), F source
 inspection and the first source-derived boundary table are reported. The
 2098-entry original-self population, legitimate replacement families and
 real-fix changed-line note deltas still need their retained inputs/replays.
+
+Follow-up tooling is ready in d5964c8108. The original-self reader uses
+1971's existing diagnostics and actual selected ELF/BTF; incomplete verbose
+logs stay distinct from normal controls. The real-fix replay reuses the
+existing retained request selector, preserving each pair/half/TU variant and
+missing maps. Seven function tables record original source premises outside
+the image. The note-delta reader requires complete logs and unique source
+statements to align projected debug coordinates to actual fix lines; it
+counts requested pairs separately from TU variants. Missing source namespace,
+original capture or possible original-site correspondence remains open.
+
+Job1192/trial1795420221254850762 passes113 controls:59 package/receipt plus54
+site/bytecode/retained-reader controls, still the same pytest item. All worker
+and make-n CC/LD/AR counts are0/0/0. Job1187's missing-status regression and
+its raw failure are preserved;1188 passes after the fix. Real-record
+regression1191/trial1795420081018748051 returns0 and keeps1185's two accepted
+original comparisons, ten changed rejections and every rejection class.
+That run tested a13ff1c5da before rebase, published as1b0571065b. No new KVM
+run or image operation was performed here. Complete commands and exact
+retained data requests are in handoff.md; (b)/(c) counts remain pending.

@@ -1,0 +1,10 @@
+{
+  "tested_source": "d5964c8108",
+  "controls": {"job": "1192", "trial": "1795420221254850762", "returncode": 0, "passed": 113, "CC": 0, "LD": 0, "AR": 0},
+  "make_n": {"command": "make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/site-controls-14", "returncode": 0, "CC": 0, "LD": 0, "AR": 0},
+  "real_regression": {"job": "1191", "trial": "1795420081018748051", "tested_source_before_rebase": "a13ff1c5da", "published_source": "1b0571065b", "returncode": 0, "accepted_original_comparisons": 2, "rejected_changed_comparisons": 10, "failure_classes_equal_to_1185": true, "CC": 0, "LD": 0, "AR": 0},
+  "failed_intermediate_control": {"job": "1187", "trial": "1795419625067861695", "returncode": 1, "reason": "missing status field on absent replay inputs", "fixed_in": "04e1b9c2dd", "passing_replacement_job": 1188, "raw_preserved": true},
+  "raw_controls": "results/loader-obligations/site-controls-14",
+  "raw_regression": "results/loader-obligations/site-real-review-06/run-0",
+  "boundary": "Host reporting controls only; original-self2098, legitimate-family and real-fix results are pending retained phobos inputs. No producer, compilation, new guest, image or pipeline operation on VERIFY."
+}
