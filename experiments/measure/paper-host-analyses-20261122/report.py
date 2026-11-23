@@ -885,6 +885,13 @@ def component_application_results(out,tree,manifest):
             destination=out/(record['image']+'-'+name)
             if source.suffix=='.gz':shutil.copyfile(source,destination)
             else:destination.with_name(destination.name+'.gz').write_bytes(gzip.compress(source.read_bytes()))
+        segmented=result.get('within_boot')
+        if segmented:
+            for name in ('segments.csv','adjacent-pairs.csv','guest-adjacent-pairs.csv',
+                         'within-boot-summary.json','guest-segment-observations.json'):
+                source=root/name
+                if source.exists():shutil.copyfile(source,out/(record['image']+'-'+name))
+            (out/(record['image']+'-controller.json')).write_text(json.dumps(result['controller'],indent=2)+'\n')
         return rows,unpublished,applications,host,memory,dict(**identity,keys_checked=clients['keys_checked'],
             mismatched_keys=len(clients['mismatched_keys']),errors=len(clients['errors']),
             http_continuity_failures=clients['http_continuity_failures']),missing
@@ -894,7 +901,7 @@ def component_application_results(out,tree,manifest):
     write_csv(out/'host.csv',[result[3]for result in results])
     write_csv(out/'integrity.csv',[result[5]for result in results])
     return dict(arms=len(results),missing_extra_files=[p for result in results for p in result[6]],
-        scope='One real-application window per image; actual trusted tier, unpublished entries and host contention retained')
+        scope='Retained real-application windows; actual trusted tier, unpublished entries and host contention retained. Segmented arms export every segment and adjacent pair without treating overlapping pairs as independent replicates.')
 
 
 def site_export(out,tree,run,manifest=None):
