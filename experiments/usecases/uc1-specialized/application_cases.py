@@ -1617,6 +1617,8 @@ def switch_pairs(a):
             build=json.loads((raw/'build-metrics.json').read_text())
             row.update(build_seconds=build['wall_ns']/1e9,build_rc=build['returncode'],elf_rc=build['elf_returncode'],
                 pg_amcheck_rc=int(read(raw/'run','database-integrity.rc').strip()))
+            for phase in ('before-publication','published','before-withdraw','after-withdraw'):
+                row[phase+'_byte_rc']=int(read(raw/'run',phase+'.integrity-rc').strip())
             if receipt:
                 row.update({k:receipt[k]for k in ('linked_entries','restored_entries','linked_operations',
                     'restored_operations','publication_error','restoration_error','pipeline_bugs')})

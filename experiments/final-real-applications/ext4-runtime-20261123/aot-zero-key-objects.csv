@@ -1,0 +1,8 @@
+object_index,entry,missing_global,old_job,old_load_error,repair_class,aot_replay
+690,ext4_get_tree,ext4_percpu_param_init.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
+632,pagecache_init,pagecache_init.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
+607,init_once.20843,init_once.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
+456,ext4_register_sysfs,init_completion.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
+437,ext4_percpu_param_init,ext4_percpu_param_init.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
+378,ext4_mb_add_groupinfo,ext4_mb_add_groupinfo.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
+169,ext4_es_register_shrinker,ext4_es_register_shrinker.__key,2349,-2,unchanged Native callee unused-formal substitution before Source extraction; no invented global address,pending
