@@ -136,7 +136,7 @@ def extractor_products(tree, out, evidence, action):
         failed=sum(r.get('returncode',0)!=0 for r in records),evidence=str(evidence))))
 
 
-def release_units(tree, prefixes, releases, out, *, jobs):
+def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None):
     """Lower changed translation units before composing their shared closures."""
     from runtime.link.source_proposal import prepare as proposal
     from tools.common import thread_map
@@ -146,7 +146,7 @@ def release_units(tree, prefixes, releases, out, *, jobs):
                                   image_release=image_release, jobs=jobs)
     chosen = {path: next((r for r in rows if r['source_file'] == path and r['compiles'] == 'yes'),
                         next(r for r in rows if r['source_file'] == path)) for path in sources}
-    identity_path=out/'source-identities.json'
+    identity_path=source_identities or out/'source-identities.json'
     identities=json.loads(identity_path.read_text())['functions'] if identity_path.exists() else []
     def one(path):
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
@@ -291,12 +291,20 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
 def identity_candidate(tree,out,catalog,prefixes,config):
     """Run image text through the exact candidate frontend and compose path."""
     from runtime.link.image_source import compile_components
-    import shutil
+    import shutil,gzip,time
     tree=Path(tree).resolve();out.mkdir(parents=True,exist_ok=True)
     before=shutil.disk_usage(out)
+    started=time.time_ns()
+    previous=out/'identity-result.json'
+    if previous.exists():
+        saved=out/'previous-results'/str(started);saved.mkdir(parents=True,exist_ok=True)
+        for path in [previous,out/'compiler-identity/producer-failures.json']:
+            if path.exists():(saved/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
     image=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'rev-parse','HEAD'],text=True).strip()
     jobs=int(config.get('jobs') or os.cpu_count() or 1)
-    proposed=release_units(tree,prefixes,[image],out,jobs=jobs)
+    identities=out.parent/'source-identities.json'
+    proposed=release_units(tree,prefixes,[image],out,jobs=jobs,
+        source_identities=identities if identities.exists() else None)
     compiler=tree/'compiler'
     compile_components(catalog,None,out/'compiler-identity',units=proposed,linker=compiler/'linker',
         jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',packager=compiler/'native-component',
@@ -305,7 +313,7 @@ def identity_candidate(tree,out,catalog,prefixes,config):
     failures=json.loads((out/'compiler-identity/producer-failures.json').read_text())
     after=shutil.disk_usage(out)
     result=dict(image_release=image,components=len(catalog.list()),producer_failures=len(failures),
-        composed=len(list((out/'compiler-identity').glob('component-*/composition.json'))),
+        composed=sum(p.stat().st_mtime_ns>=started for p in (out/'compiler-identity').glob('component-*/composition.json')),
         scope='Same per-file release selection, frontend flags, unit extraction and compiled-unit linker; '
               'stop after the source-type comparison and retain successful composition bitcode as zstd.',
         estimated_incremental_bytes=8*1024**3,estimate_basis='retained candidate units plus zstd composed IR; '
