@@ -30,12 +30,12 @@
 5. case study 3：按作用域那组。→ case study 3 段。 进度：2077/trial1795413963418340900独立准备sched/time自身根的同源unroll4作用域control，仅供现有真实ROS2 arm；不称新RT算法，不复用ext4根目录，不重跑micro，等待所需组件包后提交真实应用两臂。
 6. case study 4：先查清 live 1832 替换 map_create 时为何返回 -524；再把修好的 map_create（`case BPF_MAP_TYPE_OPERATIONS:` 加回权限 switch）全局发布到冻结镜像上，然后跑 case study 4。→ case study 4 段。文件部分完成6297fca1af：EINVAL是当前包缺.maps marker造成userspace root0，并非kernel update；现有packager修复后Native2060/2061及AOT2066/2067完成真实三应用、operations发布恢复各1、40句柄快照/38字节比较通过，指定论文slot已纠正。AOT2062 syscall holder诊断成功（重用原单行Source IR，无C重编），正式2066/2067及control2064也全部完成；2070已投影6臂完整应用/host/内存/handle/bytes/control-call数据，全部CC/LD/AR0/0/0。按请求仍open：冻结CONFIG_IO_URING/EBPFOS_PLT未启用，actual BTF context64B缺请求字段，2065未进入guest；同函数体scope control亦不声称gain。条目保持未完成。
 7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。对照与论文完成f65ca35e26（LTP数据e345a1a264）：最终LTP214/214一致（含共同失败/跳过），bpf_stats已启用、完整staticAOT执行总数仍unknown；kselftest1976/reader2016也完成125/125一致（含共同失败/跳过/信号退出）；完整staticAOT执行总数的接口限制已记录，论文覆盖率位置已填。
-8. 负载下反复发布和回滚，检查四条保证：没有操作混用两个版本，另一作用域零次执行，延迟工作都完成。→ M10 段。
+8. 负载下反复发布和回滚，检查四条保证：没有操作混用两个版本，另一作用域零次执行，延迟工作都完成。→ M10 段。有限观测已完成（本轮报告m10-final-wording-20261123）：最终c642的1812已有16/16跨发布操作、单一witnessed body且匹配phase、peer执行0、deferred完成、pub/restore1/1；覆盖本条实测要求，保留trusted/有限硬件观测的界限，不再重跑。
 9. 规则 0、1、16 条的代价（真实应用）。→ M10 段的"代价"todo。完成68b38dc88f（数据59bd8d1644）：0/1/16规则×Native/AOT六臂全部结束、102次发布恢复成功；真实应用阶段吞吐与每秒bin尾延迟全保留，共享主机/单次窗口的因果限制已写明。
 10. A–F：抽样 2,098 个函数（1937），用直接加载器打开详细日志。→ eval.tex verify 段的 A–F todo。采样与论文记录完成 8e06b96e1e：2098 controls全匹配，2089完整日志、9溢出；A–E已报，冻结verifier无F emitter，F与零A–F记为unknown。
 11. 103 对真实修复前后的函数在最终 verifier 上的判定。→ 恢复 eval.tex 里被注释掉的那段，填入最终计数。完成 8e06b96e1e（206版本位全表，168实际TU variants，导入/未完成/缺输入保留unknown）。
 12. 反汇编核对（1961 已成功）：普通调用仍是直接调用，系统调用分派走 per-task 表。→ scope.tex"代价"段的 todo。完成 f66439a2ea（1961 静态反汇编；范围为列出的普通路径与实际 per-task 分派指令）。
-13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。
+13. 五个 case study 开头和引言里"每个 case study 一个结果"的 todo，在第 3–6 项完成后填。当前已填1/2/4/5已有数字（7boot、4accepted/1refused、38bytes、1368/2218份额），其余真实应用和scoped RT位置继续保留，未将静态份额写成container执行。
 
 ## VERIFY（will，11-22 10:35 起）
 
