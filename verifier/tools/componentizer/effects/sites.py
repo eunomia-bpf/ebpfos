@@ -552,6 +552,38 @@ def fix_note_totals(rows):
                 boundary='one requested pair per primary category; unresolved-variant set can overlap observed witnesses; emitted notes, not discovered bugs')
 
 
+def finding_causes(result, previous):
+    """Keep every formerly rejected/open comparison, with its actual evidence."""
+    rows = []
+    for old in previous['versions']:
+        if old['status'] == 'accepted':
+            continue
+        version = next(v for v in result['versions'] if (v['id'],v['image']) == (old['id'],old['image']))
+        program = next(p for p in result['programs'] if (p['id'],p['image']) == (old['id'],old['image']))
+        raw = next(v for v in read(program['verdict_file']) if (v['object'],v['program'],v['function']) ==
+                   tuple(program['origin'][key] for key in ('object','program','function')))
+        diagnostic, context, pc = raw.get('first_diagnostic'), None, None
+        for line in raw.get('diagnostic','').splitlines():
+            if line.startswith(';'):
+                context = line[1:].strip()
+            match = re.match(r'^\s*(\d+): \([\da-fA-F]{2}\)', line)
+            if match:
+                pc = int(match[1])
+            if diagnostic and line.strip() == diagnostic:
+                break
+        stock = [f for f in version['failures'] if f['kind'].startswith('normal_verifier')]
+        changed = [f for f in version['failures'] if not f['kind'].startswith('normal_verifier')]
+        rows.append(dict(id=old['id'],image=old['image'],previous=old['status'],status=version['status'],
+            cause_class='stock_refusal' if stock else 'changed_premise' if changed else
+                        'matching_limit_fixed' if version['status']=='accepted' else 'unresolved_evidence_or_model',
+            normal_verdict=program['verdict'],normal_instruction=raw.get('instruction',pc),
+            normal_source=context,normal_rule=raw.get('first_error_class'),normal_reason=diagnostic,
+            changed_premises=changed,remaining_open=version['pending'],
+            input_error=program.get('comparison_input_error'),
+            boundary='stock refusal, changed premise and unresolved matching/evidence are separate causes; source facts do not establish a new kernel defect'))
+    return rows
+
+
 def compare_sites(before, after, contracts=None, *, identical=False):
     """Report inheritance policy; a rejection is not a pipeline decision.
 
@@ -754,7 +786,7 @@ def review(out, contracts, deliveries=None):
 def write_review(destination, result):
     """Publish compact row tables alongside the complete evidence report."""
     (destination / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
-    for name, rows in [('versions', result['versions']), ('fix_note_deltas', result.get('fix_note_deltas', []))] + [
+    for name, rows in [('versions', result['versions']), ('finding_causes', result.get('finding_causes', [])), ('fix_note_deltas', result.get('fix_note_deltas', []))] + [
             (name, [dict(image=p['image'], id=p['id'], **row) for p in result.get('programs', [])
                     for row in p.get(name, [])])
             for name in ('sites', 'writes', 'stack_reads', 'return_views', 'protocol_events', 'protocol_witnesses')]:
