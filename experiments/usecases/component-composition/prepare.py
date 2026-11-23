@@ -397,12 +397,16 @@ def main():
         roots=[args.tree/'raw/final-real-components'/name for name in ('ext4','loop')]
         paths=[]
         for root in roots:
+            required=set()
+            for record in root.rglob('entries.json'):
+                for entry in json.loads(record.read_text()):
+                    required.update(Path(entry[key]) for key in ('load_ir','ir') if entry.get(key))
             for name in ('compiler-baseline','compiler-candidate','baseline','candidate'):
                 for parent in ([root/name/'source',root/name] if args.compress_unbound_objects else [root/name/'source']):
                     for folder in parent.glob('component-*'):
-                        paths.extend(p for p in folder.iterdir() if p.is_file() and not p.is_symlink() and
+                        paths.extend(p for p in folder.iterdir() if p.is_file() and not p.is_symlink() and p not in required and
                             (p.name=='component-0.o' if args.compress_unbound_objects else
-                             (p.name.endswith('.package.bc') or p.name=='lowered.bc' or
+                             (p.name.endswith(('.package.bc','.load.bc')) or p.name=='lowered.bc' or
                               (p.name.startswith('transformed-') and p.suffix=='.bc'))))
         if args.dry_run:
             print(json.dumps(dict(files=len(paths),bytes=sum(p.stat().st_size for p in paths),
