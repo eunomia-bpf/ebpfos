@@ -590,10 +590,14 @@ def request_results(out, tree, manifest):
                     actual_verified=receipt['loaded_programs']['verified'],actual_trusted=receipt['loaded_programs']['trusted']))
         path=tree/'raw/usecase-applications'/record['witness_run']/'witness.json'
         if path.exists():
+            registers=json.loads(path.with_name('registers.json').read_text())
+            rcx=next(row for row in registers['order'] if row[0]=='rcx')
             for row in json.loads(path.read_text()):
                 witness.append(dict(image=record['image'],phase=row['phase'],program_id=row['program_id'],
                     hardware_hit=row.get('hardware_hit'),task_comm=row.get('task_comm'),task_pid=row.get('task_pid'),
-                    completed=row.get('guest_completed'),error=row.get('observer_error'),raw=str(path)))
+                    completed=row.get('guest_completed'),error=row.get('observer_error'),
+                    length_argument=int.from_bytes(bytes.fromhex(row['registers_reply'][rcx[2]*2:(rcx[2]+rcx[3])*2]),'little')
+                        if row.get('hardware_hit') else None,raw=str(path)))
         return rows,receipts,witness
     with thread_map(arm,plan['arms']) as values:observed=list(values)
     rows=[row for value in observed for row in value[0]]
