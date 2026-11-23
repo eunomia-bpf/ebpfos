@@ -92,6 +92,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
             assert not any(argument.startswith('FUNCTION_EVENTS=')
                            for argv in (outer, inner) for argument in argv)
         dry = subprocess.check_output(['make', '-n', '-f', ROOT/'tools/aot/tree.mk',
+            '--eval=record-only:;@$(MEASUREMENT_COMMAND) --dry-run',
             'T='+str(tree), 'OUT='+str(tmp_path/'dry-records'), 'IMAGE_TARGETS=record-only',
             *([assignment] if assignment else []), 'image'], cwd=ROOT, text=True)
         arguments = shlex.split(dry)
