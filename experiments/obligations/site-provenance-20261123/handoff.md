@@ -29,6 +29,18 @@ the retained plan. Raw import failures, ordinary refusals, ENOSPC and missing
 halves remain distinct. Source-fix diffs and emitted-note deltas are read on
 VERIFY. Every job records CC/LD/AR0/0/0 and an existing CLI/make-n preview.
 
+The corresponding report configurations are legitimate-review.json and
+real-fixes-review.json; their raw roots are respectively
+raw/site-legitimate-20261123 and raw/site-real-fixes-20261123. Pass each to
+the existing obligations --config command. Relocate the root/deliveries as
+data when exporting through Git. The legitimate file selects one external
+original-source table per function. The real-fix file also reads all103
+requests from pairs.csv and emits fix_note_deltas.csv plus pair-level totals.
+Unique complete source statements join projected debug coordinates to actual
+Git diff lines; ambiguous/empty text and incomplete logs remain open. A TU
+variant is never an additional requested fix. The emitted-note delta counts
+are observations, not independently discovered Linux defects.
+
 Item19 step1 selects the original and all five retained filemap_get_entry
 packages through existing combine_load_files. It preserves object/frame paths
 and groups different field-authority sidecars separately. Object bytes/BTF

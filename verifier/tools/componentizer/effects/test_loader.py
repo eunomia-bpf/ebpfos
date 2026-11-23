@@ -374,7 +374,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -395,6 +395,10 @@ def provenance_controls():
     assert source_path('/project/old/source/mm/unit.c',{'mm/unit.c'}) == 'mm/unit.c'
     assert source_path('/project/old/source/mm/unit.c',{'other.c'}) == '/project/old/source/mm/unit.c'
     rows.append(dict(case='site-source-path-namespace',result='pass',detail='producer source prefix is normalized only to an existing Git path'))
+    totals = fix_note_totals([dict(pair=1,status='observed',added=[1]),dict(pair=1,status='open'),dict(pair=2,status='open'),dict(pair=3,status='observed')])
+    assert totals['requested_pairs'] == 3 and totals['observed_delta_pairs'] == ['1']
+    assert totals['open_pairs'] == ['2'] and totals['observed_zero_pairs'] == ['3'] and totals['pairs_with_unresolved_variants'] == ['1','2']
+    rows.append(dict(case='site-fix-pair-versus-variant-count',result='pass',detail='TU variants share one requested pair; unresolved variants remain explicit beside observed witnesses'))
     site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
                 guards=[['nonnull', 'arg1']], option='B', operation_term=None)

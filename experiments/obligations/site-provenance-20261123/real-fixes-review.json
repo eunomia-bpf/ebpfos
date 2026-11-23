@@ -1,0 +1,6 @@
+{
+  "site_review": {
+    "root": "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-20261123",
+    "fix_pairs": "../../usecases/uc2-agent-self-change/real-bugs/pairs.csv"
+  }
+}

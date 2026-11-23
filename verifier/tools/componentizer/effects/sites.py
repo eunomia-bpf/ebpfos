@@ -539,6 +539,19 @@ def fix_note_deltas(result, pairs_path, kernel):
     return deltas + missing
 
 
+def fix_note_totals(rows):
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(str(row['pair']), []).append(row)
+    positive = {pair for pair, variants in grouped.items() if any(
+        row['status'] == 'observed' and (row.get('added') or row.get('removed')) for row in variants)}
+    zero = {pair for pair, variants in grouped.items() if pair not in positive and all(row['status'] == 'observed' for row in variants)}
+    return dict(requested_pairs=len(grouped), observed_delta_pairs=sorted(positive),
+                observed_zero_pairs=sorted(zero), open_pairs=sorted(set(grouped) - positive - zero),
+                pairs_with_unresolved_variants=sorted(pair for pair, variants in grouped.items() if any(row['status'] != 'observed' for row in variants)),
+                boundary='one requested pair per primary category; unresolved-variant set can overlap observed witnesses; emitted notes, not discovered bugs')
+
+
 def compare_sites(before, after, contracts=None, *, identical=False):
     """Report inheritance policy; a rejection is not a pipeline decision.
 
