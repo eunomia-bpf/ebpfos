@@ -55,5 +55,32 @@
       "scope": "focused measurement I/O control"
     }
   ],
-  "result_path": "experiments/obligations/site-provenance-20261123/retained-2085-2086"
+  "result_path": "experiments/obligations/site-provenance-20261123/retained-2085-2086",
+  "load_buffer_followup": {
+    "jobs": [
+      {
+        "image": "native",
+        "job": "2088",
+        "returncode": 0,
+        "CC": 0,
+        "LD": 0,
+        "AR": 0,
+        "raw": "/workspaces/store/queue/job-2088/trials/1795414760282714703"
+      },
+      {
+        "image": "aot",
+        "job": "2089",
+        "returncode": 0,
+        "CC": 0,
+        "LD": 0,
+        "AR": 0,
+        "raw": "/workspaces/store/queue/job-2089/trials/1795414761063750546"
+      }
+    ],
+    "output": "experiments/obligations/site-provenance-20261123/load-buffers-2088-2089",
+    "dry_run_returncodes": [
+      0,
+      0
+    ]
+  }
 }

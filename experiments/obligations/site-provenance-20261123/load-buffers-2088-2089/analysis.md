@@ -1,0 +1,7 @@
+# Actual submitted buffer delivery
+
+VERIFY's site-load adapter (b32e2ed695, dated November23 in the job record) was integrated after2085/2086 had completed. Its follow-up explicitly requests the copied submitted instruction/function/line/native-sequence buffers and program BTF. Jobs2088 Native and2089 AOT use that adapter on the same six retained objects and fixed6144MiB/4vCPU/4workers/60CPU-second/log15/16MiB settings. No producer or build runs. CLI previews return0; both worker CC/LD/AR=0/0/0.
+
+All12 unambiguous site-inputs-attempt captures contain exact instruction bytes, function/line tables and program BTF; BTF errors0. Buffers are observed after the ordinary logger has copied the unchanged exporter's load arguments. Observation leaves each syscall input intact. results.csv records the byte counts and source object per capture. Full original ELF objects and origin/plan maps are already delivered in ../retained-2085-2086, so they are reused rather than regenerated here.
+
+Verdicts agree with2085/2086: each image original plus four changed versions verify with complete logs; frame-overrun returnsENOSPC/incomplete at the fixed verbose bound, while its ordinary exporter control rejects-13. This follow-up adds exact submitted-bytecode data; it does not establish checker acceptance, complete option site maps, or execution safety. Raw guests remain in TREE/raw/site-provenance-buffers-20261123. VERIFY owns the independent stack/write/provenance results and its designated paper slot.

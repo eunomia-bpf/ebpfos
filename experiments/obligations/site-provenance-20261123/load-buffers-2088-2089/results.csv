@@ -1,0 +1,13 @@
+image,version,object,program,insn_count,insn_bytes,func_info_bytes,line_info_bytes,btf_bytes,btf_error,native_sequence_bytes,field_access_bytes,capture
+native,2,part-0002/object-0.o,filemap_get_entry,67,536,8,416,4366,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/native/site-inputs-attempt-000003.json.gz
+native,0,part-0000/object-0_10379.o,filemap_get_entry,65,520,8,464,7192,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/native/site-inputs-attempt-000005.json.gz
+native,4,part-0004/object-0.o,filemap_get_entry,60,480,8,352,4318,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/native/site-inputs-attempt-000001.json.gz
+native,1,part-0001/object-0.o,filemap_get_entry,57,456,8,320,4254,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/native/site-inputs-attempt-000006.json.gz
+native,3,part-0003/object-0.o,filemap_get_entry,92,736,8,512,4430,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/native/site-inputs-attempt-000004.json.gz
+native,5,part-0005/object-0.o,filemap_get_entry,53,424,8,320,4377,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/native/site-inputs-attempt-000002.json.gz
+aot,3,part-0003/object-0.o,filemap_get_entry,92,736,8,512,4430,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/aot/site-inputs-attempt-000003.json.gz
+aot,1,part-0001/object-0.o,filemap_get_entry,57,456,8,320,4254,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/aot/site-inputs-attempt-000005.json.gz
+aot,4,part-0004/object-0.o,filemap_get_entry,60,480,8,352,4318,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/aot/site-inputs-attempt-000001.json.gz
+aot,0,part-0000/object-0_10379.o,filemap_get_entry,65,520,8,464,7192,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/aot/site-inputs-attempt-000006.json.gz
+aot,2,part-0002/object-0.o,filemap_get_entry,67,536,8,416,4366,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/aot/site-inputs-attempt-000004.json.gz
+aot,5,part-0005/object-0.o,filemap_get_entry,53,424,8,320,4377,,0,0,experiments/obligations/site-provenance-20261123/load-buffers-2088-2089/aot/site-inputs-attempt-000002.json.gz
