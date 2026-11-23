@@ -975,7 +975,8 @@ def main():
         from tools.toolchain import HOME,_build
         work=HOME/'llvm-bpf'
         for path in (Path('tools/componentizer/native_set/native_source_names.cpp'),
-                     Path('tools/componentizer/native_set/source_declaration_debug.h')):
+                     Path('tools/componentizer/native_set/source_declaration_debug.h'),
+                     Path('tools/componentizer/component_link/promoted_pointer_debug.h')):
             point(work/'source'/path,ROOT/path)
         print(_build('native-source-names',work,jobs=os.cpu_count() or 1))
         return
