@@ -160,8 +160,9 @@
         "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
         "--capture-loader"
       ],
-      "retry3_status": "prepared; wait for closed-record compression/Native producer to avoid host contention",
-      "retry3_capture": "before/bootstrap-live/rollback outside all timed segments"
+      "retry3_status": "ready after Native source preparation; Pg log/capture fixes, immutable AOT inputs",
+      "retry3_capture": "before/bootstrap-live/rollback outside all timed segments",
+      "retry3_after": 2470
     },
     {
       "component": "ext4",
@@ -216,7 +217,9 @@
         "--build-data-disk",
         "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
         "--capture-loader"
-      ]
+      ],
+      "fixed_after": 2470,
+      "fixed_status": "queue held for actual producer-result review"
     }
   ],
   "per_boot_references": [

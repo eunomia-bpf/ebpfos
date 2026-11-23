@@ -31,7 +31,7 @@
     "--native-pointer-fields",
     "/workspaces/store/trees/edit-loop-native/raw/ext4-native-writer-abi-20261123/native-pointer-layouts.json"
   ],
-  "status": "ready to submit after2447 releases the shared compiler-candidate paths; Native2445 actual qualification passed",
+  "status": "queued after2447; same output tree; actual Native2445 pass and space budget recorded",
   "estimated_additional_bytes": 7516192768,
   "basis": "2376 actual6.75GB, 2393 actual5.37GB; retain the previous7GiB estimate",
   "timing": "No host retention/compression until AOT2444 exits",
@@ -44,5 +44,7 @@
     "estimated_additional_bytes": 7516192768,
     "estimated_margin_below_90_percent_bytes": 316828057
   },
-  "after": 2447
+  "after": 2447,
+  "job": 2470,
+  "trial": "1795475504914754853"
 }
