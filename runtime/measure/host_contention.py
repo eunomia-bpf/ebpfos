@@ -642,7 +642,7 @@ class PerfGuestTrace:
         self.records['start_monotonic_ns']=time.monotonic_ns()
         command=[str(self.perf),'kvm','record','--no-buildid','-e','cycles:Gk','-F','99',
                  '-t',','.join(str(pin['tid']) for pin in pins),'-o',str(self.output/'guest-perf.data')]
-        if self.mode=='exits':command[5:9]=['kvm:kvm_exit','-c','100']
+        if self.mode=='exits':command[5:8]=['kvm:kvm_exit','-c','100']
         self.records.update(command=command,pins=pins)
         self.streams=[(self.output/('guest-perf.'+name)).open('w') for name in ('stdout','stderr')]
         try:
