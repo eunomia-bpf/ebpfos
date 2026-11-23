@@ -19,8 +19,8 @@ PACKAGES=['gcc','make','python3','libc6-dev','libelf-dev','zlib1g-dev','libzstd-
 SOURCES=['tools/lib/bpf','tools/include','tools/build','tools/scripts','tools/arch/x86/include','scripts/bpf_doc.py']
 
 
-def packages():
-    found={};pending=set(PACKAGES)
+def packages(extra=()):
+    found={};pending=set(PACKAGES)|set(extra)
     def read(package):
         result=subprocess.run(['dpkg-query','-W','-f=${binary:Package}\t${Version}\t${Depends}, ${Pre-Depends}',package],
                               capture_output=True,text=True)
@@ -84,6 +84,33 @@ def assemble(out, wine=False):
                 subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
         for deb in sorted(archive.glob('*.deb')):
             subprocess.run(['dpkg-deb','-x',str(deb),str(root)],check=True)
+        # Apt downloads only packages absent on the host. Their already
+        # installed dependencies still need to be copied into the data root.
+        dependencies=set()
+        for deb in sorted(archive.glob('*.deb')):
+            fields=subprocess.check_output(['dpkg-deb','-f',str(deb),'Depends','Pre-Depends'],text=True)
+            for dependency in fields.replace('\n',',').split(','):
+                for alternative in dependency.split('|'):
+                    name=re.split(r'\s|\(',alternative.strip())[0]
+                    if ':' in name and not name.endswith((':amd64',':any')):continue
+                    status=subprocess.run(['dpkg-query','-W','-f=${db:Status-Status}',name],capture_output=True,text=True)
+                    if status.returncode==0 and status.stdout=='installed':dependencies.add(name);break
+        installed=packages(dependencies)
+        additional=set()
+        with ThreadPoolExecutor() as pool:
+            for names in pool.map(listing,[p for p,r in installed.items() if r['status']=='installed' and p not in selected]):
+                additional.update(Path(name) for name in names if Path(name).is_file() or Path(name).is_symlink())
+        pending=list(additional)
+        while pending:
+            path=pending.pop()
+            if path.is_symlink():
+                target=Path(os.readlink(path));target=target if target.is_absolute() else path.parent/target
+                target=Path(os.path.normpath(target))
+                if target not in additional and (target.is_file() or target.is_symlink()):
+                    additional.add(target);pending.append(target)
+        more={Path(os.path.realpath(p.parent))/p.name:p for p in additional}
+        with ThreadPoolExecutor() as pool:list(pool.map(copy,more.items()))
+        mapped.update(more);selected.update(installed)
     source=root/'src/kernel-tools'
     names=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'ls-files','--',*SOURCES],text=True).splitlines()
     def source_copy(name):

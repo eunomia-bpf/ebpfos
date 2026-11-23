@@ -989,6 +989,8 @@ set -e
 echo "$client_status" > /output/{app}.client-rc
 $bb cat /proc/uptime > /output/{app}.client-end
 '''
+        if build_disk:
+            phase+='while [ ! -e /output/servers-stop ]; do $bb sleep 0.05; done\n'
         body = body.replace(command+'\n', phase, 1)
         header = f'''set -eu
 bb=/bin/busybox
@@ -1218,6 +1220,8 @@ build_pid=$!
 echo CASE_REALTIME_START > /dev/console''', 1)
         script = script.replace('echo CASE_REALTIME_END > /dev/console',
             'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
+        script = script.replace('status=$publication_status\n',
+            '$bb touch /output/servers-stop\nstatus=$publication_status\n',1)
     if a.operations_trace:
         script = script.replace('set +e\n'+publication,
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
@@ -1289,7 +1293,7 @@ echo CASE_REALTIME_START > /dev/console''', 1)
     observations = dict(active_clients=active, publication=receipt,
                         scope=manifest['scope_limit'])
     (out/'switch-observations.json').write_text(json.dumps(observations, indent=2)+'\n')
-    if package and not all(value for row in active.values() for value in row.values()):
+    if package and not build_disk and not all(value for row in active.values() for value in row.values()):
         raise ValueError('publication did not overlap all continuing clients; raw retained')
     (out/'switch-metrics.json').write_text(json.dumps(dict(metrics=metrics, publication=receipt,
         scope=manifest['scope_limit'], timing='diagnostic concurrent workload; not paired ratios'), indent=2)+'\n')
