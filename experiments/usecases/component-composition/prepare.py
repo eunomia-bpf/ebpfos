@@ -768,7 +768,7 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    if args.diagnose_register_abi:
+    if args.diagnose_register_abi or args.qualify_register_abi or args.qualify_native_formals:
         if args.dry_run:
             print(json.dumps(dict(source=str(args.abi_package or args.source_units),
                 functions=args.abi_function, image=str(args.tree/('build/vmlinux.o.0.5.precodegen.bc'if args.abi_package else'inputs/linked-ir.preopt.bc')),

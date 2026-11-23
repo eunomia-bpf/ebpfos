@@ -585,9 +585,9 @@ echo $? > /output/segment-build-loop.rc
 kill -INT "$segment_pg_pid"
 wait "$segment_pg_pid"
 echo $? > /output/segment-pgbench.rc
-pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /tmp/pg/socket -U postgres postgres > /output/segment-pg-check.txt 2>/output/segment-pg-check.stderr
+pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /data/pg/socket -U postgres postgres > /output/segment-pg-check.txt 2>/output/segment-pg-check.stderr
 echo $? > /output/segment-pg-check.rc
-su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/segment-pg-stop.txt 2>&1
+su -s /bin/sh -c 'pg_ctl -D /data/pg/data -m fast -w stop' postgres > /output/segment-pg-stop.txt 2>&1
 '''if a.build_data_disk else'')+'''
 snapshot rollback-1
 $bb touch /output/upgrade-done
@@ -602,12 +602,18 @@ def segment_database(a):
     database=application_launch(('database',),'postgres',5,330,1000000)[len(SETUP):]
     timed=next(line for line in database.splitlines()if line.startswith('pgbench ')and'/output/database.txt'in line)
     before=database.split(timed,1)[0]
-    return before,timed
+    return before.replace('/tmp/pg','/data/pg'),timed.replace('/tmp/pg','/data/pg')
 
 
 def segment_build_setup(a):
     from experiments.perf.attribution.compilation import DISK_SETUP
-    return DISK_SETUP.replace('/dev/vda','/dev/vdb')+segment_database(a)[0]
+    setup=DISK_SETUP.replace('/dev/vda','/dev/vdb').replace(' -o ro /dev/vdb',' /dev/vdb')
+    # The sustained task must write the already-attached ext4 data filesystem.
+    # QEMU snapshot=on preserves its installed userland input. A ramfs overlay
+    # kept all database/WAL and repeated build writes unevictable in 2425.
+    setup=setup.replace('$bb mount -t overlay overlay -o lowerdir=/data,upperdir=/tmp/compile-upper,workdir=/tmp/compile-work /guestroot',
+                        '$bb mount --bind /data /guestroot')
+    return setup+segment_database(a)[0]
 
 
 def configured_launch(a):
@@ -904,7 +910,8 @@ def main():
         options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
     if a.build_data_disk:
         from experiments.perf.attribution.compilation import disk_args
-        options+=disk_args(a.build_data_disk)
+        options+=[option.replace('readonly=on','snapshot=on')if a.within_boot_switches else option
+                  for option in disk_args(a.build_data_disk)]
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
         forward=f'hostfwd=tcp:127.0.0.1:{ports[side]}-10.{network}.0.15:8080'
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'

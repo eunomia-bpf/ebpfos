@@ -56,3 +56,5 @@ ext4 arms proceed. Real-time qualifications2406/2407 remain held until this
 matrix and the priority1 repair/results finish;timed real-time pairs then
 run alone. Staging uses the existing guest runner's temporary payload hook
 on node scratch; raw measurements remain on the Workspace volume.
+
+2425 exposed ramfs exhaustion during the sustained Pg/build workload. The retry mounts the same installed-userland ext4 data disk read-write with QEMU snapshot=on and binds it at the existing chroot, so build output and /data/pg reside on ext4. Its 5.36 GB free space is retained input evidence; the original 320 MiB service disk has only 28.97 MB free and stays the HTTP/Redis disk. Native/AOT images, guest memory, application commands, concurrency and segment durations stay unchanged. The original data disks are preserved by QEMU snapshots.
