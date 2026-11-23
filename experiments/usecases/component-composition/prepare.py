@@ -477,8 +477,10 @@ def main():
     if args.build_linker_diagnostics:
         from tools.aot.outputs import point,share
         from tools.toolchain import HOME,_build
-        work=HOME/'llvm-bpf';path=Path('tools/componentizer/component_link/link.cpp')
-        point(work/'source'/path,ROOT/path)
+        work=HOME/'llvm-bpf'
+        for path in (Path('tools/componentizer/component_link/link.cpp'),
+                     Path('tools/componentizer/component_link/unit_types.h')):
+            point(work/'source'/path,ROOT/path)
         binary=_build('linker',work,jobs=os.cpu_count() or 1)
         share(binary,args.tree/'compiler/linker')
         print(binary)
