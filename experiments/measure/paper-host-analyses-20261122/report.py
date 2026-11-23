@@ -799,9 +799,36 @@ def site_export(out,tree,run):
                 build=False,producer=False,scope='Retained evidence transport; loader child failures remain in replay and verdict records.')
 
 
+def ros2_scope_results(out,tree,run):
+    source=tree/'raw/realtime'/run
+    for name in ('ros2-pairs.csv','ros2-summary.json','config.json'):
+        shutil.copyfile(source/name,out/name)
+    def arm(path):
+        data=json.loads((path/'metrics.json').read_text())
+        identity=dict(arm=path.name,image=data['image'])
+        receipt=json.loads(gzip.decompress((path/'run/publication.json.gz').read_bytes()))
+        row=dict(**identity,commands_completed=data['commands_completed'],
+            statuses=json.dumps(data['statuses'],sort_keys=True),
+            observed_joint_positions=json.dumps(data['observed_joint_positions']),
+            linked_entries=receipt.get('linked_entries'),restored_entries=receipt.get('restored_entries'),
+            loader_returncode=receipt.get('returncode'),publication_error=receipt.get('publication_error'),
+            restoration_error=receipt.get('restoration_error'),pipeline_bugs=receipt.get('pipeline_bugs'),
+            actual_trusted=receipt.get('loaded_programs',{}).get('trusted'),
+            actual_verified=receipt.get('loaded_programs',{}).get('verified'))
+        host,memory=guest_context(path,identity)
+        return row,host,memory
+    with thread_map(arm,sorted(source.glob('[0-9][0-9]-*'))) as values:
+        results=list(values)
+    write_csv(out/'publications.csv',[x[0] for x in results])
+    write_csv(out/'host.csv',[x[1] for x in results])
+    write_csv(out/'memory.csv',[r for x in results for r in x[2]])
+    return dict(arms=len(results),scope='Same-source unroll control in ROS2 process scope; '
+        'partial trusted publication, shutdown status and actual returned state remain separate observations.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -834,6 +861,8 @@ def main():
         summary = identity_results(args.out,args.tree,args.run)
     elif args.mode == 'site-export':
         summary = site_export(args.out,args.tree,args.run)
+    elif args.mode == 'ros2-scope-results':
+        summary = ros2_scope_results(args.out,args.tree,args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':
