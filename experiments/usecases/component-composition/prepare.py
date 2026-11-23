@@ -488,6 +488,7 @@ def main():
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
     parser.add_argument('--estimated-additional-gib',type=float,help='record the estimate made from retained preparation sizes')
     parser.add_argument('--retain-intermediates',action='store_true',help='compress unused IR after each completed TU/component; keep every final load input')
+    parser.add_argument('--recompress-root',type=Path,help='recompress completed retained zstd data at level19 in place, preserving decoded bytes')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
@@ -507,6 +508,13 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.recompress_root:
+        from tools.aot.outputs import compress_retained
+        paths=sorted(args.recompress_root.rglob('*.zst'))
+        if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(p.stat().st_size for p in paths),
+            root=str(args.recompress_root),level=19,workers=os.cpu_count()or 1,build=False)))
+        else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count()or 1,level=19,recompress=True)))
+        return
     if args.compress_identity_units or args.compress_unit_copies:
         from tools.aot.outputs import compress_retained
         root=args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'

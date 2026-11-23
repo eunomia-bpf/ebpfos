@@ -210,6 +210,16 @@ def _component_contract_arguments(root):
     compress_retained([unused],retained/'repeat-retention',jobs=2)
     assert list(unused.parent.glob('lowered.bc*.zst'))==[canonical]
     assert canonical.read_bytes()==original
+
+    # A denser retained representation preserves the original decoded data
+    # and its hard-link aliases, without materializing another raw copy.
+    from tools.aot.outputs import restore_retained,share
+    alias=canonical.with_name('alias.bc.zst');share(canonical,alias)
+    compress_retained([canonical,alias],retained/'recompressed',jobs=2,level=19,recompress=True)
+    assert canonical.stat().st_ino==alias.stat().st_ino
+    restored=unused.with_name('alias.bc')
+    restore_retained([restored],retained/'decoded',jobs=2)
+    assert restored.read_bytes()==b'unused composed Source'
     unused.write_bytes(b'a different compiler product')
     compress_retained([unused],retained/'changed-retention',jobs=2)
     assert len(list(unused.parent.glob('lowered.bc*.zst')))==2
