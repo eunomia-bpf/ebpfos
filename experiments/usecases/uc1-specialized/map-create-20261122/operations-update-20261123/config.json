@@ -182,7 +182,11 @@
         "switch-run"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-final-markers-native-same-filesystem.log"
+      "dry_run_log": "results/dry-20261123-case4-final-markers-native-same-filesystem.log",
+      "queue": {
+        "job": "2060",
+        "receipt": "/workspaces/store/queue/job-2060/trials/1795411863157773619/receipt.json"
+      }
     },
     {
       "image": "native",
@@ -210,7 +214,11 @@
         "switch-run"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-final-markers-native-mixed-filesystems.log"
+      "dry_run_log": "results/dry-20261123-case4-final-markers-native-mixed-filesystems.log",
+      "queue": {
+        "job": "2061",
+        "receipt": "/workspaces/store/queue/job-2061/trials/1795411863935520490/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -274,5 +282,75 @@
     "job": "2059",
     "receipt": "/workspaces/store/queue/job-2059/trials/1795411831797476481/receipt.json",
     "status": "queued/running holder preparation from existing fixed Source IR"
-  }
+  },
+  "holder_diagnostic": {
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--run",
+      "20261123-case4-holder-trace-aot",
+      "--image",
+      "aot",
+      "--switch-objects",
+      "--switch-probe-file",
+      "/tmp/nginx/html/index.html",
+      "--switch-probe-peer-file",
+      "/tmp/nginx/html/same-filesystem-peer.txt",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-aot/operations",
+      "--switch-observer",
+      "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+      "--map-create-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+      "--switch-probe-peer-same-filesystem",
+      "--operations-trace",
+      "switch-run"
+    ],
+    "dry_run_returncode": 0,
+    "dry_run_log": "results/dry-case4-holder-trace-aot-20261123.log"
+  },
+  "controls": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-control-native",
+        "--image",
+        "native",
+        "--switch-objects",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-control-native-20261123.log",
+      "scope": "Same existing concurrent applications and repaired global BPF control path; no operations publication."
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-control-aot",
+        "--image",
+        "aot",
+        "--switch-objects",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "switch-run"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-control-aot-20261123.log",
+      "scope": "Same existing concurrent applications and repaired global BPF control path; no operations publication."
+    }
+  ]
 }
