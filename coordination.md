@@ -1,5 +1,23 @@
 # will verify tree
 
+VERIFY 09:00 retained-correction result: corrected-0900 plus field-prefix-1213
+published7939f3ff83. All18 originally rejected/open legitimate comparisons
+have site/rule/contract causes. Corrected28=12accepted/11rejected/5open;
+changed14=2/9/3. Nine stock refusals and two actual M10 filemap reference-order
+changes stay separate.119host controls pass; case2 regression preserves two
+accepted originals and ten rejected changed packages.2098self accepted is
+the unchanged-reader2188 baseline, not an invented fresh replay.
+Recovered serial tar evidence proves guest OOM: seven direct-proof children
+plus tracer killed,20normal completion receipts of168;137 is exporter exit
+status. Direct rows4verified/1refused/16infra/147incomplete remain separate.
+Fixed84variant outcomes0accepted/1field-authority finding/83open. One of103
+fix pairs now has mapped reached assignments (__sched_fork); emitted-note
+add/remove0/0,102pairs retain explicit gaps. All CC/LD/AR0/0/0. Authorized
+paper slots/numbers/todo updated with these finite results. Additional data
+requests in review-next-handoff.md refine open rows; no frozen settings,
+producer, compilation or admission path changed. The retained-correction
+work is complete; no wait-only work is queued by VERIFY.
+
 VERIFY item19(a) results (2026-11-23 07:40Z): source and retained results are
 published under experiments/obligations/site-provenance-20261123/review-1185.
 107 host controls pass; twelve package/image comparisons give two accepted
