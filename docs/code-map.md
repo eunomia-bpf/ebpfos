@@ -2371,6 +2371,14 @@ Standalone site evidence for item19 lives in
 [sites.py](../verifier/tools/componentizer/effects/sites.py). It reuses
 combine_load_files and the unchanged normal-load syscall logger to replay
 retained packages at level15, preserving per-note attribution limits.
+The manual high-frequency operation reader is
+[switch_records.py](../verifier/tools/componentizer/effects/switch_records.py).
+It joins task/file entry/return records, scoped policy transitions and
+generation-specific work completions, preserving loss/unknown observations.
+[high_frequency.py](../experiments/usecases/component-composition/high_frequency.py)
+prepares the two filemap source versions through the existing source producer;
+its guest-only controller reuses the existing kernel-rule library and retained
+program IDs. Neither the experiment reader nor controller is a pipeline step.
 It is invoked manually and is outside the product pipeline.
 Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)
 adapter observes copied syscall buffers while delegating to the unchanged

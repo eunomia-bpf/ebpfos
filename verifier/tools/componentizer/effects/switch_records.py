@@ -1,0 +1,220 @@
+"""Manual operation/version observations for the high-frequency switch experiment.
+
+Reads retained trace/JSONL only. Unknown scope, incomplete operations, lost
+events and absent pause probes stay explicit. No admission or publication.
+"""
+import argparse
+from collections import Counter, defaultdict, deque
+import csv
+import gzip
+import json
+from pathlib import Path
+import re
+import statistics
+
+
+def stamp(value):
+    seconds, _, fraction = value.partition('.')
+    return int(seconds)*1_000_000_000+int((fraction+'000000000')[:9])
+
+
+def trace_records(lines):
+    for number,line in enumerate(lines,1):
+        if 'LOST' in line.upper() and 'EVENT' in line.upper():
+            yield dict(kind='loss',line=number,raw=line.rstrip(),time_ns=0)
+            continue
+        match = re.search(r'-(\d+)\s+\[(\d+)\].*?\s(\d+\.\d+):\s+(.*)',line)
+        if not match:
+            continue
+        pid,cpu,clock,message = match.groups()
+        base = dict(time_ns=stamp(clock),pid=int(pid),cpu=int(cpu),line=number)
+        if 'M10V1 ' in message:
+            fields = dict(re.findall(r'(\w+)=([^\s]+)',message.split('M10V1 ',1)[1]))
+            kind = fields.pop('event',None)
+            if not kind:
+                yield dict(base,kind='unparsed',raw=message)
+                continue
+            for key in ('pid','tgid','version','cycle','selection','rc'):
+                if key in fields:
+                    fields[key] = int(fields[key],0)
+            yield dict(base,**{'kind':kind},**fields)
+        elif 'sched_process_fork:' in message:
+            fields = dict(re.findall(r'(?:^|\s)(pid|child_pid)=(\d+)',message))
+            if 'pid' in fields and 'child_pid' in fields:
+                yield dict(base,kind='fork',parent=int(fields['pid']),child=int(fields['child_pid']))
+        elif 'sched_process_exit:' in message:
+            yield dict(base,kind='task_exit')
+        else:
+            event = next((name for name in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end') if name+':' in message),None)
+            if event:
+                work = re.search(r'work(?: struct)?[=:]([0-9a-fA-Fx]+)',message)
+                if work:
+                    yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1])
+
+
+def distribution(values):
+    values = sorted(values)
+    if not values:
+        return dict(count=0,status='open',reason='no observations')
+    # Nearest-rank quantiles retain an actual measured duration.
+    def rank(percent):
+        return values[max(0,(len(values)*percent+99)//100-1)]
+    return dict(count=len(values),status='observed',min_ns=values[0],median_ns=statistics.median(values),
+                p95_ns=rank(95),p99_ns=rank(99),max_ns=values[-1])
+
+
+def assess(records):
+    records = sorted(enumerate(records),key=lambda pair:(pair[1].get('time_ns',0),pair[0]))
+    window=not any(event['kind']=='window_begin' for _,event in records)
+    scopes, stacks, active, queued = {},defaultdict(list),{},defaultdict(deque)
+    operations, works, switches, probes, gaps = [],[],[],[],[]
+    pending_switch = {}
+    counts = Counter()
+    for _,event in records:
+        kind,now,pid = event['kind'],event.get('time_ns',0),event.get('pid')
+        if kind in ('loss','unparsed'):
+            counts[kind]+=1
+            continue
+        if kind=='window_begin':
+            window=True
+        elif kind=='window_end':
+            window=False
+        elif kind=='scope':
+            scopes[pid]=event['scope']
+        elif kind=='fork':
+            scopes[event['child']]=scopes.get(event['parent'],'unknown')
+        elif kind=='task_exit':
+            if stacks.get(pid):
+                gaps.append(dict(reason='task exited with unfinished operation',pid=pid,count=len(stacks[pid])))
+                stacks.pop(pid,None)
+            scopes.pop(pid,None)
+        elif kind in ('outer_enter','inner_enter','outer_exit'):
+            if not window and (kind=='outer_enter' or not stacks[pid]):continue
+            scope=scopes.get(pid,'unknown')
+            if kind!='outer_exit':
+                counts['entry_events']+=1
+                counts['other_scope_entries']+=scope=='peer'
+                counts['unknown_scope_entries']+=scope=='unknown'
+            if kind=='outer_enter':
+                stacks[pid].append(dict(pid=pid,task=event.get('task'),object=event.get('object'),
+                    scope=scope,start_ns=now,versions=[event['version']],inner_entries=0))
+            elif not stacks[pid]:
+                counts['orphan_'+kind]+=1
+            else:
+                operation=stacks[pid][-1]
+                if (event.get('task'),event.get('object')) != (operation['task'],operation['object']):
+                    counts['identity_mismatch']+=1
+                    gaps.append(dict(reason='task/object does not match active operation',event=event))
+                    continue
+                operation['versions'].append(event['version'])
+                if kind=='inner_enter':
+                    operation['inner_entries']+=1
+                else:
+                    stacks[pid].pop()
+                    operation.update(end_ns=now,mixed=len(set(operation['versions']))>1)
+                    operations.append(operation)
+        elif kind=='transition_begin':
+            key=(event['cycle'],event.get('selection'))
+            if key in pending_switch:
+                gaps.append(dict(reason='duplicate transition begin',event=event))
+            pending_switch[key]=event
+        elif kind=='transition_end':
+            key=(event['cycle'],event.get('selection'))
+            begin=pending_switch.pop(key,None)
+            if begin is None:
+                counts['orphan_transition_end']+=1
+            else:
+                switches.append(dict(cycle=event['cycle'],selection=event.get('selection'),
+                    start_ns=begin['time_ns'],end_ns=now,duration_ns=now-begin['time_ns'],rc=event['rc']))
+        elif kind=='work_queue':
+            owner=stacks[pid][-1] if stacks[pid] else None
+            if not window and owner is None:continue
+            queued[event['work']].append(dict(work=event['work'],queue_ns=now,origin_pid=pid,
+                origin_scope=scopes.get(pid,'unknown'),operation_start_ns=owner['start_ns'] if owner else None,
+                origin_version=owner['versions'][0] if owner else None))
+        elif kind=='work_start':
+            if not window and not queued[event['work']]:continue
+            if event['work'] in active:
+                gaps.append(dict(reason='overlapping work executions at same address',event=event))
+            item=queued[event['work']].popleft() if queued[event['work']] else dict(work=event['work'],queue_ns=None)
+            active[event['work']]=dict(item,start_ns=now,worker_pid=pid)
+        elif kind=='work_end':
+            if not window and event['work'] not in active:continue
+            item=active.pop(event['work'],None)
+            if item is None:
+                counts['orphan_work_end']+=1
+            else:
+                works.append(dict(item,end_ns=now))
+        elif kind=='probe':
+            probes.append(event)
+    unfinished=sum(len(rows) for rows in stacks.values())
+    counts['unfinished_operations']=unfinished
+    counts['unfinished_transitions']=len(pending_switch)
+    counts['unfinished_work']=len(active)+sum(len(rows) for rows in queued.values())
+    paired=[op for op in operations if op['scope']=='selected' and op['inner_entries']]
+    counts['closed_operations']=len(operations)
+    counts['paired_selected_operations']=len(paired)
+    counts['mixed_selected_operations']=sum(op['mixed'] for op in paired)
+    counts['closed_without_inner']=sum(not op['inner_entries'] for op in operations)
+    good=[row for row in switches if row['rc']==0]
+    counts['transitions']=len(switches)
+    counts['successful_transitions']=len(good)
+    counts['failed_transitions']=len(switches)-len(good)
+    counts['operations_spanning_transition']=sum(any(op['start_ns']<s['start_ns'] and op['end_ns']>s['end_ns'] for s in good) for op in paired)
+    crossed=[dict(work,crossed_cycles=[s['cycle'] for s in good if work['queue_ns']<s['start_ns'] and work['end_ns']>s['end_ns']])
+             for work in works if work.get('queue_ns') is not None and work.get('origin_scope')=='selected' and work.get('operation_start_ns') is not None]
+    counts['deferred_completed_after_switch']=sum(bool(work['crossed_cycles']) for work in crossed)
+    counts['completed_origin_work']=len(crossed)
+    for switch in switches:
+        for scope in ('selected','peer'):
+            overlap=[p['end_ns']-p['start_ns'] for p in probes if p.get('scope')==scope and p['start_ns']<switch['end_ns'] and p['end_ns']>switch['start_ns']]
+            switch[scope+'_probe_gap_ns']=max(overlap) if overlap else None
+    coverage=[]
+    coverage.extend(row['reason'] for row in gaps)
+    for key in ('loss','unparsed','unknown_scope_entries','unfinished_operations','unfinished_transitions','identity_mismatch','orphan_outer_exit'):
+        if counts[key]:coverage.append(key+':'+str(counts[key]))
+    if not paired:coverage.append('no closed selected operation reached both functions')
+    if not good:coverage.append('no successful transition record')
+    if not counts['operations_spanning_transition']:coverage.append('no paired operation demonstrably spanned a complete transition interval')
+    if not counts['deferred_completed_after_switch']:coverage.append('no operation-owned work completion demonstrably crossed a complete transition interval')
+    pauses={selection:distribution([s['duration_ns'] for s in good if s['selection']==selection]) for selection in (1,2)}
+    probes_out={scope:distribution([s[scope+'_probe_gap_ns'] for s in good if s[scope+'_probe_gap_ns'] is not None]) for scope in ('selected','peer')}
+    return dict(report_only=True,counts=dict(counts),coverage='open' if coverage else 'observed',open_reasons=coverage,
+        control_latency=pauses,overlapping_probe_completion_gap=probes_out,
+        quiescent_pause=dict(status='open',reason='policy syscall duration and probe gaps do not measure an all-CPU quiescent interval'),
+        deferred_version_inheritance=dict(status='open',reason='work completion timing alone does not record the callback composition decision'),
+        operations=operations,work_completions=crossed,switches=switches,gaps=gaps,
+        boundary='finite instrumented observations; zero observed mixtures requires its denominator and retained capture-loss record')
+
+
+def read_records(paths):
+    for path in paths:
+        opener=gzip.open if path.suffix=='.gz' else open
+        with opener(path,'rt') as stream:
+            if '.jsonl' in path.name:
+                yield from (json.loads(line) for line in stream if line.strip())
+            else:
+                yield from trace_records(stream)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--input',type=Path,action='append',required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--dry-run',action='store_true')
+    args=parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(report_only=True,inputs=[str(p) for p in args.input],build=False,guest=False)))
+        return
+    result=assess(read_records(args.input))
+    args.out.mkdir(parents=True,exist_ok=True)
+    for name in ('operations','work_completions','switches','gaps'):
+        with (args.out/(name+'.jsonl')).open('w') as stream:
+            for row in result.pop(name):stream.write(json.dumps(row)+'\n')
+    (args.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
+    with (args.out/'counts.csv').open('w',newline='') as stream:
+        writer=csv.writer(stream);writer.writerow(['metric','count']);writer.writerows(sorted(result['counts'].items()))
+    print(json.dumps(result))
+
+
+if __name__=='__main__':main()

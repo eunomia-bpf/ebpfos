@@ -289,6 +289,7 @@ def controls(out, *, reader=None, checker=None):
     assert set(renamed.values()) == set(mapping.values())
     assert all(row['source_object'] == 'object-0.o' for row in json.loads((folder / 'origins.json').read_text()))
     rows.append(dict(case='site-distinct-loader-basenames', result='pass', detail='data names distinguish variants; retained object paths stay unchanged'))
+    rows.extend(operation_record_controls())
     rows.extend(bytecode_controls())
     rows.extend(provenance_controls())
     rows.extend(boundary_controls())
@@ -562,6 +563,50 @@ def provenance_controls():
     first['fixed_lines_reached'] = last['fixed_lines_reached'] = [dict(file='unit.c',line=1)]
     assert changed_notes(first,last,edits)['status'] == 'observed_prefix'
     rows.append(dict(case='site-fixed-line-prefix-observation',result='pass',detail='reached fixed lines allow a bounded emitted-note observation; unfinished remainder stays separate'))
+    return rows
+
+
+def operation_record_controls():
+    from verifier.tools.componentizer.effects.switch_records import assess,trace_records
+    rows=[]
+    def event(kind,time,pid=1,**fields):return dict(kind=kind,time_ns=time,pid=pid,**fields)
+    enter=dict(version=1,task='t1',object='f1')
+    records=[event('scope',0,scope='selected'),event('outer_enter',10,**enter),event('work_queue',11,work='w'),
+        event('transition_begin',20,cycle=0,selection=2),event('transition_end',30,cycle=0,selection=2,rc=0),
+        event('work_start',31,pid=9,work='w'),event('inner_enter',40,**enter),
+        event('work_end',45,pid=9,work='w'),event('outer_exit',50,**enter)]
+    result=assess(records)
+    assert result['counts']['paired_selected_operations']==1 and result['counts']['mixed_selected_operations']==0
+    assert result['counts']['operations_spanning_transition']==1 and result['counts']['deferred_completed_after_switch']==1
+    assert result['coverage']=='observed'
+    assert result['quiescent_pause']['status']=='open' and result['deferred_version_inheritance']['status']=='open'
+    rows.append(dict(case='operation-retained-version-and-work',result='pass',detail='one actually paired operation/work crosses a complete transition; control time is separate from pause and callback decisions'))
+    changed=[dict(r,version=2) if r['kind']=='inner_enter' else r for r in records]
+    assert assess(changed)['counts']['mixed_selected_operations']==1
+    rows.append(dict(case='operation-mixed-version',result='pass',detail='inner version change within the same task/object operation is counted'))
+    peer=[dict(r,scope='peer') if r['kind']=='scope' else r for r in records]
+    assert assess(peer)['counts']['other_scope_entries']==2
+    rows.append(dict(case='operation-other-scope-execution',result='pass',detail='both observed entry sites count outside the selected scope'))
+    lost=assess(records+[event('loss',0)])
+    assert lost['coverage']=='open' and lost['counts']['loss']==1
+    assert assess([])['coverage']=='open'
+    assert assess(records[:-1])['counts']['unfinished_operations']==1
+    rows.append(dict(case='operation-empty-loss-and-unfinished',result='pass',detail='missing samples and partial/lost captures remain open instead of zero-mixture success'))
+    reused=records+[event('outer_enter',60,**enter),event('work_queue',61,work='w'),event('work_start',62,pid=9,work='w'),
+        event('transition_begin',70,cycle=1,selection=1),event('transition_end',80,cycle=1,selection=1,rc=0),
+        event('inner_enter',90,**enter),event('work_end',95,pid=9,work='w'),event('outer_exit',100,**enter)]
+    result=assess(reused)
+    assert result['counts']['deferred_completed_after_switch']==2 and len(result['work_completions'])==2
+    rows.append(dict(case='operation-work-address-generations',result='pass',detail='reused work address retains separate queue/execution generations'))
+    broken=[dict(r,task='reused-task') if r['kind']=='outer_exit' else r for r in records]
+    assert assess(broken)['counts']['identity_mismatch']==1
+    rows.append(dict(case='operation-task-identity-mismatch',result='pass',detail='a reused pid with a different task identity cannot close an operation'))
+    bounded=records[:1]+[event('outer_enter',1,pid=99,**enter),event('window_begin',9)]+records[1:]+[event('window_end',51)]
+    assert assess(bounded)['counts']['unknown_scope_entries']==0
+    rows.append(dict(case='operation-window-excludes-staging',result='pass',detail='staging traffic remains raw but is excluded from the declared measured operation window'))
+    parsed=list(trace_records(['nginx-12 [001] .... 1.000000001: __trace_printk: M10V1 event=outer_enter version=1 task=ab pid=12 tgid=12 object=cd\n']))
+    assert parsed[0]['time_ns']==1_000_000_001 and parsed[0]['pid']==12 and parsed[0]['object']=='cd'
+    rows.append(dict(case='operation-trace-task-clock-parser',result='pass',detail='integer trace clock and explicit task record preserve identity without floating clock conversion'))
     return rows
 
 
