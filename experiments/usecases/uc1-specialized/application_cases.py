@@ -892,6 +892,12 @@ def prepare_map_create(a):
     spans = import_module('experiments.usecases.component-composition.alternate').scan
     tree, out = a.tree.resolve(), a.map_create_out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if (out/'preparation.json').exists():
+        from zipfile import ZipFile,ZIP_DEFLATED
+        import time
+        paths=sorted(path for path in out.rglob('*') if path.is_file() and path.suffix!='.zip')
+        with ZipFile(out/('before-'+str(time.time_ns())+'.zip'),'w',compression=ZIP_DEFLATED) as saved:
+            for path in paths:saved.write(path,str(path.relative_to(out)))
     if a.map_create_entry != 'map_create' or a.map_create_register_abi:
         # The AOT syscall wrapper calls private compiled copies of __sys_bpf
         # and map_create. Reuse the already captured one-line-fixed Source
