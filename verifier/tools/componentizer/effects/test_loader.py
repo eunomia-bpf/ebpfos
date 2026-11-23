@@ -304,6 +304,8 @@ def controls(out, *, reader=None, checker=None):
     assert event['instruction_index'] == 36 and event['loop_index_explicit']
     rows.append(dict(case='site-explicit-loop-index', result='pass', detail='E state coverage identifies the actual next instruction'))
     assert operand(0xc3, 'r0 = atomic_cmpxchg((u32 *)(r7 +52), r0, r2)')[0] == (7, 2, 52, 241)
+    assert operand(0xc3,'lock *(u32 *)(r8 +112) += r1')[0] == (8,1,112,0)
+    assert operand(0xdb,'lock *(u64 *)(r5 +1056) |= r2')[0] == (5,2,1056,0x40)
     rows.append(dict(case='site-normalized-atomic-operands', result='pass', detail='numeric opcode and printed CAS operands retained'))
     assert operand(0xdb,'r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)')[0] == (1,2,0,241)
     assert operand(0xbf,'r8 = (s32)r1')[0] == (8,1,32,0)
@@ -461,6 +463,12 @@ def provenance_controls():
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
                 guards=[['nonnull', 'arg1']], option='B', operation_term=None)
     original = dict(verdict='verified', sites=[site], coverage_gaps=[], writes=[], stack_reads=[])
+    old = dict(original,sites=[dict(site,source=dict(file='unit.c',line=10,source=''))])
+    moved = dict(original,sites=[dict(site,source=dict(file='unit.c',line=20,source=''))])
+    assert compare_sites(old,moved)['status']=='open'
+    zero = dict(original,sites=[dict(site,source=dict(file='unit.c',line=0,source=''))])
+    assert compare_sites(zero,zero)['status']=='open'
+    rows.append(dict(case='site-shifted-empty-debug-correspondence',result='pass',detail='identical operation/path/guards with shifted or source-zero locations requires source correspondence; it grants no inheritance and invents no changed premise'))
     assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,sites=[],calls=[],writes=[],stack_reads=[]))['status'] == 'accepted'
     assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,calls=[{}]))['status'] == 'open'
     rows.append(dict(case='site-eliminated-sensitive-operations',result='pass',detail='effect-free replacement inherits no old alias gaps; retained operations still need correspondence'))

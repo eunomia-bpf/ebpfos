@@ -429,7 +429,7 @@ def same_site(left, right):
     a, b = left.get('source') or {}, right.get('source') or {}
     text_a, text_b = a.get('source', '').strip(), b.get('source', '').strip()
     anchor = (text_a == text_b if text_a and text_b else
-              a.get('line') == b.get('line') and (not a.get('column') or not b.get('column') or a['column'] == b['column']))
+              bool(a.get('line')) and a.get('line') == b.get('line') and (not a.get('column') or not b.get('column') or a['column'] == b['column']))
     return (left.get('function') == right.get('function') and a.get('file') == b.get('file') and anchor
             and all(left.get(key) == right.get(key) for key in ('field_path', 'guards', 'opcode', 'access_width', 'operation_term')))
 
@@ -894,6 +894,12 @@ def compare_sites(before, after, contracts=None, *, identical=False):
                            or old['source'].get('line') == (site.get('source') or {}).get('line'))))
                  for old in remaining):
             pending.append(dict(kind='site', site=site, reason='a possible original site has unresolved BTF/guard correspondence'))
+        elif any(old.get('option') == site.get('option') and old.get('function') == site.get('function')
+                 and (old.get('source') or {}).get('file') == (site.get('source') or {}).get('file')
+                 and not ((old.get('source') or {}).get('source','').strip() and (site.get('source') or {}).get('source','').strip())
+                 and all(old.get(key) == site.get(key) for key in ('field_path','guards','opcode','access_width','operation_term'))
+                 for old in remaining):
+            pending.append(dict(kind='site',site=site,reason='same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required'))
         else:
             failures.append(dict(kind='new_relaxation_site', site=site,
                 reason='original relaxation has no same-source/path/guard site; stock rule is required'))

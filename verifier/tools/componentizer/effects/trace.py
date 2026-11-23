@@ -64,6 +64,12 @@ def operand(code, text):
             return (int(match[2]), int(rhs[1:]) if cls == 3 else 0, int(match[3]),
                     signed32(integer(rhs)) if cls == 2 else 0), None, None
     if cls == 3 and code & 0xe0 == 0xc0:
+        match = re.fullmatch(r'lock \*\(u(32|64) \*\)\(r(\d+) ([+-]\d+)\) (\+=|&=|\|=|\^=) r(\d+)', text)
+        if match:
+            if (code & 0x18) != (0x18 if match[1] == '64' else 0):
+                raise ValueError('atomic width disagrees with numeric opcode')
+            return (int(match[2]), int(match[5]), int(match[3]),
+                    {'+=':0,'&=':0x50,'|=':0x40,'^=':0xa0}[match[4]]), None, None
         match = re.fullmatch(r'r\d+ = atomic(?:64)?_(cmpxchg|xchg|fetch_add|fetch_and|fetch_or|fetch_xor)\(\(u\d+ \*\)\(r(\d+) ([+-]\d+)\), (?:r0, )?r(\d+)\)', text)
         if match:
             imm = dict(cmpxchg=0xf1, xchg=0xe1, fetch_add=1, fetch_and=0x51, fetch_or=0x41, fetch_xor=0xa1)[match[1]]
