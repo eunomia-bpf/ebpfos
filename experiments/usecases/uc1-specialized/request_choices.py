@@ -17,6 +17,32 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 
+def move_task(pid,path):
+    before=time.monotonic_ns();fd=os.open(path,os.O_WRONLY)
+    try:
+        writing=time.monotonic_ns();os.write(fd,(str(pid)+'\n').encode());written=time.monotonic_ns()
+    finally:os.close(fd)
+    return time.monotonic_ns()-before,written-writing
+
+
+def move_group(source,destination,out):
+    """Activate a prepared binding for the current processes and descendants."""
+    started=time.monotonic_ns();rows=[]
+    try:
+        while True:
+            pids=Path(source,'cgroup.procs').read_text().split()
+            if not pids:break
+            for pid in pids:
+                try:
+                    elapsed,write=move_task(int(pid),str(Path(destination,'cgroup.procs')))
+                    rows.append(dict(pid=int(pid),wall_ns=elapsed,write_ns=write))
+                except ProcessLookupError:
+                    rows.append(dict(pid=int(pid),exited=True))
+    finally:
+        Path(out).write_text(json.dumps(dict(source=source,destination=destination,
+            wall_ns=time.monotonic_ns()-started,moves=rows))+'\n')
+
+
 def http_requests(phase, seconds=30, move=False, only=None, count=None):
     """Real nginx requests; lease each serving worker across its request."""
     selected=Path('/tmp/nginx/html/selected.dat').read_bytes()
@@ -26,11 +52,7 @@ def http_requests(phase, seconds=30, move=False, only=None, count=None):
     destination=Path('/output/request-'+phase+'.jsonl')
     stream=destination.open('a');failures=[]
     def move_thread(pid,group):
-        before=time.monotonic_ns()
-        fd=os.open('/sys/fs/cgroup/requests/'+group+'/cgroup.threads',os.O_WRONLY)
-        writing=time.monotonic_ns();os.write(fd,(str(pid)+'\n').encode());written=time.monotonic_ns()
-        os.close(fd)
-        return time.monotonic_ns()-before,written-writing
+        return move_task(pid,'/sys/fs/cgroup/requests/'+group+'/cgroup.threads')
     def worker(index):
         connections=[http.client.HTTPConnection('127.0.0.1',8080,timeout=20) for _ in range(8)]
         pids={};serial=0;rows=[]
@@ -246,8 +268,10 @@ if __name__=='__main__':
     parser.add_argument('--move',action='store_true')
     parser.add_argument('--only',choices=('selected','other'))
     parser.add_argument('--count',type=int)
+    parser.add_argument('--move-group',nargs=2,metavar=('SOURCE','DESTINATION'))
     args=parser.parse_args()
     if args.dry_run: print(json.dumps(dict(guest=False,image_build=False,component_compile=True)))
+    elif args.move_group:move_group(*args.move_group,args.out)
     elif args.http:http_requests(args.phase,args.seconds,args.move,args.only,args.count)
     elif args.tree: prepare(args.tree,args.out)
     else: observe()

@@ -1164,6 +1164,14 @@ echo "$request_status" > /output/request-choices.rc
         publication = '/bin/busybox sh /case4-snapshot.sh midrun'
         if build_disk:
             publication = '/bin/busybox sh /case4-hold.sh'
+    if a.preload_switch and package:
+        files['request-choices.py']=Path(__file__).with_name('request_choices.py')
+        source='/sys/fs/cgroup/case4-'+a.switch_application
+        destination='/sys/fs/cgroup/case4-live'
+        publication=('/usr/bin/python3.12 /request-choices.py --move-group '+source+' '+destination+
+            ' --out /output/binding-enter.json\n/bin/busybox sh /case4-hold.sh\n'+
+            '/usr/bin/python3.12 /request-choices.py --move-group '+destination+' '+source+
+            ' --out /output/binding-leave.json')
     script = SETUP+probe_load+'''
 bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
@@ -1235,16 +1243,34 @@ echo CASE_REALTIME_START > /dev/console''', 1)
     if a.operations_trace:
         script = script.replace('set +e\n'+publication,
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
+    if a.preload_switch and package:
+        child=out/'preloaded-controller.sh'
+        child.write_text('exec 2>/output/controller.stderr\nset -e\n'
+            'echo 0 > /sys/fs/cgroup/case4-controller/cgroup.procs\n'+script.removeprefix(SETUP))
+        files[child.name]=child
+        script=SETUP+'''bb=/bin/busybox
+$bb mkdir -p /sys/fs/cgroup
+$bb mount -t cgroup2 none /sys/fs/cgroup
+$bb mkdir -p /sys/fs/cgroup/case4-controller /sys/fs/cgroup/case4-live
+set +e
+/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/case4-live /switch/image.tsv -- /bin/busybox sh /preloaded-controller.sh > /output/publication.stdout 2> /output/publication.stderr
+status=$?
+echo "$status" > /output/publication.rc
+exit "$status"
+'''
     script = with_map_create_version(a, out, files, script)
     path = out/'launch.sh'
     path.write_text(script)
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(workloads={app: command for app, _, command in prepared},
                     workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test',
-                    publication=('object creation within server scope via existing image-link' if a.switch_objects else
+                    publication=('prepared task binding activated mid-run by cgroup membership' if a.preload_switch else
+                                 'object creation within server scope via existing image-link' if a.switch_objects else
                                  'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
+                    preloaded=a.preload_switch,
+                    activation='mid-run cgroup membership; rule installed before service warmups' if a.preload_switch else 'image-link publication',
                     scope_limit=('Finite observer snapshots and byte checks establish coexistence for the observed file handles; '
                                  'matching object creation within the server scope also selects same-filesystem peers. '
                                  'Application request-boundary selection remains unmeasured' if probe else
@@ -1646,6 +1672,7 @@ def main():
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
     p.add_argument('--build-data-disk',type=Path,
                    help='installed userland and tracked source data for concurrent guest compilation')
+    p.add_argument('--preload-switch',action='store_true',help='load the kept package before warmups, then activate its task binding mid-run')
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
     p.add_argument('--verify-only', action='store_true',
