@@ -381,6 +381,7 @@ def main():
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
+    parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
     parser.add_argument('--extractor-products',choices=('capture','qualify'),help='retain/compare actual passing unit products')
     parser.add_argument('--extractor-evidence',type=Path)
     parser.add_argument('--discover-only', action='store_true', help='retain subsystem catalog without preparing component versions')
@@ -448,11 +449,21 @@ def main():
             estimated_additional_gib=args.estimated_additional_gib,
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
             build_extractor=args.build_extractor,extractor_products=args.extractor_products,
+            build_linker_diagnostics=args.build_linker_diagnostics,
             discover_only=args.discover_only,
             image_build=False, selection='all subsystem roots, not the largest holder')))
         return
     if args.build_reader:
         print(build_discovery_reader())
+        return
+    if args.build_linker_diagnostics:
+        from tools.aot.outputs import point,share
+        from tools.toolchain import HOME,_build
+        work=HOME/'llvm-bpf';path=Path('tools/componentizer/component_link/link.cpp')
+        point(work/'source'/path,ROOT/path)
+        binary=_build('linker',work,jobs=os.cpu_count() or 1)
+        share(binary,args.tree/'compiler/linker')
+        print(binary)
         return
     if args.extractor_products:
         extractor_products(args.tree,args.out,args.extractor_evidence,args.extractor_products)
