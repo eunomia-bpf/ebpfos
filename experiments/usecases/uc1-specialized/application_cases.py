@@ -902,8 +902,10 @@ def prepare_map_create(a):
         facts = original_facts([baseline], codegen, out/'baseline-facts')
         source = tree/'raw/case4-map-create-20261122/component/source.bc'
         if a.map_create_register_abi:
+            from tools.toolchain import HOME
             projected=out/'source-register-abi.bc'
-            subprocess.run(['opt-18','-passes=deadargelim',str(source),'-o',str(projected)],check=True)
+            subprocess.run([str(HOME/'llvm-bpf/bin/native-source-names'),'--source-register-abi',
+                str(source),str(projected),str(out/'source-register-abi.json')],check=True)
             source=projected
         functions=(['map_create'] if a.map_create_entry=='map_create' else
                    ['map_create','__sys_bpf',a.map_create_entry])

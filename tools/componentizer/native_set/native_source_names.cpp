@@ -8,6 +8,8 @@
 #include <llvm/IR/Verifier.h>
 #include <llvm/IRReader/IRReader.h>
 #include "native_alias.h"
+#include "source_declaration_debug.h"
+#include <llvm/Transforms/IPO/DeadArgumentElimination.h>
 #include <llvm/Support/FileSystem.h>
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/SourceMgr.h>
@@ -35,11 +37,26 @@ static void report(StringRef file,json::Object object) {
 int main(int argc,char **argv)try {
  bool read=argc==5&&StringRef(argv[1])=="--read";
  bool restore=argc==6&&StringRef(argv[1])=="--restore";
- if(!read&&!restore)throw std::runtime_error(
+ bool registers=argc==5&&StringRef(argv[1])=="--source-register-abi";
+ if(!read&&!restore&&!registers)throw std::runtime_error(
   "native-source-names --read SOURCE.bc NAMES REPORT.json | --restore INPUT.bc IDENTITIES.json OUTPUT.bc REPORT.json");
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
+ if(registers) {
+  std::map<std::string,unsigned> before;
+  for(auto &function:*module)if(!function.isDeclaration())before[function.getName().str()]=function.arg_size();
+  unsigned witnesses=ebpfos::native_set::sourceDeclarationDebug(*module);
+  ModuleAnalysisManager analyses;DeadArgumentEliminationPass().run(*module,analyses);
+  json::Array changed;
+  for(auto &function:*module)if(auto found=before.find(function.getName().str());found!=before.end()&&found->second!=function.arg_size())
+   changed.push_back(json::Object{{"function",function.getName()},
+    {"before",found->second},{"after",function.arg_size()}});
+  std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 1;
+  WriteBitcodeToFile(*module,output);
+  report(argv[4],json::Object{{"source_witnesses_consumed",witnesses},{"changed_functions",std::move(changed)}});
+  return 0;
+ }
  if(read) {
   std::ifstream input(argv[3]);if(!input)throw std::runtime_error("cannot read names");
   json::Array rows;std::set<std::string> names;std::string name;

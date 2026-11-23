@@ -448,6 +448,7 @@ def main():
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
     parser.add_argument('--build-packager',action='store_true',help='repair only the host component BTF declaration adapter')
+    parser.add_argument('--build-source-reader',action='store_true',help='update only the host source/register adapter')
     parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
     parser.add_argument('--diagnose-component',help='compose a representative component using retained units')
     parser.add_argument('--source-units',type=Path)
@@ -581,6 +582,15 @@ def main():
         return
     if args.build_reader:
         print(build_discovery_reader())
+        return
+    if args.build_source_reader:
+        from tools.aot.outputs import point
+        from tools.toolchain import HOME,_build
+        work=HOME/'llvm-bpf'
+        for path in (Path('tools/componentizer/native_set/native_source_names.cpp'),
+                     Path('tools/componentizer/native_set/source_declaration_debug.h')):
+            point(work/'source'/path,ROOT/path)
+        print(_build('native-source-names',work,jobs=os.cpu_count() or 1))
         return
     if args.build_packager:
         from tools.aot.outputs import point,share
