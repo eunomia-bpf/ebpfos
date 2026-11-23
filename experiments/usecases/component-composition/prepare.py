@@ -27,6 +27,68 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
+def pack_runtime(tree, out, phase):
+    """Repackage retained objects, reporting metadata and executable equality."""
+    import gzip, time, shutil
+    from runtime.link.image import prepare as prepare_image
+    from tools.aot.elf import ELF
+    from tools.common import thread_map, write_csv
+    folder = out/phase
+    entries = json.loads((folder/'entries.json').read_text())
+    saved = out/('runtime-pack-before-'+str(time.time_ns()))
+    saved.mkdir()
+    for name in ('entries.json', 'files.json', 'image.tsv', 'operations.tsv', 'functions.tsv'):
+        path = folder/name
+        if path.exists():
+            (saved/(name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
+    before = shutil.disk_usage(out)
+    prepare_image(entries, folder, pack_objects=True, native_image=tree/'inputs/aot.vmlinux')
+    files = json.loads((folder/'files.json').read_text())
+    names = list(dict.fromkeys(line.split('\t')[0] for line in (folder/'image.tsv').read_text().splitlines()))
+    pairs = list(zip(dict.fromkeys(entry['object'] for entry in entries), names))
+
+    def compare(pair):
+        original, name = pair
+        left, right = ELF(original, machine=247), ELF(files[name], machine=247)
+        def records(image):
+            rows = []
+            for section in image.sections:
+                if section.name == '.BPF.koperations':
+                    fields = section.data.split(b'\0')
+                    rows.extend(zip(fields[::2], fields[1::2]))
+            return rows
+        old, new = records(left), records(right)
+        def sections(image):
+            # The ELF editor's shared string table carries section names;
+            # compare symbols semantically and every other section verbatim.
+            return [(s.name, s.data) for i, s in enumerate(image.sections)
+                    if i != image.shstr and s.name != '.BPF.koperations']
+        def symbols(image):
+            return [(image.symbol_name(s), *s[1:]) for s in image.symbols]
+        return dict(original=original, runtime=files[name], records_before=len(old),
+            records_after=len(new), unique_records_before=len(set(old)),
+            mappings_equal=list(dict.fromkeys(old)) == new,
+            other_sections_equal=sections(left) == sections(right),
+            symbols_equal=symbols(left) == symbols(right),
+            metadata_bytes_before=sum(len(s.data) for s in left.sections if s.name == '.BPF.koperations'),
+            metadata_bytes_after=sum(len(s.data) for s in right.sections if s.name == '.BPF.koperations'))
+    with thread_map(compare, pairs, jobs=os.cpu_count() or 1) as values:
+        rows = list(values)
+    write_csv(saved/'objects.csv', rows)
+    result = dict(objects=len(rows), records_before=sum(r['records_before'] for r in rows),
+        records_after=sum(r['records_after'] for r in rows),
+        metadata_bytes_before=sum(r['metadata_bytes_before'] for r in rows),
+        metadata_bytes_after=sum(r['metadata_bytes_after'] for r in rows),
+        mappings_changed=sum(not r['mappings_equal'] for r in rows),
+        other_sections_changed=sum(not r['other_sections_equal'] for r in rows),
+        symbols_changed=sum(not r['symbols_equal'] for r in rows),
+        previous_records=str(saved), volume_before=before._asdict(),
+        volume_after=shutil.disk_usage(out)._asdict(), compiler_invocations=0,
+        scope='Retained ELF metadata serialization; comparisons report observations, not admission')
+    (saved/'result.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(json.dumps(result))
+
+
 def qualify_storage_adapter(tree,unit,out):
     """Compare the retained failing Source stage with the repaired adapter."""
     import re,shutil
@@ -472,6 +534,8 @@ def main():
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
+    parser.add_argument('--pack-runtime', action='store_true',
+        help='pack retained runtime objects with distinct symbolic KOperation records; no code generation')
     parser.add_argument('--recover-output-aliases',action='store_true',
         help='recover successful emissions hidden by scratch-copy SameFileError, then bind the complete candidate')
     parser.add_argument('--repackage-component',action='append',
@@ -509,6 +573,15 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.pack_runtime:
+        if args.dry_run:
+            entries = json.loads((args.out/args.repackage_phase/'entries.json').read_text())
+            print(json.dumps(dict(objects=len({e['object'] for e in entries}),
+                phase=args.repackage_phase, compiler_invocations=0, image_build=False,
+                workers=os.cpu_count() or 1)))
+        else:
+            pack_runtime(args.tree, args.out, args.repackage_phase)
+        return
     if args.retain_source_objects:
         from tools.aot.outputs import compress_retained
         paths=[];opened=set()

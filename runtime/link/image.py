@@ -268,6 +268,8 @@ def pack_object(path, destination, *, compress=True):
         # object_0.rodata), so the first keeps its name and the rest are
         # told apart by index; nothing but libbpf reads a section by name.
         rename_repeated_sections(stripped)
+        from tools.aot.sections import coalesce_koperation_records
+        coalesce_koperation_records(stripped)
         if not compress:
             shutil.copyfile(stripped, destination)
             return
@@ -338,13 +340,16 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False,native_ima
     keys = dict(zip(objects, folders if units else map(str, range(len(objects)))))
     names = {path: f'object-{keys[path]}.o'+('.gz' if pack_objects else '')
              for path in objects}
+    if pack_objects:
+        from tools.common import thread_map
+        with thread_map(lambda path: pack_object(path, out/names[path]), objects,
+                        jobs=os.cpu_count() or 1) as packed:
+            list(packed)
     for index, (path, group) in enumerate(objects.items()):
         obj = names[path]
         destination = out / obj
         runtime_files[obj] = str(destination)
-        if pack_objects:
-            pack_object(path, destination)
-        elif destination.resolve() == path:
+        if pack_objects or destination.resolve() == path:
             pass
         else:
             # Re-preparing a transaction replaces its old staged object, even

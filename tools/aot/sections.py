@@ -21,6 +21,29 @@ def _read_sections(image, record_section):
     return result
 
 
+def coalesce_koperation_records(path):
+    """Serialize each identical symbolic relocation record once, in first order.
+
+    Linked Source units can carry the same backend inline-assembly records
+    repeatedly. Different mappings, including conflicting names for an ID,
+    retain their order for the existing loader to interpret.
+    """
+    image = ELF(path, machine=247)
+    changed = False
+    for section in image.sections:
+        if section.name != '.BPF.koperations':
+            continue
+        fields = section.data.split(b'\0')
+        rows = list(zip(fields[::2], fields[1::2]))
+        unique = list(dict.fromkeys(rows))
+        if len(unique) != len(rows):
+            section.data = b'\0'.join([field for row in unique for field in row]+
+                                      fields[2*len(rows):])
+            changed = True
+    if changed:
+        image.write(path)
+
+
 def read_source_origins(path):
     """Read compiler observations only for functions actually emitted in ELF."""
     image = ELF(path, machine=247)

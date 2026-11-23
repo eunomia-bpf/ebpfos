@@ -121,7 +121,7 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "2341/2342 incomplete, no ext4 result; 2344/2345 diagnostic guests loading; 2337/2338 DependencyFailed and never executed",
+  "status": "2344/2345 guest OOM before publication (582/558 trusted); fixed-mapping serialization repair prepared; use established libbpf plus services workload",
   "scoped_commands": [
     {
       "image": "native",
@@ -323,5 +323,63 @@
       "trial": "1795444104881183155"
     }
   ],
-  "retry_result": "2341/2342 incomplete at console idle 600s; no inner transaction, application or guest kernel export; map_create holder linked1 in serial only"
+  "retry_result": "2341/2342 incomplete at console idle 600s; no inner transaction, application or guest kernel export; map_create holder linked1 in serial only",
+  "packed_commands": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-ext4-global-libbpf-native-packed",
+        "--image",
+        "native",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--build-workload",
+        "libbpf",
+        "--switch-application",
+        "build",
+        "--switch-global",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--switch-diagnostic",
+        "switch-run"
+      ],
+      "comparison_workload": "same libbpf and services as retained jobs2114/2115",
+      "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-ext4-global-libbpf-aot-packed",
+        "--image",
+        "aot",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--build-workload",
+        "libbpf",
+        "--switch-application",
+        "build",
+        "--switch-global",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--switch-diagnostic",
+        "switch-run"
+      ],
+      "comparison_workload": "same libbpf and services as retained jobs2114/2115",
+      "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job"
+    }
+  ]
 }

@@ -86,6 +86,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         'int entry(void *ctx){return 7;}\n'
         'const char records[] __attribute__((section(".BPF.native_sections"),used))='
         '"entry\\0.text";\n'
+        'const char operations[] __attribute__((section(".BPF.koperations"),used))='
+        '"7\\0first\\0" "7\\0first\\0" "7\\0other";\n'
         'char LICENSE[] __attribute__((section("license")))="GPL";\n')
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section',
                     '-c',original,'-o',obj],check=True)
@@ -94,6 +96,12 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     prepare_image(frozen,packed,pack_objects=True)
     (packed/'entries.json').write_text(json.dumps(frozen))
     snapshot = packed/'object-0.o.gz'
+    from tools.aot.elf import ELF
+    original_elf, packed_elf = ELF(obj, machine=247), ELF(snapshot, machine=247)
+    assert next(s.data for s in packed_elf.sections if s.name == '.BPF.koperations') == b'7\0first\0' b'7\0other\0'
+    for section in packed_elf.sections:
+        if section.header[2] & 4 or section.name in ('.BTF', '.BTF.ext'):
+            assert section.data == next(s.data for s in original_elf.sections if s.name == section.name)
     for retired in (False, True):
         if retired: obj.unlink()
         else: obj.write_bytes(b're-emitted compiler output, not the staged snapshot')

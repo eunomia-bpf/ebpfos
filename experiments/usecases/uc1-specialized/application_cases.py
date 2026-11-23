@@ -1158,7 +1158,10 @@ exit "$status"
     if build_disk:
         hold = hold.replace('/bin/busybox sleep 1',
             'while [ ! -e /output/build.done ]; do /bin/busybox sleep 0.05; done\n'
-            '[ "$(/bin/busybox cat /output/build.done)" = 0 ]')
+            '[ "$(/bin/busybox cat /output/build.done)" = 0 ]\n'
+            'for app in nginx redis database; do\n'
+            ' while [ ! -e /output/$app.client-rc ]; do /bin/busybox sleep 0.05; done\n'
+            'done')
     if a.request_package:
         from experiments.perf.attribution.applications import runtime_dependencies
         from tools.toolchain import HOME
@@ -1441,6 +1444,9 @@ def summarize_switch_workload(a):
     build_disk=a.build_data_disk
     manifest=json.loads((out/'switch-workload.json').read_text())
     raw = out/'run'
+    publication_status = read(raw, 'publication.rc').strip()
+    if publication_status != '0':
+        raise ValueError('publication controller failed with status '+publication_status+'; raw retained')
     metrics = parse(raw, apps, 'postgres')
     if build_disk:
         build = json.loads(read(raw, 'build-metrics.json'))
@@ -1456,8 +1462,6 @@ def summarize_switch_workload(a):
     for app in apps:
         if read(raw, app+'.worker-rc').strip() != '0':
             raise ValueError(app+' worker failed; raw retained')
-    if read(raw, 'publication.rc').strip() != '0':
-        raise ValueError('publication controller failed; raw retained')
     receipt = json.loads(read(raw, 'publication.json')) if package else None
     if receipt and not (receipt.get('publication_attempted') and receipt.get('returncode') == 0 and
                         (receipt.get('linked_entries', 0) > 0 or receipt.get('linked_operations', 0) > 0) and
