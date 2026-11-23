@@ -1,0 +1,2 @@
+cycle,image,wall_seconds,returncode,library_bytes,elf_returncode,child_user_seconds,child_system_seconds,maximum_child_rss_kib,host_load1_max,host_samples,vcpu_wait_ms,raw,workload,validation_returncode
+0,aot,95.722860635,0,8960344,0,331.398947,19.68577,669672,10.19,88,1035.543475,/workspaces/store/trees/edit-loop-native/raw/executed-llvm-exit-aot-20261123/cycle-00/aot,llvm,0

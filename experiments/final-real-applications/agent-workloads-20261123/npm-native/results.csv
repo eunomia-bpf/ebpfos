@@ -1,0 +1,2 @@
+cycle,image,wall_seconds,returncode,library_bytes,elf_returncode,child_user_seconds,child_system_seconds,maximum_child_rss_kib,host_load1_max,host_samples,vcpu_wait_ms,raw,workload,validation_returncode
+0,native,24.671748195,1,,,78.365424,5.240388,145132,6.99,24,3042.145073,/workspaces/store/trees/edit-loop-native/raw/agent-workloads-npm-source-cli-native-20261123/cycle-00/native,npm,1

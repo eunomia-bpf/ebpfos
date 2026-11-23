@@ -1,0 +1,13 @@
+{
+  "arms": 1,
+  "pairs": 0,
+  "successful": 1,
+  "paired_wall_ratio_median": null,
+  "paired_wall_ratio_min": null,
+  "paired_wall_ratio_max": null,
+  "native_median_seconds": 0.391420322,
+  "aot_median_seconds": null,
+  "host_load_min": 8.55,
+  "host_load_max": 8.55,
+  "scope": "Installed-toolchain guest workload inside unchanged Native/AOT boots. Shared-host paired wall ratios retain all arms. Kernel/toolchain/application executables remain as built."
+}

@@ -36,8 +36,11 @@ the preparation records actual before/after volume observations. The
 unchanged Source frontend outputs feed the repaired storage stage. Jobs
 2284–2285 compressed only unused completed outputs, retaining their bytes.
 Native guest 2289 attempts the 1026-entry loop package with the corrected
-map_create ABI. These are pending runtime controls; neither is a successful
-whole-component replacement or a clean real-time comparison yet.
+map_create ABI. It still faults before application startup in
+__rmqueue_pcplist+0x7eb, with a NULL RDX and list poison in RSI/R14. The
+register projection did not resolve this bulk-load fault; no clean real-time
+comparison is claimed. Virtio-net subsequently completes 96 live entries on
+both images (virtio-literals-20261123); its five unbound entries remain explicit.
 
 Kernel c6426300d8, Native/AOT images and applications remain as built. Worker
 CC/LD/AR labels for these host adapters are zero; the explicit CXX and host

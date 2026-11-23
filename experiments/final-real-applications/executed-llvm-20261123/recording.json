@@ -1,0 +1,49 @@
+{
+  "start_monotonic_ns": 1717644233812678,
+  "command": [
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/root/usr/lib/linux-tools-6.8.0-151/perf",
+    "kvm",
+    "record",
+    "--no-buildid",
+    "-e",
+    "kvm:kvm_exit",
+    "-c",
+    "100",
+    "-t",
+    "1690218,1690219,1690220,1690221",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/raw/executed-llvm-exit-aot-20261123/cycle-00/aot/guest-perf.data"
+  ],
+  "pins": [
+    {
+      "vcpu": 0,
+      "tid": 1690218,
+      "host_cpus": [
+        0
+      ]
+    },
+    {
+      "vcpu": 1,
+      "tid": 1690219,
+      "host_cpus": [
+        1
+      ]
+    },
+    {
+      "vcpu": 2,
+      "tid": 1690220,
+      "host_cpus": [
+        2
+      ]
+    },
+    {
+      "vcpu": 3,
+      "tid": 1690221,
+      "host_cpus": [
+        3
+      ]
+    }
+  ],
+  "end_monotonic_ns": 1717739946833018,
+  "returncode": -2
+}

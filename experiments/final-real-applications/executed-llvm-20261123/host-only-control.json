@@ -1,0 +1,14 @@
+{
+  "frequency_hz": 99,
+  "exit_sample_period": null,
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "scope": "Observed guest-kernel function definitions are a sampling lower bound; no timing correction",
+  "script_returncode": 0,
+  "sample_modes": {
+    "K": 385
+  },
+  "samples": 0,
+  "guest_stext": 18446744071578845184,
+  "image_stext": 18446744071578845184,
+  "mapping_status": "guest-kernel samples or guest/image _stext correspondence unavailable; definition count unknown"
+}

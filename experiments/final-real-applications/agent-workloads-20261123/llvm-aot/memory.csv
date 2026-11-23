@@ -1,0 +1,3 @@
+cycle,image,phase,MemTotal,MemAvailable,Slab
+0,aot,meminfo-after-apps,2024696,1672452,30112
+0,aot,meminfo-before-apps,2024696,1924732,6376
