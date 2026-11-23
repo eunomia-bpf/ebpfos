@@ -535,6 +535,12 @@ def compilation_results(out, tree, run):
             maximum_child_rss_kib=metric['maximum_child_rss_kib'],
             host_load1_max=host.get('host_load1_max'),host_samples=host.get('host_samples'),
             vcpu_wait_ms=host.get('host_vcpu_runqueue_wait_ms'),raw=str(path))
+        row.update(workload=metric.get('workload','libbpf'),
+                   validation_returncode=metric.get('validation_returncode',metric.get('elf_returncode')))
+        capture=out/(path.parent.name+'-'+path.name);capture.mkdir(exist_ok=True)
+        for name in ('build.log.gz','build-metrics.json.gz','build-elf.txt.gz'):
+            source=path/'run'/name
+            if source.exists():shutil.copyfile(source,capture/name)
         memory=[]
         for file in sorted((path/'run').glob('meminfo-*.gz')):
             values=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
@@ -549,16 +555,17 @@ def compilation_results(out, tree, run):
     ratios=[]
     for cycle in sorted({row['cycle'] for row in rows}):
         pair={r['image']:r for r in rows if r['cycle']==cycle}
-        ratios.append(dict(cycle=cycle,aot_over_native=pair['aot']['wall_seconds']/pair['native']['wall_seconds']))
-    write_csv(out/'pairs.csv',ratios)
+        if 'aot' in pair and 'native' in pair:
+            ratios.append(dict(cycle=cycle,aot_over_native=pair['aot']['wall_seconds']/pair['native']['wall_seconds']))
+    write_csv(out/'pairs.csv',ratios,fields=['cycle','aot_over_native'])
     return dict(arms=len(rows),pairs=len(ratios),successful=sum(r['returncode']==0 and r['elf_returncode']==0 for r in rows),
-        paired_wall_ratio_median=statistics.median(r['aot_over_native'] for r in ratios),
-        paired_wall_ratio_min=min(r['aot_over_native'] for r in ratios),
-        paired_wall_ratio_max=max(r['aot_over_native'] for r in ratios),
-        native_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='native'),
-        aot_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='aot'),
+        paired_wall_ratio_median=statistics.median(r['aot_over_native'] for r in ratios) if ratios else None,
+        paired_wall_ratio_min=min((r['aot_over_native'] for r in ratios),default=None),
+        paired_wall_ratio_max=max((r['aot_over_native'] for r in ratios),default=None),
+        native_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='native') if any(r['image']=='native'for r in rows) else None,
+        aot_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='aot') if any(r['image']=='aot'for r in rows) else None,
         host_load_min=min(r['host_load1_max'] for r in rows),host_load_max=max(r['host_load1_max'] for r in rows),
-        scope='Installed GCC/make compile tracked libbpf userland inside unchanged Native/AOT boots. '
+        scope='Installed-toolchain guest workload inside unchanged Native/AOT boots. '
               'Shared-host paired wall ratios retain all arms. Kernel/toolchain/application executables remain as built.')
 
 
