@@ -1011,7 +1011,7 @@ def write_review(destination, result):
     (destination / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
     for name, rows in [('versions', result['versions']), ('finding_causes', result.get('finding_causes', [])), ('fix_note_deltas', result.get('fix_note_deltas', [])),
             ('termination_versions',[dict(guest=guest['id'],**row) for guest in result.get('termination_evidence',[]) for row in guest['versions']]),
-            ('projection_prefixes',[dict(pair=delta['pair'],commit=delta['commit'],side=half['side'],verdict=half['verdict'],**row)
+            ('projection_prefixes',[dict(pair=delta['pair'],commit=delta['commit'],verdict=half['verdict'],**row)
                 for delta in result.get('fix_note_deltas',[]) for half in delta.get('projected_prefix',{}).get('halves',[])
                 for row in half['reached_changed']+half['reached_context']])] + [
             (name, [dict(image=p['image'], id=p['id'], **row) for p in result.get('programs', [])
