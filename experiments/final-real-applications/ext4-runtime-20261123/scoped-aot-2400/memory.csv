@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+aot,20261123-ext4-two-compositions-aot-captured-body,meminfo-after-apps,2024696,1163884,66084
+aot,20261123-ext4-two-compositions-aot-captured-body,meminfo-before-apps,2024696,1530584,9880

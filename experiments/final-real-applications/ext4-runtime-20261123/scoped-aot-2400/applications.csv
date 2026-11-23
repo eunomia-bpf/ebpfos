@@ -1,0 +1,3 @@
+image,run,side,requests,seconds,max_response_gap_ns,connection_errors,passed
+aot,20261123-ext4-two-compositions-aot-captured-body,selected,89519,30,11946149,0,True
+aot,20261123-ext4-two-compositions-aot-captured-body,peer,88698,30,11257664,0,True

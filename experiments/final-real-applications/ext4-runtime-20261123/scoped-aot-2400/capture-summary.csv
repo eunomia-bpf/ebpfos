@@ -1,0 +1,4 @@
+phase,reads,errors
+before,346,1
+live,3382,4
+rollback,8376,31

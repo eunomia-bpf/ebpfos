@@ -434,3 +434,52 @@ IR compression2408. They report publication/detach syscall wall time and
 full-window response gaps,not an isolated all-CPU pause or new compilation
 performance pairs. ROS2 qualification2406/2407 is held unstarted until these
 priority1 observations finish;M10 remains held. All frozen parts stay built.
+
+## Both image cohorts complete; same-guest AOT composition witness
+
+Native2396 also completes20 arms/10 pairs. Its80 byte checks,20 ELF/builds,
+20 pg_amcheck checks and60 service workers all return0;each upstream
+transaction publishes/restores800 entries and36 maps with842 trusted loads
+and0 verified. [Native report](paired-native-2396/analysis.md) and
+paired-comparisons.csv retain both cohorts and every range. Native/AOT
+median within-pair upstream/image ratios are:
+
+| Metric | Native | AOT |
+|---|---:|---:|
+| Build seconds |0.938852|1.007918|
+| nginx requests/s |0.981927|0.904079|
+| nginx p99 |0.876086|1.391724|
+| Redis SET requests/s |2.268684|0.996952|
+| Redis GET requests/s |2.569753|0.964708|
+| PostgreSQL TPS |0.948201|0.964495|
+| PostgreSQL p99 |1.038898|1.031322|
+
+Host contention differs sharply,especially Native image/upstream median
+summed vCPU wait347.773/49.771s. These are measured differences,not an
+isolated implementation speedup. All40 windows and20 pairs are retained.
+
+AOT2400 completes the two-cgroup functional window and joins the actual
+ext4_file_read_iter JIT hit in nginx PID101 to that same guest's selected
+cgroup13. The peer cgroup is28;the live four-instruction policy calls
+bpf_kernel_rule_cgroup_under with selector13. Both applications retain
+their bytes/connections,and4000 Redis keys match. The full receipt again
+has842 trusted loads,800/36 publication/restoration,and all errors0.
+[Scope/body evidence](scoped-aot-2400/analysis.md) includes full guest
+capture and actual memberships,policy,link and RSP records. Its12104
+inventory reads include36 explicit errors and are asynchronous. VERIFY can
+consume these inputs;this report does not discharge its reference/journal
+obligations or claim exhaustive zero-peer execution. Debugger/capture
+timings are excluded from performance. Global gap windows2410/2411 remain
+the next runtime measurement.
+
+Disk headroom is now based on actual launch payload size. Baseline
+retention2408 was advanced after both paired cohorts ended,when2400's
+843MiB staging pushed usage above90%. It retains1.834GB in0.754GB.
+Further closed candidate IR2414 retains1.875GB in0.775GB;closed old AOT/
+Native payloads2415/2416 retain0.878/0.588GB in0.699/0.528GB. All decoded
+raw bytes remain. The current successful guest already retired its launch
+cache,so2417 selects0 files. These jobs start no guest or build. Loop
+metadata pack2405 completes740 objects with code/BTF/other sections,symbols
+and unique mappings unchanged;only duplicate symbolic metadata is reduced.
+No frozen binary is rebuilt. The volume again has space below90% for the
+two pending observations. Actual before/after records are exported.

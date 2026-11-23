@@ -1,6 +1,6 @@
 # Closed baseline IR retention
 
-Job2408 was force-started at21:06:51 after both timed pair cohorts ended, while2400 was an untimed body/cgroup observation. Its originally queued dependency2400 had not ended. Native2400 launch staging had pushed volume usage above90%; actual selected input is loop baseline IR, not the running ext4 package.
+Job2408 was force-started at21:06:51 after both timed pair cohorts ended, while2400 was an untimed body/cgroup observation. Its originally queued dependency2400 had not ended. AOT2400 launch staging had pushed volume usage above90%; actual selected input is loop baseline IR, not the running ext4 package.
 
 740 files retain1,834,439,048 decoded bytes in754,202,108 bytes. Available volume bytes change53,465,034,752 to54,544,601,088; concurrent guest writes are included. Latest used volume after completion485,419,491,328 of539,980,652,544,563,095,961 below90%. All raw bytes remain; no image/compiler build or guest is started by this step. CC/LD/AR0/0/0, direct tool, make not invoked.
 

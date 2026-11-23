@@ -1,0 +1,13 @@
+{
+  "function": "ext4_file_read_iter",
+  "program_id": 236,
+  "address": 18446744072101624588,
+  "length": 357,
+  "task_pid": 101,
+  "task_tgid": 101,
+  "task_comm": "nginx",
+  "inside_jit": true,
+  "at_armed_address": true,
+  "hardware_hit": true,
+  "guest_completed": true
+}

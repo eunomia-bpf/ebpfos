@@ -1,0 +1,10 @@
+phase,record,value
+before,scope/process-101.cgroup.gz.gz,0::/nginx-selected
+before,scope/nginx-selected/cgroup.procs.gz.gz,98 100 101 102 103
+before,scope/nginx-peer/cgroup.procs.gz.gz,106 107 109 110 111
+live,scope/process-101.cgroup.gz.gz,0::/nginx-selected
+live,scope/nginx-selected/cgroup.procs.gz.gz,98 100 101 102 103 24419 24420
+live,scope/nginx-peer/cgroup.procs.gz.gz,106 107 109 110 111
+rollback,scope/process-101.cgroup.gz.gz,0::/nginx-selected
+rollback,scope/nginx-selected/cgroup.procs.gz.gz,98 100 101 102 103
+rollback,scope/nginx-peer/cgroup.procs.gz.gz,106 107 109 110 111
