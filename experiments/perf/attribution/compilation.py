@@ -1,4 +1,4 @@
-"""Installed-toolchain libbpf compilation inside the unchanged KVM images."""
+"""Installed-toolchain compilation and npm tests in the unchanged KVM images."""
 import argparse
 import csv
 import gzip
@@ -22,25 +22,47 @@ $bb cp /bpf_doc.py /guestroot/src/kernel-tools/scripts/bpf_doc.py
 '''
 
 
-def guest_build():
-    command=['/bin/busybox','chroot','/guestroot','/usr/bin/make','--output-sync=target','-j4',
-             '-C','/src/kernel-tools/tools/lib/bpf','OUTPUT=/build/','/build/libbpf.so']
+def guest_build(workload='libbpf'):
+    prefix=['/bin/busybox','chroot','/guestroot']
+    library=Path('/guestroot/build/libbpf.so')
+    commands=[['/usr/bin/make','--output-sync=target','-j4',
+             '-C','/src/kernel-tools/tools/lib/bpf','OUTPUT=/build/','/build/libbpf.so']]
+    if workload=='linux':
+        Path('/guestroot/build/linux').mkdir(parents=True,exist_ok=True)
+        library=Path('/guestroot/build/linux/libapi.a')
+        commands=[['/usr/bin/make','--output-sync=target','-j4','-C',
+            '/src/kernel-tools/tools/lib/api','OUTPUT=/build/linux/','/build/linux/libapi.a']]
+    elif workload=='llvm':
+        library=Path('/guestroot/build/llvm/lib/libLLVMCore.a')
+        commands=[['/usr/bin/cmake','-S','/src/llvm/llvm','-B','/build/llvm','-G','Ninja',
+            '-DCMAKE_BUILD_TYPE=Release','-DLLVM_INCLUDE_TESTS=OFF','-DLLVM_INCLUDE_EXAMPLES=OFF',
+            '-DLLVM_INCLUDE_BENCHMARKS=OFF','-DLLVM_INCLUDE_DOCS=OFF'],
+            ['/usr/bin/cmake','--build','/build/llvm','--target','LLVMCore','--parallel','4']]
+    elif workload=='npm':
+        library=None
+        commands=[['/usr/bin/npm','--prefix','/src/npm','--ignore-scripts','test','--',
+                   '--no-coverage','--jobs=4']]
+    commands=[prefix+command for command in commands]
     started=time.monotonic_ns()
     with Path('/output/build.log').open('a') as log:
-        result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,
-            env=dict(PATH='/usr/bin:/usr/sbin:/bin:/sbin',LC_ALL='C',HOME='/tmp'))
+        for command in commands:
+            log.write(json.dumps(dict(command=command))+'\n');log.flush()
+            result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,
+                env=dict(PATH='/usr/bin:/usr/sbin:/bin:/sbin',LC_ALL='C',HOME='/tmp'))
+            if result.returncode:break
     elapsed=time.monotonic_ns()-started
-    library=Path('/guestroot/build/libbpf.so')
     check=None
-    if result.returncode==0:
-        check=subprocess.run(['/bin/busybox','chroot','/guestroot','/usr/bin/readelf','-h','/build/libbpf.so'],
+    if result.returncode==0 and library is not None:
+        check=subprocess.run(prefix+['/usr/bin/readelf','-h','/'+str(library.relative_to('/guestroot'))],
                              capture_output=True,text=True)
         Path('/output/build-elf.txt').write_text(check.stdout+check.stderr)
     usage=resource.getrusage(resource.RUSAGE_CHILDREN)
-    metrics=dict(command=command,returncode=result.returncode,wall_ns=elapsed,
+    metrics=dict(command=commands[0] if len(commands)==1 else commands,workload=workload,
+        returncode=result.returncode,wall_ns=elapsed,
         child_user_seconds=usage.ru_utime,child_system_seconds=usage.ru_stime,
-        maximum_child_rss_kib=usage.ru_maxrss,library_bytes=library.stat().st_size if library.exists() else None,
-        elf_returncode=check.returncode if check else None)
+        maximum_child_rss_kib=usage.ru_maxrss,library_bytes=library.stat().st_size if library and library.exists() else None,
+        elf_returncode=check.returncode if check else None,
+        validation_returncode=check.returncode if check else result.returncode if workload=='npm' else None)
     Path('/output/build-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
     Path('/output/build.done').write_text(str(result.returncode)+'\n')
     return result.returncode
@@ -55,7 +77,7 @@ def disk_args(disk):
     return ['-drive','if=virtio,format=raw,readonly=on,cache=none,file='+str(disk.resolve())]
 
 
-def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry'):
+def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry',workload='libbpf'):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root))
     from experiments.perf.attribution.applications import SETUP
     from experiments.perf.realtime.run import execute,read
@@ -69,6 +91,7 @@ echo "$status" > /output/build.rc
 echo CASE_REALTIME_END > /dev/console
 echo done > /output/done
 '''
+    body=body.replace('/compile-workload.py --guest','/compile-workload.py --guest --workload '+workload)
     script=SETUP+DISK_SETUP+body
     case=import_module('experiments.usecases.uc1-specialized.application_cases')
     if package:
@@ -107,6 +130,7 @@ echo done > /output/done
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--guest',action='store_true')
+    parser.add_argument('--workload',choices=('libbpf','linux','llvm','npm'),default='libbpf')
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--disk',type=Path)
     parser.add_argument('--out',type=Path)
@@ -118,9 +142,9 @@ def main():
     parser.add_argument('--witness-function',default='filemap_get_entry')
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
-    if args.guest:raise SystemExit(guest_build())
+    if args.guest:raise SystemExit(guest_build(args.workload))
     if args.dry_run:
-        print(json.dumps(dict(source='tracked libbpf userland C',disk=str(args.disk),
+        print(json.dumps(dict(source='retained source data disk',workload=args.workload,disk=str(args.disk),
             arms=1 if args.one else args.pairs*2,package=str(args.package),witness=args.jit_witness,
             image_build=False,host_compile=False,guest_make_jobs=4,guest_memory_mib=2048,cpus=4)));return
     args.out.mkdir(parents=True,exist_ok=True)
@@ -129,13 +153,13 @@ def main():
     for cycle,images in cycles:
         for image in images:
             out=args.out/f'cycle-{cycle:02d}'/image
-            metrics=one(args.tree,args.disk,out,image,args.package,args.jit_witness,args.witness_function)
+            metrics=one(args.tree,args.disk,out,image,args.package,args.jit_witness,args.witness_function,args.workload)
             rows.append(dict(cycle=cycle,image=image,returncode=metrics.get('returncode'),
                 wall_ns=metrics.get('wall_ns'),library_bytes=metrics.get('library_bytes'),
                 elf_returncode=metrics.get('elf_returncode'),raw=str(out)))
             with (args.out/'results.csv').open('w') as stream:
                 writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
-            if metrics.get('returncode')!=0 or metrics.get('elf_returncode')!=0:
+            if metrics.get('returncode')!=0 or metrics.get('validation_returncode')!=0:
                 raise RuntimeError('guest compilation failed; raw retained: '+str(out))
 
 

@@ -1321,11 +1321,11 @@ exit "$status"
  echo 0 > /sys/fs/cgroup/case4-build/cgroup.procs
  while [ ! -e /output/clients-go ]; do $bb sleep 0.01; done
  $bb cat /proc/uptime > /output/build-start.uptime
- /usr/bin/python3.12 /compile-workload.py --guest > /output/build-controller.stdout 2> /output/build-controller.stderr
+ /usr/bin/python3.12 /compile-workload.py --guest --workload @BUILD_WORKLOAD@ > /output/build-controller.stdout 2> /output/build-controller.stderr
  $bb cat /proc/uptime > /output/build-end.uptime
 ) &
 build_pid=$!
-echo CASE_REALTIME_START > /dev/console''', 1)
+echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_workload), 1)
         script = script.replace('echo CASE_REALTIME_END > /dev/console',
             'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
         script = script.replace('status=$publication_status\n',
@@ -1762,6 +1762,8 @@ def main():
     p.add_argument('--switch-observer', type=Path,
                    help='existing observer module compatible with the selected image; file-only diagnostic builds none')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
+    p.add_argument('--build-workload',choices=('libbpf','linux','llvm','npm'),default='libbpf',
+                   help='installed-toolchain workload beside the services')
     p.add_argument('--build-data-disk',type=Path,
                    help='installed userland and tracked source data for concurrent guest compilation')
     p.add_argument('--preload-switch',action='store_true',help='load the kept package before warmups, then activate its task binding mid-run')
