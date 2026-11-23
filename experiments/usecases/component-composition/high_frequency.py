@@ -65,20 +65,27 @@ def sources(kernel,revision,destination):
     return result
 
 
-def produce(tree,sources_dir,out):
+def produce(tree,sources_dir,out,label=None):
     spec=importlib.util.spec_from_file_location('composition_versions',HERE/'versions.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     original=(tree/'kernel/mm/filemap.c').read_text()
     result={}
-    for label in ('A','B'):
-        replacement='\n'.join((sources_dir/label/(name+'.c')).read_text() for name in FUNCTIONS)
+    for current in ((label,) if label else ('A','B')):
+        replacement='\n'.join((sources_dir/current/(name+'.c')).read_text() for name in FUNCTIONS)
         updated,replaced,missing=splice(original,replacement,FUNCTIONS)
         if missing or set(replaced)!=set(FUNCTIONS):raise ValueError('pair splice is incomplete: '+str(missing))
-        entries,work=module.build(tree,out,'mm/filemap.c',list(FUNCTIONS),updated,label)
-        result[label]=dict(entries=entries,files=str(work/'prepared/files.json'),
+        entries,work=module.build(tree,out,'mm/filemap.c',list(FUNCTIONS),updated,current)
+        from runtime.link.image import prepare as prepare_image
+        prepare_image(entries,work/'prepared',pack_objects=True,native_image=tree/'inputs/aot.vmlinux')
+        result[current]=dict(entries=entries,files=str(work/'prepared/files.json'),
                            image=str(work/'prepared/image.tsv'),execution_tier='read from actual load receipt')
-    (out/'pair.json').write_text(json.dumps(dict(versions=result,functions=FUNCTIONS,
-        image_build=False,component_producer=True),indent=2)+'\n')
+        (out/('pair-'+current+'.json')).write_text(json.dumps(result[current],indent=2)+'\n')
+    from tools.common import file_lock
+    with file_lock(out/'pair.lock'):
+        versions={name:json.loads((out/('pair-'+name+'.json')).read_text())
+                  for name in ('A','B') if (out/('pair-'+name+'.json')).exists()}
+        (out/'pair.json').write_text(json.dumps(dict(versions=versions,functions=FUNCTIONS,
+            image_build=False,component_producer=True),indent=2)+'\n')
     return result
 
 
@@ -89,6 +96,7 @@ def main():
     parser.add_argument('--revision',default=REVISION)
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--sources',type=Path,default=HERE/'high-frequency-20261123/versions')
+    parser.add_argument('--label',choices=('A','B'),help='one independent producer job per version')
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
@@ -96,9 +104,9 @@ def main():
         print(json.dumps(dict(action=args.action,functions=FUNCTIONS,revision=args.revision,
             existing_producer='experiments/usecases/component-composition/versions.py:build',
             source_directory=str(args.sources),output=str(args.out),image_build=False,
-            producer_would_run=args.action=='produce',producer_ran=False,compile_ran=False)))
+            label=args.label,producer_would_run=args.action=='produce',producer_ran=False,compile_ran=False)))
         return
-    result=sources(args.kernel,args.revision,args.out) if args.action=='sources' else produce(args.tree,args.sources,args.out)
+    result=sources(args.kernel,args.revision,args.out) if args.action=='sources' else produce(args.tree,args.sources,args.out,args.label)
     print(json.dumps(result))
 
 
