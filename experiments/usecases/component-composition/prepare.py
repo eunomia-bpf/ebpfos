@@ -436,6 +436,8 @@ def main():
         help='compress unused pre-binding objects; keep bound runtime packages and their load IR')
     parser.add_argument('--compress-identity-units',action='store_true',
         help='retain completed identity-control per-TU bitcode as zstd; runtime inputs remain in place')
+    parser.add_argument('--compress-unit-copies',type=Path,
+        help='completed per-TU producer directory; retain its unused bitcode copies as zstd')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
     parser.add_argument('--estimated-additional-gib',type=float,help='record the estimate made from retained preparation sizes')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
@@ -454,12 +456,12 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    if args.compress_identity_units:
+    if args.compress_identity_units or args.compress_unit_copies:
         from tools.aot.outputs import compress_retained
-        root=args.tree/'raw/final-real-components/ext4/identity/candidate-units'
+        root=args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'
         paths=sorted(path for path in root.rglob('*.bc') if path.is_file() and not path.is_symlink())
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
-            scope='completed 692/692 identity control only',codec='zstd',workers=os.cpu_count() or 1)))
+            scope=str(root),codec='zstd',workers=os.cpu_count() or 1)))
         else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1)))
         return
     if args.repackage_component:
