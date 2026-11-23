@@ -2116,3 +2116,9 @@ Recorded 2026-11-23 about 11:24 UTC, while the lanes were filling paper slots an
 > 不需要花时间改论文.
 
 Applied: nobody edits docs/paper-1201/draft any more until the operator asks. The lanes write results into the experiment directories (analysis.md and the small CSV files) and the progress lines of docs/paper-1201/todo.md only; numbers.tex and the sections stay as they are. The coordinator stops its paper edits and local builds; todo items 13 and 16-18 and the paper sub-steps of other items are paused. The experiments themselves continue unchanged.
+
+Recorded 2026-11-23 about 11:51 UTC, on the coordinator's reports of many small tool and record commits across items 1-20 (since 05:00: USECASE 164 commits, 57 of them retain/preserve/record steps; VERIFY 54, 29 of them):
+
+> 是不是绕圈? 最高优先级的是啥, 从论文整体来看
+
+Applied: one priority order at the top of docs/paper-1201/todo.md. First, item 1 at run time: a whole component replaced by a genuinely different upstream implementation while real applications keep running, with rollback, a measured difference, and two processes on different compositions. The abstract's thesis rests on this one result, and today it has production only (ext4 692/692 components, virtio-net 59/59) while runtime global publication hangs (virtio-net candidate arms 2204/2206 time out after the first live marker). USECASE spends its turns on that, virtio-net first (101 entries), then ext4; other items run only as queue fillers. Second, item 15: VERIFY runs the loader-side composition and lifecycle checks on the actual upstream ext4 and virtio-net packages, which exist now; item 19 is closed with its current counts and named open reasons, and its reader polishing stops. Case studies come after these two.
