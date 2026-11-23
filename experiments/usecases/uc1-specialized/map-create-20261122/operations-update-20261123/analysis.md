@@ -2,7 +2,7 @@
 
 Question: which check returns EINVAL, and can the retained image publish its operation version while real applications continue?
 
-Setup: kernel c6426300d8 and the restored isolation Native/AOT pair remain frozen. The existing nginx/wrk, Redis and PostgreSQL/pgbench commands run concurrently, with the existing 5-second warmup, 30-second HTTP/database windows and one million requests for each Redis SET/GET test. Four guest vCPUs use host CPUs0–3 and2048MiB per guest. Each arm has its own queue job and raw directory in config.json. The observer, image-link, compiler, libraries and applications are retained binaries. The only source version is the approved one-line map_create change; its already captured Source IR supplies the AOT syscall holder. The operation version is the current unchanged shmem_file_splice_read body, a scope control.
+Setup: kernel c6426300d8 and the restored isolation Native/AOT pair remain frozen. The existing nginx/wrk, Redis and PostgreSQL/pgbench commands run concurrently, with the existing 5-second warmup, 30-second HTTP/database windows and one million requests for each Redis SET/GET test. Four guest vCPUs use host CPUs0–3 and2048MiB per guest. Each arm has its own queue job and raw directory in config.json. The observer, image-link, compiler, libraries and applications are retained binaries. The published source change in these application arms is the approved one-line map_create change; its already captured Source IR supplies the AOT syscall holder. The separate request preparation below emits only its needed historical correctness-witness component and never enters a guest. The operation version is the current unchanged shmem_file_splice_read body, a scope control.
 
 ## EINVAL diagnosis and repair
 
