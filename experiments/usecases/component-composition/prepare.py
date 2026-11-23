@@ -203,7 +203,8 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
     return path
 
 
-def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False):
+def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False,
+            estimated_additional_gib=None):
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
@@ -212,6 +213,22 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     components = selected.list()
     out = Path(out) if out is not None else tree/'inputs/usecases/components'
     out.mkdir(parents=True, exist_ok=True)
+    import shutil,time,gzip
+    before=shutil.disk_usage(out)
+    # A retry updates build products, but its previous command/diagnostic
+    # records remain raw evidence. Compress those records before replacing.
+    from tools.common import thread_map
+    names=('baseline','candidate','compiler-baseline','compiler-candidate','candidate-units','release-probe','original-facts')
+    records=[p for name in names for p in (out/name).rglob('*') if p.is_file() and not p.is_symlink()
+             and (p.suffix in ('.json','.log','.csv','.tsv') or p.name=='source.diff')]
+    records.extend(p for p in out.glob('*.json') if p.is_file())
+    if records:
+        previous=out/'previous-runs';previous.mkdir(exist_ok=True)
+        archive=previous/(str(time.time_ns())+'.zip')
+        def packed(path):return str(path.relative_to(out))+'.gz',gzip.compress(path.read_bytes())
+        with ZipFile(archive,'w') as saved:
+            with thread_map(packed,records,jobs=os.cpu_count() or 1) as values:
+                for name,data in values:saved.writestr(name,data)
     selected.report(out/'selection')
     (out/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     original_image = tree/'inputs/native.vmlinux'
@@ -283,6 +300,11 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
         versions=results,
         executable_code_changed=(texts['baseline'] != texts['candidate']
                                  if texts['baseline'] and texts['candidate'] else None))
+    after=shutil.disk_usage(out)
+    result['disk']=dict(estimated_additional_gib=estimated_additional_gib,
+        before=dict(total=before.total,used=before.used,free=before.free),
+        after=dict(total=after.total,used=after.used,free=after.free),
+        previous_records=str(archive) if records else None)
     (out/'preparation.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result), flush=True)
     return result
@@ -353,6 +375,7 @@ def main():
     parser.add_argument('--compress-unbound-objects',action='store_true',
         help='compress unused pre-binding objects; keep bound runtime packages and their load IR')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
+    parser.add_argument('--estimated-additional-gib',type=float,help='record the estimate made from retained preparation sizes')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
@@ -422,6 +445,7 @@ def main():
             catalog=str(args.catalog) if args.catalog else None,
             discovery_input=str(args.discovery_input) if args.discovery_input else None,
             reuse_baseline=args.reuse_baseline,
+            estimated_additional_gib=args.estimated_additional_gib,
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
             build_extractor=args.build_extractor,extractor_products=args.extractor_products,
             discover_only=args.discover_only,
@@ -458,7 +482,8 @@ def main():
         print(json.dumps(dict(components=len(catalog.list()), out=str(args.out/'discovery/catalog.json'))))
         return
     prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out,
-            releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline)
+            releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline,
+            estimated_additional_gib=args.estimated_additional_gib)
 
 
 if __name__ == '__main__':
