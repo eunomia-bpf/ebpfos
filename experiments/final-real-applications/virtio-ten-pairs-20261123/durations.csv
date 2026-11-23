@@ -1,0 +1,17 @@
+image,variant,metric,windows,median_ms,min_ms,max_ms
+native,image,http_selected_switch_window_max_gap_ms,10,114.397266,53.321604,183.283436
+native,image,http_peer_switch_window_max_gap_ms,10,144.3763405,77.787952,244.185071
+native,image,redis_selected_switch_window_max_gap_ms,10,184.467777,86.20072,287.218745
+native,upstream,publish_syscall_max_ms,10,17765.3215,17627.063,20514.593
+native,upstream,detach_syscall_max_ms,10,0.006,0.005,0.030000000000000002
+native,upstream,http_selected_switch_window_max_gap_ms,10,237.88629149999997,111.875851,550.962259
+native,upstream,http_peer_switch_window_max_gap_ms,10,209.460985,66.528764,380.905518
+native,upstream,redis_selected_switch_window_max_gap_ms,10,259.062537,49.84445,548.004345
+aot,image,http_selected_switch_window_max_gap_ms,10,119.99480249999999,34.874538,279.791536
+aot,image,http_peer_switch_window_max_gap_ms,10,137.2573035,49.361067,278.647012
+aot,image,redis_selected_switch_window_max_gap_ms,10,143.85037649999998,59.035366,219.178886
+aot,upstream,publish_syscall_max_ms,10,52.595,50.444,61.884
+aot,upstream,detach_syscall_max_ms,10,0.007,0.007,0.533
+aot,upstream,http_selected_switch_window_max_gap_ms,10,219.3717075,76.211238,388.802402
+aot,upstream,http_peer_switch_window_max_gap_ms,10,382.2513785,123.108079,517.514151
+aot,upstream,redis_selected_switch_window_max_gap_ms,10,257.623718,81.797577,387.571404

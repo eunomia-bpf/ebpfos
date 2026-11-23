@@ -1,0 +1,7 @@
+{
+  "windows": 40,
+  "pairs": 20,
+  "clean_pairs": 20,
+  "upstream_transactions": 20,
+  "scope": "All alternating pairs retained; syscall wall and full switching-window response gaps are not isolated all-CPU pause measurements"
+}
