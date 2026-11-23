@@ -235,7 +235,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             linker=compiler/'linker', jobs=jobs,
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},
-            transforms=[] if releases else commands,continue_failures=bool(releases))
+            transforms=[] if releases else commands,continue_failures=True)
         if releases:
             if phase == 'baseline':
                 original_entries = entries
@@ -251,8 +251,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             run(folder, 'disassembly-'+str(index), ['llvm-objdump-18', '-dr', path])
         results[phase] = dict(entries=len(entries), objects=len(texts[phase]), native=native,
             code_bytes=sum(len(code) for obj in texts[phase] for code in obj.values()),
-            package=str(out/phase/'files.json'),producer_failures=(
-                json.loads((folder/'producer-failures.json').read_text()) if releases else []))
+            package=str(out/phase/'files.json'),producer_failures=
+                json.loads((folder/'producer-failures.json').read_text()))
     result = dict(catalog=str(out/'selection/catalog.json.gz'), components=[c['id'] for c in components],
         implementation='per-file upstream definitions' if releases else 'same-source code-generation control',
         releases=releases,
