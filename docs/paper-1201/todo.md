@@ -60,6 +60,8 @@
 
     实际整包读取完成：USECASE2323/trial1795437426124078521（源码981e878be4）已按交接命令读取virtio101/ext4 842实际producer entries，Native/AOT×publish/unlink八报告共0 discharged/80 open，精确原因全部保留于phobos-2323/report；VERIFY已读全部输入/报告并在analysis.md、review.csv逐义务归因。20份随后virtio事务各96/96入口、6/6operations、101trusted，另五个init/hotplug未绑定，不能代替101整包可用性或完整current binding/queued/ref/布局/回滚状态证明。此有限独立报告步骤完成，不重复运行同一未知state；论文步骤暂停。按13:50分工继续条目8/20宿主机准备。
 
+    14:05采集说明已交付USECASE：experiments/obligations/loader-side/upstream-20261123/capture.md，优先于8/20运行。逐项列明before/live（即before unlink）/rollback时读取的冻结bpftool、loader事务、fdinfo、cgroup、程序/实际map、BTF与引用接口及文件名，再交付现有publish/unlink package+state两输入。源码核对确认entry target/program/revision和rule epoch可读，完整内部inverse journal、decision/provider引用与prepare/commit一致快照未导出；保留精确缺失原因，不从空输出捏造complete。仅文档，CC/LD/AR0/0/0，不加镜像内容、不编译、不改pipeline或论文。
+
     11:51优先级已执行：条目19按41ddf9dc73现有结果收尾，停止读取工具打磨和其额外metadata请求；转本项。真实virtio-net→ext4八个Native/AOT×publish/unlink两输入配置已具体化在experiments/obligations/loader-side/upstream-20261123，引用现有candidate files.json（virtio101、ext4-2241 842 entries），CLI dry-run rc0、CC/LD/AR0/0/0，不重编/不跑producer。绑定状态尚未传到VERIFY，配置明确保留未知，不捏造snapshot/complete/空队列；USECASE在实际包处读取已有rules/entries/providers/journals，运行现有独立obligations命令并通过Git交回报告及消耗的地图/状态。部分挂起的virtio live不作整包成功收据。具体命令及资料边界见该目录handoff.md。本地无phobos实际maps，未称八份报告已执行。论文及numbers按11:24暂停。
 
     新交付41b5373f5e已读：virtio2286包101 entries，2294Native/2295AOT各加载101trusted，发布恢复96entries/6operations，pub/restore错误0；unpublished.csv明确五个hotplug/init目标不驻留。只作96项事务证据，不提升成101整包入口可用性。交付中缺所称完整tx-1-1.json.gz及producer image.tsv/maps，已在同一handoff请求随实际独立报告交回，包含inverse/binding记录与真实trusted tier，未将per-function verified标签当普通verifier结论。
