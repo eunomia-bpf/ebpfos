@@ -30,6 +30,12 @@ def operand(code, text):
             return (int(match[1]), 0, 0, signed32(value & 0xffffffff)), value >> 32, None
     if cls in (5, 6):
         if op == 0x80:
+            match = re.fullmatch(r'call pc([+-]\d+)', text)
+            if match and code == 0x85:
+                return (0, 1, 0, int(match[1])), None, None
+            match = re.fullmatch(r'callx r(\d+)', text)
+            if match and code == 0x8d:
+                return (0, int(match[1]), 0, 0), None, None
             match = re.fullmatch(r'call ([\w.$]+)#(-?\d+)', text)
             if match:
                 return (0, 0, 0, integer(match[2])), None, match[1]
@@ -57,11 +63,14 @@ def operand(code, text):
             return (int(match[2]), int(rhs[1:]) if cls == 3 else 0, int(match[3]),
                     signed32(integer(rhs)) if cls == 2 else 0), None, None
     if cls == 3 and code & 0xe0 == 0xc0:
-        match = re.fullmatch(r'r\d+ = atomic_(cmpxchg|xchg|fetch_add|fetch_and|fetch_or|fetch_xor)\(\(u\d+ \*\)\(r(\d+) ([+-]\d+)\), (?:r0, )?r(\d+)\)', text)
+        match = re.fullmatch(r'r\d+ = atomic(?:64)?_(cmpxchg|xchg|fetch_add|fetch_and|fetch_or|fetch_xor)\(\(u\d+ \*\)\(r(\d+) ([+-]\d+)\), (?:r0, )?r(\d+)\)', text)
         if match:
             imm = dict(cmpxchg=0xf1, xchg=0xe1, fetch_add=1, fetch_and=0x51, fetch_or=0x41, fetch_xor=0xa1)[match[1]]
             return (int(match[2]), int(match[4]), int(match[3]), imm), None, None
     if cls in (4, 7):
+        match = re.fullmatch(r'[rw](\d+) = \(s(8|16|32)\)[rw](\d+)', text)
+        if match and op == 0xb0 and code & 8:
+            return (int(match[1]), int(match[3]), int(match[2]), 0), None, None
         match = re.fullmatch(r'[rw](\d+) (?:=|\+=|-=|\*=|/=|%=|&=|\|=|\^=|<<=|>>=|s>>=) ([rw]\d+|-?0x[\da-fA-F]+|-?\d+)', text)
         if match:
             rhs = match[2]
@@ -84,7 +93,7 @@ def normalized_functions(log, submitted):
             current = int(header[1])
             blocks.setdefault(current, dict(name=header[2], rows={}))
             continue
-        match = re.match(r'^\s+(\d+): \(([\da-fA-F]{2})\) (.*)$', line)
+        match = re.match(r'^\s*(\d+): \(([\da-fA-F]{2})\) (.*)$', line)
         if current is not None and match:
             # First full listing wins; later dataflow/liveness listings may
             # contain the same instruction with additional annotations.
@@ -121,6 +130,11 @@ def normalized_functions(log, submitted):
                 occupied.add(pc + 1)
             if target:
                 calls[pc - start] = target
+            elif opcode == 0x85 and src == 1:
+                destination = pc + 1 + imm
+                targets = [b['name'] for b in blocks.values() if b['rows'] and min(b['rows']) == destination]
+                if len(targets) == 1:
+                    calls[pc - start] = targets[0]
         if occupied != set(range(start, end)):
             raise ValueError('normalized listing has a gap')
         input_insns, output_insns = decode(original['code']), decode(code)

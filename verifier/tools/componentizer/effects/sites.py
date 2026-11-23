@@ -616,7 +616,10 @@ def compare_sites(before, after, contracts=None, *, identical=False):
         elif not any(old.get('field_path') == write['field_path'] for old in before.get('writes', [])) and not any(
                 grant.get('field_path') == write['field_path'] and grant.get('origin') for grant in contracts.get('write_grants', [])):
             failures.append(dict(kind='new_shared_write', site=write, reason='field is outside original writes and explicit boundary grants'))
-    pending.extend(dict(kind='coverage', reason=reason) for reason in before.get('coverage_gaps', []) + after.get('coverage_gaps', []))
+    # Removed sites need no inheritance witness. An original's unknown alias
+    # cannot block a replacement with no calls, memory effects or relaxed use.
+    original_gaps = before.get('coverage_gaps', []) if any(after.get(key) for key in ('sites','writes','stack_reads','calls')) else []
+    pending.extend(dict(kind='coverage', reason=reason) for reason in original_gaps + after.get('coverage_gaps', []))
     if after.get('verdict') not in ('verified', 'rejected'):
         pending.append(dict(kind='normal_verifier', reason='complete normal verdict is unavailable'))
     if before.get('verdict') != 'verified' and before.get('control_status') != 'verified':

@@ -139,7 +139,8 @@ def analyze(data, *, call_names=None, call_writes=None, call_arity=None, call_or
         elif cls in (4, 7):
             right = registers[src] if code & 8 else ('constant', imm)
             if op == 0xb0:
-                registers[dst] = right if cls == 7 else ('u32', right)
+                registers[dst] = (('sxt', off, right) if code & 8 and off in (8,16,32) else
+                                  right if cls == 7 else ('u32', right))
             elif op in (0, 0x10) and cls == 7 and right is not None and right[0] == 'constant' and registers[dst] is not None and registers[dst][0] == 'stack':
                 registers[dst] = ('stack', registers[dst][1] + (right[1] if op == 0 else -right[1]))
             else:
@@ -380,6 +381,9 @@ def value_term(value, types, function):
     if value[0] == 'u32':
         operand = value_term(value[1], types, function)
         return ('u32', operand) if operand is not None else None
+    if value[0] == 'sxt':
+        operand = value_term(value[2], types, function)
+        return ('sxt', value[1], operand) if operand is not None else None
     if value[0] == 'alu':
         a, b = (value_term(item, types, function) for item in value[3:])
         return ('alu', value[1], value[2], a, b) if a is not None and b is not None else None

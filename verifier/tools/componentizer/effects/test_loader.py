@@ -305,6 +305,13 @@ def controls(out, *, reader=None, checker=None):
     rows.append(dict(case='site-explicit-loop-index', result='pass', detail='E state coverage identifies the actual next instruction'))
     assert operand(0xc3, 'r0 = atomic_cmpxchg((u32 *)(r7 +52), r0, r2)')[0] == (7, 2, 52, 241)
     rows.append(dict(case='site-normalized-atomic-operands', result='pass', detail='numeric opcode and printed CAS operands retained'))
+    assert operand(0xdb,'r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)')[0] == (1,2,0,241)
+    assert operand(0xbf,'r8 = (s32)r1')[0] == (8,1,32,0)
+    assert operand(0x85,'call pc+192')[0] == (0,1,0,192)
+    assert operand(0x8d,'callx r2')[0] == (0,2,0,0)
+    listing='subprog#0 entry:\n'+''.join('%3d: (b7) r0 = 0\n'%i for i in range(101))+'101: (95) exit\nEND\n'
+    assert len(normalized_functions(listing,[submitted])[0]['code']) == 102*8
+    rows.append(dict(case='site-three-digit-listing-and-extended-operands',result='pass',detail='PC100 onward, atomic64, signed move and call encodings retain numeric operands'))
     a = dict(function='entry', coverage='mapped', source=dict(file='unit.c', source='', line=1, column=2))
     b = dict(a, source=dict(file='unit.c', source='', line=2, column=2))
     from verifier.tools.componentizer.effects.sites import same_site
@@ -403,6 +410,9 @@ def provenance_controls():
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
                 guards=[['nonnull', 'arg1']], option='B', operation_term=None)
     original = dict(verdict='verified', sites=[site], coverage_gaps=[], writes=[], stack_reads=[])
+    assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,sites=[],calls=[],writes=[],stack_reads=[]))['status'] == 'accepted'
+    assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,calls=[{}]))['status'] == 'open'
+    rows.append(dict(case='site-eliminated-sensitive-operations',result='pass',detail='effect-free replacement inherits no old alias gaps; retained operations still need correspondence'))
     unresolved_old = deepcopy(original)
     unresolved_old['sites'][0]['coverage'] = 'BTF unresolved'
     assert compare_sites(unresolved_old,deepcopy(original))['status'] == 'open'
