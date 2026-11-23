@@ -11,11 +11,11 @@
   {
     "label": "A",
     "version": 1,
-    "function": "filemap_get_pages",
-    "path": "experiments/usecases/component-composition/high-frequency-20261123/versions/A/filemap_get_pages.c",
+    "function": "splice_folio_into_pipe",
+    "path": "experiments/usecases/component-composition/high-frequency-20261123/versions/A/splice_folio_into_pipe.c",
     "source": "mm/filemap.c",
     "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
-    "start_line": 2666
+    "start_line": 3000
   },
   {
     "label": "B",
@@ -29,10 +29,10 @@
   {
     "label": "B",
     "version": 2,
-    "function": "filemap_get_pages",
-    "path": "experiments/usecases/component-composition/high-frequency-20261123/versions/B/filemap_get_pages.c",
+    "function": "splice_folio_into_pipe",
+    "path": "experiments/usecases/component-composition/high-frequency-20261123/versions/B/splice_folio_into_pipe.c",
     "source": "mm/filemap.c",
     "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
-    "start_line": 2666
+    "start_line": 3000
   }
 ]

@@ -22,7 +22,7 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
 			    struct pipe_inode_info *pipe,
 			    size_t len, unsigned int flags)
 {
-	trace_printk("M10V1 event=outer_enter version=2 task=%px pid=%d tgid=%d object=%px\n", current, current->pid, current->tgid, in);
+	trace_printk("M10V1 event=outer_enter version=2 task=%px pid=%d tgid=%d object=%px\n", current, current->pid, current->tgid, pipe);
 
 	struct folio_batch fbatch;
 	struct kiocb iocb;
@@ -32,7 +32,7 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
 	int i, error = 0;
 
 	if (unlikely(*ppos >= in->f_mapping->host->i_sb->s_maxbytes))
-		return ({ ssize_t m10_result = (0); trace_printk("M10V1 event=outer_exit version=2 task=%px pid=%d tgid=%d object=%px\n", current, current->pid, current->tgid, in); m10_result; });
+		return ({ ssize_t m10_result = (0); trace_printk("M10V1 event=outer_exit version=2 task=%px pid=%d tgid=%d object=%px\n", current, current->pid, current->tgid, pipe); m10_result; });
 
 	init_sync_kiocb(&iocb, in);
 	iocb.ki_pos = *ppos;
@@ -109,5 +109,5 @@ out:
 	folio_batch_release(&fbatch);
 	file_accessed(in);
 
-	return ({ ssize_t m10_result = (total_spliced ? total_spliced : error); trace_printk("M10V1 event=outer_exit version=2 task=%px pid=%d tgid=%d object=%px\n", current, current->pid, current->tgid, in); m10_result; });
+	return ({ ssize_t m10_result = (total_spliced ? total_spliced : error); trace_printk("M10V1 event=outer_exit version=2 task=%px pid=%d tgid=%d object=%px\n", current, current->pid, current->tgid, pipe); m10_result; });
 }
