@@ -90,3 +90,18 @@ under phobos-2356 through phobos-2359. No2000-cycle switching denominator,
 mixed-operation count or zero-loss success is claimed. The next correctness
 work belongs to the existing Source constant/trace import path, with the
 frozen image/backend/loader unchanged.
+
+The next source observation renderer uses the frozen image's existing
+bpf_trace_vprintk symbol through its actual fixed five-u64 Native wrapper
+(BPF_CALL_4;the fifth register is unused). It passes the same event/version
+format and a four-u64 task/PID/TGID/pipe array,retaining every requested
+observation call and field. This removes the new trace_printk_fmt table
+import and variadic Native boundary;it changes no Linux operation statement,
+function pair,switch count,probe interval,guest budget or trace-ring size.
+Both A/B use the same renderer. Its existing bpf_trace/bpf_trace_printk
+event is enabled with the other requested records,because direct Native
+invocation does not run the helper-prototype getter's enable work item.
+Native symbol inventory and retained post-LTO type independently record
+i64(i64,i64,i64,i64,i64),unused formal4. Frozen helper code accepts the
+existing %px fields. This is preparation for the actual loader decision,
+not a successful guest or mixed-operation denominator.
