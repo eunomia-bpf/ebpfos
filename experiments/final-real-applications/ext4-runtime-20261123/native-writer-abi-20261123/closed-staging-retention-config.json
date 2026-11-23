@@ -145,7 +145,22 @@
       "dry_run_files": 27640,
       "dry_run_bytes": 2701437416,
       "dry_run_returncode": 0,
-      "status": "prepared"
+      "status": "success",
+      "job": 2461,
+      "trial": "1795475106277210333",
+      "result": {
+        "files": 27640,
+        "before_bytes": 2701437416,
+        "after_bytes": 1744467846,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 57785765888
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 58727112704
+        }
+      }
     },
     {
       "name": "20261122-final-real-redis",
@@ -162,7 +177,22 @@
       "dry_run_files": 13240,
       "dry_run_bytes": 2317157066,
       "dry_run_returncode": 0,
-      "status": "prepared"
+      "status": "success",
+      "job": 2462,
+      "trial": "1795475107475958651",
+      "result": {
+        "files": 13240,
+        "before_bytes": 2317157066,
+        "after_bytes": 1489997557,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 58727071744
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 59548798976
+        }
+      }
     },
     {
       "name": "20261122-final-real-nginx",
@@ -179,7 +209,22 @@
       "dry_run_files": 13240,
       "dry_run_bytes": 2176559243,
       "dry_run_returncode": 0,
-      "status": "prepared"
+      "status": "success",
+      "job": 2463,
+      "trial": "1795475108237961527",
+      "result": {
+        "files": 13240,
+        "before_bytes": 2176559243,
+        "after_bytes": 1393764712,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 59548770304
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 60326572032
+        }
+      }
     }
   ]
 }

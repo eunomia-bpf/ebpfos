@@ -1,0 +1,102 @@
+{
+  "scope": "Closed failed global/diagnostic driver launch payloads; actual runtime packages and recorded results remain unchanged",
+  "skip_already_retained": "20261123-ext4-two-compositions-aot-captured/staging is entirely zstd from2415; no repeated compression submitted",
+  "arms": [
+    {
+      "name": "20261123-ext4-global-switch-gap-native",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-ext4-global-switch-gap-native/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-driver-retention-20261123/20261123-ext4-global-switch-gap-native"
+      ],
+      "dry_run_files": 2360,
+      "dry_run_bytes": 588742098,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261123-virtio-bound-btf-native",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-virtio-bound-btf-native/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-driver-retention-20261123/20261123-virtio-bound-btf-native"
+      ],
+      "dry_run_files": 874,
+      "dry_run_bytes": 452098703,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261123-virtio-mapfix-diagnostic",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-virtio-mapfix-diagnostic/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-driver-retention-20261123/20261123-virtio-mapfix-diagnostic"
+      ],
+      "dry_run_files": 874,
+      "dry_run_bytes": 449621278,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261123-virtio-publication-pcs",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-virtio-publication-pcs/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-driver-retention-20261123/20261123-virtio-publication-pcs"
+      ],
+      "dry_run_files": 867,
+      "dry_run_bytes": 444377020,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261123-virtio-real-native-candidate",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-virtio-real-native-candidate/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-driver-retention-20261123/20261123-virtio-real-native-candidate"
+      ],
+      "dry_run_files": 867,
+      "dry_run_bytes": 444376895,
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "20261123-virtio-real-aot-candidate",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261123-virtio-real-aot-candidate/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-driver-retention-20261123/20261123-virtio-real-aot-candidate"
+      ],
+      "dry_run_files": 867,
+      "dry_run_bytes": 444374991,
+      "dry_run_returncode": 0
+    }
+  ]
+}
