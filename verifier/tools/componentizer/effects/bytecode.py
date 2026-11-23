@@ -75,7 +75,9 @@ def analyze(data, *, call_names=None, call_writes=None, call_arity=None, call_or
     call_names, call_writes, call_arity = call_names or {}, call_writes or {}, call_arity or {}
     call_origins = call_origins or {}
     start = min(instructions)
-    initial = [None] * 11
+    # The observed frozen listing also uses native-ABI r11--r15. Keep their
+    # entry values unknown while tracking explicit copies/operations on them.
+    initial = [None] * 16
     for index in range(1, 6):
         initial[index] = ('arg', index)
     initial[10] = ('stack', 0)
@@ -88,7 +90,7 @@ def analyze(data, *, call_names=None, call_writes=None, call_arity=None, call_or
         initialized, registers, spills, uncertain = set(initialized), list(registers), dict(spills), set(uncertain)
         code, dst, src, off, imm = insn.code, insn.dst, insn.src, insn.off, insn.imm
         cls, op = code & 7, code & 0xf0
-        if max(dst, src) > 10:
+        if max(dst, src) > 15:
             unknown.add('invalid register at ' + str(insn.pc))
             return state
         if code == 0x18:

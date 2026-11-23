@@ -368,6 +368,9 @@ def boundary_controls():
     assert atom['states'][3][1][0] == ('load',('arg',1),0,4)
     assert atom['states'][4][1][2] == ('load',('arg',1),0,4)
     rows.append(dict(case='boundary-atomic-result-registers',result='pass',detail='atomic result registers replace their pre-operation values before guard analysis'))
+    high = analyze(pack([(0xbf,12,1,0,0),(0x15,12,0,1,0),(0x61,0,12,0,0),(0x95,0,0,0,0)]))
+    assert high['states'][2][1][12] == ('arg',1)
+    rows.append(dict(case='boundary-normalized-native-registers',result='pass',detail='explicit r12 copy is tracked; extended entry registers remain unknown'))
     code = pack([(0xbf,6,1,0,0),(0x85,0,0,0,10),(0xbf,7,0,0,0),(0xbf,1,6,0,0),(0x85,0,0,0,10),(0xbf,8,0,0,0),(0x95,0,0,0,0)])
     analysis = analyze(code,call_names={1:'lookup',4:'lookup'},call_arity={'lookup':1},call_origins={1:('site',1),4:('site',2)})
     assert analysis['states'][6][1][7] != analysis['states'][6][1][8]
