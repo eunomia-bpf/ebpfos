@@ -170,3 +170,73 @@ the canonical IR name and archives the preceding bytes; the existing focused
 test includes a two-version restoration control. Preparation estimates2GiB
 additional persistent space from the retained component, IR and object sizes;
 extra compression of closed archives precedes the preparation for peak space.
+
+
+## Full Native preparation and runtime
+
+Job2376 completed the same692-component upstream selection with842 entry
+objects, zero producer failures and zero backend native exceptions. All34
+C frontends were reused; Native ABI projection and69 unused-argument
+substitutions precede extraction. Executable sections total47,910,160B.
+The reused baseline still has840 entries/two historical producer errors.
+The Source preparation took785s; it is not a workload timing. Actual disk
+growth was6,750,568,448B against the2GiB estimate, after closed-archive
+compression2374 made room. The unchanged image and Native were not rebuilt.
+producer-2376 contains the exact records and before/after volume sizes.
+
+The first runtime2377 was stopped before publication when inspection found
+that target rebinding had bypassed runtime packing and restored the duplicate
+KOperation records. Its partial serial has no BUG/Oops/OOM; all owned QEMU
+and wrapper processes were terminated, with the serial retained. This is a
+canceled attempt, not another ABI failure. Metadata-only2378 repacked all842
+objects:25,358,540 records became177,518;887,419,377B became6,211,590B.
+Mappings, executable/other ELF sections and semantic symbols all compare
+unchanged. Target binding now always finishes through the shared runtime
+packer. Existing focused test2379 passed1/.33s. No code generation was
+repeated for this packing fix.
+
+Captured runtime2380 loaded the package and its live ENTRY link exposed614
+text members and36 operations IDs. The published phase byte checks passed,
+and libbpf produced a valid ELF in30.213848481s. The holder was subsequently
+OOM-killed, shell137, so cleanup/rollback did not complete as an ordinary
+successful transaction. Its root publication.json is the earlier load
+checkpoint with publication_attempted=false, not a successful final receipt.
+The full guest/kernel/capture outputs are in captured-2380. The OOM records
+34,556KiB loader anonymous RSS,200,013 unreclaimable slab pages,681,844KiB
+unevictable pages and160,036KiB shmem. In particular each captured transaction
+copy is95,015,944B uncompressed. No capture-induced memory pressure is
+reclassified as an implementation success or ignored failure.
+
+The capture tool now streams immutable proc/BTF/receipt reads into gzip,
+preserving every byte and command/error record instead of duplicating large
+receipts in Python memory and the guest filesystem. Filenames/indexes name
+the compressed record; the host export can add another gzip transport layer.
+The existing measurement-I/O node2383 passed1/2.81s, including a byte-exact
+fixture receipt roundtrip and absence of host proc reads. Its earlier2382
+failure was a test-fixture local import, retained with the failed result.
+Neither the2GiB budget nor the workload changed. Streamed capture2384 is a
+separate real guest after the no-capture control.
+
+Native runtime2381, with inventory capture disabled, completed cleanly on
+the same frozen c6426300d8/2GiB/four vCPUs and the same services/libbpf inputs.
+All842 entry programs loaded trusted;800 entries and36 operation maps were
+published and restored, with zero load/publication/restoration errors and
+zero final pipeline findings. Four phase byte checks, pg_amcheck and all
+three service workers returned0; kernel BUG/Oops/OOM markers are absent.
+libbpf compiled and validated its ELF in14.725258290s. Full results are in
+native-2381 and whole-native-results.csv. These are functional runtime
+results; the single window is not a paired throughput gain. Three read-only
+pre-publication HMP observations (12 vCPU samples) found9 default_idle,
+2 insn_decode and1 entry_call_scan_range, naming active frozen-kernel
+publication work; they neither establish a hang nor measure an all-CPU pause.
+
+The exact binding inventory has614 text targets and186 operations methods.
+Another42 programs have neither binding:12 belong to freed init text,
+30 are live symbols. Of the latter,29 are supplemental page-cache roots and
+init_once.20843 is the inode constructor. Whole-call-surface coverage is not
+inferred from object loading or ELF symbol presence; the producer table and
+actual800-entry receipt remain distinct facts. Two cgroups on different
+compositions and a matching AOT package remain the next runtime work.
+
+The two native-2381 switch JSON records are stored as .json.gz for Git
+transport; decompression restores their full original bytes.

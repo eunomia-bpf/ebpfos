@@ -326,6 +326,27 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     captures=captures or dict(before='',live='',rollback='')
     child=captures['live']+'/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done'
+    observation='''loader_pid=$!
+   pids="$pids $loader_pid"
+   $bb tail -n +1 -F /output/link-$round-$rule.log > /dev/console &
+   tails="$tails $!"
+   (
+    previous=''
+    while kill -0 "$loader_pid" 2>/dev/null; do
+     current=''
+     for process in /proc/[0-9]*; do
+      [ "$($bb cat "$process/comm" 2>/dev/null)" = image-link ] || continue
+      current="$current
+$($bb cat "$process/stat" 2>/dev/null)"
+     done
+     if [ "$current" != "$previous" ]; then
+      $bb printf 'CS2_LOADER_STAT%s\\n' "$current" > /dev/console
+      previous=$current
+     fi
+     $bb sleep 5
+    done
+   ) &
+   tails="$tails $!"''' if loader_diagnostic else 'pids="$pids $!"'
     return f'''
 (
  while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
@@ -351,8 +372,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
    {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata $scope "$plan" -- \
     $bb sh -c {shlex.quote(child)} sh "$round" "$rule" \
     > /output/link-$round-$rule.log 2>&1 &
-   pids="$pids $!"
-   {('$bb tail -n +1 -F /output/link-$round-$rule.log > /dev/console &'+chr(10)+'   tails="$tails $!"') if loader_diagnostic else ':'}
+   {observation}
   done
   while :; do
    live=0; alive=0
