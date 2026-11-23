@@ -629,6 +629,81 @@ def uart_clock_brackets(output, family, uart, statistics):
         scope='local host-minus-guest offset at the first UART byte; no constant-offset, drift, interpolation or latency-subtraction claim')
 
 
+class PerfGuestTrace:
+    """Optional guest-kernel PMU observer, attached to this guest's vCPU TIDs."""
+    def __init__(self,output,perf,library_path=None):
+        self.output,self.perf=Path(output),Path(perf)
+        self.environment=dict(os.environ)
+        if library_path:self.environment['LD_LIBRARY_PATH']=str(library_path)
+        self.process=None;self.records={};self.streams=[]
+
+    def start(self,pins):
+        self.records['start_monotonic_ns']=time.monotonic_ns()
+        command=[str(self.perf),'kvm','record','--no-buildid','-e','cycles:Gk','-F','99',
+                 '-t',','.join(str(pin['tid']) for pin in pins),'-o',str(self.output/'guest-perf.data')]
+        self.records.update(command=command,pins=pins)
+        self.streams=[(self.output/('guest-perf.'+name)).open('w') for name in ('stdout','stderr')]
+        try:
+            self.process=subprocess.Popen(command,stdout=self.streams[0],stderr=self.streams[1],env=self.environment)
+        except OSError as error:self.records['error']=str(error)
+
+    def stop(self):
+        if 'end_monotonic_ns' in self.records:return
+        import signal
+        self.records['end_monotonic_ns']=time.monotonic_ns()
+        if self.process:
+            if self.process.poll() is None:self.process.send_signal(signal.SIGINT)
+            try:self.records['returncode']=self.process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.process.terminate();self.records['returncode']=self.process.wait()
+        for stream in self.streams:stream.close()
+
+    def report(self,image,kallsyms):
+        import bisect
+        from collections import Counter
+        from tools.aot.elf import ELF
+        self.stop()
+        record=dict(self.records,frequency_hz=99,image=str(image),
+            scope='Observed guest-kernel function definitions are a sampling lower bound; no timing correction')
+        data=self.output/'guest-perf.data'
+        if data.exists():
+            result=subprocess.run([str(self.perf),'script','-i',str(data),'-F','ip'],
+                capture_output=True,text=True,env=self.environment)
+            (self.output/'guest-perf-script.stderr').write_text(result.stderr)
+            with gzip.open(self.output/'guest-perf-ips.txt.gz','wt') as stream:stream.write(result.stdout)
+            record['script_returncode']=result.returncode
+            ips=Counter(int(line.strip(),16) for line in result.stdout.splitlines()
+                        if re.fullmatch(r'\s*[0-9a-fA-F]+\s*',line))
+            elf=ELF(image,relocatable=False,load_data=False)
+            symbols=[(s[4],s[5],elf.symbol_name(s)) for s in elf.symbols if s[1]&15==2 and s[5]]
+            image_start=next((s[4] for s in elf.symbols if elf.symbol_name(s)=='_stext'),None)
+            guest_start=None
+            for line in (kallsyms or '').splitlines():
+                fields=line.split()
+                if len(fields)>=3 and fields[2]=='_stext':guest_start=int(fields[0],16);break
+            record.update(samples=sum(ips.values()),guest_stext=guest_start,image_stext=image_start)
+            if guest_start and image_start and result.returncode==0:
+                slide=guest_start-image_start;groups={}
+                for address,size,name in symbols:
+                    group=groups.setdefault(address,dict(size=size,names=[]));group['names'].append(name)
+                    group['size']=max(size,group['size'])
+                starts=sorted(groups);counts=Counter();outside=0
+                for ip,count in ips.items():
+                    address=ip-slide;index=bisect.bisect_right(starts,address)-1
+                    if index>=0 and address<starts[index]+groups[starts[index]]['size']:counts[starts[index]]+=count
+                    else:outside+=count
+                rows=[dict(address=hex(address),bytes=groups[address]['size'],
+                      symbols=';'.join(sorted(set(groups[address]['names']))),samples=count)
+                      for address,count in sorted(counts.items())]
+                from tools.common import write_csv
+                write_csv(self.output/'guest-executed-functions.csv',rows)
+                record.update(slide=slide,observed_definition_addresses=len(rows),unmapped_samples=outside,
+                    alias_policy='one start address per definition; every ELF alias retained in its row')
+            else:record['mapping_status']='perf script or guest/image _stext correspondence unavailable; definition count unknown'
+        (self.output/'guest-perf.json').write_text(json.dumps(record,indent=2)+'\n')
+        return record
+
+
 def perf_kvm_probe(perf,output,library_path=None,*,dry_run=False):
     """Record actual host PMU access before attempting guest-IP sampling."""
     commands=[[str(perf),'--version'],

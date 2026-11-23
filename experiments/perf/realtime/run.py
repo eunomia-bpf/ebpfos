@@ -31,7 +31,7 @@ from tools.kvm_guest.memory import pin_vcpus
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize
 from tools.common import write_csv_stream
 from runtime.measure.host_contention import (host_snapshot, cpu_counters, contention_metrics,
-    observe_host, HostSchedulingTrace, host_scheduler_metrics)
+    observe_host, HostSchedulingTrace, host_scheduler_metrics, PerfGuestTrace)
 from runtime.measure.native_trace import capture_start, capture_end, captured_path, wakeup_context
 
 HERE = Path(__file__).resolve().parent
@@ -128,6 +128,10 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     from experiments.perf.attribution.applications import observed_launch, measurement_files
     files.update(measurement_files(tree,output))
     script = observed_launch(script)
+    perf=PerfGuestTrace(output,config['perf_guest'],config.get('perf_library_path')) if config.get('perf_guest') else None
+    if perf:
+        script=script.replace('echo CASE_REALTIME_START > /dev/console',
+            '/bin/busybox cat /proc/kallsyms > /output/perf-kallsyms\necho CASE_REALTIME_START > /dev/console')
     for marker, name in (('START', 'start'), ('END', 'end')):
         text = f'echo CASE_REALTIME_{marker} > /dev/console'
         script = script.replace(text, f'/bin/busybox cat /proc/stat > /output/contention-{name}.stat\n'+text)
@@ -171,10 +175,12 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
                     scheduler.pins(pinned)
             serial.extend(data)
             if b'CASE_REALTIME_START' in serial and not started.is_set():
+                if perf:perf.start(pinned)
                 if scheduler:
                     scheduler.workload_start()
                 started.set()
             if b'CASE_REALTIME_END' in serial and not stop.is_set():
+                if perf:perf.stop()
                 if scheduler:
                     scheduler.mark('ebpfos_guest_END')
                 stop.set()
@@ -203,6 +209,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
                   kernel_args=config.get('kernel_args', ''),
                   retire_staging=True, on_serial=serial_callback)
         finally:
+            if perf:perf.stop()
             stop.set()
             if worker:
                 worker.join()
@@ -213,6 +220,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
                     records=publication_records,errors=publication_errors),indent=2)+'\n')
     if scheduler:
         host_scheduler_metrics(output)
+    if perf:perf.report(tree/'inputs'/(image+'.vmlinux'),read(output/'run','perf-kallsyms'))
     (output/'contention.json').write_text(json.dumps(contention_metrics(output), indent=2)+'\n')
     return rips
 
