@@ -1,4 +1,4 @@
-# Upstream virtio-net component preparation
+# Upstream component preparation
 
 Question: does the widened upstream pool produce a complete different implementation on the frozen isolation image?
 
@@ -14,4 +14,4 @@ The candidate declaration loses source-prototype information in its per-function
 
 The1949 catalog scan takes41432.59s (41709.84s wall for the discovery stage, observed busy cores1.008 despite a24-worker pool). Completed catalog and baseline data are reused by2022/2027. Source-splice line restoration is covered by the existing focused node in2017; declaration command construction is covered in2026; both pass. Compiler tools and image products are kept unchanged. The result concerns the experiment adapter and current frozen tool capability, not a new verifier refusal. Worker CC/LD/AR labels are0/0/0; these labels coexist with the explicitly authorized candidate-component C compilation.
 
-Ext42025 remains in its independent full catalog discovery. Its full output is retained for the later scheduling/timer same-source scope control; repeating the catalog is unnecessary. Native/AOT application pairs already published remain their original cohorts. Missing coding-agent/build payloads remain a separate limit.
+Ext42025 was replaced after the parallel root-reader qualification;2051 completed the858-root/692-component discovery in142.62s, then aborted in super.c on a function typedef witness. [The extractor report](../../usecases/component-composition/extractor-20261123/analysis.md) identifies fs_param_is_gid and six related declarations, corrects typedef handling, qualifies618/618 prior outputs and resumes2075. The scheduler/timer scope control2077 uses its own source roots; the ext4 root catalog is not a whole-image catalog. Native/AOT application pairs already published remain their original cohorts. Missing coding-agent/build payloads remain a separate limit.

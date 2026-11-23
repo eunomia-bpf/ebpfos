@@ -117,7 +117,7 @@ def extractor_products(tree, out, evidence, action):
             '--out',str(products),'--native-pointer-results','--native-symbols',
             str(tree/'inputs/native-callable-symbols.txt'),
             '--select-function='+','.join(proposal['functions'])]
-        with (folder/'extractor-qualification.log').open('w') as log:
+        with (folder/'extractor-qualification.log').open('a') as log:
             result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
         matched,changed=[],[]
         if archive.exists():

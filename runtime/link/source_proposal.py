@@ -131,10 +131,14 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         'NATIVE='+str(inputs/'native.vmlinux'), 'PYTHON='+sys.executable,
         'FEATURES='+str(inputs/'feature-bits.tsv'), '-j'+str(jobs)]
     def make(targets, name):
-        with (out/(name+'.log')).open('w') as log:
-            subprocess.run([*command, *map(str, targets)], cwd=build,
+        argv=[*command,*map(str,targets)]
+        with (out/(name+'.log')).open('a') as log:
+            print(json.dumps(dict(event='start',command=argv)),file=log,flush=True)
+            result=subprocess.run(argv, cwd=build,
                            env=dict(os.environ, PYTHONPATH=str(ROOT)),
-                           stdout=log, stderr=subprocess.STDOUT, check=True)
+                           stdout=log, stderr=subprocess.STDOUT)
+            print(json.dumps(dict(event='end',returncode=result.returncode)),file=log,flush=True)
+            result.check_returncode()
     make([extracted/'functions-0.tsv'], 'frontend')
     rows = list(csv.DictReader((extracted/'functions-0.tsv').open(), delimiter=chr(9)))
     make([compiled/row['id']/'result.json' for row in rows], 'lower')
