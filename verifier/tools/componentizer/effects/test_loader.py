@@ -416,6 +416,7 @@ def provenance_controls():
     totals = fix_note_totals([dict(pair=1,status='observed',added=[1]),dict(pair=1,status='open'),dict(pair=2,status='open'),dict(pair=3,status='observed')])
     assert totals['requested_pairs'] == 3 and totals['observed_delta_pairs'] == ['1']
     assert totals['open_pairs'] == ['2'] and totals['observed_zero_pairs'] == ['3'] and totals['pairs_with_unresolved_variants'] == ['1','2']
+    assert fix_note_totals([dict(pair=4,status='observed_prefix',unpaired_hunks=[2])])['open_pairs'] == ['4']
     rows.append(dict(case='site-fix-pair-versus-variant-count',result='pass',detail='TU variants share one requested pair; unresolved variants remain explicit beside observed witnesses'))
     site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],

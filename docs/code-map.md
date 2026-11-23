@@ -2391,6 +2391,10 @@ note observations when both fixed-line correspondences are available.
 The same reader recovers retained kernel logs and partial worker receipts
 from the existing serial archive framing, and lists causes for each earlier
 rejected/open legitimate comparison.
+Its source anchors can also match a unique direct constant assignment by
+BTF parameter name, complete field chain and literal value, within the
+patch's named function, with a visited store on each required side. Other
+hunks and ambiguous expressions retain their separate open status.
 [trace.py](../verifier/tools/componentizer/effects/trace.py) reads the frozen
 kernel's numeric normalized listing and source observations, keeping its
 expanded instruction indices separate from submitted ABI-marker indices.
