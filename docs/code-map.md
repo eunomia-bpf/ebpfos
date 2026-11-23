@@ -2398,3 +2398,5 @@ Saved JSON readers share `hub_checks.read` for binary JSON decoding and
 `scope_interval.read` for text decoding. `hint_triage`, `scope_report` and
 `scope_rank` delegate rather than repeat decompression/parsing; the pending
 exception adapter and the distinct UTF-16/text behavior remain unchanged.
+
+| Assemble an extra ext4 guest data device from installed package files, prebuilt Wine packages and tracked libbpf userland sources; compile only inside the unchanged guest. | [data_disk.py](../tools/kvm_guest/data_disk.py); the boot image and its Native base are reused. |

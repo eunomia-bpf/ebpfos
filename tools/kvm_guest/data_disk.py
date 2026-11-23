@@ -1,0 +1,112 @@
+"""Assemble an installed userland and tracked workload sources as guest data.
+
+No boot image, kernel, host application or compiler is built here. The ext4
+volume is an extra guest data device, mounted below the existing initramfs.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+
+ROOT=Path(__file__).resolve().parents[2]
+PACKAGES=['gcc','make','python3','libc6-dev','libelf-dev','zlib1g-dev','libzstd-dev',
+          'pkg-config','coreutils','dash','sed','grep','findutils','diffutils','gdb','util-linux']
+SOURCES=['tools/lib/bpf','tools/include','tools/build','tools/scripts','tools/arch/x86/include']
+
+
+def packages():
+    found={};pending=set(PACKAGES)
+    def read(package):
+        result=subprocess.run(['dpkg-query','-W','-f=${binary:Package}\t${Version}\t${Depends}, ${Pre-Depends}',package],
+                              capture_output=True,text=True)
+        return package,result
+    with ThreadPoolExecutor() as pool:
+        while pending:
+            current=pending;pending=set()
+            for package,result in pool.map(read,sorted(current)):
+                if result.returncode:
+                    found[package]=dict(status='absent');continue
+                fields=result.stdout.split('\t',2)
+                found[package]=dict(version=fields[1],status='installed')
+                for dependency in fields[2].split(','):
+                    choices=[re.split(r'\s|\(',item.strip())[0] for item in dependency.split('|')]
+                    for name in choices:
+                        if not name or name in found:continue
+                        check=subprocess.run(['dpkg-query','-W','-f=${db:Status-Status}',name],capture_output=True,text=True)
+                        if check.returncode==0 and check.stdout=='installed':pending.add(name);break
+    return found
+
+
+def assemble(out, wine=False):
+    out.mkdir(parents=True,exist_ok=True)
+    root=out/'root';root.mkdir(exist_ok=True)
+    selected=packages()
+    def listing(package):
+        return subprocess.check_output(['dpkg-query','-L',package],text=True).splitlines()
+    files=set()
+    with ThreadPoolExecutor() as pool:
+        for names in pool.map(listing,[p for p,r in selected.items() if r['status']=='installed']):
+            for name in names:
+                path=Path(name)
+                if path.is_file() or path.is_symlink():files.add(path)
+    # Alternatives and usr-merge aliases are installed state outside dpkg's
+    # file list. Retain the actual chain so gcc, sh and their helpers resolve.
+    pending=list(files)
+    while pending:
+        path=pending.pop()
+        if path.is_symlink():
+            link=Path(os.readlink(path));target=link if link.is_absolute() else path.parent/link
+            target=Path(os.path.normpath(target))
+            if target not in files and (target.is_file() or target.is_symlink()):files.add(target);pending.append(target)
+    mapped={Path(os.path.realpath(p.parent))/p.name:p for p in files}
+    def copy(item):
+        logical,source=item;target=root/str(logical).lstrip('/');target.parent.mkdir(parents=True,exist_ok=True)
+        if source.is_symlink():
+            if not target.exists() and not target.is_symlink():target.symlink_to(os.readlink(source))
+        else:shutil.copy2(source,target)
+    with ThreadPoolExecutor() as pool:list(pool.map(copy,mapped.items()))
+    for name,target in [('bin','usr/bin'),('sbin','usr/sbin'),('lib','usr/lib'),('lib64','usr/lib64')]:
+        path=root/name
+        if not path.exists() and not path.is_symlink():path.symlink_to(target)
+    archive=out/'wine-packages';archive.mkdir(exist_ok=True)
+    if wine:
+        with (out/'wine-download.log').open('a') as log:
+            subprocess.run(['apt-get','--download-only','--yes','--no-install-recommends',
+                '-o','Dir::Cache::archives='+str(archive.resolve()),'install','wine64'],stdout=log,stderr=subprocess.STDOUT,check=True)
+        for deb in sorted(archive.glob('*.deb')):
+            subprocess.run(['dpkg-deb','-x',str(deb),str(root)],check=True)
+    source=root/'src/kernel-tools'
+    names=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'ls-files','--',*SOURCES],text=True).splitlines()
+    def source_copy(name):
+        target=source/name;target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(ROOT/'kernel'/name,target,follow_symlinks=True)
+    with ThreadPoolExecutor() as pool:list(pool.map(source_copy,names))
+    for name in ['tmp','proc','dev','sys','output','etc','build']:(root/name).mkdir(exist_ok=True)
+    (root/'tmp').chmod(0o1777)
+    (root/'etc/passwd').write_text('root:x:0:0:root:/root:/bin/sh\nnobody:x:65534:65534:nobody:/tmp:/bin/sh\n')
+    (root/'etc/group').write_text('root:x:0:\nnogroup:x:65534:\n')
+    (root/'etc/hosts').write_text('127.0.0.1 localhost\n')
+    (root/'etc/nsswitch.conf').write_text('passwd: files\ngroup: files\nhosts: files dns\n')
+    image=out/'workload-data.ext4'
+    with (out/'format.log').open('a') as log:
+        subprocess.run(['/usr/sbin/mke2fs','-q','-t','ext4','-F','-d',str(root),str(image),'4G'],stdout=log,stderr=subprocess.STDOUT,check=True)
+    result=dict(disk=str(image),packages=selected,installed_files=len(mapped),source_files=len(names),
+        source='tracked userland libbpf and tools build/include support only; no kernel boot/source checkout',
+        wine=wine,host_compilation=False,kernel_build=False)
+    (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(disk=str(image),installed_files=len(mapped),source_files=len(names),wine=wine)))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--wine',action='store_true')
+    parser.add_argument('--dry-run',action='store_true')
+    args=parser.parse_args()
+    if args.dry_run:print(json.dumps(dict(packages=PACKAGES,source_paths=SOURCES,wine=args.wine,host_compilation=False,boot_image_build=False)))
+    else:assemble(args.out,args.wine)
