@@ -75,12 +75,13 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
         units=units, linker=linker, codegen_options=codegen_options, contracts=contracts,
-        continue_failures=continue_failures,compose_only=compose_only)
+        continue_failures=continue_failures,compose_only=compose_only,retain_intermediates=retain_intermediates)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
-                        units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False):
+                        units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False,
+                        retain_intermediates=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     description = out/'catalog.json'
