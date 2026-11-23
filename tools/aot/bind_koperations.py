@@ -57,7 +57,7 @@ def target_bindings(ir, function, image, output, *, census=None, ids=None):
     return TargetBindings(image, census=census, ids=ids)(ir, function, output)
 
 def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=None,
-             source_invariants=False, codegen_options=()):
+             source_invariants=False, codegen_options=(),native_image=None):
     """Re-emit retained LLVM calls with target bindings through the BPF backend.
 
     source_invariants: the IR was compiled from the unmodified image.
@@ -85,7 +85,8 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
          codegen=codegen or 'bpf-codegen',
          name=output.stem+'-codegen',
          flags=[*codegen_flags(), '-stack-size-section', *options], strip_debug=True,
-         source_invariants=source_invariants)
+         source_invariants=source_invariants,
+         environment={'EBPFOS_TYPE_BTF':str(native_image)} if native_image else None)
 
 
 def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4,
@@ -107,7 +108,7 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
         relocate(entry['object'], emitted, resolved, codegen=codegen, ir=ir,
                  pool_namespace=str(index) if pools else None,
                  source_invariants=source_invariants,
-                 codegen_options=options)
+                 codegen_options=options,native_image=getattr(bindings,'image',None))
         result = dict(entry, object=str(obj.resolve()))
         if pools:
             from tools.aot.constant_pools import pool

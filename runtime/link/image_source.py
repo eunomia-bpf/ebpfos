@@ -248,6 +248,7 @@ def recover_output_aliases(out, *, jobs):
     out=Path(out)
     failures=json.loads((out/'producer-failures.json').read_text())
     original=json.loads((out/'entries.json').read_text())
+    if not failures:return original,json.loads((out/'native.json').read_text()),[]
     saved=out/('output-copy-recovery-'+str(time.time_ns()));saved.mkdir()
     for name in ('producer-failures.json','entries.json'):
         (saved/(name+'.gz')).write_bytes(gzip.compress((out/name).read_bytes()))
