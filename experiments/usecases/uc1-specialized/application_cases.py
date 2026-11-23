@@ -1400,6 +1400,80 @@ def prepare_switch_component(a):
     print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
 
 
+def request_workload(a, execute=False):
+    """Request-boundary thread binding on the frozen nginx/kernel pair."""
+    from experiments.perf.attribution.applications import application_files, python_runtime_files
+    from experiments.perf.realtime.run import execute as run_guest
+    out=a.tree/'raw/usecase-applications'/a.run
+    out.mkdir(parents=True,exist_ok=True)
+    files=application_files(a.applications,('nginx',),'postgres')
+    files.update(python_runtime_files())
+    files['request-choices.py']=Path(__file__).with_name('request_choices.py')
+    files['usr/local/bin/image-link']=current_loader(out)
+    for prefix,package in [('generic',a.switch_package),('specialized',a.request_package)]:
+        files.update({prefix+'/'+name:Path(path) for name,path in
+            json.loads((package/'files.json').read_text()).items()})
+    prepare='''bb=/bin/busybox
+$bb mkdir -p /sys/fs/cgroup /tmp/nginx/html /tmp/nginx/logs
+$bb mount -t cgroup2 none /sys/fs/cgroup
+$bb mkdir -p /sys/fs/cgroup/requests/base /sys/fs/cgroup/requests/selected
+echo threaded > /sys/fs/cgroup/requests/base/cgroup.type
+echo threaded > /sys/fs/cgroup/requests/selected/cgroup.type
+/usr/bin/python3.12 -c "from pathlib import Path;Path('/tmp/nginx/html/selected.dat').write_bytes(bytes(i%251 for i in range(4096)));Path('/tmp/nginx/html/other.dat').write_bytes(bytes((i+17)%251 for i in range(8192)))"
+$bb cat > /tmp/nginx/nginx.conf <<'CONF'
+user root;
+worker_processes 4;
+pid /tmp/nginx/nginx.pid;
+error_log /tmp/nginx/logs/error.log warn;
+events { worker_connections 1024; }
+http { access_log off; sendfile on;
+server { listen 127.0.0.1:8080; add_header X-Worker $pid always;
+ location = /identity { return 204; }
+ location / { root /tmp/nginx/html; } } }
+CONF
+nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf
+master=$($bb cat /tmp/nginx/nginx.pid)
+$bb sleep 0.2
+$bb cat /proc/$master/task/$master/children > /output/nginx-workers
+for worker in $($bb cat /output/nginx-workers); do
+ echo "$worker" > /sys/fs/cgroup/requests/cgroup.procs
+ echo "$worker" > /sys/fs/cgroup/requests/base/cgroup.threads
+done
+'''
+    phases=[]
+    for phase,moving in [('baseline',False),('generic',True),('specialized',True),('rollback',False)]:
+        text='set -eu\n'
+        for label,seconds in [('warm',5),('measured',30)]:
+            text+=('/usr/bin/python3.12 /request-choices.py --http --phase '+phase+'-'+label+
+                ' --seconds '+str(seconds)+(' --move' if moving else '')+
+                ' > /output/'+phase+'-'+label+'.stdout 2> /output/'+phase+'-'+label+'.stderr\n')
+        path=out/(phase+'.sh');path.write_text(text);files[path.name]=path
+        if moving:
+            phases.append('/usr/local/bin/image-link --objects --cgroup /sys/fs/cgroup/requests/selected '
+                '--jit-metadata --result /output/'+phase+'-publication.json /'+phase+
+                '/image.tsv -- /bin/busybox sh /'+phase+'.sh > /output/'+phase+
+                '-publication.stdout 2> /output/'+phase+'-publication.stderr\n')
+        else:phases.append('/bin/busybox sh /'+phase+'.sh\n')
+    script=SETUP+prepare+'echo CASE_REALTIME_START > /dev/console\n'+''.join(phases)+'''nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
+echo CASE_REALTIME_END > /dev/console
+echo done > /output/done
+'''
+    script=with_map_create_version(a,out,files,script)
+    (out/'launch.sh').write_text(script)
+    subprocess.run(['sh','-n',out/'launch.sh'],check=True)
+    if not execute:
+        print(json.dumps(dict(prepared=str(out),guest=False,image_build=False)));return
+    run_guest(a.tree,out,a.image,dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),
+        140,files,script,timeout_seconds=600)
+    raw=out/'run';results={}
+    for phase in ('baseline','generic','specialized','rollback'):
+        results[phase]=json.loads(read(raw,'request-'+phase+'-measured.json'))
+        if phase in ('generic','specialized'):
+            results[phase]['publication']=json.loads(read(raw,phase+'-publication.json'))
+    (out/'request-results.json').write_text(json.dumps(results,indent=2)+'\n')
+    print(json.dumps(results))
+
+
 def prepare_switch_operations(a):
     """Retain the component's operations bindings without its task-entry view."""
     from runtime.link.image import prepare
@@ -1528,7 +1602,7 @@ def main():
     p.add_argument('--switch-length',type=int,
                    help='specialize the operation entry length argument for the selected request class')
     p.add_argument('--dry-run', action='store_true')
-    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'request-prepare', 'request-run', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
     a.map_create_out = a.map_create_out or a.tree/'raw/case4-map-create-20261122'
     if a.dry_run:
@@ -1551,6 +1625,9 @@ def main():
         return
     if a.action in ('file-switch-prepare', 'file-switch-run'):
         file_switch_workload(a, execute=a.action == 'file-switch-run')
+        return
+    if a.action in ('request-prepare','request-run'):
+        request_workload(a,execute=a.action=='request-run')
         return
     if a.action == 'switch-operations':
         prepare_switch_operations(a)

@@ -11,6 +11,69 @@ import os
 from pathlib import Path
 import struct
 import sys
+import http.client
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def http_requests(phase, seconds=30, move=False, only=None, count=None):
+    """Real nginx requests; lease each serving worker across its request."""
+    selected=Path('/tmp/nginx/html/selected.dat').read_bytes()
+    other=Path('/tmp/nginx/html/other.dat').read_bytes()
+    locks={};guard=threading.Lock();write_lock=threading.Lock()
+    started=time.monotonic_ns();deadline=started+int(seconds*1e9)
+    destination=Path('/output/request-'+phase+'.jsonl')
+    stream=destination.open('a');failures=[]
+    def move_thread(pid,group):
+        before=time.monotonic_ns()
+        fd=os.open('/sys/fs/cgroup/requests/'+group+'/cgroup.threads',os.O_WRONLY)
+        writing=time.monotonic_ns();os.write(fd,(str(pid)+'\n').encode());written=time.monotonic_ns()
+        os.close(fd)
+        return time.monotonic_ns()-before,written-writing
+    def worker(index):
+        connections=[http.client.HTTPConnection('127.0.0.1',8080,timeout=20) for _ in range(8)]
+        pids={};serial=0;rows=[]
+        try:
+            while (serial<(count or 0)) if count is not None else time.monotonic_ns()<deadline:
+                slot=serial%len(connections);connection=connections[slot]
+                if connection.sock is None:
+                    connection.request('GET','/identity')
+                    response=connection.getresponse();response.read()
+                    pids[slot]=int(response.getheader('X-Worker'))
+                pid=pids[slot]
+                with guard:lock=locks.setdefault(pid,threading.Lock())
+                chosen=(serial+index)%2==0 if only is None else only=='selected'
+                path='/selected.dat' if chosen else '/other.dat'
+                before=time.monotonic_ns();incoming=outgoing=(0,0)
+                with lock:
+                    acquired=time.monotonic_ns()
+                    try:
+                        if move and chosen:incoming=move_thread(pid,'selected')
+                        begin=time.monotonic_ns();connection.request('GET',path)
+                        response=connection.getresponse();body=response.read();finished=time.monotonic_ns()
+                        actual=int(response.getheader('X-Worker'))
+                        okay=response.status==200 and body==(selected if chosen else other) and actual==pid
+                    finally:
+                        if move and chosen:outgoing=move_thread(pid,'base')
+                row=dict(phase=phase,client=index,serial=serial,worker=pid,selected=chosen,
+                    bytes=len(body),byte_match=okay,http_ns=finished-begin,
+                    request_ns=time.monotonic_ns()-before,queue_ns=acquired-before,
+                    move_in_ns=incoming[0],move_out_ns=outgoing[0],
+                    move_write_ns=incoming[1]+outgoing[1])
+                with write_lock:stream.write(json.dumps(row)+'\n')
+                if not okay:failures.append(row)
+                serial+=1
+        finally:
+            for connection in connections:connection.close()
+    try:
+        with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(worker,range(4)))
+    finally:stream.close()
+    result=dict(phase=phase,seconds=(time.monotonic_ns()-started)/1e9,
+        workers=sorted(locks),errors=len(failures),request_log=str(destination))
+    Path('/output/request-'+phase+'.json').write_text(json.dumps(result)+'\n')
+    if failures:raise RuntimeError('HTTP worker/byte mismatch')
+    print(json.dumps(result))
 
 
 def prepare(tree, out):
@@ -177,7 +240,14 @@ if __name__=='__main__':
     parser.add_argument('--tree',type=Path)
     parser.add_argument('--out',type=Path)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--http',action='store_true')
+    parser.add_argument('--phase',default='baseline')
+    parser.add_argument('--seconds',type=int,default=30)
+    parser.add_argument('--move',action='store_true')
+    parser.add_argument('--only',choices=('selected','other'))
+    parser.add_argument('--count',type=int)
     args=parser.parse_args()
     if args.dry_run: print(json.dumps(dict(guest=False,image_build=False,component_compile=True)))
+    elif args.http:http_requests(args.phase,args.seconds,args.move,args.only,args.count)
     elif args.tree: prepare(args.tree,args.out)
     else: observe()
