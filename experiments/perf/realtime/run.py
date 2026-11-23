@@ -481,6 +481,10 @@ echo $? > /output/stress.rc
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir -p /sys/fs/cgroup/realtime-shared
 '''+bind['loader']+' --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/realtime-shared '+bind['plan']+' -- /bin/busybox sh /shared-workload.sh\n'
+    if bind:
+        from runtime.measure.host_contention import loader_progress_script
+        script=script.replace(SETUP,SETUP+loader_progress_script(
+            '[ ! -e /output/manager-exec.ready ]','ROS2_LOADER_STAT'),1)
     holder=config.get('map_create_packages',{}).get(image,config.get('map_create_package'))
     if holder:
         from importlib import import_module
@@ -488,12 +492,10 @@ echo $? > /output/stress.rc
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
         script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(holder)),
                                              output,files,script)
-    if bind:
-        from runtime.measure.host_contention import loader_progress_script
-        script=script.replace(SETUP,SETUP+loader_progress_script(
-            '[ ! -e /output/manager-exec.ready ]','ROS2_LOADER_STAT'),1)
     if prepare_only:
         subprocess.run(['sh','-n'],input=script,text=True,check=True)
+        for path in output.glob('*.sh'):
+            subprocess.run(['sh','-n',str(path)],check=True)
         (output/'launch.sh').write_text(script)
         return dict(prepared=str(output),files=len(files),guest=False,compile=False)
     def boot(extra=(),callback=None):
