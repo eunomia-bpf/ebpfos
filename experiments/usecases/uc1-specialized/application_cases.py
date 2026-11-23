@@ -1245,8 +1245,9 @@ echo CASE_REALTIME_START > /dev/console''', 1)
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
     if a.preload_switch and package:
         child=out/'preloaded-controller.sh'
+        controller=script.removeprefix(SETUP).replace('$bb mount -t cgroup2 none /sys/fs/cgroup\n','',1)
         child.write_text('exec 2>>/output/controller.stderr\nset -e\n'
-            'echo 0 > /sys/fs/cgroup/case4-controller/cgroup.procs\n'+script.removeprefix(SETUP))
+            'echo 0 > /sys/fs/cgroup/case4-controller/cgroup.procs\n'+controller)
         files[child.name]=child
         script=SETUP+'''bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
