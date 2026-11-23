@@ -347,6 +347,18 @@ def boundary_controls():
     witness = order_witness(flow, [initial, acquire, dict(confirm,instruction=1)])
     assert witness and witness['path'] == [0,1]
     rows.append(dict(case='boundary-reload-before-attempt', result='pass', detail='abstract path reaches confirmation before even attempting acquisition'))
+    observed = dict(function='entry',types=types,calls={},lines=[dict(instruction=1,file='unit.c',line=5,
+        source='if (old != reload())',correspondence='kernel normalized linfo observation')])
+    branch = analyze(pack([(0xb7,0,0,0,0),(0x1d,0,1,0,0),(0x95,0,0,0,0)]))
+    selectors = dict(event_templates=[dict(id='inline',source=dict(file='unit.c',expression='if (old != reload())'),opcodes=[29,93],kind='confirm_lookup')])
+    assert observe(observed,branch,selectors,types)[1][0]['instruction'] == 1
+    observed['lines'][0]['correspondence'] = 'unique unchanged numeric instruction; normalization attribution'
+    assert observe(observed,branch,selectors,types)[1] == []
+    rows.append(dict(case='boundary-inline-expression-witness',result='pass',detail='source annotation requires observed normalized linfo plus the comparison opcode'))
+    atom = analyze(pack([(0xb7,0,0,0,9),(0xb7,2,0,0,7),(0xc3,1,2,0,241),(0xc3,1,2,0,1),(0x95,0,0,0,0)]))
+    assert atom['states'][3][1][0] == ('load',('arg',1),0,4)
+    assert atom['states'][4][1][2] == ('load',('arg',1),0,4)
+    rows.append(dict(case='boundary-atomic-result-registers',result='pass',detail='atomic result registers replace their pre-operation values before guard analysis'))
     code = pack([(0xbf,6,1,0,0),(0x85,0,0,0,10),(0xbf,7,0,0,0),(0xbf,1,6,0,0),(0x85,0,0,0,10),(0xbf,8,0,0,0),(0x95,0,0,0,0)])
     analysis = analyze(code,call_names={1:'lookup',4:'lookup'},call_arity={'lookup':1},call_origins={1:('site',1),4:('site',2)})
     assert analysis['states'][6][1][7] != analysis['states'][6][1][8]

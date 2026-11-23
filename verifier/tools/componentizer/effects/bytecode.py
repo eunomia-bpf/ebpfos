@@ -127,6 +127,15 @@ def analyze(data, *, call_names=None, call_writes=None, call_arity=None, call_or
                             spills.pop(key)
                     if cls == 3 and not atomic and width == 8 and registers[src] is not None:
                         spills[address] = registers[src]
+                if atomic:
+                    # CMPXCHG overwrites r0; FETCH/XCHG overwrite the source
+                    # register with the old memory value. Preserving either
+                    # input here could falsely certify a later branch guard.
+                    old = ('load', base, off, width) if base is not None and not stack else None
+                    if imm == 0xf1:
+                        registers[0] = old
+                    elif imm & 1:
+                        registers[src] = old
         elif cls in (4, 7):
             right = registers[src] if code & 8 else ('constant', imm)
             if op == 0xb0:

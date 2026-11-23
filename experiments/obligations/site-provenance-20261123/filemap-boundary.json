@@ -189,11 +189,10 @@
     },
     {
       "id": "inline-xarray-confirmation",
-      "opcode": 121,
-      "width": 8,
-      "source": {"file": "/ebpfos/source/include/linux/xarray.h", "line": 1517},
+      "opcodes": [29, 93],
+      "source": {"file": "mm/filemap.c", "expression": "if (unlikely(folio != xas_reload(&xas)))"},
       "kind": "confirm_lookup",
-      "origin": "reviewed original normalized listing entry-read in the inlined xas_reload; captured IR coordinates, distinct from current header line numbers"
+      "origin": "Original mm/filemap.c1914 and its observed normalized equality comparison; annotates completion of the inlined reload at that expression, not an arbitrary header coordinate or numerical instruction order. Requires observed linfo and a register equality/inequality opcode."
     }
   ],
   "site_grants": [],

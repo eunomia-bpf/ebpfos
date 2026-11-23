@@ -79,6 +79,14 @@ def observe(function, analysis, table, schema_types):
                     events.append(dict(instruction=pc, kind='initial_lookup', source=source, contract=template['id']))
                 else:
                     events.append(dict(instruction=pc, kind=template['kind'], source=source, contract=template['id']))
+        for template in table.get('event_templates', []):
+            selector = template.get('source')
+            if (selector and source and source.get('correspondence') == 'kernel normalized linfo observation'
+                    and source['file'] == selector['file']
+                    and source['source'].strip() == selector['expression']
+                    and insn.code in template.get('opcodes', [])):
+                events.append(dict(instruction=pc, kind=template['kind'], source=source, contract=template['id'],
+                    boundary='source-annotated comparison in the observed normalized listing; inlined lookup memory effects remain separate'))
         cls = insn.code & 7
         if cls not in (1, 2, 3) or insn.code & 0xe0 not in (0x60, 0xc0):
             continue
@@ -110,11 +118,6 @@ def observe(function, analysis, table, schema_types):
                     # The attempt precedes every successful acquisition. It
                     # supplies a necessary ordering check, not success/pairing.
                     events.append(dict(instruction=pc, kind=template['kind'], source=source, contract=template['id']))
-        for template in table.get('event_templates', []):
-            selector = template.get('source')
-            if (selector and source and source['file'] == selector['file'] and source['line'] == selector['line']
-                    and template.get('opcode') == insn.code and template.get('width') == insn.width):
-                events.append(dict(instruction=pc, kind=template['kind'], source=source, contract=template['id']))
     return views, events
 
 
