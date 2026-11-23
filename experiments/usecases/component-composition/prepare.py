@@ -285,6 +285,8 @@ def main():
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
+    parser.add_argument('--compress-intermediates',action='store_true',
+        help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
@@ -295,6 +297,23 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.compress_intermediates:
+        from tools.aot.outputs import compress_retained
+        roots=[args.tree/'raw/final-real-components'/name for name in ('ext4','loop')]
+        paths=[]
+        for root in roots:
+            for name in ('compiler-baseline','compiler-candidate','baseline','candidate'):
+                for folder in (root/name/'source').glob('component-*'):
+                    paths.extend(p for p in folder.iterdir() if p.is_file() and not p.is_symlink() and
+                        (p.name.endswith('.package.bc') or p.name=='lowered.bc' or
+                         (p.name.startswith('transformed-') and p.suffix=='.bc')))
+        if args.dry_run:
+            print(json.dumps(dict(files=len(paths),bytes=sum(p.stat().st_size for p in paths),
+                retained='final load IR, per-unit inputs, objects, packages, facts and every log',
+                codec='system libzstd, level 3',workers=os.cpu_count() or 1)))
+        else:
+            print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1)))
+        return
     if args.dry_run:
         print(json.dumps(dict(tree=str(args.tree), source_prefix=args.source_prefix,
             out=str(args.out), compiler='existing component producer only',

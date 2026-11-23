@@ -9,6 +9,10 @@ import filecmp
 import os
 import tempfile
 import threading
+import json
+import subprocess
+import time
+import ctypes as C
 from pathlib import Path
 
 
@@ -72,3 +76,44 @@ def publish(source, target):
         return False
     share(source, target)
     return True
+
+
+def compress_retained(paths, result, *, jobs):
+    """Change unused intermediates to zstd representations; retain every byte."""
+    from concurrent.futures import ThreadPoolExecutor
+    result=Path(result);result.mkdir(parents=True,exist_ok=True)
+    def volume():
+        status=os.statvfs(result)
+        return dict(total_bytes=status.f_blocks*status.f_frsize,
+            available_bytes=status.f_bavail*status.f_frsize)
+    before=volume()
+    library=C.CDLL('libzstd.so.1')
+    library.ZSTD_compressBound.argtypes=[C.c_size_t];library.ZSTD_compressBound.restype=C.c_size_t
+    library.ZSTD_compress.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int]
+    library.ZSTD_compress.restype=C.c_size_t
+    library.ZSTD_isError.argtypes=[C.c_size_t];library.ZSTD_isError.restype=C.c_uint
+    def one(path):
+        size=path.stat().st_size
+        temporary=path.with_name(path.name+'.compressing')
+        data=path.read_bytes();buffer=C.create_string_buffer(library.ZSTD_compressBound(len(data)))
+        compressed=library.ZSTD_compress(buffer,len(buffer),data,len(data),3)
+        if library.ZSTD_isError(compressed):raise RuntimeError('libzstd compression error: '+str(path))
+        with temporary.open('wb') as stream:
+            stream.write(buffer.raw[:compressed])
+        destination=path.with_name(path.name+'.zst')
+        if destination.exists():
+            destination=path.with_name(path.name+'.'+str(time.time_ns())+'.zst')
+        # Replacement retains the full raw data in its compressed format;
+        # no source/output deletion command is used.
+        os.replace(temporary,path)
+        path.rename(destination)
+        return dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        with (result/'files.jsonl').open('a') as stream:
+            records=[]
+            for row in pool.map(one,paths):
+                records.append(row);stream.write(json.dumps(row)+'\n');stream.flush()
+    summary=dict(files=len(records),before_bytes=sum(r['before_bytes'] for r in records),
+        after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume())
+    (result/'result.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
