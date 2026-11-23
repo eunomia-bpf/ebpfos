@@ -680,9 +680,45 @@ def corun_results(out, tree, manifest):
         'request counts and guest build parameters stay unchanged; overlap and tails are finite shared-host observations.')
 
 
+def wine_results(out,tree,manifest):
+    plan=json.loads(manifest.read_text())
+    def arm(record):
+        root=tree/'raw/case1-wine-overlay-20261123'/record['image']/record['arm']
+        observed=json.loads((root/'wine-results.json').read_text())
+        identity=dict(image=record['image'],arm=record['arm'])
+        publication_path=root/'run/publication.json.gz'
+        publication=json.loads(gzip.decompress(publication_path.read_bytes())) if publication_path.exists() else None
+        rows=[]
+        for name,value in observed.items():
+            # ctypes c_void_p returns None for the successful address zero.
+            # Keep the original recorded field alongside its interpretation.
+            address=value['mmap_address'];normalized=0 if address is None else address
+            rows.append(dict(**identity,worker=name,uid=value['uid'],reported_address=address,
+                normalized_address=normalized,reported_low_mapping=value['low_mapping'],
+                low_mapping=normalized==0,mmap_errno=value['mmap_errno'],
+                registry_values=value['registry_values'],matched_values=value['matched_values'],
+                import_rc=value['operations'][0]['returncode'],query_rc=value['operations'][1]['returncode'],
+                import_ns=value['operations'][0]['wall_ns'],query_ns=value['operations'][1]['wall_ns'],
+                total_ns=value['wall_ns'],linked_entries=publication['linked_entries'] if publication else 0,
+                restored_entries=publication['restored_entries'] if publication else 0,
+                actual_trusted=publication['loaded_programs']['trusted'] if publication else 0,
+                actual_verified=publication['loaded_programs']['verified'] if publication else 0,raw=str(root)))
+        context,memory=guest_context(root,identity)
+        return rows,context,memory
+    with thread_map(arm,plan['arms']) as values:observed=list(values)
+    rows=[row for v in observed for row in v[0]]
+    write_csv(out/'results.csv',rows);write_csv(out/'host.csv',[v[1] for v in observed])
+    write_csv(out/'memory.csv',[r for v in observed for r in v[2]])
+    return dict(boots=len(observed),workers=len(rows),matched_values=sum(r['matched_values'] for r in rows),
+        operation_errors=sum(r['import_rc']!=0 or r['query_rc']!=0 for r in rows),
+        low_mapping_success=sum(r['low_mapping'] for r in rows),
+        scope='Prebuilt Wine64 registry import/query on private prefix overlays of one initialized data template. '
+        'Low-address mmap is a separate probe; this is not a 16-bit application compatibility result.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'context-results', 'corun-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -709,6 +745,8 @@ def main():
         summary = corun_results(args.out, args.tree, args.manifest)
     elif args.mode == 'context-results':
         summary = context_results(args.out, args.tree, args.manifest)
+    elif args.mode == 'wine-results':
+        summary = wine_results(args.out,args.tree,args.manifest)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':

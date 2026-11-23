@@ -1,0 +1,49 @@
+{
+  "kernel": "c6426300d8",
+  "cpus": 4,
+  "guest_memory_mib": 2048,
+  "registry_values": 1024,
+  "application": "prebuilt Wine64 reg.exe",
+  "arms": [
+    {
+      "image": "native",
+      "arm": "machine-off",
+      "job": 2150
+    },
+    {
+      "image": "native",
+      "arm": "machine-on",
+      "job": 2154
+    },
+    {
+      "image": "native",
+      "arm": "process-on",
+      "job": 2151
+    },
+    {
+      "image": "native",
+      "arm": "process-on-cgroup",
+      "job": 2155
+    },
+    {
+      "image": "aot",
+      "arm": "machine-off",
+      "job": 2156
+    },
+    {
+      "image": "aot",
+      "arm": "machine-on",
+      "job": 2157
+    },
+    {
+      "image": "aot",
+      "arm": "process-on",
+      "job": 2158
+    },
+    {
+      "image": "aot",
+      "arm": "process-on-cgroup",
+      "job": 2159
+    }
+  ]
+}
