@@ -143,14 +143,27 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
     record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
+    publication_rips,publication_records,publication_errors=[],[],[]
+    publication_worker=None;publication_lines=bytearray()
     serial = bytearray()
     scheduler = HostSchedulingTrace(output, config['host_cpus']) if host_scheduler_trace else None
     with tempfile.TemporaryDirectory(prefix='realtime-', dir='/var/tmp') as scratch, ExitStack() as captures:
         qmp = Path(scratch)/'qmp.sock'
 
         def serial_callback(process, data):
+            nonlocal publication_worker
             if serial_observer:
                 serial_observer(process,data)
+            if config.get('publication_sample_last'):
+                publication_lines.extend(data)
+                while b'\n' in publication_lines:
+                    line,_,rest=publication_lines.partition(b'\n');publication_lines[:]=rest
+                    target=('jit\t'+config['publication_sample_last']+'\t').encode()
+                    if publication_worker is None and line.startswith(target):
+                        publication_worker=threading.Thread(target=sample_rips,
+                            args=(qmp,20,2,publication_rips,stop),
+                            kwargs=dict(interval=.1,records=publication_records,diagnostics=publication_errors))
+                        publication_worker.start()
             if not pinned:
                 pinned.extend(pin_vcpus(qmp, config['host_cpus']))
                 (output/'pinning.json').write_text(json.dumps(pinned, indent=2)+'\n')
@@ -194,6 +207,10 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             if worker:
                 worker.join()
             observer.join()
+            if publication_worker:publication_worker.join()
+            if config.get('publication_sample_last'):
+                (output/'publication-samples.json').write_text(json.dumps(dict(rips=publication_rips,
+                    records=publication_records,errors=publication_errors),indent=2)+'\n')
     if scheduler:
         host_scheduler_metrics(output)
     (output/'contention.json').write_text(json.dumps(contention_metrics(output), indent=2)+'\n')
@@ -422,6 +439,15 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     script = script.replace('@MANAGER@', manager)
+    if config.get('map_create_package'):
+        from importlib import import_module
+        from types import SimpleNamespace
+        case=import_module('experiments.usecases.uc1-specialized.application_cases')
+        script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(config['map_create_package'])),
+                                             output,files,script)
+    if config.get('publication_diagnostic') and bind:
+        plan=Path(json.loads((Path(config['loop_package'])/'files.json').read_text())['image.tsv'])
+        config=dict(config,publication_sample_last=plan.read_text().splitlines()[0].split('\t')[1])
     witness=config.get('witness_function')
     if witness:
         from importlib import import_module
@@ -604,6 +630,8 @@ def main():
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
     parser.add_argument('--loop-mode', choices=('shared', 'process'), default='process')
     parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
+    parser.add_argument('--map-create-package',type=Path,help='retained approved map_create fix held through this guest')
+    parser.add_argument('--publication-diagnostic',action='store_true',help='separate untimed QMP samples at publication')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
@@ -624,6 +652,8 @@ def main():
     if args.loop_package:
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
     if args.witness_function:config['witness_function']=args.witness_function
+    if args.map_create_package:config['map_create_package']=str(args.map_create_package)
+    if args.publication_diagnostic:config['publication_diagnostic']=True
     if args.dry_run:
         if args.phase.startswith('ros2-'):
             print(json.dumps(collect_ros2(args.tree,args.applications,raw/'preview',args.pilot_image,config,
