@@ -1,0 +1,20 @@
+{
+  "arms": [
+    {
+      "image": "native",
+      "run": "20261123-ext4-csum-pointer-abi-native",
+      "extra_files": [
+        "result.json.gz",
+        "guest-output.tar.gz",
+        "guest-serial.log.gz",
+        "guest-command.json.gz",
+        "guest-memory.json.gz",
+        "guest-export.json.gz",
+        "inputs.json",
+        "host-contention.jsonl"
+      ]
+    }
+  ],
+  "job": 2445,
+  "scope": "Focused one-entry Native AOF qualification, not full-component replacement"
+}

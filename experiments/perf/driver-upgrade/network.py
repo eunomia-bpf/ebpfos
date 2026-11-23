@@ -105,7 +105,10 @@ def within_boot_guest_results(out,events):
     with path.open()as stream:rows=list(csv.DictReader(stream))
     windows=segment_windows(events);groups={};parse_errors=[]
     guest=out/'guest'
-    for source in guest.glob('segment-pgbench.*.gz'):
+    logs=[p for p in guest.glob('segment-pgbench.*.gz')
+          if all(part.isdecimal()for part in p.name[len('segment-pgbench.'):-len('.gz')].split('.'))]
+    available={'postgres':bool(logs),'build':(guest/'segment-builds.jsonl.gz').exists()}
+    for source in logs:
         with gzip.open(source,'rt')as stream:
             for line_number,line in enumerate(stream,1):
                 fields=line.split()
@@ -127,8 +130,8 @@ def within_boot_guest_results(out,events):
             reference=next(r for r in rows if int(r['segment'])==index)
             row={key:value for key,value in reference.items()if key not in ['requests','throughput','p99_ms','median_ms','max_ms','completions_after_end']}
             values=sorted(groups.get((application,index),[]));seconds=float(reference['seconds'])if reference['seconds']else None
-            row.update(application=application,side='selected',requests=len(values)if seconds else None,
-                throughput=len(values)/seconds if seconds else None,p99_ms=values[math.ceil(.99*len(values))-1]if values else None,
+            row.update(application=application,side='selected',requests=len(values)if seconds and available[application] else None,
+                throughput=len(values)/seconds if seconds and available[application] else None,p99_ms=values[math.ceil(.99*len(values))-1]if values else None,
                 median_ms=statistics.median(values)if values else None,max_ms=max(values)if values else None,completions_after_end=None)
             rows.append(row)
     with path.open('w')as stream:
@@ -145,6 +148,7 @@ def within_boot_guest_results(out,events):
     with(out/'guest-adjacent-pairs.csv').open('w')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
     (out/'guest-segment-observations.json').write_text(json.dumps(dict(parse_errors=parse_errors,
+        transaction_logs=[p.name for p in logs],missing_log_populations=[key for key,value in available.items()if not value],
         assignment='pgbench logged realtime timestamps; builds by guest monotonic start, entire task duration retained',
         build_force='make --always-make in the one guest output directory; no output cleaning'),indent=2)+'\n')
     summary=json.loads((out/'within-boot-summary.json').read_text())
@@ -570,7 +574,7 @@ $bb tail -n +1 -F /output/link-1-1.log > /dev/console &
 tail_pid=$!
 set +e
 '''+('''while [ ! -e /output/segment-ready ] && kill -0 "$loader_pid" 2>/dev/null; do $bb sleep .05; done
-'''+segment_database(a)[1].replace('-T330 ','-T'+str(int(a.seconds*2+30))+' ').replace('/tmp/pgbench','/output/segment-pgbench')+''' &
+'''+segment_database(a)[1].replace('-T330 ','-T'+str(int(a.seconds*2+30))+' ')+''' &
 segment_pg_pid=$!
 /usr/bin/python3.12 /segment-control.py --build-loop > /output/segment-build-loop.stdout 2>/output/segment-build-loop.stderr &
 segment_build_pid=$!
@@ -599,7 +603,7 @@ upgrade_pid=$!
 
 def segment_database(a):
     from experiments.perf.attribution.applications import application_launch
-    database=application_launch(('database',),'postgres',5,330,1000000)[len(SETUP):]
+    database=application_launch(('database',),'postgres',5,330,1000000)[len(SETUP):].replace('/tmp/pgbench','/output/segment-pgbench')
     timed=next(line for line in database.splitlines()if line.startswith('pgbench ')and'/output/database.txt'in line)
     before=database.split(timed,1)[0]
     return before.replace('/tmp/pg','/data/pg'),timed.replace('/tmp/pg','/data/pg')

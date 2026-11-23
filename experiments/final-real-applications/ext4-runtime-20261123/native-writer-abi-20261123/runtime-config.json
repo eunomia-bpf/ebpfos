@@ -30,5 +30,11 @@
   "job": 2445,
   "trial": "1795473108526741070",
   "dry_run_returncode": 0,
-  "status": "queued after2444"
+  "status": "success",
+  "returncode": 0,
+  "loaded_trusted": 1,
+  "published_entries": 1,
+  "restored_entries": 1,
+  "keys_checked": 4000,
+  "mismatches": 0
 }
