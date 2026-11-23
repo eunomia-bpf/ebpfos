@@ -24,7 +24,7 @@
   "component_memory_gib": 12,
   "component_scope": "Only one map_create source compilation; baseline facts from retained inputs; target binding separately for Native/AOT. No tool/kernel/Native/image/observer rebuild.",
   "planned_packages": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/{native,aot}",
-  "guest_status": "four actual case4 jobs queued; component preparation is not publication evidence",
+  "guest_status": "eight global entry links/restores successful; current operation program loads in four runs; operation population EINVAL and application incomplete",
   "evidence_reader": {
     "job": 1962,
     "trial": "1795347673350733269",
@@ -38,7 +38,7 @@
   "component_job": {
     "job": 1963,
     "trial": "1795347674151855421",
-    "status": "queued priority15 behind whole-component preparation; no image rebuild; no load/publication result yet"
+    "status": "1963 completed successfully; actual publication observations2018\u20132021 and2034\u20132037 published"
   },
   "case4_runs": [
     {

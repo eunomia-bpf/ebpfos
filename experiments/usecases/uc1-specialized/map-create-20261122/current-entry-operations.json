@@ -18,12 +18,13 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-current-entry-native.log",
-      "status": "queued from retained prepared entries",
+      "status": "completed successfully",
       "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native/operations",
       "queue": {
         "job": "2031",
         "receipt": "/workspaces/store/queue/job-2031/trials/1795392553050025256/receipt.json"
-      }
+      },
+      "returncode": 0
     },
     {
       "image": "aot",
@@ -43,12 +44,13 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_log": "results/dry-case4-current-entry-aot.log",
-      "status": "queued from retained prepared entries",
+      "status": "completed successfully",
       "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-aot/operations",
       "queue": {
         "job": "2032",
         "receipt": "/workspaces/store/queue/job-2032/trials/1795392554203251398/receipt.json"
-      }
+      },
+      "returncode": 0
     }
   ],
   "scope": "Reuse actual frozen prepared BPF entry for every catalog operation, including its private copies. Resolve table offsets from the actual target ELF and KOperation/pools through the shared binder. Same source body; scope-dispatch control only, no different implementation claim. No C, kernel, tool, Native or image compile."

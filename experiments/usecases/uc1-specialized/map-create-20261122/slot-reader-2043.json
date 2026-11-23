@@ -1,0 +1,26 @@
+{
+  "command": [
+    "gdb",
+    "--batch",
+    "--nx",
+    "--quiet",
+    "--command",
+    "experiments/usecases/uc1-specialized/map-create-20261122/slot-read.gdb",
+    "--args",
+    "/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link",
+    "--help"
+  ],
+  "queue": {
+    "job": 2043,
+    "receipt": "/workspaces/store/queue/job-2043/trials/1795393260100956821/receipt.json"
+  },
+  "dry_run": "gdb --version; read-only inferior calls in committed script, no BPF syscall",
+  "dry_run_returncode": 0,
+  "returncode": 0,
+  "worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Call the kept loader slot decoder against actual Native/AOT BTF. The inferior stops at main; only BTF parsing/allocation/lookup and field decoding are called. No publication, BPF syscall or code change."
+}
