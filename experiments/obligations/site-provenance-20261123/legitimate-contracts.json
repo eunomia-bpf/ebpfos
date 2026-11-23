@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "functions": {
+    "filemap_get_entry": {
+      "schema": 1,
+      "argument_numbering": "BPF argument registers 1 through 5; inferred source preconditions stay external",
+      "function": "filemap_get_entry",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "mm/filemap.c",
+        "start_line": 1893,
+        "end_line": 1923
+      },
+      "contract_status": "Source-derived external contract; each bytecode correspondence is reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "mapping",
+          "type": "struct address_space *",
+          "nonnull": true,
+          "lifetime": "live for the call",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1895,
+            "kind": "source precondition inferred from &mapping->i_pages; not an annotation proving caller validity"
+          }
+        },
+        {
+          "index": 2,
+          "name": "index",
+          "type": "pgoff_t",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1893,
+            "kind": "function prototype"
+          }
+        }
+      ],
+      "returns": {
+        "alternatives": [
+          "NULL",
+          "xa_is_value tagged value entry",
+          "referenced folio"
+        ],
+        "origin": {
+          "path": "mm/filemap.c",
+          "line": 1908
+        }
+      },
+      "source_guards": [
+        {
+          "before": "folio_try_get(folio)",
+          "conditions": [
+            "folio != NULL",
+            "!xa_is_value(folio)"
+          ],
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1908
+          }
+        },
+        {
+          "after": "folio_try_get(folio) succeeds",
+          "before": "xas_reload(&xas)",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1911
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "spelling": "__acquires_shared(RCU)",
+          "subject": "rcu_read_lock",
+          "origin": {
+            "path": "include/linux/rcupdate.h",
+            "line": 834
+          }
+        },
+        {
+          "spelling": "__releases_shared(RCU)",
+          "subject": "rcu_read_unlock",
+          "origin": {
+            "path": "include/linux/rcupdate.h",
+            "line": 865
+          }
+        },
+        {
+          "spelling": "__rcu",
+          "subject": "struct xarray.xa_head",
+          "origin": {
+            "path": "include/linux/xarray.h",
+            "line": 304
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "mapping->i_pages",
+          "permission": "lookup under rcu_read_lock",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1898
+          }
+        },
+        {
+          "object": "folio reference count",
+          "permission": "successful acquisition, release on lookup mismatch, or transfer reference with return",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1911
+          }
+        }
+      ],
+      "protocols": [
+        {
+          "id": "acquire-before-reload",
+          "function": "filemap_get_entry",
+          "kind": "call_order",
+          "before": "folio_try_get",
+          "after": "xas_reload",
+          "reset": [
+            "xas_load"
+          ],
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1861,
+            "description": "Lockless page-cache protocol comment and body1911--1917"
+          },
+          "requires": "actual named or inlined-operation correspondence; ordering alone does not prove successful same-folio acquisition"
+        },
+        {
+          "id": "reference-pair-or-return",
+          "function": "filemap_get_entry",
+          "kind": "reference_pairing",
+          "before": "folio_try_get",
+          "after": "folio_put",
+          "transfer": "return folio on a successful stable lookup",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1914
+          }
+        },
+        {
+          "id": "rcu-lookup-lifetime",
+          "function": "filemap_get_entry",
+          "kind": "rcu_pairing",
+          "before": "rcu_read_lock",
+          "after": "rcu_read_unlock",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1898
+          }
+        },
+        {
+          "id": "xarray-retry",
+          "function": "filemap_get_entry",
+          "kind": "retry",
+          "before": "xas_retry",
+          "after": "repeat",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1902
+          }
+        }
+      ],
+      "return_views": [
+        {
+          "id": "xas-entry-as-folio",
+          "callee": "xas_load",
+          "type": "folio",
+          "tag_mask": 1,
+          "exclude_values": [
+            1026,
+            1030
+          ],
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1902,
+            "description": "Original xas_retry, NULL and xa_is_value guards before dereferencing the lookup result; layout comes from the original retained program BTF."
+          }
+        }
+      ],
+      "event_templates": [
+        {
+          "id": "lookup-candidate",
+          "callee": "xas_load",
+          "initial_source": "folio = xas_load(&xas);",
+          "kind": "confirm_lookup",
+          "origin": "original filemap_get_entry lookup statement; other calls of this lookup are confirmations"
+        },
+        {
+          "id": "folio-reference-attempt",
+          "view": "xas-entry-as-folio",
+          "opcode": 195,
+          "immediate": 241,
+          "field": "_refcount",
+          "kind": "acquire_attempt",
+          "origin": "original retained BTF folio._refcount and inlined refcount CMPXCHG; only a necessary precursor to successful acquisition"
+        },
+        {
+          "id": "inline-xarray-confirmation",
+          "opcodes": [
+            29,
+            93
+          ],
+          "source": {
+            "file": "mm/filemap.c",
+            "expression": "if (unlikely(folio != xas_reload(&xas)))"
+          },
+          "kind": "confirm_lookup",
+          "origin": "Original mm/filemap.c1914 and its observed normalized equality comparison; annotates completion of the inlined reload at that expression, not an arbitrary header coordinate or numerical instruction order. Requires observed linfo and a register equality/inequality opcode."
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "unconditional_call_outputs": {},
+      "new_contracts": [],
+      "limits": [
+        "Table source facts are not automatic proofs of the changed bytecode.",
+        "Inlined reference/RCU/retry operations need an explicit instruction/source witness.",
+        "A newly added site/write grant is reported as an explicit external contract; no kernel policy changes."
+      ]
+    },
+    "alloc_pid": {
+      "schema": 1,
+      "function": "alloc_pid",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "kernel/pid.c",
+        "start_line": 159,
+        "end_line": 360
+      },
+      "contract_status": "Original source premises; bytecode correspondence and unresolved protocol parts are reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "ns",
+          "nonnull": true,
+          "lifetime": "PID namespace remains live through allocation"
+        },
+        {
+          "index": 2,
+          "name": "arg_set_tid",
+          "extent": "arg_set_tid_size elements when the size is positive"
+        }
+      ],
+      "returns": [
+        "referenced pid",
+        "ERR_PTR"
+      ],
+      "source_guards": [
+        {
+          "line": 178,
+          "condition": "arg_set_tid_size <= ns->level + 1 before namespace-indexed allocation"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "pid-namespace-reference",
+          "kind": "reference_pairing",
+          "before": "get_pid_ns",
+          "after": "put_pid_ns",
+          "transfer": "successful returned pid retains its namespace reference",
+          "origin": {
+            "line": 193,
+            "path": "kernel/pid.c"
+          }
+        },
+        {
+          "id": "pidmap-publication-lock",
+          "kind": "lock_pairing",
+          "before": "spin_lock",
+          "after": "spin_unlock",
+          "object": "pidmap_lock",
+          "origin": {
+            "line": 232,
+            "path": "kernel/pid.c"
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "namespace IDR and pid_allocated",
+          "permission": "under pidmap_lock; unwind allocated IDs on failure"
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "loop_add": {
+      "schema": 1,
+      "function": "loop_add",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "drivers/block/loop.c",
+        "start_line": 1999,
+        "end_line": 2115
+      },
+      "contract_status": "Original source premises; bytecode correspondence and unresolved protocol parts are reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "i",
+          "meaning": "negative selects an available index; nonnegative requests that index"
+        }
+      ],
+      "returns": [
+        "registered device index",
+        "negative errno"
+      ],
+      "source_guards": [
+        {
+          "line": 2013,
+          "condition": "allocated loop_device is non-NULL before initialization"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "loop-control-lock",
+          "kind": "lock_pairing",
+          "before": "mutex_lock_killable",
+          "after": "mutex_unlock",
+          "object": "loop_ctl_mutex",
+          "origin": {
+            "line": 2020,
+            "path": "drivers/block/loop.c"
+          }
+        },
+        {
+          "id": "loop-allocation-unwind",
+          "kind": "resource_pairing",
+          "before": "idr_alloc",
+          "after": "idr_remove",
+          "transfer": "successful device publication retains the ID",
+          "origin": {
+            "line": 2026,
+            "path": "drivers/block/loop.c"
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "loop_index_idr and idr_visible",
+          "permission": "loop_ctl_mutex protects registration/visibility; error paths release allocated resources"
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "inet_hash_connect": {
+      "schema": 1,
+      "function": "inet_hash_connect",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "net/ipv4/inet_hashtables.c",
+        "start_line": 1259,
+        "end_line": 1277
+      },
+      "contract_status": "Original source premises; bytecode correspondence and unresolved protocol parts are reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "death_row",
+          "lifetime": "callee's timewait/hash context"
+        },
+        {
+          "index": 2,
+          "name": "sk",
+          "nonnull": true,
+          "lifetime": "live socket under caller's connect discipline"
+        }
+      ],
+      "returns": [
+        "__inet_hash_connect result"
+      ],
+      "source_guards": [
+        {
+          "line": 1268,
+          "condition": "compute port_offset only when inet_num is zero"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "inet-connect-boundary",
+          "kind": "callee_contract",
+          "before": "__inet_hash_connect",
+          "after": "return",
+          "origin": {
+            "line": 1275,
+            "path": "net/ipv4/inet_hashtables.c"
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "socket/bind/hash state",
+          "permission": "delegated to __inet_hash_connect and its original locking contract"
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "cap_mmap_addr": {
+      "schema": 1,
+      "function": "cap_mmap_addr",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "security/commoncap.c",
+        "start_line": 1469,
+        "end_line": 1481
+      },
+      "contract_status": "Original source premises; bytecode correspondence and unresolved protocol parts are reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "addr",
+          "meaning": "requested mapping address"
+        }
+      ],
+      "returns": [
+        "zero on permission",
+        "negative permission error"
+      ],
+      "source_guards": [
+        {
+          "line": 1473,
+          "condition": "call capability check when addr < dac_mmap_min_addr"
+        },
+        {
+          "line": 1478,
+          "condition": "set PF_SUPERPRIV only when cap_capable returns zero"
+        }
+      ],
+      "protocols": [],
+      "shared_data": [
+        {
+          "object": "current->flags",
+          "fields": [
+            "flags"
+          ],
+          "permission": "OR PF_SUPERPRIV after successful capability check"
+        }
+      ],
+      "scope_promises": [
+        {
+          "source": "experiments/case1-per-process-config/config.json",
+          "value": "dac_mmap_min_addr=0 for the selected process tree",
+          "status": "existing case-study premise, externally maintained"
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "sk_alloc": {
+      "schema": 1,
+      "function": "sk_alloc",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "net/core/sock.c",
+        "start_line": 2303,
+        "end_line": 2344
+      },
+      "contract_status": "Original source premises; bytecode correspondence and unresolved protocol parts are reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "net",
+          "nonnull": true,
+          "lifetime": "network namespace under caller's lifetime discipline"
+        },
+        {
+          "index": 4,
+          "name": "prot",
+          "nonnull": true,
+          "lifetime": "live protocol descriptor"
+        }
+      ],
+      "returns": [
+        "NULL",
+        "initialized socket retaining declared namespace/protocol ownership"
+      ],
+      "source_guards": [
+        {
+          "line": 2309,
+          "condition": "sk_prot_alloc returns non-NULL before socket initialization"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "socket-namespace-ownership",
+          "kind": "reference_pairing",
+          "before": "get_net_track",
+          "after": "return",
+          "transfer": "sk_net_refcnt selects tracked active reference or passive namespace retention",
+          "origin": {
+            "line": 2325,
+            "path": "net/core/sock.c"
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "new socket fields and network namespace references",
+          "permission": "initialize returned socket; namespace changes follow its selected retention path"
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "map_create": {
+      "schema": 1,
+      "function": "map_create",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "kernel/bpf/syscall.c",
+        "start_line": 1375,
+        "end_line": 1634
+      },
+      "contract_status": "Original source premises; bytecode correspondence and unresolved protocol parts are reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "attr",
+          "nonnull": true,
+          "lifetime": "kernel-side validated union bpf_attr"
+        },
+        {
+          "index": 2,
+          "name": "uattr",
+          "meaning": "bpfptr_t retains the user/kernel pointer distinction"
+        }
+      ],
+      "returns": [
+        "map file descriptor",
+        "negative errno"
+      ],
+      "source_guards": [
+        {
+          "line": 1422,
+          "condition": "map_type is in bpf_map_types and selected ops is non-NULL"
+        },
+        {
+          "line": 1437,
+          "condition": "map_mem_usage exists before later use"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "map-token-reference",
+          "kind": "reference_pairing",
+          "before": "bpf_token_get_from_fd",
+          "after": "bpf_token_put",
+          "origin": {
+            "line": 1440,
+            "path": "kernel/bpf/syscall.c"
+          }
+        },
+        {
+          "id": "published-map-unwind",
+          "kind": "resource_pairing",
+          "before": "bpf_map_alloc_id",
+          "after": "bpf_map_put_with_uref",
+          "transfer": "successful FD publication transfers ownership",
+          "origin": {
+            "line": 1606,
+            "path": "kernel/bpf/syscall.c"
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "attr->map_flags",
+          "fields": [
+            "map_flags"
+          ],
+          "permission": "clear the token flag before per-map validation"
+        },
+        {
+          "object": "new map/token/ID state",
+          "permission": "original map allocation/publication/unwind contracts"
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    }
+  },
+  "limits": [
+    "Source tables are external data and introduce no kernel enforcement.",
+    "Each granted site or field needs its own explicit source origin; these tables add no new grants.",
+    "Identity comparison tests inheritance reflexivity; changed versions keep unresolved bytecode/protocol correspondence explicit."
+  ]
+}
