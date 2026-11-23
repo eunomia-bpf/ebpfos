@@ -1,0 +1,47 @@
+{
+  "jobs": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-current-entry-native",
+        "--image",
+        "native",
+        "--switch-catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operation-component/component/catalog.json",
+        "--switch-current",
+        "switch-operations"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-current-entry-native.log",
+      "status": "prepared",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native/operations"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-case4-current-entry-aot",
+        "--image",
+        "aot",
+        "--switch-catalog",
+        "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operation-component/component/catalog.json",
+        "--switch-current",
+        "switch-operations"
+      ],
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case4-current-entry-aot.log",
+      "status": "prepared",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-aot/operations"
+    }
+  ],
+  "scope": "Reuse actual frozen prepared BPF entry for every catalog operation, including its private copies. Resolve table offsets from the actual target ELF and KOperation/pools through the shared binder. Same source body; scope-dispatch control only, no different implementation claim. No C, kernel, tool, Native or image compile."
+}

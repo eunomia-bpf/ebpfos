@@ -1,0 +1,65 @@
+{
+  "jobs": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/case1-per-process-config/throughput.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--raw",
+        "/workspaces/store/trees/edit-loop-native/raw/case1/20261122-current-throughput-native-process",
+        "--image",
+        "native",
+        "--arms",
+        "process",
+        "--boots",
+        "3",
+        "--warm",
+        "10",
+        "--duration",
+        "30",
+        "run"
+      ],
+      "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case1-current-throughput-native.log",
+      "status": "queued independently after1980 completed",
+      "queue": {
+        "job": "2023",
+        "receipt": "/workspaces/store/queue/job-2023/trials/1795389700408731157/receipt.json"
+      }
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/case1-per-process-config/throughput.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--raw",
+        "/workspaces/store/trees/edit-loop-native/raw/case1/20261122-ready-throughput-aot-process",
+        "--image",
+        "aot",
+        "--arms",
+        "process",
+        "--boots",
+        "3",
+        "--warm",
+        "10",
+        "--duration",
+        "30",
+        "run"
+      ],
+      "requires": "1980 current specialized component preparation ended successfully; same existing package path replaced in place",
+      "dry_run_returncode": 0,
+      "dry_run_log": "results/dry-case1-aot-server-readiness.log",
+      "status": "queued independently",
+      "queue": {
+        "job": "2030",
+        "receipt": "/workspaces/store/queue/job-2030/trials/1795391537439145894/receipt.json"
+      }
+    }
+  ],
+  "scope": "Retain Native2023 and readiness-corrected AOT2030 bound arms; old control groups retain their own time windows."
+}
