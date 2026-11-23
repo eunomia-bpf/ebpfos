@@ -1,0 +1,19 @@
+{
+  "source": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate-units/drivers/net/virtio_net.c/compiled/0/constant-data.bc",
+  "previous": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate-units/drivers/net/virtio_net.c/compiled/0/kernel-globals.bc",
+  "command": [
+    "opt-18",
+    "-load-pass-plugin=/workspaces/store/trees/edit-loop-native/compiler/kernel-globals.so",
+    "-passes=ebpfos-native-kernel-globals,verify",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate-units/drivers/net/virtio_net.c/compiled/0/constant-data.bc",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/raw/source-storage-adapter-qualification-20261123/after.bc"
+  ],
+  "literals": 3,
+  "before_literal_ksyms": 2,
+  "after_literal_ksyms": 0,
+  "image_build": false,
+  "source_compilation": false,
+  "backend_build": false,
+  "scope": "Retained Source-stage diagnostic; guest publication remains unobserved"
+}

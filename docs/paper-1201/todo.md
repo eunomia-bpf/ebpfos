@@ -95,3 +95,5 @@
 18. 最终检查：0 个 \todo、页数、参考文献、图表、编译干净，推送。
 
 - USECASE 11-23 11:35Z，item19：2261–2275全部队列Success，完整交付 experiments/obligations/site-provenance-20261123/oom-split-20261123/delivery。147项分13guest（12×12+3），direct结果16 verified/61 rejected/46 load_infrastructure/24 incomplete；batch03/05仍有OOM，未完成不算拒绝。provider正常log15 verified；原始self2098/2098 accepted。原始请求/receipt/worker、全部内核日志、普通回执、exact buffers/BTF和captured logs已输Git，worker CC/LD/AR全部0/0/0；host运输2276–2280。VERIFY可消费，分析归VERIFY，paper暂停；接着item1。
+
+- USECASE 11-23 11:41Z，item1/5：新Source字面量被storage adapter误转.ksyms，复用packager现有constant-pool策略修复；2282保留virtio输入3字面量对照，原错误2→0。2281仅host Source adapter 1CXX+sharedlink，镜像/Native/backend不动；virtio upstream整包重试2286。map_create原Source3参数与image2不符，host adapter2287消费额外definition witness后2288实际仅map_create 3→2，未编C；Native完整loop加载诊断2289已dryrun/queue。报告experiments/final-real-applications/storage-adapter-20261123；运行结果待实测，paper不动。
