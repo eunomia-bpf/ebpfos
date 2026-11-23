@@ -1,0 +1,7 @@
+job,image,arm,boot,warm_rate,measured_rate,seconds,duration,publication_recorded,published,restored,loaded_verified,loaded_trusted,publication_error,restoration_error,import_diagnostic,raw
+2023,native,process,0,709.438427,1414.718661,30.0,30,1,1,1,0,1,0,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-current-throughput-native-process/process/boot-00/run/case1-throughput
+2023,native,process,1,1121.343892,1207.107806,30.0,30,1,1,1,0,1,0,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-current-throughput-native-process/process/boot-01/run/case1-throughput
+2023,native,process,2,1169.423126,1703.980046,30.0,30,1,1,1,0,1,0,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-current-throughput-native-process/process/boot-02/run/case1-throughput
+2030,aot,process,0,1199.192963,1718.222051,30.0,30,1,1,1,0,1,0,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-ready-throughput-aot-process/process/boot-00/run/case1-throughput
+2030,aot,process,1,1227.092155,1642.116313,30.0,30,1,1,1,0,1,0,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-ready-throughput-aot-process/process/boot-01/run/case1-throughput
+2030,aot,process,2,1240.268642,1669.156579,30.0,30,1,1,1,0,1,0,0,,/workspaces/store/trees/edit-loop-native/raw/case1/20261122-ready-throughput-aot-process/process/boot-02/run/case1-throughput
