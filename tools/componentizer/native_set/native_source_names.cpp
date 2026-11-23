@@ -6,6 +6,9 @@
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IR/ModuleSlotTracker.h>
+#include <llvm/IR/IRBuilder.h>
+#include <llvm/IR/DIBuilder.h>
+#include <llvm/Transforms/Utils/Local.h>
 #include <llvm/IR/Verifier.h>
 #include <llvm/IRReader/IRReader.h>
 #include "native_alias.h"
@@ -46,12 +49,117 @@ int main(int argc,char **argv)try {
  bool registers=argc==5&&StringRef(argv[1])=="--source-register-abi";
  bool unused=argc==4&&StringRef(argv[1])=="--unused-native-formals";
  bool formals=argc==6&&StringRef(argv[1])=="--source-native-formals";
- if(!read&&!restore&&!registers&&!unused&&!formals)throw std::runtime_error(
+ bool pointerFields=(argc==6||(argc==7&&StringRef(argv[6])=="--dry-run"))&&StringRef(argv[1])=="--source-native-pointer-fields";
+ if(!read&&!restore&&!registers&&!unused&&!formals&&!pointerFields)throw std::runtime_error(
   "native-source-names --read SOURCE.bc NAMES REPORT.json | --restore INPUT.bc IDENTITIES.json OUTPUT.bc REPORT.json");
+ if(pointerFields&&argc==7){outs()<<"{\"image_build\":false,\"source_transformation\":false,\"guest\":false}\n";return 0;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  auto typeText=[](Type *type){std::string text;raw_string_ostream output(text);type->print(output);return text;};
+ if(pointerFields) {
+  ebpfos::native_set::sourceDeclarationDebug(*module);
+  auto bytes=MemoryBuffer::getFile(argv[3]);if(!bytes)throw std::runtime_error("cannot read Native pointer observations");
+  auto parsed=json::parse((*bytes)->getBuffer());if(!parsed)throw std::runtime_error(toString(parsed.takeError()));
+  auto *object=parsed->getAsObject();auto *rows=object?object->getArray("functions"):nullptr;
+  if(!rows)throw std::runtime_error("missing Native pointer observations");
+  auto plain=[](DIType *type) {
+   while(auto *d=dyn_cast_or_null<DIDerivedType>(type)) {
+    unsigned tag=d->getTag();if(tag!=dwarf::DW_TAG_typedef&&tag!=dwarf::DW_TAG_const_type&&
+      tag!=dwarf::DW_TAG_volatile_type&&tag!=dwarf::DW_TAG_restrict_type)break;
+    type=d->getBaseType();
+   }return type;
+  };
+  DIBuilder debug(*module,true);json::Array changes,unrepresented;
+  for(auto &value:*rows) {
+   auto *row=value.getAsObject();auto name=row?row->getString("function"):std::nullopt;
+   auto *function=name?module->getFunction(*name):nullptr;
+   auto *scope=function?function->getSubprogram():nullptr;
+   auto *inputs=row?row->getArray("incoming_pointer_values"):nullptr;
+   if(!scope||!scope->getType()||!inputs||row->getBoolean("local_to_unit")!=true||
+      row->getInteger("noncall_users")!=0||row->getInteger("physical_parameters")!=function->arg_size())continue;
+   auto signature=scope->getType()->getTypeArray();
+   if(signature.size()!=function->arg_size()+1)continue;
+   for(auto &item:*inputs) {
+    auto *input=item.getAsObject();auto position=input?input->getInteger("argument"):std::nullopt;
+    auto *calls=input?input->getArray("calls"):nullptr;
+    if(!position||*position<0||unsigned(*position)>=function->arg_size()||!calls||calls->empty())continue;
+    unsigned index=unsigned(*position);auto *argument=function->getArg(index);
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(signature[index+1])));
+    auto *record=pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type?
+      dyn_cast_or_null<DICompositeType>(plain(pointer->getBaseType())):nullptr;
+    if(!record||!argument->getType()->isPointerTy()||record->getName().empty())continue;
+    std::optional<int64_t> offset;bool same=true;
+    std::string prefix="%struct."+record->getName().str()+" = type ";
+    for(auto &entry:*calls) {
+     auto *call=entry.getAsObject();auto next=call?call->getInteger("load_byte_offset"):std::nullopt;
+     auto type=call?call->getString("gep_source_type"):std::nullopt;
+     if(!next||*next<0||!type||!type->starts_with(prefix)||(offset&&*offset!=*next)){same=false;break;}
+     offset=*next;
+    }
+    if(!same||!offset)continue;
+    DIType *field=nullptr;
+    for(Metadata *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
+     if(member->getTag()==dwarf::DW_TAG_member&&member->getOffsetInBits()==uint64_t(*offset)*8) {
+      auto *p=dyn_cast_or_null<DIDerivedType>(plain(member->getBaseType()));
+      if(p&&p->getTag()==dwarf::DW_TAG_pointer_type&&p->getSizeInBits()==64)field=member->getBaseType();
+     }
+    if(!field)continue;
+    SmallVector<LoadInst *,8> loads;SmallVector<Instruction *,8> addresses;
+    SmallVector<Value *,8> pending{argument};SmallPtrSet<Value *,16> seen;
+    bool expressible=true;
+    if(!function->isDeclaration())while(!pending.empty()) {
+     auto *current=pending.pop_back_val();if(!seen.insert(current).second)continue;
+     for(User *user:current->users()) {
+      if(isa<DbgInfoIntrinsic>(user))continue;
+      if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+       if(gep->getPointerOperand()==current&&gep->hasAllConstantIndices()) {
+        pending.push_back(gep);addresses.push_back(gep);continue;
+       }
+      }
+      auto *load=dyn_cast<LoadInst>(user);int64_t displacement=0;
+      if(!load||load->getPointerOperand()!=current||!load->getType()->isPointerTy()||load->isAtomic()||load->isVolatile()||
+         GetPointerBaseWithConstantOffset(load->getPointerOperand(),displacement,module->getDataLayout())!=argument||displacement!=*offset) {
+       expressible=false;break;
+      }
+      loads.push_back(load);
+     }
+     if(!expressible)break;
+    }
+    if(!function->isDeclaration()&&(!expressible||loads.empty())) {
+     unrepresented.push_back(json::Object{{"function",*name},{"argument",index},{"byte_offset",*offset},
+      {"reason","Source formal has uses beyond the observed single pointer field, or is already promoted"}});continue;
+    }
+    SmallVector<CallBase *,16> sites;
+    for(User *user:function->users())if(auto *call=dyn_cast<CallBase>(user))
+     if(call->getCalledOperand()==function)sites.push_back(call);
+    for(auto *call:sites) {
+     IRBuilder<> build(call);auto *address=build.CreateGEP(Type::getInt8Ty(context),call->getArgOperand(index),build.getInt64(*offset));
+     auto *loaded=build.CreateLoad(argument->getType(),address);loaded->setAlignment(Align(1));
+     call->setArgOperand(index,loaded);call->setAttributes(call->getAttributes().removeParamAttributes(context,index));
+    }
+    for(Instruction &instruction:instructions(*function))if(auto *binding=dyn_cast<DbgValueInst>(&instruction))
+     if(binding->getNumVariableLocationOps()==1&&binding->getValue()==argument)
+      binding->replaceVariableLocationOp(argument,UndefValue::get(argument->getType()));
+    for(auto *load:loads){load->replaceAllUsesWith(argument);load->eraseFromParent();}
+    for(auto *address:llvm::reverse(addresses))if(address->use_empty())address->eraseFromParent();
+    if(!function->getMetadata("ebpfos.source.value-abi"))
+     function->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{scope->getType()}));
+    SmallVector<Metadata *,8> types;for(Metadata *type:scope->getType()->getTypeArray())types.push_back(type);types[index+1]=field;
+    scope->replaceType(debug.createSubroutineType(debug.getOrCreateTypeArray(types)));
+    function->setAttributes(function->getAttributes().removeParamAttributes(context,index));
+    changes.push_back(json::Object{{"function",*name},{"argument",index},{"byte_offset",*offset},
+      {"source_loads",loads.size()},{"source_calls",sites.size()},{"native_calls",calls->size()},
+      {"declaration",function->isDeclaration()}});
+   }
+  }
+  debug.finalize();if(verifyModule(*module,&errs()))throw std::runtime_error("invalid pointer-field projection IR");
+  std::error_code error;raw_fd_ostream output(argv[4],error);if(error)throw std::runtime_error(error.message());
+  WriteBitcodeToFile(*module,output);
+  report(argv[5],json::Object{{"changes",std::move(changes)},{"unrepresented",std::move(unrepresented)},
+   {"scope","Source definitions and direct calls projected to the pointer-field inputs observed at every retained Native call; no image or loader modification"}});
+  return 0;
+ }
  if(unused) {
   json::Object functions;
   for(auto &function:*module)if(!function.isDeclaration()) {
