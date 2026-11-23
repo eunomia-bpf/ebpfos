@@ -1032,10 +1032,11 @@ def switch_workload(a, execute=False):
     process membership nor a retained socket proves request-boundary selection.
     """
     from experiments.perf.attribution.applications import application_files, application_launch, parse
-    apps = ('nginx', 'redis', 'database')
+    peer_services=getattr(a,'peer_services',False)
+    apps = ('nginx', 'peer', 'database') if peer_services else ('nginx','redis','database')
     out = a.tree/'raw/usecase-applications'/a.run
     out.mkdir(parents=True, exist_ok=True)
-    files = application_files(a.applications, apps, 'postgres', postgres_tools=('pg_amcheck',))
+    files = application_files(a.applications, tuple(app for app in apps if app!='peer'), 'postgres', postgres_tools=('pg_amcheck',))
     build_disk = getattr(a, 'build_data_disk', None)
     if build_disk:
         from experiments.perf.attribution.compilation import DISK_SETUP, stage_files, disk_args
@@ -1046,18 +1047,29 @@ def switch_workload(a, execute=False):
                'database': "su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -l /tmp/pg/server.log"}
 
     def worker(app):
-        original = application_launch((app,), 'postgres', 5, 30, 1000000,
+        source_app='nginx' if app=='peer' else app
+        original = application_launch((source_app,), 'postgres', 5, 30, 1000000,
                                       postgres_integrity=app == 'database')
-        command = timed_application_command(original, app)
+        command = timed_application_command(original, source_app)
         body = original.removeprefix(SETUP).removesuffix(footer)
-        body = body.replace(startup[app], 'in_server_scope '+startup[app], 1)
-        if app == 'nginx':
+        body = body.replace(startup[source_app], 'in_server_scope '+startup[source_app], 1)
+        if source_app == 'nginx':
             # Keep the benchmark's zero-filled index unchanged. A separate
             # correctness input catches a version which merely returns zeros.
-            server = 'in_server_scope '+startup[app]
+            server = 'in_server_scope '+startup[source_app]
             body = body.replace(server,
                 "$bb printf '%s\\n' 'case4 distinct peer bytes 0123456789' "
                 "> /tmp/nginx/html/peer.txt\n"+server, 1)
+        if app=='peer':
+            body=body.replace('/tmp/nginx','/tmp/peer').replace('/output/nginx','/output/peer').replace(':8080',':8081')
+            command=command.replace('/output/nginx','/output/peer').replace(':8080',':8081')
+        if app=='nginx' and getattr(a,'container_hook',None):
+            files['container-hook.sh']=a.container_hook
+            body=body.replace('in_server_scope nginx ',
+                'in_server_scope /bin/busybox unshare -m -u -i /bin/busybox sh /container-hook.sh nginx ',1)
+        if getattr(a,'service_data_disk',None) and source_app=='nginx':
+            body=body.replace('/tmp/'+('peer' if app=='peer' else 'nginx')+'/html',
+                              '/service-data/'+app)
         phase = f'''echo ready > /output/{app}.warm-ready
 while [ ! -e /output/clients-go ]; do $bb sleep 0.05; done
 $bb cat /proc/uptime > /output/{app}.client-start
@@ -1071,12 +1083,22 @@ set -e
 echo "$client_status" > /output/{app}.client-rc
 $bb cat /proc/uptime > /output/{app}.client-end
 '''
+        if getattr(a,'repeat_clients',False):
+            again=command.replace('/output/','/output/window-$iteration/')
+            phase+='''iteration=1
+while [ ! -e /output/service-stop ]; do
+ $bb mkdir -p /output/window-$iteration
+ '''+again+'''
+ echo $? > /output/window-$iteration/'''+app+'''.rc
+ iteration=$((iteration+1))
+done
+'''
         if build_disk:
             phase+='while [ ! -e /output/servers-stop ]; do $bb sleep 0.05; done\n'
         body = body.replace(command+'\n', phase, 1)
         header = f'''set -eu
 bb=/bin/busybox
-group=/sys/fs/cgroup/case4-{app}
+group=/sys/fs/cgroup/case4-{'peer' if peer_services and app=='database' else app}
 in_server_scope() {{
  $bb sh -c 'group=$1; shift; echo 0 > "$group/cgroup.procs"; exec "$@"' sh "$group" "$@"
 }}
@@ -1205,6 +1227,10 @@ echo "$request_status" > /output/request-choices.rc
         path.write_text(text)
         subprocess.run(['sh', '-n', path], check=True)
         files[name] = path
+    if peer_services:
+        integrity=integrity[:integrity.index('(\n if [ "$phase" = before-publication ]')]+integrity[integrity.index('status=0\n'):]
+        integrity=integrity.replace('wait "$redis" || status=1\n','').replace('http://127.0.0.1:8080/peer.txt','http://127.0.0.1:8081/peer.txt').replace('/tmp/nginx/html/peer.txt','/tmp/peer/html/peer.txt')
+        (out/'case4-integrity.sh').write_text(integrity)
     package = a.switch_package
     probe = bool(package and a.switch_probe_file)
     probe_load = probe_start = probe_withdraw = ''
@@ -1258,6 +1284,13 @@ echo "$request_status" > /output/request-choices.rc
         publication = '/bin/busybox sh /case4-snapshot.sh midrun'
         if build_disk:
             publication = '/bin/busybox sh /case4-hold.sh'
+    if getattr(a,'workload_controller',None):
+        files['workload-controller.sh']=a.workload_controller
+        publication='/bin/busybox sh /workload-controller.sh '+shlex.quote(a.workload_argument or '')
+    if getattr(a,'scope_from_start',False):
+        publication='/bin/busybox sh /case4-snapshot.sh midrun'
+    if getattr(a,'workload_files',None):
+        files.update({name:Path(path) for name,path in json.loads(a.workload_files.read_text()).items()})
     if a.preload_switch and package:
         files['request-choices.py']=Path(__file__).with_name('request_choices.py')
         source='/sys/fs/cgroup/case4-'+a.switch_application
@@ -1334,6 +1367,23 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
             'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
         script = script.replace('status=$publication_status\n',
             '$bb touch /output/servers-stop\nstatus=$publication_status\n',1)
+    if getattr(a,'workload_setup',None):
+        files['workload-setup.sh']=a.workload_setup
+        script=script.replace('[ "$ready" -eq 1 ] || exit 124\n',
+            '[ "$ready" -eq 1 ] || exit 124\n$bb sh /workload-setup.sh\n',1)
+    if getattr(a,'repeat_clients',False):
+        script=script.replace('status=$publication_status\n',
+            '$bb touch /output/service-stop\nstatus=$publication_status\n',1)
+    if peer_services:
+        for path in (out/'case4-snapshot.sh',out/'case4-hold.sh'):
+            path.write_text(path.read_text().replace('nginx redis database','nginx peer database'))
+        script=script.replace('nginx redis database','nginx peer database')
+    if getattr(a,'service_data_disk',None):
+        script=script.replace(SETUP,SETUP+'\n/bin/busybox mkdir -p /service-data\n'
+            '/bin/busybox mount -t ext4 /dev/vda /service-data\n'
+            '/bin/busybox mkdir -p /service-data/nginx /service-data/peer /tmp/nginx /tmp/peer\n'
+            '/bin/busybox ln -s /service-data/nginx /tmp/nginx/html\n'
+            '/bin/busybox ln -s /service-data/peer /tmp/peer/html\n',1)
     if a.operations_trace:
         script = script.replace('set +e\n'+publication,
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
@@ -1391,13 +1441,33 @@ status=$?
 echo "$status" > /output/publication.rc
 exit "$status"
 '''
+    if getattr(a,'scope_from_start',False) and package:
+        child=out/'scoped-services.sh'
+        child.write_text(script.removeprefix(SETUP).replace('$bb mount -t cgroup2 none /sys/fs/cgroup\n','',1))
+        files[child.name]=child
+        script=SETUP+'''bb=/bin/busybox
+$bb mkdir -p /sys/fs/cgroup
+$bb mount -t cgroup2 none /sys/fs/cgroup
+$bb mkdir -p /sys/fs/cgroup/case4-nginx
+$bb touch /output/publication.stdout /output/publication.stderr
+$bb tail -n +1 -F /output/publication.stdout /output/publication.stderr > /dev/console &
+publisher_tail=$!
+set +e
+/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/case4-nginx /switch/image.tsv -- /bin/busybox sh /scoped-services.sh > /output/publication.stdout 2> /output/publication.stderr
+status=$?
+kill "$publisher_tail"
+echo "$status" > /output/publication.rc
+exit "$status"
+'''
     script = with_map_create_version(a, out, files, script)
     path = out/'launch.sh'
     path.write_text(script)
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(workloads={app: command for app, _, command in prepared},
-                    workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test',
-                    publication=('global view via existing image-link' if a.switch_global else
+                    workload_parameters=('existing 5-second warmups and30-second wrk/pgbench; trusted peer nginx/PostgreSQL' if peer_services else
+                        'existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test'),
+                    publication=('server scope held before workload startup' if getattr(a,'scope_from_start',False) else
+                                 'global view via existing image-link' if a.switch_global else
                                  'prepared task binding activated mid-run by cgroup membership' if a.preload_switch else
                                  'object creation within server scope via existing image-link' if a.switch_objects else
                                  'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
@@ -1405,28 +1475,32 @@ exit "$status"
                     package=str(package) if package else None,
                     diagnostic=a.switch_diagnostic,
                     preloaded=a.preload_switch,
-                    activation=('same warmed servers; timed clients and compilation start after global publication' if a.switch_global else
+                    activation=('scope publication before server creation' if getattr(a,'scope_from_start',False) else
+                                'same warmed servers; timed clients and compilation start after global publication' if a.switch_global else
                                 'mid-run cgroup membership; rule installed before service warmups' if a.preload_switch else 'image-link publication'),
                     scope_limit=('Finite observer snapshots and byte checks establish coexistence for the observed file handles; '
                                  'matching object creation within the server scope also selects same-filesystem peers. '
                                  'Application request-boundary selection remains unmeasured' if probe else
                                  'Global publication and application completion are observed; per-task compositions are unmeasured' if a.switch_global else
                                  'Server scopes and application completion are observed; file/request choices are unmeasured'),
-                    integrity='standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated')
+                    integrity=('standard application errors, both HTTP server response bytes and pg_amcheck; not every benchmark response is byte-validated' if peer_services else
+                        'standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated'))
     manifest_path = out/'switch-workload.json'
     manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
     files['case4-workload.json'] = manifest_path
     if not execute:
         record_inputs(a.tree, out/'preparation', [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
         print(json.dumps(dict(prepared=str(out), syntax='passed', execution='pending', **manifest)))
-        return
+        return dict(files=files,script=script,manifest=manifest,out=out)
     # Reuse the existing ordinary host-contention recorder and CPU-pinning
     # path. Neither host tracing nor instruction-pointer sampling is enabled.
     from experiments.perf.realtime.run import execute as execute_guest
     def boot(extra=(),callback=None):
         execute_guest(a.tree, out, a.image,
-                  dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=2048,
-                       extra_qemu_args=tuple(disk_args(build_disk) if build_disk else ())+tuple(extra)),
+                  dict(host_cpus=[0, 1, 2, 3], threads=4, guest_memory_mib=getattr(a,'guest_memory_mib',2048),
+                       extra_qemu_args=tuple(disk_args(build_disk) if build_disk else ())+
+                           tuple(['-drive','if=virtio,format=raw,snapshot=on,file='+str(a.service_data_disk)] if getattr(a,'service_data_disk',None) else ())+
+                           tuple(extra)),
                   30, files, script, timeout_seconds=600,serial_observer=callback)
     if a.jit_witness:
         observed_jit_boot(a.tree,a.image,out,boot,'postgres' if a.switch_application=='database' else a.switch_application,
@@ -1438,7 +1512,7 @@ exit "$status"
 def summarize_switch_workload(a):
     from experiments.perf.attribution.applications import parse
     out=a.tree/'raw/usecase-applications'/a.run
-    apps=('nginx','redis','database')
+    apps=('nginx','peer','database') if getattr(a,'peer_services',False) else ('nginx','redis','database')
     package=a.switch_package
     probe=bool(package and a.switch_probe_file)
     build_disk=a.build_data_disk
@@ -1468,7 +1542,7 @@ def summarize_switch_workload(a):
                         receipt.get('linked_entries') == receipt.get('restored_entries') and
                         receipt.get('linked_operations', 0) == receipt.get('restored_operations', 0)):
         raise ValueError('publication or withdrawal incomplete; raw retained')
-    phases = ('before-publication', 'published', 'before-withdraw', 'after-withdraw') if package else (
+    phases = ('clients-started','midrun','after-withdraw') if getattr(a,'scope_from_start',False) else ('before-publication', 'published', 'before-withdraw', 'after-withdraw') if package else (
         ('clients-started','published','before-withdraw','after-withdraw') if build_disk else
         ('clients-started', 'midrun', 'after-withdraw'))
     active = {}
@@ -1781,7 +1855,7 @@ def prepare_switch_operations(a):
     print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
 
 
-def main():
+def argument_parser():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--tree', type=Path, required=True)
     p.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
@@ -1817,6 +1891,16 @@ def main():
                    help='installed-toolchain workload beside the services')
     p.add_argument('--build-data-disk',type=Path,
                    help='installed userland and tracked source data for concurrent guest compilation')
+    p.add_argument('--peer-services',action='store_true',help='trusted peer nginx and PostgreSQL share the peer cgroup')
+    p.add_argument('--guest-memory-mib',type=int,default=2048,help='retained experiment plan guest memory')
+    p.add_argument('--service-data-disk',type=Path,help='existing ext4 data disk, snapshot writes only')
+    p.add_argument('--workload-controller',type=Path,help='committed experiment controller beside continuing services')
+    p.add_argument('--workload-setup',type=Path,help='committed observation setup before clients start')
+    p.add_argument('--workload-files',type=Path,help='data-only map of retained controller inputs')
+    p.add_argument('--workload-argument',help='controller arm name')
+    p.add_argument('--repeat-clients',action='store_true',help='repeat unchanged30s client windows while the controller runs')
+    p.add_argument('--scope-from-start',action='store_true',help='hold the scoped version before starting its application')
+    p.add_argument('--container-hook',type=Path,help='committed container workload in the selected server mount/UTS/IPC namespaces')
     p.add_argument('--preload-switch',action='store_true',help='load the kept package before warmups, then activate its task binding mid-run')
     p.add_argument('--observe-files', action='store_true',
                    help='untimed diagnostic: capture existing filemap/readahead tracepoints')
@@ -1859,7 +1943,11 @@ def main():
                    help='specialize the operation entry length argument for the selected request class')
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'request-prepare', 'request-run', 'switch-prepare', 'switch-run', 'switch-summarize', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
-    a = p.parse_args()
+    return p
+
+
+def main():
+    a = argument_parser().parse_args()
     a.map_create_out = a.map_create_out or a.tree/'raw/case4-map-create-20261122'
     if a.dry_run:
         print(json.dumps(dict(action=a.action, image=a.image, package=str(a.map_create_package),

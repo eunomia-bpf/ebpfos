@@ -395,8 +395,9 @@ def parse(raw, apps, database):
         if not value > 0:
             raise ValueError('nonpositive application result: '+name)
         rows[name] = dict(value=value, unit=unit, rate=rate, errors=errors or {})
-    if 'nginx' in apps:
-        text = read(raw, 'nginx.txt')
+    for nginx_app in ('nginx','peer'):
+        if nginx_app not in apps:continue
+        text = read(raw, nginx_app+'.txt')
         errors = re.search(r'Socket errors: connect (\d+), read (\d+), write (\d+), timeout (\d+)', text)
         http = re.search(r'Non-2xx or 3xx responses: (\d+)', text)
         if ('Socket errors:' in text and not errors) or ('Non-2xx or 3xx responses:' in text and not http):
@@ -404,9 +405,9 @@ def parse(raw, apps, database):
         counts=dict(zip(('connect_errors','read_errors','write_errors','timeouts'),
                         map(int,errors.groups()) if errors else (0,0,0,0)))
         counts['http_errors']=int(http[1]) if http else 0
-        add('nginx.requests', float(re.search(r'Requests/sec:\s+([\d.]+)', text)[1]), 'requests/s', True, counts)
+        add(nginx_app+'.requests', float(re.search(r'Requests/sec:\s+([\d.]+)', text)[1]), 'requests/s', True, counts)
         p99 = re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)\b', text, re.M)
-        add('nginx.p99', float(p99[1])*{'us':0.001,'ms':1,'s':1000}[p99[2]], 'ms', errors=counts)
+        add(nginx_app+'.p99', float(p99[1])*{'us':0.001,'ms':1,'s':1000}[p99[2]], 'ms', errors=counts)
     if 'redis' in apps:
         if read(raw, 'redis.ready').strip() != 'PONG':
             raise ValueError('redis readiness failed')

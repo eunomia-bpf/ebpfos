@@ -2377,13 +2377,17 @@ It joins task/file entry/return records, scoped policy transitions and
 generation-specific work completions, preserving loss/unknown observations.
 [high_frequency.py](../experiments/usecases/component-composition/high_frequency.py)
 prepares the two filemap source versions through the existing source producer;
-its guest-only controller reuses the existing kernel-rule library and retained
-program IDs. Neither the experiment reader nor controller is a pipeline step.
+its `run` action reuses the shared service runner with selected/peer nginx,
+PostgreSQL, streamed trace/probe records and the handed-off guest controller.
+That controller reuses the existing kernel-rule library and retained program
+IDs. Neither the experiment reader nor controller is a pipeline step.
 The case5 [view.py](../experiments/case5-verified-view/view.py) prepares a
 definition-name publication request from the existing service-path census
 table and joins candidate reproducers to compiled image definitions through
-the common paginated reader. It creates data only; requested definitions,
-actual bound entries and runtime verified-tier enforcement remain distinct.
+the common paginated reader. Its optional guest arms reuse the shared service
+runner, mount/UTS/IPC container setup, retained selftest binary and byte checks;
+no image or reproducer is built. Requested definitions, actual bound entries
+and runtime verified-tier enforcement remain distinct.
 It is invoked manually and is outside the product pipeline.
 Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)
 adapter observes copied syscall buffers while delegating to the unchanged

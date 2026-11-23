@@ -95,9 +95,96 @@ def produce(tree,sources_dir,out,label=None,estimated_additional_gib=None):
     return result
 
 
+def application_arm(args):
+    import importlib
+    from experiments.perf.attribution.applications import runtime_dependencies
+    from runtime.measure.native_trace import capture_start,capture_end
+    from tools.toolchain import HOME
+    case=importlib.import_module('experiments.usecases.uc1-specialized.application_cases')
+    run=args.run or 'm10-high-frequency-'+args.image+'-'+args.arm
+    out=args.tree/'raw/usecase-applications'/run;out.mkdir(parents=True,exist_ok=True)
+    files={};pair=json.loads((args.out/'pair.json').read_text())
+    for label in ('A','B'):
+        files.update({label+'/'+name:Path(path) for name,path in json.loads(Path(pair['versions'][label]['files']).read_text()).items()})
+    work=HERE/'high-frequency-20261123'
+    files.update({'m10-controller.py':work/'controller.py','m10-probe.py':work/'probe.py','hold.sh':work/'hold.sh',
+        'image-link':HOME/'llvm-bpf/bin/image-link','libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
+        'usr/local/bin/trace-drain':HOME/'llvm-bpf/bin/trace-drain'})
+    files.update(runtime_dependencies({k:v for k,v in files.items() if k.endswith('.so')},()))
+    events=['sched/sched_process_fork','sched/sched_process_exit','workqueue/workqueue_queue_work',
+        'workqueue/workqueue_execute_start','workqueue/workqueue_execute_end','timer/hrtimer_start',
+        'timer/hrtimer_expire_entry','timer/hrtimer_expire_exit','timer/hrtimer_cancel']
+    stats='''for source in "$trace_root"/per_cpu/cpu*/stats; do
+ target=/output/trace-stats/@MOMENT@/${source#"$trace_root/"}
+ /bin/busybox mkdir -p "${target%/*}"
+ /bin/busybox cat "$source" > "$target"
+done
+'''
+    setup='''set +e
+trace_root=/sys/kernel/tracing
+/bin/busybox mkdir -p "$trace_root"
+[ -e "$trace_root/tracing_on" ] || /bin/busybox mount -t tracefs tracefs "$trace_root"
+/bin/busybox gzip -1 < "$trace_root/trace" > /output/previous.trace.gz
+'''+stats.replace('@MOMENT@','before')+capture_start(events,buffer_kb=32768,stream_prefix='witness',parallel=True)+'''
+for side in selected peer; do
+ group=nginx
+ [ "$side" != peer ] || group=peer
+ for tid in $(/bin/busybox cat /sys/fs/cgroup/case4-$group/cgroup.threads); do
+  echo "M10V1 event=scope pid=$tid scope=$side" > "$trace_root/trace_marker"
+ done
+ (
+ /bin/busybox sh -c 'echo 0 > "$1/cgroup.procs"; echo $$ > /output/$2-producer.pid; echo "M10V1 event=scope pid=$$ scope=$2" > /sys/kernel/tracing/trace_marker; exec /usr/bin/python3.12 -u /m10-probe.py --scope "$2" --seconds 3600 --interval-ms 1 --timer-ms 100' sh /sys/fs/cgroup/case4-$group "$side" | /bin/busybox gzip -1 > /output/$side-probe.jsonl.gz
+ /bin/busybox touch /output/$side-probe.done
+ ) &
+done
+echo "$trace_reader_pids" > /output/trace-reader-pids
+'''
+    setup_path=out/'setup-observation.sh';setup_path.write_text(setup)
+    controller='''set +e
+bb=/bin/busybox
+trace_root=/sys/kernel/tracing
+$bb mkdir -p /run /sys/fs/cgroup/stage-A /sys/fs/cgroup/stage-B
+$bb mkfifo /run/release-A /run/release-B
+/image-link --result /output/A.tx.json --jit-metadata --cgroup /sys/fs/cgroup/stage-A /A/image.tsv -- $bb sh /hold.sh /output/A.ready /run/release-A > /output/A.load.log 2> /output/A.load.stderr &
+first=$!
+/image-link --result /output/B.tx.json --jit-metadata --cgroup /sys/fs/cgroup/stage-B /B/image.tsv -- $bb sh /hold.sh /output/B.ready /run/release-B > /output/B.load.log 2> /output/B.load.stderr &
+second=$!
+while [ ! -e /output/A.ready ] || [ ! -e /output/B.ready ]; do
+ kill -0 "$first" 2>/dev/null && kill -0 "$second" 2>/dev/null || break
+ $bb sleep 0.05
+done
+/usr/bin/python3.12 /m10-controller.py --library /libcomponent.so --a-plan /A/image.tsv --a-log /output/A.load.log --b-plan /B/image.tsv --b-log /output/B.load.log --cgroup /sys/fs/cgroup/case4-nginx --cycles @CYCLES@ --hold-ms 20 --fixed-seconds 80 > /output/policy.json 2> /output/policy.stderr
+status=$?
+echo "$status" > /output/policy.rc
+$bb sleep 2
+trace_reader_pids=$($bb cat /output/trace-reader-pids)
+'''+capture_end('witness',streamed=True,parallel=True)+stats.replace('@MOMENT@','after')+'''
+for side in selected peer; do
+ kill "$($bb cat /output/$side-producer.pid)"
+ while [ ! -e /output/$side-probe.done ]; do $bb sleep 0.05; done
+done
+kill -0 "$first" 2>/dev/null && echo release > /run/release-A
+kill -0 "$second" 2>/dev/null && echo release > /run/release-B
+wait "$first"; echo $? > /output/A.rc
+wait "$second"; echo $? > /output/B.rc
+exit "$status"
+'''
+    controller=setup+controller.replace('@CYCLES@','0' if args.arm=='fixed' else '2000')
+    control_path=out/'controller.sh';control_path.write_text(controller)
+    mapped=out/'controller-files.json';mapped.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
+    for path in (setup_path,control_path):subprocess.run(['sh','-n',path],check=True)
+    argv=['--tree',str(args.tree),'--image',args.image,'--run',run,'--peer-services','--repeat-clients',
+        '--guest-memory-mib','6144','--service-data-disk',str(args.tree/'inputs/workloads/e4/disk.raw'),
+        '--workload-controller',str(control_path),'--workload-files',str(mapped),'switch-run']
+    return case.switch_workload(case.argument_parser().parse_args(argv),execute=not args.dry_run)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('action',choices=['sources','produce'])
+    parser.add_argument('action',choices=['sources','produce','run'])
+    parser.add_argument('--image',choices=('native','aot'),default='native')
+    parser.add_argument('--arm',choices=('fixed','switch'),default='switch')
+    parser.add_argument('--run')
     parser.add_argument('--kernel',type=Path,default=ROOT/'kernel')
     parser.add_argument('--revision',default=REVISION)
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
@@ -107,6 +194,9 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
+    if args.action=='run':
+        application_arm(args)
+        return
     if args.dry_run:
         print(json.dumps(dict(action=args.action,functions=FUNCTIONS,revision=args.revision,
             existing_producer='experiments/usecases/component-composition/versions.py:build',

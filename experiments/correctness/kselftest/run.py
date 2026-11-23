@@ -74,8 +74,9 @@ def verdicts(text):
     return result
 
 
-def retained_archive(archive, destination=None):
-    options = ['-idm', '--no-absolute-filenames', './kst/*', 'kst/*'] if destination else ['-it']
+def retained_archive(archive, destination=None, names=None):
+    patterns=([prefix+name for name in names for prefix in ('./','')] if names else ['./kst/*','kst/*'])
+    options = ['-idm', '--no-absolute-filenames', *patterns] if destination else ['-it']
     with subprocess.Popen(['gzip', '-dc', str(archive)], stdout=subprocess.PIPE) as source:
         with subprocess.Popen(['cpio', *options, '--quiet'], cwd=destination,
                               stdin=source.stdout, stdout=subprocess.PIPE, text=True) as consumer:

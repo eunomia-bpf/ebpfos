@@ -12,9 +12,8 @@ import json
 from pathlib import Path
 import sys
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[2] if len(Path(__file__).resolve().parents)>2 else Path('/')
 sys.path.insert(0,str(ROOT))
-from tools.aot.link import read_tiers
 
 HERE=Path(__file__).resolve().parent
 STAGES=ROOT/'experiments/measure/rungs/04-isolation/2026-11-20/stages'
@@ -36,6 +35,7 @@ def selection(rows):
 
 
 def prepare(args):
+    from tools.aot.link import read_tiers
     with args.paths.open() as stream:rows=list(csv.DictReader(stream))
     selected,excluded=selection(rows)
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -89,6 +89,93 @@ def prepare(args):
     return summary
 
 
+def file_operations():
+    import mmap,os
+    path=Path('/service-data/nginx/lower-before')
+    expected=b'case5 retained lower bytes\n'
+    with path.open('r+b') as stream:
+        before=stream.read();stream.seek(0);stream.write(expected);stream.truncate();stream.flush();os.fsync(stream.fileno())
+        with mmap.mmap(stream.fileno(),0) as mapped:
+            mapped[:5]=b'VIEW!';mapped.flush()
+    expected=b'VIEW!'+expected[5:]
+    os.chmod(path,0o600)
+    result=dict(before=before.decode(),expected=expected.decode(),actual=path.read_text(),
+        bytes_equal=path.read_bytes()==expected,mode=path.stat().st_mode&0o777,
+        access=os.access(path,os.R_OK|os.W_OK),namespaces={name:os.readlink('/proc/self/ns/'+name)for name in ('mnt','uts','ipc')})
+    print(json.dumps(result))
+    return 0 if result['bytes_equal'] and result['mode']==0o600 and result['access'] else 1
+
+
+def retained_cases(args):
+    import importlib
+    kst=importlib.import_module('experiments.correctness.kselftest.run')
+    archive=args.tree/'raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz'
+    available=kst.retained_archive(archive)
+    wanted=('filesystems__overlayfs__dev_in_maps','filesystems__overlayfs__set_layers_via_fds','x86__test_mremap_vdso_64')
+    selected=[name for name in available if any(name.endswith(w)for w in wanted)]
+    if args.dry_run:
+        print(json.dumps(dict(archive=str(archive),selected=selected,build=False)))
+        return
+    destination=args.tree/'raw/case5-view-20261123/retained';destination.mkdir(parents=True,exist_ok=True)
+    if selected:kst.retained_archive(archive,destination,names=selected)
+    records=[dict(case=name,available=any(path.endswith(name)for path in selected),archive=str(archive))for name in wanted]
+    for name in ('CVE-2023-0386','CVE-2022-0847','CVE-2016-5195'):
+        path=args.tree/('inputs/correctness/case5/'+name)
+        records.append(dict(case=name,available=path.is_file(),checked_path=str(path)))
+    (destination/'availability.json').write_text(json.dumps(records,indent=2)+'\n')
+    print(json.dumps(dict(selected=selected,destination=str(destination),build=False)))
+
+
+def application_arm(args):
+    import importlib,subprocess
+    from experiments.perf.attribution.applications import runtime_dependencies
+    case=importlib.import_module('experiments.usecases.uc1-specialized.application_cases')
+    image='native' if args.arm=='native-out' else 'aot'
+    run=args.run or 'case5-view-'+args.arm
+    output=args.tree/'raw/usecase-applications'/run;output.mkdir(parents=True,exist_ok=True)
+    retained=args.tree/'raw/case5-view-20261123/retained'
+    files={'case5-view.py':Path(__file__).resolve()}
+    files['case5-availability.json']=retained/'availability.json'
+    cases=sorted((retained/'kst').glob('*'))
+    for binary in cases:
+        if binary.is_file():files['kst/'+binary.name]=binary
+    files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
+    tests=''
+    for binary in cases:
+        if binary.is_file():tests+=('/bin/busybox timeout 40 /kst/'+binary.name+' > /output/'+binary.name+'.out 2>&1\necho $? > /output/'+binary.name+'.rc\n')
+    hook='''set +e
+bb=/bin/busybox
+$bb mount --make-rprivate /
+echo case5-lower-original > /service-data/nginx/lower-before
+$bb mkdir -p /service-data/container-upper /service-data/container-work /service-data/container-merged
+$bb mount -t overlay overlay -o lowerdir=/service-data/nginx,upperdir=/service-data/container-upper,workdir=/service-data/container-work /service-data/container-merged
+echo $? > /output/container-overlay.rc
+$bb mount --bind /service-data/container-merged /service-data/nginx
+echo $? > /output/container-root.rc
+$bb cat /proc/self/cgroup > /output/container.cgroup
+$bb cat /proc/self/mountinfo > /output/container.mountinfo
+"$@"
+server=$?
+echo "$server" > /output/container-server.rc
+$bb cat /sys/fs/cgroup/case4-nginx/cgroup.procs > /output/container.procs
+$bb cat /sys/fs/cgroup/case4-nginx/cgroup.threads > /output/container.threads
+for pid in $($bb cat /sys/fs/cgroup/case4-nginx/cgroup.procs); do
+ $bb cat /proc/$pid/stat >> /output/container-descendants
+ $bb cat /proc/$pid/task/$pid/children >> /output/container-descendants
+done
+/usr/bin/python3.12 /case5-view.py --guest-file-operations > /output/container-files.json 2> /output/container-files.stderr
+echo $? > /output/container-files.rc
+'''+tests+'exit "$server"\n'
+    path=output/'container.sh';path.write_text(hook);subprocess.run(['sh','-n',path],check=True)
+    mapping=output/'container-files.json';mapping.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
+    argv=['--tree',str(args.tree),'--image',image,'--run',run,'--peer-services',
+        '--service-data-disk',str(args.tree/'inputs/workloads/e4/disk.raw'),
+        '--container-hook',str(path),'--workload-files',str(mapping)]
+    if args.arm=='aot-census-view':argv+=['--switch-package',str(args.tree/'raw/case5-view-20261123/prepared/plan-000'),'--scope-from-start']
+    argv+=['switch-run']
+    return case.switch_workload(case.argument_parser().parse_args(argv),execute=not args.dry_run)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--paths',type=Path,default=HERE/'census1802-all-paths-definitions.csv')
@@ -96,9 +183,17 @@ def main():
     parser.add_argument('--compilation',type=Path,default=STAGES/'compilation.csv')
     parser.add_argument('--files',type=Path,default=Path('/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json'))
     parser.add_argument('--reproducers',type=Path,default=HERE/'view-20261123/reproducers.json')
-    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--out',type=Path)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
+    parser.add_argument('--prepare-runtime',action='store_true')
+    parser.add_argument('--guest-file-operations',action='store_true')
+    parser.add_argument('--arm',choices=('native-out','aot-out','aot-census-view'))
+    parser.add_argument('--run')
     args=parser.parse_args()
+    if args.guest_file_operations:raise SystemExit(file_operations())
+    if args.prepare_runtime:retained_cases(args);return
+    if args.arm:application_arm(args);return
     if args.dry_run:
         print(json.dumps(dict(paths=str(args.paths),verification=str(args.verification),files=str(args.files),
             output=str(args.out),build=False,producer=False,guest=False)))
