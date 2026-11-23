@@ -1,5 +1,11 @@
 # Existing producer records for the batched prefix review
 
+Superseded by operator11:51 priority216040582d: item19 is closed at the
+current counts/open reasons. Do not schedule the metadata exports below or
+polish its reader. The next USECASE handoff is
+../loader-side/upstream-20261123/handoff.md for actual whole-package item15
+reports. The earlier missing-record list remains as the result's limit.
+
 The147-entry delivery126e53438e has been consumed. The finite103-row note
 report is in batched-review-1135/real-fixes/fix_pairs.csv:1 observed-zero,
 49 normalized-body gaps,30 source/reach correspondence gaps,1 source-zero

@@ -1,0 +1,6 @@
+{
+  "id": "virtio-net/upstream-candidate",
+  "scope": "global",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate/files.json",
+  "evidence_basis": "Existing whole-subsystem candidate; retain the current producer map in place. No producer or compilation."
+}

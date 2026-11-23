@@ -1,0 +1,6 @@
+{
+  "id": "ext4/upstream-candidate",
+  "scope": "global",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate/files.json",
+  "evidence_basis": "Existing whole-subsystem candidate from2241; retain the current producer map in place. No producer or compilation."
+}

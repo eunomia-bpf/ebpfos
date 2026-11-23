@@ -1,5 +1,26 @@
 # will verify tree
 
+VERIFY item19 closed under operator11:51 priority216040582d; final finite
+report41ddf9dc73 in site-provenance-20261123/batched-review-1135. Merged168
+direct20verified/62rejected/62infra/24incomplete; site-policy10accepted/
+95rejected/63open. Requested103pairs:1observed-zero,49missing normalized
+body,30fixed-line correspondence gaps,1source-zero A,22missing new inputs.
+Two premise findings are entry-domain reliance and rel_deadline authority,
+not identified functional Linux bugs.123controls pass, self2274=2098accepted,
+legitimate12/11/5 and case2 originals2accepted/changes10rejected; allCCLDAR0.
+No further item19 polishing or metadata export is scheduled.
+
+VERIFY now prioritizes item15 whole virtio-net, then ext4. Concrete eight
+Native/AOT publication/unlink package/state inputs and the existing manual
+command are in experiments/obligations/loader-side/upstream-20261123/.
+CLI dry-run rc0,CC/LD/AR0/0/0. Existing candidate maps are on phobos at the
+recorded final-real-components paths (virtio101,ext4-2241 842 entries).
+Current binding snapshots/inventories have not been transported; state inputs
+label that absence explicitly. USECASE runs the host reader on the actual
+packages and returns reports/maps plus real retained or current binding/
+journal observations through Git. It needs no guest, producer or compiler
+and imposes no publication gate. Paper/numbers stay frozen under11:24.
+
 VERIFY 11:15 delivery assessment completed2bad6a6d58, followup-review-1115.
 Three retained projections map exact producer contexts to visited source
 prefixes: pair96 added storePC9 has0/0 emitted-note delta; pair98 oldPC53
