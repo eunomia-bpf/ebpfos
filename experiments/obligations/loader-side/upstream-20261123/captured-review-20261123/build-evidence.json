@@ -1,0 +1,12 @@
+{
+  "delivery":"5fc63ccdd6",
+  "kernel":"c6426300d83284b1a41d6fc039ca20944912e017",
+  "source":"800192799b",
+  "replay":{"job":1247,"trial":"1795449247137333723","returncode":0,"versions":4,"discharged":0,"open":40,"refuted":0,"CC":0,"LD":0,"AR":0},
+  "initial_unlabelled_replay":{"job":1246,"trial":"1795449170050020713","source":"465f8d3823","returncode":0,"discharged":0,"open":40,"reason":"Raw delivered states omitted the operation intent. The final input adds only the known publish/unlink intent and image/capture root; no completeness or snapshot facts are added.","CC":0,"LD":0,"AR":0},
+  "commands":["python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/loader-side/upstream-20261123/captured-review-20261123/config.json --out results/loader-obligations/captured-review-20261123 --dry-run","python3 -m tools.jobs submit --light --lane VERIFY --cwd /workspaces/repository --memory-gib 4 -- python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/loader-side/upstream-20261123/captured-review-20261123/config.json --out results/loader-obligations/captured-review-20261123"],
+  "raw":"results/loader-obligations/captured-review-20261123/run-1",
+  "raw_initial":"results/loader-obligations/captured-review-20261123/run-0",
+  "producer_runs":0,"guest_runs":0,"compilation":{"CC":0,"LD":0,"AR":0},
+  "boundary":"Existing checker and evidence only; no native execution claim from this host replay; no paper, pipeline, loader or image change. The existing full-obligation rules are unchanged."
+}

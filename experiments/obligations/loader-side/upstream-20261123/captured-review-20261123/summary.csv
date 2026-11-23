@@ -1,0 +1,5 @@
+report,source_guest_job,operation,discharged,open,refuted,host_job,evidence
+virtio-net-native-publish,2353,publish,0,10,0,1247,report/virtio-net-native-publish/obligations.csv
+virtio-net-native-unlink,2353,unlink,0,10,0,1247,report/virtio-net-native-unlink/obligations.csv
+virtio-net-aot-publish,2354,publish,0,10,0,1247,report/virtio-net-aot-publish/obligations.csv
+virtio-net-aot-unlink,2354,unlink,0,10,0,1247,report/virtio-net-aot-unlink/obligations.csv

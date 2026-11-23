@@ -1,0 +1,49 @@
+{
+  "providers": [
+    {
+      "id": "bpf_prog:7",
+      "resident": true,
+      "program_id": 7,
+      "observed": {
+        "id": 7,
+        "type": "tracing",
+        "name": "__x64_sys_bpf",
+        "tag": "d8570a2642653757",
+        "gpl_compatible": true,
+        "tier": "trusted",
+        "loaded_at": 1795448124,
+        "uid": 0,
+        "orphaned": false,
+        "bytes_xlated": 71160,
+        "jited": true,
+        "bytes_jited": 84271,
+        "bytes_memlock": 77824,
+        "map_ids": [
+          3,
+          4
+        ],
+        "btf_id": 15,
+        "pids": [
+          {
+            "pid": 63,
+            "comm": "image-link"
+          }
+        ]
+      }
+    }
+  ],
+  "observation_limit": "Partial exposed interfaces only; no complete runnable/dependency/reference/journal inventory or coherent snapshot is asserted",
+  "observations": {
+    "moment": "before",
+    "links_begin": "before/links.begin.json",
+    "links_end": "before/links.end.json",
+    "begin_ns": 14218683506,
+    "end_ns": 14430803905
+  },
+  "image": "aot",
+  "operation": {
+    "kind": "publish"
+  },
+  "capture_root": "../phobos-2354/capture/virtio-net/aot/20261123-virtio-inventories-aot/1-1",
+  "operation_basis": "Requested publication; before sweep. No snapshot or completeness assertion added."
+}

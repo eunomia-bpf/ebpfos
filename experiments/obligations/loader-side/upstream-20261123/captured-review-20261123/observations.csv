@@ -1,0 +1,7 @@
+image,job,moment,resident_program_rows,trusted_program_rows,map_rows,entry_links,text_members_including_holder,virtio_text_members,virtio_operations_ids,endpoint_links_equal,coherent_snapshot
+native,2353,before,1,1,4,1,1,0,0,true,unobserved
+native,2353,live,102,102,174,2,49,48,6,true,unobserved
+native,2353,rollback,49,49,97,1,1,0,0,true,unobserved
+aot,2354,before,1,1,5,1,1,0,0,true,unobserved
+aot,2354,live,102,102,172,2,49,48,6,true,unobserved
+aot,2354,rollback,49,49,101,1,1,0,0,true,unobserved

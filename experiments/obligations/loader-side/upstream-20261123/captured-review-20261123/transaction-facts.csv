@@ -1,0 +1,3 @@
+image,job,loaded_candidate_programs,execution_verified,execution_trusted,receipt_published,receipt_restored,receipt_operation_maps,actual_text_link_members,table_only_published,unbound_candidate_programs,publication_error,restoration_error,lookup_present,lookup_enoent,checked_keys,key_mismatches,publish_call_ns,detach_call_ns
+native,2353,101,0,101,96,96,6,48,48,5,0,0,96,5,4000,0,18137876937,3628962
+aot,2354,101,0,101,96,96,6,48,48,5,0,0,96,5,4000,0,59829232,218761

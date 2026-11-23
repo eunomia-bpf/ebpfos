@@ -1,0 +1,719 @@
+{
+  "id": "virtio-net/candidate",
+  "scope": "global",
+  "files": {
+    "image.tsv": "image.tsv"
+  },
+  "evidence_basis": "Exact decompression of retained-packages/virtio-net/image.tsv.gz delivered in 5fc63ccdd6; original absolute files.json and all of its transports remain alongside. Only the producer entry map is consumed; no object is rebuilt or re-emitted.",
+  "original_files": "../retained-packages/virtio-net/files.json.gz",
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6",
+      "entry": "__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-1.o",
+      "program": "check_sq_full_and_disable",
+      "entry": "check_sq_full_and_disable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-2.o",
+      "program": "mergeable_buf_free",
+      "entry": "mergeable_buf_free",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-3.o",
+      "program": "page_to_skb",
+      "entry": "page_to_skb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-4.o",
+      "program": "put_xdp_frags",
+      "entry": "put_xdp_frags",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-5.o",
+      "program": "receive_buf",
+      "entry": "receive_buf",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-6.o",
+      "program": "receive_mergeable_xdp",
+      "entry": "receive_mergeable_xdp",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-7.o",
+      "program": "receive_small_xdp",
+      "entry": "receive_small_xdp",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-8.o",
+      "program": "try_fill_recv",
+      "entry": "try_fill_recv",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-9.o",
+      "program": "tx_may_stop",
+      "entry": "tx_may_stop",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-10.o",
+      "program": "virtio_net_driver_init",
+      "entry": "virtio_net_driver_init",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-11.o",
+      "program": "virtnet_build_skb",
+      "entry": "virtnet_build_skb",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-12.o",
+      "program": "virtnet_clean_affinity",
+      "entry": "virtnet_clean_affinity",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-13.o",
+      "program": "virtnet_commit_rss_command",
+      "entry": "virtnet_commit_rss_command",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-14.o",
+      "program": "virtnet_cpu_dead",
+      "entry": "virtnet_cpu_dead",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-15.o",
+      "program": "virtnet_cpu_down_prep",
+      "entry": "virtnet_cpu_down_prep",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-16.o",
+      "program": "virtnet_cpu_notif_add",
+      "entry": "virtnet_cpu_notif_add",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-17.o",
+      "program": "virtnet_cpu_online",
+      "entry": "virtnet_cpu_online",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-18.o",
+      "program": "virtnet_destroy_page_pools",
+      "entry": "virtnet_destroy_page_pools",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-19.o",
+      "program": "virtnet_disable_queue_pair",
+      "entry": "virtnet_disable_queue_pair",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-20.o",
+      "program": "virtnet_fill_stats",
+      "entry": "virtnet_fill_stats",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-21.o",
+      "program": "virtnet_free_irq_moder",
+      "entry": "virtnet_free_irq_moder",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-22.o",
+      "program": "virtnet_free_queues",
+      "entry": "virtnet_free_queues",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-23.o",
+      "program": "virtnet_get_hw_stats",
+      "entry": "virtnet_get_hw_stats",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-24.o",
+      "program": "virtnet_get_stats_string",
+      "entry": "virtnet_get_stats_string",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-25.o",
+      "program": "virtnet_napi_disable",
+      "entry": "virtnet_napi_disable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-26.o",
+      "program": "virtnet_napi_do_enable",
+      "entry": "virtnet_napi_do_enable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-27.o",
+      "program": "virtnet_napi_enable",
+      "entry": "virtnet_napi_enable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-28.o",
+      "program": "virtnet_napi_tx_disable",
+      "entry": "virtnet_napi_tx_disable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-29.o",
+      "program": "virtnet_napi_tx_enable",
+      "entry": "virtnet_napi_tx_enable",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-30.o",
+      "program": "virtnet_rq_bind_xsk_pool",
+      "entry": "virtnet_rq_bind_xsk_pool",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-31.o",
+      "program": "virtnet_rq_get_buf",
+      "entry": "virtnet_rq_get_buf",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-32.o",
+      "program": "virtnet_rq_submit",
+      "entry": "virtnet_rq_submit",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-33.o",
+      "program": "virtnet_rx_pause",
+      "entry": "virtnet_rx_pause",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-34.o",
+      "program": "virtnet_rx_resume_all",
+      "entry": "virtnet_rx_resume_all",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-35.o",
+      "program": "virtnet_send_command_reply",
+      "entry": "virtnet_send_command_reply",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-36.o",
+      "program": "virtnet_send_ctrl_coal_vq_cmd",
+      "entry": "virtnet_send_ctrl_coal_vq_cmd",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-37.o",
+      "program": "virtnet_send_rx_ctrl_coal_vq_cmd",
+      "entry": "virtnet_send_rx_ctrl_coal_vq_cmd",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-38.o",
+      "program": "virtnet_send_tx_ctrl_coal_vq_cmd",
+      "entry": "virtnet_send_tx_ctrl_coal_vq_cmd",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-39.o",
+      "program": "virtnet_set_affinity",
+      "entry": "virtnet_set_affinity",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-40.o",
+      "program": "virtnet_set_guest_offloads",
+      "entry": "virtnet_set_guest_offloads",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-41.o",
+      "program": "virtnet_set_queues",
+      "entry": "virtnet_set_queues",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-42.o",
+      "program": "virtnet_sq_bind_xsk_pool",
+      "entry": "virtnet_sq_bind_xsk_pool",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-43.o",
+      "program": "virtnet_stats_ctx_init",
+      "entry": "virtnet_stats_ctx_init",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-44.o",
+      "program": "virtnet_stats_sprintf",
+      "entry": "virtnet_stats_sprintf",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-45.o",
+      "program": "virtnet_tx_pause",
+      "entry": "virtnet_tx_pause",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-46.o",
+      "program": "virtnet_tx_resume",
+      "entry": "virtnet_tx_resume",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-47.o",
+      "program": "virtnet_tx_wake_queue",
+      "entry": "virtnet_tx_wake_queue",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-48.o",
+      "program": "virtnet_update_settings",
+      "entry": "virtnet_update_settings",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-49.o",
+      "program": "virtnet_xdp_handler",
+      "entry": "virtnet_xdp_handler",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-50.o",
+      "program": "virtqueue_napi_schedule",
+      "entry": "virtqueue_napi_schedule",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-51.o",
+      "program": "xdp_linearize_page",
+      "entry": "xdp_linearize_page",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-52.o",
+      "program": "xsk_wakeup",
+      "entry": "xsk_wakeup",
+      "tier": "auto",
+      "table_only": false
+    },
+    {
+      "object": "object-53.o",
+      "program": "mergeable_rx_buffer_size_show",
+      "entry": "mergeable_rx_buffer_size_show",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-54.o",
+      "program": "virtnet_config_changed",
+      "entry": "virtnet_config_changed",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-55.o",
+      "program": "virtnet_probe",
+      "entry": "virtnet_probe",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-56.o",
+      "program": "virtnet_remove",
+      "entry": "virtnet_remove",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-57.o",
+      "program": "virtnet_validate",
+      "entry": "virtnet_validate",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-58.o",
+      "program": "ethtool_op_get_link",
+      "entry": "ethtool_op_get_link",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-59.o",
+      "program": "ethtool_op_get_ts_info",
+      "entry": "ethtool_op_get_ts_info",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-60.o",
+      "program": "virtnet_get_channels",
+      "entry": "virtnet_get_channels",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-61.o",
+      "program": "virtnet_get_coalesce",
+      "entry": "virtnet_get_coalesce",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-62.o",
+      "program": "virtnet_get_drvinfo",
+      "entry": "virtnet_get_drvinfo",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-63.o",
+      "program": "virtnet_get_ethtool_stats",
+      "entry": "virtnet_get_ethtool_stats",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-64.o",
+      "program": "virtnet_get_hashflow",
+      "entry": "virtnet_get_hashflow",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-65.o",
+      "program": "virtnet_get_link_ksettings",
+      "entry": "virtnet_get_link_ksettings",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-66.o",
+      "program": "virtnet_get_per_queue_coalesce",
+      "entry": "virtnet_get_per_queue_coalesce",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-67.o",
+      "program": "virtnet_get_ringparam",
+      "entry": "virtnet_get_ringparam",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-68.o",
+      "program": "virtnet_get_rx_ring_count",
+      "entry": "virtnet_get_rx_ring_count",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-69.o",
+      "program": "virtnet_get_rxfh",
+      "entry": "virtnet_get_rxfh",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-70.o",
+      "program": "virtnet_get_rxfh_indir_size",
+      "entry": "virtnet_get_rxfh_indir_size",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-71.o",
+      "program": "virtnet_get_rxfh_key_size",
+      "entry": "virtnet_get_rxfh_key_size",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-72.o",
+      "program": "virtnet_get_sset_count",
+      "entry": "virtnet_get_sset_count",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-73.o",
+      "program": "virtnet_get_strings",
+      "entry": "virtnet_get_strings",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-74.o",
+      "program": "virtnet_set_channels",
+      "entry": "virtnet_set_channels",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-75.o",
+      "program": "virtnet_set_coalesce",
+      "entry": "virtnet_set_coalesce",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-76.o",
+      "program": "virtnet_set_hashflow",
+      "entry": "virtnet_set_hashflow",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-77.o",
+      "program": "virtnet_set_link_ksettings",
+      "entry": "virtnet_set_link_ksettings",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-78.o",
+      "program": "virtnet_set_per_queue_coalesce",
+      "entry": "virtnet_set_per_queue_coalesce",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-79.o",
+      "program": "virtnet_set_ringparam",
+      "entry": "virtnet_set_ringparam",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-80.o",
+      "program": "virtnet_set_rxfh",
+      "entry": "virtnet_set_rxfh",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-81.o",
+      "program": "eth_validate_addr",
+      "entry": "eth_validate_addr",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-82.o",
+      "program": "start_xmit",
+      "entry": "start_xmit",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-83.o",
+      "program": "virtnet_close",
+      "entry": "virtnet_close",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-84.o",
+      "program": "virtnet_features_check",
+      "entry": "virtnet_features_check",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-85.o",
+      "program": "virtnet_get_phys_port_name",
+      "entry": "virtnet_get_phys_port_name",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-86.o",
+      "program": "virtnet_open",
+      "entry": "virtnet_open",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-87.o",
+      "program": "virtnet_set_features",
+      "entry": "virtnet_set_features",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-88.o",
+      "program": "virtnet_set_mac_address",
+      "entry": "virtnet_set_mac_address",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-89.o",
+      "program": "virtnet_set_rx_mode",
+      "entry": "virtnet_set_rx_mode",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-90.o",
+      "program": "virtnet_stats",
+      "entry": "virtnet_stats",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-91.o",
+      "program": "virtnet_tx_timeout",
+      "entry": "virtnet_tx_timeout",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-92.o",
+      "program": "virtnet_vlan_rx_add_vid",
+      "entry": "virtnet_vlan_rx_add_vid",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-93.o",
+      "program": "virtnet_vlan_rx_kill_vid",
+      "entry": "virtnet_vlan_rx_kill_vid",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-94.o",
+      "program": "virtnet_xdp",
+      "entry": "virtnet_xdp",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-95.o",
+      "program": "virtnet_xdp_xmit",
+      "entry": "virtnet_xdp_xmit",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-96.o",
+      "program": "virtnet_xsk_wakeup",
+      "entry": "virtnet_xsk_wakeup",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-97.o",
+      "program": "virtnet_get_base_stats",
+      "entry": "virtnet_get_base_stats",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-98.o",
+      "program": "virtnet_get_queue_stats_rx",
+      "entry": "virtnet_get_queue_stats_rx",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-99.o",
+      "program": "virtnet_get_queue_stats_tx",
+      "entry": "virtnet_get_queue_stats_tx",
+      "tier": "auto",
+      "table_only": true
+    },
+    {
+      "object": "object-100.o",
+      "program": "virtnet_xdp_rx_hash",
+      "entry": "virtnet_xdp_rx_hash",
+      "tier": "auto",
+      "table_only": true
+    }
+  ],
+  "package_diagnostics": []
+}

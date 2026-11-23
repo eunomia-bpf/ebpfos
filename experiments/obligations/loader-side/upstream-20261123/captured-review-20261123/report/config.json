@@ -1,0 +1,24 @@
+{
+  "binding_reports": [
+    {
+      "name": "virtio-net-native-publish",
+      "package": "package.json",
+      "state": "native-publish-state.json"
+    },
+    {
+      "name": "virtio-net-native-unlink",
+      "package": "package.json",
+      "state": "native-unlink-state.json"
+    },
+    {
+      "name": "virtio-net-aot-publish",
+      "package": "package.json",
+      "state": "aot-publish-state.json"
+    },
+    {
+      "name": "virtio-net-aot-unlink",
+      "package": "package.json",
+      "state": "aot-unlink-state.json"
+    }
+  ]
+}
