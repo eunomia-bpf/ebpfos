@@ -1,0 +1,21 @@
+{
+  "cohorts": [
+    {
+      "image": "aot",
+      "run": "20261123-ext4-compilation-pairs-aot",
+      "job": 2397,
+      "trial": "1795458729983351279",
+      "workload": "compilation-services"
+    }
+  ],
+  "kernel": "c6426300d8",
+  "pairs": 10,
+  "guest_memory_mib": 2048,
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "scope": "Same libbpf build plus nginx, Redis and PostgreSQL; alternating image/upstream versions; per-arm host contention retained; no switch-pause observer"
+}

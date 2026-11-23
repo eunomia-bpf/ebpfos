@@ -766,6 +766,28 @@ def component_pair_results(out,tree,manifest):
     def arm(item):
         cohort,row=item
         root=Path(row['raw']);identity={key:row[key]for key in ('image','cycle','variant')}
+        if cohort.get('workload')=='compilation-services':
+            host,memory=guest_context(root,identity)
+            receipt_rows=[]
+            if row['variant']=='upstream':
+                value=switch_record(root,'switch-metrics.json')['publication']
+                tiers=value.get('loaded_programs',{})
+                receipt_rows.append(dict(**identity,**{key:value.get(key)for key in
+                    ('returncode','linked_entries','restored_entries','linked_operations','restored_operations',
+                     'publication_error','restoration_error','pipeline_bugs')},
+                    trusted=tiers.get('trusted'),verified=tiers.get('verified')))
+            destination=out/(cohort['image']+'-pair-'+row['cycle']+'-'+row['variant'])
+            destination.mkdir(exist_ok=True)
+            for name in ('publication.json','kernel.log','launch.rc','database-integrity.rc',
+                         'nginx.worker-rc','redis.worker-rc','database.worker-rc',
+                         'before-publication.integrity-rc','published.integrity-rc',
+                         'before-withdraw.integrity-rc','after-withdraw.integrity-rc'):
+                source=root/'run'/(name+'.gz')
+                if source.exists():shutil.copyfile(source,destination/source.name)
+            for name in ('build-metrics.json','contention.json','pinning.json'):
+                source=root/name
+                if source.exists():(destination/(name+'.gz')).write_bytes(gzip.compress(source.read_bytes()))
+            return host,memory,receipt_rows
         host,memory=guest_context(root,identity,'guest')
         result=json.loads(gzip.decompress((root/'result.json.gz').read_bytes()))
         clients=json.loads((root/'host-results.json').read_text())
@@ -782,7 +804,8 @@ def component_pair_results(out,tree,manifest):
         return host,memory,receipt_rows
     work=[]
     for cohort in cohorts:
-        root=tree/'raw/driver-upgrade'/cohort['run']
+        family='usecase-applications'if cohort.get('workload')=='compilation-services'else'driver-upgrade'
+        root=tree/'raw'/family/cohort['run']
         with (root/'windows.csv').open()as stream:rows=list(csv.DictReader(stream))
         with (root/'pairs.csv').open()as stream:paired=list(csv.DictReader(stream))
         windows.extend(rows);pairs.extend(paired);work.extend((cohort,row)for row in rows)
@@ -809,9 +832,11 @@ def component_pair_results(out,tree,manifest):
         for host,memory,receipt in values:contexts.append(host);memories.extend(memory);receipts.extend(receipt)
     for name,rows in (('windows',windows),('pairs',pairs),('comparisons',comparisons),
                       ('durations',durations),('host',contexts),('memory',memories),('receipts',receipts)):
-        write_csv(out/(name+'.csv'),rows)
-    return dict(windows=len(windows),pairs=len(pairs),clean_pairs=sum(r['clean']=='True'for r in pairs),
-        upstream_transactions=len(receipts),scope='All alternating pairs retained; syscall wall and full switching-window response gaps are not isolated all-CPU pause measurements')
+        write_csv(out/(name+'.csv'),rows,fields=None if rows else
+                  ['image','variant','metric','windows','median_ms','min_ms','max_ms'])
+    return dict(windows=len(windows),pairs=len(pairs),clean_pairs=sum(
+        r['clean']=='True'if 'clean'in r else r['image_returncode']=='0'and r['upstream_returncode']=='0'for r in pairs),
+        upstream_transactions=len(receipts),scope='All alternating pairs retained with host context; compilation/service cohorts have no switch-pause observer. Syscall wall and full switching-window response gaps, where present, are not isolated all-CPU pause measurements')
 
 
 def component_application_results(out,tree,manifest):
