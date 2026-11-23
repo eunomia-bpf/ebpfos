@@ -1448,6 +1448,13 @@ def prepare_switch_operations(a):
             output = packaged/f'component-{index}.bc'
             run(packaged, f'package-{index}', [str(compiler/'native-component'), '--ir',
                 str(description), entry['load_ir'], str(output)])
+            if a.switch_length is not None:
+                assumed=packaged/f'assumed-{index}.bc'
+                run(packaged,f'assume-{index}',[str(compiler/'version-object'),str(output),str(assumed),'',
+                    '--constant-argument='+entry['program']+':3:'+str(a.switch_length)])
+                optimized=packaged/f'specialized-{index}.bc'
+                run(packaged,f'optimize-{index}',['opt-18','-passes=default<O2>',str(assumed),'-o',str(optimized)])
+                output=optimized
             entry['load_ir'] = str(output)
         resolver = TargetBindings(image, census=compiler/'census-unit', ids=compiler/'koperation-ids')
         bind(selected, resolver, bound, codegen=compiler/'bpf-codegen',
@@ -1518,6 +1525,8 @@ def main():
                    help='bind a newly prepared component to this image and emit its operations-only package')
     p.add_argument('--switch-current', action='store_true',
                    help='reuse current image entries for every operation named by the catalog; no source compilation')
+    p.add_argument('--switch-length',type=int,
+                   help='specialize the operation entry length argument for the selected request class')
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
