@@ -755,6 +755,60 @@ def identity_results(out,tree,run):
         'they are not evidence of an upstream release difference.')
 
 
+def component_pair_results(out,tree,manifest):
+    cohorts=json.loads(manifest.read_text())['cohorts']
+    windows=[];pairs=[];contexts=[];memories=[];receipts=[];comparisons=[];durations=[]
+    def arm(item):
+        cohort,row=item
+        root=Path(row['raw']);identity={key:row[key]for key in ('image','cycle','variant')}
+        host,memory=guest_context(root,identity,'guest')
+        result=json.loads(gzip.decompress((root/'result.json.gz').read_bytes()))
+        clients=json.loads((root/'host-results.json').read_text())
+        receipt_rows=[]
+        for transaction in result['transactions']:
+            value=transaction['receipt'];tiers=value.get('loaded_programs',{})
+            receipt_rows.append(dict(**identity,**{key:value.get(key)for key in
+                ('returncode','linked_entries','restored_entries','linked_operations','restored_operations',
+                 'publication_error','restoration_error','pipeline_bugs')},
+                trusted=tiers.get('trusted'),verified=tiers.get('verified'),
+                keys_checked=clients['keys_checked'],mismatched_keys=len(clients['mismatched_keys'])))
+            name=cohort['image']+'-pair-'+row['cycle']+'-'+transaction['file']
+            shutil.copy2(root/'guest'/transaction['file'],out/name)
+        return host,memory,receipt_rows
+    work=[]
+    for cohort in cohorts:
+        root=tree/'raw/driver-upgrade'/cohort['run']
+        with (root/'windows.csv').open()as stream:rows=list(csv.DictReader(stream))
+        with (root/'pairs.csv').open()as stream:paired=list(csv.DictReader(stream))
+        windows.extend(rows);pairs.extend(paired);work.extend((cohort,row)for row in rows)
+        for key in paired[0]:
+            if not key.endswith('_upstream_over_image'):continue
+            values=[float(row[key])for row in paired if row[key]]
+            metric=key.removesuffix('_upstream_over_image')
+            original=[float(row[metric])for row in rows if row['variant']=='image']
+            changed=[float(row[metric])for row in rows if row['variant']=='upstream']
+            comparisons.append(dict(image=cohort['image'],metric=metric,pairs=len(values),
+                image_median=statistics.median(original),upstream_median=statistics.median(changed),
+                paired_ratio_median=statistics.median(values),paired_ratio_min=min(values),paired_ratio_max=max(values)))
+        for variant in ('image','upstream'):
+            for metric in ('publish_syscall_max_ms','detach_syscall_max_ms',
+                'http_selected_switch_window_max_gap_ms','http_peer_switch_window_max_gap_ms',
+                'redis_selected_switch_window_max_gap_ms'):
+                values=[float(row[metric])for row in rows if row['variant']==variant and row.get(metric)]
+                if values:durations.append(dict(image=cohort['image'],variant=variant,metric=metric,
+                    windows=len(values),median_ms=statistics.median(values),min_ms=min(values),max_ms=max(values)))
+        request=Path('/workspaces/store/queue')/('job-'+str(cohort['job']))/'trials'/cohort['trial']
+        for name in ('request.json','receipt.json','worker.log'):
+            (out/(cohort['image']+'-'+name+'.gz')).write_bytes(gzip.compress((request/name).read_bytes()))
+    with thread_map(arm,work)as values:
+        for host,memory,receipt in values:contexts.append(host);memories.extend(memory);receipts.extend(receipt)
+    for name,rows in (('windows',windows),('pairs',pairs),('comparisons',comparisons),
+                      ('durations',durations),('host',contexts),('memory',memories),('receipts',receipts)):
+        write_csv(out/(name+'.csv'),rows)
+    return dict(windows=len(windows),pairs=len(pairs),clean_pairs=sum(r['clean']=='True'for r in pairs),
+        upstream_transactions=len(receipts),scope='All alternating pairs retained; syscall wall and full switching-window response gaps are not isolated all-CPU pause measurements')
+
+
 def component_application_results(out,tree,manifest):
     arms=json.loads(manifest.read_text())['arms']
     def arm(record):
@@ -932,7 +986,7 @@ def switch_results(out,tree,manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'component-application-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'component-application-results', 'component-pair-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -955,6 +1009,8 @@ def main():
         summary = component_preparation_results(args.out, args.tree, args.run)
     elif args.mode == 'component-application-results':
         summary = component_application_results(args.out,args.tree,args.manifest)
+    elif args.mode == 'component-pair-results':
+        summary = component_pair_results(args.out,args.tree,args.manifest)
     elif args.mode == 'request-results':
         summary = request_results(args.out, args.tree, args.manifest)
     elif args.mode == 'corun-results':

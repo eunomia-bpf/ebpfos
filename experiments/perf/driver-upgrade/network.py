@@ -582,9 +582,15 @@ def main():
     if a.retire_completed:
         from tools.kvm_guest import retire_launch_payload
         root=a.tree/'raw/driver-upgrade'/a.run
-        with (root/'windows.csv').open()as stream:
-            paths=[Path(row['raw'])/'staging/guest-guest'for row in csv.DictReader(stream)
-                   if row['returncode']=='0']
+        if (root/'windows.csv').exists():
+            with (root/'windows.csv').open()as stream:
+                paths=[Path(row['raw'])/'staging/guest-guest'for row in csv.DictReader(stream)
+                       if row['returncode']=='0']
+        else:
+            result=root/'result.json'
+            saved=(json.loads(result.read_text())if result.exists()else
+                   json.loads(gzip.decompress((root/'result.json.gz').read_bytes())))
+            paths=[root/'staging/guest-guest']if saved['passed']else[]
         paths=[path for path in paths if path.exists()]
         if a.dry_run:print(json.dumps(dict(retire_launch_caches=list(map(str,paths)),raw_outputs_retained=True)))
         else:
