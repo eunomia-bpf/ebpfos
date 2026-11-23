@@ -38,11 +38,55 @@ int main(int argc,char **argv)try {
  bool read=argc==5&&StringRef(argv[1])=="--read";
  bool restore=argc==6&&StringRef(argv[1])=="--restore";
  bool registers=argc==5&&StringRef(argv[1])=="--source-register-abi";
- if(!read&&!restore&&!registers)throw std::runtime_error(
+ bool unused=argc==4&&StringRef(argv[1])=="--unused-native-formals";
+ bool formals=argc==6&&StringRef(argv[1])=="--source-native-formals";
+ if(!read&&!restore&&!registers&&!unused&&!formals)throw std::runtime_error(
   "native-source-names --read SOURCE.bc NAMES REPORT.json | --restore INPUT.bc IDENTITIES.json OUTPUT.bc REPORT.json");
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[2],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
+ auto typeText=[](Type *type){std::string text;raw_string_ostream output(text);type->print(output);return text;};
+ if(unused) {
+  json::Object functions;
+  for(auto &function:*module)if(!function.isDeclaration()) {
+   json::Array arguments;
+   for(auto &argument:function.args())if(argument.use_empty())arguments.push_back(argument.getArgNo());
+   if(!arguments.empty())functions[function.getName()]=json::Object{
+    {"type",typeText(function.getFunctionType())},{"unused",std::move(arguments)}};
+  }
+  report(argv[3],json::Object{{"functions",std::move(functions)},
+   {"scope","Unused formal values in retained Native post-LTO definitions; no source or image modification"}});
+  return 0;
+ }
+ if(formals) {
+  auto bytes=MemoryBuffer::getFile(argv[3]);if(!bytes)throw std::runtime_error("cannot read Native formals");
+  auto parsed=json::parse((*bytes)->getBuffer());if(!parsed)throw std::runtime_error(toString(parsed.takeError()));
+  auto *object=parsed->getAsObject();auto *functions=object?object->getObject("functions"):nullptr;
+  if(!functions)throw std::runtime_error("missing Native formal observations");
+  json::Array changes;
+  for(auto &function:*module)if(function.isDeclaration()) {
+   auto *record=functions->getObject(function.getName());if(!record)continue;
+   auto type=record->getString("type");auto *indices=record->getArray("unused");
+   if(!type||*type!=typeText(function.getFunctionType())||!indices)continue;
+   for(auto &body:*module)for(auto &block:body)for(auto &instruction:block)
+    if(auto *call=dyn_cast<CallBase>(&instruction))if(call->getCalledOperand()->stripPointerCasts()==&function)
+     for(auto &value:*indices)if(auto index=value.getAsInteger())if(*index>=0&&unsigned(*index)<function.arg_size()) {
+      unsigned position=unsigned(*index);
+      // Native's actual body never reads this value. As ordinary LLVM IPO
+      // does, eliminate its materialization and its obsolete noundef promise.
+      call->setArgOperand(position,PoisonValue::get(call->getArgOperand(position)->getType()));
+      call->removeParamAttr(position,Attribute::NoUndef);
+      function.removeParamAttr(position,Attribute::NoUndef);
+      changes.push_back(json::Object{{"caller",body.getName()},{"callee",function.getName()},
+       {"argument",position}});
+     }
+  }
+  std::error_code error;raw_fd_ostream output(argv[4],error);if(error)throw std::runtime_error(error.message());
+  WriteBitcodeToFile(*module,output);
+  report(argv[5],json::Object{{"changes",std::move(changes)},
+   {"scope","External calls to unchanged Native definitions only; same physical LLVM prototype; ordinary unused-value substitution"}});
+  return 0;
+ }
  if(registers) {
   std::map<std::string,unsigned> before;
   for(auto &function:*module)if(!function.isDeclaration())before[function.getName().str()]=function.arg_size();
