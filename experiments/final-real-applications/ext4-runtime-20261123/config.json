@@ -190,5 +190,71 @@
       "after": 2336
     }
   ],
-  "scoped_protocol": "two nginx server cgroups on one kernel; upstream in selected, image in peer; shared ext4 data disk, HTTP response bytes and Redis replication checked by existing network runner"
+  "scoped_protocol": "two nginx server cgroups on one kernel; upstream in selected, image in peer; shared ext4 data disk, HTTP response bytes and Redis replication checked by existing network runner",
+  "retry_commands": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-ext4-global-llvm-native-execution",
+        "--image",
+        "native",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--build-workload",
+        "llvm",
+        "--switch-application",
+        "build",
+        "--switch-global",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "switch-run"
+      ],
+      "preparation_returncode": 0,
+      "dry_run_returncode": 0,
+      "reason": "2335/2336 preparation and execution input-record path collision before guest startup"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-ext4-global-llvm-aot-execution",
+        "--image",
+        "aot",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--build-workload",
+        "llvm",
+        "--switch-application",
+        "build",
+        "--switch-global",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "switch-run"
+      ],
+      "preparation_returncode": 0,
+      "dry_run_returncode": 0,
+      "reason": "2335/2336 preparation and execution input-record path collision before guest startup"
+    }
+  ],
+  "producer_result": {
+    "job": 2308,
+    "entries": 842,
+    "objects": 842,
+    "producer_failures": 0,
+    "native_exceptions": 0,
+    "code_bytes": 47831792
+  }
 }

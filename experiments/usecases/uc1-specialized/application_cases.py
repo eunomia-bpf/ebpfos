@@ -1388,7 +1388,7 @@ exit "$status"
     manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
     files['case4-workload.json'] = manifest_path
     if not execute:
-        record_inputs(a.tree, out, [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
+        record_inputs(a.tree, out/'preparation', [0, 1, 2, 3], extra=(Path(__file__), path, *files.values()))
         print(json.dumps(dict(prepared=str(out), syntax='passed', execution='pending', **manifest)))
         return
     # Reuse the existing ordinary host-contention recorder and CPU-pinning
