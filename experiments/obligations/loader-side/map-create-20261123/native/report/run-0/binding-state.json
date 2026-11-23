@@ -1,0 +1,7 @@
+{
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+  "observation_sources": [
+    "experiments/usecases/uc1-specialized/map-create-20261122/live-2018-2021/results.csv"
+  ],
+  "observation_limit": "Four actual global map_create entry-link receipts, each linked/restored1 with trusted load. Receipts capture no coherent binding snapshot, full inventories, shared effects or source contracts; these stay unknown."
+}

@@ -14,7 +14,17 @@
         "experiments/obligations/loader-side/map-create-20261123/native/report"
       ],
       "dry_run_returncode": 0,
-      "preview": "Exact CLI with --help; standalone tool has no dry-run option; no compilation or guest."
+      "preview": "Exact CLI with --help; standalone tool has no dry-run option; no compilation or guest.",
+      "queue": {
+        "job": "2039",
+        "receipt": "/workspaces/store/queue/job-2039/trials/1795392830109897888/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
     },
     {
       "id": "map_create-fixed-aot",
@@ -30,7 +40,17 @@
         "experiments/obligations/loader-side/map-create-20261123/aot/report"
       ],
       "dry_run_returncode": 0,
-      "preview": "Exact CLI with --help; standalone tool has no dry-run option; no compilation or guest."
+      "preview": "Exact CLI with --help; standalone tool has no dry-run option; no compilation or guest.",
+      "queue": {
+        "job": "2040",
+        "receipt": "/workspaces/store/queue/job-2040/trials/1795392830964320389/receipt.json"
+      },
+      "returncode": 0,
+      "worker_counts": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      }
     }
   ],
   "scope": "Standalone reporting only; actual retained fixed map_create packages. No checker binaries rebuilt, incomplete facts stay open."

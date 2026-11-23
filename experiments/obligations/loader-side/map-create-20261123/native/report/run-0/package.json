@@ -1,0 +1,14 @@
+{
+  "id": "map_create-fixed-native",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native/files.json",
+  "producer_entries": [
+    {
+      "object": "object-0.o",
+      "program": "map_create",
+      "entry": "map_create",
+      "tier": "auto",
+      "table_only": false
+    }
+  ],
+  "package_diagnostics": []
+}
