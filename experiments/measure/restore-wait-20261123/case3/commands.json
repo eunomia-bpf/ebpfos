@@ -27,7 +27,7 @@
       "job": 2406,
       "trial": "1795464480294305251",
       "dry_run_returncode": 0,
-      "status": "queued; no runtime result yet"
+      "status": "held unstarted for priority1 gap observations2410/2411; reenqueue after their actual results"
     },
     {
       "name": "qualify-aot",
@@ -55,14 +55,16 @@
       "job": 2407,
       "trial": "1795464481122890005",
       "dry_run_returncode": 0,
-      "status": "queued; no runtime result yet"
+      "status": "held unstarted for priority1 gap observations2410/2411; reenqueue after their actual results"
     },
     {
       "name": "serial-timing",
       "after": [
         2406,
         2407,
-        2408
+        2408,
+        2410,
+        2411
       ],
       "command": [
         "python3",

@@ -33,7 +33,10 @@
         2408
       ],
       "purpose": "One global replacement/rollback window under unchanged HTTP/Redis bytes; actual syscall wall and response-gap observation, not an all-CPU pause or a compilation-throughput repeat",
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2410,
+      "trial": "1795466371551430647",
+      "status": "queued after2400/2408; no runtime result yet"
     },
     {
       "image": "aot",
@@ -68,7 +71,10 @@
         2408
       ],
       "purpose": "One global replacement/rollback window under unchanged HTTP/Redis bytes; actual syscall wall and response-gap observation, not an all-CPU pause or a compilation-throughput repeat",
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2411,
+      "trial": "1795466372367770131",
+      "status": "queued after2400/2408; no runtime result yet"
     }
   ],
   "kernel": "c6426300d8",
