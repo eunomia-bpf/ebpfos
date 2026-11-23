@@ -260,5 +260,64 @@
     "producer_failures": 0,
     "native_exceptions": 0,
     "code_bytes": 47831792
-  }
+  },
+  "diagnostic_commands": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-ext4-global-llvm-native-diagnostic",
+        "--image",
+        "native",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--build-workload",
+        "llvm",
+        "--switch-application",
+        "build",
+        "--switch-global",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--switch-diagnostic",
+        "switch-run"
+      ],
+      "prepare_returncode": 0,
+      "dry_run_returncode": 0
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261123-ext4-global-llvm-aot-diagnostic",
+        "--image",
+        "aot",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+        "--build-workload",
+        "llvm",
+        "--switch-application",
+        "build",
+        "--switch-global",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--switch-diagnostic",
+        "switch-run"
+      ],
+      "prepare_returncode": 0,
+      "dry_run_returncode": 0
+    }
+  ],
+  "retry_result": "2341/2342 incomplete at console idle 600s; no inner transaction, application or guest kernel export; map_create holder linked1 in serial only"
 }

@@ -1344,9 +1344,34 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
         end += len('$bb sh /case4-snapshot.sh clients-started\n')
         clients = script[begin:end]
         script = script[:begin]+script[end:]
+        # If loading/publication fails before its child runs, the same
+        # workers still need to finish so PID1 can export the failure. Their
+        # subsequent image-version work is not a published-version result.
+        script = script.replace('echo "$publication_status" > /output/publication.rc\n',
+            'echo "$publication_status" > /output/publication.rc\necho go > /output/clients-go\n', 1)
         hold = hold.replace('set -eu\n', 'set -eu\nbb=/bin/busybox\n'+clients, 1)
         (out/'case4-hold.sh').write_text(hold)
         subprocess.run(['sh', '-n', out/'case4-hold.sh'], check=True)
+    if a.switch_diagnostic:
+        # Observe the existing loader without changing its load arguments.
+        # Preserve its separate files as well as a serial copy, including
+        # when a failure prevents the normal final guest export.
+        names = ('controller.stderr', 'publication.stdout', 'publication.stderr',
+                 'nginx.worker.stderr', 'redis.worker.stderr', 'database.worker.stderr')
+        paths = ' '.join('/output/'+name for name in names)
+        script = ('/bin/busybox dmesg -n 8\n/bin/busybox touch '+paths+'\n'
+                  '/bin/busybox tail -n +1 -F '+paths+' > /dev/console &\n'
+                  'diagnostic_tail=$!\necho COMPONENT_PHASE setup > /dev/console\n'+script)
+        if build_disk:
+            script = script.replace(DISK_SETUP, 'echo COMPONENT_PHASE data-mount > /dev/console\n'+
+                DISK_SETUP+'echo COMPONENT_PHASE data-ready > /dev/console\n', 1)
+        script = script.replace('[ "$ready" -eq 1 ] || exit 124',
+            'echo COMPONENT_PHASE warm-ready "$ready" > /dev/console\n[ "$ready" -eq 1 ] || exit 124', 1)
+        script = script.replace('set +e\n'+publication,
+            'echo COMPONENT_PHASE before-publication > /dev/console\nset +e\n'+publication, 1)
+        script = script.replace('publication_status=$?\n',
+            'publication_status=$?\necho COMPONENT_PHASE publication-return "$publication_status" > /dev/console\n', 1)
+        script = script.replace('exit "$status"\n', 'kill "$diagnostic_tail"\nexit "$status"\n', 1)
     if a.preload_switch and package:
         child=out/'preloaded-controller.sh'
         controller=script.removeprefix(SETUP).replace('$bb mount -t cgroup2 none /sys/fs/cgroup\n','',1)
@@ -1375,6 +1400,7 @@ exit "$status"
                                  'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
+                    diagnostic=a.switch_diagnostic,
                     preloaded=a.preload_switch,
                     activation=('same warmed servers; timed clients and compilation start after global publication' if a.switch_global else
                                 'mid-run cgroup membership; rule installed before service warmups' if a.preload_switch else 'image-link publication'),
@@ -1778,6 +1804,8 @@ def main():
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
     p.add_argument('--switch-global', action='store_true',
                    help='publish the package globally after service warmups; start timed clients and compilation while live')
+    p.add_argument('--switch-diagnostic', action='store_true',
+                   help='untimed diagnostic: retain existing phase and loader output on the serial console')
     p.add_argument('--switch-observer', type=Path,
                    help='existing observer module compatible with the selected image; file-only diagnostic builds none')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
