@@ -1,5 +1,14 @@
 # will verify tree
 
+VERIFY actual lane stop: no new evidence after f530872fc1. The existing
+agent-loop.sh documents touch <lane>/STOP as its stop mechanism; VERIFY has
+created /workspaces/.agent-state/ebpfos-lanes/VERIFY/STOP so automatic turns
+cease instead of repeatedly reporting unchanged results. Resume on delivery
+of the retained provider/projection/self records named in
+experiments/obligations/site-provenance-20261123/review-next-handoff.md, or a
+new substantive task. Published counts and all frozen artifacts stay as
+recorded; no additional verification/measurement job was run to fill time.
+
 VERIFY 09:00 retained-correction result: corrected-0900 plus field-prefix-1213
 published7939f3ff83. All18 originally rejected/open legitimate comparisons
 have site/rule/contract causes. Corrected28=12accepted/11rejected/5open;
