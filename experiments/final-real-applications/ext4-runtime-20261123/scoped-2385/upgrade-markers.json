@@ -1,0 +1,12 @@
+[
+  {
+    "host_monotonic": 1738175.961653536,
+    "phase": "live",
+    "guest_message": "CS2_SWITCH live 1 1"
+  },
+  {
+    "host_monotonic": 1738227.608521124,
+    "phase": "rollback",
+    "guest_message": "CS2_SWITCH rollback 1"
+  }
+]

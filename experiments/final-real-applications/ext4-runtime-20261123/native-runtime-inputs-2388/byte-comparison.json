@@ -1,0 +1,10 @@
+{
+  "runtime_files": 1687,
+  "byte_differences": 0,
+  "missing_runtime_files": 0,
+  "missing_entry_objects": 0,
+  "missing_final_ir": 0,
+  "missing_pool_files": 0,
+  "source_ir_exported": false,
+  "source_ir_retained_on_phobos": true
+}

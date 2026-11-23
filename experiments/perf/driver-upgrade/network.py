@@ -549,6 +549,9 @@ def run_pairs(a):
                 '--switch-rounds','1','--switch-wait',str(a.switch_wait),
                 '--switch-hold',str(a.switch_hold),'--measured-window']
             if a.map_create_package:command+=['--map-create-package',str(a.map_create_package)]
+            if a.workload_disk:command+=['--workload-disk',str(a.workload_disk)]
+            if a.scope_pair:command+=['--scope-pair']
+            if a.loader_diagnostic:command+=['--loader-diagnostic']
             if variant=='upstream':command+=['--package',str(a.package)]
             commands.append(dict(cycle=cycle,variant=variant,run=run,argv=command))
     if a.dry_run:
@@ -695,12 +698,13 @@ def main():
         options+=['-netdev',f'user,id={side},net=10.{network}.0.0/24,{forward}',
                   '-device',f'virtio-net-pci,netdev={side},mac={mac}']
     observer_jit=None
+    witness_directory=tempfile.TemporaryDirectory(prefix='nic-body-',dir='/var/tmp') if a.witness else None
     if a.witness:
         from tools.kvm_guest.observation import JitObservation
         from tools.aot.tasks import struct_members
         from importlib import import_module
         current_task_offset=import_module('experiments.usecases.component-composition.scoped').current_task_offset
-        observer_jit=JitObservation(str(out/'gdb.sock'),out)
+        observer_jit=JitObservation(str(Path(witness_directory.name)/'gdb.sock'),out)
         offsets=struct_members(a.tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
         observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
             **{field+'_offset':offsets['task_struct.'+field] for field in ('comm','pid','tgid')})
@@ -766,6 +770,7 @@ def main():
         observer.join()
         if observer_jit:
             observer_jit.save()
+        if witness_directory:witness_directory.cleanup()
         (out/'contention.json').write_text(json.dumps(contention_metrics(out,run=out/'guest'),indent=2)+'\n')
         if thread: thread.join(timeout=60)
         for process,log in processes:

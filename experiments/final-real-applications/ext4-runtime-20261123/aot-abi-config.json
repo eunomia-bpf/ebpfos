@@ -1,0 +1,5 @@
+{
+  "unroll_count": 4,
+  "jobs": 24,
+  "scope": "Reuse retained original per-file frontend bitcode; unchanged AOT root calling convention, unused external formal repair only. No image or C frontend build."
+}

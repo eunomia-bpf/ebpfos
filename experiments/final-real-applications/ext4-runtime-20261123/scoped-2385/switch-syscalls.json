@@ -1,0 +1,16 @@
+[
+  {
+    "file": "switch-syscalls-1-1.log.gz",
+    "operation": "publish",
+    "fd": 5,
+    "wall_seconds": 0.377991,
+    "raw": "1795455448.947647 bpf(BPF_LINK_CREATE, {link_create={prog_fd=4, target_fd=3, attach_type=0x3e /* BPF_??? */, flags=0}, ...}, 216) = 5 <0.377991>"
+  },
+  {
+    "file": "switch-syscalls-1-1.log.gz",
+    "operation": "detach",
+    "fd": 5,
+    "wall_seconds": 4e-06,
+    "raw": "1795455489.923501 close(5)              = 0 <0.000004>"
+  }
+]

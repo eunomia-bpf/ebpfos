@@ -251,8 +251,9 @@ functional capture run rather than a paired performance comparison.
 
 captured-2384/run-output.tar.gz contains the full guest export, including
 before/live/rollback inventories, BTF, original read indexes, partial checker
-inputs and final receipt. Tar member names preserve the guest paths; a
-source ending .gz.gz has the guest compression inside the transport layer.
+inputs and final receipt. Tar member names preserve the guest paths; streamed source reads end .gz
+inside that archive. The separately extracted host run/ adds a transport
+gzip layer, so those same files end .gz.gz there.
 The standalone capture-index.csv.gz records380/3391/2658 reads and14/13/36
 errors at before/live/rollback. All63 errors remain evidence, including
 objects which disappeared after detach; endpoint sweeps are not a coherent
@@ -270,3 +271,31 @@ parallel level19 path on closed ext4 IR to fit the next preparation below
 90 percent volume use; its final size is still pending. The preceding full
 preparation added6,750,568,448 bytes, so its old2GiB estimate is superseded
 by a7GiB estimate for the next one.
+
+Native scoped2385 completed:one live kernel rule,842 trusted programs,800
+entries/36 operation maps published and restored,all errors0. Actual live
+proc records put nginx PIDs97/99/100/101/102 in nginx-selected (inode13),
+and105/107/108/109/110 in nginx-peer (inode28); the rule uses the selected
+group. Redis stays outside that selected cgroup, while exercising the shared
+ext4 disk with AOF writes and replication. All HTTP payload/connection
+checks and4000 Redis keys matched, and requests continued after rollback.
+The30s live window gave selected HTTP3021.9 requests/s,p99 3.859565ms;peer
+HTTP3029.566667 requests/s,p99 3.824747ms;Redis3689.733333 SET/s,p99
+3.699347ms. These are one scoped window,not a paired implementation gain.
+Host load1 reached24.33;run-queue wait was unavailable. Observed link-create
+wall time377.991ms is not an all-CPU stop;largest response gaps across the
+whole cold-load/switch interval were2265.164514/2300.563371/2994.670647ms
+for selected HTTP/peer HTTP/Redis. Before/live/rollback inventories recorded
+345/3374/6417 reads and1/1/16 errors. Full guest archive and detailed data
+are in scoped-2385;2389 separately observes the actual ext4_file_read_iter
+JIT body under the same workload rather than inferring hits from policy.
+
+Native runtime inputs2388 retain1687 file-map inputs (byte differences0),
+842 rebased entry records,747 pool sidecars and692 final-IR inode links.
+The runtime-inputs.tar.gz.part-* sequence exports the actual object/BTF and metadata inputs
+through Git;the IR itself remains on phobos. It includes original metadata
+for comparison and the rebased files.json for replay. No image/source tree
+was copied. The20-arm Native paired-command preview also exposed an
+experiment-wrapper omission:run_pairs discarded --workload-disk and scope
+options. Forwarding those options preserves the requested ext4 workload;
+the previous virtio pairs did not request them and are unchanged.
