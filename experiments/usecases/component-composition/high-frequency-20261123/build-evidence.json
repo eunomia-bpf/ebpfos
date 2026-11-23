@@ -1,12 +1,12 @@
 {
-  "host_controls":{"job":1244,"trial":"1795443536742716030","source":"3aa524ff97","passed":133,"returncode":0,"CC":0,"LD":0,"AR":0},
+  "host_controls":{"job":1245,"trial":"1795443821733489971","source":"0080e0e9ae","passed":133,"returncode":0,"CC":0,"LD":0,"AR":0},
   "initial_controls":{"job":1240,"trial":"1795442699033061399","source":"1658d1a6e7","passed":131,"returncode":0,"CC":0,"LD":0,"AR":0},
-  "make_n":{"command":"make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/host-preparation-controls-04","returncode":0,"CC":0,"LD":0,"AR":0},
+  "make_n":{"command":"make -n -C verifier loader-obligation-controls LOADER_CONTROLS_OUT=/workspaces/repository/results/loader-obligations/host-preparation-controls-05","returncode":0,"CC":0,"LD":0,"AR":0},
   "dry_runs":["high_frequency.py produce --out /workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123 --dry-run","controller.py --library /libcomponent.so --a-plan /A/image.tsv --a-log /output/A.load.log --b-plan /B/image.tsv --b-log /output/B.load.log --cgroup /sys/fs/cgroup/selected --dry-run","probe.py --scope selected --seconds 100 --dry-run","switch_records --input results/m10-high-frequency/witness.trace.gz --out results/m10-high-frequency/report --dry-run"],
   "source_generation":"Four function fragments from the pinned Git source; no component object, source tree or image produced.",
   "producer_runs":0,
   "guest_runs":0,
   "compilation":{"CC":0,"LD":0,"AR":0},
-  "raw":"results/loader-obligations/host-preparation-controls-04",
+  "raw":"results/loader-obligations/host-preparation-controls-05",
   "limits":"Host controls are diagnostics; actual scoped composition, emitted call boundaries, callbacks and pauses need the phobos runs."
 }

@@ -20,7 +20,7 @@ Actual emitted/JIT call boundaries remain a producer/guest observation.
 |Scoped controller|Dry-run succeeds; UAPI function12/version40 bytes|Existing library APIs and actual program IDs; no host BPF syscall|
 |Switch schedule|2000 cycles/4000 transitions planned|No transition measured on VERIFY|
 |Operation/queue/timer reader|9 focused observation cases pass|Part of133 existing host controls; not KVM evidence|
-|Full host controls|133/133 pass in1244|Existing reader binaries; CC/LD/AR0/0/0|
+|Full host controls|133/133 pass in1245 on0080e0e9ae|Existing reader binaries; CC/LD/AR0/0/0|
 |Actual mixed operations/peer entries/deferred completions/pauses|Unmeasured|Producer/guest runs belong to USECASE|
 
 The manually invoked checker pairs actual per-task outer/inner events,

@@ -1,5 +1,37 @@
 # will verify tree
 
+VERIFY13:50 host preparation is complete. Item8 sources/controller/probes/
+standalone reader and producer/guest handoff are in
+experiments/usecases/component-composition/high-frequency-20261123/
+(1bb96d292e). Four function fragments implement A/B of the retained global
+filemap_splice_read -> splice_folio_into_pipe pair. Plan2000 cycles/4000
+updates under nginx plus peer PostgreSQL; actual bindings/execution remain
+USECASE runs. Trace loss, callback decision inheritance and all-CPU pause
+are explicit observation limits, not zero results.
+
+Item20 data/plan/handoff are in
+experiments/case5-verified-view/view-20261123/ (0080e0e9ae):1368/2218
+requested verified definitions,716trusted/134unknown/206absent excluded.
+Six candidate reproducers'14 named function records exist in the compiled
+image; only one is in this partial view. Existing --verified-only is a
+compatibility option, ordinary loads are trusted and unreplaced calls keep
+baseline. This frozen interface leaves full verified-only isolation open.
+No extra gate or rebuild is introduced. USECASE runs actual arms and reports
+missing executables/runtime inputs explicitly.
+
+Final host controls1245/trial1795443821733489971 on0080e0e9ae pass133/133,
+CC/LD/AR0/0/0. Data preparation1242 succeeds without compilation. No VERIFY
+producer/guest run, image rebuild or paper edit. Handoffs are ready; lane
+stops when its only remaining work is consuming USECASE execution records.
+
+Item15 actual eight reports consumed (9816e285be): job2323 reads actual
+virtio101/ext4842 producer entries, Native/AOT xpublish/unlink totals
+0discharged/80open with named missing records in analysis/review.csv. Later
+20virtio receipts each publish/restore96entries+6operation maps,101trusted,
+five init/hotplug targets unbound. These do not fill full binding/queue/ref/
+journal/effects/layout inventories. Finite assessment is complete; no repeat
+of the same unknown state is scheduled. The following records are history.
+
 VERIFY item19 closed under operator11:51 priority216040582d; final finite
 report41ddf9dc73 in site-provenance-20261123/batched-review-1135. Merged168
 direct20verified/62rejected/62infra/24incomplete; site-policy10accepted/
