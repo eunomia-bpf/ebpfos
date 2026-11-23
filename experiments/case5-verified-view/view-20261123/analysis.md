@@ -66,3 +66,39 @@ are host diagnostics, not guest execution or reproduced vulnerabilities.
 All worker/make-n CC/LD/AR counts are0/0/0. Sources and plans are ready for
 USECASE; actual publication counts, container/peer performance and reproduced
 outcomes remain unmeasured. Papers and numbers.tex remain unchanged.
+
+
+## Phobos three-arm execution
+
+Data-only job2352 mapped the1368 requested definitions into one existing
+loader plan. Jobs2360 Native-out,2361 AOT-out and2362 AOT-census-view each
+ran the same mount/UTS/IPC namespace and overlay fixture, selected nginx and
+a trusted peer nginx/PostgreSQL pair, on frozen c6426300d8 with2048MiB,
+four pinned vCPUs and the existing ext4 data disk. Each arm returned zero;
+overlay mount/bind, copy-up, read/write/fsync/mmap, access/mode and complete
+file-byte comparisons passed. The inside arm publishes the rule before
+application startup and retains cgroup placement and descendant records.
+The actual inside transaction published and restored1334 entries, with
+returncode/publication_error/restoration_error0 and pipeline_bugs0.
+All1368 loads used trusted loading; the historical census selection does
+not make this a verified-only runtime view or prove callee closure.
+
+phobos-performance.csv contains the observed single30s service windows;
+full host load/pinning/contention and application logs accompany each arm.
+Selected nginx RPS:51709.47 Native-out,50690.56 AOT-out,42350.73 inside.
+These are one window per arm, run under the recorded queue contention;
+they are not alternating-pair causal overhead estimates. The trusted peer
+and PostgreSQL measurements remain in the same table and full logs.
+
+Only the retained mremap_vdso executable exists for the six candidate
+reproducers. It returned0 in every arm but TAP explicitly SKIPs because
+/proc/self/smaps is absent: it supplies no exercised regression denominator.
+The two overlayfs test binaries and three historical CVE executables are
+unavailable at the recorded retained paths. Basic overlay and byte behavior
+passed; no vulnerability reproduction or mitigation is claimed. Native-out
+is not relabeled vulnerable. Full guest outputs are in phobos-2360 through
+phobos-2362; plan/origins and availability are in phobos-preparation.
+The images, loader, verifier, JIT, applications and compiler were unchanged;
+workers/make invocation paths compile no frozen product (CC/LD/AR0/0/0).
+KOPS retains analysis ownership; these are the actual phobos inputs/results.
+Paper files remain unchanged.

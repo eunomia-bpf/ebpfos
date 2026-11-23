@@ -575,6 +575,27 @@ def diagnose_register_abi(tree, unit, functions, out):
     print(json.dumps(result))
 
 
+def qualify_register_abi(tree, functions, out, recipe):
+    """Reuse the completed whole-TU projection; emit only its focused cut."""
+    import shutil
+    from runtime.link.source_proposal import prepare as proposal
+    from runtime.link.image import prepare as prepare_image
+    before=shutil.disk_usage(out)
+    entries=proposal(tree,recipe,functions,out/'qualification',
+        bitcode=out/'source-argpromotion.bc',codegen_options=())
+    prepare_image(entries,out/'qualification/prepared',pack_objects=True,
+                  native_image=tree/'inputs/native.vmlinux')
+    result=dict(entries=len(entries),package=str(out/'qualification/prepared'),
+        source='retained whole-TU IR after ordinary LLVM argument promotion',
+        execution='unobserved; a focused Native guest is required',
+        estimated_additional_bytes=96*1024**2,
+        estimate_basis='retained full extents_status TU uses49.8MB; two-root cut plus Source/provider records',
+        volume_before=before._asdict(),volume_after=shutil.disk_usage(out)._asdict(),
+        image_build=False,backend_build=False,c_frontend_invocations=0)
+    (out/'qualification-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -618,6 +639,8 @@ def main():
     parser.add_argument('--source-units',type=Path)
     parser.add_argument('--diagnose-register-abi',action='store_true',help='compare retained TU argument promotion with the image, without changing production')
     parser.add_argument('--abi-function',action='append',help='function and caller names for retained ABI diagnosis')
+    parser.add_argument('--qualify-register-abi',action='store_true',help='emit the diagnosed component through the existing producer for a focused Native guest')
+    parser.add_argument('--abi-recipe',type=Path,help='existing image TU command recipe for the qualification')
     parser.add_argument('--extractor-products',choices=('capture','qualify'),help='retain/compare actual passing unit products')
     parser.add_argument('--extractor-evidence',type=Path)
     parser.add_argument('--discover-only', action='store_true', help='retain subsystem catalog without preparing component versions')
@@ -629,9 +652,13 @@ def main():
         if args.dry_run:
             print(json.dumps(dict(source=str(args.source_units/'source.bc'),
                 functions=args.abi_function, image=str(args.tree/'inputs/linked-ir.preopt.bc'),
-                image_build=False, component_compilation=False, estimated_additional_bytes=32*1024**2)))
+                image_build=False, component_compilation=args.qualify_register_abi,
+                estimated_additional_bytes=(96 if args.qualify_register_abi else 32)*1024**2)))
         else:
-            diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out)
+            if args.qualify_register_abi:
+                qualify_register_abi(args.tree,args.abi_function,args.out,args.abi_recipe)
+            else:
+                diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out)
         return
     if args.pack_runtime:
         if args.dry_run:

@@ -109,3 +109,25 @@ has an incomplete guest, not a rollback receipt. These records supply no
 coherent full reference census or saved inverse journal. Two clean ext4
 compositions and the complete package remain open. Paper files remain
 untouched.
+
+
+Post-LTO control2365 now directly confirms the promoted %.0.val argument
+in the retained build/vmlinux.o.0.5.precodegen.bc, as well as the moved
+caller load. No compilation produced this evidence. The Source pre-LTO
+prototype alone was insufficient to describe the actual Native entry.
+Control2366 also identifies why one absent-key family survived into Source:
+ext4_es_register_shrinker passes four zero-sized lock_class_key addresses
+to __percpu_counter_init_many. The retained Native post-LTO calls use
+nonnull poison for that fifth argument, and the actual callee declaration
+marks it nocapture readnone. It is an unused argument in this configured
+image. This is concrete optimizer evidence, not permission to manufacture
+an arbitrary Native address or silently omit the failed objects. The other
+six object errors remain in the original receipt.
+
+The next focused qualification reuses2365's already projected whole-TU IR
+and the existing Source producer for __es_tree_search plus its caller,
+before changing a whole upstream package. It compiles new component BPF
+only, with the retained frontend result and frozen backend/loader/image.
+The planned additional96MiB comes from the49.8MB retained full-TU producer
+and the smaller two-root cut. Its disk before/after and actual entries are
+reported by the qualification job, rather than presuming a guest repair.

@@ -1,0 +1,21 @@
+{
+  "active_clients": {
+    "clients-started": {
+      "nginx": true,
+      "peer": true,
+      "database": true
+    },
+    "midrun": {
+      "nginx": true,
+      "peer": true,
+      "database": true
+    },
+    "after-withdraw": {
+      "nginx": true,
+      "peer": true,
+      "database": true
+    }
+  },
+  "publication": null,
+  "scope": "Server scopes and application completion are observed; file/request choices are unmeasured"
+}
