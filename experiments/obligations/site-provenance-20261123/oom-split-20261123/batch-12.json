@@ -1,0 +1,45 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "pair": "88",
+      "commit": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6",
+      "version": "old",
+      "variant": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/old-1",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/old-1/prepared/export/files.json",
+      "id": "fix/88/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/old-1",
+      "family": "real-fix",
+      "baseline": "fix/88/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/old-1",
+      "functions": [
+        "post_alloc_hook"
+      ]
+    },
+    {
+      "pair": "93",
+      "commit": "286d151c45ef2ed40e9e017628d3cb828ba26622",
+      "version": "old",
+      "variant": "286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/old-0",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/old-0/prepared/export/files.json",
+      "id": "fix/93/286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/old-0",
+      "family": "real-fix",
+      "baseline": "fix/93/286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/old-0",
+      "functions": [
+        "eventfs_create_dir"
+      ]
+    },
+    {
+      "pair": "93",
+      "commit": "286d151c45ef2ed40e9e017628d3cb828ba26622",
+      "version": "new",
+      "variant": "286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/new-2",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/new-2/prepared/export/files.json",
+      "id": "fix/93/286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/new-2",
+      "family": "real-fix",
+      "baseline": "fix/93/286d151c45ef2ed40e9e017628d3cb828ba26622/current-admission/old-0",
+      "functions": [
+        "eventfs_create_dir"
+      ]
+    }
+  ],
+  "method": "only incomplete direct entries of2184; unchanged6144MiB/4vCPU/4workers/60CPUseconds/log15/16MiB; entries split12 per guest"
+}

@@ -515,17 +515,21 @@
     },
     {
       "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/program.o",
-      "path": "inet-init-ehash-provider/program.o",
+      "path": "inet-init-ehash-provider/program.o.gz",
       "bytes": 23984,
       "mtime_ns": 1795204554000000000,
-      "status": "exported"
+      "status": "exported",
+      "compression": "gzip",
+      "export_bytes": 7179
     },
     {
       "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/bound.o",
-      "path": "inet-init-ehash-provider/bound.o",
+      "path": "inet-init-ehash-provider/bound.o.gz",
       "bytes": 23984,
       "mtime_ns": 1795205488000000000,
-      "status": "exported"
+      "status": "exported",
+      "compression": "gzip",
+      "export_bytes": 7179
     },
     {
       "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_23141/package.json",
@@ -590,5 +594,6 @@
       "mtime_ns": 1795204554000000000,
       "status": "exported"
     }
-  ]
+  ],
+  "provider_normal_log15": "not observed in the retained 2098 sample; a separate single-provider verify-only replay is prepared"
 }

@@ -1,0 +1,162 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "pair": "36",
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "old",
+      "variant": "ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0/prepared/export/files.json",
+      "id": "fix/36/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "family": "real-fix",
+      "baseline": "fix/36/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "functions": [
+        "create_kmalloc_caches"
+      ]
+    },
+    {
+      "pair": "36",
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "new",
+      "variant": "ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-3",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-3/prepared/export/files.json",
+      "id": "fix/36/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-3",
+      "family": "real-fix",
+      "baseline": "fix/36/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "functions": [
+        "create_kmalloc_caches"
+      ]
+    },
+    {
+      "pair": "37",
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "old",
+      "variant": "ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0/prepared/export/files.json",
+      "id": "fix/37/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "family": "real-fix",
+      "baseline": "fix/37/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "functions": [
+        "new_kmalloc_cache"
+      ]
+    },
+    {
+      "pair": "37",
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "new",
+      "variant": "ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-3",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-3/prepared/export/files.json",
+      "id": "fix/37/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-3",
+      "family": "real-fix",
+      "baseline": "fix/37/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-0",
+      "functions": [
+        "new_kmalloc_cache"
+      ]
+    },
+    {
+      "pair": "38",
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "old",
+      "variant": "ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-1",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-1/prepared/export/files.json",
+      "id": "fix/38/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-1",
+      "family": "real-fix",
+      "baseline": "fix/38/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-1",
+      "functions": [
+        "do_kmem_cache_create"
+      ]
+    },
+    {
+      "pair": "38",
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "new",
+      "variant": "ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-4",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-4/prepared/export/files.json",
+      "id": "fix/38/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-4",
+      "family": "real-fix",
+      "baseline": "fix/38/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-1",
+      "functions": [
+        "do_kmem_cache_create"
+      ]
+    },
+    {
+      "pair": "39",
+      "commit": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0",
+      "version": "old",
+      "variant": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/old-0",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/old-0/prepared/export/files.json",
+      "id": "fix/39/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/old-0",
+      "family": "real-fix",
+      "baseline": "fix/39/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/old-0",
+      "functions": [
+        "kmem_cache_init"
+      ]
+    },
+    {
+      "pair": "39",
+      "commit": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0",
+      "version": "new",
+      "variant": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/new-2",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/new-2/prepared/export/files.json",
+      "id": "fix/39/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/new-2",
+      "family": "real-fix",
+      "baseline": "fix/39/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/current-admission/old-0",
+      "functions": [
+        "kmem_cache_init"
+      ]
+    },
+    {
+      "pair": "40",
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "old",
+      "variant": "4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0/prepared/export/files.json",
+      "id": "fix/40/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "family": "real-fix",
+      "baseline": "fix/40/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "functions": [
+        "do_thaw_all_callback"
+      ]
+    },
+    {
+      "pair": "40",
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "new",
+      "variant": "4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/new-2",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/new-2/prepared/export/files.json",
+      "id": "fix/40/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/new-2",
+      "family": "real-fix",
+      "baseline": "fix/40/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "functions": [
+        "do_thaw_all_callback"
+      ]
+    },
+    {
+      "pair": "41",
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "old",
+      "variant": "4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0/prepared/export/files.json",
+      "id": "fix/41/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "family": "real-fix",
+      "baseline": "fix/41/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "functions": [
+        "filesystems_freeze_callback"
+      ]
+    },
+    {
+      "pair": "41",
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "new",
+      "variant": "4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/new-2",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/real-fixes-retained-20261122/real-fixes/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/new-2/prepared/export/files.json",
+      "id": "fix/41/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/new-2",
+      "family": "real-fix",
+      "baseline": "fix/41/4c483644d1a7709efe7d1be7dbf88cf4008a7864/current-admission/old-0",
+      "functions": [
+        "filesystems_freeze_callback"
+      ]
+    }
+  ],
+  "method": "only incomplete direct entries of2184; unchanged6144MiB/4vCPU/4workers/60CPUseconds/log15/16MiB; entries split12 per guest"
+}
