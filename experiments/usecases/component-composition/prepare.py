@@ -163,6 +163,14 @@ def release_units(tree, prefixes, releases, out, *, jobs):
                     for name in sources[path]]
     with thread_map(one, sorted(sources), jobs=jobs) as results:
         compiled = [row for group in results for row in group]
+    emitted={row['function'] for row in compiled}
+    for source,names in sorted(sources.items()):
+        for name in names:
+            if name not in emitted:
+                compiled.append(dict(function=name,source_file=source,stage='source_missing',
+                    reason='selected source function absent from extractor output',
+                    unit=str(out/'candidate-units/absent'/name)+'.bc',
+                    logs=str(out/'candidate-units'/source)))
     shared = tree/'units/compilation.json'
     selected = {name for names in sources.values() for name in names}
     units = {r['function']: str(shared.parent/str(r['id'])/'lowered.bc')

@@ -348,6 +348,9 @@ def test_composition_release_supplies_all_changed_private_providers(tmp_path, mo
     result = module.release_units(tree, ['/fs/demo/'], ['v6.16'], out, jobs=2)
     records = dict(csv.reader(result.read_text().splitlines()[1:], delimiter='\t'))
     assert '/absent/private.bc' in records['private']
+    missing=json.loads((out/'release-selection.json').read_text())['producer_results']
+    assert {r['function'] for r in missing}=={'first','private'}
+    assert all(r['stage']=='source_missing' and r['reason'] for r in missing)
     # One extractor crash records the affected declaration/member while the
     # independent TU keeps its proposed provider, never its baseline body.
     import subprocess
