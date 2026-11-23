@@ -266,6 +266,12 @@ def site_record(function, analysis, pc):
     if cls in (1, 2, 3) and insn.code & 0xe0 in (0x60, 0xc0):
         base = registers[insn.src if cls == 1 else insn.dst]
         row['access_width'] = insn.width
+        address = value_path(base,types,function['function'])
+        if address:
+            root, offset = list(address[0]), insn.off
+            while root and root[-1][0] == 'address_offset':
+                offset += root.pop()[1]
+            row['memory_span'] = dict(root=root,start=offset,end=offset+insn.width)
         if base is not None and base[0] == 'stack':
             row['field_path'] = [('stack', base[1] + insn.off, insn.width)]
         else:
@@ -432,6 +438,25 @@ def same_site(left, right):
               bool(a.get('line')) and a.get('line') == b.get('line') and (not a.get('column') or not b.get('column') or a['column'] == b['column']))
     return (left.get('function') == right.get('function') and a.get('file') == b.get('file') and anchor
             and all(left.get(key) == right.get(key) for key in ('field_path', 'guards', 'opcode', 'access_width', 'operation_term')))
+
+
+def source_shape(value):
+    """Possible correspondence only: suppress nested return-site coordinates.
+
+    This shape never grants inheritance. A changed debug coordinate inside a
+    call result needs an actual source witness before the sites can match.
+    """
+    if not isinstance(value,(list,tuple)):
+        return value
+    if value and value[0]=='return' and len(value)==4:
+        return tuple(source_shape(item) for item in value[:3])
+    return tuple(source_shape(item) for item in value)
+
+
+def unknown_write_may_overlap(old, new):
+    a,b = old.get('memory_span'),new.get('memory_span')
+    return not (a and b and old.get('function')==new.get('function') and a['root']==b['root']
+                and (a['end']<=b['start'] or b['end']<=a['start']))
 
 
 def patch_lines(text, *, context=False):
@@ -897,7 +922,7 @@ def compare_sites(before, after, contracts=None, *, identical=False):
         elif any(old.get('option') == site.get('option') and old.get('function') == site.get('function')
                  and (old.get('source') or {}).get('file') == (site.get('source') or {}).get('file')
                  and not ((old.get('source') or {}).get('source','').strip() and (site.get('source') or {}).get('source','').strip())
-                 and all(old.get(key) == site.get(key) for key in ('field_path','guards','opcode','access_width','operation_term'))
+                 and all(source_shape(old.get(key)) == source_shape(site.get(key)) for key in ('field_path','guards','opcode','access_width','operation_term'))
                  for old in remaining):
             pending.append(dict(kind='site',site=site,reason='same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required'))
         else:
@@ -918,7 +943,10 @@ def compare_sites(before, after, contracts=None, *, identical=False):
             pending.append(dict(kind='write_set', site=write, reason='the original direct-write inventory is unavailable; absence of a recorded write is not authority evidence'))
         elif not any(old.get('field_path') == write['field_path'] for old in before.get('writes', [])) and not any(
                 grant.get('field_path') == write['field_path'] and grant.get('origin') for grant in contracts.get('write_grants', [])):
-            failures.append(dict(kind='new_shared_write', site=write, reason='field is outside original writes and explicit boundary grants'))
+            if any(not old.get('field_path') and unknown_write_may_overlap(old,write) for old in before.get('writes',[])):
+                pending.append(dict(kind='write_set',site=write,reason='an original write address is unresolved; absence of authority for this field is unproved'))
+            else:
+                failures.append(dict(kind='new_shared_write', site=write, reason='field is outside original writes and explicit boundary grants'))
     # Removed sites need no inheritance witness. An original's unknown alias
     # cannot block a replacement with no calls, memory effects or relaxed use.
     original_gaps = before.get('coverage_gaps', []) if any(after.get(key) for key in ('sites','writes','stack_reads','calls')) else []

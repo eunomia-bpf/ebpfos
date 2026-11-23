@@ -468,12 +468,22 @@ def provenance_controls():
     assert compare_sites(old,moved)['status']=='open'
     zero = dict(original,sites=[dict(site,source=dict(file='unit.c',line=0,source=''))])
     assert compare_sites(zero,zero)['status']=='open'
+    returned = dict(site,source=dict(file='unit.c',line=10,source=''),field_path=[['return','acquire',[],['unit.c',10]]])
+    relocated = dict(returned,field_path=[['return','acquire',[],['unit.c',20]]])
+    assert compare_sites(dict(original,sites=[returned]),dict(original,sites=[relocated]))['status']=='open'
     rows.append(dict(case='site-shifted-empty-debug-correspondence',result='pass',detail='identical operation/path/guards with shifted or source-zero locations requires source correspondence; it grants no inheritance and invents no changed premise'))
     assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,sites=[],calls=[],writes=[],stack_reads=[]))['status'] == 'accepted'
     assert compare_sites(dict(original,coverage_gaps=['old alias']),dict(original,calls=[{}]))['status'] == 'open'
     rows.append(dict(case='site-eliminated-sensitive-operations',result='pass',detail='effect-free replacement inherits no old alias gaps; retained operations still need correspondence'))
     unknown_writes = dict(original,submitted_inputs=[],write_inventory_recorded=False)
     assert compare_sites(unknown_writes,dict(original,writes=[dict(site,field_path=[['new','field']])]))['status'] == 'open'
+    unknown_address = dict(original,writes=[dict(site,field_path=None)])
+    changed_write = dict(original,writes=[dict(site,field_path=[['new','field']],memory_span=dict(root=[['argument',1]],start=8,end=16))])
+    assert compare_sites(unknown_address,changed_write)['status']=='open'
+    disjoint = dict(unknown_address,writes=[dict(unknown_address['writes'][0],memory_span=dict(root=[['argument',1]],start=0,end=4))])
+    assert compare_sites(disjoint,changed_write)['status']=='rejected'
+    overlap = dict(unknown_address,writes=[dict(unknown_address['writes'][0],memory_span=dict(root=[['argument',1]],start=12,end=16))])
+    assert compare_sites(overlap,changed_write)['status']=='open'
     rows.append(dict(case='site-original-write-inventory-required',result='pass',detail='missing original inventory cannot establish a new field write'))
     unresolved_old = deepcopy(original)
     unresolved_old['sites'][0]['coverage'] = 'BTF unresolved'
