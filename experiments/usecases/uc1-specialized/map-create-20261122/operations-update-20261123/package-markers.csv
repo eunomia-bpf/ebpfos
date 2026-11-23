@@ -1,0 +1,4 @@
+run,maps_sections,operations_markers,object
+20261123-case4-current-entry-native,0,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native/bound/bound-0.o
+20261123-case4-map-markers-native,1,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-native/bound/bound-0.o
+20261123-case4-map-markers-aot,1,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-map-markers-aot/bound/bound-0.o

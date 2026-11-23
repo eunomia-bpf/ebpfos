@@ -1,0 +1,5 @@
+job,image,operations_marker,load_error,operations_update_entries,operations_update_return,outcome,raw
+2052,native,0,0,0,,userspace BTF slot root0 returns EINVAL,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-update-trace-native/run
+2057,native,1,0,1,0,operations link/restore1/1; applications completed,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-marker-trace-native/run
+2058,aot,1,-1,0,,private syscall map_create path returns EPERM,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-marker-trace-aot/run
+2062,aot,1,0,1,0,fixed syscall holder; operations link/restore1/1; applications completed,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-holder-trace-aot/run

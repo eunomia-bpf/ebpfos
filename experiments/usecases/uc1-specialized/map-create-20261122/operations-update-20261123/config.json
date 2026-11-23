@@ -388,5 +388,17 @@
       "receipt": "/workspaces/store/queue/job-2065/trials/1795412699344855651/receipt.json"
     },
     "outcome": "component prepared through Native binding; retained BTF has 64-byte context with no process/file_descriptor; CONFIG_IO_URING and CONFIG_EBPFOS_PLT disabled; no request guest run"
-  }
+  },
+  "readers": [
+    {
+      "job": "2068",
+      "receipt": "/workspaces/store/queue/job-2068/trials/1795412756118394438/receipt.json",
+      "outcome": "phase/handle columns interchanged; generated data retained under TREE/raw/case4-native-reader2068-before-phase-correction"
+    },
+    {
+      "job": "2069",
+      "receipt": "/workspaces/store/queue/job-2069/trials/1795412787902017757/receipt.json",
+      "outcome": "corrected Native projection complete"
+    }
+  ]
 }
