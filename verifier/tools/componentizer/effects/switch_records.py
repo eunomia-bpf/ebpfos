@@ -223,16 +223,43 @@ def read_records(paths):
                 yield from trace_records(stream)
 
 
+def loss_state(observations,expected_cpus):
+    required=('overrun','commit overrun','dropped events')
+    complete=(set(row.get('cpu') for row in observations)==set(range(expected_cpus)) and
+              all(all(key in row for key in required) for row in observations))
+    lost=sum(row.get(key,0) for row in observations for key in required)
+    return dict(status='observed' if complete and not lost else 'open',complete_cpus=complete,
+        lost_counter_sum=lost,observations=observations,
+        reason='complete zero-loss per-CPU snapshots' if complete and not lost else 'per-CPU loss counters are missing or nonzero')
+
+
+def trace_loss(paths,expected_cpus):
+    observations=[]
+    for source in paths:
+        files=sorted(source.rglob('stats')) if source.is_dir() else [source]
+        for path in files:
+            cpu=re.search(r'cpu(\d+)',str(path))
+            content=path.read_text()
+            fields={key:int(value) for key,value in re.findall(r'^(overrun|commit overrun|dropped events):\s*(\d+)',content,re.M)}
+            observations.append(dict(fields,cpu=int(cpu[1]) if cpu else None,file=str(path)))
+    return loss_state(observations,expected_cpus)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--input',type=Path,action='append',required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--trace-stats',type=Path,action='append',default=[])
+    parser.add_argument('--expected-cpus',type=int,default=4)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     if args.dry_run:
         print(json.dumps(dict(report_only=True,inputs=[str(p) for p in args.input],build=False,guest=False)))
         return
     result=assess(read_records(args.input))
+    result['capture_loss']=trace_loss(args.trace_stats,args.expected_cpus)
+    if result['capture_loss']['status']=='open':
+        result['coverage']='open';result['open_reasons'].append(result['capture_loss']['reason'])
     args.out.mkdir(parents=True,exist_ok=True)
     for name in ('operations','work_completions','switches','gaps'):
         with (args.out/(name+'.jsonl')).open('w') as stream:

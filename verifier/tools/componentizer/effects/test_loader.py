@@ -567,7 +567,7 @@ def provenance_controls():
 
 
 def operation_record_controls():
-    from verifier.tools.componentizer.effects.switch_records import assess,trace_records
+    from verifier.tools.componentizer.effects.switch_records import assess,trace_records,loss_state
     rows=[]
     def event(kind,time,pid=1,**fields):return dict(kind=kind,time_ns=time,pid=pid,**fields)
     enter=dict(version=1,task='t1',object='f1')
@@ -592,6 +592,9 @@ def operation_record_controls():
     rows.append(dict(case='operation-other-scope-execution',result='pass',detail='both observed entry sites count outside the selected scope'))
     lost=assess(records+[event('loss',0)])
     assert lost['coverage']=='open' and lost['counts']['loss']==1
+    stats=dict(cpu=0,overrun=0,**{'commit overrun':0,'dropped events':0})
+    assert loss_state([stats],1)['status']=='observed' and loss_state([stats],4)['status']=='open'
+    assert loss_state([dict(stats,overrun=1)],1)['status']=='open'
     assert assess([])['coverage']=='open'
     assert assess(records[:-1])['counts']['unfinished_operations']==1
     rows.append(dict(case='operation-empty-loss-and-unfinished',result='pass',detail='missing samples and partial/lost captures remain open instead of zero-mixture success'))

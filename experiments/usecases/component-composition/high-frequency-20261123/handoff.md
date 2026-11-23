@@ -56,7 +56,7 @@ Save any previous trace before clearing its ring. At setup, write markers
 `M10V1 event=scope pid=TID scope=selected` or `scope=peer` for every cgroup
 thread; fork events extend that placement. Unrecorded membership stays
 unknown, never peer-zero. No FUSE, loop device or image build is needed.
-Use controller.py --cycles0 --fixed-seconds80 for the fixed-A observation;
+Use controller.py --cycles 0 --fixed-seconds 80 for the fixed-A observation;
 record each arm's actual start/end. Timing is descriptive, not a causal
 performance comparison between windows of different actual length.
 
@@ -65,14 +65,15 @@ stage-B respectively, each holding a command waiting on its own FIFO. For
 example (paths are guest-mapped existing artifacts):
 
 ```
-/image-link --result /output/A.tx.json --jit-metadata --cgroup /sys/fs/cgroup/stage-A /A/image.tsv -- /bin/busybox sh /hold-A.sh > /output/A.load.log 2> /output/A.load.stderr &
-/image-link --result /output/B.tx.json --jit-metadata --cgroup /sys/fs/cgroup/stage-B /B/image.tsv -- /bin/busybox sh /hold-B.sh > /output/B.load.log 2> /output/B.load.stderr &
+/image-link --result /output/A.tx.json --jit-metadata --cgroup /sys/fs/cgroup/stage-A /A/image.tsv -- /bin/busybox sh /hold.sh /output/A.ready /run/release-A > /output/A.load.log 2> /output/A.load.stderr &
+/image-link --result /output/B.tx.json --jit-metadata --cgroup /sys/fs/cgroup/stage-B /B/image.tsv -- /bin/busybox sh /hold.sh /output/B.ready /run/release-B > /output/B.load.log 2> /output/B.load.stderr &
 python3 /controller.py --library /libcomponent.so --a-plan /A/image.tsv --a-log /output/A.load.log --b-plan /B/image.tsv --b-log /output/B.load.log --cgroup /sys/fs/cgroup/selected --cycles 2000 --hold-ms 20 > /output/policy.json
 ```
 
-The hold commands wait on named FIFOs until the controller/drain finishes;
-USECASE's existing guest launch generator writes these short scripts into
-the guest from the committed plan. They perform no experiment logic. The
+Map the committed hold.sh into the guest and create /run/release-A and
+/run/release-B FIFOs before staging. Wait for both ready files. The hold
+commands wait on those FIFOs until the controller/drain finishes; write a
+release token to each afterwards. They perform no experiment logic. The
 controller reuses exported rt_cgroup_rule_program/rt_kernel_rule_link/update
 and the existing libcomponent/libbpf BTF/program APIs. It compiles nothing.
 Pass an already built libcomponent.so and its existing shared libraries,
@@ -84,7 +85,7 @@ cycles yield4000 successful update/rollback transitions, without relinking
 or recompiling thousands of objects. Their result markers name every error.
 
 Start selected and peer probe.py instances in their respective cgroups
-with --seconds covering setup/window/drain, --interval-ms1 and --timer-ms100. Use identical
+with --seconds covering setup/window/drain, --interval-ms 1 and --timer-ms 100. Use identical
 probe settings in the fixed-A control. After window_end, allow the declared
 2-second drain, save stats/kernel/application records, release both staging
 FIFOs, and retain their complete restoration receipts. Every observed work
@@ -95,11 +96,13 @@ is counted; mere overlap is not a proved crossing.
 Host report command (data only, --dry-run supported):
 
 ```
-python3 -m verifier.tools.componentizer.effects.switch_records --input /path/witness.trace.gz --input /path/selected-probe.jsonl.gz --input /path/peer-probe.jsonl.gz --out results/m10-high-frequency/report
+python3 -m verifier.tools.componentizer.effects.switch_records --input /path/witness.trace.gz --input /path/selected-probe.jsonl.gz --input /path/peer-probe.jsonl.gz --trace-stats /path/trace-stats/after --expected-cpus 4 --out results/m10-high-frequency/report
 ```
 
-Add loss JSONL records from any nonzero trace-buffer loss stats; retain
-those raw stats too. Report mixed operations/paired-operation denominator,
+Retain per-CPU files at trace-stats/after/per_cpu/cpuN/stats. The checker
+reads overrun, commit-overrun and dropped-events counters for all four CPUs;
+missing or nonzero counters leave capture coverage open. Retain the before
+snapshots and any raw LOST-event lines too. Report mixed operations/paired-operation denominator,
 other-scope entries, incomplete/orphan/unknown records, demonstrable spanning
 operations, deferred completions crossing transitions and all update return
 codes. Control latency distributions and overlapping probe completion gaps
