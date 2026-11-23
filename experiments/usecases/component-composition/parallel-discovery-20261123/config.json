@@ -58,7 +58,11 @@
     ],
     "dry_run_returncode": 0,
     "dry_run_log": "results/dry-root-only-discovery-control-20261123.log",
-    "reference": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json"
+    "reference": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
+    "queue": {
+      "job": "2048",
+      "receipt": "/workspaces/store/queue/job-2048/trials/1795410462719516581/receipt.json"
+    }
   },
   "root_only_reader_build": {
     "job": "2046",

@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 import resource
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 # jq's upstream streaming parser skips the enormous repeated ownership arrays.
 # Keep only the image facts needed to classify holders and their entry barriers.
