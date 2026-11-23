@@ -769,7 +769,9 @@ def site_export(out,tree,run,manifest=None):
             guest=replay.parent/plan['relative_run']
             for path in load.rglob('*'):
                 if path.is_file():copies[path]=out/path.relative_to(source)
-            for path in (guest/'run').rglob('*'):
+            worker=load.parent/'worker.log'
+            if worker.is_file():copies[worker]=out/worker.relative_to(source)
+            for path in guest.rglob('*'):
                 if path.is_file():copies[path]=out/path.relative_to(source)
             for path in guest.glob('*.json*'):
                 if path.is_file():copies[path]=out/path.relative_to(source)
