@@ -417,7 +417,7 @@ def case4_results(out, tree, manifest):
         if path.exists():
             console=gzip.decompress(path.read_bytes()).decode(errors='replace')
             checks=[dict(**identity,handle=handle,phase=phase,bytes=int(size))
-                for handle,phase,size in re.findall(r'FILE_SPLICE_BYTES_OK (\S+) (\S+) bytes=(\d+)',console)]
+                for phase,handle,size in re.findall(r'FILE_SPLICE_BYTES_OK (\S+) (\S+) bytes=(\d+)',console)]
         for path in sorted(raw.glob('*.rc.gz')):
             checks.append(dict(**identity,handle=path.name.removesuffix('.rc.gz'),phase='returncode',
                 bytes='',returncode=gzip.decompress(path.read_bytes()).decode().strip()))
