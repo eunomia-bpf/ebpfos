@@ -1028,8 +1028,8 @@ def switch_workload(a, execute=False):
     """Parallel existing workloads and a mid-run existing-loader lifecycle.
 
     Without a package this is a co-run control, never publication evidence.
-    A supplied package selects server cgroups; neither process membership nor
-    a retained socket proves application request-boundary selection.
+    A supplied package selects server cgroups or the global view; neither
+    process membership nor a retained socket proves request-boundary selection.
     """
     from experiments.perf.attribution.applications import application_files, application_launch, parse
     apps = ('nginx', 'redis', 'database')
@@ -1246,8 +1246,9 @@ echo "$request_status" > /output/request-choices.rc
                          'database': '/tmp/pg/data/postmaster.pid'}[a.switch_application]
             process_scope = f'--process-tree "$(/bin/busybox head -n 1 {root_file})" '
         object_scope = '--objects ' if a.switch_objects else ''
-        publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '
-                       f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '+process_scope+object_scope+
+        task_scope = '' if a.switch_global else f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '
+        publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '+
+                       task_scope+process_scope+object_scope+
                        '/switch/image.tsv -- /bin/busybox sh /case4-hold.sh '
                        '> /output/publication.stdout 2> /output/publication.stderr')
     else:
@@ -1333,6 +1334,19 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
     if a.operations_trace:
         script = script.replace('set +e\n'+publication,
             operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
+    if a.switch_global and package:
+        # Servers have already started and warmed up on the image version.
+        # Cold package loading can take longer than a timed client window:
+        # release the clients and compilation only from the live version's
+        # child, then keep the same servers until after withdrawal.
+        begin = script.index('echo CASE_REALTIME_START > /dev/console\n')
+        end = script.index('$bb sh /case4-snapshot.sh clients-started\n', begin)
+        end += len('$bb sh /case4-snapshot.sh clients-started\n')
+        clients = script[begin:end]
+        script = script[:begin]+script[end:]
+        hold = hold.replace('set -eu\n', 'set -eu\nbb=/bin/busybox\n'+clients, 1)
+        (out/'case4-hold.sh').write_text(hold)
+        subprocess.run(['sh', '-n', out/'case4-hold.sh'], check=True)
     if a.preload_switch and package:
         child=out/'preloaded-controller.sh'
         controller=script.removeprefix(SETUP).replace('$bb mount -t cgroup2 none /sys/fs/cgroup\n','',1)
@@ -1355,16 +1369,19 @@ exit "$status"
     subprocess.run(['sh', '-n', path], check=True)
     manifest = dict(workloads={app: command for app, _, command in prepared},
                     workload_parameters='existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test',
-                    publication=('prepared task binding activated mid-run by cgroup membership' if a.preload_switch else
+                    publication=('global view via existing image-link' if a.switch_global else
+                                 'prepared task binding activated mid-run by cgroup membership' if a.preload_switch else
                                  'object creation within server scope via existing image-link' if a.switch_objects else
                                  'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
                     preloaded=a.preload_switch,
-                    activation='mid-run cgroup membership; rule installed before service warmups' if a.preload_switch else 'image-link publication',
+                    activation=('same warmed servers; timed clients and compilation start after global publication' if a.switch_global else
+                                'mid-run cgroup membership; rule installed before service warmups' if a.preload_switch else 'image-link publication'),
                     scope_limit=('Finite observer snapshots and byte checks establish coexistence for the observed file handles; '
                                  'matching object creation within the server scope also selects same-filesystem peers. '
                                  'Application request-boundary selection remains unmeasured' if probe else
+                                 'Global publication and application completion are observed; per-task compositions are unmeasured' if a.switch_global else
                                  'Server scopes and application completion are observed; file/request choices are unmeasured'),
                     integrity='standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated')
     manifest_path = out/'switch-workload.json'
@@ -1759,6 +1776,8 @@ def main():
                    help='current discovery catalog for operations component preparation')
     p.add_argument('--switch-package', type=Path,
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
+    p.add_argument('--switch-global', action='store_true',
+                   help='publish the package globally after service warmups; start timed clients and compilation while live')
     p.add_argument('--switch-observer', type=Path,
                    help='existing observer module compatible with the selected image; file-only diagnostic builds none')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
