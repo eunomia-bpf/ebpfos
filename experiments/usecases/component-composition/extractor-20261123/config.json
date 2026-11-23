@@ -89,10 +89,51 @@
         "-q",
         "tests/test_build_scripts.py::test_make_build_roots_share_the_tree_and_honor_environment_overrides"
       ]
+    },
+    {
+      "job": "2077",
+      "trial": "1795413963418340900",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--config",
+        "experiments/final-real-applications/component-variant.json",
+        "--source-prefix",
+        "/kernel/sched/",
+        "--source-prefix",
+        "/kernel/time/",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop"
+      ]
+    },
+    {
+      "job": "2078",
+      "trial": "1795414087616798161",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/ltp-arm-pairing/test_pairing.py::test_composition_release_supplies_all_changed_private_providers"
+      ]
+    },
+    {
+      "job": "2079",
+      "trial": "1795414164218215735",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/ltp-arm-pairing/test_pairing.py::test_composition_release_supplies_all_changed_private_providers"
+      ]
     }
   ],
   "dry_runs": "capture/build/qualification CLI previews0; host Ninja preview3 actions: unchanged libbpf make prerequisite,1 CXX object,1 executable link; focused test collected1; retry2075 CLI0; no image/kernel/application build",
   "passing_products": 618,
   "passing_translation_units": 28,
-  "total_translation_units": 29
+  "total_translation_units": 29,
+  "loop_scope": "2077 is a new independent scheduling/timer root discovery for the existing same-source unroll4 scope control and real ROS2 arm; not a new RT algorithm and not an old1998 restart."
 }

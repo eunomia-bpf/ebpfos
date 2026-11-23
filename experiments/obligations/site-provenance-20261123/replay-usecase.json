@@ -1,0 +1,20 @@
+{
+  "first_attempts": [
+    {
+      "image": "native",
+      "job": "2080",
+      "trial": "1795414245772597232"
+    },
+    {
+      "image": "aot",
+      "job": "2081",
+      "trial": "1795414246539478290"
+    }
+  ],
+  "dry_run_returncodes": [
+    0,
+    0
+  ],
+  "outcome": "Original exporter ordinary controls loaded, but direct capture0/6 for each image because basename association misses nested combined-plan paths. All12 direct verdicts incomplete; not evidence of option absence. Preserve this raw tree; corrected replay uses a new raw directory.",
+  "scope": "Data-only retained objects, same budgets, no producer/build/publication"
+}

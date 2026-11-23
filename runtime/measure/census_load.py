@@ -204,7 +204,7 @@ def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<
             raise OSError(C.get_errno(),'ptrace(%d)' % request)
         return result
     rows = [line.split('\t') for line in plan.read_text().splitlines()]
-    names,objects = {},{row[0] for row in rows}
+    names,objects = {},{os.path.normpath('/'+row[0].lstrip('/')):row[0] for row in rows}
     for index,row in enumerate(rows):
         for name in {row[1][:15],re.sub('[^a-zA-Z0-9_]','_',row[1])[:15]}:
             names.setdefault((row[0],name),[]).append(dict(entry=index,object=row[0],program=row[1],function=row[2]))
@@ -241,8 +241,14 @@ def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<
                     if number in (2,257):
                         address = arguments[0] if number == 2 else arguments[1]
                         try:
-                            name = os.path.basename(remote_string(lib,pid,address).decode())
-                            if name in objects:
+                            path = remote_string(lib,pid,address).decode()
+                            if not os.path.isabs(path):
+                                base = '/proc/%d/cwd' % pid
+                                if number == 257 and C.c_longlong(arguments[0]).value != -100:
+                                    base = '/proc/%d/fd/%d' % (pid,arguments[0])
+                                path = os.path.join(os.readlink(base),path)
+                            name = objects.get(os.path.normpath(path))
+                            if name is not None:
                                 context[pid] = name
                         except OSError:
                             pass  # The exporter's own open still decides its result.
