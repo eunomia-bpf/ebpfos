@@ -1,0 +1,11 @@
+obligation,reports,discharged,open,missing_evidence
+dependency_closure,8,0,8,"Current coherent binding epoch; complete providers/rules/bindings; per-unit callee and type-version requirements"
+shared_effects,8,0,8,"Baseline/candidate source comparisons for every unit and every co-running predecessor; coherent scope snapshot"
+shared_invariants,8,0,8,"Complete field-write/value summary; authority and co-running invariant contracts"
+shared_layout,8,0,8,"Baseline/candidate shared-type layouts or inverse migration; coherent shared-type inventory"
+verified_policy,8,0,8,"Actual target scope's verified-code requirement; normal code verdicts where required; trusted load labels are separate"
+operation_boundary,8,0,8,"Logical operation and queued-work captured decisions; complete current selection/publication observations"
+retirement,8,0,8,"All old-code threads plus queued work/callback references and retained decisions"
+unlink_order,8,0,8,"Complete provider-dependent graph and actual unlink order"
+rollback,8,0,8,"Matching inverse journal before publication; all new shared writes accepted by old version; disjoint pending journals"
+availability,8,0,8,"Every declared entry's runnable current provider; virtio transactions cover96 of101 and ext4 has no matching transaction here"
