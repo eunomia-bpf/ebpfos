@@ -2090,3 +2090,9 @@ Recorded2026-11-22, relayed in the coordinator11:05 UTC prompt update:
 > 把这一行加回 switch 为啥不能用我们动态的 load 机制?
 
 This refers to restoring case BPF_MAP_TYPE_OPERATIONS in map_create through a component version published globally on the frozen image. Only that component is compiled by the existing producer; the kernel, Native and image are not rebuilt.
+
+Recorded 2026-11-23 about 05:35 UTC, on the coordinator listing three abstract wordings as waiting for the operator (the per-file and per-request claim while case study 4 stops at EINVAL; "unmodified Linux C"; the verified share as a lower bound):
+
+> 摘要里"按文件、按请求切换"：case study 4 还没走完（卡在 EINVAL）。干嘛等我/??
+
+Applied: none of the three waits. The claim stays and case study 4 becomes USECASE's first priority (find and repair the EINVAL in operation-table population the way map_create was repaired, by a live version, or in the tool). The abstract and introduction say Linux C with every function body as Linux wrote it apart from a small patch, and the verified share within the per-function budget; option A now states plain loads, as the final verifier does (d9911fbc61, todo 7847a09bbc).
