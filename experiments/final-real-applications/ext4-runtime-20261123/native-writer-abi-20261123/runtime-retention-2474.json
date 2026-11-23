@@ -40,5 +40,25 @@
     "/dev/null",
     "."
   ],
-  "scope": "Exact runtime inputs and original/rebased maps; final IR stays retained on phobos; transport archive is regenerable node scratch, not a build or raw-data replacement"
+  "scope": "Exact runtime inputs and original/rebased maps; final IR stays retained on phobos; transport archive is regenerable node scratch, not a build or raw-data replacement",
+  "archive_job": 2475,
+  "archive_trial": "1795477146507741788",
+  "archive_returncode": 0,
+  "archive_members": 2442,
+  "archive_contains_ir": false,
+  "transport_parts": [
+    {
+      "path": "/var/tmp/usecase-native2470-transport/runtime-inputs.tar.gz.part-0000",
+      "bytes": 52428800
+    },
+    {
+      "path": "/var/tmp/usecase-native2470-transport/runtime-inputs.tar.gz.part-0001",
+      "bytes": 52428800
+    },
+    {
+      "path": "/var/tmp/usecase-native2470-transport/runtime-inputs.tar.gz.part-0002",
+      "bytes": 40732747
+    }
+  ],
+  "transport_status": "prepared node cache; copy through Git with captured guest inputs after timed runs and actual volume review"
 }

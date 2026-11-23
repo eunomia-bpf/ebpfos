@@ -11446,3 +11446,5 @@ Necessary canceled-job cleanup: old canceled generic1904 still had orphan PGID49
 - USECASE23:17Z：AOT补齐Pg逐事务日志/段外库存2471(trial1795475775448902337)已dry-run0排after2470；完整Native同次启动2472(trial1795475776669621337)同样预演0、已提交并实际Stashed，需读2470的真实842/失败/ABI投影记录后放行。两者均11x30s、10切换、2GiB4CPU0–3/Pg c16j4/libbpf j4、3次库存采集在计时段外，未改镜像/源码池/应用设置。当前只有2447压缩与其后的2470整包准备会解锁下一步，wait-job改2470。
 
 - USECASE23:34Z：2470实际完成：692组件/842对象/0候选producer failure/0native exception，基线840/2历史失败如实分开；8定义/23本TU调用投影、unrepresented0，实际+6447431680B（预估7GiB）。producer-2470记录已推f739e181f8。Native2472在23:34:43读取产物后放行；AOT2471已23:33:23启动，未提前宣称新Native整包成功。2474保留实际1687输入/692IR（IR inode链接、其余独立副本），将导出实际包+BTF/映射给VERIFY，完整段外库存随本轮guest来。2447实际28272路径41590393410→40188804027B，物理available变化含并行旧缓存保留，不能把全部变化归因重压。镜像/纸稿未改。
+
+- USECASE23:43Z：新Native实际包已由2474保留（1687输入/692IR），2475节点scratch传输包2442成员、不含IR；三块52,428,800/52,428,800/40,732,747B已备，待本轮timed guest完成、实际卷空间核对后随库存通过Git交付。原始包/IR始终在phobos，scratch不是唯一数据。2471/2472都实际运行中，无新runtime结果提前声明；整包生产表和字段投影已在producer-2470。余下步骤只依赖这两份实际结果，wait-job2472。
