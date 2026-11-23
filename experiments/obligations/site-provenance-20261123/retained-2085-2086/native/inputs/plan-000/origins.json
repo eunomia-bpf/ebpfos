@@ -1,0 +1,62 @@
+[
+  {
+    "id": "original",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "part-0000/object-0_10379.o",
+    "program": "filemap_get_entry",
+    "function": "filemap_get_entry",
+    "source_object": "object-0_10379.o",
+    "source_entry": 412
+  },
+  {
+    "id": "memerr",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-memerr-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "entry": 1,
+    "object": "part-0001/object-0.o",
+    "program": "filemap_get_entry",
+    "function": "filemap_get_entry",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "scalar",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-scalar-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "entry": 2,
+    "object": "part-0002/object-0.o",
+    "program": "filemap_get_entry",
+    "function": "filemap_get_entry",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "frame-overrun",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-frame-overrun-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "entry": 3,
+    "object": "part-0003/object-0.o",
+    "program": "filemap_get_entry",
+    "function": "filemap_get_entry",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "uninit-slot",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-uninit-slot-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "entry": 4,
+    "object": "part-0004/object-0.o",
+    "program": "filemap_get_entry",
+    "function": "filemap_get_entry",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "logic",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/components/case2-logic-filemap/candidate/mm/filemap.c/prepared/export/files.json",
+    "entry": 5,
+    "object": "part-0005/object-0.o",
+    "program": "filemap_get_entry",
+    "function": "filemap_get_entry",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

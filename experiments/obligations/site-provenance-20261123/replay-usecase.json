@@ -16,5 +16,44 @@
     0
   ],
   "outcome": "Original exporter ordinary controls loaded, but direct capture0/6 for each image because basename association misses nested combined-plan paths. All12 direct verdicts incomplete; not evidence of option absence. Preserve this raw tree; corrected replay uses a new raw directory.",
-  "scope": "Data-only retained objects, same budgets, no producer/build/publication"
+  "scope": "Data-only retained objects, same budgets, no producer/build/publication",
+  "further_attempts": [
+    {
+      "job": "2082",
+      "trial": "1795414380568210898",
+      "image": "native",
+      "scope": "normalized path association; openat fd decoding still signed64"
+    },
+    {
+      "job": "2083",
+      "trial": "1795414381330625550",
+      "image": "aot",
+      "scope": "same incomplete path attempt"
+    },
+    {
+      "job": "2084",
+      "trial": "1795414446503226815",
+      "image": "native",
+      "scope": "prepared-load name observation, captures0"
+    },
+    {
+      "job": "2085",
+      "trial": "1795414519616151670",
+      "image": "native",
+      "scope": "signed32 openat descriptor fix captures6"
+    },
+    {
+      "job": "2086",
+      "trial": "1795414547721224243",
+      "image": "aot",
+      "scope": "same fixed capture6"
+    },
+    {
+      "job": "2087",
+      "trial": "1795414596263429115",
+      "image": "host",
+      "scope": "focused measurement I/O control"
+    }
+  ],
+  "result_path": "experiments/obligations/site-provenance-20261123/retained-2085-2086"
 }

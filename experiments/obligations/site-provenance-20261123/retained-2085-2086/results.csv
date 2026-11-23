@@ -1,0 +1,13 @@
+image,version,status,load_error,control_status,control_load_error,log_level,log_truncated,ambiguous,emitted_notes,notes_by_option,object,raw
+native,original,verified,0,verified,0,15,False,False,7,"{""C"": 3, ""D"": 3, ""E"": 1}",part-0000/object-0_10379.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/native
+native,memerr,verified,0,verified,0,15,False,False,5,"{""C"": 2, ""D"": 2, ""E"": 1}",part-0001/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/native
+native,scalar,verified,0,verified,0,15,False,False,9,"{""C"": 4, ""D"": 4, ""E"": 1}",part-0002/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/native
+native,frame-overrun,incomplete,-28,rejected,-13,15,True,False,2,"{""C"": 1, ""D"": 1}",part-0003/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/native
+native,uninit-slot,verified,0,verified,0,15,False,False,9,"{""C"": 4, ""D"": 4, ""E"": 1}",part-0004/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/native
+native,logic,verified,0,verified,0,15,False,False,7,"{""C"": 3, ""D"": 3, ""E"": 1}",part-0005/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/native
+aot,original,verified,0,verified,0,15,False,False,7,"{""C"": 3, ""D"": 3, ""E"": 1}",part-0000/object-0_10379.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/aot
+aot,memerr,verified,0,verified,0,15,False,False,5,"{""C"": 2, ""D"": 2, ""E"": 1}",part-0001/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/aot
+aot,scalar,verified,0,verified,0,15,False,False,9,"{""C"": 4, ""D"": 4, ""E"": 1}",part-0002/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/aot
+aot,frame-overrun,incomplete,-28,rejected,-13,15,True,False,2,"{""C"": 1, ""D"": 1}",part-0003/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/aot
+aot,uninit-slot,verified,0,verified,0,15,False,False,9,"{""C"": 4, ""D"": 4, ""E"": 1}",part-0004/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/aot
+aot,logic,verified,0,verified,0,15,False,False,7,"{""C"": 3, ""D"": 3, ""E"": 1}",part-0005/object-0.o,/workspaces/store/trees/edit-loop-native/raw/site-provenance-dirfd-20261123/aot

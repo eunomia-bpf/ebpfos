@@ -1,0 +1,15 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "images": {
+    "native.bzImage": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "size": 5006336,
+      "mtime_ns": 1795211259000000000
+    },
+    "native.vmlinux": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "size": 153108960,
+      "mtime_ns": 1795211253000000000
+    }
+  }
+}

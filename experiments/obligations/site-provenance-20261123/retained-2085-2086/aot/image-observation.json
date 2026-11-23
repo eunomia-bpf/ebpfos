@@ -1,0 +1,15 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "images": {
+    "aot.bzImage": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "size": 6685696,
+      "mtime_ns": 1795245295000000000
+    },
+    "aot.vmlinux": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "size": 176860424,
+      "mtime_ns": 1795245280000000000
+    }
+  }
+}
