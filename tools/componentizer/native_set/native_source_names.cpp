@@ -71,7 +71,12 @@ int main(int argc,char **argv)try {
    }return type;
   };
   DIBuilder debug(*module,true);json::Array changes,unrepresented;
-  for(auto &value:*rows) {
+  std::set<std::pair<Function *,unsigned>> projectedFields;
+  std::map<std::pair<Function *,unsigned>,json::Object> pendingFields;
+  bool progressed=true;
+  while(progressed) {
+   progressed=false;
+   for(auto &value:*rows) {
    auto *row=value.getAsObject();auto name=row?row->getString("function"):std::nullopt;
    auto *function=name?module->getFunction(*name):nullptr;
    auto *scope=function?function->getSubprogram():nullptr;
@@ -85,6 +90,8 @@ int main(int argc,char **argv)try {
     auto *calls=input?input->getArray("calls"):nullptr;
     if(!position||*position<0||unsigned(*position)>=function->arg_size()||!calls||calls->empty())continue;
     unsigned index=unsigned(*position);auto *argument=function->getArg(index);
+    auto key=std::make_pair(function,index);
+    if(projectedFields.count(key))continue;
     auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(signature[index+1])));
     auto *record=pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type?
       dyn_cast_or_null<DICompositeType>(plain(pointer->getBaseType())):nullptr;
@@ -127,7 +134,7 @@ int main(int argc,char **argv)try {
      if(!expressible)break;
     }
     if(!function->isDeclaration()&&(!expressible||loads.empty())) {
-     unrepresented.push_back(json::Object{{"function",*name},{"argument",index},{"byte_offset",*offset},
+     pendingFields.insert_or_assign(key,json::Object{{"function",*name},{"argument",index},{"byte_offset",*offset},
       {"reason","Source formal has uses beyond the observed single pointer field, or is already promoted"}});continue;
     }
     SmallVector<CallBase *,16> sites;
@@ -148,11 +155,14 @@ int main(int argc,char **argv)try {
     SmallVector<Metadata *,8> types;for(Metadata *type:scope->getType()->getTypeArray())types.push_back(type);types[index+1]=field;
     scope->replaceType(debug.createSubroutineType(debug.getOrCreateTypeArray(types)));
     function->setAttributes(function->getAttributes().removeParamAttributes(context,index));
+    projectedFields.insert(key);pendingFields.erase(key);progressed=true;
     changes.push_back(json::Object{{"function",*name},{"argument",index},{"byte_offset",*offset},
       {"source_loads",loads.size()},{"source_calls",sites.size()},{"native_calls",calls->size()},
       {"declaration",function->isDeclaration()}});
    }
   }
+  }
+  for(auto &entry:pendingFields)unrepresented.push_back(std::move(entry.second));
   debug.finalize();if(verifyModule(*module,&errs()))throw std::runtime_error("invalid pointer-field projection IR");
   std::error_code error;raw_fd_ostream output(argv[4],error);if(error)throw std::runtime_error(error.message());
   WriteBitcodeToFile(*module,output);
