@@ -247,7 +247,11 @@
         "switch-run"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-final-markers-aot-same-filesystem.log"
+      "dry_run_log": "results/dry-20261123-case4-final-markers-aot-same-filesystem.log",
+      "queue": {
+        "job": "2066",
+        "receipt": "/workspaces/store/queue/job-2066/trials/1795412713689431071/receipt.json"
+      }
     },
     {
       "image": "aot",
@@ -275,7 +279,11 @@
         "switch-run"
       ],
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-final-markers-aot-mixed-filesystems.log"
+      "dry_run_log": "results/dry-20261123-case4-final-markers-aot-mixed-filesystems.log",
+      "queue": {
+        "job": "2067",
+        "receipt": "/workspaces/store/queue/job-2067/trials/1795412714668840640/receipt.json"
+      }
     }
   ],
   "syscall_holder": {
@@ -364,5 +372,21 @@
         "receipt": "/workspaces/store/queue/job-2064/trials/1795411913751601957/receipt.json"
       }
     }
-  ]
+  ],
+  "request_preparation": {
+    "command": [
+      "python3",
+      "experiments/usecases/uc1-specialized/request_choices.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-request-20261123"
+    ],
+    "dry_run_returncode": 0,
+    "queue": {
+      "job": "2065",
+      "receipt": "/workspaces/store/queue/job-2065/trials/1795412699344855651/receipt.json"
+    },
+    "outcome": "component prepared through Native binding; retained BTF has 64-byte context with no process/file_descriptor; CONFIG_IO_URING and CONFIG_EBPFOS_PLT disabled; no request guest run"
+  }
 }
