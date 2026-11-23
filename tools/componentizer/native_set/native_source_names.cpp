@@ -160,7 +160,8 @@ int main(int argc,char **argv)try {
         auto *value=dyn_cast_or_null<DIDerivedType>(plain(member->getBaseType()));
         if(member->getTag()!=dwarf::DW_TAG_member||!value||value->getTag()!=dwarf::DW_TAG_pointer_type||member->getOffsetInBits()%8)continue;
         uint64_t offset=member->getOffsetInBits()/8;
-        if(pointers.incomingField(argument,record,offset))
+        SmallPtrSet<Value *,16> active;
+        if(pointers.forwardedField(&argument,record,offset,active))
          fields.push_back(json::Object{{"argument",argument.getArgNo()},{"byte_offset",offset},
           {"source_record",record->getName()},{"field",member->getName()}});
        }

@@ -428,6 +428,50 @@ public:
     llvm::SmallPtrSet<llvm::Value *, 16> active{&argument};
     return incoming(argument, active);
   }
+  bool incomingFieldLoad(llvm::LoadInst &load, llvm::DIType *object,
+                         uint64_t byteOffset, llvm::Function &sourceFunction) {
+    using namespace llvm;
+    if (load.isVolatile() || load.isAtomic()) return false;
+    auto &source=bindings(*load.getFunction());Value *base=load.getPointerOperand();
+    uint64_t offset=0;
+    while (!source.count(base)) {
+      auto *gep=dyn_cast<GEPOperator>(base);APInt displacement(64,0);
+      if (!gep || gep->getPointerAddressSpace() ||
+          !gep->accumulateConstantOffset(module.getDataLayout(),displacement) ||
+          displacement.isNegative() || displacement.getZExtValue()>UINT64_MAX-offset)return false;
+      offset+=displacement.getZExtValue();base=gep->getPointerOperand();
+    }
+    auto found=source.find(base);
+    SmallPtrSet<DIType *,8> objects;
+    return offset>=byteOffset && offset-byteOffset<=UINT64_MAX/8 && found->second &&
+        embeddedObject(found->second,object,(offset-byteOffset)*8,
+                       zeroBasedSourceArrays(sourceFunction),objects);
+  }
+  // Read-only Native ABI observation, following values forwarded through
+  // private formals. Every leaf must be the same exact source-field load.
+  bool forwardedField(llvm::Value *value, llvm::DIType *object,
+                      uint64_t byteOffset,
+                      llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+    using namespace llvm;
+    if (!active.insert(value).second) return false;
+    bool result=false;
+    if (auto *load=dyn_cast<LoadInst>(value))
+      result=incomingFieldLoad(*load,object,byteOffset,*load->getFunction());
+    else if (auto *argument=dyn_cast<Argument>(value)) {
+      auto *function=argument->getParent();auto *scope=function->getSubprogram();
+      result=(function->hasLocalLinkage() || (scope && scope->isLocalToUnit())) &&
+          !function->use_empty();
+      for (User *user:function->users()) {
+        auto *call=dyn_cast<CallInst>(user);
+        if (!call || call->getCalledOperand()!=function ||
+            call->getFunctionType()!=function->getFunctionType() ||
+            !forwardedField(call->getArgOperand(argument->getArgNo()),object,byteOffset,active)) {
+          result=false;break;
+        }
+      }
+    }
+    active.erase(value);return result;
+  }
   // Stronger than a pointee description: every physical input must be an
   // actual load of this exact enclosing source record and byte offset. This
   // is used when exporting an argument-promoted native body. Equal pointer
@@ -449,21 +493,7 @@ public:
       if (!call || call->getCalledOperand()!=function ||
           call->getFunctionType()!=function->getFunctionType())return nullptr;
       auto *load=dyn_cast<LoadInst>(call->getArgOperand(argument.getArgNo()));
-      if (!load || load->isVolatile() || load->isAtomic())return nullptr;
-      auto &source=bindings(*load->getFunction());Value *base=load->getPointerOperand();
-      uint64_t offset=0;
-      while (!source.count(base)) {
-        auto *gep=dyn_cast<GEPOperator>(base);APInt displacement(64,0);
-        if (!gep || gep->getPointerAddressSpace() ||
-            !gep->accumulateConstantOffset(module.getDataLayout(),displacement) ||
-            displacement.isNegative() || displacement.getZExtValue()>UINT64_MAX-offset)return nullptr;
-        offset+=displacement.getZExtValue();base=gep->getPointerOperand();
-      }
-      auto found=source.find(base);
-      SmallPtrSet<DIType *,8> objects;
-      if(offset<byteOffset || offset-byteOffset>UINT64_MAX/8 || !found->second ||
-          !embeddedObject(found->second,object,(offset-byteOffset)*8,
-                          zeroBasedSourceArrays(*function),objects))return nullptr;
+      if (!load || !incomingFieldLoad(*load,object,byteOffset,*function))return nullptr;
     }
     return field;
   }
