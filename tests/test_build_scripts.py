@@ -220,6 +220,7 @@ def _component_contract_arguments(root):
     restored=unused.with_name('alias.bc')
     restore_retained([restored],retained/'decoded',jobs=2)
     assert restored.read_bytes()==b'unused composed Source'
+    original=canonical.read_bytes()
     unused.write_bytes(b'a different compiler product')
     compress_retained([unused],retained/'changed-retention',jobs=2)
     assert len(list(unused.parent.glob('lowered.bc*.zst')))==2
