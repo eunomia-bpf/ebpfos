@@ -60,7 +60,7 @@ def run(args):
             functions=[];targets=set()
             for row in rows:
                 target=row[2]
-                if target not in ('filemap_splice_read','filemap_get_pages'):continue
+                if target not in ('filemap_splice_read','splice_folio_into_pipe'):continue
                 if target in targets:raise ValueError('duplicate target in producer plan: '+target)
                 targets.add(target)
                 identity=programs[target]['id']

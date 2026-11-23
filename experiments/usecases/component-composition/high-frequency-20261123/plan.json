@@ -2,7 +2,7 @@
   "question": "Do both functions within an observed operation retain one version across frequent scoped publication/rollback?",
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
   "images": ["native", "aot"],
-  "functions": ["filemap_splice_read", "filemap_get_pages"],
+  "functions": ["filemap_splice_read", "splice_folio_into_pipe"],
   "source": "mm/filemap.c",
   "versions": {"A": 1, "B": 2},
   "cycles": 2000,

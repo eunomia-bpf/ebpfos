@@ -1,6 +1,6 @@
 # Item8 host preparation; producer and guests belong to USECASE
 
-The pair is filemap_splice_read → filemap_get_pages on nginx sendfile of a
+The pair is filemap_splice_read → splice_folio_into_pipe on nginx sendfile of a
 resident ext4 file. PostgreSQL and a trusted peer nginx stay active in the
 disjoint peer cgroup. This is a specific file-serving operation, not every
 PostgreSQL operation. The existing source producer receives four committed
@@ -8,8 +8,14 @@ function fragments, versions A/B of both functions. The pinned source is
 c6426300d8. Original Linux statements and returns stay in place; only the
 requested task-labelled observation records are added. No task fields or
 selection state are overwritten. The per-task log key includes task address,
-pid/tgid and file identity; the host pairs nested entries with outer entry/
+pid/tgid and pipe identity; the host pairs nested entries with outer entry/
 return, rather than equating two independent samples or PID reuse.
+The inner is a global source definition and carries noinline in both new
+versions, so the producer can retain an ordinary independently bound call.
+Confirm that actual emitted/JIT call surface in the producer records;
+the presence of two source definitions alone does not establish it. The
+earlier static filemap_get_pages choice is superseded before any VERIFY
+producer or guest run.
 
 Host/source and producer commands (add --dry-run before the producer job):
 

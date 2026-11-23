@@ -17,7 +17,7 @@ sys.path.insert(0,str(HERE))
 from alternate import scan,splice
 
 REVISION='c6426300d83284b1a41d6fc039ca20944912e017'
-FUNCTIONS=('filemap_splice_read','filemap_get_pages')
+FUNCTIONS=('filemap_splice_read','splice_folio_into_pipe')
 
 
 def trace(event,version,object_):
@@ -27,7 +27,9 @@ def trace(event,version,object_):
 
 def instrument(body,name,version):
     event='outer_enter' if name==FUNCTIONS[0] else 'inner_enter'
-    object_='in' if name==FUNCTIONS[0] else 'iocb->ki_filp'
+    object_='pipe'
+    if name==FUNCTIONS[1]:
+        body=body.replace('size_t splice_folio_into_pipe(', 'noinline size_t splice_folio_into_pipe(',1)
     brace=body.index('{')
     body=body[:brace+1]+'\n\t'+trace(event,version,object_)+'\n'+body[brace+1:]
     if name==FUNCTIONS[0]:
