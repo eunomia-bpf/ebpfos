@@ -121,7 +121,7 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "2344/2345 guest OOM before publication (582/558 trusted); fixed-mapping serialization repair prepared; use established libbpf plus services workload",
+  "status": "2347 packed all842: mappings/other sections/symbol differences0; 2346 focusedtest passed; prepared existing libbpf services guest commands",
   "scoped_commands": [
     {
       "image": "native",
@@ -351,7 +351,9 @@
         "switch-run"
       ],
       "comparison_workload": "same libbpf and services as retained jobs2114/2115",
-      "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job"
+      "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job",
+      "prepare_returncode": 0,
+      "dry_run_returncode": 0
     },
     {
       "image": "aot",
@@ -379,7 +381,32 @@
         "switch-run"
       ],
       "comparison_workload": "same libbpf and services as retained jobs2114/2115",
-      "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job"
+      "metadata_repair": "identical symbolic KOperation record coalescing; instruction/BTF/relocation equality reported by pack job",
+      "prepare_returncode": 0,
+      "dry_run_returncode": 0
     }
-  ]
+  ],
+  "runtime_pack_result": {
+    "objects": 842,
+    "records_before": 25358540,
+    "records_after": 177518,
+    "metadata_bytes_before": 887419377,
+    "metadata_bytes_after": 6211590,
+    "mappings_changed": 0,
+    "other_sections_changed": 0,
+    "symbols_changed": 0,
+    "previous_records": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/runtime-pack-before-1795445205769621014",
+    "volume_before": {
+      "total": 539980652544,
+      "used": 483596177408,
+      "free": 56367697920
+    },
+    "volume_after": {
+      "total": 539980652544,
+      "used": 483750191104,
+      "free": 56213684224
+    },
+    "compiler_invocations": 0,
+    "scope": "Retained ELF metadata serialization; comparisons report observations, not admission"
+  }
 }

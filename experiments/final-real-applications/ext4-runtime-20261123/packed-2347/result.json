@@ -1,0 +1,23 @@
+{
+  "objects": 842,
+  "records_before": 25358540,
+  "records_after": 177518,
+  "metadata_bytes_before": 887419377,
+  "metadata_bytes_after": 6211590,
+  "mappings_changed": 0,
+  "other_sections_changed": 0,
+  "symbols_changed": 0,
+  "previous_records": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/runtime-pack-before-1795445205769621014",
+  "volume_before": {
+    "total": 539980652544,
+    "used": 483596177408,
+    "free": 56367697920
+  },
+  "volume_after": {
+    "total": 539980652544,
+    "used": 483750191104,
+    "free": 56213684224
+  },
+  "compiler_invocations": 0,
+  "scope": "Retained ELF metadata serialization; comparisons report observations, not admission"
+}
