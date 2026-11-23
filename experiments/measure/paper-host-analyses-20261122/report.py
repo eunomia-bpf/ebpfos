@@ -599,6 +599,18 @@ def component_preparation_results(out, tree, run):
     classified=Counter((r['version'],r['diagnostic']) for r in failures)
     write_csv(out/'classes.csv',[dict(version=v,diagnostic=d,components=n) for (v,d),n in sorted(classified.items())],
               fields=['version','diagnostic','components'])
+    projected=[];unrepresented=[]
+    for path in sorted((root/'candidate-units').rglob('source-native-pointer-fields.json')):
+        unit=str(path.parent.relative_to(root/'candidate-units'));record=json.loads(path.read_text())
+        projected.extend(dict(unit=unit,**row)for row in record['changes'])
+        unrepresented.extend(dict(unit=unit,**row)for row in record['unrepresented'])
+    write_csv(out/'native-pointer-fields.csv',projected,
+        fields=['unit','function','argument','byte_offset','source_loads','source_calls','native_calls','declaration'])
+    write_csv(out/'native-pointer-unrepresented.csv',unrepresented,
+        fields=['unit','function','argument','byte_offset','reason'])
+    for name in ('preparation.json','release-selection.json'):
+        source=root/name
+        if source.exists():(out/(name+'.gz')).write_bytes(gzip.compress(source.read_bytes()))
     return dict(rows=rows,scope='Successful producer outputs form partial packages. Producer failures are '
         'separate from native backend exceptions; whole-subsystem composition and live execution remain unestablished.')
 
