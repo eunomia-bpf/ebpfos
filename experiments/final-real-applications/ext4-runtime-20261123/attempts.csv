@@ -1,0 +1,5 @@
+job,image,stage,returncode,outer_holder_linked_entries,ext4_publication,application_result,full_guest_export
+2335,native,host input record collision,1,0,not attempted,unrecorded,absent
+2336,aot,host input record collision,1,0,not attempted,unrecorded,absent
+2341,native,600-second console inactivity,1,1,unknown,unrecorded,absent
+2342,aot,600-second console inactivity,1,1,unknown,unrecorded,absent

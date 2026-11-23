@@ -121,7 +121,7 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "2341/2342 guests running after preparation-path repair; original 2337/2338 commands and dependencies untouched",
+  "status": "2341/2342 incomplete, no ext4 result; 2344/2345 diagnostic guests loading; 2337/2338 DependencyFailed and never executed",
   "scoped_commands": [
     {
       "image": "native",
@@ -288,7 +288,9 @@
         "switch-run"
       ],
       "prepare_returncode": 0,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2344,
+      "trial": "1795444104074138850"
     },
     {
       "image": "aot",
@@ -316,7 +318,9 @@
         "switch-run"
       ],
       "prepare_returncode": 0,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2345,
+      "trial": "1795444104881183155"
     }
   ],
   "retry_result": "2341/2342 incomplete at console idle 600s; no inner transaction, application or guest kernel export; map_create holder linked1 in serial only"
