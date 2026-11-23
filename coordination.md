@@ -11444,3 +11444,5 @@ Necessary canceled-job cleanup: old canceled generic1904 still had orphan PGID49
 - USECASE23:14Z：Native2445真实AOF资格与AOT2444完整功能/分段原始记录已推b0b4055940（Pg逐事务日志缺失明确保留，未宣称Pg分段值）。关闭启动缓存2457–2469全无损保留，当前478149566464/539980652544B；按7GiB整包估计后仍低于90%约316828057B。Native完整692准备2470/trial1795475504914754853已dry-run0排after2447，等同目录重压结束，避免覆盖正在读取的产物。R3与新Native分段脚本均已sh-n/CLI预演0，Pg日志前缀确定为/output/segment-pgbench，before/bootstrap-live/rollback各一次采集在计时段之外；Native测量待实际producer结果阅读，RT/M10仍held。
 
 - USECASE23:17Z：AOT补齐Pg逐事务日志/段外库存2471(trial1795475775448902337)已dry-run0排after2470；完整Native同次启动2472(trial1795475776669621337)同样预演0、已提交并实际Stashed，需读2470的真实842/失败/ABI投影记录后放行。两者均11x30s、10切换、2GiB4CPU0–3/Pg c16j4/libbpf j4、3次库存采集在计时段外，未改镜像/源码池/应用设置。当前只有2447压缩与其后的2470整包准备会解锁下一步，wait-job改2470。
+
+- USECASE23:34Z：2470实际完成：692组件/842对象/0候选producer failure/0native exception，基线840/2历史失败如实分开；8定义/23本TU调用投影、unrepresented0，实际+6447431680B（预估7GiB）。producer-2470记录已推f739e181f8。Native2472在23:34:43读取产物后放行；AOT2471已23:33:23启动，未提前宣称新Native整包成功。2474保留实际1687输入/692IR（IR inode链接、其余独立副本），将导出实际包+BTF/映射给VERIFY，完整段外库存随本轮guest来。2447实际28272路径41590393410→40188804027B，物理available变化含并行旧缓存保留，不能把全部变化归因重压。镜像/纸稿未改。
