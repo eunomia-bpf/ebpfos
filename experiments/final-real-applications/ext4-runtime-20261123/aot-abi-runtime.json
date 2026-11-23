@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--run",
+    "20261123-ext4-aot-unused-formals-full",
+    "--image",
+    "aot",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+    "--build-workload",
+    "libbpf",
+    "--switch-application",
+    "build",
+    "--switch-global",
+    "--switch-diagnostic",
+    "--capture-loader",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "switch-run"
+  ],
+  "dry_run_returncode": 0,
+  "scope": "Preview only: current map is Native ABI; execution must restage the future completed AOT-compatible producer output. No guest submitted.",
+  "guest_memory_mib": 2048,
+  "vcpus": 4
+}
