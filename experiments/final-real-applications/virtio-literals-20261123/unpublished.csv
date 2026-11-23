@@ -1,0 +1,11 @@
+image,run,target,object,program,load_error,binding,publication
+native,20261123-virtio-literals-native,virtnet_cpu_dead,object-14.o,virtnet_cpu_dead,0,null,null
+native,20261123-virtio-literals-native,virtnet_cpu_online,object-17.o,virtnet_cpu_online,0,null,null
+native,20261123-virtio-literals-native,__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6,object-0.o,__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6,0,null,null
+native,20261123-virtio-literals-native,virtio_net_driver_init,object-10.o,virtio_net_driver_init,0,null,null
+native,20261123-virtio-literals-native,virtnet_cpu_down_prep,object-15.o,virtnet_cpu_down_prep,0,null,null
+aot,20261123-virtio-literals-aot,virtnet_cpu_dead,object-14.o,virtnet_cpu_dead,0,null,null
+aot,20261123-virtio-literals-aot,virtnet_cpu_online,object-17.o,virtnet_cpu_online,0,null,null
+aot,20261123-virtio-literals-aot,__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6,object-0.o,__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6,0,null,null
+aot,20261123-virtio-literals-aot,virtio_net_driver_init,object-10.o,virtio_net_driver_init,0,null,null
+aot,20261123-virtio-literals-aot,virtnet_cpu_down_prep,object-15.o,virtnet_cpu_down_prep,0,null,null

@@ -1,0 +1,5 @@
+image,run,side,requests,seconds,max_response_gap_ns,connection_errors,passed
+native,20261123-virtio-literals-native,selected,63770,30,181367004,0,True
+native,20261123-virtio-literals-native,peer,78808,30,183547287,0,True
+aot,20261123-virtio-literals-aot,selected,56804,30,59967529,0,True
+aot,20261123-virtio-literals-aot,peer,75488,30,74386699,0,True

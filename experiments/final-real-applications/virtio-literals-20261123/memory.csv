@@ -1,0 +1,5 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+native,20261123-virtio-literals-native,meminfo-after-apps,2039836,1514632,143612
+native,20261123-virtio-literals-native,meminfo-before-apps,2039836,1635360,7456
+aot,20261123-virtio-literals-aot,meminfo-after-apps,2024708,1495476,143792
+aot,20261123-virtio-literals-aot,meminfo-before-apps,2024708,1612448,8020
