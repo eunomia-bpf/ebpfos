@@ -716,9 +716,34 @@ def wine_results(out,tree,manifest):
         'Low-address mmap is a separate probe; this is not a 16-bit application compatibility result.')
 
 
+def identity_results(out,tree,run):
+    root=tree/'raw'/run
+    rows=[]
+    previous=sorted((root/'previous-results').glob('*/identity-result.json.gz'))
+    for index,path in enumerate(previous+[root/'identity-result.json']):
+        data=json.loads(gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes())
+        rows.append(dict(control='before-'+str(index) if index<len(previous) else 'repaired',
+            components=data['components'],composed=data['composed'],producer_failures=data['producer_failures'],
+            estimated_incremental_bytes=data['estimated_incremental_bytes'],
+            available_before=data['volume_before']['free'],available_after=data['volume_after']['free'],raw=str(path)))
+    write_csv(out/'results.csv',rows)
+    failures=json.loads((root/'compiler-identity/producer-failures.json').read_text())
+    classified=Counter();details=[]
+    for record in failures:
+        path=Path(record['logs'])/'compose.log';text=path.read_text()
+        diagnostic=next((line for line in reversed(text.splitlines()) if 'mismatch:' in line),text[-300:])
+        classified[diagnostic]+=1
+        details.append(dict(component=record['component'],members=len(record['members']),diagnostic=diagnostic,raw=str(path)))
+    write_csv(out/'classes.csv',[dict(diagnostic=k,components=v) for k,v in classified.most_common()])
+    write_csv(out/'failures.csv',details)
+    return dict(controls=len(rows),current=rows[-1],scope='Image release through the candidate selection/frontend '
+        'and unchanged composition comparisons. Residual identity refusals are candidate-path issues; '
+        'they are not evidence of an upstream release difference.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -747,6 +772,8 @@ def main():
         summary = context_results(args.out, args.tree, args.manifest)
     elif args.mode == 'wine-results':
         summary = wine_results(args.out,args.tree,args.manifest)
+    elif args.mode == 'identity-results':
+        summary = identity_results(args.out,args.tree,args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':
