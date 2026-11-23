@@ -11293,3 +11293,5 @@ Necessary canceled-job cleanup: old canceled generic1904 still had orphan PGID49
 
 - USECASE 2026-11-23 09:23 UTC：2218/2219刷新真实header后代表do_sync_mmap_readahead已组合0fail；余三ABI诊断精确为同物理signature仅inode_init_owner的i16、mb_cache_entry_create的i1 zeroext差别，旧adapt因debug-scope先拒绝而未应用。现将既有窄整数扩展适配移到该先决条件前；剩余匿名.str按原C翻译单元建立本地名字，防止Native符号查找把不同单元字符串混在一起。只更新同一host units2224/linker2225各1CXX+exe，冻结kernel/Native/AOT/LLVMbackend/JIT/verifier不动。完整同源control2226 Running，结果尚未发布，不把修复源码当验证通过。
 - Native原始/DEBUG_LIST无observer成本2212/2213已全部Success；AOT2214/2215 Running，AOT fault2216和virtio body2217 queued，成本reader2229依赖2215。成本按完整四臂一起发表，不给半组ratio。磁盘2227/2228再次压缩新旧不用输入，原始字节保留；可用68.455→76.793GB/86%（并发writer与hardlink路径计数区别已报）。本轮只余这些实际jobs及其读表，wait-job2226，完成即先继续item1。
+
+- USECASE 2026-11-23 10:14 UTC：ext4 exact identity job2226完成692/692 composed、0 producer failures；中间433/259→618/74→640/52→692/0完整表 experiments/final-real-applications/ext4-identity-20261123。剩余异常均producer路径缺陷，实际上游2230同一692目录打包中；未称整ext4运行成功。mapfix实时诊断2231发生DDS启动时__rmqueue_pcplist列表崩溃，2232 shared发布超时；QMP首个样本实际停entry_call_scan_range（旧误读bpf_operations_prepare已纠正），另外三CPU native_irq_disable，非有效计时臂。下一步修实验路径和包输入，不重编冻结镜像。

@@ -1,11 +1,1 @@
 diagnostic,components
-component unit source type mismatch: __SCT__WARN_trap,45
-component unit data type mismatch: init_user_ns,9
-component unit data type mismatch: .str.1,8
-component unit data type mismatch: .str,4
-component unit source type mismatch: __SCT__tp_func_ext4_mballoc_discard,2
-component unit ABI mismatch: mb_cache_entry_create,2
-component unit data type mismatch: .str.4,1
-component unit source type mismatch: __SCT__tp_func_ext4_punch_hole,1
-component unit data type mismatch: .str.11,1
-component unit data type mismatch: .str.28,1
