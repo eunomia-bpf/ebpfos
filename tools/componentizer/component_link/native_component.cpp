@@ -213,8 +213,11 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     function.setSection(".ksyms");function.setDSOLocal(false);
     function.setVisibility(GlobalValue::DefaultVisibility);
     if (!function.hasExternalWeakLinkage()) function.setLinkage(GlobalValue::ExternalLinkage);
-    if (component_link::describePrivateSubprogram(function, true))
-      ebpfos::renameNativeImport(function, function.getName(), ebpfos::nativeImportTarget(function));
+    component_link::describePrivateSubprogram(function, true);
+    // A genuine source declaration can retain its C basename after LLVM
+    // gives the actual native import a private suffix. BTF must describe
+    // the emitted ELF symbol while retaining the existing native-name tag.
+    ebpfos::renameNativeImport(function, function.getName(), ebpfos::nativeImportTarget(function));
   }
   for (auto *function : resident) {
     if (!function->hasLocalLinkage()) continue;
