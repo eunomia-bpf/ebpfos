@@ -304,6 +304,21 @@ def identity_candidate(tree,out,catalog,prefixes,config):
     print(json.dumps(result))
 
 
+def read_source_identities(tree,out,prefixes):
+    """Read source declarations from the kept image before restoring names."""
+    from runtime.link.pipeline import run
+    from tools.toolchain import HOME
+    out.mkdir(parents=True,exist_ok=True)
+    names=sorted({name for group in subsystem_sources(tree,prefixes).values() for name in group})
+    selected=out/'source-identity-names.txt';selected.write_text('\n'.join(names)+'\n')
+    report=out/'source-identities.json'
+    run(out,'source-identities',[str(HOME/'llvm-bpf/bin/native-source-names'),'--read',
+        str(tree/'inputs/linked-ir.preopt.bc'),str(selected),str(report)])
+    data=json.loads(report.read_text())
+    print(json.dumps(dict(requested=len(names),defined=sum(r['status']=='definition' for r in data['functions']),
+        report=str(report))))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -316,6 +331,7 @@ def main():
     parser.add_argument('--compress-intermediates',action='store_true',
         help='retain completed package/transform/composition scratch as zstd, keeping final load IR and inputs')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
+    parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
@@ -326,6 +342,10 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.read_source_identities:
+        if args.dry_run:print(json.dumps(dict(source='retained linked-ir.preopt.bc',out=str(args.out),compile=False)))
+        else:read_source_identities(args.tree,args.out,args.source_prefix)
+        return
     if args.identity_candidate:
         if args.dry_run:
             print(json.dumps(dict(identity_release='current kernel HEAD for every file',catalog=str(args.catalog),
