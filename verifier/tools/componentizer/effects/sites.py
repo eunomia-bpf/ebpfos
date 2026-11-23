@@ -630,6 +630,26 @@ def fix_note_task(task):
                 delta['status'] = 'observed_prefix'
             return dict(result,**delta,source_store_witnesses=store_witnesses,compared_hunks=eligible,
                         unpaired_hunks=sorted({line['hunk'] for line in changes}-set(eligible)))
+        if prefix and prefix.get('status') == 'mapped' and prefix['paired_prefix_hunks']:
+            paired = set(prefix['paired_prefix_hunks'])
+            mapped = []
+            for report,half in zip((before,after),prefix['halves']):
+                sites = []
+                for site,note in zip(report.get('sites',[]),half['notes']):
+                    lines = [row for row in note['fixed_lines'] if row['hunk'] in paired]
+                    sites.append(dict(site,fix_line_match=bool(lines),source=(dict(site['source'],
+                        file=lines[0]['file'],line=lines[0]['line'],source=lines[0]['source'],
+                        compiled_location=site['source']) if lines else site.get('source'))))
+                mapped.append(dict(report,sites=sites,fixed_lines_reached=half['reached_changed']+half['reached_context']))
+            delta = changed_notes(*mapped,[line for line in changes if line['hunk'] in paired])
+            delta['unpaired_hunks'] = sorted({line['hunk'] for line in changes}-paired)
+            if prefix['unresolved_note_sources']:
+                delta.update(status='open',reason='reached projected fix lines are mapped; emitted option notes with source line zero still require site correspondence',
+                             source_alignment_gaps=prefix['unresolved_note_sources'])
+            elif delta['unpaired_hunks'] and delta['status'] != 'open':
+                delta['status'] = 'observed_prefix'
+            return dict(result,**delta,compared_hunks=sorted(paired),
+                boundary='emitted events on visited projected diff lines; first-use option coverage and concrete bug causality remain separate')
         a, gaps_a = align_fix_notes(before, changes, sources[0], 'before')
         b, gaps_b = align_fix_notes(after, changes, sources[1], 'after')
         reach_a, reach_gaps_a = align_fix_notes(dict(before,sites=before.get('reached_sources',[])),changes,sources[0],'before')
