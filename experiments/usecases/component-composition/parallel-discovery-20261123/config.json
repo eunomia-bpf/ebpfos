@@ -95,9 +95,17 @@
     ],
     "dry_run_returncode": 0,
     "dry_run_log": "results/dry-direct-root-ext4-replacement-20261123.log",
-    "status": "final matching comparison published; stopping2025 and preserving its discovery before replacement",
+    "status": "2025 stopped after final59/59 match; orphan group809016 terminated, all four PIDs absent; old discovery moved and reader installed as a hard link from its existing host build;2051 submitted",
     "preserve_old_discovery": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/discovery-2025-full-at-cancel",
-    "reader_install": "Replace the tree compiler/link-units from the existing host build only after matching the retained component table; preserve raw data."
+    "reader_install": "Replace the tree compiler/link-units from the existing host build only after matching the retained component table; preserve raw data.",
+    "queue": {
+      "job": "2051",
+      "receipt": "/workspaces/store/queue/job-2051/trials/1795410657439500887/receipt.json"
+    },
+    "old_queue": {
+      "job": "2025",
+      "receipt": "/workspaces/store/queue/job-2025/trials/1795389724919867485/receipt.json"
+    }
   },
   "initial_comparison": {
     "job": "2049",

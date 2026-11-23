@@ -1,0 +1,4 @@
+wall_seconds,max_rss_kib,cpu_seconds,busy_cores,cores,mode,remark_scan_seconds,raw
+4.170984e+04,42181736,4.206261e+04,1.008458e+00,24,retained-full,4.143259e+04,/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/discovery.log
+2.534298e+02,40197484,6.450691e+02,2.545356e+00,24,first-root,4.366366e+01,/workspaces/store/trees/edit-loop-native/raw/subsystem-discovery-20261123/virtio-net/discovery/discovery.log
+1.447948e+02,8865448,5.819496e+02,4.019132e+00,24,final-root,4.318256e+01,/workspaces/store/trees/edit-loop-native/raw/subsystem-discovery-20261123/virtio-net-root-only/discovery/discovery.log

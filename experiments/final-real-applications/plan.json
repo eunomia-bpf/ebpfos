@@ -388,7 +388,7 @@
       "group": "heavy",
       "memory_gib": 40,
       "priority": 20,
-      "status": "corrected-source replacement queued; discovery full stdout retained",
+      "status": "2051 replaces2025 after59/59 real component match; direct858 inventory roots before group materialization;24-worker scan",
       "requires": [
         "04-isolation-restored.marker",
         "restored Source inventory/modules and generic compiler inputs"
@@ -412,7 +412,9 @@
         "v7.2-rc1",
         "v7.1.4",
         "--wait-for",
-        "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker"
+        "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units"
       ],
       "dry_run_argv": [
         "python3",
@@ -500,8 +502,8 @@
         }
       ],
       "queue": {
-        "job": "2025",
-        "receipt": "/workspaces/store/queue/job-2025/trials/1795389724919867485/receipt.json"
+        "job": "2051",
+        "receipt": "/workspaces/store/queue/job-2051/trials/1795410657439500887/receipt.json"
       }
     },
     {

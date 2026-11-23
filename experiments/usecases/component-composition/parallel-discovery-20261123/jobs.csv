@@ -4,3 +4,5 @@ job,role,returncode,CC,LD,AR,host_reader_CXX_compilations,host_reader_executable
 2046,root-only reader build,0,0,0,0,1,1,/workspaces/store/queue/job-2046/trials/1795410380942890712/receipt.json
 2047,report import failure,1,0,0,0,0,0,/workspaces/store/queue/job-2047/trials/1795410461880995998/receipt.json
 2049,first comparison,0,0,0,0,0,0,/workspaces/store/queue/job-2049/trials/1795410492492893810/receipt.json
+2048,final root discovery,0,0,0,0,0,0,/workspaces/store/queue/job-2048/trials/1795410462719516581/receipt.json
+2050,final comparison,0,0,0,0,0,0,/workspaces/store/queue/job-2050/trials/1795410617198014973/receipt.json
