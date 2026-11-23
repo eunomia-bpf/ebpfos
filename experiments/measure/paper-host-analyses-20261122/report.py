@@ -372,6 +372,31 @@ def correctness_results(out, raw):
               'Registered counters leave the complete static-AOT execution total unknown.')
 
 
+def case4_results(out, tree, manifest):
+    """Separate global entry replacement from operations/application outcomes."""
+    jobs=json.loads(manifest.read_text())['case4_runs']
+    rows=[]
+    for job in jobs:
+        raw=tree/'raw/usecase-applications'/job['run']/'run'
+        kernel=gzip.decompress((raw/'kernel.log.gz').read_bytes()).decode(errors='replace')
+        unresolved=';'.join(dict.fromkeys(re.findall(r'native sequence unresolved symbol (\S+)',kernel)))
+        for phase,name in [('global_map_create','map-create-publication'),('operations','publication')]:
+            receipt=json.loads(gzip.decompress((raw/(name+'.json.gz')).read_bytes()))
+            loads=[copy['load'] for function in receipt.get('functions',[])
+                   for copy in function.get('copies',[]) if copy.get('load')]
+            rows.append(dict(job=job['queue']['job'],run=job['run'],phase=phase,
+                **{key:receipt.get(key) for key in ('returncode','linked_entries','restored_entries',
+                    'linked_operations','restored_operations','publication_error','restoration_error')},
+                loaded_verified=receipt.get('loaded_programs',{}).get('verified'),
+                loaded_trusted=receipt.get('loaded_programs',{}).get('trusted'),
+                recorded_load_errors=';'.join(sorted({str(load.get('load_error')) for load in loads})),
+                unresolved_native_symbols=unresolved,
+                application_done=int((raw/'done.gz').exists()),raw=str(raw)))
+    write_csv(out/'results.csv',rows)
+    return dict(runs=len(jobs),records=len(rows),scope='Global map_create entry-link receipts, inner '
+        'operations load receipts and application completion remain separate. No missing completion is promoted to success.')
+
+
 def rule_results(out, tree, manifest):
     """Read real-application timing bins and actual rule publication receipts."""
     rows, phases, transactions = [], [], []
@@ -418,7 +443,7 @@ def rule_results(out, tree, manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -437,6 +462,8 @@ def main():
         summary = application_results(args.out, args.tree, args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
+    elif args.mode == 'case4-results':
+        summary = case4_results(args.out, args.tree, args.manifest)
     elif args.mode == 'correctness-results':
         summary = correctness_results(args.out, args.tree/'raw'/args.run)
     elif args.mode == 'rule-results':
