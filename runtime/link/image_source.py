@@ -186,7 +186,8 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
                         from tools.aot.outputs import share
                         share(path,directory/path.name)
                     else:
-                        shutil.copyfile(path, directory/path.name)
+                        from tools.aot.outputs import publish
+                        publish(path, directory/path.name)
         return compiled, refusal
 
     entries, native, failures = [], [], []
