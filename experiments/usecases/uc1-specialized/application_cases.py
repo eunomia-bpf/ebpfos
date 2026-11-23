@@ -1569,12 +1569,78 @@ def summarize_switch_workload(a):
                                  stat.rsplit(') ', 1)[1].split()[0] != 'Z')
     observations = dict(active_clients=active, publication=receipt,
                         scope=manifest['scope_limit'])
-    (out/'switch-observations.json').write_text(json.dumps(observations, indent=2)+'\n')
+    from tools.kvm_guest import packed
+    packed(out/'switch-observations.json.gz',json.dumps(observations,indent=2).encode())
     if package and not build_disk and not all(value for row in active.values() for value in row.values()):
         raise ValueError('publication did not overlap all continuing clients; raw retained')
-    (out/'switch-metrics.json').write_text(json.dumps(dict(metrics=metrics, publication=receipt,
-        scope=manifest['scope_limit'], timing='diagnostic concurrent workload; not paired ratios'), indent=2)+'\n')
-    print(json.dumps(dict(raw=str(raw), application_metrics=metrics, publication=receipt)))
+    packed(out/'switch-metrics.json.gz',json.dumps(dict(metrics=metrics,publication=receipt,
+        scope=manifest['scope_limit'],timing='concurrent workload window; pairing is recorded separately'),indent=2).encode())
+    print(json.dumps(dict(raw=str(raw),application_metrics=metrics,
+        publication={k:v for k,v in receipt.items()if k!='functions'} if receipt else None)))
+
+
+def switch_pairs(a):
+    """Alternate image/upstream versions of the existing compilation/services run."""
+    original=list(sys.argv[1:]);base=[];index=0
+    while index<len(original):
+        word=original[index]
+        if word in ('--switch-pairs','--run','--switch-package'):
+            index+=2;continue
+        if word=='--dry-run':index+=1;continue
+        base.append(word);index+=1
+    plans=[]
+    for cycle in range(a.switch_pairs):
+        variants=('image','upstream')if cycle%2==0 else('upstream','image')
+        for variant in variants:
+            run=a.run+f'/pair-{cycle:02d}-{variant}'
+            command=[sys.executable,str(Path(__file__).resolve()),*base,'--run',run]
+            if variant=='upstream':command+=['--switch-package',str(a.switch_package)]
+            plans.append(dict(cycle=cycle,variant=variant,run=run,command=command))
+    if a.dry_run:
+        print(json.dumps(dict(image=a.image,pairs=a.switch_pairs,arms=plans,
+            image_build=False,workload='unchanged compilation plus nginx/Redis/PostgreSQL')))
+        return
+    out=a.tree/'raw/usecase-applications'/a.run
+    out.mkdir(parents=True,exist_ok=True)
+    (out/'plan.json').write_text(json.dumps(plans,indent=2)+'\n')
+    rows=[]
+    for plan in plans:
+        log=out/f"pair-{plan['cycle']:02d}-{plan['variant']}.worker.log"
+        with log.open('a')as stream:
+            rc=subprocess.run(plan['command'],stdout=stream,stderr=subprocess.STDOUT).returncode
+        raw=a.tree/'raw/usecase-applications'/plan['run']
+        row=dict(image=a.image,cycle=plan['cycle'],variant=plan['variant'],returncode=rc,raw=str(raw))
+        if rc==0:
+            metrics=json.loads(read(raw,'switch-metrics.json'))
+            receipt=metrics['publication']
+            for key,value in metrics['metrics'].items():row[key]=value['value']
+            build=json.loads((raw/'build-metrics.json').read_text())
+            row.update(build_seconds=build['wall_ns']/1e9,build_rc=build['returncode'],elf_rc=build['elf_returncode'],
+                pg_amcheck_rc=int(read(raw/'run','database-integrity.rc').strip()))
+            if receipt:
+                row.update({k:receipt[k]for k in ('linked_entries','restored_entries','linked_operations',
+                    'restored_operations','publication_error','restoration_error','pipeline_bugs')})
+                row['execution_tiers']=json.dumps(receipt.get('loaded_programs',{}),sort_keys=True)
+            context=json.loads((raw/'contention.json').read_text())
+            row.update(host_load1_max=context.get('host_load1_max'),
+                host_vcpu_runqueue_wait_ms=context.get('host_vcpu_runqueue_wait_ms'))
+        rows.append(row)
+        fields=list(dict.fromkeys(key for r in rows for key in r))
+        with (out/'windows.csv').open('w')as stream:
+            writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+        print(json.dumps(row),flush=True)
+    pairs=[]
+    for cycle in range(a.switch_pairs):
+        arms={r['variant']:r for r in rows if r['cycle']==cycle}
+        image,upstream=arms['image'],arms['upstream']
+        row=dict(image=a.image,cycle=cycle,image_returncode=image['returncode'],upstream_returncode=upstream['returncode'])
+        for key in ('build_seconds','nginx.requests','nginx.p99','redis.set','redis.set.p99',
+                    'redis.get','redis.get.p99','postgres.transactions','postgres.p99'):
+            row[key+'_upstream_over_image']=(upstream[key]/image[key]
+                if image.get(key)and upstream.get(key)is not None else None)
+        pairs.append(row)
+    with (out/'pairs.csv').open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
 
 
 def file_switch_workload(a, execute=False):
@@ -1894,6 +1960,8 @@ def argument_parser():
                    help='existing prepared package for the mid-run loader; omit for a co-run control')
     p.add_argument('--switch-global', action='store_true',
                    help='publish the package globally after service warmups; start timed clients and compilation while live')
+    p.add_argument('--switch-pairs',type=int,default=0,
+                   help='alternate image/upstream versions of the same compilation plus services workload')
     p.add_argument('--switch-diagnostic', action='store_true',
                    help='untimed diagnostic: retain existing phase and loader output on the serial console')
     p.add_argument('--capture-loader',action='store_true',
@@ -1963,6 +2031,9 @@ def argument_parser():
 def main():
     a = argument_parser().parse_args()
     a.map_create_out = a.map_create_out or a.tree/'raw/case4-map-create-20261122'
+    if a.switch_pairs:
+        switch_pairs(a)
+        return
     if a.dry_run:
         print(json.dumps(dict(action=a.action, image=a.image, package=str(a.map_create_package),
             out=str(a.map_create_out), guest=False, image_build=False,
