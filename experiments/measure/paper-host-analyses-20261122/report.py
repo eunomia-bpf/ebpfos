@@ -499,6 +499,29 @@ def rule_results(out, tree, manifest):
               'shared-host observations do not isolate a causal rule cost.')
 
 
+def guest_context(root,identity):
+    host=json.loads((root/'contention.json').read_text())
+    row=dict(**identity,host_load1_max=host.get('host_load1_max'),host_samples=host.get('host_samples'),
+        host_window_seconds=host.get('host_window_seconds'),vcpu_wait_ms=host.get('host_vcpu_runqueue_wait_ms'))
+    memory=[]
+    for path in sorted((root/'run').glob('meminfo-*.gz')):
+        values=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
+            gzip.decompress(path.read_bytes()).decode(),re.M))
+        memory.append(dict(**identity,phase=path.name[:-3],**values))
+    return row,memory
+
+
+def context_results(out,tree,manifest):
+    records=json.loads(manifest.read_text())['arms']
+    def arm(record):
+        return guest_context(tree/'raw/usecase-applications'/record['run'],
+            dict(image=record['image'],run=record['run']))
+    with thread_map(arm,records) as values:observed=list(values)
+    write_csv(out/'host.csv',[v[0] for v in observed])
+    write_csv(out/'memory.csv',[row for v in observed for row in v[1]])
+    return dict(arms=len(records),memory_snapshots=sum(len(v[1]) for v in observed))
+
+
 def compilation_results(out, tree, run):
     """Project completed guest builds and their host/memory observations."""
     root=tree/'raw'/run
@@ -646,13 +669,8 @@ def corun_results(out, tree, manifest):
             end=float(gzip.decompress((raw/(app+'.client-end.gz')).read_bytes()).split()[0])
             overlaps.append(dict(**identity,application=app,client_start=start,client_end=end,
                 overlap_seconds=max(0,min(end,result['build_end'])-max(start,result['build_start']))))
-        host=json.loads((root/'contention.json').read_text())
-        result.update(host_load1_max=host.get('host_load1_max'),vcpu_wait_ms=host.get('host_vcpu_runqueue_wait_ms'))
-        memory=[]
-        for path in raw.glob('meminfo-*.gz'):
-            values=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
-                gzip.decompress(path.read_bytes()).decode(),re.M))
-            memory.append(dict(**identity,phase=path.name[:-3],**values))
+        context,memory=guest_context(root,identity)
+        result.update({key:context[key] for key in ('host_load1_max','vcpu_wait_ms')})
         return result,rows,overlaps,memory
     with thread_map(arm,plan['arms']) as values:observed=list(values)
     for index,name in enumerate(('results','services','overlap','memory')):
@@ -664,7 +682,7 @@ def corun_results(out, tree, manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'corun-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'context-results', 'corun-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -689,6 +707,8 @@ def main():
         summary = request_results(args.out, args.tree, args.manifest)
     elif args.mode == 'corun-results':
         summary = corun_results(args.out, args.tree, args.manifest)
+    elif args.mode == 'context-results':
+        summary = context_results(args.out, args.tree, args.manifest)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':
