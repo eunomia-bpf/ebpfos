@@ -4,9 +4,11 @@ Replay uses retained loader maps and the existing verbose normal-load method.
 Missing site evidence is open, including function-deduplicated option notes.
 """
 import argparse
+import base64
 import csv
 from concurrent.futures import ProcessPoolExecutor
 import gzip
+import io
 import json
 import os
 from pathlib import Path
@@ -15,6 +17,7 @@ import runpy
 import subprocess
 import struct
 import sys
+import tarfile
 
 from tools.aot.prepare import combine_load_files
 from tools.eval.whole_image.runtime_scopes import USE
@@ -582,6 +585,57 @@ def finding_causes(result, previous):
             input_error=program.get('comparison_input_error'),
             boundary='stock refusal, changed premise and unresolved matching/evidence are separate causes; source facts do not establish a new kernel defect'))
     return rows
+
+
+def termination_evidence(specifications, base, destination):
+    """Read retained guest archive framing; recover logs and worker receipts.
+
+    The serial compatibility payload is the same gzip tar archive consumed
+    by tools.kvm_guest. Selected data members are read, never executed.
+    """
+    findings = []
+    for spec in specifications:
+        guest = base / spec['guest']
+        serial = gzip.decompress((guest / 'run-serial.log.gz').read_bytes())
+        payload = serial.split(b'RT_COMPONENT_RESULTS_BEGIN',1)[1].split(b'RT_COMPONENT_RESULTS_END',1)[0]
+        data = base64.b64decode(b''.join(payload.split()), validate=True)
+        recovered = destination / 'retained-termination' / spec['id']
+        recovered.mkdir(parents=True,exist_ok=True)
+        controls = []
+        with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
+            for member in archive:
+                name = member.name.removeprefix('./')
+                if not member.isfile() or not (name in ('kernel.log','export.rc','launch.rc') or
+                                               re.fullmatch(r'objects/\.loads-\d+\.csv',name)):
+                    continue
+                content = archive.extractfile(member).read()
+                target = recovered / name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(content)
+                if name.startswith('objects/'):
+                    for row in csv.reader(io.StringIO(content.decode(errors='replace'))):
+                        if len(row) >= 7:
+                            controls.append(dict(function=row[0],status=row[1],load_error=row[2],
+                                                 entry=row[4],diagnostic=row[6],member=name))
+        kernel = (recovered/'kernel.log').read_text(errors='replace')
+        oom = [line for line in kernel.splitlines() if 'Out of memory: Killed process ' in line]
+        slabs = [int(value) for value in re.findall(r'slab_unreclaimable:(\d+)',kernel)]
+        origins = read(base / spec['origins'])
+        verdicts = read(base / spec['verdicts'])
+        by_entry = {int(row['entry'].split('-')[1]):row for row in controls}
+        outcomes = []
+        for origin in origins:
+            original = by_entry.get(origin['entry'])
+            direct = next((v for v in verdicts if (v['object'],v['program'],v['function']) ==
+                           tuple(origin[key] for key in ('object','program','function'))),{})
+            outcomes.append(dict(id=origin['id'],object=origin['object'],function=origin['function'],
+                                 original_control=original, direct_status=direct.get('status'),
+                                 cause='completed worker receipt' if original else 'worker completion receipt absent after guest OOM termination'))
+        findings.append(dict(id=spec['id'],guest=str(guest),archive_source='retained serial RT_COMPONENT_RESULTS payload',
+            exporter_returncode=int((recovered/'export.rc').read_text()),oom_kills=oom,
+            slab_unreclaimable_pages=slabs,normal_control_rows=controls,versions=outcomes,
+            boundary='guest OOM kills and partial worker receipts are execution evidence, separate from queue success and verifier refusals'))
+    return findings
 
 
 def compare_sites(before, after, contracts=None, *, identical=False):
