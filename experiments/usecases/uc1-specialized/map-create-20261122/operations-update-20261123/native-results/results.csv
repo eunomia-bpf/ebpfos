@@ -1,0 +1,7 @@
+job,run,image,raw,phase,receipt_recorded,returncode,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,loaded_verified,loaded_trusted,recorded_load_errors,unresolved_native_symbols,application_done
+2060,20261123-case4-final-markers-native-same-filesystem,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-same-filesystem/run,global_map_create,1,0,1,1,0,0,0,0,0,1,0,,1
+2060,20261123-case4-final-markers-native-same-filesystem,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-same-filesystem/run,operations,1,0,1,1,1,1,0,0,0,1,0,,1
+2061,20261123-case4-final-markers-native-mixed-filesystems,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-mixed-filesystems/run,global_map_create,1,0,1,1,0,0,0,0,0,1,0,,1
+2061,20261123-case4-final-markers-native-mixed-filesystems,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-final-markers-native-mixed-filesystems/run,operations,1,0,1,1,1,1,0,0,0,1,0,,1
+2063,20261123-case4-control-native,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-control-native/run,global_map_create,1,0,1,1,0,0,0,0,0,1,0,,1
+2063,20261123-case4-control-native,native,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-control-native/run,operations,0,,,,,,,,,,,,1
