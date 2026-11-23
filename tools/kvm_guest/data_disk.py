@@ -69,11 +69,12 @@ def agent_sources(root,out):
         if record['name']=='npm':
             # Dependency payload only. Disable lifecycle scripts so no host
             # compiler, application build, tests or repository hooks run.
+            userconfig=out/'npm-empty-userconfig';userconfig.write_text('')
             with (out/'npm-dependencies.log').open('a') as log:
                 subprocess.run(['npm','install','--ignore-scripts','--no-audit','--no-fund'],
                     cwd=destination,stdout=log,stderr=subprocess.STDOUT,check=True,
                     env=dict(PATH=os.defpath,npm_config_cache=str(out/'npm-cache'),
-                             npm_config_userconfig='/dev/null',npm_config_globalconfig='/dev/null'))
+                             npm_config_userconfig=str(userconfig),npm_config_globalconfig='/dev/null'))
         return dict(record,path=str(destination),archive_bytes=archive.stat().st_size)
     with ThreadPoolExecutor(max_workers=len(sources)) as pool:return list(pool.map(prepare,sources))
 
