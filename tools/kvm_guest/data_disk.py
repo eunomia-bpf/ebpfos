@@ -50,9 +50,9 @@ def agent_sources(root,out):
     sources=[dict(name='llvm',version='18.1.8',
         url='https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/llvm-project-18.1.8.src.tar.xz',
         archive='llvm-project-18.1.8.src.tar.xz',prefix='llvm-project-18.1.8.src',members=['llvm','cmake']),
-        dict(name='minimist',version='1.2.8',
-        url='https://github.com/minimistjs/minimist/archive/refs/tags/v1.2.8.tar.gz',
-        archive='minimist-1.2.8.tar.gz',prefix='minimist-1.2.8',members=[])]
+        dict(name='npm',version='9.2.0',
+        url='https://codeload.github.com/npm/cli/tar.gz/refs/tags/v9.2.0',
+        archive='npm-cli-9.2.0.tar.gz',prefix='cli-9.2.0',members=[])]
     def prepare(record):
         archive=archives/record['archive'];destination=root/'src'/record['name']
         if not archive.exists():
@@ -66,12 +66,21 @@ def agent_sources(root,out):
         command += [record['prefix']+'/'+name for name in record['members']]
         with (out/(record['name']+'-extract.log')).open('a') as log:
             subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+        if record['name']=='npm':
+            # Dependency payload only. Disable lifecycle scripts so no host
+            # compiler, application build, tests or repository hooks run.
+            with (out/'npm-dependencies.log').open('a') as log:
+                subprocess.run(['npm','install','--ignore-scripts','--no-audit','--no-fund'],
+                    cwd=destination,stdout=log,stderr=subprocess.STDOUT,check=True,
+                    env=dict(PATH=os.defpath,npm_config_cache=str(out/'npm-cache'),
+                             npm_config_userconfig='/dev/null',npm_config_globalconfig='/dev/null'))
         return dict(record,path=str(destination),archive_bytes=archive.stat().st_size)
     with ThreadPoolExecutor(max_workers=len(sources)) as pool:return list(pool.map(prepare,sources))
 
 
-def assemble(out, wine=False, agent=False):
+def assemble(out, wine=False, agent=False,estimate=None):
     out.mkdir(parents=True,exist_ok=True)
+    volume_before=shutil.disk_usage(out)
     root=out/'root';root.mkdir(exist_ok=True)
     previous=out/'manifest.json'
     if previous.exists():shutil.copyfile(previous,out/('manifest-before-'+str(time.time_ns())+'.json'))
@@ -171,7 +180,8 @@ def assemble(out, wine=False, agent=False):
         subprocess.run(['/usr/sbin/mke2fs','-q','-t','ext4','-F','-d',str(root),str(image),'8G' if agent else '4G'],stdout=log,stderr=subprocess.STDOUT,check=True)
     result=dict(disk=str(image),packages=selected,installed_files=len(mapped),source_files=len(names),
         source='tracked userland libbpf and tools build/include support only; no kernel boot/source checkout',
-        wine=wine,agent=agent,additional_sources=additional_sources,host_compilation=False,kernel_build=False)
+        wine=wine,agent=agent,additional_sources=additional_sources,host_compilation=False,kernel_build=False,
+        disk_observation=dict(estimated_additional_gib=estimate,before=volume_before._asdict(),after=shutil.disk_usage(out)._asdict()))
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(disk=str(image),installed_files=len(mapped),source_files=len(names),wine=wine)))
 
@@ -181,8 +191,11 @@ if __name__=='__main__':
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--wine',action='store_true')
     parser.add_argument('--agent-workloads',action='store_true')
+    parser.add_argument('--estimated-additional-gib',type=float)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     if args.dry_run:print(json.dumps(dict(packages=PACKAGES,source_paths=SOURCES,wine=args.wine,
-        agent=args.agent_workloads,host_compilation=False,boot_image_build=False)))
-    else:assemble(args.out,args.wine,args.agent_workloads)
+        agent=args.agent_workloads,estimated_additional_gib=args.estimated_additional_gib,
+        workload_sources=['LLVM 18.1.8','npm CLI 9.2.0'] if args.agent_workloads else [],
+        dependency_lifecycle_scripts=False,host_compilation=False,boot_image_build=False)))
+    else:assemble(args.out,args.wine,args.agent_workloads,args.estimated_additional_gib)

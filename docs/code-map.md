@@ -2421,7 +2421,7 @@ Saved JSON readers share `hub_checks.read` for binary JSON decoding and
 `scope_rank` delegate rather than repeat decompression/parsing; the pending
 exception adapter and the distinct UTF-16/text behavior remain unchanged.
 
-| Assemble an extra ext4 guest data device from installed package files, prebuilt Wine/perf packages, tracked Linux userland sources and pinned LLVM/minimist workload sources; compile workloads only inside the unchanged guest. | [data_disk.py](../tools/kvm_guest/data_disk.py); the boot image and its Native base are reused; `--agent-workloads` extends the same data device. |
+| Assemble an extra ext4 guest data device from installed package files, prebuilt Wine/perf packages, tracked Linux userland sources and pinned LLVM/npm CLI workload sources; compile workloads only inside the unchanged guest. | [data_disk.py](../tools/kvm_guest/data_disk.py); the boot image and its Native base are reused; `--agent-workloads` extends the same data device. |
 
 | Measure compilation of tracked libbpf userland C using an installed compiler on an extra read-only data disk, with a writable guest overlay, ten alternating image pairs and shared host/memory observation. | [compilation.py](../experiments/perf/attribution/compilation.py) reuses realtime.execute; its optional extra QEMU device arguments leave existing callers unchanged. |
 
