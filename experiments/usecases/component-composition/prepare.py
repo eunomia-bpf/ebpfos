@@ -27,14 +27,15 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
-def repackage_retained(tree,out,phase,components,config):
+def repackage_retained(tree,out,phase,components,config,estimate=None):
     """Repackage affected retained driver outputs through the same producer."""
-    import time,gzip
+    import time,gzip,shutil
     from runtime.link.image import compile_trusted,prepare as prepare_image
     from tools.aot.outputs import restore_retained
     from tools.aot.bind_koperations import TargetBindings,prepare as bind
     from tools.common import thread_map
     destination=out/phase;compiler=tree/'compiler'
+    volume_before=shutil.disk_usage(out)
     old=json.loads((destination/'entries.json').read_text())
     files=json.loads((destination/'files.json').read_text())
     object_names=list(dict.fromkeys(line.split('\t')[0] for line in (destination/'image.tsv').read_text().splitlines()))
@@ -76,7 +77,8 @@ def repackage_retained(tree,out,phase,components,config):
     (destination/'entries.json').write_text(json.dumps(combined,indent=2)+'\n')
     prepare_image(combined,destination,pack_objects=True,native_image=tree/'inputs/aot.vmlinux')
     result=dict(components=len(selected),repaired_entries=len(repaired),total_entries=len(combined),
-        c_compilation=False,driver_reused=True,previous_records=str(saved))
+        c_compilation=False,driver_reused=True,previous_records=str(saved),
+        disk=dict(estimated_additional_gib=estimate,before=volume_before._asdict(),after=shutil.disk_usage(out)._asdict()))
     (saved/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 
 
@@ -468,7 +470,7 @@ def main():
         if args.dry_run:
             print(json.dumps(dict(components=args.repackage_component,phase=args.repackage_phase,
                 source='retained driver IR',image_build=False,c_compilation=False,driver_reused=True)))
-        else:repackage_retained(args.tree,args.out,args.repackage_phase,args.repackage_component,json.loads(args.config.read_text()))
+        else:repackage_retained(args.tree,args.out,args.repackage_phase,args.repackage_component,json.loads(args.config.read_text()),args.estimated_additional_gib)
         return
     if args.recover_output_aliases:
         if args.dry_run:
