@@ -43,7 +43,7 @@ def stage(directory, name):
         receipt = directory/(name+'.pipeline-bug.json')
         if receipt.exists():
             with (directory/(name+'.failure-history.jsonl')).open('a') as history:
-                history.write(json.dumps(json.loads(receipt.read_text()))+'\n')
+                history.write(json.dumps(dict(previous_raw=receipt.read_text(errors='surrogateescape')))+'\n')
         receipt.write_text(json.dumps(record, indent=2)+'\n')
         raise PipelineBug(f'{name}: pipeline bug; see {receipt}') from error
 
@@ -104,7 +104,7 @@ def run(directory, name, command, *, environment=None, backend=False, success_co
     with stage(directory, name):
         command = list(map(str, command))
         record=directory/(name+'.json')
-        previous=json.loads(record.read_text()) if record.exists() else None
+        previous=record.read_text(errors='surrogateescape') if record.exists() else None
         record.write_text(json.dumps(command)+'\n')
         with (directory/(name+'.log')).open('ab') as log:
             if previous is not None:

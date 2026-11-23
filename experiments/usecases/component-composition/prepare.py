@@ -382,6 +382,8 @@ def main():
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
     parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
     parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
+    parser.add_argument('--diagnose-component',help='compose a representative component using retained units')
+    parser.add_argument('--source-units',type=Path)
     parser.add_argument('--extractor-products',choices=('capture','qualify'),help='retain/compare actual passing unit products')
     parser.add_argument('--extractor-evidence',type=Path)
     parser.add_argument('--discover-only', action='store_true', help='retain subsystem catalog without preparing component versions')
@@ -389,6 +391,20 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.diagnose_component:
+        if args.dry_run:
+            print(json.dumps(dict(component=args.diagnose_component,units=str(args.source_units),compile='composition only',image_build=False)))
+        else:
+            from runtime.link.image_source import compile_components
+            opened=Components.open(args.catalog)
+            selected=Components(dict(opened.catalog,components=[r for r in opened.list() if r['id']==args.diagnose_component]))
+            compiler=args.tree/'compiler'
+            compile_components(selected,None,args.out,units=args.source_units,linker=compiler/'linker',
+                driver=compiler/'driver',codegen=compiler/'bpf-codegen',packager=compiler/'native-component',
+                native_image=args.tree/'inputs/native.vmlinux',
+                environment={'EBPFOS_TYPE_BTF':str(args.tree/'inputs/native.vmlinux')},
+                jobs=2,continue_failures=True,compose_only=True)
+        return
     if args.restore_referenced_ir:
         from tools.aot.outputs import restore_retained
         paths=set()
