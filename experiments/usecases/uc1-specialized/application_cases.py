@@ -1264,6 +1264,7 @@ echo CASE_REALTIME_START > /dev/console''', 1)
 
 
 def summarize_switch_workload(a):
+    from experiments.perf.attribution.applications import parse
     out=a.tree/'raw/usecase-applications'/a.run
     apps=('nginx','redis','database')
     package=a.switch_package
