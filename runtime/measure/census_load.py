@@ -256,6 +256,11 @@ def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<
                         raw = remote_read(lib,pid,arguments[1],arguments[2])
                         name = raw[48:64].split(b'\0',1)[0].decode(errors='replace')
                         key = context.get(pid),name
+                        with (out/'prepared-loads.jsonl').open('a') as observed:
+                            observed.write(json.dumps(dict(preparer_pid=pid,object=key[0],
+                                program_name=name,prog_type=struct.unpack_from('<I',raw)[0],
+                                prog_flags=struct.unpack_from('<I',raw,44)[0],
+                                attach_btf_id=struct.unpack_from('<I',raw,108)[0]))+'\n')
                         candidates = names.get(key,[])
                         if candidates and key not in seen:
                             seen.add(key)
