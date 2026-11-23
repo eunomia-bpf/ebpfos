@@ -2375,7 +2375,7 @@ The manual high-frequency operation reader is
 [switch_records.py](../verifier/tools/componentizer/effects/switch_records.py).
 It joins task/file entry/return records, scoped policy transitions and
 generation-specific work completions, preserving loss/unknown observations.
-[high_frequency.py](../experiments/usecases/component-composition/high_frequency.py)
+[high_frequency.py](../experiments/usecases/component-composition/high_frequency.py) uses the frozen fixed-prototype `bpf_trace_vprintk` formatter for the same task/PID/TGID/pipe records, enabling its existing trace event;
 prepares the two filemap source versions through the existing source producer;
 its `run` action reuses the shared service runner with selected/peer nginx,
 PostgreSQL, streamed trace/probe records and the handed-off guest controller.

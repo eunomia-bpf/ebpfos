@@ -1,0 +1,39 @@
+{
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261123-ext4-two-compositions-aot-captured-body",
+    "--image",
+    "aot",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--scope-pair",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "--switch-rounds",
+    "1",
+    "--switch-hold",
+    "5",
+    "--switch-wait",
+    "5",
+    "--measured-window",
+    "--capture-loader",
+    "--loader-diagnostic",
+    "--witness",
+    "--witness-function",
+    "ext4_file_read_iter"
+  ],
+  "dry_run_returncode": 0,
+  "purpose": "Two simultaneous cgroups, exact HTTP/Redis bytes; same-run exposed scope capture plus untimed actual-body observation, not paired timing",
+  "after": [
+    2396,
+    2397
+  ]
+}

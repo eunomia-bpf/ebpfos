@@ -21,8 +21,17 @@ FUNCTIONS=('filemap_splice_read','splice_folio_into_pipe')
 
 
 def trace(event,version,object_):
-    return ('trace_printk("M10V1 event='+event+' version='+str(version)+
-            ' task=%px pid=%d tgid=%d object=%px\\n", current, current->pid, current->tgid, '+object_+');')
+    fmt='M10V1 event='+event+' version='+str(version)+' task=%px pid=%d tgid=%d object=%px\\n'
+    # The frozen image exports this fixed-prototype formatter. Keep the
+    # requested fields while avoiding trace_printk's new format-table symbol
+    # and the variadic Native call which the retained loader cannot express.
+    return ('do { extern unsigned long long bpf_trace_vprintk(unsigned long long, '
+            'unsigned long long, unsigned long long, unsigned long long, unsigned long long); '
+            'unsigned long long m10_args[] = {(unsigned long long)current, '
+            '(unsigned long long)current->pid, (unsigned long long)current->tgid, '
+            '(unsigned long long)'+object_+'}; '
+            'bpf_trace_vprintk((unsigned long long)"'+fmt+'", sizeof("'+fmt+'"), '
+            '(unsigned long long)m10_args, sizeof(m10_args), 0); } while (0);')
 
 
 def instrument(body,name,version):
@@ -113,7 +122,8 @@ def application_arm(args):
     files.update(runtime_dependencies({k:v for k,v in files.items() if k.endswith('.so')},()))
     events=['sched/sched_process_fork','sched/sched_process_exit','workqueue/workqueue_queue_work',
         'workqueue/workqueue_execute_start','workqueue/workqueue_execute_end','timer/hrtimer_start',
-        'timer/hrtimer_expire_entry','timer/hrtimer_expire_exit','timer/hrtimer_cancel']
+        'timer/hrtimer_expire_entry','timer/hrtimer_expire_exit','timer/hrtimer_cancel',
+        'bpf_trace/bpf_trace_printk']
     stats='''for source in "$trace_root"/per_cpu/cpu*/stats; do
  target=/output/trace-stats/@MOMENT@/${source#"$trace_root/"}
  /bin/busybox mkdir -p "${target%/*}"
