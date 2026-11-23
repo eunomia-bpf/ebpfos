@@ -27,7 +27,8 @@
       ],
       "requires": "2031 and2032 completed; current frozen prepared operation entries, fixed map_create, kept observer",
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-current-entry-native-same-filesystem.log"
+      "dry_run_log": "results/dry-20261123-case4-current-entry-native-same-filesystem.log",
+      "submission": "{\"job\": \"2034\", \"receipt\": \"/workspaces/store/queue/job-2034/trials/1795392753997079209/receipt.json\"}"
     },
     {
       "run": "20261123-case4-current-entry-native-mixed-filesystems",
@@ -55,7 +56,8 @@
       ],
       "requires": "2031 and2032 completed; current frozen prepared operation entries, fixed map_create, kept observer",
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-current-entry-native-mixed-filesystems.log"
+      "dry_run_log": "results/dry-20261123-case4-current-entry-native-mixed-filesystems.log",
+      "submission": "{\"job\": \"2035\", \"receipt\": \"/workspaces/store/queue/job-2035/trials/1795392754772616622/receipt.json\"}"
     },
     {
       "run": "20261123-case4-current-entry-aot-same-filesystem",
@@ -84,7 +86,8 @@
       ],
       "requires": "2031 and2032 completed; current frozen prepared operation entries, fixed map_create, kept observer",
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-current-entry-aot-same-filesystem.log"
+      "dry_run_log": "results/dry-20261123-case4-current-entry-aot-same-filesystem.log",
+      "submission": "{\"job\": \"2036\", \"receipt\": \"/workspaces/store/queue/job-2036/trials/1795392755560884748/receipt.json\"}"
     },
     {
       "run": "20261123-case4-current-entry-aot-mixed-filesystems",
@@ -112,7 +115,8 @@
       ],
       "requires": "2031 and2032 completed; current frozen prepared operation entries, fixed map_create, kept observer",
       "dry_run_returncode": 0,
-      "dry_run_log": "results/dry-20261123-case4-current-entry-aot-mixed-filesystems.log"
+      "dry_run_log": "results/dry-20261123-case4-current-entry-aot-mixed-filesystems.log",
+      "submission": "{\"job\": \"2037\", \"receipt\": \"/workspaces/store/queue/job-2037/trials/1795392756352769102/receipt.json\"}"
     }
   ],
   "scope": "Same-body operations scope control from current prepared entries; global fixed map_create retained."
