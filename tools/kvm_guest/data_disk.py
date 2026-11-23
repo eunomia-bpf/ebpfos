@@ -16,7 +16,7 @@ import subprocess
 ROOT=Path(__file__).resolve().parents[2]
 PACKAGES=['gcc','make','python3','libc6-dev','libelf-dev','zlib1g-dev','libzstd-dev',
           'pkg-config','coreutils','dash','sed','grep','findutils','diffutils','gdb','util-linux']
-SOURCES=['tools/lib/bpf','tools/include','tools/build','tools/scripts','tools/arch/x86/include']
+SOURCES=['tools/lib/bpf','tools/include','tools/build','tools/scripts','tools/arch/x86/include','scripts/bpf_doc.py']
 
 
 def packages():

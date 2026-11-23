@@ -182,7 +182,8 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
         try:
             guest(Path(scratch), output, tree/'inputs'/(image+'.bzImage'), files,
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
-                  extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off'),
+                  extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off',
+                                   *config.get('extra_qemu_args',())),
                   timeout_seconds=timeout_seconds or seconds+180,
                   kernel_args=config.get('kernel_args', ''),
                   retire_staging=True, on_serial=serial_callback)

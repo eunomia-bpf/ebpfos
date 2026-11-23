@@ -2400,3 +2400,5 @@ Saved JSON readers share `hub_checks.read` for binary JSON decoding and
 exception adapter and the distinct UTF-16/text behavior remain unchanged.
 
 | Assemble an extra ext4 guest data device from installed package files, prebuilt Wine packages and tracked libbpf userland sources; compile only inside the unchanged guest. | [data_disk.py](../tools/kvm_guest/data_disk.py); the boot image and its Native base are reused. |
+
+| Measure compilation of tracked libbpf userland C using an installed compiler on an extra read-only data disk, with a writable guest overlay, ten alternating image pairs and shared host/memory observation. | [compilation.py](../experiments/perf/attribution/compilation.py) reuses realtime.execute; its optional extra QEMU device arguments leave existing callers unchanged. |
