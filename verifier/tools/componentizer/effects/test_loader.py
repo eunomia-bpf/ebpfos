@@ -601,6 +601,13 @@ def operation_record_controls():
     result=assess(reused)
     assert result['counts']['deferred_completed_after_switch']==2 and len(result['work_completions'])==2
     rows.append(dict(case='operation-work-address-generations',result='pass',detail='reused work address retains separate queue/execution generations'))
+    timer=[event('scope',0,scope='selected'),event('work_queue',1,work='hrtimer:t'),event('work_cancel',2,work='hrtimer:t'),
+        event('work_queue',3,work='hrtimer:t'),event('transition_begin',4,cycle=0,selection=2),
+        event('transition_end',5,cycle=0,selection=2,rc=0),event('work_start',6,pid=9,work='hrtimer:t'),event('work_end',7,pid=9,work='hrtimer:t')]
+    result=assess(timer)
+    assert result['counts']['cancelled_selected_work']==1 and result['counts']['deferred_completed_after_switch']==1
+    assert result['counts']['operation_owned_deferred_after_switch']==0
+    rows.append(dict(case='operation-scoped-timer-completion',result='pass',detail='actual scoped expiry crosses the transition; cancelled generation and absence of an outer-pair owner remain distinct'))
     broken=[dict(r,task='reused-task') if r['kind']=='outer_exit' else r for r in records]
     assert assess(broken)['counts']['identity_mismatch']==1
     rows.append(dict(case='operation-task-identity-mismatch',result='pass',detail='a reused pid with a different task identity cannot close an operation'))

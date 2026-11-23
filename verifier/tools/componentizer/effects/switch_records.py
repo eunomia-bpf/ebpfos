@@ -51,6 +51,11 @@ def trace_records(lines):
                 work = re.search(r'work(?: struct)?[=:]([0-9a-fA-Fx]+)',message)
                 if work:
                     yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1])
+            else:
+                timer=re.search(r'hrtimer_(start|expire_entry|expire_exit|cancel):.*?hrtimer[=:]([0-9a-fA-Fx]+)',message)
+                if timer:
+                    yield dict(base,kind={'start':'work_queue','expire_entry':'work_start','expire_exit':'work_end','cancel':'work_cancel'}[timer[1]],
+                               work='hrtimer:'+timer[2],replace_pending=timer[1]=='start')
 
 
 def distribution(values):
@@ -130,9 +135,14 @@ def assess(records):
         elif kind=='work_queue':
             owner=stacks[pid][-1] if stacks[pid] else None
             if not window and owner is None:continue
+            if event.get('replace_pending'):
+                counts['replaced_pending_work']+=len(queued[event['work']]);queued[event['work']].clear()
             queued[event['work']].append(dict(work=event['work'],queue_ns=now,origin_pid=pid,
                 origin_scope=scopes.get(pid,'unknown'),operation_start_ns=owner['start_ns'] if owner else None,
                 origin_version=owner['versions'][0] if owner else None))
+        elif kind=='work_cancel':
+            counts['cancelled_selected_work']+=sum(item.get('origin_scope')=='selected' for item in queued[event['work']])
+            queued[event['work']].clear()
         elif kind=='work_start':
             if not window and not queued[event['work']]:continue
             if event['work'] in active:
@@ -169,8 +179,9 @@ def assess(records):
     counts['failed_transitions']=len(switches)-len(good)
     counts['operations_spanning_transition']=sum(bool(crossing(op['start_ns'],op['end_ns'])) for op in paired)
     crossed=[dict(work,crossed_cycles=[s['cycle'] for s in crossing(work['queue_ns'],work['end_ns'])])
-             for work in works if work.get('queue_ns') is not None and work.get('origin_scope')=='selected' and work.get('operation_start_ns') is not None]
+             for work in works if work.get('queue_ns') is not None and work.get('origin_scope')=='selected']
     counts['deferred_completed_after_switch']=sum(bool(work['crossed_cycles']) for work in crossed)
+    counts['operation_owned_deferred_after_switch']=sum(bool(work['crossed_cycles']) and work.get('operation_start_ns') is not None for work in crossed)
     counts['completed_origin_work']=len(crossed)
     for scope in ('selected','peer'):
         samples=sorted((p for p in probes if p.get('scope')==scope),key=lambda p:p['start_ns'])

@@ -43,6 +43,13 @@ configuration in the fixed-A control and the switching arm. Flat selected,
 peer, stage-A and stage-B cgroups are disjoint. The selected nginx workers
 inherit selected; trusted PostgreSQL/peer workers inherit peer. Enable mono
 trace_clock, sched fork/exit and workqueue queue/execute-start/execute-end.
+Also enable timer:hrtimer_start/expire_entry/expire_exit/cancel. probe.py
+arms ITIMER_REAL/SIGALRM every100ms, so deferred expiry activity is exercised
+even during cache-hot serving. The counter uses actual kernel expiry traces;
+userspace delayed collection of an already-completed AIO is not counted as
+a completion after the switch. Timer cancellation/restart retains its own
+generation. Scope-owned completions and the subset owned by a paired outer
+operation are separate counts; callback version inheritance remains open.
 Record missing event files explicitly. Stream trace_pipe to retained output
 and save per-CPU stats before/after, including overrun/commit-overrun/dropped.
 Save any previous trace before clearing its ring. At setup, write markers
@@ -77,7 +84,7 @@ cycles yield4000 successful update/rollback transitions, without relinking
 or recompiling thousands of objects. Their result markers name every error.
 
 Start selected and peer probe.py instances in their respective cgroups
-with --seconds covering setup/window/drain and --interval-ms1. Use identical
+with --seconds covering setup/window/drain, --interval-ms1 and --timer-ms100. Use identical
 probe settings in the fixed-A control. After window_end, allow the declared
 2-second drain, save stats/kernel/application records, release both staging
 FIFOs, and retain their complete restoration receipts. Every observed work
