@@ -1,0 +1,5 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+native,20261123-virtio-net-within-boot-native-r2,meminfo-after-apps,2039836,1527252,172080
+native,20261123-virtio-net-within-boot-native-r2,meminfo-before-apps,2039836,1681776,7408
+aot,20261123-virtio-net-within-boot-aot-r2,meminfo-after-apps,2024708,1682432,9828
+aot,20261123-virtio-net-within-boot-aot-r2,meminfo-before-apps,2024708,1656856,7932

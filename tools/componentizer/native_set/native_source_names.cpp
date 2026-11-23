@@ -5,6 +5,7 @@
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/Module.h>
+#include <llvm/IR/ModuleSlotTracker.h>
 #include <llvm/IR/Verifier.h>
 #include <llvm/IRReader/IRReader.h>
 #include "native_alias.h"
@@ -138,6 +139,8 @@ int main(int argc,char **argv)try {
     auto *scope=function->getSubprogram();
     row["source_type_entries"]=scope->getType()?scope->getType()->getTypeArray().size():0;
     if(pointerRead) {
+     thread_local std::unique_ptr<ModuleSlotTracker> slots;
+     if(!slots)slots=std::make_unique<ModuleSlotTracker>(module.get(),false);
      auto plain=[](DIType *type) {
       while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
        unsigned tag=derived->getTag();
@@ -157,7 +160,9 @@ int main(int argc,char **argv)try {
        for(User *user:function->users())if(auto *call=dyn_cast<CallBase>(user))
         if(call->getCalledOperand()==function && call->arg_size()>argument.getArgNo()) {
          auto *input=call->getArgOperand(argument.getArgNo());std::string text;
-         raw_string_ostream stream(text);input->print(stream);
+         raw_string_ostream stream(text);slots->incorporateFunction(*call->getFunction());
+         if(isa<GlobalValue>(input))input->printAsOperand(stream,true,*slots);
+         else input->print(stream,*slots,true);
          calls.push_back(json::Object{{"caller",call->getFunction()->getName()},
           {"value",text}});
         }

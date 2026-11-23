@@ -34,11 +34,12 @@
         "--segment-seconds",
         "30"
       ],
-      "status": "running",
+      "status": "success",
       "after_successful_completed_gap": 2411,
       "job": 2423,
       "trial": "1795471276425370821",
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "returncode": 0
     },
     {
       "component": "virtio-net",
@@ -63,11 +64,12 @@
         "--segment-seconds",
         "30"
       ],
-      "status": "running",
+      "status": "success",
       "after_successful_completed_gap": 2411,
       "job": 2424,
       "trial": "1795471277338882190",
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "returncode": 0
     },
     {
       "component": "ext4",
@@ -96,7 +98,7 @@
         "--build-data-disk",
         "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4"
       ],
-      "status": "after2423+2424",
+      "status": "running",
       "after_successful_completed_gap": 2411,
       "job": 2425,
       "trial": "1795471289251746205",
@@ -161,5 +163,6 @@
     "trial": "1795470844179748441",
     "returncode": 0,
     "raw": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-writer-abi-20261123"
-  }
+  },
+  "export_job": 2431
 }

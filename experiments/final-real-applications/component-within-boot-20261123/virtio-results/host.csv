@@ -1,0 +1,3 @@
+image,run,host_load1_max,host_samples,host_window_seconds,vcpu_wait_ms
+native,20261123-virtio-net-within-boot-native-r2,15.72,368,461.530242541,876958.872084
+aot,20261123-virtio-net-within-boot-aot-r2,15.72,342,430.062143444,871471.873498
