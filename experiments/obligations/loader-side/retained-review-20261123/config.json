@@ -1,0 +1,146 @@
+{
+  "binding_reports": [
+    {
+      "name": "M10-alloc_pid-aot-left",
+      "package": "M10-alloc_pid-aot-left/package.json",
+      "state": "M10-alloc_pid-aot-left/state.json"
+    },
+    {
+      "name": "M10-alloc_pid-aot-right",
+      "package": "M10-alloc_pid-aot-right/package.json",
+      "state": "M10-alloc_pid-aot-right/state.json"
+    },
+    {
+      "name": "M10-alloc_pid-native-left",
+      "package": "M10-alloc_pid-native-left/package.json",
+      "state": "M10-alloc_pid-native-left/state.json"
+    },
+    {
+      "name": "M10-alloc_pid-native-right",
+      "package": "M10-alloc_pid-native-right/package.json",
+      "state": "M10-alloc_pid-native-right/state.json"
+    },
+    {
+      "name": "M10-filemap_get_entry-aot-left",
+      "package": "M10-filemap_get_entry-aot-left/package.json",
+      "state": "M10-filemap_get_entry-aot-left/state.json"
+    },
+    {
+      "name": "M10-filemap_get_entry-aot-right",
+      "package": "M10-filemap_get_entry-aot-right/package.json",
+      "state": "M10-filemap_get_entry-aot-right/state.json"
+    },
+    {
+      "name": "M10-filemap_get_entry-native-left",
+      "package": "M10-filemap_get_entry-native-left/package.json",
+      "state": "M10-filemap_get_entry-native-left/state.json"
+    },
+    {
+      "name": "M10-filemap_get_entry-native-right",
+      "package": "M10-filemap_get_entry-native-right/package.json",
+      "state": "M10-filemap_get_entry-native-right/state.json"
+    },
+    {
+      "name": "M10-inet_hash_connect-aot-left",
+      "package": "M10-inet_hash_connect-aot-left/package.json",
+      "state": "M10-inet_hash_connect-aot-left/state.json"
+    },
+    {
+      "name": "M10-inet_hash_connect-aot-right",
+      "package": "M10-inet_hash_connect-aot-right/package.json",
+      "state": "M10-inet_hash_connect-aot-right/state.json"
+    },
+    {
+      "name": "M10-inet_hash_connect-native-left",
+      "package": "M10-inet_hash_connect-native-left/package.json",
+      "state": "M10-inet_hash_connect-native-left/state.json"
+    },
+    {
+      "name": "M10-inet_hash_connect-native-right",
+      "package": "M10-inet_hash_connect-native-right/package.json",
+      "state": "M10-inet_hash_connect-native-right/state.json"
+    },
+    {
+      "name": "M10-loop_add-aot-left",
+      "package": "M10-loop_add-aot-left/package.json",
+      "state": "M10-loop_add-aot-left/state.json"
+    },
+    {
+      "name": "M10-loop_add-aot-right",
+      "package": "M10-loop_add-aot-right/package.json",
+      "state": "M10-loop_add-aot-right/state.json"
+    },
+    {
+      "name": "M10-loop_add-native-left",
+      "package": "M10-loop_add-native-left/package.json",
+      "state": "M10-loop_add-native-left/state.json"
+    },
+    {
+      "name": "M10-loop_add-native-right",
+      "package": "M10-loop_add-native-right/package.json",
+      "state": "M10-loop_add-native-right/state.json"
+    },
+    {
+      "name": "map_create-fixed-aot",
+      "package": "map_create-fixed-aot/package.json",
+      "state": "map_create-fixed-aot/state.json"
+    },
+    {
+      "name": "map_create-fixed-native",
+      "package": "map_create-fixed-native/package.json",
+      "state": "map_create-fixed-native/state.json"
+    },
+    {
+      "name": "case2-frame-overrun-normal-aot",
+      "package": "case2-frame-overrun-normal-aot/package.json",
+      "state": "case2-frame-overrun-normal-aot/state.json"
+    },
+    {
+      "name": "case2-frame-overrun-normal-native",
+      "package": "case2-frame-overrun-normal-native/package.json",
+      "state": "case2-frame-overrun-normal-native/state.json"
+    },
+    {
+      "name": "case2-logic-normal-aot",
+      "package": "case2-logic-normal-aot/package.json",
+      "state": "case2-logic-normal-aot/state.json"
+    },
+    {
+      "name": "case2-logic-normal-native",
+      "package": "case2-logic-normal-native/package.json",
+      "state": "case2-logic-normal-native/state.json"
+    },
+    {
+      "name": "case2-memerr-normal-aot",
+      "package": "case2-memerr-normal-aot/package.json",
+      "state": "case2-memerr-normal-aot/state.json"
+    },
+    {
+      "name": "case2-memerr-normal-native",
+      "package": "case2-memerr-normal-native/package.json",
+      "state": "case2-memerr-normal-native/state.json"
+    },
+    {
+      "name": "case2-scalar-normal-aot",
+      "package": "case2-scalar-normal-aot/package.json",
+      "state": "case2-scalar-normal-aot/state.json"
+    },
+    {
+      "name": "case2-scalar-normal-native",
+      "package": "case2-scalar-normal-native/package.json",
+      "state": "case2-scalar-normal-native/state.json"
+    },
+    {
+      "name": "case2-uninit-slot-normal-aot",
+      "package": "case2-uninit-slot-normal-aot/package.json",
+      "state": "case2-uninit-slot-normal-aot/state.json"
+    },
+    {
+      "name": "case2-uninit-slot-normal-native",
+      "package": "case2-uninit-slot-normal-native/package.json",
+      "state": "case2-uninit-slot-normal-native/state.json"
+    }
+  ],
+  "command": "python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/loader-side/retained-review-20261123/config.json --out results/loader-obligations/retained-review-20261123",
+  "boundary": "The 28 original report populations are preserved. Every selection is an explicit reviewed package/cohort correspondence."
+}

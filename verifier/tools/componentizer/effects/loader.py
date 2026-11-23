@@ -56,7 +56,13 @@ def load_package(path):
         path /= "files.json"
     document = read(path)
     base = path.parent
-    if "files" in document:
+    if "captured_package" in document:
+        capture = (base / document["captured_package"]).resolve()
+        package = dict(read(capture))
+        package["original_files"] = package.pop("files", None)
+        package["captured_from"] = str(capture)
+        files = {}
+    elif "files" in document:
         package = dict(document)
         files = package["files"]
         files = read(base / files) if isinstance(files, str) else files
@@ -67,7 +73,8 @@ def load_package(path):
     for key in ("units", "entries"):
         if isinstance(package.get(key), str):
             package[key] = read(base / package[key])
-    rows, diagnostics = [], []
+    rows = list(package.get("producer_entries", []))
+    diagnostics = list(package.get("package_diagnostics", []))
     for logical, source in files.items():
         if logical == "image.tsv" or logical.startswith("image.tsv-"):
             try:
@@ -444,7 +451,15 @@ def evaluate(package, state, *, base, source=None):
         except (KeyError, TypeError, ValueError, AttributeError) as error:
             value = result(name, [f"incomplete or unsupported evidence: {error}"], "")
         obligations[name] = value
-    return dict(id=package["id"], scope=package.get("scope"), obligations=obligations)
+    answer = dict(id=package["id"], scope=package.get("scope"), obligations=obligations)
+    if "retained_review" in state:
+        from verifier.tools.componentizer.effects.receipts import review
+        try:
+            answer = review(package, state, answer, base)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            for value in obligations.values():
+                value.update(status="open", reason=f"retained evidence unavailable: {error}")
+    return answer
 
 
 def run(package_path, state_path, *, out, reader=None, checker=None, workers=None):
@@ -477,6 +492,12 @@ def run(package_path, state_path, *, out, reader=None, checker=None, workers=Non
                                "Source summaries, field value sets, ownership, aliases and contracts faithfully describe all executions.",
                                "No mechanism name alone establishes deferred-work capture or reclamation; supplied state is required.",
                                "Equal epochs in files do not lock the kernel; a later state change invalidates this report."])
+    if "retained_review" in state:
+        answer["boundary"] = "Retained package/cohort evidence; no current-state freshness or publication authorization."
+        answer["assumptions"] = [
+            "The reviewed package/receipt correspondence and recorded kernel identify the historical transaction.",
+            "Protocol consequences assume a well-formed original image and faithful execution of that kernel.",
+            "Declared package entries bound availability coverage; complete shared-state and lifecycle premises remain separate."]
     (out / "report.json").write_text(json.dumps(answer, indent=2) + "\n")
     with (out / "obligations.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["version", "obligation", "status", "reason", "premises", "external_contracts"])

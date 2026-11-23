@@ -1,0 +1,7 @@
+{
+  "image": "native",
+  "retained_review": {
+    "config": "../evidence.json"
+  },
+  "scope_of_assessment": "Historical retained cohort; this is not a fresh binding-state snapshot."
+}

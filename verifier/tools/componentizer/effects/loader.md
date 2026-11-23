@@ -28,6 +28,36 @@ with the before/after binding correspondence, not proved for a future trace.
 
 ## Package input
 
+### Retained evidence
+
+For a historical report, a package description can reference
+`{"captured_package":"path/to/original/report/package.json"}`. This reuses
+the producer entry map already consumed by the original report, preserving
+its original file locations. The paired state contains
+`{"retained_review":{"config":"path/to/evidence.json"}}`. The reviewed
+configuration selects committed CSV rows by exact field values and labels
+each selection `same_package` or `related`, with a correspondence explanation,
+scope policy, recorded kernel/source basis and exact missing records for
+each obligation. Related cohorts remain separate evidence.
+
+`--config` also accepts `binding_reports`, an array of `name`, `package` and
+`state` paths, to run the existing two-input report in parallel. This mode
+needs neither source-reader binary. A reproducible real-package review is
+`experiments/obligations/loader-side/retained-review-20261123/config.json`.
+The output includes per-version counts, every obligation and its missing
+records, and `parts.csv` for individually supported protocol subpremises.
+
+Historical receipts discharge bounded transaction/entry availability facts
+under the recorded protocol and a well-formed original image. Successful
+restoration does not establish acceptance of every new shared state by the
+old version. CPU synchronization does not inventory logical operations or
+callbacks. A normal accepted code verdict satisfies the code-verdict
+condition for any requested policy; a rejected verdict refutes that condition
+only with a recorded verified-only scope. Otherwise the full policy row
+stays open while its code-verdict part records `refuted`. Refutation is a
+report status and exits zero. Current-state freshness is explicitly outside
+this historical assessment. The original current-state mode is unchanged.
+
 A producer package directory or its `files.json` can be passed directly.
 The reader consumes the existing `image.tsv` entry plan, including per-source
 `image.tsv-FILENAME` maps used by the component-version producer. It does not

@@ -2363,6 +2363,10 @@ It reads producer entry maps, dependency/type/effect contracts and current
 rules/providers/decisions/journals, reporting ten independent obligations;
 no pipeline calls it. Small-package host controls live in
 [test_loader.py](../verifier/tools/componentizer/effects/test_loader.py).
+The same command's retained-evidence mode uses
+[receipts.py](../verifier/tools/componentizer/effects/receipts.py) to select
+committed transaction/verdict rows by explicit package and cohort, retain
+protocol subpremises, and batch reports; it performs no image operations.
 
 Standalone effects cache selection lives in
 [contract.py](../verifier/tools/componentizer/effects/contract.py), forwarded

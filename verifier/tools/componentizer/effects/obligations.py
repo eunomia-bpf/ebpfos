@@ -264,7 +264,8 @@ def main(argv=None):
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--workers", type=int)
     args = parser.parse_args(argv)
-    if args.config and (not args.reader or not args.checker):
+    config = json.loads(args.config.read_text()) if args.config else {}
+    if args.config and "binding_reports" not in config and (not args.reader or not args.checker):
         parser.error("--config requires --reader and --checker")
     if args.package and not args.state:
         parser.error("--package requires --state")
@@ -281,8 +282,12 @@ def main(argv=None):
         from verifier.tools.componentizer.effects.loader import run as loader_report
         result = loader_report(args.package, args.state, out=destination,
                                reader=args.reader, checker=args.checker, workers=args.workers)
+    elif "binding_reports" in config:
+        from verifier.tools.componentizer.effects.receipts import batch
+        (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n")
+        result = batch(config, args.config.resolve().parent, destination, args.workers)
+        (destination / "report.json").write_text(json.dumps(result, indent=2) + "\n")
     else:
-        config = json.loads(args.config.read_text())
         (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n")
         result = run(config, base=args.config.resolve().parent, out=destination,
                      reader=args.reader.resolve(), checker=args.checker.resolve(), workers=args.workers)

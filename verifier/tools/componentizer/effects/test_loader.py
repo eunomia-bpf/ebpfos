@@ -259,10 +259,92 @@ def controls(out, *, reader=None, checker=None):
         assert captured["members"][0]["old"] == []
         assert Path(comparisons[0]["evidence"]).is_file()
         rows.append(dict(case="new-component-differential-image-contract-cli", result="pass", detail="real source reference comes from image state, with an empty replaced-version list"))
+    rows.extend(receipt_controls(out / "receipts"))
     with (out / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["case", "result", "detail"])
         writer.writeheader()
         writer.writerows(rows)
+    return rows
+
+
+def receipt_controls(out):
+    """Negative correspondence/receipt controls share the existing pytest item."""
+    from verifier.tools.componentizer.effects.loader import PREMISES
+    out.mkdir()
+    p = dict(id="retained", producer_entries=[dict(program="entry", entry="entry")])
+    (out / "capture.json").write_text(json.dumps(p))
+    (out / "package.json").write_text(json.dumps(dict(captured_package="capture.json")))
+    (out / "state.json").write_text(json.dumps(dict(retained_review=dict(config="evidence.json"))))
+    transaction = dict(publication_error="0", restoration_error="0", linked_entries="1", restored_entries="1")
+    verdict = dict(function="entry", status="verified", load_error="0")
+    for name, row in (("transaction", transaction), ("verdict", verdict)):
+        with (out / (name + ".csv")).open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(row))
+            writer.writeheader()
+            writer.writerow(row)
+    config = dict(correspondence="test package only", policy="unknown",
+                  records=[dict(csv="transaction.csv", kind="entry_link", relation="same_package"),
+                           dict(csv="verdict.csv", kind="normal_verdict", relation="same_package")],
+                  missing_records={name: ["missing " + name] for name in PREMISES})
+    rows = []
+
+    def inspect(label, configuration):
+        (out / "evidence.json").write_text(json.dumps(dict(versions=dict(retained=configuration))))
+        report = evaluate(p, dict(retained_review=dict(config="evidence.json")), base=out)
+        rows.append(dict(case=label, result="pass", detail="retained receipt correspondence and independent premises"))
+        return report["obligations"]
+
+    result = inspect("retained-verdict-independent-of-snapshot", config)
+    assert result["availability"]["status"] == result["verified_policy"]["status"] == "discharged"
+    assert result["rollback"]["status"] == result["operation_boundary"]["status"] == "open"
+    assert result["rollback"]["parts"]["saved_inverse_binding"]["status"] == "discharged"
+    parsed, _ = load_package(out / "package.json")
+    assert parsed["producer_entries"] == p["producer_entries"]
+    rows.append(dict(case="retained-producer-map-capture", result="pass", detail="consumed producer map reused without remote files"))
+    c = deepcopy(config)
+    c["records"][0].update(relation="related", correspondence="baseline, not candidate")
+    result = inspect("retained-baseline-cannot-prove-candidate", c)
+    assert result["availability"]["status"] == "open"
+    c = deepcopy(config)
+    c["records"][0]["where"] = dict(restored_entries="2")
+    result = inspect("retained-empty-selection", c)
+    assert all(v["status"] == "open" for v in result.values())
+    c = deepcopy(config)
+    c["records"][0]["csv"] = "absent.csv"
+    result = inspect("retained-missing-receipt", c)
+    assert all(v["status"] == "open" for v in result.values())
+    with (out / "transaction.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(transaction))
+        writer.writeheader()
+        writer.writerow(dict(transaction, restoration_error="-1"))
+    result = inspect("retained-failed-restoration", config)
+    assert result["availability"]["status"] == "open"
+    with (out / "transaction.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(transaction))
+        writer.writeheader()
+        writer.writerow(dict(transaction, linked_entries="2", restored_entries="2"))
+    result = inspect("retained-entry-count-mismatch", config)
+    assert result["availability"]["status"] == "open"
+    with (out / "verdict.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(verdict))
+        writer.writeheader()
+        writer.writerow(dict(verdict, status="rejected", load_error="-13"))
+    result = inspect("retained-rejection-unknown-scope", config)
+    assert result["verified_policy"]["status"] == "open"
+    assert result["verified_policy"]["parts"]["normal_code_verdict"]["status"] == "refuted"
+    c = deepcopy(config)
+    c["policy"] = "verified"
+    result = inspect("retained-rejection-verified-scope", c)
+    assert result["verified_policy"]["status"] == "refuted"
+    batch = dict(binding_reports=[dict(name="one", package="package.json", state="state.json")])
+    (out / "config.json").write_text(json.dumps(batch))
+    command = [sys.executable, "-m", "verifier.tools.componentizer.effects.obligations", "--config",
+               str(out / "config.json"), "--out", str(out / "batch")]
+    execution = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    assert execution.returncode == 0, execution.stderr
+    report = json.loads((out / "batch/run-0/report.json").read_text())
+    assert report["versions"][0]["obligations"]["verified_policy"]["status"] == "refuted"
+    rows.append(dict(case="retained-batch-report-only-cli", result="pass", detail="negative verdict exits zero; ten rows and parts retained"))
     return rows
 
 
