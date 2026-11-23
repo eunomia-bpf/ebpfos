@@ -1,0 +1,77 @@
+{
+  "arms": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-global-switch-gap-native",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2381",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--switch-rounds",
+        "1",
+        "--switch-hold",
+        "5",
+        "--switch-wait",
+        "5",
+        "--measured-window",
+        "--loader-diagnostic"
+      ],
+      "after": [
+        2400,
+        2408
+      ],
+      "purpose": "One global replacement/rollback window under unchanged HTTP/Redis bytes; actual syscall wall and response-gap observation, not an all-CPU pause or a compilation-throughput repeat",
+      "dry_run_returncode": 0
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261123-ext4-global-switch-gap-aot",
+        "--image",
+        "aot",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394",
+        "--workload-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--switch-rounds",
+        "1",
+        "--switch-hold",
+        "5",
+        "--switch-wait",
+        "5",
+        "--measured-window",
+        "--loader-diagnostic"
+      ],
+      "after": [
+        2400,
+        2408
+      ],
+      "purpose": "One global replacement/rollback window under unchanged HTTP/Redis bytes; actual syscall wall and response-gap observation, not an all-CPU pause or a compilation-throughput repeat",
+      "dry_run_returncode": 0
+    }
+  ],
+  "kernel": "c6426300d8",
+  "workload": "existing HTTP/Redis byte-checked switching observer",
+  "image_build": false
+}

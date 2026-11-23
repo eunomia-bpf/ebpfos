@@ -410,3 +410,27 @@ and pg_amcheck0;full ten-pair results remain pending. AOT two-cgroup2400
 is queued after both cohorts,with byte checks,exposed scope capture and an
 untimed actual-body observation in the same guest. Native2385/2390 records
 remain separate from these timing cohorts.
+
+## Completed AOT ten-pair cohort 2397
+
+AOT2397 finished twenty guest arms and ten alternating image/upstream pairs,
+all clean. Each upstream arm loads842 trusted programs and publishes/restores
+800 entries plus36 operation maps with zero transaction or pipeline errors.
+All80 phase byte checks,20 builds/ELF validations,20 pg_amcheck checks and60
+service workers complete0;the20 captured kernels have no BUG/Oops/OOM marker.
+The [paired report](paired-aot-2397/analysis.md) retains full receipts,
+per-arm validation,host/memory tables,all windows and all pair ranges.
+
+Median paired upstream/image ratios are build time1.007918,nginx throughput
+0.904079/p991.391724,Pg throughput0.964495/p991.031322. Redis SET/GET
+throughput ratios are0.996952/0.964708. Host contention remains substantial
+and differs per arm;no isolated implementation gain is inferred. Native2396
+is still running,so its ten-pair result remains pending.
+
+These compilation/services windows do not measure switching pause. Separate
+one-window Native/AOT global HTTP/Redis observations are prepared using the
+existing byte-checked observer and retained packages,after2400 and baseline
+IR compression2408. They report publication/detach syscall wall time and
+full-window response gaps,not an isolated all-CPU pause or new compilation
+performance pairs. ROS2 qualification2406/2407 is held unstarted until these
+priority1 observations finish;M10 remains held. All frozen parts stay built.

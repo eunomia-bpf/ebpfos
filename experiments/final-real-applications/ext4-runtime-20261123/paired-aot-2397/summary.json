@@ -1,0 +1,7 @@
+{
+  "windows": 20,
+  "pairs": 10,
+  "clean_pairs": 10,
+  "upstream_transactions": 10,
+  "scope": "All alternating pairs retained with host context; compilation/service cohorts have no switch-pause observer. Syscall wall and full switching-window response gaps, where present, are not isolated all-CPU pause measurements"
+}

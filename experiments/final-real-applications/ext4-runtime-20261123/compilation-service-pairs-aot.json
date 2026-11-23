@@ -573,7 +573,10 @@
     "workload": "unchanged compilation plus nginx/Redis/PostgreSQL"
   },
   "dry_run_returncode": 0,
-  "status": "running ten alternating compilation plus services pairs",
+  "status": "complete: ten pairs/twenty clean guest arms",
   "job": 2397,
-  "trial": "1795458729983351279"
+  "trial": "1795458729983351279",
+  "reader_job": 2409,
+  "reader_trial": "1795466118429240906",
+  "results": "paired-aot-2397"
 }

@@ -1,0 +1,11 @@
+image,cycle,variant,returncode,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,pipeline_bugs,trusted,verified
+aot,0,upstream,0,800,800,36,36,0,0,0,842,0
+aot,1,upstream,0,800,800,36,36,0,0,0,842,0
+aot,2,upstream,0,800,800,36,36,0,0,0,842,0
+aot,3,upstream,0,800,800,36,36,0,0,0,842,0
+aot,4,upstream,0,800,800,36,36,0,0,0,842,0
+aot,5,upstream,0,800,800,36,36,0,0,0,842,0
+aot,6,upstream,0,800,800,36,36,0,0,0,842,0
+aot,7,upstream,0,800,800,36,36,0,0,0,842,0
+aot,8,upstream,0,800,800,36,36,0,0,0,842,0
+aot,9,upstream,0,800,800,36,36,0,0,0,842,0
