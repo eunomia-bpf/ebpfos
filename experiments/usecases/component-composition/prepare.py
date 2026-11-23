@@ -378,6 +378,8 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
             if reuse_captured:
                 from tools.aot.outputs import share,restore_retained
                 captured=folder/'captured-source.bc'
+                if not captured.exists() and captured.with_name(captured.name+'.zst').exists():
+                    restore_retained([captured],folder/'captured-restoration',jobs=1)
                 if not captured.exists():
                     frontend=folder/'source.bc'
                     if not frontend.exists():restore_retained([frontend],folder/'captured-restoration',jobs=1)
@@ -738,6 +740,7 @@ def main():
         help='completed per-TU producer directory; retain its unused bitcode copies as zstd')
     parser.add_argument('--compress-records',type=Path,
         help='closed experiment records and data disks; retain their bytes as zstd')
+    parser.add_argument('--record-suffix',action='append',help='selected closed record formats to retain, such as .log; default all record formats')
     parser.add_argument('--compress-closed-tree',type=Path,
         help='retain every regular file of an unused completed launch payload as zstd')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
@@ -832,7 +835,7 @@ def main():
     if args.compress_identity_units or args.compress_unit_copies or args.compress_records or args.compress_closed_tree:
         from tools.aot.outputs import compress_retained
         root=args.compress_closed_tree or args.compress_records or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'
-        suffixes=('.img','.json','.yaml','.txt','.csv','.log','.d')if args.compress_records else('.bc',)
+        suffixes=tuple(args.record_suffix or ('.img','.json','.yaml','.txt','.csv','.log','.d'))if args.compress_records else('.bc',)
         paths=sorted(path for path in root.rglob('*') if (args.compress_closed_tree or path.suffix in suffixes) and path.is_file() and not path.is_symlink())
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
             scope=str(root),codec='zstd',workers=os.cpu_count() or 1)))

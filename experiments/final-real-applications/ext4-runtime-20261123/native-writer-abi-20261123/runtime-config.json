@@ -26,5 +26,9 @@
     "--loader-diagnostic"
   ],
   "after": 2444,
-  "purpose": "Focused real Redis AOF write-path qualification of the generic Source pointer-field entry repair; no full-component performance claim"
+  "purpose": "Focused real Redis AOF write-path qualification of the generic Source pointer-field entry repair; no full-component performance claim",
+  "job": 2445,
+  "trial": "1795473108526741070",
+  "dry_run_returncode": 0,
+  "status": "queued after2444"
 }

@@ -1,0 +1,26 @@
+{
+  "log_command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--compress-records",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/compiler-candidate",
+    "--record-suffix",
+    ".log",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-closed-logs-retention-20261123"
+  ],
+  "recompression_command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--recompress-root",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/compiler-candidate",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-fields-recompression-20261123"
+  ],
+  "after": 2444,
+  "raw_policy": "lossless retained data; no object or runtime-package change; logs selected alone so producer JSON inputs remain in place"
+}
