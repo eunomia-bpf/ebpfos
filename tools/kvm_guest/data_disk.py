@@ -76,8 +76,12 @@ def assemble(out, wine=False):
     archive=out/'wine-packages';archive.mkdir(exist_ok=True)
     if wine:
         with (out/'wine-download.log').open('a') as log:
-            subprocess.run(['apt-get','--download-only','--yes','--no-install-recommends',
-                '-o','Dir::Cache::archives='+str(archive.resolve()),'install','wine64'],stdout=log,stderr=subprocess.STDOUT,check=True)
+            command=['apt-get','--download-only','--yes','--no-install-recommends',
+                '-o','Dir::Cache::archives='+str(archive.resolve()),'install','wine64']
+            result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+            if result.returncode:
+                subprocess.run(['apt-get','update'],stdout=log,stderr=subprocess.STDOUT,check=True)
+                subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
         for deb in sorted(archive.glob('*.deb')):
             subprocess.run(['dpkg-deb','-x',str(deb),str(root)],check=True)
     source=root/'src/kernel-tools'
