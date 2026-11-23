@@ -306,3 +306,36 @@ claim follows. The existing optional observer now uses a short temporary
 socket directory;2390 is the separately dry-run retry with identical
 workload and target. Native ten-pair job2391 depends on retention2387;the
 AOT preparation preview is ready with7GiB estimate,awaiting actual space.
+
+The coordinator17:35 instruction fixes the deciding ext4 comparison to the
+same compilation plus services workload as2381. Queued network-only2391
+has been held before execution;its command remains recorded and is not a
+compilation comparison. The existing application controller now alternates
+image/upstream arms with its original libbpf build,nginx,Redis,PostgreSQL,
+warmups,client counts,guest memory and pinning. Native/AOT plans each have
+20 dry-run arms,with package publication in ten and the same compilation
+data disk and map_create holder in both variants. Actual image/upstream
+Native scripts also passed shell syntax generation. Neither paired job is
+submitted until the complete AOT qualification finishes. Large duplicated
+host receipt mirrors use gzip;the original full guest receipt remains raw.
+
+The seven AOT2349 failures are named in aot-zero-key-objects.csv:ext4_get_tree,
+pagecache_init,init_once.20843,ext4_register_sysfs,ext4_percpu_param_init,
+ext4_mb_add_groupinfo,ext4_es_register_shrinker. They import six distinct
+zero-size lock-key names (the percpu key appears in two objects). Native
+post-LTO formal records already show __percpu_counter_init_many.arg4,
+__init_rwsem.arg1/arg2,and __init_waitqueue_head.arg1/arg2 unused. The AOT
+preparation uses these generic unchanged-callee observations without Native
+entry projection. Actual AOT replay of all seven and full applications is
+still pending;Native success alone is not its verdict.
+
+Retention2392 preserved46128 closed old experiment records/data disks as
+zstd:10,798,213,975 to925,909,616 logical bytes;volume availability increased
+from52,668,993,536 to62,504,538,112 bytes during the job. The file-level
+original/retained paths and all codec counts are in retention-2392;no raw
+data was deleted. This root is separate from active ext4/NIC/workload inputs.
+At AOT2393 submission,used bytes were477,459,939,328 of539,980,652,544.
+The7GiB estimate leaves1,006,455,193 bytes below90percent. Job2393 depends
+on closed-IR recompression2387 and finished retention2392,then reuses the
+same34 captured frontends and692-component catalog in the same output
+directory. Native measured inputs stay in their retained replay directory.

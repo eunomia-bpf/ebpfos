@@ -63,5 +63,18 @@
     "selection": "all subsystem roots, not the largest holder"
   },
   "estimated_additional_bytes": 7516192768,
-  "basis": "2376 actual incremental growth 6750568448 bytes; begin only when recompression result leaves this below 90 percent"
+  "basis": "2376 actual incremental growth 6750568448 bytes; begin only when recompression result leaves this below 90 percent",
+  "job": 2393,
+  "trial": "1795456567555967493",
+  "after": [
+    2387,
+    2392
+  ],
+  "disk_before_submit": {
+    "total_bytes": 539980652544,
+    "used_bytes": 477459939328,
+    "available_bytes": 62503936000,
+    "estimated_additional_bytes": 7516192768,
+    "estimated_margin_under_90_percent_bytes": 1006455193
+  }
 }

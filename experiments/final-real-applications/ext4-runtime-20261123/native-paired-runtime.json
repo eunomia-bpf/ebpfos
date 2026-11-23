@@ -755,5 +755,7 @@
   "after": 2387,
   "scope": "different-upstream ext4 on one frozen Native image; ten alternating pairs; no inventory capture in timing arms",
   "job": 2391,
-  "trial": "1795455885798140029"
+  "trial": "1795455885798140029",
+  "status": "held in queue; not executed; HTTP/Redis-only command does not satisfy compilation-plus-services deciding cohort",
+  "replacement": "compilation-service-pairs-native.json"
 }
