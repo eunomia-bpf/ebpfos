@@ -47,6 +47,19 @@ int main(int argc,char **argv)try {
   std::map<std::string,unsigned> before;
   for(auto &function:*module)if(!function.isDeclaration())before[function.getName().str()]=function.arg_size();
   unsigned witnesses=ebpfos::native_set::sourceDeclarationDebug(*module);
+  // The original Source capture also retains selected definitions through a
+  // metadata-only C function-pointer witness. Its declaration remains in the
+  // function's DISubprogram; the witness address must not prevent LLVM from
+  // reproducing the image's unused-register elimination.
+  SmallVector<GlobalVariable *,8> definitions;
+  for(auto &global:module->globals())
+   if(global.getName().starts_with("__ebpfos_source_function_type_"))definitions.push_back(&global);
+  unsigned definitionWitnesses=0;
+  for(auto *global:definitions) {
+   removeFromUsedLists(*module,[&](Constant *entry){return entry->stripPointerCasts()==global;});
+   global->removeDeadConstantUsers();
+   if(global->use_empty()){global->eraseFromParent();++definitionWitnesses;}
+  }
   ModuleAnalysisManager analyses;DeadArgumentEliminationPass().run(*module,analyses);
   json::Array changed;
   for(auto &function:*module)if(auto found=before.find(function.getName().str());found!=before.end()&&found->second!=function.arg_size())
@@ -54,7 +67,8 @@ int main(int argc,char **argv)try {
     {"before",found->second},{"after",function.arg_size()}});
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 1;
   WriteBitcodeToFile(*module,output);
-  report(argv[4],json::Object{{"source_witnesses_consumed",witnesses},{"changed_functions",std::move(changed)}});
+  report(argv[4],json::Object{{"source_witnesses_consumed",witnesses},
+    {"source_definition_witnesses_consumed",definitionWitnesses},{"changed_functions",std::move(changed)}});
   return 0;
  }
  if(read) {
