@@ -879,6 +879,43 @@ exit "$status"
 '''
 
 
+def operations_update_trace(tree, image):
+    """Observe the unchanged update path in an untimed diagnostic guest."""
+    from tools.aot.tasks import struct_members
+    from runtime.measure.native_trace import capture_start, capture_end
+    offsets = struct_members(tree/'inputs'/(image+'.vmlinux'),
+        dict(bpf_map=['map_type', 'key_size', 'value_size'],
+             ebpfos_operations=['original', 'fields', 'field_count']))
+    fields = ' '.join(name+'=+'+str(offset)+'($arg1):u32' for name, offset in
+        ((name, offsets['bpf_map.'+name]) for name in ('map_type','key_size','value_size')))
+    probes = [
+        ('sys_update', 'map_update_elem attr=$arg1:x64 fd=+0($arg1):u32 key=+8($arg1):x64 value=+16($arg1):x64 flags=+24($arg1):x64'),
+        ('update_value', 'bpf_map_update_value map=$arg1:x64 '+fields+' fd184=+184($arg4):u64'),
+        ('operations', 'bpf_operations_update map=$arg1:x64 key=$arg2:x64 value=$arg3:x64 flags=$arg4:x64 fd184=+184($arg3):u64 count=+'
+            +str(offsets['ebpfos_operations.field_count'])+'($arg1):u32 original=+'
+            +str(offsets['ebpfos_operations.original'])+'($arg1):x64'),
+        ('program', '__bpf_prog_get fd=$arg1:u32'),
+        ('native_read', 'ebpfos_ptview_read_native from=$arg2:x64 size=$arg3:u64')]
+    returns = [('sys_update','map_update_elem'),('update_value','bpf_map_update_value'),
+        ('operations','bpf_operations_update'),('program','__bpf_prog_get'),
+        ('native_read','ebpfos_ptview_read_native'),('method','bpf_method_program_address')]
+    lines = ['trace_root=/sys/kernel/tracing', '/bin/busybox mkdir -p "$trace_root"',
+        '[ -e "$trace_root/kprobe_events" ] || /bin/busybox mount -t tracefs tracefs "$trace_root"',
+        'echo 0 > "$trace_root/tracing_on"']
+    events = []
+    for kind, rows in [('p', probes), ('r', returns)]:
+        for name, function in rows:
+            event = name+('_ret' if kind == 'r' else '')
+            definition = kind+':case4/'+event+' '+function+(' result=$retval:s64' if kind == 'r' else '')
+            lines += ['printf "%s\\n" '+shlex.quote(definition)+' >> "$trace_root/kprobe_events" 2>> /output/operations-probe.stderr',
+                      'echo "$? '+event+'" >> /output/operations-probe.rc']
+            events.append('case4/'+event)
+    # Diagnostics report setup failures rather than changing the application.
+    start = 'set +e\n'+'\n'.join(lines)+'\n'+capture_start(events)+'set -e\n'
+    stop = capture_end('operations-update')
+    return start+"trap "+shlex.quote(stop)+" EXIT\n"
+
+
 def switch_workload(a, execute=False):
     """Parallel existing workloads and a mid-run existing-loader lifecycle.
 
@@ -1112,6 +1149,9 @@ echo done > /output/done
 dmesg > /output/dmesg
 exit "$status"
 '''
+    if a.operations_trace:
+        script = script.replace('set +e\n'+publication,
+            operations_update_trace(a.tree, a.image)+'set +e\n'+publication, 1)
     script = with_map_create_version(a, out, files, script)
     path = out/'launch.sh'
     path.write_text(script)
@@ -1394,6 +1434,8 @@ def main():
                    help='host evidence output or approved component-version directory')
     p.add_argument('--map-create-package', type=Path,
                    help='prepared native/aot package held globally while case4 runs')
+    p.add_argument('--operations-trace', action='store_true',
+                   help='untimed diagnostic: record native update-path entry/return events')
     p.add_argument('--switch-bind-image', action='store_true',
                    help='bind a newly prepared component to this image and emit its operations-only package')
     p.add_argument('--switch-current', action='store_true',

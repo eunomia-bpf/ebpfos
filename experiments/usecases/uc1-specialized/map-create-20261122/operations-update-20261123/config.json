@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--run",
+    "20261123-case4-update-trace-native",
+    "--image",
+    "native",
+    "--switch-objects",
+    "--switch-probe-file",
+    "/tmp/nginx/html/index.html",
+    "--switch-probe-peer-file",
+    "/tmp/nginx/html/same-filesystem-peer.txt",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261123-case4-current-entry-native/operations",
+    "--switch-observer",
+    "/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
+    "--switch-probe-peer-same-filesystem",
+    "--operations-trace",
+    "switch-run"
+  ],
+  "dry_run_returncode": 0,
+  "dry_run_log": "results/dry-case4-operations-trace-20261123.log",
+  "scope": "Untimed Native real-application diagnostic of actual existing syscall/update/program-FD path; same current operation package and fixed map_create, retained observer. No rebuild."
+}
