@@ -277,6 +277,7 @@ class MeasurementIOAssertions:
                 self.assertEqual(emit.call_args.args, (out, 'functions', []))
 
     def _application_image_contracts(self):
+        import gzip
         from importlib import import_module
         from types import SimpleNamespace
         from runtime.link.components import Components
