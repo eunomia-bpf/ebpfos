@@ -1,0 +1,27 @@
+{
+  "question": "Does direct-root discovery match every field of the retained full-catalog subsystem selection?",
+  "build_job": {
+    "job": "2044",
+    "receipt": "/workspaces/store/queue/job-2044/trials/1795410110553551020/receipt.json"
+  },
+  "control": {
+    "command": [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--source-prefix",
+      "/drivers/net/virtio_net.c",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/subsystem-discovery-20261123/virtio-net",
+      "--reader",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/link-units",
+      "--discover-only"
+    ],
+    "reference": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
+    "source_functions": 115,
+    "reference_components": 59
+  },
+  "old_job_2025": "kept running until exact component comparison passes",
+  "scope": "Only the host discovery reader is updated for the explicit2026-11-23 parallel-discovery request; image, Native and other compiler tools stay kept."
+}

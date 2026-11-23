@@ -130,6 +130,32 @@ def report(catalog, out, *, facts=None, image='pre-job-224 isolation image'):
     print(json.dumps(dict(profile=profile, totals={s: dict(v) for s, v in totals.items()})), flush=True)
 
 
+def compare_catalogs(reference, candidate, out):
+    """Finite comparison requested before replacing the running discovery."""
+    from runtime.link.components import Components
+    from tools.common import thread_map
+    left = {row['id']: row for row in Components.open(reference).list()}
+    right = {row['id']: row for row in Components.open(candidate).list()}
+    def one(name):
+        old, new = left.get(name), right.get(name)
+        keys = sorted(set(old or {}) | set(new or {}))
+        changed = [key for key in keys if (old or {}).get(key) != (new or {}).get(key)]
+        return dict(component=name, reference=int(old is not None), candidate=int(new is not None),
+                    identical=int(old == new), changed_fields=';'.join(changed))
+    with thread_map(one, sorted(set(left) | set(right))) as results:
+        rows = list(results)
+    out.mkdir(parents=True, exist_ok=True)
+    with (out/'comparison.csv').open('w') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['component','reference','candidate','identical','changed_fields'])
+        writer.writeheader();writer.writerows(rows)
+    summary = dict(reference=str(reference), candidate=str(candidate), reference_components=len(left),
+        candidate_components=len(right), identical=sum(row['identical'] for row in rows),
+        different=sum(not row['identical'] for row in rows),
+        scope='Every component JSON field compared, including complete members, private copies, entries and operation bindings; no digest or new admission policy.')
+    (out/'comparison.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -137,7 +163,16 @@ def main():
     source.add_argument('--facts', type=Path)
     parser.add_argument('--image', default='pre-job-224 isolation image')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--compare-catalog', type=Path, help='compare every component field to --catalog')
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.dry_run:
+        print(json.dumps(dict(catalog=str(args.catalog), candidate=str(args.compare_catalog),
+            out=str(args.out), guest=False, build=False)))
+        return
+    if args.compare_catalog:
+        compare_catalogs(args.catalog, args.compare_catalog, args.out)
+        return
     report(args.catalog, args.out, facts=args.facts, image=args.image)
 
 
