@@ -1103,6 +1103,11 @@ echo "$request_status" > /output/request-choices.rc
 '''
         hold=hold.replace('/bin/busybox sleep 1',request+'/bin/busybox sleep 1')
     if a.jit_witness:
+        if a.jit_subprograms:
+            files['host-contention.py']=ROOT/'runtime/measure/host_contention.py'
+            query='''/usr/bin/python3.12 /host-contention.py --guest-jit-details --program-id "$(/bin/busybox awk -F '\t' -v target=@FUNCTION@ '$1 == "jit" && $2 == target { print $3; exit }' /output/publication.stdout)" > /output/jit-subprograms.json
+'''.replace('@FUNCTION@',shlex.quote(a.witness_function))
+            hold=hold.replace('set -eu\n','set -eu\n'+query,1)
         hold=hold.replace('set -eu\n','set -eu\n'+JIT_BEGIN.replace(
             '@WITNESS_FUNCTION@',shlex.quote(a.witness_function)).replace(
             '/output/database.txt','/output/publication.stdout'),1)+JIT_END
@@ -1680,6 +1685,8 @@ def main():
                    help='witness: normal proof through the existing exporter, no publication')
     p.add_argument('--witness-function', default='filemap_fault',
                    help='original prepared function to observe in the untimed JIT witness')
+    p.add_argument('--jit-subprograms',action='store_true',
+                   help='retain actual BPF program info, JIT subprogram addresses and BTF in the witness guest')
     observation = p.add_mutually_exclusive_group()
     observation.add_argument('--profile-kernel', action='store_true',
                              help='diagnostic: sample an overlap prefix via the existing QMP sampler')

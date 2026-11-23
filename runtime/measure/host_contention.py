@@ -13,7 +13,7 @@ def trace_lossless(statistics):
     return retained_trace_lossless(statistics)
 
 
-def guest_program_snapshot():
+def guest_program_snapshot(program_id=None, jit_details=False):
     """Read upstream BPF program run counters; this neither loads nor executes code."""
     import ctypes as C
     import errno
@@ -46,6 +46,8 @@ def guest_program_snapshot():
                 errors.append(dict(operation='get_next_id',errno=C.get_errno()))
             break
         current = struct.unpack_from('I',cursor.raw,4)[0]
+        if program_id is not None and current!=program_id:
+            continue
         request = C.create_string_buffer(struct.pack('III',current,0,0),12)
         fd = call(13,request)
         if fd < 0:
@@ -57,8 +59,38 @@ def guest_program_snapshot():
             if call(15,request) < 0:
                 errors.append(dict(operation='get_info',id=current,errno=C.get_errno()))
             else:
-                records.append(dict(id=info.id,name=info.name.decode(errors='replace'),
-                    type=info.type,btf_id=info.btf_id,run_cnt=info.run_cnt,run_time_ns=info.run_time_ns))
+                row=dict(id=info.id,name=info.name.decode(errors='replace'),
+                    type=info.type,btf_id=info.btf_id,run_cnt=info.run_cnt,run_time_ns=info.run_time_ns)
+                if jit_details:
+                    addresses=(C.c_uint64*info.nr_ksyms)()
+                    lengths=(C.c_uint32*info.nr_func_lens)()
+                    functions=C.create_string_buffer(info.nr_func_info*info.func_info_rec_size)
+                    info.ksyms=C.addressof(addresses);info.func_lens=C.addressof(lengths)
+                    info.func_info=C.addressof(functions)
+                    if call(15,request)<0:
+                        row['jit_info_error']=C.get_errno()
+                    else:
+                        row.update(jited_ksyms=list(addresses),jited_func_lens=list(lengths),
+                            func_info=functions.raw.hex(),func_info_record_size=info.func_info_rec_size,
+                            func_info_count=info.nr_func_info)
+                    if info.btf_id:
+                        btf_request=C.create_string_buffer(struct.pack('III',info.btf_id,0,0),12)
+                        btf_fd=call(19,btf_request)
+                        if btf_fd<0:row['btf_info_error']=C.get_errno()
+                        else:
+                            try:
+                                class BTFInfo(C.Structure):
+                                    _fields_=[('data',C.c_uint64),('size',C.c_uint32),('id',C.c_uint32),
+                                              ('name',C.c_uint64),('name_len',C.c_uint32),('kernel',C.c_uint32)]
+                                btf=BTFInfo()
+                                query=C.create_string_buffer(struct.pack('IIQ',btf_fd,C.sizeof(btf),C.addressof(btf)),16)
+                                if call(15,query)<0:row['btf_info_error']=C.get_errno()
+                                else:
+                                    data=C.create_string_buffer(btf.size);btf.data=C.addressof(data)
+                                    if call(15,query)<0:row['btf_info_error']=C.get_errno()
+                                    else:row['btf']=data.raw[:btf.size].hex()
+                            finally:os.close(btf_fd)
+                records.append(row)
         finally:
             os.close(fd)
     return dict(monotonic_ns=time.monotonic_ns(),programs=records,errors=errors,
@@ -599,11 +631,15 @@ if __name__ == '__main__':
     parser.add_argument('--cohort', type=Path, action='append')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--guest-bpf-stats', action='store_true')
+    parser.add_argument('--guest-jit-details',action='store_true')
+    parser.add_argument('--program-id',type=int)
     parser.add_argument('--definitions', type=Path)
     parser.add_argument('--stop-file', type=Path)
     parser.add_argument('--interval', type=float, default=1)
     args = parser.parse_args()
-    if args.guest_bpf_stats:
+    if args.guest_jit_details:
+        print(json.dumps(guest_program_snapshot(args.program_id,jit_details=True)))
+    elif args.guest_bpf_stats:
         sample_guest_programs(args.definitions,args.stop_file,args.interval)
     else:
         print(json.dumps(dict(rows=cohort_table(args.cohort, args.output),
