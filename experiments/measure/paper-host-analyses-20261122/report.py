@@ -897,7 +897,9 @@ def component_application_results(out,tree,manifest):
             http_continuity_failures=clients['http_continuity_failures']),missing
     with thread_map(arm,arms)as values:results=list(values)
     for name,index in (('publications',0),('unpublished',1),('applications',2),('memory',4)):
-        write_csv(out/(name+'.csv'),[row for result in results for row in result[index]])
+        rows=[row for result in results for row in result[index]]
+        fields=['image','run','target','object','program','load_error','binding','publication']if name=='unpublished'and not rows else None
+        write_csv(out/(name+'.csv'),rows,fields=fields)
     write_csv(out/'host.csv',[result[3]for result in results])
     write_csv(out/'integrity.csv',[result[5]for result in results])
     return dict(arms=len(results),missing_extra_files=[p for result in results for p in result[6]],
