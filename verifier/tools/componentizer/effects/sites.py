@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import struct
 import sys
@@ -87,10 +88,33 @@ def unique_input_names(plan):
     Path(plan['origins']).write_text(json.dumps(origins, indent=2) + '\n')
 
 
+def replay_requests(config, tree, image):
+    requests = config.get('requests', [])
+    selection = None
+    if config.get('retained_plan'):
+        path = Path(config['retained_plan'].replace('{tree}', str(tree)))
+        selection = read(path)
+        helper = Path(__file__).resolve().parents[4] / 'experiments/usecases/uc2-agent-self-change/real-bugs/recover.py'
+        # Reuse only the existing data-selection function. Its main recovery,
+        # projection and producer entry points are never invoked.
+        requests = runpy.run_path(str(helper))['retained_load_requests'](selection)
+        for request in requests:
+            request.update(id='fix/%s/%s' % (request['pair'], request['variant']), family='real-fix')
+        for request in requests:
+            originals = [old for old in requests if old['version'] == 'old' and old['pair'] == request['pair']
+                         and Path(old['variant']).parent == Path(request['variant']).parent]
+            request['baseline'] = (request['id'] if request['version'] == 'old' else
+                                   originals[0]['id'] if len(originals) == 1 else 'unresolved-original/' + str(request['pair']))
+    return ([dict(item, files=item['files'].replace('{tree}', str(tree)).replace('{image}', image))
+             for item in requests], selection)
+
+
 def replay(config, tree, out, image, *, dry_run=False):
     """Data-only plan selection followed by unchanged export --verify-only."""
-    requests = [dict(item, files=item['files'].replace('{tree}', str(tree)).replace('{image}', image))
-                for item in config['requests']]
+    requests, selection = replay_requests(config, tree, image)
+    unavailable = [dict(request, status='inputs_unavailable', missing_record=request['files'])
+                   for request in requests if not Path(request['files']).is_file()]
+    requests = [request for request in requests if Path(request['files']).is_file()]
     try:
         plans = combine_load_files(requests, out / image / 'inputs', dry_run=dry_run)
     except OSError as error:
@@ -120,8 +144,10 @@ def replay(config, tree, out, image, *, dry_run=False):
                 record['returncode'] = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
         commands.append(record)
     result = dict(image=image, plans=commands, dry_run=dry_run, build=False, producer=False,
+                  unavailable=unavailable, retained_selection=selection,
                   boundary='same retained objects; normal verify-only requests, no program execution')
     if not dry_run:
+        (out / image).mkdir(parents=True, exist_ok=True)
         (out / image / 'replay.json').write_text(json.dumps(result, indent=2) + '\n')
     return result
 

@@ -1,5 +1,34 @@
 # Retained site replay handoff
 
+Follow-up item19(b)/(c), after the published review-1185:
+
+Run the existing original-self population on phobos with no guest replay:
+```
+python3 -m verifier.tools.componentizer.effects.obligations --config experiments/obligations/site-provenance-20261123/self-config.json --out results/site-original-self
+```
+This reads1971's existing2098 diagnostic rows and batch files.json maps and
+the unchanged ELF/BTF on both sides. It tests original-site inheritance
+reflexivity, not independent Linux safety. Export versions.csv/report.json,
+job/trial/image metadata and zero build counts through Git. Keep normal
+controls distinct from the nine incomplete verbose histories.
+
+For the seven legitimate changed entries plus originals, change the replay
+command's --config to legitimate-config.json and use a separate raw output
+root. Run both image arms, with --dry-run first. The {image} map_create path
+is selected as data. Record unavailable maps precisely and continue other
+families; no package is generated to supply a missing map.
+
+For all retained real fixes, use real-fixes-config.json in the same replay
+command. It reuses recover.py's retained_load_requests function only, assigns
+each TU variant a distinct ID, and matches old/new within pair and parent
+variant. Ambiguous original selection stays explicit. Its replay.json also
+retains every requested half, including absent packages. Run the Native
+verify-only arm first, matching1942; the source comparison is independent of
+executing either version. Export origins, exact buffers/BTF, full logs and
+the retained plan. Raw import failures, ordinary refusals, ENOSPC and missing
+halves remain distinct. Source-fix diffs and emitted-note deltas are read on
+VERIFY. Every job records CC/LD/AR0/0/0 and an existing CLI/make-n preview.
+
 Item19 step1 selects the original and all five retained filemap_get_entry
 packages through existing combine_load_files. It preserves object/frame paths
 and groups different field-authority sidecars separately. Object bytes/BTF

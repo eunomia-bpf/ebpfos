@@ -1,0 +1,5 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "retained_plan": "{tree}/raw/real-fixes-retained-plan-20261122.json",
+  "method": "Reuse recover.retained_load_requests only; existing old/new maps, verify-only log15 with exact buffer capture. No recovery, producer, projection or compilation."
+}
