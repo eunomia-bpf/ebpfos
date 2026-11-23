@@ -844,3 +844,13 @@ retired while preserving IR, frozen tools, images and raw results. The
 records the same-inode control and the retirement receipt.
 
 The [runtime-pack correction](../../experiments/aot/liveaot/current-rungs/analysis.md#retained-memory-by-phase-and-compact-runtime-objects) removes DWARF only from the final packed runtime copy with LLVM objcopy; original compiler/Native/source-copy evidence remains retained. The [November5 retained-component recurrence](../../experiments/aot/runtime-rungs/retained-components/analysis.md#packed-runtime-delivery-from-completed-composition-2026-11-05) also requires the component producer to use that existing packing path and to publish its runtime-file closure: walking a preparation directory delivers stale raw objects and compiler inputs as well. Focused host and finite global KVM checks pass; the complete guest then exposes a separate extern-section failure before publication. Test the actual loader and cache migration, and compare repeated ELF sections with their link-order targets rather than collapsing them by name. Sampled RSS, kill-instant RSS, configured guest RAM and allocated backing-file bytes are different quantities; missing full-run peaks stay unknown.
+
+The November23 component preparation compressed files based on a misleading
+filename: entries.json referenced package.bc, while the selection assumed
+load.bc was the consumer input. All 2,605 referenced package files were restored
+from their retained zstd bytes, then only unreferenced load IR and unbound object
+copies were compressed. Read each actual load_ir/ir and runtime-file reference
+before choosing intermediates. The corrected reports retain before/after bytes,
+volume space and the original mistaken selection; concurrent writers explain
+why volume-space changes differ from per-file changes. See
+[retention results](../../experiments/final-real-applications/retention-20261123/analysis.md).

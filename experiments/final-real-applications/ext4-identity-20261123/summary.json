@@ -1,0 +1,14 @@
+{
+  "controls": 2,
+  "current": {
+    "control": "repaired",
+    "components": 692,
+    "composed": 618,
+    "producer_failures": 74,
+    "estimated_incremental_bytes": 8589934592,
+    "available_before": 67302002688,
+    "available_after": 89315528704,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/identity/identity-result.json"
+  },
+  "scope": "Image release through the candidate selection/frontend and unchanged composition comparisons. Residual identity refusals are candidate-path issues; they are not evidence of an upstream release difference."
+}

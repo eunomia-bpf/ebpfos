@@ -567,16 +567,19 @@ def component_preparation_results(out, tree, run):
     prepared=json.loads((root/'preparation.json').read_text())
     rows=[];failures=[]
     for version,record in prepared['versions'].items():
+        producer_failures=record.get('producer_failures')
+        if producer_failures is None:
+            producer_failures=json.loads((root/('compiler-'+version)/'producer-failures.json').read_text())
         rows.append(dict(version=version,components=len(prepared['components']),entries=record['entries'],
             objects=record['objects'],code_bytes=record['code_bytes'],native=len(record['native']),
-            producer_failures=len(record['producer_failures']),package=record['package']))
+            producer_failures=len(producer_failures),package=record['package']))
         def failure(item):
             path=Path(item['logs'])/'compose.log'
             text=path.read_text() if path.exists() else item['reason']
             lines=[line for line in text.splitlines() if 'mismatch' in line or 'missing' in line or 'error:' in line]
             return dict(version=version,component=item['component'],members=len(item['members']),
                 stage=item['stage'],diagnostic=lines[-1] if lines else text[-500:].strip(),raw=str(path))
-        with thread_map(failure,record['producer_failures']) as values:
+        with thread_map(failure,producer_failures) as values:
             failures.extend(values)
     write_csv(out/'results.csv',rows);write_csv(out/'failures.csv',failures)
     classified=Counter((r['version'],r['diagnostic']) for r in failures)

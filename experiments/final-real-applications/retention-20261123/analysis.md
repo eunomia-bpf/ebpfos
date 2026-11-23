@@ -1,0 +1,18 @@
+# Component preparation storage
+
+Question: can the retained component inputs and raw evidence fit below the requested 90% volume use before another preparation?
+
+Jobs 2162/2167/2168/2169 operate on completed ext4 and loop intermediates with 24 parallel workers and libzstd. results.csv and the four original JSON records give exact file and volume sizes. Compression retains the original bytes as .zst representations; runtime files and recorded consumer inputs stay readable in place. Private copies of unbound objects are compressed; bound runtime objects remain unchanged. New producer copies of the same unbound object use the existing shared-file helper.
+
+| Action | Files | Before bytes | After bytes |
+|---|---:|---:|---:|
+| Initial intermediates, 2162 | 6,690 | 24,845,467,684 | 9,973,889,875 |
+| Unbound object copies, 2167 | 5,210 | 28,361,209,792 | 4,795,944,308 |
+| Restore referenced package IR, 2168 | 2,605 | 4,240,702,342 | 10,540,100,684 |
+| Unreferenced load IR, 2169 | 2,605 | 10,539,299,332 | 4,240,281,494 |
+
+The first selection incorrectly assumed the filename load.bc identified the consumer input; entries.json actually records package.bc. All 2,605 referenced IR files were restored before consumers, and the selection now reads actual load_ir/ir references before compressing unused files. Raw bytes remain recoverable throughout. This mistake and correction are part of the result.
+
+Available volume space moves from 55,588,978,688 bytes before 2162 to 90,803,093,504 after 2169, about 84% use. Other jobs write concurrently, so per-file byte changes are exact while volume changes include those writers. The identity control estimates 8 GiB additional space from the old preparations; actual retained identity output was about 3.12 GB. Actual ext4 rerun 2173 estimates 30 GiB with baseline reuse, starts at about 84% use, and records before/after disk values. A later preparation is sized again from its retained predecessor before submission.
+
+Conclusion: compressing unused evidence and preserving actual consumer references restores room for the next preparation. No raw evidence is deleted.

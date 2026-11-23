@@ -263,12 +263,17 @@ def main(argv=None):
     parser.add_argument("--checker", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--dry-run", action="store_true", help="show report inputs, creating no report")
     args = parser.parse_args(argv)
     config = json.loads(args.config.read_text()) if args.config else {}
     if args.config and not any(key in config for key in ("binding_reports", "site_review")) and (not args.reader or not args.checker):
         parser.error("--config requires --reader and --checker")
     if args.package and not args.state:
         parser.error("--package requires --state")
+    if args.dry_run:
+        print(json.dumps(dict(report_only=True, config=str(args.config), package=str(args.package),
+                              out=str(args.out), inputs=config, guest=False, build=False)))
+        return 0
     args.out.mkdir(parents=True, exist_ok=True)
     number = 0
     while True:

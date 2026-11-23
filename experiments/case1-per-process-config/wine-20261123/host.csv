@@ -1,0 +1,9 @@
+image,arm,host_load1_max,host_samples,host_window_seconds,vcpu_wait_ms
+native,machine-off,2.81,6,5.527113814,627.842519
+native,machine-on,4.63,10,10.01361929,5012.144684
+native,process-on,2.81,6,5.539029573,563.040995
+native,process-on-cgroup,4.4,10,10.021728686,4554.560973
+aot,machine-off,4.96,9,9.010754067,3900.917509
+aot,machine-on,5.26,11,10.522405667,3443.170768
+aot,process-on,4.79,12,12.025505874,6411.605287
+aot,process-on-cgroup,4.69,13,13.517475533,7911.049377

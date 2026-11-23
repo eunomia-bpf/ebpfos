@@ -1,0 +1,3 @@
+control,components,composed,producer_failures,estimated_incremental_bytes,available_before,available_after,raw
+before-0,692,433,259,8589934592,70446714880,67322191872,/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/identity/previous-results/1795420716746162874/identity-result.json.gz
+repaired,692,618,74,8589934592,67302002688,89315528704,/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/identity/identity-result.json

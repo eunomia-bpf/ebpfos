@@ -1,0 +1,8 @@
+{
+  "boots": 8,
+  "workers": 16,
+  "matched_values": 16384,
+  "operation_errors": 0,
+  "low_mapping_success": 8,
+  "scope": "Prebuilt Wine64 registry import/query on private prefix overlays of one initialized data template. Low-address mmap is a separate probe; this is not a 16-bit application compatibility result."
+}

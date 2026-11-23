@@ -1,0 +1,17 @@
+image,arm,phase,MemTotal,MemAvailable,Slab
+native,machine-off,meminfo-after-apps,2039824,1214520,15352
+native,machine-off,meminfo-before-apps,2039824,1951660,6336
+native,machine-on,meminfo-after-apps,2039824,1207712,15328
+native,machine-on,meminfo-before-apps,2039824,1936768,6228
+native,process-on,meminfo-after-apps,2039824,1193000,15516
+native,process-on,meminfo-before-apps,2039824,1937620,6344
+native,process-on-cgroup,meminfo-after-apps,2039824,1210492,15704
+native,process-on-cgroup,meminfo-before-apps,2039824,1950896,6236
+aot,machine-off,meminfo-after-apps,2024696,1190568,15316
+aot,machine-off,meminfo-before-apps,2024696,1920400,6344
+aot,machine-on,meminfo-after-apps,2024696,1198292,15516
+aot,machine-on,meminfo-before-apps,2024696,1920644,6336
+aot,process-on,meminfo-after-apps,2024696,1195008,15516
+aot,process-on,meminfo-before-apps,2024696,1920304,6288
+aot,process-on-cgroup,meminfo-after-apps,2024696,1198456,15524
+aot,process-on-cgroup,meminfo-before-apps,2024696,1920092,6384
