@@ -422,13 +422,26 @@ echo $? > /output/stress.rc
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
     script = script.replace('@MANAGER@', manager)
+    witness=config.get('witness_function')
+    if witness:
+        from importlib import import_module
+        case=import_module('experiments.usecases.uc1-specialized.application_cases')
+        begin=case.JIT_BEGIN.replace('@WITNESS_FUNCTION@',shlex.quote(witness)).replace(
+            '/output/database.txt','/output/controller-manager.txt')
+        script=script.replace(' echo CASE_REALTIME_START',begin+'\n echo CASE_REALTIME_START')
+        script=script.replace(' echo CASE_REALTIME_END',' echo CASE_REALTIME_END\n'+case.JIT_END)
     if prepare_only:
         subprocess.run(['sh','-n'],input=script,text=True,check=True)
         (output/'launch.sh').write_text(script)
         return dict(prepared=str(output),files=len(files),guest=False,compile=False)
-    execute(tree, output, image, config, 2, files, script,
-            timeout_seconds=config.get('timeout_seconds', 90),
-            host_scheduler_trace=host_scheduler_trace)
+    def boot(extra=(),callback=None):
+        observed=dict(config)
+        observed['extra_qemu_args']=list(config.get('extra_qemu_args',()))+list(extra)
+        execute(tree, output, image, observed, 2, files, script,
+                timeout_seconds=config.get('timeout_seconds', 90),
+                host_scheduler_trace=host_scheduler_trace,serial_observer=callback)
+    if witness:case.observed_jit_boot(tree,image,output,boot,None)
+    else:boot()
     metrics = ros2_metrics(output, image)
     metrics['contention'] = json.loads((output/'contention.json').read_text())
     metrics['commands_completed'] = all(status == 0 for status in metrics['statuses'].values())
@@ -590,6 +603,7 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
     parser.add_argument('--loop-mode', choices=('shared', 'process'), default='process')
+    parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
@@ -609,6 +623,7 @@ def main():
     config = json.loads(config_path.read_text())
     if args.loop_package:
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
+    if args.witness_function:config['witness_function']=args.witness_function
     if args.dry_run:
         if args.phase.startswith('ros2-'):
             print(json.dumps(collect_ros2(args.tree,args.applications,raw/'preview',args.pilot_image,config,
