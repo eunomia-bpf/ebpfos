@@ -1,0 +1,80 @@
+[
+  {
+    "image": "native",
+    "origins": "batch-00/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-00/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-00/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-01/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-01/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-01/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-02/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-02/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-02/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-03/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-03/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-03/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-04/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-04/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-04/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-05/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-05/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-05/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-06/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-06/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-06/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-07/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-07/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-07/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-08/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-08/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-08/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-09/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-09/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-09/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-10/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-10/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-10/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-11/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-11/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-11/native/load-000/guest/run/verbose"
+  },
+  {
+    "image": "native",
+    "origins": "batch-12/native/inputs/plan-000/origins.json.gz",
+    "verdicts": "batch-12/native/load-000/verdict/verifications.json.gz",
+    "captures": "batch-12/native/load-000/guest/run/verbose"
+  }
+]

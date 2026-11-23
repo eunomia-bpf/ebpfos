@@ -1,0 +1,359 @@
+[
+  {
+    "job": 2261,
+    "trial": "1795432541276325608",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-00.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-00",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2261/trials/1795432541276325608/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2262,
+    "trial": "1795432542196725015",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-01.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-01",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2262/trials/1795432542196725015/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2263,
+    "trial": "1795432543099038002",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-02.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-02",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2263/trials/1795432543099038002/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2264,
+    "trial": "1795432544025177333",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-03.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-03",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2264/trials/1795432544025177333/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2265,
+    "trial": "1795432544923664980",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-04.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-04",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2265/trials/1795432544923664980/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2266,
+    "trial": "1795432545834848496",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-05.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-05",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2266/trials/1795432545834848496/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2267,
+    "trial": "1795432546744996505",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-06.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-06",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2267/trials/1795432546744996505/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2268,
+    "trial": "1795432547838920414",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-07.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-07",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2268/trials/1795432547838920414/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2269,
+    "trial": "1795432548764180245",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-08.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-08",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2269/trials/1795432548764180245/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2270,
+    "trial": "1795432549690495075",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-09.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-09",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2270/trials/1795432549690495075/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2271,
+    "trial": "1795432550594513059",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-10.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-10",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2271/trials/1795432550594513059/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2272,
+    "trial": "1795432551509167075",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-11.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-11",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2272/trials/1795432551509167075/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2273,
+    "trial": "1795432552502261293",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/batch-12.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-real-fixes-oom-split-20261123/batch-12",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2273/trials/1795432552502261293/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2274,
+    "trial": "1795432565198606108",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.obligations",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/self-config.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123"
+    ],
+    "memory_reference_gib": 8.0,
+    "request": "/workspaces/store/queue/job-2274/trials/1795432565198606108/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 2275,
+    "trial": "1795432566155810650",
+    "source_commit": "f468fcc76af4174e6206d73bbca4e9957326b70b",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/obligations/site-provenance-20261123/oom-split-20261123/provider.json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/site-inet-provider-20261123",
+      "--image",
+      "native"
+    ],
+    "memory_reference_gib": 12.0,
+    "request": "/workspaces/store/queue/job-2275/trials/1795432566155810650/request.json",
+    "worker_build_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  }
+]

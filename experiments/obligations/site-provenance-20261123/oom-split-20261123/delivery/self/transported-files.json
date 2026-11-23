@@ -1,0 +1,608 @@
+[
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/protocol_events.csv",
+    "transport": "run-0/protocol_events.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795631972
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/writes.csv",
+    "transport": "run-0/writes.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795547136
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/return_views.csv",
+    "transport": "run-0/return_views.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795605476
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/report.json",
+    "transport": "run-0/report.json.gz",
+    "bytes": 1381723,
+    "mtime_ns": 1795432569770824168
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/finding_causes.csv",
+    "transport": "run-0/finding_causes.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795377350
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/versions.csv",
+    "transport": "run-0/versions.csv.gz",
+    "bytes": 720729,
+    "mtime_ns": 1795432569794907870
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/sites.csv",
+    "transport": "run-0/sites.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795515320
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/stack_reads.csv",
+    "transport": "run-0/stack_reads.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795576369
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/fix_note_deltas.csv",
+    "transport": "run-0/fix_note_deltas.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795421243
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/reached_sources.csv",
+    "transport": "run-0/reached_sources.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795686689
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-original-self-regression-20261123/run-0/protocol_witnesses.csv",
+    "transport": "run-0/protocol_witnesses.csv.gz",
+    "bytes": 9,
+    "mtime_ns": 1795432569795659276
+  },
+  {
+    "source": "/workspaces/store/queue/job-2261/trials/1795432541276325608/worker.log",
+    "transport": "queue/2261/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432546543400943
+  },
+  {
+    "source": "/workspaces/store/queue/job-2261/trials/1795432541276325608/request.json",
+    "transport": "queue/2261/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432541560971997
+  },
+  {
+    "source": "/workspaces/store/queue/job-2261/trials/1795432541276325608/memory.txt",
+    "transport": "queue/2261/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432542042704814
+  },
+  {
+    "source": "/workspaces/store/queue/job-2261/trials/1795432541276325608/receipt.json",
+    "transport": "queue/2261/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432547088910179
+  },
+  {
+    "source": "/workspaces/store/queue/job-2261/trials/1795432541276325608/memory-after.txt",
+    "transport": "queue/2261/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432546579592523
+  },
+  {
+    "source": "/workspaces/store/queue/job-2261/trials/1795432541276325608/memory-limit.jsonl",
+    "transport": "queue/2261/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432546576960605
+  },
+  {
+    "source": "/workspaces/store/queue/job-2262/trials/1795432542196725015/worker.log",
+    "transport": "queue/2262/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432547161024882
+  },
+  {
+    "source": "/workspaces/store/queue/job-2262/trials/1795432542196725015/request.json",
+    "transport": "queue/2262/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432542460278565
+  },
+  {
+    "source": "/workspaces/store/queue/job-2262/trials/1795432542196725015/memory.txt",
+    "transport": "queue/2262/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432542709776033
+  },
+  {
+    "source": "/workspaces/store/queue/job-2262/trials/1795432542196725015/receipt.json",
+    "transport": "queue/2262/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432547502230612
+  },
+  {
+    "source": "/workspaces/store/queue/job-2262/trials/1795432542196725015/memory-after.txt",
+    "transport": "queue/2262/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432547184795768
+  },
+  {
+    "source": "/workspaces/store/queue/job-2262/trials/1795432542196725015/memory-limit.jsonl",
+    "transport": "queue/2262/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432547181959230
+  },
+  {
+    "source": "/workspaces/store/queue/job-2263/trials/1795432543099038002/worker.log",
+    "transport": "queue/2263/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432551370215218
+  },
+  {
+    "source": "/workspaces/store/queue/job-2263/trials/1795432543099038002/request.json",
+    "transport": "queue/2263/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432543380081163
+  },
+  {
+    "source": "/workspaces/store/queue/job-2263/trials/1795432543099038002/memory.txt",
+    "transport": "queue/2263/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432546866681212
+  },
+  {
+    "source": "/workspaces/store/queue/job-2263/trials/1795432543099038002/receipt.json",
+    "transport": "queue/2263/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432551952531303
+  },
+  {
+    "source": "/workspaces/store/queue/job-2263/trials/1795432543099038002/memory-after.txt",
+    "transport": "queue/2263/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432551407876952
+  },
+  {
+    "source": "/workspaces/store/queue/job-2263/trials/1795432543099038002/memory-limit.jsonl",
+    "transport": "queue/2263/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432551404949639
+  },
+  {
+    "source": "/workspaces/store/queue/job-2264/trials/1795432544025177333/worker.log",
+    "transport": "queue/2264/worker.log.gz",
+    "bytes": 2069,
+    "mtime_ns": 1795432661948670754
+  },
+  {
+    "source": "/workspaces/store/queue/job-2264/trials/1795432544025177333/request.json",
+    "transport": "queue/2264/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432544290915739
+  },
+  {
+    "source": "/workspaces/store/queue/job-2264/trials/1795432544025177333/memory.txt",
+    "transport": "queue/2264/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432547361220930
+  },
+  {
+    "source": "/workspaces/store/queue/job-2264/trials/1795432544025177333/receipt.json",
+    "transport": "queue/2264/receipt.json.gz",
+    "bytes": 522,
+    "mtime_ns": 1795432662496087516
+  },
+  {
+    "source": "/workspaces/store/queue/job-2264/trials/1795432544025177333/memory-after.txt",
+    "transport": "queue/2264/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432661967138886
+  },
+  {
+    "source": "/workspaces/store/queue/job-2264/trials/1795432544025177333/memory-limit.jsonl",
+    "transport": "queue/2264/memory-limit.jsonl.gz",
+    "bytes": 492,
+    "mtime_ns": 1795432661961700319
+  },
+  {
+    "source": "/workspaces/store/queue/job-2265/trials/1795432544923664980/worker.log",
+    "transport": "queue/2265/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432555957826236
+  },
+  {
+    "source": "/workspaces/store/queue/job-2265/trials/1795432544923664980/request.json",
+    "transport": "queue/2265/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432545193948391
+  },
+  {
+    "source": "/workspaces/store/queue/job-2265/trials/1795432544923664980/memory.txt",
+    "transport": "queue/2265/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432551754528557
+  },
+  {
+    "source": "/workspaces/store/queue/job-2265/trials/1795432544923664980/receipt.json",
+    "transport": "queue/2265/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432556394465144
+  },
+  {
+    "source": "/workspaces/store/queue/job-2265/trials/1795432544923664980/memory-after.txt",
+    "transport": "queue/2265/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432555981869091
+  },
+  {
+    "source": "/workspaces/store/queue/job-2265/trials/1795432544923664980/memory-limit.jsonl",
+    "transport": "queue/2265/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432555978939250
+  },
+  {
+    "source": "/workspaces/store/queue/job-2266/trials/1795432545834848496/worker.log",
+    "transport": "queue/2266/worker.log.gz",
+    "bytes": 2069,
+    "mtime_ns": 1795432703609358230
+  },
+  {
+    "source": "/workspaces/store/queue/job-2266/trials/1795432545834848496/request.json",
+    "transport": "queue/2266/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432546107816912
+  },
+  {
+    "source": "/workspaces/store/queue/job-2266/trials/1795432545834848496/memory.txt",
+    "transport": "queue/2266/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432556230732042
+  },
+  {
+    "source": "/workspaces/store/queue/job-2266/trials/1795432545834848496/receipt.json",
+    "transport": "queue/2266/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432704155615102
+  },
+  {
+    "source": "/workspaces/store/queue/job-2266/trials/1795432545834848496/memory-after.txt",
+    "transport": "queue/2266/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432703629481074
+  },
+  {
+    "source": "/workspaces/store/queue/job-2266/trials/1795432545834848496/memory-limit.jsonl",
+    "transport": "queue/2266/memory-limit.jsonl.gz",
+    "bytes": 492,
+    "mtime_ns": 1795432703625616173
+  },
+  {
+    "source": "/workspaces/store/queue/job-2267/trials/1795432546744996505/worker.log",
+    "transport": "queue/2267/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432666842732613
+  },
+  {
+    "source": "/workspaces/store/queue/job-2267/trials/1795432546744996505/request.json",
+    "transport": "queue/2267/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432547027724776
+  },
+  {
+    "source": "/workspaces/store/queue/job-2267/trials/1795432546744996505/memory.txt",
+    "transport": "queue/2267/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432662370905340
+  },
+  {
+    "source": "/workspaces/store/queue/job-2267/trials/1795432546744996505/receipt.json",
+    "transport": "queue/2267/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432667210613114
+  },
+  {
+    "source": "/workspaces/store/queue/job-2267/trials/1795432546744996505/memory-after.txt",
+    "transport": "queue/2267/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432666856888170
+  },
+  {
+    "source": "/workspaces/store/queue/job-2267/trials/1795432546744996505/memory-limit.jsonl",
+    "transport": "queue/2267/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432666853690439
+  },
+  {
+    "source": "/workspaces/store/queue/job-2268/trials/1795432547838920414/worker.log",
+    "transport": "queue/2268/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432671535315041
+  },
+  {
+    "source": "/workspaces/store/queue/job-2268/trials/1795432547838920414/request.json",
+    "transport": "queue/2268/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432548115261686
+  },
+  {
+    "source": "/workspaces/store/queue/job-2268/trials/1795432547838920414/memory.txt",
+    "transport": "queue/2268/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432667045422244
+  },
+  {
+    "source": "/workspaces/store/queue/job-2268/trials/1795432547838920414/receipt.json",
+    "transport": "queue/2268/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432671887782990
+  },
+  {
+    "source": "/workspaces/store/queue/job-2268/trials/1795432547838920414/memory-after.txt",
+    "transport": "queue/2268/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432671551770235
+  },
+  {
+    "source": "/workspaces/store/queue/job-2268/trials/1795432547838920414/memory-limit.jsonl",
+    "transport": "queue/2268/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432671548680956
+  },
+  {
+    "source": "/workspaces/store/queue/job-2269/trials/1795432548764180245/worker.log",
+    "transport": "queue/2269/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432676074733917
+  },
+  {
+    "source": "/workspaces/store/queue/job-2269/trials/1795432548764180245/request.json",
+    "transport": "queue/2269/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432549053044190
+  },
+  {
+    "source": "/workspaces/store/queue/job-2269/trials/1795432548764180245/memory.txt",
+    "transport": "queue/2269/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432671748872627
+  },
+  {
+    "source": "/workspaces/store/queue/job-2269/trials/1795432548764180245/receipt.json",
+    "transport": "queue/2269/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432676623382069
+  },
+  {
+    "source": "/workspaces/store/queue/job-2269/trials/1795432548764180245/memory-after.txt",
+    "transport": "queue/2269/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432676135497048
+  },
+  {
+    "source": "/workspaces/store/queue/job-2269/trials/1795432548764180245/memory-limit.jsonl",
+    "transport": "queue/2269/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432676131671700
+  },
+  {
+    "source": "/workspaces/store/queue/job-2270/trials/1795432549690495075/worker.log",
+    "transport": "queue/2270/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432681017627801
+  },
+  {
+    "source": "/workspaces/store/queue/job-2270/trials/1795432549690495075/request.json",
+    "transport": "queue/2270/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432549961800094
+  },
+  {
+    "source": "/workspaces/store/queue/job-2270/trials/1795432549690495075/memory.txt",
+    "transport": "queue/2270/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432676453958369
+  },
+  {
+    "source": "/workspaces/store/queue/job-2270/trials/1795432549690495075/receipt.json",
+    "transport": "queue/2270/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432681616878704
+  },
+  {
+    "source": "/workspaces/store/queue/job-2270/trials/1795432549690495075/memory-after.txt",
+    "transport": "queue/2270/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432681065479390
+  },
+  {
+    "source": "/workspaces/store/queue/job-2270/trials/1795432549690495075/memory-limit.jsonl",
+    "transport": "queue/2270/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432681061661744
+  },
+  {
+    "source": "/workspaces/store/queue/job-2271/trials/1795432550594513059/worker.log",
+    "transport": "queue/2271/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432686211468644
+  },
+  {
+    "source": "/workspaces/store/queue/job-2271/trials/1795432550594513059/request.json",
+    "transport": "queue/2271/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432550867660169
+  },
+  {
+    "source": "/workspaces/store/queue/job-2271/trials/1795432550594513059/memory.txt",
+    "transport": "queue/2271/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432681473138780
+  },
+  {
+    "source": "/workspaces/store/queue/job-2271/trials/1795432550594513059/receipt.json",
+    "transport": "queue/2271/receipt.json.gz",
+    "bytes": 521,
+    "mtime_ns": 1795432686641451850
+  },
+  {
+    "source": "/workspaces/store/queue/job-2271/trials/1795432550594513059/memory-after.txt",
+    "transport": "queue/2271/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432686244341092
+  },
+  {
+    "source": "/workspaces/store/queue/job-2271/trials/1795432550594513059/memory-limit.jsonl",
+    "transport": "queue/2271/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432686240651284
+  },
+  {
+    "source": "/workspaces/store/queue/job-2272/trials/1795432551509167075/worker.log",
+    "transport": "queue/2272/worker.log.gz",
+    "bytes": 2067,
+    "mtime_ns": 1795432691684246567
+  },
+  {
+    "source": "/workspaces/store/queue/job-2272/trials/1795432551509167075/request.json",
+    "transport": "queue/2272/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432551873035424
+  },
+  {
+    "source": "/workspaces/store/queue/job-2272/trials/1795432551509167075/memory.txt",
+    "transport": "queue/2272/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432686494621763
+  },
+  {
+    "source": "/workspaces/store/queue/job-2272/trials/1795432551509167075/receipt.json",
+    "transport": "queue/2272/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432692248410349
+  },
+  {
+    "source": "/workspaces/store/queue/job-2272/trials/1795432551509167075/memory-after.txt",
+    "transport": "queue/2272/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432691708845741
+  },
+  {
+    "source": "/workspaces/store/queue/job-2272/trials/1795432551509167075/memory-limit.jsonl",
+    "transport": "queue/2272/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432691705640247
+  },
+  {
+    "source": "/workspaces/store/queue/job-2273/trials/1795432552502261293/worker.log",
+    "transport": "queue/2273/worker.log.gz",
+    "bytes": 2065,
+    "mtime_ns": 1795432698043716659
+  },
+  {
+    "source": "/workspaces/store/queue/job-2273/trials/1795432552502261293/request.json",
+    "transport": "queue/2273/request.json.gz",
+    "bytes": 500,
+    "mtime_ns": 1795432552786980406
+  },
+  {
+    "source": "/workspaces/store/queue/job-2273/trials/1795432552502261293/memory.txt",
+    "transport": "queue/2273/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432692104450913
+  },
+  {
+    "source": "/workspaces/store/queue/job-2273/trials/1795432552502261293/receipt.json",
+    "transport": "queue/2273/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432698470952939
+  },
+  {
+    "source": "/workspaces/store/queue/job-2273/trials/1795432552502261293/memory-after.txt",
+    "transport": "queue/2273/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432698055445376
+  },
+  {
+    "source": "/workspaces/store/queue/job-2273/trials/1795432552502261293/memory-limit.jsonl",
+    "transport": "queue/2273/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432698051627430
+  },
+  {
+    "source": "/workspaces/store/queue/job-2274/trials/1795432565198606108/worker.log",
+    "transport": "queue/2274/worker.log.gz",
+    "bytes": 143,
+    "mtime_ns": 1795432569795907868
+  },
+  {
+    "source": "/workspaces/store/queue/job-2274/trials/1795432565198606108/request.json",
+    "transport": "queue/2274/request.json.gz",
+    "bytes": 455,
+    "mtime_ns": 1795432565465497201
+  },
+  {
+    "source": "/workspaces/store/queue/job-2274/trials/1795432565198606108/memory.txt",
+    "transport": "queue/2274/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432565936441939
+  },
+  {
+    "source": "/workspaces/store/queue/job-2274/trials/1795432565198606108/receipt.json",
+    "transport": "queue/2274/receipt.json.gz",
+    "bytes": 525,
+    "mtime_ns": 1795432570202372004
+  },
+  {
+    "source": "/workspaces/store/queue/job-2274/trials/1795432565198606108/memory-after.txt",
+    "transport": "queue/2274/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432569846234440
+  },
+  {
+    "source": "/workspaces/store/queue/job-2274/trials/1795432565198606108/memory-limit.jsonl",
+    "transport": "queue/2274/memory-limit.jsonl.gz",
+    "bytes": 488,
+    "mtime_ns": 1795432569842907761
+  },
+  {
+    "source": "/workspaces/store/queue/job-2275/trials/1795432566155810650/worker.log",
+    "transport": "queue/2275/worker.log.gz",
+    "bytes": 1969,
+    "mtime_ns": 1795432703245038907
+  },
+  {
+    "source": "/workspaces/store/queue/job-2275/trials/1795432566155810650/request.json",
+    "transport": "queue/2275/request.json.gz",
+    "bytes": 484,
+    "mtime_ns": 1795432566440493273
+  },
+  {
+    "source": "/workspaces/store/queue/job-2275/trials/1795432566155810650/memory.txt",
+    "transport": "queue/2275/memory.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432698311859355
+  },
+  {
+    "source": "/workspaces/store/queue/job-2275/trials/1795432566155810650/receipt.json",
+    "transport": "queue/2275/receipt.json.gz",
+    "bytes": 523,
+    "mtime_ns": 1795432703768754916
+  },
+  {
+    "source": "/workspaces/store/queue/job-2275/trials/1795432566155810650/memory-after.txt",
+    "transport": "queue/2275/memory-after.txt.gz",
+    "bytes": 207,
+    "mtime_ns": 1795432703283457090
+  },
+  {
+    "source": "/workspaces/store/queue/job-2275/trials/1795432566155810650/memory-limit.jsonl",
+    "transport": "queue/2275/memory-limit.jsonl.gz",
+    "bytes": 490,
+    "mtime_ns": 1795432703279616871
+  }
+]
