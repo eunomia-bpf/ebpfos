@@ -25,10 +25,10 @@
 
 1. 整个 ext4、整个 virtio-net 换成另一个上游版本的代码（1949、1953 准备，1950–1952 应用），应用一直在跑；测吞吐、延迟、切换停顿，再回滚；两个进程用不同组合。→ eval.tex 组件替换段。
 2. 真实应用 AOT 对 Native：nginx、PostgreSQL、Redis、编译；交替成对，每组记录主机负载和启动后内存。→ eval.tex 性能一节改写成真实应用（微基准表和帧对齐、PCID 两个 todo 去掉）；eval.tex 和 limits.tex 里"主机负载"那两处 todo。进度 f66439a2ea：1950–1952 各10对已填，逐臂主机/内存表已发布；真实编译负载的保留输入仍缺，条目保持未完成。
-3. case study 1：mmap_min_addr 各组，加 init_on_alloc 吞吐（1910–1921）。→ case study 1 段。进度15503c0456：56个配置boot发布/作用域结果已报（实际trusted load）；吞吐6个绑定窗口因旧组件导入失败，1980只准备当前组件后重跑，条目未完成。
+3. case study 1：mmap_min_addr 各组，加 init_on_alloc 吞吐（1910–1921）。→ case study 1 段。进度5a6e388212：56个配置boot发布/作用域结果已报（实际trusted load）；1980只更新所需sk_alloc组件，Native2023/AOT2030六个绑定窗口均完整30s、发布恢复各1，中位1414.72/1669.16TPS；AOT启动协调已修正，原失败全保留，指定论文段已填。实际配置仅socket分配路径，Wine和debugging未执行，条目保持未完成。
 4. case study 2：五个版本的 verdict（1905、1906 已成功；1907–1909），加编译类负载和服务尾延迟（用 guest 里已有的程序）。→ case study 2 段、safety.tex 里的 verdict todo。进度15503c0456：五版正常verdict全发表，四版accepted/一版stack拒绝，含scalar accepted与另次trusted crash的限制；编译工作负载及并行服务尾延迟仍缺，条目未完成。
 5. case study 3：按作用域那组。→ case study 3 段。
-6. case study 4：先查清 live 1832 替换 map_create 时为何返回 -524；再把修好的 map_create（`case BPF_MAP_TYPE_OPERATIONS:` 加回权限 switch）全局发布到冻结镜像上，然后跑 case study 4。→ case study 4 段。
+6. case study 4：先查清 live 1832 替换 map_create 时为何返回 -524；再把修好的 map_create（`case BPF_MAP_TYPE_OPERATIONS:` 加回权限 switch）全局发布到冻结镜像上，然后跑 case study 4。→ case study 4 段。进度f3a61340e5：1832的-524属于wbnoinvd，map_create当时仅table加载；1963所需组件完成，2018–2021及2034–2037八次真实全局发布恢复各1。后四次使用当前镜像操作包，Native/AOT均正常加载并创建map，随后populate operations返回EINVAL，操作发布0、应用完成0；指定论文段已按实际边界更新，成功文件切换仍未完成。
 7. LTP、kselftest 和 Native 对比，同时用 bpf_stats 统计执行过的函数数。→ numbers.tex（LtpIdentical、KselftestIdentical）、覆盖率段。对照与论文完成f65ca35e26（LTP数据e345a1a264）：最终LTP214/214一致（含共同失败/跳过），bpf_stats已启用、完整staticAOT执行总数仍unknown；kselftest1976/reader2016也完成125/125一致（含共同失败/跳过/信号退出）；完整staticAOT执行总数的接口限制已记录，论文覆盖率位置已填。
 8. 负载下反复发布和回滚，检查四条保证：没有操作混用两个版本，另一作用域零次执行，延迟工作都完成。→ M10 段。
 9. 规则 0、1、16 条的代价（真实应用）。→ M10 段的"代价"todo。完成68b38dc88f（数据59bd8d1644）：0/1/16规则×Native/AOT六臂全部结束、102次发布恢复成功；真实应用阶段吞吐与每秒bin尾延迟全保留，共享主机/单次窗口的因果限制已写明。
@@ -46,7 +46,7 @@
     全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 eda7f0eae7（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0；作业提交时的代码为 rebase 前 1bd5de0a1e）。
 15. 把运行命令交给 USECASE，在真实版本上跑：整个 ext4/virtio-net 上游版本、M10 四个组件、case study 2 五个版本、修好的 map_create。→ safety.tex 里"改动版本"那段，写每个版本满足哪几条。
 
-    进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json，含 map_create）。case2 五版×Native/AOT 的 10 份真实包报告已由 USECASE 提交 e345a1a264，逐版均 0 discharged / 10 open，合计 100 open。M10 四组件×Native/AOT×left/right 的 16 份报告由 0ca5d63d51 提交，同样每份 0/10，合计 160 open。缺原作业未捕获的绑定状态与完整 inventory，open 是证据义务。指定 safety 段及 numbers.tex 已填上述两部分（retained-20261122、m10-20261122 的 version-summary.csv）。剩余 ext4、virtio-net 与修好 map_create 的逐版本报告经 Git 返回后填入，再标整项完成。
+    进度：命令与输入格式已交付（verifier/tools/componentizer/effects/loader.md，experiments/obligations/loader-side/config.json，含 map_create）。case2 五版×Native/AOT 的 10 份真实包报告已由 USECASE 提交 e345a1a264，逐版均 0 discharged / 10 open，合计 100 open。M10 四组件×Native/AOT×left/right 的 16 份报告由 0ca5d63d51 提交，同样每份 0/10，合计 160 open。缺原作业未捕获的绑定状态与完整 inventory，open 是证据义务。指定 safety 段及 numbers.tex 已填上述两部分（retained-20261122、m10-20261122 的 version-summary.csv）。USECASE已交付ab0c7ea9c3的map-create-20261123两份真实包报告（2039/2040），0 discharged /20 open；VERIFY可通过Git消费，USECASE不改其Changed versions段。剩余ext4、virtio-net报告及上述两份报告的论文消费完成后再标整项完成。
 
 ## coordinator
 
