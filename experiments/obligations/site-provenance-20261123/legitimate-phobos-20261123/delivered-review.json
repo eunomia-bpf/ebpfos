@@ -1,0 +1,20 @@
+{
+  "site_review": {
+    "root": ".",
+    "deliveries": [
+      {
+        "image": "aot",
+        "origins": "aot/inputs/plan-000/origins.json.gz",
+        "verdicts": "aot/load-000/verdict/verifications.json.gz",
+        "captures": "aot/load-000/guest/run/verbose"
+      },
+      {
+        "image": "native",
+        "origins": "native/inputs/plan-000/origins.json.gz",
+        "verdicts": "native/load-000/verdict/verifications.json.gz",
+        "captures": "native/load-000/guest/run/verbose"
+      }
+    ],
+    "contracts": "../legitimate-contracts.json"
+  }
+}

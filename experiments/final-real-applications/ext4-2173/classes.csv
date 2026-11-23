@@ -1,0 +1,13 @@
+version,diagnostic,components
+baseline,component unit ABI mismatch: inode_init_owner,1
+baseline,component unit data type mismatch: __func__.ext4_map_blocks,1
+candidate,component unit ABI mismatch: mb_cache_entry_create,2
+candidate,component unit data type mismatch: .str,4
+candidate,component unit data type mismatch: .str.1,8
+candidate,component unit data type mismatch: .str.11,1
+candidate,component unit data type mismatch: .str.28,1
+candidate,component unit data type mismatch: .str.4,1
+candidate,component unit data type mismatch: init_user_ns,9
+candidate,component unit source type mismatch: __SCT__WARN_trap,45
+candidate,component unit source type mismatch: __SCT__tp_func_ext4_mballoc_discard,2
+candidate,component unit source type mismatch: __SCT__tp_func_ext4_punch_hole,1

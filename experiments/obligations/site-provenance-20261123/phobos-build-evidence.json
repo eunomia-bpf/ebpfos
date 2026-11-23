@@ -1,0 +1,8 @@
+{
+  "command": "make -n -C verifier loader-obligation-controls",
+  "returncode": 0,
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "scope": "Read-only standalone report/control target; actual replay commands and per-worker counts recorded separately."
+}

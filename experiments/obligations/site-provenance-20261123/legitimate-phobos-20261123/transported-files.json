@@ -1,0 +1,697 @@
+[
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/replay.json",
+    "transport": "aot/replay.json.gz",
+    "bytes": 2188
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/inputs/plan-000/files.json",
+    "transport": "aot/inputs/plan-000/files.json.gz",
+    "bytes": 3650
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/inputs/plan-000/image.tsv",
+    "transport": "aot/inputs/plan-000/image.tsv.gz",
+    "bytes": 1022
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/inputs/plan-000/origins.json",
+    "transport": "aot/inputs/plan-000/origins.json.gz",
+    "bytes": 5533
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/verdict/verifications.json",
+    "transport": "aot/load-000/verdict/verifications.json.gz",
+    "bytes": 545690
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000005.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000005.json.gz",
+    "bytes": 1463
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000006-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000006-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000003-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000003-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000014.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000014.json.gz",
+    "bytes": 1239645
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000013.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000013.json.gz",
+    "bytes": 9275
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000011-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000011-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000009-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000009-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000012.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000012.json.gz",
+    "bytes": 8317
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000002-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000002-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000014.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000014.json.gz",
+    "bytes": 405
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000012-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000012-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000001.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000001.json.gz",
+    "bytes": 15340
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000007-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000007-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000004-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000004-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000011.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000011.json.gz",
+    "bytes": 3806
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000003.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000003.json.gz",
+    "bytes": 24125
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000009.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000009.json.gz",
+    "bytes": 16993
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000013.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000013.json.gz",
+    "bytes": 375
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000005.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000005.json.gz",
+    "bytes": 3859
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000008.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000008.json.gz",
+    "bytes": 17415
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000010.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000010.json.gz",
+    "bytes": 3589
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+    "bytes": 78505
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000009.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000009.json.gz",
+    "bytes": 1716
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000004.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000004.json.gz",
+    "bytes": 675
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000008.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000008.json.gz",
+    "bytes": 2372
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000006.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000006.json.gz",
+    "bytes": 10984
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000003.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000003.json.gz",
+    "bytes": 3838
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000002.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000002.json.gz",
+    "bytes": 13625
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000008-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000008-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000010.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000010.json.gz",
+    "bytes": 2784
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000011.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000011.json.gz",
+    "bytes": 3673
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000005-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000005-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000007.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000007.json.gz",
+    "bytes": 16305
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/prepared-loads.jsonl.gz",
+    "transport": "aot/load-000/guest/run/verbose/prepared-loads.jsonl.gz",
+    "bytes": 415
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/summary.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/summary.json.gz",
+    "bytes": 109
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000006.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000006.json.gz",
+    "bytes": 6527
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000012.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000012.json.gz",
+    "bytes": 7301
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000004.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000004.json.gz",
+    "bytes": 526
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000010-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000010-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000007.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000007.json.gz",
+    "bytes": 30011
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz",
+    "bytes": 28904
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/verbose/attempt-000001-control.json.gz",
+    "transport": "aot/load-000/guest/run/verbose/attempt-000001-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/timing.json",
+    "transport": "aot/load-000/guest/timing.json.gz",
+    "bytes": 42
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run-export.json.gz",
+    "transport": "aot/load-000/guest/run-export.json.gz",
+    "bytes": 639
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run-memory.json.gz",
+    "transport": "aot/load-000/guest/run-memory.json.gz",
+    "bytes": 128
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run-command.json.gz",
+    "transport": "aot/load-000/guest/run-command.json.gz",
+    "bytes": 291
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run-serial.log.gz",
+    "transport": "aot/load-000/guest/run-serial.log.gz",
+    "bytes": 1642509
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/launch.rc.gz",
+    "transport": "aot/load-000/guest/run/launch.rc.gz",
+    "bytes": 22
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/export.rc.gz",
+    "transport": "aot/load-000/guest/run/export.rc.gz",
+    "bytes": 22
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/aot/load-000/guest/run/export.stderr.gz",
+    "transport": "aot/load-000/guest/run/export.stderr.gz",
+    "bytes": 5815
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/replay.json",
+    "transport": "native/replay.json.gz",
+    "bytes": 2211
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/inputs/plan-000/files.json",
+    "transport": "native/inputs/plan-000/files.json.gz",
+    "bytes": 3659
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/inputs/plan-000/image.tsv",
+    "transport": "native/inputs/plan-000/image.tsv.gz",
+    "bytes": 1022
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/inputs/plan-000/origins.json",
+    "transport": "native/inputs/plan-000/origins.json.gz",
+    "bytes": 5536
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/verdict/verifications.json",
+    "transport": "native/load-000/verdict/verifications.json.gz",
+    "bytes": 563161
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000005.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000005.json.gz",
+    "bytes": 1463
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000006-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000006-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000003-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000003-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000014.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000014.json.gz",
+    "bytes": 1239645
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000013.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000013.json.gz",
+    "bytes": 9275
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000011-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000011-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000009-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000009-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000012.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000012.json.gz",
+    "bytes": 8317
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000002-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000002-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000014.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000014.json.gz",
+    "bytes": 6071
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000012-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000012-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000001.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000001.json.gz",
+    "bytes": 13617
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000007-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000007-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000004-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000004-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000011.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000011.json.gz",
+    "bytes": 3806
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000003.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000003.json.gz",
+    "bytes": 24125
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000009.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000009.json.gz",
+    "bytes": 16993
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000013.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000013.json.gz",
+    "bytes": 378
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000005.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000005.json.gz",
+    "bytes": 3859
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000008.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000008.json.gz",
+    "bytes": 17415
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000010.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000010.json.gz",
+    "bytes": 3589
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+    "bytes": 28904
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000009.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000009.json.gz",
+    "bytes": 1715
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000004.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000004.json.gz",
+    "bytes": 675
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000008.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000008.json.gz",
+    "bytes": 2371
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000006.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000006.json.gz",
+    "bytes": 10984
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000003.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000003.json.gz",
+    "bytes": 3838
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000002.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000002.json.gz",
+    "bytes": 15332
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000008-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000008-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000010.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000010.json.gz",
+    "bytes": 2784
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000011.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000011.json.gz",
+    "bytes": 3672
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000005-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000005-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000007.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000007.json.gz",
+    "bytes": 16301
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/prepared-loads.jsonl.gz",
+    "transport": "native/load-000/guest/run/verbose/prepared-loads.jsonl.gz",
+    "bytes": 422
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000006.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000006.json.gz",
+    "bytes": 6529
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000012.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000012.json.gz",
+    "bytes": 7301
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000004.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000004.json.gz",
+    "bytes": 526
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000010-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000010-control.json.gz",
+    "bytes": 51
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000007.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000007.json.gz",
+    "bytes": 30011
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz",
+    "transport": "native/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz",
+    "bytes": 78505
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/verbose/attempt-000001-control.json.gz",
+    "transport": "native/load-000/guest/run/verbose/attempt-000001-control.json.gz",
+    "bytes": 53
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/timing.json",
+    "transport": "native/load-000/guest/timing.json.gz",
+    "bytes": 42
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run-export.json.gz",
+    "transport": "native/load-000/guest/run-export.json.gz",
+    "bytes": 640
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run-memory.json.gz",
+    "transport": "native/load-000/guest/run-memory.json.gz",
+    "bytes": 127
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run-command.json.gz",
+    "transport": "native/load-000/guest/run-command.json.gz",
+    "bytes": 293
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run-serial.log.gz",
+    "transport": "native/load-000/guest/run-serial.log.gz",
+    "bytes": 1644947
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/launch.rc.gz",
+    "transport": "native/load-000/guest/run/launch.rc.gz",
+    "bytes": 22
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/export.rc.gz",
+    "transport": "native/load-000/guest/run/export.rc.gz",
+    "bytes": 24
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/site-legitimate-20261123/native/load-000/guest/run/export.stderr.gz",
+    "transport": "native/load-000/guest/run/export.stderr.gz",
+    "bytes": 5864
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_13649/bound.o",
+    "transport": "objects/input-00000/bound.o.gz",
+    "bytes": 44016
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_13649.tsv",
+    "transport": "objects/input-00001/frames-0_13649.tsv.gz",
+    "bytes": 14
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-allocpid-20261116/candidate/kernel/pid.c/prepared/object-0.o",
+    "transport": "objects/input-00002/object-0.o.gz",
+    "bytes": 38480
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-allocpid-20261116/candidate/kernel/pid.c/prepared/frames-0.tsv",
+    "transport": "objects/input-00003/frames-0.tsv.gz",
+    "bytes": 14
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_10379/bound.o",
+    "transport": "objects/input-00004/bound.o.gz",
+    "bytes": 22448
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_10379.tsv",
+    "transport": "objects/input-00005/frames-0_10379.tsv.gz",
+    "bytes": 21
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared/object-0.o",
+    "transport": "objects/input-00006/object-0.o.gz",
+    "bytes": 20176
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-filemap_get_entry-20261116/candidate/mm/filemap.c/prepared/frames-0.tsv",
+    "transport": "objects/input-00007/frames-0.tsv.gz",
+    "bytes": 21
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_26118/bound.o",
+    "transport": "objects/input-00008/bound.o.gz",
+    "bytes": 51504
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_26118.tsv",
+    "transport": "objects/input-00009/frames-0_26118.tsv.gz",
+    "bytes": 20
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-inet_hash_connect-20261116/candidate/net/ipv4/inet_hashtables.c/prepared/object-0.o",
+    "transport": "objects/input-00010/object-0.o.gz",
+    "bytes": 54792
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-inet_hash_connect-20261116/candidate/net/ipv4/inet_hashtables.c/prepared/frames-0.tsv",
+    "transport": "objects/input-00011/frames-0.tsv.gz",
+    "bytes": 20
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_29262/bound.o",
+    "transport": "objects/input-00012/bound.o.gz",
+    "bytes": 112320
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_29262.tsv",
+    "transport": "objects/input-00013/frames-0_29262.tsv.gz",
+    "bytes": 40
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-loop_add-20261116/candidate/drivers/block/loop.c/prepared/object-0.o",
+    "transport": "objects/input-00014/object-0.o.gz",
+    "bytes": 40096
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/components/refresh-loop_add-20261116/candidate/drivers/block/loop.c/prepared/frames-0.tsv",
+    "transport": "objects/input-00015/frames-0.tsv.gz",
+    "bytes": 13
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_18656/bound.o",
+    "transport": "objects/input-00016/bound.o.gz",
+    "bytes": 18848
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_18656.tsv",
+    "transport": "objects/input-00017/frames-0_18656.tsv.gz",
+    "bytes": 16
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/usecases/case1/specialized/prepared/7440/program.o",
+    "transport": "objects/input-00018/program.o.gz",
+    "bytes": 9528
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/usecases/case1/specialized/package/frames-0.tsv",
+    "transport": "objects/input-00019/frames-0.tsv.gz",
+    "bytes": 16
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_28413/bound.o",
+    "transport": "objects/input-00020/bound.o.gz",
+    "bytes": 75720
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_28413.tsv",
+    "transport": "objects/input-00021/frames-0_28413.tsv.gz",
+    "bytes": 11
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/usecases/case1-throughput/specialized/prepared/8675/program.o",
+    "transport": "objects/input-00022/program.o.gz",
+    "bytes": 11002200
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/usecases/case1-throughput/specialized/package/frames-0.tsv",
+    "transport": "objects/input-00023/frames-0.tsv.gz",
+    "bytes": 20867
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_17460/bound.o",
+    "transport": "objects/input-00024/bound.o.gz",
+    "bytes": 362144
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/inputs/prepared/frames-0_17460.tsv",
+    "transport": "objects/input-00025/frames-0_17460.tsv.gz",
+    "bytes": 50
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/aot/object-0.o",
+    "transport": "objects/input-00026/object-0.o.gz",
+    "bytes": 113040
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/aot/frames-0.tsv",
+    "transport": "objects/input-00027/frames-0.tsv.gz",
+    "bytes": 33
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native/object-0.o",
+    "transport": "objects/input-00028/object-0.o.gz",
+    "bytes": 113040
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native/frames-0.tsv",
+    "transport": "objects/input-00029/frames-0.tsv.gz",
+    "bytes": 33
+  }
+]
