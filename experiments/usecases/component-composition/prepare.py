@@ -525,6 +525,53 @@ def read_source_identities(tree,out,prefixes):
         report=str(report))))
 
 
+def diagnose_register_abi(tree, unit, functions, out):
+    """Compare retained Source, ordinary LLVM promotion and the image ABI."""
+    import shutil
+    from runtime.link.pipeline import run
+    from tools.common import thread_map
+    from tools.toolchain import HOME
+    out.mkdir(parents=True, exist_ok=True)
+    volume_before = shutil.disk_usage(out)
+    source = out/'source.bc'
+    original = unit/'source.bc'
+    if original.exists():
+        shutil.copyfile(original, source)
+    else:
+        with source.open('wb') as stream:
+            subprocess.run(['zstd', '-dc', str(original)+'.zst'], stdout=stream, check=True)
+    projected = out/'source-register-abi.bc'
+    promoted = out/'source-argpromotion.bc'
+    run(out, 'source-register-abi', [str(HOME/'llvm-bpf/bin/native-source-names'),
+        '--source-register-abi', str(source), str(projected), str(out/'projection.json')])
+    run(out, 'source-argpromotion', ['opt-18', '-passes=cgscc(argpromotion),verify',
+        str(projected), '-o', str(promoted)])
+    inputs = [('source', source), ('registers', projected), ('promoted', promoted),
+              ('image', tree/'inputs/linked-ir.preopt.bc')]
+
+    def extract(item):
+        label, path = item
+        selected = out/(label+'-selected.bc')
+        run(out, label+'-extract', ['llvm-extract-18',
+            *['--func='+name for name in functions], str(path), '-o', str(selected)])
+        run(out, label+'-dis', ['llvm-dis-18', str(selected), '-o', str(out/(label+'.ll'))])
+        text = (out/(label+'.ll')).read_text()
+        return dict(label=label, input=str(path),
+            definitions=[line for line in text.splitlines() if line.startswith('define ')],
+            calls=[line.strip() for line in text.splitlines()
+                   if ('call ' in line or 'invoke ' in line) and any('@'+name+'(' in line for name in functions)])
+    with thread_map(extract, inputs, jobs=os.cpu_count() or 1) as values:
+        rows = list(values)
+    run(out, 'native-disassembly', ['llvm-objdump-18',
+        '--disassemble-symbols='+','.join(functions), str(tree/'inputs/native.vmlinux')])
+    result = dict(functions=functions, observations=rows, volume_before=volume_before._asdict(),
+        volume_after=shutil.disk_usage(out)._asdict(), estimated_additional_bytes=32*1024**2,
+        image_build=False, component_compilation=False, production_inputs_changed=False,
+        scope='Retained IR and Native disassembly diagnostic; ordinary LLVM argument promotion is not a runtime qualification')
+    (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
+    print(json.dumps(result))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -566,6 +613,8 @@ def main():
     parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
     parser.add_argument('--diagnose-component',help='compose a representative component using retained units')
     parser.add_argument('--source-units',type=Path)
+    parser.add_argument('--diagnose-register-abi',action='store_true',help='compare retained TU argument promotion with the image, without changing production')
+    parser.add_argument('--abi-function',action='append',help='function and caller names for retained ABI diagnosis')
     parser.add_argument('--extractor-products',choices=('capture','qualify'),help='retain/compare actual passing unit products')
     parser.add_argument('--extractor-evidence',type=Path)
     parser.add_argument('--discover-only', action='store_true', help='retain subsystem catalog without preparing component versions')
@@ -573,6 +622,14 @@ def main():
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.diagnose_register_abi:
+        if args.dry_run:
+            print(json.dumps(dict(source=str(args.source_units/'source.bc'),
+                functions=args.abi_function, image=str(args.tree/'inputs/linked-ir.preopt.bc'),
+                image_build=False, component_compilation=False, estimated_additional_bytes=32*1024**2)))
+        else:
+            diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out)
+        return
     if args.pack_runtime:
         if args.dry_run:
             entries = json.loads((args.out/args.repackage_phase/'entries.json').read_text())
