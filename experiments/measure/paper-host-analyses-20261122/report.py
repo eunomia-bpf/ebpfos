@@ -538,9 +538,32 @@ def compilation_results(out, tree, run):
               'Shared-host paired wall ratios retain all arms. Kernel/toolchain/application executables remain as built.')
 
 
+def component_preparation_results(out, tree, run):
+    root=tree/'raw'/run
+    prepared=json.loads((root/'preparation.json').read_text())
+    rows=[];failures=[]
+    for version,record in prepared['versions'].items():
+        rows.append(dict(version=version,components=len(prepared['components']),entries=record['entries'],
+            objects=record['objects'],code_bytes=record['code_bytes'],native=len(record['native']),
+            producer_failures=len(record['producer_failures']),package=record['package']))
+        def failure(item):
+            path=Path(item['logs'])/'compose.log'
+            text=path.read_text() if path.exists() else item['reason']
+            lines=[line for line in text.splitlines() if 'mismatch' in line or 'missing' in line or 'error:' in line]
+            return dict(version=version,component=item['component'],members=len(item['members']),
+                stage=item['stage'],diagnostic=lines[-1] if lines else text[-500:].strip(),raw=str(path))
+        with thread_map(failure,record['producer_failures']) as values:
+            failures.extend(values)
+    write_csv(out/'results.csv',rows);write_csv(out/'failures.csv',failures)
+    classified=Counter((r['version'],r['diagnostic']) for r in failures)
+    write_csv(out/'classes.csv',[dict(version=v,diagnostic=d,components=n) for (v,d),n in sorted(classified.items())])
+    return dict(rows=rows,scope='Successful producer outputs form partial packages. Producer failures are '
+        'separate from native backend exceptions; whole-subsystem composition and live execution remain unestablished.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -559,6 +582,8 @@ def main():
         summary = application_results(args.out, args.tree, args.run)
     elif args.mode == 'compilation-results':
         summary = compilation_results(args.out, args.tree, args.run)
+    elif args.mode == 'component-preparation-results':
+        summary = component_preparation_results(args.out, args.tree, args.run)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':
