@@ -561,9 +561,65 @@ def component_preparation_results(out, tree, run):
         'separate from native backend exceptions; whole-subsystem composition and live execution remain unestablished.')
 
 
+def request_results(out, tree, manifest):
+    plan=json.loads(manifest.read_text())
+    def arm(record):
+        root=tree/'raw/usecase-applications'/record['run'];raw=root/'run'
+        rows=[];receipts=[];witness=[]
+        for phase in ('baseline','generic','specialized','rollback'):
+            grouped={False:[],True:[]}
+            name='request-'+phase+'-measured.jsonl.gz'
+            with gzip.open(raw/name,'rt') as stream:
+                for line in stream:
+                    row=json.loads(line);grouped[row['selected']].append(row)
+            duration=json.loads(gzip.decompress((raw/('request-'+phase+'-measured.json.gz')).read_bytes()))['seconds']
+            for selected,values in grouped.items():
+                row=dict(image=record['image'],phase=phase,selected=selected,requests=len(values),
+                    byte_mismatches=sum(not v['byte_match'] for v in values),duration_seconds=duration,
+                    requests_per_second=len(values)/duration,workers=' '.join(str(n) for n in sorted({v['worker'] for v in values})))
+                for key in ('http_ns','request_ns','queue_ns','move_in_ns','move_out_ns','move_write_ns'):
+                    ordered=sorted(v[key] for v in values)
+                    row[key+'_median']=statistics.median(ordered)
+                    row[key+'_p99']=ordered[min(len(ordered)-1,math.ceil(len(ordered)*.99)-1)]
+                rows.append(row)
+            if phase in ('generic','specialized'):
+                receipt=json.loads(gzip.decompress((raw/(phase+'-publication.json.gz')).read_bytes()))
+                receipts.append(dict(image=record['image'],phase=phase,returncode=receipt['returncode'],
+                    linked_operations=receipt['linked_operations'],restored_operations=receipt['restored_operations'],
+                    actual_verified=receipt['loaded_programs']['verified'],actual_trusted=receipt['loaded_programs']['trusted']))
+        path=tree/'raw/usecase-applications'/record['witness_run']/'witness.json'
+        if path.exists():
+            for row in json.loads(path.read_text()):
+                witness.append(dict(image=record['image'],phase=row['phase'],program_id=row['program_id'],
+                    hardware_hit=row.get('hardware_hit'),task_comm=row.get('task_comm'),task_pid=row.get('task_pid'),
+                    completed=row.get('guest_completed'),error=row.get('observer_error'),raw=str(path)))
+        return rows,receipts,witness
+    with thread_map(arm,plan['arms']) as values:observed=list(values)
+    rows=[row for value in observed for row in value[0]]
+    write_csv(out/'results.csv',rows)
+    write_csv(out/'publications.csv',[row for value in observed for row in value[1]])
+    witnesses=[row for value in observed for row in value[2]]
+    if witnesses:write_csv(out/'witness.csv',witnesses)
+    ratios=[]
+    for image in ('native','aot'):
+        for selected in (False,True):
+            by={r['phase']:r for r in rows if r['image']==image and r['selected']==selected}
+            for phase in ('generic','specialized','rollback'):
+                ratios.append(dict(image=image,selected=selected,phase=phase,
+                    median_http_cost_vs_baseline=by[phase]['http_ns_median']/by['baseline']['http_ns_median'],
+                    median_request_cost_vs_baseline=by[phase]['request_ns_median']/by['baseline']['request_ns_median'],
+                    median_request_cost_vs_generic=by[phase]['request_ns_median']/by['generic']['request_ns_median']))
+    write_csv(out/'ratios.csv',ratios)
+    return dict(requests=sum(r['requests'] for r in rows),byte_mismatches=sum(r['byte_mismatches'] for r in rows),
+        arms=len(plan['arms']),witness_rows=len(witnesses),scope='Four nginx workers, four clients and 32 '
+        'persistent connections with one leased data request per serving worker. Timed phases exclude debugger '
+        'pauses. Per-class latency includes HTTP and separately records worker-lease/move cost. '
+        'Finite sequential phase ratios on a shared host are observations rather than causal speedup estimates.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'request-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -584,6 +640,8 @@ def main():
         summary = compilation_results(args.out, args.tree, args.run)
     elif args.mode == 'component-preparation-results':
         summary = component_preparation_results(args.out, args.tree, args.run)
+    elif args.mode == 'request-results':
+        summary = request_results(args.out, args.tree, args.manifest)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':

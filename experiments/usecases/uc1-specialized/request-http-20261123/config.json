@@ -1,0 +1,28 @@
+{
+  "kernel": "c6426300d8",
+  "guest_memory_mib": 2048,
+  "cpus": 4,
+  "client_threads": 4,
+  "connections": 32,
+  "warmup_seconds": 5,
+  "phase_seconds": 30,
+  "selected_bytes": 4096,
+  "other_bytes": 8192,
+  "selection": "threaded cgroup move at application request boundaries",
+  "arms": [
+    {
+      "image": "native",
+      "run": "20261123-request-http-ordered-native",
+      "witness_run": "20261123-request-http-witness-native",
+      "timing_job": 2112,
+      "witness_job": 2117
+    },
+    {
+      "image": "aot",
+      "run": "20261123-request-http-ordered-aot",
+      "witness_run": "20261123-request-http-witness-aot",
+      "timing_job": 2113,
+      "witness_job": 2118
+    }
+  ]
+}
