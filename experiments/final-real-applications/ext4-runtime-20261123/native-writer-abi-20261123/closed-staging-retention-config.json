@@ -16,7 +16,23 @@
       ],
       "dry_run_files": 360,
       "dry_run_bytes": 1278373176,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2457,
+      "trial": "1795474952720349435",
+      "status": "success",
+      "result": {
+        "files": 360,
+        "before_bytes": 1278373176,
+        "after_bytes": 764418310,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 55731048448
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 56245170176
+        }
+      }
     },
     {
       "name": "20261114-q5-pause-v1-applications",
@@ -32,7 +48,23 @@
       ],
       "dry_run_files": 360,
       "dry_run_bytes": 1278372135,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2458,
+      "trial": "1795474954240196142",
+      "status": "success",
+      "result": {
+        "files": 360,
+        "before_bytes": 1278372135,
+        "after_bytes": 764413345,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 56245145600
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 56758915072
+        }
+      }
     },
     {
       "name": "20261115-restored-feature-preservation-applications",
@@ -48,7 +80,23 @@
       ],
       "dry_run_files": 360,
       "dry_run_bytes": 1278374059,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2459,
+      "trial": "1795474955371856027",
+      "status": "success",
+      "result": {
+        "files": 360,
+        "before_bytes": 1278374059,
+        "after_bytes": 764400901,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 56758890496
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 57272954880
+        }
+      }
     },
     {
       "name": "20261116-symbol-load-optimization-applications",
@@ -64,7 +112,74 @@
       ],
       "dry_run_files": 360,
       "dry_run_bytes": 1278374374,
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2460,
+      "trial": "1795474956887745024",
+      "status": "success",
+      "result": {
+        "files": 360,
+        "before_bytes": 1278374374,
+        "after_bytes": 764436373,
+        "volume_before": {
+          "total_bytes": 539980652544,
+          "available_bytes": 57272934400
+        },
+        "volume_after": {
+          "total_bytes": 539980652544,
+          "available_bytes": 57787305984
+        }
+      }
+    },
+    {
+      "name": "20261122-final-real-database",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-database/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261122-final-real-database"
+      ],
+      "dry_run_files": 27640,
+      "dry_run_bytes": 2701437416,
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "name": "20261122-final-real-redis",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-redis/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261122-final-real-redis"
+      ],
+      "dry_run_files": 13240,
+      "dry_run_bytes": 2317157066,
+      "dry_run_returncode": 0,
+      "status": "prepared"
+    },
+    {
+      "name": "20261122-final-real-nginx",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-closed-tree",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-nginx/staging",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/closed-attribution-retention-20261123/20261122-final-real-nginx"
+      ],
+      "dry_run_files": 13240,
+      "dry_run_bytes": 2176559243,
+      "dry_run_returncode": 0,
+      "status": "prepared"
     }
   ]
 }
