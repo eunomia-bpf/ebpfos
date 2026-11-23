@@ -185,6 +185,25 @@ def _component_contract_arguments(root):
             contracts=recipe, jobs=2)
     assert compile_component.call_args.kwargs['contracts'] == recipe
 
+    # Incremental retention reaches the worker and preserves its final load
+    # input, while retaining unused compiler IR as compressed data.
+    def retained_compose(directory,label,command,**kwargs):
+        from pathlib import Path
+        Path(command[command.index('--out')+1]).write_bytes(b'unused composed Source')
+    def retained_compile(roots,scratch,**kwargs):
+        kept=scratch/'kept.bc';kept.write_bytes(b'final load input')
+        return [dict(function='entry',object=str(scratch/'program.o'),load_ir=str(kept))]
+    retained=root/'source-retention'
+    with patch.object(image_source,'run',side_effect=retained_compose), \
+            patch.object(image_source,'compile_trusted',side_effect=retained_compile), \
+            patch.object(image_source,'prepare_components',return_value=([],[])):
+        image_source.compile_components(catalog,None,retained,units=units,
+            linker='fixture-linker',driver='fixture-driver',packager='fixture-packager',
+            retain_intermediates=True,jobs=2)
+    assert (retained/'source/component-0/kept.bc').read_bytes()==b'final load input'
+    assert (retained/'source/component-0/lowered.bc.zst').exists()
+    assert not (retained/'source/component-0/lowered.bc').exists()
+
     # A failing producer keeps its own diagnostic, and independent closures
     # still contribute their real output; producer faults are not native.
     import subprocess
