@@ -1,0 +1,21 @@
+{
+  "arms": [
+    {
+      "image": "aot",
+      "run": "20261123-ext4-global-switch-gap-aot",
+      "extra_files": [
+        "result.json.gz",
+        "guest-output.tar.gz",
+        "guest-serial.log.gz",
+        "guest-command.json.gz",
+        "guest-memory.json.gz",
+        "guest-export.json.gz",
+        "inputs.json",
+        "host-contention.jsonl",
+        "pinning.json"
+      ]
+    }
+  ],
+  "job": 2411,
+  "kernel": "c6426300d8"
+}
