@@ -1,0 +1,48 @@
+{
+  "providers": [
+    {
+      "id": "bpf_prog:7",
+      "resident": true,
+      "program_id": 7,
+      "observed": {
+        "id": 7,
+        "type": "tracing",
+        "name": "map_create",
+        "tag": "37f938a3315656b9",
+        "gpl_compatible": true,
+        "tier": "trusted",
+        "loaded_at": 1795448123,
+        "uid": 0,
+        "orphaned": false,
+        "bytes_xlated": 7784,
+        "jited": true,
+        "bytes_jited": 12890,
+        "bytes_memlock": 12288,
+        "map_ids": [
+          3
+        ],
+        "btf_id": 15,
+        "pids": [
+          {
+            "pid": 63,
+            "comm": "image-link"
+          }
+        ]
+      }
+    }
+  ],
+  "observation_limit": "Partial exposed interfaces only; no complete runnable/dependency/reference/journal inventory or coherent snapshot is asserted",
+  "observations": {
+    "moment": "before",
+    "links_begin": "before/links.begin.json",
+    "links_end": "before/links.end.json",
+    "begin_ns": 13107304455,
+    "end_ns": 13258679194
+  },
+  "image": "native",
+  "operation": {
+    "kind": "publish"
+  },
+  "capture_root": "../phobos-2353/capture/virtio-net/native/20261123-virtio-inventories-native/1-1",
+  "operation_basis": "Requested publication; before sweep. No snapshot or completeness assertion added."
+}
