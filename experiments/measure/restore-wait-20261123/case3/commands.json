@@ -3,7 +3,9 @@
   "commands": [
     {
       "name": "qualify-native",
-      "after": "metadata-pack",
+      "after": [
+        2405
+      ],
       "command": [
         "python3",
         "experiments/perf/realtime/run.py",
@@ -21,11 +23,17 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
         "--ros2-statistics",
         "ros2-load-pilot"
-      ]
+      ],
+      "job": 2406,
+      "trial": "1795464480294305251",
+      "dry_run_returncode": 0,
+      "status": "queued; no runtime result yet"
     },
     {
       "name": "qualify-aot",
-      "after": "metadata-pack",
+      "after": [
+        2405
+      ],
       "command": [
         "python3",
         "experiments/perf/realtime/run.py",
@@ -43,13 +51,18 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
         "--ros2-statistics",
         "ros2-load-pilot"
-      ]
+      ],
+      "job": 2407,
+      "trial": "1795464481122890005",
+      "dry_run_returncode": 0,
+      "status": "queued; no runtime result yet"
     },
     {
       "name": "serial-timing",
       "after": [
-        "qualify-native",
-        "qualify-aot"
+        2406,
+        2407,
+        2408
       ],
       "command": [
         "python3",
@@ -66,7 +79,9 @@
         "--map-create-aot-package",
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
         "ros2-pairs"
-      ]
+      ],
+      "dry_run_returncode": 0,
+      "status": "prepared only; read both actual final receipts before submitting"
     }
   ],
   "metadata_pack": [
@@ -107,5 +122,27 @@
     "stress_ng_version": "0.17.06",
     "stress_ng_source": "https://github.com/ColinIanKing/stress-ng/tree/V0.17.06",
     "scope": "Feasibility on the one installed Native base and eBPFOS image; ordinary KVM host scheduling remains part of observed latency. PREEMPT_RT is a published comparison only."
-  }
+  },
+  "metadata_pack_job": {
+    "job": 2405,
+    "trial": "1795464380198659895",
+    "after": [
+      2400
+    ],
+    "dry_run_returncode": 0
+  },
+  "disk_retention": {
+    "job": 2408,
+    "trial": "1795464558139657062",
+    "after": [
+      2400
+    ],
+    "root": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/baseline",
+    "files": 740,
+    "uncompressed_bytes": 1834439048,
+    "source": "closed baseline IR only; runtime objects and candidate unchanged",
+    "dry_run_returncode": 0,
+    "reason": "old 20-arm ROS2 outputs occupy304MiB;40 arms about608MiB plus pending ext4 outputs; preserve below90 without compressing during paired timing"
+  },
+  "dry_run_source_commit": "c4139bb881"
 }

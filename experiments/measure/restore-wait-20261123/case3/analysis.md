@@ -57,3 +57,16 @@ remain recorded. Four real launch scripts pass shell syntax preview. The
 package is first repacked using retained object metadata only, and each
 image's shared load is qualified before the timed cohort. These are prepared
 commands, not new clean runtime results.
+
+Queue records: metadata-only repack 2405 follows 2400; Native/AOT shared
+qualifications 2406/2407 follow 2405. The forty-arm timing command is fully
+prepared but is submitted only after reading both actual qualification
+receipts. Jobs 2401/2402 remain held and unstarted. Closed baseline-only IR
+compression 2408 also follows 2400, preserving 740 files/1,834,439,048
+decoded bytes; it does not touch candidate runtime objects. The old twenty
+ROS2 arms occupy 304 MiB, so forty arms are estimated at about 608 MiB plus
+qualification output. With pending ext4 output and about 1.1 GB to the 90%
+volume mark, this retention step runs before timing, not during the current
+paired cohorts. Actual before/after compression sizes and volume remain to
+be read from 2408. The timing command also follows that job. No new guest
+has run in this host-side turn.

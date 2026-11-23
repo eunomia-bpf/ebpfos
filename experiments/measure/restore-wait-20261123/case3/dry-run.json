@@ -27,5 +27,12 @@
       "guest": false,
       "compile": false
     }
-  ]
+  ],
+  "source_commit": "c4139bb881",
+  "nested_holder_payload_loader_observers": 1,
+  "nested_generated_shell_syntax_returncode": 0,
+  "qualification_previews": {
+    "native": 0,
+    "aot": 0
+  }
 }
