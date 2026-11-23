@@ -162,6 +162,8 @@ def assess(records):
     counts['unfinished_operations']=unfinished
     counts['unfinished_transitions']=len(pending_switch)
     counts['unfinished_work']=len(active)+sum(len(rows) for rows in queued.values())
+    counts['unfinished_selected_work']=sum(item.get('origin_scope')=='selected' for item in active.values())+sum(
+        item.get('origin_scope')=='selected' for rows in queued.values() for item in rows)
     paired=[op for op in operations if op['scope']=='selected' and op['inner_entries']]
     counts['closed_operations']=len(operations)
     counts['paired_selected_operations']=len(paired)
@@ -195,7 +197,7 @@ def assess(records):
     coverage=[]
     coverage.extend(row['reason'] for row in gaps)
     if not serial:coverage.append('policy transition intervals overlap')
-    for key in ('loss','unparsed','unknown_scope_entries','unfinished_operations','unfinished_transitions','identity_mismatch','orphan_outer_exit'):
+    for key in ('loss','unparsed','unknown_scope_entries','unfinished_operations','unfinished_transitions','unfinished_selected_work','identity_mismatch','orphan_outer_exit'):
         if counts[key]:coverage.append(key+':'+str(counts[key]))
     if not paired:coverage.append('no closed selected operation reached both functions')
     if not good:coverage.append('no successful transition record')

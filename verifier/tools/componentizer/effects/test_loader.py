@@ -607,6 +607,8 @@ def operation_record_controls():
     result=assess(timer)
     assert result['counts']['cancelled_selected_work']==1 and result['counts']['deferred_completed_after_switch']==1
     assert result['counts']['operation_owned_deferred_after_switch']==0
+    pending=assess(timer+[event('work_queue',8,work='hrtimer:pending')])
+    assert pending['counts']['unfinished_selected_work']==1 and pending['coverage']=='open'
     rows.append(dict(case='operation-scoped-timer-completion',result='pass',detail='actual scoped expiry crosses the transition; cancelled generation and absence of an outer-pair owner remain distinct'))
     broken=[dict(r,task='reused-task') if r['kind']=='outer_exit' else r for r in records]
     assert assess(broken)['counts']['identity_mismatch']==1
