@@ -637,12 +637,24 @@ if __name__ == '__main__':
     parser.add_argument('--guest-bpf-stats', action='store_true')
     parser.add_argument('--guest-jit-details',action='store_true')
     parser.add_argument('--program-id',type=int)
+    parser.add_argument('--function-type-id',type=int)
+    parser.add_argument('--jit-name')
     parser.add_argument('--definitions', type=Path)
     parser.add_argument('--stop-file', type=Path)
     parser.add_argument('--interval', type=float, default=1)
     args = parser.parse_args()
     if args.guest_jit_details:
-        print(json.dumps(guest_program_snapshot(args.program_id,jit_details=True)))
+        result=guest_program_snapshot(args.program_id,jit_details=True)
+        if args.output:args.output.write_text(json.dumps(result)+'\n')
+        if args.function_type_id is None:print(json.dumps(result))
+        else:
+            import struct
+            for row in result['programs']:
+                info=bytes.fromhex(row.get('func_info',''))
+                for index,(address,length) in enumerate(zip(row.get('jited_ksyms',()),row.get('jited_func_lens',()))):
+                    _,type_id=struct.unpack_from('<II',info,index*row['func_info_record_size'])
+                    if type_id==args.function_type_id:
+                        print('jit',args.jit_name,row['id'],format(address,'x'),length,'btf_function',0,sep='\t')
     elif args.guest_bpf_stats:
         sample_guest_programs(args.definitions,args.stop_file,args.interval)
     else:

@@ -18,6 +18,7 @@ class JitObservation:
  def __init__(self,path,out):
   self.path=path;self.out=out;self.sock=None;self.rows=[];self.worker=None;self.done=threading.Event()
   self.task_context=None;self.registers=None
+  self.on_hit=None
  # The x86-64 4-level direct-map base; KASLR is off in this image, so the
  # gdbstub's physical read is a fixed subtraction from a kernel address.
  page_offset_base=0xffff888000000000
@@ -227,7 +228,9 @@ class JitObservation:
     observed=self.read_stop(row,self.receive())
     if wanted:observed['task_matches_expected_comm']=observed.get('task_comm')==wanted
     row.update(observed)
-    if not observed['hardware_hit'] or not wanted or observed['task_matches_expected_comm']:break
+    if not observed['hardware_hit'] or not wanted or observed['task_matches_expected_comm']:
+     if observed['hardware_hit'] and self.on_hit:self.on_hit(self,row)
+     break
     row.setdefault('other_task_hits',[]).append(observed)
     # Step past this task's instruction before rearming; leaving an execution
     # breakpoint at the stopped RIP would trap on the same instruction again.

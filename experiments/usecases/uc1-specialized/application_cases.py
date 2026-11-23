@@ -500,10 +500,71 @@ def redis_metrics(raw):
             ('connection_errors',connections,'events'),('failed_requests',failed,'operations')]
 
 
-def observed_jit_boot(tree,image,out,boot,comm):
+def inject_debug_list_fault(observer,row):
+    """Transient fault in an untimed guest; restore data at the checker return.
+
+    This observes Linux's existing list checker. Debugger repair and the
+    forced successful return are explicit harness actions, not kernel recovery.
+    """
+    def register(name,blob):
+        observer.register_number(name)
+        offset,width=observer.offsets[name]
+        return int.from_bytes(bytes.fromhex(blob[offset*2:(offset+width)*2]),'little')
+    def memory(address):
+        return bytes.fromhex(observer.request(f'm{address:x},8'))
+    def write(address,data):
+        return observer.request(f'M{address:x},{len(data):x}:'+data.hex())
+    fault=dict(method='debugger changes prev->next during Linux list-del validation; '
+               'repairs the link and forces true at return so the original unlink can finish')
+    row['debug_fault']=fault
+    restore=None;return_address=None
+    try:
+        entry=register('rdi',row['registers_reply'])
+        stack=register('rsp',row['registers_reply'])
+        previous=int.from_bytes(memory(entry+8),'little')
+        original=memory(previous)
+        fault.update(entry=entry,previous=previous,original=original.hex())
+        if int.from_bytes(original,'little')!=entry:
+            fault['observation']='pre-existing link differs; transient fault not applied'
+            return
+        return_address=int.from_bytes(memory(stack),'little')
+        changed=(entry+8).to_bytes(8,'little')
+        fault.update(return_address=return_address,changed=changed.hex())
+        fault['write_reply']=write(previous,changed);restore=(previous,original)
+        fault['entry_remove_reply']=observer.request(f'z1,{row["address"]:x},1')
+        fault['return_arm_reply']=observer.request(f'Z1,{return_address:x},1')
+        if fault['write_reply']!='OK' or fault['return_arm_reply']!='OK':return
+        observer.send('c')
+        while True:
+            returned=observer.read_stop(dict(address=return_address,length=1),observer.receive())
+            fault['return_stop']=returned
+            if not returned['hardware_hit']:return
+            if returned.get('task_pid')==row.get('task_pid'):break
+            fault.setdefault('other_return_hits',[]).append(returned)
+            observer.request(f'z1,{return_address:x},1')
+            observer.request('Hc'+returned.get('gdb_thread','-1'))
+            observer.send('s');returned['step_stop']=observer.receive()
+            observer.request('Hc-1');observer.request(f'Z1,{return_address:x},1');observer.send('c')
+        result=register('rax',returned['registers_reply'])
+        fault.update(checker_return=result,checker_returned_false=(result & 255)==0)
+        fault['restore_reply']=write(previous,original);restore=None
+        fault['forced_true_reply']=observer.request('P'+format(observer.register_number('rax'),'x')+'='+
+                                                    (1).to_bytes(8,'little').hex())
+    except Exception as error:fault['error']=str(error)
+    finally:
+        if restore:
+            try:fault['restore_reply']=write(*restore)
+            except Exception as error:fault['restore_error']=str(error)
+        if return_address:
+            try:fault['return_remove_reply']=observer.request(f'z1,{return_address:x},1')
+            except Exception as error:fault['return_remove_error']=str(error)
+
+
+def observed_jit_boot(tree,image,out,boot,comm,on_hit=None):
     """Shared serial/RSP handshake for finite, untimed body observations."""
     with tempfile.TemporaryDirectory(prefix='usecase-jit-', dir='/var/tmp') as control:
         observer = JitObservation(Path(control)/'gdb', out)
+        observer.on_hit=on_hit
         from tools.aot.tasks import struct_members
         scoped = import_module('experiments.usecases.component-composition.scoped')
         offsets=struct_members(tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
@@ -1105,12 +1166,21 @@ echo "$request_status" > /output/request-choices.rc
     if a.jit_witness:
         if a.jit_subprograms:
             files['host-contention.py']=ROOT/'runtime/measure/host_contention.py'
+            program=a.witness_program or a.witness_function
             query='''/usr/bin/python3.12 /host-contention.py --guest-jit-details --program-id "$(/bin/busybox awk -F '\t' -v target=@FUNCTION@ '$1 == "jit" && $2 == target { print $3; exit }' /output/publication.stdout)" > /output/jit-subprograms.json
-'''.replace('@FUNCTION@',shlex.quote(a.witness_function))
+'''.replace('@FUNCTION@',shlex.quote(program))
+            if a.witness_type_id is not None:
+                query=query.replace(' > /output/jit-subprograms.json',
+                    ' --function-type-id '+str(a.witness_type_id)+' --jit-name '+shlex.quote(a.witness_function)+
+                    ' --output /output/jit-subprograms.json > /output/subprogram-jit.tsv')
             hold=hold.replace('set -eu\n','set -eu\n'+query,1)
-        hold=hold.replace('set -eu\n','set -eu\n'+JIT_BEGIN.replace(
+        begin=JIT_BEGIN.replace(
             '@WITNESS_FUNCTION@',shlex.quote(a.witness_function)).replace(
-            '/output/database.txt','/output/publication.stdout'),1)+JIT_END
+            '/output/database.txt','/output/subprogram-jit.tsv' if a.witness_type_id is not None else '/output/publication.stdout')
+        # A subprogram address is obtained from the actual loaded program
+        # before the serial handshake arms that address.
+        if a.witness_type_id is not None:hold=hold.replace(query,query+begin,1)+JIT_END
+        else:hold=hold.replace('set -eu\n','set -eu\n'+begin,1)+JIT_END
     for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold),
                        ('case4-integrity.sh', integrity)]:
         path = out/name
@@ -1298,7 +1368,8 @@ exit "$status"
                        extra_qemu_args=tuple(disk_args(build_disk) if build_disk else ())+tuple(extra)),
                   30, files, script, timeout_seconds=600,serial_observer=callback)
     if a.jit_witness:
-        observed_jit_boot(a.tree,a.image,out,boot,'postgres' if a.switch_application=='database' else a.switch_application)
+        observed_jit_boot(a.tree,a.image,out,boot,'postgres' if a.switch_application=='database' else a.switch_application,
+                          inject_debug_list_fault if a.debug_list_fault else None)
     else:boot()
     return summarize_switch_workload(a)
 
@@ -1687,6 +1758,9 @@ def main():
                    help='original prepared function to observe in the untimed JIT witness')
     p.add_argument('--jit-subprograms',action='store_true',
                    help='retain actual BPF program info, JIT subprogram addresses and BTF in the witness guest')
+    p.add_argument('--witness-program',help='loaded program containing the observed subprogram')
+    p.add_argument('--witness-type-id',type=int,help='retained actual program-BTF function ID for an untimed subprogram observation')
+    p.add_argument('--debug-list-fault',action='store_true',help='untimed debugger corruption/repair inside the selected Linux list checker')
     observation = p.add_mutually_exclusive_group()
     observation.add_argument('--profile-kernel', action='store_true',
                              help='diagnostic: sample an overlap prefix via the existing QMP sampler')
