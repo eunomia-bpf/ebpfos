@@ -97,3 +97,16 @@ reports reference real producer maps and historical AOT observations while
 preserving the absence of current complete binding state, including Native
 state. The paper's authorized paragraph and macros include both report sets;
 the remaining item15 inputs are whole ext4/virtio-net and repaired map_create.
+
+The repaired map_create portion arrived in `ab0c7ea9c3`: two reports from
+jobs2039/2040, one per Native/AOT package, each0 discharged/10 open. Both
+original JSON reports agree with all20 aggregate CSV rows and the existing
+version summary. Actual global entry publication/restoration observations
+remain separate from the complete binding-state and source/lifecycle facts
+required to discharge the ten obligations. The authorized paper paragraph
+and number macros now include this population. Case2, M10 and map_create
+together supply28 reports,0 discharged/280 open evidence rows. Item15 remains
+open for whole ext4/virtio-net reports. USECASE records the virtio-net
+candidate's source-prototype composition failure under
+`experiments/final-real-applications/component-preparation-20261123`; that
+preparation boundary supplies no completed candidate package to this checker.
