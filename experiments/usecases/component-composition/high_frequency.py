@@ -65,12 +65,15 @@ def sources(kernel,revision,destination):
     return result
 
 
-def produce(tree,sources_dir,out,label=None):
+def produce(tree,sources_dir,out,label=None,estimated_additional_gib=None):
+    import shutil
+    out.mkdir(parents=True,exist_ok=True)
     spec=importlib.util.spec_from_file_location('composition_versions',HERE/'versions.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     original=(tree/'kernel/mm/filemap.c').read_text()
     result={}
     for current in ((label,) if label else ('A','B')):
+        volume_before=shutil.disk_usage(out)
         replacement='\n'.join((sources_dir/current/(name+'.c')).read_text() for name in FUNCTIONS)
         updated,replaced,missing=splice(original,replacement,FUNCTIONS)
         if missing or set(replaced)!=set(FUNCTIONS):raise ValueError('pair splice is incomplete: '+str(missing))
@@ -78,7 +81,10 @@ def produce(tree,sources_dir,out,label=None):
         from runtime.link.image import prepare as prepare_image
         prepare_image(entries,work/'prepared',pack_objects=True,native_image=tree/'inputs/aot.vmlinux')
         result[current]=dict(entries=entries,files=str(work/'prepared/files.json'),
-                           image=str(work/'prepared/image.tsv'),execution_tier='read from actual load receipt')
+                           image=str(work/'prepared/image.tsv'),execution_tier='read from actual load receipt',
+                           disk=dict(estimated_additional_gib=estimated_additional_gib,
+                               volume_before=volume_before._asdict(),volume_after=shutil.disk_usage(out)._asdict(),
+                               retained_bytes=sum(p.stat().st_size for p in (out/current).rglob('*') if p.is_file())))
         (out/('pair-'+current+'.json')).write_text(json.dumps(result[current],indent=2)+'\n')
     from tools.common import file_lock
     with file_lock(out/'pair.lock'):
@@ -97,6 +103,7 @@ def main():
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--sources',type=Path,default=HERE/'high-frequency-20261123/versions')
     parser.add_argument('--label',choices=('A','B'),help='one independent producer job per version')
+    parser.add_argument('--estimated-additional-gib',type=float,help='pre-job estimate from retained producer sizes')
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
@@ -104,9 +111,10 @@ def main():
         print(json.dumps(dict(action=args.action,functions=FUNCTIONS,revision=args.revision,
             existing_producer='experiments/usecases/component-composition/versions.py:build',
             source_directory=str(args.sources),output=str(args.out),image_build=False,
-            label=args.label,producer_would_run=args.action=='produce',producer_ran=False,compile_ran=False)))
+            label=args.label,estimated_additional_gib=args.estimated_additional_gib,
+            producer_would_run=args.action=='produce',producer_ran=False,compile_ran=False)))
         return
-    result=sources(args.kernel,args.revision,args.out) if args.action=='sources' else produce(args.tree,args.sources,args.out,args.label)
+    result=sources(args.kernel,args.revision,args.out) if args.action=='sources' else produce(args.tree,args.sources,args.out,args.label,args.estimated_additional_gib)
     print(json.dumps(result))
 
 
