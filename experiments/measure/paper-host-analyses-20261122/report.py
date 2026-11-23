@@ -828,9 +828,38 @@ def ros2_scope_results(out,tree,run):
         'partial trusted publication, shutdown status and actual returned state remain separate observations.')
 
 
+def switch_results(out,tree,manifest):
+    """Real selected/peer application windows, with their actual load tier."""
+    records=json.loads(manifest.read_text())['arms']
+    def arm(record):
+        root=tree/'raw/usecase-applications'/record['run']
+        identity=dict(image=record['image'],variant=record['variant'],run=record['run'])
+        data=json.loads((root/'switch-metrics.json').read_text())
+        rows=[dict(**identity,metric=name,value=value['value'],unit=value['unit'],
+                   errors=json.dumps(value.get('errors',{}),sort_keys=True)) for name,value in data['metrics'].items()]
+        receipt=data['publication'] or {}
+        publication=dict(**identity,**{k:receipt.get(k) for k in ('returncode','linked_entries','restored_entries',
+            'publication_error','restoration_error')},actual_trusted=receipt.get('loaded_programs',{}).get('trusted'),
+            actual_verified=receipt.get('loaded_programs',{}).get('verified'))
+        observation=json.loads((root/'switch-observations.json').read_text())
+        active=[dict(**identity,phase=phase,application=app,active=value)
+                for phase,apps in observation['active_clients'].items() for app,value in apps.items()]
+        host,memory=guest_context(root,identity)
+        return rows,publication,active,host,memory
+    with thread_map(arm,records) as values:results=list(values)
+    rows=[r for value in results for r in value[0]]
+    write_csv(out/'applications.csv',rows)
+    write_csv(out/'publications.csv',[r[1] for r in results])
+    write_csv(out/'active-clients.csv',[r for value in results for r in value[2]])
+    write_csv(out/'host.csv',[r[3] for r in results])
+    write_csv(out/'memory.csv',[r for value in results for r in value[4]])
+    return dict(arms=len(results),scope='One original/debug window per image; selected nginx and peer '
+                'services retain their own metrics and shared host/memory observations. Hardware pauses are excluded.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -865,6 +894,8 @@ def main():
         summary = site_export(args.out,args.tree,args.run)
     elif args.mode == 'ros2-scope-results':
         summary = ros2_scope_results(args.out,args.tree,args.run)
+    elif args.mode == 'switch-results':
+        summary = switch_results(args.out,args.tree,args.manifest)
     elif args.mode in ('case1-results', 'case2-results'):
         summary = case_results(args.out, args.tree, args.manifest, int(args.mode[4]))
     elif args.mode == 'case4-results':

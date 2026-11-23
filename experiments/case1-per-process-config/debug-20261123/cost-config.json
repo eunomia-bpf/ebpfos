@@ -1,0 +1,15 @@
+{
+  "kernel": "c6426300d8",
+  "selected_application": "nginx",
+  "peer_applications": ["PostgreSQL", "Redis"],
+  "warmup_seconds": 5,
+  "service_seconds": 30,
+  "redis_requests_per_command": 1000000,
+  "arms": [
+    {"image": "native", "variant": "original", "run": "20261123-debug-cost-native-original", "job": 2212},
+    {"image": "native", "variant": "debug", "run": "20261123-debug-cost-native-debug", "job": 2213},
+    {"image": "aot", "variant": "original", "run": "20261123-debug-cost-aot-original", "job": 2214},
+    {"image": "aot", "variant": "debug", "run": "20261123-debug-cost-aot-debug", "job": 2215}
+  ],
+  "scope": "Existing producer's epoll version with Linux DEBUG_LIST/LIST_HARDENED versus the retained original object, one untuned window per image/version. Hardware fault and entry observations are separate."
+}
