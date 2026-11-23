@@ -49,7 +49,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
         "switch-run",
         "--dry-run"
-      ]
+      ],
+      "job": 2335,
+      "trial": "1795442051538803974",
+      "after": 2308
     },
     {
       "image": "aot",
@@ -98,7 +101,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
         "switch-run",
         "--dry-run"
-      ]
+      ],
+      "job": 2336,
+      "trial": "1795442052304763100",
+      "after": 2308
     }
   ],
   "guest_memory_mib": 2048,
@@ -115,7 +121,7 @@
   "build_workload": "LLVMCore with installed toolchain and retained source data",
   "activation": "warm same service processes before publication; start timed clients and build from live child; byte checks before/live/after rollback",
   "filesystem_scope": "source/userland reads on read-only ext4 data disk; build overlay writes in tmpfs",
-  "status": "prepared; await actual producer completion",
+  "status": "global and scoped jobs queued after producer/global dependencies; runtime unmeasured",
   "scoped_commands": [
     {
       "image": "native",
@@ -145,7 +151,10 @@
         "5",
         "--measured-window"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2337,
+      "trial": "1795442068292422393",
+      "after": 2335
     },
     {
       "image": "aot",
@@ -175,7 +184,10 @@
         "5",
         "--measured-window"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 2338,
+      "trial": "1795442069058266906",
+      "after": 2336
     }
   ],
   "scoped_protocol": "two nginx server cgroups on one kernel; upstream in selected, image in peer; shared ext4 data disk, HTTP response bytes and Redis replication checked by existing network runner"
