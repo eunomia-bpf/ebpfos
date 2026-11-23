@@ -628,6 +628,7 @@ $bb du -sk /tmp/compile-upper/tmp/wine-user-seed/prefix > /output/wine-seed-kib
 for name in peer selected; do
  $bb mkdir -p /tmp/wine-$name-upper /tmp/wine-$name-work /guestroot/tmp/wine-user-$name/prefix
  $bb chown 65534:65534 /guestroot/tmp/wine-user-$name
+ $bb chown 65534:65534 /tmp/wine-$name-upper
  $bb mount -t overlay overlay -o lowerdir=/tmp/compile-upper/tmp/wine-user-seed/prefix,upperdir=/tmp/wine-$name-upper,workdir=/tmp/wine-$name-work /guestroot/tmp/wine-user-$name/prefix
 done
 $bb cat /proc/sys/vm/mmap_min_addr > /output/mmap-min-addr
