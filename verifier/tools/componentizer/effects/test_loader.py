@@ -374,7 +374,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -392,10 +392,18 @@ def provenance_controls():
     assert aligned['sites'][0]['source']['compiled_location']['line'] == 99
     assert align_fix_notes(located,edits,{'unit.c':'value = lookup();\nvalue = lookup();\n'},'after')[1]
     rows.append(dict(case='site-fix-projected-source-alignment',result='pass',detail='unique complete source statement joins projected coordinates; duplicate statements stay open'))
+    assert source_path('/project/old/source/mm/unit.c',{'mm/unit.c'}) == 'mm/unit.c'
+    assert source_path('/project/old/source/mm/unit.c',{'other.c'}) == '/project/old/source/mm/unit.c'
+    rows.append(dict(case='site-source-path-namespace',result='pass',detail='producer source prefix is normalized only to an existing Git path'))
     site = dict(function='entry', instruction=0, source=dict(file='unit.c', source='p->value', line=1),
                 coverage='mapped', opcode=0x79, access_width=8, field_path=[['node', 'value', 0, 64]],
                 guards=[['nonnull', 'arg1']], option='B', operation_term=None)
     original = dict(verdict='verified', sites=[site], coverage_gaps=[], writes=[], stack_reads=[])
+    unresolved_old = deepcopy(original)
+    unresolved_old['sites'][0]['coverage'] = 'BTF unresolved'
+    assert compare_sites(unresolved_old,deepcopy(original))['status'] == 'open'
+    assert compare_sites(dict(original,comparison_input_error='missing original capture'),dict(original,sites=[dict(site,source=dict(file='new.c'))]))['status'] == 'open'
+    rows.append(dict(case='site-missing-original-evidence',result='pass',detail='unresolved possible original correspondence is open, not evidence of a new site'))
 
     def check(name, candidate, expected, **kwargs):
         result = compare_sites(original, candidate, **kwargs)

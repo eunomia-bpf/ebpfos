@@ -226,6 +226,11 @@ def location(function, pc):
     return previous[-1] if previous else None
 
 
+def source_path(name, known):
+    candidate = name.rsplit('/source/', 1)[-1]
+    return candidate if candidate in known else name
+
+
 def site_record(function, analysis, pc):
     insn = analysis['instructions'].get(pc)
     if insn is None or pc not in analysis['states']:
@@ -284,12 +289,24 @@ def program_report(record):
         original = table.get('original', {})
         root_path = original.get('path')
         original_lines = []
+        known_sources = set()
+        if record['origin'].get('family') == 'real-fix' and record['origin'].get('commit'):
+            revision = record['origin']['commit'] + ('^' if record['origin'].get('version') == 'old' else '')
+            sources = subprocess.run(['git', '-C', 'kernel', 'ls-tree', '-r', '--name-only', revision], capture_output=True, text=True)
+            if sources.returncode:
+                result['comparison_input_error'] = 'retained source namespace is unavailable at Git revision ' + revision
+                result['coverage_gaps'].append(result['comparison_input_error'])
+            else:
+                known_sources = set(sources.stdout.splitlines())
         if record['id'] == record.get('baseline', 'original') and root_path and original.get('revision'):
             source = subprocess.run(['git', '-C', 'kernel', 'show', original['revision'] + ':' + root_path], capture_output=True, text=True)
             if source.returncode == 0:
                 original_lines = source.stdout.splitlines()
         for function in functions:
             for line in function['lines']:
+                canonical = source_path(line['file'], known_sources)
+                if canonical != line['file']:
+                    line.update(compiled_file=line['file'], file=canonical)
                 if root_path and function['function'] == table.get('function') and line['file'].endswith('/' + root_path):
                     line['file'] = root_path
                     if (not line['source'] and original.get('start_line', 0) <= line['line'] <= original.get('end_line', 0)
@@ -363,6 +380,7 @@ def program_report(record):
         if read(record['submitted_inputs'][0]).get('native_seqs'):
             result['coverage_gaps'].append('native-sequence shared writes require their decoded boundary contracts')
     except (OSError, ValueError, KeyError, IndexError, TypeError, StopIteration, struct.error, subprocess.SubprocessError) as error:
+        result['comparison_input_error'] = str(error)
         result['coverage_gaps'].append('submitted bytecode/BTF evidence unavailable: ' + str(error))
     unique = {}
     for site in result['sites']:
@@ -557,9 +575,17 @@ def compare_sites(before, after, contracts=None, *, identical=False):
                  for grant in contracts.get('site_grants', [])):
             covered.append(dict(kind='explicit_boundary_contract', site=site,
                 contracts=[grant for grant in contracts['site_grants'] if grant.get('option') == site.get('option') and grant.get('origin') and same_site(grant, site)]))
-        elif (before.get('log_truncated') or before.get('log_level', 15) != 15 or
+        elif (before.get('comparison_input_error') or before.get('input_error') or
+              before.get('log_truncated') or before.get('log_level', 15) != 15 or
               (site.get('option') == 'A' and any('A notes are first-use' in reason for reason in before.get('coverage_gaps', [])))):
             pending.append(dict(kind='site', site=site, reason='original note coverage cannot establish that this is a new relaxation site'))
+        elif any(old.get('option') == site.get('option') and old.get('coverage') != 'mapped'
+                 and old.get('function') == site.get('function')
+                 and (not old.get('source') or (old['source'].get('file') == (site.get('source') or {}).get('file')
+                      and (old['source'].get('source', '').strip() == (site.get('source') or {}).get('source', '').strip()
+                           or old['source'].get('line') == (site.get('source') or {}).get('line'))))
+                 for old in remaining):
+            pending.append(dict(kind='site', site=site, reason='a possible original site has unresolved BTF/guard correspondence'))
         else:
             failures.append(dict(kind='new_relaxation_site', site=site,
                 reason='original relaxation has no same-source/path/guard site; stock rule is required'))
