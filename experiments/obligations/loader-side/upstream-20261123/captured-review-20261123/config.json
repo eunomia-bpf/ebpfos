@@ -1,0 +1,8 @@
+{
+  "binding_reports": [
+    {"name":"virtio-net-native-publish", "package":"package.json", "state":"../phobos-2353/capture/virtio-net/native/20261123-virtio-inventories-native/1-1/publish-state.json.gz"},
+    {"name":"virtio-net-native-unlink", "package":"package.json", "state":"../phobos-2353/capture/virtio-net/native/20261123-virtio-inventories-native/1-1/unlink-state.json.gz"},
+    {"name":"virtio-net-aot-publish", "package":"package.json", "state":"../phobos-2354/capture/virtio-net/aot/20261123-virtio-inventories-aot/1-1/publish-state.json.gz"},
+    {"name":"virtio-net-aot-unlink", "package":"package.json", "state":"../phobos-2354/capture/virtio-net/aot/20261123-virtio-inventories-aot/1-1/unlink-state.json.gz"}
+  ]
+}

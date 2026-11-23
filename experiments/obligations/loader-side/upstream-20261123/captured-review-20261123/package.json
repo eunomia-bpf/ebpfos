@@ -1,0 +1,7 @@
+{
+  "id": "virtio-net/candidate",
+  "scope": "global",
+  "files": {"image.tsv": "image.tsv"},
+  "evidence_basis": "Exact decompression of retained-packages/virtio-net/image.tsv.gz delivered in 5fc63ccdd6; original absolute files.json and all of its transports remain alongside. Only the producer entry map is consumed; no object is rebuilt or re-emitted.",
+  "original_files": "../retained-packages/virtio-net/files.json.gz"
+}
