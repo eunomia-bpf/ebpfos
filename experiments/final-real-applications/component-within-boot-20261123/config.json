@@ -22,7 +22,7 @@
         "--applications",
         "/workspaces/store/apps/static",
         "--run",
-        "20261123-virtio-net-within-boot-aot",
+        "20261123-virtio-net-within-boot-aot-r2",
         "--image",
         "aot",
         "--package",
@@ -34,8 +34,11 @@
         "--segment-seconds",
         "30"
       ],
-      "status": "prepared",
-      "after_successful_completed_gap": 2411
+      "status": "running",
+      "after_successful_completed_gap": 2411,
+      "job": 2423,
+      "trial": "1795471276425370821",
+      "dry_run_returncode": 0
     },
     {
       "component": "virtio-net",
@@ -48,7 +51,7 @@
         "--applications",
         "/workspaces/store/apps/static",
         "--run",
-        "20261123-virtio-net-within-boot-native",
+        "20261123-virtio-net-within-boot-native-r2",
         "--image",
         "native",
         "--package",
@@ -60,8 +63,11 @@
         "--segment-seconds",
         "30"
       ],
-      "status": "prepared",
-      "after_successful_completed_gap": 2411
+      "status": "running",
+      "after_successful_completed_gap": 2411,
+      "job": 2424,
+      "trial": "1795471277338882190",
+      "dry_run_returncode": 0
     },
     {
       "component": "ext4",
@@ -90,8 +96,11 @@
         "--build-data-disk",
         "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4"
       ],
-      "status": "prepared",
-      "after_successful_completed_gap": 2411
+      "status": "after2423+2424",
+      "after_successful_completed_gap": 2411,
+      "job": 2425,
+      "trial": "1795471289251746205",
+      "dry_run_returncode": 0
     },
     {
       "component": "ext4",
@@ -129,5 +138,28 @@
     "../virtio-ten-pairs-20261123/comparisons.csv"
   ],
   "estimated_workspace_additional_bytes": 800000000,
-  "estimated_node_payload_peak_bytes": 5000000000
+  "estimated_node_payload_peak_bytes": 5000000000,
+  "first_trials": [
+    {
+      "job": 2420,
+      "returncode": 139,
+      "reason": "wrong userspace rule-info arity; no stable segment began"
+    },
+    {
+      "job": 2421,
+      "returncode": 139,
+      "reason": "same userspace arity"
+    },
+    {
+      "job": 2422,
+      "status": "dependencyfailed; no guest started"
+    }
+  ],
+  "source": "b05c69d773 with rule-info arity repair6b9e02d957",
+  "native_abi_diagnostic": {
+    "job": 2419,
+    "trial": "1795470844179748441",
+    "returncode": 0,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-writer-abi-20261123"
+  }
 }

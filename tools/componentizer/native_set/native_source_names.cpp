@@ -9,6 +9,7 @@
 #include <llvm/IRReader/IRReader.h>
 #include "native_alias.h"
 #include "source_declaration_debug.h"
+#include "../component_link/promoted_pointer_debug.h"
 #include <llvm/Transforms/IPO/DeadArgumentElimination.h>
 #include <llvm/Support/FileSystem.h>
 #include <llvm/Support/JSON.h>
@@ -18,6 +19,9 @@
 #include <set>
 #include <stdexcept>
 #include <tuple>
+#include <atomic>
+#include <thread>
+#include <sched.h>
 using namespace llvm;
 using Identity=std::tuple<std::string,unsigned,std::string,std::string>;
 static Identity identity(Function &function) {
@@ -35,7 +39,8 @@ static void report(StringRef file,json::Object object) {
  if(!output)throw std::runtime_error("cannot write source-name report");
 }
 int main(int argc,char **argv)try {
- bool read=argc==5&&StringRef(argv[1])=="--read";
+ bool pointerRead=argc==5&&StringRef(argv[1])=="--read-pointer-abi";
+ bool read=argc==5&&(StringRef(argv[1])=="--read"||pointerRead);
  bool restore=argc==6&&StringRef(argv[1])=="--restore";
  bool registers=argc==5&&StringRef(argv[1])=="--source-register-abi";
  bool unused=argc==4&&StringRef(argv[1])=="--unused-native-formals";
@@ -117,8 +122,10 @@ int main(int argc,char **argv)try {
  }
  if(read) {
   std::ifstream input(argv[3]);if(!input)throw std::runtime_error("cannot read names");
-  json::Array rows;std::set<std::string> names;std::string name;
-  while(input>>name) {
+  std::vector<std::string> requested;std::string name;
+  while(input>>name)requested.push_back(name);
+  if(!input.eof())throw std::runtime_error("invalid source requests");
+  auto describe=[&](const std::string &name) {
    
    auto *function=module->getFunction(name);Identity key=function?identity(*function):Identity{};
    json::Object row{{"function",name},{"status",function&&!function->isDeclaration()&&complete(key)?
@@ -130,10 +137,50 @@ int main(int argc,char **argv)try {
     row["physical_parameters"]=function->arg_size();
     auto *scope=function->getSubprogram();
     row["source_type_entries"]=scope->getType()?scope->getType()->getTypeArray().size():0;
+    if(pointerRead) {
+     auto plain=[](DIType *type) {
+      while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+       unsigned tag=derived->getTag();
+       if(tag!=dwarf::DW_TAG_typedef&&tag!=dwarf::DW_TAG_const_type&&
+          tag!=dwarf::DW_TAG_volatile_type&&tag!=dwarf::DW_TAG_restrict_type)break;
+       type=derived->getBaseType();
+      }
+      return type;
+     };
+     json::Array fields;
+     component_link::PointerSourceDescriptions pointers(*module);
+     auto signature=scope->getType()?scope->getType()->getTypeArray():DITypeRefArray();
+     if(signature.size()==function->arg_size()+1)
+      for(auto &argument:function->args())if(argument.getType()->isPointerTy()) {
+       auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])));
+       auto *record=pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type?
+        dyn_cast_or_null<DICompositeType>(plain(pointer->getBaseType())):nullptr;
+       if(!record)continue;
+       for(Metadata *item:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(item)) {
+        auto *value=dyn_cast_or_null<DIDerivedType>(plain(member->getBaseType()));
+        if(member->getTag()!=dwarf::DW_TAG_member||!value||value->getTag()!=dwarf::DW_TAG_pointer_type||member->getOffsetInBits()%8)continue;
+        uint64_t offset=member->getOffsetInBits()/8;
+        if(pointers.incomingField(argument,record,offset))
+         fields.push_back(json::Object{{"argument",argument.getArgNo()},{"byte_offset",offset},
+          {"source_record",record->getName()},{"field",member->getName()}});
+       }
+      }
+     row["incoming_pointer_fields"]=std::move(fields);
+    }
    }
-   rows.push_back(std::move(row));
-  }
-  if(!input.eof())throw std::runtime_error("invalid source requests");
+   return row;
+  };
+  std::vector<json::Object> observations(requested.size());
+  std::atomic<size_t> next{0};
+  auto worker=[&](){for(size_t i;(i=next.fetch_add(1))<requested.size();)observations[i]=describe(requested[i]);};
+  if(pointerRead) {
+   std::vector<std::thread> workers;
+   cpu_set_t allowed;CPU_ZERO(&allowed);
+   unsigned jobs=sched_getaffinity(0,sizeof(allowed),&allowed)==0?CPU_COUNT(&allowed):std::max(1U,std::thread::hardware_concurrency());
+   for(unsigned i=0;i<jobs;++i)workers.emplace_back(worker);
+   for(auto &thread:workers)thread.join();
+  } else worker();
+  json::Array rows;for(auto &row:observations)rows.push_back(std::move(row));
   report(argv[4],json::Object{{"functions",std::move(rows)}});return 0;
  }
  auto bytes=MemoryBuffer::getFile(argv[3]);if(!bytes)throw std::runtime_error("missing source identities");
