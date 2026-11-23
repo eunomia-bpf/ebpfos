@@ -184,6 +184,32 @@ def _component_contract_arguments(root):
             contracts=recipe, jobs=2)
     assert compile_component.call_args.kwargs['contracts'] == recipe
 
+    # A failing producer keeps its own diagnostic, and independent closures
+    # still contribute their real output; producer faults are not native.
+    import subprocess
+    from runtime.link.pipeline import BackendFailure
+    catalog = Components(dict(components=[dict(id=name,members=[name],entry_points=[name])
+        for name in ('producer-failed','backend-failed','independent')]))
+    def compose(directory, label, command, **kwargs):
+        name=command[-1]
+        if name=='producer-failed':
+            raise subprocess.CalledProcessError(2,command,output='source declaration fixture')
+        if name=='backend-failed':
+            raise BackendFailure(8,command)
+    def emitted(roots,*args,**kwargs):
+        return [dict(function=roots[0]['function'],object=str(root/'kept.o'))]
+    with patch.object(image_source,'run',side_effect=compose), \
+            patch.object(image_source,'compile_trusted',side_effect=emitted), \
+            patch.object(image_source,'prepare_components',side_effect=lambda c,e,n,*a,**k:(e,n)):
+        entries,native=image_source.compile_components(catalog,None,root/'source-failures',
+            units=units,linker='fixture-linker',driver='fixture-driver',packager='fixture-packager',
+            jobs=3,continue_failures=True)
+    assert [e['function'] for e in entries]==['independent']
+    assert [r['component'] for r in native]==['backend-failed']
+    failures=json.loads((root/'source-failures/producer-failures.json').read_text())
+    assert [r['component'] for r in failures]==['producer-failed']
+    assert (root/'source-failures/component-0/compile.pipeline-bug.json').exists()
+
     config = root/'source-contracts.json'
     config.write_text(json.dumps(dict(catalog='fixture-catalog', contracts=str(recipe))))
     with patch.object(sys, 'argv', ['image-source', '--config', str(config), '--out', str(root/'config-contracts')]), \

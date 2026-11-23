@@ -31,9 +31,17 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
      !pointer->getBaseType() || value->getExpression()->getNumElements())
    report_fatal_error("invalid source extern declaration type");
   if(function) {
-   auto *signature=dyn_cast<DISubroutineType>(pointer->getBaseType());
+   DIType *declared=pointer->getBaseType();
+   // Function typedefs and qualifiers retain the underlying C prototype.
+   while(auto *derived=dyn_cast_or_null<DIDerivedType>(declared)) {
+    unsigned tag=derived->getTag();
+    if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+       tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    declared=derived->getBaseType();
+   }
+   auto *signature=dyn_cast_or_null<DISubroutineType>(declared);
    if(!signature)
-    report_fatal_error("invalid source function declaration type");
+    report_fatal_error(Twine("invalid source function declaration type: ")+function->getName());
    if(function->isDeclaration()) {
     if(!function->getSubprogram()) {
      auto *scope=debug.createFunction(variable->getScope(),

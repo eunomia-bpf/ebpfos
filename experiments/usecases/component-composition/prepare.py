@@ -7,6 +7,7 @@ import os
 import subprocess
 from pathlib import Path
 import sys
+from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -94,6 +95,47 @@ def build_discovery_reader():
     return _build('link-units', work, jobs=os.cpu_count() or 1)
 
 
+def extractor_products(tree, out, evidence, action):
+    """Capture passing raw products, then compare the repaired extractor in place."""
+    from tools.common import thread_map
+    evidence.mkdir(parents=True,exist_ok=True)
+    folders=sorted(p.parent for p in (out/'candidate-units').rglob('proposal.json'))
+    def one(folder):
+        relative=folder.relative_to(out/'candidate-units')
+        archive=evidence/relative/'before.zip'
+        products=folder/'extracted'
+        if action=='capture':
+            if not (products/'functions-0.tsv').exists():
+                return dict(source=str(relative),before='missing')
+            archive.parent.mkdir(parents=True,exist_ok=True)
+            paths=sorted(p for p in products.rglob('*') if p.is_file() and p.suffix in ('.bc','.tsv'))
+            with ZipFile(archive,'w',compression=ZIP_DEFLATED) as saved:
+                for path in paths:saved.write(path,str(path.relative_to(products)))
+            return dict(source=str(relative),before='recorded',products=len(paths))
+        proposal=json.loads((folder/'proposal.json').read_text())
+        command=[str(tree/'compiler/units'),'--input',str(folder/'source.bc'),
+            '--out',str(products),'--native-pointer-results','--native-symbols',
+            str(tree/'inputs/native-callable-symbols.txt'),
+            '--select-function='+','.join(proposal['functions'])]
+        with (folder/'extractor-qualification.log').open('w') as log:
+            result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+        matched,changed=[],[]
+        if archive.exists():
+            with ZipFile(archive) as saved:
+                for name in saved.namelist():
+                    path=products/name
+                    (matched if path.exists() and path.read_bytes()==saved.read(name) else changed).append(name)
+        return dict(source=str(relative),returncode=result.returncode,
+            compared=len(matched)+len(changed),same=len(matched),changed=changed,
+            before='recorded' if archive.exists() else 'missing',log=str(folder/'extractor-qualification.log'))
+    with thread_map(one,folders) as results:records=list(results)
+    (evidence/(action+'.json')).write_text(json.dumps(records,indent=2)+'\n')
+    print(json.dumps(dict(action=action,units=len(records),
+        compared=sum(r.get('compared',0) for r in records),same=sum(r.get('same',0) for r in records),
+        changed=sum(len(r.get('changed',[])) for r in records),
+        failed=sum(r.get('returncode',0)!=0 for r in records),evidence=str(evidence))))
+
+
 def release_units(tree, prefixes, releases, out, *, jobs):
     """Lower changed translation units before composing their shared closures."""
     from runtime.link.source_proposal import prepare as proposal
@@ -106,8 +148,18 @@ def release_units(tree, prefixes, releases, out, *, jobs):
                         next(r for r in rows if r['source_file'] == path)) for path in sources}
     def one(path):
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
-        return proposal(tree, recipe, sources[path], out/'candidate-units'/path,
-                        source=Path(chosen[path]['source']), lower_only=True, codegen_options=())
+        folder=out/'candidate-units'/path
+        try:
+            return proposal(tree, recipe, sources[path], folder,
+                            source=Path(chosen[path]['source']), lower_only=True, codegen_options=())
+        except subprocess.CalledProcessError as error:
+            # The failed compiler owns the diagnostic. Keep every selected
+            # member in the provider inventory and collect all sibling TUs.
+            failure=dict(source_file=path,stage='producer_error',returncode=error.returncode,
+                command=list(map(str,error.cmd)),logs=str(folder))
+            (folder/'producer-error.json').write_text(json.dumps(failure,indent=2)+'\n')
+            return [dict(failure,function=name,unit=str(folder/'unemitted'/name)+'.bc')
+                    for name in sources[path]]
     with thread_map(one, sorted(sources), jobs=jobs) as results:
         compiled = [row for group in results for row in group]
     shared = tree/'units/compilation.json'
@@ -183,7 +235,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             linker=compiler/'linker', jobs=jobs,
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},
-            transforms=[] if releases else commands)
+            transforms=[] if releases else commands,continue_failures=bool(releases))
         if releases:
             if phase == 'baseline':
                 original_entries = entries
@@ -199,7 +251,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             run(folder, 'disassembly-'+str(index), ['llvm-objdump-18', '-dr', path])
         results[phase] = dict(entries=len(entries), objects=len(texts[phase]), native=native,
             code_bytes=sum(len(code) for obj in texts[phase] for code in obj.values()),
-            package=str(out/phase/'files.json'))
+            package=str(out/phase/'files.json'),producer_failures=(
+                json.loads((folder/'producer-failures.json').read_text()) if releases else []))
     result = dict(catalog=str(out/'selection/catalog.json.gz'), components=[c['id'] for c in components],
         implementation='per-file upstream definitions' if releases else 'same-source code-generation control',
         releases=releases,
@@ -225,6 +278,9 @@ def main():
     parser.add_argument('--reuse-baseline', action='store_true', help='reuse this output directory\'s completed baseline and original facts')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
     parser.add_argument('--build-reader', action='store_true', help='update only link-units in its one existing build')
+    parser.add_argument('--build-extractor',action='store_true',help='repair only the requested host units extractor')
+    parser.add_argument('--extractor-products',choices=('capture','qualify'),help='retain/compare actual passing unit products')
+    parser.add_argument('--extractor-evidence',type=Path)
     parser.add_argument('--discover-only', action='store_true', help='retain subsystem catalog without preparing component versions')
     parser.add_argument('--releases', nargs='+', help='ordered upstream pool; image declarations and data remain in place')
     parser.add_argument('--wait-for', type=Path, help='restored-set marker; reuse the shared marker waiter')
@@ -238,11 +294,25 @@ def main():
             discovery_input=str(args.discovery_input) if args.discovery_input else None,
             reuse_baseline=args.reuse_baseline,
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
+            build_extractor=args.build_extractor,extractor_products=args.extractor_products,
             discover_only=args.discover_only,
             image_build=False, selection='all subsystem roots, not the largest holder')))
         return
     if args.build_reader:
         print(build_discovery_reader())
+        return
+    if args.extractor_products:
+        extractor_products(args.tree,args.out,args.extractor_evidence,args.extractor_products)
+        return
+    if args.build_extractor:
+        from tools.aot.outputs import point
+        from tools.toolchain import HOME,_build
+        work=HOME/'llvm-bpf'
+        path=Path('tools/componentizer/native_set/source_declaration_debug.h')
+        point(work/'source'/path,ROOT/path)
+        binary=_build('test-whole_kernel-batch_units',work,jobs=os.cpu_count() or 1)
+        point(args.tree/'compiler/units',binary)
+        print(binary)
         return
     if args.wait_for:
         from tools.aot.tree import wait_and_build

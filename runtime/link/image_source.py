@@ -13,7 +13,7 @@ import tempfile
 
 from .components import Components
 from .image import compile_trusted, prepare
-from .pipeline import BackendFailure, run, stage
+from .pipeline import BackendFailure, PipelineBug, run, stage
 from tools.common import thread_map
 
 
@@ -25,7 +25,7 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
-                       contracts=None):
+                       contracts=None, continue_failures=False):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -73,12 +73,13 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         lowering=lowering, transforms=transforms, storage=storage, driver=driver, packager=packager,
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
-        units=units, linker=linker, codegen_options=codegen_options, contracts=contracts)
+        units=units, linker=linker, codegen_options=codegen_options, contracts=contracts,
+        continue_failures=continue_failures)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
-                        units, linker, codegen_options=(), contracts=None):
+                        units, linker, codegen_options=(), contracts=None, continue_failures=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     description = out/'catalog.json'
@@ -105,8 +106,17 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
                         compilation.parent/str(row['id'])/'lowered.bc'])
     def compile_component(item):
         directory = out/f'component-{item[0]}'
-        with stage(directory, 'compile'):
-            return compile_one(item)
+        try:
+            with stage(directory, 'compile'):
+                entries,refusal=compile_one(item)
+            return entries,refusal,None
+        except PipelineBug as error:
+            if not continue_failures:
+                raise
+            # A producer failure is separate from a backend native exception.
+            # Preserve its diagnostic and all siblings' real compiler output.
+            return [],None,dict(component=item[1]['id'],members=item[1]['members'],
+                stage='producer_error',reason=str(error),logs=str(directory))
 
     def compile_one(item):
         ordinal, component = item
@@ -168,14 +178,18 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
                     shutil.copyfile(path, directory/path.name)
         return compiled, refusal
 
-    entries, native = [], []
+    entries, native, failures = [], [], []
     # Each compiler owns its directory; merge results in catalog order so
     # scheduling cannot change program order or native exception records.
     with thread_map(compile_component, enumerate(catalog.list()), jobs=jobs) as mapped_results:
-        for compiled, refusal in mapped_results:
+        for compiled, refusal, failure in mapped_results:
             entries.extend(compiled)
             if refusal is not None:
                 native.append(refusal)
+            if failure is not None:
+                failures.append(failure)
+    if continue_failures:
+        (out/'producer-failures.json').write_text(json.dumps(failures,indent=2)+'\n')
     return prepare_components(catalog, entries, native, out, target_resolver=target_resolver,
                               image_btf=image_btf, require_all=require_all)
 
