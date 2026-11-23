@@ -4,6 +4,7 @@ Replay uses retained loader maps and the existing verbose normal-load method.
 Missing site evidence is open, including function-deduplicated option notes.
 """
 import argparse
+import csv
 from concurrent.futures import ProcessPoolExecutor
 import gzip
 import json
@@ -88,7 +89,7 @@ def unique_input_names(plan):
 
 def replay(config, tree, out, image, *, dry_run=False):
     """Data-only plan selection followed by unchanged export --verify-only."""
-    requests = [dict(item, files=item['files'].replace('{tree}', str(tree)))
+    requests = [dict(item, files=item['files'].replace('{tree}', str(tree)).replace('{image}', image))
                 for item in config['requests']]
     try:
         plans = combine_load_files(requests, out / image / 'inputs', dry_run=dry_run)
@@ -535,6 +536,21 @@ def review(out, contracts, deliveries=None):
                             baseline=after.get('baseline', 'original'), image=after['image'], normal_verdict=after['verdict'], **result))
     return dict(report_only=True, programs=programs, versions=results,
                 boundary='retained original-site policy, not kernel admission or a complete source-equivalence proof')
+
+
+def write_review(destination, result):
+    """Publish compact row tables alongside the complete evidence report."""
+    (destination / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
+    for name, rows in [('versions', result['versions'])] + [
+            (name, [dict(image=p['image'], id=p['id'], **row) for p in result.get('programs', [])
+                    for row in p.get(name, [])])
+            for name in ('sites', 'writes', 'stack_reads', 'return_views', 'protocol_events', 'protocol_witnesses')]:
+        keys = list(dict.fromkeys(key for row in rows for key in row))
+        with (destination / (name + '.csv')).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=keys or ['id', 'image'], lineterminator='\n')
+            writer.writeheader()
+            writer.writerows({key: json.dumps(value, ensure_ascii=False) if isinstance(value, (list, dict)) else value
+                              for key, value in row.items()} for row in rows)
 
 
 def main():
