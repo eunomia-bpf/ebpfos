@@ -305,8 +305,9 @@ def case_results(out, tree, manifest, case):
                         **{k:row.get(k) for k in ('function','status','load_error','first_error_class',
                                                  'first_diagnostic','log_truncated')}, raw=str(raw)))
             continue
-        raw = tree/'raw/case1'/request['run']
-        if request['kind'] == 'config':
+        raw = (tree/'raw/case1'/request['run'] if request.get('run') else
+               Path(request['command'][request['command'].index('--raw')+1]))
+        if request.get('kind') == 'config':
             for row in csv.DictReader((raw/'claim.csv').open()):
                 publication = json.loads(row['publication_json']) if row['publication_json'] else {}
                 rows.append(dict(job=queue['job'], image=request['image'], arm=row['arm'], boot=row['boot'],
@@ -319,6 +320,7 @@ def case_results(out, tree, manifest, case):
                     restoration_error=publication.get('restoration_error'), raw=str(raw)))
         else:
             for row in csv.DictReader((raw/'throughput.csv').open()):
+                publication=json.loads(row['publication']) if row['publication'] else {}
                 folder=raw/row['arm']/('boot-%02d'%int(row['boot']))/'run/case1-throughput'
                 path=folder/'database-server.log.gz'
                 text=gzip.decompress(path.read_bytes()).decode(errors='replace') if path.exists() else ''
@@ -326,8 +328,13 @@ def case_results(out, tree, manifest, case):
                 throughput.append(dict(job=queue['job'], image=request['image'],
                     **{k:row.get(k) for k in ('arm','boot','warm_rate','measured_rate','seconds','duration')},
                     publication_recorded=int(bool(row['publication'])),
+                    published=publication.get('linked_entries'), restored=publication.get('restored_entries'),
+                    loaded_verified=publication.get('loaded_programs',{}).get('verified'),
+                    loaded_trusted=publication.get('loaded_programs',{}).get('trusted'),
+                    publication_error=publication.get('publication_error'),
+                    restoration_error=publication.get('restoration_error'),
                     import_diagnostic='; '.join(dict.fromkeys(errors)), raw=str(folder)))
-    write_csv(out/'results.csv', rows)
+    write_csv(out/'results.csv', rows or throughput)
     write_csv(out/'jobs.csv', jobs)
     if case == 1:
         write_csv(out/'throughput.csv', throughput)

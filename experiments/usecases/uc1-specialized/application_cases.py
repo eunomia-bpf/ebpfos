@@ -1313,7 +1313,34 @@ def prepare_switch_component(a):
 def prepare_switch_operations(a):
     """Retain the component's operations bindings without its task-entry view."""
     from runtime.link.image import prepare
-    entries = json.loads((a.switch_package/'entries.json').read_text())
+    if a.switch_current:
+        from runtime.link.components import Components
+        from tools.aot.elf import ELF
+        from tools.aot.bind_koperations import TargetBindings, prepare as bind
+        catalog = Components.open(a.switch_catalog)
+        bindings = [binding for component in catalog.list() for binding in component['bindings']]
+        entries = json.loads((a.tree/'inputs/prepared/entries.json').read_text())
+        image = a.tree/'inputs'/(a.image+'.vmlinux')
+        elf = ELF(image, relocatable=False, machine=None)
+        symbols = {elf.symbol_name(symbol):(symbol, section)
+                   for symbol, section in zip(elf.symbols, elf.symbol_sections)}
+        for binding in bindings:
+            symbol, section = symbols[binding['table']]
+            binding.update(native_section=elf.sections[section].name,
+                           native_offset=symbol[4]-elf.sections[section].header[3])
+        targets = {binding['function'] for binding in bindings}
+        selected = [dict(entry, text_target=False,
+                         operations_bindings=[b for b in bindings if b['function']==entry['target']],
+                         load_ir=str(Path(entry['object']).parent/'load.bc'))
+                    for entry in entries if entry['target'] in targets]
+        bound = a.tree/'raw/usecase-applications'/a.run/'bound'
+        compiler = a.tree/'compiler'
+        resolver = TargetBindings(image, census=compiler/'census-unit', ids=compiler/'koperation-ids')
+        bind(selected, resolver, bound, codegen=compiler/'bpf-codegen',
+             source_invariants=True, bind_pools=True)
+        entries = json.loads((bound/'entries.json').read_text())
+    else:
+        entries = json.loads((a.switch_package/'entries.json').read_text())
     out = a.tree/'raw/usecase-applications'/a.run/'operations'
     prepare([dict(entry, text_target=False) for entry in entries], out, pack_objects=True)
     print(json.dumps(dict(package=str(out/'files.json'), publication='pending')))
@@ -1369,6 +1396,8 @@ def main():
                    help='prepared native/aot package held globally while case4 runs')
     p.add_argument('--switch-bind-image', action='store_true',
                    help='bind a newly prepared component to this image and emit its operations-only package')
+    p.add_argument('--switch-current', action='store_true',
+                   help='reuse current image entries for every operation named by the catalog; no source compilation')
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'switch-prepare', 'switch-run', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     a = p.parse_args()
