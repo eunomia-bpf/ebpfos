@@ -240,3 +240,33 @@ compositions and a matching AOT package remain the next runtime work.
 
 The two native-2381 switch JSON records are stored as .json.gz for Git
 transport; decompression restores their full original bytes.
+
+Streamed capture2384 completed on the same frozen Native image and2GiB
+guest:842 actual trusted loads,800 entries and36 operation maps published
+and restored, all transaction errors0 and final pipeline findings0.
+All four phase byte checks, three service workers and pg_amcheck returned0;
+the latter checked279 relations/3339 pages. Kernel BUG/Oops/OOM counts are0.
+The libbpf build produced a valid ELF in21.914723109s. This remains a
+functional capture run rather than a paired performance comparison.
+
+captured-2384/run-output.tar.gz contains the full guest export, including
+before/live/rollback inventories, BTF, original read indexes, partial checker
+inputs and final receipt. Tar member names preserve the guest paths; a
+source ending .gz.gz has the guest compression inside the transport layer.
+The standalone capture-index.csv.gz records380/3391/2658 reads and14/13/36
+errors at before/live/rollback. All63 errors remain evidence, including
+objects which disappeared after detach; endpoint sweeps are not a coherent
+prepare/commit snapshot. The final receipt and exposed inventories do not
+create the frozen image's missing full reference/inverse-journal records.
+Worker CC/LD/AR are0/0/0; the experiment invoked no make or image build.
+
+The next Native two-cgroup run is2385. Before an AOT-compatible component
+overwrites this producer directory, --retain-runtime-package preserves the
+measured runtime objects and metadata by copying, rebases their files map,
+and retains closed final IR through immutable inode links. It compiles
+nothing. Old completed component bitcode retention2386 reduced logical
+bytes3,154,906,844 to1,603,108,191. Recompression2387 is using the existing
+parallel level19 path on closed ext4 IR to fit the next preparation below
+90 percent volume use; its final size is still pending. The preceding full
+preparation added6,750,568,448 bytes, so its old2GiB estimate is superseded
+by a7GiB estimate for the next one.

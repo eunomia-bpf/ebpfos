@@ -1,2 +1,3 @@
 job,kernel,objects_loaded,execution_tier,linked_entries,restored_entries,linked_operations,restored_operations,transaction_rc,publication_error,restoration_error,phase_byte_checks,pg_amcheck_rc,build_seconds,build_rc
 2381,c6426300d8,842,trusted,800,800,36,36,0,0,0,4,0,14.72525829,0
+2384,c6426300d8,842,trusted,800,800,36,36,0,0,0,4,0,21.914723109,0

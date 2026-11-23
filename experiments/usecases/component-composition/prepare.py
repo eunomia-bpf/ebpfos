@@ -27,6 +27,52 @@ def executable_sections(entries):
             for path in sorted({entry['object'] for entry in entries})]
 
 
+def retain_runtime_package(package, out, *, dry_run=False):
+    """Keep a measured component's runtime inputs before the next version."""
+    import shutil
+    from tools.common import thread_map
+    from tools.aot.outputs import share
+    files=json.loads((package/'files.json').read_text())
+    entries=json.loads((package/'entries.json').read_text())
+    metadata=[p for p in package.iterdir() if p.is_file() and
+              p.name in ('entries.json','catalog.json','catalog.json.gz','native.json','option-b-facts.json')]
+    estimate=sum(Path(p).stat().st_size for p in files.values())+sum(p.stat().st_size for p in metadata)
+    if dry_run:
+        print(json.dumps(dict(package=str(package),out=str(out),files=len(files),entries=len(entries),
+            estimated_additional_bytes=estimate,load_ir='hard links to closed retained IR',compile=False)))
+        return
+    before=shutil.disk_usage(out.parent)
+    out.mkdir(parents=True,exist_ok=False)
+    def copy(row):
+        name,source=row;destination=out/name;destination.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(source,destination)
+        return name,str(destination)
+    with thread_map(copy,files.items()) as copied:retained=dict(copied)
+    for p in metadata:shutil.copy2(p,out/('original-'+p.name))
+    image=[line.split('\t') for line in (package/'image.tsv').read_text().splitlines()]
+    objects={(r[1],r[2]):retained[r[0]] for r in image}
+    irs=sorted({e['load_ir'] for e in entries if e.get('load_ir')})
+    (out/'ir').mkdir()
+    def keep_ir(row):
+        index,name=row;source=Path(name);destination=out/'ir'/f'{index}.bc'
+        if not source.exists():source=source.with_name(source.name+'.zst');destination=destination.with_name(destination.name+'.zst')
+        share(source,destination)
+        return name,str(out/'ir'/f'{index}.bc')
+    with thread_map(keep_ir,enumerate(irs)) as copied:ir_map=dict(copied)
+    for e in entries:
+        e['object']=objects[(e.get('program') or e['target'],e['target'])]
+        if e.get('load_ir'):e['load_ir']=ir_map[e['load_ir']]
+    (out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+    (out/'original-files.json').write_text((package/'files.json').read_text())
+    (out/'files.json').write_text(json.dumps(retained,indent=2)+'\n')
+    after=shutil.disk_usage(out)
+    report=dict(package=str(package),files=len(files),entries=len(entries),load_ir=len(irs),
+        estimated_additional_bytes=estimate,disk_before=before._asdict(),disk_after=after._asdict(),
+        source_ir='immutable retained inode links; runtime objects and metadata copied',compile=False)
+    (out/'retention.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report))
+
+
 def pack_runtime(tree, out, phase):
     """Repackage retained objects, reporting metadata and executable equality."""
     import gzip, time, shutil
@@ -661,6 +707,7 @@ def main():
     parser.add_argument('--native-formals',type=Path,help='observed unused arguments of unchanged Native callees')
     parser.add_argument('--native-entry-abi',action='store_true',help='ordinary whole-TU LLVM promotion for Native entry callers')
     parser.add_argument('--retain-load-ir',action='store_true',help='compress final component IR between emission and per-IR target binding')
+    parser.add_argument('--retain-runtime-package',type=Path,help='retain the actual measured component inputs before preparing the next version')
     parser.add_argument('--pack-runtime', action='store_true',
         help='pack retained runtime objects with distinct symbolic KOperation records; no code generation')
     parser.add_argument('--recover-output-aliases',action='store_true',
@@ -719,6 +766,9 @@ def main():
             else:
                 diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out)
         return
+    if args.retain_runtime_package:
+        retain_runtime_package(args.retain_runtime_package,args.out,dry_run=args.dry_run)
+        return
     if args.pack_runtime:
         if args.dry_run:
             entries = json.loads((args.out/args.repackage_phase/'entries.json').read_text())
@@ -744,6 +794,7 @@ def main():
                     except OSError:pass
             except OSError:pass
         for path in args.retain_source_objects.rglob('*.o'):
+            if not path.is_file():continue
             status=path.stat()
             if (status.st_dev,status.st_ino)in opened:continue
             with path.open('rb') as stream:magic=stream.read(4)
