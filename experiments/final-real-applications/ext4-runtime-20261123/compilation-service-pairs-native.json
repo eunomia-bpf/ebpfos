@@ -573,7 +573,11 @@
     "workload": "unchanged compilation plus nginx/Redis/PostgreSQL"
   },
   "dry_run_returncode": 0,
-  "status": "running ten alternating compilation plus services pairs",
+  "status": "complete: ten pairs/twenty clean guest arms",
   "job": 2396,
-  "trial": "1795458729210446545"
+  "trial": "1795458729210446545",
+  "reader_job": 2413,
+  "reader_trial": "1795467959588100655",
+  "results": "paired-native-2396",
+  "first_reader_failure": "2412: receipt callback attachment not yet written"
 }

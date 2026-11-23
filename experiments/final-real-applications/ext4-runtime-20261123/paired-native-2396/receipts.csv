@@ -1,0 +1,11 @@
+image,cycle,variant,returncode,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,pipeline_bugs,trusted,verified
+native,0,upstream,0,800,800,36,36,0,0,0,842,0
+native,1,upstream,0,800,800,36,36,0,0,0,842,0
+native,2,upstream,0,800,800,36,36,0,0,0,842,0
+native,3,upstream,0,800,800,36,36,0,0,0,842,0
+native,4,upstream,0,800,800,36,36,0,0,0,842,0
+native,5,upstream,0,800,800,36,36,0,0,0,842,0
+native,6,upstream,0,800,800,36,36,0,0,0,842,0
+native,7,upstream,0,800,800,36,36,0,0,0,842,0
+native,8,upstream,0,800,800,36,36,0,0,0,842,0
+native,9,upstream,0,800,800,36,36,0,0,0,842,0

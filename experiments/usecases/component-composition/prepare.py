@@ -731,6 +731,8 @@ def main():
         help='completed per-TU producer directory; retain its unused bitcode copies as zstd')
     parser.add_argument('--compress-records',type=Path,
         help='closed experiment records and data disks; retain their bytes as zstd')
+    parser.add_argument('--compress-closed-tree',type=Path,
+        help='retain every regular file of an unused completed launch payload as zstd')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
     parser.add_argument('--estimated-additional-gib',type=float,help='record the estimate made from retained preparation sizes')
     parser.add_argument('--retain-intermediates',action='store_true',help='compress unused IR after each completed TU/component; keep every final load input')
@@ -819,11 +821,11 @@ def main():
             root=str(args.recompress_root),level=19,workers=os.cpu_count()or 1,build=False)))
         else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count()or 1,level=19,recompress=True)))
         return
-    if args.compress_identity_units or args.compress_unit_copies or args.compress_records:
+    if args.compress_identity_units or args.compress_unit_copies or args.compress_records or args.compress_closed_tree:
         from tools.aot.outputs import compress_retained
-        root=args.compress_records or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'
+        root=args.compress_closed_tree or args.compress_records or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'
         suffixes=('.img','.json','.yaml','.txt','.csv','.log','.d')if args.compress_records else('.bc',)
-        paths=sorted(path for path in root.rglob('*') if path.suffix in suffixes and path.is_file() and not path.is_symlink())
+        paths=sorted(path for path in root.rglob('*') if (args.compress_closed_tree or path.suffix in suffixes) and path.is_file() and not path.is_symlink())
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
             scope=str(root),codec='zstd',workers=os.cpu_count() or 1)))
         else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1)))
