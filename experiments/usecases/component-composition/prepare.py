@@ -374,8 +374,9 @@ def main():
         from tools.aot.outputs import point
         from tools.toolchain import HOME,_build
         work=HOME/'llvm-bpf'
-        path=Path('tools/componentizer/native_set/source_declaration_debug.h')
-        point(work/'source'/path,ROOT/path)
+        for path in (Path('tools/componentizer/native_set/source_declaration_debug.h'),
+                     Path('tools/componentizer/whole_kernel/batch_units.cpp')):
+            point(work/'source'/path,ROOT/path)
         binary=_build('test-whole_kernel-batch_units',work,jobs=os.cpu_count() or 1)
         point(args.tree/'compiler/units',binary)
         print(binary)

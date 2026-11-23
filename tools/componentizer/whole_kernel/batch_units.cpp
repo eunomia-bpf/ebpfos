@@ -191,12 +191,11 @@ public:
       // compiled scalar-result contract.
       if (!original && !f->isDeclaration() && ebpfos::addressRepresentationResult(*f))
         original=MDNode::get(unit.getContext(),{f->getSubprogram()->getType()});
-      // Every real compiled provider needs its original C interface, not only
-      // scalar ABI exports. Later type recovery may describe an erased import
-      // with matching-image BTF whose unrelated nested records differ. Retain
-      // the source prototype for the typed linker; actual physical ABI and
-      // verifier-visible argument contracts remain independently checked.
-      if (!original && prototype && !f->isDeclaration())
+      // Both definitions and genuine frontend declarations retain their C
+      // interface. Erasing an extern's existing debug prototype made a new
+      // candidate TU disagree with the identical image-header provider.
+      // Keep that evidence; the typed linker's comparison stays unchanged.
+      if (!original && prototype)
         original=MDNode::get(unit.getContext(),{prototype});
       // A C variadic declaration carries the real fixed-formal types needed
       // after GP-frame lowering. Keep that source signature even without a
