@@ -34,5 +34,7 @@
   "status": "prepared; not submitted; actual Native2445 write-path and measured retention space first",
   "estimated_additional_bytes": 7516192768,
   "basis": "2376 actual6.75GB, 2393 actual5.37GB; retain the previous7GiB estimate",
-  "timing": "No host retention/compression until AOT2444 exits"
+  "timing": "No host retention/compression until AOT2444 exits",
+  "dry_run_returncode": 0,
+  "source": "a587c2139b"
 }

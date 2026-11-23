@@ -22,5 +22,15 @@
     "/workspaces/store/trees/edit-loop-native/raw/ext4-native-fields-recompression-20261123"
   ],
   "after": 2444,
-  "raw_policy": "lossless retained data; no object or runtime-package change; logs selected alone so producer JSON inputs remain in place"
+  "raw_policy": "lossless retained data; no object or runtime-package change; logs selected alone so producer JSON inputs remain in place",
+  "log_job": 2446,
+  "log_trial": "1795473272497035575",
+  "log_dry_run_files": 5686,
+  "log_dry_run_bytes": 1527695183,
+  "recompression_job": 2447,
+  "recompression_trial": "1795473273669359036",
+  "recompression_after": 2446,
+  "recompression_dry_run_files": 22586,
+  "recompression_dry_run_bytes": 41396213375,
+  "submitted_free_gib": 53
 }

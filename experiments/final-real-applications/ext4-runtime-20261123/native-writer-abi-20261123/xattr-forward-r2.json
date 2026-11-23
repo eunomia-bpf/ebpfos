@@ -1,0 +1,24 @@
+{
+  "changes": [
+    {
+      "argument": 0,
+      "byte_offset": 24,
+      "declaration": false,
+      "function": "ext4_xattr_block_csum",
+      "native_calls": 2,
+      "source_calls": 2,
+      "source_loads": 2
+    },
+    {
+      "argument": 0,
+      "byte_offset": 24,
+      "declaration": false,
+      "function": "ext4_xattr_block_csum_set",
+      "native_calls": 5,
+      "source_calls": 5,
+      "source_loads": 2
+    }
+  ],
+  "scope": "Source definitions and direct calls projected to the pointer-field inputs observed at every retained Native call; no image or loader modification",
+  "unrepresented": []
+}

@@ -1,0 +1,21 @@
+{
+  "entries": 1,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-writer-abi-20261123/field-projection/qualification/prepared",
+  "source": "retained whole-TU IR after ordinary LLVM argument promotion",
+  "execution": "unobserved; a focused Native guest is required",
+  "estimated_additional_bytes": 100663296,
+  "estimate_basis": "retained full extents_status TU uses49.8MB; two-root cut plus Source/provider records",
+  "volume_before": {
+    "total": 539980652544,
+    "used": 485079126016,
+    "free": 54884749312
+  },
+  "volume_after": {
+    "total": 539980652544,
+    "used": 485124943872,
+    "free": 54838931456
+  },
+  "image_build": false,
+  "backend_build": false,
+  "c_frontend_invocations": 0
+}

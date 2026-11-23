@@ -1,0 +1,12 @@
+{
+  "changes": [],
+  "scope": "Source definitions and direct calls projected to the pointer-field inputs observed at every retained Native call; no image or loader modification",
+  "unrepresented": [
+    {
+      "argument": 0,
+      "byte_offset": 24,
+      "function": "ext4_xattr_block_csum_set",
+      "reason": "Source formal has uses beyond the observed single pointer field, or is already promoted"
+    }
+  ]
+}
