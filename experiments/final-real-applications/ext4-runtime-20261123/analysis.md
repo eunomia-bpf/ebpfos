@@ -369,3 +369,24 @@ selected/peer masters99/107,but its child proc snapshots did not enumerate
 workers. It therefore does not independently join PID101 to a cgroup or
 establish an all-peer zero-hit count;2385 retains the separate actual
 cgroup inventories and policy evidence.
+
+Full AOT2394 completed cleanly on the same frozen image,2GiB/four vCPUs
+and original compilation plus services workload. All842 programs loaded
+trusted;800 entries and36 operation maps were published and restored.
+Transaction/publication/restoration errors and final pipeline findings
+are0. The seven old2349 lock-key failures now each have an actual successful
+load and program ID in aot-zero-key-objects.csv;there are no missing kernel
+symbol diagnostics. All four phase byte checks,three service workers and
+pg_amcheck returned0;kernel BUG/Oops/OOM markers are absent. libbpf built
+and validated its ELF in17.551505080s. This is one functional window,not
+a paired implementation gain. Actual normal-verified programs are0 and
+trusted programs842;the function-copy ledger's labels are not a proof.
+
+The complete guest capture archive,original indexes,final receipt/logs and
+KVM records are in aot-2394. Before/live/rollback sweeps have373/3384/2326
+reads and10/13/9 errors (6083 reads/32 errors overall). Missing files and
+retired objects remain reported errors;no coherent snapshot or complete
+reference/inverse-journal inventory is invented. Worker CC/LD/AR are0/0/0.
+The Native and AOT ABI packages now both have complete real compilation/
+services lifecycle results. Retention2395 will preserve the actual AOT
+inputs for replay/VERIFY before the two independent ten-pair cohorts.

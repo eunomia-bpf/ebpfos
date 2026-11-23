@@ -17,7 +17,7 @@
     "--switch-global",
     "--switch-diagnostic",
     "--switch-package",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394",
     "--map-create-package",
     "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
     "--switch-pairs",
@@ -79,7 +79,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-00-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -107,7 +107,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-01-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -187,7 +187,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-02-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -215,7 +215,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-03-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -295,7 +295,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-04-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -323,7 +323,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-05-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -403,7 +403,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-06-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -431,7 +431,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-07-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -511,7 +511,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-08-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -539,7 +539,7 @@
           "--run",
           "20261123-ext4-compilation-pairs-aot/pair-09-upstream",
           "--switch-package",
-          "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate"
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394"
         ]
       },
       {
@@ -573,5 +573,5 @@
     "workload": "unchanged compilation plus nginx/Redis/PostgreSQL"
   },
   "dry_run_returncode": 0,
-  "status": "prepared; wait for full AOT qualification before submitting either measurement job"
+  "status": "AOT full qualification2394 passed; actual pair jobs pending retained-input copy"
 }

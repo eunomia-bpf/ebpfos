@@ -1,0 +1,72 @@
+{
+  "metrics": {
+    "nginx.requests": {
+      "value": 53211.05,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 6.64,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 26385.92,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 14.335,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 108026.36,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 1.263,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 3957.630621,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 4.043,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 20.507,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "scope": "Global publication and application completion are observed; per-task compositions are unmeasured",
+  "timing": "concurrent workload window; pairing is recorded separately"
+}

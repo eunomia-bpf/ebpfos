@@ -573,5 +573,5 @@
     "workload": "unchanged compilation plus nginx/Redis/PostgreSQL"
   },
   "dry_run_returncode": 0,
-  "status": "prepared; wait for full AOT qualification before submitting either measurement job"
+  "status": "AOT full qualification2394 passed; actual pair jobs pending retained-input copy"
 }
