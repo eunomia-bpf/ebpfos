@@ -25,7 +25,8 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
-                       contracts=None, continue_failures=False, compose_only=False):
+                       contracts=None, continue_failures=False, compose_only=False,
+                       retain_intermediates=False):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -188,6 +189,11 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
                     else:
                         from tools.aot.outputs import publish
                         publish(path, directory/path.name)
+            if retain_intermediates and scratch.exists():
+                from tools.aot.outputs import compress_retained
+                required={Path(entry[key]) for entry in compiled for key in ('ir','load_ir') if entry.get(key)}
+                unused=[path for path in scratch.glob('*.bc') if path not in required]
+                if unused:compress_retained(unused,directory/'unused-ir-retention',jobs=1)
         return compiled, refusal
 
     entries, native, failures = [], [], []

@@ -225,7 +225,7 @@ def extractor_products(tree, out, evidence, action):
         failed=sum(r.get('returncode',0)!=0 for r in records),evidence=str(evidence))))
 
 
-def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None):
+def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None,retain_intermediates=False):
     """Lower changed translation units before composing their shared closures."""
     from runtime.link.source_proposal import prepare as proposal
     from tools.common import thread_map
@@ -241,6 +241,11 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
         recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
         folder=out/'candidate-units'/path
         folder.mkdir(parents=True,exist_ok=True)
+        if retain_intermediates:
+            from tools.aot.outputs import restore_retained
+            missing=[path.with_name(path.name[:-4]) for path in folder.rglob('*.bc.zst')
+                     if not path.with_name(path.name[:-4]).exists()]
+            if missing:restore_retained(missing,folder/'restored-inputs',jobs=jobs)
         aliases=[]
         for row in identities:
             if row['function'] in sources[path] and row['status']=='definition' and row['source_function']!=row['function']:
@@ -251,9 +256,15 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
             restoration=folder/'source-identity-map.json'
             restoration.write_text(json.dumps(dict(functions=aliases),indent=2)+'\n')
         try:
-            return proposal(tree, recipe, sources[path], folder,
+            result=proposal(tree, recipe, sources[path], folder,
                             source=Path(chosen[path]['source']), lower_only=True, codegen_options=(),
                             source_identities=restoration)
+            if retain_intermediates:
+                from tools.aot.outputs import compress_retained
+                required={Path(row['unit']) for row in result}
+                unused=[p for p in folder.rglob('*.bc') if p not in required and not p.is_symlink()]
+                if unused:compress_retained(unused,folder/'unused-ir-retention',jobs=jobs)
+            return result
         except subprocess.CalledProcessError as error:
             # The failed compiler owns the diagnostic. Keep every selected
             # member in the provider inventory and collect all sibling TUs.
@@ -293,7 +304,7 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
 
 
 def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False,
-            estimated_additional_gib=None):
+            estimated_additional_gib=None,retain_intermediates=False):
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
@@ -334,7 +345,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
     # unchecked field paths; the transformed candidate takes that set.
     facts = out/'baseline'/'option-b-facts.json'
     jobs = int(config.get('jobs') or os.environ.get('JOBS', os.cpu_count() or 1))
-    proposed = release_units(tree, prefixes, releases, out, jobs=jobs) if releases else None
+    proposed = release_units(tree, prefixes, releases, out, jobs=jobs,retain_intermediates=retain_intermediates) if releases else None
     scopes = {'baseline': ['--source-invariants', '--source-invariant-facts='+str(facts)],
               'candidate': ['--source-invariants-from='+str(facts)]}
     if releases:
@@ -364,7 +375,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
             linker=compiler/'linker', jobs=jobs,
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},
-            transforms=[] if releases else commands,continue_failures=True)
+            transforms=[] if releases else commands,continue_failures=True,retain_intermediates=retain_intermediates)
         if releases:
             if phase == 'baseline':
                 original_entries = entries
@@ -476,6 +487,7 @@ def main():
         help='completed per-TU producer directory; retain its unused bitcode copies as zstd')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
     parser.add_argument('--estimated-additional-gib',type=float,help='record the estimate made from retained preparation sizes')
+    parser.add_argument('--retain-intermediates',action='store_true',help='compress unused IR after each completed TU/component; keep every final load input')
     parser.add_argument('--identity-candidate',action='store_true',help='image release through candidate selection/frontend/composition, zstd outputs')
     parser.add_argument('--read-source-identities',action='store_true',help='read original source declarations with the kept native-source-names tool')
     parser.add_argument('--reader', type=Path, help='explicit existing discovery reader')
@@ -613,6 +625,7 @@ def main():
             reader=str(args.reader) if args.reader else None, build_reader=args.build_reader,
             build_extractor=args.build_extractor,extractor_products=args.extractor_products,
             build_storage_adapter=args.build_storage_adapter,
+            retain_intermediates=args.retain_intermediates,
             build_linker_diagnostics=args.build_linker_diagnostics,
             discover_only=args.discover_only,
             image_build=False, selection='all subsystem roots, not the largest holder')))
@@ -695,7 +708,7 @@ def main():
         return
     prepare(args.tree, json.loads(args.config.read_text()), catalog=catalog, out=args.out,
             releases=args.releases, prefixes=args.source_prefix, reuse_baseline=args.reuse_baseline,
-            estimated_additional_gib=args.estimated_additional_gib)
+            estimated_additional_gib=args.estimated_additional_gib,retain_intermediates=args.retain_intermediates)
 
 
 if __name__ == '__main__':
