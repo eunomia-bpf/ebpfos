@@ -499,12 +499,12 @@ def rule_results(out, tree, manifest):
               'shared-host observations do not isolate a causal rule cost.')
 
 
-def guest_context(root,identity):
+def guest_context(root,identity,run_dir='run'):
     host=json.loads((root/'contention.json').read_text())
     row=dict(**identity,host_load1_max=host.get('host_load1_max'),host_samples=host.get('host_samples'),
         host_window_seconds=host.get('host_window_seconds'),vcpu_wait_ms=host.get('host_vcpu_runqueue_wait_ms'))
     memory=[]
-    for path in sorted((root/'run').glob('meminfo-*.gz')):
+    for path in sorted((root/run_dir).glob('meminfo-*.gz')):
         values=dict(re.findall(r'^(MemTotal|MemAvailable|Slab):\s+(\d+)\s+kB',
             gzip.decompress(path.read_bytes()).decode(),re.M))
         memory.append(dict(**identity,phase=path.name[:-3],**values))
@@ -748,6 +748,52 @@ def identity_results(out,tree,run):
         'they are not evidence of an upstream release difference.')
 
 
+def component_application_results(out,tree,manifest):
+    arms=json.loads(manifest.read_text())['arms']
+    def arm(record):
+        root=tree/'raw/driver-upgrade'/record['run']
+        identity=dict(image=record['image'],run=record['run'])
+        result=json.loads((root/'result.json').read_text())
+        clients=json.loads((root/'host-results.json').read_text())
+        rows=[];unpublished=[]
+        for transaction in result['transactions']:
+            receipt=transaction['receipt']
+            rows.append(dict(**identity,transaction=transaction['file'],
+                **{key:receipt.get(key) for key in ('returncode','linked_entries','restored_entries',
+                    'linked_operations','restored_operations','publication_error','restoration_error','pipeline_bugs')},
+                loaded_trusted=receipt.get('loaded_programs',{}).get('trusted'),
+                loaded_verified=receipt.get('loaded_programs',{}).get('verified')))
+            copies={}
+            for function in receipt['functions']:
+                for copy in function.get('copies',[]):
+                    load=copy.get('load')or{}
+                    if load:copies[(load.get('target'),load.get('object'),load.get('program'))]=load
+            for (target,obj,program),load in copies.items():
+                if not (load.get('publication')or{}).get('published'):
+                    unpublished.append(dict(**identity,target=target,object=obj,program=program,
+                        load_error=load.get('load_error'),binding=json.dumps(load.get('target_binding')),
+                        publication=json.dumps(load.get('publication'))))
+            shutil.copyfile(root/'guest'/transaction['file'],out/(record['image']+'-'+transaction['file']))
+        applications=[]
+        for side in ('selected','peer'):
+            connections=[row for row in clients['connections'] if row['kind']=='http' and row['side']==side]
+            applications.append(dict(**identity,side=side,requests=sum(row['requests'] for row in connections),
+                seconds=clients['seconds'],max_response_gap_ns=max((row['max_response_gap_ns'] for row in connections),default=None),
+                connection_errors=sum(len(row['errors']) for row in connections),passed=result['passed']))
+        host,memory=guest_context(root,identity,'guest')
+        for name in ('host-results.json','contention.json','upgrade-markers.json'):
+            (out/(record['image']+'-'+name+'.gz')).write_bytes(gzip.compress((root/name).read_bytes()))
+        return rows,unpublished,applications,host,memory,dict(**identity,keys_checked=clients['keys_checked'],
+            mismatched_keys=len(clients['mismatched_keys']),errors=len(clients['errors']),
+            http_continuity_failures=len(clients['http_continuity_failures']))
+    with thread_map(arm,arms)as values:results=list(values)
+    for name,index in (('publications',0),('unpublished',1),('applications',2),('memory',4)):
+        write_csv(out/(name+'.csv'),[row for result in results for row in result[index]])
+    write_csv(out/'host.csv',[result[3]for result in results])
+    write_csv(out/'integrity.csv',[result[5]for result in results])
+    return dict(arms=len(results),scope='One real-application window per image; actual trusted tier, unpublished entries and host contention retained')
+
+
 def site_export(out,tree,run,manifest=None):
     """Transport retained site evidence and its original objects as data."""
     source=tree/'raw'/run
@@ -879,7 +925,7 @@ def switch_results(out,tree,manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
+    parser.add_argument('mode', choices=['kernel-changes', 'added-definitions', 'live-failures', 'disassembly', 'application-results', 'compilation-results', 'component-preparation-results', 'component-application-results', 'identity-results', 'request-results', 'context-results', 'corun-results', 'wine-results', 'site-export', 'ros2-scope-results', 'switch-results', 'case1-results', 'case2-results', 'case4-results', 'correctness-results', 'rule-results'])
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
@@ -900,6 +946,8 @@ def main():
         summary = compilation_results(args.out, args.tree, args.run)
     elif args.mode == 'component-preparation-results':
         summary = component_preparation_results(args.out, args.tree, args.run)
+    elif args.mode == 'component-application-results':
+        summary = component_application_results(args.out,args.tree,args.manifest)
     elif args.mode == 'request-results':
         summary = request_results(args.out, args.tree, args.manifest)
     elif args.mode == 'corun-results':
