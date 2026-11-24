@@ -1,0 +1,28 @@
+{
+  "parts": [
+    "experiments/final-real-applications/ext4-runtime-20261123/aot-runtime-inputs-2395/runtime-inputs.tar.gz.part-aa",
+    "experiments/final-real-applications/ext4-runtime-20261123/aot-runtime-inputs-2395/runtime-inputs.tar.gz.part-ab",
+    "experiments/final-real-applications/ext4-runtime-20261123/aot-runtime-inputs-2395/runtime-inputs.tar.gz.part-ac"
+  ],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395",
+  "archive_members": 2442,
+  "entries": 842,
+  "files": 1687,
+  "missing": [],
+  "image_compile": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "before": {
+    "total": 518843850752,
+    "used": 413652918272,
+    "free": 105174155264
+  },
+  "after": {
+    "total": 518843850752,
+    "used": 414122209280,
+    "free": 104704864256
+  }
+}

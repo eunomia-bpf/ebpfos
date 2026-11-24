@@ -1,0 +1,449 @@
+{
+  "disk": "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4",
+  "packages": {
+    "coreutils": {
+      "version": "9.4-3ubuntu6.1",
+      "status": "installed"
+    },
+    "dash": {
+      "version": "0.5.12-6ubuntu5",
+      "status": "installed"
+    },
+    "diffutils": {
+      "version": "1:3.10-1build1",
+      "status": "installed"
+    },
+    "findutils": {
+      "version": "4.9.0-5build1",
+      "status": "installed"
+    },
+    "gcc": {
+      "version": "4:13.2.0-7ubuntu1",
+      "status": "installed"
+    },
+    "gdb": {
+      "status": "absent"
+    },
+    "grep": {
+      "version": "3.11-4build1",
+      "status": "installed"
+    },
+    "libc6-dev": {
+      "version": "2.39-0ubuntu8.6",
+      "status": "installed"
+    },
+    "libelf-dev": {
+      "version": "0.190-1.1ubuntu0.1",
+      "status": "installed"
+    },
+    "libzstd-dev": {
+      "version": "1.5.5+dfsg2-2build1.1",
+      "status": "installed"
+    },
+    "make": {
+      "version": "4.3-4.1build2",
+      "status": "installed"
+    },
+    "pkg-config": {
+      "version": "1.8.1-2build1",
+      "status": "installed"
+    },
+    "python3": {
+      "version": "3.12.3-0ubuntu2.1",
+      "status": "installed"
+    },
+    "sed": {
+      "version": "4.9-2build1",
+      "status": "installed"
+    },
+    "util-linux": {
+      "version": "2.39.3-9ubuntu6.3",
+      "status": "installed"
+    },
+    "zlib1g-dev": {
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "status": "installed"
+    },
+    "cpp": {
+      "version": "4:13.2.0-7ubuntu1",
+      "status": "installed"
+    },
+    "cpp-x86-64-linux-gnu": {
+      "version": "4:13.2.0-7ubuntu1",
+      "status": "installed"
+    },
+    "debianutils": {
+      "version": "5.17build1",
+      "status": "installed"
+    },
+    "dpkg": {
+      "version": "1.22.6ubuntu6.5",
+      "status": "installed"
+    },
+    "gcc-13": {
+      "version": "13.3.0-6ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "gcc-x86-64-linux-gnu": {
+      "version": "4:13.2.0-7ubuntu1",
+      "status": "installed"
+    },
+    "libacl1": {
+      "version": "2.3.2-1build1.1",
+      "status": "installed"
+    },
+    "libattr1": {
+      "version": "1:2.5.2-1build1.1",
+      "status": "installed"
+    },
+    "libblkid1": {
+      "version": "2.39.3-9ubuntu6.3",
+      "status": "installed"
+    },
+    "libc-dev-bin": {
+      "version": "2.39-0ubuntu8.6",
+      "status": "installed"
+    },
+    "libc6": {
+      "version": "2.39-0ubuntu8.6",
+      "status": "installed"
+    },
+    "libcap-ng0": {
+      "version": "0.8.4-2build2",
+      "status": "installed"
+    },
+    "libcrypt-dev": {
+      "version": "1:4.4.36-4build1",
+      "status": "installed"
+    },
+    "libcrypt1": {
+      "version": "1:4.4.36-4build1",
+      "status": "installed"
+    },
+    "libelf1t64": {
+      "version": "0.190-1.1ubuntu0.1",
+      "status": "installed"
+    },
+    "libgmp10": {
+      "version": "2:6.3.0+dfsg-2ubuntu6.1",
+      "status": "installed"
+    },
+    "libmount1": {
+      "version": "2.39.3-9ubuntu6.3",
+      "status": "installed"
+    },
+    "libpam0g": {
+      "version": "1.5.3-5ubuntu5.5",
+      "status": "installed"
+    },
+    "libpcre2-8-0": {
+      "version": "10.42-4ubuntu2.1",
+      "status": "installed"
+    },
+    "libpython3-stdlib": {
+      "version": "3.12.3-0ubuntu2.1",
+      "status": "installed"
+    },
+    "libselinux1": {
+      "version": "3.5-2ubuntu2.1",
+      "status": "installed"
+    },
+    "libsmartcols1": {
+      "version": "2.39.3-9ubuntu6.3",
+      "status": "installed"
+    },
+    "libssl3t64": {
+      "version": "3.0.13-0ubuntu3.16",
+      "status": "installed"
+    },
+    "libsystemd0": {
+      "version": "255.4-1ubuntu8.18",
+      "status": "installed"
+    },
+    "libtinfo6": {
+      "version": "6.4+20240113-1ubuntu2.2",
+      "status": "installed"
+    },
+    "libudev1": {
+      "version": "255.4-1ubuntu8.18",
+      "status": "installed"
+    },
+    "libuuid1": {
+      "version": "2.39.3-9ubuntu6.3",
+      "status": "installed"
+    },
+    "libzstd1": {
+      "version": "1.5.5+dfsg2-2build1.1",
+      "status": "installed"
+    },
+    "linux-libc-dev": {
+      "version": "6.8.0-85.85",
+      "status": "installed"
+    },
+    "pkgconf": {
+      "version": "1.8.1-2build1",
+      "status": "installed"
+    },
+    "python3-minimal": {
+      "version": "3.12.3-0ubuntu2.1",
+      "status": "installed"
+    },
+    "python3.12": {
+      "version": "3.12.3-1ubuntu0.17",
+      "status": "installed"
+    },
+    "rpcsvc-proto": {
+      "version": "1.4.2-0ubuntu7",
+      "status": "installed"
+    },
+    "zlib1g": {
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "status": "installed"
+    },
+    "binutils": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "cpp-13": {
+      "version": "13.3.0-6ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "cpp-13-x86-64-linux-gnu": {
+      "version": "13.3.0-6ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "debconf": {
+      "version": "1.5.86ubuntu1",
+      "status": "installed"
+    },
+    "gcc-13-base": {
+      "version": "13.3.0-6ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "gcc-13-x86-64-linux-gnu": {
+      "version": "13.3.0-6ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libaudit1": {
+      "version": "1:3.1.2-2.1build1.1",
+      "status": "installed"
+    },
+    "libbz2-1.0": {
+      "version": "1.0.8-5.1build0.1",
+      "status": "installed"
+    },
+    "libcap2": {
+      "version": "1:2.66-5ubuntu2.4",
+      "status": "installed"
+    },
+    "libgcc-s1": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libgcrypt20": {
+      "version": "1.10.3-2build1",
+      "status": "installed"
+    },
+    "liblz4-1": {
+      "version": "1.9.4-1build1.1",
+      "status": "installed"
+    },
+    "liblzma5": {
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "status": "installed"
+    },
+    "libmd0": {
+      "version": "1.1.0-2build1.1",
+      "status": "installed"
+    },
+    "libpython3.12-stdlib": {
+      "version": "3.12.3-1ubuntu0.17",
+      "status": "installed"
+    },
+    "media-types": {
+      "version": "10.1.0",
+      "status": "installed"
+    },
+    "pkgconf-bin": {
+      "version": "1.8.1-2build1",
+      "status": "installed"
+    },
+    "python3.12-minimal": {
+      "version": "3.12.3-1ubuntu0.17",
+      "status": "installed"
+    },
+    "tar": {
+      "version": "1.35+dfsg-3build1",
+      "status": "installed"
+    },
+    "tzdata": {
+      "version": "2025b-0ubuntu0.24.04.1",
+      "status": "installed"
+    },
+    "binutils-common": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "binutils-x86-64-linux-gnu": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "gcc-14-base": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libaudit-common": {
+      "version": "1:3.1.2-2.1build1.1",
+      "status": "installed"
+    },
+    "libbinutils": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "libcc1-0": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libdb5.3t64": {
+      "version": "5.3.28+dfsg2-7",
+      "status": "installed"
+    },
+    "libexpat1": {
+      "version": "2.6.1-2ubuntu0.3",
+      "status": "installed"
+    },
+    "libffi8": {
+      "version": "3.4.6-1build1",
+      "status": "installed"
+    },
+    "libgcc-13-dev": {
+      "version": "13.3.0-6ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libgpg-error0": {
+      "version": "1.47-3build2.1",
+      "status": "installed"
+    },
+    "libisl23": {
+      "version": "0.26-3build1.1",
+      "status": "installed"
+    },
+    "libmpc3": {
+      "version": "1.3.1-1build1.1",
+      "status": "installed"
+    },
+    "libmpfr6": {
+      "version": "4.2.1-1build1.1",
+      "status": "installed"
+    },
+    "libncursesw6": {
+      "version": "6.4+20240113-1ubuntu2.2",
+      "status": "installed"
+    },
+    "libpkgconf3": {
+      "version": "1.8.1-2build1",
+      "status": "installed"
+    },
+    "libpython3.12-minimal": {
+      "version": "3.12.3-1ubuntu0.17",
+      "status": "installed"
+    },
+    "libreadline8t64": {
+      "version": "8.2-4build1",
+      "status": "installed"
+    },
+    "libsqlite3-0": {
+      "version": "3.45.1-1ubuntu2.5",
+      "status": "installed"
+    },
+    "libstdc++6": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "netbase": {
+      "version": "6.4",
+      "status": "installed"
+    },
+    "libasan8": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libatomic1": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libctf-nobfd0": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "libctf0": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "libgomp1": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libgprofng0": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "libhwasan0": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libitm1": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libjansson4": {
+      "version": "2.14-2build2",
+      "status": "installed"
+    },
+    "liblsan0": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libquadmath0": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libsframe1": {
+      "version": "2.42-4ubuntu2.10",
+      "status": "installed"
+    },
+    "libtsan2": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "libubsan1": {
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "status": "installed"
+    },
+    "readline-common": {
+      "version": "8.2-4build1",
+      "status": "installed"
+    }
+  },
+  "installed_files": 4275,
+  "source_files": 424,
+  "source": "tracked userland libbpf and tools build/include support only; no kernel boot/source checkout",
+  "wine": false,
+  "agent": false,
+  "additional_sources": [],
+  "host_compilation": false,
+  "kernel_build": false,
+  "disk_observation": {
+    "estimated_additional_gib": 7.0,
+    "before": {
+      "total": 518843850752,
+      "used": 413635776512,
+      "free": 105191297024
+    },
+    "after": {
+      "total": 518843850752,
+      "used": 414821822464,
+      "free": 104005251072
+    }
+  }
+}

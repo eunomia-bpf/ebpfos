@@ -1,0 +1,28 @@
+{
+  "parts": [
+    "experiments/final-real-applications/ext4-runtime-20261123/native-runtime-inputs-2470/runtime-inputs.tar.gz.part-0000",
+    "experiments/final-real-applications/ext4-runtime-20261123/native-runtime-inputs-2470/runtime-inputs.tar.gz.part-0001",
+    "experiments/final-real-applications/ext4-runtime-20261123/native-runtime-inputs-2470/runtime-inputs.tar.gz.part-0002"
+  ],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+  "archive_members": 2442,
+  "entries": 842,
+  "files": 1687,
+  "missing": [],
+  "image_compile": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "before": {
+    "total": 518843850752,
+    "used": 412797837312,
+    "free": 106029236224
+  },
+  "after": {
+    "total": 518843850752,
+    "used": 413006192640,
+    "free": 105820880896
+  }
+}
