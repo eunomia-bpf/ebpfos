@@ -1,6 +1,6 @@
 version,target,producer_job,site_job,normal_verdict,site_verdict,published,decision,task_delta_seconds,nginx_p99_ms,postgres_p99_ms,integrity,first_kept_gain_seconds,raw
 kernel-init-unroll4,kernel_init_pages,1452,1457,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124
 filemap-retry-reset,filemap_get_entry,1462,1465,verified,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-filemap-sites-20261124
-atime-filter-order,atime_needs_update,1481,1489,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124
-stat-output-merge,vfs_getattr_nosec,1482,1489,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124
-clockevents-compact-fallback,clockevents_program_event,1484,1489,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124
+atime-filter-order,atime_needs_update,1481,1489,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124
+stat-output-merge,vfs_getattr_nosec,1482,1489,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124
+clockevents-compact-fallback,clockevents_program_event,1484,1489,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124

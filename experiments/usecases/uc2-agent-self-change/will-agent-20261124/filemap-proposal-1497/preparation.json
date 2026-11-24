@@ -1,0 +1,236 @@
+{
+  "target": "filemap_get_entry",
+  "source": "/workspaces/repository/kernel/mm/filemap.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/filemap_get_entry.c",
+  "recipe": "mm/.filemap.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-filemap-get-entry-20261124/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-filemap-get-entry-20261124/filemap.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-filemap-get-entry-20261124/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-filemap-get-entry-20261124/bound/emitted-0.o",
+      "program": "filemap_get_entry",
+      "target": "filemap_get_entry",
+      "tier": "auto",
+      "source_sections": [
+        ".text.filemap_get_entry"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "filemap_get_entry": {
+          "source_origins": {
+            "filemap_get_entry": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/filemap.c",
+                "line": 1860,
+                "linkage_name": "",
+                "name": "filemap_get_entry",
+                "unit": "/ebpfos/source/mm/filemap.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 65,
+                  "linkage_name": "",
+                  "name": "arch_atomic_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 105,
+                  "linkage_name": "",
+                  "name": "arch_atomic_try_cmpxchg",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 78,
+                  "linkage_name": "",
+                  "name": "__preempt_count_add",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 93,
+                  "linkage_name": "",
+                  "name": "__preempt_count_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2127,
+                  "linkage_name": "",
+                  "name": "raw_atomic_try_cmpxchg",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2275,
+                  "linkage_name": "",
+                  "name": "raw_atomic_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2421,
+                  "linkage_name": "",
+                  "name": "raw_atomic_fetch_add_unless",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2451,
+                  "linkage_name": "",
+                  "name": "raw_atomic_add_unless",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1380,
+                  "linkage_name": "",
+                  "name": "atomic_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1514,
+                  "linkage_name": "",
+                  "name": "atomic_add_unless",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1803,
+                  "linkage_name": "",
+                  "name": "put_page_testzero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1809,
+                  "linkage_name": "",
+                  "name": "folio_put_testzero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2126,
+                  "linkage_name": "",
+                  "name": "folio_put",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 203,
+                  "linkage_name": "",
+                  "name": "page_ref_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 231,
+                  "linkage_name": "",
+                  "name": "page_ref_add_unless_zero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 240,
+                  "linkage_name": "",
+                  "name": "folio_ref_add_unless_zero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 256,
+                  "linkage_name": "",
+                  "name": "folio_try_get",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 101,
+                  "linkage_name": "",
+                  "name": "__rcu_read_lock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 106,
+                  "linkage_name": "",
+                  "name": "__rcu_read_unlock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 833,
+                  "linkage_name": "",
+                  "name": "rcu_read_lock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 864,
+                  "linkage_name": "",
+                  "name": "rcu_read_unlock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 83,
+                  "linkage_name": "",
+                  "name": "xa_is_value",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1515,
+                  "linkage_name": "",
+                  "name": "xas_reset",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1532,
+                  "linkage_name": "",
+                  "name": "xas_retry",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1614,
+                  "linkage_name": "",
+                  "name": "xas_reload",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                }
+              ],
+              "instructions_without_location": 3,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

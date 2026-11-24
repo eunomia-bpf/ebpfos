@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/filemap.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/agent-filemap-get-entry-20261124/filemap.c",
+      "use-external-name": false
+    }
+  ]
+}

@@ -255,3 +255,23 @@ agent-boundaries.json reuses that table and records pinned source coordinates
 for the three later functions. Those additional entries have no site/write
 grants or new contracts; they let the existing reviewer recover original
 body text where the frozen object's source strings are empty.
+
+## Three-candidate ordinary replay 1489
+
+1489/trial1795555681633713792 completed with queue return code 0. All three
+originals are normal verified and reflexively accepted. All three changed
+versions are normal rejected with load_error -13: atime R9 and stat R1 have
+invalid untrusted_ptr_or_null_ accesses; clockevents R6 has an invalid
+trusted_ptr_or_null_ access. The unchanged item 19 review with pinned source
+coordinates rejects all three. Stat additionally has an unmatched option A
+site; pending correspondences are 37/77/38. Full raw, verdicts and review
+are in site-review-1489/. None was published or timed.
+
+The overlay-only filemap intake retry 1497 completed component compilation;
+its recipe, overlay, preparation and receipt are retained in
+filemap-proposal-1497/. No subsequent normal/site verdict is attributed to
+that compilation. The pointer refusals of 1489 motivate using the producer's
+existing original=True intake, which limits a replacement to the unchanged
+Source's unchecked field paths. This supplies the already implemented option
+B facts, not new verifier rules or newly granted sites. Every recompiled
+candidate still needs a fresh normal load and unchanged item 19 review.
