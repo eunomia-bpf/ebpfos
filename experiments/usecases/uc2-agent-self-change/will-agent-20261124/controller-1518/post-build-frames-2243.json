@@ -1,0 +1,162 @@
+{
+  "job": 1518,
+  "method": "existing ORC with RSP-only continuation; user instruction bytes compared to staged ELF; cont in finally",
+  "purpose": "post-build stall diagnostic, not performance",
+  "preparation_note": "Initial stripped-Python ELF symbol-table read failed before any QMP call; section-only reader used on retry.",
+  "observation_ns": 45388339,
+  "records": [
+    {
+      "vcpu": 0,
+      "registers": {
+        "RAX": 615202,
+        "RDX": 0,
+        "RDI": 6936168,
+        "RBP": 6941312,
+        "RSP": 18446741874686308312,
+        "R10": 19,
+        "R13": 1,
+        "RIP": 18446744071578848240
+      },
+      "rsp_orc_frames": [
+        {
+          "status": "not_call_frame",
+          "orc_type": 4,
+          "current_symbol": {
+            "name": "asm_sysvec_apic_timer_interrupt",
+            "offset": 0
+          }
+        }
+      ]
+    },
+    {
+      "vcpu": 1,
+      "registers": {
+        "RAX": 848266,
+        "RDX": 0,
+        "RDI": 6936208,
+        "RBP": 6941376,
+        "RSP": 140582493453936,
+        "R10": 0,
+        "R13": 2,
+        "RIP": 4457353
+      },
+      "instruction_read": "0000000000440389: 0x48 0x85 0xd2 0x74 0xf2 0x48 0x8b 0x45\r\n0000000000440391: 0x00 0x48 0x85 0xc0 0x0f 0x84 0xd5 0x00\r\n",
+      "instruction_bytes": "4885d274f2488b45004885c00f84d500",
+      "elf_matches": [
+        {
+          "executable": "redis-server",
+          "section": ".text",
+          "symbols": [
+            {
+              "name": "IOThreadMain",
+              "offset": 169
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vcpu": 2,
+      "registers": {
+        "RAX": 72449,
+        "RDX": 835,
+        "RDI": 18446612682261798320,
+        "RBP": 18446612682201789656,
+        "RSP": 18446612682365173152,
+        "R10": 18446719884458824072,
+        "R13": 0,
+        "RIP": 18446744071583910654
+      },
+      "rsp_orc_frames": [
+        {
+          "status": "orc_call",
+          "return_address": 18446744071581320782,
+          "call_site": 18446744071581320781,
+          "stack_address": 18446612682365172952,
+          "current_symbol": {
+            "name": "__percpu_counter_sum",
+            "offset": 2
+          },
+          "caller_symbol": {
+            "name": "__mmdrop",
+            "offset": 109
+          }
+        },
+        {
+          "status": "orc_call",
+          "return_address": 18446744071583549319,
+          "call_site": 18446744071583549318,
+          "stack_address": 18446612682365173000,
+          "current_symbol": {
+            "name": "__mmdrop",
+            "offset": 109
+          },
+          "caller_symbol": {
+            "name": "exec_mmap",
+            "offset": 374
+          }
+        },
+        {
+          "status": "orc_call",
+          "return_address": 18446744071583547748,
+          "call_site": 18446744071583547747,
+          "stack_address": 18446612682365173056,
+          "current_symbol": {
+            "name": "exec_mmap",
+            "offset": 374
+          },
+          "caller_symbol": {
+            "name": "begin_new_exec",
+            "offset": 1395
+          }
+        },
+        {
+          "status": "orc_call",
+          "return_address": 18446744071583910655,
+          "call_site": 18446744071583910654,
+          "stack_address": 18446612682365173144,
+          "current_symbol": {
+            "name": "begin_new_exec",
+            "offset": 1395
+          },
+          "caller_symbol": {
+            "name": "load_elf_binary",
+            "offset": 494
+          }
+        }
+      ]
+    },
+    {
+      "vcpu": 3,
+      "registers": {
+        "RAX": 208039,
+        "RDX": 0,
+        "RDI": 6936248,
+        "RBP": 6941440,
+        "RSP": 140582493310576,
+        "R10": 19,
+        "R13": 3,
+        "RIP": 4457356
+      },
+      "instruction_read": "000000000044038c: 0x74 0xf2 0x48 0x8b 0x45 0x00 0x48 0x85\r\n0000000000440394: 0xc0 0x0f 0x84 0xd5 0x00 0x00 0x00 0x48\r\n",
+      "instruction_bytes": "74f2488b45004885c00f84d500000048",
+      "elf_matches": [
+        {
+          "executable": "redis-server",
+          "section": ".text",
+          "symbols": [
+            {
+              "name": "IOThreadMain",
+              "offset": 172
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Instruction-byte matches identify correspondence to the staged ELF, not a Linux PID or complete process identity.",
+    "RSP-only repeated ORC continuation is unvalidated; the emitted kernel frame sequence is provisional and not used as a causal stack or lock-owner proof.",
+    "No kernel instruction-stream identity comparison was performed; native symbol names are image-based observations."
+  ]
+}

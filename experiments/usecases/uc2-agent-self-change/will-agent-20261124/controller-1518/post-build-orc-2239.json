@@ -1,0 +1,91 @@
+{
+  "job": 1518,
+  "original_native": true,
+  "purpose": "post-build diagnostic only; no benchmark timing claim",
+  "method": "one existing ORC observation with stop/cont",
+  "diagnostics": {
+    "observation_ns": 34665354,
+    "rounds": 1
+  },
+  "records": [
+    {
+      "vcpu": 0,
+      "registers": {
+        "RAX": 982349,
+        "RDX": 0,
+        "RDI": 6936208,
+        "RBP": 6941376,
+        "RSP": 140582493453936,
+        "R10": 0,
+        "R13": 2,
+        "RIP": 4457349
+      },
+      "monotonic_ns": 10035272225072912,
+      "caller": {
+        "status": "outside_image_text"
+      }
+    },
+    {
+      "vcpu": 1,
+      "registers": {
+        "RAX": 3,
+        "RDX": 6941440,
+        "RDI": 6978144,
+        "RBP": 6928192,
+        "RSP": 140731015163824,
+        "R10": 19,
+        "R13": 6928384,
+        "RIP": 4481835
+      },
+      "monotonic_ns": 10035272225072912,
+      "caller": {
+        "status": "outside_image_text"
+      }
+    },
+    {
+      "vcpu": 2,
+      "registers": {
+        "RAX": 18446612686257172480,
+        "RDX": 0,
+        "RDI": 18446612682201431640,
+        "RBP": 786432,
+        "RSP": 18446612684147276800,
+        "R10": 60184,
+        "R13": 18446612682357123968,
+        "RIP": 18446744071586966791
+      },
+      "monotonic_ns": 10035272225072912,
+      "caller": {
+        "status": "orc_call",
+        "return_address": 18446744071586966036,
+        "call_site": 18446744071586966035,
+        "stack_address": 18446612684147276832
+      },
+      "rip_symbol": {
+        "name": "queued_spin_lock_slowpath",
+        "offset": 311
+      },
+      "caller_symbol": {
+        "name": "_raw_spin_lock_irqsave",
+        "offset": 35
+      }
+    },
+    {
+      "vcpu": 3,
+      "registers": {
+        "RAX": 952989,
+        "RDX": 0,
+        "RDI": 6936248,
+        "RBP": 6941440,
+        "RSP": 140582493310576,
+        "R10": 0,
+        "R13": 3,
+        "RIP": 4457356
+      },
+      "monotonic_ns": 10035272225072912,
+      "caller": {
+        "status": "outside_image_text"
+      }
+    }
+  ]
+}

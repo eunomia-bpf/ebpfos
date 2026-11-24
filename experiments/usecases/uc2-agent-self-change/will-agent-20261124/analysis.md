@@ -480,3 +480,30 @@ the W2 Source proof1517 completed, with quiet.lock absent. Its exact original
 arm inputs and command are recorded in controller-diagnostic.json. It does
 not publish an atime version or alter the original workload settings. No
 completed diagnostic result is available at submission.
+
+The live1518 transcript reaches both USECASE_PROFILE_BUILD_START and
+USECASE_PROFILE_BUILD_END. The build child therefore passed its cgroup and
+pre-controller observations, and Python returned to the shell. Its return
+code and metrics have not yet been exported; BUILD_END alone is not build
+success. This narrows the remaining wait to later controller/service/output
+processing, without retrospectively attributing1516 to an early Python exit.
+The observed transcript prefix is retained in controller-1518/.
+
+One existing ORC snapshot after BUILD_END observes three user instruction
+pointers and one kernel qspin slowpath with _raw_spin_lock_irqsave as its
+reported immediate caller. A later diagnostic compares live instruction
+bytes to the actual staged redis-server and stripped Python ELFs. Two user
+positions match16 bytes in redis-server.IOThreadMain at offsets169/172;
+they do not match Python there. This is code correspondence, not PID or
+complete task identity. It demonstrates why the earlier kernel-only snapshot
+cannot establish that every vCPU is permanently stuck in the same kernel
+code. The other snapshot includes a timer interrupt position.
+
+The attempted repeated RSP-only ORC continuation emits a provisional frame
+sequence; its stack progression has not been validated and it is not used
+as a causal stack or lock-owner proof. The first stripped-Python ELF symbol
+read failed before any QMP command; the retry uses the existing section-only
+reader for that comparison. Raw registers, instruction bytes and all attempted
+frame observations stay in controller-1518/. The observations briefly stop
+and continue the diagnostic guest, so none is performance evidence. No
+kernel, profiler, checker, load, service or timeout setting was changed.
