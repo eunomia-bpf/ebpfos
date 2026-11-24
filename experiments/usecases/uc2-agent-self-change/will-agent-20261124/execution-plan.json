@@ -1,0 +1,17 @@
+{
+  "version": "atime-filter-order-r3",
+  "normal_job": 1510,
+  "normal_verdict": "verified",
+  "site_verdict": "open",
+  "site_pending": 47,
+  "publication_tier": "verified",
+  "scope": "build cgroup",
+  "application": "build",
+  "workload": "libbpf",
+  "data_disk": "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+  "pairs": 1,
+  "run": "20261124-will-agent-atime-measure",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/package",
+  "source_review": "No added shared writes, locks, callbacks, or deferred state; original flag predicates combined/reordered before the unchanged current_time, relatime and atime read sequence. Concurrent flag changes remain a limit.",
+  "report_boundary": "Item19 remains open and is not promoted to acceptance; report-only per todo item19. This is ordinary verified execution and a focused comparison, not a complete proof or an official performance number."
+}

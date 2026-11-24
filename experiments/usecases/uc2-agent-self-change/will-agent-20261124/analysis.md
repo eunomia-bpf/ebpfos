@@ -335,8 +335,30 @@ or permission to execute. site-review-1510/ retains full guest evidence,
 review and per-item pending.csv. Previous refusals remain in their original
 directories and version rows. No same-input normal replay is needed now.
 
-No candidate has passed the complete assigned site requirement, so none has
-been published, run or kept. Task-time changes, candidate-service p99 and
+At that point none had been published, run or kept. Task-time changes, candidate-service p99 and
 integrity, and time to first kept gain remain unmeasured. The next work is
 the missing site correspondence, alongside the outstanding W2/W3 source
 boundaries; this is not a wait for 1465, which has finished.
+
+The earlier decision to require an accepted item19 result before any execution
+was this lane's added restriction. Todo item19 explicitly specifies an
+independent report-only step, without pipeline integration. The ordinary
+verifier has admitted all four r3 versions. The item19 open/rejected findings
+remain reported as such; no checker result, grant or kernel policy is changed.
+
+For the first scoped measurement, the lane selects atime-filter-order-r3
+after reviewing its retained C against c642: it combines/reorders the same
+flag predicates, adds no shared write, lock, callback or deferred state, and
+preserves current_time, relatime and atime-read order. Concurrent flag changes
+and the 47 pending item19 correspondences remain limitations; no complete
+equivalence proof is claimed. Filemap's reported protocol-order finding keeps
+that proposal out of this measurement.
+
+execution-plan.json records the existing one-pair libbpf/services comparison.
+The same compiled atime object is packaged with explicit tier verified and
+--load-verified-tiers, avoiding an automatic trusted retry. Publication is
+limited to case4-build, with controller/services in their existing other
+groups. The original arm omits the package. Commands, guest memory, CPUs,
+workload disk, build workers and service windows are unchanged. This is a
+focused agent decision run with item19 still open, not an item19 acceptance
+or an official isolated performance number.
