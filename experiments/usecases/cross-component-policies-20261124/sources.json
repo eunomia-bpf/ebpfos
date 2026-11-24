@@ -3,8 +3,8 @@
     "patch":"request-deadline-block.patch",
     "headers":["include/linux/blk_types.h","include/linux/blk-mq.h"],
     "units":{
-      "block/bio.c":["bio_init","__bio_clone"],
-      "block/blk-mq.c":["blk_mq_rq_ctx_init","blk_mq_bio_to_request","blk_rq_prep_clone"],
+      "block/bio.c":["bio_init","bio_reset","bio_reuse","__bio_clone"],
+      "block/blk-mq.c":["blk_rq_init","blk_mq_rq_ctx_init","blk_mq_submit_bio","blk_mq_bio_to_request","blk_rq_prep_clone"],
       "block/blk-merge.c":["attempt_merge","bio_attempt_back_merge","bio_attempt_front_merge"]
     }
   },

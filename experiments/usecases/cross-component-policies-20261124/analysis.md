@@ -103,8 +103,14 @@ non-emissions. The adapter's unit-level `lowered` status means all returned
 units compiled; it must not be read as a claim that every requested function
 was emitted. Retained JSON and queue return codes are in source-results/.
 These are host C/eBPF lowering results, not normal verifier or KVM evidence.
-The bio-to-request helper's containing blk_mq_submit_bio root needs lowering
-in the next source step, together with explicit reset/reuse marker handling.
+The next Source input includes the bio-to-request helper's containing
+blk_mq_submit_bio root. Explicit bio_reset and blk_rq_init stores clear the
+new marker independently of the original memset extent; bio_reuse preserves
+the same payload's request marker across its existing bio_reset call.
+This matters for added-field side storage, which cannot be assumed to be
+cleared by a memset of the original runtime layout. No side storage is
+installed or exercised by this Source compilation. The adapter now records
+requested_not_emitted explicitly without classifying it as verifier refusal.
 
 Conclusion: the cross-component inventory, W2 block marker source and expanded
 W3 allocation source hunks are prepared. Executable W2, the remainder of W3, normal

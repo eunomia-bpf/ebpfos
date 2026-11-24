@@ -11,6 +11,9 @@ W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,ret
 W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,not_prepared
 W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,not_prepared
 W2,bio-init,block/bio.c,bio_init,bio,clear value-only request marker on original initialization,source_patch
+W2,bio-reset,block/bio.c,bio_reset,bio,explicitly clear side-layout marker after original memset,source_patch
+W2,bio-reuse,block/bio.c,bio_reuse,bio,preserve original request marker when same payload is reused,source_patch
+W2,request-reset,block/blk-mq.c,blk_rq_init,request,explicitly clear side-layout marker after original memset,source_patch
 W2,bio-clone-split,block/bio.c,__bio_clone,bio,inherit marker for clone and bio_split callers,source_patch
 W2,request-init,block/blk-mq.c,blk_mq_rq_ctx_init,request,clear reused request marker in shared constructor,source_patch
 W2,bio-to-request,block/blk-mq.c,blk_mq_bio_to_request,bio and request,inherit explicit bio deadline and request identity,source_patch

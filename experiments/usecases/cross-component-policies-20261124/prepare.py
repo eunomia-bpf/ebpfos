@@ -65,7 +65,8 @@ def main():
             units=prepare(args.tree,recipe,functions,folder,source=sources[name],
                 overlay=overlay,lower_only=True)
             detail.update(status='lowered' if units and all(u.get('stage')=='compiled' for u in units)
-                else 'lowering_incomplete',units=units)
+                else 'lowering_incomplete',units=units,
+                requested_not_emitted=sorted(set(functions)-{u['function'] for u in units}))
         except Exception as error:
             detail.update(status='producer_error',error=str(error))
         folder.mkdir(parents=True,exist_ok=True)
