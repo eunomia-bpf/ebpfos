@@ -1,0 +1,18 @@
+policy,stage,source,function,shared_state,source_requirement,execution_status
+W2,receive,net/ipv4/tcp_input.c,tcp_data_queue,sock and sk_buff,retain the explicit request identity across receive and stream reassembly,not_prepared
+W2,read,net/ipv4/tcp.c,tcp_recvmsg,task_struct and sock,associate the server's explicit request lease with the received bytes,not_prepared
+W2,wakeup,kernel/sched/core.c,try_to_wake_up,task_struct and rq,preserve the request deadline across sleeping and remote wakeup,not_prepared
+W2,dispatch,kernel/sched/fair.c,pick_next_task_fair,rq and sched_entity,consume request urgency without overwriting EEVDF virtual deadlines,not_prepared
+W2,fault,mm/memory.c,handle_mm_fault,vm_area_struct and folio,preserve request identity for faulted file-backed data,not_prepared
+W2,cache-wait,mm/filemap.c,folio_wait_bit_common,folio and wait queue,preserve urgency and existing wait reference protocol,not_prepared
+W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency to asynchronous IO rather than current worker identity,not_prepared
+W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split,not_prepared
+W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,not_prepared
+W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,not_prepared
+W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,not_prepared
+W3,page-allocation,mm/page_alloc.c,__alloc_frozen_pages_noprof,page and alloc_context,node-preference source hunk only; strict placement and fallback remain open,not_compiled
+W3,slab-allocation,mm/slub.c,slab_alloc_node,kmem_cache and slab,inlined entry needs all containing holders; node-preference source hunk only,not_compiled
+W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,cover cached objects and bulk callers in addition to new slab pages,not_prepared
+W3,reclaim,mm/vmscan.c,shrink_node,scan_control and mem_cgroup,select by owner when reclaim runs in another task,not_prepared
+W3,background-reclaim,mm/vmscan.c,balance_pgdat,pglist_data and mem_cgroup,preserve tenant attribution outside the allocating cgroup,not_prepared
+W3,migration,mm/migrate.c,migrate_pages,folio and migration callbacks,account for pinned and shared objects and retain owner through callbacks,not_prepared

@@ -1,0 +1,24 @@
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5189,6 +5189,8 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	gfp_t alloc_gfp; /* The gfp_t that was actually used for allocation */
+ 	struct alloc_context ac = { };
+ 
++	preferred_nid = 1;
++
+ 	/*
+ 	 * There are several places where we assume that the order value is sane
+diff --git a/mm/slub.c b/mm/slub.c
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4847,6 +4847,8 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s, struct list_lru *lru,
+ {
+ 	void *object;
+ 	bool init = false;
+ 
++	node = 1;
++
+ 	s = slab_pre_alloc_hook(s, gfpflags);
+ 	if (unlikely(!s))
