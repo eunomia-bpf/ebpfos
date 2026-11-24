@@ -133,14 +133,16 @@ def survey(data):
 def survey_object(item):
     name, packed = item
     try:
-        return name, survey(gzip.decompress(packed)), ''
+        return name, survey(gzip.decompress(packed) if packed[:2]==b'\x1f\x8b' else packed), ''
     except (ValueError, KeyError, IndexError, struct.error) as error:
         return name, [], str(error)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--parts', type=Path, nargs='+', required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--parts', type=Path, nargs='+')
+    inputs.add_argument('--package', type=Path, help='existing runtime package directory; no producer')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument('--annotations', type=Path,
@@ -148,25 +150,35 @@ def main(argv=None):
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     if args.dry_run:
-        print(json.dumps(dict(parts=list(map(str, args.parts)), out=str(args.out),
+        print(json.dumps(dict(parts=list(map(str, args.parts or [])), package=str(args.package), out=str(args.out),
             report_only=True, compilation=False, guest=False, workers=args.workers)))
         return 0
-    data = b''.join(part.read_bytes() for part in args.parts)
     objects = []
     archive_members, ir_members, operations = 0, [], []
-    with tarfile.open(fileobj=io.BytesIO(data), mode='r|gz') as archive:
-        for item in archive:
-            archive_members += 1
-            if item.name.endswith(('.bc', '.bc.zst', '.ll')):
-                ir_members.append(item.name)
-            if Path(item.name).name.startswith('object-') and item.name.endswith('.o.gz'):
-                objects.append((item.name, archive.extractfile(item).read()))
-            if item.name == './operations.tsv':
-                for line, row in enumerate(archive.extractfile(item).read().decode().splitlines(), 1):
-                    fields = row.split('\t')
-                    if len(fields) >= 4:
-                        operations.append(dict(object=fields[0], table=fields[1],
-                            field=fields[2], callback=fields[3], line=line))
+    def operation_rows(data):
+        for line, row in enumerate(data.decode().splitlines(), 1):
+            fields = row.split('\t')
+            if len(fields) >= 4:
+                operations.append(dict(object=fields[0], table=fields[1],
+                    field=fields[2], callback=fields[3], line=line))
+    if args.package:
+        files=json.loads((args.package/'files.json').read_text())
+        plan=(args.package/'image.tsv').read_text().splitlines()
+        for name in dict.fromkeys(row.split('\t')[0] for row in plan if row):
+            objects.append((name,Path(files[name]).read_bytes()))
+        path=args.package/'operations.tsv'
+        if path.exists():operation_rows(path.read_bytes())
+    else:
+        data = b''.join(part.read_bytes() for part in args.parts)
+        with tarfile.open(fileobj=io.BytesIO(data), mode='r|gz') as archive:
+            for item in archive:
+                archive_members += 1
+                if item.name.endswith(('.bc', '.bc.zst', '.ll')):
+                    ir_members.append(item.name)
+                if Path(item.name).name.startswith('object-') and item.name.endswith('.o.gz'):
+                    objects.append((item.name, archive.extractfile(item).read()))
+                if item.name == './operations.tsv':
+                    operation_rows(archive.extractfile(item).read())
 
     args.out.mkdir(parents=True, exist_ok=True)
     merged, errors = {}, []
@@ -213,7 +225,7 @@ def main(argv=None):
         writer = csv.DictWriter(stream, list(stored[0]) if stored else ['callback'], lineterminator='\n')
         writer.writeheader()
         writer.writerows(stored)
-    summary = dict(report_only=True, archive_members=archive_members,
+    summary = dict(report_only=True, package=str(args.package) if args.package else None, archive_members=archive_members,
         objects=len(objects), ir_members=ir_members, sites=len(rows), errors=errors,
         sinks={kind: sum(row['sink'] == kind for row in rows)
                for kind in sorted({row['sink'] for row in rows})},
