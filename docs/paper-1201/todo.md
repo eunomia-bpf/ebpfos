@@ -92,6 +92,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY will准备结果（RQ2/RQ4/RQ5/RQ7）：1273显式verified-tier宿主loader构建rc0（仅用户态1个C对象+link），1274现有144控制通过，尚无guest verified份额。stress-ng0.17.06在1270成功；cyclictest2.11缺numa.h的原失败保留，1271补host-only libnuma-dev后1272成功；共享apps现8个成功工具。所有镜像CC/LD/AR0/0/0，用户态编译分别记录；原ROS2五精确包仍缺，恢复marker仍未到，继续可做的准备。
+
     VERIFY第24项准备（RQ2/RQ5）：现有image-link新增显式--load-verified-tiers实验选项，manifest verified/auto请求普通verifier、原trusted重试及拒绝回执保留，默认publication仍trusted；network手动实验转发，任何pipeline/镜像构建均未调用。最终按内核execution_tier/flags计实际执行层，独立组合checker不接入。experiments/verifier/upstream-packages-20261124/analysis.md写明输入/限制，目前未有guest份额或替换成功结论。
 
     VERIFY08:02接第24项（RQ2/RQ5）：will配置已把普通verify-only普查及verified层一次替换/回滚排在Native/AOT退役回归之后、case3之前。请求/冻结census设置在experiments/verifier/upstream-packages-20261124/config.json；不会把manifest的verified标签当实际执行tier。退役运行回答RQ2/RQ4/RQ5，case3回答RQ7，item8回答RQ4；每个实际run的analysis/进度带RQ。

@@ -30,7 +30,7 @@ Incomplete loads remain a separate population from stock verifier refusals.
 | Step | Result |
 |---|---|
 | Data and run ordering | prepared |
-| Explicit host loader mode | implemented, host build/guest validation pending |
+| Explicit host loader mode | host build1273 rc0;144 controls1274 pass; guest validation pending |
 | Normal-verifier counts and classes | no guest result yet |
 | Verified-tier replacement and rollback | no guest result yet |
 
@@ -39,3 +39,5 @@ image CC/LD/AR remain0/0/0. Report host compilation separately. Retain program
 references and the callback witness for the ext4 replacement arm. A verified
 label does not supply the loader-side composition or escaped-address drain
 premises, which remain independent report-only obligations.
+
+Host1273 rebuilds only image-link (one C object/link plus existing userspace libbpf make); image CC/LD/AR0/0/0, host compilation nonzero.1274 passes144 controls, including default/explicit command forwarding and shell syntax. These are preparation results and establish no kernel verification or publication outcome.

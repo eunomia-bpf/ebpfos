@@ -29,14 +29,26 @@
       "ok": true,
       "bytes": 10236496,
       "raw": "/workspaces/store/apps/static/raw/postgres-1795506283716977244"
+    },
+    "cyclictest": {
+      "ok": true,
+      "bytes": 1571160,
+      "raw": "/workspaces/store/apps/static/raw/cyclictest-1795507626494026592"
+    },
+    "stress-ng": {
+      "ok": true,
+      "bytes": 8808232,
+      "raw": "/workspaces/store/apps/static/raw/stress-ng-1795507216793607753"
     }
   },
   "built": [
+    "cyclictest",
     "nginx",
     "postgres",
     "redis-benchmark",
     "redis-cli",
     "redis-server",
+    "stress-ng",
     "wrk"
   ],
   "failed": []

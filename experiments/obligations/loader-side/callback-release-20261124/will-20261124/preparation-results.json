@@ -64,5 +64,38 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  {
+    "job": 1270,
+    "trial": "1795507216004735790",
+    "returncode": 1,
+    "kind": "stress-ng0.17.06 succeeds; cyclictest2.11 missing numa.h; raw failure retained",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 1271,
+    "trial": "1795507580583737775",
+    "returncode": 0,
+    "kind": "installed host-only libnuma-dev2.0.18-1build1; no compile",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 1272,
+    "trial": "1795507624205828131",
+    "returncode": 0,
+    "kind": "cyclictest2.11 static workload build succeeds with existing builder; image compile0, workload compilation nonzero",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 ]

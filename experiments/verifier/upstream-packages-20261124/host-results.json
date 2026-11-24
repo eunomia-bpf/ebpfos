@@ -1,0 +1,24 @@
+[
+  {
+    "job": 1273,
+    "trial": "1795507761096507443",
+    "returncode": 0,
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "kind": "host loader build; one C object and link, nonimage compilation"
+  },
+  {
+    "job": 1274,
+    "trial": "1795507761847301263",
+    "returncode": 0,
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "kind": "144 host controls; generated optional/default command syntax, no BPF guest execution"
+  }
+]
