@@ -246,7 +246,20 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     destination=projection.parent/'producer'
     destination.mkdir(exist_ok=True)
     previous=producer.preserve_producer_records(projection.parent,names=('producer','component-version'))
-    if reuse_source_units:units=destination/'candidate-units.tsv'
+    if reuse_source_units:
+        units=destination/'candidate-units.tsv'
+        # Explicit closed-input retention may have changed the representation
+        # of these exact compiled units. Decode them; never rerun their C
+        # frontend or apply the Native ABI adaptation a second time.
+        from tools.aot.outputs import restore_retained
+        with units.open() as stream:
+            packed=sorted({Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')
+                if Path(row['unit']).is_relative_to(destination)
+                and not Path(row['unit']).exists()
+                and Path(row['unit']+'.xz').is_file()})
+        if packed:
+            restored=restore_retained(packed,destination/'restored-source-units',jobs=jobs,codec='xz')
+            result['restored_source_units']=restored['files']
     else:
         units=producer.release_units(tree,None,[record['commit']],destination,jobs=jobs,
             retain_intermediates=True,native_entry_abi=True,source_projection=projection,
