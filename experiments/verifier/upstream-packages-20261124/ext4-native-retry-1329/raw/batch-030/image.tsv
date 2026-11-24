@@ -1,0 +1,20 @@
+object-600.o.gz	get_dirent_tail	get_dirent_tail	auto	frames-600.tsv
+object-601.o.gz	get_dx_countlimit	get_dx_countlimit	auto	frames-601.tsv
+object-602.o.gz	get_implied_cluster_alloc	get_implied_cluster_alloc	auto	frames-602.tsv
+object-603.o.gz	get_max_inline_xattr_value_size	get_max_inline_xattr_value_size	auto	frames-603.tsv
+object-604.o.gz	get_orlov_stats	get_orlov_stats	auto	frames-604.tsv
+object-605.o.gz	htree_dirblock_to_tree	htree_dirblock_to_tree	auto	frames-605.tsv
+object-606.o.gz	init_inodecache	init_inodecache	auto	frames-606.tsv	0	table
+object-607.o.gz	init_once.20843	init_once.20843	auto	frames-607.tsv	0	table
+object-608.o.gz	is_dx_dir	is_dx_dir	auto	frames-608.tsv
+object-609.o.gz	kiocb_invalidate_pages	kiocb_invalidate_pages	auto	frames-609.tsv	0	table
+object-610.o.gz	kiocb_invalidate_post_direct_write	kiocb_invalidate_post_direct_write	auto	frames-610.tsv
+object-611.o.gz	mapping_read_folio_gfp	mapping_read_folio_gfp	auto	frames-611.tsv	0	table
+object-612.o.gz	mapping_seek_hole_data	mapping_seek_hole_data	auto	frames-612.tsv
+object-613.o.gz	mb_avg_fragment_size_order	mb_avg_fragment_size_order	auto	frames-613.tsv
+object-614.o.gz	mb_clear_bits	mb_clear_bits	auto	frames-614.tsv
+object-615.o.gz	mb_find_buddy	mb_find_buddy	auto	frames-615.tsv
+object-616.o.gz	mb_find_extent	mb_find_extent	auto	frames-616.tsv
+object-617.o.gz	mb_find_order_for_block	mb_find_order_for_block	auto	frames-617.tsv
+object-618.o.gz	mb_free_blocks	mb_free_blocks	auto	frames-618.tsv
+object-619.o.gz	mb_mark_used	mb_mark_used	auto	frames-619.tsv

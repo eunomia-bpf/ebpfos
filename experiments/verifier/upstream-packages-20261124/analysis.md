@@ -218,3 +218,16 @@ for either replay. No further identical replay is scheduled. Native actual
 publication1338 supplies the required one mixed-tier replacement/rollback;
 this does not claim an AOT publication. The ext4 unknown-only results and
 corresponding ext4 verified-tier execution remain outstanding.
+
+## Native ext4 small-guest replay and mixed-tier run
+
+[ext4-native-retry-1329/analysis.md](ext4-native-retry-1329/analysis.md)
+reports the completed667-entry replay and the original842-entry join:
+106 verified/405 refused/310 incomplete/21 infrastructure, confirmed12.59%
+verified and331 open. Twelve timeout guests and12 exported OOM guests remain
+separate. Every open row names its missing direct result, terminating
+diagnostic, or child termination-source join. No further identical retry is
+scheduled here. AOT1331 is still running and retains its separate population.
+Data-only1385 prepares106 verified/736 trusted requests; actual ext4 mixed-tier
+replacement1386 is running with original workload and held references.
+Its actual execution-tier and full outcome are pending.

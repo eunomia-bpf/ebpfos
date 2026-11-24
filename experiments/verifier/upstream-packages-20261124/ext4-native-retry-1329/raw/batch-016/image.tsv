@@ -1,0 +1,20 @@
+object-320.o.gz	ext4_init_dirblock	ext4_init_dirblock	auto	frames-320.tsv
+object-321.o.gz	ext4_init_es	ext4_init_es	auto	frames-321.tsv	0	table
+object-322.o.gz	ext4_init_fs	ext4_init_fs	auto	frames-322.tsv	0	table
+object-323.o.gz	ext4_init_inode_table	ext4_init_inode_table	auto	frames-323.tsv
+object-324.o.gz	ext4_init_io_end	ext4_init_io_end	auto	frames-324.tsv
+object-325.o.gz	ext4_init_journal_params	ext4_init_journal_params	auto	frames-325.tsv
+object-326.o.gz	ext4_init_mballoc	ext4_init_mballoc	auto	frames-326.tsv	0	table
+object-327.o.gz	ext4_init_new_dir	ext4_init_new_dir	auto	frames-327.tsv
+object-328.o.gz	ext4_init_orphan_info	ext4_init_orphan_info	auto	frames-328.tsv
+object-329.o.gz	ext4_init_pageio	ext4_init_pageio	auto	frames-329.tsv	0	table
+object-330.o.gz	ext4_init_pending	ext4_init_pending	auto	frames-330.tsv	0	table
+object-331.o.gz	ext4_init_pending_tree	ext4_init_pending_tree	auto	frames-331.tsv
+object-332.o.gz	ext4_init_post_read_processing	ext4_init_post_read_processing	auto	frames-332.tsv	0	table
+object-333.o.gz	ext4_init_sysfs	ext4_init_sysfs	auto	frames-333.tsv	0	table
+object-334.o.gz	ext4_init_system_zone	ext4_init_system_zone	auto	frames-334.tsv	0	table
+object-335.o.gz	ext4_initialize_dirent_tail	ext4_initialize_dirent_tail	auto	frames-335.tsv
+object-336.o.gz	ext4_inline_data_iomap	ext4_inline_data_iomap	auto	frames-336.tsv
+object-337.o.gz	ext4_inline_data_truncate	ext4_inline_data_truncate	auto	frames-337.tsv
+object-338.o.gz	ext4_inlinedir_to_tree	ext4_inlinedir_to_tree	auto	frames-338.tsv
+object-339.o.gz	ext4_inode_attach_jinode	ext4_inode_attach_jinode	auto	frames-339.tsv

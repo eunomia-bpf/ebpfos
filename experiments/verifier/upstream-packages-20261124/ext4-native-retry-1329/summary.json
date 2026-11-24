@@ -1,0 +1,38 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "job": 1329,
+  "retry_entries": 667,
+  "full_package_entries": 842,
+  "counts": {
+    "incomplete": 310,
+    "load_infrastructure": 21,
+    "rejected": 405,
+    "verified": 106
+  },
+  "refusal_classes": {
+    "other": 4,
+    "memory_bounds": 57,
+    "pointer_provenance": 230,
+    "offset_bounds": 45,
+    "register_initialization": 25,
+    "call_structure": 16,
+    "global_linkage": 21,
+    "pointer_member_access": 2,
+    "memory_alignment": 2,
+    "stack": 3
+  },
+  "confirmed_verified_share": 0.12589073634204276,
+  "open_records": 331,
+  "console_timeout_batches": 12,
+  "oom_batches": 12,
+  "oom_kills": 40,
+  "missing_normal_attempts": 293,
+  "errno_without_terminating_diagnostic": 17,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "producer": 0
+}

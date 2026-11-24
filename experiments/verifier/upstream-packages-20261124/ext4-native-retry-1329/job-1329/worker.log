@@ -1,0 +1,70 @@
+export batch workers: 2
+batch-001 finished 1 of 34
+batch-002 finished 2 of 34
+batch-000 finished 3 of 34
+batch-003 finished 4 of 34
+batch-004 finished 5 of 34
+batch-005 finished 6 of 34
+batch-006 finished 7 of 34
+batch-008 finished 8 of 34
+batch-007 finished 9 of 34
+batch-009 finished 10 of 34
+batch-011 finished 11 of 34
+batch-010 finished 12 of 34
+batch-013 finished 13 of 34
+batch-012 finished 14 of 34
+batch-014 finished 15 of 34
+batch-015 finished 16 of 34
+batch-016 finished 17 of 34
+batch-018 finished 18 of 34
+batch-017 finished 19 of 34
+batch-020 finished 20 of 34
+batch-021 finished 21 of 34
+batch-022 finished 22 of 34
+batch-019 finished 23 of 34
+batch-023 finished 24 of 34
+batch-025 finished 25 of 34
+batch-024 finished 26 of 34
+batch-026 finished 27 of 34
+batch-027 finished 28 of 34
+batch-028 finished 29 of 34
+batch-030 finished 30 of 34
+batch-029 finished 31 of 34
+batch-031 finished 32 of 34
+batch-033 finished 33 of 34
+batch-032 finished 34 of 34
+batch-000 census collected
+batch-001 census collected
+batch-002 census collected
+batch-003 census collected
+batch-004 census collected
+batch-005 census collected
+batch-006 census collected
+batch-007 census collected
+batch-008 census collected
+batch-009 census collected
+batch-010 census collected
+batch-011 census collected
+batch-012 census collected
+batch-013 census collected
+batch-014 census collected
+batch-015 census collected
+batch-016 census collected
+batch-017 census collected
+batch-018 census collected
+batch-019 census collected
+batch-020 census collected
+batch-021 census collected
+batch-022 census collected
+batch-023 census collected
+batch-024 census collected
+batch-025 census collected
+batch-026 census collected
+batch-027 census collected
+batch-028 census collected
+batch-029 census collected
+batch-030 census collected
+batch-031 census collected
+batch-032 census collected
+batch-033 census collected
+{"verified_target_functions": 0, "target_functions": 25, "entry_programs": 667, "bodies": 35711, "bodies_note": "includes private subprogram copies", "source_invariant_metadata_entries": 646, "source_invariant_metadata_verified_entries": 54, "source_invariant_guarantee": "option B is conditional on declared source-use invariants; metadata presence is not a visited-use count", "code_bytes": null, "missing_exported_objects": [], "code_definition": "retained AOT x86 ELF executable sections; entry bodies and all copies separately", "verified_entry_programs": 61, "verified_bodies": 82, "caller_context_verified_entries": null, "configuration_file": "kernel.config", "target_function_report": "target-functions.csv", "target_function_source": "docs/paper/experiments.md#target-functions", "target_export_manifest": null, "previous_census": null, "baseline_verified_entry_programs": 0, "baseline_manifest_regressions": [], "body_definition": "libbpf func_info submitted to normal load; prepared ELF functions if load preparation failed", "scope": "normal BPF_PROG_LOAD; JIT invoked by kernel; no trusted retry, JIT object export, AOT link or workload boot"}
