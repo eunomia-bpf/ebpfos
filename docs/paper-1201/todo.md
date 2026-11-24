@@ -5,6 +5,7 @@
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。
+    VERIFY11-24 03:40任务结果：callback-release-20261124/analysis.md已解释2472具体链：object792/ext4_alloc_inode把私有ext4_end_io_rsv_work写入inode.work.func；冻结release仅显式graph引用+RCU/Tasks RCU，原始回调指针不加引用，inode可在释放后再次queue。不能以2494/2498不复现视为修复。1249宿主机扫描842/842运行时ELF无解析错误，CSV保留284条已审地址存储/交付记录、187个函数名（含两个非执行identity用途），其中186表字段/36表；逐类列出保留现有code owner至停止生产、排空/取消、销毁槽位的条件。本地Git归档2442成员中IR为0；README明确IR留在离线phobos，692个最终IR的逐路径缺口已列missing-ir.csv，未冒称完成全量IR逃逸清单。CC/LD/AR0/0/0，未跑guest/producer，未改释放机制/镜像/论文；只待这些实际输入或新任务。
 2. 第 15 项：VERIFY 在真实的上游 ext4、virtio-net 包上跑加载器的组合与加载卸载检查，包已经存在。第 19 项按现有数字和写明的未定原因收尾，读取工具不再打磨。
 3. 之后才是各 case study 的决定性数字。
 
@@ -54,6 +55,8 @@
 14. 加载器里的组合与加载卸载检查，做成独立的检查步骤，只报告：
     - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
     - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
+
+    退休/排空义务11-24补充：2472已有释放后work回调跳入int3的执行反例；entry_release_work→entry_all_quiescent→entry_free及operations/view→bpf_entry_code_put的引用与宽限期已逐项核对，原始对象字段地址不持有program引用。具体链、stored-callback-sites.csv和13类退休条件见experiments/obligations/loader-side/callback-release-20261124/analysis.md；全量IR及2472同boot最后释放journal仍缺，不把284条静态ELF/producer记录当动态引用全枚举。1249 rc0/CCLDAR0，report-only，无pipeline或内核更改。
 
     全新组件对照镜像里声明的契约；有旧版本时，再和旧版本比较。完成 eda7f0eae7（独立报告工具；job 1169：49/49 主机控制通过，make -n 与 worker 的 CC/LD/AR 都为 0/0/0；作业提交时的代码为 rebase 前 1bd5de0a1e）。保留收据读取补充完成 ab88255508，结果 e6b6256bbc（测试提交为rebase前ef920de28a）：job1170 控制59/59，含包/批次对应、失败恢复、入口数量与负面verifier记录，仍为同一个pytest条目；新增入口仅用于独立报告，pipeline保持原样。
 15. 把运行命令交给 USECASE，在真实版本上跑：整个 ext4/virtio-net 上游版本、M10 四个组件、case study 2 五个版本、修好的 map_create。→ safety.tex 里"改动版本"那段，写每个版本满足哪几条。 15:45续：2353/2354 Native/AOT真实virtio接口before/live/rollback已导出，96入口+6操作表发布/回滚、4000keys一致；读记录536/539，错误7/8如实保留。retained-packages含真实virtio/ext4 maps全部所指文件及transport.csv。完整内部引用/逆向journal/一致快照仍未观测，等VERIFY消费，未擅称解除80个义务。 USECASE21:18交付：ext4-runtime-20261123/scoped-aot-2400，真实AOT scoped全包最终receipt/完整guest archive/策略1743及link6/作用域13、28/同guestPID101-RSP/12104capture读36错；package已在aot-runtime-inputs-2395。供VERIFY既有80项分析，不由USECASE标记discharged。

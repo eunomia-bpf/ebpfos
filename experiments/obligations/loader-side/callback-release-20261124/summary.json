@@ -1,0 +1,38 @@
+{
+  "report_only": true,
+  "archive_members": 2442,
+  "objects": 842,
+  "ir_members": [],
+  "sites": 204,
+  "errors": [],
+  "sinks": {
+    "call_argument": 108,
+    "memory_store": 53,
+    "stack_store": 30,
+    "unresolved_materialization": 13
+  },
+  "stored_sites": 284,
+  "stored_callbacks": 187,
+  "operations_table_bindings": 186,
+  "classes": {
+    "delayed_call": 2,
+    "global_registration": 4,
+    "identity_token": 2,
+    "io_completion": 24,
+    "journal_callback": 9,
+    "kthread": 3,
+    "operations_table": 186,
+    "proc_callback": 4,
+    "rcu": 31,
+    "shrinker": 4,
+    "timer": 3,
+    "wait_queue": 3,
+    "work": 9
+  },
+  "scope": "ELF/BTF cross-check only; no all-IR or complete escape-analysis claim",
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

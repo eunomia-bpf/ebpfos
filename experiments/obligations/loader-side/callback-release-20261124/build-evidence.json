@@ -1,0 +1,18 @@
+{
+  "frozen_kernel":"c6426300d83284b1a41d6fc039ca20944912e017",
+  "failed_run":2472,
+  "producer":2470,
+  "transport":2475,
+  "source":"6043210e29",
+  "host_job":1249,
+  "trial":"1795492249486453946",
+  "returncode":0,
+  "workers":8,
+  "compilation":{"CC":0,"LD":0,"AR":0},
+  "guest_runs":0,
+  "producer_runs":0,
+  "raw":"results/callback-release-20261124-reviewed",
+  "preliminary":{"job":1248,"trial":"1795492019454602156","source":"ce02d2ea54","returncode":0,"CC":0,"LD":0,"AR":0,"raw":"results/callback-release-20261124"},
+  "validation":"Actual retained object792 yields ext4_alloc_inode -> ext4_end_io_rsv_work at BPF instruction41, destination r6+976 and the original INIT_WORK source line. All842 runtime objects parse without an error. Stored-site field annotations were manually checked against frozen source; no new kernel/LLVM/verifier build or pipeline invocation.",
+  "limits":"All692 final IR inputs are absent from the Git transport; this is an ELF/BTF and producer-map survey with a separate recorded IR excerpt. It is not a complete source escape analysis or executed drain proof."
+}
