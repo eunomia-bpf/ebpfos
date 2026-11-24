@@ -1,0 +1,4 @@
+id	function	callees	indirect	assembly	native_callees	native_entry
+133	try_to_unlazy	__legitimize_path,drop_links,legitimize_links,legitimize_root	0	7		
+134	try_to_unlazy_next	__legitimize_mnt,dput,drop_links,legitimize_links,legitimize_root,lockref_get_not_dead	0	10		
+135	lookup_fast	__d_lookup,__d_lookup_rcu,d_invalidate,dput,try_to_unlazy,try_to_unlazy_next	3	1		

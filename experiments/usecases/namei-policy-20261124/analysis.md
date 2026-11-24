@@ -96,3 +96,23 @@ nd->flags, nd->seq, nd->next_seq from inlined `drop_links`/
 `try_to_unlazy[_next]`, delayed_call.h:28 and namei.c:943), and 232 pending
 correspondences. All 8 writes are in inlined callee code; the policy itself
 only reads `nd->last`. The version is not admitted to the verified tier.
+
+### Second producer run: callees kept as providers
+
+USECASE's adapter passes only the target to the producer, so the
+target's static callees are inlined after extraction. Our `prepare.py`
+gained `--providers`: extra functions selected for compilation as
+providers while `targets` stays `[lookup_fast]` (the producer's own
+documented option, "other compiled members remain providers"). Job 1549
+(heavy, trial 1795563836399611771) returned 0 with
+`--providers try_to_unlazy,try_to_unlazy_next`, output
+`raw/namei-lookup_fast-hide-r2-20261124`. The package still holds one
+component, `lookup_fast`; its load.bc calls `try_to_unlazy`,
+`try_to_unlazy_next`, `__d_lookup_rcu`, `__d_lookup`, `d_invalidate` and
+`dput`, the same callee set as the image original. Host inspect: 936 bytes
+(117 insns) against the image original's 680 (85), writes 1 (a stack slot,
+instruction 89) against 0, unknown 0 against 2 (`item19-host/
+version-providers.json`, `producer-1549/`). The policy costs 32
+instructions; on every lookup whose last component length is not 11 it
+executes 2 of them (length load and branch). `package-verified/` is the same object with tier
+`verified` in image.tsv, for a normal-load arm.
