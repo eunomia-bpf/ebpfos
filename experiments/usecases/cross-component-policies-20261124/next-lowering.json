@@ -1,0 +1,22 @@
+{
+  "source": "52a3b0c940",
+  "command": [
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2",
+    "--unit",
+    "kernel/fork.c",
+    "--unit",
+    "block/blk-core.c",
+    "--unit",
+    "block/blk-mq-sched.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124"
+  ],
+  "dry_run": "passed",
+  "status": "prepared; not submitted during task-time pair1527",
+  "limits": "Component Source only; no task-side population, application lease setter, binding, admission or guest; run after1527 and only if quiet absent"
+}
