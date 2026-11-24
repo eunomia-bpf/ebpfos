@@ -1,0 +1,4 @@
+mode,arms,unit,system,value_median,value_min,value_max
+postgres.latency,10,ms,stock Linux7.1.8-070108-generic,4.6125,4.17,5.074
+postgres.p99,10,ms,stock Linux7.1.8-070108-generic,22.4435,20.475,25.345
+postgres.transactions,10,transactions/s,stock Linux7.1.8-070108-generic,3469.4805175,3153.180284,3836.686132

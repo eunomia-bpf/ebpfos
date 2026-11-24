@@ -1,0 +1,13 @@
+{
+  "copied_files": 456,
+  "copied_bytes": 27382191,
+  "guest_archives": "All40 output/serial/export/command/memory archives retained under workload/raw/cycle directories. Guest system records are inside each output archive and flattened into system-observations.csv.",
+  "raw_roots": [
+    "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-nginx",
+    "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-postgres",
+    "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-redis",
+    "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation"
+  ],
+  "not_copied": "Staging initramfs/workload rootfs copies and redundant expanded guest files remain in original raw directories. c642 definition-programs manifests are metadata from the inactive eBPFOS image, not stock coverage.",
+  "deletions": 0
+}

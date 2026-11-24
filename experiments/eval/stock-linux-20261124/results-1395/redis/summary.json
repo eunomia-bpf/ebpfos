@@ -1,0 +1,45 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-redis",
+  "summary": [
+    {
+      "mode": "redis.get",
+      "arms": 10,
+      "unit": "requests/s",
+      "system": "stock Linux7.1.8-070108-generic",
+      "value_median": 37343.395,
+      "value_min": 35038.54,
+      "value_max": 38426.07
+    },
+    {
+      "mode": "redis.get.p99",
+      "arms": 10,
+      "unit": "ms",
+      "system": "stock Linux7.1.8-070108-generic",
+      "value_median": 4.007,
+      "value_min": 3.839,
+      "value_max": 4.431
+    },
+    {
+      "mode": "redis.set",
+      "arms": 10,
+      "unit": "requests/s",
+      "system": "stock Linux7.1.8-070108-generic",
+      "value_median": 31577.1,
+      "value_min": 30491.52,
+      "value_max": 33018.56
+    },
+    {
+      "mode": "redis.set.p99",
+      "arms": 10,
+      "unit": "ms",
+      "system": "stock Linux7.1.8-070108-generic",
+      "value_median": 4.535,
+      "value_min": 4.303,
+      "value_max": 4.631
+    }
+  ],
+  "arms": 10,
+  "memory_records": 20,
+  "paired": false,
+  "scope": "Read completed producer summary/pairs; preserve every arm and host load, no guest or build. Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies."
+}

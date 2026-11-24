@@ -1,0 +1,5 @@
+mode,arms,unit,system,value_median,value_min,value_max
+redis.get,10,requests/s,stock Linux7.1.8-070108-generic,37343.395,35038.54,38426.07
+redis.get.p99,10,ms,stock Linux7.1.8-070108-generic,4.007,3.839,4.431
+redis.set,10,requests/s,stock Linux7.1.8-070108-generic,31577.1,30491.52,33018.56
+redis.set.p99,10,ms,stock Linux7.1.8-070108-generic,4.535,4.303,4.631

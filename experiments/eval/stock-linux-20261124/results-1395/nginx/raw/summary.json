@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "nginx.p99",
+    "arms": 10,
+    "unit": "ms",
+    "system": "stock Linux7.1.8-070108-generic",
+    "value_median": 3.835,
+    "value_min": 3.26,
+    "value_max": 5.41
+  },
+  {
+    "mode": "nginx.requests",
+    "arms": 10,
+    "unit": "requests/s",
+    "system": "stock Linux7.1.8-070108-generic",
+    "value_median": 43550.240000000005,
+    "value_min": 40998.08,
+    "value_max": 50959.11
+  }
+]

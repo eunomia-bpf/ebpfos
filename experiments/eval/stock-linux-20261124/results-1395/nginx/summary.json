@@ -1,0 +1,27 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-nginx",
+  "summary": [
+    {
+      "mode": "nginx.p99",
+      "arms": 10,
+      "unit": "ms",
+      "system": "stock Linux7.1.8-070108-generic",
+      "value_median": 3.835,
+      "value_min": 3.26,
+      "value_max": 5.41
+    },
+    {
+      "mode": "nginx.requests",
+      "arms": 10,
+      "unit": "requests/s",
+      "system": "stock Linux7.1.8-070108-generic",
+      "value_median": 43550.240000000005,
+      "value_min": 40998.08,
+      "value_max": 50959.11
+    }
+  ],
+  "arms": 10,
+  "memory_records": 20,
+  "paired": false,
+  "scope": "Read completed producer summary/pairs; preserve every arm and host load, no guest or build. Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies."
+}

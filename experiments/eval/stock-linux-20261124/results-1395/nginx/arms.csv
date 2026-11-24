@@ -1,0 +1,21 @@
+pair,image,system,mode,unit,value,rate,native_connect_errors,native_read_errors,native_write_errors,native_timeouts,native_http_errors
+0,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,5.41,False,0,0,0,0,0
+0,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,44165.27,True,0,0,0,0,0
+1,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,4.27,False,0,0,0,0,0
+1,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,40998.08,True,0,0,0,0,0
+2,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,4.15,False,0,0,0,0,0
+2,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,41909.36,True,0,0,0,0,0
+3,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,4.07,False,0,0,0,0,0
+3,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,42649.87,True,0,0,0,0,0
+4,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,4.36,False,0,0,0,0,0
+4,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,42689.35,True,0,0,0,0,0
+5,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,3.52,False,0,0,0,0,0
+5,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,43382.82,True,0,0,0,0,0
+6,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,3.59,False,0,0,0,0,0
+6,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,43717.66,True,0,0,0,0,0
+7,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,3.6,False,0,0,0,0,0
+7,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,44727.9,True,0,0,0,0,0
+8,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,3.53,False,0,0,0,0,0
+8,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,45100.12,True,0,0,0,0,0
+9,native,stock Linux7.1.8-070108-generic,nginx.p99,ms,3.26,False,0,0,0,0,0
+9,native,stock Linux7.1.8-070108-generic,nginx.requests,requests/s,50959.11,True,0,0,0,0,0

@@ -1,0 +1,26 @@
+{
+  "redis.set": {
+    "value": 31208.06,
+    "unit": "requests/s",
+    "rate": true,
+    "errors": {}
+  },
+  "redis.set.p99": {
+    "value": 4.567,
+    "unit": "ms",
+    "rate": false,
+    "errors": {}
+  },
+  "redis.get": {
+    "value": 38426.07,
+    "unit": "requests/s",
+    "rate": true,
+    "errors": {}
+  },
+  "redis.get.p99": {
+    "value": 3.887,
+    "unit": "ms",
+    "rate": false,
+    "errors": {}
+  }
+}

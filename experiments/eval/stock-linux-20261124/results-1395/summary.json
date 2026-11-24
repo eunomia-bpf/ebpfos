@@ -1,0 +1,118 @@
+{
+  "research_questions": [
+    "RQ6"
+  ],
+  "job": 1395,
+  "completed_arms": 40,
+  "returncode": 0,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "producer": 0,
+  "userland_libbpf_builds": 10,
+  "native_restored_marker": "native-slot-restored-20261124T1642Z.marker",
+  "metrics": [
+    {
+      "workload": "nginx",
+      "mode": "nginx.p99",
+      "arms": 10,
+      "unit": "ms",
+      "median": 3.835,
+      "minimum": 3.26,
+      "maximum": 5.41
+    },
+    {
+      "workload": "nginx",
+      "mode": "nginx.requests",
+      "arms": 10,
+      "unit": "requests/s",
+      "median": 43550.240000000005,
+      "minimum": 40998.08,
+      "maximum": 50959.11
+    },
+    {
+      "workload": "postgres",
+      "mode": "postgres.latency",
+      "arms": 10,
+      "unit": "ms",
+      "median": 4.6125,
+      "minimum": 4.17,
+      "maximum": 5.074
+    },
+    {
+      "workload": "postgres",
+      "mode": "postgres.p99",
+      "arms": 10,
+      "unit": "ms",
+      "median": 22.4435,
+      "minimum": 20.475,
+      "maximum": 25.345
+    },
+    {
+      "workload": "postgres",
+      "mode": "postgres.transactions",
+      "arms": 10,
+      "unit": "transactions/s",
+      "median": 3469.4805175,
+      "minimum": 3153.180284,
+      "maximum": 3836.686132
+    },
+    {
+      "workload": "redis",
+      "mode": "redis.get",
+      "arms": 10,
+      "unit": "requests/s",
+      "median": 37343.395,
+      "minimum": 35038.54,
+      "maximum": 38426.07
+    },
+    {
+      "workload": "redis",
+      "mode": "redis.get.p99",
+      "arms": 10,
+      "unit": "ms",
+      "median": 4.007,
+      "minimum": 3.839,
+      "maximum": 4.431
+    },
+    {
+      "workload": "redis",
+      "mode": "redis.set",
+      "arms": 10,
+      "unit": "requests/s",
+      "median": 31577.1,
+      "minimum": 30491.52,
+      "maximum": 33018.56
+    },
+    {
+      "workload": "redis",
+      "mode": "redis.set.p99",
+      "arms": 10,
+      "unit": "ms",
+      "median": 4.535,
+      "minimum": 4.303,
+      "maximum": 4.631
+    },
+    {
+      "workload": "compilation",
+      "mode": "libbpf.wall",
+      "arms": 10,
+      "unit": "s",
+      "median": 6.2060187345,
+      "minimum": 5.939136494,
+      "maximum": 6.428600747
+    }
+  ],
+  "host_load1_max_range": [
+    4.23,
+    14.8
+  ],
+  "vcpu_wait_ms_range": [
+    35.63338,
+    4574.94544
+  ],
+  "guest_kernel_oom": 0,
+  "guest_kernel_kills": 0,
+  "guest_kernel_bug": 0,
+  "guest_kernel_oops": 0
+}

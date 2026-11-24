@@ -1,0 +1,11 @@
+workload,mode,arms,unit,median,minimum,maximum
+nginx,nginx.p99,10,ms,3.835,3.26,5.41
+nginx,nginx.requests,10,requests/s,43550.240000000005,40998.08,50959.11
+postgres,postgres.latency,10,ms,4.6125,4.17,5.074
+postgres,postgres.p99,10,ms,22.4435,20.475,25.345
+postgres,postgres.transactions,10,transactions/s,3469.4805175,3153.180284,3836.686132
+redis,redis.get,10,requests/s,37343.395,35038.54,38426.07
+redis,redis.get.p99,10,ms,4.007,3.839,4.431
+redis,redis.set,10,requests/s,31577.1,30491.52,33018.56
+redis,redis.set.p99,10,ms,4.535,4.303,4.631
+compilation,libbpf.wall,10,s,6.2060187345,5.939136494,6.428600747

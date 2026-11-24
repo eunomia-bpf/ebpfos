@@ -1,0 +1,3 @@
+mode,arms,unit,system,value_median,value_min,value_max
+nginx.p99,10,ms,stock Linux7.1.8-070108-generic,3.835,3.26,5.41
+nginx.requests,10,requests/s,stock Linux7.1.8-070108-generic,43550.240000000005,40998.08,50959.11

@@ -1,0 +1,11 @@
+cycle,image,wall_seconds,returncode,library_bytes,elf_returncode,child_user_seconds,child_system_seconds,maximum_child_rss_kib,host_load1_max,host_samples,vcpu_wait_ms,raw,workload,validation_returncode
+0,native,6.235674524,0,1975704,0,12.297461,1.556754,144976,5.62,7,41.08011,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-00/native,libbpf,0
+1,native,6.178500775,0,1975704,0,12.127888,1.587888,145292,5.02,7,54.01698,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-01/native,libbpf,0
+2,native,5.939136494,0,1975704,0,11.853813,1.455716,145212,4.54,7,88.30085,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-02/native,libbpf,0
+3,native,6.158571616,0,1975704,0,12.114646,1.519752,145288,4.36,7,57.8108,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-03/native,libbpf,0
+4,native,6.036988191,0,1975704,0,12.308381,1.5055589999999999,145276,4.39,7,42.91682,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-04/native,libbpf,0
+5,native,6.233536694,0,1975704,0,12.348103,1.5388039999999998,145472,4.25,7,46.59556,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-05/native,libbpf,0
+6,native,6.428600747,0,1975704,0,12.326705,1.553559,145276,4.31,7,94.1958,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-06/native,libbpf,0
+7,native,6.33378947,0,1975704,0,12.425406,1.504842,145332,4.41,7,91.56502,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-07/native,libbpf,0
+8,native,6.124982517,0,1975704,0,12.1369,1.5254029999999998,145188,4.35,7,67.81299,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-08/native,libbpf,0
+9,native,6.276315813,0,1975704,0,12.148822,1.46146,145376,4.23,7,35.63338,/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-stock-compilation/cycle-09/native,libbpf,0

@@ -1,0 +1,149 @@
+{
+  "command": [
+    "/bin/busybox",
+    "chroot",
+    "/guestroot",
+    "/usr/bin/make",
+    "--output-sync=target",
+    "-j4",
+    "-C",
+    "/src/kernel-tools/tools/lib/bpf",
+    "OUTPUT=/build/",
+    "/build/libbpf.so"
+  ],
+  "workload": "libbpf",
+  "returncode": 0,
+  "wall_ns": 6235674524,
+  "child_user_seconds": 12.297461,
+  "child_system_seconds": 1.556754,
+  "maximum_child_rss_kib": 144976,
+  "library_bytes": 1975704,
+  "elf_returncode": 0,
+  "validation_returncode": 0,
+  "host": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": {
+      "cpu0": {
+        "delta_ticks": [
+          490,
+          0,
+          47,
+          197,
+          19,
+          0,
+          0,
+          1
+        ],
+        "steal_ticks": 1,
+        "steal_fraction": 0.001326259946949602
+      },
+      "cpu2": {
+        "delta_ticks": [
+          232,
+          0,
+          45,
+          452,
+          23,
+          0,
+          0,
+          1
+        ],
+        "steal_ticks": 1,
+        "steal_fraction": 0.0013280212483399733
+      },
+      "cpu1": {
+        "delta_ticks": [
+          264,
+          0,
+          33,
+          441,
+          15,
+          0,
+          0,
+          1
+        ],
+        "steal_ticks": 1,
+        "steal_fraction": 0.001326259946949602
+      },
+      "cpu": {
+        "delta_ticks": [
+          1288,
+          0,
+          169,
+          1489,
+          66,
+          0,
+          0,
+          5
+        ],
+        "steal_ticks": 5,
+        "steal_fraction": 0.0016572754391779914
+      },
+      "cpu3": {
+        "delta_ticks": [
+          302,
+          0,
+          45,
+          399,
+          9,
+          0,
+          0,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      }
+    },
+    "host_samples": 7,
+    "host_load1_max": 5.62,
+    "host_window_seconds": 6.512542304,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 153427,
+        "runtime_ns": 5144076359,
+        "runqueue_wait_ns": 12151790,
+        "timeslices": 848,
+        "sampled_span_seconds": 6.512542304,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 6.512542304,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 153428,
+        "runtime_ns": 3006757339,
+        "runqueue_wait_ns": 11676230,
+        "timeslices": 773,
+        "sampled_span_seconds": 6.512542304,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 6.512542304,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 153429,
+        "runtime_ns": 2822125569,
+        "runqueue_wait_ns": 13391360,
+        "timeslices": 1113,
+        "sampled_span_seconds": 6.512542304,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 6.512542304,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 153430,
+        "runtime_ns": 3198811139,
+        "runqueue_wait_ns": 3860730,
+        "timeslices": 579,
+        "sampled_span_seconds": 6.512542304,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 6.512542304,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 41.08011
+  },
+  "image": "native"
+}

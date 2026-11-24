@@ -1,0 +1,20 @@
+{
+  "postgres.transactions": {
+    "value": 3836.686132,
+    "unit": "transactions/s",
+    "rate": true,
+    "errors": {}
+  },
+  "postgres.latency": {
+    "value": 4.17,
+    "unit": "ms",
+    "rate": false,
+    "errors": {}
+  },
+  "postgres.p99": {
+    "value": 20.475,
+    "unit": "ms",
+    "rate": false,
+    "errors": {}
+  }
+}
