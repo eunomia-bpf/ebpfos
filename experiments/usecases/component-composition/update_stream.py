@@ -158,7 +158,8 @@ def project_stream(tree,plan,out,*,dry_run=False):
         component_frontends=0,guest=0,output=str(out),research_questions=['RQ2'])
 
 
-def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False):
+def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
+                  native_formals=None,native_pointer_fields=None):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -182,13 +183,16 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False):
         intended_projection_status=record['status'],retained_holder_source=str(entries_path),
         selected_components=len(groups),changed_functions=sorted(changed),
         changed_functions_without_retained_holder=sorted(changed-represented),
+        native_formals=str(native_formals)if native_formals else None,
+        native_pointer_fields=str(native_pointer_fields)if native_pointer_fields else None,
         image_CC=0,image_LD=0,image_AR=0,guest=0)
     if dry_run:return result
     destination=projection.parent/'producer'
     destination.mkdir(exist_ok=True)
     previous=producer.preserve_producer_records(destination)
     units=producer.release_units(tree,None,[record['commit']],destination,jobs=jobs,
-        retain_intermediates=True,native_entry_abi=True,source_projection=projection)
+        retain_intermediates=True,native_entry_abi=True,source_projection=projection,
+        native_formals=native_formals,native_pointer_fields=native_pointer_fields)
     compiler=tree/'compiler';emitted=projection.parent/'component-version'
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
@@ -225,10 +229,13 @@ def main():
     parser.add_argument('--input-port',type=Path,help='JSON manifest of flat input names and the retained patch')
     parser.add_argument('--produce-stage',type=int,help='produce an update through the existing shared component pipeline')
     parser.add_argument('--catalog-entries',type=Path,help='retained entries supplying actual holder membership and binding records')
+    parser.add_argument('--native-formals',type=Path,help='existing frozen Native unused-formal facts for component Source adaptation')
+    parser.add_argument('--native-pointer-fields',type=Path,help='existing frozen Native pointer-field call facts for component Source adaptation')
     args=parser.parse_args()
     if args.produce_stage is not None:
         print(json.dumps(produce_stage(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
-            args.produce_stage,args.catalog_entries.resolve(),jobs=args.jobs,dry_run=args.dry_run)))
+            args.produce_stage,args.catalog_entries.resolve(),jobs=args.jobs,dry_run=args.dry_run,
+            native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields)))
         return
     if args.adapt_projection:
         print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),

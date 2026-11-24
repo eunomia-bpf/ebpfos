@@ -23,7 +23,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -45,7 +49,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1431",
+        "receipt": "/workspaces/store/queue/job-1431/trials/1795549878349618500/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "1",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 4,
@@ -65,7 +91,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -88,7 +118,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1432",
+        "receipt": "/workspaces/store/queue/job-1432/trials/1795549879140723250/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "4",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 8,
@@ -108,7 +160,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -141,7 +197,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1433",
+        "receipt": "/workspaces/store/queue/job-1433/trials/1795549879912155862/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "8",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 9,
@@ -161,7 +239,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -194,7 +276,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1434",
+        "receipt": "/workspaces/store/queue/job-1434/trials/1795549880679641756/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "9",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 10,
@@ -214,7 +318,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -247,7 +355,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1435",
+        "receipt": "/workspaces/store/queue/job-1435/trials/1795549881487477242/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "10",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 11,
@@ -267,7 +397,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -302,7 +436,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1436",
+        "receipt": "/workspaces/store/queue/job-1436/trials/1795549882285460304/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "11",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 12,
@@ -322,7 +478,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -359,7 +519,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1437",
+        "receipt": "/workspaces/store/queue/job-1437/trials/1795549883061099233/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "12",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 13,
@@ -379,7 +561,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -417,7 +603,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1438",
+        "receipt": "/workspaces/store/queue/job-1438/trials/1795549883849244621/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "13",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 14,
@@ -437,7 +645,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -476,7 +688,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1439",
+        "receipt": "/workspaces/store/queue/job-1439/trials/1795549884705667636/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "14",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 16,
@@ -496,7 +730,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -536,7 +774,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1440",
+        "receipt": "/workspaces/store/queue/job-1440/trials/1795549885466379343/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "16",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 17,
@@ -556,7 +816,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -597,7 +861,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": true
+      "prefix_complete": true,
+      "initial_request": {
+        "job": "1441",
+        "receipt": "/workspaces/store/queue/job-1441/trials/1795549886223831556/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "17",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 18,
@@ -617,7 +903,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -658,7 +948,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": false
+      "prefix_complete": false,
+      "initial_request": {
+        "job": "1442",
+        "receipt": "/workspaces/store/queue/job-1442/trials/1795549887010249985/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "18",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 19,
@@ -678,7 +990,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -719,7 +1035,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": false
+      "prefix_complete": false,
+      "initial_request": {
+        "job": "1443",
+        "receipt": "/workspaces/store/queue/job-1443/trials/1795549887808974551/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "19",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     },
     {
       "order": 20,
@@ -739,7 +1077,11 @@
         "--catalog-entries",
         "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
         "--jobs",
-        "2"
+        "2",
+        "--native-formals",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+        "--native-pointer-fields",
+        "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json"
       ],
       "subsystem": "ext4",
       "dry_run_returncode": 0,
@@ -780,7 +1122,29 @@
         "ubifs_evict_inode",
         "xfs_itruncate_extents_flags"
       ],
-      "prefix_complete": false
+      "prefix_complete": false,
+      "initial_request": {
+        "job": "1444",
+        "receipt": "/workspaces/store/queue/job-1444/trials/1795549888602617486/receipt.json",
+        "command": [
+          "python3",
+          "experiments/usecases/component-composition/update_stream.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--plan",
+          "experiments/usecases/update-stream-20261124/stream.csv",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+          "--produce-stage",
+          "20",
+          "--catalog-entries",
+          "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+          "--jobs",
+          "2"
+        ],
+        "state": "queued independent untimed producer; no success dependency on another version"
+      },
+      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
     }
   ],
   "image_CC": 0,
@@ -790,5 +1154,11 @@
   "queue": "Functional only; no quiet marker. Start selected producer jobs as actual memory permits, retain all failures. Timed cohorts wait for active producers to finish.",
   "catalog_scope": "Exact holder members, text aliases and operation bindings retained by Native2470; no full-image caller rediscovery or missing-holder safety claim.",
   "prefix_scope": "Stage18 exact patch failed; its own and subsequent prefix gaps stay explicit. Producing a partial prefix does not establish the intended version.",
-  "ordinary_verifier": "Not run by production; no inherited whole-version verified verdict."
+  "ordinary_verifier": "Not run by production; no inherited whole-version verified verdict.",
+  "native_abi_inputs": {
+    "formals_source": "experiments/final-real-applications/ext4-runtime-20261123/unused-formals-2370/native-unused-formals.json.gz",
+    "formals": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+    "pointer_fields": "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json",
+    "scope": "Reuse the exact Native2470 source ABI adaptation, including prior poison unused-formal and field-pointer projection fixes; no compiler/kernel rebuild or new guard."
+  }
 }
