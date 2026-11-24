@@ -68,3 +68,5 @@ metadata.json retains the exact records and member/basic-type graphs.
 
 All controls are host-only,report-only and outside the image pipeline.
 No normal-verifier verdict or live update follows; image CC/LD/AR0/0/0.
+
+Closed controls were retained after publication by xz jobs1531/1532,both0. Per-file mappings,byte counts and execution records are retained in the control retention directories. The successful original controls remain successful; compressed bytes must be restored before reusing their provider TSV. The failed mixed-input trial remains failed. No full-version acceptance is inferred from either original-only positive control.

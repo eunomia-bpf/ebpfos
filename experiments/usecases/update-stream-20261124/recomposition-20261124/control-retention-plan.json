@@ -23,7 +23,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-unit-input-control/xz-after-native-input-pool"
       ],
       "dry_run_returncode": 0,
-      "results_pushed": "915218b1db"
+      "results_pushed": "915218b1db",
+      "job": "1531",
+      "receipt": "/workspaces/store/queue/job-1531/trials/1795561979562512549/receipt.json"
     },
     {
       "name": "stage01-native-library",
@@ -48,7 +50,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/xz-after-stage01-native-library"
       ],
       "dry_run_returncode": 0,
-      "results_pushed": "915218b1db"
+      "results_pushed": "915218b1db",
+      "job": "1532",
+      "receipt": "/workspaces/store/queue/job-1532/trials/1795561980328468069/receipt.json"
     }
   ],
   "image_CC": 0,
