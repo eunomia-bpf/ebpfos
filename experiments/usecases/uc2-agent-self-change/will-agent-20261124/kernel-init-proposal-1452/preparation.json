@@ -1,0 +1,80 @@
+{
+  "target": "kernel_init_pages",
+  "source": "/workspaces/repository/kernel/mm/page_alloc.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/kernel_init_pages.c",
+  "recipe": "mm/.page_alloc.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/package",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/bound/bound-0.o",
+      "program": "kernel_init_pages",
+      "target": "kernel_init_pages",
+      "tier": "auto",
+      "source_sections": [
+        ".text.kernel_init_pages"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "kernel_init_pages": {
+          "source_origins": {
+            "kernel_init_pages": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+                "line": 1213,
+                "linkage_name": "",
+                "name": "kernel_init_pages",
+                "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+                  "line": 85,
+                  "linkage_name": "",
+                  "name": "clear_pages",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+                  "line": 112,
+                  "linkage_name": "",
+                  "name": "clear_page",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/highmem-internal.h",
+                  "line": 186,
+                  "linkage_name": "",
+                  "name": "kmap_local_page",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/highmem.h",
+                  "line": 340,
+                  "linkage_name": "",
+                  "name": "clear_highpage_kasan_tagged",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3010,
+                  "linkage_name": "",
+                  "name": "lowmem_page_address",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c"
+                }
+              ],
+              "instructions_without_location": 2,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

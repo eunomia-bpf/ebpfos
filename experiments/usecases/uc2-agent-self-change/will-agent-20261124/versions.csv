@@ -1,0 +1,2 @@
+version,target,producer_job,site_job,normal_verdict,site_verdict,published,decision,task_delta_seconds,nginx_p99_ms,postgres_p99_ms,integrity,first_kept_gain_seconds,raw
+kernel-init-unroll4,kernel_init_pages,1452,1457,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124

@@ -93,3 +93,31 @@ single c6426300d kernel checkout unchanged, and compiles only this component.
 Its CLI preview passed. Compilation, ordinary verifier/site-provenance
 verdict, publication, task delta and keep/withdraw decision remain pending.
 No proposed version will execute before its item 19 result is recorded.
+
+## First proposal decision
+
+Producer job 1452/trial1795551328423323845 completed with one component
+entry, using the existing producer and unchanged Native bindings. It ran
+one candidate translation-unit C frontend; no image, kernel or Native build.
+The producer metadata and full frontend/lowering logs are retained in
+`kernel-init-proposal-1452/`; the executable package stays at
+`raw/agent-kernel-init-pages-20261124/package` in the shared tree.
+
+Before any execution, job 1457/trial1795551445088277549 replayed the original
+and candidate through the existing item 19 verbose normal-load path, then
+the standalone site reviewer consumed its captured inputs. Both normal
+loads returned -22, `program of this type cannot use helper bpf_unspec#0`.
+Both site verdicts are rejected because of that ordinary verifier refusal.
+Unresolved memory paths and decoded native-sequence contracts remain open;
+original normal acceptance is unavailable. This is not a demonstration that
+the source change violates a safety property, nor a completed equivalence
+proof. The complete review, normal-load records and guest data are retained
+in `site-review-1457/`.
+
+Decision: refuse publication of kernel-init-unroll4. It has not run, so its
+task-time delta, service p99 and integrity are unmeasured. `versions.csv`
+records the proposal and decision. There is no kept gain and therefore no
+time to the first kept gain. The 1448 service values above belong to its
+control only. The compiler, verifier, JIT, image and benchmark settings are
+not changed to obtain admission. This completes this proposal's decision,
+not the whole agent-loop case study.

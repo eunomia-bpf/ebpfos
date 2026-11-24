@@ -75,3 +75,17 @@ are `20261124-will-case5-{native-out,aot-out,aot-census-view}-selftests` beneath
 `raw/usecase-applications/`. They preserve existing workload parameters and
 the separate nginx/PostgreSQL peers. Their job ids and observed verdicts
 will be recorded after submission/execution. No paper or frozen input changed.
+
+| Arm | Job / trial | Actual state |
+|---|---|---|
+| Native outside | 1455 / 1795551351431218962 | Boot failed: IO-APIC timer panic before workload execution |
+| AOT outside | 1458 / 1795551452478707139 | Running; verdict pending |
+| AOT census view | 1459 / 1795551457811225549 | Running; verdict pending |
+
+1455's serial log, memory record, manifest, queue receipt and worker failure
+are retained in `native-out-1455/`. The panic recommends different boot
+options, but this experiment keeps its frozen configuration. It supplies no
+container, selftest, latency or integrity result. The two AOT attempts use
+their original prepared commands; runtime verified-tier admission is still
+pending. These are functional/diagnostic runs, not an isolated performance
+comparison.

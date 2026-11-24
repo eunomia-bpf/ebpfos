@@ -1,0 +1,1525 @@
+{
+  "report_only": true,
+  "programs": [
+    {
+      "id": "kernel-init-original",
+      "baseline": "kernel-init-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "kernel-init-original",
+        "baseline": "kernel-init-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+        "entry": 0,
+        "object": "site-input-000000.o",
+        "program": "kernel_init_pages",
+        "function": "kernel_init_pages",
+        "source_object": "object-0_543.o",
+        "source_entry": 26753
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "rejected",
+      "load_error": -22,
+      "log_level": 15,
+      "log_truncated": false,
+      "control_status": "rejected",
+      "submitted_inputs": [
+        "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124/native/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz"
+      ],
+      "control_load_error": "-22",
+      "input_error": "",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "schema_input": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124/native/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz",
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [
+        {
+          "function": "kernel_init_pages",
+          "instruction": 16,
+          "source": {
+            "instruction": 16,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              192,
+              [
+                "typed_path",
+                [
+                  [
+                    "argument",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "constant",
+                1
+              ],
+              false
+            ]
+          ],
+          "guards_complete": true,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "unknown"
+        }
+      ],
+      "control_flow": [
+        {
+          "function": "kernel_init_pages",
+          "nodes": [
+            {
+              "instruction": 0,
+              "successors": [
+                1
+              ],
+              "call": null
+            },
+            {
+              "instruction": 1,
+              "successors": [
+                2,
+                20
+              ],
+              "call": null
+            },
+            {
+              "instruction": 2,
+              "successors": [
+                3
+              ],
+              "call": null
+            },
+            {
+              "instruction": 3,
+              "successors": [
+                4
+              ],
+              "call": null
+            },
+            {
+              "instruction": 4,
+              "successors": [
+                6
+              ],
+              "call": null
+            },
+            {
+              "instruction": 6,
+              "successors": [
+                8
+              ],
+              "call": null
+            },
+            {
+              "instruction": 8,
+              "successors": [
+                9
+              ],
+              "call": null
+            },
+            {
+              "instruction": 9,
+              "successors": [
+                10
+              ],
+              "call": null
+            },
+            {
+              "instruction": 10,
+              "successors": [
+                11
+              ],
+              "call": null
+            },
+            {
+              "instruction": 11,
+              "successors": [
+                12
+              ],
+              "call": null
+            },
+            {
+              "instruction": 12,
+              "successors": [
+                13
+              ],
+              "call": null
+            },
+            {
+              "instruction": 13,
+              "successors": [
+                14
+              ],
+              "call": null
+            },
+            {
+              "instruction": 14,
+              "successors": [
+                15
+              ],
+              "call": null
+            },
+            {
+              "instruction": 15,
+              "successors": [
+                16
+              ],
+              "call": null
+            },
+            {
+              "instruction": 16,
+              "successors": [
+                17
+              ],
+              "call": "unknown"
+            },
+            {
+              "instruction": 17,
+              "successors": [
+                18
+              ],
+              "call": null
+            },
+            {
+              "instruction": 18,
+              "successors": [
+                19
+              ],
+              "call": null
+            },
+            {
+              "instruction": 19,
+              "successors": [
+                20,
+                9
+              ],
+              "call": null
+            },
+            {
+              "instruction": 20,
+              "successors": [],
+              "call": null
+            }
+          ]
+        }
+      ],
+      "coverage_gaps": [
+        "kernel_init_pages: unresolved memory base at 9",
+        "kernel_init_pages: unresolved memory source/path/guards at 9",
+        "kernel_init_pages: unresolved memory source/path/guards at 10",
+        "native-sequence shared writes require their decoded boundary contracts"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": [
+        {
+          "function": "kernel_init_pages",
+          "instruction": 0,
+          "source": {
+            "instruction": 0,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1214,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 1,
+          "source": {
+            "instruction": 1,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1220,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 2,
+          "source": {
+            "instruction": 2,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1220,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 3,
+          "source": {
+            "instruction": 3,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1220,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 4,
+          "source": {
+            "instruction": 4,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1220,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 6,
+          "source": {
+            "instruction": 6,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1220,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 8,
+          "source": {
+            "instruction": 8,
+            "file": "/ebpfos/source/mm/page_alloc.c",
+            "line": 1220,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 9,
+          "source": {
+            "instruction": 9,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 10,
+          "source": {
+            "instruction": 10,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 11,
+          "source": {
+            "instruction": 11,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 12,
+          "source": {
+            "instruction": 12,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 13,
+          "source": {
+            "instruction": 13,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 14,
+          "source": {
+            "instruction": 14,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 16,
+          "source": {
+            "instruction": 16,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        }
+      ],
+      "instruction_stream": "kernel normalized listing; submitted/native-ABI indices remain separate",
+      "parameter_names": {
+        "kernel_init_pages": [
+          "page",
+          "numpages"
+        ]
+      },
+      "protocol_events": [],
+      "write_inventory_recorded": true
+    },
+    {
+      "id": "kernel-init-unroll4",
+      "baseline": "kernel-init-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "kernel-init-unroll4",
+        "baseline": "kernel-init-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/package/files.json",
+        "entry": 1,
+        "object": "site-input-000002.o",
+        "program": "kernel_init_pages",
+        "function": "kernel_init_pages",
+        "source_object": "object-0.o",
+        "source_entry": 0
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "rejected",
+      "load_error": -22,
+      "log_level": 15,
+      "log_truncated": false,
+      "control_status": "rejected",
+      "submitted_inputs": [
+        "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124/native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz"
+      ],
+      "control_load_error": "-22",
+      "input_error": "",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "schema_input": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-sites-20261124/native/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz",
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [
+        {
+          "function": "kernel_init_pages",
+          "instruction": 18,
+          "source": {
+            "instruction": 18,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              192,
+              [
+                "typed_path",
+                [
+                  [
+                    "argument",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "constant",
+                4
+              ],
+              false
+            ]
+          ],
+          "guards_complete": true,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "unknown"
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 27,
+          "source": {
+            "instruction": 25,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "source": "",
+            "line": 3012,
+            "column": 9,
+            "correspondence": "unique unchanged numeric instruction; normalization attribution"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              192,
+              [
+                "typed_path",
+                [
+                  [
+                    "argument",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "constant",
+                4
+              ],
+              false
+            ]
+          ],
+          "guards_complete": true,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "unknown"
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 36,
+          "source": {
+            "instruction": 34,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "source": "",
+            "line": 3012,
+            "column": 9,
+            "correspondence": "unique unchanged numeric instruction; normalization attribution"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              192,
+              [
+                "typed_path",
+                [
+                  [
+                    "argument",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "constant",
+                4
+              ],
+              false
+            ]
+          ],
+          "guards_complete": true,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "unknown"
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 45,
+          "source": {
+            "instruction": 43,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "source": "",
+            "line": 3012,
+            "column": 9,
+            "correspondence": "unique unchanged numeric instruction; normalization attribution"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              192,
+              [
+                "typed_path",
+                [
+                  [
+                    "argument",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "constant",
+                4
+              ],
+              false
+            ]
+          ],
+          "guards_complete": true,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "unknown"
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 70,
+          "source": {
+            "instruction": 67,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "source": "",
+            "line": 3012,
+            "column": 9,
+            "correspondence": "unique unchanged numeric instruction; normalization attribution"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              208,
+              null,
+              null,
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "unknown"
+        }
+      ],
+      "control_flow": [
+        {
+          "function": "kernel_init_pages",
+          "nodes": [
+            {
+              "instruction": 0,
+              "successors": [
+                1
+              ],
+              "call": null
+            },
+            {
+              "instruction": 1,
+              "successors": [
+                2
+              ],
+              "call": null
+            },
+            {
+              "instruction": 2,
+              "successors": [
+                3,
+                52
+              ],
+              "call": null
+            },
+            {
+              "instruction": 3,
+              "successors": [
+                4
+              ],
+              "call": null
+            },
+            {
+              "instruction": 4,
+              "successors": [
+                5
+              ],
+              "call": null
+            },
+            {
+              "instruction": 5,
+              "successors": [
+                6
+              ],
+              "call": null
+            },
+            {
+              "instruction": 6,
+              "successors": [
+                8
+              ],
+              "call": null
+            },
+            {
+              "instruction": 8,
+              "successors": [
+                10
+              ],
+              "call": null
+            },
+            {
+              "instruction": 10,
+              "successors": [
+                11
+              ],
+              "call": null
+            },
+            {
+              "instruction": 11,
+              "successors": [
+                12
+              ],
+              "call": null
+            },
+            {
+              "instruction": 12,
+              "successors": [
+                13
+              ],
+              "call": null
+            },
+            {
+              "instruction": 13,
+              "successors": [
+                14
+              ],
+              "call": null
+            },
+            {
+              "instruction": 14,
+              "successors": [
+                15
+              ],
+              "call": null
+            },
+            {
+              "instruction": 15,
+              "successors": [
+                16
+              ],
+              "call": null
+            },
+            {
+              "instruction": 16,
+              "successors": [
+                17
+              ],
+              "call": null
+            },
+            {
+              "instruction": 17,
+              "successors": [
+                18
+              ],
+              "call": null
+            },
+            {
+              "instruction": 18,
+              "successors": [
+                19
+              ],
+              "call": "unknown"
+            },
+            {
+              "instruction": 19,
+              "successors": [
+                20
+              ],
+              "call": null
+            },
+            {
+              "instruction": 20,
+              "successors": [
+                21
+              ],
+              "call": null
+            },
+            {
+              "instruction": 21,
+              "successors": [
+                22
+              ],
+              "call": null
+            },
+            {
+              "instruction": 22,
+              "successors": [
+                23
+              ],
+              "call": null
+            },
+            {
+              "instruction": 23,
+              "successors": [
+                24
+              ],
+              "call": null
+            },
+            {
+              "instruction": 24,
+              "successors": [
+                25
+              ],
+              "call": null
+            },
+            {
+              "instruction": 25,
+              "successors": [
+                26
+              ],
+              "call": null
+            },
+            {
+              "instruction": 26,
+              "successors": [
+                27
+              ],
+              "call": null
+            },
+            {
+              "instruction": 27,
+              "successors": [
+                28
+              ],
+              "call": "unknown"
+            },
+            {
+              "instruction": 28,
+              "successors": [
+                29
+              ],
+              "call": null
+            },
+            {
+              "instruction": 29,
+              "successors": [
+                30
+              ],
+              "call": null
+            },
+            {
+              "instruction": 30,
+              "successors": [
+                31
+              ],
+              "call": null
+            },
+            {
+              "instruction": 31,
+              "successors": [
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 32,
+              "successors": [
+                33
+              ],
+              "call": null
+            },
+            {
+              "instruction": 33,
+              "successors": [
+                34
+              ],
+              "call": null
+            },
+            {
+              "instruction": 34,
+              "successors": [
+                35
+              ],
+              "call": null
+            },
+            {
+              "instruction": 35,
+              "successors": [
+                36
+              ],
+              "call": null
+            },
+            {
+              "instruction": 36,
+              "successors": [
+                37
+              ],
+              "call": "unknown"
+            },
+            {
+              "instruction": 37,
+              "successors": [
+                38
+              ],
+              "call": null
+            },
+            {
+              "instruction": 38,
+              "successors": [
+                39
+              ],
+              "call": null
+            },
+            {
+              "instruction": 39,
+              "successors": [
+                40
+              ],
+              "call": null
+            },
+            {
+              "instruction": 40,
+              "successors": [
+                41
+              ],
+              "call": null
+            },
+            {
+              "instruction": 41,
+              "successors": [
+                42
+              ],
+              "call": null
+            },
+            {
+              "instruction": 42,
+              "successors": [
+                43
+              ],
+              "call": null
+            },
+            {
+              "instruction": 43,
+              "successors": [
+                44
+              ],
+              "call": null
+            },
+            {
+              "instruction": 44,
+              "successors": [
+                45
+              ],
+              "call": null
+            },
+            {
+              "instruction": 45,
+              "successors": [
+                46
+              ],
+              "call": "unknown"
+            },
+            {
+              "instruction": 46,
+              "successors": [
+                47
+              ],
+              "call": null
+            },
+            {
+              "instruction": 47,
+              "successors": [
+                48
+              ],
+              "call": null
+            },
+            {
+              "instruction": 48,
+              "successors": [
+                49
+              ],
+              "call": null
+            },
+            {
+              "instruction": 49,
+              "successors": [
+                50
+              ],
+              "call": null
+            },
+            {
+              "instruction": 50,
+              "successors": [
+                51,
+                10
+              ],
+              "call": null
+            },
+            {
+              "instruction": 51,
+              "successors": [
+                52
+              ],
+              "call": null
+            },
+            {
+              "instruction": 52,
+              "successors": [
+                53,
+                74
+              ],
+              "call": null
+            },
+            {
+              "instruction": 53,
+              "successors": [
+                54
+              ],
+              "call": null
+            },
+            {
+              "instruction": 54,
+              "successors": [
+                55
+              ],
+              "call": null
+            },
+            {
+              "instruction": 55,
+              "successors": [
+                56
+              ],
+              "call": null
+            },
+            {
+              "instruction": 56,
+              "successors": [
+                57
+              ],
+              "call": null
+            },
+            {
+              "instruction": 57,
+              "successors": [
+                58
+              ],
+              "call": null
+            },
+            {
+              "instruction": 58,
+              "successors": [
+                60
+              ],
+              "call": null
+            },
+            {
+              "instruction": 60,
+              "successors": [
+                62
+              ],
+              "call": null
+            },
+            {
+              "instruction": 62,
+              "successors": [
+                63
+              ],
+              "call": null
+            },
+            {
+              "instruction": 63,
+              "successors": [
+                64
+              ],
+              "call": null
+            },
+            {
+              "instruction": 64,
+              "successors": [
+                65
+              ],
+              "call": null
+            },
+            {
+              "instruction": 65,
+              "successors": [
+                66
+              ],
+              "call": null
+            },
+            {
+              "instruction": 66,
+              "successors": [
+                67
+              ],
+              "call": null
+            },
+            {
+              "instruction": 67,
+              "successors": [
+                68
+              ],
+              "call": null
+            },
+            {
+              "instruction": 68,
+              "successors": [
+                69
+              ],
+              "call": null
+            },
+            {
+              "instruction": 69,
+              "successors": [
+                70
+              ],
+              "call": null
+            },
+            {
+              "instruction": 70,
+              "successors": [
+                71
+              ],
+              "call": "unknown"
+            },
+            {
+              "instruction": 71,
+              "successors": [
+                72
+              ],
+              "call": null
+            },
+            {
+              "instruction": 72,
+              "successors": [
+                73
+              ],
+              "call": null
+            },
+            {
+              "instruction": 73,
+              "successors": [
+                74,
+                63
+              ],
+              "call": null
+            },
+            {
+              "instruction": 74,
+              "successors": [],
+              "call": null
+            }
+          ]
+        }
+      ],
+      "coverage_gaps": [
+        "kernel_init_pages: unresolved memory base at 63",
+        "kernel_init_pages: unresolved memory source/path/guards at 10",
+        "kernel_init_pages: unresolved memory source/path/guards at 12",
+        "kernel_init_pages: unresolved memory source/path/guards at 19",
+        "kernel_init_pages: unresolved memory source/path/guards at 21",
+        "kernel_init_pages: unresolved memory source/path/guards at 28",
+        "kernel_init_pages: unresolved memory source/path/guards at 30",
+        "kernel_init_pages: unresolved memory source/path/guards at 37",
+        "kernel_init_pages: unresolved memory source/path/guards at 38",
+        "kernel_init_pages: unresolved memory source/path/guards at 63",
+        "kernel_init_pages: unresolved memory source/path/guards at 64",
+        "native-sequence shared writes require their decoded boundary contracts"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": [
+        {
+          "function": "kernel_init_pages",
+          "instruction": 0,
+          "source": {
+            "instruction": 0,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1213,
+            "column": 0,
+            "source": "static void kernel_init_pages(struct page *page, int numpages)",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 1,
+          "source": {
+            "instruction": 1,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1213,
+            "column": 0,
+            "source": "static void kernel_init_pages(struct page *page, int numpages)",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 2,
+          "source": {
+            "instruction": 2,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1219,
+            "column": 0,
+            "source": "for (; numpages - i >= 4; i += 4) {",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 3,
+          "source": {
+            "instruction": 3,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1219,
+            "column": 0,
+            "source": "for (; numpages - i >= 4; i += 4) {",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 4,
+          "source": {
+            "instruction": 4,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1219,
+            "column": 0,
+            "source": "for (; numpages - i >= 4; i += 4) {",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 5,
+          "source": {
+            "instruction": 5,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1219,
+            "column": 0,
+            "source": "for (; numpages - i >= 4; i += 4) {",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 6,
+          "source": {
+            "instruction": 6,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1219,
+            "column": 0,
+            "source": "for (; numpages - i >= 4; i += 4) {",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 8,
+          "source": {
+            "instruction": 8,
+            "file": "/workspaces/store/trees/edit-loop-native/raw/agent-kernel-init-pages-20261124/page_alloc.c",
+            "line": 1219,
+            "column": 0,
+            "source": "for (; numpages - i >= 4; i += 4) {",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 10,
+          "source": {
+            "instruction": 10,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 11,
+          "source": {
+            "instruction": 11,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 12,
+          "source": {
+            "instruction": 12,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 13,
+          "source": {
+            "instruction": 13,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 14,
+          "source": {
+            "instruction": 14,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/include/linux/mm.h",
+            "line": 3012,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 16,
+          "source": {
+            "instruction": 16,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 17,
+          "source": {
+            "instruction": 17,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "kernel_init_pages",
+          "instruction": 18,
+          "source": {
+            "instruction": 18,
+            "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+            "line": 103,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        }
+      ],
+      "instruction_stream": "kernel normalized listing; submitted/native-ABI indices remain separate",
+      "parameter_names": {
+        "kernel_init_pages": [
+          "page",
+          "numpages"
+        ]
+      },
+      "protocol_events": [],
+      "write_inventory_recorded": true
+    }
+  ],
+  "versions": [
+    {
+      "id": "kernel-init-original",
+      "family": "build-agent",
+      "baseline": "kernel-init-original",
+      "image": "native",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "reason": "retained normal verifier rejection",
+          "load_error": -22
+        }
+      ],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory base at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 10"
+        },
+        {
+          "kind": "coverage",
+          "reason": "native-sequence shared writes require their decoded boundary contracts"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory base at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 10"
+        },
+        {
+          "kind": "coverage",
+          "reason": "native-sequence shared writes require their decoded boundary contracts"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "kernel-init-unroll4",
+      "family": "build-agent",
+      "baseline": "kernel-init-original",
+      "image": "native",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "reason": "retained normal verifier rejection",
+          "load_error": -22
+        }
+      ],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory base at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 10"
+        },
+        {
+          "kind": "coverage",
+          "reason": "native-sequence shared writes require their decoded boundary contracts"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory base at 63"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 10"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 12"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 19"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 21"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 28"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 30"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 37"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 38"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 63"
+        },
+        {
+          "kind": "coverage",
+          "reason": "kernel_init_pages: unresolved memory source/path/guards at 64"
+        },
+        {
+          "kind": "coverage",
+          "reason": "native-sequence shared writes require their decoded boundary contracts"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    }
+  ],
+  "boundary": "retained original-site policy, not kernel admission or a complete source-equivalence proof"
+}
