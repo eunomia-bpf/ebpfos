@@ -1,0 +1,297 @@
+{
+  "report_only": true,
+  "versions": [
+    {
+      "id": "atime_needs_update",
+      "image": "ELF-only",
+      "status": "diagnostic",
+      "bytes": 528,
+      "lines": [
+        {
+          "instruction": 0,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "bool atime_needs_update(const struct path *path, struct inode *inode)",
+          "line": 2250,
+          "column": 0
+        },
+        {
+          "instruction": 2,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (inode->i_flags & S_NOATIME)",
+          "line": 2255,
+          "column": 13
+        },
+        {
+          "instruction": 3,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (inode->i_flags & S_NOATIME)",
+          "line": 2255,
+          "column": 6
+        },
+        {
+          "instruction": 4,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 5,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (mnt->mnt_flags & MNT_NOATIME)",
+          "line": 2257,
+          "column": 11
+        },
+        {
+          "instruction": 6,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (mnt->mnt_flags & MNT_NOATIME)",
+          "line": 2257,
+          "column": 6
+        },
+        {
+          "instruction": 7,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (IS_NOATIME(inode))",
+          "line": 2259,
+          "column": 6
+        },
+        {
+          "instruction": 9,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (IS_NOATIME(inode))",
+          "line": 2259,
+          "column": 6
+        },
+        {
+          "instruction": 10,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (S_ISDIR(inode->i_mode) &&",
+          "line": 2261,
+          "column": 6
+        },
+        {
+          "instruction": 12,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (S_ISDIR(inode->i_mode) &&",
+          "line": 2261,
+          "column": 29
+        },
+        {
+          "instruction": 13,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\t    ((inode->i_sb->s_flags & SB_NODIRATIME) ||",
+          "line": 2262,
+          "column": 46
+        },
+        {
+          "instruction": 14,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\t    ((inode->i_sb->s_flags & SB_NODIRATIME) ||",
+          "line": 2262,
+          "column": 0
+        },
+        {
+          "instruction": 15,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\t    ((inode->i_sb->s_flags & SB_NODIRATIME) ||",
+          "line": 2262,
+          "column": 46
+        },
+        {
+          "instruction": 16,
+          "file": "/ebpfos/source/include/linux/mount.h",
+          "source": "",
+          "line": 68,
+          "column": 9
+        },
+        {
+          "instruction": 17,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1457,
+          "column": 9
+        },
+        {
+          "instruction": 18,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1418,
+          "column": 22
+        },
+        {
+          "instruction": 19,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1457,
+          "column": 9
+        },
+        {
+          "instruction": 21,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 2193,
+          "column": 56
+        },
+        {
+          "instruction": 22,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1509,
+          "column": 9
+        },
+        {
+          "instruction": 23,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1418,
+          "column": 16
+        },
+        {
+          "instruction": 24,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1418,
+          "column": 22
+        },
+        {
+          "instruction": 25,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1509,
+          "column": 9
+        },
+        {
+          "instruction": 27,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (HAS_UNMAPPED_ID(mnt_idmap(mnt), inode))",
+          "line": 2265,
+          "column": 6
+        },
+        {
+          "instruction": 28,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tnow = current_time(inode);",
+          "line": 2268,
+          "column": 8
+        },
+        {
+          "instruction": 30,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 32,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (!(mnt->mnt_flags & MNT_RELATIME))",
+          "line": 2110,
+          "column": 13
+        },
+        {
+          "instruction": 33,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (!(mnt->mnt_flags & MNT_RELATIME))",
+          "line": 2110,
+          "column": 23
+        },
+        {
+          "instruction": 34,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (!(mnt->mnt_flags & MNT_RELATIME))",
+          "line": 2110,
+          "column": 6
+        },
+        {
+          "instruction": 35,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1648,
+          "column": 16
+        },
+        {
+          "instruction": 36,
+          "file": "/ebpfos/source/include/linux/time64.h",
+          "source": "",
+          "line": 64,
+          "column": 6
+        },
+        {
+          "instruction": 37,
+          "file": "/ebpfos/source/include/linux/time64.h",
+          "source": "",
+          "line": 66,
+          "column": 6
+        },
+        {
+          "instruction": 41,
+          "file": "/ebpfos/source/include/linux/fs.h",
+          "source": "",
+          "line": 1692,
+          "column": 16
+        },
+        {
+          "instruction": 42,
+          "file": "/ebpfos/source/include/linux/time64.h",
+          "source": "",
+          "line": 64,
+          "column": 6
+        },
+        {
+          "instruction": 43,
+          "file": "/ebpfos/source/include/linux/time64.h",
+          "source": "",
+          "line": 66,
+          "column": 6
+        },
+        {
+          "instruction": 52,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif ((long)(now.tv_sec - atime.tv_sec) >= 24*60*60)",
+          "line": 2130,
+          "column": 24
+        },
+        {
+          "instruction": 54,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\tif (!relatime_need_update(mnt, inode, now))",
+          "line": 2269,
+          "column": 6
+        },
+        {
+          "instruction": 57,
+          "file": "/ebpfos/source/include/linux/time64.h",
+          "source": "",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "instruction": 59,
+          "file": "/ebpfos/source/include/linux/time64.h",
+          "source": "",
+          "line": 49,
+          "column": 20
+        },
+        {
+          "instruction": 61,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "\treturn !timespec64_equal(&atime, &now);",
+          "line": 2272,
+          "column": 9
+        },
+        {
+          "instruction": 62,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+          "source": "}",
+          "line": 2273,
+          "column": 1
+        }
+      ],
+      "stack_reads": [],
+      "writes": [],
+      "unknown": []
+    }
+  ],
+  "boundary": "host retained-ELF diagnostic; no load or execution"
+}

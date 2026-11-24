@@ -1,0 +1,171 @@
+{
+  "target": "atime_needs_update",
+  "source": "/workspaces/repository/kernel/fs/inode.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/atime_needs_update.c",
+  "recipe": "fs/.inode.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/package",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/bound/bound-0.o",
+      "program": "atime_needs_update",
+      "target": "atime_needs_update",
+      "tier": "auto",
+      "source_sections": [
+        ".text.atime_needs_update"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "atime_needs_update": {
+          "source_origins": {
+            "atime_needs_update": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+                "line": 2250,
+                "linkage_name": "",
+                "name": "atime_needs_update",
+                "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1416,
+                  "linkage_name": "",
+                  "name": "i_user_ns",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1454,
+                  "linkage_name": "",
+                  "name": "i_uid_into_vfsuid",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1506,
+                  "linkage_name": "",
+                  "name": "i_gid_into_vfsgid",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1616,
+                  "linkage_name": "",
+                  "name": "inode_get_atime_nsec",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1621,
+                  "linkage_name": "",
+                  "name": "inode_get_atime",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1646,
+                  "linkage_name": "",
+                  "name": "inode_get_mtime_sec",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1651,
+                  "linkage_name": "",
+                  "name": "inode_get_mtime_nsec",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1656,
+                  "linkage_name": "",
+                  "name": "inode_get_mtime",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1690,
+                  "linkage_name": "",
+                  "name": "inode_get_ctime_sec",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1695,
+                  "linkage_name": "",
+                  "name": "inode_get_ctime_nsec",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1700,
+                  "linkage_name": "",
+                  "name": "inode_get_ctime",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 2190,
+                  "linkage_name": "",
+                  "name": "HAS_UNMAPPED_ID",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mnt_idmapping.h",
+                  "line": 55,
+                  "linkage_name": "",
+                  "name": "vfsuid_valid",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mnt_idmapping.h",
+                  "line": 60,
+                  "linkage_name": "",
+                  "name": "vfsgid_valid",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mount.h",
+                  "line": 65,
+                  "linkage_name": "",
+                  "name": "mnt_idmap",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/time64.h",
+                  "line": 46,
+                  "linkage_name": "",
+                  "name": "timespec64_equal",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/time64.h",
+                  "line": 62,
+                  "linkage_name": "",
+                  "name": "timespec64_compare",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                },
+                {
+                  "file": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+                  "line": 2105,
+                  "linkage_name": "",
+                  "name": "relatime_need_update",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c"
+                }
+              ],
+              "instructions_without_location": 10,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

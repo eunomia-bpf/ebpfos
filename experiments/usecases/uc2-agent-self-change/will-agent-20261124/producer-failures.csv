@@ -1,0 +1,2 @@
+job,version,stage,returncode,reason,classification,retained
+1483,clockevents-compact-fallback,C frontend,2,definition splice removed preceding endif; CONFIG_GENERIC_CLOCKEVENTS_COUPLED unterminated,producer_input_error,clockevents-producer-1483

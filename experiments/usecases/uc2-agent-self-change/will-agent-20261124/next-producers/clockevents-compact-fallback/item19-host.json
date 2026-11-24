@@ -1,0 +1,685 @@
+{
+  "report_only": true,
+  "versions": [
+    {
+      "id": "clockevents_program_event",
+      "image": "ELF-only",
+      "status": "diagnostic",
+      "bytes": 1136,
+      "lines": [
+        {
+          "instruction": 0,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "int clockevents_program_event(struct clock_event_device *dev, ktime_t expires, bool force)",
+          "line": 331,
+          "column": 0
+        },
+        {
+          "instruction": 3,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (WARN_ON_ONCE(expires < 0))",
+          "line": 336,
+          "column": 6
+        },
+        {
+          "instruction": 5,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (WARN_ON_ONCE(expires < 0))",
+          "line": 336,
+          "column": 6
+        },
+        {
+          "instruction": 7,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tdev->next_event = expires;",
+          "line": 338,
+          "column": 18
+        },
+        {
+          "instruction": 8,
+          "file": "/ebpfos/source/include/linux/clockchips.h",
+          "source": "",
+          "line": 148,
+          "column": 14
+        },
+        {
+          "instruction": 10,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (clockevent_state_shutdown(dev))",
+          "line": 339,
+          "column": 6
+        },
+        {
+          "instruction": 12,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tWARN_ONCE(!clockevent_state_oneshot(dev), \"Current state: %d\\n\",",
+          "line": 341,
+          "column": 2
+        },
+        {
+          "instruction": 13,
+          "file": "/ebpfos/source/kernel/time/tick-internal.h",
+          "source": "",
+          "line": 47,
+          "column": 14
+        },
+        {
+          "instruction": 14,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tWARN_ONCE(!clockevent_state_oneshot(dev), \"Current state: %d\\n\",",
+          "line": 341,
+          "column": 2
+        },
+        {
+          "instruction": 15,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(dev->features & CLOCK_EVT_FEAT_HRTIMER))",
+          "line": 343,
+          "column": 6
+        },
+        {
+          "instruction": 18,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(dev->features & CLOCK_EVT_FEAT_HRTIMER))",
+          "line": 343,
+          "column": 6
+        },
+        {
+          "instruction": 19,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\treturn dev->set_next_ktime(expires, dev);",
+          "line": 344,
+          "column": 15
+        },
+        {
+          "instruction": 20,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\treturn dev->set_next_ktime(expires, dev);",
+          "line": 344,
+          "column": 10
+        },
+        {
+          "instruction": 24,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(!(dev->features & CLOCK_EVT_FEAT_CLOCKSOURCE_COUPLED)))",
+          "line": 311,
+          "column": 6
+        },
+        {
+          "instruction": 25,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(!(dev->features & CLOCK_EVT_FEAT_CLOCKSOURCE_COUPLED)))",
+          "line": 311,
+          "column": 6
+        },
+        {
+          "instruction": 26,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tu64 cycles;",
+          "line": 309,
+          "column": 6
+        },
+        {
+          "instruction": 27,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(!ktime_expiry_to_cycles(dev->cs_id, expires, &cycles)))",
+          "line": 314,
+          "column": 6
+        },
+        {
+          "instruction": 29,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tu64 cycles;",
+          "line": 309,
+          "column": 6
+        },
+        {
+          "instruction": 30,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(!ktime_expiry_to_cycles(dev->cs_id, expires, &cycles)))",
+          "line": 314,
+          "column": 6
+        },
+        {
+          "instruction": 34,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (unlikely(!ktime_expiry_to_cycles(dev->cs_id, expires, &cycles)))",
+          "line": 314,
+          "column": 6
+        },
+        {
+          "instruction": 35,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tarch_inlined_clockevent_set_next_coupled(cycles, dev);",
+          "line": 318,
+          "column": 44
+        },
+        {
+          "instruction": 36,
+          "file": "/ebpfos/source/arch/x86/include/asm/msr.h",
+          "source": "",
+          "line": 80,
+          "column": 2
+        },
+        {
+          "instruction": 40,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "}",
+          "line": 366,
+          "column": 1
+        },
+        {
+          "instruction": 41,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tdelta = ktime_to_ns(ktime_sub(expires, ktime_get()));",
+          "line": 348,
+          "column": 22
+        },
+        {
+          "instruction": 43,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (delta <= 0 && !force)",
+          "line": 349,
+          "column": 17
+        },
+        {
+          "instruction": 48,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (delta > (int64_t)dev->min_delta_ns) {",
+          "line": 351,
+          "column": 28
+        },
+        {
+          "instruction": 49,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (delta > (int64_t)dev->min_delta_ns) {",
+          "line": 351,
+          "column": 6
+        },
+        {
+          "instruction": 50,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdelta = min(delta, (int64_t)dev->max_delta_ns);",
+          "line": 352,
+          "column": 11
+        },
+        {
+          "instruction": 53,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tcycles = ((u64)delta * dev->mult) >> dev->shift;",
+          "line": 353,
+          "column": 31
+        },
+        {
+          "instruction": 54,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tcycles = ((u64)delta * dev->mult) >> dev->shift;",
+          "line": 353,
+          "column": 24
+        },
+        {
+          "instruction": 55,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tcycles = ((u64)delta * dev->mult) >> dev->shift;",
+          "line": 353,
+          "column": 45
+        },
+        {
+          "instruction": 56,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tcycles = ((u64)delta * dev->mult) >> dev->shift;",
+          "line": 353,
+          "column": 37
+        },
+        {
+          "instruction": 57,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (!dev->set_next_event((unsigned long)cycles, dev)) {",
+          "line": 354,
+          "column": 13
+        },
+        {
+          "instruction": 58,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (!dev->set_next_event((unsigned long)cycles, dev)) {",
+          "line": 354,
+          "column": 8
+        },
+        {
+          "instruction": 61,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (!dev->set_next_event((unsigned long)cycles, dev)) {",
+          "line": 354,
+          "column": 7
+        },
+        {
+          "instruction": 62,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\t\tdev->next_event_forced = 0;",
+          "line": 355,
+          "column": 27
+        },
+        {
+          "instruction": 64,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->next_event_forced)",
+          "line": 359,
+          "column": 11
+        },
+        {
+          "instruction": 66,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->next_event_forced)",
+          "line": 359,
+          "column": 6
+        },
+        {
+          "instruction": 67,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->set_next_event(dev->min_delta_ticks, dev) &&",
+          "line": 361,
+          "column": 31
+        },
+        {
+          "instruction": 68,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->set_next_event(dev->min_delta_ticks, dev) &&",
+          "line": 361,
+          "column": 11
+        },
+        {
+          "instruction": 69,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->set_next_event(dev->min_delta_ticks, dev) &&",
+          "line": 361,
+          "column": 6
+        },
+        {
+          "instruction": 71,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->set_next_event(dev->min_delta_ticks, dev) &&",
+          "line": 361,
+          "column": 53
+        },
+        {
+          "instruction": 72,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t    (!force || clockevents_program_min_delta(dev)))",
+          "line": 362,
+          "column": 14
+        },
+        {
+          "instruction": 75,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdelta = dev->min_delta_ns;",
+          "line": 244,
+          "column": 16
+        },
+        {
+          "instruction": 76,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdev->next_event = ktime_add_ns(ktime_get(), delta);",
+          "line": 245,
+          "column": 21
+        },
+        {
+          "instruction": 78,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdev->next_event = ktime_add_ns(ktime_get(), delta);",
+          "line": 245,
+          "column": 19
+        },
+        {
+          "instruction": 80,
+          "file": "/ebpfos/source/include/linux/clockchips.h",
+          "source": "",
+          "line": 148,
+          "column": 14
+        },
+        {
+          "instruction": 82,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (clockevent_state_shutdown(dev))",
+          "line": 247,
+          "column": 7
+        },
+        {
+          "instruction": 86,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdev->retries++;",
+          "line": 250,
+          "column": 15
+        },
+        {
+          "instruction": 89,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tclc = ((unsigned long long) delta * dev->mult) >> dev->shift;",
+          "line": 251,
+          "column": 44
+        },
+        {
+          "instruction": 90,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tclc = ((unsigned long long) delta * dev->mult) >> dev->shift;",
+          "line": 251,
+          "column": 37
+        },
+        {
+          "instruction": 91,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tclc = ((unsigned long long) delta * dev->mult) >> dev->shift;",
+          "line": 251,
+          "column": 58
+        },
+        {
+          "instruction": 92,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tclc = ((unsigned long long) delta * dev->mult) >> dev->shift;",
+          "line": 251,
+          "column": 50
+        },
+        {
+          "instruction": 93,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (dev->set_next_event((unsigned long) clc, dev) == 0)",
+          "line": 252,
+          "column": 12
+        },
+        {
+          "instruction": 94,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (dev->set_next_event((unsigned long) clc, dev) == 0)",
+          "line": 252,
+          "column": 7
+        },
+        {
+          "instruction": 97,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (dev->set_next_event((unsigned long) clc, dev) == 0)",
+          "line": 252,
+          "column": 7
+        },
+        {
+          "instruction": 98,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (++i > 2) {",
+          "line": 255,
+          "column": 7
+        },
+        {
+          "instruction": 100,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (++i > 2) {",
+          "line": 255,
+          "column": 7
+        },
+        {
+          "instruction": 101,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->min_delta_ns >= MIN_DELTA_LIMIT) {",
+          "line": 209,
+          "column": 11
+        },
+        {
+          "instruction": 102,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->min_delta_ns >= MIN_DELTA_LIMIT) {",
+          "line": 209,
+          "column": 6
+        },
+        {
+          "instruction": 103,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->min_delta_ns < 5000)",
+          "line": 216,
+          "column": 6
+        },
+        {
+          "instruction": 106,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->min_delta_ns > MIN_DELTA_LIMIT)",
+          "line": 221,
+          "column": 6
+        },
+        {
+          "instruction": 111,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 112,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tprintk_deferred(KERN_WARNING",
+          "line": 224,
+          "column": 2
+        },
+        {
+          "instruction": 121,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdelta = dev->min_delta_ns;",
+          "line": 244,
+          "column": 16
+        },
+        {
+          "instruction": 122,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdev->next_event = ktime_add_ns(ktime_get(), delta);",
+          "line": 245,
+          "column": 21
+        },
+        {
+          "instruction": 124,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdev->next_event = ktime_add_ns(ktime_get(), delta);",
+          "line": 245,
+          "column": 19
+        },
+        {
+          "instruction": 125,
+          "file": "/ebpfos/source/include/linux/clockchips.h",
+          "source": "",
+          "line": 148,
+          "column": 14
+        },
+        {
+          "instruction": 127,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tif (clockevent_state_shutdown(dev))",
+          "line": 247,
+          "column": 7
+        },
+        {
+          "instruction": 129,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tif (dev->set_next_event(dev->min_delta_ticks, dev) &&",
+          "line": 361,
+          "column": 6
+        },
+        {
+          "instruction": 131,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\tdev->next_event_forced = 1;",
+          "line": 364,
+          "column": 25
+        },
+        {
+          "instruction": 133,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tprintk_deferred(KERN_WARNING",
+          "line": 210,
+          "column": 3
+        },
+        {
+          "instruction": 138,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\tdev->next_event = KTIME_MAX;",
+          "line": 212,
+          "column": 19
+        },
+        {
+          "instruction": 140,
+          "file": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+          "source": "\t\t\tif (clockevents_increase_min_delta(dev))",
+          "line": 261,
+          "column": 8
+        }
+      ],
+      "stack_reads": [
+        {
+          "instruction": 35,
+          "offset": -8,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 129,
+          "offset": -12,
+          "width": 4,
+          "missing_bytes": [],
+          "status": "initialized"
+        }
+      ],
+      "writes": [
+        {
+          "instruction": 7,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 32,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 26,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -8,
+          "width": 8,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 62,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 76,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 78,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 32,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 80,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -12,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 84,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -12,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 88,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 80,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 111,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 48,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 124,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 32,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 131,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 76,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 138,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 32,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 140,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -12,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        }
+      ],
+      "unknown": [
+        "stack argument escapes through unmodelled call at 31"
+      ]
+    }
+  ],
+  "boundary": "host retained-ELF diagnostic; no load or execution"
+}

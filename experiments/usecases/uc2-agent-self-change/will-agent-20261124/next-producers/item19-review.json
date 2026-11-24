@@ -1,0 +1,446 @@
+{
+  "report_only": true,
+  "programs": [
+    {
+      "id": "atime-original",
+      "baseline": "atime-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "atime-original",
+        "baseline": "atime-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+        "entry": 0,
+        "object": "site-input-000000.o",
+        "program": "atime_needs_update",
+        "function": "atime_needs_update",
+        "source_object": "object-0_18586.o",
+        "source_entry": 9289
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "incomplete",
+      "load_error": null,
+      "log_level": null,
+      "log_truncated": true,
+      "control_status": null,
+      "submitted_inputs": [],
+      "control_load_error": null,
+      "input_error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "boundary_table": {},
+      "schema_input": null,
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [],
+      "control_flow": [],
+      "coverage_gaps": [
+        "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+        "exactly one unambiguous submitted-input capture is required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": []
+    },
+    {
+      "id": "atime-filter-order",
+      "baseline": "atime-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "atime-filter-order",
+        "baseline": "atime-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/package/files.json",
+        "entry": 1,
+        "object": "site-input-000002.o",
+        "program": "atime_needs_update",
+        "function": "atime_needs_update",
+        "source_object": "object-0.o",
+        "source_entry": 0
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "incomplete",
+      "load_error": null,
+      "log_level": null,
+      "log_truncated": true,
+      "control_status": null,
+      "submitted_inputs": [],
+      "control_load_error": null,
+      "input_error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "boundary_table": {},
+      "schema_input": null,
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [],
+      "control_flow": [],
+      "coverage_gaps": [
+        "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+        "exactly one unambiguous submitted-input capture is required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": []
+    },
+    {
+      "id": "stat-original",
+      "baseline": "stat-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "stat-original",
+        "baseline": "stat-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+        "entry": 2,
+        "object": "site-input-000004.o",
+        "program": "vfs_getattr_nosec",
+        "function": "vfs_getattr_nosec",
+        "source_object": "object-0_1467.o",
+        "source_entry": 5064
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "incomplete",
+      "load_error": null,
+      "log_level": null,
+      "log_truncated": true,
+      "control_status": null,
+      "submitted_inputs": [],
+      "control_load_error": null,
+      "input_error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "boundary_table": {},
+      "schema_input": null,
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [],
+      "control_flow": [],
+      "coverage_gaps": [
+        "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+        "exactly one unambiguous submitted-input capture is required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": []
+    },
+    {
+      "id": "stat-output-merge",
+      "baseline": "stat-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "stat-output-merge",
+        "baseline": "stat-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/package/files.json",
+        "entry": 3,
+        "object": "site-input-000006.o",
+        "program": "vfs_getattr_nosec",
+        "function": "vfs_getattr_nosec",
+        "source_object": "object-0.o",
+        "source_entry": 0
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "incomplete",
+      "load_error": null,
+      "log_level": null,
+      "log_truncated": true,
+      "control_status": null,
+      "submitted_inputs": [],
+      "control_load_error": null,
+      "input_error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "boundary_table": {},
+      "schema_input": null,
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [],
+      "control_flow": [],
+      "coverage_gaps": [
+        "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+        "exactly one unambiguous submitted-input capture is required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": []
+    },
+    {
+      "id": "clockevents-original",
+      "baseline": "clockevents-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "clockevents-original",
+        "baseline": "clockevents-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+        "entry": 4,
+        "object": "site-input-000008.o",
+        "program": "clockevents_program_event",
+        "function": "clockevents_program_event",
+        "source_object": "object-0_7481.o",
+        "source_entry": 28975
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "incomplete",
+      "load_error": null,
+      "log_level": null,
+      "log_truncated": true,
+      "control_status": null,
+      "submitted_inputs": [],
+      "control_load_error": null,
+      "input_error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "boundary_table": {},
+      "schema_input": null,
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [],
+      "control_flow": [],
+      "coverage_gaps": [
+        "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+        "exactly one unambiguous submitted-input capture is required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": []
+    },
+    {
+      "id": "clockevents-compact-fallback",
+      "baseline": "clockevents-original",
+      "family": "build-agent",
+      "image": "native",
+      "origin": {
+        "id": "clockevents-compact-fallback",
+        "baseline": "clockevents-original",
+        "family": "build-agent",
+        "files": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/package/files.json",
+        "entry": 5,
+        "object": "site-input-000010.o",
+        "program": "clockevents_program_event",
+        "function": "clockevents_program_event",
+        "source_object": "object-0.o",
+        "source_entry": 0
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json",
+      "verdict": "incomplete",
+      "load_error": null,
+      "log_level": null,
+      "log_truncated": true,
+      "control_status": null,
+      "submitted_inputs": [],
+      "control_load_error": null,
+      "input_error": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+      "notes": [],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "boundary_table": {},
+      "schema_input": null,
+      "sites": [],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [],
+      "control_flow": [],
+      "coverage_gaps": [
+        "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'",
+        "exactly one unambiguous submitted-input capture is required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": []
+    }
+  ],
+  "versions": [
+    {
+      "id": "atime-original",
+      "family": "build-agent",
+      "baseline": "atime-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'"
+        },
+        {
+          "kind": "coverage",
+          "reason": "exactly one unambiguous submitted-input capture is required"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "atime-filter-order",
+      "family": "build-agent",
+      "baseline": "atime-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'"
+        },
+        {
+          "kind": "coverage",
+          "reason": "exactly one unambiguous submitted-input capture is required"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "stat-original",
+      "family": "build-agent",
+      "baseline": "stat-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'"
+        },
+        {
+          "kind": "coverage",
+          "reason": "exactly one unambiguous submitted-input capture is required"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "stat-output-merge",
+      "family": "build-agent",
+      "baseline": "stat-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'"
+        },
+        {
+          "kind": "coverage",
+          "reason": "exactly one unambiguous submitted-input capture is required"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "clockevents-original",
+      "family": "build-agent",
+      "baseline": "clockevents-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'"
+        },
+        {
+          "kind": "coverage",
+          "reason": "exactly one unambiguous submitted-input capture is required"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "clockevents-compact-fallback",
+      "family": "build-agent",
+      "baseline": "clockevents-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "[Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/raw/agent-next-sites-20261124/native/load-000/verdict/verifications.json'"
+        },
+        {
+          "kind": "coverage",
+          "reason": "exactly one unambiguous submitted-input capture is required"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        },
+        {
+          "kind": "original_verifier",
+          "reason": "original normal acceptance is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    }
+  ],
+  "boundary": "retained original-site policy, not kernel admission or a complete source-equivalence proof"
+}

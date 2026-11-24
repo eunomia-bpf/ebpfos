@@ -1,0 +1,59 @@
+{
+  "target": "vfs_getattr_nosec",
+  "source": "/workspaces/repository/kernel/fs/stat.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/vfs_getattr_nosec.c",
+  "recipe": "fs/.stat.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/package",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/bound/bound-0.o",
+      "program": "vfs_getattr_nosec",
+      "target": "vfs_getattr_nosec",
+      "tier": "auto",
+      "source_sections": [
+        ".text.vfs_getattr_nosec"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "vfs_getattr_nosec": {
+          "source_origins": {
+            "vfs_getattr_nosec": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/stat.c",
+                "line": 167,
+                "linkage_name": "",
+                "name": "vfs_getattr_nosec",
+                "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/stat.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/include/linux/dcache.h",
+                  "line": 572,
+                  "linkage_name": "",
+                  "name": "d_backing_inode",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/stat.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mount.h",
+                  "line": 65,
+                  "linkage_name": "",
+                  "name": "mnt_idmap",
+                  "unit": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/stat.c"
+                }
+              ],
+              "instructions_without_location": 3,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

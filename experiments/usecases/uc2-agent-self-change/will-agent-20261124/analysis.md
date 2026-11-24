@@ -166,3 +166,49 @@ guest and 1 GiB overhead, so it needs 19 GiB available. The later observed
 17 GiB does not satisfy that existing condition. No memory argument or
 launcher rule was changed. Case5's smaller outside guest may proceed while
 the source review awaits memory; its results cannot establish a candidate gain.
+
+## Further host-prepared versions, coordinator task at 21:00 UTC
+
+The retained profiles supplied three more hypotheses in next-versions.json.
+All samples cover the concurrent guest, so an appearance does not establish
+that the build itself caused it. No new build profile or benchmark parameter
+was introduced. The existing producer ran the three independent components
+concurrently, using their restored Kbuild recipes and canonical per-function
+outputs. No kernel, Native, image or compiler was built.
+
+| Version | Producer | Result | Host item 19 / full site result |
+|---|---|---|---|
+| atime-filter-order | 1481 | One component compiled | ELF inspected; open, normal capture missing |
+| stat-output-merge | 1482 | One component compiled | ELF inspected; open, normal capture missing |
+| clockevents-compact-fallback | 1483 then 1484 | First frontend failed in source splicing; retry compiled one component | ELF inspected; open, normal capture missing |
+
+The atime version short-circuits cheap no-atime filters before id-map work,
+while retaining the original current-time/relatime/atime-read order. The stat
+version accumulates the output mask and attributes before the unchanged
+filesystem and block-device callbacks. Its output object is caller-owned.
+The clockevent version folds the fallback's nested conditional with the same
+short-circuit calls and device writes; optimization may emit unchanged code.
+These are hypotheses to measure, not retained gains.
+
+1483 failed because the shared definition span included a preceding #endif.
+e243303525 keeps preprocessor directives outside the replacement span. Failed
+input/log/receipt stay in clockevents-producer-1483; 1484's real C frontend
+then succeeds with the same candidate body. This is a projection defect,
+not a normal verifier refusal or evidence of unsafe candidate behavior.
+
+All three actual bound ELFs were read by the existing standalone item 19
+inspect action. The normal-load inputs for their three original/candidate
+pairs were prepared without a guest using --prepare-only, then the existing
+site reviewer ran on them. Each candidate reports open: submitted normal
+captures, normalized instructions and original normal acceptance are absent.
+No verdict or syscall capture was fabricated. The complete host inspections,
+producer receipts, site report and planned input maps are in next-producers/.
+The six-input normal replay is configured in next-site-config.json at
+raw/agent-next-sites-20261124 for the next available guest window, with the
+unchanged 6144 MiB / 4 vCPU / 4 load workers / 60 CPU-second settings.
+
+No new version is admitted or published by these host reports. versions.csv
+keeps those open decisions and producer-failures.csv keeps the source-splice
+failure separately. A normal capture and site verdict still precede any
+execution; task deltas, service tails and time to a kept gain remain unmeasured
+for these candidates. Work continues on W2/W3 sources while 1465 is pending.
