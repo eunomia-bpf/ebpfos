@@ -313,3 +313,5 @@ VERIFY21:37退役回归（RQ2/RQ4/RQ5）：AOT1413实际rc1，4有效build后第
 VERIFY21:45第21项组合重试（RQ2）：615目录和marker全到位后1491/1492只复用Source、解压94/303单位，不重跑C/ABI；stage1 emit0/fail45，stage4 emit2/fail45，当前真实原因含_raw_spin_lock Source-type mismatch，非旧missing-unit原因/非verifier拒绝。1498原单位identity控制先缺igrab的units/0_6888（134成员仅此1目录缺），已追加恢复清单；未据未完成identity控制认定真实协议变化或放松frozen linker。完整当前block诊断/预演在recomposition-20261124，先推结果再xz保留，CC/LD/AR0/0/0。
 
 VERIFY21:48退役结果（RQ2/RQ4/RQ5）：AOT1414/1415整体均rc1，分别8个HTTP连续性失败；guest各10有效build/ELF、pgbench/build-loop/pg-check/loader全0、Redis8000/0、OOM0。callback150/100、写相关28/23、已观察群释放文本派发0；842freshFD和800入口36表pub-rest均正常。AOT六boot总665callback/69相关、3整体pass/3fail，不隐藏HTTP失败。原始archive/serial/worker/reader在aot-held-1414/1415，下一Native1358和AOT1416按原参数已预演0启动；新host前缀保留修复只留原始数据不改设置，CC/LD/AR0/0/0。
+
+VERIFY22:57退役结果（RQ2/RQ4/RQ5）：AOT1416实际rc2，host HTTP/Redis通过（连续性错误0，8000键0错）；6有效build后第7次guest OOM cc1PID17835失败，不计整体pass。100配对callback/3写相关、观察群释放文本派发0，842freshFD/284已知地址、800入口36表pub-rest0错。AOT七boot总765callback72相关，整体3pass4fail；全archive/serial/失败证据在aot-held-1416，CC/LD/AR0/0/0。
