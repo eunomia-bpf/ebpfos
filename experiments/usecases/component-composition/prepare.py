@@ -521,6 +521,46 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
     return path
 
 
+def adapt_retained_units(tree, catalog, source_units, out, *, jobs,
+                         native_formals=None, native_pointer_fields=None):
+    """Use the existing Native ABI route on retained pre-lowering inputs.
+
+    This experiment-side pool runs no C frontend and changes no image unit.
+    All members of the selected component are processed, not just the first
+    symbol named by a failed composition.
+    """
+    from runtime.link.image_source import retained_unit_rows
+    from runtime.link.source_proposal import prepare as proposal
+    from tools.common import thread_map
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    units={name:str(path)for name,path in retained_unit_rows(source_units)}
+    members=sorted({name for group in catalog.list()for name in group['members']})
+    def one(item):
+        index,name=item
+        original=Path(units[name]).with_name('source.bc')
+        destination=out/str(index)
+        try:
+            result=proposal(tree,Path('retained-source'),[name],destination,
+                bitcode=original,lower_only=True,codegen_options=(),native_entry_abi=True,
+                native_formals=native_formals,native_pointer_fields=native_pointer_fields)
+            return dict(function=name,source=str(original),products=result)
+        except subprocess.CalledProcessError as error:
+            return dict(function=name,source=str(original),products=[],
+                returncode=error.returncode,logs=str(destination))
+    with thread_map(one,list(enumerate(members)),jobs=jobs)as mapped:records=list(mapped)
+    for row in records:
+        units[row['function']]=str(out/'unemitted'/(row['function']+'.bc'))
+        for product in row['products']:
+            if product['function']==row['function']:units[row['function']]=product['unit']
+    path=out/'units.tsv'
+    with path.open('w',newline='')as stream:
+        writer=csv.writer(stream,delimiter='\t',lineterminator='\n')
+        writer.writerow(['function','unit']);writer.writerows(sorted(units.items()))
+    (out/'selection.json').write_text(json.dumps(dict(
+        input=str(source_units),records=records,C_frontends=0,image_build=False),indent=2)+'\n')
+    return path
+
+
 def preserve_producer_records(out, *, names=None):
     """Keep closed diagnostics before make updates this producer's products."""
     import time,gzip
@@ -860,6 +900,7 @@ def main():
     parser.add_argument('--build-linker-diagnostics',action='store_true',help='update the host linker with source-type diagnostics; comparisons unchanged')
     parser.add_argument('--diagnose-component',help='compose a representative component using retained units')
     parser.add_argument('--source-units',type=Path)
+    parser.add_argument('--native-unit-inputs',action='store_true',help='diagnose a whole component using retained pre-lowering IR through the existing Native ABI producer; no C frontend')
     parser.add_argument('--diagnose-register-abi',action='store_true',help='compare retained TU argument promotion with the image, without changing production')
     parser.add_argument('--abi-function',action='append',help='function and caller names for retained ABI diagnosis')
     parser.add_argument('--abi-package',type=Path,help='compare actual retained loaded IR against Native post-LTO, without applying another transformation')
@@ -988,7 +1029,10 @@ def main():
             opened=Components.open(args.catalog)
             selected=Components(dict(opened.catalog,components=[r for r in opened.list() if r['id']==args.diagnose_component]))
             compiler=args.tree/'compiler'
-            compile_components(selected,None,args.out,units=args.source_units,linker=compiler/'linker',
+            units=(adapt_retained_units(args.tree,selected,args.source_units,args.out/'native-unit-inputs',
+                jobs=4,native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields)
+                if args.native_unit_inputs else args.source_units)
+            compile_components(selected,None,args.out,units=units,linker=compiler/'linker',
                 driver=compiler/'driver',codegen=compiler/'bpf-codegen',packager=compiler/'native-component',
                 native_image=args.tree/'inputs/native.vmlinux',
                 environment={'EBPFOS_TYPE_BTF':str(args.tree/'inputs/native.vmlinux')},
