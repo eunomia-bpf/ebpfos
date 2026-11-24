@@ -86,17 +86,37 @@ def restore_runtime_parts(parts, out, *, dry_run=False):
     no compiler, producer, image or toolchain build is invoked.
     """
     import io
+    import gzip
     import tarfile
     import shutil
     if dry_run:
         print(json.dumps(dict(parts=list(map(str,parts)),out=str(out),
-            archive_bytes=sum(p.stat().st_size for p in parts),image_compile=False,compile=False)))
+            archive_bytes=sum(p.stat().st_size for p in parts if p.is_file()),image_compile=False,compile=False)))
         return
     out.mkdir(parents=True,exist_ok=False)
     before=shutil.disk_usage(out)
-    with tarfile.open(fileobj=io.BytesIO(b''.join(p.read_bytes() for p in parts))) as archive:
-        members=len(archive.getmembers())
-        archive.extractall(out,filter='data')
+    directory=len(parts)==1 and parts[0].is_dir()
+    if directory:
+        # Older retained packages use the same maps plus a per-file transport
+        # CSV rather than tar parts. Preserve already-compressed source bytes.
+        from tools.common import thread_map
+        source=parts[0]
+        transport=list(csv.DictReader((source/'transport.csv').open()))
+        def restore(row):
+            payload=(source/row['transport']).read_bytes()
+            if row['source_was_gzip'].lower()!='true':payload=gzip.decompress(payload)
+            target=out/row['name'];target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(payload)
+            return dict(name=row['name'],bytes=len(payload),recorded_source_bytes=int(row['source_bytes']))
+        with thread_map(restore,transport) as copied:observed=list(copied)
+        (out/'transport-copy.json').write_text(json.dumps(observed,indent=2)+'\n')
+        for name in ('files.json','entries.json'):
+            (out/name).write_bytes(gzip.decompress((source/(name+'.gz')).read_bytes()))
+        members=len(transport)+2
+    else:
+        with tarfile.open(fileobj=io.BytesIO(b''.join(p.read_bytes() for p in parts))) as archive:
+            members=len(archive.getmembers())
+            archive.extractall(out,filter='data')
     files=json.loads((out/'files.json').read_text())
     (out/'transport-files.json').write_text(json.dumps(files,indent=2)+'\n')
     common=Path(os.path.commonpath(list(files.values())))
@@ -112,12 +132,24 @@ def restore_runtime_parts(parts, out, *, dry_run=False):
     for entry in entries:
         for key in ('object','constant_pool','load_ir'):
             if entry.get(key):entry[key]=rebase(entry[key])
+    if directory:
+        # The older entry map named producer intermediates; image.tsv names
+        # the actual retained merged load objects. Keep original metadata too.
+        image=[line.split('\t') for line in (out/'image.tsv').read_text().splitlines()]
+        objects={(row[1],row[2]):files[row[0]] for row in image}
+        for entry in entries:
+            actual=objects.get((entry.get('program')or entry['target'],entry['target']))
+            if actual:entry['object']=actual
     (out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
     missing=[dict(name=name,path=path)for name,path in files.items()if not Path(path).is_file()]
     report=dict(parts=list(map(str,parts)),out=str(out),archive_members=members,
         entries=len(entries),files=len(files),missing=missing,
         image_compile=False,compilation=dict(CC=0,LD=0,AR=0),
         before=before._asdict(),after=shutil.disk_usage(out)._asdict())
+    if directory:
+        report['transport_byte_differences']=[row for row in observed if row['bytes']!=row['recorded_source_bytes']]
+        report['missing_nonruntime_references']=[dict(target=e['target'],field=key,path=e[key])
+            for e in entries for key in ('constant_pool','load_ir')if e.get(key)and not Path(e[key]).is_file()]
     (out/'restore.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 
@@ -766,7 +798,7 @@ def main():
     parser.add_argument('--native-pointer-fields',type=Path,help='actual retained Native pointer-field call operands; project definitions and callers together')
     parser.add_argument('--retain-load-ir',action='store_true',help='compress final component IR between emission and per-IR target binding')
     parser.add_argument('--retain-runtime-package',type=Path,help='retain the actual measured component inputs before preparing the next version')
-    parser.add_argument('--restore-runtime-parts',type=Path,nargs='+',help='restore exact existing runtime package bytes from ordered Git tar parts')
+    parser.add_argument('--restore-runtime-parts',type=Path,nargs='+',help='restore exact runtime bytes from ordered Git tar parts or a retained transport.csv directory')
     parser.add_argument('--pack-runtime', action='store_true',
         help='pack retained runtime objects with distinct symbolic KOperation records; no code generation')
     parser.add_argument('--recover-output-aliases',action='store_true',

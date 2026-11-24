@@ -2500,3 +2500,5 @@ The standalone upstream effects history module, verifier/tools/componentizer/eff
 The item22 experiment's experiments/eval/stock-linux-20261124/prepare.py reads the Ubuntu mainline archive and the headers package in memory, saving only configuration text and differences. It locates the prebuilt image/modules without retaining another kernel build; guest workloads continue to use the existing application and KVM runners.
 
 The callback-release will-20261124/preflight.py experiment prepares a Native boot inventory/trace qualification through the existing Python runtime mapper, loader-capture reader, BTF member reader and generic KVM runner; it publishes no component and builds no image.
+
+The existing component-composition/prepare.py --restore-runtime-parts accepts the earlier transport.csv/files.json.gz directory as well as ordered tar parts. It preserves source compression bytes, restores data-only maps and joins legacy producer-object metadata to the retained image.tsv load objects; absent Source IR/constant-pool intermediates remain explicit in the report.
