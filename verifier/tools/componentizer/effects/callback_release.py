@@ -152,7 +152,8 @@ def main(argv=None):
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     if args.dry_run:
-        print(json.dumps(dict(parts=list(map(str, args.parts or [])), package=str(args.package), out=str(args.out),
+        print(json.dumps(dict(parts=list(map(str, args.parts or [])), package=str(args.package),
+            retirement_run=str(args.retirement_run),stored_sites=str(args.stored_sites),out=str(args.out),
             report_only=True, compilation=False, guest=False, workers=args.workers)))
         return 0
     if args.retirement_run:

@@ -288,11 +288,19 @@ class MeasurementIOAssertions:
             root=Path(directory);fixture=root/'guest';fixture.mkdir()
             receipt=root/'receipt.json';payload=b'{"checkpoint":"'+b'captured-values-'*150000+b'"}'
             receipt.write_bytes(payload);output=root/'capture'
+            holder=fixture/'proc/700'
+            (holder/'fd').mkdir(parents=True);(holder/'fdinfo').mkdir()
+            (holder/'fd/9').symlink_to('anon_inode:bpf-prog')
+            (holder/'fdinfo/9').write_text('prog_id:\t1\n')
+            for name in ('comm','stat','statm'):(holder/name).write_text('holder fixture\n')
+            def inventory(command,**options):
+                rows=[dict(id=1,name='held',pids=[dict(pid=700)])]if command[-2:]==['prog','show']else[]
+                return SimpleNamespace(stdout=json.dumps(rows).encode(),stderr=b'',returncode=0)
             def guest_path(value):
                 selected=Path(value)
                 return fixture/selected.relative_to('/') if selected.is_absolute() and not selected.is_relative_to(root) else selected
             with patch.object(host_contention,'Path',side_effect=guest_path), \
-                    patch.object(host_contention.subprocess,'run',return_value=SimpleNamespace(stdout=b'[]',stderr=b'',returncode=0)):
+                    patch.object(host_contention.subprocess,'run',side_effect=inventory):
                 host_contention.guest_loader_capture(output,'live','fixture-bpftool',receipt)
             captured=output/'live/transaction.json.gz'
             self.assertEqual(gzip.decompress(captured.read_bytes()),payload)
@@ -302,6 +310,8 @@ class MeasurementIOAssertions:
                 rows=list(csv.DictReader(stream))
             copied=next(row for row in rows if row['file']=='live/transaction.json.gz')
             self.assertEqual(copied['rc'],'0')
+            self.assertEqual(gzip.decompress((output/'live/fdinfo/700/9.gz').read_bytes()),b'prog_id:\t1\n')
+            self.assertEqual(gzip.decompress((output/'live/processes/700/statm.gz').read_bytes()),b'holder fixture\n')
         controller = import_module('experiments.usecases.uc1-specialized.application_cases')
         producer = import_module('experiments.usecases.component-composition.prepare')
         alternate = import_module('experiments.usecases.component-composition.alternate')
