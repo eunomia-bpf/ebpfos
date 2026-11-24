@@ -1,0 +1,111 @@
+order,commit,subject,class
+1,6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed,VFS: fix various typos in documentation for start_creating start_removing etc,new_runtime_candidate
+2,00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c,VFS: enhance d_splice_alias() to handle hashed dentries,new_runtime_candidate
+3,76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb,VFS: introduce d_alloc_trylock(),new_runtime_candidate
+4,b162a5e7f2aa6f24056338904e5dd214eb0601ae,VFS: add d_duplicate(),new_runtime_candidate
+5,0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd,VFS: Add LOOKUP_SHARED flag.,new_runtime_candidate
+6,373e3fc4b89e086dc826e06206be872a1f1f2083,VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.,new_runtime_candidate
+7,e2b106f9e15bf8c8bed563598a58555589217ca3,VFS: reserve a d_flags bit for fs-specific usage,new_runtime_candidate
+8,7915a776cf461de2739214b3e9582d6e9bc604c8,nfs: fix open-blocking with d_fsdata,new_runtime_candidate
+9,d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9,nfs: fix nfs_call_unlink(),new_runtime_candidate
+10,5fb48f107cb124219ff9d40dbefbdac836a047dc,nfs: remove d_drop()/d_alloc_parallel() from nfs_atomic_open(),new_runtime_candidate
+11,cf6c35ebf3effcb98c5ee8440ad484f341caac90,nfs: use d_splice_alias() in nfs_link(),new_runtime_candidate
+12,380b5be7b73e9341f12e65f07688670cd6ab0e35,nfs: don't d_drop() before d_splice_alias(),new_runtime_candidate
+13,b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c,nfs: don't d_drop() before d_splice_alias() in atomic_create.,new_runtime_candidate
+14,30c6d62d389299d34a5490a3ca0a6e5c3e4266fd,nfs: Use d_alloc_trylock() in nfs_prime_dcache(),new_runtime_candidate
+15,cdb661b4671fd08b9bfe51a956a94886c6eb6021,nfs: use d_alloc_trylock() in silly-rename,new_runtime_candidate
+16,4ff9fd27ac70e0e7498312ab31a04540c1221261,nfs: use d_duplicate(),new_runtime_candidate
+17,a143cd163b54eb8b605f60105737b9cf2f2e919a,afs: use d_time instead of d_fsdata,new_runtime_candidate
+18,2c593a73f857635cbe6ce67e8952b31cc6ef2a66,afs: don't unhash/rehash dentries during unlink/rename,new_runtime_candidate
+19,0f14a4badabf189660a3ff16dfcc111aedb386cf,afs: use d_splice_alias() in afs_vnode_new_inode(),new_runtime_candidate
+20,ddde1d14d3be2506efa56e4b3794e3c3b9c228a6,afs: use d_alloc_trylock in afs_sillyrename(),new_runtime_candidate
+21,70420a9e8bf62be1856acfefcf576cc5446f495e,afs: lookup_atsys to drop and reclaim lock.,new_runtime_candidate
+22,76378c6c49774b38cc7d072e06f8c04df411dda1,afs: use d_duplicate(),new_runtime_candidate
+23,70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a,"smb/client: use d_time to store a timestamp in dentry, not d_fsdata",new_runtime_candidate
+24,6d3acaf69db0a1bc7416b0dcc53049b316ef4466,smb/client: don't unhash and rehash to prevent new opens.,new_runtime_candidate
+25,645a294514c4ab3ae03f114f8eaec5af126924eb,smb/client: use d_alloc_trylock in cifs_silly_fullpath(),new_runtime_candidate
+26,a39c9298391b4cb86dd869113e7a1becd1b20ca9,smb/client: Use d_alloc_trylock() in cifs_prime_dcache(),new_runtime_candidate
+27,cf12cf85864dd88b90716a06300f5d6c3ab119e2,cephfs: remove d_alloc from CEPH_MDS_OP_LOOKUPNAME handling in ceph_fill_trace(),new_runtime_candidate
+28,7f3d7bb730fd93ef41893b16c2a319c5238224d8,cephfs: Use d_alloc_trylock() in ceph_readdir_prepopulate(),new_runtime_candidate
+29,c908fd323f3e79ccd7802f57ba913fb4895c03a2,cephfs: Don't d_drop() before d_splice_alias(),new_runtime_candidate
+30,4c6959f1c622d75caefa2ea1e9bd64bac47bd981,cephfs: stop using d_add(),new_runtime_candidate
+31,84a6496843158a83b7b224a14755c939c0e35e80,fuse: don't d_drop() before d_splice_alias(),new_runtime_candidate
+32,0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd,fuse: Use d_alloc_trylock() in fuse_direntplus_link(),new_runtime_candidate
+33,38591d8f5f3a0030334fba7bcb21163dec0b4316,VFS/xfs/ntfs: drop parent lock across d_alloc_parallel() in d_add_ci(),new_runtime_candidate
+34,6763ef7d1867eca546a7f8b3f4cc6f8fed133521,shmem: use d_duplicate(),new_runtime_candidate
+35,b9c346fc8223a738c1a941fd4ac4f037b76e9e86,coda: don't d_drop() early.,new_runtime_candidate
+36,786fb05dea603112fa8f204f2a141da29aa5a9b6,configfs: remove d_add() calls before configfs_attach_group(),new_runtime_candidate
+37,fd49a2cb678e0223c8595281c079f9b3655d133e,hostfs: don't d_drop() before d_splice_alias() in hostfs_mkdir(),new_runtime_candidate
+38,1f9a45fc8c2c1d43df6efae3972f817b1cb266aa,procfs: drop parent lock for d_alloc_parallel() in iterate_shared(),new_runtime_candidate
+39,c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33,ovl: stop using lookup_one() in ovl_iterate().,new_runtime_candidate
+40,0ff968bf83652bc6621311512ca586d25fa7ef50,Remove references to d_add() in documentation and comments.,new_runtime_candidate
+41,160dd01c6df8f0de08a0505fc902d50bba55791e,VFS: remove d_add(),new_runtime_candidate
+42,5379f73342a1659fdd5456de5b21f451d7fce995,VFS: remove d_rehash(),new_runtime_candidate
+43,436d76831ed35124457fda0fd77f55e363512791,VFS: remove lookup_one() and lookup_noperm(),new_runtime_candidate
+44,5bb783c2ec4857555394f3f74b297065b3cd5b45,VFS: allow d_alloc_name() to be used with ->d_hash,new_runtime_candidate
+45,348051e084b99d8177efb132a4104e708c0df818,efivarfs: use d_alloc_name(),new_runtime_candidate
+46,9ab367aff36f8263f9a3313fc82a49f20bcedfa0,VFS: make d_alloc() local to VFS.,new_runtime_candidate
+47,0d13506e24af65cff2017b22592a31c6ddcb43e8,VFS: use d_alloc_parallel() in lookup_one_qstr_excl().,new_runtime_candidate
+48,9608e0f22cbb0798207b25fc44092f1a5a5f0f5f,VFS: lift d_alloc_parallel above inode_lock,new_runtime_candidate
+49,501fda79591dbb351b427af2128ce5d7c92b4862,VFS: remove LOOKUP_SHARED,new_runtime_candidate
+50,5d0fd7c5f6a00415d8e777bb9854f58c529b4869,VFS: always allow interrupting shared lock for lookup.,new_runtime_candidate
+51,bce5d540c0ca9fa405d50c586b5f21712bd3cc56,Move parent inode locking into ->lookup(),new_runtime_candidate
+52,22839d5c24d5d6cdef3afc357981bb81590477f8,ovl: don't take parent lock for ->lookup,new_runtime_candidate
+53,44dbdd5504dc137fecd78feeb21c199742214d6a,procfs: remove locking for ->lookup,new_runtime_candidate
+54,0db388f3fa112810ed835878bced7bbd00bc0e2f,VFS: allow start_creating and start_removing to be killable,new_runtime_candidate
+55,de08d4d74401223b0e739eee72a9ef9ffa89219d,VFS: don't count references through ->d_parent,new_runtime_candidate
+56,b1d5784bea31a7f4cffb0624082bf8c4796c3dbb,autofs: change positive_after() so it takes d_lock rather than the caller,new_runtime_candidate
+57,4c229b5dcc36db279aaddf536b1639c5047c46d5,coda: don't take rcu_read_lock() in coda_flag_children(),new_runtime_candidate
+58,857ceae361e55273582a9dfc9f51a4db5df12c09,nfs: separate locked regions in nfs_clear_verifier_directory(),new_runtime_candidate
+59,343b147eae26c1d033d5c96aa0609bd2e70cd407,Add and use d_for_each_positive_child family of iterators,new_runtime_candidate
+60,272da7231ab508ddf0433711a155ccbcbe3e3a60,fsnotify: don't hold a spin_lock across fsnotify_recalc_mask() calls.,new_runtime_candidate
+61,293df0c422c084211f99b1429882dfbe8ca81460,fsnotify: reduce i_lock hold time in fsnotify_set_children_dentry_flags(),new_runtime_candidate
+62,0b4c6bba40840138638b2a6c594b8c91fc8cae90,nfs: Don't hold i_lock while walking ->d_children list,new_runtime_candidate
+63,5518111ddd6025b360c7c8c0805a1d529c7ef93c,autofs: don't hold ->lookup_lock in get_next_positive_*,new_runtime_candidate
+64,8ee1c345b1f658424692808a4beeaca6fc39f697,VFS: don't move dentries in d_sib list when they have the same parent,new_runtime_candidate
+65,f1c9fa20e870986b556c163d1a6889ebf41c0473,Call cond_reshed() as needed in d_for_each_positive_child().,new_runtime_candidate
+66,97fe08eda5a45ec5aa22c7cad8d8d42356326d66,libfs: change offset_iterate_dir() back to iterating through maple tree.,new_runtime_candidate
+67,0cf70043452065dcb63cbad05e4e367dfd31ff0e,libfs: simplify scan_positives(),new_runtime_candidate
+68,4d7d263ea8edae449aeca7e64b528eca521fd53c,libfs: change scan_positives() to use d_for_each_positive_child_continue(),new_runtime_candidate
+69,95004276a2aecb6903570020a5fd86f31ab1227f,libfs: Pass parent to scan_positives() instead of cursor,new_runtime_candidate
+70,97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef,libfs: rename and export scan_positives(),new_runtime_candidate
+71,abd698ecb60ce449e8dd5387158b5874cfc389a3,autofs: replace positive_after() with d_scan_positives(),new_runtime_candidate
+72,5ef1b644ae56f3deec4a0dcf734d183d582702f3,autofs: change get_next_positive_dentry() to NOT accept NULL for start-up,new_runtime_candidate
+73,65a7148febcfe851dfcd90df5179544c7760d939,VFS: rewrite shrink_dcache_tree(),new_runtime_candidate
+74,90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687,VFS: integrate find_submount functionality in shrink_dcache_tree(),new_runtime_candidate
+75,1f88e64e47b58cad3b679ea200849094373dfba2,VFS: reimplement path_has_submounts(),new_runtime_candidate
+76,3801115a3f4c1ccbfbcb3181abd2869a0ac663a2,VFS: remove d_walk(),new_runtime_candidate
+77,532cd3dca7e4960098e03095059e2668b8a5254b,"VFS: remove d_hash_and_lookup(), using try_lookup_noperm() instead",new_runtime_candidate
+78,1d8a11ba136a457986a1bd8eb9ee020a078308a6,VFS: provide d_relookup() for autofs.,new_runtime_candidate
+79,bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73,VFS: replace non-VFS d_lookup() calls with try_lookup_noperm(),new_runtime_candidate
+80,baaf3ee3be607e69a9edbc4b34cd9a9348968365,VFS: use __d_lookup_rcu() to implement __d_lookup(),new_runtime_candidate
+81,1c4187e2ef11b33df2fe939b4a651a0dfdd32af7,VFS: unify the source code for 2 d_lookup functions.,new_runtime_candidate
+82,5875303064c8665b6b3b17505fd7675a824e8e29,Convert dentry_hash to hlist_bl_nulls lists,new_runtime_candidate
+83,ad2adcc1a20d943bf125a96b450997fb9ce381f5,d_path(): don't depend on rename_lock.,new_runtime_candidate
+84,2e2c924cc180a2ef0c37c64f4159d6b994637123,VFS: make d_path utilities available to modules.,new_runtime_candidate
+85,7c04b918b1f431564e3663a33b9b8904efa9c390,NFS: use d_path.h utilities for constructing path string.,new_runtime_candidate
+86,41bf0d816426a81d0b54ebd7b739d65996f1365e,ceph: use d_path.h for ceph_mdsc_build_path(),new_runtime_candidate
+87,438da09fbdac598882797feaa76b39e5a5244068,VFS: Don't take rename_lock when renaming within a directory.,new_runtime_candidate
+88,95651e6d66c13f7b06ab65a285cc4f53c1a777c8,Switch rename_lock to per-super-block s_rename_lock,new_runtime_candidate
+89,5c6c811708b3bf2f211428597bca0325630c9c0f,VFS: Introduce S_DYING which warns that S_DEAD might follow.,new_runtime_candidate
+90,083efdc62e0ec0933407c82440b1678dcbf26d86,VFS: provide alternative to s_vfs_rename_mutex,new_runtime_candidate
+91,208d83bd3ea910e27ffe805534236d25742a4322,VFS: move in-lookup dentries into main d_hash UPDATE DESCRIPTION AND DOCO,new_runtime_candidate
+92,386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6,VFS: Separate two meaning of DCACHE_PAR_LOOKUP,new_runtime_candidate
+93,d07413cd66b2a2b960a68552320eece45f43e4b1,VFS: delay unlocking of in-lookup dentries until end of op,new_runtime_candidate
+94,571df50928b44eb2876ad5cc7e872b3dd2349036,VFS: Add ability to exclusively lock any dentry,new_runtime_candidate
+95,1d9b163fe81b7df36c339bbc434345c07344d591,Teach d_splice_alias to lock the alias.,new_runtime_candidate
+96,d9cb391a06698108e7a1cbc89dea7a6c4dd080cf,VFS: use new dentry locking for open/create/remove/rename,new_runtime_candidate
+97,83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a,VFS: dentry_unlock is now unconditional,new_runtime_candidate
+98,1b5d9ce4e9f225e3d82bfe949e461cd737b648a9,VFS/btrfs: use vfs_mkobj() for snapshots and subvols in btrfs,new_runtime_candidate
+99,a0fc5e2631f8b003d0b08f21ffd83d0933d73a7e,All: Use set_nlink() when initialising a directory i_nlink,new_runtime_candidate
+100,408be606c503f460d480eefb5d4f0887e8401fdf,Don't use inc_nlink() when i_rwsem is not held.,new_runtime_candidate
+101,f7c2cb4e2dd747cf8eda7caf98cdddcb8faf78ac,Don't use drop_nlink() when i_rwsem is not held.,new_runtime_candidate
+102,b0dd3a29a3fbf5d6ad886304fec157b4b506a1ce,Introduce inc_nlink_dir(),new_runtime_candidate
+103,b2b7ee29443180ded1c1cc06382c19de11e289aa,Move locking from start_dirop to vfs_FOO(),new_runtime_candidate
+104,b795dd22053d74adae70e7864cf9317b0e816710,nfs: stop using d_fsdata for blocking opens during silly-rename,new_runtime_candidate
+105,abc44c7568645784e9651a9a1399d4b7dd2f5054,afs: replace d_fsdata with DCACHE_PRIVATE,new_runtime_candidate
+106,d61801558365a1dac1e18b47af3aeb221b1ac8e1,smb/client: switch d_fsdata to DCACHE_PRIVATE,new_runtime_candidate
+107,c7891400452d57c82faabe99d660d2b383a9294d,nfs: move root_name out of d_fsdata into the inode,new_runtime_candidate
+108,a2caeab260b250e4726cbc04686f30215066430b,nfs: don't use d_fsdata and d_time at the same time.,new_runtime_candidate
+109,6dcee12d9822c435b6d3b441960f49a9513a3f24,"vfs: unify d_time and d_fsdata, and add d_version",new_runtime_candidate
+110,d92c3d7e9857cdb53fd59d527bd345d50e77335b,afs: switch from d_time to d_version,new_runtime_candidate

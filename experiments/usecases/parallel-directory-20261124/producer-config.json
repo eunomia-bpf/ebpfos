@@ -1,0 +1,21 @@
+{
+  "research_question": "RQ2",
+  "source_head": "c6426300d8",
+  "series_head": "d92c3d7e9857",
+  "producer": "existing component-composition/update_stream.py projection and Source/component producer; no parallel tool",
+  "projection": [
+    "python3",
+    "experiments/usecases/component-composition/update_stream.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--plan",
+    "experiments/usecases/parallel-directory-20261124/producer-plan.csv",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-20261124"
+  ],
+  "source_trial": "Read actual projected states and choose corresponding retained projection for existing lower-stage; do not claim a complete series when any prefix context is unresolved",
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "queue": "Functional projection/producer may run with1400 and functional retirement guests; case3/item26 timed cohorts remain exclusive"
+}
