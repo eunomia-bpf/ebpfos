@@ -169,6 +169,7 @@ still a separate result and does not establish runtime layout installation.
 | W2 1513, trial 1795557279811275693 | All three translation units completed; blk_update_request and blk_steal_bios emitted compiled objects alongside earlier roots | Host lowering only; partial-completion semantics, flush lifecycle and runtime ownership remain untested |
 | W2 1514, trial 1795557427728965094 | All four translation units completed; updated completion root and flush_end_io, blk_flush_complete_seq, blk_insert_flush emitted compiled objects | blk_kick_flush does not emit separately; its containing sequence/insert roots do. No flush runtime semantics or layout installation is established |
 | W3 1515, trial 1795557545756743123 | Shared zero-fuzz projection succeeded for all three changed files; lowering_performed=false | Migration callback source was projected, not compiled. No repetition of unchanged allocator compilation or new recipe/configuration |
+| W2 1517, trial 1795558630836427726 | All four translation units completed; bio_uninit, __blk_mq_free_request and blk_mq_free_request emitted compiled objects alongside earlier roots | Host lowering only; same helper/disabled-root non-emissions remain explicit. No side-field allocation or physical-release proof |
 
 `source-results.csv` records every requested root, including the two W2
 non-emissions. The adapter's unit-level `lowered` status means all returned
