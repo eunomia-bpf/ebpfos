@@ -5,3 +5,9 @@ job,arm,case,status,returncode,passed,failed,skipped,raw
 1463,native-out,cow,pagemap-unavailable,1,,,,20261124-will-case5-native-out-selftests-r2
 1463,native-out,gup_longterm,all-skipped,0,0,0,24,20261124-will-case5-native-out-selftests-r2
 1463,native-out,splice_read,passed,0,,,,20261124-will-case5-native-out-selftests-r2
+1464,aot-out,container-mount-and-files,passed,0,,,,20261124-will-case5-aot-out-selftests-r2
+1464,aot-out,dev_in_maps,passed,0,,,,20261124-will-case5-aot-out-selftests-r2
+1464,aot-out,set_layers_via_fds,failed,1,5,2,0,20261124-will-case5-aot-out-selftests-r2
+1464,aot-out,cow,pagemap-unavailable,1,,,,20261124-will-case5-aot-out-selftests-r2
+1464,aot-out,gup_longterm,all-skipped,0,0,0,24,20261124-will-case5-aot-out-selftests-r2
+1464,aot-out,splice_read,passed,0,,,,20261124-will-case5-aot-out-selftests-r2

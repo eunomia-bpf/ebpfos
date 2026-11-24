@@ -43,9 +43,9 @@ ELF descriptions and queue receipt are in `memory-splice-1450/`.
 
 | Program | Bytes | Purpose | Guest result |
 |---|---:|---|---|
-| splice_read | 16,360 | Upstream file-to-pipe transfer | Pending |
-| cow | 66,000 | Upstream copy-on-write regressions | Pending |
-| gup_longterm | 52,016 | Upstream long-term page-pin regressions | Pending |
+| splice_read | 16,360 | Upstream file-to-pipe transfer | Native 1463 returned 0, bytes match |
+| cow | 66,000 | Upstream copy-on-write regressions | Native 1463 returned 1, pagemap unavailable |
+| gup_longterm | 52,016 | Upstream long-term page-pin regressions | Native 1463 returned 0, all 24 skipped |
 
 The mm builds use the upstream source/support files and flags. Optional
 liburing is absent on this host, recorded in the external local_config.h;
@@ -79,8 +79,8 @@ will be recorded after submission/execution. No paper or frozen input changed.
 | Arm | Job / trial | Actual state |
 |---|---|---|
 | Native outside | 1455 / 1795551351431218962 | Boot failed: IO-APIC timer panic before workload execution |
-| AOT outside | 1458 / 1795551452478707139 | Running; verdict pending |
-| AOT census view | 1459 / 1795551457811225549 | Running; verdict pending |
+| AOT outside | 1458 / 1795551452478707139 | Guest exported; controller failed after premature server stop |
+| AOT census view | 1459 / 1795551457811225549 | Guest OOM, process 137, publication not attempted |
 
 The first AOT outside guest 1458 exported real test outputs but its controller
 failed before a publication receipt: the nginx client ended at guest uptime
@@ -146,6 +146,24 @@ absolute observations are retained; they do not establish zero service
 errors or an isolated performance result. PostgreSQL completed with
 pg_amcheck success. This is the Native outside control only; the verified
 inside publication remains the failed 1459 attempt.
+
+## Corrected AOT outside result, job 1464
+
+1464 completed with launch/publication-controller 0/0, container file check
+0 and pg_amcheck 0. Its upstream test outcomes match Native 1463: dev_in_maps
+and splice_read return 0; set_layers_via_fds has the same two failed assertions
+(mount creation after dropping MKNOD capability, and detached-layer paths
+missing from mountinfo); cow cannot open pagemap; gup_longterm reports all
+24 skipped. The assertions are retained as failures, with no inferred kernel
+bug or rewritten expectation. Full evidence is in `aot-out-1464/`, with raw
+path `raw/usecase-applications/20261124-will-case5-aot-out-selftests-r2`.
+
+The controller lifetime repair is exercised by both real outside guests:
+the final HTTP byte captures and database checks completed. Client timeouts
+remain in the application metrics; these concurrent-host observations are
+not a clean timing cohort or an inside/outside speedup. Kernel/image
+CC/LD/AR are 0/0/0. Both outside arms have now run; the inside comparison
+remains incomplete because 1459 never published its requested view.
 
 1455's serial log, memory record, manifest, queue receipt and worker failure
 are retained in `native-out-1455/`. The panic recommends different boot

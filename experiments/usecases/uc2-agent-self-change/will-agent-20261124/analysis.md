@@ -23,9 +23,9 @@ the candidate is not published.
 |---|---|
 | Linux co-run script | Shell syntax preview passed; BUILD events bracket the original build |
 | libbpf co-run script | Shell syntax preview passed |
-| Guest profile | Linux 1448 retained and symbolized; libbpf 1449 running |
-| Proposed C versions | kernel_init_pages loop-unroll proposal, not compiled or run yet |
-| Item 19 / scoped publication / retention | Not run |
+| Guest profile | Linux 1448 and libbpf 1449 complete, with retained samples and controls |
+| Proposed C versions | kernel_init_pages and filemap_get_entry versions compiled |
+| Item 19 / scoped publication / retention | First version rejected by 1457; second replay 1465 awaits guest memory; neither published |
 | First kept gain / task delta / service p99 / integrity | Unmeasured |
 
 At intake the old workload data volume is absent on will. Its producer and
@@ -141,3 +141,28 @@ passed with both inputs present. Actual checking remains pending, with host
 available memory last observed at 11 GiB, below the existing guest-start
 threshold. The candidate is not published. Its scope and retention decision
 still require the actual checker result and an uninstrumented comparison.
+
+## Startup scope preparation
+
+The existing image-link moves its child into the requested cgroup before
+exec. The shared startup runner previously hardcoded the nginx group and
+kept its experiment controller there. Commit 81fbb07327 makes the group
+follow --switch-application, then moves the child controller to the separate
+case4-controller group before it launches workers. The existing worker scope
+helpers place the build child and service processes in their own groups;
+clients remain with the controller. A startup build version stays installed
+through build completion and the unchanged service windows.
+
+The exact filemap startup/build switch-prepare invocation passed shell syntax
+preparation at `raw/usecase-applications/20261124-will-agent-filemap-startup-preview`.
+Its generated launch binds case4-build, and its child first enters
+case4-controller. This is preparation, not execution evidence; the candidate
+still awaits item 19 and has not run. The eventual admitted arm must request
+normal loading explicitly with --load-verified-tiers.
+
+1465 was individually started with quiet.lock absent. The retained replay is
+still before KVM: the existing guest launcher reserves 12 GiB plus the 6 GiB
+guest and 1 GiB overhead, so it needs 19 GiB available. The later observed
+17 GiB does not satisfy that existing condition. No memory argument or
+launcher rule was changed. Case5's smaller outside guest may proceed while
+the source review awaits memory; its results cannot establish a candidate gain.
