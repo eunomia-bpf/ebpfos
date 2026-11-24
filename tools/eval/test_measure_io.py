@@ -352,6 +352,26 @@ class MeasurementIOAssertions:
                 producer.release_units(tree,None,['retained'],root/'producer',jobs=2,source_projection=proposal)
             self.assertEqual(compile_source.call_count,1)
             self.assertNotIn('unrelated',(root/'producer/candidate-units.tsv').read_text())
+            partial=root/'partial';(partial/'inputs/prepared').mkdir(parents=True)
+            (partial/'inputs/prepared/source-providers.json').write_text(json.dumps(dict(
+                source_root=str(partial/'units'),units={'unaffected':['0_9','.text.unaffected']})))
+            with patch.object(producer,'subsystem_sources',return_value={'fs/inode.c':['root']}), \
+                    patch.object(producer.subprocess,'check_output',return_value='kernel\n'), \
+                    patch.object(source_proposal,'prepare',side_effect=lowered):
+                producer.release_units(partial,None,['retained'],root/'partial-producer',jobs=2,source_projection=proposal)
+            self.assertIn(str(partial/'units/0_9/lowered.bc'),(root/'partial-producer/candidate-units.tsv').read_text())
+            from runtime.link.source_projection import canonical_overlay
+            real=root/'real';real.mkdir();(real/'defs.h').write_text('#define VALUE 3\n')
+            alias=root/'alias';alias.symlink_to(real,target_is_directory=True)
+            proposed_header=root/'proposed.h';proposed_header.write_text('#define VALUE 7\n')
+            requested=root/'requested.json';requested.write_text(json.dumps(dict(version=0,roots=[dict(
+                type='file',name=str(alias/'defs.h'),**{'external-contents':str(proposed_header)})])))
+            effective=canonical_overlay(requested,root)
+            projected_text=subprocess.run(['clang-18','-E','-P','-x','c','-I'+str(real),
+                '-ivfsoverlay',str(effective),'-'],input='#include <defs.h>\nVALUE\n',
+                text=True,check=True,capture_output=True).stdout
+            self.assertEqual(projected_text.strip(),'7')
+            self.assertEqual((real/'defs.h').read_text(),'#define VALUE 3\n')
         # Keep line-dependent generated entry names stable after shorter and
         # longer replacement bodies. Preprocessing emits no object/image.
         original = ('#define STUB(name) int name(void) { return __LINE__; }\n\n'

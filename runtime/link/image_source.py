@@ -21,6 +21,15 @@ def compilation_entries(component):
     return component['entry_points'] or [component.get('root_function', component['members'][0])]
 
 
+def retained_unit_rows(path):
+    """Read the full compilation index or its retained provider/unit index."""
+    path=Path(path);record=json.loads(path.read_text())
+    if isinstance(record,dict):
+        root=Path(record['source_root'])
+        return [(function,root/str(unit[0])/'lowered.bc')for function,unit in record['units'].items()]
+    return [(row['function'],path.parent/str(row['id'])/'lowered.bc')for row in record]
+
+
 def compile_components(catalog, source, out, *, extractor=None, lowering=(), transforms=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
@@ -102,11 +111,10 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
             with units.open('w', newline='') as stream:
                 writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
                 writer.writerow(['function', 'unit'])
-                for row in json.loads(compilation.read_text()):
+                for function,path in retained_unit_rows(compilation):
                     # Keep every producer row. A unit's earlier backend result
                     # does not decide emission of its new holder composition.
-                    writer.writerow([row['function'],
-                        compilation.parent/str(row['id'])/'lowered.bc'])
+                    writer.writerow([function,path])
     def compile_component(item):
         directory = out/f'component-{item[0]}'
         try:

@@ -496,10 +496,11 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
                     reason='selected source function absent from extractor output',
                     unit=str(out/'candidate-units/absent'/name)+'.bc',
                     logs=str(out/'candidate-units'/source)))
+    from runtime.link.image_source import retained_unit_rows
     shared = tree/'units/compilation.json'
+    if not shared.is_file():shared=tree/'inputs/prepared/source-providers.json'
     selected = {name for names in sources.values() for name in names}
-    units = {r['function']: str(shared.parent/str(r['id'])/'lowered.bc')
-             for r in json.loads(shared.read_text()) if r['function'] not in selected}
+    units = {function:str(path)for function,path in retained_unit_rows(shared)if function not in selected}
     # Missing producer products are still handed to the linker, whose actual
     # result remains observable. They never silently acquire the old body.
     units.update({name: str(out/'candidate-units/absent'/name)+'.bc' for name in selected})
@@ -513,7 +514,7 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
         requested_releases=releases, per_file=chosen, producer_results=compiled,
         source_functions=len(selected), unchanged=('image and Native; proposal headers/declarations are explicit overlays'
             if projection else'image headers, declarations, storage and Native'),
-        source_projection=str(source_projection)if projection else None,
+        source_projection=str(source_projection)if projection else None,baseline_unit_index=str(shared),
         unresolved_runtime_stages=projection.get('unresolved_runtime_stages',[])if projection else [],
         captured_frontend_reused=reuse_captured,native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         private_calls='all proposed units replace the shared providers before component composition'), indent=2)+'\n')

@@ -4,9 +4,25 @@ Only the changed files are retained as proposal data. The kernel checkout,
 image and compiler are never modified; patch context failures remain records.
 """
 from pathlib import Path
+import json
 import subprocess
 
-from tools.aot.outputs import publish
+from tools.aot.outputs import publish,write_if_changed
+
+
+def canonical_overlay(overlay,out):
+    """Retain both configured and resolved names for symlinked source roots."""
+    mapping=json.loads(Path(overlay).read_text());roots=list(mapping['roots'])
+    names={row['name']for row in roots}
+    for row in list(roots):
+        name=Path(row['name'])
+        if row['type']=='file'and name.is_absolute():
+            resolved=str(name.resolve())
+            if resolved not in names:
+                roots.append(dict(row,name=resolved));names.add(resolved)
+    target=Path(out)/'effective-source-overlay.json'
+    write_if_changed(target,json.dumps(dict(mapping,roots=roots),indent=2)+'\n')
+    return target
 
 
 def project_files(originals, patch, folder, *, directions=('reverse', 'forward')):

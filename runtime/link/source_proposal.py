@@ -73,6 +73,10 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         codegen_options = ('--source-invariants-from='+str(facts),)
     build, compiler, inputs = tree/'build', tree/'compiler', tree/'inputs'
     out.mkdir(parents=True, exist_ok=True)
+    requested_overlay=overlay
+    if overlay is not None:
+        from runtime.link.source_projection import canonical_overlay
+        overlay=canonical_overlay(overlay,out)
     extracted, compiled = out/'extracted', out/'compiled'
     extracted.mkdir(exist_ok=True)
     compiled.mkdir(exist_ok=True)
@@ -90,7 +94,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         argv = ['cp', str(bitcode), str(pending)]
     definition = out/'proposal.json'
     write_if_changed(definition, json.dumps(dict(recipe=str(recipe), functions=functions,
-        source=str(source), overlay=str(overlay), bitcode=str(bitcode),
+        source=str(source), overlay=str(overlay),requested_overlay=str(requested_overlay),bitcode=str(bitcode),
         native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         native_pointer_fields=str(native_pointer_fields),
         direct_call_closure=direct_call_closure, frontend=list(map(str, argv))))+chr(10))
