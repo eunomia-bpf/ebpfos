@@ -25,7 +25,7 @@ the candidate is not published.
 | libbpf co-run script | Shell syntax preview passed |
 | Guest profile | Linux 1448 and libbpf 1449 complete, with retained samples and controls |
 | Proposed C versions | Five versions compiled; all producer failures retained separately |
-| Item 19 / scoped publication / retention | First version rejected by 1457; filemap replay 1465 has no capture yet; three more host reports open, replay 1489 queued; none published |
+| Item 19 / scoped publication / retention | First version rejected by 1457; filemap normal accepts both but site review rejects candidate; three more host reports open, replay 1489 queued; none published |
 | First kept gain / task delta / service p99 / integrity | Unmeasured |
 
 At intake the old workload data volume is absent on will. Its producer and
@@ -218,3 +218,23 @@ The six-input replay is job 1489/trial1795555681633713792, dependent on
 continued meanwhile in cross-component-policies-20261124, with actual
 producer jobs 1487, 1488, 1493 and 1495 retained there. The filemap raw
 load directory still has no serial or normal verdict at 21:36 UTC.
+
+## Filemap replay 1465 result
+
+The replay completed after that observation, queue return code 0. Both the
+original and the candidate returned normal `verified`, load_error 0. The
+original's item 19 result is accepted by reflexive inheritance. The candidate
+is rejected: two new_relaxation_site records at normalized instruction 23,
+the xas_load call, for options C and D have no same-source/path/guard site
+in the original report. Thirty-three more site correspondences are pending.
+The candidate's main source file is named by its raw proposal path whereas
+the original uses /ebpfos/source/mm/filemap.c. This visible identity difference
+needs source-intake investigation; it does not establish that fixing that
+difference will discharge the other correspondence obligations.
+
+The unchanged checker result, both normal verdicts, guest memory/serial and
+full guest output are retained in site-review-1465/. Normal acceptance alone
+does not admit this version under the assigned site requirement. It is
+refused and was never published; task delta, service p99 and integrity for
+candidate execution, and time to first kept gain, remain unmeasured. No
+checker exception, threshold or verifier rule was changed.
