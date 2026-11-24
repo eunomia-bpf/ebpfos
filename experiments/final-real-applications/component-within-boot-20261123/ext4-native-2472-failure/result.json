@@ -1,0 +1,11 @@
+{
+  "job": 2472,
+  "kernel": "c6426300d8",
+  "guest_completed": false,
+  "complete_segments": 11,
+  "panic": "int3 at ffffffffa056a001, ext4-rsv-conversion worker",
+  "final_result_available": false,
+  "final_transaction_available": false,
+  "guest_capture_export_available": false,
+  "scope": "Serial and host records retained; no successful rollback/reclamation or final integrity verdict is inferred."
+}

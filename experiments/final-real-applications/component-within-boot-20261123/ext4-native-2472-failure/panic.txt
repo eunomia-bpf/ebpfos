@@ -1,0 +1,50 @@
+CS2_SEGMENT end 6 image 1587824755293 1795478487824757429
+CS2_SEGMENT begin 7 upstream 1587825057911 1795478487825058255
+CS2_SEGMENT end 7 upstream 1617825241964 1795478517825243913
+CS2_SEGMENT begin 8 image 1617825505823 1795478517825506433
+CS2_SEGMENT end 8 image 1647826556919 1795478547826558753
+CS2_SEGMENT begin 9 upstream 1647826804416 1795478547826804837
+CS2_SEGMENT end 9 upstream 1677827563861 1795478577827565898
+CS2_SEGMENT begin 10 image 1677827856335 1795478577827856771
+CS2_SEGMENT end 10 image 1707835550786 1795478607835552682
+{"moment": "rollback", "reads": 334, "errors": 104, "report_only": true}
+Oops: int3: 0000 [#1] SMP
+CPU: 0 UID: 0 PID: 18587 Comm: kworker/u17:1 Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Workqueue: ext4-rsv-conversion 0xffffffffa056a000
+RIP: 0010:0xffffffffa056a001
+Code: cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc <cc> cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc
+RSP: 0018:ffff888065317e58 EFLAGS: 00000246
+RAX: 0000000002200000 RBX: ffff88803cccbc00 RCX: 0000000000000000
+RDX: ffff88801cfe8205 RSI: ffff88801cd48cb8 RDI: ffff888066c46b88
+RBP: ffff88801cfe8205 R08: 8080808080808080 R09: fefefefefefefeff
+R10: 00000000006e6f69 R11: 8080808080000000 R12: ffff888066c46b88
+R13: ffff8880002f5800 R14: ffff888066c46b90 R15: ffff88801cfe8200
+FS:  0000000000000000(0000) GS:ffff8880ecdab000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f9c90ffb770 CR3: 000000005cbeb001 CR4: 00000000003706b0
+Call Trace:
+ <TASK>
+ ? process_scheduled_works+0x1b2/0x320
+ ? worker_thread+0x1f2/0x2f0
+ ? format_worker_id+0x80/0x80
+ ? kthread+0xfe/0x140
+ ? kthread_affine_node+0xf0/0xf0
+ ? ret_from_fork+0x90/0x200
+ ? kthread_affine_node+0xf0/0xf0
+ ? ret_from_fork_asm+0x11/0x20
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:0xffffffffa056a001
+Code: cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc <cc> cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc
+RSP: 0018:ffff888065317e58 EFLAGS: 00000246
+RAX: 0000000002200000 RBX: ffff88803cccbc00 RCX: 0000000000000000
+RDX: ffff88801cfe8205 RSI: ffff88801cd48cb8 RDI: ffff888066c46b88
+RBP: ffff88801cfe8205 R08: 8080808080808080 R09: fefefefefefefeff
+R10: 00000000006e6f69 R11: 8080808080000000 R12: ffff888066c46b88
+R13: ffff8880002f5800 R14: ffff888066c46b90 R15: ffff88801cfe8200
+FS:  0000000000000000(0000) GS:ffff8880ecdab000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f9c90ffb770 CR3: 000000005cbeb001 CR4: 00000000003706b0
+Kernel panic - not syncing: Fatal exception in interrupt
+Kernel Offset: disabled

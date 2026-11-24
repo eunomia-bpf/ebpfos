@@ -1,0 +1,13 @@
+{
+  "files": 18,
+  "before_bytes": 64894576,
+  "after_bytes": 44503404,
+  "volume_before": {
+    "total_bytes": 539980652544,
+    "available_bytes": 54467137536
+  },
+  "volume_after": {
+    "total_bytes": 539980652544,
+    "available_bytes": 54487506944
+  }
+}

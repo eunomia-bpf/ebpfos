@@ -1,0 +1,19 @@
+{
+  "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/ext4/candidate",
+  "files": 1687,
+  "entries": 842,
+  "load_ir": 692,
+  "estimated_additional_bytes": 166275260,
+  "disk_before": {
+    "total": 539980652544,
+    "used": 485164351488,
+    "free": 54799523840
+  },
+  "disk_after": {
+    "total": 539980652544,
+    "used": 485341138944,
+    "free": 54622736384
+  },
+  "source_ir": "immutable retained inode links; runtime objects and metadata copied",
+  "compile": false
+}

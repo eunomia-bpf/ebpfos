@@ -146,3 +146,10 @@ of this write path. The identical Native package is not replayed as a timing
 arm; the generic Source-to-Native ABI repair and its real write-path
 qualification are the next work. The retained per-boot ext4 cohorts and their
 host confounding remain in their original report.
+
+
+## Complete Pg segment capture and Native asynchronous retirement failure (2471/2472)
+
+[AOT 2471](ext4-aot-2471/analysis.md) completes all eleven segments, ten updates, 800 entries/36 maps published/restored and 18 valid ELF builds, with 8,000 keys correct. Four Pg transaction logs now supply actual segment values: median adjacent upstream/image HTTP/SET/GET/Pg throughput 0.955663/1.023084/1.024098/0.967539; Pg p99 1.036241. The update syscall median/max is 0.044866/0.059486 ms. Full ranges and per-segment contention are retained; overlapping adjacent pairs are not independent.
+
+[Native 2472](ext4-native-2472-failure/analysis.md) completes all eleven timing segments, then its ext4-rsv-conversion worker jumps into int3-filled JIT code after detach/unload. The measured IR stores a private ext4_end_io_rsv_work pointer in the inode; the frozen release only waits RCU/Tasks RCU and does not track that persistent callback reference. Exact last-journal/address ownership is not captured. This is an unresolved asynchronous lifetime failure, not a successful final Native rollback. No numbers are inferred from missing final receipts.

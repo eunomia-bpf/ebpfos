@@ -1,0 +1,15 @@
+{
+  "input": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc.zst",
+  "retained_ir": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc.zst",
+  "llvm_dis_returncode": 0,
+  "uses": [
+    {
+      "owner": "ext4_alloc_inode",
+      "ir": "  store ptr @ext4_end_io_rsv_work, ptr %36, align 8, !dbg !132652"
+    },
+    {
+      "owner": "ext4_end_io_rsv_work",
+      "ir": "define void @ext4_end_io_rsv_work(ptr noundef \"ebpfos.btf.pointee\"=\"type:[4,\\22work_struct\\22,false,32,[\\22data\\22,0,[8,\\22atomic_long_t\\22,false,[8,\\22atomic64_t\\22,false,[4,\\22\\22,false,8,[\\22counter\\22,0,[8,\\22s64\\22,false,[8,\\22__s64\\22,false,[1,\\22long long\\22]]]]]]]],[\\22entry\\22,64,[4,\\22list_head\\22]],[\\22func\\22,192,[8,\\22work_func_t\\22,false,[2,\\22\\22,false,[13,\\22\\22,false,[0],[2,\\22\\22,false,[4,\\22work_struct\\22]]]]]]]\" \"ebpfos.typed.object\" %0) #1 section \".text\" align 16 !dbg !962219 !ebpfos.source.scopes !962481 !ebpfos.source.value-abi !962483 {"
+    }
+  ]
+}
