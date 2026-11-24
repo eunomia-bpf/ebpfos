@@ -133,3 +133,11 @@ already-initialized restart state. filemap_get_entry appeared once in this
 mixed-service sample, so a build-time benefit is only a hypothesis. Its C
 source and exact ordinary/site replay pair are committed for the existing
 producer; no runtime execution or benefit is claimed.
+
+Producer 1462/trial1795552140283511081 then completed this second version
+with one component entry. Its frontend/lowering logs and metadata are in
+`filemap-proposal-1462/`. The standalone item 19 two-input replay CLI preview
+passed with both inputs present. Actual checking remains pending, with host
+available memory last observed at 11 GiB, below the existing guest-start
+threshold. The candidate is not published. Its scope and retention decision
+still require the actual checker result and an uninstrumented comparison.

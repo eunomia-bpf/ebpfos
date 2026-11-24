@@ -1,0 +1,83 @@
+{
+  "kernel_build": false,
+  "guest": false,
+  "optional_liburing": false,
+  "records": [
+    {
+      "case": "splice_read",
+      "source": "/workspaces/repository/kernel/tools/testing/selftests/splice/splice_read.c",
+      "binary": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice/splice_read",
+      "build_returncode": 0,
+      "elf_returncode": 0,
+      "bytes": 16360,
+      "command": [
+        "cc",
+        "-Wall",
+        "-O2",
+        "-Wunreachable-code",
+        "-U_FORTIFY_SOURCE",
+        "-I/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice",
+        "-I/workspaces/repository/kernel/tools/testing/selftests",
+        "-I/workspaces/repository/kernel/tools/include/uapi",
+        "splice_read.c",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice/splice_read"
+      ],
+      "cwd": "/workspaces/repository/kernel/tools/testing/selftests/splice"
+    },
+    {
+      "case": "cow",
+      "source": "/workspaces/repository/kernel/tools/testing/selftests/mm/cow.c",
+      "binary": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice/cow",
+      "build_returncode": 0,
+      "elf_returncode": 0,
+      "bytes": 66000,
+      "command": [
+        "cc",
+        "-Wall",
+        "-O2",
+        "-Wunreachable-code",
+        "-U_FORTIFY_SOURCE",
+        "-I/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice",
+        "-I/workspaces/repository/kernel/tools/testing/selftests",
+        "-I/workspaces/repository/kernel/tools/include/uapi",
+        "cow.c",
+        "vm_util.c",
+        "thp_settings.c",
+        "-lrt",
+        "-lpthread",
+        "-lm",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice/cow"
+      ],
+      "cwd": "/workspaces/repository/kernel/tools/testing/selftests/mm"
+    },
+    {
+      "case": "gup_longterm",
+      "source": "/workspaces/repository/kernel/tools/testing/selftests/mm/gup_longterm.c",
+      "binary": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice/gup_longterm",
+      "build_returncode": 0,
+      "elf_returncode": 0,
+      "bytes": 52016,
+      "command": [
+        "cc",
+        "-Wall",
+        "-O2",
+        "-Wunreachable-code",
+        "-U_FORTIFY_SOURCE",
+        "-I/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice",
+        "-I/workspaces/repository/kernel/tools/testing/selftests",
+        "-I/workspaces/repository/kernel/tools/include/uapi",
+        "gup_longterm.c",
+        "vm_util.c",
+        "thp_settings.c",
+        "-lrt",
+        "-lpthread",
+        "-lm",
+        "-o",
+        "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/memory-splice/gup_longterm"
+      ],
+      "cwd": "/workspaces/repository/kernel/tools/testing/selftests/mm"
+    }
+  ]
+}
