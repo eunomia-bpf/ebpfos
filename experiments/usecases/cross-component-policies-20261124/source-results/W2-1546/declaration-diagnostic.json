@@ -1,0 +1,14 @@
+{
+  "job": 1546,
+  "trial": "1795563773383554788",
+  "units": "/workspaces/store/trees/edit-loop-native/compiler/units",
+  "size": 2195288,
+  "mtime_ns": 1795195620022554679,
+  "error": "invalid source function declaration type",
+  "witness": {
+    "function": "inet_ehashfn",
+    "typedef": "inet_ehashfn_t",
+    "source": "include/net/inet_hashtables.h:378"
+  },
+  "diagnostic": "Both frontend bitcodes carry a pointer whose immediate base is DW_TAG_typedef; repository source_declaration_debug.h already unwraps function typedef/qualifiers at2e9746f4f0. Restored tool predates that source. No normal verifier/BPF verdict was reached."
+}

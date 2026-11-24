@@ -336,3 +336,23 @@ publishing a complete policy. No socket/packet-layout installation or runtime
 claim is made. Only the two newly changed TUs need focused lowering after the
 current timing pair; prior successful1529 results remain a separate source
 revision.
+
+Network source1546/trial1795563773383554788 failed after both C frontends
+succeeded: the restored units extractor aborted with invalid source function
+declaration type before function extraction/BPF lowering. Both source
+bitcodes contain the common extern inet_ehashfn with pointer base
+DW_TAG_typedef inet_ehashfn_t (inet_hashtables.h378). The restored host
+extractor dates from November20; the repository's already committed
+2e9746f4f0 generic reader fix unwraps function typedefs/qualifiers and was
+used for host-unit preparation on November23. No C-source compile or normal
+verifier rejection is inferred from this extractor error. Full failures are
+retained in source-results/W2-1546 before retrying any output.
+
+The active todo rules45--57 explicitly allow correcting experiment tools
+for observed failures while freezing image/kernel/Native and settings.
+Updating only the existing host units target to its already committed
+correctness fix is therefore planned through the existing toolchain command,
+with no new compiler-source edit or performance tuning. The prior lane note
+calling every producer tool frozen was too broad. Existing Ninja dry-run
+shows one host CXX object/link and the existing libbpf make check, with no
+image/kernel/Native target. Exact command: units-refresh.json.
