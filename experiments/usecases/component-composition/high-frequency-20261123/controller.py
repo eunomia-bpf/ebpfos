@@ -6,6 +6,8 @@ No C compilation, program rewriting or product loader changes occur here.
 """
 import argparse
 import ctypes as C
+import csv
+import gzip
 import json
 import os
 import signal
@@ -55,6 +57,26 @@ def retained_version_plan(programs, loader_pid, version):
         memory_boundary='reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate')
 
 
+def bind_retained_sites(plan, sites, transaction):
+    """Join actual transaction object/ID pairs, never truncated program names."""
+    wanted = {row['program_id'] for row in plan['programs']}
+    bindings = {(Path(load['object']).name, load['program_id'])
+                for function in transaction.get('functions', []) for copy in function.get('copies', [])
+                if (load := copy.get('load')) and load.get('program_id') in wanted}
+    site_rows = []
+    for index, site in enumerate(sites, 1):
+        objects = {Path(name).name for name in site.get('objects', '').split(';')}
+        selected = [(name, identity) for name, identity in sorted(bindings) if name in objects]
+        site_rows.append(dict(id='stored-address-'+str(index), version=plan['version'],
+            callback=site['callback'], storing_function=site['storing_function'],
+            object_field=site['object_field'], providers=['bpf_prog:'+str(identity) for _,identity in selected],
+            unmapped_objects=sorted(objects-{name for name,_ in selected})))
+    plan.update(program_bindings=[dict(object=name,provider='bpf_prog:'+str(identity),program_id=identity)
+                                 for name,identity in sorted(bindings)],
+                stored_address_sites=site_rows, stored_address_sites_complete=False)
+    return plan
+
+
 def retain_version(lib, inventory, loader_pid, version, path):
     """Fork the experiment's FD holder before any bootstrap detach.
 
@@ -95,6 +117,7 @@ def retain_version(lib, inventory, loader_pid, version, path):
                         acquired_before_retirement=True))
                 plan.update(holder_pid=os.getpid(), held_program_refs=refs,
                             acquired_ns=time.monotonic_ns(), release='guest shutdown; no object teardown claimed')
+                plan['holder_rss_bytes']=int(Path('/proc/self/statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')
                 pending=path.with_name(path.name+'.pending-'+str(os.getpid()))
                 pending.write_text(json.dumps(plan, indent=2)+'\n')
                 pending.rename(path)
@@ -278,6 +301,11 @@ def main():
     parser.add_argument('--retain-stored-addresses',action='store_true')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--retention-result',type=Path,default=Path('/output/retained-version.json'))
+    parser.add_argument('--retention-plan',action='store_true',help='host data only, from retained observations')
+    parser.add_argument('--program-inventory',type=Path)
+    parser.add_argument('--loader-pid',type=int)
+    parser.add_argument('--site-inventory',type=Path)
+    parser.add_argument('--transaction',type=Path)
     parser.add_argument('--ready-file',type=Path)
     parser.add_argument('--go-file',type=Path)
     parser.add_argument('--marker',type=Path,default=Path('/sys/kernel/tracing/trace_marker'))
@@ -292,6 +320,21 @@ def main():
             segments=args.switches+1 if args.entry_segments else None,version_record_bytes=C.sizeof(Version),
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
+    elif args.retention_plan:
+        def read_json(path):
+            return json.loads(gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes())
+        result=retained_version_plan(read_json(args.program_inventory),args.loader_pid,args.retained_version)
+        if args.site_inventory and args.transaction:
+            with args.site_inventory.open(newline='') as stream:
+                result=bind_retained_sites(result,list(csv.DictReader(stream)),read_json(args.transaction))
+        result.update(planning_only=True,source_inventory=str(args.program_inventory),source_transaction=str(args.transaction))
+        args.retention_result.write_text(json.dumps(result,indent=2)+'\n')
+        with args.retention_result.with_suffix('.csv').open('w',newline='')as stream:
+            writer=csv.DictWriter(stream,['version','program_id','program','bytes_jited','bytes_memlock','map_ids'],lineterminator='\n')
+            writer.writeheader()
+            for row in result['programs']:writer.writerow(dict(version=args.retained_version,**row))
+        print(json.dumps(dict(version=result['version'],programs=len(result['programs']),
+            bytes_jited=result['bytes_jited'],bytes_memlock=result['bytes_memlock'],planning_only=True)))
     elif args.build_loop:raise SystemExit(build_loop(args))
     else:
         result=entry_segments(args)if args.entry_segments else run(args)
