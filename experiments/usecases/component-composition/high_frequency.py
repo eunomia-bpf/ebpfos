@@ -90,6 +90,7 @@ def produce(tree,sources_dir,out,label=None,estimated_additional_gib=None):
         from runtime.link.image import prepare as prepare_image
         prepare_image(entries,work/'prepared',pack_objects=True,native_image=tree/'inputs/aot.vmlinux')
         result[current]=dict(entries=entries,files=str(work/'prepared/files.json'),
+                           packages={'aot':str(work/'prepared/files.json')},
                            image=str(work/'prepared/image.tsv'),execution_tier='read from actual load receipt',
                            disk=dict(estimated_additional_gib=estimated_additional_gib,
                                volume_before=volume_before._asdict(),volume_after=shutil.disk_usage(out)._asdict(),
@@ -104,6 +105,30 @@ def produce(tree,sources_dir,out,label=None,estimated_additional_gib=None):
     return result
 
 
+def bind_image(tree,out,label,image):
+    """Reuse captured component IR with the selected frozen image's bindings."""
+    from tools.aot.bind_koperations import TargetBindings,prepare as bind
+    from tools.common import file_lock
+    result={}
+    for current in ((label,)if label else('A','B')):
+        source=json.loads((out/('pair-'+current+'.json')).read_text())
+        destination=out/current/image
+        original=json.loads((out/current/'mm/filemap.c/original/prepared/entries.json').read_text())
+        resolver=TargetBindings(tree/('inputs/'+image+'.vmlinux'),
+            census=tree/'compiler/census-unit',ids=tree/'compiler/koperation-ids')
+        bind(source['entries'],resolver,destination,codegen=tree/'compiler/bpf-codegen',
+             original_entries=original,bind_pools=True,jobs=4)
+        with file_lock(out/'pair.lock'):
+            source=json.loads((out/('pair-'+current+'.json')).read_text())
+            source.setdefault('packages',{'aot':source['files']})[image]=str(destination/'files.json')
+            (out/('pair-'+current+'.json')).write_text(json.dumps(source,indent=2)+'\n')
+            pair=json.loads((out/'pair.json').read_text());pair['versions'][current]=source
+            (out/'pair.json').write_text(json.dumps(pair,indent=2)+'\n')
+        result[current]=dict(image=image,files=str(destination/'files.json'),
+            component_source_compilations=0,image_build=False)
+    return result
+
+
 def application_arm(args):
     import importlib
     from experiments.perf.attribution.applications import runtime_dependencies
@@ -114,7 +139,9 @@ def application_arm(args):
     out=args.tree/'raw/usecase-applications'/run;out.mkdir(parents=True,exist_ok=True)
     files={};pair=json.loads((args.out/'pair.json').read_text())
     for label in ('A','B'):
-        files.update({label+'/'+name:Path(path) for name,path in json.loads(Path(pair['versions'][label]['files']).read_text()).items()})
+        version=pair['versions'][label]
+        package=version['packages'][args.image]if'packages'in version else version['files']
+        files.update({label+'/'+name:Path(path) for name,path in json.loads(Path(package).read_text()).items()})
     work=HERE/'high-frequency-20261123'
     files.update({'m10-controller.py':work/'controller.py','m10-probe.py':work/'probe.py','hold.sh':work/'hold.sh',
         'image-link':HOME/'llvm-bpf/bin/image-link','libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
@@ -191,7 +218,7 @@ exit "$status"
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('action',choices=['sources','produce','run'])
+    parser.add_argument('action',choices=['sources','produce','bind','run'])
     parser.add_argument('--image',choices=('native','aot'),default='native')
     parser.add_argument('--arm',choices=('fixed','switch'),default='switch')
     parser.add_argument('--run')
@@ -215,7 +242,9 @@ def main():
             label=args.label,estimated_additional_gib=args.estimated_additional_gib,
             producer_would_run=args.action=='produce',producer_ran=False,compile_ran=False)))
         return
-    result=sources(args.kernel,args.revision,args.out) if args.action=='sources' else produce(args.tree,args.sources,args.out,args.label,args.estimated_additional_gib)
+    result=(sources(args.kernel,args.revision,args.out)if args.action=='sources'else
+            bind_image(args.tree,args.out,args.label,args.image)if args.action=='bind'else
+            produce(args.tree,args.sources,args.out,args.label,args.estimated_additional_gib))
     print(json.dumps(result))
 
 
