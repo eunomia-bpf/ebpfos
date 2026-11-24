@@ -50,7 +50,7 @@ Incomplete loads remain a separate population from stock verifier refusals.
 |---|---|
 | Data and run ordering | prepared |
 | Explicit host loader mode | host build1273 rc0;144 controls1274 pass; guest validation pending |
-| Normal-verifier counts and classes | ext4 Native first pass45 verified/130 rejected/661 incomplete/6 infrastructure; other arms pending |
+| Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5 verified/rejected/incomplete/infrastructure; virtio pending |
 | Verified-tier replacement and rollback | no guest result yet |
 
 ext4-native-first/analysis.md retains the first normal Native result and its
@@ -66,6 +66,12 @@ exactly667 unknown entries with --retry-census and --batch-size20. Its dry
 run returns0; the existing focused census test1328 passes. No new verdict is
 claimed at submission. native-retry20.json retains the exact unchanged
 per-load arguments and the explicit guest-partition change.
+
+ext4-aot-first/ retains the corresponding46 verified/131 rejected/660
+incomplete/5 infrastructure result. Its two guest failures again retain
+600s inactivity and guest OOM evidence. The665 unknown AOT entries use the
+same isolated replay, with no inference that46 versus45 is a kernel-mode
+effect; the retained Native/AOT packages have different entry ABI bindings.
 
 After actual four-command dry-runs returned0,1312–1315 are queued in the
 recorded order behind AOT1306. queued-runs.json gives exact trial/dependency

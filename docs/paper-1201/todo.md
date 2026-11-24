@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY第24项ext4 AOT首轮1313（RQ2/RQ5）：46 verified/131 rejected/660 incomplete/5 infrastructure，共842；46/842=5.46%只是确认下界。guest1/137，512无保留direct verdict伴600s静默、另一guest实际OOM杀python/image_export，逐行/完整logs在upstream-packages-20261124/ext4-aot-first；665未知隔离重放保持所有per-load/镜像参数，只改guest分区20。不能从46 vs45得出模式收益；virtio1314已实际运行，镜像CC/LD/AR0/0/0，verified层发布仍未执行。
+
     VERIFY Native复测1330已提交（item1/item14，RQ2/RQ4/RQ5）：保持原Native2470包/2GiB4CPU/11x30s/10updates；验证program-owner枚举补充后实际holder逐FD采集并继续重复回调条件。与普通verifier并行，不作隔离性能结论，命令在will-20261124/native-held-02-plan.json；所有镜像CC/LD/AR0/0/0，未声称新结果。
 
     VERIFY第24项首轮ext4 Native（RQ2/RQ5）：1312返回45 verified/130 rejected/661 incomplete/6 infrastructure，共842；45/842=5.34%当前确认下界，不能把667未知计拒绝。两个guest分别600s console inactivity丢失最终export、实际guest OOM杀python/image_export；batch/逐行cause及所有日志在upstream-packages-20261124/ext4-native-first。复用既有20-entry隔离方法只重放667未知，6GiB/4vCPU/4loads/60CPU/log15/16MiB/程序字节不变，原512分区记录保留；census_export的--retry-census复用accepted选择逻辑，原focused test通过，六项定义不变。镜像CC/LD/AR0/0/0，尚无verified层替换结果。

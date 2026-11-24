@@ -1,0 +1,278 @@
+[
+  {
+    "object": "object-652.o.gz",
+    "program": "write_end_fn",
+    "function": "write_end_fn",
+    "bodies": 2
+  },
+  {
+    "object": "object-667.o.gz",
+    "program": "blkdev_release",
+    "function": "blkdev_release",
+    "bodies": 1
+  },
+  {
+    "object": "object-675.o.gz",
+    "program": "block_is_partially_uptodate",
+    "function": "block_is_partially_uptodate",
+    "bodies": 1
+  },
+  {
+    "object": "object-679.o.gz",
+    "program": "ext4_iomap_swap_activate",
+    "function": "ext4_iomap_swap_activate",
+    "bodies": 1
+  },
+  {
+    "object": "object-686.o.gz",
+    "program": "generic_error_remove_folio",
+    "function": "generic_error_remove_folio",
+    "bodies": 1
+  },
+  {
+    "object": "object-693.o.gz",
+    "program": "block_is_partially_uptodate",
+    "function": "block_is_partially_uptodate",
+    "bodies": 1
+  },
+  {
+    "object": "object-699.o.gz",
+    "program": "ext4_iomap_swap_activate",
+    "function": "ext4_iomap_swap_activate",
+    "bodies": 1
+  },
+  {
+    "object": "object-704.o.gz",
+    "program": "generic_error_remove_folio",
+    "function": "generic_error_remove_folio",
+    "bodies": 1
+  },
+  {
+    "object": "object-708.o.gz",
+    "program": "ext4_fileattr_get",
+    "function": "ext4_fileattr_get",
+    "bodies": 4
+  },
+  {
+    "object": "object-710.o.gz",
+    "program": "ext4_getattr",
+    "function": "ext4_getattr",
+    "bodies": 7
+  },
+  {
+    "object": "object-721.o.gz",
+    "program": "ext4_unlink",
+    "function": "ext4_unlink",
+    "bodies": 1
+  },
+  {
+    "object": "object-728.o.gz",
+    "program": "generic_read_dir",
+    "function": "generic_read_dir",
+    "bodies": 1
+  },
+  {
+    "object": "object-730.o.gz",
+    "program": "ext4_encrypted_get_link",
+    "function": "ext4_encrypted_get_link",
+    "bodies": 2
+  },
+  {
+    "object": "object-731.o.gz",
+    "program": "ext4_encrypted_symlink_getattr",
+    "function": "ext4_encrypted_symlink_getattr",
+    "bodies": 8
+  },
+  {
+    "object": "object-734.o.gz",
+    "program": "ext4_fh_to_dentry",
+    "function": "ext4_fh_to_dentry",
+    "bodies": 2
+  },
+  {
+    "object": "object-735.o.gz",
+    "program": "ext4_fh_to_parent",
+    "function": "ext4_fh_to_parent",
+    "bodies": 2
+  },
+  {
+    "object": "object-738.o.gz",
+    "program": "generic_encode_ino32_fh",
+    "function": "generic_encode_ino32_fh",
+    "bodies": 1
+  },
+  {
+    "object": "object-739.o.gz",
+    "program": "ext4_getattr",
+    "function": "ext4_getattr",
+    "bodies": 7
+  },
+  {
+    "object": "object-742.o.gz",
+    "program": "simple_get_link",
+    "function": "simple_get_link",
+    "bodies": 1
+  },
+  {
+    "object": "object-745.o.gz",
+    "program": "ext4_file_getattr",
+    "function": "ext4_file_getattr",
+    "bodies": 8
+  },
+  {
+    "object": "object-746.o.gz",
+    "program": "ext4_fileattr_get",
+    "function": "ext4_fileattr_get",
+    "bodies": 4
+  },
+  {
+    "object": "object-771.o.gz",
+    "program": "block_is_partially_uptodate",
+    "function": "block_is_partially_uptodate",
+    "bodies": 1
+  },
+  {
+    "object": "object-773.o.gz",
+    "program": "ext4_iomap_swap_activate",
+    "function": "ext4_iomap_swap_activate",
+    "bodies": 1
+  },
+  {
+    "object": "object-782.o.gz",
+    "program": "generic_error_remove_folio",
+    "function": "generic_error_remove_folio",
+    "bodies": 1
+  },
+  {
+    "object": "object-783.o.gz",
+    "program": "ext4_mb_seq_groups_next",
+    "function": "ext4_mb_seq_groups_next",
+    "bodies": 1
+  },
+  {
+    "object": "object-785.o.gz",
+    "program": "ext4_mb_seq_groups_start",
+    "function": "ext4_mb_seq_groups_start",
+    "bodies": 1
+  },
+  {
+    "object": "object-786.o.gz",
+    "program": "ext4_mb_seq_groups_stop",
+    "function": "ext4_mb_seq_groups_stop",
+    "bodies": 1
+  },
+  {
+    "object": "object-787.o.gz",
+    "program": "ext4_mb_seq_structs_summary_next",
+    "function": "ext4_mb_seq_structs_summary_next",
+    "bodies": 1
+  },
+  {
+    "object": "object-789.o.gz",
+    "program": "ext4_mb_seq_structs_summary_start",
+    "function": "ext4_mb_seq_structs_summary_start",
+    "bodies": 1
+  },
+  {
+    "object": "object-790.o.gz",
+    "program": "ext4_mb_seq_structs_summary_stop",
+    "function": "ext4_mb_seq_structs_summary_stop",
+    "bodies": 1
+  },
+  {
+    "object": "object-791.o.gz",
+    "program": "ext4_sb_release",
+    "function": "ext4_sb_release",
+    "bodies": 2
+  },
+  {
+    "object": "object-794.o.gz",
+    "program": "ext4_dirty_inode",
+    "function": "ext4_dirty_inode",
+    "bodies": 1
+  },
+  {
+    "object": "object-795.o.gz",
+    "program": "ext4_drop_inode",
+    "function": "ext4_drop_inode",
+    "bodies": 2
+  },
+  {
+    "object": "object-801.o.gz",
+    "program": "ext4_shutdown",
+    "function": "ext4_shutdown",
+    "bodies": 1
+  },
+  {
+    "object": "object-806.o.gz",
+    "program": "ext4_getattr",
+    "function": "ext4_getattr",
+    "bodies": 7
+  },
+  {
+    "object": "object-810.o.gz",
+    "program": "ext4_getattr",
+    "function": "ext4_getattr",
+    "bodies": 7
+  },
+  {
+    "object": "object-813.o.gz",
+    "program": "ext4_xattr_hurd_get",
+    "function": "ext4_xattr_hurd_get",
+    "bodies": 1
+  },
+  {
+    "object": "object-814.o.gz",
+    "program": "ext4_xattr_hurd_list",
+    "function": "ext4_xattr_hurd_list",
+    "bodies": 1
+  },
+  {
+    "object": "object-815.o.gz",
+    "program": "ext4_xattr_hurd_set",
+    "function": "ext4_xattr_hurd_set",
+    "bodies": 1
+  },
+  {
+    "object": "object-816.o.gz",
+    "program": "ext4_xattr_trusted_get",
+    "function": "ext4_xattr_trusted_get",
+    "bodies": 1
+  },
+  {
+    "object": "object-818.o.gz",
+    "program": "ext4_xattr_trusted_set",
+    "function": "ext4_xattr_trusted_set",
+    "bodies": 1
+  },
+  {
+    "object": "object-819.o.gz",
+    "program": "ext4_xattr_user_get",
+    "function": "ext4_xattr_user_get",
+    "bodies": 1
+  },
+  {
+    "object": "object-820.o.gz",
+    "program": "ext4_xattr_user_list",
+    "function": "ext4_xattr_user_list",
+    "bodies": 1
+  },
+  {
+    "object": "object-821.o.gz",
+    "program": "ext4_xattr_user_set",
+    "function": "ext4_xattr_user_set",
+    "bodies": 1
+  },
+  {
+    "object": "object-836.o.gz",
+    "program": "noop_fsync",
+    "function": "noop_fsync",
+    "bodies": 1
+  },
+  {
+    "object": "object-837.o.gz",
+    "program": "ramfs_mmu_get_unmapped_area",
+    "function": "ramfs_mmu_get_unmapped_area",
+    "bodies": 1
+  }
+]

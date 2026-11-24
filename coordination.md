@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY第24项ext4 AOT首轮1313（RQ2/RQ5）：842条=46 verified/131 rejected/660 incomplete/5 infrastructure，confirmed5.46%仅当前下界；guest rc1/137、batch000 512无direct结果且600s静默、batch001 kernel实际OOM证据完整保留。665未知继续同样20-entry分区隔离，6GiB/4CPU/4loads/60CPU/log15/16MiB、代码及镜像不变；不把46 vs45解释为隔离kernel模式收益。结果在upstream-packages-20261124/ext4-aot-first，virtio1314已开始，镜像CC/LD/AR0/0/0、未有verified层发布结论。
+
 VERIFY Native复测1330（RQ2/RQ4/RQ5）已实际CLI/shell dry-run0后入既有KVM组：相同Native2470、2GiB/4CPU/11x30s/10updates，读取新增global program-owner fdinfo并继续重复回调条件，不新增组件/image编译。与普通census并行，提交时available21GiB，额外guest2GiB；不作隔离性能结论。命令在will-20261124/native-held-02-plan.json，CC/LD/AR0/0/0，当前无回执结论。
 
 VERIFY第24项Native未知重放1329/trial1795521923910752908已dry-run0并after1315：只选原667 unknown，20-entry guest分区，输入程序、镜像、6GiB/4vCPU/4loads/60CPU/log15/16MiB不变，原45/130 verdict与失败原始记录均保留。1326因host缺pytest未运行断言，1327安装host-only pytest后1328既有focused census test实际1 passed；没有改六项测量定义/重编镜像。精确命令在upstream-packages-20261124/native-retry20.json，尚无新verdict。
