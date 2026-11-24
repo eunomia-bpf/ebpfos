@@ -153,6 +153,7 @@ def main():
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--disk',type=Path)
     parser.add_argument('--out',type=Path)
+    parser.add_argument('--quiet-lock',type=Path,help='hold the shared lane quiet marker for this timed cohort')
     parser.add_argument('--image',choices=('native','aot'),default='native')
     parser.add_argument('--pairs',type=int,default=10)
     parser.add_argument('--one',action='store_true')
@@ -198,4 +199,9 @@ def main():
                 raise RuntimeError('guest compilation failed; raw retained: '+str(out))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    if '--guest' in sys.argv:main()
+    else:
+        root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root))
+        from tools.common import quiet_main
+        quiet_main(main)

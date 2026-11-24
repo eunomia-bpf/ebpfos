@@ -275,3 +275,7 @@
 - USECASE 11-23 13:40Z，item1 virtio实测差异完成：2324 Native/2325 AOT各10对，40臂全rc0、20对clean，20次upstream各96/96 entry与6/6ops、trusted101、pipeline/pub/rest error0；40臂各4000键匹配，HTTP字节/连接0错，全部upstream有30s live和回滚后继续请求。选定HTTP吞吐paired median upstream/image Native0.982530/AOT0.994968，p99比1.030183/0.992977；Redis吞吐0.984461/0.989753。发布syscall wall中位Native17765.3215ms/AOT52.595ms，close0.006/0.007ms，不等于全CPU暂停；完整切换窗口selected响应gap中位237.8863/219.3717ms含cold/暖场，独立暂停unknown。报告experiments/final-real-applications/virtio-ten-pairs-20261123，全部40臂/20pair/原tx、host/memory均保留；不宣称gain，5项调用面限制明确。下一步恢复2308和ext4运行，paper不动。
 
 USECASE item8 18:52补充：原四臂2356–59 trace_fmt/variadic失败保留。观察器统一用冻结bpf_trace_vprintk定参API保留相同event/version/task/PID/TGID/pipe字段，明确启用已有bpf_trace_printk事件；切换周期/内存/探针/trace ring均不变。2398/2399 A/B各2根生产成功，实际包/源码/日志在high-frequency-20261123/vprintk-producer；Native/AOT fixed2401/2402已dry-run后低优先级排队，实际load/非空记录仍待，未声称2000cycles或mixed0。
+
+## 11-24 19:32 will 双 lane 接续
+
+VERIFY 继续 case3 timed40、item26 triple120、退役重复、W1、item21；case2 agent loop、case5、W2/W3 已交 USECASE，不在 VERIFY 队列重复提交。两条计时 runner 及 case3 已接明确 quiet.lock 参数：cohort CLI 开始创建 /workspaces/.agent-state/coordinator/quiet.lock，正常/异常结束清除，dry-run 不创建；USECASE 在它存在时不启动 guest/重宿主任务。计时启动前读取实际运行状态，已在跑的功能任务先结束。当前新 case3 timed 仍为0，1400尚在组件发现，不能把其运行中当作计时已开始；1357/1409仍在真实加载/捕获阶段，上一1356同协议耗时约57分钟，未据运行较久直接判卡死。镜像/Native/参数/论文不改。

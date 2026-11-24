@@ -732,6 +732,7 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
+    parser.add_argument('--quiet-lock',type=Path,help='hold the shared lane quiet marker for this timed cohort')
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
     parser.add_argument('--loop-mode', choices=('shared', 'process','workloads'), default='process',
         help='global text publication, ROS2 process scope, or one cgroup shared by all measured workloads')
@@ -883,4 +884,5 @@ echo CASE_REALTIME_END > /dev/console
 
 
 if __name__ == '__main__':
-    main()
+    from tools.common import quiet_main
+    quiet_main(main)

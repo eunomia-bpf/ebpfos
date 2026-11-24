@@ -368,6 +368,33 @@ def file_lock(path, operation=None):
         yield stream
 
 
+def quiet_main(main):
+    """Own the requested lane-coordination marker for one timed invocation."""
+    import argparse
+    import signal
+    import sys
+    parser=argparse.ArgumentParser(add_help=False)
+    parser.add_argument('--quiet-lock',type=Path)
+    options,_=parser.parse_known_args()
+    if options.quiet_lock is None or '--dry-run' in sys.argv or '--help' in sys.argv:
+        return main()
+    path=options.quiet_lock
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('x')as stream:
+        json.dump(dict(pid=os.getpid(),program=sys.argv[0],started_utc=time.strftime(
+            '%Y-%m-%dT%H:%M:%SZ',time.gmtime())),stream)
+        stream.write('\n')
+    previous=signal.getsignal(signal.SIGTERM)
+    def terminate(number,frame):
+        raise SystemExit(128+number)
+    signal.signal(signal.SIGTERM,terminate)
+    try:
+        return main()
+    finally:
+        path.unlink(missing_ok=True)
+        signal.signal(signal.SIGTERM,previous)
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)

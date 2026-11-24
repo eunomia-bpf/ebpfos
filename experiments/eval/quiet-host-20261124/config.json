@@ -32,9 +32,11 @@
         "0-3",
         "--pin-vcpus",
         "--stock-kernel",
-        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
+        "--quiet-lock",
+        "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": 0,
+      "dry_run_returncode": null,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -71,9 +73,11 @@
         "0-3",
         "--pin-vcpus",
         "--stock-kernel",
-        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
+        "--quiet-lock",
+        "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": 0,
+      "dry_run_returncode": null,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -110,9 +114,11 @@
         "0-3",
         "--pin-vcpus",
         "--stock-kernel",
-        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
+        "--quiet-lock",
+        "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": 0,
+      "dry_run_returncode": null,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -140,9 +146,11 @@
         "--stock-kernel",
         "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
         "--stock-module",
-        "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko"
+        "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko",
+        "--quiet-lock",
+        "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": 0,
+      "dry_run_returncode": null,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -233,5 +241,7 @@
     "image_CC": 0,
     "image_LD": 0,
     "image_AR": 0
-  }
+  },
+  "shared_lane_protocol": "Coordinator19:32: VERIFY owns quiet.lock from timed CLI entry to exit (including cleanup); USECASE starts no guest and no heavy host work while it exists. Inspect actual running jobs before the timed invocation; no automatic queue policy is added.",
+  "lane_assignment": "VERIFY: case3 timed arms, item26 triples, retirement, W1, item21. USECASE: case2 agent loop, case5, W2/W3."
 }

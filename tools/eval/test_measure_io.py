@@ -282,6 +282,23 @@ class MeasurementIOAssertions:
         from types import SimpleNamespace
         from runtime.link.components import Components
         from runtime.measure import host_contention
+        from tools.common import quiet_main
+        with tempfile.TemporaryDirectory()as directory:
+            lock=Path(directory)/'quiet.lock'
+            def cohort():
+                self.assertTrue(lock.is_file())
+                self.assertEqual(json.loads(lock.read_text())['pid'],__import__('os').getpid())
+                return 7
+            def failed_cohort():
+                raise RuntimeError('cohort failed')
+            with patch.object(sys,'argv',['timed','--quiet-lock',str(lock)]):
+                self.assertEqual(quiet_main(cohort),7)
+                self.assertFalse(lock.exists())
+                with self.assertRaisesRegex(RuntimeError,'cohort failed'):
+                    quiet_main(failed_cohort)
+                self.assertFalse(lock.exists())
+            with patch.object(sys,'argv',['timed','--quiet-lock',str(lock),'--dry-run']):
+                quiet_main(lambda:self.assertFalse(lock.exists()))
         # Retain a large immutable checkpoint with exact bytes while keeping
         # its copy compressed in the guest. All proc/bpftool reads are fixtures.
         with tempfile.TemporaryDirectory() as directory:

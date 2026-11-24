@@ -516,6 +516,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--run',required=True)
+    parser.add_argument('--quiet-lock',type=Path,help='hold the shared lane quiet marker for this timed cohort')
     parser.add_argument('--pairs',type=int,default=10)
     parser.add_argument('--single-image',choices=('native','aot'),
                         help='measure one installed image slot for each repetition; report arms, no paired ratio')
@@ -726,4 +727,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from tools.common import quiet_main
+    quiet_main(main)
