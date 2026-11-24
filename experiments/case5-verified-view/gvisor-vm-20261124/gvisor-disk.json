@@ -1,0 +1,176 @@
+{
+ "source": "https://storage.googleapis.com/gvisor/releases/release/20261123.0/x86_64/gvisor.tar.bz2",
+ "sha512": "e8c791b4a9aa2f3a1a5b6ff0245ba6ef83eefae7465b360b08328443ed8cd96488a0d8141ec30b9c5e9e36c4639566e681db908f6b353a800581275a1f3f62ad",
+ "sha512_published": "e8c791b4a9aa2f3a1a5b6ff0245ba6ef83eefae7465b360b08328443ed8cd96488a0d8141ec30b9c5e9e36c4639566e681db908f6b353a800581275a1f3f62ad",
+ "runsc_version": "runsc version release-20261123.0\nspec: 1.2.1",
+ "disk": "/workspaces/.agent-state/assistant-sub/GVISOR/gvisor-disk.raw",
+ "files": {
+  "bundle/config.json": 2443,
+  "gvisor-bin/checkpointgofer": 48801218,
+  "gvisor-bin/gvisor-proc-umounter": 1280,
+  "gvisor-bin/gvisor-sentry-prewarmer": 1752,
+  "gvisor-bin/gvisor_sentry": 55598976,
+  "gvisor-bin/runsc-fd-parking": 1320,
+  "gvisor-bin/runsc-metric-server": 21700770,
+  "gvisor-bin/runsc-netgofer": 18679210,
+  "runsc": 19561579
+ },
+ "bundle": {
+  "ociVersion": "1.0.0",
+  "process": {
+   "terminal": false,
+   "user": {
+    "uid": 0,
+    "gid": 0
+   },
+   "args": [
+    "nginx",
+    "-p",
+    "/tmp/nginx/",
+    "-c",
+    "/tmp/nginx/nginx.conf",
+    "-g",
+    "daemon off;"
+   ],
+   "env": [
+    "PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin"
+   ],
+   "cwd": "/",
+   "capabilities": {
+    "bounding": [
+     "CAP_CHOWN",
+     "CAP_DAC_OVERRIDE",
+     "CAP_FOWNER",
+     "CAP_FSETID",
+     "CAP_KILL",
+     "CAP_SETGID",
+     "CAP_SETUID",
+     "CAP_SETPCAP",
+     "CAP_NET_BIND_SERVICE",
+     "CAP_NET_RAW",
+     "CAP_SYS_CHROOT",
+     "CAP_MKNOD",
+     "CAP_AUDIT_WRITE",
+     "CAP_SETFCAP",
+     "CAP_SYS_RESOURCE"
+    ],
+    "effective": [
+     "CAP_CHOWN",
+     "CAP_DAC_OVERRIDE",
+     "CAP_FOWNER",
+     "CAP_FSETID",
+     "CAP_KILL",
+     "CAP_SETGID",
+     "CAP_SETUID",
+     "CAP_SETPCAP",
+     "CAP_NET_BIND_SERVICE",
+     "CAP_NET_RAW",
+     "CAP_SYS_CHROOT",
+     "CAP_MKNOD",
+     "CAP_AUDIT_WRITE",
+     "CAP_SETFCAP",
+     "CAP_SYS_RESOURCE"
+    ],
+    "permitted": [
+     "CAP_CHOWN",
+     "CAP_DAC_OVERRIDE",
+     "CAP_FOWNER",
+     "CAP_FSETID",
+     "CAP_KILL",
+     "CAP_SETGID",
+     "CAP_SETUID",
+     "CAP_SETPCAP",
+     "CAP_NET_BIND_SERVICE",
+     "CAP_NET_RAW",
+     "CAP_SYS_CHROOT",
+     "CAP_MKNOD",
+     "CAP_AUDIT_WRITE",
+     "CAP_SETFCAP",
+     "CAP_SYS_RESOURCE"
+    ]
+   },
+   "rlimits": [
+    {
+     "type": "RLIMIT_NOFILE",
+     "hard": 4096,
+     "soft": 1024
+    }
+   ],
+   "noNewPrivileges": false
+  },
+  "root": {
+   "path": "/",
+   "readonly": false
+  },
+  "hostname": "case5-gvisor",
+  "mounts": [
+   {
+    "destination": "/proc",
+    "type": "proc",
+    "source": "proc"
+   },
+   {
+    "destination": "/dev",
+    "type": "tmpfs",
+    "source": "tmpfs",
+    "options": [
+     "nosuid",
+     "strictatime",
+     "mode=755",
+     "size=65536k"
+    ]
+   },
+   {
+    "destination": "/dev/pts",
+    "type": "devpts",
+    "source": "devpts",
+    "options": [
+     "nosuid",
+     "noexec",
+     "newinstance",
+     "ptmxmode=0666",
+     "mode=0620"
+    ]
+   },
+   {
+    "destination": "/dev/shm",
+    "type": "tmpfs",
+    "source": "shm",
+    "options": [
+     "nosuid",
+     "noexec",
+     "nodev",
+     "mode=1777",
+     "size=65536k"
+    ]
+   },
+   {
+    "destination": "/sys",
+    "type": "sysfs",
+    "source": "sysfs",
+    "options": [
+     "nosuid",
+     "noexec",
+     "nodev",
+     "ro"
+    ]
+   }
+  ],
+  "linux": {
+   "namespaces": [
+    {
+     "type": "pid"
+    },
+    {
+     "type": "ipc"
+    },
+    {
+     "type": "uts"
+    },
+    {
+     "type": "mount"
+    }
+   ]
+  }
+ }
+}
