@@ -159,3 +159,7 @@ obligation stays open for unknown IR, frames, callbacks and coherent state.
 A provider still reachable from a site must not be marked physically
 retired just because a holder protects it; the holder postpones reclamation.
 The checker is report-only and does not attach to any product pipeline.
+
+## will execution preparation, 11-24
+
+The coordinator06:50 instruction moves these runs to will while phobos is offline. The paths and order are in ../will-20261124/run-plan.json. Its optional --callback-witness now creates ten1MiB files under the upstream policy before the first upstream timed segment begins, keeping the FDs across rollback. The guest supervisor resumes100 buffered writes/fdatasync calls only after wait(loader_pid) completes. These100 I/O calls are triggers, never100 claimed callback executions. Constructor JIT return probes fetch the actual callback field using the image BTF offsets; filtered workqueue queue/start/end and raw queue/worker probes record private callback addresses. Missing probes, lossy traces or an unjoined inode keep the witness open. The unchanged11x30s segments/10 policy updates precede the post-loader diagnostic. Current code is host preparation pending the restored image; no new guest success is claimed.

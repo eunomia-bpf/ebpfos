@@ -567,6 +567,7 @@ def segmented_publication_script(a,captures=None):
         (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else''))
     if getattr(a,'retain_stored_addresses',False):
         control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
+    if getattr(a,'callback_witness',False):control+=' --callback-witness'
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
@@ -589,7 +590,17 @@ $bb touch /output/segment-workloads-ready
 wait "$loader_pid"
 echo $? > /output/segment-loader.rc
 kill "$monitor_pid" "$tail_pid" 2>/dev/null
-'''+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+('''wait "$segment_build_pid"
+'''+('''# The original image-link and segment controller have both exited.
+if [ -e /output/callback-witness/ready.json ]; then
+ echo "CS2_CALLBACK_POST_LOADER $(/bin/busybox cat /proc/uptime)" > /dev/console
+ $bb touch /output/callback-witness/go
+ while [ ! -e /output/callback-witness/done.json ]; do
+  callback_pid=$(/usr/bin/python3.12 -c 'import json; print(json.load(open("/output/callback-witness/ready.json"))["pid"])')
+  kill -0 "$callback_pid" 2>/dev/null || break
+  $bb sleep .05
+ done
+fi
+'''if getattr(a,'callback_witness',False)else'')+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+('''wait "$segment_build_pid"
 echo $? > /output/segment-build-loop.rc
 kill -INT "$segment_pg_pid"
 wait "$segment_pg_pid"
@@ -662,11 +673,18 @@ done
         captures=None
         if getattr(a,'capture_loader',False):
             from experiments.perf.attribution.applications import loader_capture_command
+            callback_offsets=None
+            if getattr(a,'callback_witness',False):
+                from tools.aot.tasks import struct_members
+                offsets=struct_members(a.tree/'inputs'/(a.image+'.vmlinux'),
+                    dict(ext4_inode_info=['vfs_inode','i_rsv_conversion_work'],work_struct=['func']))
+                work=offsets['ext4_inode_info.i_rsv_conversion_work']-offsets['ext4_inode_info.vfs_inode']
+                callback_offsets=dict(work=work,function=work+offsets['work_struct.func'])
             captures={moment:loader_capture_command(a.package.parent.name,a.image,a.run,moment,
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
                 '$1-$2' if moment=='live' else '$round-$rule',
                 jit_programs=getattr(a,'capture_jit_program',()),
-                release_trace_offset=getattr(a,'capture_release_trace_offset',None))
+                release_trace_offset=getattr(a,'capture_release_trace_offset',None),callback_offsets=callback_offsets)
                 for moment in ('before','live','rollback')}
         if getattr(a,'within_boot_switches',0):
             setup=segment_build_setup(a)if a.build_data_disk else''
@@ -841,6 +859,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
     parser.add_argument('--retain-stored-addresses',action='store_true',help='experiment-side program FD holder survives rollback until guest shutdown')
+    parser.add_argument('--callback-witness',action='store_true',help='keep upstream-created inodes and write after the original loader exits; separate untimed diagnostic')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')

@@ -12,6 +12,7 @@ import json
 import os
 import signal
 import subprocess
+import sys
 from pathlib import Path
 import time
 
@@ -184,6 +185,7 @@ def entry_segments(args):
         if args.go_file:
             while not args.go_file.exists():time.sleep(.01)
         transitions=[];selections=[];current=0
+        callback_child=None
         for index in range(args.switches+1):
             selected=index%2;variant='upstream'if selected else'image'
             if index:
@@ -194,6 +196,18 @@ def entry_segments(args):
             epoch=C.c_uint64();count=C.c_uint32();detached=C.c_uint32();policy=C.c_uint32()
             rc=lib.rt_component_rule_info(link,C.byref(epoch),C.byref(count),C.byref(detached),C.byref(policy))
             selections.append(dict(segment=index,variant=variant,returncode=rc,epoch=epoch.value,versions=count.value,detached=detached.value,policy_program_id=policy.value))
+            if args.callback_witness and selected and callback_child is None:
+                # Create and keep the inode while the upstream constructor is
+                # selected. Setup is outside the unchanged timed segment.
+                callback_child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),
+                    '--callback-workload','--callback-root',str(args.callback_root),
+                    '--callback-output',str(args.callback_output)],close_fds=True)
+                ready=args.callback_output/'ready.json'
+                while not ready.exists():
+                    if callback_child.poll() is not None:
+                        raise RuntimeError('callback workload exited before keeping its inodes')
+                    time.sleep(.01)
+                result['callback_workload']=json.loads(ready.read_text())
             emit('begin',index,variant)
             time.sleep(args.segment_seconds)
             emit('end',index,variant)
@@ -208,6 +222,42 @@ def entry_segments(args):
         for fd in reversed(opened):os.close(fd)
         args.result.write_text(json.dumps(result,indent=2)+'\n')
         marker.close()
+
+
+def callback_workload(args):
+    """Keep upstream-created files, then write only after the loader has exited.
+
+    File I/O is a trigger, not evidence that rsv work actually ran. The existing
+    trace/JIT observations supply that evidence or leave the witness open.
+    """
+    args.callback_output.mkdir(parents=True,exist_ok=True)
+    args.callback_root.mkdir(parents=True,exist_ok=True)
+    fds=[];rows=[]
+    try:
+        for index in range(10):
+            path=args.callback_root/('kept-'+str(index))
+            fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_RDWR,0o600);fds.append(fd)
+            os.posix_fallocate(fd,0,1024*1024)
+            info=os.fstat(fd)
+            rows.append(dict(path=str(path),fd=fd,inode=info.st_ino,device=info.st_dev))
+        ready=dict(pid=os.getpid(),created_ns=time.monotonic_ns(),files=rows,
+            lifetime='FDs remain open through all post-loader writes; no callback execution inferred')
+        pending=args.callback_output/'ready.pending'
+        pending.write_text(json.dumps(ready,indent=2)+'\n');pending.rename(args.callback_output/'ready.json')
+        while not (args.callback_output/'go').exists():time.sleep(.01)
+        with (args.callback_output/'writes.jsonl').open('w') as log:
+            for round_ in range(10):
+                for row,fd in zip(rows,fds):
+                    begin=time.monotonic_ns()
+                    size=os.pwrite(fd,bytes([65+round_])*4096,round_*4096)
+                    os.fdatasync(fd)
+                    log.write(json.dumps(dict(round=round_,inode=row['inode'],device=row['device'],
+                        begin_ns=begin,end_ns=time.monotonic_ns(),bytes=size))+'\n');log.flush()
+        (args.callback_output/'done.json').write_text(json.dumps(dict(
+            pid=os.getpid(),completed_ns=time.monotonic_ns(),writes=100,
+            scope='100 file writes; qualifying callback count comes only from trace joins'))+'\n')
+    finally:
+        for fd in fds:os.close(fd)
 
 
 def build_loop(args):
@@ -294,6 +344,10 @@ def main():
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--entry-segments',action='store_true')
     parser.add_argument('--build-loop',action='store_true')
+    parser.add_argument('--callback-witness',action='store_true')
+    parser.add_argument('--callback-workload',action='store_true')
+    parser.add_argument('--callback-root',type=Path,default=Path('/tmp/nginx/html/retirement'))
+    parser.add_argument('--callback-output',type=Path,default=Path('/output/callback-witness'))
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--switches',type=int,default=10)
     parser.add_argument('--segment-seconds',type=float,default=30)
@@ -335,6 +389,7 @@ def main():
             for row in result['programs']:writer.writerow(dict(version=args.retained_version,**row))
         print(json.dumps(dict(version=result['version'],programs=len(result['programs']),
             bytes_jited=result['bytes_jited'],bytes_memlock=result['bytes_memlock'],planning_only=True)))
+    elif args.callback_workload:callback_workload(args)
     elif args.build_loop:raise SystemExit(build_loop(args))
     else:
         result=entry_segments(args)if args.entry_segments else run(args)

@@ -93,6 +93,39 @@ def controls(out, *, reader=None, checker=None):
         dict(id=2,name='other-version',pids=[dict(pid=11)],bytes_jited=500,bytes_memlock=4096)],10,'candidate')
     assert len(plan['programs']) == 1 and plan['bytes_jited'] == 100 and plan['bytes_memlock'] == 4096
     rows.append(dict(case='holder-version-id-and-memory', result='pass', detail='distinct program IDs counted once; other loader excluded'))
+    # Exercise only the userspace witness. Host files cannot establish that
+    # the frozen guest dispatched a private callback or retained BPF code.
+    import time
+    witness=out/'callback-workload'
+    child=subprocess.Popen([sys.executable,holder.__file__,'--callback-workload',
+        '--callback-root',str(witness/'files'),'--callback-output',str(witness/'records')])
+    try:
+        ready=witness/'records/ready.json'
+        deadline=time.monotonic()+10
+        while not ready.exists() and child.poll() is None and time.monotonic()<deadline:time.sleep(.01)
+        record=json.loads(ready.read_text())
+        assert len(record['files'])==10 and not (witness/'records/writes.jsonl').exists()
+        for file in record['files']:
+            assert Path('/proc/'+str(child.pid)+'/fd/'+str(file['fd'])).stat().st_ino==file['inode']
+        (witness/'records/go').touch()
+        assert child.wait(timeout=10)==0
+        writes=[json.loads(line) for line in (witness/'records/writes.jsonl').read_text().splitlines()]
+        assert len(writes)==100 and all(row['bytes']==4096 for row in writes)
+        assert {row['inode'] for row in writes}=={row['inode'] for row in record['files']}
+        rows.append(dict(case='callback-workload-held-inodes',result='pass',
+            detail='10 original open inodes and100 post-barrier writes; host diagnostic only, no callback execution inferred'))
+    finally:
+        if child.poll() is None:child.terminate();child.wait()
+    from types import SimpleNamespace
+    network=import_module('experiments.perf.driver-upgrade.network')
+    script=network.segmented_publication_script(SimpleNamespace(segment_seconds=30,
+        within_boot_switches=10,build_data_disk=None,retain_stored_addresses=True,
+        retained_version='candidate',callback_witness=True))
+    assert script.index('wait "$loader_pid"')<script.index('touch /output/callback-witness/go')
+    shell=out/'callback-segments.sh';shell.write_text(script)
+    subprocess.run(['sh','-n',str(shell)],check=True)
+    rows.append(dict(case='callback-post-loader-barrier',result='pass',
+        detail='post-rollback I/O follows the original loader exit; shell syntax valid; timed segment settings unchanged'))
 
     # Each mutation represents a distinct unsatisfied premise, not a linter.
     cases = [

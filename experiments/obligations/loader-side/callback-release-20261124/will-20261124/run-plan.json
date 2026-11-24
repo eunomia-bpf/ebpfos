@@ -37,7 +37,8 @@
     "ext4_destroy_inode",
     "--capture-release-trace-offset",
     "72",
-    "--retain-stored-addresses"
+    "--retain-stored-addresses",
+    "--callback-witness"
   ],
   "native_retirement": [
     "--run",

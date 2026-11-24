@@ -14,7 +14,7 @@ def trace_lossless(statistics):
 
 
 def guest_loader_capture(output, moment, bpftool, transaction=None, *,
-                         jit_programs=(), release_trace_offset=None):
+                         jit_programs=(), release_trace_offset=None, callback_offsets=None):
     """Read the frozen guest interfaces; missing inventories remain partial."""
     import csv,shutil
     from concurrent.futures import ThreadPoolExecutor
@@ -106,6 +106,7 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         except OSError as error:observations.append(dict(trace_reader_error=str(error)))
         records.append(command('release-trace.json',value=json.dumps(observations).encode()))
         print('LOADER_RELEASE_TRACE\t'+json.dumps(observations),flush=True)
+    exported_functions=[]
     if jit_programs:
         # bpftool may print the full BTF name while older program-info
         # interfaces expose only the fixed-size name prefix. Keep both forms.
@@ -135,10 +136,56 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                     errors.append(dict(operation='jit_export_names',error=str(error)))
             result=dict(moment=moment,program_id=row['id'],program_name=row.get('name'),
                         functions=exports,errors=errors)
+            exported_functions.extend(exports)
             records.append(command('jit/'+str(row['id'])+'-functions.json',value=json.dumps(result).encode()))
             print('LOADER_JIT_FUNCTIONS\t'+json.dumps(result),flush=True)
         with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
             list(pool.map(jit_program,[row for row in programs if row.get('name') in wanted]))
+    if moment=='live' and callback_offsets:
+        trace=Path('/sys/kernel/tracing');observations=[]
+        callbacks=sorted({row['address'] for row in exported_functions
+                          if row['function']=='ext4_end_io_rsv_work'})
+        for row in exported_functions:
+            if row['function']!='ext4_alloc_inode':continue
+            event='inode_'+str(row['program_id'])+'_'+str(row['address'])
+            displacement=callback_offsets['function']
+            definition=(f'r:usecase_callback/{event} 0x{row["address"]:x} '
+                        f'inode=$retval:x64 callback={displacement:+d}($retval):x64\n')
+            try:
+                with (trace/'kprobe_events').open('a')as stream:stream.write(definition)
+                (trace/'events/usecase_callback'/event/'enable').write_text('1\n')
+                observations.append(dict(definition=definition,error=None))
+            except OSError as error:observations.append(dict(definition=definition,error=str(error)))
+        member=callback_offsets['function']-callback_offsets['work']
+        for event,symbol,argument in [('queue','__queue_work',3),('execute','process_one_work',2)]:
+            definition=(f'p:usecase_callback/{event} {symbol} work=$arg{argument}:x64 '
+                        f'callback=+{member}($arg{argument}):x64\n')
+            try:
+                with (trace/'kprobe_events').open('a')as stream:stream.write(definition)
+                location=trace/'events/usecase_callback'/event
+                if callbacks:
+                    (location/'filter').write_text(' || '.join('callback == '+str(value) for value in callbacks)+'\n')
+                    (location/'enable').write_text('1\n')
+                observations.append(dict(definition=definition,error=None,enabled=bool(callbacks)))
+            except OSError as error:observations.append(dict(definition=definition,error=str(error)))
+        for event in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'):
+            try:
+                location=trace/'events/workqueue'/event
+                # Only known private rsv callbacks. If no address was exported,
+                # record the missing join instead of interpreting silence as zero.
+                if not callbacks:
+                    observations.append(dict(event=event,error='no private rsv callback address exported'));continue
+                (location/'filter').write_text(' || '.join('function == '+str(value) for value in callbacks)+'\n')
+                (location/'enable').write_text('1\n')
+                observations.append(dict(event=event,addresses=callbacks,error=None))
+                records.append(command('callback-trace/'+event+'.format',source=location/'format'))
+            except OSError as error:observations.append(dict(event=event,error=str(error)))
+        try:(trace/'options/sym-addr').write_text('1\n')
+        except OSError as error:observations.append(dict(option='sym-addr',error=str(error)))
+        result=dict(offsets=callback_offsets,observations=observations,callbacks=callbacks,
+                    scope='trace observations only; failed registration or absent constructor join stays open')
+        records.append(command('callback-trace.json',value=json.dumps(result).encode()))
+        print('LOADER_CALLBACK_TRACE\t'+json.dumps(result),flush=True)
     policies={row.get('prog_id') for row in links if row.get('type')=='kernel_rule'}
     maps={identity for row in programs for identity in row.get('map_ids',[])}
     batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])
@@ -961,6 +1008,8 @@ if __name__ == '__main__':
     parser.add_argument('--transaction',type=Path)
     parser.add_argument('--capture-jit-program',action='append',default=[])
     parser.add_argument('--capture-release-trace-offset',type=int)
+    parser.add_argument('--capture-callback-work-offset',type=int)
+    parser.add_argument('--capture-callback-function-offset',type=int)
     parser.add_argument('--guest-jit-details',action='store_true')
     parser.add_argument('--program-id',type=int)
     parser.add_argument('--function-type-id',type=int)
@@ -978,7 +1027,9 @@ if __name__ == '__main__':
     if args.guest_loader_capture:
         if args.dry_run:print(json.dumps(dict(moment=args.moment,report_only=True,guest_reads=False)))
         else:print(json.dumps(guest_loader_capture(args.output,args.moment,args.bpftool,args.transaction,
-            jit_programs=args.capture_jit_program,release_trace_offset=args.capture_release_trace_offset)))
+            jit_programs=args.capture_jit_program,release_trace_offset=args.capture_release_trace_offset,
+            callback_offsets=dict(work=args.capture_callback_work_offset,function=args.capture_callback_function_offset)
+                if args.capture_callback_work_offset is not None else None)))
     elif args.perf_report:
         if args.dry_run:print(json.dumps(dict(report_only=True,guest=False,output=str(args.output))))
         else:

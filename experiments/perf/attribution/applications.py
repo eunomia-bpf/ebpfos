@@ -343,10 +343,13 @@ def loader_capture_files(tree, package, output, scope='global'):
 
 
 def loader_capture_command(label, image, run, moment, transaction, sequence='', *,
-                           jit_programs=(),release_trace_offset=None):
+                           jit_programs=(),release_trace_offset=None,callback_offsets=None):
     root='/output/capture/'+label+'/'+image+'/'+run
     options=''.join(' --capture-jit-program '+shlex.quote(name) for name in jit_programs)
     if release_trace_offset is not None:options+=' --capture-release-trace-offset '+str(release_trace_offset)
+    if callback_offsets:
+        options+=' --capture-callback-work-offset '+str(callback_offsets['work'])
+        options+=' --capture-callback-function-offset '+str(callback_offsets['function'])
     setup=''
     if moment=='live' and release_trace_offset is not None:
         from runtime.measure.native_trace import tracefs_mount
