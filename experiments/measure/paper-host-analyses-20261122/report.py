@@ -259,10 +259,13 @@ def application_results(out, tree, run):
     raw = tree/'raw/attribution'/run
     summary = json.loads((raw/'summary.json').read_text())
     write_csv(out/'results.csv', summary)
-    shutil.copyfile(raw/'pairs.csv', out/'pairs.csv')
+    paired=(raw/'pairs.csv').is_file()
+    records='pairs.csv'if paired else'arms.csv'
+    shutil.copyfile(raw/records,out/records)
+    images=('native','aot')if paired else tuple(sorted({row['image']for row in csv.DictReader((raw/records).open())}))
     memory, host, programs = [], [], []
     for cycle in sorted(raw.glob('cycle*'), key=lambda p: int(p.name[5:])):
-        for arm in ('native', 'aot'):
+        for arm in images:
             folder = cycle/arm
             where = dict(pair=int(cycle.name[5:]), arm=arm)
             for phase in ('before', 'after'):
@@ -284,7 +287,7 @@ def application_results(out, tree, run):
     write_csv(out/'meminfo.csv', memory)
     write_csv(out/'host-load.csv', host)
     write_csv(out/'executed-counts.csv', programs)
-    return dict(raw=str(raw), summary=summary, arms=len(host), memory_records=len(memory),
+    return dict(raw=str(raw), summary=summary, arms=len(host), memory_records=len(memory),paired=paired,
         scope='Read completed producer summary/pairs; preserve every arm and host load, no guest or build. '
               'Positive registered BPF names are observations; total_executed_definitions remains unknown for static AOT bodies.')
 
