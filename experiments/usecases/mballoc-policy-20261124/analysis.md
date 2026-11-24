@@ -72,3 +72,60 @@ only in the trusted tier. r2 exists to move past this refusal without
 changing the verifier, compiler or image. Evidence: producer-1536/,
 site-review-1538/ (review, both verifier logs, replay record, receipts),
 producer-1542/.
+
+## What the policy changes (source reading, 4 KiB blocks)
+
+Files under the 64 KiB stream threshold use locality-group preallocation and
+return before this block, so they are unchanged in every class.
+
+| Inode-PA request | Original window | Project 1 (no stripe) | Project 2 |
+|---|---|---|---|
+| file 100 KiB | 128 KiB at 0 | 16 MiB at 0 | 16 MiB at 0 |
+| file 3 MiB | 2 MiB, 2 MiB-aligned | 16 MiB, 16 MiB-aligned | same as project 1 |
+| file 6 MiB | 4 MiB, 4 MiB-aligned | 16 MiB, 16 MiB-aligned | same |
+| file 100 MiB, request up to 8 MiB | 8 MiB, 8 MiB-aligned | 16 MiB, 16 MiB-aligned | same |
+| request over 8 MiB | the request itself | covering 16 MiB units | covering 16 MiB units |
+
+With a stripe, project 1's unit becomes a stripe multiple (s_stripe 384
+blocks gives 4,224 blocks, 16.5 MiB) and project 2's stays 16 MiB.
+__ext4_mb_scan_group takes ext4_mb_scan_aligned at CR_GOAL_LEN_FAST and
+CR_BEST_AVAIL_LEN only when the goal length is a stripe multiple, so only
+project 1 requests in the published scope get the stripe-aligned search.
+These are source-reading consequences, not measurements.
+
+## Guest arm: prepared, not run
+
+Not run in this window. Three facts from the existing runner
+(experiments/usecases/uc1-specialized/application_cases.py) block a direct
+reuse:
+
+1. Its PostgreSQL data directory is /tmp/pg/data on the initramfs root, so
+   the existing database arm never reaches ext4 or mballoc. The
+   --service-data-disk ext4 disk (/dev/vda at /service-data) is used only
+   for nginx paths, and it is attached with snapshot=on, so the host cannot
+   read its extents after the run.
+2. The guest busybox (1.36.1) has no chattr, and the guest has no filefrag
+   or e2freefrag, so project IDs cannot be set and extents cannot be counted
+   inside the guest.
+3. A scoped publication goes to /sys/fs/cgroup/case4-database through
+   image-link --cgroup; a second PostgreSQL in /sys/fs/cgroup/peer is the
+   original-allocator control.
+
+Prepared request, in order:
+- Host: one sparse ext4 image, `mkfs.ext4 -O project -E stride=512,stripe_width=512`,
+  with empty directories policy-rel (project 1), policy-wal (project 2),
+  original-rel and original-wal, each with PROJINHERIT (flag 0x20000000)
+  and the guest postgres uid, set with debugfs (set_inode_field projid /
+  flags / uid). Host mkfs.ext4, debugfs, filefrag and e2freefrag exist.
+- Guest controller (--workload-controller, files via --workload-files):
+  initdb -X <arm>-wal for both clusters, CREATE TABLESPACE on <arm>-rel,
+  start the policy cluster in case4-database after image-link publishes the
+  r2 package there and the original cluster in peer, then run
+  `pgbench -i --tablespace --index-tablespace` and a long concurrent
+  `pgbench -T` on both, publish/withdraw the version once mid-run, and
+  record TPS and pg_amcheck for both.
+- Extent counts: a small FIEMAP counter (or filefrag) in the guest over both
+  tablespaces and WAL directories plus e2freefrag, or the disk attached
+  without snapshot so the host runs filefrag/e2freefrag afterwards. Each
+  needs a runner change outside this directory.
+- Tier: r1 loads only as trusted; r2 is verified only if 1544 accepts it.
