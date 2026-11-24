@@ -124,6 +124,7 @@ still a separate result and does not establish runtime layout installation.
 | W3 1488, trial 1795555648770173383 | Both translation units completed; every requested root emitted a compiled object | UMA input only; this establishes neither two-node placement nor admission |
 | W2 1493, trial 1795555914986807023 | All three translation units completed; reset/reuse roots and blk_mq_submit_bio emitted compiled objects | The helper remains inlined into its containing submit root; the disabled stacking clone remains absent |
 | W3 1495, trial 1795556067235395397 | Both translation units completed; page no-lock, slab bulk, no-lock kmalloc and sheaf entry roots emitted compiled objects | refill_objects does not emit separately; its containing __kmem_cache_alloc_bulk root does. NUMA execution remains unavailable |
+| W2 1513, trial 1795557279811275693 | All three translation units completed; blk_update_request and blk_steal_bios emitted compiled objects alongside earlier roots | Host lowering only; partial-completion semantics, flush lifecycle and runtime ownership remain untested |
 
 `source-results.csv` records every requested root, including the two W2
 non-emissions. The adapter's unit-level `lowered` status means all returned

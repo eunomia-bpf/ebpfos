@@ -1,0 +1,209 @@
+{
+  "policy": "W2",
+  "patch": "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+  "files": [
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c"
+  ],
+  "units": {
+    "block/bio.c": [
+      "bio_init",
+      "bio_reset",
+      "bio_reuse",
+      "__bio_clone"
+    ],
+    "block/blk-mq.c": [
+      "blk_rq_init",
+      "blk_mq_rq_ctx_init",
+      "blk_mq_submit_bio",
+      "blk_mq_bio_to_request",
+      "blk_rq_prep_clone",
+      "blk_update_request",
+      "blk_steal_bios"
+    ],
+    "block/blk-merge.c": [
+      "attempt_merge",
+      "bio_attempt_back_merge",
+      "bio_attempt_front_merge"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-merge.c\npatching file block/blk-mq.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "block/bio.c",
+      "functions": [
+        "bio_init",
+        "bio_reset",
+        "bio_reuse",
+        "__bio_clone"
+      ],
+      "recipe": "block/.bio.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "1",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/1/program.o",
+          "error": "",
+          "function": "bio_init",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/1/lowered.bc"
+        },
+        {
+          "id": "2",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/2/program.o",
+          "error": "",
+          "function": "bio_reset",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/2/lowered.bc"
+        },
+        {
+          "id": "3",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/3/program.o",
+          "error": "",
+          "function": "bio_reuse",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/3/lowered.bc"
+        },
+        {
+          "id": "18",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/18/program.o",
+          "error": "",
+          "function": "__bio_clone",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/bio.c/compiled/18/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "block/blk-mq.c",
+      "functions": [
+        "blk_rq_init",
+        "blk_mq_rq_ctx_init",
+        "blk_mq_submit_bio",
+        "blk_mq_bio_to_request",
+        "blk_rq_prep_clone",
+        "blk_update_request",
+        "blk_steal_bios"
+      ],
+      "recipe": "block/.blk-mq.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "19",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/19/program.o",
+          "error": "",
+          "function": "blk_rq_init",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/19/lowered.bc"
+        },
+        {
+          "id": "24",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/24/program.o",
+          "error": "",
+          "function": "blk_mq_rq_ctx_init",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/24/lowered.bc"
+        },
+        {
+          "id": "29",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/29/program.o",
+          "error": "",
+          "function": "blk_update_request",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/29/lowered.bc"
+        },
+        {
+          "id": "72",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/72/program.o",
+          "error": "",
+          "function": "blk_mq_submit_bio",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/72/lowered.bc"
+        },
+        {
+          "id": "74",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/74/program.o",
+          "error": "",
+          "function": "blk_steal_bios",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq.c/compiled/74/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": [
+        "blk_mq_bio_to_request",
+        "blk_rq_prep_clone"
+      ]
+    },
+    {
+      "source": "block/blk-merge.c",
+      "functions": [
+        "attempt_merge",
+        "bio_attempt_back_merge",
+        "bio_attempt_front_merge"
+      ],
+      "recipe": "block/.blk-merge.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "13",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-merge.c/compiled/13/program.o",
+          "error": "",
+          "function": "attempt_merge",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-merge.c/compiled/13/lowered.bc"
+        },
+        {
+          "id": "16",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-merge.c/compiled/16/program.o",
+          "error": "",
+          "function": "bio_attempt_back_merge",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-merge.c/compiled/16/lowered.bc"
+        },
+        {
+          "id": "23",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-merge.c/compiled/23/program.o",
+          "error": "",
+          "function": "bio_attempt_front_merge",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-merge.c/compiled/23/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}
