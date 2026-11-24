@@ -1,0 +1,29 @@
+{
+  "research_questions": [
+    "RQ6"
+  ],
+  "focused_test": "1398 existing node PASS",
+  "dry_runs": [
+    {
+      "name": "nginx",
+      "returncode": 0
+    },
+    {
+      "name": "postgres",
+      "returncode": 0
+    },
+    {
+      "name": "redis",
+      "returncode": 0
+    },
+    {
+      "name": "compilation",
+      "returncode": 0
+    }
+  ],
+  "stock_metadata": "actual release/cmdline/clock/mitigations/preemption-file read results outside workload window; missing files retain rc/stderr, not inferred values",
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "guest": false
+}
