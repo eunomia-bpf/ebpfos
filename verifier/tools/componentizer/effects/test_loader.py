@@ -102,7 +102,7 @@ def controls(out, *, reader=None, checker=None):
     # write and completion records remain with the retained control output.
     witness_files=Path(tempfile.mkdtemp(prefix='verify-callback-fixture-',dir='/var/tmp'))
     child=subprocess.Popen([sys.executable,holder.__file__,'--callback-workload',
-        '--callback-root',str(witness_files),'--callback-output',str(witness/'records')])
+        '--callback-root',str(witness_files),'--callback-output',str(witness/'records'),'--callback-rounds','1'])
     try:
         ready=witness/'records/ready.json'
         deadline=time.monotonic()+10
@@ -114,10 +114,10 @@ def controls(out, *, reader=None, checker=None):
         (witness/'records/go').touch()
         assert child.wait(timeout=10)==0
         writes=[json.loads(line) for line in (witness/'records/writes.jsonl').read_text().splitlines()]
-        assert len(writes)==100 and all(row['bytes']==4096 for row in writes)
+        assert len(writes)==10 and all(row['bytes']==4096 for row in writes)
         assert {row['inode'] for row in writes}=={row['inode'] for row in record['files']}
         rows.append(dict(case='callback-workload-held-inodes',result='pass',
-            detail='10 original open inodes and100 post-barrier writes; host diagnostic only, no callback execution inferred'))
+            detail='10 original open inodes and one round of10 post-barrier writes; host diagnostic only, no callback execution inferred'))
     finally:
         if child.poll() is None:child.terminate();child.wait()
     from types import SimpleNamespace

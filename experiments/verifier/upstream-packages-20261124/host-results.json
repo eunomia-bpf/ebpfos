@@ -31,5 +31,16 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  {
+    "job": 1276,
+    "trial": "1795508068279932310",
+    "returncode": 1,
+    "kind": "host control writes42/100 before10s wait expires; diagnostic fixture changed to one round of10 writes, guest remains100",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 ]

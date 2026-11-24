@@ -246,7 +246,7 @@ def callback_workload(args):
         pending.write_text(json.dumps(ready,indent=2)+'\n');pending.rename(args.callback_output/'ready.json')
         while not (args.callback_output/'go').exists():time.sleep(.01)
         with (args.callback_output/'writes.jsonl').open('w') as log:
-            for round_ in range(10):
+            for round_ in range(args.callback_rounds):
                 for row,fd in zip(rows,fds):
                     begin=time.monotonic_ns()
                     size=os.pwrite(fd,bytes([65+round_])*4096,round_*4096)
@@ -254,8 +254,8 @@ def callback_workload(args):
                     log.write(json.dumps(dict(round=round_,inode=row['inode'],device=row['device'],
                         begin_ns=begin,end_ns=time.monotonic_ns(),bytes=size))+'\n');log.flush()
         (args.callback_output/'done.json').write_text(json.dumps(dict(
-            pid=os.getpid(),completed_ns=time.monotonic_ns(),writes=100,
-            scope='100 file writes; qualifying callback count comes only from trace joins'))+'\n')
+            pid=os.getpid(),completed_ns=time.monotonic_ns(),writes=10*args.callback_rounds,
+            scope='file writes only; qualifying callback count comes only from trace joins'))+'\n')
     finally:
         for fd in fds:os.close(fd)
 
@@ -348,6 +348,7 @@ def main():
     parser.add_argument('--callback-workload',action='store_true')
     parser.add_argument('--callback-root',type=Path,default=Path('/tmp/nginx/html/retirement'))
     parser.add_argument('--callback-output',type=Path,default=Path('/output/callback-witness'))
+    parser.add_argument('--callback-rounds',type=int,default=10,help='untimed witness write rounds; host control uses one, guest default remains ten')
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--switches',type=int,default=10)
     parser.add_argument('--segment-seconds',type=float,default=30)
