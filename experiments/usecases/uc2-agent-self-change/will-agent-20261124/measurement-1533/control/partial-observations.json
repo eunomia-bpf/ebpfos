@@ -1,0 +1,17 @@
+{
+  "task_seconds": 8.635571747,
+  "task_validation": 0,
+  "statuses": {
+    "build.done": "0",
+    "build-controller.rc": "0",
+    "nginx.client-rc": "0",
+    "database.client-rc": "0",
+    "redis.client-rc": null
+  },
+  "nginx_p99_ms": 416.21,
+  "postgres_p99_ms": null,
+  "final_integrity": null,
+  "normal_restoration": null,
+  "loader_observations": [],
+  "limit": "Partial serial data after completed task, not a completed services cohort or retention baseline. PostgreSQL transaction logs, Redis completion and final lifecycle are missing."
+}

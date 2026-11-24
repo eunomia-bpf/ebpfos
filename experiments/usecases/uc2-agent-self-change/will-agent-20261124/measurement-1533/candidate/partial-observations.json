@@ -1,0 +1,26 @@
+{
+  "task_seconds": 10.792396881,
+  "task_validation": 0,
+  "statuses": {
+    "build.done": "0",
+    "build-controller.rc": "0",
+    "nginx.client-rc": "0",
+    "database.client-rc": "0",
+    "redis.client-rc": null
+  },
+  "nginx_p99_ms": 855.35,
+  "postgres_p99_ms": null,
+  "final_integrity": null,
+  "normal_restoration": null,
+  "loader_observations": [
+    "loaded\tclockevents_program_event\tverified\t6\t4096",
+    "jit\tclockevents_program_event\t6\tffffffffa0000000\t4096\tbtf_function\t0",
+    "functions\tverified\t1\ttrusted\t0\tnative\t0\tpipeline_bugs\t0\trefused\t0",
+    "linked\t1",
+    "loaded\tclockevents_program_event\tverified\t6\t4096",
+    "jit\tclockevents_program_event\t6\tffffffffa0000000\t4096\tbtf_function\t0",
+    "functions\tverified\t1\ttrusted\t0\tnative\t0\tpipeline_bugs\t0\trefused\t0",
+    "linked\t1"
+  ],
+  "limit": "Partial serial data after completed task, not a completed services cohort or retention baseline. PostgreSQL transaction logs, Redis completion and final lifecycle are missing."
+}

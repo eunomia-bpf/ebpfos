@@ -1,0 +1,18 @@
+{
+  "job": 1533,
+  "trial": "1795562021083460600",
+  "queue_returncode": 0,
+  "arm_returncodes": [
+    1,
+    1
+  ],
+  "guest_outcome": "both console inactive600s after task/controller/nginx/database rc0; Redis completion absent",
+  "diagnostic_task_delta_seconds": 2.156825134,
+  "diagnostic_task_delta_percent": 24.976054825197668,
+  "decision": "not_kept_incomplete_comparison",
+  "candidate_publication": "VERIFIED1/trusted0/program6/JIT4096B/linked1 observed",
+  "candidate_normal_restoration": "unobserved; guest termination is not a rollback receipt",
+  "integrity": "unmeasured_final",
+  "first_kept_gain_seconds": null,
+  "limits": "No successful service cohort, causal task effect, target-hit witness or first kept gain; do not replace absent final metrics with zero."
+}

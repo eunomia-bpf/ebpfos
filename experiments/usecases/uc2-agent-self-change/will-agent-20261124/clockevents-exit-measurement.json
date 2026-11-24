@@ -13,8 +13,8 @@
   "scope_from_start": true,
   "load_verified_tiers": true,
   "pairs": 1,
-  "status": "started; pair outcome pending",
-  "limits": "Single pair/shared host/serial diagnostic on both arms. Item19 remains OPEN46, no full equivalence proof or target-hit witness. Frozen Linux tools/lib/api task unchanged.",
+  "status": "ended: outer0, both guest children1/1; incomplete comparison",
+  "limits": "No successful service cohort, causal task effect, target-hit witness or first kept gain; do not replace absent final metrics with zero.",
   "command": [
     "python3",
     "experiments/usecases/uc1-specialized/application_cases.py",
@@ -40,7 +40,7 @@
     "switch-run"
   ],
   "arm_shell_previews": "both syntax passed with shell-owned build-controller.rc; workload objects unchanged",
-  "publication": "not attempted",
+  "publication": "VERIFIED1/trusted0/program6/JIT4096B/linked1 observed",
   "previous_preparation": "20261124-will-agent-clockevents-measure",
   "controller_source": "e62456a9fb",
   "previews": [
@@ -63,5 +63,7 @@
   "profile": false,
   "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-clockevents-measure-exits",
   "job": 1533,
-  "trial": "1795562021083460600"
+  "trial": "1795562021083460600",
+  "decision": "not_kept_incomplete_comparison",
+  "diagnostic_task_delta_seconds": 2.156825134
 }

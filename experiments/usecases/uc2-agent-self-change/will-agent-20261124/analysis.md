@@ -611,3 +611,23 @@ syntax preparation with unchanged workload commands and parameters.
 Ordinary1510 VERIFIED/site OPEN47 remain distinct. Exact plan:
 atime-exit-measurement.json. No duplicate source compilation or checker
 change is needed for these unchanged r3 objects.
+
+Clockevents/Linux pair1533/trial1795562021083460600 ended at23:40:57:
+outer queue0, both guest children1/1 after600s console silence. Both serial
+streams retain successful Linux tools/lib/api task, ELF and outer controller
+exit0, plus nginx/database client exit0; Redis client completion is absent.
+Partial task times were8.635571747s and10.792396881s (+2.156825134s),
+with nginx p99s416.21ms and855.35ms. PostgreSQL transaction logs needed for
+p99, Redis final metrics, sample byte/pg_amcheck results and the final archive
+were not exported. These completed-task observations are not a successful
+three-service cohort or a retention baseline; the original pairs.csv ratios
+remain blank. No causal task slowdown is assigned to the edit.
+
+Candidate ordinary loading/publication is observed: VERIFIED1/trusted0,
+program6/JIT4096B, linked1. Site report remains OPEN46. No normal restoration
+receipt or target-function hit witness is observed; terminating the guest
+does not prove a completed rollback protocol. Decision: not kept, incomplete
+comparison. Both original and candidate stalled, so no candidate cause or
+Redis deadlock is established. First kept gain remains unobserved. Full raw
+paths and failed windows are retained; measurement-1533 additionally keeps
+partial serial task/status observations with missing fields explicit.
