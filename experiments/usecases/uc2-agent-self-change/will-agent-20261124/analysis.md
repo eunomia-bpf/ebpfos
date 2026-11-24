@@ -370,3 +370,18 @@ switch-pairs controller, at raw/usecase-applications/20261124-will-agent-atime-m
 The original arm has reached CASE_REALTIME_START; no completed arm result
 or actual publication is inferred at this point. execution-manifest.tsv
 retains the explicit verified-tier request, not an execution receipt.
+
+The next two independent comparisons are prepared in next-execution-plans.json:
+stat-output-merge-r3 with libbpf, and clockevents-compact-fallback-r3 with the
+existing Linux tools/lib/api workload. Both retain their normal verified
+verdict and open item19 report. The stat source computes the same flags in
+locals after memset, then writes the caller-owned output before the unchanged
+filesystem/block callbacks. The clockevent source preserves the nested
+fallback's short-circuit calls, force behavior, device writes and returns.
+These are source review observations, not complete site proofs.
+
+Both use their existing compiled objects, repackaged at explicit verified
+tier, the same startup build scope and unchanged services/input disk/settings.
+All four arm shell preparations passed. Their manifests and workload records
+are in execution-preparations/. No guest is submitted for them while1516 is
+running; no measurement or publication result is inferred from preparation.
