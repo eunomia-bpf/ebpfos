@@ -1,0 +1,70 @@
+# will retirement, realtime and high-frequency preparation
+
+This preparation answers RQ2/RQ4/RQ5 for retirement, RQ7 for case study3 and
+RQ4 for item8. Coordinator06:50 moves USECASE execution to will while phobos
+is offline;08:02 inserts item24 (RQ2/RQ5) after both retirement regressions.
+The question is whether the existing frozen-image experiments can run here
+with their actual component bytes, retained callback owners and original
+settings. No guest execution result is claimed in this preparation.
+
+## Setup
+
+There is one checkout/kernel/build/image/base. The coordinator restores the
+c642 final isolation set into the shared edit-loop-native tree and owns its
+04-isolation-restored.marker. At this preparation cutoff the marker and
+Native/AOT bzImage/vmlinux are absent. KVM/QEMU and installed host tools are
+available. Run-plan.json records Native retirement, AOT retirement, normal
+whole-package verification/verified-tier execution, case3 alone and item8
+in that order. Component-preparation.json reuses existing producer commands
+only after the restored set arrives. Inputs.md names every runner input,
+its source and each still missing artifact.
+
+| Preparation | Actual result |
+|---|---|
+|Native Git transport1254|2442 members,842 entries,1687 mapped files,missing0|
+|AOT Git transport1257|2442 members,842 entries,1687 mapped files,missing0|
+|Userland data1256|4GiB ext4;4275 installed files and424 tracked libbpf/tools files; no compile|
+|Service data1266|Original320MiB ext4/256MiB payload; existing Makefile data-only target succeeds|
+|Host APIs1258|Existing libcomponent/image-link targets succeed; query_program exported|
+|Application1263|Six original-version application targets succeed, PG helpers/share/lib included|
+|Realtime tools1270/1272|stress-ng0.17.06 and cyclictest2.11 succeed; earlier missing-numa failure retained|
+|ROS2 original packages1265|Five exact pinned root versions absent from current catalog; original direct URLs404|
+|Callback/tier host controls1279|145/145 pass; no guest safety or verifier share inferred|
+
+Jobs1255,1264,1265,1270 and host controls1275/1276 retain their original
+failures.1255 exposed a removed-config dpkg package mistaken for installed;
+the installed-state selection was corrected and1256 succeeds.1264 could not
+use the HTTPS ROS catalog;1265 used the recorded HTTP transport but could
+not find the exact versions.1270 missed numa.h; installed host-only
+libnuma-dev2.0.18-1build1 enabled1272.1275/1276 hit the10s host child wait
+while testing100 fdatasync calls during restoration; the focused host check
+uses one round of ten kept inodes/writes. The guest keeps its ten rounds,
+100 I/O triggers,11x30s segments and ten policy updates.
+
+The program-reference holder survives original controller/image-link exit.
+The optional callback witness creates ten files under the upstream policy,
+keeps their descriptors through rollback and writes only after that original
+loader has exited. Its100 writes are triggers, not100 callback executions.
+Existing BTF/JIT/proc/tracefs observations attempt the inode/work/private
+callback and held-FD joins; failed probes, lost records and missing joins
+remain explicit. Qualifying post-rollback callbacks and released-text dispatch
+counts require the actual guest, as do new retained-memory measurements.
+
+## Remaining inputs and next execution
+
+Restore supplies boot executables, image BTF, build/src/units, prepared
+entries, exporter and bpftool. Native/AOT map_create packages and loop/A-B
+runtime objects still need their actual retained payload or the specified
+existing component producer. Virtio-net normal verification still needs its
+runtime ELF package. The current public ROS repository no longer supplies
+the five recorded exact root versions; the original archived application
+payload is needed for unchanged case3 arms. These are input gaps, not failed
+kernel experiments. The known692 final upstream ext4 IR files remain absent;
+runtime ELF transport does not complete their escape census.
+
+All image CC/LD/AR counts are0/0/0. Host/workload compilation is nonzero and
+recorded separately in preparation-results.json and application manifests.
+No kernel/Native/image build, pipeline integration, paper change or timing
+setting change occurred. The next guest is the Native retirement regression,
+with the existing map_create prerequisite, after restored.marker. Case3
+paired timing runs alone in will's queue.

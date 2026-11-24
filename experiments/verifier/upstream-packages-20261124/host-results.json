@@ -53,5 +53,27 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  {
+    "job": 1278,
+    "trial": "1795508410709801104",
+    "returncode": 0,
+    "kind": "final host image-link build rc0; explicit normal load clears trusted bit",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 1279,
+    "trial": "1795508411467316791",
+    "returncode": 0,
+    "kind": "final145 focused host controls; no guest verdict",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 ]

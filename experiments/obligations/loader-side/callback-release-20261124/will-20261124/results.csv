@@ -1,0 +1,10 @@
+job,trial,returncode,image_CC,image_LD,image_AR,result
+1258,1795506162680766836,0,0,0,0,host tool targets libcomponent.so and image-link; host compilation nonzero
+1263,1795506271557792370,0,0,0,0,six workload applications; workload compilation nonzero
+1264,1795506424874327894,1,0,0,0,ROS download-only; HTTPS catalog transport failed
+1265,1795506505277154289,1,0,0,0,ROS download-only; exact recorded root versions absent from current apt catalog
+1266,1795506803959606696,0,0,0,0,"existing320MiB e4 disk with256MiB fixture; make target only, no compiler"
+1267,1795507109260453430,0,0,0,0,144 host controls including held file/barrier behavior; no guest execution
+1270,1795507216004735790,1,0,0,0,stress-ng0.17.06 succeeds; cyclictest2.11 missing numa.h; raw failure retained
+1271,1795507580583737775,0,0,0,0,installed host-only libnuma-dev2.0.18-1build1; no compile
+1272,1795507624205828131,0,0,0,0,"cyclictest2.11 static workload build succeeds with existing builder; image compile0, workload compilation nonzero"

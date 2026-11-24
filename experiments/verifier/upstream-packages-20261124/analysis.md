@@ -51,3 +51,5 @@ Node-scratch repeat1276 also reached its10s host wait after42 completed fdatasyn
 Focused host1277 passes145/145, including census object/program/target correspondence, unchanged runtime maps/binding columns, ten kept inodes and the post-loader barrier. This final host population replaces the earlier144 controls; repeated runs are not extra behaviors. No kernel normal-load or replacement/rollback result has arrived.
 
 The explicit verified request also clears any pre-existing trusted bit in program flags before the stock load; all other flags stay unchanged. Tiered file maps retain references to the original optional entries/catalog metadata for later capture, alongside all original runtime inputs. Source metadata and runtime object bytes are reused, not recompiled or copied into another build.
+
+After the final flag/metadata change,1278 builds the host loader successfully and1279 passes the same145 controls. Four exact census commands pass argument dry-run; virtio maps are explicitly absent in those previews. No image target runs and no new verified share or guest execution is claimed.

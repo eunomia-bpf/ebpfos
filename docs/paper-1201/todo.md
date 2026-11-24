@@ -92,6 +92,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY will host准备分析已落callback-release-20261124/will-20261124/analysis.md/results.csv（RQ2/RQ4/RQ5/RQ7）。最新1278宿主linker rc0、1279聚焦145/145通过；四个normal-census命令参数dry-run均0。实际guest数仍0：restored.marker及Native/AOT bzImage/vmlinux未到，map_create/loop/A-B生产须读恢复后的实际输入；原ROS2包/virtio runtime ELF缺口逐项列明。未把准备数据/触发I/O/host控制算作回归成功，镜像CC/LD/AR0/0/0，下一实际guest仍Native退役。
+
     VERIFY第24项宿主准备完成（RQ2/RQ5）：1277聚焦145/145通过；1275/1276为100次host fdatasync超过10s的诊断超时，保留原日志，host仅测一轮10个inode/写入，guest仍100次触发/原11段。既有tools.aot.prepare按完整object/program/target对应census，仅改tier请求并保留全部runtime字节/绑定列；拒绝、未完成、缺失分别记CSV。四个包/镜像的普通census命令在upstream-packages-20261124/commands.json，实际执行仍排在两次退役回归之后；未有guest份额/verified替换结论。
 
     VERIFY will准备结果（RQ2/RQ4/RQ5/RQ7）：1273显式verified-tier宿主loader构建rc0（仅用户态1个C对象+link），1274现有144控制通过，尚无guest verified份额。stress-ng0.17.06在1270成功；cyclictest2.11缺numa.h的原失败保留，1271补host-only libnuma-dev后1272成功；共享apps现8个成功工具。所有镜像CC/LD/AR0/0/0，用户态编译分别记录；原ROS2五精确包仍缺，恢复marker仍未到，继续可做的准备。
