@@ -1,0 +1,9 @@
+{
+  "job": 1516,
+  "method": "existing paused ORC snapshot attempted; QMP unavailable before any sample",
+  "relocatable": false,
+  "diagnostics": {},
+  "records": [],
+  "observed_pause": false,
+  "observation_completed": false
+}

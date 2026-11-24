@@ -434,3 +434,33 @@ not a completed workload, withdrawal, target-function hit or isolation proof.
 No final receipt, task timing, service tail or integrity result is available
 from that prefix. versions.csv records published=true while keeping site=open
 and decision=published_comparison_incomplete. No gain or keep decision follows.
+
+## Completed1516 attempt: no valid task comparison
+
+Both child arms finally returned1 after their existing600-second console
+inactivity limits. The pair controller returned0, with image_returncode1 and
+upstream_returncode1 in pairs.csv and every ratio blank. That outer status
+is not a successful workload. Candidate verified1/trusted0 and linked1 remain
+actual publication evidence; no task result, service tail, integrity result,
+target-function hit or clean restoration was exported. The guest's exit ends
+the scoped run, but does not demonstrate the loader's normal rollback path.
+The atime version is not kept: this attempt supplies no valid task comparison
+or completed lifecycle. No first kept gain has been observed.
+
+During the already invalid comparison, one existing HMP register query was
+used as a stall diagnostic, without an explicit stop command. It observed
+vCPU0/1 at queued_spin_lock_slowpath+311 and vCPU2/3 at
+clockevents_program_event+99. All four HLT flags are0. Symbols use the frozen
+Native image; CONFIG_RELOCATABLE is unset. The clockevents address is its
+return path after device programming, not evidence of a loop there. One
+snapshot does not locate a lock owner, establish deadlock, or attribute the
+failure to atime. An existing ORC snapshot attempt then obtained no samples
+because QMP was unavailable after guest termination. No diagnostic observation
+is used as a benchmark number. Full query/register data and both final arm
+logs/memory records stay in measurement-1516/.
+
+The candidate traceback's displayed source lines can reflect the later
+controller edit while its cached Python code and generated guest script
+remain the old version. The retained generated-input/command records and
+serial markers, rather than those shifted source excerpts, identify this
+attempt. The harness exit-record repair has not yet been validated in KVM.

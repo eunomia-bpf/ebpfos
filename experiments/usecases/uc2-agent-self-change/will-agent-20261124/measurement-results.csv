@@ -1,3 +1,3 @@
 job,trial,version,arm,guest_outcome,normal_verdict,site_verdict,published,task_seconds,task_delta_seconds,nginx_p99_ms,postgres_p99_ms,integrity,first_kept_gain_seconds,raw
 1516,1795557787618107989,original,image,console_inactive_600s,not_applicable,not_applicable,false,,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure/pair-00-image
-1516,1795557787618107989,atime-filter-order-r3,upstream,in_progress_publication_prefix,verified,open,true,,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure/pair-00-upstream
+1516,1795557787618107989,atime-filter-order-r3,upstream,console_inactive_600s_after_verified_publish,verified,open,true,,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure/pair-00-upstream

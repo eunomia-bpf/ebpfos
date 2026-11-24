@@ -1,0 +1,21 @@
+{
+  "job": 1516,
+  "trial": "1795557787618107989",
+  "outer_returncode": 0,
+  "original_arm_returncode": 1,
+  "candidate_arm_returncode": 1,
+  "outcome": "both arms incomplete after600s console silence",
+  "normal_verdict": "verified",
+  "site_verdict": "open",
+  "published": true,
+  "loaded_verified": 1,
+  "loaded_trusted": 0,
+  "clean_restoration_observed": false,
+  "target_function_hit_observed": false,
+  "task_delta_seconds": null,
+  "service_p99_available": false,
+  "integrity_available": false,
+  "kept": false,
+  "decision": "not kept; no valid task comparison or completed lifecycle",
+  "first_kept_gain": "not observed"
+}

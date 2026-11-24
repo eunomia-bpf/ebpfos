@@ -1,0 +1,39 @@
+{
+  "job": 1516,
+  "arm": "candidate",
+  "purpose": "stall diagnostic after incomplete original arm",
+  "benchmark_comparison_valid": false,
+  "method": "one existing HMP info registers -a query; no explicit guest stop",
+  "query_status": {
+    "status": "running",
+    "singlestep": false,
+    "running": true
+  },
+  "observation_ns": 14707329,
+  "vcpus": [
+    {
+      "vcpu": 0,
+      "rip": "0xffffffff817bed07",
+      "symbol": "queued_spin_lock_slowpath",
+      "offset": 311
+    },
+    {
+      "vcpu": 1,
+      "rip": "0xffffffff817bed07",
+      "symbol": "queued_spin_lock_slowpath",
+      "offset": 311
+    },
+    {
+      "vcpu": 2,
+      "rip": "0xffffffff812ec863",
+      "symbol": "clockevents_program_event",
+      "offset": 99
+    },
+    {
+      "vcpu": 3,
+      "rip": "0xffffffff812ec863",
+      "symbol": "clockevents_program_event",
+      "offset": 99
+    }
+  ]
+}

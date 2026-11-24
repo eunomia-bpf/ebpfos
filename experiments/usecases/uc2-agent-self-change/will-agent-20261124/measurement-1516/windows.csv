@@ -1,2 +1,3 @@
 image,cycle,variant,returncode,raw
 native,0,image,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure/pair-00-image
+native,0,upstream,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure/pair-00-upstream
