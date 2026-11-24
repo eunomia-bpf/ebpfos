@@ -272,7 +272,7 @@ def stage_ros2(record, sources, output, *, jobs, dry_run=False):
     for path in Path('/etc/apt/sources.list.d').glob('ubuntu.sources'):
         shutil.copy2(path,work/'sources.list.d'/path.name)
     (work/'sources.list.d/ros2.sources').write_text(
-        'Types: deb\nURIs: https://packages.ros.org/ros2/ubuntu\nSuites: noble\n'
+        'Types: deb\nURIs: http://packages.ros.org/ros2/ubuntu\nSuites: noble\n'
         'Components: main\nArchitectures: amd64\nSigned-By: '+str(keyring)+'\n')
     command=['apt-get','-o','Dir::Etc::sourcelist=/dev/null','-o',
         'Dir::Etc::sourceparts='+str(work/'sources.list.d'),'-o','Dir::State::lists='+str(work/'lists'),
