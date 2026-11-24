@@ -7,13 +7,41 @@ image are c6426300d8. Each command uses two workers; independent versions
 run concurrently in this functional window. CLI previews all returned0.
 No image/kernel/Native/loader compilation is performed: image CC/LD/AR0/0/0.
 
-This snapshot has six completed requests: stages1/4/8/9/10/11.
-Their emitted-entry/composition-failure counts are0/45,0/47,1/52,1/52,
-1/54 and1/54. The four partial packages expose ext4_fc_init_inode only;
-their other intended components remain unavailable. Per-component cause
-CSVs retain missing-original-unit diagnostics, not verifier rejections.
-The remaining eight requests1439–1446 are paused, not killed, and keep
-all partial outputs. Retirement/USECASE guests are unchanged.
+All14 producer requests now have final returncode0(orchestration). Across
+824 intended component/version rows,43 entry rows were emitted and781
+components retain producer failures. These are per-version rows, not43
+distinct functions or verifier admissions. Every version still has failed
+components; none is a complete intended live update. results.csv gives all
+14 outcomes. The normal verifier and live publication have not run here.
+
+|Stage|Emitted entry rows|Producer failures|
+|---|---:|---:|
+|1|0|45|
+|4|0|47|
+|8|1|52|
+|9|1|52|
+|10|1|54|
+|11|1|54|
+|12|4|56|
+|13|4|56|
+|14|5|57|
+|16|6|57|
+|17|5|62|
+|18|5|62|
+|19|5|63|
+|20|5|64|
+
+Per-component CSVs retain the exact missing-unit or compiler diagnostics.
+The latest eight producer outputs were written20:44:24–20:49:21, even
+though their queue wrappers were paused. tools.jobs starts the command in
+a separate session; SIGSTOP on the wrapper is uncatchable and does not
+stop that session. This reproduces the existing November15 pause lesson.
+The two initial resumptions completed immediately; the remaining wrappers
+were finalized two at a time, all above25GB free. No Source job was rerun.
+producer-result-times.csv retains output and queue completion times,
+disk-resume-20261124.json the actual free-space observations. All producer
+commands have now exited; no producer remains paused or actively writing.
+Retirement and USECASE guests continue unchanged.
 
 Completed stage09 occupies890,355,712 allocated bytes(849.1MiB); its
 producer includes242,213,752 bytes of uncompressed bitcode and588,968,485
@@ -52,3 +80,5 @@ All raw generated artifacts remain at the recorded tree path.
 All six xz retention jobs1467–1472 return0. footprint-after.csv and each stage's xz-retention/files.jsonl preserve the exact raw-to-compressed path, byte counts and execution receipts. The six inputs total1213225712B, retained as491109588B of xz data. These are selected-file logical byte counts; the measured stage allocation is a separate column. Existing zstd data remains unchanged.
 
 At20:55:54, starts1439/1440 observe29,883,506,688B and29,906,190,336B free, respectively. They are the only two resumed item21 producers;1441–1446 remain paused. disk-resume-20261124.json retains the start observations. No retirement or USECASE guest is paused or modified.
+
+The later eight stages have their complete result/failure/selection records and xz previews published before retention runs. Actual emitted function names: ext4_fast_commit_init, ext4_fc_destroy_dentry_cache, ext4_fc_init_dentry_cache, ext4_fc_init_inode, ext4_fc_update_stats, ext4fs_dirhash. No inherited whole-version verification, closure or live-publication claim is made.

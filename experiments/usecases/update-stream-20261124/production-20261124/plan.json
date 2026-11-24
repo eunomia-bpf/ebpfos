@@ -71,7 +71,7 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer done; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1433",
       "receipt": "/workspaces/store/queue/job-1433/trials/1795550220970540261/receipt.json",
       "actual_queue_state": "Done",
@@ -146,7 +146,7 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer done; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1434",
       "receipt": "/workspaces/store/queue/job-1434/trials/1795550221746980441/receipt.json",
       "actual_queue_state": "Done",
@@ -231,13 +231,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1435",
       "receipt": "/workspaces/store/queue/job-1435/trials/1795550222523494282/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:06:51.297625008Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:39:32.236890803Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 9,
@@ -316,7 +316,7 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer done; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1436",
       "receipt": "/workspaces/store/queue/job-1436/trials/1795550223283141661/receipt.json",
       "actual_queue_state": "Done",
@@ -401,13 +401,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1437",
       "receipt": "/workspaces/store/queue/job-1437/trials/1795550224061277967/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:13:20.233824352Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:35:19.181819762Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 11,
@@ -488,13 +488,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1438",
       "receipt": "/workspaces/store/queue/job-1438/trials/1795550224826032191/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:13:20.656413115Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:34:46.803248023Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 12,
@@ -577,13 +577,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1439",
       "receipt": "/workspaces/store/queue/job-1439/trials/1795550225623400549/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:16:04.706980522Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:55:54.255134472Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 13,
@@ -667,13 +667,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1440",
       "receipt": "/workspaces/store/queue/job-1440/trials/1795550226415490140/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:16:12.227107709Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:55:54.635326418Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 14,
@@ -758,13 +758,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1441",
       "receipt": "/workspaces/store/queue/job-1441/trials/1795550227210819217/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:18:42.526703347Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:58:00.131787555Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 16,
@@ -850,13 +850,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1442",
       "receipt": "/workspaces/store/queue/job-1442/trials/1795550228018499346/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:18:55.803811078Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:58:00.606752274Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 17,
@@ -943,13 +943,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1443",
       "receipt": "/workspaces/store/queue/job-1443/trials/1795550228847242294/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:18:57.509795880Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:58:01.376067359Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 18,
@@ -1036,13 +1036,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1444",
       "receipt": "/workspaces/store/queue/job-1444/trials/1795550229660776634/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:19:21.950046409Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:58:01.770800473Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 19,
@@ -1129,13 +1129,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1445",
       "receipt": "/workspaces/store/queue/job-1445/trials/1795550230438850243/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:19:31.292388245Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:58:02.466165428Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 20,
@@ -1222,13 +1222,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "actual producer running; see its exact trial receipt and per-stage result",
+      "state": "producer complete; retained failures are not verifier rejections",
       "job": "1446",
       "receipt": "/workspaces/store/queue/job-1446/trials/1795550231250761781/receipt.json",
-      "actual_queue_state": "Running",
+      "actual_queue_state": "Done",
       "actual_start": "2026-11-24T20:19:41.647778860Z",
-      "actual_end": null,
-      "actual_queue_result": null
+      "actual_end": "2026-11-24T20:58:02.890276544Z",
+      "actual_queue_result": "Success"
     }
   ],
   "image_CC": 0,
@@ -1268,13 +1268,6 @@
       1439,
       1440
     ],
-    "remaining_paused_jobs": [
-      1441,
-      1442,
-      1443,
-      1444,
-      1445,
-      1446
-    ]
+    "remaining_paused_jobs": []
   }
 }

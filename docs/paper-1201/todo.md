@@ -303,3 +303,5 @@ VERIFY20:24第21项14候选全部已实际启动（RQ2）：1433–1446各2worke
 VERIFY20:55磁盘调度（RQ2，第21项）：已完成stage1/4/8/9/10/11的emit/compose失败依次0/45、0/47、1/52、1/52、1/54、1/54，真实结果和逐组件缺provider原因已归档；stage09分配890,355,712B（849.1MiB），其中未压缩bitcode242,213,752B、已有zstd588,968,485B。footprint-before.csv列六stage。1439–1446保持暂停未杀死；先推结果后对完成stage的>=64KiB中间IR用xz -1保留压缩，恢复producer最多2个且/workspaces空闲>=25GB；现有retirement/USECASE guest不动，镜像CC/LD/AR0/0/0。
 
 VERIFY20:56磁盘执行（RQ2）：六个已发布stage的xz -1任务1467–1472全部rc0，footprint-after.csv逐stage给实际占用和输入/压缩字节，完整路径映射及收据保留；20:55:54恢复1439/1440时分别空闲29,883,506,688/29,906,190,336B，仅这两个producer恢复，1441–1446继续paused；retirement与USECASE guest未动。
+
+VERIFY21:00第21项生产最终结果（RQ2）：14请求均rc0（orchestration），824个component/version行中emit43、producer失败781；逐版本CSV/缺provider诊断齐全，14版均不完整，不报43个独立函数或verifier接受。八个paused wrapper的Source独立session实际上20:44–49已完成，恢复即结束；分批最多2个结清收据时均>25GB，未重跑Source，producer-result-times.csv与disk-resume日志记录该暂停边界。先发布八stage结果和xz预演，再压缩，guest不动；CC/LD/AR0/0/0。
