@@ -2,7 +2,7 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
-USECASE 11-24 will（RQ7/RQ5/RQ2，21:36）：Linux1448/libbpf1449真实编译+三服务profile已保留，只作诊断。五个C提案已由现有producer编译；kernel_init_pages的1457原版/新版均普通拒绝、未发布。filemap重放1465原/新版均normal verified，但候选item19拒绝（C/D站点无继承对应，33处pending），未发布；新增atime/stat/clockevents三版宿主item19均open，六输入普通重放1489在1465之后；拒绝/编译故障分别保留，尚无准入或首次保留收益。81fbb07327的build专属作用域已预演，实际发布还需明确verified tier与普通加载。case5 Native1463/AOT1464外侧完成，字节/pg_amcheck0；dev/splice0，cow缺pagemap，gup全24skip，overlayfs5pass/2fail。HTTP超时40/61、27/20保留；内侧1459加载1067verified后OOM未发布，整项open。W2/W3源码经1487/1488、扩展1493/1495完成宿主C/eBPF编译：W2含reset/reuse、merge及submit调用者，W3含bulk/refill与no-lock；内联根/CONFIG裁剪逐项记于source-results.csv。完整截止时间、布局生命周期、回收迁移仍open；NUMA未启用，无两节点放置结果。数据在will-agent-20261124、reproducers-will-20261124、cross-component-policies-20261124；冻结项未改。
+USECASE 11-24 will（RQ7/RQ5/RQ2，21:50）：Linux1448/libbpf1449真实build+三服务profile已保留，只作诊断。五个C提案已编译；1457 kernel_init_pages原/新版普通拒绝，1465 filemap普通接受但站点拒绝。1489/1503拒绝全保留；修正逻辑源码路径和最终绑定丢原版字段事实后，1506–1509组件编译0，1510四候选全部normal verified；item19 atime/stat/clockevents三open（47/86/46项pending），filemap拒绝（协议顺序、39pending）。均未发布，无任务收益/首个保留收益，继续站点对应证据；不加检查例外。case5 Native1463/AOT1464外侧字节/pg_amcheck0，dev/splice0、cow缺pagemap、gup24skip、overlayfs5pass/2fail；HTTP超时40/61、27/20保留。内侧1459 normal1067verified后OOM未发布，完整inside/outside open。W2/W3源码1487/1488、扩展1493/1495宿主C/eBPF编译0；W2含reset/reuse/merge/submit调用者，W3含bulk/refill/no-lock，未输出根逐行保留。完整deadline、布局生命周期、回收迁移仍open；NUMA未启用，无两节点放置结果。数据见will-agent-20261124、reproducers-will-20261124、cross-component-policies-20261124；冻结项未改。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 

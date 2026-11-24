@@ -310,3 +310,33 @@ binding-site-config.json names four r3 pairs, with no C-body change or
 checker grant. The eight-input ordinary replay dry-run passed before
 submission. Source/binding success alone does not change any refusal into
 admission; a separate fresh capture and review decide it.
+
+## Final binding replay 1510
+
+1510/trial1795556872416339328 returned 0. All four originals and all four
+candidate r3 versions are normal verified, load_error 0. This focused KVM
+result confirms that preserving the existing original field facts through
+binding removes the three observed pointer-provenance refusals. It changes
+no compiler or verifier rule, image, kernel or benchmark parameter.
+
+| Candidate | Item 19 result | Unresolved evidence |
+|---|---|---|
+| atime-filter-order-r3 | open; no reported failure | 47 pending source/BTF/guard/coverage items |
+| stat-output-merge-r3 | open; no reported failure | 86 pending source/BTF/guard/coverage items |
+| clockevents-compact-fallback-r3 | open; no reported failure | 46 pending source/BTF/guard/coverage items |
+| filemap-retry-reset-r3 | rejected | source_protocol_order plus 39 pending items |
+
+The three open reports include unresolved memory paths, indirect calls and
+incomplete first-use note coverage. Filemap's annotated confirmation event
+is reported reachable before a reference-acquisition attempt; complete
+call/inlined-operation witnesses and stack escape effects remain pending.
+These are the unchanged checker's results, not a proof of source inequivalence
+or permission to execute. site-review-1510/ retains full guest evidence,
+review and per-item pending.csv. Previous refusals remain in their original
+directories and version rows. No same-input normal replay is needed now.
+
+No candidate has passed the complete assigned site requirement, so none has
+been published, run or kept. Task-time changes, candidate-service p99 and
+integrity, and time to first kept gain remain unmeasured. The next work is
+the missing site correspondence, alongside the outstanding W2/W3 source
+boundaries; this is not a wait for 1465, which has finished.

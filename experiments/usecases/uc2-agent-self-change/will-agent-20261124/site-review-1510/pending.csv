@@ -1,0 +1,219 @@
+version,kind,reason,function,instruction
+atime-filter-order-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,atime_needs_update,2
+atime-filter-order-r3,site,original note coverage cannot establish that this is a new relaxation site,atime_needs_update,4
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,5
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,8
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,20
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,20
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,24
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,26
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,26
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,29
+atime-filter-order-r3,site,source/BTF/guard correspondence unresolved,atime_needs_update,29
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 5,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 8,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 12,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 13,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 14,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 18,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 19,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 23,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 26,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 30,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 35,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 36,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 37,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 40,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 43,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 46,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 49,,
+atime-filter-order-r3,coverage,A notes are first-use-per-subprogram; complete later A-site classification remains required,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 5,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 7,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 8,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 10,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 16,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 17,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 18,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 22,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 23,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 24,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 30,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 31,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 32,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 35,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 38,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 41,,
+atime-filter-order-r3,coverage,atime_needs_update: unresolved memory source/path/guards at 44,,
+atime-filter-order-r3,coverage,A notes are first-use-per-subprogram; complete later A-site classification remains required,,
+stat-output-merge-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,vfs_getattr_nosec,4
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,5
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,30
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,31
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,43
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,45
+stat-output-merge-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,vfs_getattr_nosec,65
+stat-output-merge-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,vfs_getattr_nosec,65
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,57
+stat-output-merge-r3,site,source/BTF/guard correspondence unresolved,vfs_getattr_nosec,57
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,6
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,7
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,8
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,9
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,10
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,11
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,12
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,13
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,14
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,15
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,16
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,17
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,18
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,19
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,20
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,21
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,22
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,23
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,24
+stat-output-merge-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,vfs_getattr_nosec,25
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,28
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,29
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,39
+stat-output-merge-r3,write_set,write BTF path/guard unresolved,vfs_getattr_nosec,40
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 5,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 6,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 7,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 8,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 9,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 10,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 11,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 12,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 13,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 14,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 15,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 16,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 17,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 18,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 19,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 20,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 21,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 22,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 23,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 24,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 25,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 26,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 27,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 28,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 29,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 31,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 32,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 37,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 38,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 41,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 44,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 45,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 46,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved call target/effects at 52,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 5,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 6,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 7,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 8,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 9,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 23,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 24,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 28,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 29,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 30,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 31,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 36,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 39,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 40,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 43,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 44,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved memory source/path/guards at 45,,
+stat-output-merge-r3,coverage,vfs_getattr_nosec: unresolved call target/effects at 51,,
+clockevents-compact-fallback-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,clockevents_program_event,7
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,14
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,14
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,118
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,118
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,96
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,134
+clockevents-compact-fallback-r3,site,source/BTF/guard correspondence unresolved,clockevents_program_event,134
+clockevents-compact-fallback-r3,write_set,write BTF path/guard unresolved,clockevents_program_event,61
+clockevents-compact-fallback-r3,write_set,write BTF path/guard unresolved,clockevents_program_event,77
+clockevents-compact-fallback-r3,write_set,write BTF path/guard unresolved,clockevents_program_event,87
+clockevents-compact-fallback-r3,write_set,write BTF path/guard unresolved,clockevents_program_event,110
+clockevents-compact-fallback-r3,write_set,write BTF path/guard unresolved,clockevents_program_event,123
+clockevents-compact-fallback-r3,write_set,write BTF path/guard unresolved,clockevents_program_event,137
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: stack argument escapes through unmodelled call at 31,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 22,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 59,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 61,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 69,,
+clockevents-compact-fallback-r3,coverage,native-sequence shared writes require their decoded boundary contracts,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: stack argument escapes through unmodelled call at 31,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 22,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 59,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 61,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 69,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 74,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 77,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 79,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 80,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 83,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 85,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 87,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 88,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 90,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 92,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved call target/effects at 95,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 100,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 110,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 111,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 120,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 123,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 124,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 128,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 137,,
+clockevents-compact-fallback-r3,coverage,clockevents_program_event: unresolved memory source/path/guards at 139,,
+clockevents-compact-fallback-r3,coverage,native-sequence shared writes require their decoded boundary contracts,,
+filemap-retry-reset-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,filemap_get_entry,23
+filemap-retry-reset-r3,site,same operation/path/guards has shifted or source-zero debug coordinates; retained source correspondence is required,filemap_get_entry,23
+filemap-retry-reset-r3,site,source/BTF/guard correspondence unresolved,filemap_get_entry,36
+filemap-retry-reset-r3,site,source/BTF/guard correspondence unresolved,filemap_get_entry,57
+filemap-retry-reset-r3,site,source/BTF/guard correspondence unresolved,filemap_get_entry,57
+filemap-retry-reset-r3,write_set,write BTF path/guard unresolved,filemap_get_entry,16
+filemap-retry-reset-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,filemap_get_entry,34
+filemap-retry-reset-r3,write_set,an original write address is unresolved; absence of authority for this field is unproved,filemap_get_entry,54
+filemap-retry-reset-r3,write_set,write BTF path/guard unresolved,filemap_get_entry,68
+filemap-retry-reset-r3,coverage,filemap_get_entry: stack argument escapes through unmodelled call at 23,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory base at 53,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 13,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 15,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 29,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 34,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 44,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 45,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 48,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 53,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 56,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 67,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 69,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: stack argument escapes through unmodelled call at 23,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory base at 51,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 14,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 16,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 29,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 34,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 42,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 43,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 46,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 51,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 54,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 66,,
+filemap-retry-reset-r3,coverage,filemap_get_entry: unresolved memory source/path/guards at 68,,
+filemap-retry-reset-r3,boundary_protocol,complete call/inlined-operation witness is required,,
+filemap-retry-reset-r3,boundary_protocol,complete call/inlined-operation witness is required,,
+filemap-retry-reset-r3,boundary_protocol,complete call/inlined-operation witness is required,,
+filemap-retry-reset-r3,boundary_protocol,complete call/inlined-operation witness is required,,

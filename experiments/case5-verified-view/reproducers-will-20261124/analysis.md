@@ -113,6 +113,14 @@ service result follows from this run. Verified loads demonstrate the requested
 normal-loading mode, not a successfully published verified view. No inside
 retry of this known OOM input is submitted; its frozen 2 GiB setting remains.
 
+The last retained OOM snapshot reports slab_unreclaimable=454054 pages,
+while image-link has 3672 anonymous RSS pages (14688 kB), with total RSS
+4096 pages. The dominant observed pressure is therefore kernel memory;
+this log does not identify its individual slab owners. It does not support
+an assertion that freeing user-space verifier log buffers would make the
+same complete view fit. No loader change or repeated inside arm was made
+on that assumption.
+
 The corrected outside Native command is job 1463/trial1795552153826704870,
 raw `20261124-will-case5-native-out-selftests-r2`; the corrected AOT outside
 command is job 1464/trial1795552210937629788,
