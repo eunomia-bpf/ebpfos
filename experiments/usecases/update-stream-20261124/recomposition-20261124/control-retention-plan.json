@@ -1,0 +1,57 @@
+{
+  "commands": [
+    {
+      "name": "native-input-pool",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-unit-input-control/native-unit-inputs",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "xz",
+        "--retention-level",
+        "1",
+        "--retention-min-bytes",
+        "65536",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-unit-input-control/xz-after-native-input-pool"
+      ],
+      "dry_run_returncode": 0,
+      "results_pushed": "915218b1db"
+    },
+    {
+      "name": "stage01-native-library",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/producer",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "xz",
+        "--retention-level",
+        "1",
+        "--retention-min-bytes",
+        "65536",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/xz-after-stage01-native-library"
+      ],
+      "dry_run_returncode": 0,
+      "results_pushed": "915218b1db"
+    }
+  ],
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}
