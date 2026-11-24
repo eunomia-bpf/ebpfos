@@ -24,7 +24,7 @@ SOURCES=['tools/lib/bpf','tools/include','tools/build','tools/scripts','tools/ar
 def packages(extra=()):
     found={};pending=set(PACKAGES)|set(extra)
     def read(package):
-        result=subprocess.run(['dpkg-query','-W','-f=${binary:Package}\t${Version}\t${Depends}, ${Pre-Depends}',package],
+        result=subprocess.run(['dpkg-query','-W','-f=${db:Status-Status}\t${binary:Package}\t${Version}\t${Depends}, ${Pre-Depends}',package],
                               capture_output=True,text=True)
         return package,result
     with ThreadPoolExecutor() as pool:
@@ -33,9 +33,11 @@ def packages(extra=()):
             for package,result in pool.map(read,sorted(current)):
                 if result.returncode:
                     found[package]=dict(status='absent');continue
-                fields=result.stdout.split('\t',2)
-                found[package]=dict(version=fields[1],status='installed')
-                for dependency in fields[2].split(','):
+                fields=result.stdout.split('\t',3)
+                if len(fields)!=4 or fields[0]!='installed':
+                    found[package]=dict(status='absent');continue
+                found[package]=dict(version=fields[2],status='installed')
+                for dependency in fields[3].split(','):
                     choices=[re.split(r'\s|\(',item.strip())[0] for item in dependency.split('|')]
                     for name in choices:
                         if not name or name in found:continue
