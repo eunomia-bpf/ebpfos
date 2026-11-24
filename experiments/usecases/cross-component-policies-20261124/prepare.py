@@ -50,7 +50,8 @@ def main():
         try:
             units=prepare(args.tree,recipe,functions,folder,source=sources[name],
                 overlay=overlay,lower_only=True)
-            detail.update(status='lowered',units=units)
+            detail.update(status='lowered' if units and all(u.get('stage')=='compiled' for u in units)
+                else 'lowering_incomplete',units=units)
         except Exception as error:
             detail.update(status='producer_error',error=str(error))
         folder.mkdir(parents=True,exist_ok=True)
@@ -63,7 +64,7 @@ def main():
     (args.out/'source-results.json').write_text(json.dumps(record,indent=2)+'\n')
     print(json.dumps(dict(policy=args.policy,results=[dict(source=r['source'],status=r['status'])
         for r in records],guest=False,image_build=False,publication=False)))
-    return int(any(r['status']=='producer_error' for r in records))
+    return int(any(r['status']!='lowered' for r in records))
 
 
 if __name__=='__main__':raise SystemExit(main())
