@@ -1,88 +1,94 @@
-# Actual update-stream component production (RQ2)
+# Update-stream production and retained intermediates (RQ2)
 
-All14 new-runtime candidate requests have started on will through the
-existing Source/component producer with the retained Native holder catalog
-and the exact original unused-formal/pointer-field ABI inputs. Source and
-image are c6426300d8. Each command uses two workers; independent versions
-run concurrently in this functional window. CLI previews all returned0.
-No image/kernel/Native/loader compilation is performed: image CC/LD/AR0/0/0.
+## Question and setup
 
-All14 producer requests now have final returncode0(orchestration). Across
-824 intended component/version rows,43 entry rows were emitted and781
-components retain producer failures. These are per-version rows, not43
-distinct functions or verifier admissions. Every version still has failed
-components; none is a complete intended live update. results.csv gives all
-14 outcomes. The normal verifier and live publication have not run here.
+Prepare the14 new-runtime updates against the frozen c6426300d8 image using
+the existing Source/component producer and the exact Native2470 holder
+catalog,unused-formal facts and pointer-field facts. Each producer uses two
+workers. Native/image/kernel/loader are unchanged; image CC/LD/AR0/0/0.
+No normal-verifier or guest-publication run is included in these results.
 
-|Stage|Emitted entry rows|Producer failures|
-|---|---:|---:|
-|1|0|45|
-|4|0|47|
-|8|1|52|
-|9|1|52|
-|10|1|54|
-|11|1|54|
-|12|4|56|
-|13|4|56|
-|14|5|57|
-|16|6|57|
-|17|5|62|
-|18|5|62|
-|19|5|63|
-|20|5|64|
+## Producer results
 
-Per-component CSVs retain the exact missing-unit or compiler diagnostics.
-The latest eight producer outputs were written20:44:24–20:49:21, even
-though their queue wrappers were paused. tools.jobs starts the command in
-a separate session; SIGSTOP on the wrapper is uncatchable and does not
-stop that session. This reproduces the existing November15 pause lesson.
-The two initial resumptions completed immediately; the remaining wrappers
-were finalized two at a time, all above25GB free. No Source job was rerun.
-producer-result-times.csv retains output and queue completion times,
-disk-resume-20261124.json the actual free-space observations. All producer
-commands have now exited; no producer remains paused or actively writing.
-Retirement and USECASE guests continue unchanged.
+All14 requests return0 at the orchestration level. Across824 intended
+component/version rows,43 entry rows were emitted and781 components
+retain producer failures. These are per-version rows,not43 distinct
+functions or verifier admissions. Every version still has failed components;
+none is a complete intended live update.
 
-Completed stage09 occupies890,355,712 allocated bytes(849.1MiB); its
-producer includes242,213,752 bytes of uncompressed bitcode and588,968,485
-bytes of already-zstd data. footprint-before.csv gives allocated and
-apparent sizes plus eligible bitcode sizes for every completed stage.
-Publish these results first, then use the existing explicit retention CLI
-with xz -1 on unused producer bitcode of at least65,536 bytes. Flat source
-overlays and final runnable package/load inputs remain available to other
-stages. Existing zstd files are already compressed. Xz inputs must be
-restored before a future composition retry; no data is discarded.
+|Stage|Job|Source roots compiled/missing|Emitted entry rows|Producer failures|
+|---|---|---|---:|---:|
+|1|1433|105/0|0|45|
+|4|1434|324/2|0|47|
+|8|1435|456/2|1|52|
+|9|1436|455/3|1|52|
+|10|1437|455/3|1|54|
+|11|1438|455/3|1|54|
+|12|1439|455/3|4|56|
+|13|1440|455/3|4|56|
+|14|1441|455/3|5|57|
+|16|1442|458/3|6|57|
+|17|1443|333/0|5|62|
+|18|1444|333/0|5|62|
+|19|1445|333/0|5|63|
+|20|1446|333/0|5|64|
 
-On20:50 the coordinator paused eight producers after disk growth. Further
-resumption uses at most two item21 producers and at least25GB free in
-/workspaces at each start. This experiment scheduling decision is recorded
-here; no pipeline gate, verifier admission rule or image setting changes.
+Actual emitted function names are ext4_fast_commit_init,
+ext4_fc_destroy_dentry_cache,ext4_fc_init_dentry_cache,ext4_fc_init_inode,
+ext4_fc_update_stats and ext4fs_dirhash. Each stage directory retains the
+full Source selection,unit TSV,entry map and producer failures in gzip,
+per-component cause CSV and exact request/receipt. Raw artifacts remain at
+TREE/raw/update-stream-c642-20261124. Missing original providers are producer
+inputs,not verifier rejections.
 
-The new input read set has615 original unit directories and7316
-stage/member reads, all recorded in requested-units.txt and partitioned
-missing-unit-reads CSVs. The exact directories have been appended to the
-coordinator units-request.txt. The last actual input check had none present. A direct
-read-only archive SSH connection to um760 times out; no alternate source
-or mismatched census unit is substituted. After restoration, the existing
---reuse-source-units route composes the already-produced candidate units
-without repeating the frontend or ABI adaptation. Previous runs are kept
-in the existing producer's metadata archives.
+## Disk footprint and compression
 
-The14 jobs retain earlier Source failures and exact packages independently.
-Stage18 has an exact patch context gap, and its own/subsequent cumulative
+Completed stage09 first measured890,355,712 allocated bytes(849.1MiB).
+The later six-stage before snapshot is footprint-before.csv; the final
+14-stage allocations are in footprint-after.csv. Stage09 after retention
+occupies741,011,456B(706.7MiB),including its already-zstd data and metadata.
+
+All14 results were published before their xz retention jobs. Jobs1467–1480
+all return0. The existing retention helper used actual xz -1,selecting
+only finished producer bitcode and unused objects of at least65,536B.
+Flat source/header overlays,final bound runtime packages and already
+compressed files were left accessible. The selected5,740 files retain
+2,959,943,864 original bytes in1,198,328,048 xz bytes,a logical saving of
+1,761,615,816B. Per-file mappings and job receipts remain beside each stage.
+No raw bytes were discarded. The existing focused node1466 passes1 in2.86s,
+covering xz decoding,hard-link preservation and explicit restoration.
+
+The final volume observation is44,357,746,688B free. The coordinator was
+also compressing frozen inputs,so the whole-volume increase is not attributed
+entirely to these stages. Retention-summary.json records this observation.
+
+## Pause boundary and resumption
+
+The coordinator paused1439–1446 during disk pressure. tools.jobs starts
+commands with start_new_session=True; uncatchable SIGSTOP on the wrapper
+does not forward to that session. The eight producer result files were
+written20:44:24–20:49:21; queue-wrapper completions came after resumption.
+This reproduces the existing November15 pause lesson. No Source job was
+rerun to finalize these wrappers. producer-result-times.csv retains both
+times. Resumptions were in pairs,with at least25,000,000,000B free at every
+start; disk-resume-20261124.json records each observation. All14 producer
+commands and wrappers are now completed. Retirement and USECASE guests
+were neither paused nor modified by this work.
+
+## Limits and next execution
+
+Stage18 has an exact patch-context gap and its own/subsequent cumulative
 prefix remains incomplete. Changed functions outside the retained holder
-catalog are named per version; neither full-image closure nor a verified
-verdict follows from these emissions. Guest publications0 so far. Each
-completed stage retains its original Source selection and full failure
-metadata in gzip, per-component cause CSV, and exact job receipts/logs.
-All raw generated artifacts remain at the recorded tree path.
+catalog remain named in each result. Emissions do not establish full-image
+closure,shared-state compatibility or a verified verdict.
 
-All six xz retention jobs1467–1472 return0. footprint-after.csv and each stage's xz-retention/files.jsonl preserve the exact raw-to-compressed path, byte counts and execution receipts. The six inputs total1213225712B, retained as491109588B of xz data. These are selected-file logical byte counts; the measured stage allocation is a separate column. Existing zstd data remains unchanged.
-
-At20:55:54, starts1439/1440 observe29,883,506,688B and29,906,190,336B free, respectively. They are the only two resumed item21 producers;1441–1446 remain paused. disk-resume-20261124.json retains the start observations. No retirement or USECASE guest is paused or modified.
-
-The later eight stages have their complete result/failure/selection records and xz previews published before retention runs. Actual emitted function names: ext4_fast_commit_init, ext4_fc_destroy_dentry_cache, ext4_fc_init_dentry_cache, ext4_fc_init_inode, ext4_fc_update_stats, ext4fs_dirhash. No inherited whole-version verification, closure or live-publication claim is made.
-
-All14 completed stages now have successful xz retention jobs1467–1480. The selected 5740 files retain 2959943864 original bytes in 1198328048 compressed bytes, saving 1761615816 logical bytes. Stage allocations are measured separately in footprint-after.csv. /workspaces has 44357746688B free at this final capture; the coordinator's parallel compression contributes to that whole-volume change, so it is not attributed entirely to these stages. Every producer is completed; none remains running or paused.
-
-The21:01 actual restore check finds373/615 requested original unit directories with both lowered.bc and their completed restore marker. The remaining242 are listed in remaining-units-20261124.txt. This later restoration does not change the earlier producer-failure observations. Subsequent composition-only retries can reuse retained Source after xz restoration; no new frontend or image rebuild is needed.
+The input read set has615 original unit directories and7,316 stage/member
+reads. At21:01,373 directories have both lowered.bc and their completed
+restore marker; remaining-units-20261124.txt lists the other242. This later
+restoration does not revise the recorded failures of the original attempts.
+After those inputs are complete,the existing composition-only route can
+reuse retained candidate units. Restore their xz bytes first with xz -d or
+restore_retained(...,codec="xz"); no new Source frontend,ABI adaptation or
+image rebuild is required. Any such producer runs retain the same maximum
+of two active jobs and the25GB free-space condition. This is an explicit
+experiment scheduling decision,no pipeline gate or admission change.
