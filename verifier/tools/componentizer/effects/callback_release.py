@@ -6,7 +6,7 @@ escape analysis. A materialization with no supported sink remains explicit.
 """
 import argparse
 from bisect import bisect_right
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 import csv
 import gzip
 import io
@@ -130,6 +130,14 @@ def survey(data):
     return records
 
 
+def survey_object(item):
+    name, packed = item
+    try:
+        return name, survey(gzip.decompress(packed)), ''
+    except (ValueError, KeyError, IndexError, struct.error) as error:
+        return name, [], str(error)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--parts', type=Path, nargs='+', required=True)
@@ -144,7 +152,7 @@ def main(argv=None):
     data = b''.join(part.read_bytes() for part in args.parts)
     objects = []
     archive_members, ir_members = 0, []
-    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r|gz') as archive:
         for item in archive:
             archive_members += 1
             if item.name.endswith(('.bc', '.bc.zst', '.ll')):
@@ -152,17 +160,10 @@ def main(argv=None):
             if Path(item.name).name.startswith('object-') and item.name.endswith('.o.gz'):
                 objects.append((item.name, archive.extractfile(item).read()))
 
-    def one(item):
-        name, packed = item
-        try:
-            return name, survey(gzip.decompress(packed)), ''
-        except (ValueError, KeyError, IndexError, struct.error) as error:
-            return name, [], str(error)
-
     args.out.mkdir(parents=True, exist_ok=True)
     merged, errors = {}, []
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for name, rows, error in pool.map(one, objects):
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        for name, rows, error in pool.map(survey_object, objects):
             if error:
                 errors.append(dict(object=name, error=error))
             for row in rows:
