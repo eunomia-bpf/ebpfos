@@ -236,3 +236,16 @@ publication, guest execution or timing. All three built-in elevator configs
 does not supply an executable frozen-image policy. Source projections,
 per-unit diagnostics and queue receipts are retained in source-results/W3-1521
 and source-results/W2-1522, with raw paths in source-results.csv.
+
+The explicit sheaf return source now also uses the existing unused-object
+flush and empty-sheaf free path for regular sheaves, after preserving the
+original special-capacity/pfmemalloc cleanup branch. It no longer donates
+the sheaf to a per-CPU spare or barn, and no longer refills objects merely
+to return the sheaf. Objects already handed to callers are outside the
+unused size range and remain live under the original release protocol.
+This adds no lookup, lock, callback, registry or allocation on return; it
+changes cache reuse and thus may change performance. Callers already holding
+a sheaf, calls executing outside the proposed scope, and existing shared slab
+freelists still need an ownership/transition protocol. It does not migrate
+objects or supply strict NUMA placement. Only the changed slub TU needs
+another focused source lowering.

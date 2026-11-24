@@ -72,7 +72,8 @@
         "refill_objects",
         "__kmem_cache_alloc_bulk",
         "kmem_cache_prefill_sheaf",
-        "kmem_cache_refill_sheaf"
+        "kmem_cache_refill_sheaf",
+        "kmem_cache_return_sheaf"
       ]
     }
   }

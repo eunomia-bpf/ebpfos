@@ -101,7 +101,56 @@ diff --git a/mm/slub.c b/mm/slub.c
  
  	if (sheaf) {
  		sheaf->capacity = s->sheaf_capacity;
-@@ -7223,7 +7205,7 @@
+@@ -5053,8 +5035,6 @@
+ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
+ 			     struct slab_sheaf *sheaf)
+ {
+-	struct slub_percpu_sheaves *pcs;
+-	struct node_barn *barn;
+ 
+ 	if (unlikely((sheaf->capacity != s->sheaf_capacity)
+ 		     || sheaf->pfmemalloc)) {
+@@ -5063,36 +5043,9 @@
+ 		return;
+ 	}
+ 
+-	local_lock(&s->cpu_sheaves->lock);
+-	pcs = this_cpu_ptr(s->cpu_sheaves);
+-	barn = get_barn(s);
+-
+-	if (!pcs->spare) {
+-		pcs->spare = sheaf;
+-		sheaf = NULL;
+-		stat(s, SHEAF_RETURN_FAST);
+-	}
+-
+-	local_unlock(&s->cpu_sheaves->lock);
+-
+-	if (!sheaf)
+-		return;
+-
+-	stat(s, SHEAF_RETURN_SLOW);
+-
+-	/*
+-	 * If the barn has too many full sheaves or we fail to refill the sheaf,
+-	 * simply flush and free it.
+-	 */
+-	if (!barn || data_race(barn->nr_full) >= MAX_FULL_SHEAVES ||
+-	    refill_sheaf(s, sheaf, gfp)) {
+-		sheaf_flush_unused(s, sheaf);
+-		free_empty_sheaf(s, sheaf);
+-		return;
+-	}
+-
+-	barn_put_full_sheaf(barn, sheaf);
+-	stat(s, BARN_PUT);
++	/* Return unused objects to their slabs instead of a shared sheaf pool. */
++	sheaf_flush_unused(s, sheaf);
++	free_empty_sheaf(s, sheaf);
+ }
+ 
+ /*
+@@ -7223,7 +7176,7 @@
  refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
  	       unsigned int max)
  {
@@ -110,7 +159,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  	unsigned int refilled;
  	struct slab *slab;
  
-@@ -7272,7 +7254,7 @@
+@@ -7272,7 +7225,7 @@
  	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
  		for (i = 0; i < size; i++) {
  
@@ -119,7 +168,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  					     s->object_size);
  			if (unlikely(!p[i]))
  				goto error;
-@@ -7325,7 +7307,8 @@
+@@ -7325,7 +7278,8 @@
  		size--;
  	}
  
