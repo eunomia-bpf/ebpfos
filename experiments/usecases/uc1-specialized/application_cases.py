@@ -1034,6 +1034,7 @@ def switch_workload(a, execute=False):
     """
     from experiments.perf.attribution.applications import application_files, application_launch, parse
     peer_services=getattr(a,'peer_services',False)
+    verified_option='--load-verified-tiers ' if getattr(a,'load_verified_tiers',False) else ''
     apps = ('nginx', 'peer', 'database') if peer_services else ('nginx','redis','database')
     out = a.tree/'raw/usecase-applications'/a.run
     out.mkdir(parents=True, exist_ok=True)
@@ -1277,7 +1278,7 @@ echo "$request_status" > /output/request-choices.rc
             process_scope = f'--process-tree "$(/bin/busybox head -n 1 {root_file})" '
         object_scope = '--objects ' if a.switch_objects else ''
         task_scope = '' if a.switch_global else f'--cgroup /sys/fs/cgroup/case4-{a.switch_application} '
-        publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '+
+        publication = (f'/usr/local/bin/image-link --result /output/publication.json --jit-metadata '+verified_option+
                        task_scope+process_scope+object_scope+
                        '/switch/image.tsv -- /bin/busybox sh /case4-hold.sh '
                        '> /output/publication.stdout 2> /output/publication.stderr')
@@ -1479,6 +1480,9 @@ kill "$publisher_tail"
 echo "$status" > /output/publication.rc
 exit "$status"
 '''
+    if verified_option:
+        # The outer startup/preloaded forms use their own loader command.
+        script=script.replace('--jit-metadata --cgroup', '--jit-metadata '+verified_option+'--cgroup')
     script = with_map_create_version(a, out, files, script)
     path = out/'launch.sh'
     path.write_text(script)
@@ -1493,6 +1497,7 @@ exit "$status"
                                  'server process tree within its cgroup via existing image-link' if a.switch_process_tree else
                                  'server cgroup via existing image-link') if package else 'none; concurrent control',
                     package=str(package) if package else None,
+                    load_verified_tiers=bool(verified_option),
                     diagnostic=a.switch_diagnostic,
                     loader_capture=bool(getattr(a,'capture_loader',False)),
                     preloaded=a.preload_switch,
@@ -2001,6 +2006,7 @@ def argument_parser():
     p.add_argument('--workload-argument',help='controller arm name')
     p.add_argument('--repeat-clients',action='store_true',help='repeat unchanged30s client windows while the controller runs')
     p.add_argument('--scope-from-start',action='store_true',help='hold the scoped version before starting its application')
+    p.add_argument('--load-verified-tiers',action='store_true',help='use existing normal-load mode for manifest verified entries; retain actual loader verdicts')
     p.add_argument('--container-hook',type=Path,help='committed container workload in the selected server mount/UTS/IPC namespaces')
     p.add_argument('--preload-switch',action='store_true',help='load the kept package before warmups, then activate its task binding mid-run')
     p.add_argument('--observe-files', action='store_true',

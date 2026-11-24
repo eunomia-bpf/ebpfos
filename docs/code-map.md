@@ -2404,9 +2404,14 @@ table and joins candidate reproducers to compiled image definitions through
 the common paginated reader. Its optional guest arms reuse the shared service
 runner, mount/UTS/IPC container setup, retained selftest binary and byte checks.
 Its explicit `--build-reproducers` action uses the upstream overlayfs selftest
-Makefile to compile two userland programs in one canonical output set, retaining
-compiler and ELF receipts; guest arms stage those binaries with their dynamic
-dependencies. No kernel image is built. Requested definitions, actual bound entries
+Makefile to compile two userland programs in one canonical output set. The
+`memory-splice` group compiles the tracked cow, gup_longterm and splice_read
+userspace sources concurrently, keeping optional-library configuration outside
+the kernel tree. Compiler and ELF receipts remain separate from guest results;
+guest arms stage the binaries with their dynamic dependencies. A supplied data
+disk and prepared view package can be reused after restoration. Census-view
+arms use the existing loader's `--load-verified-tiers` option through the shared
+application runner. No kernel image is built. Requested definitions, actual bound entries
 and runtime verified-tier enforcement remain distinct.
 It is invoked manually and is outside the product pipeline.
 Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)

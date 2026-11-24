@@ -127,8 +127,48 @@ def retained_cases(args):
 
 
 def build_reproducers(args):
-    """Build the two missing upstream userland selftests in one output set."""
+    """Build upstream userland selftests in their one canonical output set."""
     import subprocess
+    def describe(name,source,binary,returncode):
+        validation=subprocess.run(['readelf','-h',str(binary)],capture_output=True,text=True)
+        (args.out/(name+'.elf.txt')).write_text(validation.stdout+validation.stderr)
+        return dict(case=name,source=str(source),binary=str(binary),
+            build_returncode=returncode,elf_returncode=validation.returncode,
+            bytes=binary.stat().st_size if binary.is_file() else None)
+    if args.selftest_group=='memory-splice':
+        destination=args.tree/'inputs/correctness/case5/memory-splice'
+        optional=subprocess.run(['pkg-config','--cflags','--libs','liburing'],capture_output=True,text=True)
+        import shlex
+        uring=shlex.split(optional.stdout) if optional.returncode==0 else []
+        commands=[]
+        for name in ('splice_read','cow','gup_longterm'):
+            source=ROOT/'kernel/tools/testing/selftests'/('splice' if name=='splice_read' else 'mm')
+            command=['cc','-Wall','-O2','-Wunreachable-code','-U_FORTIFY_SOURCE',
+                '-I'+str(destination),'-I'+str(source.parent),
+                '-I'+str(ROOT/'kernel/tools/include/uapi'),
+                str(source/(name+'.c'))]
+            if name!='splice_read':
+                command += [str(source/'vm_util.c'),str(source/'thp_settings.c'),'-lrt','-lpthread','-lm',*uring]
+            commands.append((name,source/(name+'.c'),command+['-o',str(destination/name)]))
+        if args.dry_run:
+            print(json.dumps(dict(commands=[c for _,_,c in commands],kernel_build=False,guest=False)))
+            return 0
+        destination.mkdir(parents=True,exist_ok=True)
+        # Same optional-library state as upstream check_config.sh on this host.
+        # No probe files or generated headers are written into the kernel tree.
+        (destination/'local_config.h').write_text('#define LOCAL_CONFIG_HAVE_LIBURING 1\n'
+            if optional.returncode==0 else '/* liburing is unavailable on this host. */\n')
+        args.out.mkdir(parents=True,exist_ok=True)
+        def build(spec):
+            name,source,command=spec
+            with (args.out/(name+'.build.log')).open('a') as log:
+                result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+            return dict(describe(name,source,destination/name,result.returncode),command=command)
+        with ThreadPoolExecutor(max_workers=3) as pool:records=list(pool.map(build,commands))
+        (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,
+            optional_liburing=optional.returncode==0,records=records),indent=2)+'\n')
+        print(json.dumps(records))
+        return int(any(r['build_returncode'] or r['elf_returncode'] for r in records))
     source=ROOT/'kernel/tools/testing/selftests/filesystems/overlayfs'
     destination=args.tree/'inputs/correctness/case5/overlayfs'
     destination.mkdir(parents=True,exist_ok=True)
@@ -143,12 +183,7 @@ def build_reproducers(args):
         result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
     records=[]
     for name in ('dev_in_maps','set_layers_via_fds'):
-        binary=destination/name
-        validation=subprocess.run(['readelf','-h',str(binary)],capture_output=True,text=True)
-        (args.out/(name+'.elf.txt')).write_text(validation.stdout+validation.stderr)
-        records.append(dict(case=name,source=str(source/(name+'.c')),binary=str(binary),
-            build_returncode=result.returncode,elf_returncode=validation.returncode,
-            bytes=binary.stat().st_size if binary.is_file() else None))
+        records.append(describe(name,source/(name+'.c'),destination/name,result.returncode))
     receipt=dict(command=command,kernel_build=False,guest=False,records=records)
     (args.out/'build.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt))
@@ -172,11 +207,16 @@ def application_arm(args):
         if binary.name in ('dev_in_maps','set_layers_via_fds') and binary.is_file():
             name='filesystems__overlayfs__'+binary.name
             files['kst/'+name]=binary
+    for name in ('splice_read','cow','gup_longterm'):
+        binary=args.tree/'inputs/correctness/case5/memory-splice'/name
+        if binary.is_file():files['kst/'+name]=binary
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
     tests=''
     for name in sorted(key for key in files if key.startswith('kst/')):
         binary=Path(name).name
-        tests+=('/bin/busybox timeout 40 /'+name+' > /output/'+binary+'.out 2>&1\necho $? > /output/'+binary+'.rc\n')
+        command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
+            if binary=='splice_read' else '/'+name)
+        tests+=('/bin/busybox timeout 40 '+command+' > /output/'+binary+'.out 2>&1\necho $? > /output/'+binary+'.rc\n')
     hook='''set +e
 bb=/bin/busybox
 $bb mount --make-rprivate /
@@ -203,9 +243,10 @@ echo $? > /output/container-files.rc
     path=output/'container.sh';path.write_text(hook);subprocess.run(['sh','-n',path],check=True)
     mapping=output/'container-files.json';mapping.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
     argv=['--tree',str(args.tree),'--image',image,'--run',run,'--peer-services',
-        '--service-data-disk',str(args.tree/'inputs/workloads/e4/disk.raw'),
+        '--service-data-disk',str(args.service_data_disk or args.tree/'inputs/workloads/e4/disk.raw'),
         '--container-hook',str(path),'--workload-files',str(mapping)]
-    if args.arm=='aot-census-view':argv+=['--switch-package',str(args.tree/'raw/case5-view-20261123/prepared/plan-000'),'--scope-from-start']
+    if args.arm=='aot-census-view':argv+=['--switch-package',str(args.view_package or args.tree/'raw/case5-view-20261123/prepared/plan-000'),
+        '--scope-from-start','--load-verified-tiers']
     argv+=['switch-run']
     return case.switch_workload(case.argument_parser().parse_args(argv),execute=not args.dry_run)
 
@@ -222,6 +263,9 @@ def main():
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--prepare-runtime',action='store_true')
     parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
+    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice'),default='overlayfs')
+    parser.add_argument('--service-data-disk',type=Path)
+    parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
     parser.add_argument('--arm',choices=('native-out','aot-out','aot-census-view'))
     parser.add_argument('--run')
