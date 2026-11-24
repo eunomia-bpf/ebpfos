@@ -145,7 +145,7 @@ def main(argv=None):
     inputs.add_argument('--package', type=Path, help='existing runtime package directory; no producer')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
-    parser.add_argument('--annotations', type=Path,
+    parser.add_argument('--annotations', type=Path, action='append',
                         help='Reviewed callback fields and Linux handoff contracts; data only')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
@@ -200,7 +200,10 @@ def main(argv=None):
         for row in rows:
             writer.writerow({**row, 'objects': ';'.join(row['objects']),
                              'arguments': ';'.join(map(str, row.get('arguments', [])))})
-    annotations = json.loads(args.annotations.read_text()) if args.annotations else {}
+    annotations = {'callbacks': {}, 'handoffs': {}}
+    for path in args.annotations or []:
+        reviewed=json.loads(path.read_text())
+        for kind in annotations:annotations[kind].update(reviewed.get(kind,{}))
     stored = []
     for row in rows:
         if row['sink'] == 'memory_store':

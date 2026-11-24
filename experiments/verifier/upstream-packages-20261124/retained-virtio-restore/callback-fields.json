@@ -1,0 +1,37 @@
+{
+  "basis":"Manual frozen c642 source review; common handoffs reuse callback-release-20261124/field-review.json. Field interpretation only; no full points-to or source-IR coverage claim.",
+  "callbacks":{
+    "once_deferred":{"class":"work","object_field":"once_work.work.func"},
+    "bpf_prog_put_deferred":{"class":"work","object_field":"bpf_prog_aux.work.func"},
+    "devm_kmalloc_release":{"class":"devres","object_field":"devres.release"},
+    "dr_node_free":{"class":"devres","object_field":"devres.node.free_node"},
+    "dr_node_release":{"class":"devres","object_field":"devres.node.release"},
+    "irq_affinity_notify":{"class":"work","object_field":"irq_affinity_notify.work.func"},
+    "netif_napi_affinity_release":{"class":"irq_notifier","object_field":"napi_struct.notify.release"},
+    "netif_napi_irq_notify":{"class":"irq_notifier","object_field":"napi_struct.notify.notify"},
+    "delayed_work_timer_fn":{"class":"timer","object_field":"page_pool.release_dw.timer.function"},
+    "page_pool_release_retry":{"class":"work","object_field":"page_pool.release_dw.work.func"},
+    "rcu_iw_handler":{"class":"irq_work","object_field":"rcu_data.rcu_iw.func"},
+    "skb_recv_done":{"class":"virtqueue_callback","object_field":"virtqueue_info.callback then virtqueue.callback"},
+    "skb_xmit_done":{"class":"virtqueue_callback","object_field":"virtqueue_info.callback then virtqueue.callback"},
+    "virtnet_config_changed_work":{"class":"work","object_field":"virtnet_info.config_work.func"},
+    "virtnet_rx_mode_work":{"class":"work","object_field":"virtnet_info.rx_mode_work.func"}
+  },
+  "handoffs":{
+    "netif_napi_add_weight_locked":{"class":"napi_poll","object_field":"argument2:napi_struct.poll; assigned from argument3"},
+    "hrtimer_setup":{"class":"timer","object_field":"argument1:hrtimer.function; assigned from argument2"}
+  },
+  "source_observations":[
+    {"path":"drivers/net/virtio_net.c","lines":"6463-6473","observation":"vqs_info callback assignments feed virtio_find_vqs; temporary descriptors lead to live virtqueues"},
+    {"path":"drivers/net/virtio_net.c","lines":"6856-6857","observation":"INIT_WORK for config_work and rx_mode_work"},
+    {"path":"net/core/dev.c","lines":"7463-7465;7577-7580","observation":"NAPI IRQ notifier callbacks, timer and poll assignment"},
+    {"path":"net/core/page_pool.c","lines":"1202-1205;1307-1308","observation":"page_pool delayed release work can outlive queue/device teardown while buffers remain in flight"},
+    {"path":"drivers/base/devres.c","lines":"39-45;149-150;951","observation":"allocation records store node release/free and devres release callbacks"},
+    {"path":"kernel/irq/manage.c","lines":"568;576-581","observation":"IRQ notifier work initialization, cancellation and reference rundown"},
+    {"path":"kernel/bpf/syscall.c","lines":"2430-2435","observation":"deferred bpf_prog_aux.work initialization"},
+    {"path":"kernel/rcu/tree.c","lines":"4274","observation":"per-CPU irq_work callback assignment"},
+    {"path":"lib/once.c","lines":"33-37","observation":"once_work assignment and scheduling; module ref is not an arbitrary BPF program ref"},
+    {"path":"drivers/virtio/virtio_ring.c","lines":"2714-2715;3335-3355;3382-3393","observation":"virtqueue_resize/reset recycle and recycle_done arguments are called synchronously in this implementation; no persistent slot inferred from these arguments"},
+    {"path":"drivers/net/virtio_net.c;lib/dim/net_dim.c","lines":"6208-6210;99-119;175-181","observation":"virtnet_rx_dim_work is passed as C argument6, beyond this simple five-register sink walk; source stores moder.rx_dim_work and later dim.work.func"}
+  ]
+}
