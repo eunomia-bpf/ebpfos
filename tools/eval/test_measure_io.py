@@ -319,18 +319,18 @@ class MeasurementIOAssertions:
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);original=root/'original.c'
             original.write_text('int value = 1;\n')
-            patch=root/'change.patch'
-            patch.write_text('--- a/test.c\n+++ b/test.c\n@@ -1 +1 @@\n-int value = 1;\n+int value = 2;\n')
-            projected=project_files({'test.c':original},patch,root/'forward',directions=('forward',))
+            patch_path=root/'change.patch'
+            patch_path.write_text('--- a/test.c\n+++ b/test.c\n@@ -1 +1 @@\n-int value = 1;\n+int value = 2;\n')
+            projected=project_files({'test.c':original},patch_path,root/'forward',directions=('forward',))
             self.assertEqual(projected['status'],'projected')
             self.assertEqual((root/'forward/new/test.c').read_text(),'int value = 2;\n')
             self.assertEqual(original.read_text(),'int value = 1;\n')
-            reverse=project_files({'test.c':root/'forward/new/test.c'},patch,root/'reverse')
+            reverse=project_files({'test.c':root/'forward/new/test.c'},patch_path,root/'reverse')
             self.assertEqual(reverse['direction'],'reverse')
             self.assertEqual((root/'reverse/old/test.c').read_text(),original.read_text())
             self.assertEqual((root/'forward/new/test.c').read_text(),'int value = 2;\n')
             original.write_text('int value = 3;\n')
-            conflict=project_files({'test.c':original},patch,root/'conflict',directions=('forward',))
+            conflict=project_files({'test.c':original},patch_path,root/'conflict',directions=('forward',))
             self.assertEqual(conflict['status'],'patch_did_not_apply')
             self.assertEqual(original.read_text(),'int value = 3;\n')
         # Keep line-dependent generated entry names stable after shorter and
