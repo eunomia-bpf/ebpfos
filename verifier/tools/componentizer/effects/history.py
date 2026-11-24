@@ -148,7 +148,7 @@ def inventory_main(argv):
         for component,path,name in names:
             writer.writerow(dict(component=component,path=path,function=name,
                 retained_ext4_component_ids=';'.join(sorted(membership.get(name,()))),
-                basis='retained producer declared members; not a physical-copy census'if name in membership else'no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored'))
+                basis='exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census'if name in membership else'no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored'))
     features=[]
     for version in config.get('versions',[]):
         for path in config['paths']:
@@ -159,7 +159,7 @@ def inventory_main(argv):
     (args.out/'features.json').write_text(json.dumps(features,indent=2)+'\n')
     (args.out/'source-observations.json').write_text(json.dumps(results,indent=2)+'\n')
     summary=dict(commits=len(records),source_reads=len(requests),source_errors=sum(bool(r['error'])for r in results),
-        function_rows=sum(r['kind']=='function'for r in rows),unresolved_or_file_rows=sum(r['kind']!='function'for r in rows),
+        function_rows=sum(r['kind']=='function'for r in rows),unresolved_or_file_rows=sum(r['kind']=='file_scope_or_unresolved'for r in rows),
         macro_function_rows=sum(r['kind']=='macro_generated_function'for r in rows),
         compile=False,guest=False,source_storage='Only spans/selected evidence lines retained; source bytes parsed in memory',
         limits='Existing producer lexical function scanner, not a complete C AST; file-scope/header changes and unreadable sources stay explicit')
