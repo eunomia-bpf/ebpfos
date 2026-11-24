@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY既定Native重复退休计划已排全（item1/item14，RQ2/RQ4/RQ5）：目前仅2 Native boots完成、1339第3轮运行；1344–1350第4–10轮依次after四个item8功能组1340–1343。七组CLI/生成shell dry-run全0，原Native2470/2GiB4CPU/11x30s/10updates/holder及回调witness不变，无新增编译；每轮独立报告已观测回调、保留文件writer关联、FD引用及分列内存，排队不计成功。精确trial/dependency在will-20261124/native-held-repeat-plan.json；估计raw另3GiB、准备时磁盘可用43GiB，原始数据全留，镜像CC/LD/AR0/0/0。
+
     VERIFY第24项virtio普通验证部分收束（RQ2/RQ5）：AOT未知重放1337返回0，两条仍SIGKILL、无syscall verdict，kernel无OOM/panic/softlockup；与Native1333一致，最终每模式101=21 verified/78 rejected/2 open，确认份额20.79%。逐条缺口为普通syscall裁决及确切SIGKILL来源，停止相同重放；virtio-final-counts.csv连接首轮及未知重放，原始records在virtio-aot-retry-1337。所需一次实际分层替换已由Native1338的21/80及96entry/6table发布恢复0错误给出；ext4正常验证/分层替换仍open。镜像CC/LD/AR0/0/0，producer0。
 
     VERIFY item8运行1340–1343排队（RQ4）：virtio分层1338已实际通过；case3原ROS2/loop运行输入仍缺且计时需独占，现推进可用A/B功能组。after1339依次Native fixed/switch、AOT fixed/switch，2000cycles/4000updates/20ms hold/2s drain/6144MiB4CPU及原nginx双侧+PG不变，原CLI预演0、四组shell语法再查0。重复preparation撞保留inputs.json的1已单列，不删原始记录；actual root输入尚不存在。精确job/trial在high-frequency-20261123/will-producer-20261124/queued-runs.json，尚无运行结论；并发census的pause只作诊断，镜像CC/LD/AR0/0/0、新组件前端0。

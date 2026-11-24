@@ -53,7 +53,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1344",
+      "receipt": "/workspaces/store/queue/job-1344/trials/1795525924018026714/receipt.json",
+      "after": "1343"
     },
     {
       "boot": 5,
@@ -93,7 +96,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1345",
+      "receipt": "/workspaces/store/queue/job-1345/trials/1795525924800910565/receipt.json",
+      "after": "1344"
     },
     {
       "boot": 6,
@@ -133,7 +139,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1346",
+      "receipt": "/workspaces/store/queue/job-1346/trials/1795525925566708807/receipt.json",
+      "after": "1345"
     },
     {
       "boot": 7,
@@ -173,7 +182,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1347",
+      "receipt": "/workspaces/store/queue/job-1347/trials/1795525926327548834/receipt.json",
+      "after": "1346"
     },
     {
       "boot": 8,
@@ -213,7 +225,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1348",
+      "receipt": "/workspaces/store/queue/job-1348/trials/1795525927112919757/receipt.json",
+      "after": "1347"
     },
     {
       "boot": 9,
@@ -253,7 +268,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1349",
+      "receipt": "/workspaces/store/queue/job-1349/trials/1795525927886808008/receipt.json",
+      "after": "1348"
     },
     {
       "boot": 10,
@@ -293,7 +311,10 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "prepared; no actual result"
+      "result": "queued; no actual result",
+      "job": "1350",
+      "receipt": "/workspaces/store/queue/job-1350/trials/1795525928670463195/receipt.json",
+      "after": "1349"
     }
   ]
 }

@@ -44,6 +44,18 @@ dry-run returns0 and native-held-03-plan.json records every input. This
 continues the requested repeated retirement stress, with image CC/LD/AR
 0/0/0 and no new component production. It has no result at submission.
 
+The remaining seven Native boots1344–1350 are queued serially after the
+four item8 arms1340–1343. This completes scheduling of the existing ten-boot
+Native retirement plan; only two Native boots have actual completed results
+at submission and the third is running. Native-held-repeat-plan.json
+records each original-parameter command, trial, dependency and successful
+CLI/generated-shell dry-run. No component/image is compiled and the same
+disk inputs use QEMU snapshot writes. Estimated additional retained raw is
+3GiB, against43GiB free at preparation. No isolated performance claim is
+made beside census. Callback triples, kept-file write correlation, fresh
+held references and separate memory fields must be read per completed boot;
+scheduled boots are not counted as successful observations.
+
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective
 unit request in unit-requests/analysis.md is now written for item8 (RQ4),
