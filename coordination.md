@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY第24项Native未知重放1329/trial1795521923910752908已dry-run0并after1315：只选原667 unknown，20-entry guest分区，输入程序、镜像、6GiB/4vCPU/4loads/60CPU/log15/16MiB不变，原45/130 verdict与失败原始记录均保留。1326因host缺pytest未运行断言，1327安装host-only pytest后1328既有focused census test实际1 passed；没有改六项测量定义/重编镜像。精确命令在upstream-packages-20261124/native-retry20.json，尚无新verdict。
+
 VERIFY第24项首个普通verifier结果（RQ2/RQ5）：1312编排rc0但两guest实际rc1/137；842条=45 verified/130 rejected/661 incomplete/6 infrastructure，confirmed45/842=5.34%只作当前下界。batch000 512条无保留direct verdict，serial在492/491附近600s静默后结束；batch001实际guest OOM杀python/image_export，剩138无direct结果+11无终止诊断+6停止结果逐名保留。首轮raw/842行/完整log gzip在upstream-packages-20261124/ext4-native-first。沿既有20-entry失败隔离方法只重放667未知，6GiB/4vCPU/4loads/60CPU/log15/16MiB及程序字节不变，原批512记录不覆盖。现有census_export新增--retry-census复用既有选择逻辑，focused原test通过，六项定义不变；无镜像编译/发布。
 
 VERIFY item8宿主生产完成（RQ4）：五个原units目录已齐；1317/1318 A/B producer均rc0，各两个实际入口，text736/8384B，原+候选共4次组件C前端，镜像CC/LD/AR0/0/0。初包按现有versions路径绑定AOT，新增同一high_frequency.py的薄bind动作委托现有TargetBindings/bind_koperations，1321复用IR为两label生成Native绑定、C前端0；guest明确按image选择map，四臂CLI/shell dry-run0。1322–25数据留存四个2entry/5file包于high-frequency-20261123/will-producer-20261124，guest仍0/实际tier未知；运行遵循第24项与可用独占case3之后，当前1312普通verifier仍运行。

@@ -61,6 +61,12 @@ per-load settings and the original records. This first45/842 confirmed share
 is a lower bound; incomplete/infrastructure entries remain separate from
 ordinary verifier refusals.
 
+Native-only retry1329/trial1795521923910752908 is queued after1315, selecting
+exactly667 unknown entries with --retry-census and --batch-size20. Its dry
+run returns0; the existing focused census test1328 passes. No new verdict is
+claimed at submission. native-retry20.json retains the exact unchanged
+per-load arguments and the explicit guest-partition change.
+
 After actual four-command dry-runs returned0,1312–1315 are queued in the
 recorded order behind AOT1306. queued-runs.json gives exact trial/dependency
 paths. They use unchanged log15/6144MiB/4vCPU/4load-worker/60CPU-second
