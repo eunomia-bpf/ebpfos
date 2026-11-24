@@ -2176,3 +2176,10 @@ Recorded 2026-11-24 about 19:30 UTC:
 > 还有啥不影响的可以并行一起做? 越快越好? 你想想?  你自己来?
 
 Applied: USECASE runs as the second assistant lane on will while phobos-vt is offline (two assistant lanes in all, as before), with case study 2's agent loop, case study 5's reproducers and verified-tier view, and item 23 W2/W3; VERIFY keeps case study 3's timed arms, the item 26 triples, the retirement repetitions, W1 and item 21. A quiet lock (/workspaces/.agent-state/coordinator/quiet.lock) holds other guests and heavy host work while a timed cohort runs. The coordinator itself keeps the RQ evidence ledger in docs/evaluation.md current from the published results.
+
+Recorded 2026-11-24 about 23:15 UTC:
+
+> 还有没有啥能并行更多的去做? 包括用你的 assistant? 这一个小时可以用一些你的 assistant subaghent 来处理, 不需要在意 token
+> 到5点重置之前
+
+Applied: until the assistant weekly reset at 17:00 Pacific (01:00 UTC on 11-25), the coordinator runs assistant subagents beside the two assistant lanes, each on work no lane holds: the path-lookup system call as a policy component (item 23, namei_ext policy without a hook), the ext4 block-allocation policy P1 (item 23), the gVisor and VM comparison arms of case study 5, and an evidence digest of the twelve reviewer items against the published results. They follow the Workspace rules (no image, kernel or Native rebuild; single component versions through the existing producer; the quiet lock; raw data kept; commits through a private index under their own experiment directories).
