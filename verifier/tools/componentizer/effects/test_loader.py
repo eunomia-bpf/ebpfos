@@ -133,6 +133,27 @@ def controls(out, *, reader=None, checker=None):
     subprocess.run(['sh','-n',str(shell.with_name('verified-segments.sh'))],check=True)
     rows.append(dict(case='callback-post-loader-barrier',result='pass',
         detail='post-rollback I/O follows the original loader exit; shell syntax valid; timed segment settings unchanged'))
+    from tools.aot.prepare import census_tiers
+    tiered=out/'tier-data';tiered.mkdir()
+    plan_rows=[['a.o','entry','same','auto','a.frames','7','table'],
+               ['a.o','entry','alias','auto','a.frames','8','table'],
+               ['b.o','entry','same','auto','b.frames','9'],
+               ['c.o','entry','unknown','auto','c.frames','10']]
+    (tiered/'original.tsv').write_text(''.join('\t'.join(row)+'\n' for row in plan_rows))
+    mapping={'image.tsv':str(tiered/'original.tsv'),'operations.tsv':'/retained/operations.tsv',
+             'a.o':'/retained/a.o','b.o':'/retained/b.o','c.o':'/retained/c.o'}
+    (tiered/'files.json').write_text(json.dumps(mapping))
+    (tiered/'census.json').write_text(json.dumps([
+        dict(object=obj,program='entry',function=fn,status=status)
+        for obj,fn,status in [('a.o','same','verified'),('a.o','alias','verified'),('b.o','same','rejected')]]))
+    result=census_tiers(tiered/'files.json',tiered/'census.json',tiered/'output')
+    assert result['verified_requests']==1 and result['trusted_requests']==2
+    changed=[line.split('\t') for line in (tiered/'output/image.tsv').read_text().splitlines()]
+    assert [row[3] for row in changed]==['verified','verified','trusted','trusted']
+    assert all(before[:3]+before[4:]==after[:3]+after[4:] for before,after in zip(plan_rows,changed))
+    assert {k:v for k,v in json.loads((tiered/'output/files.json').read_text()).items() if k!='image.tsv'}=={k:v for k,v in mapping.items() if k!='image.tsv'}
+    rows.append(dict(case='normal-census-runtime-tier-data',result='pass',
+        detail='object/program/target correspondence keeps aliases together and distinguishes same names; absent rows remain separate, runtime bytes and binding columns unchanged'))
 
     # Each mutation represents a distinct unsatisfied premise, not a linter.
     cases = [

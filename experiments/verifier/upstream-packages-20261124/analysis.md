@@ -41,3 +41,5 @@ label does not supply the loader-side composition or escaped-address drain
 premises, which remain independent report-only obligations.
 
 Host1273 rebuilds only image-link (one C object/link plus existing userspace libbpf make); image CC/LD/AR0/0/0, host compilation nonzero.1274 passes144 controls, including default/explicit command forwarding and shell syntax. These are preparation results and establish no kernel verification or publication outcome.
+
+The existing tools.aot.prepare now offers --files PACKAGE/files.json --census CENSUS/diagnostics.json --output TIERED_PACKAGE. It changes only plan tier requests, preserving every runtime file and all binding columns. The full object/program/target tuple supplies census correspondence; aliases of the same program request verified only when all have recorded verified rows. Refused, incomplete and absent records remain individually reported in tier-requests.csv and request trusted loading. This is data preparation, not an extra verifier or refusal. The explicit loader mode still asks the stock verifier again and records any trusted retry.

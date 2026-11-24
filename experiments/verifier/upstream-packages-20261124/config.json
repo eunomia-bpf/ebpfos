@@ -25,5 +25,17 @@
     "CC": 0,
     "LD": 0,
     "AR": 0
-  }
+  },
+  "tier_plan_command": [
+    "python3",
+    "-m",
+    "tools.aot.prepare",
+    "--files",
+    "PACKAGE/files.json",
+    "--census",
+    "CENSUS/diagnostics.json",
+    "--output",
+    "TIERED_PACKAGE"
+  ],
+  "publication_option": "--load-verified-tiers"
 }

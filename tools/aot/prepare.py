@@ -1,5 +1,8 @@
 """Prepare an AOT export batch from the retained whole-image source inputs."""
 import argparse
+import csv
+from collections import defaultdict
+import gzip
 import json
 from pathlib import Path
 
@@ -145,14 +148,67 @@ def combine_load_files(requests, output, *, dry_run=False):
     return plans
 
 
+def census_tiers(files_path, census_path, output, *, dry_run=False):
+    """Relabel an existing runtime plan from normal-load census rows as data.
+
+    This does not admit programs: the explicitly selected loader mode runs the
+    stock verifier again. Unknown/refused rows retain trusted requests and
+    their census status, rather than being counted as verified.
+    """
+    files=json.loads(Path(files_path).read_text())
+    census_path=Path(census_path)
+    verdicts=json.loads(gzip.decompress(census_path.read_bytes())
+                       if census_path.suffix=='.gz' else census_path.read_text())
+    by_entry=defaultdict(list)
+    for verdict in verdicts:
+        by_entry[verdict['object'],verdict['program'],verdict['function']].append(verdict)
+    plan=[line.split('\t') for line in Path(files['image.tsv']).read_text().splitlines()]
+    groups=defaultdict(list)
+    for row in plan:groups[tuple(row[:2])].append(row)
+    tiers={}
+    for key,aliases in groups.items():
+        matches=[by_entry.get(tuple(row[:3]),[]) for row in aliases]
+        tiers[key]='verified' if all(group and all(v['status']=='verified' for v in group)
+                                    for group in matches) else 'trusted'
+    records=[]
+    for row in plan:
+        observed=by_entry.get(tuple(row[:3]),[])
+        row[3]=tiers[tuple(row[:2])]
+        records.append(dict(object=row[0],program=row[1],function=row[2],requested_tier=row[3],
+            census_status=';'.join(sorted({v['status'] for v in observed})) or 'absent',
+            census_class=';'.join(sorted({v.get('first_error_class') or '' for v in observed})),
+            cause=';'.join((v.get('first_diagnostic') or '')[:200] for v in observed)))
+    output=Path(output).resolve()
+    result=dict(source_files=str(Path(files_path).resolve()),census=str(census_path.resolve()),
+        entries=len(plan),programs=len(tiers),verified_requests=sum(v=='verified' for v in tiers.values()),
+        trusted_requests=sum(v=='trusted' for v in tiers.values()),files=str(output/'files.json'),
+        compile=False,guest=False,scope='plan requests only; kernel execution_tier must be observed after normal verification')
+    if not dry_run:
+        output.mkdir(parents=True,exist_ok=True)
+        (output/'image.tsv').write_text(''.join('\t'.join(row)+'\n' for row in plan))
+        files['image.tsv']=str(output/'image.tsv')
+        (output/'files.json').write_text(json.dumps(files,indent=2)+'\n')
+        (output/'tier-requests.json').write_text(json.dumps(result,indent=2)+'\n')
+        with (output/'tier-requests.csv').open('w',newline='')as stream:
+            writer=csv.DictWriter(stream,list(records[0]) if records else ['object','program','function','requested_tier'])
+            writer.writeheader();writer.writerows(records)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs=parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--source', type=Path, action='append')
     inputs.add_argument('--requests',type=Path,help='retained loader-map/function selections as JSON data')
+    inputs.add_argument('--files',type=Path,help='existing runtime file map, for data-only census tier requests')
+    parser.add_argument('--census',type=Path,help='normal-load diagnostics.json for --files; explicit experiment only')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
+    if args.files:
+        if not args.census:parser.error('--files needs --census')
+        print(json.dumps(census_tiers(args.files,args.census,args.output,dry_run=args.dry_run)))
+        return
     if args.requests:
         print(json.dumps(dict(plans=combine_load_files(json.loads(args.requests.read_text()),args.output,
                                                       dry_run=args.dry_run),compile=False,guest=False)))
