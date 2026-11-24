@@ -108,6 +108,7 @@ still a separate result and does not establish runtime layout installation.
 | W2 1487, trial 1795555647970671623 | All three translation units completed; bio_init, __bio_clone, blk_mq_rq_ctx_init and the three merge roots emitted compiled objects | blk_mq_bio_to_request did not emit separately; blk_rq_prep_clone is absent with CONFIG_BLK_MQ_STACKING unset |
 | W3 1488, trial 1795555648770173383 | Both translation units completed; every requested root emitted a compiled object | UMA input only; this establishes neither two-node placement nor admission |
 | W2 1493, trial 1795555914986807023 | All three translation units completed; reset/reuse roots and blk_mq_submit_bio emitted compiled objects | The helper remains inlined into its containing submit root; the disabled stacking clone remains absent |
+| W3 1495, trial 1795556067235395397 | Both translation units completed; page no-lock, slab bulk, no-lock kmalloc and sheaf entry roots emitted compiled objects | refill_objects does not emit separately; its containing __kmem_cache_alloc_bulk root does. NUMA execution remains unavailable |
 
 `source-results.csv` records every requested root, including the two W2
 non-emissions. The adapter's unit-level `lowered` status means all returned

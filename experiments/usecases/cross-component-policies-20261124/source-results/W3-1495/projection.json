@@ -1,0 +1,23 @@
+{
+  "direction": "forward",
+  "files": [
+    "mm/page_alloc.c",
+    "mm/slub.c"
+  ],
+  "attempts": [
+    {
+      "direction": "forward",
+      "returncode": 0,
+      "stdout": "checking file mm/page_alloc.c\nchecking file mm/slub.c\n",
+      "stderr": ""
+    },
+    {
+      "direction": "forward",
+      "applied": true,
+      "returncode": 0,
+      "stdout": "patching file mm/page_alloc.c\npatching file mm/slub.c\n",
+      "stderr": ""
+    }
+  ],
+  "status": "projected"
+}
