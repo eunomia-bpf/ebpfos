@@ -20,6 +20,8 @@ W2,bio-to-request,block/blk-mq.c,blk_mq_bio_to_request,bio and request,inherit e
 W2,request-clone,block/blk-mq.c,blk_rq_prep_clone,request,copy value marker with cloned original request,source_patch
 W2,partial-completion,block/blk-mq.c,blk_update_request,request and remaining bio chain,recompute aggregate from live remaining bios after advancement and endio,source_patch
 W2,bio-transfer,block/blk-mq.c,blk_steal_bios,request and bio list,retain per-bio marker during transfer and clear detached request aggregate,source_patch
+W2,flush-batch,block/blk-flush.c,blk_kick_flush,shared flush request and pending request list,inherit earliest pending marker under existing flush lock after constructor reset,source_patch
+W2,flush-completion,block/blk-mq.c,blk_update_request,request and saved flush bio,retain original marker through data and postflush until ordinary final completion,source_patch
 W2,request-merge,block/blk-merge.c,attempt_merge,request,retain earliest nonzero deadline and its identity under existing merge lock,source_patch
 W2,bio-back-merge,block/blk-merge.c,bio_attempt_back_merge,bio and request,retain earliest marker after successful merge,source_patch
 W2,bio-front-merge,block/blk-merge.c,bio_attempt_front_merge,bio and request,retain earliest marker after successful merge,source_patch

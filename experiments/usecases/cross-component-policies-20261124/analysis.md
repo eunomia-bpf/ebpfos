@@ -54,9 +54,19 @@ After blk_update_request advances the request's bio chain and performs its
 existing endio calls, only the remaining req->bio chain is walked. The helper
 never follows a pointer retained to a completed bio, which endio may have
 freed. A partially completed bio keeps its original marker; an empty chain
-clears both aggregate fields. Existing flush-sequence withholding of bio
-completion is retained. This source step does not establish the separate
-flush request's marker propagation or the full callback lifetime protocol.
+clears both aggregate fields for ordinary requests. Flush-sequence requests
+retain their original aggregate through the data and postflush stages. Their
+existing saved bio and marker remain owned until blk_flush_complete_seq
+restores the request for final ordinary completion. The earlier 1513 Source
+input lacked that retention; its lowering result is not a successful flush
+semantics test and remains retained as a separate source revision.
+
+blk_kick_flush now computes the shared flush request's earliest marker from
+the pending request list, under the already held mq_flush_lock, after the
+existing blk_rq_init. Its batch membership, tags, sequence flags, pending
+timeout, callbacks and issue order are unchanged. Constructor reset still
+clears the reusable flush request before the next batch. No callbacks are
+added; the full callback lifetime protocol is not proved by this source step.
 
 blk_steal_bios keeps each transferred bio's marker unchanged and clears the
 now-empty request aggregate through the same helper. It does not substitute
