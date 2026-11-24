@@ -222,5 +222,16 @@
     "node": "tools.eval.test_measure.Measurement.test_measurement_reads_built_images_and_calls_only_kvm_tools",
     "seconds": 3.807,
     "guest": 0
+  },
+  "final_host_controls": {
+    "job": 1408,
+    "returncode": 0,
+    "seconds": 3.373,
+    "source_commit": "244974a177",
+    "test_nodes_added": 0,
+    "guest": 0,
+    "image_CC": 0,
+    "image_LD": 0,
+    "image_AR": 0
   }
 }

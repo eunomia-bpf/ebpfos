@@ -69,3 +69,9 @@ comparison's interpretation. No quietness or isolated compiler cost is
 inferred from this preparation. Next: read actual case3 results,then execute
 the120-arm table alone and publish all three requested ratios per metric.
 Frozen settings,paper and design files stay unchanged.
+
+Final source control1408 on244974a177 returns0 in3.373s after adding the
+stock error-counter summary control. It repeats the same existing test node,
+adds no node,and retains the earlier1406 pass and1405 invocation error.
+All evidence is under controls/1408. Triple KVM arms remain0; this is host
+preparation,not a result for any kernel or application.
