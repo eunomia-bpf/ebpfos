@@ -30,7 +30,13 @@ same2GiB/4vCPU/11x30s/10-update inputs and the owner-PID capture correction,
 with no additional component or image compilation. Its purpose is actual
 post-rollback fdinfo coverage and repeated callback evidence. It runs beside
 the ordinary verifier census, so no isolated performance ratio is claimed.
-Native-held-02-plan.json records the exact command; no result is asserted.
+Native-held-02-plan.json records the exact command. The completed1330 result
+is retained in native-held-1330/: return0, fresh rollback842/842 matching
+program FDs,284 reviewed sites covered,100 complete post-loader callback
+triples and2 write-correlated triples. Trace loss and fdinfo errors are0.
+This validates the owner-PID capture correction on an actual guest, while
+the full IR inventory, direct inode/work join and repeated-boot plan remain
+open. Separate memory fields and raw records accompany that report.
 
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective

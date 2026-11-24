@@ -1,0 +1,93 @@
+{
+  "planned_segments": 11,
+  "observed_complete_segments": 11,
+  "planned_adjacent_pairs": 10,
+  "ratios": {
+    "http_selected_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 1.0404146044536264,
+      "min": 0.8530492963560019,
+      "max": 1.201522037373002
+    },
+    "http_selected_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.0393503267175843,
+      "min": 1.010429232984395,
+      "max": 1.2170035126005536
+    },
+    "http_peer_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.9960065087154524,
+      "min": 0.8544446253850222,
+      "max": 1.060982308426138
+    },
+    "http_peer_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.0809844466191472,
+      "min": 0.9726485272842504,
+      "max": 1.1685240678080466
+    },
+    "redis_selected_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.872358810909817,
+      "min": 0.711338736548358,
+      "max": 1.092652331090005
+    },
+    "redis_selected_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.5693205286941876,
+      "min": 1.350199853288343,
+      "max": 2.0945167875248276
+    },
+    "redis-get_selected_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.8701313476608615,
+      "min": 0.7027984058587308,
+      "max": 1.0878396613049142
+    },
+    "redis-get_selected_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.5829287546325497,
+      "min": 1.2947984038841556,
+      "max": 2.1050913334960355
+    },
+    "postgres_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.8738041077083567,
+      "min": 0.6511452657797863,
+      "max": 1.2335271149033733
+    },
+    "postgres_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.227039471291953,
+      "min": 0.472577412976415,
+      "max": 1.738500219708588
+    },
+    "postgres_median_upstream_over_image": {
+      "observed": 10,
+      "median": 0.984823285257681,
+      "min": 0.859858640019498,
+      "max": 1.586409121952668
+    },
+    "build_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.8225416648665784,
+      "min": 0.6464032502244416,
+      "max": 1.0166879966087212
+    },
+    "build_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.0724684781577136,
+      "min": 0.5146323871309729,
+      "max": 1.1244073663416783
+    },
+    "build_median_upstream_over_image": {
+      "observed": 10,
+      "median": 1.1003125914555574,
+      "min": 0.6108251265884482,
+      "max": 1.136428114245426
+    }
+  },
+  "scope": "Adjacent pairs share segments; not independent replicates. Requests are assigned by issue time and late completions retained. Host-received UART boundaries have scheduling uncertainty.",
+  "guest_log_parse_errors": 0
+}
