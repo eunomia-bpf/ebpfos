@@ -53,6 +53,13 @@ Incomplete loads remain a separate population from stock verifier refusals.
 | Normal-verifier counts and classes | no guest result yet |
 | Verified-tier replacement and rollback | no guest result yet |
 
+After actual four-command dry-runs returned0,1312–1315 are queued in the
+recorded order behind AOT1306. queued-runs.json gives exact trial/dependency
+paths. They use unchanged log15/6144MiB/4vCPU/4load-worker/60CPU-second
+settings and the existing memory/core guest-width calculation; each job
+declares16GiB. No census verdict is available at submission. Each invocation
+is verify-only with image CC/LD/AR0/0/0, and publishes no component.
+
 ## Virtio stored-address retirement inventory (RQ2/RQ5)
 
 While the full Native retirement prerequisite runtime bytes are restored,

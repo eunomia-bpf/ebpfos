@@ -1,0 +1,65 @@
+{
+  "readiness": "Native1303 completed; start after AOT1306 first held-version boot. Original repeated-boot goal remains open.",
+  "runs": [
+    {
+      "name": "ext4-native",
+      "job": "1312",
+      "receipt": "/workspaces/store/queue/job-1312/trials/1795519915363462797/receipt.json",
+      "after": "1306",
+      "research_questions": [
+        "RQ2",
+        "RQ5"
+      ],
+      "CC": 0,
+      "LD": 0,
+      "AR": 0,
+      "mode": "verify-only; no publication or image build",
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "ext4-aot",
+      "job": "1313",
+      "receipt": "/workspaces/store/queue/job-1313/trials/1795519916129830258/receipt.json",
+      "after": "1312",
+      "research_questions": [
+        "RQ2",
+        "RQ5"
+      ],
+      "CC": 0,
+      "LD": 0,
+      "AR": 0,
+      "mode": "verify-only; no publication or image build",
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "virtio-net-native",
+      "job": "1314",
+      "receipt": "/workspaces/store/queue/job-1314/trials/1795519916890029800/receipt.json",
+      "after": "1313",
+      "research_questions": [
+        "RQ2",
+        "RQ5"
+      ],
+      "CC": 0,
+      "LD": 0,
+      "AR": 0,
+      "mode": "verify-only; no publication or image build",
+      "dry_run_returncode": 0
+    },
+    {
+      "name": "virtio-net-aot",
+      "job": "1315",
+      "receipt": "/workspaces/store/queue/job-1315/trials/1795519917656660618/receipt.json",
+      "after": "1314",
+      "research_questions": [
+        "RQ2",
+        "RQ5"
+      ],
+      "CC": 0,
+      "LD": 0,
+      "AR": 0,
+      "mode": "verify-only; no publication or image build",
+      "dry_run_returncode": 0
+    }
+  ]
+}
