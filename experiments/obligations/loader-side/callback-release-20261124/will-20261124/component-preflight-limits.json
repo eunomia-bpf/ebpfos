@@ -1,0 +1,10 @@
+{
+  "initial_map_create_dry_runs": {
+    "returncode": 2,
+    "reason": "required --run absent; commands corrected before queue submission"
+  },
+  "loop_runtime_metadata_dry_run": {
+    "returncode": 1,
+    "reason": "candidate/entries.json does not exist before loop candidate is produced; rerun dry-run after its producer succeeds"
+  }
+}

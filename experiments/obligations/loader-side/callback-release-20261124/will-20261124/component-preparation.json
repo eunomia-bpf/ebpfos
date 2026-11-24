@@ -1,0 +1,141 @@
+{
+  "ready_after": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+  "scope": "Existing component producers only; no image/kernel/Native compilation. Reuse any matching actual restored component runtime input before producing a missing one.",
+  "steps": [
+    {
+      "name": "map-create-base",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--map-create-out",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122",
+        "map-create-prepare",
+        "--run",
+        "20261124-will-map-create-base"
+      ],
+      "after": []
+    },
+    {
+      "name": "map-create-native",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--map-create-register-abi",
+        "--map-create-out",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123",
+        "map-create-prepare",
+        "--run",
+        "20261124-will-map-create-native"
+      ],
+      "after": [
+        "map-create-base"
+      ]
+    },
+    {
+      "name": "map-create-aot",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--map-create-entry",
+        "__x64_sys_bpf",
+        "--map-create-out",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123",
+        "map-create-prepare",
+        "--run",
+        "20261124-will-map-create-aot"
+      ],
+      "after": [
+        "map-create-base"
+      ]
+    },
+    {
+      "name": "loop-candidate",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--config",
+        "experiments/final-real-applications/component-variant.json",
+        "--source-prefix",
+        "/kernel/sched/",
+        "--source-prefix",
+        "/kernel/time/",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
+        "--retain-intermediates"
+      ],
+      "after": []
+    },
+    {
+      "name": "loop-runtime-metadata",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
+        "--pack-runtime",
+        "--repackage-phase",
+        "candidate"
+      ],
+      "after": [
+        "loop-candidate"
+      ]
+    },
+    {
+      "name": "item8-A",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/high_frequency.py",
+        "produce",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--sources",
+        "experiments/usecases/component-composition/high-frequency-20261123/versions",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+        "--label",
+        "A"
+      ],
+      "after": []
+    },
+    {
+      "name": "item8-B",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/high_frequency.py",
+        "produce",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--sources",
+        "experiments/usecases/component-composition/high-frequency-20261123/versions",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+        "--label",
+        "B"
+      ],
+      "after": []
+    }
+  ],
+  "research_questions": {
+    "retirement": [
+      "RQ2",
+      "RQ4",
+      "RQ5"
+    ],
+    "case3": [
+      "RQ7"
+    ],
+    "item8": [
+      "RQ4"
+    ]
+  }
+}
