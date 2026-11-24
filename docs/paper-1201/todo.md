@@ -295,3 +295,5 @@ VERIFY 收到1357完成状态后读实数（RQ2/RQ4）：Native05实际rc2，5�
 VERIFY20:17退役重复（RQ2/RQ4）：AOT1412全负载Success，24次有效libbpf/ELF，100配对callback/0写相关、已观察该population释放文本派发0；842freshFD/284已知地址引用覆盖，800入口36表pub-rest0错。三AOT boot累计312callback/6相关，完整物理释放与系统全量dispatch仍open。完整guest/serial/reader和收据在callback-release-20261124/will-20261124/aot-held-1412，1413原命令已启动；CC/LD/AR0/0/0。
 
 VERIFY20:21 W1输入port（RQ2）：1454读系列merge-base的129文件，2个404确为新增header；1460三方移植系列自身delta到c642，115文件clean、2新增header、14冲突完整保留（含dcache30区/namei13区/dcache.h3区）。避免把全head无关后续基线API当成W1改动；c642-series-port逐文件CSV/输入ZIP/收据、1453现有host节点13.256s通过。冲突未隐去，未称完整可运行版本、无image/source改动、CC/LD/AR0/0/0；14流候选继续实际producer。
+
+VERIFY20:24第21项14候选全部已实际启动（RQ2）：1433–1446各2worker，Native ABI事实与c642源码一致；已结束stage1/4/9分别emit0/0/1入口、compose失败45/47/52，缺原provider unit精确原因逐组件CSV，不能称完整更新就绪。余11实际运行中不赋结果；615目录/7316读取已写恢复清单，当前0目录到位，原始Source可复用组合重试；producer/metadata/收据在update-stream-20261124/production-20261124，CC/LD/AR0/0/0。stage18及后续prefix缺口、未映射holder继续显式保留。
