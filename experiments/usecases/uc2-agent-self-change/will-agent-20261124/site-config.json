@@ -1,0 +1,19 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "kernel-init-original",
+      "baseline": "kernel-init-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": ["kernel_init_pages"]
+    },
+    {
+      "id": "kernel-init-unroll4",
+      "baseline": "kernel-init-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-kernel-init-pages-20261124/package/files.json",
+      "functions": ["kernel_init_pages"]
+    }
+  ]
+}
