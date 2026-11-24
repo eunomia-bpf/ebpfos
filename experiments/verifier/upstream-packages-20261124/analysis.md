@@ -61,7 +61,7 @@ Incomplete loads remain a separate population from stock verifier refusals.
 | Data and run ordering | prepared |
 | Explicit host loader mode | host build1273 rc0;144 controls1274 pass; guest validation pending |
 | Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5; virtio Native21/78/0/2 and AOT21/78/0/2 verified/rejected/incomplete/infrastructure |
-| Verified-tier replacement and rollback | no guest result yet |
+| Verified-tier replacement and rollback | Native virtio1338 passed:21 verified/80 trusted confirmed in kernel,96 entries/6 tables published and restored, errors0/0; ext4 pending |
 
 Virtio-aot-first/ retains1315's actual101-entry result and both stopped
 attempts: virtnet_destroy_page_pools and virtnet_get_strings. As in Native,

@@ -1,0 +1,56 @@
+{
+  "planned_segments": 11,
+  "observed_complete_segments": 11,
+  "planned_adjacent_pairs": 10,
+  "ratios": {
+    "http_selected_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.9985792703863803,
+      "min": 0.9254398557788588,
+      "max": 1.0457832995464256
+    },
+    "http_selected_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 0.9976522247243369,
+      "min": 0.9682494075285791,
+      "max": 1.161872957160071
+    },
+    "http_peer_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.9974894476163907,
+      "min": 0.9130044744609567,
+      "max": 1.0523552980016084
+    },
+    "http_peer_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.0031960477077082,
+      "min": 0.9702969449349189,
+      "max": 1.1850090787619938
+    },
+    "redis_selected_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.9869717242136438,
+      "min": 0.8926291456052218,
+      "max": 1.0543926165930708
+    },
+    "redis_selected_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.010546598162792,
+      "min": 0.9427460013165297,
+      "max": 1.312974907725048
+    },
+    "redis-get_selected_throughput_upstream_over_image": {
+      "observed": 10,
+      "median": 0.986997362487547,
+      "min": 0.9067197709076984,
+      "max": 1.0532563438061817
+    },
+    "redis-get_selected_p99_upstream_over_image": {
+      "observed": 10,
+      "median": 1.0178278179832199,
+      "min": 0.9501812453668268,
+      "max": 1.240600721698799
+    }
+  },
+  "scope": "Adjacent pairs share segments; not independent replicates. Requests are assigned by issue time and late completions retained. Host-received UART boundaries have scheduling uncertainty."
+}

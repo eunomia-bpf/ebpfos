@@ -9,7 +9,7 @@
     "ext4-aot": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395/files.json",
     "virtio-net": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/files.json"
   },
-  "missing_record": "Runtime virtio-net files restored from retained Git transport1289:205files/101entries/missing0. Optional producer IR59 and94 separate constant-pool intermediates remain absent. Native1303 and AOT1306 first held-version boots complete. Native ordinary census1312 confirms45 verified/130 rejected, with661 incomplete and6 infrastructure. Unknown-only667-entry replay1329 is queued after1315 using20-entry guest partitions; original per-load settings remain unchanged. No verified-tier publication yet.",
+  "missing_record": "Native virtio1338 actual21verified/80trusted and96entry/6table publication/restoration complete; raw and per-program kernel/fdinfo evidence retained. Two Native proof replays1333 still SIGKILL without syscall outcome. Ext4667Native/665AOT unknown-only normal-load replays and AOT virtio2 replay remain pending; ext4 verified-tier publication remains open.",
   "settings": {
     "memory_mib": 6144,
     "cpus": 4,

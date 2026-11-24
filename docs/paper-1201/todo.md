@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY第24项virtio Native分层1338完成（RQ2/RQ5）：实际21 verified/80 trusted，回滚内核tier与逐程序收据完全一致，flags1024/3072；96entry/6table发布恢复0错误、11段/10更新成功，Redis8000键差异0。独立holder2216在回滚逐FD匹配101程序，内存JIT2,968,980/program memlock1,486,848/maps655,672/启动RSS13,684,736B分列。原始guest/serial及101行程序/10行更新表在upstream-packages-20261124/virtio-native-tiered-1338；并发census不作隔离性能结论。Native两未知1333单独重放仍SIGKILL且无syscall verdict，来源缺失保持open；AOT1337/ext4两臂仍进行，整项未完成。镜像CC/LD/AR0/0/0、producer0，下一步可用case3计时及item8，case3 exact ROS2/loop输入仍缺。
+
     VERIFY第三轮Native退休回归1339 after1338（item1/item14，RQ2/RQ4/RQ5）：原2GiB4CPU/11x30s/10updates及同一842程序包，CLI/生成shell dry-run0；延续重复回调条件、逐FD持有证据和分列内存记录，尚无新结果。命令will-20261124/native-held-03-plan.json，镜像CC/LD/AR0/0/0，无新producer。
 
     VERIFY第24项实际分层guest1338已提交（RQ2/RQ5）：virtio Native21 verified/80 trusted请求（78普通拒绝、2证明仍open），沿用11x30s/10updates/2GiB4CPU/原HTTP-Redis，持有程序引用至guest退出并采before/live/rollback。CLI/生成shell dry-run0；执行tier/发布恢复结果待实际收据，未提前声称成功。精确命令upstream-packages-20261124/virtio-native-tiered-run.json；镜像CC/LD/AR0/0/0，producer0。

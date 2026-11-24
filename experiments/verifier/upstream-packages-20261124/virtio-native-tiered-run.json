@@ -42,7 +42,8 @@
   "LD": 0,
   "AR": 0,
   "producer": 0,
-  "result": "submitted; actual execution tiers and restoration pending",
+  "result": "completed return0; actual verified21/trusted80, kernel tiers agree,96entries/6tables publication/restoration errors0/0",
   "job": "1338",
-  "receipt": "/workspaces/store/queue/job-1338/trials/1795524351975732544/receipt.json"
+  "receipt": "/workspaces/store/queue/job-1338/trials/1795524351975732544/receipt.json",
+  "returncode": 0
 }

@@ -1,0 +1,43 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "job": 1338,
+  "returncode": 0,
+  "passed": true,
+  "loaded_programs": {
+    "verified": 21,
+    "trusted": 80
+  },
+  "kernel_program_tiers": {
+    "trusted": 80,
+    "verified": 21
+  },
+  "linked_entries": 96,
+  "restored_entries": 96,
+  "linked_operations": 6,
+  "restored_operations": 6,
+  "publication_error": 0,
+  "restoration_error": 0,
+  "pipeline_bugs": 0,
+  "segments": 11,
+  "updates": 10,
+  "failed_updates": 0,
+  "keys_checked": 8000,
+  "mismatched_keys": 0,
+  "held_programs": 101,
+  "fresh_rollback_matching_fdinfo": 101,
+  "holder_pid": 2216,
+  "bytes_jited": 2968980,
+  "bytes_memlock": 1486848,
+  "referenced_maps": 161,
+  "resident_referenced_maps": 161,
+  "referenced_map_memlock_bytes": 655672,
+  "holder_startup_rss_bytes": 13684736,
+  "scope": "actual admission/publication/restoration; no composition or physical drain proof; concurrent census precludes isolated performance comparison",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "producer": 0
+}
