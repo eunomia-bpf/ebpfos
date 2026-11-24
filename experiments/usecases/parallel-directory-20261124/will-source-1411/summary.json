@@ -1,0 +1,26 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1411,
+  "returncode": 0,
+  "source_translation_units": 9,
+  "source_function_roots": 540,
+  "compiled": 328,
+  "producer_error": 204,
+  "source_missing": 8,
+  "component_C_frontend_attempts": 9,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "guest": 0,
+  "complete_upstream_prefix": false,
+  "prior_context_gaps": 64,
+  "composition_complete": false,
+  "publication": 0,
+  "failed_translation_units": {
+    "fs/libfs.c": 88,
+    "fs/overlayfs/readdir.c": 29,
+    "mm/shmem.c": 87
+  }
+}

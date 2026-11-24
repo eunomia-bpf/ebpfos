@@ -1,0 +1,18 @@
+{
+  "source_file": "fs/libfs.c",
+  "stage": "producer_error",
+  "returncode": 2,
+  "command": [
+    "make",
+    "-f",
+    "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-20261124/stage-110/producer/candidate-units/fs/libfs.c/proposal.mk",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "C=/workspaces/store/trees/edit-loop-native/compiler",
+    "NATIVE=/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "PYTHON=/usr/bin/python3",
+    "FEATURES=/workspaces/store/trees/edit-loop-native/inputs/feature-bits.tsv",
+    "-j16",
+    "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-20261124/stage-110/producer/candidate-units/fs/libfs.c/extracted/functions-0.tsv"
+  ],
+  "logs": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-20261124/stage-110/producer/candidate-units/fs/libfs.c"
+}

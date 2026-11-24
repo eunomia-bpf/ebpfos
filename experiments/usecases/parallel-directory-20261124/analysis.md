@@ -153,3 +153,10 @@ protocol has been ported or that new shared layouts are compatible.
 The unchanged image and Native are the ABI/layout context. Four independent
 TU workers share the existing producer. Actual frontend/lowering results
 and any composed component remain pending; image CC/LD/AR0/0/0.
+
+[will-source-1411/analysis.md](will-source-1411/analysis.md) now records the
+actual producer trial:540 original roots,328 compiled units,204 producer
+errors across libfs/shmem/overlay readdir,and8 missing extraction names.
+Nine candidate C frontend attempts run; image CC/LD/AR0/0/0. The64 patch
+context gaps persist and explain undeclared d_add/d_duplicate/d_alloc_trylock.
+No complete W1 component,verified label or runtime result is claimed.
