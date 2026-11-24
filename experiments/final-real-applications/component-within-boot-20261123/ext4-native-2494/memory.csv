@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+native,20261124-ext4-native-callback-release-diagnostic,meminfo-after-apps,2039812,1274208,38880
+native,20261124-ext4-native-callback-release-diagnostic,meminfo-before-apps,2039812,1521052,10032

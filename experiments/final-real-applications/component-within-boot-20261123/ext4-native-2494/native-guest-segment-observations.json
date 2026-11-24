@@ -1,0 +1,12 @@
+{
+  "parse_errors": [],
+  "transaction_logs": [
+    "segment-pgbench.20049.3.gz",
+    "segment-pgbench.20049.1.gz",
+    "segment-pgbench.20049.2.gz",
+    "segment-pgbench.20049.gz"
+  ],
+  "missing_log_populations": [],
+  "assignment": "pgbench logged realtime timestamps; builds by guest monotonic start, entire task duration retained",
+  "build_force": "make --always-make in the one guest output directory; no output cleaning"
+}

@@ -1,0 +1,3 @@
+image,run,side,requests,seconds,max_response_gap_ns,connection_errors,passed
+native,20261124-ext4-native-callback-release-diagnostic,selected,3221212,330.0,616932359,0,True
+native,20261124-ext4-native-callback-release-diagnostic,peer,2903026,330.0,614741304,0,True

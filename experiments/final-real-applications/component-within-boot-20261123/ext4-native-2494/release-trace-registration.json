@@ -1,0 +1,25 @@
+[
+  {
+    "definition": "p:usecase_release/entry_release entry_release_work work=$arg1:x64\n",
+    "error": "[Errno 2] No such file or directory: '/sys/kernel/tracing/kprobe_events'"
+  },
+  {
+    "definition": "p:usecase_release/entry_free entry_free set=$arg1:x64\n",
+    "error": "[Errno 2] No such file or directory: '/sys/kernel/tracing/kprobe_events'"
+  },
+  {
+    "definition": "p:usecase_release/code_put bpf_entry_code_put set=$arg1:x64\n",
+    "error": "[Errno 2] No such file or directory: '/sys/kernel/tracing/kprobe_events'"
+  },
+  {
+    "definition": "p:usecase_release/prog_free bpf_prog_free prog=$arg1:x64 function=+72($arg1):x64\n",
+    "error": "[Errno 2] No such file or directory: '/sys/kernel/tracing/kprobe_events'"
+  },
+  {
+    "definition": "p:usecase_release/jit_free bpf_jit_free prog=$arg1:x64 function=+72($arg1):x64\n",
+    "error": "[Errno 2] No such file or directory: '/sys/kernel/tracing/kprobe_events'"
+  },
+  {
+    "trace_reader_error": "[Errno 2] No such file or directory: '/sys/kernel/tracing/tracing_on'"
+  }
+]

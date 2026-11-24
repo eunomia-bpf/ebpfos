@@ -1,0 +1,25 @@
+{
+  "worker_counts": {
+    "2494": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "2495": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "2496": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "2497": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  "scope": "Direct tool calls; no frozen-image make invocation. Application compilation is the intended workload."
+}

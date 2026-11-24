@@ -85,5 +85,20 @@
     ]
   ],
   "additional_raw_estimate_bytes": 419430400,
-  "export_estimate_bytes": 209715200
+  "export_estimate_bytes": 209715200,
+  "job": 2498,
+  "trial": "1795484039273459670",
+  "retention_jobs": [
+    2495,
+    2496
+  ],
+  "previous_export_job": 2497,
+  "validation": {
+    "cli_dry_run": 0,
+    "generated_shell_syntax": 0,
+    "tracefs_mounts": 1,
+    "additional_raw_estimate_bytes": 419430400,
+    "git_export_estimate_bytes": 209715200,
+    "projected_volume_fraction": 0.8999161761492995
+  }
 }
