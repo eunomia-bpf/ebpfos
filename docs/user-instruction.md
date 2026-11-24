@@ -2122,3 +2122,15 @@ Recorded 2026-11-23 about 11:51 UTC, on the coordinator's reports of many small 
 > 是不是绕圈? 最高优先级的是啥, 从论文整体来看
 
 Applied: one priority order at the top of docs/paper-1201/todo.md. First, item 1 at run time: a whole component replaced by a genuinely different upstream implementation while real applications keep running, with rollback, a measured difference, and two processes on different compositions. The abstract's thesis rests on this one result, and today it has production only (ext4 692/692 components, virtio-net 59/59) while runtime global publication hangs (virtio-net candidate arms 2204/2206 time out after the first live marker). USECASE spends its turns on that, virtio-net first (101 entries), then ext4; other items run only as queue fillers. Second, item 15: VERIFY runs the loader-side composition and lifecycle checks on the actual upstream ext4 and virtio-net packages, which exist now; item 19 is closed with its current counts and named open reasons, and its reader polishing stops. Case studies come after these two.
+
+Recorded 2026-11-24 about 06:45 UTC, on the coordinator's hourly report that all three lanes were stopped (phobos-vt offline since 03:26, VERIFY without work, KOPS on the operator's stop):
+
+> 三条 lane 都停着：USECASE 在等 phobos；VERIFY 手上没有能做的事；KOPS 是按你的话停的。干嘛停着? will 不是可以做吗
+
+> 你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距? 我们的 RQ 是什么? 不允许停下来, 继续做
+
+> [quoting the list case 3 timed arms, item 8, case 2 agent summary, item 7 count, case 5 conclusion, "都要在 phobos 上跑"] 都可以跑啊?
+
+> 以后不允许这样随便停下来
+
+Applied: the experiments move to will while phobos-vt is offline. The final isolation set (c6426300d8, Native and AOT) is copied from the um760 archive into will's tree, which first moves its own census set (a8b5e8dcc9) to the archive, so will keeps one kernel and one image. VERIFY, the will assistant lane, runs the USECASE list in todo order from there, starting with the Native retirement regression of item 1. The coordinator writes the RQ and evaluation-plan comparison with OSDI/SOSP practice. No lane is left stopped while work exists in any Workspace.
