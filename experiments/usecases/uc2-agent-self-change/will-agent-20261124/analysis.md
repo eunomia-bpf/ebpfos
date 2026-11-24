@@ -24,8 +24,8 @@ the candidate is not published.
 | Linux co-run script | Shell syntax preview passed; BUILD events bracket the original build |
 | libbpf co-run script | Shell syntax preview passed |
 | Guest profile | Linux 1448 and libbpf 1449 complete, with retained samples and controls |
-| Proposed C versions | kernel_init_pages and filemap_get_entry versions compiled |
-| Item 19 / scoped publication / retention | First version rejected by 1457; second replay 1465 awaits guest memory; neither published |
+| Proposed C versions | Five versions compiled; all producer failures retained separately |
+| Item 19 / scoped publication / retention | First version rejected by 1457; filemap replay 1465 has no capture yet; three more host reports open, replay 1489 queued; none published |
 | First kept gain / task delta / service p99 / integrity | Unmeasured |
 
 At intake the old workload data volume is absent on will. Its producer and
@@ -212,3 +212,9 @@ keeps those open decisions and producer-failures.csv keeps the source-splice
 failure separately. A normal capture and site verdict still precede any
 execution; task deltas, service tails and time to a kept gain remain unmeasured
 for these candidates. Work continues on W2/W3 sources while 1465 is pending.
+
+The six-input replay is job 1489/trial1795555681633713792, dependent on
+1465. No extra guest was started for this host batch. W2/W3 source work
+continued meanwhile in cross-component-policies-20261124, with actual
+producer jobs 1487, 1488, 1493 and 1495 retained there. The filemap raw
+load directory still has no serial or normal verdict at 21:36 UTC.
