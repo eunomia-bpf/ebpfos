@@ -62,5 +62,10 @@
     "8",
     "--only",
     "cyclictest,stress-ng"
-  ]
+  ],
+  "realtime_build_dependency": {
+    "package": "libnuma-dev",
+    "version": "2.0.18-1build1",
+    "use": "installed host build dependency for static rt-tests2.11; no image change"
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "order": "after both retirement regressions, then normal verifier and one mixed-tier replacement/rollback before case3",
+  "packages": {
+    "ext4-native": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/files.json",
+    "ext4-aot": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395/files.json",
+    "virtio-net": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate/files.json"
+  },
+  "missing_record": "virtio-net runtime objects not present in Git package metadata; use restored actual runtime package before any producer",
+  "settings": {
+    "memory_mib": 6144,
+    "cpus": 4,
+    "load_jobs": 4,
+    "load_cpu_seconds": 60,
+    "verifier_log_level": 15,
+    "batch_size": 512,
+    "source": "existing census-option-reliance-20261122 log15 plan; guest width derives from will memory/cores in existing census runner"
+  },
+  "method": "tools.aot.census_export --verify-only --syscall-loader on the existing runtime files; no image build, producer or program execution",
+  "verified_publication": "run stock verifier again for selected verified programs; receipt execution_tier and actual BPF_PROG_INFO decide what ran; a manifest label alone does not establish verified execution",
+  "image_compile": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

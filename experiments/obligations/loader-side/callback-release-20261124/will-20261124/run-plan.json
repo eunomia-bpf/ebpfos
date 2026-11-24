@@ -9,6 +9,8 @@
   "order": [
     "native-retirement",
     "aot-retirement",
+    "whole-component-normal-verifier",
+    "whole-component-verified-replacement",
     "case3-qualifications",
     "case3-timed-alone",
     "item8-produce",
@@ -182,5 +184,22 @@
     "payload_mib": 256,
     "source": "existing runtime/measure/Makefile e4 fixture and e4-policy/config.json",
     "compilation": false
+  },
+  "research_questions": {
+    "retirement": [
+      "RQ2",
+      "RQ4",
+      "RQ5"
+    ],
+    "whole_component_verified": [
+      "RQ2",
+      "RQ5"
+    ],
+    "case3": [
+      "RQ7"
+    ],
+    "item8": [
+      "RQ4"
+    ]
   }
 }

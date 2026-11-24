@@ -88,6 +88,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY08:02接第24项（RQ2/RQ5）：will配置已把普通verify-only普查及verified层一次替换/回滚排在Native/AOT退役回归之后、case3之前。请求/冻结census设置在experiments/verifier/upstream-packages-20261124/config.json；不会把manifest的verified标签当实际执行tier。退役运行回答RQ2/RQ4/RQ5，case3回答RQ7，item8回答RQ4；每个实际run的analysis/进度带RQ。
+
     11-24 will退役诊断准备：原e4服务盘1266成功；新增可选callback-witness在upstream选择下保留10个inode，并在原loader/controller退出后做100次既有文件write/fdatasync；100是触发I/O数，不是callback执行数。BTF派生work偏移、私有constructor返回探针及过滤workqueue事件用于真实join，探针失败/丢失保持open。1267宿主144/144控制通过，含FD/inode跨barrier和生成shell检查；尚无guest结论，镜像CC/LD/AR0/0/0，原11x30s/10切换不变。
 
     11-24 will准备增量：1258仅重建libcomponent/image-link用户态工具，查询API已就绪；1263六个原记录版本应用全部成功（nginx1.27.0/Redis7.2.5/wrk4.2.0/PG16.4），镜像CC/LD/AR0/0/0，用户态编译单列。ROS2精确五版本在当前APT目录缺失（1265，失败日志保留）；未换版本。原e4盘规格从现有Makefile找回为320MiB/256MiB payload，配置在will-20261124/run-plan.json，独立raw数据路径避免覆盖正在恢复的inputs。继续补组件和实际回归输入，论文不动。
