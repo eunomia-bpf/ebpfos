@@ -1,0 +1,6 @@
+[
+  {"job":1287,"trial":"1795512897678669068","returncode":0,"scope":"inventory/trace configuration;647 existing runtime files","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1288,"trial":"1795512905116110225","returncode":0,"scope":"Native inventory/trace qualification; no component publication","CC":0,"LD":0,"AR":0,"guest":1},
+  {"job":1296,"trial":"1795515008742017912","returncode":0,"scope":"existing frozen table-only object metadata;668 existing runtime files","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1297,"trial":"1795515014953787628","returncode":0,"scope":"Native program-FD holder after loader/direct-child exit; empty entry link","CC":0,"LD":0,"AR":0,"guest":1}
+]
