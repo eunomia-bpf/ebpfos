@@ -132,3 +132,24 @@ The host research step is complete: an unmerged protocol is named, merged
 preparation separated, changed functions grouped, and shared-object
 conditions listed. W1 execution and an ext4 writer-locking port remain open.
 Next is item21. Either restored marker takes priority for Native retirement.
+
+## Functional producer continuation on will (RQ2)
+
+Coordinator18:42 allows functional work alongside loop discovery1400. The
+existing update_stream projection adapter reads the110 retained patches
+against the actual c642 source. Job1410 returns0:46 patch stages apply,
+64 have exact zero-fuzz context failures; only the first documentation
+stage is a complete prefix. Full stage records and every missing patch
+context remain in will-projection-1410,with all raw flat source artifacts
+under the shared tree's raw/w1-parallel-directory-20261124. No checkout,
+source copy or kernel build is created.
+
+The existing lower-stage producer preview selects9 enabled changed TUs,
+540 original image function roots: namei153,dcache101,libfs88,shmem87,
+mark30,overlay readdir29,overlay namei24,fsnotify16,d_path12. It applies the
+retained partial overlay and records the64 unresolved prior stages. This
+is a real compiler-input trial,not a claim that the selected pdirops
+protocol has been ported or that new shared layouts are compatible.
+The unchanged image and Native are the ABI/layout context. Four independent
+TU workers share the existing producer. Actual frontend/lowering results
+and any composed component remain pending; image CC/LD/AR0/0/0.

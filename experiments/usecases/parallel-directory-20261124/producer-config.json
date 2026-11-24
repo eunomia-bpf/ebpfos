@@ -17,5 +17,29 @@
   "image_CC": 0,
   "image_LD": 0,
   "image_AR": 0,
-  "queue": "Functional projection/producer may run with1400 and functional retirement guests; case3/item26 timed cohorts remain exclusive"
+  "queue": "Functional projection/producer may run with1400 and functional retirement guests; case3/item26 timed cohorts remain exclusive",
+  "projection_result": {
+    "job": 1410,
+    "stages": 110,
+    "projected": 46,
+    "context_unresolved": 64,
+    "complete_prefix_candidates": 1,
+    "source_pin": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  "lower_command": [
+    "python3",
+    "experiments/usecases/component-composition/update_stream.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--plan",
+    "experiments/usecases/parallel-directory-20261124/producer-plan.csv",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-20261124",
+    "--lower-stage",
+    "110",
+    "--jobs",
+    "4"
+  ],
+  "lower_dry_run_returncode": 0,
+  "actual_lower_scope": "Nine enabled changed TUs/540 original image function roots under the partial proposal overlay; incomplete110-stage prefix is explicit, not the full pdirops version"
 }

@@ -53,7 +53,8 @@
       ],
       "existing_job": 1357,
       "receipt": "/workspaces/store/queue/job-1357/trials/1795527139255270092/receipt.json",
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "state": "started18:43; pre-existing request reused, no prior guest run"
     },
     {
       "image": "native",
@@ -303,7 +304,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": 1409,
+      "receipt": "/workspaces/store/queue/job-1409/trials/1795545781282980686/receipt.json",
+      "state": "started18:43 withNative1357 andproducer1400"
     },
     {
       "image": "aot",
