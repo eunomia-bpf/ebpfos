@@ -85,7 +85,7 @@ def disk_args(disk):
     return ['-drive','if=virtio,format=raw,readonly=on,cache=none,file='+str(disk.resolve())]
 
 
-def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry',workload='libbpf',perf=None,perf_library_path=None,perf_mode='cycles'):
+def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry',workload='libbpf',perf=None,perf_library_path=None,perf_mode='cycles',prebuilt_modules=()):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root))
     from experiments.perf.attribution.applications import SETUP
     from experiments.perf.realtime.run import execute,read
@@ -101,6 +101,12 @@ echo done > /output/done
 '''
     body=body.replace('/compile-workload.py --guest','/compile-workload.py --guest --workload '+workload)
     script=SETUP+DISK_SETUP+body
+    setup=''
+    if prebuilt_modules:
+        for index,module in enumerate(prebuilt_modules):
+            name=f'prebuilt-module-{index}.ko';files[name]=module
+            setup+=f'/bin/busybox insmod /{name} > /output/{name}.stdout 2> /output/{name}.stderr\n'
+        script=SETUP+setup+DISK_SETUP+body
     case=import_module('experiments.usecases.uc1-specialized.application_cases')
     if package:
         out.mkdir(parents=True,exist_ok=True)
@@ -114,7 +120,7 @@ echo done > /output/done
         child=out/'build-child.sh'
         child.write_text('set -e\necho 0 > /sys/fs/cgroup/build/cgroup.procs\n'+begin+body+end)
         files[child.name]=child
-        script=SETUP+DISK_SETUP+'''/bin/busybox mkdir -p /sys/fs/cgroup
+        script=SETUP+setup+DISK_SETUP+'''/bin/busybox mkdir -p /sys/fs/cgroup
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir -p /sys/fs/cgroup/build
 /usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/build /version/image.tsv -- /bin/busybox sh /build-child.sh > /output/publication.stdout 2> /output/publication.stderr
@@ -149,6 +155,10 @@ def main():
     parser.add_argument('--image',choices=('native','aot'),default='native')
     parser.add_argument('--pairs',type=int,default=10)
     parser.add_argument('--one',action='store_true')
+    parser.add_argument('--single-image',choices=('native','aot'),
+                        help='repeat one installed image slot, retaining per-arm results')
+    parser.add_argument('--prebuilt-module',type=Path,action='append',default=[],
+                        help='load an existing module before data-disk setup; no module compilation')
     parser.add_argument('--package',type=Path)
     parser.add_argument('--jit-witness',action='store_true')
     parser.add_argument('--witness-function',default='filemap_get_entry')
@@ -157,16 +167,18 @@ def main():
     if args.guest:raise SystemExit(guest_build(args.workload))
     if args.dry_run:
         print(json.dumps(dict(source='retained source data disk',workload=args.workload,disk=str(args.disk),
-            arms=1 if args.one else args.pairs*2,package=str(args.package),witness=args.jit_witness,
+            arms=1 if args.one else args.pairs*(1 if args.single_image else 2),
+            prebuilt_modules=list(map(str,args.prebuilt_module)),package=str(args.package),witness=args.jit_witness,
             image_build=False,host_compile=False,guest_make_jobs=4,guest_memory_mib=2048,cpus=4)));return
     args.out.mkdir(parents=True,exist_ok=True)
     rows=[]
     cycles=[(0,[args.image])] if args.one else [(n,['native','aot'] if n%2==0 else ['aot','native']) for n in range(args.pairs)]
+    if args.single_image:cycles=[(n,[args.single_image])for n in range(args.pairs)]
     for cycle,images in cycles:
         for image in images:
             out=args.out/f'cycle-{cycle:02d}'/image
             metrics=one(args.tree,args.disk,out,image,args.package,args.jit_witness,args.witness_function,
-                        args.workload,args.perf_guest,args.perf_library_path,args.perf_guest_mode)
+                        args.workload,args.perf_guest,args.perf_library_path,args.perf_guest_mode,args.prebuilt_module)
             rows.append(dict(cycle=cycle,image=image,returncode=metrics.get('returncode'),
                 wall_ns=metrics.get('wall_ns'),library_bytes=metrics.get('library_bytes'),
                 elf_returncode=metrics.get('elf_returncode'),raw=str(out)))

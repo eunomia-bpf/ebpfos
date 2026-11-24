@@ -463,13 +463,20 @@ def parse(raw, apps, database):
 
 
 def checkpoint(raw, rows):
+    paired = 'cost_ratio' in rows[0]
     groups = {}
     for row in rows:
         groups.setdefault(row['mode'], []).append(row)
-    with (raw/'pairs.csv').open('w',newline='') as stream:
+    with (raw/('pairs.csv' if paired else 'arms.csv')).open('w',newline='') as stream:
         write_csv_stream(stream, rows, list(rows[0]))
     summary=[]
     for mode,samples in sorted(groups.items()):
+        if not paired:
+            values=[r['value'] for r in samples]
+            summary.append(dict(mode=mode,arms=len(samples),unit=samples[0]['unit'],
+                system=samples[0]['system'],value_median=statistics.median(values),
+                value_min=min(values),value_max=max(values)))
+            continue
         ratios=[r['cost_ratio'] for r in samples]
         summary.append(dict(mode=mode,pairs=len(samples),unit=samples[0]['unit'],
                             request_error_pairs=sum(any(r.get(side+'_'+kind,0) for side in ('native','aot') for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')) for r in samples),
@@ -483,6 +490,9 @@ def main():
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--run',required=True)
     parser.add_argument('--pairs',type=int,default=10)
+    parser.add_argument('--single-image',choices=('native','aot'),
+                        help='measure one installed image slot for each repetition; report arms, no paired ratio')
+    parser.add_argument('--system-label',help='actual system label for the single-image arm, such as stock Linux')
     parser.add_argument('--cpus',default='0-3')
     parser.add_argument('--pin-vcpus',action='store_true',
                         help='pin each guest vCPU to its corresponding selected host CPU and retain the mapping')
@@ -505,7 +515,8 @@ def main():
         script = observed_launch(application_launch(args.apps, args.database, args.warmup,
                                                     args.duration, args.redis_requests))
         subprocess.run(['bash', '-n'], input=script, text=True, check=True)
-        print(json.dumps(dict(pairs=args.pairs, order='alternating native/aot',
+        print(json.dumps(dict(pairs=args.pairs, order=args.single_image or 'alternating native/aot',
+            system=args.system_label,
             files={name:str(path) for name,path in files.items()}, launch=script,
             host_observation='shared per-arm load, vCPU scheduling and guest CPU counters')))
         return
@@ -573,7 +584,7 @@ def main():
                 raise ValueError('frozen launch attributes changed')
         expected_images={image:next((r['bytes'],r['mtime_ns']) for r in metadata['artifacts']
                                    if r['path']==str((tree/'inputs'/(image+'.bzImage')).resolve()))
-                         for image in ('native','aot')}
+                         for image in ((args.single_image,) if args.single_image else ('native','aot'))}
     source_states={}
     if not args.summarize_only:
         for path in files.values():
@@ -588,6 +599,7 @@ def main():
     rows=[]
     for cycle in cycles:
         arms={};order=('native','aot') if cycle%2==0 else ('aot','native')
+        if args.single_image:order=(args.single_image,)
         for image in order:
             out=raw/('cycle'+str(cycle))/image
             out.mkdir(parents=True,exist_ok=True)
@@ -638,6 +650,16 @@ def main():
                 expected_base=identity
             elif identity!=expected_base:
                 raise ValueError('guest application file attributes changed within the paired cohort')
+        if args.single_image:
+            for mode,metric in sorted(arms[args.single_image].items()):
+                rows.append(dict(pair=cycle,image=args.single_image,
+                    system=args.system_label or args.single_image,mode=mode,
+                    unit=metric['unit'],value=metric['value'],rate=metric['rate'],
+                    **{args.single_image+'_'+kind:metric.get('errors',{}).get(kind,0)
+                       for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')}))
+            print(json.dumps(dict(completed_arms=len(cycles) if args.summarize_only else cycle+1,
+                                  summary=checkpoint(raw,rows))),flush=True)
+            continue
         native_base=read(raw/('cycle'+str(cycle))/'native/native','application-files.txt')
         aot_base=read(raw/('cycle'+str(cycle))/'aot/aot','application-files.txt')
         if sorted(native_base.splitlines())!=sorted(aot_base.splitlines()):

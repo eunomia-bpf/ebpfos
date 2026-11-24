@@ -548,6 +548,21 @@ class MeasurementIOAssertions:
             self.assertIn('/case4-ramfs/peer same-filesystem', same)
             self.assertNotIn('mount -t tmpfs', same)
 
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            applications=import_module('experiments.perf.attribution.applications')
+            samples=[dict(pair=i,image='native',system='stock Linux',mode='nginx.requests',
+                          unit='requests/s',value=value,rate=True)for i,value in enumerate([10,14])]
+            summary=applications.checkpoint(root,samples)
+            self.assertEqual(summary[0]['value_median'],12)
+            self.assertEqual(summary[0]['system'],'stock Linux')
+            self.assertNotIn('cost_ratio_median',summary[0])
+            self.assertTrue((root/'arms.csv').is_file())
+            self.assertFalse((root/'pairs.csv').exists())
+            paired=applications.checkpoint(root,[dict(pair=0,mode='nginx.requests',
+                unit='requests/s',cost_ratio=1.25)])
+            self.assertEqual(paired[0]['cost_ratio_median'],1.25)
+
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream
         from tools.eval.whole_image import module_readiness, source_dependency_frontier
