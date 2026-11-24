@@ -2402,8 +2402,11 @@ The case5 [view.py](../experiments/case5-verified-view/view.py) prepares a
 definition-name publication request from the existing service-path census
 table and joins candidate reproducers to compiled image definitions through
 the common paginated reader. Its optional guest arms reuse the shared service
-runner, mount/UTS/IPC container setup, retained selftest binary and byte checks;
-no image or reproducer is built. Requested definitions, actual bound entries
+runner, mount/UTS/IPC container setup, retained selftest binary and byte checks.
+Its explicit `--build-reproducers` action uses the upstream overlayfs selftest
+Makefile to compile two userland programs in one canonical output set, retaining
+compiler and ELF receipts; guest arms stage those binaries with their dynamic
+dependencies. No kernel image is built. Requested definitions, actual bound entries
 and runtime verified-tier enforcement remain distinct.
 It is invoked manually and is outside the product pipeline.
 Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)

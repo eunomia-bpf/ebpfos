@@ -126,6 +126,35 @@ def retained_cases(args):
     print(json.dumps(dict(selected=selected,destination=str(destination),build=False)))
 
 
+def build_reproducers(args):
+    """Build the two missing upstream userland selftests in one output set."""
+    import subprocess
+    source=ROOT/'kernel/tools/testing/selftests/filesystems/overlayfs'
+    destination=args.tree/'inputs/correctness/case5/overlayfs'
+    destination.mkdir(parents=True,exist_ok=True)
+    command=['make','--output-sync=target','-j2','-C',str(source),
+        'OUTPUT='+str(destination),
+        'KHDR_INCLUDES=-isystem '+str(ROOT/'kernel/tools/include/uapi'),
+        'all']
+    if args.dry_run:
+        return subprocess.run(command[:1]+['-n']+command[1:]).returncode
+    args.out.mkdir(parents=True,exist_ok=True)
+    with (args.out/'build.log').open('a') as log:
+        result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+    records=[]
+    for name in ('dev_in_maps','set_layers_via_fds'):
+        binary=destination/name
+        validation=subprocess.run(['readelf','-h',str(binary)],capture_output=True,text=True)
+        (args.out/(name+'.elf.txt')).write_text(validation.stdout+validation.stderr)
+        records.append(dict(case=name,source=str(source/(name+'.c')),binary=str(binary),
+            build_returncode=result.returncode,elf_returncode=validation.returncode,
+            bytes=binary.stat().st_size if binary.is_file() else None))
+    receipt=dict(command=command,kernel_build=False,guest=False,records=records)
+    (args.out/'build.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps(receipt))
+    return result.returncode
+
+
 def application_arm(args):
     import importlib,subprocess
     from experiments.perf.attribution.applications import runtime_dependencies
@@ -139,10 +168,15 @@ def application_arm(args):
     cases=sorted((retained/'kst').glob('*'))
     for binary in cases:
         if binary.is_file():files['kst/'+binary.name]=binary
+    for binary in sorted((args.tree/'inputs/correctness/case5/overlayfs').glob('*')):
+        if binary.name in ('dev_in_maps','set_layers_via_fds') and binary.is_file():
+            name='filesystems__overlayfs__'+binary.name
+            files['kst/'+name]=binary
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
     tests=''
-    for binary in cases:
-        if binary.is_file():tests+=('/bin/busybox timeout 40 /kst/'+binary.name+' > /output/'+binary.name+'.out 2>&1\necho $? > /output/'+binary.name+'.rc\n')
+    for name in sorted(key for key in files if key.startswith('kst/')):
+        binary=Path(name).name
+        tests+=('/bin/busybox timeout 40 /'+name+' > /output/'+binary+'.out 2>&1\necho $? > /output/'+binary+'.rc\n')
     hook='''set +e
 bb=/bin/busybox
 $bb mount --make-rprivate /
@@ -187,11 +221,13 @@ def main():
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--prepare-runtime',action='store_true')
+    parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
     parser.add_argument('--guest-file-operations',action='store_true')
     parser.add_argument('--arm',choices=('native-out','aot-out','aot-census-view'))
     parser.add_argument('--run')
     args=parser.parse_args()
     if args.guest_file_operations:raise SystemExit(file_operations())
+    if args.build_reproducers:raise SystemExit(build_reproducers(args))
     if args.prepare_runtime:retained_cases(args);return
     if args.arm:application_arm(args);return
     if args.dry_run:
