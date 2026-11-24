@@ -1,0 +1,62 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4",
+    "--capture-loader",
+    "--capture-jit-program",
+    "ext4_alloc_inode",
+    "--capture-jit-program",
+    "ext4_destroy_inode",
+    "--capture-release-trace-offset",
+    "72",
+    "--retain-stored-addresses",
+    "--callback-witness",
+    "--run",
+    "20261124-will-ext4-native-tiered-01",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/ext4-native-tiered",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--retained-version",
+    "ext4/upstream-native-2470-tiered",
+    "--load-verified-tiers"
+  ],
+  "requested_tiers": {
+    "verified": 106,
+    "trusted": 736
+  },
+  "normal_counts": {
+    "verified": 106,
+    "rejected": 405,
+    "incomplete": 310,
+    "infrastructure": 21,
+    "entries": 842
+  },
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "component_frontends": 0,
+  "prepare_job": "1385",
+  "settings": "Frozen2GiB/4vCPU/11x30s/10updates; same data disks, whole-version held references and callback witness. Concurrent census: functional evidence, no isolated performance claim.",
+  "result": "prepared; actual execution tiers, publication, restoration and full workload outcome pending",
+  "dry_run_returncode": 0,
+  "generated_shell_returncode": 0
+}
