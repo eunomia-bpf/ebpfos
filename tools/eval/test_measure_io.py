@@ -674,6 +674,23 @@ class MeasurementIOAssertions:
             self.assertFalse(record['candidate_is_complete_prefix'])
             self.assertEqual(record['source_records'][0]['url'],
                              'https://raw.githubusercontent.com/owner/repo/revision/fs/example.c')
+            original.write_text('baseline fix\nsecond\nthird\n')
+            ancestor=root/'ancestor.c';ancestor.write_text('first\nsecond\nthird\n')
+            proposed=root/'proposed.c';proposed.write_text('first\nsecond\nseries change\n')
+            base=root/'base.json';base.write_text(json.dumps(dict(source_inputs={'fs/example.c':str(ancestor)})))
+            projection=root/'proposal/stage-01/projection.json'
+            record['source_inputs']={'fs/example.c':str(proposed)}
+            projection.write_text(json.dumps(record))
+            merged=stream.rebase_source_projection(root/'tree',projection,base,root/'merged',jobs=2)
+            self.assertEqual(merged['merged'],1)
+            merged_source=next((root/'merged/stage-01/inputs').iterdir())
+            self.assertEqual((root/'merged/stage-01/inputs/0000-example.c').read_text(),
+                             'baseline fix\nsecond\nseries change\n')
+            proposed.write_text('conflicting change\nsecond\nthird\n')
+            conflict=stream.rebase_source_projection(root/'tree',projection,base,root/'conflict',jobs=2)
+            self.assertEqual(conflict['unresolved'][0]['status'],'merge_conflict')
+            self.assertIn('<<<<<<< image',(root/'conflict/stage-01/inputs/0000-example.c').read_text())
+            self.assertEqual(original.read_text(),'baseline fix\nsecond\nthird\n')
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

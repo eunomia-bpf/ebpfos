@@ -94,6 +94,55 @@ def source_snapshot(tree,plan,out,repository,reference,*,jobs=8,dry_run=False):
     return result
 
 
+def rebase_source_projection(tree,projection,base_projection,out,*,jobs=8,dry_run=False):
+    """Merge the series delta into the frozen source, retaining every conflict.
+
+    Only flat changed-file inputs are written. Unrelated changes between the
+    series' base and the image source are therefore not imported wholesale.
+    A conflict is an observed input-port result, not an admission decision.
+    """
+    from tools.common import thread_map
+    proposed=json.loads(projection.read_text());base=json.loads(base_projection.read_text())
+    stage=out/projection.parent.name
+    result=dict(source_projection=str(projection),base_projection=str(base_projection),
+        source_files=len(proposed['source_inputs']),image_build=False,guest=False,
+        research_questions=['RQ2'])
+    if dry_run:return result
+    stage.mkdir(parents=True,exist_ok=True)
+    def one(item):
+        index,(path,source)=item
+        target=stage/'inputs'/f'{index:04d}-{Path(path).name}'
+        target.parent.mkdir(exist_ok=True)
+        original=tree/'kernel'/path
+        ancestor=base['source_inputs'].get(path)
+        if not ancestor:
+            return dict(path=path,status='base_source_missing',source=source)
+        if not original.exists():
+            return dict(path=path,status='image_source_missing',source=source)
+        merged=subprocess.run(['git','merge-file','--stdout','--diff3',
+            '-L','image','-L','series-base','-L','series-head',
+            str(original),ancestor,source],capture_output=True)
+        target.write_bytes(merged.stdout)
+        diagnostic=target.with_suffix(target.suffix+'.log');diagnostic.write_bytes(merged.stderr)
+        return dict(path=path,status='merged'if merged.returncode==0 else
+            'merge_conflict'if 0<merged.returncode<128 else'merge_error',
+            returncode=merged.returncode,source=str(target.resolve()),diagnostic=str(diagnostic.resolve()))
+    with thread_map(one,list(enumerate(sorted(proposed['source_inputs'].items()))),jobs=jobs)as mapped:
+        records=list(mapped)
+    sources={r['path']:r['source']for r in records}
+    overlay=write_source_overlay(tree,sources,stage)
+    record=dict(proposed,source_inputs=sources,overlay=str(overlay.resolve()),
+        source_rebase=dict(base_projection=str(base_projection),records=records),
+        candidate_is_complete_prefix=False,
+        reason='Series delta merged into frozen source; conflicts and missing baseline files remain explicit, with no runnable-version claim')
+    write_if_changed(stage/'projection.json',json.dumps(record,indent=2)+'\n')
+    result.update(merged=sum(r['status']=='merged'for r in records),
+        unresolved=[r for r in records if r['status']!='merged'],
+        projection=str(stage/'projection.json'),CC=0,LD=0,AR=0)
+    write_if_changed(out/'summary.json',json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def project_stream(tree,plan,out,*,dry_run=False):
     rows=sorted(csv.DictReader(plan.open()),key=lambda row:int(row['order']))
     evidence=plan.parent/'evidence/commits'
@@ -230,12 +279,18 @@ def main():
     parser.add_argument('--snapshot-repository',help='public GitHub repository for the pinned source snapshot')
     parser.add_argument('--adapt-projection',type=Path,help='retained source projection to port through an input-only patch')
     parser.add_argument('--input-port',type=Path,help='JSON manifest of flat input names and the retained patch')
+    parser.add_argument('--rebase-projection',type=Path,help='merge a retained series delta into frozen component source inputs')
+    parser.add_argument('--base-projection',type=Path,help='changed-file snapshot at the series merge base')
     parser.add_argument('--produce-stage',type=int,help='produce an update through the existing shared component pipeline')
     parser.add_argument('--catalog-entries',type=Path,help='retained entries supplying actual holder membership and binding records')
     parser.add_argument('--native-formals',type=Path,help='existing frozen Native unused-formal facts for component Source adaptation')
     parser.add_argument('--native-pointer-fields',type=Path,help='existing frozen Native pointer-field call facts for component Source adaptation')
     parser.add_argument('--reuse-source-units',action='store_true',help='compose retained candidate units again without a Source frontend')
     args=parser.parse_args()
+    if args.rebase_projection:
+        print(json.dumps(rebase_source_projection(args.tree.resolve(),args.rebase_projection.resolve(),
+            args.base_projection.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run)))
+        return
     if args.produce_stage is not None:
         print(json.dumps(produce_stage(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
             args.produce_stage,args.catalog_entries.resolve(),jobs=args.jobs,dry_run=args.dry_run,
