@@ -1,0 +1,18 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ4"
+  ],
+  "source": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261124-will-ext4-native-held-06/guest/segment-controller.json.gz",
+  "component_loads": 1,
+  "policy_loads": 2,
+  "segments": 11,
+  "updates": 10,
+  "held_programs": 842,
+  "statement": "One candidate graph loaded once; ten updates choose policy on that same graph. No842-program reload per update. No per-update guest memory evidence in this older boot.",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
