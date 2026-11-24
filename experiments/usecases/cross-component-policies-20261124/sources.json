@@ -1,0 +1,19 @@
+{
+  "W2": {
+    "patch":"request-deadline-block.patch",
+    "headers":["include/linux/blk_types.h","include/linux/blk-mq.h"],
+    "units":{
+      "block/bio.c":["bio_init","__bio_clone"],
+      "block/blk-mq.c":["blk_mq_rq_ctx_init","blk_mq_bio_to_request","blk_rq_prep_clone"],
+      "block/blk-merge.c":["attempt_merge","bio_attempt_back_merge","bio_attempt_front_merge"]
+    }
+  },
+  "W3": {
+    "patch":"tenant-placement.patch",
+    "headers":[],
+    "units":{
+      "mm/page_alloc.c":["__alloc_frozen_pages_noprof","alloc_pages_bulk_noprof"],
+      "mm/slub.c":["kmem_cache_alloc_noprof","kmem_cache_alloc_lru_noprof","kmem_cache_alloc_node_noprof","kmem_cache_alloc_bulk_noprof","__kmalloc_node_noprof","__kmalloc_noprof","__kmalloc_cache_noprof","__kmalloc_cache_node_noprof"]
+    }
+  }
+}

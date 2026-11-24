@@ -1,0 +1,69 @@
+"""Lower the retained policy source inputs with the existing component producer.
+
+Outputs are source/lowering diagnostics only. This performs no layout
+publication, binding, normal load, image build or guest run.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import sys
+
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT))
+HERE=Path(__file__).resolve().parent
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tree',type=Path,required=True)
+    parser.add_argument('--policy',choices=('W2','W3'),required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--dry-run',action='store_true')
+    args=parser.parse_args()
+    spec=json.loads((HERE/'sources.json').read_text())[args.policy]
+    files=[*spec['headers'],*spec['units']]
+    record=dict(policy=args.policy,patch=str(HERE/spec['patch']),files=files,
+        units=spec['units'],lower_only=True,layout_install=False,publication=False,
+        image_build=False,guest=False)
+    if args.dry_run:
+        print(json.dumps(record));return
+    from runtime.link.source_projection import project_files
+    from runtime.link.source_proposal import prepare
+    from tools.common import memory_workers
+    args.out.mkdir(parents=True,exist_ok=True)
+    projected=project_files({name:ROOT/'kernel'/name for name in files},
+        HERE/spec['patch'],args.out/'projection',directions=('forward',))
+    (args.out/'projection.json').write_text(json.dumps(projected,indent=2)+'\n')
+    if projected['status']!='projected':
+        raise RuntimeError('policy component source projection failed; diagnostics retained')
+    sources={name:args.out/'projection/new'/name for name in files}
+    overlay=args.out/'overlay.json'
+    overlay.write_text(json.dumps(dict(version=0,roots=[dict(type='file',
+        name=str(ROOT/'kernel'/name),**{'external-contents':str(path.resolve()),
+        'use-external-name':False})for name,path in sources.items()]),indent=2)+'\n')
+    def lower(item):
+        name,functions=item
+        folder=args.out/'units'/name
+        recipe=Path(name).parent/('.'+Path(name).stem+'.o.cmd')
+        detail=dict(source=name,functions=functions,recipe=str(recipe))
+        try:
+            units=prepare(args.tree,recipe,functions,folder,source=sources[name],
+                overlay=overlay,lower_only=True)
+            detail.update(status='lowered',units=units)
+        except Exception as error:
+            detail.update(status='producer_error',error=str(error))
+        folder.mkdir(parents=True,exist_ok=True)
+        (folder/'result.json').write_text(json.dumps(detail,indent=2)+'\n')
+        return detail
+    workers=min(len(spec['units']),memory_workers(None,root=args.out/'units'))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        records=list(pool.map(lower,spec['units'].items()))
+    record.update(projection=projected,records=records)
+    (args.out/'source-results.json').write_text(json.dumps(record,indent=2)+'\n')
+    print(json.dumps(dict(policy=args.policy,results=[dict(source=r['source'],status=r['status'])
+        for r in records],guest=False,image_build=False,publication=False)))
+    return int(any(r['status']=='producer_error' for r in records))
+
+
+if __name__=='__main__':raise SystemExit(main())
