@@ -17,3 +17,15 @@ W3,1488,1795555648770173383,mm/slub.c,__kmalloc_node_noprof,compiled,,/workspace
 W3,1488,1795555648770173383,mm/slub.c,__kmalloc_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
 W3,1488,1795555648770173383,mm/slub.c,__kmalloc_cache_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
 W3,1488,1795555648770173383,mm/slub.c,__kmalloc_cache_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W2,1493,1795555914986807023,block/bio.c,bio_init,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/bio.c,bio_reset,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/bio.c,bio_reuse,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/bio.c,__bio_clone,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-mq.c,blk_rq_init,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-mq.c,blk_mq_rq_ctx_init,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-mq.c,blk_mq_submit_bio,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-mq.c,blk_mq_bio_to_request,not_emitted,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-mq.c,blk_rq_prep_clone,not_emitted,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-merge.c,attempt_merge,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-merge.c,bio_attempt_back_merge,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1493,1795555914986807023,block/blk-merge.c,bio_attempt_front_merge,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
