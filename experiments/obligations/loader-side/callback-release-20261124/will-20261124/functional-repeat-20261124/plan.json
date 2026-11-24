@@ -6,7 +6,7 @@
   "authorization": "Coordinator2026-11-24 18:42: non-timed retirement repetitions and W1 production run alongside1400; only timed cohorts require quiet queue",
   "target_native_boots": 10,
   "target_aot_boots": 10,
-  "completed_native_boots": 4,
+  "completed_native_boots": 5,
   "completed_native_workload_passes": 2,
   "completed_aot_boots": 2,
   "retained_failures": "Native1339/1356 guest OOM are retained failed whole workloads; not replaced in the ten-boot denominator",
@@ -54,7 +54,11 @@
       "existing_job": 1357,
       "receipt": "/workspaces/store/queue/job-1357/trials/1795527139255270092/receipt.json",
       "dry_run_returncode": 0,
-      "state": "started18:43; pre-existing request reused, no prior guest run"
+      "state": "completed19:46:25,whole workload failed guest OOM",
+      "returncode": 2,
+      "result": "experiments/obligations/loader-side/callback-release-20261124/will-20261124/native-held-1357/summary.json",
+      "paired_callbacks": 100,
+      "observed_released_text_dispatches": 0
     },
     {
       "image": "native",

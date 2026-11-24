@@ -246,3 +246,13 @@ tables restored and8 valid builds;all service/integrity checks pass. The
 full release-event history remains open. Together with1306,AOT has2 boots,
 212 paired callbacks/6 write-correlated.1412 starts next;1413–1416 keep
 unchanged queued commands. Image CC/LD/AR0/0/0,no performance attribution.
+
+## Fifth Native retirement boot completed with guest OOM
+
+[native-held-1357/analysis.md](native-held-1357/analysis.md) retains the
+actual return2:five successful builds then cc1 PID28760 OOM. Publication/
+restoration and842 fresh held references complete;100 callback triples/
+1 write-correlated,0 observed released-text dispatches in that population.
+Five Native boots now give2 whole passes/3 OOM failures,544 callback
+triples/25 correlations. Reader/export0 do not turn this into a passed
+workload. Image CC/LD/AR0/0/0.
