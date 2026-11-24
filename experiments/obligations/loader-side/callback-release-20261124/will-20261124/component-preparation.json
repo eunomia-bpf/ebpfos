@@ -3,7 +3,15 @@
   "scope": "Existing component producers only; no image/kernel/Native compilation. Reuse any matching actual restored component runtime input before producing a missing one.",
   "steps": [
     {
+      "name":"component-recipe-metadata",
+      "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
+      "command":["python3","-m","tools.aot.lower_unit","--make-rules","/workspaces/store/trees/edit-loop-native","--compiler","/workspaces/store/trees/edit-loop-native/compiler","--native","/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux"],
+      "scope":"Existing data-only stage recipe generator; no whole-image/unit compilation",
+      "after":[]
+    },
+    {
       "name": "map-create-base",
+      "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
       "command": [
         "python3",
         "experiments/usecases/uc1-specialized/application_cases.py",
@@ -15,10 +23,11 @@
         "--run",
         "20261124-will-map-create-base"
       ],
-      "after": []
+      "after": ["component-recipe-metadata"]
     },
     {
       "name": "map-create-native",
+      "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
       "command": [
         "python3",
         "experiments/usecases/uc1-specialized/application_cases.py",
@@ -37,6 +46,7 @@
     },
     {
       "name": "map-create-aot",
+      "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
       "command": [
         "python3",
         "experiments/usecases/uc1-specialized/application_cases.py",

@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY10:30指令执行：本地STOP已撤销，build/src marker即允许原map_create组件重生。先调用现有lower_unit --make-rules恢复小型recipe/stages元数据（不编译units/镜像），再执行Git原map-create-base/Native-register-ABI recipe；只有此获准组件会编译，其他组件producer仍按其实际units依赖。随后先Native退役，kernel checkout不动。
+
 VERIFY Native FD实控1297（RQ2/RQ4/RQ5）通过：复用原frozen table-only map_create对象、现有retain_version，原loader/direct child退出后独立holder仅留program FD3，fdinfo/驻留ID6一致，1 trusted程序仍在；0文本/operations替换，空entry link有publication_attempted记录。JIT9,042B/memlock8,192B/RSS15,998,976B分别报。raw/results在will-20261124/native-fd-control，CC/LD/AR0/0/0，新组件0；不是2472触发或842规模结果。bpftool已到、build-src marker10:03已到；固定map_create runtime仍缺，完整marker前不producer/kernel checkout不动。
 
 VERIFY virtio地址退休/RQ2/RQ5有限补充完成：新包101ELF0错，80自动+1人工第6参数DIM handoff=81已知stored sites，含work/NAPI/IRQ notifier/virtqueue/page-pool延迟释放。1292/93关联历史两臂各101程序、81站点0未映射；JIT2,968,980B、memlock1,486,848B分别计，未建holder。1294/95复用standalone checker，逐臂81 held-reference覆盖open（独立回滚后FD/fdinfo与完整drain缺），不是162故障或新will绑定；原四报告分母不增。完整Source IR59仍缺，实际Native完整回归仍先读runtime-input-handoff列的map_create/bpftool，完整marker前无producer。
