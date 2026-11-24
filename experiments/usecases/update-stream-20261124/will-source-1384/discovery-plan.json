@@ -1,0 +1,32 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--source-prefix",
+    "/fs/inode.c",
+    "--source-prefix",
+    "/fs/ext4/ialloc.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-will-20261124/stage-01/discovery",
+    "--discover-only"
+  ],
+  "dry_run_returncode": 0,
+  "input_modules": 3,
+  "missing_modules": 0,
+  "existing_reader": true,
+  "native_image": true,
+  "inline_inputs": true,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "component_frontends": 0,
+  "queue": "heavy after current AOT census; discover only, no source frontend, emission or publication",
+  "purpose": "Read the existing whole-image producer catalog for both affected configured translation units, retaining every discovered holder; exact additional original unit directories will be requested from actual selected members.",
+  "estimated_additional_bytes": 536870912,
+  "result": "prepared; actual component closure and dependency set pending"
+}
