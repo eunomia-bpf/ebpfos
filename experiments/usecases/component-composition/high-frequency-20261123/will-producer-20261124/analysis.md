@@ -73,3 +73,15 @@ are concurrent-host diagnostics and not isolated performance estimates.
 Actual A/B load receipts, policy transitions and zero-loss trace coverage
 must arrive before any mixed-operation denominator or success is reported.
 Image CC/LD/AR0/0/0 and additional component frontends0 for all submissions.
+
+Native retirement1339 later returns2 because its guest OOM kills the final
+application compiler. The existing queue marks1340–1343 DependencyFailed;
+none of those four guest commands executes. Their original task IDs and
+actual queue status stay in previous_submissions. The same prepared commands
+are resubmitted as1352–1355, with1352 independent of the unrelated failed
+retirement workload and each subsequent A/B arm following its predecessor.
+At resubmission all four actual root inputs.json files are still absent;
+previous preparation evidence remains intact. No new image, producer,
+parameter change or queue implementation is involved. Native repeated
+retirement jobs form a separate sequence after the current normal census,
+so neither experiment's application result blocks the other sequence.

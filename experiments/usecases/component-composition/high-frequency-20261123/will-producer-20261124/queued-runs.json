@@ -40,10 +40,26 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "queued; no runtime result",
-      "job": "1340",
-      "receipt": "/workspaces/store/queue/job-1340/trials/1795525218727325569/receipt.json",
-      "after": "1339"
+      "result": "resubmitted unchanged; prior queue dependency failure had no guest",
+      "job": "1352",
+      "receipt": "/workspaces/store/queue/job-1352/trials/1795527135225151018/receipt.json",
+      "after": null,
+      "previous_submissions": [
+        {
+          "job": "1340",
+          "receipt": "/workspaces/store/queue/job-1340/trials/1795525218727325569/receipt.json",
+          "after": "1339",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:00:19.176728799Z",
+              "start": "2026-11-24T13:28:21.161788763Z",
+              "end": "2026-11-24T13:28:21.161791153Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "command": [
@@ -65,10 +81,26 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "queued; no runtime result",
-      "job": "1341",
-      "receipt": "/workspaces/store/queue/job-1341/trials/1795525219518878737/receipt.json",
-      "after": "1340"
+      "result": "resubmitted unchanged; prior queue dependency failure had no guest",
+      "job": "1353",
+      "receipt": "/workspaces/store/queue/job-1353/trials/1795527136038138925/receipt.json",
+      "after": "1352",
+      "previous_submissions": [
+        {
+          "job": "1341",
+          "receipt": "/workspaces/store/queue/job-1341/trials/1795525219518878737/receipt.json",
+          "after": "1340",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:00:19.978857272Z",
+              "start": "2026-11-24T13:28:21.500103949Z",
+              "end": "2026-11-24T13:28:21.500105819Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "command": [
@@ -90,10 +122,26 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "queued; no runtime result",
-      "job": "1342",
-      "receipt": "/workspaces/store/queue/job-1342/trials/1795525220355061015/receipt.json",
-      "after": "1341"
+      "result": "resubmitted unchanged; prior queue dependency failure had no guest",
+      "job": "1354",
+      "receipt": "/workspaces/store/queue/job-1354/trials/1795527136816538123/receipt.json",
+      "after": "1353",
+      "previous_submissions": [
+        {
+          "job": "1342",
+          "receipt": "/workspaces/store/queue/job-1342/trials/1795525220355061015/receipt.json",
+          "after": "1341",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:00:20.806520768Z",
+              "start": "2026-11-24T13:28:21.847211825Z",
+              "end": "2026-11-24T13:28:21.847213995Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "command": [
@@ -115,10 +163,26 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "queued; no runtime result",
-      "job": "1343",
-      "receipt": "/workspaces/store/queue/job-1343/trials/1795525221154563442/receipt.json",
-      "after": "1342"
+      "result": "resubmitted unchanged; prior queue dependency failure had no guest",
+      "job": "1355",
+      "receipt": "/workspaces/store/queue/job-1355/trials/1795527137566533462/receipt.json",
+      "after": "1354",
+      "previous_submissions": [
+        {
+          "job": "1343",
+          "receipt": "/workspaces/store/queue/job-1343/trials/1795525221154563442/receipt.json",
+          "after": "1342",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:00:21.603299037Z",
+              "start": "2026-11-24T13:28:22.159516769Z",
+              "end": "2026-11-24T13:28:22.159534570Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     }
   ]
 }

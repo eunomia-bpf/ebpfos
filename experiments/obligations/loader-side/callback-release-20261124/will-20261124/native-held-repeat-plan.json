@@ -5,8 +5,8 @@
     "RQ5"
   ],
   "target_native_boots": 10,
-  "completed_native_boots_at_submission": 2,
-  "currently_running_native_boot": 3,
+  "completed_native_boots_at_submission": 3,
+  "currently_running_native_boot": null,
   "scope": "Complete the existing repeated-boot retirement plan after the four queued item8 functional arms; preserve original Native2470/frozen c642/2GiB4vCPU/11x30s/10updates and callback witness. No isolated performance claim beside census.",
   "CC": 0,
   "LD": 0,
@@ -53,10 +53,26 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1344",
-      "receipt": "/workspaces/store/queue/job-1344/trials/1795525924018026714/receipt.json",
-      "after": "1343"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1356",
+      "receipt": "/workspaces/store/queue/job-1356/trials/1795527138491540404/receipt.json",
+      "after": "1329",
+      "previous_submissions": [
+        {
+          "job": "1344",
+          "receipt": "/workspaces/store/queue/job-1344/trials/1795525924018026714/receipt.json",
+          "after": "1343",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:04.468690184Z",
+              "start": "2026-11-24T13:28:22.490787268Z",
+              "end": "2026-11-24T13:28:22.490789928Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "boot": 5,
@@ -96,10 +112,26 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1345",
-      "receipt": "/workspaces/store/queue/job-1345/trials/1795525924800910565/receipt.json",
-      "after": "1344"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1357",
+      "receipt": "/workspaces/store/queue/job-1357/trials/1795527139255270092/receipt.json",
+      "after": "1356",
+      "previous_submissions": [
+        {
+          "job": "1345",
+          "receipt": "/workspaces/store/queue/job-1345/trials/1795525924800910565/receipt.json",
+          "after": "1344",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:05.245972517Z",
+              "start": "2026-11-24T13:28:22.808072451Z",
+              "end": "2026-11-24T13:28:22.808074791Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "boot": 6,
@@ -139,10 +171,26 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1346",
-      "receipt": "/workspaces/store/queue/job-1346/trials/1795525925566708807/receipt.json",
-      "after": "1345"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1358",
+      "receipt": "/workspaces/store/queue/job-1358/trials/1795527139995136055/receipt.json",
+      "after": "1357",
+      "previous_submissions": [
+        {
+          "job": "1346",
+          "receipt": "/workspaces/store/queue/job-1346/trials/1795525925566708807/receipt.json",
+          "after": "1345",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:05.995786863Z",
+              "start": "2026-11-24T13:28:23.139939084Z",
+              "end": "2026-11-24T13:28:23.139941225Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "boot": 7,
@@ -182,10 +230,26 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1347",
-      "receipt": "/workspaces/store/queue/job-1347/trials/1795525926327548834/receipt.json",
-      "after": "1346"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1359",
+      "receipt": "/workspaces/store/queue/job-1359/trials/1795527140738491939/receipt.json",
+      "after": "1358",
+      "previous_submissions": [
+        {
+          "job": "1347",
+          "receipt": "/workspaces/store/queue/job-1347/trials/1795525926327548834/receipt.json",
+          "after": "1346",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:06.767155142Z",
+              "start": "2026-11-24T13:28:23.475202345Z",
+              "end": "2026-11-24T13:28:23.475226205Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "boot": 8,
@@ -225,10 +289,26 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1348",
-      "receipt": "/workspaces/store/queue/job-1348/trials/1795525927112919757/receipt.json",
-      "after": "1347"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1360",
+      "receipt": "/workspaces/store/queue/job-1360/trials/1795527141477769230/receipt.json",
+      "after": "1359",
+      "previous_submissions": [
+        {
+          "job": "1348",
+          "receipt": "/workspaces/store/queue/job-1348/trials/1795525927112919757/receipt.json",
+          "after": "1347",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:07.555498307Z",
+              "start": "2026-11-24T13:28:23.822682554Z",
+              "end": "2026-11-24T13:28:23.822684844Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "boot": 9,
@@ -268,10 +348,26 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1349",
-      "receipt": "/workspaces/store/queue/job-1349/trials/1795525927886808008/receipt.json",
-      "after": "1348"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1361",
+      "receipt": "/workspaces/store/queue/job-1361/trials/1795527142220449552/receipt.json",
+      "after": "1360",
+      "previous_submissions": [
+        {
+          "job": "1349",
+          "receipt": "/workspaces/store/queue/job-1349/trials/1795525927886808008/receipt.json",
+          "after": "1348",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:08.328311155Z",
+              "start": "2026-11-24T13:28:24.155276383Z",
+              "end": "2026-11-24T13:28:24.155278593Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     },
     {
       "boot": 10,
@@ -311,10 +407,30 @@
         "ext4/upstream-native-2470"
       ],
       "dry_run_returncode": 0,
-      "result": "queued; no actual result",
-      "job": "1350",
-      "receipt": "/workspaces/store/queue/job-1350/trials/1795525928670463195/receipt.json",
-      "after": "1349"
+      "result": "resubmitted unchanged; previous dependency failure had no guest",
+      "job": "1362",
+      "receipt": "/workspaces/store/queue/job-1362/trials/1795527142969349882/receipt.json",
+      "after": "1361",
+      "previous_submissions": [
+        {
+          "job": "1350",
+          "receipt": "/workspaces/store/queue/job-1350/trials/1795525928670463195/receipt.json",
+          "after": "1349",
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:12:09.136124698Z",
+              "start": "2026-11-24T13:28:24.500414428Z",
+              "end": "2026-11-24T13:28:24.500450619Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false
+        }
+      ]
     }
-  ]
+  ],
+  "resubmission_order": "Independent of M10 application results; after current Native normal census1329. At resubmission13GiB available, so the6GiB M10 fixed guest starts first, while extra retirement guests stay behind current census.",
+  "completed_full_workload_passes_at_submission": 2,
+  "completed_boots_with_callback_observations": 3,
+  "third_boot_workload_failure": "Guest OOM killed cc1; actual publication/retention/callback observations retained independently"
 }

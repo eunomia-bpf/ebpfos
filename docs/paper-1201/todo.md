@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY恢复未执行队列（item8 RQ4；item1/item14 RQ2/RQ4/RQ5）：1340–1350均为DependencyFailed、guest执行0，原ID/状态保存在previous_submissions。A/B同命令重提1352–1355，第一组不再依赖无关退休workload是否通过；Native4–10同命令重提1356–1362，独立序列after当前Native普通census1329。起初可用13GiB，先运行6GiB A/B，额外退休guest留在census之后。现有队列代码、guest参数、组件/镜像均未改，原始记录全留；整组结果仍待运行，不把排队算成功，镜像CC/LD/AR0/0/0。
+
     VERIFY Native第3轮1339完成但整组失败（item1/item14，RQ2/RQ4/RQ5）：整体rc2，guest OOM杀cc1 PID20219，21次libbpf编译成功后第21号失败；未算全负载通过。发布恢复仍800entry/36table零错误，842程序回滚FD逐项匹配，284已审持有引用子义务discharged；reader1351给出142完整post-loader回调/1 writer关联、trace loss0，Redis8000键0差异、PG两项rc0。原始guest/serial/OOM及build logs在will-20261124/native-held-1339，Native累计3轮回调证据/2轮全负载pass，完整IR/指针join/物理drain仍open。后续1340–1350因既有success-only依赖传播而未执行，保留原收据后重新提交同命令，分开A/B与重复退休序列；镜像CC/LD/AR0/0/0，无新增producer。
 
     VERIFY既定Native重复退休计划已排全（item1/item14，RQ2/RQ4/RQ5）：目前仅2 Native boots完成、1339第3轮运行；1344–1350第4–10轮依次after四个item8功能组1340–1343。七组CLI/生成shell dry-run全0，原Native2470/2GiB4CPU/11x30s/10updates/holder及回调witness不变，无新增编译；每轮独立报告已观测回调、保留文件writer关联、FD引用及分列内存，排队不计成功。精确trial/dependency在will-20261124/native-held-repeat-plan.json；估计raw另3GiB、准备时磁盘可用43GiB，原始数据全留，镜像CC/LD/AR0/0/0。

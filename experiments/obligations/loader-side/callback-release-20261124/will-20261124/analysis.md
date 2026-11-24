@@ -65,6 +65,17 @@ made beside census. Callback triples, kept-file write correlation, fresh
 held references and separate memory fields must be read per completed boot;
 scheduled boots are not counted as successful observations.
 
+The existing success-only dependencies subsequently mark1340–1350
+DependencyFailed after1339's application OOM; all eleven have zero guest
+execution. Their exact status/IDs remain in previous_submissions. Unchanged
+Native boots4–10 are resubmitted as1356–1362, serially after current Native
+normal census1329 and independent of the resubmitted M10 sequence1352–1355.
+At the initial resource check13GiB is available: the6GiB M10 guest starts
+first, and the additional retirement sequence stays behind the active census.
+No settings, image/component inputs, existing queue code or old raw data
+change. Three Native boots have callback evidence, two have full-workload
+passes; the third's OOM remains a failure in the result population.
+
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective
 unit request in unit-requests/analysis.md is now written for item8 (RQ4),
