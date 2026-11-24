@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY09:27恢复优先切换（RQ2/RQ4/RQ5）：inputs-restored marker09:22:26已到，Native/AOT bzImage/vmlinux在唯一tree；Native退役包/应用/盘已备。map_create prerequisite的现有producer还缺build/kernel/bpf/.syscall.o.cmd、units/compilation.json及src，capture还缺build/tools/bpf/bpftool/bpftool；三个map_create runtime包未在已恢复inputs/Git中。现有kernel工作区HEADa8b5与冻结c642有8文件变化（含bpf.h），不以其当前headers重新生成冻结前端；优先恢复原map_create runtime/Source输入。尚未启动guest或改其设置。stock host结果1284–1286收尾在stock-linux-20261124（RQ6），未替换任何底座；整项runtime仍按既定顺序。
+
 VERIFY item21宿主清单（RQ2）：update-stream-20261124有26目标ordinary步骤（7已回移修复/5测试注释/14新runtime候选），逐项函数/声明组件/共享前提。两tag分叉，另一个baseline virtio busy-poll修复target缺失已单列，不能把literal target冒充纯增量。1283读204源码0错、CC/LD/AR0/0/0，实际在线流仍open。转item22预编译stock来源/config/同rootfs命令准备；marker优先原Native退役顺序。
 
 VERIFY W1宿主步（RQ2）已完成：experiments/usecases/parallel-directory-20261124 保留110提交、五版本接口对照、710函数行/61宏wrapper/159文件级行与9类共享协议。pdirops-next核心name-lock/rename尚未合入，部分准备已合入；该上游WIP仍保留ext4修改回调外层串行锁，不能宣称ext4并行writer已实现。1280–1282均rc0、CC/LD/AR0/0/0。接item21提交流；恢复marker优先Native退役，无论文编辑。

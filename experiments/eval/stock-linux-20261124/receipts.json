@@ -1,0 +1,5 @@
+[
+  {"job":1284,"trial":"1795512143914363147","returncode":0,"CC":0,"LD":0,"AR":0,"guest":0,"scope":"archive headers/config only, pre-restore Native config"},
+  {"job":1285,"trial":"1795512283475489670","returncode":0,"CC":0,"LD":0,"AR":0,"guest":0,"scope":"shared co-run preparation/shell syntax; stock overlay module remains absent"},
+  {"job":1286,"trial":"1795512400275690156","returncode":0,"CC":0,"LD":0,"AR":0,"guest":0,"scope":"compare retained stock config with restored final-isolation inputs/kernel.config"}
+]

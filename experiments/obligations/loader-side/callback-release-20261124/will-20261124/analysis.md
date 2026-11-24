@@ -11,13 +11,26 @@ settings. No guest execution result is claimed in this preparation.
 
 There is one checkout/kernel/build/image/base. The coordinator restores the
 c642 final isolation set into the shared edit-loop-native tree and owns its
-04-isolation-restored.marker. At this preparation cutoff the marker and
-Native/AOT bzImage/vmlinux are absent. KVM/QEMU and installed host tools are
+04-isolation-restored.marker. At the initial preparation cutoff the marker and
+Native/AOT bzImage/vmlinux were absent. KVM/QEMU and installed host tools are
 available. Run-plan.json records Native retirement, AOT retirement, normal
 whole-package verification/verified-tier execution, case3 alone and item8
 in that order. Component-preparation.json reuses existing producer commands
 only after the restored set arrives. Inputs.md names every runner input,
 its source and each still missing artifact.
+
+09:27 continuation: the alternative inputs-restored marker records completion
+at09:22:26. Both frozen boot images and vmlinux files now exist; Native
+retirement takes priority over further host research. The marker explicitly
+says build/src/units follow. The Native prerequisite map_create package is
+still absent, as are build/kernel/bpf/.syscall.o.cmd, units/compilation.json,
+src and build/tools/bpf/bpftool/bpftool. Those are the exact remaining inputs
+of the already prepared producer/capture commands. No guest was submitted
+with those files missing and no known-invalid substitute was run. The current
+shared kernel HEADa8b5 differs from frozen c642 in eight files including
+bpf.h; it is foreign work and remains untouched. Reuse the retained frozen
+map_create runtime/Source input instead of recapturing a new frozen frontend
+from those changed headers. No kernel/image build is requested.
 
 | Preparation | Actual result |
 |---|---|

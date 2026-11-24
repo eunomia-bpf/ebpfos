@@ -1,0 +1,35 @@
+{
+  "research_question": "RQ6",
+  "native_label": "restored-final-isolation-c642-input",
+  "native_config": {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+    "bytes": 56927,
+    "mtime_ns": 1795244122000000000
+  },
+  "native_options": 1612,
+  "stock_options": 11124,
+  "different_options": 10346,
+  "different_recorded_values": 724,
+  "absent_from_one_config": 9622,
+  "locations": {
+    "image": {
+      "url": "https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-image-unsigned-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+      "status": 200,
+      "bytes": "17510592",
+      "last_modified": "Tue, 18 Aug 2026 03:57:36 GMT"
+    },
+    "modules": {
+      "url": "https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-modules-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+      "status": 200,
+      "bytes": "170322112",
+      "last_modified": "Tue, 18 Aug 2026 03:57:54 GMT"
+    }
+  },
+  "package_members": [],
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "guest": 0,
+  "binary_retained": false,
+  "limits": "Configuration text only; no boot/config equivalence or performance result"
+}

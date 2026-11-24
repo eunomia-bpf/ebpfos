@@ -1,0 +1,48 @@
+{
+  "research_question": "RQ6",
+  "image_compile": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "prepare": [
+    "python3",
+    "experiments/eval/stock-linux-20261124/prepare.py",
+    "--config",
+    "experiments/eval/stock-linux-20261124/config.json",
+    "--out",
+    "results/stock-linux-20261124/runtime",
+    "--native-config",
+    "experiments/eval/stock-linux-20261124/native-observed.config",
+    "--native-label",
+    "restored-final-isolation-c642-input",
+    "--stock-config",
+    "experiments/eval/stock-linux-20261124/stock.config",
+    "--guest-plan",
+    "--run",
+    "20261124-will-stock-linux-plan"
+  ],
+  "guest_after_single_base_replacement": [
+    "python3",
+    "experiments/eval/stock-linux-20261124/prepare.py",
+    "--config",
+    "experiments/eval/stock-linux-20261124/config.json",
+    "--out",
+    "results/stock-linux-20261124/runtime",
+    "--native-config",
+    "experiments/eval/stock-linux-20261124/native-observed.config",
+    "--native-label",
+    "restored-final-isolation-c642-input",
+    "--stock-config",
+    "experiments/eval/stock-linux-20261124/stock.config",
+    "--run-guest",
+    "--run",
+    "20261124-will-stock-linux-01"
+  ],
+  "missing_before_guest": [
+    "Replace the one active Native base slot with the located stock binary using the existing archive procedure; do not keep a second base",
+    "Extract matching overlay.ko from the modules package and its actual modinfo dependency closure into inputs/stock-modules; no modules compiled",
+    "Confirm boot uname, actual mitigation/preemption/clock settings, host placement and raw application/compilation outcomes"
+  ],
+  "priority": "Native retirement, AOT retirement, item24, case3 alone, item8 precede stock runtime"
+}
