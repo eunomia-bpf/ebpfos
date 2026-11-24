@@ -28,5 +28,7 @@
   "queue": "heavy after current AOT census; discover only, no source frontend, emission or publication",
   "purpose": "Read the existing whole-image producer catalog for both affected configured translation units, retaining every discovered holder; exact additional original unit directories will be requested from actual selected members.",
   "estimated_additional_bytes": 536870912,
-  "result": "prepared; actual component closure and dependency set pending"
+  "result": "submitted in heavy queue after current census; actual discovery pending",
+  "job": "1387",
+  "receipt": "/workspaces/store/queue/job-1387/trials/1795533096424818693/receipt.json"
 }
