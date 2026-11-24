@@ -1,0 +1,2377 @@
+{
+  "report_only": true,
+  "versions": [
+    {
+      "id": "lookup_fast",
+      "image": "ELF-only",
+      "status": "diagnostic",
+      "bytes": 3496,
+      "lines": [
+        {
+          "instruction": 0,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1838,
+          "column": 0
+        },
+        {
+          "instruction": 1,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 3,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1840,
+          "column": 44
+        },
+        {
+          "instruction": 4,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1848,
+          "column": 10
+        },
+        {
+          "instruction": 5,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1848,
+          "column": 16
+        },
+        {
+          "instruction": 6,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1848,
+          "column": 6
+        },
+        {
+          "instruction": 7,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1849,
+          "column": 51
+        },
+        {
+          "instruction": 9,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1849,
+          "column": 12
+        },
+        {
+          "instruction": 12,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1850,
+          "column": 7
+        },
+        {
+          "instruction": 13,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 936,
+          "column": 6
+        },
+        {
+          "instruction": 15,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 936,
+          "column": 6
+        },
+        {
+          "instruction": 16,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 823,
+          "column": 14
+        },
+        {
+          "instruction": 17,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 19,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 28
+        },
+        {
+          "instruction": 20,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 34
+        },
+        {
+          "instruction": 21,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 826,
+          "column": 26
+        },
+        {
+          "instruction": 24,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 12
+        },
+        {
+          "instruction": 25,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 6
+        },
+        {
+          "instruction": 26,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 18
+        },
+        {
+          "instruction": 27,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "instruction": 28,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 29,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 33,
+          "column": 11
+        },
+        {
+          "instruction": 30,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 32,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 938,
+          "column": 13
+        },
+        {
+          "instruction": 33,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 953,
+          "column": 18
+        },
+        {
+          "instruction": 35,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 833,
+          "column": 12
+        },
+        {
+          "instruction": 38,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 25
+        },
+        {
+          "instruction": 39,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 10
+        },
+        {
+          "instruction": 40,
+          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+          "source": "",
+          "line": 95,
+          "column": 9
+        },
+        {
+          "instruction": 47,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 50,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1851,
+          "column": 8
+        },
+        {
+          "instruction": 53,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1873,
+          "column": 12
+        },
+        {
+          "instruction": 58,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1874,
+          "column": 7
+        },
+        {
+          "instruction": 59,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1029,
+          "column": 6
+        },
+        {
+          "instruction": 62,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1029,
+          "column": 6
+        },
+        {
+          "instruction": 63,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1876,
+          "column": 29
+        },
+        {
+          "instruction": 64,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1876,
+          "column": 59
+        },
+        {
+          "instruction": 65,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 18
+        },
+        {
+          "instruction": 66,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 24
+        },
+        {
+          "instruction": 67,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 10
+        },
+        {
+          "instruction": 71,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1878,
+          "column": 6
+        },
+        {
+          "instruction": 73,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1879,
+          "column": 7
+        },
+        {
+          "instruction": 74,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1880,
+          "column": 4
+        },
+        {
+          "instruction": 76,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1881,
+          "column": 3
+        },
+        {
+          "instruction": 78,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1882,
+          "column": 18
+        },
+        {
+          "instruction": 80,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1885,
+          "column": 1
+        },
+        {
+          "instruction": 83,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1860,
+          "column": 7
+        },
+        {
+          "instruction": 84,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 85,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1860,
+          "column": 7
+        },
+        {
+          "instruction": 86,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1029,
+          "column": 6
+        },
+        {
+          "instruction": 89,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1029,
+          "column": 6
+        },
+        {
+          "instruction": 90,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1863,
+          "column": 29
+        },
+        {
+          "instruction": 91,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1863,
+          "column": 59
+        },
+        {
+          "instruction": 92,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 18
+        },
+        {
+          "instruction": 93,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 24
+        },
+        {
+          "instruction": 94,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 10
+        },
+        {
+          "instruction": 99,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1864,
+          "column": 7
+        },
+        {
+          "instruction": 101,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 977,
+          "column": 6
+        },
+        {
+          "instruction": 103,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 977,
+          "column": 6
+        },
+        {
+          "instruction": 104,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 823,
+          "column": 14
+        },
+        {
+          "instruction": 105,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 107,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 28
+        },
+        {
+          "instruction": 108,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 34
+        },
+        {
+          "instruction": 109,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 826,
+          "column": 26
+        },
+        {
+          "instruction": 112,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 12
+        },
+        {
+          "instruction": 113,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 6
+        },
+        {
+          "instruction": 114,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 18
+        },
+        {
+          "instruction": 115,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "instruction": 116,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 117,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 33,
+          "column": 11
+        },
+        {
+          "instruction": 118,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 120,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 979,
+          "column": 13
+        },
+        {
+          "instruction": 122,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 123,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 941,
+          "column": 6
+        },
+        {
+          "instruction": 127,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 22
+        },
+        {
+          "instruction": 129,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 2
+        },
+        {
+          "instruction": 131,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 889,
+          "column": 34
+        },
+        {
+          "instruction": 133,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 889,
+          "column": 28
+        },
+        {
+          "instruction": 134,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 889,
+          "column": 34
+        },
+        {
+          "instruction": 135,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 879,
+          "column": 42
+        },
+        {
+          "instruction": 136,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 890,
+          "column": 7
+        },
+        {
+          "instruction": 137,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 35
+        },
+        {
+          "instruction": 138,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 12
+        },
+        {
+          "instruction": 139,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 863,
+          "column": 6
+        },
+        {
+          "instruction": 140,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 864,
+          "column": 7
+        },
+        {
+          "instruction": 141,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 865,
+          "column": 14
+        },
+        {
+          "instruction": 143,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 147,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 148,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 150,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 873,
+          "column": 10
+        },
+        {
+          "instruction": 151,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 153,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 155,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 890,
+          "column": 7
+        },
+        {
+          "instruction": 156,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 823,
+          "column": 14
+        },
+        {
+          "instruction": 157,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 160,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 30
+        },
+        {
+          "instruction": 161,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 22
+        },
+        {
+          "instruction": 162,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 2
+        },
+        {
+          "instruction": 163,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 941,
+          "column": 6
+        },
+        {
+          "instruction": 165,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 943,
+          "column": 6
+        },
+        {
+          "instruction": 166,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 35
+        },
+        {
+          "instruction": 167,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 879,
+          "column": 42
+        },
+        {
+          "instruction": 168,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 12
+        },
+        {
+          "instruction": 169,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 863,
+          "column": 6
+        },
+        {
+          "instruction": 170,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 864,
+          "column": 7
+        },
+        {
+          "instruction": 171,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 865,
+          "column": 14
+        },
+        {
+          "instruction": 173,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 177,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 178,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 180,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 873,
+          "column": 10
+        },
+        {
+          "instruction": 181,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 183,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 185,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 943,
+          "column": 6
+        },
+        {
+          "instruction": 188,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 16
+        },
+        {
+          "instruction": 189,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 20
+        },
+        {
+          "instruction": 190,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 28
+        },
+        {
+          "instruction": 191,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 6
+        },
+        {
+          "instruction": 192,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 904,
+          "column": 12
+        },
+        {
+          "instruction": 194,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 905,
+          "column": 44
+        },
+        {
+          "instruction": 195,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 879,
+          "column": 42
+        },
+        {
+          "instruction": 196,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 35
+        },
+        {
+          "instruction": 197,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 12
+        },
+        {
+          "instruction": 198,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 863,
+          "column": 6
+        },
+        {
+          "instruction": 199,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 864,
+          "column": 7
+        },
+        {
+          "instruction": 200,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 865,
+          "column": 14
+        },
+        {
+          "instruction": 202,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 982,
+          "column": 6
+        },
+        {
+          "instruction": 205,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 22
+        },
+        {
+          "instruction": 207,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 2
+        },
+        {
+          "instruction": 209,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 889,
+          "column": 34
+        },
+        {
+          "instruction": 211,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 889,
+          "column": 28
+        },
+        {
+          "instruction": 212,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 889,
+          "column": 34
+        },
+        {
+          "instruction": 213,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 879,
+          "column": 42
+        },
+        {
+          "instruction": 214,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 890,
+          "column": 7
+        },
+        {
+          "instruction": 215,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 35
+        },
+        {
+          "instruction": 217,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 12
+        },
+        {
+          "instruction": 218,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 863,
+          "column": 6
+        },
+        {
+          "instruction": 219,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 864,
+          "column": 7
+        },
+        {
+          "instruction": 220,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 865,
+          "column": 14
+        },
+        {
+          "instruction": 222,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 226,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 227,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 229,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 873,
+          "column": 10
+        },
+        {
+          "instruction": 230,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 232,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 235,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 890,
+          "column": 7
+        },
+        {
+          "instruction": 236,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 823,
+          "column": 14
+        },
+        {
+          "instruction": 238,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 241,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 30
+        },
+        {
+          "instruction": 242,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 22
+        },
+        {
+          "instruction": 243,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 888,
+          "column": 2
+        },
+        {
+          "instruction": 244,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 982,
+          "column": 6
+        },
+        {
+          "instruction": 246,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 984,
+          "column": 43
+        },
+        {
+          "instruction": 247,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 984,
+          "column": 34
+        },
+        {
+          "instruction": 248,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 984,
+          "column": 8
+        },
+        {
+          "instruction": 249,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 985,
+          "column": 6
+        },
+        {
+          "instruction": 250,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 986,
+          "column": 7
+        },
+        {
+          "instruction": 252,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1014,
+          "column": 15
+        },
+        {
+          "instruction": 253,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1016,
+          "column": 18
+        },
+        {
+          "instruction": 254,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 833,
+          "column": 12
+        },
+        {
+          "instruction": 257,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 25
+        },
+        {
+          "instruction": 258,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 10
+        },
+        {
+          "instruction": 259,
+          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+          "source": "",
+          "line": 95,
+          "column": 9
+        },
+        {
+          "instruction": 266,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 268,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 990,
+          "column": 6
+        },
+        {
+          "instruction": 273,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 990,
+          "column": 6
+        },
+        {
+          "instruction": 275,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1000,
+          "column": 6
+        },
+        {
+          "instruction": 280,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1000,
+          "column": 6
+        },
+        {
+          "instruction": 281,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1002,
+          "column": 6
+        },
+        {
+          "instruction": 282,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 283,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1002,
+          "column": 6
+        },
+        {
+          "instruction": 285,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 16
+        },
+        {
+          "instruction": 286,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 20
+        },
+        {
+          "instruction": 287,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 28
+        },
+        {
+          "instruction": 288,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 902,
+          "column": 6
+        },
+        {
+          "instruction": 289,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 904,
+          "column": 12
+        },
+        {
+          "instruction": 291,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 905,
+          "column": 44
+        },
+        {
+          "instruction": 292,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 879,
+          "column": 42
+        },
+        {
+          "instruction": 293,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 35
+        },
+        {
+          "instruction": 294,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 862,
+          "column": 12
+        },
+        {
+          "instruction": 295,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 863,
+          "column": 6
+        },
+        {
+          "instruction": 296,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 864,
+          "column": 7
+        },
+        {
+          "instruction": 297,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 865,
+          "column": 14
+        },
+        {
+          "instruction": 299,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 303,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 304,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 306,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 873,
+          "column": 10
+        },
+        {
+          "instruction": 307,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 309,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 311,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 945,
+          "column": 6
+        },
+        {
+          "instruction": 313,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 833,
+          "column": 12
+        },
+        {
+          "instruction": 316,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 25
+        },
+        {
+          "instruction": 317,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 10
+        },
+        {
+          "instruction": 318,
+          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+          "source": "",
+          "line": 95,
+          "column": 9
+        },
+        {
+          "instruction": 324,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 325,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 327,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 948,
+          "column": 2
+        },
+        {
+          "instruction": 330,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 948,
+          "column": 2
+        },
+        {
+          "instruction": 331,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 948,
+          "column": 2
+        },
+        {
+          "instruction": 332,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 948,
+          "column": 2
+        },
+        {
+          "instruction": 334,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 28
+        },
+        {
+          "instruction": 335,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 34
+        },
+        {
+          "instruction": 336,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 826,
+          "column": 26
+        },
+        {
+          "instruction": 339,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 12
+        },
+        {
+          "instruction": 340,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 6
+        },
+        {
+          "instruction": 341,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 18
+        },
+        {
+          "instruction": 342,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "instruction": 343,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 344,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 33,
+          "column": 11
+        },
+        {
+          "instruction": 345,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 347,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 892,
+          "column": 14
+        },
+        {
+          "instruction": 352,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 356,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 869,
+          "column": 6
+        },
+        {
+          "instruction": 357,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 359,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 873,
+          "column": 10
+        },
+        {
+          "instruction": 360,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 362,
+          "file": "/ebpfos/source/include/linux/seqlock.h",
+          "source": "",
+          "line": 392,
+          "column": 9
+        },
+        {
+          "instruction": 364,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1008,
+          "column": 6
+        },
+        {
+          "instruction": 366,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 833,
+          "column": 12
+        },
+        {
+          "instruction": 369,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 25
+        },
+        {
+          "instruction": 370,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 10
+        },
+        {
+          "instruction": 371,
+          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+          "source": "",
+          "line": 95,
+          "column": 9
+        },
+        {
+          "instruction": 378,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 379,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 381,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 833,
+          "column": 12
+        },
+        {
+          "instruction": 384,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 25
+        },
+        {
+          "instruction": 385,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 834,
+          "column": 10
+        },
+        {
+          "instruction": 386,
+          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+          "source": "",
+          "line": 95,
+          "column": 9
+        },
+        {
+          "instruction": 392,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 393,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        },
+        {
+          "instruction": 394,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1022,
+          "column": 2
+        },
+        {
+          "instruction": 400,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1866,
+          "column": 7
+        },
+        {
+          "instruction": 402,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1868,
+          "column": 7
+        },
+        {
+          "instruction": 403,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1029,
+          "column": 6
+        },
+        {
+          "instruction": 406,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1029,
+          "column": 6
+        },
+        {
+          "instruction": 407,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1870,
+          "column": 30
+        },
+        {
+          "instruction": 408,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1871,
+          "column": 24
+        },
+        {
+          "instruction": 409,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 18
+        },
+        {
+          "instruction": 410,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 24
+        },
+        {
+          "instruction": 411,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 1030,
+          "column": 10
+        },
+        {
+          "instruction": 415,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 28
+        },
+        {
+          "instruction": 416,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 825,
+          "column": 34
+        },
+        {
+          "instruction": 418,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 826,
+          "column": 26
+        },
+        {
+          "instruction": 420,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 12
+        },
+        {
+          "instruction": 421,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 27,
+          "column": 6
+        },
+        {
+          "instruction": 422,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 18
+        },
+        {
+          "instruction": 423,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "instruction": 424,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 0,
+          "column": 0
+        },
+        {
+          "instruction": 425,
+          "file": "/ebpfos/source/include/linux/delayed_call.h",
+          "source": "",
+          "line": 33,
+          "column": 11
+        },
+        {
+          "instruction": 427,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 824,
+          "column": 2
+        },
+        {
+          "instruction": 430,
+          "file": "/ebpfos/source/fs/namei.c",
+          "source": "",
+          "line": 892,
+          "column": 14
+        },
+        {
+          "instruction": 435,
+          "file": "/ebpfos/source/include/linux/rcupdate.h",
+          "source": "",
+          "line": 110,
+          "column": 2
+        }
+      ],
+      "stack_reads": [
+        {
+          "instruction": 98,
+          "offset": -16,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 163,
+          "offset": -16,
+          "width": 4,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 232,
+          "offset": -8,
+          "width": 4,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 244,
+          "offset": -24,
+          "width": 4,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 274,
+          "offset": -16,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 327,
+          "offset": -8,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 394,
+          "offset": -16,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 398,
+          "offset": -16,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 399,
+          "offset": -20,
+          "width": 4,
+          "missing_bytes": [],
+          "status": "initialized"
+        },
+        {
+          "instruction": 426,
+          "offset": -8,
+          "width": 8,
+          "missing_bytes": [],
+          "status": "initialized"
+        }
+      ],
+      "writes": [
+        {
+          "instruction": 29,
+          "base": null,
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 32,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 84,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 33,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 8,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 34,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 37,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 56,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 38,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 68,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 39,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 64,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 96,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -16,
+          "width": 8,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 100,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -20,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 117,
+          "base": null,
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 120,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 84,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 123,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -8,
+          "width": 8,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 127,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -16,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 141,
+          "base": null,
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 148,
+          "base": null,
+          "offset": 8,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 171,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 178,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 8,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 193,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 60,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 200,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 32,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 205,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -24,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 215,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -8,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 220,
+          "base": null,
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 227,
+          "base": null,
+          "offset": 8,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 252,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 253,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 8,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 256,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 56,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 257,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 68,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 258,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 64,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 290,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 60,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 297,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 32,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 304,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 40,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 315,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 56,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 316,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 68,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 317,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 64,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 344,
+          "base": null,
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 348,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 84,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 350,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -16,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 357,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 40,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 368,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 56,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 369,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 68,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 370,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 64,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 383,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 56,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 384,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 68,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 385,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 64,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 417,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -8,
+          "width": 8,
+          "stack": true,
+          "atomic": false
+        },
+        {
+          "instruction": 425,
+          "base": null,
+          "offset": 0,
+          "width": 8,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 431,
+          "base": [
+            "arg",
+            1
+          ],
+          "offset": 84,
+          "width": 4,
+          "stack": false,
+          "atomic": false
+        },
+        {
+          "instruction": 433,
+          "base": [
+            "stack",
+            0
+          ],
+          "offset": -24,
+          "width": 4,
+          "stack": true,
+          "atomic": false
+        }
+      ],
+      "unknown": [
+        "unresolved memory base at 112",
+        "unresolved memory base at 114",
+        "unresolved memory base at 117",
+        "unresolved memory base at 136",
+        "unresolved memory base at 137",
+        "unresolved memory base at 141",
+        "unresolved memory base at 143",
+        "unresolved memory base at 148",
+        "unresolved memory base at 150",
+        "unresolved memory base at 151",
+        "unresolved memory base at 214",
+        "unresolved memory base at 216",
+        "unresolved memory base at 220",
+        "unresolved memory base at 222",
+        "unresolved memory base at 227",
+        "unresolved memory base at 229",
+        "unresolved memory base at 230",
+        "unresolved memory base at 24",
+        "unresolved memory base at 26",
+        "unresolved memory base at 29",
+        "unresolved memory base at 339",
+        "unresolved memory base at 341",
+        "unresolved memory base at 344",
+        "unresolved memory base at 420",
+        "unresolved memory base at 422",
+        "unresolved memory base at 425"
+      ]
+    }
+  ],
+  "boundary": "host retained-ELF diagnostic; no load or execution"
+}

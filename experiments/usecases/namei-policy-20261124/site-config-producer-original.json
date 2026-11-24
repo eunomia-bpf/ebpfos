@@ -1,0 +1,8 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {"id": "lookup-fast-original", "baseline": "lookup-fast-original", "family": "namei-policy", "files": "{tree}/inputs/prepared/export/files.json", "functions": ["lookup_fast"]},
+    {"id": "lookup-fast-producer-original", "baseline": "lookup-fast-original", "family": "namei-policy", "files": "{tree}/raw/namei-lookup_fast-hide-20261124/component/original/prepared/files.json", "functions": ["lookup_fast"]},
+    {"id": "lookup-fast-hide", "baseline": "lookup-fast-original", "family": "namei-policy", "files": "{tree}/raw/namei-lookup_fast-hide-20261124/package/files.json", "functions": ["lookup_fast"]}
+  ]
+}

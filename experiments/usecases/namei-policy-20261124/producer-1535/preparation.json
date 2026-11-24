@@ -1,0 +1,168 @@
+{
+  "target": "lookup_fast",
+  "source": "/workspaces/repository/kernel/fs/namei.c",
+  "definition": "/workspaces/repository/experiments/usecases/namei-policy-20261124/lookup_fast.c",
+  "recipe": "fs/.namei.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/namei.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/bound/bound-0.o",
+      "program": "lookup_fast",
+      "target": "lookup_fast",
+      "tier": "auto",
+      "source_sections": [
+        ".text.lookup_fast"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "lookup_fast": {
+          "source_origins": {
+            "lookup_fast": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/fs/namei.c",
+                "line": 1823,
+                "linkage_name": "",
+                "name": "lookup_fast",
+                "unit": "/ebpfos/source/fs/namei.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 93,
+                  "linkage_name": "",
+                  "name": "__preempt_count_dec_and_test",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 821,
+                  "linkage_name": "drop_links",
+                  "name": "drop_links",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 831,
+                  "linkage_name": "",
+                  "name": "leave_rcu",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 860,
+                  "linkage_name": "__legitimize_path",
+                  "name": "__legitimize_path",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 876,
+                  "linkage_name": "",
+                  "name": "legitimize_path",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 882,
+                  "linkage_name": "legitimize_links",
+                  "name": "legitimize_links",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 899,
+                  "linkage_name": "legitimize_root",
+                  "name": "legitimize_root",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 930,
+                  "linkage_name": "try_to_unlazy",
+                  "name": "try_to_unlazy",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 971,
+                  "linkage_name": "try_to_unlazy_next",
+                  "name": "try_to_unlazy_next",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/namei.c",
+                  "line": 1026,
+                  "linkage_name": "",
+                  "name": "d_revalidate",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/delayed_call.h",
+                  "line": 25,
+                  "linkage_name": "",
+                  "name": "do_delayed_call",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/delayed_call.h",
+                  "line": 31,
+                  "linkage_name": "",
+                  "name": "clear_delayed_call",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/err.h",
+                  "line": 39,
+                  "linkage_name": "",
+                  "name": "ERR_PTR",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 106,
+                  "linkage_name": "",
+                  "name": "__rcu_read_unlock",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 864,
+                  "linkage_name": "",
+                  "name": "rcu_read_unlock",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/seqlock.h",
+                  "line": 389,
+                  "linkage_name": "",
+                  "name": "do___read_seqcount_retry",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/seqlock.h",
+                  "line": 409,
+                  "linkage_name": "",
+                  "name": "do_read_seqcount_retry",
+                  "unit": "/ebpfos/source/fs/namei.c"
+                }
+              ],
+              "instructions_without_location": 27,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      },
+      "constant_pool": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/bound/constants-0.o"
+    }
+  ]
+}
