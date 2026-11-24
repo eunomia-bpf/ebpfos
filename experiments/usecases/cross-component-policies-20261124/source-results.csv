@@ -77,3 +77,4 @@ W2,1514,1795557427728965094,block/blk-flush.c,blk_kick_flush,not_emitted,,/works
 W2,1514,1795557427728965094,block/blk-flush.c,blk_flush_complete_seq,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1514,1795557427728965094,block/blk-flush.c,flush_end_io,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1514,1795557427728965094,block/blk-flush.c,blk_insert_flush,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W3,1515,1795557545756743123,mm/migrate.c,alloc_migration_target,projected_not_compiled,frozen CONFIG_MIGRATION absent; build/mm/.migrate.o.cmd unavailable,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124

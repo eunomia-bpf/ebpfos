@@ -1,0 +1,70 @@
+{
+  "policy": "W3",
+  "patch": "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-placement.patch",
+  "files": [
+    "mm/migrate.c",
+    "mm/page_alloc.c",
+    "mm/slub.c"
+  ],
+  "units": {
+    "mm/page_alloc.c": [
+      "__alloc_frozen_pages_noprof",
+      "alloc_pages_bulk_noprof",
+      "alloc_frozen_pages_nolock_noprof"
+    ],
+    "mm/slub.c": [
+      "kmem_cache_alloc_noprof",
+      "kmem_cache_alloc_lru_noprof",
+      "kmem_cache_alloc_node_noprof",
+      "kmem_cache_alloc_bulk_noprof",
+      "__kmalloc_node_noprof",
+      "__kmalloc_noprof",
+      "__kmalloc_cache_noprof",
+      "__kmalloc_cache_node_noprof",
+      "kmalloc_nolock_noprof",
+      "refill_objects",
+      "__kmem_cache_alloc_bulk",
+      "kmem_cache_prefill_sheaf",
+      "kmem_cache_refill_sheaf"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "mm/migrate.c": {
+      "functions": [
+        "alloc_migration_target"
+      ],
+      "reason": "CONFIG_MIGRATION absent and restored build/mm/.migrate.o.cmd unavailable; source projection only"
+    }
+  },
+  "project_only": true,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "mm/migrate.c",
+      "mm/page_alloc.c",
+      "mm/slub.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file mm/migrate.c\nchecking file mm/page_alloc.c\nchecking file mm/slub.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/migrate.c\npatching file mm/page_alloc.c\npatching file mm/slub.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "lowering_performed": false
+}

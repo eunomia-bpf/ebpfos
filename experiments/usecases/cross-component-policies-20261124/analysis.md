@@ -151,6 +151,7 @@ still a separate result and does not establish runtime layout installation.
 | W3 1495, trial 1795556067235395397 | Both translation units completed; page no-lock, slab bulk, no-lock kmalloc and sheaf entry roots emitted compiled objects | refill_objects does not emit separately; its containing __kmem_cache_alloc_bulk root does. NUMA execution remains unavailable |
 | W2 1513, trial 1795557279811275693 | All three translation units completed; blk_update_request and blk_steal_bios emitted compiled objects alongside earlier roots | Host lowering only; partial-completion semantics, flush lifecycle and runtime ownership remain untested |
 | W2 1514, trial 1795557427728965094 | All four translation units completed; updated completion root and flush_end_io, blk_flush_complete_seq, blk_insert_flush emitted compiled objects | blk_kick_flush does not emit separately; its containing sequence/insert roots do. No flush runtime semantics or layout installation is established |
+| W3 1515, trial 1795557545756743123 | Shared zero-fuzz projection succeeded for all three changed files; lowering_performed=false | Migration callback source was projected, not compiled. No repetition of unchanged allocator compilation or new recipe/configuration |
 
 `source-results.csv` records every requested root, including the two W2
 non-emissions. The adapter's unit-level `lowered` status means all returned
