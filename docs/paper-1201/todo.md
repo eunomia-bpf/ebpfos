@@ -291,3 +291,5 @@ VERIFY 19:36步骤2依赖已修正（RQ2）：fop_flags_t在v7.1.8 fs.h:1924/c64
 VERIFY W1修正后1429真实结果（RQ2）：26TU/1293根变为655compiled、619producer_error、19source_missing，fop_flags_t错误0。余8TU为lockref helper、lease/FD flag、fsnotify/exec_state/swap_ops header、bpf_mount_opts.xa_cache、apparmor新签名依赖；c642-input-port/producer-1429逐根CSV和完整诊断已保留，不称整包可运行。镜像CC/LD/AR0/0/0、组件前端26次。第21项14个版本生产预演均0，45–69个已保留holder/版本；已复用Native既有unused-formal和pointer-field ABI事实，缺615个精确原unit目录已写units-request与7316条stage/member读取记录（CSV分片），前两版已实际完成Source/组合尝试但都停在缺原provider单位，非verifier拒绝。
 
 VERIFY 收到1357完成状态后读实数（RQ2/RQ4）：Native05实际rc2，5次有效build后cc1 PID28760被guest OOM杀死，第6次rc2；export/reader1447为0不覆盖失败。842fresh held FD、284已知地址引用、800入口/36表pub-rest0错；100 post-loader callback/1写相关，观察该群派发至释放文本0，full-free覆盖仍open。Native现5boot=2全负载通过/3OOM失败，累计544 callback/25相关；完整archive/serial/收据在native-held-1357。镜像CC/LD/AR0/0/0，不报并发性能比。
+
+VERIFY20:17退役重复（RQ2/RQ4）：AOT1412全负载Success，24次有效libbpf/ELF，100配对callback/0写相关、已观察该population释放文本派发0；842freshFD/284已知地址引用覆盖，800入口36表pub-rest0错。三AOT boot累计312callback/6相关，完整物理释放与系统全量dispatch仍open。完整guest/serial/reader和收据在callback-release-20261124/will-20261124/aot-held-1412，1413原命令已启动；CC/LD/AR0/0/0。

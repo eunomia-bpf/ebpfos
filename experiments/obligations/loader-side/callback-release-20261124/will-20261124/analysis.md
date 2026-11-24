@@ -256,3 +256,5 @@ restoration and842 fresh held references complete;100 callback triples/
 Five Native boots now give2 whole passes/3 OOM failures,544 callback
 triples/25 correlations. Reader/export0 do not turn this into a passed
 workload. Image CC/LD/AR0/0/0.
+
+Third AOT boot1412 passes,100 paired callbacks/0 writer correlations/0 observed released-text dispatches in that population,24 valid builds. Three AOT boots total312 callbacks/6 correlations; physical/system-wide retirement coverage remains open. See aot-held-1412.

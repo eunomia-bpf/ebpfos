@@ -1,0 +1,8 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261124-will-ext4-aot-held-03",
+  "retained_here": "Complete guest archive/serial, final captures, reader CSVs, workload/kernel and exact job records",
+  "remaining_at_raw": "Per-request latency and expanded captures; raw data is retained",
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}

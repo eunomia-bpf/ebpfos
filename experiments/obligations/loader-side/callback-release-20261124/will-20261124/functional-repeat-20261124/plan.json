@@ -8,7 +8,7 @@
   "target_aot_boots": 10,
   "completed_native_boots": 5,
   "completed_native_workload_passes": 2,
-  "completed_aot_boots": 2,
+  "completed_aot_boots": 3,
   "retained_failures": "Native1339/1356 guest OOM are retained failed whole workloads; not replaced in the ten-boot denominator",
   "settings": "Unchanged2GiB/4vCPU,11x30s segments/10 updates,100 writer triggers,whole-version FD holder and callback/release observation",
   "queue": "Functional jobs may overlap loop/W1 producer. Start two8GiB-memory-reference guests while observed available memory permits; remaining pre-existing Native jobs remain individually selectable even if prior guest fails. No timed cohort while these run.",
