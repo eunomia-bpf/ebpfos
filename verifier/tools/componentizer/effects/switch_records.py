@@ -8,6 +8,7 @@ from bisect import bisect_left,bisect_right
 from collections import Counter, defaultdict, deque
 import csv
 import gzip
+import heapq
 import json
 from pathlib import Path
 import re
@@ -29,34 +30,37 @@ def trace_records(lines):
             continue
         pid,cpu,clock,message = match.groups()
         base = dict(time_ns=stamp(clock),pid=int(pid),cpu=int(cpu),line=number)
-        if 'M10V1 ' in message:
-            fields = dict(re.findall(r'(\w+)=([^\s]+)',message.split('M10V1 ',1)[1]))
-            kind = fields.pop('event',None)
-            if not kind:
-                yield dict(base,kind='unparsed',raw=message)
-                continue
-            for key in ('pid','tgid','version','cycle','selection','rc'):
-                if key in fields:
-                    fields[key] = int(fields[key],0)
-            yield dict(base,**{'kind':kind},**fields)
-        elif 'sched_process_fork:' in message:
-            fields = dict(re.findall(r'(?:^|\s)(pid|child_pid)=(\d+)',message))
-            if 'pid' in fields and 'child_pid' in fields:
-                yield dict(base,kind='fork',parent=int(fields['pid']),child=int(fields['child_pid']))
-        elif 'sched_process_exit:' in message:
-            yield dict(base,kind='task_exit')
-        else:
-            event = next((name for name in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end') if name+':' in message),None)
-            if event:
-                work = re.search(r'work(?: struct)?[=:]([0-9a-fA-Fx]+)',message)
-                if work:
-                    yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1])
-            else:
-                timer=re.search(r'hrtimer_(start|expire_entry|expire_exit|cancel):.*?hrtimer[=:]([0-9a-fA-Fx]+)',message)
-                if timer:
-                    yield dict(base,kind={'start':'work_queue','expire_entry':'work_start','expire_exit':'work_end','cancel':'work_cancel'}[timer[1]],
-                               work='hrtimer:'+timer[2],replace_pending=timer[1]=='start')
+        yield from trace_message(base,message)
 
+
+def trace_message(base,message):
+    if 'M10V1 ' in message:
+        fields = dict(re.findall(r'(\w+)=([^\s]+)',message.split('M10V1 ',1)[1]))
+        kind = fields.pop('event',None)
+        if not kind:
+            yield dict(base,kind='unparsed',raw=message)
+            return
+        for key in ('pid','tgid','version','cycle','selection','rc'):
+            if key in fields:
+                fields[key] = int(fields[key],0)
+        yield dict(base,**{'kind':kind},**fields)
+    elif 'sched_process_fork:' in message:
+        fields = dict(re.findall(r'(?:^|\s)(pid|child_pid)=(\d+)',message))
+        if 'pid' in fields and 'child_pid' in fields:
+            yield dict(base,kind='fork',parent=int(fields['pid']),child=int(fields['child_pid']))
+    elif 'sched_process_exit:' in message:
+        yield dict(base,kind='task_exit')
+    else:
+        event = next((name for name in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end') if name+':' in message),None)
+        if event:
+            work = re.search(r'work(?: struct)?[=:]([0-9a-fA-Fx]+)',message)
+            if work:
+                yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1])
+        else:
+            timer=re.search(r'hrtimer_(start|expire_entry|expire_exit|cancel):.*?hrtimer[=:]([0-9a-fA-Fx]+)',message)
+            if timer:
+                yield dict(base,kind={'start':'work_queue','expire_entry':'work_start','expire_exit':'work_end','cancel':'work_cancel'}[timer[1]],
+                           work='hrtimer:'+timer[2],replace_pending=timer[1]=='start')
 
 def distribution(values):
     values = sorted(values)
@@ -69,9 +73,13 @@ def distribution(values):
                 p95_ns=rank(95),p99_ns=rank(99),max_ns=values[-1])
 
 
-def assess(records):
-    records = sorted(enumerate(records),key=lambda pair:(pair[1].get('time_ns',0),pair[0]))
-    window=not any(event['kind']=='window_begin' for _,event in records)
+def assess(records, *, streamed=False):
+    if streamed:
+        records=enumerate(records)
+        window=False
+    else:
+        records = sorted(enumerate(records),key=lambda pair:(pair[1].get('time_ns',0),pair[0]))
+        window=not any(event['kind']=='window_begin' for _,event in records)
     scopes, stacks, active, queued = {},defaultdict(list),{},defaultdict(deque)
     operations, works, switches, probes, gaps = [],[],[],[],[]
     pending_switch = {}
@@ -155,7 +163,8 @@ def assess(records):
             if item is None:
                 counts['orphan_work_end']+=1
             else:
-                works.append(dict(item,end_ns=now))
+                if item.get('origin_scope')=='selected':
+                    works.append(dict(item,end_ns=now))
         elif kind=='probe':
             probes.append(event)
     unfinished=sum(len(rows) for rows in stacks.values())
@@ -214,9 +223,15 @@ def assess(records):
 
 
 def read_records(paths):
+    from runtime.measure.native_trace import events,trace_text
     for path in paths:
-        opener=gzip.open if path.suffix=='.gz' else open
-        with opener(path,'rt') as stream:
+        if path.name.endswith('.trace-parts.json.gz'):
+            for row in events(path):
+                base=dict(time_ns=row['monotonic_ns'],pid=row['pid'],cpu=row['cpu'],line=row['line'],trace_part=row['trace_part'])
+                yield from trace_message(base,row['event']+': '+row['detail'])
+            continue
+        opener=trace_text if path.suffix=='.gz' else lambda p:open(p,'rt')
+        with opener(path) as stream:
             if '.jsonl' in path.name:
                 yield from (json.loads(line) for line in stream if line.strip())
             else:
@@ -236,10 +251,11 @@ def loss_state(observations,expected_cpus):
 def trace_loss(paths,expected_cpus):
     observations=[]
     for source in paths:
-        files=sorted(source.rglob('stats')) if source.is_dir() else [source]
+        files=sorted([*source.rglob('stats'),*source.rglob('stats.gz')]) if source.is_dir() else [source]
         for path in files:
             cpu=re.search(r'cpu(\d+)',str(path))
-            content=path.read_text()
+            with (gzip.open(path,'rt') if path.suffix=='.gz' else path.open())as stream:
+                content=stream.read()
             fields={key:int(value) for key,value in re.findall(r'^(overrun|commit overrun|dropped events):\s*(\d+)',content,re.M)}
             observations.append(dict(fields,cpu=int(cpu[1]) if cpu else None,file=str(path)))
     return loss_state(observations,expected_cpus)
@@ -256,7 +272,16 @@ def main():
     if args.dry_run:
         print(json.dumps(dict(report_only=True,inputs=[str(p) for p in args.input],build=False,guest=False)))
         return
-    result=assess(read_records(args.input))
+    streamed=any(path.name.endswith('.trace-parts.json.gz')for path in args.input)
+    if streamed:
+        # CPU parts are decoded in parallel by the shared trace reader. Small
+        # probe inputs are ordered independently; no full trace is materialized.
+        streams=[read_records([path]) if path.name.endswith('.trace-parts.json.gz')else
+                 iter(sorted(read_records([path]),key=lambda row:row.get('time_ns',0)))for path in args.input]
+        result=assess(heapq.merge(*streams,key=lambda row:row.get('time_ns',0)),streamed=True)
+        result['window_policy']='explicit controller window for streamed per-CPU capture'
+    else:
+        result=assess(read_records(args.input))
     result['capture_loss']=trace_loss(args.trace_stats,args.expected_cpus)
     if result['capture_loss']['status']=='open':
         result['coverage']='open';result['open_reasons'].append(result['capture_loss']['reason'])

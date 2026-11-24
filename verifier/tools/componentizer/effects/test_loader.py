@@ -742,6 +742,29 @@ def operation_record_controls():
     rows.append(dict(case='operation-window-excludes-staging',result='pass',detail='staging traffic remains raw but is excluded from the declared measured operation window'))
     parsed=list(trace_records(['nginx-12 [001] .... 1.000000001: __trace_printk: M10V1 event=outer_enter version=1 task=ab pid=12 tgid=12 object=cd\n']))
     assert parsed[0]['time_ns']==1_000_000_001 and parsed[0]['pid']==12 and parsed[0]['object']=='cd'
+    import gzip
+    from tempfile import TemporaryDirectory
+    from verifier.tools.componentizer.effects.switch_records import read_records,trace_loss
+    with TemporaryDirectory()as directory:
+        root=Path(directory)
+        texts=[[(1,'scope pid=12 scope=selected'),(2,'window_begin'),
+                (3,'outer_enter version=1 task=ab pid=12 object=cd'),
+                (5,'outer_exit version=1 task=ab pid=12 object=cd'),(6,'window_end')],
+               [(4,'inner_enter version=1 task=ab pid=12 object=cd')]]
+        for cpu,items in enumerate(texts):
+            text=''.join(f'nginx-12 [{cpu:03d}] .... {clock}.000000001: tracing_mark_write: M10V1 event={message}\n'for clock,message in items)
+            (root/f'witness.cpu{cpu}.trace.gz.gz').write_bytes(gzip.compress(gzip.compress(text.encode())))
+            stats=root/f'cpu{cpu}';stats.mkdir()
+            (stats/'stats.gz').write_bytes(gzip.compress(b'overrun: 0\ncommit overrun: 0\ndropped events: 0\n'))
+        manifest=root/'witness.trace-parts.json.gz'
+        manifest.write_bytes(gzip.compress(json.dumps(['witness.cpu0.trace.gz','witness.cpu1.trace.gz']).encode()))
+        decoded=list(read_records([manifest]))
+        assert assess(decoded,streamed=True)['counts']['paired_selected_operations']==1
+        assert assess(decoded,streamed=True)['counts']==assess(decoded)['counts']
+        assert trace_loss([root],2)['status']=='observed'
+        probe=root/'probe.jsonl.gz.gz'
+        probe.write_bytes(gzip.compress(gzip.compress(b'{"kind":"probe","time_ns":7}\n')))
+        assert list(read_records([probe]))==[dict(kind='probe',time_ns=7)]
     rows.append(dict(case='operation-trace-task-clock-parser',result='pass',detail='integer trace clock and explicit task record preserve identity without floating clock conversion'))
     from importlib import import_module
     select=import_module('experiments.case5-verified-view.view').selection

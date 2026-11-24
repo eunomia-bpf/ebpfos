@@ -110,7 +110,7 @@ def trace_text(path):
     with ExitStack() as stack:
         def text(source):
             stream = stack.enter_context(gzip.open(source, 'rb'))
-            if str(source).endswith('.trace.gz.gz'):
+            if str(source).endswith('.gz.gz'):
                 stream = stack.enter_context(gzip.GzipFile(fileobj=stream, mode='rb'))
             return stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
         if str(path).endswith('.trace-parts.json.gz'):

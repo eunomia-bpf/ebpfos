@@ -1558,16 +1558,22 @@ def summarize_switch_workload(a):
         ('clients-started','published','before-withdraw','after-withdraw') if build_disk else
         ('clients-started', 'midrun', 'after-withdraw'))
     active = {}
+    missing_snapshots = []
     for phase in phases:
         active[phase] = {}
         for app in apps:
-            snapshot = read(raw, app+'-'+phase+'.snapshot')
+            name = app+'-'+phase+'.snapshot'
+            if not (raw/(name+'.gz')).is_file():
+                active[phase][app] = None
+                missing_snapshots.append(name)
+                continue
+            snapshot = read(raw, name)
             client = next((line.split()[1] for line in snapshot.splitlines()
                            if line.startswith('client ')), '')
             stat = next((line for line in snapshot.splitlines() if line.startswith(client+' (')), '')
             active[phase][app] = ('client_finished no' in snapshot and bool(stat) and
                                  stat.rsplit(') ', 1)[1].split()[0] != 'Z')
-    observations = dict(active_clients=active, publication=receipt,
+    observations = dict(active_clients=active, missing_client_snapshots=missing_snapshots, publication=receipt,
                         scope=manifest['scope_limit'])
     from tools.kvm_guest import packed
     packed(out/'switch-observations.json.gz',json.dumps(observations,indent=2).encode())

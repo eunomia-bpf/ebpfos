@@ -2375,6 +2375,9 @@ The manual high-frequency operation reader is
 [switch_records.py](../verifier/tools/componentizer/effects/switch_records.py).
 It joins task/file entry/return records, scoped policy transitions and
 generation-specific work completions, preserving loss/unknown observations.
+Its per-CPU export mode reuses the shared native_trace parallel decoder and
+gzip framing, merges probes by integer time and retains explicit controller
+windows; compressed per-CPU loss snapshots remain independent evidence.
 The manual [callback_release.py](../verifier/tools/componentizer/effects/callback_release.py)
 surveys function-address relocations and supported same-block stores/call
 arguments in retained component ELF archives, reusing the ELF, BTF line and
