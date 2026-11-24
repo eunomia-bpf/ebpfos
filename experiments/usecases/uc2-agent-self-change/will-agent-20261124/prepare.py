@@ -27,7 +27,8 @@ def main():
     definition=Path(__file__).with_name(target+'.c')
     recipe=args.recipe
     record=dict(target=target,source=str(source),definition=str(definition),recipe=str(recipe),
-        image_build=False,guest=False,publication=False,site_review='pending')
+        image_build=False,guest=False,publication=False,site_review='pending',
+        original_field_facts=True)
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_proposal import prepare
@@ -50,7 +51,7 @@ def main():
         name=str(source.resolve()),**{'external-contents':str(changed.resolve()),
         'use-external-name':False})]),indent=2)+'\n')
     entries=prepare(args.tree,recipe,[target],args.out/'component',source=source,
-        overlay=overlay,targets=[target])
+        overlay=overlay,targets=[target],original=True)
     compiler=args.tree/'compiler'
     image=args.tree/'inputs/native.vmlinux'
     resolver=TargetBindings(image,census=compiler/'census-unit',ids=compiler/'koperation-ids')
