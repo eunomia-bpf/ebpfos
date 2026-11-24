@@ -42,5 +42,27 @@
       "AR": 0
     },
     "kind": "ROS download-only; exact recorded root versions absent from current apt catalog"
+  },
+  {
+    "job": 1266,
+    "trial": "1795506803959606696",
+    "returncode": 0,
+    "kind": "existing320MiB e4 disk with256MiB fixture; make target only, no compiler",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  {
+    "job": 1267,
+    "trial": "1795507109260453430",
+    "returncode": 0,
+    "kind": "144 host controls including held file/barrier behavior; no guest execution",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 ]

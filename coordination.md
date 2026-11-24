@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY11-24 will执行准备：Git Native/AOT ext4包各842入口已还原，六个原版本应用、4GiB编译用户态盘和320MiB e4服务盘已就绪。host libcomponent/image-link目标已更新，镜像CC/LD/AR0。144宿主控制通过，新增回滚后保留inode/I/O诊断；未声称guest成功。恢复marker及map_create/loop/A-B组件还需恢复输入，ROS2五精确包当前index/directURL均缺。执行顺序Native退役→AOT→case3独占计时→item8，配置与缺口在callback-release-20261124/will-20261124。
+
 VERIFY13:50 host preparation is complete. Item8 sources/controller/probes/
 standalone reader and producer/guest handoff are in
 experiments/usecases/component-composition/high-frequency-20261123/
