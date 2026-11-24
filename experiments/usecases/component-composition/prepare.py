@@ -584,6 +584,8 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
         resolver = TargetBindings(tree/'inputs/aot.vmlinux', census=compiler/'census-unit',
                                   ids=compiler/'koperation-ids')
     original_entries = None
+    baseline_units=tree/'units/compilation.json'
+    if not baseline_units.is_file():baseline_units=tree/'inputs/prepared/source-providers.json'
     for phase, commands in [('baseline', []), ('candidate', transforms)]:
         folder = out/('compiler-'+phase if releases else phase)
         if phase == 'baseline' and reuse_baseline:
@@ -600,7 +602,7 @@ def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=Non
                                    if (folder/'producer-failures.json').exists() else None))
             continue
         entries, native = compile_components(selected, None, folder, codegen_options=scopes[phase],
-            units=proposed if releases and phase == 'candidate' else tree/'units/compilation.json',
+            units=proposed if releases and phase == 'candidate' else baseline_units,
             linker=compiler/'linker', jobs=jobs,
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},

@@ -562,6 +562,33 @@ class MeasurementIOAssertions:
             paired=applications.checkpoint(root,[dict(pair=0,mode='nginx.requests',
                 unit='requests/s',cost_ratio=1.25)])
             self.assertEqual(paired[0]['cost_ratio_median'],1.25)
+        with tempfile.TemporaryDirectory() as directory:
+            import tarfile
+            stock=import_module('experiments.eval.stock-linux-20261124.prepare')
+            root=Path(directory);tree=root/'tree';(tree/'inputs').mkdir(parents=True)
+            slot=tree/'inputs/native.bzImage';slot.write_bytes(b'previous slot')
+            commands=root/'commands.json';commands.write_text(json.dumps(dict(table_commands=[
+                dict(name='sample',command=['false'])])))
+            archive=io.BytesIO()
+            with tarfile.open(fileobj=archive,mode='w')as packed:
+                member=tarfile.TarInfo('./boot/vmlinuz-test');member.size=8
+                packed.addfile(member,io.BytesIO(b'new slot'))
+            args=SimpleNamespace(tree=tree,out=root/'run',table_commands=commands,
+                                 restore_request=root/'restore.request')
+            decoded=subprocess.CompletedProcess([],0,stdout=archive.getvalue())
+            with patch.object(stock,'read_url',return_value=b'package'),patch.object(
+                    stock.subprocess,'run',side_effect=[decoded,subprocess.CompletedProcess([],7)]), \
+                    patch('sys.stdout',io.StringIO()):
+                self.assertEqual(stock.run_stock_table(args,dict(image='official',release='test')),1)
+            self.assertEqual(slot.read_bytes(),b'new slot')
+            self.assertTrue(args.restore_request.is_file())
+            self.assertEqual(list((tree/'inputs').iterdir()),[slot])
+            args.restore_request=root/'exception.request'
+            with patch.object(stock,'read_url',return_value=b'package'),patch.object(
+                    stock.subprocess,'run',side_effect=[decoded,RuntimeError('cohort failed')]):
+                with self.assertRaisesRegex(RuntimeError,'cohort failed'):
+                    stock.run_stock_table(args,dict(image='official',release='test'))
+            self.assertTrue(args.restore_request.is_file())
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

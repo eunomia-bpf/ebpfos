@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tarfile
+import time
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -62,6 +63,46 @@ def workload_plan(args, config):
 def read_url(url):
     with urlopen(url, timeout=45) as response:
         return response.read()
+
+
+def run_stock_table(args, config):
+    """Replace the one Native slot, run existing table commands, request restore."""
+    args.out.mkdir(parents=True, exist_ok=True)
+    slot=args.tree/'inputs/native.bzImage'
+    before=slot.stat()
+    commands=json.loads(args.table_commands.read_text())['table_commands']
+    package=read_url(config['image'])
+    result=subprocess.run(['dpkg-deb','--fsys-tarfile','/dev/stdin'],
+                          input=package,capture_output=True,check=True)
+    with tarfile.open(fileobj=io.BytesIO(result.stdout),mode='r:*')as archive:
+        member=next(m for m in archive if m.isfile()and
+                    m.name.endswith('/boot/vmlinuz-'+config['release']))
+        payload=archive.extractfile(member).read()
+    # All prior image readers finish before this queued command is started.
+    # The original base is already archived off Workspace; no local copy.
+    installed=dict(source=config['image'],release=config['release'],member=member.name,
+        package_bytes=len(package),slot=str(slot.resolve()),bytes=len(payload),
+        previous_bytes=before.st_size,previous_mtime_ns=before.st_mtime_ns,
+        installed_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+        image_CC=0,image_LD=0,image_AR=0)
+    results=[]
+    try:
+        slot.write_bytes(payload)
+        (args.out/'stock-slot.json').write_text(json.dumps(installed,indent=2)+'\n')
+        for item in commands:
+            with(args.out/(item['name']+'.log')).open('w')as log:
+                done=subprocess.run(item['command'],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
+            results.append(dict(name=item['name'],command=item['command'],returncode=done.returncode))
+            (args.out/'table-results.json').write_text(json.dumps(results,indent=2)+'\n')
+            print(json.dumps(results[-1]),flush=True)
+    finally:
+        args.restore_request.parent.mkdir(parents=True,exist_ok=True)
+        request=dict(tree=str(args.tree.resolve()),source='um760:/srv/archive/ebpfos-images/phobos-vt/04-isolation/inputs/native.bzImage',
+                     stock_results=str((args.out/'table-results.json').resolve()),
+                     requested_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+        args.restore_request.write_text(json.dumps(request,indent=2)+'\n')
+        (args.out/'restore-request.json').write_text(json.dumps(request,indent=2)+'\n')
+    return int(any(row['returncode']for row in results))
 
 
 def stage_modules(config, out):
@@ -154,6 +195,11 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--guest-plan', action='store_true')
     parser.add_argument('--run-guest', action='store_true')
+    parser.add_argument('--run-table',action='store_true',
+                        help='install the prebuilt kernel in the single Native slot and run the existing table commands')
+    parser.add_argument('--table-commands',type=Path,default=Path(__file__).with_name('commands.json'))
+    parser.add_argument('--restore-request',type=Path,
+                        default=Path('/workspaces/.agent-state/coordinator/restore-native-slot.request'))
     parser.add_argument('--stage-modules', action='store_true',
                         help='extract the prebuilt overlay module and its dependency closure; retain no boot binary')
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
@@ -172,6 +218,8 @@ def main():
     if args.guest_plan or args.run_guest:
         workload_plan(args, config)
         return
+    if args.run_table:
+        return run_stock_table(args,config)
     if args.stage_modules:
         stage_modules(config, args.out)
         return
@@ -229,4 +277,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
