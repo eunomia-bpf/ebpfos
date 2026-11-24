@@ -1,0 +1,13 @@
+{
+  "job": 1363,
+  "returncode": 0,
+  "scope": "Existing host/guest observation helper only, outside frozen kernel image",
+  "host_C_objects": 1,
+  "host_executable_links": 1,
+  "libbpf_make_invocations": 1,
+  "libbpf_compile_lines": 0,
+  "component_C_frontends": 0,
+  "CC": 0,
+  "LD": 0,
+  "AR": 0
+}

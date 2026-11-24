@@ -85,3 +85,19 @@ previous preparation evidence remains intact. No new image, producer,
 parameter change or queue implementation is involved. Native repeated
 retirement jobs form a separate sequence after the current normal census,
 so neither experiment's application result blocks the other sequence.
+
+Host staging1352 then fails before QEMU because the existing static
+trace-drain binary is absent from will's toolchain. Its request, receipt,
+worker log and input record are retained in host-staging-1352/. Jobs1353–1355
+only report DependencyFailed and never run a guest. These are not verifier,
+component or mixed-operation results. The actual root inputs.json now exists
+for1352, so retries use fresh r2 run names and preserve that failed attempt.
+
+Existing shared target trace-drain is built by1363 under its normal lock,
+return0: one host C object and one static executable link. The incremental
+libbpf make reports no compilation lines. Kernel/Native/image CC/LD/AR
+remain0/0/0, component frontends0. Its staged C source equals the repository
+source; no implementation changes. Four fresh r2 CLI/generated-shell
+dry-runs return0 and every controller-file source is present. Exact commands
+and original failed submissions remain in queued-runs.json; no new guest
+outcome is claimed before execution.
