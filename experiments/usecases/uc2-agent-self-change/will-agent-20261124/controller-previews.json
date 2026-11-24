@@ -1,0 +1,46 @@
+[
+  {
+    "version": "stat-output-merge-r3",
+    "arm": "image",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-controller/pair-00-image",
+    "source": "aefa97ce50",
+    "shell_syntax": "passed",
+    "workloads_unchanged": true,
+    "parameters_unchanged": true,
+    "guest": false,
+    "runtime_failure_path_tested": false
+  },
+  {
+    "version": "stat-output-merge-r3",
+    "arm": "upstream",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-controller/pair-00-upstream",
+    "source": "aefa97ce50",
+    "shell_syntax": "passed",
+    "workloads_unchanged": true,
+    "parameters_unchanged": true,
+    "guest": false,
+    "runtime_failure_path_tested": false
+  },
+  {
+    "version": "clockevents-compact-fallback-r3",
+    "arm": "image",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-clockevents-measure-controller/pair-00-image",
+    "source": "aefa97ce50",
+    "shell_syntax": "passed",
+    "workloads_unchanged": true,
+    "parameters_unchanged": true,
+    "guest": false,
+    "runtime_failure_path_tested": false
+  },
+  {
+    "version": "clockevents-compact-fallback-r3",
+    "arm": "upstream",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-clockevents-measure-controller/pair-00-upstream",
+    "source": "aefa97ce50",
+    "shell_syntax": "passed",
+    "workloads_unchanged": true,
+    "parameters_unchanged": true,
+    "guest": false,
+    "runtime_failure_path_tested": false
+  }
+]

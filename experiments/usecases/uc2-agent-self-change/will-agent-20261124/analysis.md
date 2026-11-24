@@ -416,3 +416,11 @@ internal task timing, service windows and all existing timeout values stay
 unchanged. This does not establish that an early Python exit caused1516;
 that run's transcript lacks the necessary process/output record. Its existing
 candidate arm uses its already generated script, without this later change.
+
+Four fresh stat/clockevent shell preparations with this bookkeeping change
+pass syntax, and their workload commands/parameter descriptions match the
+earlier preparations. controller-previews.json records these observations
+and the absence of a runtime failure-path test. New run names end in
+-measure-controller; the earlier preparations and1516 scripts are retained.
+next-execution-plans.json now names these revised preparations. No additional
+guest or completed measurement is claimed here.

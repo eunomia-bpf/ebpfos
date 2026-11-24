@@ -7,7 +7,7 @@
     "site_pending": 86,
     "source_review": "Caller-owned kstat is zeroed first; the same output flags are accumulated locally and stored before unchanged filesystem/block callbacks. No new shared write, callback or lifetime state.",
     "workload": "libbpf",
-    "run": "20261124-will-agent-stat-measure",
+    "run": "20261124-will-agent-stat-measure-controller",
     "package": "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/package",
     "publication_tier": "verified",
     "scope": "build cgroup",
@@ -24,7 +24,7 @@
       "--image",
       "native",
       "--run",
-      "20261124-will-agent-stat-measure",
+      "20261124-will-agent-stat-measure-controller",
       "--switch-package",
       "/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124/package",
       "--switch-application",
@@ -39,8 +39,10 @@
       "1",
       "switch-run"
     ],
-    "arm_shell_previews": "original and candidate syntax passed",
-    "publication": "not attempted"
+    "arm_shell_previews": "both syntax passed with shell-owned build-controller.rc; workload objects unchanged",
+    "publication": "not attempted",
+    "previous_preparation": "20261124-will-agent-stat-measure",
+    "controller_source": "aefa97ce50"
   },
   {
     "version": "clockevents-compact-fallback-r3",
@@ -50,7 +52,7 @@
     "site_pending": 46,
     "source_review": "The nested fallback is expressed by the same short-circuit predicate; helper/device-call order, force behavior, next_event writes and error returns are retained. Shared device timing is still an evaluation limit.",
     "workload": "linux",
-    "run": "20261124-will-agent-clockevents-measure",
+    "run": "20261124-will-agent-clockevents-measure-controller",
     "package": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/package",
     "publication_tier": "verified",
     "scope": "build cgroup",
@@ -67,7 +69,7 @@
       "--image",
       "native",
       "--run",
-      "20261124-will-agent-clockevents-measure",
+      "20261124-will-agent-clockevents-measure-controller",
       "--switch-package",
       "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/package",
       "--switch-application",
@@ -82,7 +84,9 @@
       "1",
       "switch-run"
     ],
-    "arm_shell_previews": "original and candidate syntax passed",
-    "publication": "not attempted"
+    "arm_shell_previews": "both syntax passed with shell-owned build-controller.rc; workload objects unchanged",
+    "publication": "not attempted",
+    "previous_preparation": "20261124-will-agent-clockevents-measure",
+    "controller_source": "aefa97ce50"
   }
 ]
