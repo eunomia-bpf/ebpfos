@@ -310,3 +310,29 @@ receive/socket, wakeup/CPU scheduling, cache/writeback ownership, physical
 population/retirement and normal admission/publication remain open. No
 image/kernel/compiler-tool build or guest was performed for this step.
 Exact projection, per-unit logs and queue evidence: source-results/W2-1529.
+
+The network source step adds a value-only urgency aggregate to sk_buff,
+separate from socket SO_TXTIME and scheduler timestamps. skbuff_clear now
+explicitly clears deadline/id after its existing memsets; an original-layout
+memset is not assumed to initialize added side fields. The common existing
+__copy_skb_header copies both scalar values, covering clone/copy callers
+without a new callback or ownership reference. The fields remain before the
+original tail/end group; existing header memcpy boundaries are unchanged.
+
+After tcp_sendmsg_locked has accepted positive payload into an skb, it folds
+the explicit current task lease into that skb with the same earliest-nonzero
+rule as the block marker. Zero and equal deadlines preserve the old aggregate.
+No ID is derived from packets, stream sequence, PID, time or rule epoch.
+Original copy/zerocopy/splice errors, accounting, TCP sequence updates, push
+conditions and callbacks keep their order. The setter remains missing, so
+this source input does not fabricate an executable application request origin.
+
+The aggregate names the most urgent input, not every byte's owner. Common
+header copying also serves segmentation, so these values alone cannot prove
+per-byte provenance for a child segment. skb_split/shift/coalescing, partial
+ACK/trim, cross-namespace scrubbing, receive/reassembly, all inlined holders
+and physical side-storage population/retirement still need closure before
+publishing a complete policy. No socket/packet-layout installation or runtime
+claim is made. Only the two newly changed TUs need focused lowering after the
+current timing pair; prior successful1529 results remain a separate source
+revision.

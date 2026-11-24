@@ -4,7 +4,8 @@
     "headers": [
       "include/linux/blk_types.h",
       "include/linux/blk-mq.h",
-      "include/linux/sched.h"
+      "include/linux/sched.h",
+      "include/linux/skbuff.h"
     ],
     "units": {
       "block/bio.c": [
@@ -47,6 +48,21 @@
       ],
       "block/blk-core.c": [
         "submit_bio"
+      ],
+      "net/core/skbuff.c": [
+        "__alloc_skb",
+        "__build_skb",
+        "build_skb_around",
+        "slab_build_skb",
+        "napi_skb_cache_get_bulk",
+        "skb_clone",
+        "skb_copy",
+        "pskb_copy",
+        "skb_morph",
+        "__copy_skb_header"
+      ],
+      "net/ipv4/tcp.c": [
+        "tcp_sendmsg_locked"
       ]
     }
   },
