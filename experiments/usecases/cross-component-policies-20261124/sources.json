@@ -10,7 +10,8 @@
         "bio_init",
         "bio_reset",
         "bio_reuse",
-        "__bio_clone"
+        "__bio_clone",
+        "bio_uninit"
       ],
       "block/blk-mq.c": [
         "blk_rq_init",
@@ -19,7 +20,9 @@
         "blk_mq_bio_to_request",
         "blk_rq_prep_clone",
         "blk_update_request",
-        "blk_steal_bios"
+        "blk_steal_bios",
+        "__blk_mq_free_request",
+        "blk_mq_free_request"
       ],
       "block/blk-merge.c": [
         "attempt_merge",
@@ -39,7 +42,9 @@
     "headers": [],
     "projection_only": {
       "mm/migrate.c": {
-        "functions": ["alloc_migration_target"],
+        "functions": [
+          "alloc_migration_target"
+        ],
         "reason": "CONFIG_MIGRATION absent and restored build/mm/.migrate.o.cmd unavailable; source projection only"
       }
     },

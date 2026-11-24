@@ -22,10 +22,16 @@ diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
  
  	union {
  		struct list_head queuelist;
-@@ -217,6 +219,27 @@
+@@ -217,6 +219,32 @@
  	rq_end_io_fn *end_io;
  	void *end_io_data;
  };
++
++static inline void blk_rq_clear_request_deadline(struct request *rq)
++{
++	rq->request_deadline_ns = 0;
++	rq->request_id = 0;
++}
 +
 +static inline void blk_rq_inherit_request_deadline(struct request *rq,
 +		u64 deadline_ns, u64 request_id)
@@ -41,8 +47,7 @@ diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
 +{
 +	struct bio *bio;
 +
-+	rq->request_deadline_ns = 0;
-+	rq->request_id = 0;
++	blk_rq_clear_request_deadline(rq);
 +	for (bio = rq->bio; bio; bio = bio->bi_next)
 +		blk_rq_inherit_request_deadline(rq, bio->bi_request_deadline_ns,
 +				bio->bi_request_id);
@@ -53,7 +58,16 @@ diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
 diff --git a/block/bio.c b/block/bio.c
 --- a/block/bio.c
 +++ b/block/bio.c
-@@ -222,6 +222,8 @@
+@@ -189,6 +189,8 @@
+ 		bio_integrity_free(bio);
+ 
+ 	bio_crypt_free_ctx(bio);
++	bio->bi_request_deadline_ns = 0;
++	bio->bi_request_id = 0;
+ }
+ EXPORT_SYMBOL(bio_uninit);
+ 
+@@ -222,6 +224,8 @@
  	bio->bi_opf = opf;
  	bio->bi_flags = 0;
  	bio->bi_ioprio = 0;
@@ -62,7 +76,7 @@ diff --git a/block/bio.c b/block/bio.c
  	bio->bi_write_hint = 0;
  	bio->bi_write_stream = 0;
  	bio->bi_status = 0;
-@@ -277,6 +279,8 @@
+@@ -277,6 +281,8 @@
  
  	bio_uninit(bio);
  	memset(bio, 0, BIO_RESET_BYTES);
@@ -71,7 +85,7 @@ diff --git a/block/bio.c b/block/bio.c
  	atomic_set(&bio->__bi_remaining, 1);
  	bio->bi_io_vec = bv;
  	bio->bi_bdev = bdev;
-@@ -306,12 +310,16 @@
+@@ -306,12 +312,16 @@
  	unsigned short vcnt = bio->bi_vcnt, i;
  	bio_end_io_t *end_io = bio->bi_end_io;
  	void *private = bio->bi_private;
@@ -88,7 +102,7 @@ diff --git a/block/bio.c b/block/bio.c
  	for (i = 0; i < vcnt; i++)
  		bio->bi_iter.bi_size += bio->bi_io_vec[i].bv_len;
  	bio->bi_vcnt = vcnt;
-@@ -849,6 +857,8 @@
+@@ -849,6 +859,8 @@
  {
  	bio_set_flag(bio, BIO_CLONED);
  	bio->bi_ioprio = bio_src->bi_ioprio;
@@ -100,25 +114,31 @@ diff --git a/block/bio.c b/block/bio.c
 diff --git a/block/blk-mq.c b/block/blk-mq.c
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -373,6 +373,8 @@
+@@ -373,6 +373,7 @@
  void blk_rq_init(struct request_queue *q, struct request *rq)
  {
  	memset(rq, 0, sizeof(*rq));
-+	rq->request_deadline_ns = 0;
-+	rq->request_id = 0;
++	blk_rq_clear_request_deadline(rq);
  
  	INIT_LIST_HEAD(&rq->queuelist);
  	rq->q = q;
-@@ -432,6 +434,8 @@
+@@ -432,6 +433,7 @@
  		rq->internal_tag = BLK_MQ_NO_TAG;
  	}
  	rq->timeout = 0;
-+	rq->request_deadline_ns = 0;
-+	rq->request_id = 0;
++	blk_rq_clear_request_deadline(rq);
  
  	rq->part = NULL;
  	rq->io_start_time_ns = 0;
-@@ -960,8 +964,11 @@
+@@ -805,6 +807,7 @@
+ 
+ 	blk_crypto_free_request(rq);
+ 	blk_pm_mark_last_busy(rq);
++	blk_rq_clear_request_deadline(rq);
+ 	rq->mq_hctx = NULL;
+ 
+ 	if (rq->tag != BLK_MQ_NO_TAG) {
+@@ -960,8 +963,11 @@
  
  	trace_block_rq_complete(req, error, nr_bytes);
  
@@ -131,7 +151,7 @@ diff --git a/block/blk-mq.c b/block/blk-mq.c
  
  	if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
  	    error == BLK_STS_OK)
-@@ -1022,6 +1029,10 @@
+@@ -1022,6 +1028,10 @@
  		if (!nr_bytes)
  			break;
  	}
@@ -142,7 +162,7 @@ diff --git a/block/blk-mq.c b/block/blk-mq.c
  
  	/*
  	 * completely done
-@@ -2691,6 +2702,8 @@
+@@ -2691,6 +2701,8 @@
  		rq->cmd_flags |= REQ_FAILFAST_MASK;
  
  	rq->bio = rq->biotail = bio;
@@ -151,7 +171,7 @@ diff --git a/block/blk-mq.c b/block/blk-mq.c
  	rq->__sector = bio->bi_iter.bi_sector;
  	rq->__data_len = bio->bi_iter.bi_size;
  	rq->phys_gap_bit = bio->bi_bvec_gap_bit;
-@@ -3400,6 +3413,8 @@
+@@ -3400,6 +3412,8 @@
  	/* Copy attributes of the original request to the clone request. */
  	rq->__sector = blk_rq_pos(rq_src);
  	rq->__data_len = blk_rq_bytes(rq_src);
@@ -160,7 +180,7 @@ diff --git a/block/blk-mq.c b/block/blk-mq.c
  	if (rq_src->rq_flags & RQF_SPECIAL_PAYLOAD) {
  		rq->rq_flags |= RQF_SPECIAL_PAYLOAD;
  		rq->special_vec = rq_src->special_vec;
-@@ -3458,6 +3473,7 @@
+@@ -3458,6 +3472,7 @@
  	}
  
  	rq->__data_len = 0;

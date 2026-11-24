@@ -74,6 +74,23 @@ the current resubmitting worker's identity. Recomputing scans the remaining
 chain once per completion call; its cost has not been measured. No new lock,
 callback, refcount, runtime safety check or admission exception is installed.
 
+The logical teardown source now clears the value-only bio marker at the end
+of bio_uninit, after its existing auxiliary cleanup. The request constructor,
+aggregate recomputation and final __blk_mq_free_request use one common clear
+helper; final clearing occurs before either driver or scheduler tag is returned
+for reuse. blk_mq_free_request retains its existing finish/qos/refcount order,
+including the final-reference decision. These clears do not free side storage
+or prove that all aliases/operations have drained.
+
+The physical lifecycle is different: caller-embedded bios pair bio_init with
+bio_uninit; pooled bio_free subsequently returns its allocation to the bio
+mempool. blk_mq_free_rqs clears mappings and invokes exit_request, while actual
+request pages are freed later by blk_mq_free_tags_callback after tags_srcu.
+Standalone flush allocations have their own blk_free_flush_queue lifetime.
+Those physical owners still need the existing added-field adapter and complete
+population/alias plan. In particular, no shadow storage is freed at a logical
+tag return or at blk_mq_free_rqs merely because those names contain "free".
+
 The block source patch adds no independent registry, callback or reference
 count. Its new fields are component source input for the existing added-field
 layout mechanism, not an in-place expansion of frozen runtime objects. Side
