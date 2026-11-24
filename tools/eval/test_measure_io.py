@@ -562,6 +562,10 @@ class MeasurementIOAssertions:
             paired=applications.checkpoint(root,[dict(pair=0,mode='nginx.requests',
                 unit='requests/s',cost_ratio=1.25)])
             self.assertEqual(paired[0]['cost_ratio_median'],1.25)
+            stock_launch=applications.observed_launch('echo workload',describe_system=True)
+            subprocess.run(['bash','-n'],input=stock_launch,text=True,check=True)
+            self.assertLess(stock_launch.index('/output/system'),stock_launch.index('CASE_APPLICATIONS_START'))
+            self.assertNotIn('/output/system',applications.observed_launch('echo workload'))
         with tempfile.TemporaryDirectory() as directory:
             import tarfile
             stock=import_module('experiments.eval.stock-linux-20261124.prepare')

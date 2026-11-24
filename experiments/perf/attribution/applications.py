@@ -162,9 +162,29 @@ echo $? > /output/database-integrity.rc
     return launch
 
 
-def observed_launch(text):
+def system_description():
+    """Read actual boot/preemption/mitigation state before a stock arm."""
+    return '''/bin/busybox mkdir -p /output/system
+for system_item in cmdline:/proc/cmdline modules:/proc/modules release:/proc/sys/kernel/osrelease clocksource:/sys/devices/system/clocksource/clocksource0/current_clocksource preempt:/sys/kernel/debug/sched/preempt realtime:/sys/kernel/realtime; do
+ system_name=${system_item%%:*}; system_path=${system_item#*:}
+ if /bin/busybox cat "$system_path" > "/output/system/$system_name" 2> "/output/system/$system_name.stderr"; then
+  echo 0 > "/output/system/$system_name.rc"
+ else echo $? > "/output/system/$system_name.rc"; fi
+done
+for system_path in /sys/devices/system/cpu/vulnerabilities/*; do
+ [ -f "$system_path" ] || continue
+ system_name=${system_path##*/}
+ if /bin/busybox cat "$system_path" > "/output/system/mitigation-$system_name" 2> "/output/system/mitigation-$system_name.stderr"; then
+  echo 0 > "/output/system/mitigation-$system_name.rc"
+ else echo $? > "/output/system/mitigation-$system_name.rc"; fi
+done
+'''
+
+
+def observed_launch(text, *, describe_system=False):
     """Bracket the complete application arm with the shared load observer."""
-    return ('/bin/busybox cat /proc/meminfo > /output/meminfo-before-apps\n'
+    return ((system_description() if describe_system else '')+
+            '/bin/busybox cat /proc/meminfo > /output/meminfo-before-apps\n'
             '( echo 1 > /proc/sys/kernel/bpf_stats_enabled ) 2>/output/bpf-stats-enable.stderr\n'
             'echo $? > /output/bpf-stats-enable.rc\n'
             'PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /measure-observations.py '
@@ -513,7 +533,8 @@ def main():
         files.update(python_runtime_files())
         files['measure-observations.py'] = ROOT/'runtime/measure/host_contention.py'
         script = observed_launch(application_launch(args.apps, args.database, args.warmup,
-                                                    args.duration, args.redis_requests))
+                                                    args.duration, args.redis_requests),
+                                 describe_system=bool(args.system_label))
         subprocess.run(['bash', '-n'], input=script, text=True, check=True)
         print(json.dumps(dict(pairs=args.pairs, order=args.single_image or 'alternating native/aot',
             system=args.system_label,
@@ -544,7 +565,7 @@ def main():
             files.update(application_files(args.applications.resolve(),args.apps,args.database))
             if 'database' in args.apps and args.database=='postgres':
                 launch=application_launch(args.apps,args.database,args.warmup,args.duration,args.redis_requests)
-        launch = observed_launch(launch)
+        launch = observed_launch(launch,describe_system=bool(args.system_label))
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
         if args.resume:
             if (raw/'launch.sh').read_text()!=launch:

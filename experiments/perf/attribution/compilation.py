@@ -87,7 +87,7 @@ def disk_args(disk):
 
 def one(tree,disk,out,image,package=None,witness=False,witness_function='filemap_get_entry',workload='libbpf',perf=None,perf_library_path=None,perf_mode='cycles',prebuilt_modules=()):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root))
-    from experiments.perf.attribution.applications import SETUP
+    from experiments.perf.attribution.applications import SETUP,system_description
     from experiments.perf.realtime.run import execute,read
     files=stage_files()
     body='''echo CASE_REALTIME_START > /dev/console
@@ -107,6 +107,7 @@ echo done > /output/done
             name=f'prebuilt-module-{index}.ko';files[name]=module
             setup+=f'/bin/busybox insmod /{name} > /output/{name}.stdout 2> /output/{name}.stderr\n'
         script=SETUP+setup+DISK_SETUP+body
+        script=system_description()+script
     case=import_module('experiments.usecases.uc1-specialized.application_cases')
     if package:
         out.mkdir(parents=True,exist_ok=True)
