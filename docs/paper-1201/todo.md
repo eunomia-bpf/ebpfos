@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY item8新r2任务已提交（RQ4）：1364 Native fixed已运行，1365 Native switch、1366 AOT fixed、1367 AOT switch依次排队，全部沿用原配置及组件；1363补建的是既有观测helper，镜像CC/LD/AR0/0/0、组件前端0。原1352启动前缺文件失败及1353–1355未执行状态均保留；新四组预演0、每组21个controller映射文件缺失0，尚无操作混用或切换成功结论。
+
     VERIFY item8宿主观测工具恢复（RQ4）：1352在QEMU前因trace-drain文件缺失返回1，1353–1355仅DependencyFailed、未运行guest；request/receipt/log/inputs留在host-staging-1352。现有共享target1363构建成功，仅host C对象1/静态可执行链接1，libbpf增量make无编译行，镜像CC/LD/AR0/0/0、组件前端0。四组新r2 run的CLI/生成shell预演0、controller所有映射文件在位，原A/B包与参数不改；精确新命令及旧失败状态在will-producer-20261124/queued-runs.json，尚无混用率结果。
 
     VERIFY恢复未执行队列（item8 RQ4；item1/item14 RQ2/RQ4/RQ5）：1340–1350均为DependencyFailed、guest执行0，原ID/状态保存在previous_submissions。A/B同命令重提1352–1355，第一组不再依赖无关退休workload是否通过；Native4–10同命令重提1356–1362，独立序列after当前Native普通census1329。起初可用13GiB，先运行6GiB A/B，额外退休guest留在census之后。现有队列代码、guest参数、组件/镜像均未改，原始记录全留；整组结果仍待运行，不把排队算成功，镜像CC/LD/AR0/0/0。
