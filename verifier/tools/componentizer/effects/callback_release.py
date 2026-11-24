@@ -143,6 +143,8 @@ def main(argv=None):
     parser.add_argument('--parts', type=Path, nargs='+', required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
+    parser.add_argument('--annotations', type=Path,
+                        help='Reviewed callback fields and Linux handoff contracts; data only')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     if args.dry_run:
@@ -151,7 +153,7 @@ def main(argv=None):
         return 0
     data = b''.join(part.read_bytes() for part in args.parts)
     objects = []
-    archive_members, ir_members = 0, []
+    archive_members, ir_members, operations = 0, [], []
     with tarfile.open(fileobj=io.BytesIO(data), mode='r|gz') as archive:
         for item in archive:
             archive_members += 1
@@ -159,6 +161,12 @@ def main(argv=None):
                 ir_members.append(item.name)
             if Path(item.name).name.startswith('object-') and item.name.endswith('.o.gz'):
                 objects.append((item.name, archive.extractfile(item).read()))
+            if item.name == './operations.tsv':
+                for line, row in enumerate(archive.extractfile(item).read().decode().splitlines(), 1):
+                    fields = row.split('\t')
+                    if len(fields) >= 4:
+                        operations.append(dict(object=fields[0], table=fields[1],
+                            field=fields[2], callback=fields[3], line=line))
 
     args.out.mkdir(parents=True, exist_ok=True)
     merged, errors = {}, []
@@ -180,10 +188,39 @@ def main(argv=None):
         for row in rows:
             writer.writerow({**row, 'objects': ';'.join(row['objects']),
                              'arguments': ';'.join(map(str, row.get('arguments', [])))})
+    annotations = json.loads(args.annotations.read_text()) if args.annotations else {}
+    stored = []
+    for row in rows:
+        if row['sink'] == 'memory_store':
+            extra = annotations.get('callbacks', {}).get(row['callback'], {})
+        elif row['sink'] == 'call_argument' and row['destination'] in annotations.get('handoffs', {}):
+            extra = annotations['handoffs'][row['destination']]
+        else:
+            continue
+        stored.append(dict(callback=row['callback'], storing_function=row['storing_function'],
+            object_field=extra.get('object_field', 'unresolved'),
+            callback_class=extra.get('class', 'unresolved'),
+            evidence_kind='ELF direct store' if row['sink'] == 'memory_store' else 'ELF argument plus reviewed Linux handoff',
+            file=row['file'], line=row['line'], source=row['source'],
+            instruction=row['instruction'], destination=row['destination'],
+            objects=';'.join(row['objects'])))
+    for row in operations:
+        stored.append(dict(callback=row['callback'], storing_function='(producer table binding)',
+            object_field=row['table'] + '.' + row['field'], callback_class='operations_table',
+            evidence_kind='retained operations.tsv; not an IR initializer scan', file='operations.tsv',
+            line=row['line'], source='', instruction='', destination=row['table'], objects=row['object']))
+    with (args.out / 'stored-callback-sites.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, list(stored[0]) if stored else ['callback'], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(stored)
     summary = dict(report_only=True, archive_members=archive_members,
         objects=len(objects), ir_members=ir_members, sites=len(rows), errors=errors,
         sinks={kind: sum(row['sink'] == kind for row in rows)
                for kind in sorted({row['sink'] for row in rows})},
+        stored_sites=len(stored), stored_callbacks=len({row['callback'] for row in stored}),
+        operations_table_bindings=len(operations),
+        classes={kind: sum(row['callback_class'] == kind for row in stored)
+                 for kind in sorted({row['callback_class'] for row in stored})},
         scope='ELF/BTF cross-check only; no all-IR or complete escape-analysis claim',
         compilation=dict(CC=0, LD=0, AR=0))
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
