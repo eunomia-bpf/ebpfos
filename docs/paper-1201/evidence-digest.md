@@ -1,0 +1,386 @@
+# 证据摘要：审稿人视角（2026-11-24）
+
+读取时间 2026-11-24 23:20–23:40 UTC，读取的 origin/main 为 ddecdcdb79。只读 Git 里已发布的 analysis.md、CSV、docs/evaluation.md、docs/paper-1201/{todo.md,rq.md,draft/}。最终镜像是内核 c6426300d8（下称 c642）的 Native 和 AOT。没有运行任何作业。
+
+状态的含义：
+- 完成：问题要求的数字已在 c642 上测出并发布；
+- 部分：有一部分数字，或数字来自旧镜像、共享主机单窗口、只有准备没有运行；
+- 缺失：决定性的数字没有。
+
+问题来源：operator 的十二个审稿项；docs/evaluation.md 的 RQ1–RQ7；todo.md 的 A1–A7、B1–B3 和 1–26 项。
+
+---
+
+## 一、十二个审稿项
+
+### 1. 整个组件换成真正不同的上游实现，应用一直在跑，测出差别；两个进程跑不同组合 —— 部分
+
+已有证据：
+- virtio-net 换成 v7.2-rc1 版本：101 个程序（96 个入口加 6 个操作表）。Native、AOT 各 10 对交替启动（2324/2325），40 臂全部干净，HTTP、Redis 字节比较 0 错。上游/镜像的中位比：Native 选中 HTTP 吞吐 0.983、AOT 0.995；p99 为 1.030、0.993。来源 experiments/final-real-applications/virtio-ten-pairs-20261123/analysis.md（acd954a799）。
+- virtio-net 同一次启动 11 段 10 次切换（2423/2424）：Native 选中 HTTP 吞吐 0.992、AOT 1.035。来源 component-within-boot-20261123/analysis.md（9644c7d158）。
+- ext4 换成 v7.2-rc1 版本：692 个组件、842 个程序。Native 2381、AOT 2394 单次全包通过：800 个入口和 36 个操作表发布、回滚 0 错，842 个 trusted、0 个 verified。
+- ext4 编译加三服务，10 对交替：
+  - AOT 2397（4301a078e2）：nginx 吞吐 0.904、p99 1.392，PostgreSQL 0.964，编译 1.008；
+  - Native 2396（e30fbbb2b6）：nginx 0.982，Redis SET 2.27、GET 2.57。两臂 vCPU 运行队列等待中位 347.8 s 对 49.8 s，差别来自主机争用。
+- ext4 AOT 同一次启动 2471（956f7976ff）：HTTP 吞吐 0.956，PostgreSQL 0.968，PostgreSQL p99 1.036，Redis 1.02。
+- 两个 cgroup 同时跑不同组合：
+  - Native 2385（todo 第 1 项）：单窗口，selected/peer 3021.9/3029.6 RPS；
+  - AOT 2400（scoped-aot-2400，d54572b111）：selected cgroup 13 跑上游 ext4，peer cgroup 28 跑镜像 ext4；nginx PID 101 在 ext4_file_read_iter（program 236）上有硬件命中；4000 个键 0 错。
+
+还缺：
+- 测出的差别全在主机争用范围内，各分析都写明不能归因到实现。目前没有一个"换实现带来可测差别"的结果。
+- "真正不同"偏弱：v7.1.8 到 v7.2-rc1 之间，ext4 只有 14 个新运行时改动，virtio 只有 2 个（update-stream-20261124）。拥塞控制、调度器的整体替换没有做。case 3 的 sched/time 版本是同源 unroll4 对照，receipt 返回 -1，带 848 条 pipeline findings。
+- 所有整组件运行都在 trusted 层；分层运行见第 24 项。
+- 调用面不完整：ext4 有 42 个入口没有驻留绑定；virtio 的 3 个 hotplug 回调和 2 个 init 没有替换。
+- ext4 Native 的同一次启动比较 2472 在回滚后 panic，跳进 int3 填充的已释放代码。见第 8 项和 RQ4。
+- 两组合运行（2385/2400）是不计时的功能窗口，没有"两个组合同时运行时各自表现"的数字。
+
+### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺失）
+
+见第二节。
+
+### 3. 原版 Linux 基线和真实应用 —— 部分
+
+已有证据：
+- 真实应用表（numbers.tex；1950–1952、2094，e01ae929b6 和 f66439a2ea）。Native/AOT 吞吐代价：nginx 1.142、PostgreSQL 1.058、Redis GET 1.014、SET 1.067、编译 1.030。p99 代价：0.877、1.016、0.950、1.219。主机负载 6.69–13.35。这些在共享主机 phobos-vt 上测得。
+- 原版 Linux 首看 1395（stock-linux-20261124/results-1395，309f2d6670）。Ubuntu 主线预编译 7.1.8-070108-generic，40 臂，在 will 上运行。中位数：nginx 43,550 req/s、p99 3.835 ms；PostgreSQL 3,469 TPS、p99 22.44 ms；Redis GET 37,343、SET 31,577 req/s；libbpf 编译 6.206 s。和 AOT 普查 1331 并发，load1 最高 14.8。
+
+还缺：
+- 同一主机、同一时段的 stock/Native/AOT 三臂比较（第 26 项，120 臂）。配置在 quiet-host-20261124（11cca0b519），0 臂执行。
+- 现有 Native/AOT 表在 phobos，stock 在 will，两者不能相除。例：stock libbpf 6.21 s，phobos 上的 Native 是 4.26 s。
+- stock 和 c642 的配置差 724 项（第 22 项记录），抢占模式没有读到。
+
+### 4. verify 节的数字是现行的（66–70%，不是 9.6%）—— 完成，带一处旧镜像问题
+
+eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-network 70.0%、03-filesystems 66.8%、04-isolation 66.2%、01-minimal 69.9%。9.6% 只出现在"Early in the work"一句里，是历史对照。
+
+问题：
+- 01-minimal 和 02-network 的值来自内核 7538567c23（2026-11-18）。它比 c642 早 101 个提交，numbers.tex 注释却称之为 final。摘要里"66.2% 到 70.0%"的上端就是这个旧内核的数。
+- 这些份额是下界。04 有 2,547 个函数在得出结论前停下：2,039 个 SIGKILL，354 个超过 60 s 预算。
+
+### 5. 最终镜像上的 LTP/kselftest —— 完成（范围有限）
+
+- LTP：1975/1987（e345a1a264，correctness/ltp/final-20261122），214/214 结果一致。
+- kselftest：1976/2016（f65ca35e26），125/125 一致。
+- 两者都在 c642 的 04-isolation 上运行。
+
+限制：
+- "一致"包括共同失败：LTP 有 14 个非零退出，kselftest 有 55 个。
+- 只覆盖一个配置。
+- 只比 Native 和 AOT，没有和原版 Linux 比。
+- 没有在换上上游组件的状态下运行。
+- 原始归档在 phobos-vt。
+
+### 6. 执行计数（bpf_stats）超过"running" —— 部分
+
+- bpf_stats 两臂都启用，但登记程序名为 0。这个接口不覆盖静态 AOT 定义，所以执行总数记为 unknown。
+- 宿主 perf kvm 作业 2303（restore-wait-20261123/item7，10c8e95a68）：95.7 s 内 1,599,204 个 guest RIP，映射到 996 个不同函数起址。这是偏向 VM exit 的下界，和 31,691 个 running 定义相比约 3%。
+
+还缺：LTP、kselftest、真实应用运行期间的执行计数；换组件后各组件实际执行过的函数数。这批数据在 phobos-vt。
+
+### 7. 零检查：普通调用、绑定调用、规则数的代价 —— 部分，接近缺失
+
+已有证据：
+- 静态反汇编 1961（6a5e88c459）：ext4_file_write_iter 24 个直接调用、0 个间接调用；tcp_sendmsg 3/0；系统调用经 per-task 表有一个间接调用。
+- 规则数 0/1/16 的真实应用（rule-cost-20261122，59bd8d1644）：
+  - Native HTTP 每秒完成数 2891.8/3250.2/3257.4；
+  - AOT 2986.3/3124.2/3061.2。
+  - 都是单次运行，没记录运行队列等待；0 条规则反而最慢，属于噪声。
+- case 4 的绑定进出（56/46 µs）测的是 cgroup 移动，不是调用代价。
+- 10 月的按文件命名函数代价是旧镜像上的数，todo 要求在冻结镜像上重测，尚未做。
+
+还缺：c642 上一个可归因的测量，比较普通直接调用、经规则分派的绑定调用、规则数 1/16/更多三者的逐调用代价。摘要"zero run-time checks on ordinary calls"现在只有静态证据。
+
+### 8. 最终镜像上的切换延迟和应用可见停顿 —— 部分
+
+已有证据：
+- M10 1812（m10-1812-timing-reclamation，2ed81a3d1a）：
+  - 发布 8.74–15.86 ms，中位 13.30；
+  - 卸下中位 56.4 µs；
+  - 应用最大间隔中位 6.25 ms，最大 111.0 ms；无发布基线最大 3.0 ms。
+- virtio 10 对（acd954a799）：
+  - 发布 link-create 中位 Native 17,765 ms，AOT 52.6 ms；
+  - HTTP 最大完成间隔 237.9/219.4 ms，包含冷准备时间。
+- 预备策略更新的系统调用耗时：
+  - virtio Native 0.033/0.036 ms，AOT 0.037/0.039 ms；
+  - ext4 AOT 2471：0.045/0.059 ms。
+- 第 8 项高频切换的选择调用：Native 中位 232/233 µs、最大 17.3 ms；AOT 229.5/234 µs、最大 21.5 ms。
+
+还缺：
+- ext4 整组件冷发布的应用可见停顿。2396/2397 都写明"没有停顿观测"；2410/2411 的全局间隔窗口没有完成，2410 暴露了 ABI 错误。
+- 全 CPU 停顿没有测过。
+- Native virtio 冷发布要 17.8 s，原因没有解释。
+
+### 9. 体积和运行时内存 —— 部分
+
+已有证据：
+- 最终镜像体积（final-image-footprint，2ed81a3d1a）：04 的 bzImage 从 5,006,336 B 到 6,685,696 B（1.335 倍），vmlinux 1.155 倍。早期启动可用内存少 17,152 KiB。启动后的内存没有记录。
+- 真实应用 MemTotal：Native 2,039,836 KiB，AOT 2,024,708 KiB，差 15,128 KiB。
+- 组件内存：
+  - ext4 842 个程序：JIT 24,425,202 B，程序 memlock 14,872,576 B，maps 6,415,880 B，holder RSS 约 15 MB（1303）；
+  - virtio：JIT 2,968,980 B（1338）。
+- M10 回收：16 个阶段中 12 个归还 24,576 B，最后剩 98,304 B；3 s 后有 8/16 的程序 ID 仍在。
+- 01/02 的体积来自 7538567c23。
+
+还缺：
+- AOT/Native/stock 启动后的 Slab 和 MemAvailable 汇总；
+- 每多一个组合、多一个作用域的内存；
+- holder 保留旧版本以后的累计内存。
+
+### 10. A–F 选项统计 —— 部分
+
+- 04-log15（8e06b96e1e）：在 20,980 个 verified 中每十个抽一个，共 2,098 个；2,089 份完整日志，9 份 ENOSPC。
+- 按程序计（含私有子程序）：A 306、B 829、C 1,529、D 1,529、E 247；370 个程序没有 A–E 记录。
+- 冻结 verifier 没有 F 的记录点，F 记为 unknown。
+
+还缺：F；全体数量（普查日志是统计级，全体 unknown）；反事实，即关掉某个选项后接受数降多少。
+
+### 11. 并发压力：负载下高频切换，没有操作混用两个版本 —— 完成（有限观测）
+
+第 8 项（6593519d32、54a1cc0114）：
+- Native：4000 次更新，816,749 个完整双函数操作，混用 0，peer/unknown 入口 0；
+- AOT：656,769 个操作，混用 0；
+- 固定版本对照：774,870/630,265。
+- 观察到进行中的操作在更新后仍保持旧决定。
+
+边界：
+- 只有 filemap_splice_read 到 splice_folio_into_pipe 两个函数，trusted 层；
+- 4000 次是预载策略之间的切换，不是冷加载；
+- 96/118 个选中的工作未完成，回调版本继承和全 CPU 停顿仍 open。
+
+### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 缺失（结果为负）
+
+- 最终普查 1942/1972（final-isolation-20261122，751766b3f0）：206 个版本位中 22 verified、63 拒绝、66 基础设施错误、11 未完成、44 无输入。11 对前后都通过。没有一对是"修复前拒、修复后收"。分析原文："not a defect-selective catch rate"。
+- 位点溯源检查器（batched-review-1135，41ddf9dc73）：1 对观察到零变化，102 对 open；修复后的 84 个变体为 0 接受、1 个契约发现、83 open。
+
+还缺：任何"能抓到真实 bug"的正面数字。44 个版本位没有对象，66–69 个缺符号。
+
+---
+
+## 二、五个 case study（计划里的决定性数字取自 eval.tex 各段的 "The deciding number"）
+
+### Case 1 按进程的内核配置 —— 部分（功能完成，决定性数字不全）
+
+计划的决定性数字：
+- 其他进程相对各自最佳整机配置的吞吐和延迟；
+- 调试时只由被检查进程承担的代价；
+- 机器不停时抓到错误。
+
+已有证据：
+- c642 上 1910–1921（final-20261122）：选中进程映射 page 0 在 7/7 次启动中成功，peer 0/7，两镜像都是，trusted 层。
+- PostgreSQL 绑定臂中位 1414.72/1669.16 TPS（Native 2023 / AOT 2030）。整机臂 1417.98/1521.63 TPS 来自另一批作业，没有配对。
+- 调试：nginx 原版/调试版吞吐 0.959（Native）和 1.018（AOT），都是单窗口，主机峰值 11.35/36.22。Native 2209 和 AOT 2216 都由 Linux list 检查器抓到注入的损坏，机器继续运行。
+- Wine64 共 16,384 个值全部一致。
+- 汇总在 summary.md（1b94a0d705）。
+
+还缺：c642 上 peer 相对整机配置的配对数字。现有 peer 对照（指针追逐 48.6–59.9 ns/op、1.038 倍）来自 2026-11-17 的旧镜像。调试代价只有单窗口。
+
+### Case 2 agent 以普通用户改自己的内核 —— 部分
+
+计划的决定性数字：
+- 任务时间；
+- 每个注入版本在运行前得到的结论；
+- 旁边服务的尾延迟和数据完整性。
+
+已有证据：
+- 五个注入版本：普通 verifier 接受 4 个、拒绝 1 个（帧溢出，8,808 B）；位点溯源检查器在两个镜像上 10/10 拒绝（8 个契约发现加 2 个普通拒绝）。
+- 合法改动的结果是 12 通过、11 拒绝、5 open：28 个合法改动里误拒 11 个，其中 9 个是普通 verifier 拒绝，2 个是 M10 filemap 的引用次序协议发现。原函数自比较 2,098/2,098 通过。
+- agent 闭环在 will 上（will-agent-20261124，d06a80de48；todo 第 5 行）：
+  - 第一个版本被检查器拒绝；
+  - stat 配对 1527 的 libbpf 编译从 28.54 s 到 29.66 s（+3.9%），没有收益，撤回；
+  - nginx p99 8.23→8.64 ms，PostgreSQL p99 79.6→84.9 ms。
+- 编译加服务对照：30.13/30.10 s 对 30.29/30.41 s（e041b5c002）。
+
+还缺：
+- 真实 agent 在 Linux、LLVM、npm 上的任务时间。只跑了 Linux tools/lib/api 和 libbpf。
+- 第一次保留下来的收益。
+- 和 BPF token、microVM 的对照。
+
+### Case 3 实时控制环和通用负载并存 —— 缺失
+
+计划的决定性数字：控制环的最坏和尾部延迟相对周期；通用负载的吞吐。
+
+已有证据：ROS2 作用域 10 对（2153；ros2-scoped-20261123，10c8e95a68）：
+- 19/20 次回到目标位置；
+- 最大日志超限比（AOT/Native）1.662；
+- PostgreSQL 吞吐代价 1.109；
+- 每臂 receipt -1，848 条 findings。
+- 候选是同源 unroll4，不是另一种实时实现。
+
+还缺：
+- 共享和作用域的对比（2152 超时）；
+- 完整的延迟分布；
+- 和 PREEMPT_RT 对比；
+- will 上的 40 个计时臂：现为 0，1530 从旧 reader 替换后刚开始，089f1f578b。
+
+### Case 4 运行中的应用按文件、按请求切换实现 —— 部分（决定性的收益为负）
+
+计划的决定性数字：选中文件和请求上的收益；其他文件和请求上的代价；一次跑通所有切换。
+
+已有证据：
+- 按文件：40 个句柄快照、38 次字节比较、0 错（6297fca1af）。
+- 按请求：994,872 个响应 0 错。选中请求的完整代价相对基线 1.672/1.559，其他请求 0.902/0.953；相对通用对照 1.101/1.004。8 个硬件窗口中选中命中 4 个、其他 0 个（request-http-20261123，e041b5c002 和 9a28f482af）。
+
+还缺：
+- 选中请求上没有收益：完整请求比基线贵 56–67%。
+- 按文件的运行是同一函数体，不说明收益。
+- 都在 trusted 层。
+
+### Case 5 给不受信容器的 verified 内核视图 —— 缺失
+
+计划的决定性数字：
+- 每个漏洞在视图内的结果；
+- 受信服务相对 native 的性能；
+- 容器相对 gVisor 和 VM 的开销。
+
+已有证据：
+- 静态份额：路径上 2,218 个定义中 1,368 个 verified（61.7%）。
+- phobos 上的三臂 2360–2362 功能完成，但视图内一臂加载的是 1368 个 trusted，"verified 视图"在运行时没有 verified 语义。
+- will 上的视图外臂 1463/1464 完成（cbb9a088a6），视图内 1459 OOM（ddecdcdb79）。
+- 复现程序：dev_in_maps、set_layers_via_fds 已编译，没有运行；3 个 CVE 复现程序"still to prepare"；mremap_vdso 是 SKIP。
+
+还缺：漏洞结果、gVisor/VM 对照、视图内一臂的完整运行。
+
+---
+
+## 三、RQ1–RQ7
+
+| RQ | 状态 | 依据与缺口 |
+|---|---|---|
+| RQ1 自动化与覆盖 | 部分 | 六个数已发布，但 01/02 来自 7538567c23；LTP 214、kselftest 125 一致；执行计数只有下界 996（phobos） |
+| RQ2 换成不同实现 | 部分 | virtio、ext4 全包换上并回滚，Native/AOT 各 10 对；差别不可归因；策略和系统调用：W1 1429 的 1293 个根只编出 655 个（2214b99ea4），没有运行；W2 只有源码准备，W3 被 CONFIG_NUMA 未开阻塞；P1–P3、namei 没有开始；第 21 项 14 个版本 824 行中 43 行产出、781 行 producer 失败，在线成功 0（7508b77419、b448d997d9） |
+| RQ3 组合 | 完成（功能） | M10 16 个阶段；ext4 两个 cgroup 2385/2400；case 4。都是 trusted 层；2400 写明没有证明 peer 零执行 |
+| RQ4 保证 | 部分 | 第 8 项完成（混用 0）；退役缺口 2472 只靠实验侧 holder 绕开（见矛盾 6）；重复启动 Native 6 次 2 过 4 败，AOT 7 次 3 过 4 败，失败原因是 guest OOM 或 HTTP 连续性；释放代码派发观测为 0：Native 646 次回调、AOT 765 次 |
+| RQ5 安全准入 | 部分 | 函数级份额 66–70%（下界）；整组件：ext4 Native 106/842（12.6%）、AOT 99/842（11.8%）、virtio 21/101（20.8%）；分层替换 1338（virtio，2534a0b29c）、1386（ext4 Native，72c1a60eab）通过，AOT 分层未运行；检查器误拒 11/28；真实修复 102/103 open |
+| RQ6 代价 | 部分 | 共享主机真实应用表已有；原版只有首看；安静主机 120 臂 0 执行；逐调用代价缺 |
+| RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 部分，case 3、5 缺决定性数字；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
+
+---
+
+## 四、A1–A7、B1–B3 与 todo 1–26
+
+| 项 | 状态 | 一句话 |
+|---|---|---|
+| A1 退役回归 | 部分 | 每次启动约 100 次回调，派发到已释放代码 0 次；靠 holder 保活，冻结释放路径的缺口没有修；13 次启动中 8 次整体失败 |
+| A2 verified 层 | 部分 | virtio 21/80、ext4 Native 106/736 分层替换通过；AOT 没有运行；ext4 还有 331 个 open |
+| A3 原版基线 | 部分 | 1395 首看 40 臂，和普查并发 |
+| A4 安静主机 | 缺失 | 120 臂 0 执行 |
+| A5 第 23 项策略和系统调用 | 缺失 | 没有任何运行时结果 |
+| A6 高频切换 | 完成 | 混用 0 |
+| A7 case 决定性数字 | 部分 | case 3、5 缺 |
+| B1 真实更新流 | 部分 | 0 个完整更新 |
+| B2 对照表 | 部分 | 8 行，case 5 一行待数据 |
+| B3 执行计数 | 部分 | 996 下界 |
+| 1 | 部分 | 见审稿项 1 |
+| 2 | 完成 | e01ae929b6 |
+| 3 | 完成（功能）/部分（代价） | 见 case 1 |
+| 4 | 部分 | 见 case 2 |
+| 5 | 部分 | 见 case 3 |
+| 6 | 完成（有限）/收益为负 | 见 case 4 |
+| 7 | 部分 | 计数为下界 |
+| 8 | 完成 | efaa31d86b，加 1372/1374 |
+| 9 | 完成（单次、共享主机） | 59bd8d1644 |
+| 10 | 部分 | F 和全体数量 unknown |
+| 11 | 完成，结论为负 | 8e06b96e1e |
+| 12 | 完成（静态） | 6a5e88c459 |
+| 13 | 暂停 | 论文改动暂停 |
+| 14 | 工具完成，义务 open | 上游包 0 discharged/80 open |
+| 15 | 部分 | — |
+| 16–18 | 暂停 | 论文 |
+| 19 | 收尾（大量 open） | 41ddf9dc73 |
+| 20 | 缺失 | — |
+| 21 | 部分 | — |
+| 22 | 部分 | — |
+| 23 | 缺失 | — |
+| 24 | 部分 | — |
+| 25 | 部分 | — |
+| 26 | 缺失 | — |
+
+---
+
+## 五、矛盾与过期结果
+
+1. **旧内核的数被当作最终数。** numbers.tex 的 01-minimal（69.9%、live 20,117）和 02-network（70.0%、live 24,327）来自内核 7538567c23，比 c642 早 101 个提交，注释却写 "Final values"。受影响的有：摘要的"66.2% 到 70.0%"，eval.tex 拒绝类别表的 Network 列，final-image-footprint 的 01/02 体积。
+2. **ext4 总分析没有更新。** experiments/final-real-applications/ext4-runtime-20261123/analysis.md（cb7107b457）开头写 "This item remains open"，只列 2335–2349 的失败。同一目录下的 2381、2394、2396、2397、2400 都报告全包干净发布。读者只看总分析会得出相反的结论。
+3. **case 1 汇总混用了旧镜像。** summary.md 写 7/7 次启动来自 "rung 04-isolation, 2026-11-17"，并说 cap_mmap_addr 在 14 次绑定启动中都是 verified 层。c642 上的 final-20261122 也是每臂 7 次启动，但实际加载层是 trusted（0 verified）。eval.tex 说的是最终镜像，和 summary 对不上。
+4. **真实修复有两套数。** 同一批 168 个变体，普查 1942 是 22 verified/66 拒绝/69 基础设施/11 未完成（numbers.tex 用的就是它）；位点溯源的直接加载（batched-review-1135）是 20/62/62/24。论文只写了前者。
+5. **A–F 有两套数。** census-option-reliance-20261122/analysis.md 的表全是 0 和 unknown（统计级日志）；04-log15 给出 A 306 等。另外 C 和 D 在入口级（1,484）和程序级（1,529）上完全相同，需要核对是否同一条记录被算了两次。
+6. **"修复"的说法不准确。** evaluation.md 的 RQ2/RQ4 状态写"退役缺口修复首次启动 Native 1303、AOT 1306 通过"。callback-release-20261124/analysis.md（1e91dc0e71）明确说冻结释放路径的缺口仍在，2494/2498 的成功"do not repair that gap"。现在的做法是实验侧 opt-in holder，把 842 个程序保活到 guest 退出，内存一直占着。
+7. **RQ3 的"还缺"写成"—"。** 但 2400 原文写明 "No peer instruction-body hit is claimed"，没有穷尽地证明 peer 零执行；两组合都是 trusted、不计时。
+8. **"match native Linux" 的 native 是自己的 Native 构建。** LTP/kselftest 比的是带补丁的 Native 和 AOT，不是原版 Linux，eval.tex Setup 也只写了一台共享主机。will 上的新运行（stock、第 8 项、退役、第 24 项）在另一台主机上，和 phobos 上的表混用时，主机不同这一点没有在论文里说明。
+9. **摘要说"a switch takes effect at one instant"。** Native virtio 冷发布中位 17.8 s，AOT 52.6 ms；第 8 项观察到进行中的操作跨更新保持旧版本。后者和"每个逻辑操作只在一个版本下运行"一致，但"一瞬间"需要说清楚是策略切换（约 0.04–0.23 ms），不包括冷发布。
+10. **摘要的主张缺证据。**
+    - "from file systems and drivers to policies and system calls"：策略没有证据；系统调用只有 case 4 的 map_create 版本和 per-task 系统调用表。
+    - "zero run-time checks on ordinary calls"：只有 5 个命名位置的静态反汇编。
+    - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
+11. **case study 缺计划里的决定性数字：**
+    - case 3：延迟对周期，以及共享和作用域对比；
+    - case 5：漏洞结果，以及和 gVisor/VM 对比；
+    - case 2：真实 agent 的任务时间，以及第一次保留的收益；
+    - case 4：收益（测出来是代价）。
+
+---
+
+## 六、只在 phobos-vt（文档里称 phobos）上的证据
+
+- ext4 692 个最终 IR：Native 2470 的 runtime-inputs 里 IR 为 0，README 说 IR 留在 phobos-vt；完整的回调和别名普查因此做不了。
+- 2396/2397 的完整原始 guest 归档。CSV、receipt 已进 Git。
+- 执行计数 996 的原始 perf 数据（2303）。
+- LTP 1975、kselftest 1976、真实应用 1950–1952、编译 2094、M10 1812、case 1/2/4、ROS2 2153、case 5 2360–2362 都是 phobos 时期的作业。Git 里有汇总和小 CSV，完整原始归档在 phobos 的 raw 目录。
+- case 5 phobos 三臂的单窗口服务吞吐和尾延迟只在 phobos exports 里。
+
+will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1416、第 24 项 1312–1338/1386、第 21 项、W1、case 2 agent、case 5 视图外臂。
+
+---
+
+## 七、总表
+
+| 项 | 状态 | 决定性数字 | 来源 |
+|---|---|---|---|
+| 1 整组件不同实现 | 部分 | virtio 10 对 0.983/0.995；ext4 10 对，AOT nginx 0.904；两 cgroup 2385/2400 功能通过；差别不可归因 | virtio-ten-pairs（acd954a799），paired-aot-2397（4301a078e2），paired-native-2396（e30fbbb2b6），scoped-aot-2400（d54572b111） |
+| 2 case 决定性数字 | 部分 | case 1 7/7 对 0/7；case 4 994,872 响应 0 错、代价 1.67/1.56；case 3、5 缺 | 第二节 |
+| 3 原版基线 | 部分 | stock nginx 43,550 req/s；三臂 0 执行 | results-1395（309f2d6670），quiet-host（11cca0b519） |
+| 4 verify 数字 | 完成（有旧镜像问题） | 66.2–70.0% | numbers.tex，eval.tex |
+| 5 LTP/kselftest | 完成 | 214/214，125/125 | e345a1a264，f65ca35e26 |
+| 6 执行计数 | 部分 | 下界 996 | item7（10c8e95a68） |
+| 7 零检查代价 | 部分 | 静态直接调用；规则 0/1/16 是噪声 | 6a5e88c459，59bd8d1644 |
+| 8 切换停顿 | 部分 | M10 发布 13.3 ms、间隔最大 111 ms；更新 0.04–0.23 ms；Native 冷发布 17.8 s | 2ed81a3d1a，acd954a799，9644c7d158 |
+| 9 体积内存 | 部分 | bzImage 1.335 倍；MemTotal 差 15,128 KiB；ext4 JIT 24.4 MB | final-image-footprint（2ed81a3d1a） |
+| 10 A–F | 部分 | A 306/B 829/C 1,529/D 1,529/E 247/F unknown（2,089 个样本） | 04-log15（8e06b96e1e） |
+| 11 并发压力 | 完成 | 816,749 和 656,769 个操作，混用 0 | 6593519d32，54a1cc0114 |
+| 12 103 对修复 | 缺失（负） | 0 对"修复前拒、修复后收"；102/103 open | 751766b3f0，41ddf9dc73 |
+| RQ1 | 部分 | 同 4、5、6 | — |
+| RQ2 | 部分 | 同 1；策略和更新流 0 个运行时结果 | 2214b99ea4，7508b77419 |
+| RQ3 | 完成（功能） | M10 16 阶段；2385/2400 | efaa31d86b，d54572b111 |
+| RQ4 | 部分 | 混用 0；退役 13 次启动 5 过 8 败，释放代码派发 0 | will-20261124/*-held-*（9fa0b56076） |
+| RQ5 | 部分 | ext4 12.6%，virtio 20.8%；误拒 11/28 | upstream-packages-20261124（d4929335bb，523c73225d） |
+| RQ6 | 部分 | 真实应用代价 1.014–1.142 | numbers.tex |
+| RQ7 | 部分 | 见第二节 | — |
+| Case 1 | 部分 | 7/7 对 0/7；PostgreSQL 绑定 1414.72/1669.16 TPS | final-20261122，summary.md（1b94a0d705） |
+| Case 2 | 部分 | 检查器 10/10 拒绝；agent +3.9%，撤回 | will-agent-20261124（d06a80de48） |
+| Case 3 | 缺失 | 超限比 1.662，19/20；计时 0 | ros2-scoped（10c8e95a68），089f1f578b |
+| Case 4 | 部分 | 选中请求代价 1.672/1.559 | request-http（e041b5c002） |
+| Case 5 | 缺失 | 静态 61.7%；漏洞和 gVisor/VM 都是 0 | case5-verified-view（ddecdcdb79） |
+
+---
+
+## 八、最可能导致拒稿的五个缺口，以及能补上的运行
+
+1. **"任何组件，包括策略和系统调用，都能换成真正不同的实现"只有 ext4 和 virtio 的小版本升级，而且测不出可归因的差别。**
+   补跑：把 namei_ext 的 select_portal 策略写成路径查找函数的新版本（第 23 项的系统调用部分），在 c642 上按 cgroup 发布。用 agent_workspace 负载跑 Native/AOT 各 10 对，同时跑一个 peer cgroup 用原版，并和 namei_ext 的钩子版对照，报告查找密集负载的吞吐差别。如果时间允许，再加 P1 ext4 mballoc 按 cgroup 的策略，报告 PostgreSQL 长跑后的碎片和吞吐。
+2. **性能没有原版基线，全部在争用的共享主机上测。**
+   补跑：在 will 上用 quiet.lock 独占，执行 quiet-host-20261124/config.json 的四条三臂命令（stock→Native→AOT，各 10 轮，共 120 臂），并补跑 ext4 Native 同一次启动的 11 段。论文表改用这批数，报告 AOT/stock 和 Native/stock。
+3. **case 3、case 5 的决定性数字是空的，case 2 没有真实 agent 的收益。**
+   补跑：
+   - case 3：1530 产出 loop 包后，做 Native/AOT 资格运行，再跑 40 个计时臂；另加一组共享配置臂，报告控制环延迟分布相对 1 ms 周期，以及 PostgreSQL 吞吐。
+   - case 5：用已编译的 dev_in_maps、set_layers_via_fds、splice_read 和 3 个 CVE 复现程序，跑视图内和视图外；再跑 runsc（gVisor）和 KVM VM 两臂，服务相同。
+4. **回滚安全：2472 证明冻结释放路径会跳进已释放代码，现在只靠 holder 永不释放来避开；13 次退役启动中 8 次整体失败。**
+   补跑：
+   - 剩余的 Native 1359–1362 和 AOT 1417；
+   - 一组 10 次的对照：同样 2 GiB、编译加服务，只跑镜像组合，不换组件，看 OOM 和 HTTP 连续性失败率是不是负载本身就有；
+   - 报告 holder 保留的累计内存。
+5. **整组件和全部 case study 都跑在 trusted 层，verified 层只覆盖 12.6% 的 ext4 和 20.8% 的 virtio；检查器误拒 11/28；103 对修复里抓到 0 个 bug。**
+   补跑：
+   - 按 1386 的方式跑 AOT ext4 分层替换（99 verified/743 trusted），再跑一次 case 4 或 case 2 的 verified 层发布；
+   - 在 safety 和 eval 里给出 11 个误拒的类别；
+   - 把真实修复的结论改写成"在可加载的 22 个版本位上前后判定相同"。这条是写作而不是运行。
