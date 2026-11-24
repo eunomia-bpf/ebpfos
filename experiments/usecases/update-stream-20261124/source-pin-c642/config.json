@@ -1,0 +1,35 @@
+{
+  "previous_source": "a8b5e8dcc95f1110df09880ae34ec15a852ddca1",
+  "source": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "image_source": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "action": "git checkout --detach at existing submodule; source only",
+  "active_jobs": [
+    1331,
+    1356,
+    1386
+  ],
+  "active_source_tools": [],
+  "open_kernel_files": [],
+  "source_tools_completed": [
+    1388
+  ],
+  "queued_source_discovery": 1387,
+  "queue_groups_paused_after_running": [
+    "heavy",
+    "kvm"
+  ],
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "projection_command": [
+    "python3",
+    "experiments/usecases/component-composition/update_stream.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--plan",
+    "experiments/usecases/update-stream-20261124/stream.csv",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124"
+  ],
+  "priority": "case3 timed alone, stock Linux, quiet-host real applications, retirement repetitions, W1, then stream production; only requested source projection is redone now"
+}
