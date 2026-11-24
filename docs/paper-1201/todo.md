@@ -2,7 +2,7 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
-USECASE 11-24 will（RQ7/RQ5/RQ2，22:26）：真实build profiles与五C提案、历次拒绝完整保留；1510四候选normal verified，item19三open、filemap协议顺序拒绝，保持独立报告不接pipeline。1516 atime原版臂CASE_REALTIME_START后静默600s、不完整/无基线；候选实时前缀已verified1/trusted0、linked1并进入负载，未有最终任务/撤回/完整性或收益结果，raw立即保留。stat/libbpf与clockevents/Linux四臂shell预演完成，未提交guest；控制器早退可能不写build.done的外层退出记录已修，未把它归因为1516停滞，四预演workload定义不变。W2逻辑bio结束/tag归还前清值源码82725dcf54已提交，现有producer验证1517排在1516后，尚未编译；先前completion/flush1513/1514编译0。W3迁移目标1515仅投影0、缺CONFIG_MIGRATION/recipe不称编译，allocator1495编译0。case5外臂及失败点/内侧OOM证据不变；完整inside/outside、W2/W3策略/生命周期、首个保留收益仍open，冻结项未改。
+USECASE 11-24 will（RQ7/RQ5/RQ2，22:35）：1516 atime比较已结束：两个子臂均CASE_REALTIME_START后静默600s、rc1，外层0不当成功；候选确已verified1/trusted0、linked1，但无任务时间/服务p99/完整性/正常撤回结果，不保留为收益版，首个保留收益未观测。一次既有QMP诊断见vCPU0/1在qspin慢路径、2/3在clockevents返回段，不推定死锁/归因；完整raw已保留。带外层控制器退出记录及既有BUILD profile的原版诊断1518已启动，参数/负载/600s预算不变，不当性能基线。stat/libbpf、clockevents/Linux四臂已预演但未提交guest；1510四版normal verified、item19三open一拒绝的边界不变。W2逻辑bio结束/request归还tag前清值1517四TU编译0（bio_uninit和两free_request根均输出），无新增锁/引用/回调，side-field物理生命周期未解决。W3迁移1515仅投影，缺recipe/NUMA不称运行。case5外臂失败点/内侧OOM证据保留，完整策略与inside/outside仍open，冻结项未改。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 

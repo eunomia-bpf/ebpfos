@@ -25,6 +25,10 @@
   "existing_profile": "BUILD bracket; default duration and sampling unchanged; all-vCPU observations",
   "workloads": "unchanged libbpf and three services",
   "shell_preparation": "passed",
-  "guest_submitted": false,
-  "limits": "No benchmark baseline, gain or causal attribution follows from samples alone."
+  "guest_submitted": true,
+  "limits": "No benchmark baseline, gain or causal attribution follows from samples alone.",
+  "job": 1518,
+  "trial": "1795559630366696531",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-controller-diagnostic",
+  "result": "running; no completed diagnostic result"
 }

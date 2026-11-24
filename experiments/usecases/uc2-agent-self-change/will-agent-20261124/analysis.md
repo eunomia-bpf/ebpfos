@@ -474,3 +474,9 @@ Those existing markers can distinguish an earlier handoff stall from a
 controller/task stall. Its shell preparation passed. This is a diagnostic
 attempt with changed controller bookkeeping and existing observation, not
 a repeat of the incomplete performance baseline or a new speedup result.
+
+The diagnostic is job1518/trial1795559630366696531, started after1516 and
+the W2 Source proof1517 completed, with quiet.lock absent. Its exact original
+arm inputs and command are recorded in controller-diagnostic.json. It does
+not publish an atime version or alter the original workload settings. No
+completed diagnostic result is available at submission.
