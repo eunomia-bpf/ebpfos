@@ -57,6 +57,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    11-24 will执行准备继续（operator06:50不停）：Native2470/AOT2395的Git运行包已由1254/1257还原到will共享tree，各842 entries/1687映射文件、missing0；工作负载数据盘1256已从4275个已安装文件和424份tracked libbpf/tools文件组装，镜像CC/LD/AR0/0/0。1255发现dpkg残留gdb的-W成功但-L失败，已修“真正installed”选择并在原输出就地重试成功，旧日志保留。callback-release-20261124/will-20261124/{inputs.md,run-plan.json}列出Native→AOT→case3独占计时→item8顺序和全部输入；restored.marker尚未出现。本地缺原apps/static及ROS2包、loop runtime对象、Native/AOT map_create包；现有libcomponent还缺rt_kernel_rule_query_program。上述非镜像payload已明确记录供同一归档恢复/现有准备继续补齐，未把旧库或缺失依赖当可运行，未改设置/镜像/论文，继续准备不停止。
+
 14. 加载器里的组合与加载卸载检查，做成独立的检查步骤，只报告：
     - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
     - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
