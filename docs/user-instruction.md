@@ -2164,3 +2164,9 @@ Recorded 2026-11-24 about 08:35 UTC, after item 23 was rewritten to the ext4 blo
 > 你思考一下回答我有啥? 是不是可以狂野一点横跨多个组件并且现在没有 hook 的
 
 Applied: item 23 now leads with three policies that span several components and have no hook today, ahead of P1-P3: W1 an unmerged upstream cross-subsystem series applied live per scope (parallel directory operations across VFS, dcache and ext4; its merge status after v7.1.8 checked first), W2 an end-to-end request deadline carried from socket receive through wakeup scheduling, page-cache misses, block submission and writeback to transmit, and W3 one tenant's whole kernel memory (slab, page cache, network buffers, page tables, with matching reclaim and migration) placed on a chosen memory tier per cgroup.
+
+Recorded 2026-11-24 about 19:15 UTC:
+
+> 我们最重点是什么 caSE? 主要还差啥数据完全没有?
+
+Applied: the abstract names two use cases, per-request and per-file kernel functions (case study 4, measured) and an agent safely changing its own kernel code (case study 2). Case study 2's agent loop has no data at all (proposed versions 0: no version proposed, checked by the item 19 checker, published to the agent's own scope, measured, kept or withdrawn), so it moves right after the running case study 3 timed arms, ahead of item 26. Data with nothing measured yet: the case study 2 agent loop; case study 3 scoped against shared timing; case study 5 defect reproduction inside and outside the view, the view loaded in the verified tier, and gVisor/VM comparisons; runs of items 21 and 23; the item 26 quiet triples.
